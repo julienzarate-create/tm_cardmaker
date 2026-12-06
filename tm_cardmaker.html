@@ -760,6 +760,7 @@ input[type=number] { width: auto; }
   <div class="start-actions">
     <button class="sbtn sbtn-ghost" onclick="startLoad()">📂 Charger un projet</button>
     <button class="sbtn sbtn-ghost imp-open">📷 Importer une carte</button>
+    <button class="sbtn sbtn-ghost eq-open">⚖️ Équilibrer une carte</button>
   </div>
   <div class="tpl-label">Choisir un type de carte</div>
   <div class="tpl-grid">
@@ -848,6 +849,7 @@ input[type=number] { width: auto; }
       <a onclick="saveProjectCont(false)" href="#" class="sb-item">💾 Sauvegarder</a>
       <a onclick="clickLoadNewProject()" href="#" class="sb-item">📂 Ouvrir projet</a>
       <a href="#" class="sb-item imp-open">📷 Importer une carte (image)</a>
+      <a href="#" class="sb-item eq-open">⚖️ Équilibrage de la carte</a>
       <a onclick="clickSaveProject()" href="#" class="sb-item">📦 Exporter projet</a>
       <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
     </div>
@@ -7621,6 +7623,542 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 // Exposé pour les tests
 window.TMImport = { sanitize: sanitize, buildCard: buildCard, templateKey: templateKey, buildSystemPrompt: buildSystemPrompt,
   buildSchema: buildSchema, renderReview: function (f) { st.fiche = sanitize(f); renderReview(); showStep('review'); $('imp-overlay').classList.remove('hidden'); },
-  collectEdits: collectEdits, onCreate: onCreate };
+  collectEdits: collectEdits, onCreate: onCreate,
+  // Partagé avec le bouton « Équilibrage de la carte » (même clé, même modèle, même compteur de coût).
+  shared: { apiUrl: API_URL, apiVersion: API_VERSION, models: MODELS, lsKey: LS_KEY, lsModel: LS_MODEL,
+    usageCost: usageCost, addStats: addStats, getStats: getStats, fmtUsd: fmtUsd, apiErrorMessage: apiErrorMessage, extractJson: extractJson } };
+})();
+</script>
+
+<!-- ============================================================
+     ÉQUILIBRAGE DE LA CARTE
+     Claude lit la carte (en cours ou image), puis le site calcule une
+     fourchette de coût avec le barème (equilibrage/bareme.md du projet).
+     ============================================================ -->
+<style>
+#eq-overlay { z-index: 1100; }
+#eq-overlay .modal { width: min(920px, 94vw); max-height: 92vh; overflow-y: auto; }
+#eq-overlay details { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
+#eq-overlay summary { cursor: pointer; color: var(--gold); font-size: 12px; font-weight: 700; }
+#eq-overlay select, #eq-overlay input[type=password] { width: 100%; padding: 6px 9px; background: #0a1828; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text); font-size: 13px; font-family: "Roboto", sans-serif; margin-bottom: 4px; }
+#eq-status { min-height: 18px; font-size: 12px; color: var(--muted); margin: 8px 0; }
+.eq-verdict { border-radius: 8px; padding: 12px 14px; margin: 6px 0 12px; font-size: 14px; color: var(--text); }
+.eq-verdict b { font-size: 16px; }
+.eq-v-ok { background: rgba(31,90,44,0.55); border: 1px solid #3c8f52; }
+.eq-v-warn { background: rgba(122,74,0,0.5); border: 1px solid #b07a20; }
+.eq-v-bad { background: rgba(120,30,20,0.55); border: 1px solid #b0443a; }
+.eq-v-none { background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
+.eq-sec { border-top: 1px solid var(--border); padding: 9px 0; font-size: 12px; color: var(--text); }
+.eq-lab { font-weight: 700; color: var(--gold); margin-bottom: 5px; font-size: 12px; }
+.eq-tab { width: 100%; border-collapse: collapse; font-size: 12px; }
+.eq-tab td { padding: 3px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+.eq-tab td.n { text-align: right; white-space: nowrap; color: var(--gold); }
+.eq-muted { color: var(--muted); font-size: 11px; }
+.eq-warn { color: #ffb86b; }
+.eq-prop { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 8px 10px; margin: 6px 0; }
+.eq-prop .btn { margin-top: 6px; padding: 4px 10px; font-size: 11px; }
+.eq-sim { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 7px 10px; margin: 5px 0; }
+.eq-sim b { color: var(--text); }
+</style>
+<div class="overlay hidden" id="eq-overlay">
+  <div class="modal">
+    <h3>⚖️ ÉQUILIBRAGE DE LA CARTE</h3>
+    <p>Claude lit la carte, puis le site calcule une fourchette de coût avec le barème : tes valeurs, les sources en ligne et les mesures faites sur les cartes officielles.</p>
+    <details id="eq-settings">
+      <summary>Réglages : clé API et modèle (les mêmes que pour l’import)</summary>
+      <p class="eq-muted" style="margin:6px 0">La clé reste dans ce navigateur.</p>
+      <input id="eq-key" type="password" autocomplete="off" placeholder="sk-ant-...">
+      <select id="eq-model"></select>
+      <p class="eq-muted" id="eq-stats" style="margin-top:6px"></p>
+    </details>
+    <div id="eq-step-pick">
+      <div class="mact" style="justify-content:flex-start;flex-wrap:wrap">
+        <button class="btn btn-p" type="button" id="eq-current">Analyser la carte en cours</button>
+        <label class="btn btn-g" style="cursor:pointer">Analyser une image de carte…<input id="eq-file" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>
+      </div>
+    </div>
+    <div id="eq-step-busy" style="display:none;text-align:center;padding:20px">
+      <p>Claude analyse la carte… (environ 20 à 60 secondes)</p>
+      <button class="btn btn-g" type="button" id="eq-cancel">Annuler</button>
+    </div>
+    <div id="eq-step-result" style="display:none"><div id="eq-result"></div></div>
+    <div id="eq-status"></div>
+    <div class="mact">
+      <button class="btn btn-g" type="button" id="eq-again" style="display:none">Analyser une autre carte</button>
+      <button class="btn btn-g" type="button" id="eq-close">Fermer</button>
+    </div>
+  </div>
+</div>
+<script src="equilibrage/cartes_officielles.js"></script>
+<script>
+(function () {
+'use strict';
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function S() { return (window.TMImport && window.TMImport.shared) || null; }
+
+// ---------- Barème (voir equilibrage/bareme.md) ----------
+// [valeur basse, valeur haute, libellé] en M€ pour 1 unité.
+var B = {
+  prod_megacredits: [4.5, 5, 'production de M€'], prod_steel: [7, 8, 'production d’acier'],
+  prod_titanium: [10, 12, 'production de titane'], prod_plants: [8, 10, 'production de plantes'],
+  prod_energy: [7, 7, 'production d’énergie'], prod_heat: [4, 6, 'production de chaleur'],
+  megacredits: [1, 1, 'M€'], steel: [2, 2, 'acier'], titanium: [3, 3, 'titane'], plants: [2, 2.9, 'plante'],
+  energy: [1, 2, 'énergie'], heat: [1, 1.75, 'chaleur'], card: [2, 4, 'carte piochée'],
+  temperature: [10, 12, 'cran de température'], oxygen: [10, 12, 'cran d’oxygène'], venus: [10, 12, 'cran de Vénus'],
+  tr: [10, 11, 'NT'], ocean: [14, 15, 'tuile Océan'], greenery: [19, 20, 'tuile Forêt'], city: [16, 21, 'tuile Cité'],
+  space_city: [5, 8, 'Cité dans l’espace'], special_tile: [4, 4, 'tuile spéciale'], vp: [5, 5, 'PV'],
+  animal: [2.5, 5, 'animal'], microbe: [1, 2.5, 'microbe'], colony: [11, 15, 'colonie'], trade_fleet: [5, 5, 'flotte marchande'],
+  free_trade: [7, 7, 'commerce gratuit'], delegate: [3, 5, 'délégué'], vp_per_jovian: [15, 15, '1 PV par badge Jovien']
+};
+var TAGS = ['building', 'space', 'science', 'power', 'earth', 'jovian', 'venus', 'plant', 'microbe', 'animal', 'city', 'event', 'wild', 'moon', 'mars', 'clone', 'crime'];
+var TAG_FR = { building: 'Construction', space: 'Espace', science: 'Science', power: 'Énergie', earth: 'Terre', jovian: 'Jovien', venus: 'Vénus',
+  plant: 'Plante', microbe: 'Microbe', animal: 'Animal', city: 'Cité', event: 'Événement', wild: 'Joker', moon: 'Lune', mars: 'Mars', clone: 'Clone', crime: 'Crime' };
+var TAG_V = { science: [4, 5], jovian: [2, 2], wild: [7, 7], event: [0, 0] };
+// Réduction du prix selon le prérequis (mesurée sur les cartes officielles).
+var REQ = { none: [0, 0, 'aucun'], temperature_min: [0.30, 0.40, 'température minimum'], oxygen_min: [0.25, 0.35, 'oxygène minimum'],
+  ocean_min: [0.10, 0.20, 'océans minimum'], venus_min: [0.05, 0.15, 'Vénus minimum'], tag_min: [0.20, 0.30, 'badges minimum'],
+  tr_min: [0.25, 0.40, 'NT minimum'], other_min: [0.15, 0.30, 'autre prérequis minimum'], max: [0.10, 0.20, 'prérequis maximum (à jouer tôt)'] };
+var OFFICIAL_RATIO = 0.90;
+function bigDiscount(cost) { return cost < 10 ? 0 : cost < 20 ? 0.05 : cost < 30 ? 0.10 : 0.12; }
+var KIND_FR = { automated: 'carte verte (automatique)', event: 'carte rouge (événement)', active: 'carte bleue (action ou effet)', prelude: 'Prélude', corporation: 'corporation' };
+
+function num(v) { return Math.round(v * 10) / 10; }
+function rng(a, b) { a = num(a); b = num(b); return a === b ? String(a) : a + ' à ' + b; }
+function fmtSigned(v) { v = num(v); return (v > 0 ? '+' : '') + v; }
+
+// ---------- Demande à Claude ----------
+function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] }; }
+function buildSchema() {
+  return {
+    type: 'object', additionalProperties: false,
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'engine', 'explanation', 'proposals'],
+    properties: {
+      cardFound: { type: 'boolean' },
+      name: { type: 'string' },
+      kind: { type: 'string', enum: Object.keys(KIND_FR) },
+      cost: nullableNum(),
+      tags: { type: 'array', items: { type: 'string', enum: TAGS } },
+      items: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['key', 'qty', 'label', 'low', 'high'],
+        properties: { key: { type: 'string', enum: Object.keys(B).concat(['other']) }, qty: { type: 'number' }, label: { type: 'string' },
+          low: nullableNum(), high: nullableNum() } } },
+      requirement: { type: 'object', additionalProperties: false, required: ['kind', 'label'],
+        properties: { kind: { type: 'string', enum: Object.keys(REQ) }, label: { type: 'string' } } },
+      engine: { anyOf: [{ type: 'null' }, { type: 'object', additionalProperties: false,
+        required: ['kind', 'label', 'gainLow', 'gainHigh', 'usesLow', 'usesHigh', 'reasoning'],
+        properties: { kind: { type: 'string', enum: ['action', 'effect', 'resource_vp', 'discount'] }, label: { type: 'string' },
+          gainLow: { type: 'number' }, gainHigh: { type: 'number' }, usesLow: { type: 'number' }, usesHigh: { type: 'number' },
+          reasoning: { type: 'string' } } }] },
+      explanation: { type: 'string' },
+      proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost'],
+        properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum() } } }
+    }
+  };
+}
+function buildSystemPrompt() {
+  var table = Object.keys(B).map(function (k) { return '- ' + k + ' : ' + rng(B[k][0], B[k][1]) + ' M€ (' + B[k][2] + ')'; }).join('\n');
+  var reqs = Object.keys(REQ).map(function (k) { return '- ' + k + ' : ' + REQ[k][2]; }).join('\n');
+  return [
+    'Tu es un expert de l’équilibrage des cartes du jeu Terraforming Mars (toutes extensions). On te montre une carte (souvent fan-made).',
+    'On peut aussi te donner la liste des calques d’une carte en cours de création (textes et icônes du site, avec leur position) : sers-t’en pour lire la carte, même sans image. Les noms d’icônes indiquent le type (tags/… = badge, resources/… = ressource, requisites/… = case de prérequis, VPs/… = PV, productionboxes/… = cadre de production).',
+    'Ta tâche : lire la carte et la décrire avec le barème ci-dessous. Le site fait lui-même le calcul final : sois précis sur les éléments et les quantités.',
+    '',
+    'BARÈME (valeur en M€ pour 1 unité, clé à utiliser dans "items") :',
+    table,
+    'Badges : Science 4 à 5, Jovien 2, Joker 7, Événement 0, autres badges 0 à 1.',
+    '',
+    'RÈGLES',
+    '1. "items" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.',
+    '   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.',
+    '   Si un élément n’existe pas dans le barème, utilise key "other", qty 1, et donne low et high : ta fourchette d’estimation en M€ pour l’élément entier. Sinon low et high = null.',
+    '   label = libellé court en français (vocabulaire officiel : badge, NT, M€, tuile Forêt, tuile Cité, production).',
+    '2. "requirement" : choisis la catégorie du prérequis parmi :',
+    reqs,
+    '3. "engine" (null si la carte n’a ni action, ni effet permanent, ni PV par ressource) :',
+    '   - gainLow/gainHigh = gain NET en M€ par utilisation (valeur gagnée moins ce qu’on paie pour l’utiliser), calculé avec le barème.',
+    '   - Une action en plusieurs tours est ramenée à une utilisation. Exemple : « payer 6 M€ pour ajouter un astéroïde, ou retirer un astéroïde pour 1 NT » = 2 utilisations pour un gain de 10 - 6 = 4, donc +2 par utilisation.',
+    '   - PV par ressource : 1 PV pour N ressources = gain de 5/N par ressource ajoutée (resource_vp).',
+    '   - usesLow/usesHigh = nombre réaliste d’utilisations dans la partie. Une partie dure environ 10 générations ; une carte à action se joue au tour 1 à 3, donc 7 à 9 utilisations, moins si le plateau la limite (9 océans pour toute la table, plafonds de température et d’oxygène) ou si le prérequis oblige à la jouer tard. Pour un effet déclenché, compte le nombre de déclenchements attendus.',
+    '   - Pour une corporation, l’effet ou l’action de la corporation va ici. "cost" = M€ de départ, "items" = ressources et productions de départ.',
+    '4. "cost" = coût imprimé (null pour un Prélude).',
+    '',
+    'CALCUL QUE FERA LE SITE (pour que tes propositions soient cohérentes)',
+    '- Carte verte ou rouge : prix réel = coût + 3 (achat). Coût conseillé = valeur des items et badges × 0,90 × (1 - décote) × (1 - réduction du prérequis) - 3.',
+    '  Décote des grosses cartes : 5 % de 10 à 19 M€, 10 % de 20 à 29 M€, 12 % au-delà. Réduction de prérequis : température min 30-40 %, oxygène min 25-35 %, badges 20-30 %, océans 10-20 %, maximum 10-20 %.',
+    '- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Équilibrée entre 3 et 5 utilisations (2 à 4 avec un prérequis). Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.',
+    '- Prélude : valeur totale normale 21 à 28 M€ (23 au milieu).',
+    '- Corporation : M€ de départ + ressources + productions + effet ≈ 60 M€ (55 à 65).',
+    '',
+    '"explanation" : 2 à 4 phrases en français simple, sur ce qui rend la carte forte ou faible.',
+    '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée (changer le coût, un nombre, le prérequis…). Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
+    'Si l’image ne montre pas de carte Terraforming Mars, cardFound = false.'
+  ].join('\n');
+}
+
+var st = { abort: null, result: null, calc: null };
+function status(msg, isErr) { var el = $('eq-status'); if (!el) return; el.textContent = msg || ''; el.style.color = isErr ? '#ff8a7a' : ''; }
+function showStep(name) {
+  ['pick', 'busy', 'result'].forEach(function (n) { var el = $('eq-step-' + n); if (el) el.style.display = (n === name) ? '' : 'none'; });
+  $('eq-again').style.display = name === 'result' ? '' : 'none';
+}
+function renderStats() {
+  var sh = S(), el = $('eq-stats'); if (!el || !sh) return;
+  var s = sh.getStats();
+  el.textContent = s.count ? (s.count + ' analyse(s) (import et équilibrage), ' + sh.fmtUsd(s.usd) + ' au total, ' + sh.fmtUsd(s.usd / s.count) + ' en moyenne.') : 'Aucune analyse pour l’instant.';
+}
+function openBalance() {
+  var sh = S();
+  if (!sh) { alert('Le module d’import n’est pas chargé.'); return; }
+  $('eq-key').value = lsGet(sh.lsKey) || '';
+  var sel = $('eq-model');
+  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
+  sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  renderStats(); status(''); showStep('pick');
+  $('eq-overlay').classList.remove('hidden');
+}
+function closeBalance() { if (st.abort) { st.abort.abort(); st.abort = null; } $('eq-overlay').classList.add('hidden'); }
+
+function hasCardInProgress() {
+  return typeof aLayers !== 'undefined' && Object.keys(aLayers).length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
+}
+function currentCardB64() {
+  if (typeof drawProject === 'function') { try { selectedLayerId = null; } catch (e) {} drawProject(); }
+  var c = $('cmcanvas');
+  return c.toDataURL('image/jpeg', 0.9).split(',')[1];
+}
+// Description texte des calques de la carte en cours (utilisée en plus de l'image, ou seule si le navigateur
+// interdit de lire le dessin, par exemple quand le site est ouvert en fichier local).
+function currentCardText() {
+  var out = ['Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :'];
+  var kids = $('layerlist') ? $('layerlist').children : [];
+  for (var i = 0; i < kids.length; i++) {
+    var l = aLayers[kids[i].id]; if (!l) continue;
+    var pos = ' à x=' + Math.round(l.x || 0) + ', y=' + Math.round(l.y || 0);
+    if (l.type === 'text') out.push('- Texte « ' + String(l.data).replace(/\s+/g, ' ') + ' »' + pos + ' (taille ' + Math.round(l.height || 0) + ')');
+    else if (l.type === 'block' && typeof blockList !== 'undefined' && blockList[l.iNum]) {
+      var bl = blockList[l.iNum];
+      out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0));
+    } else if (l.type === 'userFile') out.push('- Image importée (illustration)' + pos);
+  }
+  return out.join('\n');
+}
+function fileB64(file) {
+  return new Promise(function (resolve, reject) {
+    if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) { reject(new Error('Format non pris en charge : PNG, JPEG ou WebP.')); return; }
+    var r = new FileReader();
+    r.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(im, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.9).split(',')[1]);
+      };
+      im.onerror = function () { reject(new Error('Image illisible.')); };
+      im.src = r.result;
+    };
+    r.onerror = function () { reject(new Error('Fichier illisible.')); };
+    r.readAsDataURL(file);
+  });
+}
+function callClaude(key, model, src, useSchema, signal) {
+  var sh = S();
+  var content = [];
+  if (src.b64) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: src.b64 } });
+  if (src.text) content.push({ type: 'text', text: src.text });
+  var body = {
+    model: model, max_tokens: 8000, output_config: { effort: 'medium' },
+    system: [{ type: 'text', text: buildSystemPrompt(), cache_control: { type: 'ephemeral' } }],
+    messages: [{ role: 'user', content: content.concat([
+      { type: 'text', text: useSchema ? 'Analyse l’équilibrage de cette carte.'
+        : 'Analyse l’équilibrage de cette carte et réponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema()) }
+    ]) }]
+  };
+  if (useSchema) body.output_config.format = { type: 'json_schema', schema: buildSchema() };
+  return fetch(sh.apiUrl, {
+    method: 'POST', signal: signal,
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify(body)
+  }).then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
+}
+function analyze(src) {
+  var sh = S();
+  var key = ($('eq-key').value || '').trim();
+  if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('eq-settings').open = true; return; }
+  lsSet(sh.lsKey, key);
+  var model = $('eq-model').value; lsSet(sh.lsModel, model);
+  showStep('busy'); status('');
+  st.abort = new AbortController();
+  var signal = st.abort.signal;
+  callClaude(key, model, src, true, signal).then(function (r) {
+    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return callClaude(key, model, src, false, signal);
+    return r;
+  }).then(function (r) {
+    st.abort = null;
+    if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
+    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); renderStats();
+    if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé d’analyser cette image.');
+    var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    var res;
+    try { res = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
+    res = sanitize(res);
+    if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
+    st.result = res; st.calc = compute(res);
+    renderResult(res, st.calc);
+    showStep('result');
+    status('Analyse terminée (' + sh.fmtUsd(cost) + ').');
+  }).catch(function (e) {
+    st.abort = null;
+    if (e && e.name === 'AbortError') { status('Analyse annulée.'); showStep('pick'); return; }
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic (réseau ou blocage du navigateur).';
+    status(m, true); showStep('pick');
+  });
+}
+
+// ---------- Garde-fous ----------
+function finite(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
+function sanitize(r) {
+  r = r && typeof r === 'object' ? r : {};
+  var kind = KIND_FR[r.kind] ? r.kind : 'automated';
+  var items = Array.isArray(r.items) ? r.items : [];
+  var eng = r.engine && typeof r.engine === 'object' ? r.engine : null;
+  if (eng) {
+    eng = { kind: ['action', 'effect', 'resource_vp', 'discount'].indexOf(eng.kind) >= 0 ? eng.kind : 'action', label: String(eng.label || ''),
+      gainLow: finite(eng.gainLow) || 0, gainHigh: finite(eng.gainHigh) || 0, usesLow: finite(eng.usesLow) || 0, usesHigh: finite(eng.usesHigh) || 0,
+      reasoning: String(eng.reasoning || '') };
+    if (eng.gainLow > eng.gainHigh) { var t = eng.gainLow; eng.gainLow = eng.gainHigh; eng.gainHigh = t; }
+    if (eng.usesLow > eng.usesHigh) { var u = eng.usesLow; eng.usesLow = eng.usesHigh; eng.usesHigh = u; }
+  }
+  return {
+    cardFound: r.cardFound !== false, name: String(r.name || ''), kind: kind, cost: finite(r.cost),
+    tags: (Array.isArray(r.tags) ? r.tags : []).filter(function (t) { return TAGS.indexOf(t) >= 0; }),
+    items: items.filter(function (it) { return it && typeof it === 'object'; }).map(function (it) {
+      return { key: B[it.key] ? it.key : 'other', qty: finite(it.qty) === null ? 1 : it.qty, label: String(it.label || ''), low: finite(it.low), high: finite(it.high) };
+    }),
+    requirement: { kind: r.requirement && REQ[r.requirement.kind] ? r.requirement.kind : 'none', label: String((r.requirement && r.requirement.label) || '') },
+    engine: eng, explanation: String(r.explanation || ''),
+    proposals: (Array.isArray(r.proposals) ? r.proposals : []).slice(0, 3).map(function (p) {
+      p = p || {}; return { label: String(p.label || ''), why: String(p.why || ''), newCost: finite(p.newCost) };
+    })
+  };
+}
+
+// ---------- Calcul ----------
+function compute(r) {
+  var lines = [], unknown = [], lo = 0, hi = 0;
+  r.items.forEach(function (it) {
+    var l, h, detail;
+    if (it.key === 'other') {
+      l = it.low || 0; h = it.high === null ? l : it.high; if (l > h) { var t = l; l = h; h = t; }
+      unknown.push(it.label || 'élément inconnu');
+      detail = 'estimation de Claude';
+    } else {
+      var b = B[it.key]; l = it.qty * b[0]; h = it.qty * b[1]; if (l > h) { var t2 = l; l = h; h = t2; }
+      detail = num(it.qty) + ' × ' + rng(b[0], b[1]);
+    }
+    lo += l; hi += h;
+    lines.push({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][2]), lo: l, hi: h, detail: detail, unknown: it.key === 'other' });
+  });
+  r.tags.forEach(function (t) {
+    var v = TAG_V[t] || [0, 1];
+    lo += v[0]; hi += v[1];
+    lines.push({ label: 'Badge ' + (TAG_FR[t] || t), lo: v[0], hi: v[1], detail: '' });
+  });
+  var c = { lines: lines, unknown: unknown, lo: lo, hi: hi, req: REQ[r.requirement.kind], mode: 'project' };
+  var printed = r.cost;
+  if (r.kind === 'prelude') {
+    c.mode = 'prelude';
+    var mid = (lo + hi) / 2;
+    c.verdict = hi < 18 ? ['bad', 'Prélude faible'] : lo > 30 ? ['bad', 'Prélude trop fort'] : (mid < 21 ? ['warn', 'Prélude un peu faible'] : mid > 28 ? ['warn', 'Prélude un peu fort'] : ['ok', 'Prélude équilibré']);
+    c.headline = 'Valeur totale : ' + rng(lo, hi) + ' M€ (normal : 21 à 28 M€).';
+    return c;
+  }
+  if (r.kind === 'corporation') {
+    c.mode = 'corporation';
+    var start = printed || 0, eLo = 0, eHi = 0;
+    if (r.engine) { eLo = r.engine.gainLow * r.engine.usesLow; eHi = r.engine.gainHigh * r.engine.usesHigh; }
+    c.engineLo = eLo; c.engineHi = eHi;
+    c.totLo = start + lo + eLo; c.totHi = start + hi + eHi;
+    var m2 = (c.totLo + c.totHi) / 2;
+    c.verdict = m2 > 70 ? ['bad', 'Corporation trop forte'] : m2 > 65 ? ['warn', 'Corporation un peu forte'] : m2 < 50 ? ['bad', 'Corporation trop faible'] : m2 < 55 ? ['warn', 'Corporation un peu faible'] : ['ok', 'Corporation équilibrée'];
+    c.headline = 'Valeur totale : ' + rng(c.totLo, c.totHi) + ' M€ (normal : 55 à 65 M€, environ 60).';
+    return c;
+  }
+  if (r.kind === 'active' && r.engine && (r.engine.gainHigh > 0 || r.engine.gainLow > 0)) {
+    c.mode = 'engine';
+    var withReq = r.requirement.kind !== 'none';
+    var tLo = withReq ? 2 : 3, tHi = withReq ? 4 : 5, tMid = withReq ? 3 : 4;
+    c.target = [tLo, tHi];
+    var gLo = Math.max(0.1, r.engine.gainLow), gHi = Math.max(0.1, r.engine.gainHigh);
+    if (printed !== null) {
+      var price = printed + 3;
+      c.xLo = Math.max(0, Math.ceil(Math.max(0, price - hi) / gHi));
+      c.xHi = Math.max(0, Math.ceil(Math.max(0, price - lo) / gLo));
+      var xm = (c.xLo + c.xHi) / 2;
+      c.verdict = xm <= tLo - 1 ? ['bad', 'Trop forte'] : xm < tLo ? ['warn', 'Un peu forte'] : xm <= tHi ? ['ok', 'Équilibrée'] : xm <= tHi + 1 ? ['warn', 'Un peu chère'] : ['bad', 'Trop chère'];
+      c.headline = 'Rentable au bout de ' + (c.xLo === c.xHi ? c.xLo : c.xLo + ' à ' + c.xHi) + ' utilisations (cible : ' + tLo + ' à ' + tHi + ').';
+      if (r.engine.usesHigh && c.xLo > r.engine.usesHigh) c.usesWarn = 'Attention : Claude estime seulement ' + rng(r.engine.usesLow, r.engine.usesHigh) + ' utilisations dans une partie, la carte risque de ne jamais être rentable.';
+    }
+    c.costLo = Math.max(0, Math.round(tMid * gLo + lo - 3));
+    c.costHi = Math.max(c.costLo, Math.round(tMid * gHi + hi - 3));
+    return c;
+  }
+  // Carte verte, rouge, ou bleue sans action chiffrable.
+  var mid3 = (lo + hi) / 2 * OFFICIAL_RATIO * (1 - (c.req[0] + c.req[1]) / 2) - 3;
+  c.big = bigDiscount(mid3);
+  c.costLo = Math.max(0, Math.round(lo * OFFICIAL_RATIO * (1 - c.big) * (1 - c.req[1]) - 3));
+  c.costHi = Math.max(c.costLo, Math.round(hi * OFFICIAL_RATIO * (1 - c.big) * (1 - c.req[0]) - 3));
+  if (printed !== null) {
+    var d = printed > c.costHi ? printed - c.costHi : printed < c.costLo ? printed - c.costLo : 0;
+    c.delta = d;
+    c.verdict = d === 0 ? ['ok', 'Équilibrée'] : d > 2 ? ['bad', 'Trop chère'] : d > 0 ? ['warn', 'Un peu chère'] : d < -2 ? ['bad', 'Trop forte'] : ['warn', 'Un peu forte'];
+  }
+  c.headline = 'Coût conseillé : ' + (c.costLo === c.costHi ? c.costLo : c.costLo + ' à ' + c.costHi) + ' M€' + (printed !== null ? ' (coût actuel : ' + printed + ')' : '') + '.';
+  return c;
+}
+
+// ---------- Cartes officielles proches ----------
+var FEAT_ITEM = { megacredits: 'megacredits', steel: 'steel', titanium: 'titanium', plants: 'plants', energy: 'energy', heat: 'heat', card: 'card',
+  temperature: 'temperature', oxygen: 'oxygen', venus: 'venus', tr: 'tr', ocean: 'ocean', greenery: 'greenery', city: 'city',
+  special_tile: 'special_tile', colony: 'colony', trade_fleet: 'trade_fleet', delegate: 'delegate', vp: 'vp' };
+function features(r) {
+  var f = {};
+  r.items.forEach(function (it) {
+    var k = it.key;
+    if (/^prod_/.test(k)) f[k + (it.qty < 0 ? '_neg' : '')] = 1;
+    else if (k === 'vp') f[it.qty < 0 ? 'vp_neg' : 'vp'] = 1;
+    else if (FEAT_ITEM[k]) f[FEAT_ITEM[k] + (it.qty < 0 && /^(megacredits|steel|titanium|plants|energy|heat)$/.test(k) ? '_neg' : '')] = 1;
+  });
+  r.tags.forEach(function (t) { f['tag_' + t] = 1; });
+  if (r.requirement.kind === 'max') f.req_max = 1; else if (r.requirement.kind !== 'none') f['req_' + r.requirement.kind] = 1;
+  if (r.engine) f[{ action: 'eng_action', effect: 'eng_effect', resource_vp: 'vp_per_resource', discount: 'discount' }[r.engine.kind]] = 1;
+  return f;
+}
+var KIND_CODE = { automated: 'P', event: 'E', active: 'A', prelude: 'R', corporation: 'C' };
+function similar(r) {
+  var db = window.TM_OFFICIAL_CARDS || [];
+  var f = features(r), fk = Object.keys(f), code = KIND_CODE[r.kind];
+  if (!fk.length) return [];
+  var group = (code === 'R' || code === 'C') ? [code] : ['P', 'E', 'A'];
+  return db.filter(function (c) { return group.indexOf(c.k) >= 0; }).map(function (c) {
+    var inter = 0; c.x.forEach(function (x) { if (f[x]) inter++; });
+    var union = fk.length + c.x.length - inter;
+    var score = union ? inter / union : 0;
+    if (c.k === code) score += 0.1;
+    if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
+    return { c: c, s: score, inter: inter };
+  }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
+}
+
+// ---------- Appliquer un nouveau coût ----------
+function findCostLayer(cost) {
+  if (!hasCardInProgress() || cost === null) return null;
+  var kids = $('layerlist') ? $('layerlist').children : [];
+  for (var i = 0; i < kids.length; i++) {
+    var l = aLayers[kids[i].id];
+    if (l && l.type === 'text' && /^\s*\d+\s*$/.test(String(l.data)) && Number(l.data) === cost) return kids[i].id;
+  }
+  return null;
+}
+function applyCost(newCost) {
+  var id = findCostLayer(st.result && st.result.cost);
+  if (!id) { status('Je ne trouve pas le calque du coût sur la carte en cours.', true); return; }
+  aLayers[id].data = String(Math.round(newCost));
+  if (typeof drawProject === 'function') drawProject();
+  if (typeof saveToHistory === 'function') saveToHistory();
+  st.result.cost = Math.round(newCost);
+  st.calc = compute(st.result);
+  renderResult(st.result, st.calc);
+  status('Coût changé en ' + Math.round(newCost) + ' sur la carte (Ctrl+Z pour annuler).');
+}
+
+// ---------- Affichage ----------
+function renderResult(r, c) {
+  var h = [];
+  var v = c.verdict || ['none', 'Pas de coût imprimé lu'];
+  h.push('<div class="eq-verdict eq-v-' + v[0] + '"><b>' + esc(v[1]) + '</b> · ' + esc(r.name || 'Carte sans nom') + ' (' + esc(KIND_FR[r.kind]) + ')<br>' + esc(c.headline || '') + '</div>');
+  if (c.mode === 'engine' && c.costLo !== undefined) h.push('<p class="eq-muted">Coût qui donnerait environ ' + (c.target[0] + c.target[1]) / 2 + ' utilisations : ' + (c.costLo === c.costHi ? c.costLo : c.costLo + ' à ' + c.costHi) + ' M€.</p>');
+  if (c.usesWarn) h.push('<p class="eq-warn">' + esc(c.usesWarn) + '</p>');
+  if (c.unknown.length) h.push('<p class="eq-warn">⚠️ Élément(s) absent(s) du barème, valeur estimée par Claude, attention : ' + esc(c.unknown.join(', ')) + '.</p>');
+
+  h.push('<div class="eq-sec"><div class="eq-lab">Détail du calcul</div><table class="eq-tab">');
+  c.lines.forEach(function (l) {
+    h.push('<tr><td>' + (l.unknown ? '⚠️ ' : '') + esc(l.label) + (l.detail ? ' <span class="eq-muted">(' + esc(l.detail) + ')</span>' : '') + '</td><td class="n">' + esc(rng(l.lo, l.hi)) + ' M€</td></tr>');
+  });
+  h.push('<tr><td><b>Valeur immédiate</b></td><td class="n"><b>' + esc(rng(c.lo, c.hi)) + ' M€</b></td></tr>');
+  if (c.mode === 'project') {
+    h.push('<tr><td>Coefficient des cartes officielles</td><td class="n">× 0,90</td></tr>');
+    if (c.big) h.push('<tr><td>Décote des grosses cartes</td><td class="n">−' + Math.round(c.big * 100) + ' %</td></tr>');
+    if (r.requirement.kind !== 'none') h.push('<tr><td>Prérequis : ' + esc(r.requirement.label || c.req[2]) + ' <span class="eq-muted">(' + esc(c.req[2]) + ')</span></td><td class="n">−' + Math.round(c.req[0] * 100) + ' à ' + Math.round(c.req[1] * 100) + ' %</td></tr>');
+    h.push('<tr><td>Achat de la carte</td><td class="n">−3</td></tr>');
+  } else if (r.requirement.kind !== 'none') {
+    h.push('<tr><td>Prérequis : ' + esc(r.requirement.label || c.req[2]) + '</td><td class="n eq-muted">' + (c.mode === 'engine' ? 'cible ramenée à 2 à 4 utilisations' : 'pris en compte par Claude') + '</td></tr>');
+  }
+  h.push('</table></div>');
+
+  if (r.engine) {
+    var e = r.engine;
+    h.push('<div class="eq-sec"><div class="eq-lab">' + ({ action: 'Action', effect: 'Effet permanent', resource_vp: 'PV par ressource', discount: 'Réduction de coût' }[e.kind]) + ' : ' + esc(e.label) + '</div>' +
+      '<p>Gain net par utilisation : <b>' + esc(rng(e.gainLow, e.gainHigh)) + ' M€</b> · utilisations réalistes dans une partie : <b>' + esc(rng(e.usesLow, e.usesHigh)) + '</b></p>' +
+      (c.mode === 'corporation' ? '<p>Valeur de l’effet sur la partie : ' + esc(rng(c.engineLo, c.engineHi)) + ' M€</p>' : '') +
+      '<p class="eq-muted">' + esc(e.reasoning) + '</p></div>');
+  }
+  if (r.explanation) h.push('<div class="eq-sec"><div class="eq-lab">Analyse de Claude</div><p>' + esc(r.explanation) + '</p></div>');
+
+  if (r.proposals.length) {
+    var canApply = !!findCostLayer(r.cost);
+    h.push('<div class="eq-sec"><div class="eq-lab">Propositions</div>');
+    r.proposals.forEach(function (p, i) {
+      h.push('<div class="eq-prop"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span>' +
+        (p.newCost !== null && canApply && p.newCost !== r.cost ? '<br><button class="btn btn-g" type="button" data-eq-cost="' + p.newCost + '">Appliquer : coût ' + esc(Math.round(p.newCost)) + '</button>' : '') + '</div>');
+    });
+    if (!canApply) h.push('<p class="eq-muted">Le bouton « Appliquer » apparaît pour les propositions de coût quand tu analyses la carte en cours.</p>');
+    h.push('</div>');
+  }
+
+  var sims = similar(r);
+  h.push('<div class="eq-sec"><div class="eq-lab">Cartes officielles proches</div>');
+  if (!sims.length) h.push('<p class="eq-muted">Aucune carte officielle proche trouvée.</p>');
+  sims.forEach(function (o) {
+    var cc = o.c;
+    h.push('<div class="eq-sim"><b>' + esc(cc.f || cc.n) + '</b>' + (cc.f ? ' <span class="eq-muted">(' + esc(cc.n) + ')</span>' : '') +
+      ' · ' + (cc.k === 'C' ? esc(cc.c) + ' M€ de départ' : cc.k === 'R' ? 'Prélude' : 'coût ' + esc(cc.c)) + ' · ' + esc(cc.m) +
+      (cc.q ? ' · prérequis : ' + esc(cc.q) : '') + '<br><span class="eq-muted">' + esc(cc.d) + '</span></div>');
+  });
+  h.push('<p class="eq-muted">Liste issue du projet open source terraforming-mars (licence GPL-3.0).</p></div>');
+
+  var box = $('eq-result');
+  box.innerHTML = h.join('');
+  box.querySelectorAll('[data-eq-cost]').forEach(function (b) { b.onclick = function () { applyCost(Number(b.getAttribute('data-eq-cost'))); }; });
+}
+
+// ---------- Câblage ----------
+function init() {
+  document.querySelectorAll('.eq-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openBalance(); }); });
+  $('eq-close').onclick = closeBalance;
+  $('eq-cancel').onclick = function () { if (st.abort) st.abort.abort(); };
+  $('eq-again').onclick = function () { showStep('pick'); status(''); };
+  $('eq-key').onchange = function () { var sh = S(); if (sh) lsSet(sh.lsKey, (this.value || '').trim() || null); };
+  $('eq-current').onclick = function () {
+    if (!hasCardInProgress()) { status('Aucune carte en cours : crée ou ouvre une carte, ou choisis une image.', true); return; }
+    var src = { b64: null, text: currentCardText() };
+    // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
+    try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
+    analyze(src);
+  };
+  $('eq-file').onchange = function () {
+    var f = this.files[0]; this.value = '';
+    if (!f) return;
+    fileB64(f).then(function (b64) { analyze({ b64: b64, text: '' }); }, function (e) { status(e.message, true); });
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+window.TMBalance = { compute: compute, sanitize: sanitize, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  render: function (r) { st.result = sanitize(r); st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();
 </script>
