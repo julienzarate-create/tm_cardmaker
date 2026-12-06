@@ -7048,23 +7048,36 @@ function buildCard(e) {
       var num = e.vp.value === 2 ? 2 : 1;
       var vl = addBlock(blockIndex('VPs/' + num + '_for'));
       if (e.vp.value > 2) report.push('PV : numérateur ' + e.vp.value + ' non géré, ' + num + ' utilisé');
-      // Proportions mesurées sur les images VPs/1_for.png (« 1/ » entre 19 % et 48 % de la largeur) et VPs/blank.png.
-      var S = vl.width || 223, x0 = vl.x, y0 = vl.y;
-      var iconX = x0 + Math.round(S * 0.50);
+      // Le groupe « 1/ », dénominateur et icône est aligné sur une même ligne : tous centrés sur le même
+      // axe horizontal (celui du « 1/ ») et le groupe entier centré dans la pastille.
+      // Zone dessinée de VPs/1_for.png et 2_for.png (fractions de la taille) mesurée sur les images.
+      var GLYPH = { 1: [0.192, 0.484], 2: [0.131, 0.55] }, gy0 = 0.309, gy1 = 0.667;
+      var S = vl.width || 223, x0 = vl.x, y0 = vl.y, cy = y0 + S * (gy0 + gy1) / 2;
+      var g = GLYPH[num], fracW = S * (g[1] - g[0]), gap = S * 0.035;
+      var txt = null, txtW = 0;
       if (e.vp.per > 1) {
-        var tx = addTextBox(String(e.vp.per));
-        tx.font = 'Prototype'; tx.color = '#000000'; tx.justify = 'center';
-        tx.height = Math.round(S * 0.36); tx.width = Math.round(S * 0.2);
-        tx.x = x0 + Math.round(S * 0.56); tx.y = y0 + Math.round(S * 0.68);
-        // Le « 2 » (Prototype) occupe environ 45 % à 67 % de la largeur et 42 % à 68 % de la hauteur.
-        iconX = x0 + Math.round(S * 0.715);
+        txt = addTextBox(String(e.vp.per));
+        txt.font = 'Prototype'; txt.color = '#000000'; txt.justify = 'center';
+        txt.height = Math.round(S * 0.36); txt.width = Math.round(S * 0.3);
+        var mctx = document.createElement('canvas').getContext('2d');
+        mctx.font = 'normal normal ' + txt.height + 'px Prototype';
+        txtW = mctx.measureText(txt.data).width;
       }
-      if (e.vp.resource) {
-        var ri = blockIndex(e.vp.resource);
-        if (ri >= 0) {
-          var rl = addBlock(ri), sz = Math.round(S * 0.18);
-          rl.width = sz; rl.height = sz; rl.x = iconX; rl.y = y0 + Math.round(S * 0.548 - sz / 2); rl._appliedPreset = 'PV';
-        }
+      var ri = e.vp.resource ? blockIndex(e.vp.resource) : -1, sz = Math.round(S * 0.18);
+      var total = fracW + (txt ? txtW + S * 0.01 : 0) + (ri >= 0 ? gap + sz : 0);
+      var startX = x0 + S / 2 - total / 2;
+      vl.x = Math.round(startX - S * g[0]);
+      var cur = startX + fracW;
+      if (txt) {
+        cur += S * 0.01;
+        txt.x = Math.round(cur + txtW / 2);
+        // Prototype : hauteur des chiffres = 0,737 × la taille, la ligne de base est donc à cy + 0,368 × taille.
+        txt.y = Math.round(cy + 0.368 * txt.height);
+        cur += txtW;
+      }
+      if (ri >= 0) {
+        var rl = addBlock(ri);
+        rl.width = sz; rl.height = sz; rl.x = Math.round(cur + gap); rl.y = Math.round(cy - sz / 2); rl._appliedPreset = 'PV';
       }
     } else {
       report.push('PV : ce type de points de victoire n’est pas encore géré');
