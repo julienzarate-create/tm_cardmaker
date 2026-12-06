@@ -6452,7 +6452,7 @@ function buildSystemPrompt() {
     '- vp: victory points in the circle (usually a Mars planet) at the bottom right. fixed: value = number. per_resource: value = VP gained, per = how many resources per VP (1 if one each), resource = icon id. negative: value = absolute number. null if no VP.',
     '- effectAction: only the text starting with Effect:/Action: (blue cards). fr must start with "Effet : " or "Action : ".',
     '- description: the other rules text (often in parentheses, often starting with Requires). Keep parentheses as printed. Do not repeat the effect/action text here.',
-    '- flavor: the italic lore text. Fix obvious source typos in the French.',
+    '- flavor: the italic lore text. Fix obvious source typos in the French. The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
     '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons, icon formulas in the card body), each with a short reason in French.',
     '- uncertain: fields you could not read with confidence.',
@@ -6776,6 +6776,33 @@ function templateKey(f) {
   return c + '_' + l;
 }
 function iconLabel(id) { return FR_NAMES[id] || id; }
+// Nombre de lignes du texte d'ambiance sur la carte, avec la même règle que la construction
+// (largeur du modèle, ou zone avant la pastille PV avec bord gauche à 100 puis 90).
+function flavorLineCount(text, tplKey, hasVP) {
+  var tpl = megaTemplates[tplKey]; if (!tpl || !text) return 0;
+  var defs = knownTexts('flavor'), src = null;
+  tpl.layers.forEach(function (l) { if (!src && l.type === 'text' && defs.indexOf(l.data) >= 0) src = l; });
+  if (!src) return 0;
+  var fl = { data: text, font: src.font, style: src.style, weight: src.weight, height: src.height, width: src.width };
+  var vpP = (blockDefaults.VPs || [])[0];
+  if (hasVP && vpP && src.justify === 'center') {
+    var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
+    if (src.x + src.width / 2 > rightEdge) {
+      var best = 99;
+      [100, 90].forEach(function (left) { fl.width = rightEdge - left; best = Math.min(best, countLines(fl)); });
+      return best;
+    }
+  }
+  return countLines(fl);
+}
+function updateFlavorInfo() {
+  var el = $('imp-flavor-lines'), ta = $('imp-flavor'), tpl = $('imp-tpl');
+  if (!el || !ta || !tpl) return;
+  var vpOn = $('imp-vp-on') && $('imp-vp-on').checked;
+  var n = flavorLineCount(ta.value.trim(), tpl.value, vpOn);
+  el.textContent = n ? 'Sur la carte : ' + n + ' ligne' + (n > 1 ? 's' : '') + (n > 2 ? ' \u2014 raccourcis un peu pour passer sur 2 lignes' : '') : '';
+  el.style.color = n > 2 ? '#ffb86b' : '';
+}
 function textRow(id, label, pair, unsure) {
   var warn = lexiconWarnings(pair.fr);
   return '<div class="imp-row' + (unsure ? ' imp-unsure' : '') + '"><div class="imp-lab">' + esc(label) + (unsure ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>' +
@@ -6820,6 +6847,12 @@ function renderReview() {
     var ta = $(id); if (!ta) return;
     ta.addEventListener('input', function () { $(id + '-warn').textContent = lexiconWarnings(ta.value).join(' · '); });
   });
+  var fw = $('imp-flavor-warn');
+  if (fw) { var info = document.createElement('div'); info.id = 'imp-flavor-lines'; info.className = 'imp-small'; fw.parentNode.appendChild(info); }
+  ['imp-flavor', 'imp-tpl', 'imp-vp-on'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener(id === 'imp-flavor' ? 'input' : 'change', updateFlavorInfo);
+  });
+  if (document.fonts && document.fonts.load) document.fonts.load('italic bold 22px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
   $('imp-copy').onclick = function () {
     var v = $('imp-art').value;
     if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { status('Prompt copié.'); }, function () { $('imp-art').select(); });
