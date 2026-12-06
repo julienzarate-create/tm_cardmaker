@@ -6471,7 +6471,7 @@ function buildSystemPrompt() {
     '- effectAction: only the text starting with Effect:/Action: (blue cards). fr must start with "Effet : " or "Action : ".',
     '- description: keep the French concise (same rules, no padding words) so it fits the card at its normal size, especially when the card also has icon rows.',
     '- description: the other rules text (often in parentheses, often starting with Requires). Keep parentheses as printed. Do not repeat the effect/action text here.',
-    '- flavor: the italic lore text. Fix obvious source typos in the French. The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
+    '- flavor: the italic lore text. Fix obvious source typos in the French. Like on the printed cards, the flavor text never ends with a final period (keep ! ? or … if present). The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
     '- artBox: the rectangle of the ILLUSTRATION (the picture only, inside its frame, without the title banner, text boxes or borders), in thousandths of the image width/height (0 = left/top edge of the image, 1000 = right/bottom edge). Be tight rather than loose. null if the card has no illustration.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
     '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
@@ -7337,7 +7337,8 @@ function buildCard(e) {
     if (!roles.flavor) return;
     if (!e.flavor) { removeLayerById(roles.flavor); if (roles.line) removeLayerById(roles.line); return; }
     var fl = aLayers[roles.flavor], ln = roles.line ? aLayers[roles.line] : null;
-    fl.data = e.flavor;
+    // Comme sur les cartes imprimées, pas de point final au texte d'ambiance (on garde ! ? et …).
+    fl.data = e.flavor.replace(/\s*\.\s*$/, '').replace(/\.\.$/, '\u2026');
     // Avec des PV, le texte d'ambiance (et sa ligne) se décale à gauche pour finir avant la pastille.
     var vpP = (blockDefaults.VPs || [])[0];
     if (e.vp && vpP && fl.justify === 'center') {
