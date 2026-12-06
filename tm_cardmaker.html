@@ -6392,7 +6392,7 @@ function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
     required: ['cardFound', 'language', 'cardType', 'layout', 'cost', 'title', 'tags', 'requirement', 'vp',
-      'effectAction', 'description', 'flavor', 'artPrompt', 'body', 'ignored', 'uncertain'],
+      'effectAction', 'description', 'flavor', 'artPrompt', 'artBox', 'body', 'ignored', 'uncertain'],
     properties: {
       cardFound: { type: 'boolean' },
       language: { type: 'string', enum: ['en', 'fr', 'other'] },
@@ -6426,6 +6426,8 @@ function buildSchema() {
       description: textPair(),
       flavor: textPair(),
       artPrompt: { type: 'string' },
+      artBox: nullable({ type: 'object', additionalProperties: false, required: ['left', 'top', 'right', 'bottom'],
+        properties: { left: { type: 'integer' }, top: { type: 'integer' }, right: { type: 'integer' }, bottom: { type: 'integer' } } }),
       ignored: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['what', 'why'],
         properties: { what: { type: 'string' }, why: { type: 'string' } } } },
       body: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['zone', 'items'],
@@ -6470,6 +6472,7 @@ function buildSystemPrompt() {
     '- description: keep the French concise (same rules, no padding words) so it fits the card at its normal size, especially when the card also has icon rows.',
     '- description: the other rules text (often in parentheses, often starting with Requires). Keep parentheses as printed. Do not repeat the effect/action text here.',
     '- flavor: the italic lore text. Fix obvious source typos in the French. The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
+    '- artBox: the rectangle of the ILLUSTRATION (the picture only, inside its frame, without the title banner, text boxes or borders), in thousandths of the image width/height (0 = left/top edge of the image, 1000 = right/bottom edge). Be tight rather than loose. null if the card has no illustration.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
     '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
     '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons), each with a short reason in French.',
@@ -6740,6 +6743,13 @@ function sanitize(f) {
     tags: [], requirement: null, vp: null, effectAction: null,
     description: pair(f.description), flavor: pair(f.flavor),
     artPrompt: String(f.artPrompt || ''),
+    artBox: (function (b) {
+      if (!b || typeof b !== 'object') return null;
+      var l = +b.left, t = +b.top, r = +b.right, bt = +b.bottom;
+      if (![l, t, r, bt].every(Number.isFinite)) return null;
+      l = Math.max(0, Math.min(1000, l)); r = Math.max(0, Math.min(1000, r)); t = Math.max(0, Math.min(1000, t)); bt = Math.max(0, Math.min(1000, bt));
+      return (r - l >= 80 && bt - t >= 60) ? { left: l, top: t, right: r, bottom: bt } : null;
+    })(f.artBox),
     ignored: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
   };
   (Array.isArray(f.ignored) ? f.ignored : []).forEach(function (i) {
@@ -6886,6 +6896,10 @@ function renderReview() {
   if (f.effectAction) h.push(textRow('imp-effect', f.effectAction.kind === 'action' ? 'Action' : 'Effet', f.effectAction, u.indexOf('effectAction') >= 0));
   h.push(textRow('imp-desc', 'Description', f.description, u.indexOf('description') >= 0));
   h.push(textRow('imp-flavor', 'Texte d’ambiance', f.flavor, u.indexOf('flavor') >= 0));
+  if (f.artBox && st.sendCanvas) {
+    h.push('<div class="imp-row"><div class="imp-lab">Illustration</div><label class="imp-chip"><input type="checkbox" id="imp-art-on" checked> Reprendre l\u2019illustration de la carte d\u2019origine</label>' +
+      '<div><canvas id="imp-art-prev" style="max-width:260px;max-height:180px;border-radius:4px;margin-top:4px"></canvas></div></div>');
+  }
   h.push('<div class="imp-row"><div class="imp-lab">Prompt d’illustration (Midjourney)</div><textarea id="imp-art" rows="3">' + esc(f.artPrompt) + '</textarea>' +
     '<button class="btn btn-g" type="button" id="imp-copy">Copier le prompt</button> <span class="imp-muted">La zone d’illustration reste vide : glisses-y l’image générée.</span></div>');
   h.push('<div class="imp-row"><div class="imp-lab">Éléments ignorés</div>' + (f.ignored.length ? '<ul class="imp-ign">' + f.ignored.map(function (i) {
@@ -6902,6 +6916,8 @@ function renderReview() {
     var el = $(id); if (el) el.addEventListener(id === 'imp-flavor' ? 'input' : 'change', updateFlavorInfo);
   });
   if (document.fonts && document.fonts.load) document.fonts.load('italic bold 22px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
+  var prev = $('imp-art-prev');
+  if (prev) { var ac = cropArt(f.artBox); if (ac) { prev.width = ac.width; prev.height = ac.height; prev.getContext('2d').drawImage(ac, 0, 0); } }
   $('imp-copy').onclick = function () {
     var v = $('imp-art').value;
     if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { status('Prompt copié.'); }, function () { $('imp-art').select(); });
@@ -7191,6 +7207,62 @@ function solveBodyLayout(e, roles, report) {
   if (d && d.height < h0 && fit.length) report.push('Description réduite de ' + (h0 - d.height) + ' px pour que tout tienne sans superposition');
   if (!fit.length) report.push('Pas assez de place pour les icônes, la description et le texte d\u2019ambiance : raccourcis la description');
 }
+// ---------- Illustration reprise de la carte d'origine ----------
+// Fenêtre transparente de chaque modèle (mesurée sur les images des modèles, coordonnées de la carte).
+var ART_WINDOW = {
+  green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
+  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
+  red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
+  prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
+};
+// Découpe la zone d'illustration (en millièmes) dans l'image envoyée à Claude, avec une petite marge
+// intérieure pour ne pas reprendre le cadre.
+function cropArt(box) {
+  var src = st.sendCanvas; if (!box || !src) return null;
+  var W = src.width, H = src.height, inset = 0.012;
+  var x0 = box.left / 1000 * W, y0 = box.top / 1000 * H, x1 = box.right / 1000 * W, y1 = box.bottom / 1000 * H;
+  var ix = (x1 - x0) * inset, iy = (y1 - y0) * inset;
+  x0 += ix; x1 -= ix; y0 += iy; y1 -= iy;
+  var w = Math.round(x1 - x0), h = Math.round(y1 - y0);
+  if (w < 20 || h < 20) return null;
+  var c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(src, Math.round(x0), Math.round(y0), w, h, 0, 0, w, h);
+  return c;
+}
+// Ajoute l'image comme calque « fichier local » juste au-dessus de la Base, sous le modèle (comme le site
+// le fait pour une image importée), en remplissant la fenêtre d'illustration sans la déformer.
+function placeArt(canvas, tplKey) {
+  var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
+  var wx = win[0], wy = win[1], ww = win[2] - win[0], wh = win[3] - win[1];
+  var r = Math.max(ww / canvas.width, wh / canvas.height);
+  var sw = ww / r, sh = wh / r;
+  var layer = {
+    type: 'userFile', iNum: userImageList.length,
+    x: wx, y: wy, width: ww, height: wh, alpha: 100,
+    sx: Math.round((canvas.width - sw) / 2), sy: Math.round((canvas.height - sh) / 2), swidth: Math.round(sw), sheight: Math.round(sh),
+    params: 'allimages clipimages', filename: 'illustration importée'
+  };
+  userImageList.push(canvas);
+  var list = $('layerlist'), base = $('dragdropdiv0');
+  var div = document.createElement('div');
+  div.id = 'dragdropdiv' + ddcount; div.classList.add('divRec'); div.draggable = true;
+  var cb = document.createElement('input');
+  cb.type = 'checkbox'; cb.classList.add('groupcheck'); cb.classList.add('vis-hidden'); cb.checked = false;
+  div.appendChild(cb);
+  var inside = document.createElement('div');
+  inside.classList.add('inside');
+  inside.appendChild(createLayerThumb(layer));
+  inside.appendChild(createTextbox(t('layer_local') + layer.filename));
+  inside.onclick = selectLayer;
+  inside.appendChild(createLockIcon(layer));
+  inside.appendChild(deleteButton());
+  div.appendChild(inside);
+  aLayers[div.id] = layer;
+  ddcount++;
+  if (base && base.nextSibling) list.insertBefore(div, base.nextSibling); else list.appendChild(div);
+  if (typeof sortable === 'function') sortable(list, function () {});
+  return true;
+}
 function collectEdits() {
   var f = st.fiche;
   var g = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
@@ -7200,6 +7272,7 @@ function collectEdits() {
     template: g('imp-tpl'), cost: g('imp-cost'), title: g('imp-title'), tags: tags,
     req: f.requirement && $('imp-req-on') && $('imp-req-on').checked ? { mode: f.requirement.mode, icons: f.requirement.icons, valueText: g('imp-req-val') } : null,
     vp: f.vp && $('imp-vp-on') && $('imp-vp-on').checked ? f.vp : null,
+    art: f.artBox && $('imp-art-on') && $('imp-art-on').checked ? cropArt(f.artBox) : null,
     effect: f.effectAction ? g('imp-effect') : '', description: g('imp-desc'), flavor: g('imp-flavor'),
     body: f.body.length && $('imp-body-on') && $('imp-body-on').checked ? f.body : []
   };
@@ -7208,6 +7281,7 @@ function buildCard(e) {
   var report = [];
   function step(name, fn) { try { fn(); } catch (err) { console.warn('Import :', name, err); report.push(name + ' : non créé (' + (err && err.message || err) + ')'); } }
   startTemplate(e.template);
+  e.artPlaced = false;
   var horizontal = e.template === 'prelude' || e.template === 'corporation';
   var roles = findRoles();
 
@@ -7395,6 +7469,9 @@ function buildCard(e) {
   if (roles.effect && aLayers[roles.effect] && roles.description && aLayers[roles.description]) {
     aLayers[roles.effect].height = aLayers[roles.description].height;
   }
+  // L'illustration est ajoutée en dernier (sous le modèle) pour ne pas décaler les calques insérés
+  // à une position fixe (ex. la case de prérequis, placée en 3e position).
+  if (e.art) { try { e.artPlaced = placeArt(e.art, e.template); } catch (err) { report.push('Illustration : non reprise (' + (err.message || err) + ')'); } }
   if (typeof selectedLayerId !== 'undefined') selectedLayerId = null;
   drawProject();
   saveToHistory();
@@ -7419,7 +7496,7 @@ function finishCreate(e) {
   var lines = ['Carte importée.'];
   if (ign) lines.push(ign + ' élément(s) de l’image ignoré(s).');
   if (report.length) lines.push(report.join(' · '));
-  lines.push('Pense à ajouter l’illustration générée avec le prompt.');
+  if (!e.artPlaced) lines.push('Pense à ajouter l’illustration générée avec le prompt.');
   showBanner(lines.join(' '));
 }
 function showBanner(text) {
