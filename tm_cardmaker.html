@@ -7112,6 +7112,85 @@ function buildBody(rows, tplKey, roles, report) {
   });
   return Math.max(bottom, y - 14);
 }
+// Bornes approximatives des calques d'icônes du corps (texte : x = centre, y = ligne de base).
+function bodyBounds() {
+  var b = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
+  bodyLayerIds.forEach(function (id) {
+    var L = aLayers[id]; if (!L) return;
+    var lx = L.type === 'text' ? L.x - L.width / 2 : L.x, rx = L.type === 'text' ? L.x + L.width / 2 : L.x + L.width;
+    var ty = L.type === 'text' ? L.y - L.height * 0.75 : L.y, by = L.type === 'text' ? L.y : L.y + L.height;
+    if (L.type === 'block' && L.obg) { var o = L.obgSize || 6; lx -= o; rx += o; ty -= o; by += o; }
+    b.minX = Math.min(b.minX, lx); b.maxX = Math.max(b.maxX, rx); b.minY = Math.min(b.minY, ty); b.maxY = Math.max(b.maxY, by);
+  });
+  b.w = b.maxX - b.minX; b.h = b.maxY - b.minY;
+  return b;
+}
+// Met les icônes à l'échelle f et place leur coin haut-gauche en (x, y).
+function placeBody(B, f, x, y) {
+  bodyLayerIds.forEach(function (id) {
+    var L = aLayers[id]; if (!L) return;
+    L.x = Math.round(x + (L.x - B.minX) * f); L.y = Math.round(y + (L.y - B.minY) * f);
+    L.width = Math.round(L.width * f); L.height = Math.round(L.height * f);
+    if (L.obgSize) L.obgSize = Math.max(3, Math.round(L.obgSize * f));
+  });
+}
+// Essaie plusieurs dispositions (icônes au-dessus, puis icônes à gauche de la description), en réduisant
+// seulement les icônes ; les textes gardent leur taille d'origine. Prend la première sans superposition.
+function solveBodyLayout(e, roles, report) {
+  var d = roles.description ? aLayers[roles.description] : null;
+  var fl = roles.flavor ? aLayers[roles.flavor] : null, ln = roles.line ? aLayers[roles.line] : null;
+  var B = bodyBounds();
+  // Le haut de la zone grise est dégagé sur les côtés, mais l'onglet FAN MADE descend au centre (x 290 à 540).
+  var bt = BODY_TOP[e.template] || 700, topSide = bt + 12, topCenter = bt + 42;
+  function topFor(x0, x1) { return (x1 > 290 && x0 < 540) ? topCenter : topSide; }
+  var lim = ln ? ln.y - 12 : fl ? fl.y - fl.height - 10 : 1040;
+  var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(e.vp && vpP);
+  var vpLeft = hasVP ? vpP.x - 12 : 726, vpTop = hasVP ? vpP.y + 15 : 2000;
+  var leftX = 90, rightX = 726;
+  var dx0 = d ? d.x : 100, dw0 = d ? d.width : 550;
+  function descBox(x, w, top) {
+    if (!d) return { top: top, bottom: top, lines: 0 };
+    d.x = x; d.width = w;
+    var n = countLines(d), lh = d.height + (d.lineSpace || 0);
+    return { top: top, bottom: top + d.height * 0.75 + (n - 1) * lh + d.height * 0.25, lines: n };
+  }
+  var h0 = d ? d.height : 0, best = null, fit = [];
+  // Les textes gardent leur taille d'origine ; en tout dernier recours seulement, la description rétrécit
+  // (jamais de superposition de texte ou d'icônes).
+  for (var shrink = 0; shrink <= 10 && !fit.length; shrink++) {
+  if (d) d.height = h0 - shrink;
+  var cands = [];
+  [1, 0.9, 0.8, 0.7, 0.6, 0.5].forEach(function (f) {
+    var rw = B.w * f, rh = B.h * f;
+    // A) icônes en haut (centrées, ou décalées à gauche si elles touchent la pastille PV), description dessous
+    var ax = 413 - rw / 2, ay = topFor(ax, ax + rw);
+    if (ay + rh > vpTop && ax + rw > vpLeft) { ax = Math.max(leftX, vpLeft - rw); ay = topFor(ax, ax + rw); }
+    var dwA = Math.min(dw0, (hasVP ? vpLeft : rightX) - dx0);
+    var da = descBox(dx0, dwA, ay + rh + 14);
+    var overA = Math.max(0, da.bottom - lim) + Math.max(0, ay + rh - lim) + (ax + rw > rightX ? 100 : 0);
+    cands.push({ mode: 'A', f: f, x: ax, y: ay, dx: dx0, dw: dwA, dtop: da.top, over: overA });
+    // B) icônes à gauche, description à droite (en haut de la zone), icônes centrées sur le texte
+    var bx = leftX, dxB = Math.round(leftX + rw + 22), dwB = (hasVP ? vpLeft : rightX) - dxB;
+    if (dwB >= 200) {
+      var db = descBox(dxB, dwB, topFor(dxB, dxB + dwB));
+      var by = Math.max(topFor(bx, bx + rw), (db.top + db.bottom) / 2 - rh / 2);
+      var overB = Math.max(0, db.bottom - lim) + Math.max(0, by + rh - lim);
+      cands.push({ mode: 'B', f: f, x: bx, y: by, dx: dxB, dw: dwB, dtop: db.top, over: overB });
+    }
+  });
+  // Préférence : icônes au-dessus tant qu'elles restent grandes, sinon à gauche de la description, puis le reste.
+  var order = function (c) {
+    var r = c.mode === 'A' && c.f >= 0.8 ? 0 : c.mode === 'B' && c.f >= 0.6 ? 1 : c.mode === 'A' && c.f >= 0.6 ? 2 : 3;
+    return r + (1 - c.f);
+  };
+  fit = cands.filter(function (c) { return c.over <= 0; }).sort(function (a, b) { return order(a) - order(b); });
+  best = fit[0] || cands.slice().sort(function (a, b) { return a.over - b.over; })[0];
+  }
+  placeBody(B, best.f, best.x, best.y);
+  if (d) { d.x = best.dx; d.width = best.dw; d.y = Math.round(best.dtop + d.height * 0.75); }
+  if (d && d.height < h0 && fit.length) report.push('Description réduite de ' + (h0 - d.height) + ' px pour que tout tienne sans superposition');
+  if (!fit.length) report.push('Pas assez de place pour les icônes, la description et le texte d\u2019ambiance : raccourcis la description');
+}
 function collectEdits() {
   var f = st.fiche;
   var g = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
@@ -7169,73 +7248,13 @@ function buildCard(e) {
       }
     });
   });
-  var bodyBottom = null, sideRow = null;
+  var bodyBottom = null;
   if (e.body && e.body.length) step('Icônes', function () { bodyBottom = buildBody(e.body, e.template, roles, report); });
   step('Description', function () {
     if (!roles.description) return;
     if (!e.description) { removeLayerById(roles.description); return; }
     var d = aLayers[roles.description];
     d.data = e.description;
-    // Sous les icônes du corps : la description descend juste en dessous.
-    if (bodyBottom !== null) {
-      var nativeY = d.y, lim = roles.line && aLayers[roles.line] ? aLayers[roles.line].y - 12 : 1000;
-      d.y = Math.max(d.y, Math.round(bodyBottom + 16 + d.height * 0.8));
-      var lines = countLines(d), dBot = d.y + (lines - 1) * (d.height + (d.lineSpace || 0));
-      function bounds() {
-        var b = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
-        bodyLayerIds.forEach(function (id) {
-          var L = aLayers[id]; if (!L) return;
-          var lx = L.type === 'text' ? L.x - L.width / 2 : L.x, rx = L.type === 'text' ? L.x + L.width / 2 : L.x + L.width;
-          var ty = L.type === 'text' ? L.y - L.height * 0.75 : L.y, by = L.type === 'text' ? L.y : L.y + L.height;
-          b.minX = Math.min(b.minX, lx); b.maxX = Math.max(b.maxX, rx); b.minY = Math.min(b.minY, ty); b.maxY = Math.max(b.maxY, by);
-        });
-        return b;
-      }
-      function scaleBody(f, ox, oy) {
-        bodyLayerIds.forEach(function (id) {
-          var L = aLayers[id]; if (!L) return;
-          L.x = ox + (L.x - ox) * f; L.y = oy + (L.y - oy) * f;
-          L.width = Math.round(L.width * f); L.height = Math.round(L.height * f);
-          if (L.obgSize) L.obgSize = Math.max(3, Math.round(L.obgSize * f));
-        });
-      }
-      // 1) Les icônes rétrécissent (jusqu'à 65 %) pour laisser la description à sa taille d'origine en dessous.
-      if (dBot > lim && bodyLayerIds.length) {
-        var b0 = bounds(), rh = b0.maxY - b0.minY, f0 = (rh - (dBot - lim)) / rh;
-        if (f0 >= 0.65) {
-          var cx = (b0.minX + b0.maxX) / 2;
-          bodyLayerIds.forEach(function (id) { var L = aLayers[id]; if (L) L.x = L.x; });
-          scaleBody(f0, cx, b0.minY);
-          d.y -= Math.round(rh * (1 - f0)); dBot = lim;
-        }
-      }
-      // 2) Sinon : une seule ligne d'icônes étroite passe à gauche, la description à sa droite
-      // (comme sur les cartes officielles).
-      if (dBot > lim && bodyLayerIds.length) {
-        var bb = bounds(), minX = bb.minX, maxX = bb.maxX, minY = bb.minY, maxY = bb.maxY;
-        var rowW = maxX - minX, vpP2 = (blockDefaults.VPs || [])[0];
-        var rightLim = e.vp && vpP2 ? vpP2.x - 12 : 726, leftX = d.x - 10, minDescW = 300;
-        // Les icônes peuvent rétrécir jusqu'à 50 % pour laisser au moins 300 px à la description.
-        var f = Math.min(1, (rightLim - minDescW - 24 - leftX) / rowW);
-        if (f >= 0.5) {
-          bodyLayerIds.forEach(function (id) {
-            var L = aLayers[id]; if (!L) return;
-            if (L.type === 'text') { L.x = minX + (L.x - minX) * f; L.y = minY + (L.y - minY) * f; L.height = Math.round(L.height * f); L.width = Math.round(L.width * f); }
-            else { L.x = minX + (L.x - minX) * f; L.y = minY + (L.y - minY) * f; L.width = Math.round(L.width * f); L.height = Math.round(L.height * f); }
-            if (L.obgSize) L.obgSize = Math.max(3, Math.round(L.obgSize * f));
-          });
-          maxX = minX + rowW * f; maxY = minY + (maxY - minY) * f; rowW = rowW * f;
-        }
-        var sideX = Math.round(leftX + rowW + 24);
-        if (rightLim - sideX >= minDescW) {
-          d.y = nativeY; d.x = sideX; d.width = rightLim - sideX;
-          var n2 = countLines(d), dTop = d.y - d.height * 0.8, dEnd = d.y + (n2 - 1) * (d.height + (d.lineSpace || 0));
-          var dx = (sideX - 24 - rowW) - minX, dy = (dTop + dEnd) / 2 - (minY + maxY) / 2;
-          bodyLayerIds.forEach(function (id) { var L = aLayers[id]; if (L) { L.x = Math.round(L.x + dx); L.y = Math.round(L.y + dy); } });
-          sideRow = { minY: minY + dy, maxY: maxY + dy };
-        }
-      }
-    }
     // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
     var vpPreset = (blockDefaults.VPs || [])[0];
     if (e.vp && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
@@ -7275,7 +7294,7 @@ function buildCard(e) {
       var dBottom = d.y + (countLines(d) - 1) * (d.height + (d.lineSpace || 0)) + 8;
       var top = ln ? ln.y - 4 : fl.y - fl.height;
       if (dBottom <= top) break;
-      if (shrink === 0) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
+      if (shrink === 0 && bodyBottom === null) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
     }
   });
   if (e.req) step('Prérequis', function () {
@@ -7370,13 +7389,8 @@ function buildCard(e) {
       report.push('PV : ce type de points de victoire n’est pas encore géré');
     }
   });
-  // Icônes à gauche de la description : recentrées verticalement sur le texte une fois sa taille définitive connue.
-  if (sideRow && roles.description && aLayers[roles.description]) {
-    var dd = aLayers[roles.description], nl = countLines(dd);
-    var mid = (dd.y - dd.height * 0.8 + dd.y + (nl - 1) * (dd.height + (dd.lineSpace || 0))) / 2;
-    var shiftY = Math.round(mid - (sideRow.minY + sideRow.maxY) / 2);
-    bodyLayerIds.forEach(function (id) { var L = aLayers[id]; if (L) L.y += shiftY; });
-  }
+  // Icônes du corps + description : on cherche une disposition sans aucune superposition.
+  if (bodyBottom !== null && bodyLayerIds.length) step('Disposition', function () { solveBodyLayout(e, roles, report); });
   // L'effet garde toujours la même taille que la description (même si celle-ci a été un peu réduite).
   if (roles.effect && aLayers[roles.effect] && roles.description && aLayers[roles.description]) {
     aLayers[roles.effect].height = aLayers[roles.description].height;
