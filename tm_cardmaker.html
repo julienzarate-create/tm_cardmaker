@@ -8199,7 +8199,7 @@ function init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-window.TMBalance = { compute: compute, sanitize: sanitize, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+window.TMBalance = { compute: compute, sanitize: sanitize, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();
 </script>
@@ -8220,6 +8220,14 @@ window.TMBalance = { compute: compute, sanitize: sanitize, similar: similar, bui
   color: var(--text); font-size: 13px; font-family: "Roboto", sans-serif; margin-bottom: 4px; }
 .gen-locks { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 12px; margin-bottom: 10px; }
 .gen-locks label { font-size: 11px; color: var(--gold); font-weight: 700; display: block; margin-bottom: 3px; }
+.gen-from { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; color: var(--text); }
+.gen-from input { width: auto !important; margin: 0 6px 0 0; vertical-align: middle; }
+.gen-lab { font-size: 11px; color: var(--gold); font-weight: 700; display: block; margin-bottom: 3px; }
+#gen-theme { width: 100%; padding: 7px 9px; background: #0a1828; border: 1px solid var(--border); border-radius: 4px; color: var(--text);
+  font-size: 13px; font-family: "Roboto", sans-serif; margin-bottom: 10px; resize: vertical; }
+.gen-group { grid-column: 1 / -1; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+.gen-group b { color: var(--gold); }
+.gen-level { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; background: rgba(0,0,0,0.35); border-radius: 3px; padding: 1px 6px; margin-left: auto; flex: none; }
 #gen-status { min-height: 18px; font-size: 12px; color: var(--muted); margin: 8px 0; }
 .gen-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
 .gen-filter { font-size: 11px; color: var(--muted); margin-left: auto; }
@@ -8249,27 +8257,35 @@ window.TMBalance = { compute: compute, sanitize: sanitize, similar: similar, bui
 <div class="overlay hidden" id="gen-overlay">
   <div class="modal">
     <h3>🎲 GÉNÉRATEUR DE CARTES</h3>
-    <p>Bloque ce que tu veux (ou rien), puis clique sur « Générer » autant de fois que tu veux. Claude invente la carte, le coût est calculé avec le barème d’équilibrage. Les cartes restent dans l’historique ci-dessous, même si tu fermes le site.</p>
+    <p>Commence ta carte dans l’éditeur (ou pars de zéro), décris ce que tu veux, puis clique sur « Générer ». Claude propose 3 versions : simple, moyenne et complexe. Le coût est calculé avec le barème d’équilibrage. Les cartes restent dans l’historique, même si tu fermes le site.</p>
     <details id="gen-settings">
       <summary>Réglages : clé API et modèle (les mêmes que pour l’import)</summary>
       <input id="gen-key" type="password" autocomplete="off" placeholder="sk-ant-...">
       <select id="gen-model"></select>
       <p class="eq-muted" id="gen-stats" style="margin-top:6px"></p>
     </details>
-    <div class="gen-locks">
-      <div><label for="gen-type">Type de carte</label><select id="gen-type">
-        <option value="">Aléatoire</option><option value="green">Verte (automatique)</option><option value="red">Rouge (événement)</option>
-        <option value="blue">Bleue (action ou effet)</option><option value="prelude">Prélude</option><option value="corporation">Corporation</option></select></div>
-      <div><label for="gen-tag1">Badge 1</label><select id="gen-tag1" class="gen-tag"></select></div>
-      <div><label for="gen-tag2">Badge 2</label><select id="gen-tag2" class="gen-tag"></select></div>
-      <div><label for="gen-maxcost">Coût maximum</label><input id="gen-maxcost" type="number" min="0" max="60" placeholder="libre"></div>
-      <div><label for="gen-exp">Extension</label><select id="gen-exp">
-        <option value="">Toutes</option><option>Jeu de base</option><option>Prélude</option><option>Vénus</option><option>Colonies</option>
-        <option>Turmoil</option><option>Lune</option><option>Pathfinders</option><option>Underworld</option></select></div>
-      <div style="grid-column: span 2"><label for="gen-theme">Idée ou thème (facultatif)</label><input id="gen-theme" type="text" placeholder="ex. volcans, commerce avec Titan, microbes des glaces…"></div>
+    <div class="gen-from" id="gen-from-box">
+      <label><input type="checkbox" id="gen-from-current" checked> 🔒 Partir de la carte en cours : tout ce que tu as déjà posé (type de carte, badges, coût, textes, icônes…) est gardé, Claude complète le reste.</label>
+      <div class="eq-muted" id="gen-from-info"></div>
     </div>
+    <label for="gen-theme" class="gen-lab">Décris la carte que tu veux (facultatif)</label>
+    <textarea id="gen-theme" rows="3" placeholder="ex. Une carte bleue sur les volcans de Tharsis : une action qui transforme la chaleur en plantes, avec un prérequis de température, et un petit bonus si on a des badges Plante…"></textarea>
+    <details id="gen-more">
+      <summary>Autres contraintes (facultatif)</summary>
+      <div class="gen-locks">
+        <div><label for="gen-type">Type de carte</label><select id="gen-type">
+          <option value="">Libre</option><option value="green">Verte (automatique)</option><option value="red">Rouge (événement)</option>
+          <option value="blue">Bleue (action ou effet)</option><option value="prelude">Prélude</option><option value="corporation">Corporation</option></select></div>
+        <div><label for="gen-tag1">Badge 1</label><select id="gen-tag1" class="gen-tag"></select></div>
+        <div><label for="gen-tag2">Badge 2</label><select id="gen-tag2" class="gen-tag"></select></div>
+        <div><label for="gen-maxcost">Coût maximum</label><input id="gen-maxcost" type="number" min="0" max="60" placeholder="libre"></div>
+        <div><label for="gen-exp">Extension</label><select id="gen-exp">
+          <option value="">Toutes</option><option>Jeu de base</option><option>Prélude</option><option>Vénus</option><option>Colonies</option>
+          <option>Turmoil</option><option>Lune</option><option>Pathfinders</option><option>Underworld</option></select></div>
+      </div>
+    </details>
     <div class="gen-bar">
-      <button class="btn btn-p" type="button" id="gen-go">🎲 Générer une carte</button>
+      <button class="btn btn-p" type="button" id="gen-go">🎲 Générer 3 versions</button>
       <button class="btn btn-g" type="button" id="gen-cancel" style="display:none">Annuler</button>
       <span class="gen-filter"><label><input type="checkbox" id="gen-only-kept">Seulement les cartes gardées ⭐</label></span>
     </div>
@@ -8321,19 +8337,31 @@ function openGen() {
   sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
   sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
   renderStats(); status(''); renderList();
+  var has = window.TMBalance.hasCardInProgress();
+  $('gen-from-current').disabled = !has;
+  $('gen-from-info').textContent = has ? 'Astuce : pose d’abord dans l’éditeur ce que tu veux imposer (type de carte, badges, coût, prérequis, une icône…).'
+    : 'Aucune carte ouverte : le générateur part de zéro. Pour bloquer des éléments, commence une carte dans l’éditeur puis rouvre le générateur.';
   $('gen-overlay').classList.remove('hidden');
 }
 function closeGen() { if (st.abort) st.abort.abort(); $('gen-overlay').classList.add('hidden'); }
 
 // ---------- Demande à Claude ----------
+var LEVELS = ['simple', 'moyenne', 'complexe'];
+var LEVEL_FR = { simple: 'Simple', moyenne: 'Moyenne', complexe: 'Complexe' };
 function buildSchema() {
   var imp = window.TMImport.buildSchema(), bal = window.TMBalance.buildSchema();
-  return { type: 'object', additionalProperties: false, required: ['fiche', 'balance'], properties: { fiche: imp, balance: bal } };
+  var one = { type: 'object', additionalProperties: false, required: ['fiche', 'balance'], properties: { fiche: imp, balance: bal } };
+  var props = {}; LEVELS.forEach(function (l) { props[l] = one; });
+  return { type: 'object', additionalProperties: false, required: LEVELS.slice(), properties: props };
 }
 function buildSystemPrompt() {
   return [
     'Tu es un créateur de cartes fan-made pour Terraforming Mars, très bon en équilibrage. Tu INVENTES une carte nouvelle, originale, jouable et amusante, qui respecte les règles et le vocabulaire officiel français du jeu.',
-    'Tu réponds avec deux parties : "fiche" (le contenu de la carte, au format décrit dans la PARTIE A) et "balance" (son analyse d’équilibrage, au format décrit dans la PARTIE B).',
+    'Tu proposes TROIS versions de la carte demandée : "simple", "moyenne" et "complexe". Chaque version a deux parties : "fiche" (le contenu de la carte, au format décrit dans la PARTIE A) et "balance" (son analyse d’équilibrage, au format décrit dans la PARTIE B).',
+    '- simple : 1 ou 2 effets clairs, faciles à lire (mais pas une carte banale ni une copie d’une carte officielle).',
+    '- moyenne : 3 ou 4 éléments qui se combinent (par ex. production + ressource + condition, ou un effet lié à un badge).',
+    '- complexe : une vraie mécanique (action ou effet permanent, conversion, choix entre deux options, ressources sur la carte, PV par ressource, interaction avec d’autres badges ou joueurs), riche mais toujours jouable et lisible.',
+    '- Les trois versions gardent la même idée et respectent toutes les contraintes et les éléments bloqués ; seule la complexité des effets change.',
     '',
     'RÈGLES DE CRÉATION',
     '- La carte doit être originale : pas une copie d’une carte officielle, ni d’une carte déjà générée (liste fournie).',
@@ -8343,7 +8371,7 @@ function buildSystemPrompt() {
     '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
     '- "artPrompt" : un prompt Midjourney en anglais, détaillé, pour l’illustration (style science-fiction réaliste de Terraforming Mars).',
     '- Mets un coût cohérent avec le barème (le site le recalculera de toute façon) et le même coût dans fiche.cost et balance.cost (null pour un Prélude).',
-    '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, thème).',
+    '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, description). Si on te donne une carte en cours avec des éléments déjà posés, ces éléments sont BLOQUÉS : garde-les tels quels (type de carte, coût imprimé s’il n’est pas la valeur par défaut, titre, badges, prérequis, textes, icônes) et construis la carte autour. Les textes par défaut du site (ex. « NOM DE LA CARTE », « Description de carte… », « Texte d’ambiance ! ») ne sont pas bloqués : remplace-les.',
     '',
     '========== PARTIE A : FORMAT DE LA FICHE (même format que l’import de carte ; ici tu décris la carte que tu inventes au lieu de lire une image) ==========',
     window.TMImport.buildSystemPrompt(),
@@ -8352,29 +8380,61 @@ function buildSystemPrompt() {
     window.TMBalance.buildSystemPrompt()
   ].join('\n');
 }
+var DEFAULT_TEXTS = null;
+function defaultTexts() {
+  if (DEFAULT_TEXTS) return DEFAULT_TEXTS;
+  var set = {};
+  try {
+    ['fr', 'en'].forEach(function (l) { var d = (typeof I18N !== 'undefined' && I18N[l]) || {}; Object.keys(d).forEach(function (k) { if (/^default_/.test(k)) set[String(d[k])] = 1; }); });
+    if (typeof DEFAULT_CARD_TEXTS !== 'undefined') Object.keys(DEFAULT_CARD_TEXTS).forEach(function (k) { [].concat(DEFAULT_CARD_TEXTS[k]).forEach(function (v) { set[String(v)] = 1; }); });
+  } catch (e) {}
+  set['FAN MADE'] = 1;
+  DEFAULT_TEXTS = set; return set;
+}
+function useCurrent() { return $('gen-from-current').checked && window.TMBalance.hasCardInProgress(); }
+function currentCardForGen() {
+  var defs = defaultTexts();
+  var lines = window.TMBalance.currentCardText().split('\n').map(function (l) {
+    var m = l.match(/^- Texte « ([\s\S]*) »/);
+    if (m && defs[m[1]]) return l + ' [texte par défaut du site : NON bloqué, à remplacer]';
+    if (m && m[1] === '10') return l + ' [10 est le coût par défaut du site : NON bloqué]';
+    if (/requisites\/normal/.test(l)) return l + ' [case de prérequis vide par défaut : NON bloquée]';
+    return l;
+  });
+  var tpl = (typeof currentTemplateName !== 'undefined' && currentTemplateName) ? 'Modèle de carte choisi : ' + currentTemplateName + '\n' : '';
+  return 'CARTE EN COURS (éléments BLOQUÉS) :\n' + tpl + lines.join('\n');
+}
 function constraintsText() {
   var t = $('gen-type').value, t1 = $('gen-tag1').value, t2 = $('gen-tag2').value, mx = $('gen-maxcost').value, ex = $('gen-exp').value, th = ($('gen-theme').value || '').trim();
-  var lines = ['Invente UNE nouvelle carte.', 'Contraintes :'];
-  lines.push('- Type : ' + (t ? TYPE_FR[t] + ' (cardType "' + t + '")' : 'au choix, varie les types'));
+  var lines = ['Invente une nouvelle carte, en 3 versions (simple, moyenne, complexe).'];
+  if (th) lines.push('Description de la carte voulue (à suivre de près) : ' + th);
+  if (useCurrent()) lines.push(currentCardForGen());
+  lines.push('Contraintes :');
+  lines.push('- Type : ' + (t ? TYPE_FR[t] + ' (cardType "' + t + '")' : (useCurrent() ? 'celui de la carte en cours' : 'au choix, varie les types')));
   var tags = [t1, t2].filter(function (x) { return x && x !== 'none'; });
   if (t1 === 'none' && t2 === 'none') lines.push('- Badges : aucun badge');
   else if (tags.length) lines.push('- Badges imposés : ' + tags.map(function (x) { return TAG_FR[x] + ' (' + x + ')'; }).join(' et ') + (t1 === 'none' || t2 === 'none' ? ', et aucun autre' : ', tu peux en ajouter un autre si c’est logique'));
   else lines.push('- Badges : au choix');
   if (mx !== '') lines.push('- Coût maximum : ' + Number(mx) + ' M€ (ne le dépasse pas)');
   lines.push('- Extension : ' + (ex || 'au choix (toutes les extensions sont permises)'));
-  if (th) lines.push('- Thème demandé : ' + th);
-  else lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
+  if (!th && !useCurrent()) lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
   var prev = hist().slice(0, 25).map(function (c) { return c.fiche && c.fiche.title && c.fiche.title.fr; }).filter(Boolean);
   if (prev.length) lines.push('Cartes déjà générées, à ne pas refaire : ' + prev.join(' ; '));
   lines.push('Graine de variété : ' + Math.floor(Math.random() * 1e6));
   return lines.join('\n');
 }
+function userContent(useSchema) {
+  var content = [];
+  if (useCurrent()) { try { content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: window.TMBalance.currentCardB64() } }); } catch (e) {} }
+  content.push({ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) });
+  return content;
+}
 function callClaude(key, model, useSchema, signal) {
   var sh = S();
   var body = {
-    model: model, max_tokens: 16000, output_config: { effort: 'medium' },
+    model: model, max_tokens: 32000, output_config: { effort: 'medium' },
     system: [{ type: 'text', text: buildSystemPrompt(), cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: [{ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) }] }]
+    messages: [{ role: 'user', content: userContent(useSchema) }]
   };
   if (useSchema) body.output_config.format = { type: 'json_schema', schema: buildSchema() };
   return fetch(sh.apiUrl, {
@@ -8413,7 +8473,7 @@ function generate() {
   lsSet(sh.lsKey, key);
   var model = $('gen-model').value; lsSet(sh.lsModel, model);
   st.busy = true; $('gen-go').disabled = true; $('gen-cancel').style.display = '';
-  status('Claude invente une carte… (environ 20 à 60 secondes)');
+  status('Claude invente 3 versions… (environ 40 à 90 secondes)');
   st.abort = new AbortController();
   var signal = st.abort.signal;
   callClaude(key, model, true, signal).then(function (r) {
@@ -8426,12 +8486,18 @@ function generate() {
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var out;
     try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
-    var item = makeItem(out);
-    var h = hist(); h.unshift(item);
+    var gid = Date.now() + '-' + Math.floor(Math.random() * 1e4);
+    var prompt = ($('gen-theme').value || '').trim(), fromCur = useCurrent();
+    var items = LEVELS.map(function (l) {
+      var it = makeItem(out && out[l]); it.group = gid; it.level = l; it.prompt = prompt; it.fromCurrent = fromCur; return it;
+    });
+    var item = items[items.length - 1];
+    var h = hist(); for (var k = items.length - 1; k >= 0; k--) h.unshift(items[k]);
     while (h.length > MAX_HIST) { var i = -1; for (var j = h.length - 1; j >= 0; j--) if (!h[j].kept) { i = j; break; } if (i < 0) break; h.splice(i, 1); }
     saveHist(h); renderList();
     var mx = $('gen-maxcost').value;
-    status('Carte générée (' + sh.fmtUsd(cost) + ').' + (mx !== '' && item.fiche.cost !== null && item.fiche.cost > Number(mx) ? ' ⚠️ Le coût calculé dépasse ton coût maximum.' : ''));
+    var over = mx !== '' && items.some(function (it) { return it.fiche.cost !== null && it.fiche.cost > Number(mx); });
+    status('3 versions générées (' + sh.fmtUsd(cost) + ').' + (over ? ' ⚠️ Un coût calculé dépasse ton coût maximum.' : ''));
   }).catch(function (e) {
     if (e && e.name === 'AbortError') { status('Génération annulée.'); return; }
     var m = (e && e.message) || String(e);
@@ -8446,7 +8512,7 @@ function makeItem(out) {
   var bal = window.TMBalance.sanitize(out.balance || {});
   if (!bal.name) bal.name = fiche.title && fiche.title.fr || '';
   var calc = settleCost(fiche, bal);
-  return { id: Date.now() + '-' + Math.floor(Math.random() * 1e4), date: new Date().toISOString(), kept: false, fiche: fiche, balance: bal,
+  return { id: Date.now() + '-' + Math.floor(Math.random() * 1e6), date: new Date().toISOString(), kept: false, fiche: fiche, balance: bal,
     verdict: calc.verdict || null, headline: calc.headline || '' };
 }
 
@@ -8461,7 +8527,8 @@ function cardHtml(c) {
   var v = c.verdict || ['none', 'non calculé'];
   var h = '<div class="gen-card' + (c.kept ? ' kept' : '') + '" data-id="' + esc(c.id) + '">';
   h += '<div class="gen-head gen-t-' + type + '">' + (f.cost !== null && f.cost !== undefined ? '<div class="gen-cost">' + esc(f.cost) + '</div>' : '') +
-    '<div><div class="gen-title">' + esc(String(title).toLocaleUpperCase('fr-FR')) + '</div><div style="font-size:10px;color:#eee">' + esc(TYPE_FR[type]) + (tags ? ' · ' + esc(tags) : '') + '</div></div></div>';
+    '<div><div class="gen-title">' + esc(String(title).toLocaleUpperCase('fr-FR')) + '</div><div style="font-size:10px;color:#eee">' + esc(TYPE_FR[type]) + (tags ? ' · ' + esc(tags) : '') + '</div></div>' +
+    (c.level ? '<span class="gen-level">' + esc(LEVEL_FR[c.level] || c.level) + '</span>' : '') + '</div>';
   h += '<div class="gen-body"><span class="gen-verdict gen-v-' + esc(v[0]) + '">' + esc(v[1]) + '</span>';
   if (c.headline) h += '<div class="gen-meta">' + esc(c.headline) + '</div>';
   if (req || vp) h += '<div class="gen-meta">' + (req ? 'Prérequis : ' + esc(req) : '') + (req && vp ? ' · ' : '') + (vp ? esc(vp) : '') + '</div>';
@@ -8480,7 +8547,17 @@ function cardHtml(c) {
 function renderList() {
   var h = hist(), only = $('gen-only-kept').checked;
   var list = only ? h.filter(function (c) { return c.kept; }) : h;
-  $('gen-list').innerHTML = list.length ? list.map(cardHtml).join('') : '<p class="eq-muted">' + (only ? 'Aucune carte gardée pour l’instant.' : 'Aucune carte générée pour l’instant. Clique sur « Générer une carte ».') + '</p>';
+  var out = [], last = null;
+  list.forEach(function (c) {
+    var g = c.group || c.id;
+    if (g !== last && !only) {
+      var d = new Date(c.date);
+      out.push('<div class="gen-group"><b>' + esc(isNaN(d) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + '</b>' +
+        (c.fromCurrent ? ' · à partir de la carte en cours' : '') + (c.prompt ? ' · « ' + esc(c.prompt.length > 140 ? c.prompt.slice(0, 137) + '…' : c.prompt) + ' »' : '') + '</div>');
+    }
+    last = g; out.push(cardHtml(c));
+  });
+  $('gen-list').innerHTML = list.length ? out.join('') : '<p class="eq-muted">' + (only ? 'Aucune carte gardée pour l’instant.' : 'Aucune carte générée pour l’instant. Clique sur « Générer 3 versions ».') + '</p>';
 }
 function onListClick(ev) {
   var btn = ev.target.closest('[data-act]'); if (!btn) return;
@@ -8495,13 +8572,14 @@ function onListClick(ev) {
   } else if (act === 'create') {
     // On passe par l'écran de relecture de l'import : tu vérifies, puis « Créer la carte ».
     closeGen();
+    // La carte en cours est remplacée par la version choisie (l'import demande confirmation).
     window.TMImport.renderReview(JSON.parse(JSON.stringify(h[i].fiche)));
   }
 }
 
 // ---------- Câblage ----------
 function init() {
-  var opts = '<option value="">Aléatoire</option><option value="none">Aucun</option>' + Object.keys(TAG_FR).map(function (t) { return '<option value="' + t + '">' + TAG_FR[t] + '</option>'; }).join('');
+  var opts = '<option value="">Libre</option><option value="none">Aucun</option>' + Object.keys(TAG_FR).map(function (t) { return '<option value="' + t + '">' + TAG_FR[t] + '</option>'; }).join('');
   document.querySelectorAll('.gen-tag').forEach(function (s) { s.innerHTML = opts; });
   document.querySelectorAll('.gen-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openGen(); }); });
   $('gen-go').onclick = generate;
