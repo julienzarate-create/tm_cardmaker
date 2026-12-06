@@ -6369,6 +6369,8 @@ function blockIndex(id) {
 }
 var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; });
 var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
+var BODY_ICONS = ICONS.concat(['misc/megacredit']);
+var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------
 function $(id) { return document.getElementById(id); }
@@ -6390,7 +6392,7 @@ function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
     required: ['cardFound', 'language', 'cardType', 'layout', 'cost', 'title', 'tags', 'requirement', 'vp',
-      'effectAction', 'description', 'flavor', 'artPrompt', 'ignored', 'uncertain'],
+      'effectAction', 'description', 'flavor', 'artPrompt', 'body', 'ignored', 'uncertain'],
     properties: {
       cardFound: { type: 'boolean' },
       language: { type: 'string', enum: ['en', 'fr', 'other'] },
@@ -6426,6 +6428,20 @@ function buildSchema() {
       artPrompt: { type: 'string' },
       ignored: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['what', 'why'],
         properties: { what: { type: 'string' }, why: { type: 'string' } } } },
+      body: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['zone', 'items'],
+        properties: {
+          zone: { type: 'string', enum: ['effect', 'body'] },
+          items: { type: 'array', items: { type: 'object', additionalProperties: false,
+            required: ['type', 'icon', 'value', 'otherPlayer', 'marker', 'production'],
+            properties: {
+              type: { type: 'string', enum: ['icon', 'symbol', 'number'] },
+              icon: { type: 'string', enum: BODY_ICONS.concat(['']) },
+              value: { type: 'string' },
+              otherPlayer: { type: 'boolean' },
+              marker: { type: 'string', enum: TAGS.concat(['']) },
+              production: { type: 'boolean' }
+            } } }
+        } } },
       uncertain: { type: 'array', items: { type: 'string',
         enum: ['cardType', 'cost', 'title', 'tags', 'requirement', 'vp', 'effectAction', 'description', 'flavor'] } }
     }
@@ -6454,7 +6470,8 @@ function buildSystemPrompt() {
     '- description: the other rules text (often in parentheses, often starting with Requires). Keep parentheses as printed. Do not repeat the effect/action text here.',
     '- flavor: the italic lore text. Fix obvious source typos in the French. The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
-    '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons, icon formulas in the card body), each with a short reason in French.',
+    '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
+    '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons), each with a short reason in French.',
     '- uncertain: fields you could not read with confidence.',
     '- language: language of the card text. If "fr", keep the French text as printed in fr (only fix vocabulary to the lexicon below).',
     '',
@@ -6746,6 +6763,22 @@ function sanitize(f) {
     out.effectAction = { kind: f.effectAction.kind === 'action' ? 'action' : 'effect',
       source: String(f.effectAction.source || ''), fr: String(f.effectAction.fr || '') };
   }
+  out.body = [];
+  (Array.isArray(f.body) ? f.body : []).forEach(function (row) {
+    if (!row || !Array.isArray(row.items)) return;
+    var items = [];
+    row.items.forEach(function (it) {
+      if (!it || typeof it !== 'object') return;
+      var type = ['icon', 'symbol', 'number'].indexOf(it.type) >= 0 ? it.type : null;
+      var value = String(it.value == null ? '' : it.value).trim();
+      if (type === 'icon' && BODY_ICONS.indexOf(it.icon) < 0) { out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' }); return; }
+      if (type === 'symbol' && SYMBOLS.indexOf(value.toUpperCase() === 'OR' ? 'OR' : value) < 0) { out.ignored.push({ what: 'symbole ' + value, why: 'non géré' }); return; }
+      if (!type || (type === 'number' && !value)) return;
+      items.push({ type: type, icon: type === 'icon' ? it.icon : '', value: type === 'symbol' && value.toUpperCase() === 'OR' ? 'OR' : value,
+        otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true });
+    });
+    if (items.length) out.body.push({ zone: row.zone === 'effect' ? 'effect' : 'body', items: items });
+  });
   // Nom officiel français si la carte existe dans le corpus
   var official = NAME_INDEX[norm(out.title.source)];
   if (official) { out.title.fr = official; out.title.official = true; }
@@ -6775,7 +6808,16 @@ function templateKey(f) {
   var l = allowed[c].indexOf(f.layout) >= 0 ? f.layout : 'normal';
   return c + '_' + l;
 }
-function iconLabel(id) { return FR_NAMES[id] || id; }
+function iconLabel(id) { return id === 'misc/megacredit' ? 'M\u20ac' : (FR_NAMES[id] || id); }
+function bodyItemLabel(it) {
+  if (it.type === 'symbol') return it.value === 'OR' ? 'OU' : it.value === 'arrow' ? '\u2192' : it.value;
+  if (it.type === 'number') return it.value;
+  var extra = [];
+  if (it.otherPlayer) extra.push('n\u2019importe quel joueur');
+  if (it.marker) extra.push('badge ' + iconLabel('tags/' + it.marker).replace(/^badge /, ''));
+  if (it.production) extra.push('production');
+  return '[' + (it.value ? it.value + ' ' : '') + iconLabel(it.icon).replace(/ \(.*\)$/, '') + (extra.length ? ' (' + extra.join(', ') + ')' : '') + ']';
+}
 // Nombre de lignes du texte d'ambiance sur la carte, avec la même règle que la construction
 // (largeur du modèle, ou zone avant la pastille PV avec bord gauche à 100 puis 90).
 function flavorLineCount(text, tplKey, hasVP) {
@@ -6833,6 +6875,12 @@ function renderReview() {
     var vpTxt = f.vp.kind === 'fixed' ? f.vp.value + ' PV' : f.vp.kind === 'per_resource' ? f.vp.value + ' PV par groupe de ' + f.vp.per + ' ' + iconLabel(f.vp.resource) :
       f.vp.kind === 'negative' ? '-' + f.vp.value + ' PV (non géré en version 1, ignoré)' : 'PV particuliers (ignorés)';
     h.push('<div class="imp-row"><div class="imp-lab">Points de victoire</div><label class="imp-chip"><input type="checkbox" id="imp-vp-on" checked> ' + esc(vpTxt) + '</label></div>');
+  }
+  if (f.body.length) {
+    h.push('<div class="imp-row"><div class="imp-lab">Icônes de la carte</div><label class="imp-chip"><input type="checkbox" id="imp-body-on" checked> Recréer les icônes avec les blocs du site</label>' +
+      '<ul class="imp-ign">' + f.body.map(function (row) {
+        return '<li>' + (row.zone === 'effect' ? 'Zone d\u2019effet : ' : 'Corps : ') + esc(row.items.map(bodyItemLabel).join('  ')) + '</li>';
+      }).join('') + '</ul></div>');
   }
   if (f.effectAction) h.push(textRow('imp-effect', f.effectAction.kind === 'action' ? 'Action' : 'Effet', f.effectAction, u.indexOf('effectAction') >= 0));
   h.push(textRow('imp-desc', 'Description', f.description, u.indexOf('description') >= 0));
@@ -6928,6 +6976,142 @@ function fitTitle(layer) {
     if (w > maxW) layer.height = Math.max(24, Math.floor(layer.height * maxW / w));
   } catch (e) {}
 }
+// ---------- Icônes du corps de carte ----------
+// Haut de la zone grise sous le bandeau FAN MADE, mesuré sur les images des modèles (coordonnées de la carte).
+var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832 };
+var BODY_MAX_W = 640;
+function textWidth(str, h) {
+  var c = document.createElement('canvas').getContext('2d');
+  c.font = 'normal normal ' + h + 'px Prototype';
+  return c.measureText(str).width;
+}
+// Taille d'un élément pour une hauteur de ligne H (proportions des préréglages du site).
+function itemBox(it, H) {
+  if (it.type !== 'icon') {
+    var v = it.value;
+    if (v === '/') return { w: H * 35 / 93, h: H, src: 'misc/bar' };
+    if (v === ':') return { w: H * 0.6 * 11 / 55, h: H * 0.6, src: 'misc/colon' };
+    if (v === '*') return { w: H * 0.5, h: H * 0.5, src: 'misc/asterisc' };
+    if (v === 'arrow') return { w: H * 0.6 * 116 / 55, h: H * 0.6, src: 'misc/arrow' };
+    var th = Math.round(H * (it.type === 'number' ? 0.6 : 0.55)), txt = v === 'OR' ? 'OU' : v;
+    return { w: textWidth(txt, th), h: th * 0.737, text: txt, th: th };
+  }
+  var id = it.icon, cat = id.split('/')[0], src = id.split('/')[1];
+  if (id === 'resources/card') return { w: H * 1.1 * 88 / 122, h: H * 1.1 };
+  if (id === 'resources/TR') return { w: H * 151 / 112, h: H };
+  if (cat === 'tiles') return { w: H * 1.15 * 0.87, h: H * 1.15 };
+  if (src === 'temperature') return { w: H * 1.1 * 35 / 118, h: H * 1.1 };
+  if (src === 'venus') return { w: H * 0.8 * 125 / 71, h: H * 0.8 };
+  if (cat === 'tags') return { w: H * 0.95, h: H * 0.95 };
+  return { w: H, h: H };
+}
+function itemGap(a, b) {
+  if (a.type === 'icon' && b.type === 'icon') return 0.16;
+  // Signes isolés (-, +, OU, =) bien aérés comme sur les cartes ; nombre collé à son icône.
+  if (a.type === 'number' && b.type === 'icon') return 0.08;
+  var sym = (a.type === 'symbol' ? a : b);
+  return ['-', '+', 'OR', '='].indexOf(sym.value) >= 0 ? 0.35 : 0.12;
+}
+function rowWidth(items, H) {
+  var w = 0;
+  items.forEach(function (it, i) {
+    w += itemBox(it, H).w;
+    if (i) w += H * itemGap(items[i - 1], it);
+    if (it.production && (i === 0 || !items[i - 1].production)) w += H * 0.3;
+    if (it.production && (i === items.length - 1 || !items[i + 1].production)) w += H * 0.3;
+  });
+  return w;
+}
+// Crée les calques d'une ligne, centrée verticalement sur cy, à partir de x0. Renvoie le bas de la ligne.
+var bodyLayerIds = [];
+function buildRow(items, x0, cy, H, report, track) {
+  var x = x0, bottom = cy + H / 2, prodBox = null, start = ddcount;
+  items.forEach(function (it, i) {
+    if (i) x += H * itemGap(items[i - 1], it);
+    if (it.production && (i === 0 || !items[i - 1].production)) {
+      // Boîte de production du site, dimensionnée sur le groupe d'éléments qu'elle contient.
+      var j = i, gw = 0;
+      while (j < items.length && items[j].production) { gw += itemBox(items[j], H).w + (j > i ? H * itemGap(items[j - 1], items[j]) : 0); j++; }
+      prodBox = addProduction();
+      var pad = H * 0.3;
+      prodBox.x = Math.round(x); prodBox.width = Math.round(gw + 2 * pad);
+      prodBox.height = Math.round(H + 2 * pad * 0.6); prodBox.y = Math.round(cy - prodBox.height / 2);
+      bottom = Math.max(bottom, prodBox.y + prodBox.height);
+      x += pad;
+    }
+    var b = itemBox(it, H);
+    try {
+      if (b.text !== undefined) {
+        var t = addTextBox(b.text);
+        t.font = 'Prototype'; t.color = '#000000'; t.justify = 'center'; t.style = 'normal'; t.weight = 'normal';
+        t.height = b.th; t.width = Math.ceil(b.w) + 6; t.x = Math.round(x + b.w / 2); t.y = Math.round(cy + 0.368 * b.th);
+      } else {
+        var src = b.src || it.icon, idx = blockIndex(src);
+        if (idx < 0) throw new Error('bloc ' + src + ' introuvable');
+        var l = addBlock(idx);
+        l.width = Math.round(b.w); l.height = Math.round(b.h); l.x = Math.round(x); l.y = Math.round(cy - b.h / 2);
+        l._appliedPreset = 'Corps de carte';
+        if (it.otherPlayer && blockList[idx].otherbg) { l.obg = true; l.obgSize = 6; }
+        if (it.value) {
+          // Nombre imprimé sur l'icône (ex. « -4 » dans le carré M€).
+          var nh = Math.round(H * 0.5), nt = addTextBox(it.value);
+          nt.font = 'Prototype'; nt.color = '#000000'; nt.justify = 'center';
+          while (nh > 16 && textWidth(it.value, nh) > b.w * 0.82) nh--;
+          nt.height = nh; nt.width = Math.round(b.w); nt.x = Math.round(x + b.w / 2); nt.y = Math.round(cy + 0.368 * nh);
+        }
+        if (it.marker) {
+          var mi = blockIndex('tags/' + it.marker);
+          if (mi >= 0) {
+            var m = addBlock(mi), ms = Math.round(H * 0.5);
+            m.width = ms; m.height = ms; m.x = Math.round(x + b.w - ms * 0.55); m.y = Math.round(cy - b.h / 2 - ms * 0.3);
+            m._appliedPreset = 'Corps de carte';
+          }
+        }
+      }
+    } catch (err) { report.push('Icône ' + bodyItemLabel(it) + ' : non créée (' + (err.message || err) + ')'); }
+    x += b.w;
+    if (it.production && (i === items.length - 1 || !items[i + 1].production)) { x += H * 0.3; prodBox = null; }
+  });
+  if (track) for (var n = start; n < ddcount; n++) if (aLayers['dragdropdiv' + n]) bodyLayerIds.push('dragdropdiv' + n);
+  return bottom;
+}
+// Construit toutes les lignes d'icônes. Renvoie le bas de la zone du corps (ou null).
+function buildBody(rows, tplKey, roles, report) {
+  var bodyRows = [], bottom = null, arrow = roles.arrow ? aLayers[roles.arrow] : null;
+  rows.forEach(function (row) {
+    if (row.zone === 'effect' && arrow) {
+      // Zone d'effet d'une carte bleue : de part et d'autre de la flèche du modèle.
+      var k = -1;
+      row.items.forEach(function (it, i) { if (k < 0 && it.type === 'symbol' && it.value === 'arrow') k = i; });
+      var H = 80, cy = arrow.y + arrow.height / 2, room = 330;
+      if (k < 0) {
+        // Pas de flèche sur la carte d'origine (ex. « X : Y ») : la flèche du modèle est retirée, la ligne est centrée.
+        while (H > 40 && rowWidth(row.items, H) > BODY_MAX_W) H -= 4;
+        removeLayerById(roles.arrow); roles.arrow = null; arrow = null;
+        buildRow(row.items, 413 - rowWidth(row.items, H) / 2, cy, H, report);
+        return;
+      }
+      var left = row.items.slice(0, k), right = row.items.slice(k + 1);
+      while (H > 40 && (rowWidth(left, H) > room || rowWidth(right, H) > room)) H -= 4;
+      if (left.length) buildRow(left, arrow.x - 18 - rowWidth(left, H), cy, H, report);
+      if (right.length) buildRow(right, arrow.x + arrow.width + 18, cy, H, report);
+    } else bodyRows.push(row);
+  });
+  bodyLayerIds = [];
+  if (!bodyRows.length) return null;
+  var top = (BODY_TOP[tplKey] || 700) + 42;
+  var H = bodyRows.length > 1 ? 76 : 92;
+  bodyRows.forEach(function (row) { while (H > 44 && rowWidth(row.items, H) > BODY_MAX_W) H -= 4; });
+  var y = top;
+  bodyRows.forEach(function (row) {
+    var w = rowWidth(row.items, H), hasProd = row.items.some(function (it) { return it.production; });
+    var rowH = H * (hasProd ? 1.36 : 1.15);
+    bottom = buildRow(row.items, 413 - w / 2, y + rowH / 2, H, report, bodyRows.length === 1);
+    y += rowH + 14;
+  });
+  return Math.max(bottom, y - 14);
+}
 function collectEdits() {
   var f = st.fiche;
   var g = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
@@ -6937,7 +7121,8 @@ function collectEdits() {
     template: g('imp-tpl'), cost: g('imp-cost'), title: g('imp-title'), tags: tags,
     req: f.requirement && $('imp-req-on') && $('imp-req-on').checked ? { mode: f.requirement.mode, icons: f.requirement.icons, valueText: g('imp-req-val') } : null,
     vp: f.vp && $('imp-vp-on') && $('imp-vp-on').checked ? f.vp : null,
-    effect: f.effectAction ? g('imp-effect') : '', description: g('imp-desc'), flavor: g('imp-flavor')
+    effect: f.effectAction ? g('imp-effect') : '', description: g('imp-desc'), flavor: g('imp-flavor'),
+    body: f.body.length && $('imp-body-on') && $('imp-body-on').checked ? f.body : []
   };
 }
 function buildCard(e) {
@@ -6969,11 +7154,66 @@ function buildCard(e) {
       e.description = e.effect + (e.description ? '\n' + e.description : '');
     }
   });
+  // Les badges sont lus de gauche à droite ; le préréglage « First Tag » est le plus à droite.
+  e.tags.slice(0, 3).reverse().concat(e.tags.slice(3)).forEach(function (tag, i) {
+    step('Badge ' + tag, function () {
+      if (i >= 3) { report.push('Badge ' + tag + ' : au-delà de 3 badges, ignoré'); return; }
+      var idx = blockIndex('tags/' + tag); if (idx < 0) throw new Error('absent du catalogue');
+      var l = addBlock(idx);
+      if (horizontal) {
+        var suffix = e.template === 'prelude' ? ' (Prel)' : ' (Corp)';
+        var label = ['First', 'Second', 'Third'][i] + suffix;
+        var p = (blockDefaults.tags || []).filter(function (x) { return x.label === label; })[0];
+        if (p) { l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; }
+        else report.push('Badge ' + tag + ' : pas de préréglage ' + label + ', placé par défaut');
+      }
+    });
+  });
+  var bodyBottom = null, sideRow = null;
+  if (e.body && e.body.length) step('Icônes', function () { bodyBottom = buildBody(e.body, e.template, roles, report); });
   step('Description', function () {
     if (!roles.description) return;
     if (!e.description) { removeLayerById(roles.description); return; }
     var d = aLayers[roles.description];
     d.data = e.description;
+    // Sous les icônes du corps : la description descend juste en dessous.
+    if (bodyBottom !== null) {
+      var nativeY = d.y, lim = roles.line && aLayers[roles.line] ? aLayers[roles.line].y - 12 : 1000;
+      d.y = Math.max(d.y, Math.round(bodyBottom + 16 + d.height * 0.8));
+      var lines = countLines(d), dBot = d.y + (lines - 1) * (d.height + (d.lineSpace || 0));
+      // Pas la place en dessous : une seule ligne d'icônes étroite passe à gauche, la description à sa droite
+      // (comme sur les cartes officielles).
+      if (dBot > lim && bodyLayerIds.length) {
+        var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        bodyLayerIds.forEach(function (id) {
+          var L = aLayers[id]; if (!L) return;
+          var lx = L.type === 'text' ? L.x - L.width / 2 : L.x, rx = L.type === 'text' ? L.x + L.width / 2 : L.x + L.width;
+          var ty = L.type === 'text' ? L.y - L.height * 0.75 : L.y, by = L.type === 'text' ? L.y : L.y + L.height;
+          minX = Math.min(minX, lx); maxX = Math.max(maxX, rx); minY = Math.min(minY, ty); maxY = Math.max(maxY, by);
+        });
+        var rowW = maxX - minX, vpP2 = (blockDefaults.VPs || [])[0];
+        var rightLim = e.vp && vpP2 ? vpP2.x - 12 : 726, leftX = d.x - 10, minDescW = 240;
+        // Les icônes peuvent rétrécir jusqu'à 60 % pour laisser au moins 240 px à la description.
+        var f = Math.min(1, (rightLim - minDescW - 24 - leftX) / rowW);
+        if (f >= 0.6) {
+          bodyLayerIds.forEach(function (id) {
+            var L = aLayers[id]; if (!L) return;
+            if (L.type === 'text') { L.x = minX + (L.x - minX) * f; L.y = minY + (L.y - minY) * f; L.height = Math.round(L.height * f); L.width = Math.round(L.width * f); }
+            else { L.x = minX + (L.x - minX) * f; L.y = minY + (L.y - minY) * f; L.width = Math.round(L.width * f); L.height = Math.round(L.height * f); }
+            if (L.obgSize) L.obgSize = Math.max(3, Math.round(L.obgSize * f));
+          });
+          maxX = minX + rowW * f; maxY = minY + (maxY - minY) * f; rowW = rowW * f;
+        }
+        var sideX = Math.round(leftX + rowW + 24);
+        if (rightLim - sideX >= minDescW) {
+          d.y = nativeY; d.x = sideX; d.width = rightLim - sideX;
+          var n2 = countLines(d), dTop = d.y - d.height * 0.8, dEnd = d.y + (n2 - 1) * (d.height + (d.lineSpace || 0));
+          var dx = (sideX - 24 - rowW) - minX, dy = (dTop + dEnd) / 2 - (minY + maxY) / 2;
+          bodyLayerIds.forEach(function (id) { var L = aLayers[id]; if (L) { L.x = Math.round(L.x + dx); L.y = Math.round(L.y + dy); } });
+          sideRow = { minY: minY + dy, maxY: maxY + dy };
+        }
+      }
+    }
     // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
     var vpPreset = (blockDefaults.VPs || [])[0];
     if (e.vp && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
@@ -7002,10 +7242,10 @@ function buildCard(e) {
       }
     }
     // Sur 2 lignes ou plus, le texte remonte (la dernière ligne reste à sa place d'origine), la ligne aussi.
-    // Si le bas de carte déborde, seule la description rétrécit un peu (jusqu'à -4 px) ; le texte d'ambiance garde sa taille.
+    // Si le bas de carte déborde, seule la description rétrécit un peu (jusqu'à -8 px) ; le texte d'ambiance garde sa taille.
     var d = roles.description ? aLayers[roles.description] : null;
     var baseY = fl.y, baseLineY = ln ? ln.y : 0, dH = d ? d.height : 0, fH = fl.height;
-    for (var shrink = 0; shrink <= 4; shrink++) {
+    for (var shrink = 0; shrink <= 8; shrink++) {
       if (d) d.height = dH - shrink;
       var shift = (countLines(fl) - 1) * (fl.height + (fl.lineSpace || 0));
       fl.y = baseY - shift; if (ln) ln.y = baseLineY - shift;
@@ -7013,23 +7253,8 @@ function buildCard(e) {
       var dBottom = d.y + (countLines(d) - 1) * (d.height + (d.lineSpace || 0)) + 8;
       var top = ln ? ln.y - 4 : fl.y - fl.height;
       if (dBottom <= top) break;
-      if (shrink === 4) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
+      if (shrink === 8) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
     }
-  });
-  // Les badges sont lus de gauche à droite ; le préréglage « First Tag » est le plus à droite.
-  e.tags.slice(0, 3).reverse().concat(e.tags.slice(3)).forEach(function (tag, i) {
-    step('Badge ' + tag, function () {
-      if (i >= 3) { report.push('Badge ' + tag + ' : au-delà de 3 badges, ignoré'); return; }
-      var idx = blockIndex('tags/' + tag); if (idx < 0) throw new Error('absent du catalogue');
-      var l = addBlock(idx);
-      if (horizontal) {
-        var suffix = e.template === 'prelude' ? ' (Prel)' : ' (Corp)';
-        var label = ['First', 'Second', 'Third'][i] + suffix;
-        var p = (blockDefaults.tags || []).filter(function (x) { return x.label === label; })[0];
-        if (p) { l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; }
-        else report.push('Badge ' + tag + ' : pas de préréglage ' + label + ', placé par défaut');
-      }
-    });
   });
   if (e.req) step('Prérequis', function () {
     if (horizontal) { report.push('Prérequis : pas de zone prérequis sur ce modèle'); return; }
@@ -7123,6 +7348,13 @@ function buildCard(e) {
       report.push('PV : ce type de points de victoire n’est pas encore géré');
     }
   });
+  // Icônes à gauche de la description : recentrées verticalement sur le texte une fois sa taille définitive connue.
+  if (sideRow && roles.description && aLayers[roles.description]) {
+    var dd = aLayers[roles.description], nl = countLines(dd);
+    var mid = (dd.y - dd.height * 0.8 + dd.y + (nl - 1) * (dd.height + (dd.lineSpace || 0))) / 2;
+    var shiftY = Math.round(mid - (sideRow.minY + sideRow.maxY) / 2);
+    bodyLayerIds.forEach(function (id) { var L = aLayers[id]; if (L) L.y += shiftY; });
+  }
   // L'effet garde toujours la même taille que la description (même si celle-ci a été un peu réduite).
   if (roles.effect && aLayers[roles.effect] && roles.description && aLayers[roles.description]) {
     aLayers[roles.effect].height = aLayers[roles.description].height;
