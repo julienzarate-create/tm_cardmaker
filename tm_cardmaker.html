@@ -6873,7 +6873,7 @@ function flavorLineCount(text, tplKey, hasVP) {
 function updateFlavorInfo() {
   var el = $('imp-flavor-lines'), ta = $('imp-flavor'), tpl = $('imp-tpl');
   if (!el || !ta || !tpl) return;
-  var vpOn = $('imp-vp-on') && $('imp-vp-on').checked;
+  var vpOn = $('imp-vp-on') && $('imp-vp-on').checked && vpDrawn(st.fiche && st.fiche.vp);
   var n = flavorLineCount(ta.value.trim(), tpl.value, vpOn);
   el.textContent = n ? 'Sur la carte : ' + n + ' ligne' + (n > 1 ? 's' : '') + (n > 2 ? ' \u2014 raccourcis un peu pour passer sur 2 lignes' : '') : '';
   el.style.color = n > 2 ? '#ffb86b' : '';
@@ -7074,8 +7074,11 @@ function itemBox(it, H) {
   if (cat === 'tags') return { w: H * 0.95, h: H * 0.95 };
   return { w: H, h: H };
 }
+// Seuls les PV fixes et par ressource sont dessinés (pastille) ; les autres ne prennent pas de place.
+function vpDrawn(vp) { return !!(vp && (vp.kind === 'fixed' || vp.kind === 'per_resource')); }
 function itemGap(a, b) {
-  if (a.type === 'icon' && b.type === 'icon') return 0.16;
+  // Effets distincts côte à côte bien espacés (Julien) ; dans une même case de production, plus serrés.
+  if (a.type === 'icon' && b.type === 'icon') return a.production && b.production ? 0.16 : 0.45;
   // Signes isolés (-, +, OU, =) bien aérés comme sur les cartes ; nombre collé à son icône.
   if (a.type === 'number' && b.type === 'icon') return 0.08;
   var sym = (a.type === 'symbol' ? a : b);
@@ -7212,7 +7215,7 @@ function solveBodyLayout(e, roles, report) {
   var bt = BODY_TOP[e.template] || 700, topSide = bt + 12, topCenter = bt + 42;
   function topFor(x0, x1) { return (x1 > 290 && x0 < 540) ? topCenter : topSide; }
   var lim = ln ? ln.y - 12 : fl ? fl.y - fl.height - 10 : 1040;
-  var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(e.vp && vpP);
+  var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(vpDrawn(e.vp) && vpP);
   var vpLeft = hasVP ? vpP.x - 12 : 726, vpTop = hasVP ? vpP.y + 15 : 2000;
   var leftX = 90, rightX = 726;
   var dx0 = d ? d.x : 100, dw0 = d ? d.width : 550;
@@ -7349,7 +7352,7 @@ function buildCard(e) {
     if (roles.effect) {
       if (e.effect) {
         var ef = aLayers[roles.effect];
-        ef.data = e.effect; ef.width = Math.min(ef.width, 640);
+        ef.data = e.effect.replace(/(\d) (?=\S)/g, '$1\u00a0'); ef.width = Math.min(ef.width, 640);
         // Même police et même taille que la description du modèle.
         var dl = roles.description ? aLayers[roles.description] : null;
         if (dl) { ef.font = dl.font; ef.height = dl.height; ef.style = dl.style; ef.weight = dl.weight; ef.lineSpace = dl.lineSpace; }
@@ -7380,10 +7383,11 @@ function buildCard(e) {
     if (!roles.description) return;
     if (!e.description) { removeLayerById(roles.description); return; }
     var d = aLayers[roles.description];
-    d.data = e.description;
+    // Un nombre ne se sépare jamais de son unité en fin de ligne (« 6 M€ », « 2 titanes »...).
+    d.data = e.description.replace(/(\d) (?=\S)/g, '$1\u00a0');
     // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
     var vpPreset = (blockDefaults.VPs || [])[0];
-    if (e.vp && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
+    if (vpDrawn(e.vp) && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
   });
   step('Texte d’ambiance', function () {
     if (!roles.flavor) return;
@@ -7393,7 +7397,7 @@ function buildCard(e) {
     fl.data = e.flavor.replace(/\s*\.\s*$/, '').replace(/\.\.$/, '\u2026');
     // Avec des PV, le texte d'ambiance (et sa ligne) se décale à gauche pour finir avant la pastille.
     var vpP = (blockDefaults.VPs || [])[0];
-    if (e.vp && vpP && fl.justify === 'center') {
+    if (vpDrawn(e.vp) && vpP && fl.justify === 'center') {
       // À la hauteur du texte d'ambiance, le bord gauche visible de la pastille est à environ 12 % de sa largeur.
       var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
       if (fl.x + fl.width / 2 > rightEdge) {
