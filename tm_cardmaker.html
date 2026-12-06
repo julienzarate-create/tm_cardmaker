@@ -7207,6 +7207,14 @@ function placeBody(B, f, x, y) {
 }
 // Essaie plusieurs dispositions (icônes au-dessus, puis icônes à gauche de la description), en réduisant
 // seulement les icônes ; les textes gardent leur taille d'origine. Prend la première sans superposition.
+// Description centrée : lignes équilibrées (même nombre de lignes, largeur réduite) pour ne pas laisser
+// un mot seul sur la dernière ligne. Le centre ne bouge pas.
+function balanceCentered(d) {
+  if (!d || d.justify !== 'center' || !d.data) return;
+  var n = countLines(d), w = d.width;
+  while (w > 200) { d.width = w - 8; if (countLines(d) > n) break; w -= 8; }
+  d.width = w;
+}
 function solveBodyLayout(e, roles, report) {
   var d = roles.description ? aLayers[roles.description] : null;
   var fl = roles.flavor ? aLayers[roles.flavor] : null, ln = roles.line ? aLayers[roles.line] : null;
@@ -7218,10 +7226,11 @@ function solveBodyLayout(e, roles, report) {
   var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(vpDrawn(e.vp) && vpP);
   var vpLeft = hasVP ? vpP.x - 12 : 726, vpTop = hasVP ? vpP.y + 15 : 2000;
   var leftX = 90, rightX = 726;
-  var dx0 = d ? d.x : 100, dw0 = d ? d.width : 550;
+  // La description est centrée (x = centre) : on raisonne ici avec son bord gauche.
+  var dx0 = d ? (d.justify === 'center' ? d.x - d.width / 2 : d.x) : 100, dw0 = d ? d.width : 550;
   function descBox(x, w, top) {
     if (!d) return { top: top, bottom: top, lines: 0 };
-    d.x = x; d.width = w;
+    d.width = w;
     var n = countLines(d), lh = d.height + (d.lineSpace || 0);
     return { top: top, bottom: top + d.height * 0.75 + (n - 1) * lh + d.height * 0.25, lines: n };
   }
@@ -7258,7 +7267,7 @@ function solveBodyLayout(e, roles, report) {
   best = fit[0] || cands.slice().sort(function (a, b) { return a.over - b.over; })[0];
   }
   placeBody(B, best.f, best.x, best.y);
-  if (d) { d.x = best.dx; d.width = best.dw; d.y = Math.round(best.dtop + d.height * 0.75); }
+  if (d) { d.width = best.dw; d.x = Math.round(d.justify === 'center' ? best.dx + best.dw / 2 : best.dx); d.y = Math.round(best.dtop + d.height * 0.75); balanceCentered(d); }
   if (d && d.height < h0 && fit.length) report.push('Description réduite de ' + (h0 - d.height) + ' px pour que tout tienne sans superposition');
   if (!fit.length) report.push('Pas assez de place pour les icônes, la description et le texte d\u2019ambiance : raccourcis la description');
 }
@@ -7388,6 +7397,13 @@ function buildCard(e) {
     // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
     var vpPreset = (blockDefaults.VPs || [])[0];
     if (vpDrawn(e.vp) && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
+    // Description centrée (Julien), dans toute la zone libre : jusqu'au bord de la carte, ou jusqu'à la pastille PV.
+    if (d.justify === 'left') {
+      var right = vpDrawn(e.vp) && vpPreset ? Math.min(726, vpPreset.x - 12) : 726;
+      d.width = Math.max(d.width, right - d.x);
+      d.justify = 'center'; d.x = Math.round(d.x + d.width / 2);
+      balanceCentered(d);
+    }
   });
   step('Texte d’ambiance', function () {
     if (!roles.flavor) return;
