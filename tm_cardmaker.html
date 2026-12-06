@@ -6258,6 +6258,7 @@ function loadCompareImage(input) {
 .imp-muted { color: var(--muted); font-size: 11px; }
 .imp-ign { margin: 0 0 0 18px; color: var(--muted); }
 .imp-small { font-size: 11px; color: var(--muted); }
+.imp-reason { color: #ffd58a; margin: 2px 0 4px 22px; }
 #imp-banner { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1100; display: none;
   gap: 12px; align-items: center; max-width: 80vw; background: var(--navy); border: 1px solid var(--rust);
   border-radius: 8px; padding: 10px 14px; color: var(--text); font-size: 12px; box-shadow: 0 6px 30px rgba(0,0,0,0.6); }
@@ -6399,8 +6400,9 @@ function buildSchema() {
       cardType: { type: 'string', enum: ['green', 'blue', 'red', 'prelude', 'corporation', 'unknown'] },
       layout: { type: 'string', enum: ['normal', 'big_bottom', 'small_bottom', 'big_top', 'unknown'] },
       cost: nullable({ type: 'integer' }),
-      title: { type: 'object', additionalProperties: false, required: ['source', 'fr', 'short'],
-        properties: { source: { type: 'string' }, fr: { type: 'string' }, short: { type: 'string' } } },
+      title: { type: 'object', additionalProperties: false, required: ['source', 'fr', 'coherent', 'short', 'reason', 'shortFlavor'],
+        properties: { source: { type: 'string' }, fr: { type: 'string' }, coherent: { type: 'boolean' }, short: { type: 'string' },
+          reason: { type: 'string' }, shortFlavor: { type: 'string' } } },
       tags: { type: 'array', items: { type: 'string', enum: TAGS } },
       requirement: nullable({
         type: 'object', additionalProperties: false, required: ['mode', 'valueText', 'icons', 'source'],
@@ -6466,7 +6468,9 @@ function buildSystemPrompt() {
     '- cardType: green = automated project (green frame/banner), blue = active card (blue), red = event (red/orange), prelude, corporation (horizontal cards). layout: "normal" unless the illustration area is clearly larger at the bottom ("big_bottom"), smaller ("small_bottom") or the effect box is at the top with a large illustration ("big_top"); use "normal" when unsure.',
     '- cost: number in the top-left yellow box (null if none).',
     '- title: source = title as printed; fr = official French title if you know the card, else a faithful French translation. Do NOT uppercase, the app does it.',
-    '- title.short: for fan-made cards (not official ones: then ""), a second French title of your own that better matches what the card actually does, and is SHORT: ideally 18 characters or fewer, never more than 22, 1 to 3 words, punchy like official Terraforming Mars titles (e.g. "Comète", "Forêt protégée", "Mines de titane"). It may differ from the original title.',
+    '- title.coherent / short / reason / shortFlavor: for fan-made cards only (official cards: coherent=true, short="", reason="", shortFlavor=""). Act as a demanding card designer. First check whether the original title explains EVERY effect of the card (each icon row and rule: why an ocean, why the temperature, why a resource loss...) and matches the illustration. coherent = true only if it does.',
+    '  short = a French title of your own, SHORT so it keeps the native title size: ideally 18 characters or fewer, never more than 22, 1 to 3 words, punchy like official Terraforming Mars titles (e.g. "Comète", "Forêt protégée", "Mines de titane"). If the original title is not coherent, invent ONE fictional explanation that ties all the effects and the art together, and title it accordingly: it may be radically different from the original. Example: "Directed Sabotage Impact" (place an ocean, raise the temperature, remove up to 6 M€ from any player, art of an explosive impact) -> an ice comet deliberately diverted onto a rival: the ice gives the ocean, the impact heats Mars, the target loses money -> short "Comète déviée".',
+    '  reason = one short French sentence explaining how the proposed title justifies every effect (e.g. "La glace de la comète crée l\u2019océan, l\u2019impact réchauffe Mars, et la cible y perd des M€."). shortFlavor = a French flavor text that matches the proposed title and story, same rules as flavor (no final period, under 85 characters with VP, under 100 without), witty and in the tone of the game (e.g. "Un accident ? Personne ne pourra le prouver"); "" if the faithful flavor already fits the proposed title well.',
     '- tags: the round tag icons in the top-right corner, left to right, from the closed list only. An event card has the "event" tag (down arrow).',
     '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised: "+4 °C", "-10 °C", "6 %", "max 4 %", "3" (number before repeated icons), "" when only icons. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
     '- vp: victory points in the circle (usually a Mars planet) at the bottom right. fixed: value = number. per_resource: value = VP gained, per = how many resources per VP (1 if one each), resource = icon id. negative: value = absolute number. null if no VP.',
@@ -6741,7 +6745,11 @@ function sanitize(f) {
     cardType: ['green', 'blue', 'red', 'prelude', 'corporation'].indexOf(f.cardType) >= 0 ? f.cardType : 'unknown',
     layout: ['normal', 'big_bottom', 'small_bottom', 'big_top'].indexOf(f.layout) >= 0 ? f.layout : 'normal',
     cost: Number.isFinite(f.cost) ? Math.round(f.cost) : null,
-    title: (function (p) { var o = pair(p); o.short = String((p && p.short) || '').trim(); return o; })(f.title),
+    title: (function (p) {
+      var o = pair(p), g = function (k) { return String((p && p[k]) || '').trim(); };
+      o.short = g('short'); o.reason = g('reason'); o.shortFlavor = g('shortFlavor').replace(/\s*\.\s*$/, '');
+      o.coherent = !(p && p.coherent === false); return o;
+    })(f.title),
     tags: [], requirement: null, vp: null, effectAction: null,
     description: pair(f.description), flavor: pair(f.flavor),
     artPrompt: String(f.artPrompt || ''),
@@ -6865,7 +6873,7 @@ function flavorLineCount(text, tplKey, hasVP) {
 function updateFlavorInfo() {
   var el = $('imp-flavor-lines'), ta = $('imp-flavor'), tpl = $('imp-tpl');
   if (!el || !ta || !tpl) return;
-  var vpOn = $('imp-vp-on') && $('imp-vp-on').checked;
+  var vpOn = $('imp-vp-on') && $('imp-vp-on').checked && vpDrawn(st.fiche && st.fiche.vp);
   var n = flavorLineCount(ta.value.trim(), tpl.value, vpOn);
   el.textContent = n ? 'Sur la carte : ' + n + ' ligne' + (n > 1 ? 's' : '') + (n > 2 ? ' \u2014 raccourcis un peu pour passer sur 2 lignes' : '') : '';
   el.style.color = n > 2 ? '#ffb86b' : '';
@@ -6886,11 +6894,12 @@ function renderReview() {
   h.push('<div class="imp-row"><div class="imp-lab">Coût</div><input id="imp-cost" type="number" value="' + (f.cost == null ? '' : f.cost) + '">' +
     (u.indexOf('cost') >= 0 || f.cost == null ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>');
   var shortT = (!f.title.official && f.title.short && f.title.short.toLowerCase() !== f.title.fr.toLowerCase()) ? f.title.short : '';
-  var pickShort = shortT && !titleFits(f.title.fr) && titleFits(shortT);
+  var pickShort = shortT && (!f.title.coherent || (!titleFits(f.title.fr) && titleFits(shortT)));
   h.push('<div class="imp-row"><div class="imp-lab">Titre' + (f.title.official ? ' <span class="imp-ok">nom officiel VF</span>' : '') + '</div>' +
     '<div class="imp-cols"><div class="imp-src">' + esc(f.title.source) + '</div><div>' +
     (shortT ? '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(f.title.fr) + '"' + (pickShort ? '' : ' checked') + '> Traduction fidèle : <b>' + esc(f.title.fr) + '</b> <span class="imp-small">' + esc(titleFitLabel(f.title.fr)) + '</span></label><br>' +
-      '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(shortT) + '"' + (pickShort ? ' checked' : '') + '> Titre proposé : <b>' + esc(shortT) + '</b> <span class="imp-small">' + esc(titleFitLabel(shortT)) + '</span></label>' : '') +
+      '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(shortT) + '"' + (pickShort ? ' checked' : '') + '> Titre proposé : <b>' + esc(shortT) + '</b> <span class="imp-small">' + esc(titleFitLabel(shortT)) + '</span></label>' +
+      (f.title.reason ? '<div class="imp-small imp-reason">' + (f.title.coherent ? '' : '\u26A0 Le titre d\u2019origine n\u2019explique pas tous les effets. ') + 'Idée : ' + esc(f.title.reason) + '</div>' : '') : '') +
     '<input id="imp-title" value="' + esc(pickShort ? shortT : f.title.fr) + '"><div class="imp-small" id="imp-title-fit">' + esc(titleFitLabel(pickShort ? shortT : f.title.fr)) + '</div></div></div></div>');
   h.push('<div class="imp-row"><div class="imp-lab">Badges</div><div>' + (f.tags.length ? f.tags.map(function (t, i) {
     return '<label class="imp-chip"><input type="checkbox" data-tag="' + esc(t) + '" checked> ' + esc(iconLabel('tags/' + t)) + (i >= 3 ? ' (au-delà de 3, ignoré)' : '') + '</label>';
@@ -6914,7 +6923,10 @@ function renderReview() {
   }
   if (f.effectAction) h.push(textRow('imp-effect', f.effectAction.kind === 'action' ? 'Action' : 'Effet', f.effectAction, u.indexOf('effectAction') >= 0));
   h.push(textRow('imp-desc', 'Description', f.description, u.indexOf('description') >= 0));
-  h.push(textRow('imp-flavor', 'Texte d’ambiance', f.flavor, u.indexOf('flavor') >= 0));
+  var altFl = shortT && f.title.shortFlavor && f.title.shortFlavor !== f.flavor.fr ? f.title.shortFlavor : '';
+  var flPair = altFl && pickShort ? { source: f.flavor.source, fr: altFl } : f.flavor;
+  h.push(textRow('imp-flavor', 'Texte d’ambiance', flPair, u.indexOf('flavor') >= 0));
+  if (altFl) st.flavorChoices = { faithful: f.flavor.fr, proposed: altFl };
   if (f.artBox && st.sendCanvas) {
     h.push('<div class="imp-row"><div class="imp-lab">Illustration</div><label class="imp-chip"><input type="checkbox" id="imp-art-on" checked> Reprendre l\u2019illustration de la carte d\u2019origine</label>' +
       '<div><canvas id="imp-art-prev" style="max-width:260px;max-height:180px;border-radius:4px;margin-top:4px"></canvas></div></div>');
@@ -6929,6 +6941,12 @@ function renderReview() {
     var ta = $(id); if (!ta) return;
     ta.addEventListener('input', function () { $(id + '-warn').textContent = lexiconWarnings(ta.value).join(' · '); });
   });
+  if (altFl) {
+    var ta0 = $('imp-flavor'), box = document.createElement('div');
+    box.innerHTML = '<label class="imp-chip"><input type="radio" name="imp-fchoice" value="faithful"' + (pickShort ? '' : ' checked') + '> Traduction fidèle : <b>' + esc(f.flavor.fr) + '</b></label><br>' +
+      '<label class="imp-chip"><input type="radio" name="imp-fchoice" value="proposed"' + (pickShort ? ' checked' : '') + '> Assorti au titre proposé : <b>' + esc(altFl) + '</b></label>';
+    ta0.parentNode.insertBefore(box, ta0);
+  }
   var fw = $('imp-flavor-warn');
   if (fw) { var info = document.createElement('div'); info.id = 'imp-flavor-lines'; info.className = 'imp-small'; fw.parentNode.appendChild(info); }
   ['imp-flavor', 'imp-tpl', 'imp-vp-on'].forEach(function (id) {
@@ -6936,7 +6954,18 @@ function renderReview() {
   });
   if (document.fonts && document.fonts.load) document.fonts.load('italic bold 22px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
   document.querySelectorAll('input[name=imp-tchoice]').forEach(function (r) {
-    r.addEventListener('change', function () { $('imp-title').value = r.value; $('imp-title-fit').textContent = titleFitLabel(r.value); });
+    r.addEventListener('change', function () {
+      $('imp-title').value = r.value; $('imp-title-fit').textContent = titleFitLabel(r.value);
+      // Le texte d'ambiance suit le choix du titre (reste modifiable séparément).
+      var fr = document.querySelector('input[name=imp-fchoice][value=' + (r.value === shortT ? 'proposed' : 'faithful') + ']');
+      if (fr && !fr.checked) { fr.checked = true; fr.dispatchEvent(new Event('change')); }
+    });
+  });
+  document.querySelectorAll('input[name=imp-fchoice]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var ta = $('imp-flavor'); ta.value = st.flavorChoices[r.value];
+      ta.dispatchEvent(new Event('input'));
+    });
   });
   $('imp-title').addEventListener('input', function () { $('imp-title-fit').textContent = titleFitLabel($('imp-title').value); });
   var prev = $('imp-art-prev');
@@ -7045,8 +7074,11 @@ function itemBox(it, H) {
   if (cat === 'tags') return { w: H * 0.95, h: H * 0.95 };
   return { w: H, h: H };
 }
+// Seuls les PV fixes et par ressource sont dessinés (pastille) ; les autres ne prennent pas de place.
+function vpDrawn(vp) { return !!(vp && (vp.kind === 'fixed' || vp.kind === 'per_resource')); }
 function itemGap(a, b) {
-  if (a.type === 'icon' && b.type === 'icon') return 0.16;
+  // Effets distincts côte à côte bien espacés (Julien) ; dans une même case de production, plus serrés.
+  if (a.type === 'icon' && b.type === 'icon') return a.production && b.production ? 0.16 : 0.45;
   // Signes isolés (-, +, OU, =) bien aérés comme sur les cartes ; nombre collé à son icône.
   if (a.type === 'number' && b.type === 'icon') return 0.08;
   var sym = (a.type === 'symbol' ? a : b);
@@ -7175,6 +7207,14 @@ function placeBody(B, f, x, y) {
 }
 // Essaie plusieurs dispositions (icônes au-dessus, puis icônes à gauche de la description), en réduisant
 // seulement les icônes ; les textes gardent leur taille d'origine. Prend la première sans superposition.
+// Description centrée : lignes équilibrées (même nombre de lignes, largeur réduite) pour ne pas laisser
+// un mot seul sur la dernière ligne. Le centre ne bouge pas.
+function balanceCentered(d) {
+  if (!d || d.justify !== 'center' || !d.data) return;
+  var n = countLines(d), w = d.width;
+  while (w > 200) { d.width = w - 8; if (countLines(d) > n) break; w -= 8; }
+  d.width = w;
+}
 function solveBodyLayout(e, roles, report) {
   var d = roles.description ? aLayers[roles.description] : null;
   var fl = roles.flavor ? aLayers[roles.flavor] : null, ln = roles.line ? aLayers[roles.line] : null;
@@ -7183,13 +7223,14 @@ function solveBodyLayout(e, roles, report) {
   var bt = BODY_TOP[e.template] || 700, topSide = bt + 12, topCenter = bt + 42;
   function topFor(x0, x1) { return (x1 > 290 && x0 < 540) ? topCenter : topSide; }
   var lim = ln ? ln.y - 12 : fl ? fl.y - fl.height - 10 : 1040;
-  var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(e.vp && vpP);
+  var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(vpDrawn(e.vp) && vpP);
   var vpLeft = hasVP ? vpP.x - 12 : 726, vpTop = hasVP ? vpP.y + 15 : 2000;
   var leftX = 90, rightX = 726;
-  var dx0 = d ? d.x : 100, dw0 = d ? d.width : 550;
+  // La description est centrée (x = centre) : on raisonne ici avec son bord gauche.
+  var dx0 = d ? (d.justify === 'center' ? d.x - d.width / 2 : d.x) : 100, dw0 = d ? d.width : 550;
   function descBox(x, w, top) {
     if (!d) return { top: top, bottom: top, lines: 0 };
-    d.x = x; d.width = w;
+    d.width = w;
     var n = countLines(d), lh = d.height + (d.lineSpace || 0);
     return { top: top, bottom: top + d.height * 0.75 + (n - 1) * lh + d.height * 0.25, lines: n };
   }
@@ -7226,7 +7267,7 @@ function solveBodyLayout(e, roles, report) {
   best = fit[0] || cands.slice().sort(function (a, b) { return a.over - b.over; })[0];
   }
   placeBody(B, best.f, best.x, best.y);
-  if (d) { d.x = best.dx; d.width = best.dw; d.y = Math.round(best.dtop + d.height * 0.75); }
+  if (d) { d.width = best.dw; d.x = Math.round(d.justify === 'center' ? best.dx + best.dw / 2 : best.dx); d.y = Math.round(best.dtop + d.height * 0.75); balanceCentered(d); }
   if (d && d.height < h0 && fit.length) report.push('Description réduite de ' + (h0 - d.height) + ' px pour que tout tienne sans superposition');
   if (!fit.length) report.push('Pas assez de place pour les icônes, la description et le texte d\u2019ambiance : raccourcis la description');
 }
@@ -7320,7 +7361,7 @@ function buildCard(e) {
     if (roles.effect) {
       if (e.effect) {
         var ef = aLayers[roles.effect];
-        ef.data = e.effect; ef.width = Math.min(ef.width, 640);
+        ef.data = e.effect.replace(/(\d) (?=\S)/g, '$1\u00a0'); ef.width = Math.min(ef.width, 640);
         // Même police et même taille que la description du modèle.
         var dl = roles.description ? aLayers[roles.description] : null;
         if (dl) { ef.font = dl.font; ef.height = dl.height; ef.style = dl.style; ef.weight = dl.weight; ef.lineSpace = dl.lineSpace; }
@@ -7351,10 +7392,18 @@ function buildCard(e) {
     if (!roles.description) return;
     if (!e.description) { removeLayerById(roles.description); return; }
     var d = aLayers[roles.description];
-    d.data = e.description;
+    // Un nombre ne se sépare jamais de son unité en fin de ligne (« 6 M€ », « 2 titanes »...).
+    d.data = e.description.replace(/(\d) (?=\S)/g, '$1\u00a0');
     // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
     var vpPreset = (blockDefaults.VPs || [])[0];
-    if (e.vp && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
+    if (vpDrawn(e.vp) && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
+    // Description centrée (Julien), dans toute la zone libre : jusqu'au bord de la carte, ou jusqu'à la pastille PV.
+    if (d.justify === 'left') {
+      var right = vpDrawn(e.vp) && vpPreset ? Math.min(726, vpPreset.x - 12) : 726;
+      d.width = Math.max(d.width, right - d.x);
+      d.justify = 'center'; d.x = Math.round(d.x + d.width / 2);
+      balanceCentered(d);
+    }
   });
   step('Texte d’ambiance', function () {
     if (!roles.flavor) return;
@@ -7364,7 +7413,7 @@ function buildCard(e) {
     fl.data = e.flavor.replace(/\s*\.\s*$/, '').replace(/\.\.$/, '\u2026');
     // Avec des PV, le texte d'ambiance (et sa ligne) se décale à gauche pour finir avant la pastille.
     var vpP = (blockDefaults.VPs || [])[0];
-    if (e.vp && vpP && fl.justify === 'center') {
+    if (vpDrawn(e.vp) && vpP && fl.justify === 'center') {
       // À la hauteur du texte d'ambiance, le bord gauche visible de la pastille est à environ 12 % de sa largeur.
       var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
       if (fl.x + fl.width / 2 > rightEdge) {
