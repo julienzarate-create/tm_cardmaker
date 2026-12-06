@@ -6467,6 +6467,7 @@ function buildSystemPrompt() {
     '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised: "+4 °C", "-10 °C", "6 %", "max 4 %", "3" (number before repeated icons), "" when only icons. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
     '- vp: victory points in the circle (usually a Mars planet) at the bottom right. fixed: value = number. per_resource: value = VP gained, per = how many resources per VP (1 if one each), resource = icon id. negative: value = absolute number. null if no VP.',
     '- effectAction: only the text starting with Effect:/Action: (blue cards). fr must start with "Effet : " or "Action : ".',
+    '- description: keep the French concise (same rules, no padding words) so it fits the card at its normal size, especially when the card also has icon rows.',
     '- description: the other rules text (often in parentheses, often starting with Requires). Keep parentheses as printed. Do not repeat the effect/action text here.',
     '- flavor: the italic lore text. Fix obvious source typos in the French. The French flavor must fit in 2 short lines on the card: keep it under 85 characters (under 100 if the card has no VP). Rephrase freely and naturally to reach that length while keeping the meaning and tone; never leave a single word alone on a last line.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
@@ -6991,7 +6992,6 @@ function itemBox(it, H) {
   if (it.type !== 'icon') {
     var v = it.value;
     if (v === '/') return { w: H * 35 / 93, h: H, src: 'misc/bar' };
-    if (v === ':') return { w: H * 0.6 * 11 / 55, h: H * 0.6, src: 'misc/colon' };
     if (v === '*') return { w: H * 0.5, h: H * 0.5, src: 'misc/asterisc' };
     if (v === 'arrow') return { w: H * 0.6 * 116 / 55, h: H * 0.6, src: 'misc/arrow' };
     var th = Math.round(H * (it.type === 'number' ? 0.6 : 0.55)), txt = v === 'OR' ? 'OU' : v;
@@ -7100,7 +7100,7 @@ function buildBody(rows, tplKey, roles, report) {
   });
   bodyLayerIds = [];
   if (!bodyRows.length) return null;
-  var top = (BODY_TOP[tplKey] || 700) + 42;
+  var top = (BODY_TOP[tplKey] || 700) + 34;
   var H = bodyRows.length > 1 ? 76 : 92;
   bodyRows.forEach(function (row) { while (H > 44 && rowWidth(row.items, H) > BODY_MAX_W) H -= 4; });
   var y = top;
@@ -7181,21 +7181,43 @@ function buildCard(e) {
       var nativeY = d.y, lim = roles.line && aLayers[roles.line] ? aLayers[roles.line].y - 12 : 1000;
       d.y = Math.max(d.y, Math.round(bodyBottom + 16 + d.height * 0.8));
       var lines = countLines(d), dBot = d.y + (lines - 1) * (d.height + (d.lineSpace || 0));
-      // Pas la place en dessous : une seule ligne d'icônes étroite passe à gauche, la description à sa droite
-      // (comme sur les cartes officielles).
-      if (dBot > lim && bodyLayerIds.length) {
-        var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      function bounds() {
+        var b = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
         bodyLayerIds.forEach(function (id) {
           var L = aLayers[id]; if (!L) return;
           var lx = L.type === 'text' ? L.x - L.width / 2 : L.x, rx = L.type === 'text' ? L.x + L.width / 2 : L.x + L.width;
           var ty = L.type === 'text' ? L.y - L.height * 0.75 : L.y, by = L.type === 'text' ? L.y : L.y + L.height;
-          minX = Math.min(minX, lx); maxX = Math.max(maxX, rx); minY = Math.min(minY, ty); maxY = Math.max(maxY, by);
+          b.minX = Math.min(b.minX, lx); b.maxX = Math.max(b.maxX, rx); b.minY = Math.min(b.minY, ty); b.maxY = Math.max(b.maxY, by);
         });
+        return b;
+      }
+      function scaleBody(f, ox, oy) {
+        bodyLayerIds.forEach(function (id) {
+          var L = aLayers[id]; if (!L) return;
+          L.x = ox + (L.x - ox) * f; L.y = oy + (L.y - oy) * f;
+          L.width = Math.round(L.width * f); L.height = Math.round(L.height * f);
+          if (L.obgSize) L.obgSize = Math.max(3, Math.round(L.obgSize * f));
+        });
+      }
+      // 1) Les icônes rétrécissent (jusqu'à 65 %) pour laisser la description à sa taille d'origine en dessous.
+      if (dBot > lim && bodyLayerIds.length) {
+        var b0 = bounds(), rh = b0.maxY - b0.minY, f0 = (rh - (dBot - lim)) / rh;
+        if (f0 >= 0.65) {
+          var cx = (b0.minX + b0.maxX) / 2;
+          bodyLayerIds.forEach(function (id) { var L = aLayers[id]; if (L) L.x = L.x; });
+          scaleBody(f0, cx, b0.minY);
+          d.y -= Math.round(rh * (1 - f0)); dBot = lim;
+        }
+      }
+      // 2) Sinon : une seule ligne d'icônes étroite passe à gauche, la description à sa droite
+      // (comme sur les cartes officielles).
+      if (dBot > lim && bodyLayerIds.length) {
+        var bb = bounds(), minX = bb.minX, maxX = bb.maxX, minY = bb.minY, maxY = bb.maxY;
         var rowW = maxX - minX, vpP2 = (blockDefaults.VPs || [])[0];
-        var rightLim = e.vp && vpP2 ? vpP2.x - 12 : 726, leftX = d.x - 10, minDescW = 240;
-        // Les icônes peuvent rétrécir jusqu'à 60 % pour laisser au moins 240 px à la description.
+        var rightLim = e.vp && vpP2 ? vpP2.x - 12 : 726, leftX = d.x - 10, minDescW = 300;
+        // Les icônes peuvent rétrécir jusqu'à 50 % pour laisser au moins 300 px à la description.
         var f = Math.min(1, (rightLim - minDescW - 24 - leftX) / rowW);
-        if (f >= 0.6) {
+        if (f >= 0.5) {
           bodyLayerIds.forEach(function (id) {
             var L = aLayers[id]; if (!L) return;
             if (L.type === 'text') { L.x = minX + (L.x - minX) * f; L.y = minY + (L.y - minY) * f; L.height = Math.round(L.height * f); L.width = Math.round(L.width * f); }
@@ -7242,10 +7264,10 @@ function buildCard(e) {
       }
     }
     // Sur 2 lignes ou plus, le texte remonte (la dernière ligne reste à sa place d'origine), la ligne aussi.
-    // Si le bas de carte déborde, seule la description rétrécit un peu (jusqu'à -8 px) ; le texte d'ambiance garde sa taille.
+    // Les tailles de texte restent toujours celles du modèle (choix de Julien) : en cas de chevauchement, un message le signale.
     var d = roles.description ? aLayers[roles.description] : null;
     var baseY = fl.y, baseLineY = ln ? ln.y : 0, dH = d ? d.height : 0, fH = fl.height;
-    for (var shrink = 0; shrink <= 8; shrink++) {
+    for (var shrink = 0; shrink <= 0; shrink++) {
       if (d) d.height = dH - shrink;
       var shift = (countLines(fl) - 1) * (fl.height + (fl.lineSpace || 0));
       fl.y = baseY - shift; if (ln) ln.y = baseLineY - shift;
@@ -7253,7 +7275,7 @@ function buildCard(e) {
       var dBottom = d.y + (countLines(d) - 1) * (d.height + (d.lineSpace || 0)) + 8;
       var top = ln ? ln.y - 4 : fl.y - fl.height;
       if (dBottom <= top) break;
-      if (shrink === 8) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
+      if (shrink === 0) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
     }
   });
   if (e.req) step('Prérequis', function () {
