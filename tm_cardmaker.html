@@ -6950,27 +6950,24 @@ function buildCard(e) {
       // À la hauteur du texte d'ambiance, le bord gauche visible de la pastille est à environ 12 % de sa largeur.
       var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
       if (fl.x + fl.width / 2 > rightEdge) {
-        // Toujours le moins de lignes possible : on essaie un bord gauche un peu plus à gauche (100 puis 90)
-        // et une police plus petite d'au plus 2 px ; à nombre de lignes égal, on garde la plus grande police
-        // puis le bord le plus à droite.
-        var h0 = fl.height, best = null;
-        [0, 1, 2].forEach(function (dh) {
-          [100, 90].forEach(function (left) {
-            fl.height = h0 - dh; fl.width = rightEdge - left;
-            var n = countLines(fl);
-            if (!best || n < best.n) best = { n: n, h: fl.height, left: left };
-          });
+        // Toujours le moins de lignes possible, sans jamais toucher à la police native :
+        // on essaie un bord gauche un peu plus à gauche (100 puis 90), en gardant le plus à droite à égalité.
+        var best = null;
+        [100, 90].forEach(function (left) {
+          fl.width = rightEdge - left;
+          var n = countLines(fl);
+          if (!best || n < best.n) best = { n: n, left: left };
         });
-        fl.height = best.h; fl.width = rightEdge - best.left; fl.x = Math.round((best.left + rightEdge) / 2);
+        fl.width = rightEdge - best.left; fl.x = Math.round((best.left + rightEdge) / 2);
         if (ln) ln.x = Math.round(fl.x - ln.len / 2);
       }
     }
     // Sur 2 lignes ou plus, le texte remonte (la dernière ligne reste à sa place d'origine), la ligne aussi.
-    // Si le bas de carte déborde sur la description, les deux textes rétrécissent un peu (jusqu'à -4 px).
+    // Si le bas de carte déborde, seule la description rétrécit un peu (jusqu'à -4 px) ; le texte d'ambiance garde sa taille.
     var d = roles.description ? aLayers[roles.description] : null;
     var baseY = fl.y, baseLineY = ln ? ln.y : 0, dH = d ? d.height : 0, fH = fl.height;
     for (var shrink = 0; shrink <= 4; shrink++) {
-      fl.height = fH - shrink; if (d) d.height = dH - shrink;
+      if (d) d.height = dH - shrink;
       var shift = (countLines(fl) - 1) * (fl.height + (fl.lineSpace || 0));
       fl.y = baseY - shift; if (ln) ln.y = baseLineY - shift;
       if (!d) break;
@@ -7058,7 +7055,8 @@ function buildCard(e) {
       if (e.vp.per > 1) {
         txt = addTextBox(String(e.vp.per));
         txt.font = 'Prototype'; txt.color = '#000000'; txt.justify = 'center';
-        txt.height = Math.round(S * 0.36); txt.width = Math.round(S * 0.3);
+        // Dénominateur plus petit que le « 1 » : un gros point pour plusieurs petites ressources.
+        txt.height = Math.round(S * 0.27); txt.width = Math.round(S * 0.3);
         var mctx = document.createElement('canvas').getContext('2d');
         mctx.font = 'normal normal ' + txt.height + 'px Prototype';
         txtW = mctx.measureText(txt.data).width;
