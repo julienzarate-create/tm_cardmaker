@@ -170,6 +170,12 @@ body {
   font-size: 11px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; transition: all 0.15s;
 }
 .new-btn:hover { filter: brightness(1.1); }
+.home-row { display: flex; gap: 6px; margin: 10px; }
+.home-row .new-btn { margin: 0; flex: 1; }
+.home-btn { padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+.home-btn:hover { border-color: var(--rust); background: var(--mars); color: #fff; }
+#start-back { display: none; margin-bottom: 18px; }
 .sb-sec { border-bottom: 1px solid var(--border); }
 .sb-sec-btn {
   display: flex; align-items: center; justify-content: space-between;
@@ -757,10 +763,12 @@ input[type=number] { width: auto; }
     <div class="start-title">TM Card Maker<span>Terraforming Mars — Outil Fan Made</span></div>
   </div>
   <p class="start-sub">Crée tes propres cartes pour Terraforming Mars</p>
+  <button class="sbtn sbtn-primary" id="start-back" onclick="hideStart()">↩ Revenir à la carte en cours</button>
   <div class="start-actions">
     <button class="sbtn sbtn-ghost" onclick="startLoad()">📂 Charger un projet</button>
     <button class="sbtn sbtn-ghost imp-open">📷 Importer une carte</button>
     <button class="sbtn sbtn-ghost eq-open">⚖️ Équilibrer une carte</button>
+    <button class="sbtn sbtn-ghost gen-open">🎲 Générer une carte</button>
   </div>
   <div class="tpl-label">Choisir un type de carte</div>
   <div class="tpl-grid">
@@ -819,6 +827,7 @@ input[type=number] { width: auto; }
 <header id="topbar">
   <button class="mbtn" onclick="toggleSB()">☰</button>
   <span class="mtitle">TM Card Maker</span>
+  <button class="undo-btn" onclick="showStart()" title="Accueil" style="width:34px;flex:none;">🏠</button>
   <button id="btn-undo-top" class="undo-btn" onclick="undo()" disabled style="width:34px;flex:none;">↩</button>
   <button id="btn-redo-top" class="undo-btn" onclick="redo()" disabled style="width:34px;flex:none;">↪</button>
 </header>
@@ -841,7 +850,10 @@ input[type=number] { width: auto; }
     <input type="range" id="zoom-slider" min="30" max="200" value="102" step="1" oninput="applyZoomSlider(this.value)">
     <span id="zoom-label">102%</span>
   </div>
-  <button class="new-btn" onclick="showStart()">＋ Nouvelle carte</button>
+  <div class="home-row">
+    <button class="home-btn" onclick="showStart()" title="Revenir à l’écran d’accueil (charger un projet, importer, équilibrer, générer)">🏠 Accueil</button>
+    <button class="new-btn" onclick="showStart()">＋ Nouvelle carte</button>
+  </div>
 
   <div class="sb-sec">
     <button class="sb-sec-btn" onclick="toggleSec(this,'sf')">Fichier <span class="arr">▼</span></button>
@@ -850,6 +862,7 @@ input[type=number] { width: auto; }
       <a onclick="clickLoadNewProject()" href="#" class="sb-item">📂 Ouvrir projet</a>
       <a href="#" class="sb-item imp-open">📷 Importer une carte (image)</a>
       <a href="#" class="sb-item eq-open">⚖️ Équilibrage de la carte</a>
+      <a href="#" class="sb-item gen-open">🎲 Générateur de cartes</a>
       <a onclick="clickSaveProject()" href="#" class="sb-item">📦 Exporter projet</a>
       <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
     </div>
@@ -2237,7 +2250,12 @@ function cancelFontOverlay() { closeOverlay("fontoverlay"); }
 // ============================================================
 // SIDEBAR
 // ============================================================
-function showStart() { document.getElementById("start-screen").style.display = "flex"; }
+function showStart() {
+  // Le bouton « Revenir à la carte en cours » n'apparaît que si une carte est ouverte.
+  var back = document.getElementById("start-back");
+  if (back) back.style.display = (typeof aLayers !== "undefined" && Object.keys(aLayers).length > 0) ? "inline-block" : "none";
+  document.getElementById("start-screen").style.display = "flex";
+}
 function hideStart() { document.getElementById("start-screen").style.display = "none"; }
 
 function startTemplate(name) {
@@ -7637,7 +7655,13 @@ window.TMImport = { sanitize: sanitize, buildCard: buildCard, templateKey: templ
      ============================================================ -->
 <style>
 #eq-overlay { z-index: 1100; }
-#eq-overlay .modal { width: min(920px, 94vw); max-height: 92vh; overflow-y: auto; }
+#eq-overlay .modal { width: min(1180px, 96vw); max-height: 94vh; overflow-y: auto; }
+.eq-layout { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 18px; align-items: start; }
+.eq-layout.no-prev { grid-template-columns: 1fr; }
+.eq-layout.no-prev #eq-preview { display: none; }
+#eq-preview { position: sticky; top: 0; }
+#eq-preview canvas, #eq-preview img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.6); display: block; }
+@media (max-width: 760px) { .eq-layout { grid-template-columns: 1fr; } #eq-preview { position: static; max-width: 300px; margin: 0 auto; } }
 #eq-overlay details { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
 #eq-overlay summary { cursor: pointer; color: var(--gold); font-size: 12px; font-weight: 700; }
 #eq-overlay select, #eq-overlay input[type=password] { width: 100%; padding: 6px 9px; background: #0a1828; border: 1px solid var(--border);
@@ -7682,7 +7706,7 @@ window.TMImport = { sanitize: sanitize, buildCard: buildCard, templateKey: templ
       <p>Claude analyse la carte… (environ 20 à 60 secondes)</p>
       <button class="btn btn-g" type="button" id="eq-cancel">Annuler</button>
     </div>
-    <div id="eq-step-result" style="display:none"><div id="eq-result"></div></div>
+    <div id="eq-step-result" style="display:none"><div class="eq-layout no-prev" id="eq-layout"><div id="eq-preview"></div><div id="eq-result"></div></div></div>
     <div id="eq-status"></div>
     <div class="mact">
       <button class="btn btn-g" type="button" id="eq-again" style="display:none">Analyser une autre carte</button>
@@ -7798,7 +7822,22 @@ function buildSystemPrompt() {
   ].join('\n');
 }
 
-var st = { abort: null, result: null, calc: null };
+var st = { abort: null, result: null, calc: null, preview: null };
+// Aperçu affiché à gauche des critiques : copie du dessin de la carte en cours, ou l'image choisie.
+function snapshotCurrent() {
+  var c = $('cmcanvas'), k = Math.min(1, 720 / Math.max(c.width, c.height)), o = document.createElement('canvas');
+  o.width = Math.round(c.width * k); o.height = Math.round(c.height * k);
+  o.getContext('2d').drawImage(c, 0, 0, o.width, o.height);
+  return o;
+}
+function showPreview() {
+  var box = $('eq-preview'), lay = $('eq-layout');
+  box.innerHTML = '';
+  if (!st.preview) { lay.classList.add('no-prev'); return; }
+  if (typeof st.preview === 'string') { var im = new Image(); im.src = st.preview; im.alt = 'Carte analysée'; box.appendChild(im); }
+  else box.appendChild(st.preview);
+  lay.classList.remove('no-prev');
+}
 function status(msg, isErr) { var el = $('eq-status'); if (!el) return; el.textContent = msg || ''; el.style.color = isErr ? '#ff8a7a' : ''; }
 function showStep(name) {
   ['pick', 'busy', 'result'].forEach(function (n) { var el = $('eq-step-' + n); if (el) el.style.display = (n === name) ? '' : 'none'; });
@@ -8133,6 +8172,7 @@ function renderResult(r, c) {
 
   var box = $('eq-result');
   box.innerHTML = h.join('');
+  showPreview();
   box.querySelectorAll('[data-eq-cost]').forEach(function (b) { b.onclick = function () { applyCost(Number(b.getAttribute('data-eq-cost'))); }; });
 }
 
@@ -8148,17 +8188,335 @@ function init() {
     var src = { b64: null, text: currentCardText() };
     // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
     try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
+    try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
     analyze(src);
   };
   $('eq-file').onchange = function () {
     var f = this.files[0]; this.value = '';
     if (!f) return;
-    fileB64(f).then(function (b64) { analyze({ b64: b64, text: '' }); }, function (e) { status(e.message, true); });
+    fileB64(f).then(function (b64) { st.preview = 'data:image/jpeg;base64,' + b64; analyze({ b64: b64, text: '' }); }, function (e) { status(e.message, true); });
   };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { compute: compute, sanitize: sanitize, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
-  render: function (r) { st.result = sanitize(r); st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
+  render: function (r, preview) { st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
+})();
+</script>
+
+<!-- ============================================================
+     GÉNÉRATEUR DE CARTES ALÉATOIRES
+     Claude invente une carte complète (même fiche que l'import), le coût
+     est fixé par le calcul du bouton « Équilibrage ». Pas d'image générée :
+     seulement le prompt Midjourney. Historique gardé dans ce navigateur.
+     ============================================================ -->
+<style>
+#gen-overlay { z-index: 1100; }
+#gen-overlay .modal { width: min(1180px, 96vw); max-height: 94vh; overflow-y: auto; }
+#gen-overlay details { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
+#gen-overlay summary { cursor: pointer; color: var(--gold); font-size: 12px; font-weight: 700; }
+#gen-overlay select, #gen-overlay input[type=password], #gen-overlay input[type=text], #gen-overlay input[type=number] {
+  width: 100%; padding: 6px 9px; background: #0a1828; border: 1px solid var(--border); border-radius: 4px;
+  color: var(--text); font-size: 13px; font-family: "Roboto", sans-serif; margin-bottom: 4px; }
+.gen-locks { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 12px; margin-bottom: 10px; }
+.gen-locks label { font-size: 11px; color: var(--gold); font-weight: 700; display: block; margin-bottom: 3px; }
+#gen-status { min-height: 18px; font-size: 12px; color: var(--muted); margin: 8px 0; }
+.gen-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.gen-filter { font-size: 11px; color: var(--muted); margin-left: auto; }
+.gen-filter input { width: auto !important; margin: 0 4px 0 0; vertical-align: middle; }
+#gen-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.gen-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.03); font-size: 12px; color: var(--text); display: flex; flex-direction: column; }
+.gen-card.kept { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.gen-head { padding: 8px 10px; display: flex; gap: 8px; align-items: center; }
+.gen-cost { flex: none; width: 34px; height: 34px; border-radius: 6px; background: #f2c230; color: #222; font-weight: 800; font-size: 16px;
+  display: flex; align-items: center; justify-content: center; font-family: "Montserrat", sans-serif; }
+.gen-title { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.03em; color: #fff; line-height: 1.2; }
+.gen-t-green { background: linear-gradient(135deg, #2f7d32, #1b4d1e); }
+.gen-t-blue { background: linear-gradient(135deg, #1f5f9e, #12385d); }
+.gen-t-red { background: linear-gradient(135deg, #a3341f, #5e1a0f); }
+.gen-t-prelude { background: linear-gradient(135deg, #b06a2c, #5e3412); }
+.gen-t-corporation { background: linear-gradient(135deg, #5b5b6b, #2b2b36); }
+.gen-body { padding: 8px 10px; flex: 1; }
+.gen-body p { margin: 0 0 6px; color: var(--text); font-size: 12px; }
+.gen-meta { color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+.gen-flavor { font-style: italic; color: var(--muted) !important; }
+.gen-verdict { font-size: 11px; border-radius: 4px; padding: 3px 7px; display: inline-block; margin-bottom: 6px; }
+.gen-v-ok { background: #1f5a2c; color: #b6f0c0; } .gen-v-warn { background: #7a4a00; color: #ffd28a; } .gen-v-bad { background: #6e1d14; color: #ffb4a8; } .gen-v-none { background: #333; color: #ccc; }
+.gen-prompt { font-size: 10px; color: var(--muted); background: rgba(0,0,0,0.25); border-radius: 4px; padding: 5px 7px; margin-top: 4px; word-break: break-word; }
+.gen-actions { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid var(--border); }
+.gen-actions .btn { padding: 4px 9px; font-size: 11px; }
+</style>
+<div class="overlay hidden" id="gen-overlay">
+  <div class="modal">
+    <h3>🎲 GÉNÉRATEUR DE CARTES</h3>
+    <p>Bloque ce que tu veux (ou rien), puis clique sur « Générer » autant de fois que tu veux. Claude invente la carte, le coût est calculé avec le barème d’équilibrage. Les cartes restent dans l’historique ci-dessous, même si tu fermes le site.</p>
+    <details id="gen-settings">
+      <summary>Réglages : clé API et modèle (les mêmes que pour l’import)</summary>
+      <input id="gen-key" type="password" autocomplete="off" placeholder="sk-ant-...">
+      <select id="gen-model"></select>
+      <p class="eq-muted" id="gen-stats" style="margin-top:6px"></p>
+    </details>
+    <div class="gen-locks">
+      <div><label for="gen-type">Type de carte</label><select id="gen-type">
+        <option value="">Aléatoire</option><option value="green">Verte (automatique)</option><option value="red">Rouge (événement)</option>
+        <option value="blue">Bleue (action ou effet)</option><option value="prelude">Prélude</option><option value="corporation">Corporation</option></select></div>
+      <div><label for="gen-tag1">Badge 1</label><select id="gen-tag1" class="gen-tag"></select></div>
+      <div><label for="gen-tag2">Badge 2</label><select id="gen-tag2" class="gen-tag"></select></div>
+      <div><label for="gen-maxcost">Coût maximum</label><input id="gen-maxcost" type="number" min="0" max="60" placeholder="libre"></div>
+      <div><label for="gen-exp">Extension</label><select id="gen-exp">
+        <option value="">Toutes</option><option>Jeu de base</option><option>Prélude</option><option>Vénus</option><option>Colonies</option>
+        <option>Turmoil</option><option>Lune</option><option>Pathfinders</option><option>Underworld</option></select></div>
+      <div style="grid-column: span 2"><label for="gen-theme">Idée ou thème (facultatif)</label><input id="gen-theme" type="text" placeholder="ex. volcans, commerce avec Titan, microbes des glaces…"></div>
+    </div>
+    <div class="gen-bar">
+      <button class="btn btn-p" type="button" id="gen-go">🎲 Générer une carte</button>
+      <button class="btn btn-g" type="button" id="gen-cancel" style="display:none">Annuler</button>
+      <span class="gen-filter"><label><input type="checkbox" id="gen-only-kept">Seulement les cartes gardées ⭐</label></span>
+    </div>
+    <div id="gen-status"></div>
+    <div id="gen-list"></div>
+    <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
+  </div>
+</div>
+<script>
+(function () {
+'use strict';
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function S() { return (window.TMImport && window.TMImport.shared) || null; }
+var LS_HIST = 'tm_gen_history', MAX_HIST = 80;
+var TAG_FR = { building: 'Construction', space: 'Espace', science: 'Science', power: 'Énergie', earth: 'Terre', jovian: 'Jovien', venus: 'Vénus',
+  plant: 'Plante', microbe: 'Microbe', animal: 'Animal', city: 'Cité', event: 'Événement', wild: 'Joker', moon: 'Lune', mars: 'Mars' };
+var TYPE_FR = { green: 'Verte', red: 'Rouge', blue: 'Bleue', prelude: 'Prélude', corporation: 'Corporation' };
+var KIND_OF = { green: 'automated', red: 'event', blue: 'active', prelude: 'prelude', corporation: 'corporation' };
+// Pistes d'inspiration tirées au hasard quand aucun thème n'est donné, pour varier les cartes.
+var SPARKS = ['volcans', 'calottes polaires', 'tempêtes de poussière', 'satellites de Jupiter', 'commerce avec la Terre', 'bactéries extrêmophiles',
+  'ascenseur spatial', 'mines d’astéroïdes', 'serres géantes', 'politique martienne', 'tourisme spatial', 'énergie géothermique', 'lichens',
+  'cités sous dôme', 'comètes', 'nuages de Vénus', 'colonies lunaires', 'recherche scientifique', 'robots autonomes', 'océans souterrains',
+  'élevage', 'aimants planétaires', 'contrebande', 'cartographie', 'médias', 'banques', 'lanceurs réutilisables', 'phytoplancton', 'Phobos', 'Titan'];
+
+var st = { abort: null, busy: false };
+function hist() { try { var h = JSON.parse(lsGet(LS_HIST) || '[]'); return Array.isArray(h) ? h : []; } catch (e) { return []; } }
+function saveHist(h) {
+  // Si le navigateur manque de place, on retire les plus anciennes cartes non gardées.
+  while (!lsSet(LS_HIST, JSON.stringify(h)) && h.length) {
+    var i = -1; for (var j = h.length - 1; j >= 0; j--) if (!h[j].kept) { i = j; break; }
+    if (i < 0) break; h.splice(i, 1);
+  }
+}
+function status(msg, isErr) { var el = $('gen-status'); el.textContent = msg || ''; el.style.color = isErr ? '#ff8a7a' : ''; }
+function renderStats() {
+  var sh = S(), el = $('gen-stats'); if (!sh || !el) return;
+  var s = sh.getStats();
+  el.textContent = s.count ? (s.count + ' appel(s) à Claude (import, équilibrage, générateur), ' + sh.fmtUsd(s.usd) + ' au total, ' + sh.fmtUsd(s.usd / s.count) + ' en moyenne.') : 'Aucun appel pour l’instant.';
+}
+
+function openGen() {
+  var sh = S();
+  if (!sh || !window.TMBalance) { alert('Les modules d’import et d’équilibrage ne sont pas chargés.'); return; }
+  $('gen-key').value = lsGet(sh.lsKey) || '';
+  var sel = $('gen-model');
+  sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
+  sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  renderStats(); status(''); renderList();
+  $('gen-overlay').classList.remove('hidden');
+}
+function closeGen() { if (st.abort) st.abort.abort(); $('gen-overlay').classList.add('hidden'); }
+
+// ---------- Demande à Claude ----------
+function buildSchema() {
+  var imp = window.TMImport.buildSchema(), bal = window.TMBalance.buildSchema();
+  return { type: 'object', additionalProperties: false, required: ['fiche', 'balance'], properties: { fiche: imp, balance: bal } };
+}
+function buildSystemPrompt() {
+  return [
+    'Tu es un créateur de cartes fan-made pour Terraforming Mars, très bon en équilibrage. Tu INVENTES une carte nouvelle, originale, jouable et amusante, qui respecte les règles et le vocabulaire officiel français du jeu.',
+    'Tu réponds avec deux parties : "fiche" (le contenu de la carte, au format décrit dans la PARTIE A) et "balance" (son analyse d’équilibrage, au format décrit dans la PARTIE B).',
+    '',
+    'RÈGLES DE CRÉATION',
+    '- La carte doit être originale : pas une copie d’une carte officielle, ni d’une carte déjà générée (liste fournie).',
+    '- Le titre explique les effets et colle à l’illustration (titre court en MAJUSCULES, en français). Texte d’ambiance court et assorti, sans point final.',
+    '- Les effets utilisent uniquement les icônes du site (liste de la PARTIE A) pour que la carte puisse être construite.',
+    '- Comme il n’y a pas d’image : dans "fiche", language = "fr", title.source = title.fr = ton titre, title.coherent = true, title.short = ton titre, title.reason = "", title.shortFlavor = texte d’ambiance ;',
+    '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
+    '- "artPrompt" : un prompt Midjourney en anglais, détaillé, pour l’illustration (style science-fiction réaliste de Terraforming Mars).',
+    '- Mets un coût cohérent avec le barème (le site le recalculera de toute façon) et le même coût dans fiche.cost et balance.cost (null pour un Prélude).',
+    '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, thème).',
+    '',
+    '========== PARTIE A : FORMAT DE LA FICHE (même format que l’import de carte ; ici tu décris la carte que tu inventes au lieu de lire une image) ==========',
+    window.TMImport.buildSystemPrompt(),
+    '',
+    '========== PARTIE B : ANALYSE D’ÉQUILIBRAGE (champ "balance") ==========',
+    window.TMBalance.buildSystemPrompt()
+  ].join('\n');
+}
+function constraintsText() {
+  var t = $('gen-type').value, t1 = $('gen-tag1').value, t2 = $('gen-tag2').value, mx = $('gen-maxcost').value, ex = $('gen-exp').value, th = ($('gen-theme').value || '').trim();
+  var lines = ['Invente UNE nouvelle carte.', 'Contraintes :'];
+  lines.push('- Type : ' + (t ? TYPE_FR[t] + ' (cardType "' + t + '")' : 'au choix, varie les types'));
+  var tags = [t1, t2].filter(function (x) { return x && x !== 'none'; });
+  if (t1 === 'none' && t2 === 'none') lines.push('- Badges : aucun badge');
+  else if (tags.length) lines.push('- Badges imposés : ' + tags.map(function (x) { return TAG_FR[x] + ' (' + x + ')'; }).join(' et ') + (t1 === 'none' || t2 === 'none' ? ', et aucun autre' : ', tu peux en ajouter un autre si c’est logique'));
+  else lines.push('- Badges : au choix');
+  if (mx !== '') lines.push('- Coût maximum : ' + Number(mx) + ' M€ (ne le dépasse pas)');
+  lines.push('- Extension : ' + (ex || 'au choix (toutes les extensions sont permises)'));
+  if (th) lines.push('- Thème demandé : ' + th);
+  else lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
+  var prev = hist().slice(0, 25).map(function (c) { return c.fiche && c.fiche.title && c.fiche.title.fr; }).filter(Boolean);
+  if (prev.length) lines.push('Cartes déjà générées, à ne pas refaire : ' + prev.join(' ; '));
+  lines.push('Graine de variété : ' + Math.floor(Math.random() * 1e6));
+  return lines.join('\n');
+}
+function callClaude(key, model, useSchema, signal) {
+  var sh = S();
+  var body = {
+    model: model, max_tokens: 16000, output_config: { effort: 'medium' },
+    system: [{ type: 'text', text: buildSystemPrompt(), cache_control: { type: 'ephemeral' } }],
+    messages: [{ role: 'user', content: [{ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) }] }]
+  };
+  if (useSchema) body.output_config.format = { type: 'json_schema', schema: buildSchema() };
+  return fetch(sh.apiUrl, {
+    method: 'POST', signal: signal,
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify(body)
+  }).then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
+}
+
+// ---------- Coût fixé par le barème ----------
+function settleCost(fiche, bal) {
+  var B = window.TMBalance;
+  var type = fiche.cardType;
+  if (KIND_OF[type]) bal.kind = KIND_OF[type];
+  var c;
+  if (bal.kind === 'prelude') { bal.cost = null; fiche.cost = null; }
+  else if (bal.kind === 'corporation') {
+    bal.cost = 0; c = B.compute(bal);
+    var start = Math.max(0, Math.round(60 - (c.totLo + c.totHi) / 2));
+    bal.cost = start; fiche.cost = start;
+  } else {
+    c = B.compute(bal);
+    if (typeof c.costLo === 'number') {
+      var cost = Math.max(0, Math.round((c.costLo + c.costHi) / 2));
+      bal.cost = cost; fiche.cost = cost;
+    }
+  }
+  c = B.compute(bal);
+  return c;
+}
+function generate() {
+  var sh = S();
+  var key = ($('gen-key').value || '').trim();
+  if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); $('gen-settings').open = true; return; }
+  if (st.busy) return;
+  lsSet(sh.lsKey, key);
+  var model = $('gen-model').value; lsSet(sh.lsModel, model);
+  st.busy = true; $('gen-go').disabled = true; $('gen-cancel').style.display = '';
+  status('Claude invente une carte… (environ 20 à 60 secondes)');
+  st.abort = new AbortController();
+  var signal = st.abort.signal;
+  callClaude(key, model, true, signal).then(function (r) {
+    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return callClaude(key, model, false, signal);
+    return r;
+  }).then(function (r) {
+    if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
+    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); renderStats();
+    if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');
+    var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    var out;
+    try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
+    var item = makeItem(out);
+    var h = hist(); h.unshift(item);
+    while (h.length > MAX_HIST) { var i = -1; for (var j = h.length - 1; j >= 0; j--) if (!h[j].kept) { i = j; break; } if (i < 0) break; h.splice(i, 1); }
+    saveHist(h); renderList();
+    var mx = $('gen-maxcost').value;
+    status('Carte générée (' + sh.fmtUsd(cost) + ').' + (mx !== '' && item.fiche.cost !== null && item.fiche.cost > Number(mx) ? ' ⚠️ Le coût calculé dépasse ton coût maximum.' : ''));
+  }).catch(function (e) {
+    if (e && e.name === 'AbortError') { status('Génération annulée.'); return; }
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic (réseau ou blocage du navigateur).';
+    status(m, true);
+  }).then(function () { st.busy = false; st.abort = null; $('gen-go').disabled = false; $('gen-cancel').style.display = 'none'; });
+}
+function makeItem(out) {
+  out = out && typeof out === 'object' ? out : {};
+  var fiche = window.TMImport.sanitize(out.fiche || {});
+  fiche.cardFound = true;
+  var bal = window.TMBalance.sanitize(out.balance || {});
+  if (!bal.name) bal.name = fiche.title && fiche.title.fr || '';
+  var calc = settleCost(fiche, bal);
+  return { id: Date.now() + '-' + Math.floor(Math.random() * 1e4), date: new Date().toISOString(), kept: false, fiche: fiche, balance: bal,
+    verdict: calc.verdict || null, headline: calc.headline || '' };
+}
+
+// ---------- Affichage de l'historique ----------
+function cardHtml(c) {
+  var f = c.fiche || {}, b = c.balance || {};
+  var type = TYPE_FR[f.cardType] ? f.cardType : 'green';
+  var title = (f.title && (f.title.short || f.title.fr)) || b.name || 'Sans titre';
+  var tags = (f.tags || []).map(function (t) { return TAG_FR[t] || t; }).join(', ');
+  var req = f.requirement ? ((f.requirement.mode === 'max' ? 'Maximum ' : '') + (f.requirement.valueText || '') + ' ' + (f.requirement.icons || []).map(function (i) { return i.split('/')[1]; }).join(' ')) : '';
+  var vp = f.vp ? (f.vp.kind === 'per_resource' ? f.vp.value + ' PV / ' + f.vp.per + ' ' + String(f.vp.resource || '').split('/')[1] : f.vp.value + ' PV') : '';
+  var v = c.verdict || ['none', 'non calculé'];
+  var h = '<div class="gen-card' + (c.kept ? ' kept' : '') + '" data-id="' + esc(c.id) + '">';
+  h += '<div class="gen-head gen-t-' + type + '">' + (f.cost !== null && f.cost !== undefined ? '<div class="gen-cost">' + esc(f.cost) + '</div>' : '') +
+    '<div><div class="gen-title">' + esc(String(title).toLocaleUpperCase('fr-FR')) + '</div><div style="font-size:10px;color:#eee">' + esc(TYPE_FR[type]) + (tags ? ' · ' + esc(tags) : '') + '</div></div></div>';
+  h += '<div class="gen-body"><span class="gen-verdict gen-v-' + esc(v[0]) + '">' + esc(v[1]) + '</span>';
+  if (c.headline) h += '<div class="gen-meta">' + esc(c.headline) + '</div>';
+  if (req || vp) h += '<div class="gen-meta">' + (req ? 'Prérequis : ' + esc(req) : '') + (req && vp ? ' · ' : '') + (vp ? esc(vp) : '') + '</div>';
+  if (f.effectAction && f.effectAction.fr) h += '<p><b>' + (f.effectAction.kind === 'action' ? 'Action' : 'Effet') + ' :</b> ' + esc(f.effectAction.fr.replace(/^(Action|Effet)\s*:\s*/i, '')) + '</p>';
+  if (f.description && f.description.fr) h += '<p>' + esc(f.description.fr) + '</p>';
+  if (f.flavor && f.flavor.fr) h += '<p class="gen-flavor">' + esc(f.flavor.fr) + '</p>';
+  if (b.explanation) h += '<div class="gen-meta">' + esc(b.explanation) + '</div>';
+  if (f.artPrompt) h += '<div class="gen-prompt">🎨 ' + esc(f.artPrompt) + '</div>';
+  h += '</div><div class="gen-actions">' +
+    '<button class="btn btn-p" type="button" data-act="create">Créer cette carte</button>' +
+    '<button class="btn btn-g" type="button" data-act="keep">' + (c.kept ? '⭐ Gardée' : '☆ Garder') + '</button>' +
+    (f.artPrompt ? '<button class="btn btn-g" type="button" data-act="copy">Copier le prompt</button>' : '') +
+    '<button class="btn btn-g" type="button" data-act="del">🗑</button></div></div>';
+  return h;
+}
+function renderList() {
+  var h = hist(), only = $('gen-only-kept').checked;
+  var list = only ? h.filter(function (c) { return c.kept; }) : h;
+  $('gen-list').innerHTML = list.length ? list.map(cardHtml).join('') : '<p class="eq-muted">' + (only ? 'Aucune carte gardée pour l’instant.' : 'Aucune carte générée pour l’instant. Clique sur « Générer une carte ».') + '</p>';
+}
+function onListClick(ev) {
+  var btn = ev.target.closest('[data-act]'); if (!btn) return;
+  var id = btn.closest('.gen-card').getAttribute('data-id');
+  var h = hist(), i = h.findIndex(function (c) { return c.id === id; }); if (i < 0) return;
+  var act = btn.getAttribute('data-act');
+  if (act === 'keep') { h[i].kept = !h[i].kept; saveHist(h); renderList(); }
+  else if (act === 'del') { h.splice(i, 1); saveHist(h); renderList(); }
+  else if (act === 'copy') {
+    var txt = h[i].fiche.artPrompt || '';
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { status('Prompt Midjourney copié.'); }, function () { window.prompt('Copie le prompt :', txt); });
+  } else if (act === 'create') {
+    // On passe par l'écran de relecture de l'import : tu vérifies, puis « Créer la carte ».
+    closeGen();
+    window.TMImport.renderReview(JSON.parse(JSON.stringify(h[i].fiche)));
+  }
+}
+
+// ---------- Câblage ----------
+function init() {
+  var opts = '<option value="">Aléatoire</option><option value="none">Aucun</option>' + Object.keys(TAG_FR).map(function (t) { return '<option value="' + t + '">' + TAG_FR[t] + '</option>'; }).join('');
+  document.querySelectorAll('.gen-tag').forEach(function (s) { s.innerHTML = opts; });
+  document.querySelectorAll('.gen-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openGen(); }); });
+  $('gen-go').onclick = generate;
+  $('gen-cancel').onclick = function () { if (st.abort) st.abort.abort(); };
+  $('gen-close').onclick = closeGen;
+  $('gen-only-kept').onchange = renderList;
+  $('gen-clear').onclick = function () {
+    if (!confirm('Supprimer toutes les cartes générées sauf celles gardées (⭐) ?')) return;
+    saveHist(hist().filter(function (c) { return c.kept; })); renderList();
+  };
+  $('gen-key').onchange = function () { var sh = S(); if (sh) lsSet(sh.lsKey, (this.value || '').trim() || null); };
+  $('gen-list').addEventListener('click', onListClick);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+window.TMGenerator = { makeItem: makeItem, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt, constraintsText: constraintsText, open: openGen };
 })();
 </script>
