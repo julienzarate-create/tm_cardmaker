@@ -6924,7 +6924,13 @@ function buildCard(e) {
   });
   step('Effet / action', function () {
     if (roles.effect) {
-      if (e.effect) { aLayers[roles.effect].data = e.effect; aLayers[roles.effect].width = Math.min(aLayers[roles.effect].width, 640); }
+      if (e.effect) {
+        var ef = aLayers[roles.effect];
+        ef.data = e.effect; ef.width = Math.min(ef.width, 640);
+        // Même police et même taille que la description du modèle.
+        var dl = roles.description ? aLayers[roles.description] : null;
+        if (dl) { ef.font = dl.font; ef.height = dl.height; ef.style = dl.style; ef.weight = dl.weight; ef.lineSpace = dl.lineSpace; }
+      }
       else { removeLayerById(roles.effect); if (roles.arrow) removeLayerById(roles.arrow); }
     } else if (e.effect) {
       e.description = e.effect + (e.description ? '\n' + e.description : '');
@@ -7053,16 +7059,17 @@ function buildCard(e) {
       var GLYPH = { 1: [0.192, 0.484], 2: [0.131, 0.55] }, gy0 = 0.309, gy1 = 0.667;
       var S = vl.width || 223, x0 = vl.x, y0 = vl.y, cy = y0 + S * (gy0 + gy1) / 2;
       var g = GLYPH[num], fracW = S * (g[1] - g[0]);
-      var txt = null, txtW = 0;
+      var txt = null, txtW = 0, sz = Math.round(S * 0.22), iconCy = cy + S * 0.03;
       if (e.vp.per > 1) {
         txt = addTextBox(String(e.vp.per));
         txt.font = 'Prototype'; txt.color = '#000000'; txt.justify = 'center';
-        txt.height = Math.round(S * 0.165); txt.width = Math.round(S * 0.3);
+        // Le chiffre a exactement la hauteur de l'icône (chiffres Prototype = 0,737 × la taille).
+        txt.height = Math.round(sz / 0.737); txt.width = Math.round(S * 0.3);
         var mctx = document.createElement('canvas').getContext('2d');
         mctx.font = 'normal normal ' + txt.height + 'px Prototype';
         txtW = mctx.measureText(txt.data).width;
       }
-      var ri = e.vp.resource ? blockIndex(e.vp.resource) : -1, sz = Math.round(S * 0.22);
+      var ri = e.vp.resource ? blockIndex(e.vp.resource) : -1;
       var gapTxt = S * 0.01, gapIcon = S * 0.043;
       var total = fracW + (txt ? gapTxt + txtW : 0) + (ri >= 0 ? gapIcon + sz : 0);
       var startX = x0 + S / 2 - total / 2;
@@ -7071,18 +7078,22 @@ function buildCard(e) {
       if (txt) {
         cur += gapTxt;
         txt.x = Math.round(cur + txtW / 2);
-        // Prototype : hauteur des chiffres = 0,737 × la taille ; centre du chiffre à cy + 0,053 × S.
-        txt.y = Math.round(cy + S * 0.053 + 0.368 * txt.height);
+        // Bas du chiffre = bas de l'icône (ligne de base sans jambage pour les chiffres).
+        txt.y = Math.round(iconCy + sz / 2);
         cur += txtW;
       }
       if (ri >= 0) {
         var rl = addBlock(ri);
-        rl.width = sz; rl.height = sz; rl.x = Math.round(cur + gapIcon); rl.y = Math.round(cy + S * 0.03 - sz / 2); rl._appliedPreset = 'PV';
+        rl.width = sz; rl.height = sz; rl.x = Math.round(cur + gapIcon); rl.y = Math.round(iconCy - sz / 2); rl._appliedPreset = 'PV';
       }
     } else {
       report.push('PV : ce type de points de victoire n’est pas encore géré');
     }
   });
+  // L'effet garde toujours la même taille que la description (même si celle-ci a été un peu réduite).
+  if (roles.effect && aLayers[roles.effect] && roles.description && aLayers[roles.description]) {
+    aLayers[roles.effect].height = aLayers[roles.description].height;
+  }
   if (typeof selectedLayerId !== 'undefined') selectedLayerId = null;
   drawProject();
   saveToHistory();
