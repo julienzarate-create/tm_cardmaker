@@ -6242,7 +6242,7 @@ function loadCompareImage(input) {
   width: 100%; padding: 6px 9px; background: #0a1828; border: 1px solid var(--border); border-radius: 4px;
   color: var(--text); font-size: 13px; font-family: "Roboto", sans-serif; margin-bottom: 4px; }
 #imp-overlay input[type=number] { width: 90px !important; }
-#imp-overlay input[type=checkbox] { width: auto; margin: 0 4px 0 0; vertical-align: middle; }
+#imp-overlay input[type=checkbox], #imp-overlay input[type=radio] { width: auto; margin: 0 4px 0 0; vertical-align: middle; }
 #imp-drop { border: 2px dashed var(--border); border-radius: 8px; padding: 26px; text-align: center; color: var(--muted); font-size: 13px; cursor: pointer; margin-bottom: 10px; }
 #imp-drop.over { border-color: var(--rust); color: var(--text); }
 #imp-crop { display: block; margin: 0 auto 10px; max-width: 100%; touch-action: none; cursor: crosshair; border-radius: 4px; }
@@ -6399,7 +6399,8 @@ function buildSchema() {
       cardType: { type: 'string', enum: ['green', 'blue', 'red', 'prelude', 'corporation', 'unknown'] },
       layout: { type: 'string', enum: ['normal', 'big_bottom', 'small_bottom', 'big_top', 'unknown'] },
       cost: nullable({ type: 'integer' }),
-      title: textPair(),
+      title: { type: 'object', additionalProperties: false, required: ['source', 'fr', 'short'],
+        properties: { source: { type: 'string' }, fr: { type: 'string' }, short: { type: 'string' } } },
       tags: { type: 'array', items: { type: 'string', enum: TAGS } },
       requirement: nullable({
         type: 'object', additionalProperties: false, required: ['mode', 'valueText', 'icons', 'source'],
@@ -6464,7 +6465,8 @@ function buildSystemPrompt() {
     'FIELDS',
     '- cardType: green = automated project (green frame/banner), blue = active card (blue), red = event (red/orange), prelude, corporation (horizontal cards). layout: "normal" unless the illustration area is clearly larger at the bottom ("big_bottom"), smaller ("small_bottom") or the effect box is at the top with a large illustration ("big_top"); use "normal" when unsure.',
     '- cost: number in the top-left yellow box (null if none).',
-    '- title: source = title as printed; fr = official French title if you know the card, else a short French translation. Do NOT uppercase, the app does it.',
+    '- title: source = title as printed; fr = official French title if you know the card, else a faithful French translation. Do NOT uppercase, the app does it.',
+    '- title.short: for fan-made cards (not official ones: then ""), a second French title of your own that better matches what the card actually does, and is SHORT: ideally 18 characters or fewer, never more than 22, 1 to 3 words, punchy like official Terraforming Mars titles (e.g. "Comète", "Forêt protégée", "Mines de titane"). It may differ from the original title.',
     '- tags: the round tag icons in the top-right corner, left to right, from the closed list only. An event card has the "event" tag (down arrow).',
     '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised: "+4 °C", "-10 °C", "6 %", "max 4 %", "3" (number before repeated icons), "" when only icons. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
     '- vp: victory points in the circle (usually a Mars planet) at the bottom right. fixed: value = number. per_resource: value = VP gained, per = how many resources per VP (1 if one each), resource = icon id. negative: value = absolute number. null if no VP.',
@@ -6739,7 +6741,7 @@ function sanitize(f) {
     cardType: ['green', 'blue', 'red', 'prelude', 'corporation'].indexOf(f.cardType) >= 0 ? f.cardType : 'unknown',
     layout: ['normal', 'big_bottom', 'small_bottom', 'big_top'].indexOf(f.layout) >= 0 ? f.layout : 'normal',
     cost: Number.isFinite(f.cost) ? Math.round(f.cost) : null,
-    title: pair(f.title),
+    title: (function (p) { var o = pair(p); o.short = String((p && p.short) || '').trim(); return o; })(f.title),
     tags: [], requirement: null, vp: null, effectAction: null,
     description: pair(f.description), flavor: pair(f.flavor),
     artPrompt: String(f.artPrompt || ''),
@@ -6819,6 +6821,18 @@ function templateKey(f) {
   var l = allowed[c].indexOf(f.layout) >= 0 ? f.layout : 'normal';
   return c + '_' + l;
 }
+// Le titre garde la police native (Prototype 46 px) s'il tient dans la largeur utile du bandeau (600 px).
+function titleWidth(txt) {
+  var c = document.createElement('canvas').getContext('2d');
+  c.font = 'normal normal 46px Prototype';
+  return c.measureText(String(txt || '').toLocaleUpperCase('fr-FR')).width;
+}
+function titleFits(txt) { return titleWidth(txt) <= 600; }
+function titleFitLabel(txt) {
+  if (!txt) return '';
+  var w = titleWidth(txt);
+  return w <= 600 ? '\u2713 taille native' : '\u26a0 police réduite à ' + Math.max(24, Math.floor(46 * 600 / w)) + ' px';
+}
 function iconLabel(id) { return id === 'misc/megacredit' ? 'M\u20ac' : (FR_NAMES[id] || id); }
 function bodyItemLabel(it) {
   if (it.type === 'symbol') return it.value === 'OR' ? 'OU' : it.value === 'arrow' ? '\u2192' : it.value;
@@ -6871,8 +6885,13 @@ function renderReview() {
     }).join('') + '</select>' + (u.indexOf('cardType') >= 0 ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>');
   h.push('<div class="imp-row"><div class="imp-lab">Coût</div><input id="imp-cost" type="number" value="' + (f.cost == null ? '' : f.cost) + '">' +
     (u.indexOf('cost') >= 0 || f.cost == null ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>');
+  var shortT = (!f.title.official && f.title.short && f.title.short.toLowerCase() !== f.title.fr.toLowerCase()) ? f.title.short : '';
+  var pickShort = shortT && !titleFits(f.title.fr) && titleFits(shortT);
   h.push('<div class="imp-row"><div class="imp-lab">Titre' + (f.title.official ? ' <span class="imp-ok">nom officiel VF</span>' : '') + '</div>' +
-    '<div class="imp-cols"><div class="imp-src">' + esc(f.title.source) + '</div><input id="imp-title" value="' + esc(f.title.fr) + '"></div></div>');
+    '<div class="imp-cols"><div class="imp-src">' + esc(f.title.source) + '</div><div>' +
+    (shortT ? '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(f.title.fr) + '"' + (pickShort ? '' : ' checked') + '> Traduction fidèle : <b>' + esc(f.title.fr) + '</b> <span class="imp-small">' + esc(titleFitLabel(f.title.fr)) + '</span></label><br>' +
+      '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(shortT) + '"' + (pickShort ? ' checked' : '') + '> Titre proposé : <b>' + esc(shortT) + '</b> <span class="imp-small">' + esc(titleFitLabel(shortT)) + '</span></label>' : '') +
+    '<input id="imp-title" value="' + esc(pickShort ? shortT : f.title.fr) + '"><div class="imp-small" id="imp-title-fit">' + esc(titleFitLabel(pickShort ? shortT : f.title.fr)) + '</div></div></div></div>');
   h.push('<div class="imp-row"><div class="imp-lab">Badges</div><div>' + (f.tags.length ? f.tags.map(function (t, i) {
     return '<label class="imp-chip"><input type="checkbox" data-tag="' + esc(t) + '" checked> ' + esc(iconLabel('tags/' + t)) + (i >= 3 ? ' (au-delà de 3, ignoré)' : '') + '</label>';
   }).join('') : '<span class="imp-muted">aucun</span>') + '</div></div>');
@@ -6916,6 +6935,10 @@ function renderReview() {
     var el = $(id); if (el) el.addEventListener(id === 'imp-flavor' ? 'input' : 'change', updateFlavorInfo);
   });
   if (document.fonts && document.fonts.load) document.fonts.load('italic bold 22px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
+  document.querySelectorAll('input[name=imp-tchoice]').forEach(function (r) {
+    r.addEventListener('change', function () { $('imp-title').value = r.value; $('imp-title-fit').textContent = titleFitLabel(r.value); });
+  });
+  $('imp-title').addEventListener('input', function () { $('imp-title-fit').textContent = titleFitLabel($('imp-title').value); });
   var prev = $('imp-art-prev');
   if (prev) { var ac = cropArt(f.artBox); if (ac) { prev.width = ac.width; prev.height = ac.height; prev.getContext('2d').drawImage(ac, 0, 0); } }
   $('imp-copy').onclick = function () {
