@@ -1873,7 +1873,7 @@ var blockDefaults = {
   text: [
     {label:"Card Cost",    x:118, y:147,  height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Card Name",    x:413, y:214,  height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
-    {label:"Prérequis",    x:253, y:136,  height:38, width:120, left:200, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
+    {label:"Prérequis",    x:253, y:133,  height:30, width:120, left:200, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Description",  x:413, y:643,  height:22, lineSpace:4, color:"#000000", font:"Pagella", style:"normal", weight:"normal", justify:"center"},
     {label:"Flavor Text",  x:413, y:1037, height:22, lineSpace:4, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   justify:"center"},
     {label:"FAN MADE",     x:413, y:611,  height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
@@ -6870,12 +6870,29 @@ function fitOneLine(layer) {
     layer.width = Math.max(layer.width, Math.ceil(ctx.measureText(layer.data).width) + 4);
   } catch (e) {}
 }
+// Compte les lignes comme drawProject (retour à la ligne par mots selon la largeur).
+function countLines(layer) {
+  var ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = (layer.style || 'normal') + ' ' + (layer.weight || 'normal') + ' ' + layer.height + 'px ' + layer.font;
+  var cnt = 0;
+  String(layer.data).split('\n').forEach(function (line) {
+    var spl = line.split(' ');
+    while (spl.length) {
+      var o = spl.shift();
+      while (spl.length && ctx.measureText(o + ' ' + spl[0]).width < layer.width) o += ' ' + spl.shift();
+      cnt++;
+    }
+  });
+  return cnt;
+}
 function fitTitle(layer) {
   try {
     var ctx = document.createElement('canvas').getContext('2d');
     ctx.font = layer.height + 'px ' + layer.font;
     var w = ctx.measureText(layer.data).width;
-    if (w > layer.width) layer.height = Math.max(24, Math.floor(layer.height * layer.width / w));
+    // 600 px : largeur utile du bandeau de titre des modèles verticaux (la largeur du calque, 665, sert au retour à la ligne).
+    var maxW = Math.min(layer.width, layer.width > 700 ? layer.width : 600);
+    if (w > maxW) layer.height = Math.max(24, Math.floor(layer.height * maxW / w));
   } catch (e) {}
 }
 function collectEdits() {
@@ -6924,8 +6941,33 @@ function buildCard(e) {
   });
   step('Texte d’ambiance', function () {
     if (!roles.flavor) return;
-    if (e.flavor) aLayers[roles.flavor].data = e.flavor;
-    else { removeLayerById(roles.flavor); if (roles.line) removeLayerById(roles.line); }
+    if (!e.flavor) { removeLayerById(roles.flavor); if (roles.line) removeLayerById(roles.line); return; }
+    var fl = aLayers[roles.flavor], ln = roles.line ? aLayers[roles.line] : null;
+    fl.data = e.flavor;
+    // Avec des PV, le texte d'ambiance (et sa ligne) se décale à gauche pour finir avant la pastille.
+    var vpP = (blockDefaults.VPs || [])[0];
+    if (e.vp && vpP && fl.justify === 'center') {
+      // À la hauteur du texte d'ambiance, le bord gauche visible de la pastille est à environ 12 % de sa largeur.
+      var leftEdge = 82, rightEdge = vpP.x + Math.round(vpP.width * 0.12);
+      if (fl.x + fl.width / 2 > rightEdge) {
+        fl.width = rightEdge - leftEdge; fl.x = Math.round((leftEdge + rightEdge) / 2);
+        if (ln) ln.x = Math.round(fl.x - ln.len / 2);
+      }
+    }
+    // Sur 2 lignes ou plus, le texte remonte (la dernière ligne reste à sa place d'origine), la ligne aussi.
+    // Si le bas de carte déborde sur la description, les deux textes rétrécissent un peu (jusqu'à -4 px).
+    var d = roles.description ? aLayers[roles.description] : null;
+    var baseY = fl.y, baseLineY = ln ? ln.y : 0, dH = d ? d.height : 0, fH = fl.height;
+    for (var shrink = 0; shrink <= 4; shrink++) {
+      fl.height = fH - shrink; if (d) d.height = dH - shrink;
+      var shift = (countLines(fl) - 1) * (fl.height + (fl.lineSpace || 0));
+      fl.y = baseY - shift; if (ln) ln.y = baseLineY - shift;
+      if (!d) break;
+      var dBottom = d.y + (countLines(d) - 1) * (d.height + (d.lineSpace || 0)) + 8;
+      var top = ln ? ln.y - 4 : fl.y - fl.height;
+      if (dBottom <= top) break;
+      if (shrink === 4) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
+    }
   });
   // Les badges sont lus de gauche à droite ; le préréglage « First Tag » est le plus à droite.
   e.tags.slice(0, 3).reverse().concat(e.tags.slice(3)).forEach(function (tag, i) {
@@ -6953,11 +6995,21 @@ function buildCard(e) {
       if (cat === 'globalparameters' || cat === 'tiles') applyGPMode(id, true); else applyBodyReqMode(id, true);
       placed.push(l);
     });
-    // Les icônes gardent la taille de leur préréglage « Prérequis » et s'alignent à droite dans la case.
+    // Géométrie mesurée sur requisites/min_medium.png et max_big.png : le cadre noir va de 7,6 % à 91,3 %
+    // de la hauteur (centre à 49,4 %) et le bord droit du cadre est à 3,5 % de la largeur.
+    var boxCy = box ? box.y + box.height * 0.494 : null;
     if (placed.length && box) {
-      var total = placed.reduce(function (s2, l) { return s2 + l.width; }, 0) + 4 * (placed.length - 1);
-      var x = box.x + box.width - total;
-      placed.forEach(function (l) { l.x = Math.round(x); x += l.width + 4; });
+      // Icônes rondes : le cercle englobe la case et ne déborde que de quelques pixels.
+      // Icônes non rondes (température, Vénus) : hauteur intérieure de la case.
+      placed.forEach(function (l, k) {
+        var src = e.req.icons[k] || '', round = !/temperature|venus/.test(src);
+        var h = Math.round(box.height * (round ? 0.97 : 0.8)), ratio = (l.width && l.height) ? l.width / l.height : 1;
+        l.height = h; l.width = Math.round(h * ratio);
+        l.y = Math.round(boxCy - h / 2);
+      });
+      var total = placed.reduce(function (s2, l) { return s2 + l.width; }, 0) + 2 * (placed.length - 1);
+      var x = box.x + box.width * 0.965 + 2 - total;
+      placed.forEach(function (l) { l.x = Math.round(x); x += l.width + 2; });
     }
     if (placed.length) firstX = placed[0].x;
     if (e.req.icons.length > 3) report.push('Prérequis : plus de 3 icônes, les suivantes sont ignorées');
@@ -6968,6 +7020,8 @@ function buildCard(e) {
       // La valeur se place entre le bord gauche de la case et la première icône quand elle existe.
       if (firstX !== null && p) { var left = p.left || 200; t.x = Math.round((left + firstX) / 2); t.width = Math.max(40, firstX - left - 4); }
       fitOneLine(t);
+      // Centrage vertical : dans la police Prototype, la hauteur des chiffres vaut 0,737 × la taille.
+      if (boxCy !== null) t.y = Math.round(boxCy + 0.368 * t.height);
       t._appliedPreset = 'Prérequis';
     }
   });
@@ -7015,6 +7069,12 @@ function onCreate() {
   if (!megaTemplates[e.template]) { status('Modèle inconnu.', true); return; }
   var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
   if (hasProject && !confirm('La carte en cours sera remplacée par la carte importée. Continuer ?')) return;
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.all(['40px Prototype', 'italic bold 22px Pagella', '22px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
+    : Promise.resolve();
+  fontsReady.then(function () { finishCreate(e); });
+}
+function finishCreate(e) {
   var report;
   try { report = buildCard(e); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
   closeImport();
@@ -7033,6 +7093,8 @@ function showBanner(text) {
 
 // ---------- Câblage ----------
 function init() {
+  // Charge la police des titres pour mesurer correctement les textes ajustés.
+  try { if (document.fonts && document.fonts.load) document.fonts.load('40px Prototype'); } catch (e) {}
   document.querySelectorAll('.imp-open').forEach(function (b) {
     b.addEventListener('click', function (ev) { ev.preventDefault(); openImport(); });
   });
