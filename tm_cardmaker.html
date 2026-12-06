@@ -6948,7 +6948,7 @@ function buildCard(e) {
     var vpP = (blockDefaults.VPs || [])[0];
     if (e.vp && vpP && fl.justify === 'center') {
       // À la hauteur du texte d'ambiance, le bord gauche visible de la pastille est à environ 12 % de sa largeur.
-      var leftEdge = 82, rightEdge = vpP.x + Math.round(vpP.width * 0.12);
+      var leftEdge = 100, rightEdge = vpP.x + Math.round(vpP.width * 0.12);
       if (fl.x + fl.width / 2 > rightEdge) {
         fl.width = rightEdge - leftEdge; fl.x = Math.round((leftEdge + rightEdge) / 2);
         if (ln) ln.x = Math.round(fl.x - ln.len / 2);
