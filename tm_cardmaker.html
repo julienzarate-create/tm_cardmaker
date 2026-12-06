@@ -7045,13 +7045,14 @@ function buildCard(e) {
         tx.font = 'Prototype'; tx.color = '#000000'; tx.justify = 'center';
         tx.height = Math.round(S * 0.36); tx.width = Math.round(S * 0.2);
         tx.x = x0 + Math.round(S * 0.56); tx.y = y0 + Math.round(S * 0.68);
-        iconX = x0 + Math.round(S * 0.65);
+        // Le « 2 » (Prototype) occupe environ 45 % à 67 % de la largeur et 42 % à 68 % de la hauteur.
+        iconX = x0 + Math.round(S * 0.715);
       }
       if (e.vp.resource) {
         var ri = blockIndex(e.vp.resource);
         if (ri >= 0) {
-          var rl = addBlock(ri), sz = Math.round(S * 0.22);
-          rl.width = sz; rl.height = sz; rl.x = iconX; rl.y = y0 + Math.round(S * 0.39); rl._appliedPreset = 'PV';
+          var rl = addBlock(ri), sz = Math.round(S * 0.18);
+          rl.width = sz; rl.height = sz; rl.x = iconX; rl.y = y0 + Math.round(S * 0.548 - sz / 2); rl._appliedPreset = 'PV';
         }
       }
     } else {
