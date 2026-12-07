@@ -1863,7 +1863,10 @@ var blockList = [
   {putUnder:"icons_extensions", text:"Turmoil 2",             src:"20_turmoil"},
   {putUnder:"icons_extensions", text:"Épique",                src:"21_epic"},
   {putUnder:"icons_extensions", text:"Fighter",               src:"22_fighter"},
-
+  // Ajouts à la FIN de la liste : les projets sauvegardés repèrent les blocs par leur numéro (iNum),
+  // insérer au milieu décalerait tous les blocs suivants.
+  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles",            text:"",                      src:"special_antenna_yellow", otherbg:"tiles_otherbg"}
 ];
 
 var hiddenImage = {};
@@ -2141,8 +2144,8 @@ function applyDefaultPreset(layer, putUnder, srcName) {
     }
     preset = resPreset;
   } else if (putUnder === "tiles") {
-    var tileW = (srcName === "greenery") ? 169 : 142;
-    var tileH = (srcName === "colony" || srcName === "trade") ? 120 : 142;
+    var tileW = (srcName === "greenery") ? 169 : (srcName === "special_antenna_yellow") ? 166 : 142;
+    var tileH = (srcName === "colony" || srcName === "trade") ? 120 : (srcName === "special_antenna_yellow") ? 166 : 142;
     var tilePos = getWrapPosition("tiles", tileW, tileH);
     preset = { x: tilePos.x, y: tilePos.y, width: tileW, height: tileH };
   } else if (putUnder === "globalparameters") {
@@ -3698,6 +3701,9 @@ function addBlock(th) {
       layer.width = 142; layer.height = 120;
     } else if (thisBlock.src === "greenery") {
       layer.width = 169; layer.height = 142;
+    } else if (thisBlock.src === "special_antenna_yellow") {
+      if (!layer.width)  layer.width  = 166;
+      if (!layer.height) layer.height = 166;
     } else {
       if (!layer.width)  layer.width  = 142;
       if (!layer.height) layer.height = 142;
@@ -5594,10 +5600,12 @@ function applyLangToBlockList() {
   var tileNames = {
     fr: { city:'Cité', colony:'Colonie', empty:'Vide', greenery_no_O2:'Forêt sans O₂',
           greenery:'Forêt', ocean:'Océan', 'off-world_city':'Cité hors-monde',
-          special:'Spéciale', trade:'Commerce' },
+          special:'Spéciale', special_antenna:'Spéciale antenne',
+          special_antenna_yellow:'Spéciale antenne (contour jaune)', trade:'Commerce' },
     en: { city:'City', colony:'Colony', empty:'Empty', greenery_no_O2:'Greenery no O₂',
           greenery:'Greenery', ocean:'Ocean', 'off-world_city':'Off-world city',
-          special:'Special', trade:'Trade' }
+          special:'Special', special_antenna:'Special antenna',
+          special_antenna_yellow:'Special antenna (yellow outline)', trade:'Trade' }
   };
   var partyNames = {
     fr: { bureacrats:'Bureaucrates', centrists:'Centristes', empower:'Émancipateurs',
@@ -6367,7 +6375,9 @@ var FR_NAMES = {
   'resources/steel':'acier (marteau, fond marron)','resources/titanium':'titane (étoile, fond noir)','resources/TR':'NT',
   'resources/wild':'ressource joker','resources/ore':'minerai',
   'tiles/city':'tuile Cité','tiles/colony':'colonie','tiles/greenery':'tuile Forêt','tiles/greenery_no_O2':'tuile Forêt (sans O2)',
-  'tiles/ocean':'tuile Océan','tiles/off-world_city':'cité hors Mars','tiles/special':'tuile spéciale','tiles/trade':'flotte commerciale',
+  'tiles/ocean':'tuile Océan','tiles/off-world_city':'cité hors Mars','tiles/special':'tuile spéciale (hexagone brun vide)',
+  'tiles/special_antenna':'tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)',
+  'tiles/special_antenna_yellow':'tuile spéciale brune avec antenne/tour émettrice, entourée d’un contour jaune','tiles/trade':'flotte commerciale',
   'tiles/empty':'case vide',
   'globalparameters/oxygen':'oxygène','globalparameters/temperature':'température','globalparameters/venus':'Vénus'
 };
@@ -6501,6 +6511,7 @@ function buildSystemPrompt() {
     '- artBox: the rectangle of the ILLUSTRATION (the picture only, inside its frame, without the title banner, text boxes or borders), in thousandths of the image width/height (0 = left/top edge of the image, 1000 = right/bottom edge). Be tight rather than loose. null if the card has no illustration.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
     '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
+    '- body, tiles: a brown hexagon with a radio tower/antenna (arcs around it) is tiles/special_antenna, or tiles/special_antenna_yellow when a yellow outline surrounds it; a plain brown hexagon is tiles/special. A small resource square attached under a tile (often inside the same yellow outline) is its adjacency bonus: put it in the same row, right after the tile, as a normal icon.',
     '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons), each with a short reason in French.',
     '- uncertain: fields you could not read with confidence.',
     '- language: language of the card text. If "fr", keep the French text as printed in fr (only fix vocabulary to the lexicon below).',
@@ -7088,6 +7099,7 @@ function itemBox(it, H) {
   var id = it.icon, cat = id.split('/')[0], src = id.split('/')[1];
   if (id === 'resources/card') return { w: H * 1.1 * 88 / 122, h: H * 1.1 };
   if (id === 'resources/TR') return { w: H * 151 / 112, h: H };
+  if (src === 'special_antenna_yellow') return { w: H * 1.5 * 477 / 540, h: H * 1.5 };
   if (cat === 'tiles') return { w: H * 1.15 * 0.87, h: H * 1.15 };
   if (src === 'temperature') return { w: H * 1.1 * 35 / 118, h: H * 1.1 };
   if (src === 'venus') return { w: H * 0.8 * 125 / 71, h: H * 0.8 };
