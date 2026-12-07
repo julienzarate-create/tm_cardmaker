@@ -116,6 +116,16 @@ body {
   margin-bottom: 14px; text-align: center;
 }
 .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap: 12px; max-width: 900px; width: 100%; }
+.tpl-groups { display: flex; flex-direction: column; gap: 10px; max-width: 980px; width: 100%; }
+.tpl-group { display: flex; align-items: stretch; gap: 10px; }
+.tpl-group-name { width: 92px; flex: none; display: flex; align-items: center; justify-content: flex-end; font-family: "Montserrat", sans-serif;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); text-align: right; }
+.tpl-group-cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; flex: 1; }
+.tpl-group .tpl-card { padding: 8px 6px; gap: 5px; }
+.tpl-group .tpl-thumb { width: 84px; height: 115px; background: #fff; }
+.tpl-group .tpl-thumb.horiz { width: 115px; height: 84px; }
+.tpl-group .tpl-thumb canvas { width: 100%; height: 100%; display: block; }
+.tpl-group .tpl-name { font-size: 11px; }
 .tpl-card {
   background: var(--panel); border: 2px solid var(--border); border-radius: 10px;
   padding: 12px 8px 10px; cursor: pointer; transition: all 0.18s;
@@ -172,6 +182,7 @@ body {
 .new-btn:hover { filter: brightness(1.1); }
 .home-row { display: flex; gap: 6px; margin: 10px; }
 .home-row .new-btn { margin: 0; flex: 1; }
+.home-row .home-btn { flex: 1; }
 .home-btn { padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text);
   font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
 .home-btn:hover { border-color: var(--rust); background: var(--mars); color: #fff; }
@@ -188,7 +199,14 @@ body {
 .sb-sec-btn.open .arr { transform: rotate(180deg); }
 .sb-content { display: none; background: rgba(0,0,0,0.15); }
 .sb-content.open { display: block; }
-.sb-icon-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; padding: 6px; grid-auto-flow: row dense; }
+.sb-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px,1fr)); gap: 4px; padding: 6px; grid-auto-flow: row dense; }
+.tag-mode-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px 0; font-size: 10px; color: var(--muted); }
+.tag-mode-btn { padding: 3px 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 10px; cursor: pointer; }
+.tag-mode-btn.on { background: var(--mars); border-color: var(--rust); color: #fff; }
+.sb-ready-title { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 12px 2px; }
+.sb-ready-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; padding: 4px 8px 8px; }
+.sb-ready { display: block; padding: 6px 8px; border-radius: 5px; background: var(--panel); border: 1px solid var(--border); color: var(--text); font-size: 11px; text-decoration: none; }
+.sb-ready:hover { background: var(--mars); border-color: var(--rust); color: #fff; }
 .sb-icon {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 3px;
   border-radius: 5px; background: var(--panel); border: 1px solid var(--border);
@@ -210,7 +228,7 @@ body {
 .sb-folder { display: none; grid-column: 1 / -1; border: 1px dashed var(--rust); border-radius: 5px; padding: 4px; background: rgba(0,0,0,0.2); }
 .sb-folder.open { display: block; }
 .sb-folder-title { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 2px 4px; }
-.sb-folder-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; }
+.sb-folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px,1fr)); gap: 4px; }
 .sb-item {
   display: block; padding: 7px 18px; color: var(--text); font-size: 12px;
   text-decoration: none; cursor: pointer; border: none; background: transparent;
@@ -703,7 +721,7 @@ input[type=number] { width: auto; }
         <div class="smod-section">
           <div class="smod-section-title" data-i18n="guide_section">Guide de démarrage rapide</div>
           <ol class="guide-steps">
-            <li class="guide-step"><div class="guide-step-num">1</div><div class="guide-step-text" data-i18n="guide_1"><strong>Choisir un type de carte</strong> depuis l'écran d'accueil ou via "Nouvelle carte".</div></li>
+            <li class="guide-step"><div class="guide-step-num">1</div><div class="guide-step-text" data-i18n="guide_1"><strong>Choisir un type de carte</strong> depuis l'écran d'accueil (bouton 🏠 Accueil).</div></li>
             <li class="guide-step"><div class="guide-step-num">2</div><div class="guide-step-text" data-i18n="guide_2"><strong>Ajouter des éléments</strong> depuis la sidebar : badges, ressources, tuiles, textes…</div></li>
             <li class="guide-step"><div class="guide-step-num">3</div><div class="guide-step-text" data-i18n="guide_3"><strong>Déplacer</strong> les éléments en cliquant-glissant sur le canvas.</div></li>
             <li class="guide-step"><div class="guide-step-num">4</div><div class="guide-step-text" data-i18n="guide_4"><strong>Redimensionner</strong> avec les carrés oranges aux coins de l'élément sélectionné.</div></li>
@@ -784,28 +802,8 @@ input[type=number] { width: auto; }
     <button class="sbtn sbtn-ghost gen-open">🎲 Générer une carte</button>
   </div>
   <div class="tpl-label">Choisir un type de carte</div>
-  <div class="tpl-grid">
-    <div class="tpl-card" onclick="startTemplate('green_normal')">
-      <div class="tpl-thumb tc-green"><img src="templates/green_normal.png" alt="" onerror="this.parentNode.innerHTML='🟢'"></div>
-      <div class="tpl-name">Carte Verte</div><div class="tpl-sub">Standard</div>
-    </div>
-    <div class="tpl-card" onclick="startTemplate('blue_normal')">
-      <div class="tpl-thumb tc-blue"><img src="templates/blue_normal.png" alt="" onerror="this.parentNode.innerHTML='🔵'"></div>
-      <div class="tpl-name">Carte Bleue</div><div class="tpl-sub">Standard</div>
-    </div>
-    <div class="tpl-card" onclick="startTemplate('red_normal')">
-      <div class="tpl-thumb tc-red"><img src="templates/red_normal.png" alt="" onerror="this.parentNode.innerHTML='🔴'"></div>
-      <div class="tpl-name">Carte Rouge</div><div class="tpl-sub">Standard</div>
-    </div>
-    <div class="tpl-card" onclick="startTemplate('prelude')">
-      <div class="tpl-thumb tc-purple" style="width:92px;height:66px;"><img src="templates/prelude.png" alt="" onerror="this.parentNode.innerHTML='💜'"></div>
-      <div class="tpl-name">Prélude</div><div class="tpl-sub">Horizontale</div>
-    </div>
-    <div class="tpl-card" onclick="startTemplate('corporation')">
-      <div class="tpl-thumb tc-dark" style="width:92px;height:66px;"><img src="templates/corporation.png" alt="" onerror="this.parentNode.innerHTML='🏢'"></div>
-      <div class="tpl-name">Corporation</div><div class="tpl-sub">Horizontale</div>
-    </div>
-  </div>
+  <!-- Presets par couleur (rempli par TMErgo.renderHome) : un clic = carte prête, avec ou sans PV, action ou effet… -->
+  <div class="tpl-groups" id="tpl-presets"></div>
 </div>
 
 <!-- ============================================================
@@ -865,7 +863,6 @@ input[type=number] { width: auto; }
   </div>
   <div class="home-row">
     <button class="home-btn" onclick="showStart()" title="Revenir à l’écran d’accueil (charger un projet, importer, équilibrer, générer)">🏠 Accueil</button>
-    <button class="new-btn" onclick="showStart()">＋ Nouvelle carte</button>
   </div>
 
   <div class="sb-sec">
@@ -880,42 +877,58 @@ input[type=number] { width: auto; }
       <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
     </div>
   </div>
-  <!-- Layout 2 colonnes pour les blocs -->
-  <style>
-  .sb-two-cols { display: flex; gap: 0; }
-  .sb-col { flex: 1; min-width: 0; border-right: 1px solid var(--border); }
-  .sb-col:last-child { border-right: none; }
-  .sb-col .sb-sec { border-bottom: 1px solid var(--border); }
-  .sb-col .sb-sec-btn { font-size: 9px; padding: 7px 6px; }
-  </style>
-  <div class="sb-two-cols">
-    <div class="sb-col">
+  <!-- Une seule colonne, par ordre d'utilisation (Julien) : badges, ressources, symboles… extensions en dernier.
+       Les sections rarement utilisées sont repliées ; l'état ouvert/fermé est mémorisé. -->
+  <div class="sb-two-cols sb-one-col">
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'st')">Tags <span class="arr">▼</span></button>
-        <div class="sb-content open" id="st"><div class="sb-icon-grid" id="tags"></div></div>
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'st')">Badges <span class="arr">▼</span></button>
+        <div class="sb-content open" id="st">
+          <div class="tag-mode-bar" title="Où va un badge quand on clique dessus">
+            <span>Un clic place le badge :</span>
+            <button type="button" class="tag-mode-btn on" data-mode="top" onclick="TMErgo.setTagMode('top')">En haut</button>
+            <button type="button" class="tag-mode-btn" data-mode="body" onclick="TMErgo.setTagMode('body')">Dans le texte</button>
+          </div>
+          <div class="sb-icon-grid" id="tags"></div>
+        </div>
       </div>
-      <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sv')">Points de victoire <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sv"><div class="sb-icon-grid" id="VPs"></div></div>
-      </div>
-      <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sp')">Partis <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sp"><div class="sb-icon-grid" id="parties"></div></div>
-      </div>
-    </div>
-    <div class="sb-col">
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'sr')">Ressources <span class="arr">▼</span></button>
         <div class="sb-content open" id="sr"><div class="sb-icon-grid" id="resources"></div></div>
+      </div>
+      <div class="sb-sec">
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sm')">Symboles &amp; divers <span class="arr">▼</span></button>
+        <div class="sb-content open" id="sm"><div class="sb-icon-grid" id="misc"></div></div>
       </div>
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'sti')">Tuiles <span class="arr">▼</span></button>
         <div class="sb-content open" id="sti"><div class="sb-icon-grid" id="tiles"></div></div>
       </div>
       <div class="sb-sec">
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sq')">Prérequis <span class="arr">▼</span></button>
+        <div class="sb-content open" id="sq"><div class="sb-icon-grid" id="requisites"></div>
+          <div class="sb-ready-grid"><a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte du prérequis</a></div>
+          <div class="sb-ready-title" style="padding-top:0">Astuce : glisse un badge ou une ressource sur la case, il se range tout seul.</div>
+        </div>
+      </div>
+      <div class="sb-sec">
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sg')">Paramètres globaux <span class="arr">▼</span></button>
+        <div class="sb-content open" id="sg"><div class="sb-icon-grid" id="globalparameters"></div></div>
+      </div>
+      <div class="sb-sec">
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sv')">Points de victoire <span class="arr">▼</span></button>
+        <div class="sb-content open" id="sv"><div class="sb-icon-grid" id="VPs"></div></div>
+      </div>
+      <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'so')">Texte &amp; outils <span class="arr">▼</span></button>
         <div class="sb-content open" id="so">
-          <a onclick="addTextBox()" href="#" class="sb-item" draggable="false">🔤 Zone de texte</a>
+          <div class="sb-ready-title">Textes prêts à l’emploi (un clic = au bon endroit)</div>
+          <div class="sb-ready-grid">
+            <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('description');return false;">📝 Description</a>
+            <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('effect');return false;">⚡ Texte d’effet</a>
+            <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('flavor');return false;">💬 Texte d’ambiance</a>
+            <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte de prérequis</a>
+          </div>
+          <a onclick="addTextBox()" href="#" class="sb-item" draggable="false">🔤 Zone de texte libre</a>
           <a id="sb-prod-btn" href="#" class="sb-item" draggable="true">⬛ Boîte production</a>
           <a id="sb-effect-btn" href="#" class="sb-item" draggable="true">✦ Boîte effet</a>
           <a onclick="addLine()" href="#" class="sb-item" draggable="false">— Ligne</a>
@@ -926,33 +939,24 @@ input[type=number] { width: auto; }
       <input type="file" id="compare-fileselection" class="hidden" accept="image/*" onchange="loadCompareImage(this)">
         </div>
       </div>
-    </div>
-    <div class="sb-col">
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sq')">Prérequis <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sq"><div class="sb-icon-grid" id="requisites"></div></div>
+        <button class="sb-sec-btn" onclick="toggleSec(this,'sp')">Partis <span class="arr">▼</span></button>
+        <div class="sb-content" id="sp"><div class="sb-icon-grid" id="parties"></div></div>
       </div>
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sg')">Params globaux <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sg"><div class="sb-icon-grid" id="globalparameters"></div></div>
+        <button class="sb-sec-btn" onclick="toggleSec(this,'scust')">Assets perso <span class="arr">▼</span></button>
+        <div class="sb-content" id="scust"><div class="sb-icon-grid" id="custom_assets"></div></div>
       </div>
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sm')">Divers <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sm"><div class="sb-icon-grid" id="misc"></div></div>
+        <button class="sb-sec-btn" onclick="toggleSec(this,'sext')">Icônes extensions <span class="arr">▼</span></button>
+        <div class="sb-content" id="sext"><div class="sb-icon-grid" id="icons_extensions"></div></div>
       </div>
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sext')">Icônes Extensions <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sext"><div class="sb-icon-grid" id="icons_extensions"></div></div>
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'scust')">Assets Perso <span class="arr">▼</span></button>
-        <div class="sb-content open" id="scust"><div class="sb-icon-grid" id="custom_assets"></div></div>
-      </div>
-      <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'stpl')">Templates <span class="arr">▼</span></button>
-        <div class="sb-content open" id="stpl">
+        <button class="sb-sec-btn" onclick="toggleSec(this,'stpl')">Changer de modèle de carte <span class="arr">▼</span></button>
+        <div class="sb-content" id="stpl">
           <!-- Rempli dynamiquement par updateTemplateList() -->
         </div>
       </div>
-    </div>
   </div>
   <!-- Conteneurs cachés pour la compatibilité JS -->
   <div style="display:none">
@@ -1217,7 +1221,7 @@ var I18N = {
     sc_key_dbl: "Double-clic", sc_edit: "Éditer un texte",
     // Guide
     guide_section: "Guide de démarrage rapide",
-    guide_1: "<strong>Choisir un type de carte</strong> depuis l'écran d'accueil ou via \"Nouvelle carte\".",
+    guide_1: "<strong>Choisir un type de carte</strong> depuis l'écran d'accueil (bouton 🏠 Accueil).",
     guide_2: "<strong>Ajouter des éléments</strong> depuis la sidebar : badges, ressources, tuiles, textes…",
     guide_3: "<strong>Déplacer</strong> les éléments en cliquant-glissant sur le canvas.",
     guide_4: "<strong>Redimensionner</strong> avec les carrés oranges aux coins de l'élément sélectionné.",
@@ -1712,6 +1716,7 @@ document.addEventListener("keydown", function(e) {
       }
       groupSelection = [];
       selectedLayerId = null;
+      if (window.TMErgo) TMErgo.afterDelete();
       drawProject();
       saveToHistory();
       return;
@@ -1729,6 +1734,7 @@ document.addEventListener("keydown", function(e) {
         delete aLayers[selectedLayerId];
         layerToDelete.parentNode.removeChild(layerToDelete);
         selectedLayerId = null;
+        if (window.TMErgo) TMErgo.afterDelete();
         drawProject();
         saveToHistory();
       }
@@ -1751,7 +1757,7 @@ var blockList = [
   {putUnder:"globalparameters", text:"",                      src:"oxygen"},
   {putUnder:"globalparameters", text:"",                      src:"temperature"},
   {putUnder:"globalparameters", text:"",                      src:"venus"},
-  {putUnder:"misc",             text:"",                      src:"megacredit",           otherbg:"mc_otherbg"},
+  {putUnder:"misc",             text:"",                      src:"megacredit",           otherbg:"mc_otherbg", menuSection:"resources"},
   {putUnder:"misc",             text:"mc_otherbg",            src:"other_player_background", hidden:true},
   {putUnder:"misc",             text:"",                      src:"arrow"},
   {putUnder:"misc",             text:"Asterisk",              src:"asterisc"},
@@ -1940,7 +1946,7 @@ var blockDefaults = {
     {label:"Card Cost",    x:118, y:147,  height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Card Name",    x:413, y:214,  height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Prérequis",    x:253, y:133,  height:30, width:120, left:200, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
-    {label:"Description",  x:413, y:643,  height:22, lineSpace:4, color:"#000000", font:"Pagella", style:"normal", weight:"normal", justify:"center"},
+    {label:"Description",  height:28, lineSpace:4, color:"#000000", font:"Pagella", style:"normal", weight:"normal", justify:"center"},
     {label:"Flavor Text",  x:413, y:1037, height:22, lineSpace:4, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   justify:"center"},
     {label:"FAN MADE",     x:413, y:611,  height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"PRELUDE",      data:"P R E L U D E",         x:563, y:99,  height:22, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
@@ -2002,7 +2008,9 @@ var blockDefaults = {
   ],
   line: [
     {label:"Flavor 1 ligne",  x:254, y:1012, width:2, angle:0, len:333},
-    {label:"Flavor 2 lignes", x:254, y:986,  width:2, angle:0, len:333}
+    {label:"Flavor 2 lignes", x:254, y:986,  width:2, angle:0, len:333},
+    {label:"Flavor 1 ligne + PV",  x:168, y:1012, width:2, angle:0, len:333},
+    {label:"Flavor 2 lignes + PV", x:168, y:986,  width:2, angle:0, len:333}
   ]
 };
 
@@ -2341,6 +2349,7 @@ function startTemplate(name) {
   updateTemplateList();
   // Appliquer les verrous selon les règles par template
   applyTemplateLocks(name);
+  if (window.TMErgo) TMErgo.afterStart(name);
   saveToHistory();
 }
 
@@ -2454,7 +2463,7 @@ function createTextbox(txt) {
   var toAdd = document.createElement("input");
   toAdd.type = "text";
   toAdd.id = "layername" + ddcount;
-  toAdd.maxLength = 20;
+  toAdd.maxLength = 40;
   toAdd.size = 15;
   toAdd.value = txt;
   toAdd.onchange = function() { updateLayerName(this); };
@@ -2495,8 +2504,11 @@ function deleteButton() {
 function deleteListItem(e, th) {
   e.stopPropagation();
   var toDelete = th.parentNode.parentNode;
+  if (domParams.parentNode === toDelete) toDelete.removeChild(domParams);
+  if (selectedLayerId === toDelete.id) selectedLayerId = null;
   delete aLayers[toDelete.id];
   toDelete.parentNode.removeChild(toDelete);
+  if (window.TMErgo) TMErgo.afterDelete();
   drawProject();
   saveToHistory();
 }
@@ -2685,6 +2697,7 @@ function selectLayer() {
     domParams.insertBefore(vpDiv, domParams.firstChild);
   }
 
+  if (window.TMErgo) TMErgo.onSelect(clickedNode.id, thisLayer);
   focusKeyInput(thisLayer);
   drawProject(); // redessiner pour afficher le contour de sélection
 }
@@ -2813,11 +2826,13 @@ function drawProject() {
       var sw = Number(selLayer.width) || 0;
       var sh = Number(selLayer.height) || 0;
       if (selLayer.type === "text") {
-        var txtX = sx;
-        if (selLayer.justify === "center") txtX = sx - sw / 2;
-        else if (selLayer.justify === "right") txtX = sx - sw;
-        sx = txtX;
-        sy = sy - sh;
+        var stb = window.TMErgo ? TMErgo.textBounds(selLayer) : null;
+        if (stb) { sx = stb.x; sy = stb.y; sw = stb.w; sh = stb.h; }
+        else {
+          if (selLayer.justify === "center") sx = sx - sw / 2;
+          else if (selLayer.justify === "right") sx = sx - sw;
+          sy = sy - sh;
+        }
       }
       ctx.save();
       ctx.strokeStyle = "#E8651A";
@@ -2859,9 +2874,13 @@ function drawProject() {
       var gsw = Number(gl.width) || 0;
       var gsh = Number(gl.height) || 0;
       if (gl.type === "text") {
-        if (gl.justify === "center") gsx = gsx - gsw / 2;
-        else if (gl.justify === "right") gsx = gsx - gsw;
-        gsy = gsy - gsh;
+        var gtb = window.TMErgo ? TMErgo.textBounds(gl) : null;
+        if (gtb) { gsx = gtb.x; gsy = gtb.y; gsw = gtb.w; gsh = gtb.h; }
+        else {
+          if (gl.justify === "center") gsx = gsx - gsw / 2;
+          else if (gl.justify === "right") gsx = gsx - gsw;
+          gsy = gsy - gsh;
+        }
       }
       ctx.save();
       ctx.strokeStyle = "#44aaff";
@@ -2872,6 +2891,7 @@ function drawProject() {
       ctx.restore();
     }
   }
+  if (window.TMErgo) TMErgo.drawLasso(ctx);
 }
 
 // Extraction des fonctions de dessin complexes pour nettoyer drawProject()
@@ -3133,7 +3153,8 @@ function _registerBlockInMenu(idx) {
   icon.appendChild(img);
   icon.appendChild(lbl);
 
-  var container = document.getElementById(bl.putUnder);
+  // menuSection : bouton rangé dans une autre section que son dossier d'image (ex. M€ dans Ressources).
+  var container = document.getElementById(bl.menuSection || bl.putUnder);
   if (bl.folder) {
     // Rangé dans un sous-dossier : n'encombre pas la section principale.
     var fgrid = _getSubFolder(bl.folder, bl.putUnder);
@@ -3477,6 +3498,7 @@ function setPresets(th) {
   reloading = false;
   // Point 5 : mémoriser le preset appliqué
   layer._appliedPreset = blockDefaults[dName][sel].label;
+  if (window.TMErgo) TMErgo.afterPreset(layerDom.id, dName, blockDefaults[dName][sel]);
   drawProject();
 }
 
@@ -3893,6 +3915,7 @@ function addBlock(th) {
   }
 
   var newLayer = addLayer(thisBlock.text, layer);
+  if (!reloading && window.TMErgo) TMErgo.afterAddBlock(lastLayerIdCore(), newLayer, thisBlock);
   saveToHistory();
 
   if (thisBlock.obj) {
@@ -3913,6 +3936,8 @@ function addBlock(th) {
 
   return newLayer;
 }
+
+function lastLayerIdCore() { return "dragdropdiv" + (ddcount - 1); }
 
 function addMegaTemplate() {
   if (!confirm(t("confirm_new"))) return;
@@ -3938,7 +3963,7 @@ function addTextBox(th) {
   layer.x = Math.round(c.width / 2);
   layer.y = Math.round(c.height / 2);
   layer.width = 600;
-  var newLayer = addLayer(t("layer_text") + layer.data.substr(0, 10), layer);
+  var newLayer = addLayer(t("layer_text") + layer.data.substr(0, 24), layer);
   drawProject();
   // Point 2 : sélection auto (sauf si appelé depuis loadFrom)
   if (!reloading) {
@@ -4160,6 +4185,7 @@ function userImageLoaded() {
     } else {
       layerlist.appendChild(toAddU);
     }
+    if (window.TMErgo) TMErgo.afterAddImage(toAddU.id);
     sortable(layerlist, function() {});
     drawProject();
   }
@@ -4274,13 +4300,16 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
 
     if (_sbDragIdx !== null) {
       // Ajouter le bloc à la position du drop (centré sur le curseur)
+      if (window.TMErgo) TMErgo.dropping = true;
       var newLayer = addBlock(_sbDragIdx);
+      if (window.TMErgo) TMErgo.dropping = false;
       if (newLayer) {
         // Centrer l'élément sur le point de drop
         var halfW = Math.round((newLayer.width  || 0) / 2);
         var halfH = Math.round((newLayer.height || 0) / 2);
         newLayer.x = dropX - halfW;
         newLayer.y = dropY - halfH;
+        if (window.TMErgo) TMErgo.afterDrop(lastLayerIdCore(), newLayer, dropX, dropY);
         // Mettre à jour les champs si le panneau est ouvert
         var ixEl = document.getElementById("inputx"); if (ixEl) ixEl.value = newLayer.x;
         var iyEl = document.getElementById("inputy"); if (iyEl) iyEl.value = newLayer.y;
@@ -4344,9 +4373,13 @@ function getLayerDisplayRect(layer) {
   var sw = Number(layer.width) || 0;
   var sh = Number(layer.height) || 0;
   if (layer.type === "text") {
-    if (layer.justify === "center") sx = sx - sw / 2;
-    else if (layer.justify === "right") sx = sx - sw;
-    sy = sy - sh;
+    var tb = window.TMErgo ? TMErgo.textBounds(layer) : null;
+    if (tb) { sx = tb.x; sy = tb.y; sw = tb.w; sh = tb.h; }
+    else {
+      if (layer.justify === "center") sx = sx - sw / 2;
+      else if (layer.justify === "right") sx = sx - sw;
+      sy = sy - sh;
+    }
   }
   return {sx:sx-4, sy:sy-4, sw:sw+8, sh:sh+8};
 }
@@ -4425,6 +4458,7 @@ function dragStart(event) {
       }
       layerToDrag = null;
       layerToDragId = null;
+      if (window.TMErgo) TMErgo.startLasso(mouse);
       return;
     }
   }
@@ -4443,12 +4477,15 @@ function dragStart(event) {
       return;
     }
   }
-  // Si on clique hors de tout calque du groupe, on ne déclenche pas le déplacement groupé
+  // Clic dans le vide : tout se désélectionne, et un glisser trace un cadre de sélection (lasso).
   layerToDrag = null;
   layerToDragId = null;
+  if (window.TMErgo) TMErgo.startLasso(mouse);
 }
 
 function dragEnd(event) {
+  if (window.TMErgo && TMErgo.endLasso()) return;
+  if (layerToDrag !== null && window.TMErgo) TMErgo.afterMove(layerToDragId);
   if (layerToDrag !== null) {
     autoSaveImmediately();
     saveToHistory();
@@ -4460,6 +4497,7 @@ function dragEnd(event) {
 }
 
 function drag(event) {
+  if (window.TMErgo && TMErgo.moveLasso(event)) return;
   if (layerToDrag === null) return;
   var mouse = getMousePos(event);
 
@@ -4564,12 +4602,22 @@ elem.addEventListener("mousemove", drag,      false);
 // DÉTECTION DE CLIC SUR LES CALQUES
 // ============================================================
 function clickIsWithinLayer(layer, x, y) {
+  // La Base et le cadre de la carte ne se sélectionnent jamais en cliquant sur la carte (Julien).
+  if (!layer || layer.type === "base" || isCardFrameLayer(layer)) return false;
   if (layer.type === "text") {
+    if (window.TMErgo) {
+      var tb = TMErgo.textBounds(layer);
+      return x >= tb.x && x <= tb.x + tb.w && y >= tb.y && y <= tb.y + tb.h;
+    }
     return clickIsWithinText(layer, x - layer.x, (y - layer.y) + layer.height);
   }
   if (y < layer.y || y > layer.y + layer.height || x < layer.x || x > layer.x + layer.width) return false;
   if (clickIsWithinTransparentArea(layer, x - layer.x, y - layer.y)) return false;
   return true;
+}
+
+function isCardFrameLayer(layer) {
+  return !!(layer && layer.type === "block" && blockList[layer.iNum] && blockList[layer.iNum].putUnder === "templates");
 }
 
 function clickIsWithinTransparentArea(layer, x, y) {
@@ -4879,6 +4927,8 @@ function isCommonText(data) {
 
 function swapTemplate(name) {
   if (!megaTemplates || !megaTemplates[name]) return;
+  var _ergoOldTpl = window.TMErgo ? TMErgo.templateName() : currentTemplateName;
+  currentTemplateName = name;
   var tplLayers = megaTemplates[name].layers;
 
   // Trouver le calque template visuel dans le nouveau template
@@ -5042,6 +5092,7 @@ function swapTemplate(name) {
   updateTemplateList();
   applyTemplateLocks(name);
   sortable(layerlist, function() {});
+  if (window.TMErgo) TMErgo.afterSwap(_ergoOldTpl, name);
   if (blockList[layer.iNum].obj) drawProject();
   else fetchBlock(layer.iNum);
   saveToHistory();
@@ -5843,6 +5894,8 @@ function applyLangToBlockList() {
         break;
       }
     }
+    // Libellés traduits par clé (prérequis, fond PV, -PV, / PV, symboles) : restaient en anglais.
+    if (newName === null && srcToKey[bl.src] && ["misc", "requisites", "VPs"].indexOf(bl.putUnder) !== -1) newName = t(srcToKey[bl.src]);
     // VPs numérotés
     var vpNumMap = {'1_for':'1 PV/', '1':'1 PV', '2_for':'2 PV/', '2':'2 PV', '3':'3 PV', '4':'4 PV', '5':'5 PV'};
     if (bl.putUnder === 'VPs' && vpNumMap[bl.src]) newName = vpNumMap[bl.src];
@@ -5876,6 +5929,7 @@ function applyLangToPresets() {
       'Effect (bg)':'Effet (fond)', 'Influence':'Influence', 'Party Leader':'Chef de parti',
       'Tag Holder 0':'Support badge 0', 'Tag Holder 1':'Support badge 1', 'Tag Holder 2':'Support badge 2',
       'Flavor 1 ligne':'Ambiance 1 ligne', 'Flavor 2 lignes':'Ambiance 2 lignes',
+      'Flavor 1 ligne + PV':'Ambiance 1 ligne + PV', 'Flavor 2 lignes + PV':'Ambiance 2 lignes + PV',
       'Corps de carte (Oxygen)':'Corps carte (Oxygène)', 'Prérequis (Oxygen)':'Prérequis (Oxygène)',
       'Corps de carte (Temp)':'Corps carte (Temp)', 'Prérequis (Temp)':'Prérequis (Temp)',
       'Corps de carte (Venus)':'Corps carte (Vénus)', 'Prérequis (Venus)':'Prérequis (Vénus)',
@@ -5896,6 +5950,7 @@ function applyLangToPresets() {
       'Effet (fond)':'Effect (bg)', 'Chef de parti':'Party Leader',
       'Support badge 0':'Tag Holder 0', 'Support badge 1':'Tag Holder 1', 'Support badge 2':'Tag Holder 2',
       'Ambiance 1 ligne':'Flavor 1 ligne', 'Ambiance 2 lignes':'Flavor 2 lignes',
+      'Ambiance 1 ligne + PV':'Flavor 1 ligne + PV', 'Ambiance 2 lignes + PV':'Flavor 2 lignes + PV',
       'Corps carte (Oxygène)':'Card body (Oxygen)', 'Prérequis (Oxygène)':'Requirement (Oxygen)',
       'Corps carte (Temp)':'Card body (Temp)', 'Prérequis (Temp)':'Requirement (Temp)',
       'Corps carte (Vénus)':'Card body (Venus)', 'Prérequis (Vénus)':'Requirement (Venus)',
@@ -7612,6 +7667,11 @@ function collectEdits() {
   };
 }
 function buildCard(e) {
+  // L'import fait sa propre mise en page : les placements automatiques de l'éditeur restent en retrait.
+  if (window.TMErgo) TMErgo.quiet = true;
+  try { return buildCardInner(e); } finally { if (window.TMErgo) { TMErgo.quiet = false; TMErgo.afterImport(); } }
+}
+function buildCardInner(e) {
   var report = [];
   function step(name, fn) { try { fn(); } catch (err) { console.warn('Import :', name, err); report.push(name + ' : non créé (' + (err && err.message || err) + ')'); } }
   startTemplate(e.template);
@@ -8846,5 +8906,925 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMGenerator = { makeItem: makeItem, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt, constraintsText: constraintsText, open: openGen };
+})();
+</script>
+<script>
+// ============================================================
+// ERGONOMIE (2026-12-07, demandé par Julien) : créer une carte le plus vite possible.
+// Presets de cartes, zones par modèle, placement automatique des icônes et de la description,
+// badges intelligents, prérequis, PV automatiques, lasso, cadre de sélection ajusté au texte…
+// Les autres scripts appellent ce module via window.TMErgo (toujours testé avant l'appel).
+// ============================================================
+(function () {
+"use strict";
+var E = {};
+window.TMErgo = E;
+E.quiet = false;      // vrai pendant l'import d'une carte (qui fait sa propre mise en page)
+E.dropping = false;   // vrai pendant un glisser-déposer depuis la barre latérale
+
+// ---------- Géométrie des modèles (coordonnées de la carte) ----------
+// Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).
+var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832 };
+// Fenêtre transparente de l'illustration [x0, y0, x1, y1].
+var ART = {
+  green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
+  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
+  red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
+  prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
+};
+// Zone grise du haut des cartes bleues (action / effet), entre le bandeau de titre et l'illustration.
+var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_big_top: [250, 510] };
+var SIDE_L = 90, SIDE_R = 736;          // bords utiles de la zone de texte
+var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
+var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
+var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 82;
+
+// ---------- Utilitaires ----------
+function $(id) { return document.getElementById(id); }
+function ids() { var out = [], k = $("layerlist").children; for (var i = 0; i < k.length; i++) out.push(k[i].id); return out; }
+function L(id) { return aLayers[id]; }
+function bl(layer) { return layer && layer.type === "block" ? blockList[layer.iNum] : null; }
+function cat(layer) { var b = bl(layer); return b ? b.putUnder : ""; }
+function src(layer) { var b = bl(layer); return b ? b.src : ""; }
+function idxOf(putUnder, s) { for (var i = 0; i < blockList.length; i++) if (blockList[i].putUnder === putUnder && blockList[i].src === s) return i; return -1; }
+function isFrame(layer) { return cat(layer) === "templates"; }
+function isImage(layer) { return layer && (layer.type === "userFile" || layer.type === "webFile" || layer.type === "embedded"); }
+function isGradient(layer) { var b = bl(layer); return !!(b && b.caGradient); }
+function vertical() { var b = aLayers.dragdropdiv0; return !b || b.width < b.height; }
+function idOf(layer) { for (var k in aLayers) if (aLayers[k] === layer) return k; return null; }
+var VP_VALUES = ["1_for", "1", "2_for", "2", "3", "4", "5"];
+
+E.templateName = function () {
+  var list = ids();
+  for (var i = 0; i < list.length; i++) { var l = L(list[i]); if (isFrame(l)) return src(l); }
+  return currentTemplateName;
+};
+function bodyTop(tpl) { return BODY_TOP[tpl || E.templateName()] || 700; }
+
+var _mctx = document.createElement("canvas").getContext("2d");
+function setFont(layer) { _mctx.font = (layer.style || "normal") + " " + (layer.weight || "normal") + " " + layer.height + "px " + layer.font; }
+// Retour à la ligne exactement comme drawProject.
+function wrapLines(layer) {
+  setFont(layer);
+  var out = [];
+  String(layer.data == null ? "" : layer.data).split("\n").forEach(function (line) {
+    var spl = line.split(" ");
+    while (spl.length) {
+      var o = spl.shift();
+      while (spl.length && _mctx.measureText(o + " " + spl[0]).width < layer.width) o += " " + spl.shift();
+      out.push(o);
+    }
+  });
+  return out;
+}
+function countLines(layer) { return wrapLines(layer).length; }
+
+// Cadre réel d'un texte : toutes ses lignes, largeur de la plus longue (point 6).
+E.textBounds = function (layer) {
+  var lines = wrapLines(layer), h = Number(layer.height) || 20, ls = Number(layer.lineSpace) || 0;
+  var maxW = 0, asc = h * 0.75, desc = h * 0.22;
+  lines.forEach(function (ln, i) {
+    var m = _mctx.measureText(ln || " ");
+    maxW = Math.max(maxW, m.width);
+    if (i === 0 && m.actualBoundingBoxAscent) asc = Math.max(h * 0.55, m.actualBoundingBoxAscent);
+    if (i === lines.length - 1 && m.actualBoundingBoxDescent !== undefined) desc = Math.max(2, m.actualBoundingBoxDescent);
+  });
+  if (!lines.length) { lines = [""]; maxW = 20; }
+  maxW = Math.max(maxW, 12);
+  var x = layer.x;
+  if (layer.justify === "center") x = layer.x - maxW / 2; else if (layer.justify === "right") x = layer.x - maxW;
+  var top = layer.y - asc, bottom = layer.y + (lines.length - 1) * (h + ls) + desc;
+  return { x: x, y: top, w: maxW, h: bottom - top, lines: lines.length };
+};
+// Rectangle occupé par n'importe quel calque.
+function rectOf(layer) {
+  if (!layer) return null;
+  if (layer.type === "text") return E.textBounds(layer);
+  if (layer.type === "line") return { x: layer.x, y: layer.y - 2, w: layer.len, h: 4 };
+  var x = Number(layer.x) || 0, y = Number(layer.y) || 0, w = Number(layer.width) || 0, h = Number(layer.height) || 0;
+  if (layer.obg) { var o = Number(layer.obgSize) || 6; x -= o; y -= o; w += 2 * o; h += 2 * o; }
+  return { x: x, y: y, w: w, h: h };
+}
+function inter(a, b, m) { m = m || 0; return a && b && a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m; }
+
+// ---------- Rôles des calques (coût, titre, description…) ----------
+function knownTexts(key) {
+  var out = [];
+  ["fr", "en"].forEach(function (l) { if (I18N[l] && I18N[l]["default_" + key]) out.push(I18N[l]["default_" + key]); });
+  if (typeof DEFAULT_CARD_TEXTS !== "undefined" && DEFAULT_CARD_TEXTS[key]) out = out.concat(DEFAULT_CARD_TEXTS[key]);
+  return out;
+}
+function guessRole(layer) {
+  if (!layer || layer.type !== "text") return null;
+  if (layer.role) return layer.role;
+  var d = String(layer.data || "");
+  if (d === "FAN MADE") return "fanmade";
+  if (knownTexts("description").indexOf(d) >= 0) return "description";
+  if (knownTexts("flavor").indexOf(d) >= 0) return "flavor";
+  if (knownTexts("effect_action").indexOf(d) >= 0) return "effect";
+  if (knownTexts("card_name").indexOf(d) >= 0) return "title";
+  if (layer.font === "Prototype" && layer.height >= 55 && Math.abs(layer.x - 118) < 20 && layer.y < 200) return "cost";
+  if (layer.font === "Prototype" && layer.y > 180 && layer.y < 250 && layer.height >= 30 && Math.abs(layer.x - 413) < 30) return "title";
+  if (layer.font === "Pagella" && layer.style === "italic" && layer.y > 950) return "flavor";
+  return null;
+}
+function roles() {
+  var r = {};
+  ids().forEach(function (id) {
+    var l = L(id); if (!l) return;
+    if (l.type === "line") { if (!r.line) r.line = id; return; }
+    if (cat(l) === "misc" && src(l) === "arrow" && !r.arrow) r.arrow = id;
+    if (cat(l) === "misc" && src(l) === "colon" && !r.colon) r.colon = id;
+    if (cat(l) === "requisites" && (src(l) === "max_big" || src(l) === "min_medium")) r.reqBox = id;
+    if (isFrame(l)) r.frame = id;
+    var g = guessRole(l);
+    if (g && !r[g]) r[g] = id;
+  });
+  // Description sans texte par défaut (projet ancien) : le plus long texte Pagella droit de la zone grise.
+  if (!r.description) {
+    var best = null, top = bodyTop();
+    ids().forEach(function (id) {
+      var l = L(id);
+      if (!l || l.type !== "text" || l.font !== "Pagella" || l.style === "italic" || l.role) return;
+      if (l.y < top - 20 || l.y > 1000) return;
+      if (!best || String(l.data).length > String(L(best).data).length) best = id;
+    });
+    if (best) r.description = best;
+  }
+  return r;
+}
+E.roles = roles;
+
+// ---------- Noms clairs dans la liste des calques (point 12) ----------
+var ROLE_NAMES = { cost: "Coût", title: "Titre", fanmade: "Fan made", description: "Description",
+  flavor: "Texte d’ambiance", effect: "Texte d’effet", req: "Texte du prérequis" };
+function setName(id, name) {
+  var div = $(id); if (!div || !L(id)) return;
+  var inp = div.querySelector('input[type=text]'); if (!inp) return;
+  inp.value = name; L(id).name = name;
+}
+function refreshNames() {
+  var r = roles();
+  Object.keys(ROLE_NAMES).forEach(function (k) { if (r[k]) setName(r[k], ROLE_NAMES[k]); });
+  if (r.line) setName(r.line, "Ligne d’ambiance");
+  ids().forEach(function (id) {
+    var l = L(id); if (!l) return;
+    if (l.type === "block") {
+      var b = bl(l); if (!b) return;
+      var inp = $(id).querySelector('input[type=text]');
+      // Noms restés en anglais (créés avant la traduction de la barre) : on reprend le libellé traduit.
+      if (inp && b.text && /^(Max Requirement|Min Requirement|No Requirement|VP background|-VP|\/ VP)$/.test(inp.value)) setName(id, b.text);
+      if (isFrame(l) && inp && inp.value.indexOf("Cadre") !== 0) setName(id, "Cadre : " + (b.text || src(l)));
+    }
+  });
+}
+E.refreshNames = refreshNames;
+
+// ---------- Sélection : tout désélectionner, lasso (points 5 et 21) ----------
+function deselectAll() {
+  if (typeof removeKeyInputFocus === "function") removeKeyInputFocus();
+  var nodes = $("layerlist").children;
+  for (var i = 0; i < nodes.length; i++) {
+    if (nodes[i].classList.contains("selected")) {
+      if (domParams.parentNode === nodes[i]) nodes[i].removeChild(domParams);
+      nodes[i].classList.remove("selected");
+    }
+  }
+  selectedLayerId = null;
+  groupSelection = [];
+  var cbs = document.getElementsByClassName("groupcheck");
+  for (var c = 0; c < cbs.length; c++) { cbs[c].checked = false; cbs[c].classList.add("vis-hidden"); }
+  var gm = $("groupmode"); if (gm) gm.checked = false;
+}
+E.deselectAll = deselectAll;
+function selectId(id) {
+  var div = $(id); if (!div) return;
+  var ins = div.querySelector(".inside"); if (ins && !div.classList.contains("selected")) ins.onclick.call(ins);
+}
+
+var lasso = null;
+E.startLasso = function (mouse) {
+  deselectAll();
+  lasso = { x0: mouse.x, y0: mouse.y, x1: mouse.x, y1: mouse.y };
+  drawProject();
+};
+E.moveLasso = function (event) {
+  if (!lasso) return false;
+  var m = getMousePos(event); lasso.x1 = m.x; lasso.y1 = m.y;
+  drawProject();
+  return true;
+};
+E.endLasso = function () {
+  if (!lasso) return false;
+  var r = { x: Math.min(lasso.x0, lasso.x1), y: Math.min(lasso.y0, lasso.y1), w: Math.abs(lasso.x1 - lasso.x0), h: Math.abs(lasso.y1 - lasso.y0) };
+  lasso = null;
+  if (r.w > 6 || r.h > 6) {
+    // Comme sur le bureau de Windows : tout ce qui touche le cadre est sélectionné.
+    // Ni la Base, ni le cadre de la carte, ni l'illustration, ni les calques verrouillés.
+    var hit = ids().filter(function (id) {
+      var l = L(id);
+      if (!l || l.type === "base" || isFrame(l) || isImage(l) || isGradient(l) || l.locked) return false;
+      return inter(rectOf(l), r);
+    });
+    if (hit.length === 1) selectId(hit[0]);
+    else if (hit.length > 1) {
+      groupSelection = hit.slice();
+      $("groupmode").checked = true;
+      var divs = document.getElementsByClassName("divRec");
+      for (var i = 0; i < divs.length; i++) {
+        var cb = divs[i].querySelector(".groupcheck"); if (!cb) continue;
+        cb.classList.remove("vis-hidden");
+        cb.checked = hit.indexOf(divs[i].id) >= 0;
+      }
+    }
+  }
+  drawProject();
+  return true;
+};
+E.drawLasso = function (ctx) {
+  if (!lasso) return;
+  var x = Math.min(lasso.x0, lasso.x1), y = Math.min(lasso.y0, lasso.y1), w = Math.abs(lasso.x1 - lasso.x0), h = Math.abs(lasso.y1 - lasso.y0);
+  ctx.save();
+  ctx.fillStyle = "rgba(68,170,255,0.12)"; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "#44aaff"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h);
+  ctx.restore();
+};
+
+// ---------- Zones de la carte ----------
+function vpLayer() {
+  var best = null;
+  ids().forEach(function (id) {
+    var l = L(id);
+    if (cat(l) === "VPs" && (src(l) === "blank" || VP_VALUES.indexOf(src(l)) >= 0)) { if (!best || l.width > best.width) best = l; }
+  });
+  return best;
+}
+function vpBox() { var v = vpLayer(); return v ? { left: v.x - 12, top: v.y + 15, x: v.x, w: v.width } : null; }
+// Zone où vont les icônes et la description (zone grise du bas).
+function bodyZone() {
+  var r = roles(), bt = bodyTop();
+  var ln = r.line ? L(r.line) : null, fl = r.flavor ? L(r.flavor) : null;
+  var lim = ln ? ln.y - 12 : fl ? E.textBounds(fl).y - 10 : 1040;
+  return { top: bt + 12, topCenter: bt + 42, bottom: lim, left: SIDE_L, right: SIDE_R, vp: vpBox() };
+}
+function topFor(z, x0, x1) { return (x1 > TAB_L && x0 < TAB_R) ? z.topCenter : z.top; }
+
+// Calques qui « occupent » la zone du texte (icônes, boîtes, petits textes) : la description les évite.
+function obstacleIds(exclude) {
+  var r = roles(), skip = {};
+  ["description", "flavor", "line", "fanmade", "cost", "title", "frame"].forEach(function (k) { if (r[k]) skip[r[k]] = 1; });
+  (exclude || []).forEach(function (k) { skip[k] = 1; });
+  var z = bodyZone();
+  return ids().filter(function (id) {
+    var l = L(id);
+    if (!l || skip[id] || l.type === "base" || isImage(l) || isGradient(l) || l.type === "line") return false;
+    var c = cat(l);
+    if (c === "templates" || c === "requisites" || c === "icons_extensions" || c === "VPs") return false;
+    var rc = rectOf(l); if (!rc || rc.w <= 0) return false;
+    if (rc.y + rc.h < z.top - 30 || rc.y > z.bottom + 10) return false;   // hors de la zone du texte
+    if (rc.y < 200) return false;                                          // bandeau (badges, prérequis)
+    return true;
+  });
+}
+function unionRect(list) {
+  var b = null;
+  list.forEach(function (id) {
+    var r = rectOf(L(id)); if (!r) return;
+    if (!b) b = { x: r.x, y: r.y, x1: r.x + r.w, y1: r.y + r.h };
+    else { b.x = Math.min(b.x, r.x); b.y = Math.min(b.y, r.y); b.x1 = Math.max(b.x1, r.x + r.w); b.y1 = Math.max(b.y1, r.y + r.h); }
+  });
+  if (b) { b.w = b.x1 - b.x; b.h = b.y1 - b.y; }
+  return b;
+}
+
+// ---------- Description : réglage automatique (point 15) ----------
+function balanceCentered(d) {
+  var n = countLines(d), w = d.width;
+  while (w > 200) { d.width = w - 8; if (countLines(d) > n) break; w -= 8; }
+  d.width = w;
+}
+// Place la description centrée entre x0 et x1, haut du texte en « top ». Renvoie le bas du texte.
+function putDesc(d, x0, x1, top) {
+  d.justify = "center"; d.width = Math.max(120, Math.round(x1 - x0)); d.x = Math.round((x0 + x1) / 2);
+  balanceCentered(d);
+  d.y = Math.round(top + d.height * 0.75);
+  var b = E.textBounds(d);
+  d.y = Math.round(d.y + (top - b.y));   // le haut des lettres tombe pile sur « top »
+  b = E.textBounds(d);
+  return b.y + b.h;
+}
+E.autoDescription = function (id, silent) {
+  var r = roles(); id = id || r.description;
+  var d = L(id); if (!d || !vertical()) return false;
+  var z = bodyZone(), vp = z.vp, h0 = d.height;
+  var obsIds = obstacleIds([id]);
+  // Les icônes (pas les petits textes) peuvent rapetisser si la place manque : jamais de chevauchement.
+  var icons = obsIds.filter(function (i) { return L(i).type !== "text"; });
+  var orig = {};
+  // Taille « naturelle » : celle d'avant une réduction automatique (elles regrandissent quand la place revient).
+  icons.forEach(function (i) {
+    var l = L(i), nat = (l._natW && l.width === l._sw) ? { w: l._natW, h: l._natH } : { w: l.width, h: l.height };
+    if (!(l._natW && l.width === l._sw)) { delete l._natW; delete l._natH; }
+    var cx0 = l.x + l.width / 2;
+    orig[i] = { x: Math.round(cx0 - nat.w / 2), y: l.y, w: nat.w, h: nat.h };
+  });
+  function scaleIcons(f) {
+    var u = null;
+    icons.forEach(function (i) { var o = orig[i]; if (!u) u = { x: o.x, y: o.y, x1: o.x + o.w }; else { u.x = Math.min(u.x, o.x); u.y = Math.min(u.y, o.y); u.x1 = Math.max(u.x1, o.x + o.w); } });
+    if (!u) return;
+    var cx = (u.x + u.x1) / 2;
+    icons.forEach(function (i) {
+      var l = L(i), o = orig[i];
+      if (f < 1 && !l._natW) { l._natW = o.w; l._natH = o.h; }
+      l.width = Math.round(o.w * f); l.height = Math.round(o.h * f); l._sw = l.width;
+      l.x = Math.round(cx + (o.x - cx) * f); l.y = Math.round(u.y + (o.y - u.y) * f);
+      if (l._auto) { l._ax = l.x; l._ay = l.y; }
+    });
+  }
+  function rightFor(bottom) { return (vp && bottom > vp.top) ? Math.min(z.right, vp.left) : z.right; }
+  function tryAll() {
+    var obs = unionRect(obsIds);
+    var cands = [];
+    // A) sous les icônes (ou en haut de la zone s'il n'y en a pas), toute la largeur libre
+    var topA = obs ? obs.y1 + 14 : z.topCenter;
+    cands.push(function () {
+      var bottom = putDesc(d, z.left, z.right, topA);
+      if (vp && bottom > vp.top) bottom = putDesc(d, z.left, rightFor(2000), topA);
+      return bottom <= z.bottom;
+    });
+    if (obs) {
+      // B) à droite des icônes
+      cands.push(function () {
+        var x0 = obs.x1 + 22, x1 = rightFor(2000);
+        if (x1 - x0 < 200) return false;
+        var bottom = putDesc(d, x0, x1, topFor(z, x0, x1));
+        var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
+        bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
+        return bottom <= z.bottom;
+      });
+      // C) à gauche des icônes
+      cands.push(function () {
+        var x0 = z.left, x1 = obs.x - 22;
+        if (x1 - x0 < 200) return false;
+        var tb0 = putDesc(d, x0, x1, topFor(z, x0, x1)), tb = E.textBounds(d), cy = obs.y + obs.h / 2;
+        var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
+        return bottom <= z.bottom;
+      });
+      // D) au-dessus des icônes
+      cands.push(function () {
+        var top = z.topCenter, bottom = putDesc(d, z.left, rightFor(obs.y), top);
+        return bottom <= obs.y - 12;
+      });
+    }
+    for (var i = 0; i < cands.length; i++) if (cands[i]()) return true;
+    return false;
+  }
+  var placed = false, steps = [];
+  [1, 0.9, 0.8, 0.7, 0.6].forEach(function (f) { steps.push({ f: f, shrink: 0 }); });
+  [2, 4, 6].forEach(function (sh) { steps.push({ f: 0.6, shrink: sh }); });
+  for (var k = 0; k < steps.length && !placed; k++) {
+    if (steps[k].f < 1 && !icons.length) continue;
+    scaleIcons(steps[k].f); relayoutAuto(); d.height = h0 - steps[k].shrink;
+    placed = tryAll();
+  }
+  if (!placed) { scaleIcons(1); d.height = h0; relayoutAuto(); tryAll(); }
+  if (!silent) {
+    if (!placed) toast("Pas assez de place : raccourcis la description ou réduis les icônes.");
+    else if (d.height < h0) toast("Description réduite de " + (h0 - d.height) + " px pour tout faire tenir.");
+  }
+  d.role = "description";
+  return placed;
+};
+function descOverlaps() {
+  var r = roles(), d = r.description ? L(r.description) : null; if (!d) return false;
+  var db = E.textBounds(d), hit = false, vp = vpBox();
+  obstacleIds([r.description]).forEach(function (id) { if (inter(db, rectOf(L(id)), 6)) hit = true; });
+  if (vp && db.x + db.w > vp.left && db.y + db.h > vp.top) hit = true;
+  return hit;
+}
+function fixDescription() { if (descOverlaps()) E.autoDescription(null, true); }
+
+// ---------- Texte d'ambiance et sa ligne selon la pastille PV (points 2 et 18) ----------
+E.layoutFlavor = function () {
+  var r = roles(); if (!vertical() || !r.flavor) return;
+  var fl = L(r.flavor), ln = r.line ? L(r.line) : null, v = vpLayer();
+  if (v) {
+    // À la hauteur du texte d'ambiance, le bord visible de la pastille est à ~12 % de sa largeur.
+    var rightEdge = v.x + Math.round(v.width * 0.12), best = null;
+    [100, 90].forEach(function (left) {
+      fl.width = rightEdge - left; var n = countLines(fl);
+      if (!best || n < best.n) best = { n: n, left: left };
+    });
+    fl.width = rightEdge - best.left; fl.x = Math.round((best.left + rightEdge) / 2);
+    if (ln) ln.x = Math.round(fl.x - ln.len / 2);
+  } else {
+    fl.width = 600; fl.x = 413;
+    if (ln) ln.x = 254;
+  }
+  fl.justify = "center";
+  var n = countLines(fl), shift = (n - 1) * (Number(fl.height) + Number(fl.lineSpace || 0));
+  fl.y = FLAVOR_Y - shift;
+  if (ln) { ln.y = LINE_Y - shift; ln._appliedPreset = (n > 1 ? "Flavor 2 lignes" : "Flavor 1 ligne") + (v ? " + PV" : ""); }
+};
+function handleVPChange(force) {
+  var base = aLayers.dragdropdiv0; if (!base || !vertical()) return;
+  var has = !!vpLayer();
+  if (!force && base._ergoVP === has) return;
+  var first = base._ergoVP === undefined && !force;
+  base._ergoVP = has;
+  if (first) return;   // projet chargé : on ne bouge rien tant que rien ne change
+  E.layoutFlavor();
+  relayoutAuto();
+  E.autoDescription(null, true);
+}
+
+// ---------- Icônes du corps : rangée centrée dans la zone du texte (point 8) ----------
+var BODY_CATS = { resources: 1, tiles: 1, globalparameters: 1, parties: 1, misc: 1, tags: 1, custom_assets: 0 };
+function stillAuto(l) { return l && l._auto && l.x === l._ax && l.y === l._ay; }
+function relayoutAuto() {
+  if (!vertical()) return;
+  var z = bodyZone();
+  var autos = ids().filter(function (id) { var l = L(id); if (l && l._auto && !stillAuto(l)) l._auto = false; return stillAuto(L(id)); });
+  if (!autos.length) return;
+  var gap = 16, rows = [], row = null, y = z.topCenter;
+  // Largeur utile d'une rangée qui commence en y : on s'arrête avant la pastille PV si la rangée la touche.
+  function span(yy, h) { return (z.vp && yy + h > z.vp.top) ? [z.left, z.vp.left] : [z.left, z.right]; }
+  autos.forEach(function (id) {
+    var l = L(id), w = Number(l.width) || 92, h = Number(l.height) || 92;
+    var sp = span(row ? row.y : y, Math.max(h, row ? row.h : 0)), maxW = sp[1] - sp[0] - 10;
+    if (!row || row.w + gap + w > maxW) {
+      var ny = row ? row.y + row.h + 14 : y;
+      row = { ids: [], w: -gap, h: 0, y: ny }; rows.push(row);
+    }
+    row.ids.push(id); row.w += gap + w; row.h = Math.max(row.h, h);
+  });
+  rows.forEach(function (rw) {
+    var sp = span(rw.y, rw.h), y = rw.y;
+    var x = Math.round((sp[0] + sp[1]) / 2 - rw.w / 2);
+    rw.ids.forEach(function (id) {
+      var l = L(id);
+      l.x = x; l.y = Math.round(y + (rw.h - l.height) / 2);
+      l._ax = l.x; l._ay = l.y;
+      x += (Number(l.width) || 92) + gap;
+    });
+  });
+}
+function placeInBody(id) {
+  var l = L(id); if (!l) return;
+  if (!l.width) l.width = 92; if (!l.height) l.height = 92;
+  l._auto = true; l._ax = l.x; l._ay = l.y;
+  relayoutAuto();
+}
+
+// ---------- Badges (points 9 et 22) ----------
+var tagMode = "top";
+try { tagMode = localStorage.getItem("tm_tagmode") === "body" ? "body" : "top"; } catch (e) {}
+E.setTagMode = function (m) {
+  tagMode = m === "body" ? "body" : "top";
+  try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) {}
+  document.querySelectorAll(".tag-mode-btn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === tagMode); });
+};
+function freeTagSlot(exceptId) {
+  for (var k = 0; k < TAG_SLOTS.length; k++) {
+    var s = TAG_SLOTS[k], used = false;
+    ids().forEach(function (id) {
+      if (id === exceptId) return;
+      var l = L(id);
+      if (cat(l) === "tags" && Math.abs(l.x - s.x) < 40 && Math.abs(l.y - s.y) < 40) used = true;
+    });
+    if (!used) return k;
+  }
+  return -1;
+}
+function putTagInSlot(l, k) {
+  var p = blockDefaults.tags[k];
+  l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; l._auto = false;
+}
+function inTagZone(x, y) { return vertical() && y < 195 && x > 390; }
+
+// ---------- Prérequis : icônes et texte rangés dans la case (point 22 et textes prêts) ----------
+function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; }
+function inBox(box, x, y) { return box && x >= box.x - 10 && x <= box.x + box.width + 10 && y >= box.y - 10 && y <= box.y + box.height + 10; }
+var REQ_CATS = { tags: 1, resources: 1, globalparameters: 1, tiles: 1, parties: 1 };
+function reqTextLayer() { var id = ids().filter(function (i) { return L(i) && L(i).role === "req"; })[0]; return id ? L(id) : null; }
+function arrangeReq() {
+  var box = reqBoxLayer(); if (!box) return;
+  var icons = ids().map(L).filter(function (l) { return l && l._inReq; });
+  var cy = box.y + box.height * 0.494;
+  icons.forEach(function (l) {
+    var s2 = src(l), round = !/temperature|venus/.test(s2), ratio = (l.width && l.height) ? l.width / l.height : 1;
+    var h = Math.round(box.height * (round ? 0.97 : 0.8));
+    l.height = h; l.width = Math.round(h * ratio); l.y = Math.round(cy - h / 2); l.obg = false;
+  });
+  var total = icons.reduce(function (s, l) { return s + l.width; }, 0) + 2 * Math.max(0, icons.length - 1);
+  var txt = reqTextLayer(), left = box.x + 20, tw = 0;
+  if (txt) { setFont(txt); tw = _mctx.measureText(txt.data).width; }
+  // La case s'élargit vers la droite si le texte et les icônes ne tiennent pas.
+  var need = left + (txt ? tw + 10 : 0) + total + 4;
+  if (need > box.x + box.width * 0.965) box.width = Math.ceil((need - box.x) / 0.965) + 2;
+  var x = box.x + box.width * 0.965 + 2 - total;
+  icons.forEach(function (l) { l.x = Math.round(x); x += l.width + 2; });
+  if (txt) {
+    var firstX = icons.length ? icons[0].x : box.x + box.width * 0.965;
+    txt.justify = "center"; txt.x = Math.round((left + firstX) / 2); txt.width = Math.max(60, Math.round(firstX - left));
+    txt.y = Math.round(cy + 0.368 * txt.height);
+  }
+}
+function ensureReqText(defaultData) {
+  var txt = reqTextLayer(); if (txt) return txt;
+  var box = reqBoxLayer();
+  var data = defaultData || (box && src(box) === "max_big" ? "max 1" : "min 1");
+  var t2 = addTextBox(data);
+  var p = (blockDefaults.text || []).filter(function (x) { return x.label === "Prérequis"; })[0] || { x: 253, y: 133, height: 30 };
+  t2.x = p.x; t2.y = p.y; t2.height = p.height || 30; t2.width = 120; t2.font = "Prototype"; t2.style = "normal"; t2.weight = "normal";
+  t2.color = "#000000"; t2.justify = "center"; t2.role = "req"; t2._appliedPreset = "Prérequis";
+  setName(idOf(t2), ROLE_NAMES.req);
+  return t2;
+}
+function putInReq(id) {
+  var l = L(id), box = reqBoxLayer(); if (!l || !box) return false;
+  l._inReq = true; l._auto = false; l._appliedPreset = "Prérequis";
+  ensureReqText();
+  arrangeReq();
+  return true;
+}
+
+// ---------- Gradient : toujours derrière tout, calé sur l'illustration (point 17) ----------
+function artWin(tpl) { return ART[tpl || E.templateName()]; }
+function fitGradient(l) {
+  var w = artWin(); if (!w || !l) return;
+  l.x = w[0] - 4; l.y = w[1] - 26; l.width = w[2] - w[0] + 8; l.height = w[3] + 8 - l.y; l.lockedRatio = false;
+}
+function orderGradients() {
+  var list = $("layerlist"), r = roles(), frame = r.frame ? $(r.frame) : null; if (!frame) return;
+  ids().forEach(function (id) {
+    if (!isGradient(L(id))) return;
+    var div = $(id);
+    if (div.nextSibling !== frame) list.insertBefore(div, frame);
+  });
+}
+function fitImageToArt(l, win) {
+  var img = userImageList[l.iNum]; if (!img || !win) return;
+  var iw = img.width || l.swidth, ih = img.height || l.sheight;
+  var ww = win[2] - win[0], wh = win[3] - win[1], r2 = Math.max(ww / iw, wh / ih);
+  var sw = ww / r2, sh = wh / r2;
+  l.x = win[0]; l.y = win[1]; l.width = ww; l.height = wh;
+  l.sx = Math.round((iw - sw) / 2); l.sy = Math.round((ih - sh) / 2); l.swidth = Math.round(sw); l.sheight = Math.round(sh);
+}
+E.afterAddImage = function (id) {
+  var l = L(id); if (!l) return;
+  var img = userImageList[l.iNum];
+  // Une grande image = l'illustration : elle remplit la fenêtre du modèle sans être déformée.
+  if (img && (img.width >= 400 || img.height >= 400)) fitImageToArt(l, artWin());
+  orderGradients();
+};
+
+// ---------- Crochets appelés par l'éditeur ----------
+E.afterAddBlock = function (id, layer, b) {
+  if (E.quiet || !b) return;
+  var c = b.putUnder;
+  if (b.caGradient) { fitGradient(layer); orderGradients(); return; }
+  if (!vertical()) {
+    // Prélude / corporation : les badges vont aussi dans la première place libre de leur modèle.
+    if (c === "tags" && !E.dropping) {
+      var suf = E.templateName() === "corporation" ? " (Corp)" : " (Prel)";
+      var slots = blockDefaults.tags.filter(function (x) { return x.label && x.label.indexOf(suf) > 0; });
+      for (var si = 0; si < slots.length; si++) {
+        var sl = slots[si], used = ids().some(function (i2) { var o = L(i2); return i2 !== id && cat(o) === "tags" && Math.abs(o.x - sl.x) < 40 && Math.abs(o.y - sl.y) < 40; });
+        if (!used) { layer.x = sl.x; layer.y = sl.y; layer.width = sl.width; layer.height = sl.height; layer._appliedPreset = sl.label; break; }
+      }
+    }
+    return;
+  }
+  if (c === "VPs") { handleVPChange(true); return; }
+  if (E.dropping) return;   // la position est choisie au moment du dépôt (afterDrop)
+  if (c === "tags") {
+    var k = tagMode === "top" ? freeTagSlot(id) : -1;
+    if (k >= 0) { putTagInSlot(layer, k); return; }
+    layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag";
+    placeInBody(id); fixDescription(); return;
+  }
+  if (!BODY_CATS[c]) return;
+  if (c === "misc" && (b.src === "effect" || b.src === "corp_tag_holder")) return;
+  placeInBody(id);
+  fixDescription();
+};
+E.afterDrop = function (id, layer, x, y) {
+  if (E.quiet || !layer) return;
+  var c = cat(layer);
+  if (c === "VPs") return;
+  if (REQ_CATS[c] && inBox(reqBoxLayer(), x, y)) {
+    putInReq(id);
+  } else if (c === "tags" && inTagZone(x, y)) {
+    var k = freeTagSlot(id); if (k < 0) k = 0;
+    putTagInSlot(layer, k);
+  } else {
+    if (c === "tags") {
+      // Badge déposé dans le texte : petite taille, là où on le lâche.
+      layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag";
+      layer.x = Math.round(x - TAG_SMALL / 2); layer.y = Math.round(y - TAG_SMALL / 2);
+    }
+    // Zone du haut d'une carte bleue : l'icône s'aligne sur la flèche (ou les deux-points).
+    var tpl = E.templateName(), bt = BLUE_TOP[tpl], r = roles(), anchor = r.arrow ? L(r.arrow) : r.colon ? L(r.colon) : null;
+    if (bt && anchor && y >= bt[0] && y <= bt[1]) layer.y = Math.round(anchor.y + anchor.height / 2 - layer.height / 2);
+  }
+  fixDescription();
+};
+E.afterMove = function (id) {
+  var l = L(id); if (!l || E.quiet) return;
+  var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+  if (REQ_CATS[cat(l)] && inBox(reqBoxLayer(), cx, cy)) putInReq(id);
+  else if (cat(l) === "tags" && inTagZone(cx, cy)) { var k = freeTagSlot(id); if (k >= 0) putTagInSlot(l, k); }
+  else if (l._inReq) { l._inReq = false; arrangeReq(); }
+  if (cat(l) === "VPs") { E.layoutFlavor(); }
+};
+E.afterDelete = function () {
+  if (E.quiet) return;
+  handleVPChange();
+  relayoutAuto();
+  if (reqTextLayer() && !reqBoxLayer()) { /* case supprimée : on garde le texte, l'utilisateur décide */ }
+  else arrangeReq();
+};
+E.afterPreset = function (id, dName, preset) {
+  var l = L(id); if (!l) return;
+  if (dName === "text" && preset.font === "Pagella" && preset.style === "normal" && preset.height === 28 && preset.x === undefined) {
+    l.role = "description"; setName(id, ROLE_NAMES.description);
+    E.autoDescription(id);
+  } else if (dName === "line") {
+    var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl) return;
+    var withVP = preset.x !== 254, two = preset.y < 1000;
+    fl.justify = "center";
+    if (withVP) { fl.x = Math.round(l.x + l.len / 2); fl.width = Math.max(300, 569 - 100); }
+    else { fl.x = 413; fl.width = 600; }
+    fl.y = two ? FLAVOR_Y - (fl.height + (fl.lineSpace || 0)) : FLAVOR_Y;
+  }
+};
+E.onSelect = function (id, layer) {
+  var old = $("ergo-auto-btns"); if (old) old.remove();
+  if (!layer || layer.type !== "text" || !vertical()) return;
+  var role = guessRole(layer), r = roles();
+  if (id === r.description) role = "description";
+  if (role !== "description" && role !== "flavor" && role !== "req") return;
+  var div = document.createElement("div");
+  div.id = "ergo-auto-btns";
+  div.style.cssText = "display:flex;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
+  var b = document.createElement("button");
+  b.className = "btn btn-p"; b.style.flex = "1";
+  b.innerText = "✨ Réglage auto";
+  b.title = role === "description" ? "Place la description dans l’espace libre, sans toucher les icônes ni la pastille PV"
+    : role === "flavor" ? "Recentre le texte d’ambiance et sa ligne (décalés à gauche s’il y a des PV)" : "Range le texte et les icônes dans la case du prérequis";
+  b.onclick = function (ev) {
+    ev.stopPropagation();
+    if (role === "description") E.autoDescription(id);
+    else if (role === "flavor") E.layoutFlavor();
+    else arrangeReq();
+    ["x", "y", "width"].forEach(function (k) { var el = $("input" + k); if (el && layer[k] !== undefined) el.value = Math.round(layer[k]); });
+    var hEl = $("inputheight"); if (hEl) hEl.value = layer.height;
+    drawProject(); saveToHistory();
+  };
+  div.appendChild(b);
+  domParams.insertBefore(div, domParams.firstChild);
+};
+E.afterStart = function (name) {
+  var base = aLayers.dragdropdiv0; if (base) base._ergoVP = false;
+  var r = roles();
+  ["description", "flavor", "effect", "title", "cost", "fanmade"].forEach(function (k) { if (r[k]) L(r[k]).role = k; });
+  refreshNames();
+  if (!E.quiet && r.description && vertical()) E.autoDescription(r.description, true);
+  deselectAll();
+  drawProject();
+};
+E.afterImport = function () {
+  var base = aLayers.dragdropdiv0; if (base) base._ergoVP = !!vpLayer();
+  refreshNames(); deselectAll(); drawProject();
+};
+
+// ---------- Changement de modèle : tout se réorganise (point 16) ----------
+E.afterSwap = function (oldTpl, newTpl) {
+  if (!vertical() || !BODY_TOP[oldTpl] || !BODY_TOP[newTpl]) { refreshNames(); return; }
+  var dy = BODY_TOP[newTpl] - BODY_TOP[oldTpl];
+  var r = roles(), keep = {};
+  ["description", "flavor", "line", "fanmade", "cost", "title", "frame", "reqBox"].forEach(function (k) { if (r[k]) keep[r[k]] = 1; });
+  var oldBT = BODY_TOP[oldTpl], oldBlue = BLUE_TOP[oldTpl], newBlue = BLUE_TOP[newTpl];
+  var moved = [];
+  ids().forEach(function (id) {
+    var l = L(id);
+    if (!l || keep[id] || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || l._inReq || l.role === "req") return;
+    var c = cat(l);
+    if (c === "templates" || c === "VPs" || c === "icons_extensions" || c === "requisites") return;
+    var rc = rectOf(l); if (!rc) return;
+    if (rc.y < 200) return;  // badges du haut
+    var cy = rc.y + rc.h / 2;
+    if (cy >= oldBT - 10 && cy < 1000) {          // zone grise du bas : suit le haut de la zone
+      l.y = Math.round(l.y + dy); if (l._auto) { l._ay = l.y; l._ax = l.x; } moved.push(id);
+    } else if (oldBlue && cy >= oldBlue[0] && cy <= oldBlue[1] && !newBlue) {
+      // Bleue -> verte/rouge : les icônes d'action descendent dans la zone du texte.
+      l.y = Math.round(l.y + (BODY_TOP[newTpl] + 42 - oldBlue[0])); moved.push(id);
+      if (l.type === "block") { l._auto = true; l._ax = l.x; l._ay = l.y; }
+    }
+  });
+  // Si la zone a rétréci, les icônes déplacées se resserrent (jusqu'à 60 %) pour laisser de la place au texte.
+  var z = bodyZone(), u = unionRect(moved);
+  if (u && u.y1 > z.bottom - 40) {
+    var f = Math.max(0.6, (z.bottom - 40 - u.y) / u.h);
+    moved.forEach(function (id) {
+      var l = L(id);
+      l.x = Math.round(413 + (l.x - 413) * f); l.y = Math.round(u.y + (l.y - u.y) * f);
+      if (l.type !== "text") { l.width = Math.round(l.width * f); l.height = Math.round(l.height * f); }
+      else l.height = Math.max(14, Math.round(l.height * f));
+      if (l._auto) { l._ax = l.x; l._ay = l.y; }
+    });
+  }
+  relayoutAuto();
+  // Illustration et gradient suivent la nouvelle fenêtre.
+  var ow = ART[oldTpl], nw = ART[newTpl];
+  ids().forEach(function (id) {
+    var l = L(id);
+    if (isGradient(l)) fitGradient(l);
+    else if (isImage(l) && ow && nw && Math.abs(l.x - ow[0]) < 40 && Math.abs(l.y - ow[1]) < 40 && Math.abs(l.width - (ow[2] - ow[0])) < 60) fitImageToArt(l, nw);
+  });
+  orderGradients();
+  if (r.description) E.autoDescription(r.description, true);
+  E.layoutFlavor();
+  refreshNames();
+};
+
+// ---------- Textes prêts à l'emploi (point 19) ----------
+E.addReadyText = function (kind) {
+  if (!Object.keys(aLayers).length) return;
+  var r = roles(), l, id;
+  if (kind === "description") {
+    if (r.description) { E.autoDescription(r.description); selectId(r.description); drawProject(); saveToHistory(); return; }
+    l = addTextBox(t("default_description"));
+    l.font = "Pagella"; l.style = "normal"; l.weight = "normal"; l.height = 28; l.lineSpace = 4; l.color = "#000000"; l.role = "description";
+    id = idOf(l); setName(id, ROLE_NAMES.description);
+    E.autoDescription(id);
+  } else if (kind === "effect") {
+    l = addTextBox(t("default_effect_action"));
+    l.font = "Pagella"; l.style = "normal"; l.weight = "normal"; l.height = 28; l.lineSpace = 4; l.color = "#000000"; l.justify = "center"; l.role = "effect";
+    id = idOf(l); setName(id, ROLE_NAMES.effect);
+    var bt = BLUE_TOP[E.templateName()], anchor = r.arrow ? L(r.arrow) : r.colon ? L(r.colon) : null;
+    if (bt) {
+      // Carte bleue : sous la rangée action / effet, dans la zone du haut.
+      l.x = 413; l.width = 640; l.y = Math.round(anchor ? anchor.y + anchor.height + 38 : bt[1] - 20);
+    } else {
+      // Sous les icônes déjà posées, puis la description se range dessous.
+      var ob = unionRect(obstacleIds([id, r.description].filter(Boolean))), zz = bodyZone();
+      l.x = 413; l.width = 640; l.y = Math.round((ob ? ob.y1 + 12 : zz.topCenter) + l.height * 0.75);
+      if (r.description) E.autoDescription(r.description, true);
+    }
+  } else if (kind === "flavor") {
+    if (r.flavor) { E.layoutFlavor(); selectId(r.flavor); drawProject(); saveToHistory(); return; }
+    l = addTextBox(t("default_flavor"));
+    l.font = "Pagella"; l.style = "italic"; l.weight = "bold"; l.height = 22; l.lineSpace = 4; l.color = "#000000"; l.justify = "center"; l.role = "flavor";
+    id = idOf(l); setName(id, ROLE_NAMES.flavor);
+    if (!r.line) addLine();
+    E.layoutFlavor(); fixDescription();
+  } else if (kind === "req") {
+    if (!reqBoxLayer()) addBlock(idxOf("requisites", "min_medium"));
+    l = ensureReqText(); id = idOf(l);
+    ids().forEach(function (i) { var x = L(i); if (x && x._inReq === undefined && REQ_CATS[cat(x)] && x._appliedPreset === "Prérequis") x._inReq = true; });
+    arrangeReq();
+  }
+  if (id) { deselectAll(); selectId(id); }
+  drawProject(); saveToHistory();
+};
+
+// ---------- Presets de cartes sur l'accueil (point 1) ----------
+var PRESETS = [
+  { group: "Verte", items: [
+    { tpl: "green_normal", name: "Standard", sub: "classique" },
+    { tpl: "green_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
+    { tpl: "green_big_bottom", name: "Grand texte", sub: "petite illustration" },
+    { tpl: "green_small_bottom", name: "Grande image", sub: "petit texte" } ] },
+  { group: "Bleue", items: [
+    { tpl: "blue_normal", name: "Action", sub: "flèche rouge" },
+    { tpl: "blue_normal", name: "Effet", sub: "deux-points", colon: true },
+    { tpl: "blue_normal", name: "Action + PV", sub: "flèche + pastille", vp: true },
+    { tpl: "blue_normal", name: "Effet + PV", sub: "deux-points + pastille", colon: true, vp: true } ] },
+  { group: "Rouge", items: [
+    { tpl: "red_normal", name: "Standard", sub: "événement" },
+    { tpl: "red_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
+    { tpl: "red_small_bottom", name: "Grande image", sub: "petit texte" } ] },
+  { group: "Autres", items: [
+    { tpl: "prelude", name: "Prélude", sub: "horizontale", horiz: true },
+    { tpl: "corporation", name: "Corporation", sub: "horizontale", horiz: true } ] }
+];
+E.startPreset = function (p) {
+  startTemplate(p.tpl);
+  if (!vertical()) return;
+  var r = roles();
+  if (p.colon && r.arrow) {
+    var a = L(r.arrow), ci = idxOf("misc", "colon");
+    if (ci >= 0) {
+      E.quiet = true; var c = addBlock(ci); E.quiet = false;
+      var cw = 11, ch = 55;
+      c.width = cw; c.height = ch; c.x = Math.round(a.x + a.width / 2 - cw / 2); c.y = Math.round(a.y + a.height / 2 - ch / 2);
+      c.locked = a.locked; c._appliedPreset = "Colon";
+      var div = $(r.arrow); if (domParams.parentNode === div) div.removeChild(domParams);
+      delete aLayers[r.arrow]; div.parentNode.removeChild(div);
+    }
+    if (r.effect) L(r.effect).data = "Effet : lorsque… (texte de l’effet)";
+  }
+  // Cartes bleues : zone du bas plus petite, texte d'exemple plus court pour qu'il tienne tout de suite.
+  if (BLUE_TOP[p.tpl] && r.description) L(r.description).data = "Description de carte (effet immédiat éventuel).";
+  if (p.vp) {
+    E.quiet = true;
+    addBlock(idxOf("VPs", "blank"));
+    addBlock(idxOf("VPs", "1"));
+    E.quiet = false;
+    handleVPChange(true);
+  }
+  if (r.description && aLayers[r.description]) E.autoDescription(r.description, true);
+  refreshNames();
+  deselectAll();
+  drawProject();
+  undoHistory = []; undoIndex = -1;
+  saveToHistory();
+};
+function drawThumb(cv, p) {
+  var ctx = cv.getContext("2d"), W = cv.width, H = cv.height, s = W / (p.horiz ? 1126 : 826);
+  var parts = [["templates/" + p.tpl + ".png", 0, 0, p.horiz ? 1126 : 826, p.horiz ? 826 : 1126]];
+  if (p.vp) { parts.push(["VPs/blank.png", 542, 836, 223, 223]); parts.push(["VPs/1.png", 542, 836, 223, 223]); }
+  if (/^blue/.test(p.tpl)) parts.push(p.colon ? ["misc/colon.png", 408, 265, 11, 55] : ["misc/arrow.png", 355, 265, 116, 55]);
+  var imgs = parts.map(function (pt) { var im = new Image(); im.src = pt[0]; return im; }), left = imgs.length;
+  function paint() {
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+    parts.forEach(function (pt, i) {
+      if (!imgs[i].complete || !imgs[i].naturalWidth) return;
+      // Ligne + texte d'ambiance (gris) pour montrer le décalage avec PV.
+      ctx.drawImage(imgs[i], pt[1] * s, pt[2] * s, pt[3] * s, pt[4] * s);
+    });
+    if (!p.horiz) {
+      ctx.fillStyle = "#555"; var fx = p.vp ? 334 : 413;
+      ctx.fillRect((fx - 166) * s, 1012 * s, 333 * s, Math.max(1, 3 * s));
+      ctx.fillRect((fx - 120) * s, 1026 * s, 240 * s, Math.max(1, 8 * s));
+    }
+  }
+  imgs.forEach(function (im) { im.onload = im.onerror = function () { if (--left <= 0) paint(); }; });
+}
+E.renderHome = function () {
+  var host = $("tpl-presets"); if (!host) return;
+  host.innerHTML = "";
+  PRESETS.forEach(function (g) {
+    var row = document.createElement("div"); row.className = "tpl-group";
+    var nm = document.createElement("div"); nm.className = "tpl-group-name"; nm.textContent = g.group;
+    var cards = document.createElement("div"); cards.className = "tpl-group-cards";
+    g.items.forEach(function (p) {
+      var card = document.createElement("div"); card.className = "tpl-card";
+      card.onclick = function () { E.startPreset(p); };
+      var th = document.createElement("div"); th.className = "tpl-thumb" + (p.horiz ? " horiz" : "");
+      var cv = document.createElement("canvas"); cv.width = p.horiz ? 170 : 124; cv.height = p.horiz ? 124 : 170;
+      th.appendChild(cv); drawThumb(cv, p);
+      var n = document.createElement("div"); n.className = "tpl-name"; n.textContent = p.name;
+      var sb = document.createElement("div"); sb.className = "tpl-sub"; sb.textContent = p.sub;
+      card.appendChild(th); card.appendChild(n); card.appendChild(sb);
+      cards.appendChild(card);
+    });
+    row.appendChild(nm); row.appendChild(cards); host.appendChild(row);
+  });
+};
+
+// ---------- Petit message en bas de l'écran ----------
+function toast(msg) {
+  var el = $("ergo-toast");
+  if (!el) {
+    el = document.createElement("div"); el.id = "ergo-toast";
+    el.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222c;color:#fff;padding:9px 16px;border-radius:8px;font:13px Roboto,sans-serif;z-index:9999;pointer-events:none;transition:opacity .3s;";
+    document.body.appendChild(el);
+  }
+  el.textContent = msg; el.style.opacity = "1";
+  clearTimeout(el._t); el._t = setTimeout(function () { el.style.opacity = "0"; }, 3500);
+}
+E.toast = toast;
+
+// ---------- Sections de la barre latérale : ouvert / fermé mémorisé ----------
+function initSections() {
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {}; } catch (e) {}
+  Object.keys(saved).forEach(function (id) {
+    var el = $(id); if (!el) return;
+    var btn = el.previousElementSibling;
+    el.classList.toggle("open", !!saved[id]);
+    if (btn && btn.classList.contains("sb-sec-btn")) btn.classList.toggle("open", !!saved[id]);
+  });
+  var orig = window.toggleSec;
+  window.toggleSec = function (btn, id) {
+    orig(btn, id);
+    try {
+      var st = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {};
+      st[id] = $(id).classList.contains("open");
+      localStorage.setItem("tm_sb_open", JSON.stringify(st));
+    } catch (e) {}
+  };
+}
+
+function init() {
+  E.setTagMode(tagMode);
+  E.renderHome();
+  initSections();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
