@@ -1756,10 +1756,10 @@ var blockList = [
   {putUnder:"misc",             text:"",                      src:"arrow"},
   {putUnder:"misc",             text:"Asterisk",              src:"asterisc"},
   {putUnder:"misc",             text:"Slash",                 src:"bar"},
-  {putUnder:"misc",             text:"",                      src:"chairman"},
+  {putUnder:"misc",             text:"",                      src:"chairman", folderOwner:"turmoil"},
   {putUnder:"misc",             text:"",                      src:"colon"},
-  {putUnder:"misc",             text:"",                      src:"delegate"},
-  {putUnder:"misc",             text:"",                      src:"influence"},
+  {putUnder:"misc",             text:"",                      src:"delegate", folder:"turmoil"},
+  {putUnder:"misc",             text:"",                      src:"influence", folder:"turmoil"},
   {putUnder:"parties",          text:"",                      src:"bureacrats"},
   {putUnder:"parties",          text:"",                      src:"centrists"},
   {putUnder:"parties",          text:"",                      src:"empower"},
@@ -1777,7 +1777,7 @@ var blockList = [
   {putUnder:"requisites",       text:"Min Requirement",       src:"min_medium"},
   {putUnder:"requisites",       text:"No Requirement",        src:"normal"},
   {putUnder:"resources",        text:"",                      src:"animal",    otherbg:"res_otherbg"},
-  {putUnder:"resources",        text:"",                      src:"card",      otherbg:"res_otherbg"},
+  {putUnder:"resources",        text:"",                      src:"card",      otherbg:"res_otherbg", folderOwner:"card_types"},
   {putUnder:"resources",        text:"",                      src:"data",      otherbg:"res_otherbg"},
   {putUnder:"resources",        text:"",                      src:"fighter",   otherbg:"res_otherbg"},
   {putUnder:"resources",        text:"",                      src:"floater",   otherbg:"res_otherbg"},
@@ -1814,7 +1814,7 @@ var blockList = [
   {putUnder:"tags",             text:"",                      src:"wild",      otherbg:"tag_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"city",      otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"colony",   otherbg:"tiles_colony_otherbg"},
-  {putUnder:"tiles",            text:"",                      src:"empty",     otherbg:"tiles_otherbg"},
+  {putUnder:"tiles",            text:"",                      src:"empty",     otherbg:"tiles_otherbg", folderOwner:"mars_spaces"},
   {putUnder:"tiles",            text:"",                      src:"greenery_no_O2", otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"greenery",  otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"ocean",     otherbg:"tiles_otherbg"},
@@ -1832,7 +1832,7 @@ var blockList = [
   {putUnder:"VPs",              text:"-VP",                   src:"VPnegative"},
   {putUnder:"VPs",              text:"/ VP",                  src:"n_for"},
   {putUnder:"VPs",              text:"vp_otherbg",             src:"vp_bg", hidden:true},
-  {putUnder:"misc",             text:"",                      src:"party_leader"},
+  {putUnder:"misc",             text:"",                      src:"party_leader", folder:"turmoil"},
   {putUnder:"templates",        text:"",                      src:"prelude"},
   {putUnder:"templates",        text:"",                      src:"corporation"},
   {putUnder:"misc",             text:"Tag Holder",            src:"corp_tag_holder"},
@@ -1843,8 +1843,8 @@ var blockList = [
   {putUnder:"tags",             text:"",                      src:"mercury",   otherbg:"tag_otherbg"},
   {putUnder:"resources",        text:"",                      src:"asteroid",  otherbg:"res_otherbg"},
   {putUnder:"resources",        text:"",                      src:"ore",       otherbg:"res_otherbg"},
-  {putUnder:"custom_assets", text:"Cube Bleu",         src:"cube_bleu",           caW:100, caH:95},
-  {putUnder:"custom_assets", text:"Cube Rouge",        src:"cube_rouge",          caW:100, caH:95},
+  {putUnder:"custom_assets", text:"Cube Bleu",         src:"cube_bleu",           caW:100, caH:95, folderOwner:"cubes"},
+  {putUnder:"custom_assets", text:"Cube Rouge",        src:"cube_rouge",          caW:100, caH:95, folder:"cubes"},
   {putUnder:"custom_assets", text:"Dôme",              src:"dome1",               caW:130, caH:130},
   {putUnder:"custom_assets", text:"Gradient",          src:"picture_gradient",    caGradient:true},
   {putUnder:"custom_assets", text:"Dos Prélude",       src:"prelude_back",        caW:83,  caH:58},
@@ -1878,11 +1878,20 @@ var blockList = [
   {putUnder:"icons_extensions", text:"Violet Vénus",          src:"18_violetvenus"},
   {putUnder:"icons_extensions", text:"Colonie 2",             src:"19_colony2"},
   {putUnder:"icons_extensions", text:"Turmoil 2",             src:"20_turmoil"},
-  {putUnder:"icons_extensions", text:"Épique",                src:"21_epic"},
+  {putUnder:"icons_extensions", text:"Épique",                src:"21_epic", extPos:{x:393, y:1055, w:40}},
   {putUnder:"icons_extensions", text:"Fighter",               src:"22_fighter"},
   // Ajouts à la FIN de la liste : les projets sauvegardés repèrent les blocs par leur numéro (iNum),
   // insérer au milieu décalerait tous les blocs suivants.
-  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg", folder:"special_tiles"}
+  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Lot 1 (2026-12-07)
+  {putUnder:"tiles",            text:"",                      src:"mars_space", otherbg:"tiles_otherbg", folder:"mars_spaces"},
+  {putUnder:"tiles",            text:"",                      src:"mars_space_group3", folder:"mars_spaces", defW:230, defH:206},
+  {putUnder:"resources",        text:"",                      src:"card_corp",    otherbg:"res_otherbg", folder:"card_types", defW:125, defH:92},
+  {putUnder:"resources",        text:"",                      src:"card_prelude", otherbg:"res_otherbg", folder:"card_types", defW:126, defH:92},
+  {putUnder:"misc",             text:"",                      src:"plus_minus", defW:44, defH:55},
+  {putUnder:"misc",             text:"",                      src:"milestone",  defW:230, defH:93},
+  {putUnder:"custom_assets", text:"Cube Argent",       src:"cube_argent",         caW:100, caH:100, folder:"cubes"},
+  {putUnder:"icons_extensions", text:"B",                     src:"23_B", extPos:{x:28, y:1028, w:40}}
 ];
 
 var hiddenImage = {};
@@ -2134,8 +2143,13 @@ function getAntiOverlapOffset(putUnder) {
 }
 
 function applyDefaultPreset(layer, putUnder, srcName) {
-  if (!blockDefaults[putUnder] || !blockDefaults[putUnder].length) return;
+  if ((!blockDefaults[putUnder] || !blockDefaults[putUnder].length) && putUnder !== "icons_extensions" && putUnder !== "custom_assets") return;
   var preset = null;
+  // Taille par défaut propre à un bloc (assets ajoutés : defW/defH dans blockList)
+  var ownDef = null;
+  for (var odi = 0; odi < blockList.length; odi++) {
+    if (blockList[odi].putUnder === putUnder && blockList[odi].src === srcName && !blockList[odi].hidden) { ownDef = blockList[odi]; break; }
+  }
 
   if (putUnder === "tags") {
     if (tagCount < 3) {
@@ -2155,6 +2169,7 @@ function applyDefaultPreset(layer, putUnder, srcName) {
       resPreset = blockDefaults.resources[2]; // TR
     } else {
       var resW = blockDefaults.resources[0].width, resH = blockDefaults.resources[0].height;
+      if (ownDef && ownDef.defW) { resW = ownDef.defW; resH = ownDef.defH; }
       var resPos = getWrapPosition("resources", resW, resH);
       resPreset = { x: resPos.x, y: resPos.y, width: resW, height: resH };
     }
@@ -2162,6 +2177,7 @@ function applyDefaultPreset(layer, putUnder, srcName) {
   } else if (putUnder === "tiles") {
     var tileW = (srcName === "greenery") ? 169 : 142;
     var tileH = (srcName === "colony" || srcName === "trade") ? 120 : 142;
+    if (ownDef && ownDef.defW) { tileW = ownDef.defW; tileH = ownDef.defH; }
     var tilePos = getWrapPosition("tiles", tileW, tileH);
     preset = { x: tilePos.x, y: tilePos.y, width: tileW, height: tileH };
   } else if (putUnder === "globalparameters") {
@@ -2196,12 +2212,13 @@ function applyDefaultPreset(layer, putUnder, srcName) {
         }
       }
     }
+    if (ownDef && ownDef.defW) { miscPresetW = ownDef.defW; miscPresetH = ownDef.defH; }
     var mPos = getWrapPosition("misc", miscPresetW, miscPresetH);
     preset = { x: mPos.x, y: mPos.y, width: miscPresetW, height: miscPresetH };
   } else if (putUnder === "VPs" || putUnder === "requisites") {
     preset = blockDefaults[putUnder][0];
   } else if (putUnder === "custom_assets") {
-    var caBl = blockList[iNum];
+    var caBl = ownDef || {};
     var caW, caH, caX, caY;
     var cx = Math.round(cmcanvas.width / 2);
     var cy = Math.round(cmcanvas.height / 2);
@@ -2236,8 +2253,11 @@ function applyDefaultPreset(layer, putUnder, srcName) {
     }
     preset = { x: caX, y: caY, width: caW, height: caH, lockedRatio: true };
   } else if (putUnder === "icons_extensions") {
-    // Icônes extensions : position fixe par défaut
-    preset = { x: 54, y: 867, width: 38, height: 38, lockedRatio: true };
+    // Icônes extensions : position fixe par défaut (repère à gauche du texte),
+    // sauf celles qui ont leur propre place (Épique : en bas au milieu ; B : coin bas gauche).
+    var ep = ownDef && ownDef.extPos;
+    if (ep) preset = { x: ep.x, y: ep.y, width: ep.w, height: ep.w, lockedRatio: true };
+    else preset = { x: 54, y: 867, width: 38, height: 38, lockedRatio: true };
   } else {
     preset = blockDefaults[putUnder][0];
   }
@@ -2986,7 +3006,13 @@ function fetchBlock(num) {
 // ---------- Sous-dossiers de la barre latérale ----------
 // Un bloc avec folderOwner:"x" porte le mini-bouton ; les blocs avec folder:"x" vont dans le sous-dossier.
 // Pour ranger un nouvel asset : lui ajouter folder:"x" dans blockList (toujours à la FIN de la liste).
-var SUB_FOLDER_TITLES = { special_tiles: { fr: "Tuiles spéciales", en: "Special tiles" } };
+var SUB_FOLDER_TITLES = {
+  special_tiles: { fr: "Tuiles spéciales", en: "Special tiles" },
+  mars_spaces:   { fr: "Cases de Mars",    en: "Mars spaces" },
+  card_types:    { fr: "Types de cartes",  en: "Card types" },
+  turmoil:       { fr: "Turmoil",          en: "Turmoil" },
+  cubes:         { fr: "Cubes",            en: "Cubes" }
+};
 function _subFolderTitle(key) {
   var t2 = SUB_FOLDER_TITLES[key]; if (!t2) return key;
   var lang = (typeof LANG !== "undefined" && LANG === "en") ? "en" : "fr";
@@ -5719,19 +5745,23 @@ function applyLangToBlockList() {
     fr: { animal:'Animal', card:'Carte', data:'Data', fighter:'Fighter', floater:'Flotteur',
           heat:'Chaleur', microbe:'Microbe', plant:'Plante', power:'Énergie',
           radiation:'Radiation', science:'Science', steel:'Acier', titanium:'Titane',
-          TR:'NT', wild:'Joker', asteroid:'Astéroïde', ore:'Minerai' },
+          TR:'NT', wild:'Joker', asteroid:'Astéroïde', ore:'Minerai',
+          card_corp:'Carte Corporation', card_prelude:'Carte Prélude' },
     en: { animal:'Animal', card:'Card', data:'Data', fighter:'Fighter', floater:'Floater',
           heat:'Heat', microbe:'Microbe', plant:'Plant', power:'Power',
           radiation:'Radiation', science:'Science', steel:'Steel', titanium:'Titanium',
-          TR:'TR', wild:'Wild', asteroid:'Asteroid', ore:'Ore' }
+          TR:'TR', wild:'Wild', asteroid:'Asteroid', ore:'Ore',
+          card_corp:'Corporation card', card_prelude:'Prelude card' }
   };
   var tileNames = {
     fr: { city:'Cité', colony:'Colonie', empty:'Vide', greenery_no_O2:'Forêt sans O₂',
           greenery:'Forêt', ocean:'Océan', 'off-world_city':'Cité hors-monde',
-          special:'Spéciale', special_antenna:'Spéciale antenne', trade:'Commerce' },
+          special:'Spéciale', special_antenna:'Spéciale antenne', trade:'Commerce',
+          mars_space:'Case de Mars', mars_space_group3:'Groupe de 3 cases' },
     en: { city:'City', colony:'Colony', empty:'Empty', greenery_no_O2:'Greenery no O₂',
           greenery:'Greenery', ocean:'Ocean', 'off-world_city':'Off-world city',
-          special:'Special', special_antenna:'Special antenna', trade:'Trade' }
+          special:'Special', special_antenna:'Special antenna', trade:'Trade',
+          mars_space:'Mars space', mars_space_group3:'3-space group' }
   };
   var partyNames = {
     fr: { bureacrats:'Bureaucrates', centrists:'Centristes', empower:'Émancipateurs',
@@ -5760,10 +5790,12 @@ function applyLangToBlockList() {
   var miscNames = {
     fr: { megacredit:'M€', arrow:'Action', asterisc:'Astérisque', bar:'Slash',
           chairman:'Président', colon:'Deux-points', delegate:'Délégué', influence:'Influence',
-          party_leader:'Chef de parti', corp_tag_holder:'Support badge', effect:'Effet (fond)' },
+          party_leader:'Chef de parti', corp_tag_holder:'Support badge', effect:'Effet (fond)',
+          plus_minus:'Plus ou moins', milestone:'Jalon' },
     en: { megacredit:'M€', arrow:'Action', asterisc:'Asterisk', bar:'Slash',
           chairman:'Chairman', colon:'Colon', delegate:'Delegate', influence:'Influence',
-          party_leader:'Party Leader', corp_tag_holder:'Tag Holder', effect:'Effect (bg)' }
+          party_leader:'Party Leader', corp_tag_holder:'Tag Holder', effect:'Effect (bg)',
+          plus_minus:'Plus or minus', milestone:'Milestone' }
   };
 
   var allNameMaps = [tagNames, resNames, tileNames, partyNames, gpNames, tplNames, miscNames];
@@ -6509,6 +6541,10 @@ var FR_NAMES = {
   'tiles/ocean':'tuile Océan','tiles/off-world_city':'cité hors Mars','tiles/special':'tuile spéciale (hexagone brun vide)',
   'tiles/special_antenna':'tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)','tiles/trade':'flotte commerciale',
   'tiles/empty':'case vide',
+  'tiles/mars_space':'case de Mars vide (hexagone au contour noir épais, intérieur transparent)',
+  'tiles/mars_space_group3':'groupe de 3 cases de Mars en nid d’abeille (contours noirs)',
+  'resources/card_corp':'carte Corporation (mini-carte avec Mars et la Terre)','resources/card_prelude':'carte Prélude (mini-carte avec un dôme sur Mars)',
+  'misc/plus_minus':'symbole ± (plus ou moins)','misc/milestone':'Jalon (médaille dorée sur une barre, avec « TM »)',
   'globalparameters/oxygen':'oxygène','globalparameters/temperature':'température','globalparameters/venus':'Vénus'
 };
 function catalog(cats) {
@@ -6530,7 +6566,7 @@ function blockIndex(id) {
 }
 var TAGS = catalog(['tags']).map(function (s) { return s.split('/')[1]; });
 var ICONS = catalog(['tags', 'resources', 'tiles', 'globalparameters']);
-var BODY_ICONS = ICONS.concat(['misc/megacredit']);
+var BODY_ICONS = ICONS.concat(['misc/megacredit', 'misc/plus_minus', 'misc/milestone']);
 var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------
@@ -6616,7 +6652,7 @@ function buildSchema() {
 
 // ---------- Consigne (stable, mise en cache) ----------
 function buildSystemPrompt() {
-  var cat = ICONS.map(function (id) { return '- ' + id + (FR_NAMES[id] ? ' : ' + FR_NAMES[id] : ''); }).join('\n');
+  var cat = BODY_ICONS.map(function (id) { return '- ' + id + (FR_NAMES[id] ? ' : ' + FR_NAMES[id] : ''); }).join('\n');
   var ex = DATA.examples.map(function (e) { return 'EN: ' + e[0] + '\nFR: ' + e[1]; }).join('\n\n');
   return [
     'You read ONE Terraforming Mars card from an image (a photo or a digital card, official or fan-made) and return its CONTENT as JSON matching the schema. A web app then rebuilds a brand new card from its own templates: never describe positions, sizes, fonts or colours.',
@@ -7230,6 +7266,10 @@ function itemBox(it, H) {
   }
   var id = it.icon, cat = id.split('/')[0], src = id.split('/')[1];
   if (id === 'resources/card') return { w: H * 1.1 * 88 / 122, h: H * 1.1 };
+  if (id === 'resources/card_corp' || id === 'resources/card_prelude') return { w: H * 1.36, h: H };
+  if (id === 'tiles/mars_space_group3') return { w: H * 1.6 * 230 / 206, h: H * 1.6 };
+  if (id === 'misc/milestone') return { w: H * 1.1 * 230 / 93, h: H * 1.1 };
+  if (id === 'misc/plus_minus') return { w: H * 0.6 * 44 / 55, h: H * 0.6 };
   if (id === 'resources/TR') return { w: H * 151 / 112, h: H };
   if (cat === 'tiles') return { w: H * 1.15 * 0.87, h: H * 1.15 };
   if (src === 'temperature') return { w: H * 1.1 * 35 / 118, h: H * 1.1 };
@@ -7342,6 +7382,8 @@ function buildBody(rows, tplKey, roles, report) {
   bodyRows.forEach(function (row) {
     var w = rowWidth(row.items, H), hasProd = row.items.some(function (it) { return it.production; });
     var rowH = H * (hasProd ? 1.36 : 1.15);
+    // Icônes plus hautes que la ligne (groupe de cases, jalon…) : la ligne s'agrandit pour ne rien chevaucher.
+    row.items.forEach(function (it) { if (it.type === 'icon') rowH = Math.max(rowH, itemBox(it, H).h); });
     bottom = buildRow(row.items, 413 - w / 2, y + rowH / 2, H, report, bodyRows.length === 1);
     y += rowH + 14;
   });
