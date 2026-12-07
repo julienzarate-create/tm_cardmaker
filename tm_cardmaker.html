@@ -188,7 +188,7 @@ body {
 .sb-sec-btn.open .arr { transform: rotate(180deg); }
 .sb-content { display: none; background: rgba(0,0,0,0.15); }
 .sb-content.open { display: block; }
-.sb-icon-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; padding: 6px; }
+.sb-icon-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; padding: 6px; grid-auto-flow: row dense; }
 .sb-icon {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 3px;
   border-radius: 5px; background: var(--panel); border: 1px solid var(--border);
@@ -198,6 +198,19 @@ body {
 .sb-icon img { width: 38px; height: 38px; object-fit: contain; border-radius: 3px; }
 .sb-icon span { font-size: 8px; color: var(--muted); text-align: center; line-height: 1.2; max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb-icon:hover span { color: #fff; }
+/* Sous-dossiers (ex. tuiles spéciales) : un mini-bouton en bas à droite du bouton principal ouvre la liste */
+.sb-icon { position: relative; }
+.sb-icon .sb-sub-btn {
+  position: absolute; right: 2px; bottom: 2px; min-width: 18px; max-width: none; height: 16px; padding: 0 4px;
+  border-radius: 8px; background: var(--rust); color: #fff; font-size: 10px; line-height: 16px;
+  text-align: center; font-weight: bold; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,0.45); overflow: visible;
+}
+.sb-icon .sb-sub-btn:hover { filter: brightness(1.25); color: #fff; }
+.sb-icon.folder-open { border-color: var(--rust); }
+.sb-folder { display: none; grid-column: 1 / -1; border: 1px dashed var(--rust); border-radius: 5px; padding: 4px; background: rgba(0,0,0,0.2); }
+.sb-folder.open { display: block; }
+.sb-folder-title { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 2px 4px; }
+.sb-folder-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 4px; }
 .sb-item {
   display: block; padding: 7px 18px; color: var(--text); font-size: 12px;
   text-decoration: none; cursor: pointer; border: none; background: transparent;
@@ -1806,7 +1819,7 @@ var blockList = [
   {putUnder:"tiles",            text:"",                      src:"greenery",  otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"ocean",     otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"off-world_city", otherbg:"tiles_otherbg"},
-  {putUnder:"tiles",            text:"",                      src:"special",   otherbg:"tiles_otherbg"},
+  {putUnder:"tiles",            text:"",                      src:"special",   otherbg:"tiles_otherbg", folderOwner:"special_tiles"},
   {putUnder:"tiles",            text:"",                      src:"trade",    otherbg:"tiles_colony_otherbg"},
   {putUnder:"VPs",              text:"VP 1/",                 src:"1_for"},
   {putUnder:"VPs",              text:"1 VP",                  src:"1"},
@@ -1869,7 +1882,7 @@ var blockList = [
   {putUnder:"icons_extensions", text:"Fighter",               src:"22_fighter"},
   // Ajouts à la FIN de la liste : les projets sauvegardés repèrent les blocs par leur numéro (iNum),
   // insérer au milieu décalerait tous les blocs suivants.
-  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg"}
+  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg", folder:"special_tiles"}
 ];
 
 var hiddenImage = {};
@@ -2970,6 +2983,63 @@ function fetchBlock(num) {
   }
 }
 
+// ---------- Sous-dossiers de la barre latérale ----------
+// Un bloc avec folderOwner:"x" porte le mini-bouton ; les blocs avec folder:"x" vont dans le sous-dossier.
+// Pour ranger un nouvel asset : lui ajouter folder:"x" dans blockList (toujours à la FIN de la liste).
+var SUB_FOLDER_TITLES = { special_tiles: { fr: "Tuiles spéciales", en: "Special tiles" } };
+function _subFolderTitle(key) {
+  var t2 = SUB_FOLDER_TITLES[key]; if (!t2) return key;
+  var lang = (typeof LANG !== "undefined" && LANG === "en") ? "en" : "fr";
+  return t2[lang];
+}
+function _getSubFolder(key, putUnder) {
+  var box = document.getElementById("sbfolder-" + key);
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "sbfolder-" + key;
+    box.className = "sb-folder";
+    var title = document.createElement("div");
+    title.className = "sb-folder-title";
+    title.innerText = _subFolderTitle(key);
+    var grid = document.createElement("div");
+    grid.className = "sb-folder-grid";
+    box.appendChild(title); box.appendChild(grid);
+    var container = document.getElementById(putUnder);
+    if (container) container.appendChild(box);
+  }
+  return box.getElementsByClassName("sb-folder-grid")[0];
+}
+function _attachSubFolder(ownerIcon, key, putUnder) {
+  var grid = _getSubFolder(key, putUnder);
+  var box = grid.parentNode;
+  // Le sous-dossier s'ouvre juste sous la ligne du bouton principal.
+  if (ownerIcon.nextSibling) ownerIcon.parentNode.insertBefore(box, ownerIcon.nextSibling.nextSibling || null);
+  else ownerIcon.parentNode.appendChild(box);
+  var btn = document.createElement("span");
+  btn.className = "sb-sub-btn";
+  btn.id = "sbsub-" + key;
+  btn.title = _subFolderTitle(key);
+  btn.innerText = "+";
+  btn.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+  btn.addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var open = !box.classList.contains("open");
+    box.classList.toggle("open", open);
+    ownerIcon.classList.toggle("folder-open", open);
+    btn.innerText = open ? "\u2212" : "+" + (grid.children.length || "");
+  });
+  btn.draggable = false;
+  ownerIcon.appendChild(btn);
+  _updateSubFolderCount(key);
+}
+function _updateSubFolderCount(key) {
+  var btn = document.getElementById("sbsub-" + key);
+  var box = document.getElementById("sbfolder-" + key);
+  if (!btn || !box || box.classList.contains("open")) return;
+  var n = box.getElementsByClassName("sb-folder-grid")[0].children.length;
+  btn.innerText = "+" + (n || "");
+}
+
 function _registerBlockInMenu(idx) {
   // FIX : une seule fonction pour créer l'élément de menu (remplace addBlockMenuItem + onBlockLoad dupliqués)
   if (document.getElementById("image" + idx)) return; // déjà présent
@@ -3014,7 +3084,15 @@ function _registerBlockInMenu(idx) {
   icon.appendChild(lbl);
 
   var container = document.getElementById(bl.putUnder);
-  if (container) container.appendChild(icon);
+  if (bl.folder) {
+    // Rangé dans un sous-dossier : n'encombre pas la section principale.
+    var fgrid = _getSubFolder(bl.folder, bl.putUnder);
+    fgrid.appendChild(icon);
+    _updateSubFolderCount(bl.folder);
+  } else if (container) {
+    container.appendChild(icon);
+    if (bl.folderOwner) _attachSubFolder(icon, bl.folderOwner, bl.putUnder);
+  }
 
   // Templates : aussi dans fromTemplate
   if (bl.putUnder === "templates") {
@@ -5689,6 +5767,11 @@ function applyLangToBlockList() {
   };
 
   var allNameMaps = [tagNames, resNames, tileNames, partyNames, gpNames, tplNames, miscNames];
+  Object.keys(SUB_FOLDER_TITLES).forEach(function (k) {
+    var fb = document.getElementById("sbfolder-" + k);
+    if (fb) fb.getElementsByClassName("sb-folder-title")[0].innerText = _subFolderTitle(k);
+    var sb = document.getElementById("sbsub-" + k); if (sb) sb.title = _subFolderTitle(k);
+  });
 
   for (var idx = 0; idx < blockList.length; idx++) {
     var bl = blockList[idx];
