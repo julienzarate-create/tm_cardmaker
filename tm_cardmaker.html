@@ -1024,6 +1024,10 @@ input[type=number] { width: auto; }
       <div class="pr"><span class="pl">Fond autres</span><input id="inputobg" type="checkbox" class="pc" onchange="updateValue(this)"></div>
       <div class="pr"><span class="pl">Épaisseur</span><input id="inputobgSize" type="number" min="1" max="50" class="pi" onchange="updateValue(this)" value="6"></div>
     </div>
+    <div id="yellowob" class="hidden">
+      <div class="pr"><span class="pl">Contour jaune</span><input id="inputyob" type="checkbox" class="pc" onchange="updateValue(this)"></div>
+      <div class="pr"><span class="pl">Épaisseur</span><input id="inputyobSize" type="number" min="1" max="30" class="pi" onchange="updateValue(this)" value="5"></div>
+    </div>
     <div id="alltext" class="hidden">
       <div class="pt">Texte</div>
       <div class="pr"><span class="pl">Contenu</span><textarea id="inputdata" class="pi" oninput="updateValue(this)" onchange="updateValue(this)"></textarea></div>
@@ -1154,7 +1158,7 @@ var I18N = {
     pt_crop: "Recadrage image",
     pl_opacity: "Opacité %", pl_sx: "Source X", pl_sy: "Source Y",
     pl_sw: "Source L", pl_sh: "Source H",
-    pl_otherbg: "Fond autres", pl_thickness: "Épaisseur",
+    pl_otherbg: "Fond autres", pl_yellowob: "Contour jaune", pl_thickness: "Épaisseur",
     pl_lockedh: "Figer hauteur",
     pt_text: "Texte",
     pl_content: "Contenu", pl_linespace: "Interligne", pl_font: "Police",
@@ -1327,7 +1331,7 @@ var I18N = {
     pt_crop: "Image crop",
     pl_opacity: "Opacity %", pl_sx: "Source X", pl_sy: "Source Y",
     pl_sw: "Source W", pl_sh: "Source H",
-    pl_otherbg: "Other bg", pl_thickness: "Thickness",
+    pl_otherbg: "Other bg", pl_yellowob: "Yellow outline", pl_thickness: "Thickness",
     pl_lockedh: "Lock height",
     pt_text: "Text",
     pl_content: "Content", pl_linespace: "Line spacing", pl_font: "Font",
@@ -1865,8 +1869,7 @@ var blockList = [
   {putUnder:"icons_extensions", text:"Fighter",               src:"22_fighter"},
   // Ajouts à la FIN de la liste : les projets sauvegardés repèrent les blocs par leur numéro (iNum),
   // insérer au milieu décalerait tous les blocs suivants.
-  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg"},
-  {putUnder:"tiles",            text:"",                      src:"special_antenna_yellow", otherbg:"tiles_otherbg"}
+  {putUnder:"tiles",            text:"",                      src:"special_antenna", otherbg:"tiles_otherbg"}
 ];
 
 var hiddenImage = {};
@@ -2144,8 +2147,8 @@ function applyDefaultPreset(layer, putUnder, srcName) {
     }
     preset = resPreset;
   } else if (putUnder === "tiles") {
-    var tileW = (srcName === "greenery") ? 169 : (srcName === "special_antenna_yellow") ? 166 : 142;
-    var tileH = (srcName === "colony" || srcName === "trade") ? 120 : (srcName === "special_antenna_yellow") ? 166 : 142;
+    var tileW = (srcName === "greenery") ? 169 : 142;
+    var tileH = (srcName === "colony" || srcName === "trade") ? 120 : 142;
     var tilePos = getWrapPosition("tiles", tileW, tileH);
     preset = { x: tilePos.x, y: tilePos.y, width: tileW, height: tileH };
   } else if (putUnder === "globalparameters") {
@@ -2473,6 +2476,7 @@ function selectLayer() {
   var thisLayer = aLayers[clickedNode.id];
   var thisLayerParams = thisLayer.params;
   if (clickedNode.id !== "dragdropdiv0") thisLayerParams += " allall";
+  if (supportsYellowOutline(thisLayer)) thisLayerParams += " yellowob";
 
   // Afficher/masquer les sections de params
   for (var pch = 0; pch < domParams.children.length; pch++) {
@@ -2674,6 +2678,7 @@ function drawProject() {
             ctx.drawImage(bgImg, layer.x-brdr, layer.y-brdr+bgOffsetY, layer.width+2*brdr, layer.height+2*brdr);
           }
         }
+        if (layer.yob) drawYellowOutline(ctx, layer);
         if (!blockList[layer.iNum].obj) {
           fetchBlock(layer.iNum);
         } else if (blockList[layer.iNum].obj.complete) {
@@ -3509,6 +3514,53 @@ function applyVPMode(layerId, isNegative) {
   saveToHistory();
 }
 
+// ---------- Contour jaune (tuiles et ressources) ----------
+// Même principe que « Fond autres » : une case à cocher sur le calque, rien à dessiner à la main.
+// Tuile = hexagone jaune décollé de la tuile ; ressource / M€ = cadre jaune collé au carré.
+function supportsYellowOutline(layer) {
+  if (!layer || layer.type !== "block" || !blockList[layer.iNum]) return false;
+  var b = blockList[layer.iNum];
+  if (b.hidden) return false;
+  if (b.putUnder === "tiles") return b.src !== "colony" && b.src !== "trade";
+  return b.putUnder === "resources" || (b.putUnder === "misc" && b.src === "megacredit");
+}
+function defaultYobSize(layer) { return 5; }
+function yellowOutlineReach(layer) {
+  var sz = layer.yobSize !== undefined ? Number(layer.yobSize) : defaultYobSize(layer);
+  var gap = blockList[layer.iNum].putUnder === "tiles" ? Math.max(3, sz * 0.8) : 0;
+  return gap + sz;
+}
+function drawYellowOutline(ctx, layer) {
+  var b = blockList[layer.iNum];
+  var sz = layer.yobSize !== undefined ? Number(layer.yobSize) : defaultYobSize(layer);
+  if (!(sz > 0)) return;
+  ctx.save();
+  ctx.strokeStyle = "#ffeb00";
+  ctx.lineWidth = sz;
+  ctx.lineJoin = "miter";
+  if (b.putUnder === "tiles") {
+    // Forêt et cité hors Mars : l'image contient un badge à droite, l'hexagone n'occupe que la partie gauche.
+    var nat = b.obj && b.obj.naturalWidth ? b.obj.naturalWidth : 0;
+    var hexW = (nat > 450) ? layer.width * 414 / nat : layer.width;
+    var d = Math.max(3, sz * 0.8) + sz / 2;
+    var cx = layer.x + hexW / 2, cy = layer.y + layer.height / 2;
+    var a = hexW / 2 + d, h = layer.height / 2 + d * 1.1547;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h);
+    ctx.lineTo(cx + a, cy - h / 2);
+    ctx.lineTo(cx + a, cy + h / 2);
+    ctx.lineTo(cx, cy + h);
+    ctx.lineTo(cx - a, cy + h / 2);
+    ctx.lineTo(cx - a, cy - h / 2);
+    ctx.closePath();
+    ctx.stroke();
+  } else {
+    var o = sz / 2;
+    ctx.strokeRect(layer.x - o, layer.y - o, layer.width + sz, layer.height + sz);
+  }
+  ctx.restore();
+}
+
 function addBlock(th) {
   var layer = {type:"block", name:"", iNum:0, x:0, y:0, width:0, height:0, params:"allimages"};
   var myIndex = (typeof th === "string" || typeof th === "number") ? th : this.id.slice(5);
@@ -3701,9 +3753,6 @@ function addBlock(th) {
       layer.width = 142; layer.height = 120;
     } else if (thisBlock.src === "greenery") {
       layer.width = 169; layer.height = 142;
-    } else if (thisBlock.src === "special_antenna_yellow") {
-      if (!layer.width)  layer.width  = 166;
-      if (!layer.height) layer.height = 166;
     } else {
       if (!layer.width)  layer.width  = 142;
       if (!layer.height) layer.height = 142;
@@ -5368,6 +5417,7 @@ function applyLang() {
     'inputalpha': 'pl_opacity', 'inputsx': 'pl_sx', 'inputsy': 'pl_sy',
     'inputswidth': 'pl_sw', 'inputsheight': 'pl_sh', 'slar': 'pl_ratio',
     'inputobg': 'pl_otherbg', 'inputobgSize': 'pl_thickness',
+    'inputyob': 'pl_yellowob', 'inputyobSize': 'pl_thickness',
     'inputlockedHeight': 'pl_lockedh',
     'inputdata': 'pl_content', 'inputlineSpace': 'pl_linespace',
     'inputfont': 'pl_font', 'inputstyle': 'pl_style', 'inputweight': 'pl_weight',
@@ -5600,12 +5650,10 @@ function applyLangToBlockList() {
   var tileNames = {
     fr: { city:'Cité', colony:'Colonie', empty:'Vide', greenery_no_O2:'Forêt sans O₂',
           greenery:'Forêt', ocean:'Océan', 'off-world_city':'Cité hors-monde',
-          special:'Spéciale', special_antenna:'Spéciale antenne',
-          special_antenna_yellow:'Spéciale antenne (contour jaune)', trade:'Commerce' },
+          special:'Spéciale', special_antenna:'Spéciale antenne', trade:'Commerce' },
     en: { city:'City', colony:'Colony', empty:'Empty', greenery_no_O2:'Greenery no O₂',
           greenery:'Greenery', ocean:'Ocean', 'off-world_city':'Off-world city',
-          special:'Special', special_antenna:'Special antenna',
-          special_antenna_yellow:'Special antenna (yellow outline)', trade:'Trade' }
+          special:'Special', special_antenna:'Special antenna', trade:'Trade' }
   };
   var partyNames = {
     fr: { bureacrats:'Bureaucrates', centrists:'Centristes', empower:'Émancipateurs',
@@ -6376,8 +6424,7 @@ var FR_NAMES = {
   'resources/wild':'ressource joker','resources/ore':'minerai',
   'tiles/city':'tuile Cité','tiles/colony':'colonie','tiles/greenery':'tuile Forêt','tiles/greenery_no_O2':'tuile Forêt (sans O2)',
   'tiles/ocean':'tuile Océan','tiles/off-world_city':'cité hors Mars','tiles/special':'tuile spéciale (hexagone brun vide)',
-  'tiles/special_antenna':'tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)',
-  'tiles/special_antenna_yellow':'tuile spéciale brune avec antenne/tour émettrice, entourée d’un contour jaune','tiles/trade':'flotte commerciale',
+  'tiles/special_antenna':'tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)','tiles/trade':'flotte commerciale',
   'tiles/empty':'case vide',
   'globalparameters/oxygen':'oxygène','globalparameters/temperature':'température','globalparameters/venus':'Vénus'
 };
@@ -6467,12 +6514,13 @@ function buildSchema() {
         properties: {
           zone: { type: 'string', enum: ['effect', 'body'] },
           items: { type: 'array', items: { type: 'object', additionalProperties: false,
-            required: ['type', 'icon', 'value', 'otherPlayer', 'marker', 'production'],
+            required: ['type', 'icon', 'value', 'otherPlayer', 'marker', 'production', 'yellowOutline'],
             properties: {
               type: { type: 'string', enum: ['icon', 'symbol', 'number'] },
               icon: { type: 'string', enum: BODY_ICONS.concat(['']) },
               value: { type: 'string' },
               otherPlayer: { type: 'boolean' },
+              yellowOutline: { type: 'boolean' },
               marker: { type: 'string', enum: TAGS.concat(['']) },
               production: { type: 'boolean' }
             } } }
@@ -6511,7 +6559,7 @@ function buildSystemPrompt() {
     '- artBox: the rectangle of the ILLUSTRATION (the picture only, inside its frame, without the title banner, text boxes or borders), in thousandths of the image width/height (0 = left/top edge of the image, 1000 = right/bottom edge). Be tight rather than loose. null if the card has no illustration.',
     '- artPrompt: an English Midjourney prompt describing the illustration (subject, setting, lighting, colour palette, framing) in the style "painted science-fiction illustration, Mars terraforming board game art". Describe the scene; do not name the original artist or copy the artwork. Do not add parameters.',
     '- body: the rows of ICONS drawn on the card (not the text). One entry per visual row, top to bottom, items left to right. zone "effect" = the row in the effect/action box of a blue card (around the red arrow); zone "body" = rows in the lower grey area above the rules text. Item types: "icon" (icon = id from the closed list, or "misc/megacredit" for the yellow M€ square; value = the number printed ON the icon, e.g. "-4" or "2" inside the M€ square, else ""), "number" (a number or X printed next to an icon, value "2", "-1", "X"), "symbol" (value one of: - + / : * = OR arrow). otherPlayer = true when the icon has a RED frame/background (affects any player). marker = the small tag drawn on the corner of an icon (e.g. "space"), else "". production = true for items inside a brown production box (consecutive production items share one box). Leave body empty if the card has no icon rows. Never invent icons: an icon you cannot map goes to ignored.',
-    '- body, tiles: a brown hexagon with a radio tower/antenna (arcs around it) is tiles/special_antenna, or tiles/special_antenna_yellow when a yellow outline surrounds it; a plain brown hexagon is tiles/special. A small resource square attached under a tile (often inside the same yellow outline) is its adjacency bonus: put it in the same row, right after the tile, as a normal icon.',
+    '- body, tiles: a brown hexagon with a radio tower/antenna (arcs around it) is tiles/special_antenna; a plain brown hexagon is tiles/special. A small resource square attached under a tile is its adjacency bonus: put it in the same row, right after the tile. When a tile or a resource is surrounded by a YELLOW outline/border, set yellowOutline true on that item (else false).',
     '- ignored: everything visible you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", unknown icons), each with a short reason in French.',
     '- uncertain: fields you could not read with confidence.',
     '- language: language of the card text. If "fr", keep the French text as printed in fr (only fix vocabulary to the lexicon below).',
@@ -6827,7 +6875,7 @@ function sanitize(f) {
       if (type === 'symbol' && SYMBOLS.indexOf(value.toUpperCase() === 'OR' ? 'OR' : value) < 0) { out.ignored.push({ what: 'symbole ' + value, why: 'non géré' }); return; }
       if (!type || (type === 'number' && !value)) return;
       items.push({ type: type, icon: type === 'icon' ? it.icon : '', value: type === 'symbol' && value.toUpperCase() === 'OR' ? 'OR' : value,
-        otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true });
+        otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true, yellowOutline: it.yellowOutline === true });
     });
     if (items.length) out.body.push({ zone: row.zone === 'effect' ? 'effect' : 'body', items: items });
   });
@@ -6878,6 +6926,7 @@ function bodyItemLabel(it) {
   if (it.type === 'number') return it.value;
   var extra = [];
   if (it.otherPlayer) extra.push('n\u2019importe quel joueur');
+  if (it.yellowOutline) extra.push('contour jaune');
   if (it.marker) extra.push('badge ' + iconLabel('tags/' + it.marker).replace(/^badge /, ''));
   if (it.production) extra.push('production');
   return '[' + (it.value ? it.value + ' ' : '') + iconLabel(it.icon).replace(/ \(.*\)$/, '') + (extra.length ? ' (' + extra.join(', ') + ')' : '') + ']';
@@ -7099,7 +7148,6 @@ function itemBox(it, H) {
   var id = it.icon, cat = id.split('/')[0], src = id.split('/')[1];
   if (id === 'resources/card') return { w: H * 1.1 * 88 / 122, h: H * 1.1 };
   if (id === 'resources/TR') return { w: H * 151 / 112, h: H };
-  if (src === 'special_antenna_yellow') return { w: H * 1.5 * 477 / 540, h: H * 1.5 };
   if (cat === 'tiles') return { w: H * 1.15 * 0.87, h: H * 1.15 };
   if (src === 'temperature') return { w: H * 1.1 * 35 / 118, h: H * 1.1 };
   if (src === 'venus') return { w: H * 0.8 * 125 / 71, h: H * 0.8 };
@@ -7156,6 +7204,7 @@ function buildRow(items, x0, cy, H, report, track) {
         l.width = Math.round(b.w); l.height = Math.round(b.h); l.x = Math.round(x); l.y = Math.round(cy - b.h / 2);
         l._appliedPreset = 'Corps de carte';
         if (it.otherPlayer && blockList[idx].otherbg) { l.obg = true; l.obgSize = 6; }
+        if (it.yellowOutline && supportsYellowOutline(l)) { l.yob = true; l.yobSize = defaultYobSize(l); }
         if (it.value) {
           // Nombre imprimé sur l'icône (ex. « -4 » dans le carré M€).
           var nh = Math.round(H * 0.5), nt = addTextBox(it.value);
@@ -7223,6 +7272,7 @@ function bodyBounds() {
     var lx = L.type === 'text' ? L.x - L.width / 2 : L.x, rx = L.type === 'text' ? L.x + L.width / 2 : L.x + L.width;
     var ty = L.type === 'text' ? L.y - L.height * 0.75 : L.y, by = L.type === 'text' ? L.y : L.y + L.height;
     if (L.type === 'block' && L.obg) { var o = L.obgSize || 6; lx -= o; rx += o; ty -= o; by += o; }
+    if (L.type === 'block' && L.yob) { var yo = yellowOutlineReach(L); lx -= yo; rx += yo; ty -= yo; by += yo; }
     b.minX = Math.min(b.minX, lx); b.maxX = Math.max(b.maxX, rx); b.minY = Math.min(b.minY, ty); b.maxY = Math.max(b.maxY, by);
   });
   b.w = b.maxX - b.minX; b.h = b.maxY - b.minY;
