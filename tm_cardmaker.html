@@ -218,6 +218,13 @@ body {
 .sb-icon:hover span { color: #fff; }
 /* Sous-dossiers (ex. tuiles spéciales) : un mini-bouton en bas à droite du bouton principal ouvre la liste */
 .sb-icon { position: relative; }
+/* Pastille ◀ n ▶ sous une icône sélectionnée (quantité, perte, autre joueur) */
+#sm-stepper { position: absolute; z-index: 50; display: none; align-items: center; gap: 4px; padding: 3px 5px;
+  background: #2b2f36; border: 1px solid #555; border-radius: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.45); font: 13px Roboto, sans-serif; color: #fff; user-select: none; }
+#sm-stepper button { min-width: 26px; height: 24px; border: none; border-radius: 12px; background: #444b55; color: #fff; cursor: pointer; font-size: 13px; padding: 0 6px; }
+#sm-stepper button:hover { background: #5a6472; }
+#sm-stepper button.on { background: #c0392b; }
+#sm-stepper .sm-n { min-width: 34px; text-align: center; font-weight: bold; }
 .sb-icon .sb-sub-btn {
   position: absolute; right: 2px; bottom: 2px; min-width: 18px; max-width: none; height: 16px; padding: 0 4px;
   border-radius: 8px; background: var(--rust); color: #fff; font-size: 10px; line-height: 16px;
@@ -907,7 +914,7 @@ input[type=number] { width: auto; }
         <button class="sb-sec-btn open" onclick="toggleSec(this,'sq')">Prérequis <span class="arr">▼</span></button>
         <div class="sb-content open" id="sq"><div class="sb-icon-grid" id="requisites"></div>
           <div class="sb-ready-grid"><a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte du prérequis</a></div>
-          <div class="sb-ready-title" style="padding-top:0">Astuce : glisse un badge ou une ressource sur la case, il se range tout seul.</div>
+          <div class="sb-ready-title" style="padding-top:0">Astuce : glisse un badge, une tuile, une ressource ou une boîte de production sur la case, il se range tout seul. Le même badge glissé encore = un de plus (ou ◀ ▶ sous l’icône).</div>
         </div>
       </div>
       <div class="sb-sec">
@@ -2707,6 +2714,7 @@ function selectLayer() {
 // ============================================================
 function drawProject() {
   if (reloading) return;
+  if (window.TMErgo && TMErgo.sync) TMErgo.sync();
   var c   = document.getElementById("cmcanvas");
   var ctx = c.getContext("2d");
   var layerDivs = document.getElementsByClassName("divRec");
@@ -2727,26 +2735,7 @@ function drawProject() {
 
       case "block":
         if (i === 0) { c.height = layer.height; c.width = layer.width; }
-        if (layer.obg) {
-          var bgKey = blockList[layer.iNum].otherbg;
-          var tileSrc = blockList[layer.iNum].src;
-          if (tileSrc === "greenery") bgKey = "tiles_otherbg";
-          if (tileSrc === "off-world_city") bgKey = "tiles_otherbg";
-          var bgImg = otherBgList[bgKey];
-          if (!bgImg) {
-            for (var j = 0; j < blockList.length; j++) {
-              if (blockList[j].text === bgKey) { fetchBlock(j); break; }
-            }
-          } else if (bgImg.complete) {
-            var brdr = layer.obgSize !== undefined ? Number(layer.obgSize) : 6;
-            // Correction offset intrinsèque pour vp_bg (blank) : l'image a une marge intégrée trop large
-            if (blockList[layer.iNum] && blockList[layer.iNum].src === "blank") brdr = brdr - 8;
-            // Offset spécifique pour colony/trade (forme triangulaire) : décaler 3px vers le haut
-            var bgOffsetY = 0;
-            if (tileSrc === "colony" || tileSrc === "trade") bgOffsetY = -3;
-            ctx.drawImage(bgImg, layer.x-brdr, layer.y-brdr+bgOffsetY, layer.width+2*brdr, layer.height+2*brdr);
-          }
-        }
+        if (layer.obg && !(window.TMErgo && TMErgo.ownsObg(layer))) drawOtherBg(ctx, layer, layer.x, layer.y, layer.width, layer.height);
         if (layer.yob) drawYellowOutline(ctx, layer);
         if (!blockList[layer.iNum].obj) {
           fetchBlock(layer.iNum);
@@ -2759,7 +2748,7 @@ function drawProject() {
             ctx.drawImage(_bimg, 0, 0, _lc, _bimg.naturalHeight, layer.x, layer.y, _lw, layer.height);
             ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
             ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
-          } else {
+          } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart(ctx, layer, _bimg))) {
             ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
           }
         }
@@ -2904,6 +2893,28 @@ function drawProject() {
   if (window.TMErgo) TMErgo.drawLasso(ctx);
 }
 
+// Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).
+function drawOtherBg(ctx, layer, bx, by, bw, bh) {
+      var bgKey = blockList[layer.iNum].otherbg;
+      var tileSrc = blockList[layer.iNum].src;
+      if (tileSrc === "greenery") bgKey = "tiles_otherbg";
+      if (tileSrc === "off-world_city") bgKey = "tiles_otherbg";
+      var bgImg = otherBgList[bgKey];
+      if (!bgImg) {
+        for (var j = 0; j < blockList.length; j++) {
+          if (blockList[j].text === bgKey) { fetchBlock(j); break; }
+        }
+      } else if (bgImg.complete) {
+        var brdr = layer.obgSize !== undefined ? Number(layer.obgSize) : 6;
+        // Correction offset intrinsèque pour vp_bg (blank) : l'image a une marge intégrée trop large
+        if (blockList[layer.iNum] && blockList[layer.iNum].src === "blank") brdr = brdr - 8;
+        // Offset spécifique pour colony/trade (forme triangulaire) : décaler 3px vers le haut
+        var bgOffsetY = 0;
+        if (tileSrc === "colony" || tileSrc === "trade") bgOffsetY = -3;
+        ctx.drawImage(bgImg, bx-brdr, by-brdr+bgOffsetY, bw+2*brdr, bh+2*brdr);
+      }
+    }
+
 // Extraction des fonctions de dessin complexes pour nettoyer drawProject()
 function drawProduction(ctx, layer) {
   var sz     = 20;
@@ -2945,6 +2956,7 @@ function drawProduction(ctx, layer) {
   ctx.fillRect(xpos,             ypos + height - border, width,  border);
   ctx.fillRect(xpos,             ypos,             border, height);
   ctx.fillRect(xpos + width - border, ypos,        border, height);
+  if (window.TMErgo && layer._deco) TMErgo.drawProdDeco(ctx, layer);
 }
 
 function drawEffect(ctx, layer) {
@@ -3988,6 +4000,7 @@ type2FuncList.production = addProduction;
 function addProduction() {
   var layer = {type:"production", x:200, y:643, width:130, height:130, params:"allimages allpreset"};
   var newLayer = addLayer(t("layer_production"), layer);
+  if (!reloading && window.TMErgo) TMErgo.afterAddProduction(lastLayerIdCore(), newLayer);
   var thisBlock = blockList[hiddenImage["prod_nxn"]];
   if (thisBlock.obj) drawProject(); else fetchBlock(hiddenImage["prod_nxn"]);
   // Point 2 : sélection auto
@@ -4299,6 +4312,10 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
     if (_sbDragIdx === null && _sbDragType === null) return;
     e.preventDefault();
     e.dataTransfer.dropEffect = "copy";
+    if (window.TMErgo && TMErgo.dragHover && _sbDragIdx !== null) {
+      var rect0 = canvas.getBoundingClientRect();
+      TMErgo.dragHover(Math.round((e.clientX - rect0.left) * canvas.width / rect0.width), Math.round((e.clientY - rect0.top) * canvas.height / rect0.height), _sbDragIdx);
+    }
   }, false);
   canvas.addEventListener("drop", function(e) {
     e.preventDefault();
@@ -4329,6 +4346,7 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
       _sbDragIdx = null;
     } else if (_sbDragType !== null) {
       var newLayer2 = null;
+      if (window.TMErgo) TMErgo.dropping = true;
       if (_sbDragType === "production") newLayer2 = addProduction();
       else if (_sbDragType === "effect") newLayer2 = addEffectBox();
       if (newLayer2) {
@@ -4336,6 +4354,7 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
         var halfH2 = Math.round((newLayer2.height || 0) / 2);
         newLayer2.x = dropX - halfW2;
         newLayer2.y = dropY - halfH2;
+        if (window.TMErgo) { TMErgo.dropping = false; TMErgo.afterDropBox(lastLayerIdCore(), newLayer2, dropX, dropY); }
         var ixEl2 = document.getElementById("inputx"); if (ixEl2) ixEl2.value = newLayer2.x;
         var iyEl2 = document.getElementById("inputy"); if (iyEl2) iyEl2.value = newLayer2.y;
         drawProject();
@@ -4345,6 +4364,7 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
     }
   }, false);
   canvas.addEventListener("dragleave", function() {
+    if (window.TMErgo && TMErgo.hover) { TMErgo.hover = null; drawProject(); }
     _sbDragIdx = null;
     _sbDragType = null;
   }, false);
@@ -8288,8 +8308,18 @@ function currentCardText() {
     if (l.type === 'text') out.push('- Texte « ' + String(l.data).replace(/\s+/g, ' ') + ' »' + pos + ' (taille ' + Math.round(l.height || 0) + ')');
     else if (l.type === 'block' && typeof blockList !== 'undefined' && blockList[l.iNum]) {
       var bl = blockList[l.iNum];
-      out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0));
-    } else if (l.type === 'userFile') out.push('- Image importée (illustration)' + pos);
+      var extra = '';
+      if (l._sm) {
+        // Une seule icône peut en représenter plusieurs (dessinées répétées, ou chiffre + icône).
+        extra += ', quantité ' + (l._sm.v !== undefined && bl.putUnder === 'globalparameters' && l._inReq ? l._sm.v : (l._sm.n || 1));
+        if (l._sm.g) extra += ', dans une boîte de production (' + (l._sm.row === 'neg' ? 'baisse' : 'hausse') + ')';
+        if (l._sm.neg && !l._sm.g) extra += ', perte';
+      }
+      if (l.obg) extra += ', autre joueur';
+      if (l._inReq) extra += ', dans la case de prérequis';
+      out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + extra);
+    } else if (l.type === 'production') out.push('- Boîte de production' + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + (l._inReq ? ', dans la case de prérequis' : ''));
+    else if (l.type === 'userFile') out.push('- Image importée (illustration)' + pos);
   }
   return out.join('\n');
 }
@@ -9332,7 +9362,7 @@ E.roles = roles;
 
 // ---------- Noms clairs dans la liste des calques (point 12) ----------
 var ROLE_NAMES = { cost: "Coût", title: "Titre", fanmade: "Fan made", description: "Description",
-  flavor: "Texte d’ambiance", effect: "Texte d’effet", req: "Texte du prérequis" };
+  flavor: "Texte d’ambiance", effect: "Texte d’effet", effect2: "Texte d’effet (2ᵉ)", req: "Texte du prérequis" };
 function setName(id, name) {
   var div = $(id); if (!div || !L(id)) return;
   var inp = div.querySelector('input[type=text]'); if (!inp) return;
@@ -9417,6 +9447,7 @@ E.endLasso = function () {
   return true;
 };
 E.drawLasso = function (ctx) {
+  try { drawHover(ctx); E.updateStepper(); } catch (e) {}
   if (!lasso) return;
   var x = Math.min(lasso.x0, lasso.x1), y = Math.min(lasso.y0, lasso.y1), w = Math.abs(lasso.x1 - lasso.x0), h = Math.abs(lasso.y1 - lasso.y0);
   ctx.save();
@@ -9494,7 +9525,7 @@ E.autoDescription = function (id, silent) {
   var z = bodyZone(), vp = z.vp, h0 = d.height;
   var obsIds = obstacleIds([id]);
   // Les icônes (pas les petits textes) peuvent rapetisser si la place manque : jamais de chevauchement.
-  var icons = obsIds.filter(function (i) { return L(i).type !== "text"; });
+  var icons = obsIds.filter(function (i) { var l = L(i); return l.type !== "text" && l.type !== "production" && !(l._sm && l._sm.g); });
   var orig = {};
   // Taille « naturelle » : celle d'avant une réduction automatique (elles regrandissent quand la place revient).
   icons.forEach(function (i) {
@@ -9556,9 +9587,9 @@ E.autoDescription = function (id, silent) {
   }
   var placed = false, steps = [];
   [1, 0.9, 0.8, 0.7, 0.6].forEach(function (f) { steps.push({ f: f, shrink: 0 }); });
-  [2, 4, 6].forEach(function (sh) { steps.push({ f: 0.6, shrink: sh }); });
+  [2, 4, 6, 8, 10].forEach(function (sh) { steps.push({ f: 0.6, shrink: sh }); });
   for (var k = 0; k < steps.length && !placed; k++) {
-    if (steps[k].f < 1 && !icons.length) continue;
+    if (steps[k].f < 1 && !steps[k].shrink && !icons.length) continue;
     scaleIcons(steps[k].f); relayoutAuto(); d.height = h0 - steps[k].shrink;
     placed = tryAll();
   }
@@ -9681,57 +9712,82 @@ function inTagZone(x, y) { return vertical() && y < 195 && x > 390; }
 function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; }
 function inBox(box, x, y) { return box && x >= box.x - 10 && x <= box.x + box.width + 10 && y >= box.y - 10 && y <= box.y + box.height + 10; }
 var REQ_CATS = { tags: 1, resources: 1, globalparameters: 1, tiles: 1, parties: 1 };
+var REQ_MISC = { chairman: 1, delegate: 1, party_leader: 1 };
+// Ce qui peut aller dans la case de prérequis : badges, ressources, tuiles, paramètres, partis, président, chefs de parti, boîte de production.
+function canReq(l) {
+  if (!l) return false;
+  if (l.type === "production") return true;
+  if (l.type !== "block") return false;
+  var c = cat(l);
+  return !!(REQ_CATS[c] || (c === "misc" && REQ_MISC[src(l)]));
+}
 function reqTextLayer() { var id = ids().filter(function (i) { return L(i) && L(i).role === "req"; })[0]; return id ? L(id) : null; }
 // Icônes de la case : celles marquées, plus toute icône posée dans la case (bouton « Prérequis » du panneau).
 function reqIcons(box) {
   return ids().map(L).filter(function (l) {
-    if (!l || l.type !== "block" || !REQ_CATS[cat(l)]) return false;
+    if (!canReq(l) || (l._sm && l._sm.g)) return false;
     if (l._inReq) return true;
+    if (l.type === "production") return false;
     var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
-    if (cy < 200 && cx > box.x && cx < box.x + Math.max(box.width, 120) + 40 && cy > box.y - 10 && cy < box.y + box.height + 10) { l._inReq = true; return true; }
+    if (cy < 200 && inBox(box, cx, cy)) { l._inReq = true; return true; }
     return false;
   });
 }
 // Texte par défaut, comme sur les cartes : « 5% » + oxygène, « -10°C » + température, « 3 » + badge ;
 // case rouge (maximum) : « max 4% ». Pas de « min » sur une case jaune.
 function reqDefaultText(box, icons) {
+  // Comme sur les cartes officielles : « 5% » + oxygène, « -10°C » + température ; un badge seul n'a pas de chiffre
+  // (1 à 3 : icônes répétées, à partir de 4 : chiffre dessiné avec l'icône). Case rouge : « max » devant.
   var isMax = box && src(box) === "max_big";
-  var s0 = icons.length ? src(icons[0]) : "";
-  var v = s0 === "temperature" ? (isMax ? "-10°C" : "-10°C") : s0 === "oxygen" ? (isMax ? "4%" : "5%") : s0 === "venus" ? (isMax ? "8%" : "6%") : "1";
-  return (isMax ? "max " : "") + v;
+  var gp = icons.filter(function (l) { return cat(l) === "globalparameters"; })[0];
+  if (gp) return (isMax ? "max " : "") + gpLabel(gp);
+  return isMax ? "max" : "";
+}
+// Hauteur des icônes dans la case (proportions du jeu officiel : un badge 30 px, une tuile ou un paramètre 34 px).
+function reqHF(l) {
+  if (l.type === "production") return 0.85;
+  var c = cat(l), s = src(l);
+  if (c === "tiles" || c === "globalparameters" || c === "parties" || s === "TR") return s === "venus" ? 1.0 : 1.1;
+  return 0.97;
 }
 function arrangeReq() {
   var box = reqBoxLayer(); if (!box) return;
-  var icons = reqIcons(box);
+  box._px = box.x; box._py = box.y;
+  // Ordre d'arrivée dans la case (le premier glissé reste à gauche).
+  var icons = reqIcons(box).sort(function (a, b) { var oa = (a._sm && a._sm.o) || a._reqO || 0, ob = (b._sm && b._sm.o) || b._reqO || 0; return oa - ob || a.x - b.x; });
   var cy = box.y + box.height * 0.494;
   icons.forEach(function (l) {
-    var s2 = src(l), round = !/temperature|venus/.test(s2);
-    var nat = (l._reqRatio) || ((l.width && l.height) ? l.width / l.height : 1);
-    if (s2 === "temperature") nat = 35 / 118; else if (s2 === "venus") nat = 125 / 71;
-    l._reqRatio = nat;
-    var h = Math.round(box.height * (round ? 0.97 : 0.8));
-    if (s2 === "temperature") h = Math.round(box.height * 1.05);
-    l.height = h; l.width = Math.max(8, Math.round(h * nat)); l.y = Math.round(cy - h / 2); l.obg = false;
+    if (l.type === "production") { l._inReq = true; l.y = Math.round(cy - box.height * 0.85 / 2); arrangeProd(l); return; }
+    ensureSm(l);
+    var h = Math.round(box.height * reqHF(l));
+    l.height = h; l.width = smartWidth(l); l.y = Math.round(cy - h / 2); l.obg = false;
+    if (smKind(l) === "gp") gpValue(l);
   });
   var txt = reqTextLayer();
-  // Le texte suit l'icône tant que tu ne l'as pas modifié toi-même.
-  if (txt && (!txt._autoText || txt.data === txt._autoText)) { txt.data = reqDefaultText(box, icons); txt._autoText = txt.data; }
-  var total = icons.reduce(function (s, l) { return s + l.width; }, 0) + 4 * Math.max(0, icons.length - 1);
+  // Le texte suit les icônes tant que tu ne l'as pas modifié toi-même.
+  if (txt && (!txt._autoText && txt._autoText !== "" || txt.data === txt._autoText || /^(max )?1$/.test(txt.data))) { txt.data = reqDefaultText(box, icons); txt._autoText = txt.data; }
+  var total = icons.reduce(function (s2, l) { return s2 + l.width; }, 0) + 6 * Math.max(0, icons.length - 1);
   var tw = 0;
-  if (txt) { setFont(txt); tw = _mctx.measureText(txt.data).width; }
+  if (txt && txt.data) { setFont(txt); tw = _mctx.measureText(txt.data).width; }
   // La case prend exactement la longueur de son contenu (elle s'allonge et se raccourcit).
   // Bouts de l'image (dessinés sans déformation) : 70 px à gauche, 26 px de bord à droite, à l'échelle de la hauteur.
-  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3, gap = (txt && icons.length) ? 6 : 0;
-  if (!txt && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
+  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3, gap = (tw && icons.length) ? 6 : 0;
+  if (!tw && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
   else box.width = Math.max(Math.round(300 * sc), Math.round(padL + tw + gap + total + padR));
   box.lockedRatio = false;
-  var x = box.x + box.width - padR - total;
-  icons.forEach(function (l) { l.x = Math.round(x); x += l.width + 4; });
+  // Sans texte, les icônes sont centrées dans la partie droite de la case.
+  var x = tw ? box.x + box.width - padR - total : box.x + padL + (box.width - padL - padR - total) / 2;
+  icons.forEach(function (l) {
+    l.x = Math.round(x);
+    if (l.type === "production") followBox(l);
+    x += l.width + 6;
+  });
   if (txt) {
-    var left = box.x + padL, right = icons.length ? icons[0].x - gap : box.x + box.width - padR;
+    var left = box.x + padL, right = icons.length && tw ? icons[0].x - gap : box.x + box.width - padR;
     txt.justify = "center"; txt.x = Math.round((left + right) / 2); txt.width = Math.max(40, Math.round(right - left) + 4);
     txt.y = Math.round(cy + 0.368 * txt.height);
   }
+  box._px = box.x; box._py = box.y;
 }
 function ensureReqText(defaultData) {
   var txt = reqTextLayer(); if (txt) return txt;
@@ -9746,6 +9802,15 @@ function ensureReqText(defaultData) {
 }
 function putInReq(id) {
   var l = L(id), box = reqBoxLayer(); if (!l || !box) return false;
+  if (l._sm && l._sm.g) leaveProd(l);
+  // Même badge (ou même tuile) déjà dans la case : on augmente la quantité au lieu d'ajouter une icône.
+  if (l.type === "block" && smKind(l) !== "gp" && smKind(l) !== "one") {
+    var same = reqIcons(box).filter(function (m) { return m !== l && m.type === "block" && cat(m) === cat(l) && src(m) === src(l); })[0];
+    if (same) { ensureSm(same); ensureSm(l); same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); arrangeReq(); return true; }
+  }
+  if (l.type === "block") ensureSm(l);
+  moveAbove(id, idOf(box));
+  if (!l._inReq) { if (l._sm) l._sm.o = nextO(); else l._reqO = nextO(); }
   l._inReq = true; l._auto = false; l._appliedPreset = "Prérequis";
   ensureReqText();
   arrangeReq();
@@ -9807,6 +9872,21 @@ E.afterAddImage = function (id) {
 // ---------- Crochets appelés par l'éditeur ----------
 E.afterAddBlock = function (id, layer, b) {
   if (E.quiet || !b) return;
+  var prevSel = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null;
+  if (canSmart(layer)) {
+    ensureSm(layer);
+    // Une boîte de production (ou une de ses icônes) est sélectionnée : la ressource cliquée va dedans.
+    var pbox = prevSel ? (prevSel.type === "production" ? prevSel : boxOf(prevSel)) : null;
+    if (pbox && !E.dropping && vertical()) {
+      if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
+      joinProd(id, pbox, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos");
+      E.refreshTexts(); fixDescription(); return;
+    }
+  }
+  E.afterAddBlockCore(id, layer, b);
+  if (!E.dropping) E.refreshTexts();
+};
+E.afterAddBlockCore = function (id, layer, b) {
   var c = b.putUnder;
   if (b.caGradient) { fitGradient(layer); orderGradients(); return; }
   if (c === "requisites" && vertical() && (b.src === "max_big" || b.src === "min_medium")) {
@@ -9840,8 +9920,14 @@ E.afterAddBlock = function (id, layer, b) {
 E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
   var c = cat(layer);
+  E.hover = null;
   if (c === "VPs") return;
-  if (REQ_CATS[c] && inBox(reqBoxLayer(), x, y)) {
+  var pb = canSmart(layer) ? prodBoxAt(x, y) : null;
+  if (pb) {
+    // Lâchée en haut de la boîte : baisse de production ; en bas : hausse.
+    if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
+    joinProd(id, pb, rowAt(pb, y));
+  } else if (canReq(layer) && inBox(reqBoxLayer(), x, y)) {
     putInReq(id);
   } else if (c === "tags" && inTagZone(x, y)) {
     var k = freeTagSlot(id); if (k < 0) k = 0;
@@ -9853,25 +9939,52 @@ E.afterDrop = function (id, layer, x, y) {
       layer.x = Math.round(x - TAG_SMALL / 2); layer.y = Math.round(y - TAG_SMALL / 2);
     }
     // Zone du haut d'une carte bleue : l'icône s'aligne sur la flèche (ou les deux-points).
-    var tpl = E.templateName(), bt = BLUE_TOP[tpl], r = roles(), anchor = r.arrow ? L(r.arrow) : r.colon ? L(r.colon) : null;
+    // Avec deux rangées (action + effet…), c'est la flèche ou les deux-points les plus proches.
+    var tpl = E.templateName(), bt = BLUE_TOP[tpl], anchor = null;
+    ids().forEach(function (aid) {
+      var a = L(aid); if (cat(a) !== "misc" || (src(a) !== "arrow" && src(a) !== "colon")) return;
+      if (!anchor || Math.abs(a.y + a.height / 2 - y) < Math.abs(anchor.y + anchor.height / 2 - y)) anchor = a;
+    });
     if (bt && anchor && y >= bt[0] && y <= bt[1]) layer.y = Math.round(anchor.y + anchor.height / 2 - layer.height / 2);
   }
+  E.refreshTexts();
   fixDescription();
 };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
-  var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-  if (REQ_CATS[cat(l)] && inBox(reqBoxLayer(), cx, cy)) putInReq(id);
+  E.hover = null;
+  var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2, rb = reqBoxLayer();
+  if (l.type === "production") {
+    sid(l);
+    if (rb && inBox(rb, cx, cy)) { if (!l._inReq) { l._inReq = true; l._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); } arrangeReq(); }
+    else if (l._inReq) { l._inReq = false; arrangeProd(l); followBox(l); arrangeReq(); }
+    E.refreshTexts(); return;
+  }
+  var pb = canSmart(l) ? prodBoxAt(cx, cy) : null;
+  if (pb && boxOf(l) === pb) {
+    var row = rowAt(pb, cy);
+    if ((l._sm.row === "neg" ? "neg" : "pos") !== row) joinProd(id, pb, row); else arrangeProd(pb);   // remise en place
+    if (pb._inReq) arrangeReq();
+  } else if (pb) joinProd(id, pb, rowAt(pb, cy));
+  else if (boxOf(l)) leaveProd(l);
+  else if (canReq(l) && inBox(rb, cx, cy)) putInReq(id);
   else if (cat(l) === "tags" && inTagZone(cx, cy)) { var k = freeTagSlot(id); if (k >= 0) putTagInSlot(l, k); }
   else if (l._inReq) { l._inReq = false; arrangeReq(); }
   if (cat(l) === "VPs") { E.layoutFlavor(); }
+  E.refreshTexts();
 };
 E.afterDelete = function () {
   if (E.quiet) return;
+  // Boîte supprimée : ses icônes partent avec elle. Icône supprimée : la boîte se recale.
+  var sids = {};
+  ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid) sids[b._sid] = b; });
+  ids().forEach(function (id) { var l = L(id); if (l && l._sm && l._sm.g && !sids[l._sm.g]) removeLayer(id); });
+  Object.keys(sids).forEach(function (k) { arrangeProd(sids[k]); });
   handleVPChange();
   relayoutAuto();
   if (reqTextLayer() && !reqBoxLayer()) { /* case supprimée : on garde le texte, l'utilisateur décide */ }
   else arrangeReq();
+  E.refreshTexts();
 };
 E.afterPreset = function (id, dName, preset) {
   var l = L(id); if (!l) return;
@@ -9889,6 +10002,7 @@ E.afterPreset = function (id, dName, preset) {
 };
 E.onSelect = function (id, layer) {
   var old = $("ergo-auto-btns"); if (old) old.remove();
+  if (layer && layer.type === "production") { prodPanel(id, layer); return; }
   if (!layer || layer.type !== "text" || !vertical()) return;
   var role = guessRole(layer), r = roles();
   if (id === r.description) role = "description";
@@ -9903,7 +10017,13 @@ E.onSelect = function (id, layer) {
     : role === "flavor" ? "Recentre le texte d’ambiance et sa ligne (décalés à gauche s’il y a des PV)" : "Range le texte et les icônes dans la case du prérequis";
   b.onclick = function (ev) {
     ev.stopPropagation();
-    if (role === "description") E.autoDescription(id);
+    if (role === "description") {
+      // Réécrit la description d'après les icônes de la carte, puis la place.
+      var gen = E.generateDescription();
+      if (gen) { layer.data = gen; layer._autoText = gen; }
+      E.refreshTexts(true);
+      E.autoDescription(id);
+    }
     else if (role === "flavor") E.layoutFlavor();
     else arrangeReq();
     ["x", "y", "width"].forEach(function (k) { var el = $("input" + k); if (el && layer[k] !== undefined) el.value = Math.round(layer[k]); });
@@ -10028,7 +10148,10 @@ var PRESETS = [
     { tpl: "blue_normal", name: "Action", sub: "flèche rouge" },
     { tpl: "blue_normal", name: "Effet", sub: "deux-points", colon: true },
     { tpl: "blue_normal", name: "Action + PV", sub: "flèche + pastille", vp: true },
-    { tpl: "blue_normal", name: "Effet + PV", sub: "deux-points + pastille", colon: true, vp: true } ] },
+    { tpl: "blue_normal", name: "Effet + PV", sub: "deux-points + pastille", colon: true, vp: true },
+    { tpl: "blue_big_top", name: "Action + Effet", sub: "flèche puis deux-points", dual: "ae" },
+    { tpl: "blue_big_top", name: "Deux actions", sub: "flèche OU flèche", dual: "aa" },
+    { tpl: "blue_big_top", name: "Deux effets", sub: "deux-points ×2", dual: "ee" } ] },
   { group: "Rouge", items: [
     { tpl: "red_normal", name: "Standard", sub: "événement" },
     { tpl: "red_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
@@ -10053,6 +10176,7 @@ E.startPreset = function (p) {
     }
     if (r.effect) L(r.effect).data = "Effet : lorsque… (texte de l’effet)";
   }
+  if (p.dual) dualTop(p.dual, r);
   // Cartes bleues : zone du bas plus petite, texte d'exemple plus court pour qu'il tienne tout de suite.
   if (BLUE_TOP[p.tpl] && r.description) L(r.description).data = "Description de carte (effet immédiat éventuel).";
   if (p.vp) {
@@ -10069,11 +10193,51 @@ E.startPreset = function (p) {
   undoHistory = []; undoIndex = -1;
   saveToHistory();
 };
+// Deux rangées dans la zone du haut d'une carte bleue (Dirigibles, Titan Floating Launch-Pad, Advanced Alloys…).
+var DUAL_Y = { row1: 262, row2: 398, text1: 352, text2: 488, or: 349, row2or: 372, textOr: 466 };
+function addAnchor(kind, y, like) {
+  var i = idxOf("misc", kind); if (i < 0) return null;
+  E.quiet = true; var a = addBlock(i); E.quiet = false;
+  var w = kind === "arrow" ? 116 : 11;
+  a.width = w; a.height = 55; a.x = Math.round(413 - w / 2); a.y = y; a._appliedPreset = kind === "arrow" ? "Arrow" : "Colon";
+  if (like) a.locked = like.locked;
+  return a;
+}
+function addTopText(data, y, role, model) {
+  var t2 = addTextBox(data);
+  ["font", "style", "weight", "color", "lineSpace"].forEach(function (k) { if (model && model[k] !== undefined) t2[k] = model[k]; });
+  t2.font = t2.font || "Pagella"; t2.height = (model && model.height) || 22; t2.justify = "center"; t2.x = 413; t2.width = 640; t2.y = y; t2.role = role;
+  setName(idOf(t2), ROLE_NAMES[role] || "Texte");
+  return t2;
+}
+function dualTop(kind, r) {
+  var arrow = r.arrow ? L(r.arrow) : null, tx = r.effect ? L(r.effect) : null;
+  if (!arrow || !tx) return;
+  tx.role = "effect"; tx.x = 413; tx.width = 640;
+  if (kind === "ee") { addAnchor("colon", DUAL_Y.row1, arrow); removeLayer(r.arrow); arrow = null; }
+  else { arrow.x = Math.round(413 - arrow.width / 2); arrow.y = DUAL_Y.row1; }
+  if (kind === "aa") {
+    var or = addTextBox("OU");
+    or.font = "Prototype"; or.style = "normal"; or.weight = "normal"; or.color = "#000000"; or.height = 30; or.justify = "center";
+    or.x = 413; or.y = DUAL_Y.or + 10; or.width = 120; or.role = "or"; setName(idOf(or), "OU");
+    addAnchor("arrow", DUAL_Y.row2or, arrow);
+    tx.y = DUAL_Y.textOr; tx.data = "Action : … OU … (texte de l’action)";
+  } else {
+    addAnchor(kind === "ae" || kind === "ee" ? "colon" : "arrow", DUAL_Y.row2, arrow || tx);
+    tx.y = DUAL_Y.text1; tx.data = kind === "ee" ? "Effet : … (texte de l’effet)" : "Action : … (texte de l’action)";
+    addTopText("Effet : … (texte de l’effet)", DUAL_Y.text2, "effect2", tx);
+  }
+}
 function drawThumb(cv, p) {
   var ctx = cv.getContext("2d"), W = cv.width, H = cv.height, s = W / (p.horiz ? 1126 : 826);
   var parts = [["templates/" + p.tpl + ".png", 0, 0, p.horiz ? 1126 : 826, p.horiz ? 826 : 1126]];
   if (p.vp) { parts.push(["VPs/blank.png", 542, 836, 223, 223]); parts.push(["VPs/1.png", 542, 836, 223, 223]); }
-  if (/^blue/.test(p.tpl)) parts.push(p.colon ? ["misc/colon.png", 408, 265, 11, 55] : ["misc/arrow.png", 355, 265, 116, 55]);
+  if (p.dual) {
+    var A = ["misc/arrow.png", 355, 0, 116, 55], C = ["misc/colon.png", 408, 0, 11, 55];
+    var r1 = (p.dual === "ee" ? C : A).slice(), r2 = (p.dual === "aa" ? A : C).slice();
+    r1[2] = DUAL_Y.row1; r2[2] = p.dual === "aa" ? DUAL_Y.row2or : DUAL_Y.row2;
+    parts.push(r1); parts.push(r2);
+  } else if (/^blue/.test(p.tpl)) parts.push(p.colon ? ["misc/colon.png", 408, 265, 11, 55] : ["misc/arrow.png", 355, 265, 116, 55]);
   var imgs = parts.map(function (pt) { var im = new Image(); im.src = pt[0]; return im; }), left = imgs.length;
   function paint() {
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
@@ -10112,6 +10276,661 @@ E.renderHome = function () {
   });
 };
 
+// ============================================================
+// QUANTITÉS, BOÎTE DE PRODUCTION INTELLIGENTE, PRÉREQUIS (2026-12-09, validé par Julien)
+// Typographie du jeu officiel : de 1 à 3, l'icône est répétée ; à partir de 4, le chiffre puis une seule icône.
+// Le M€ garde une seule pièce avec son chiffre dedans. Tout se règle avec la pastille ◀ n ▶, sans taper de texte.
+// ============================================================
+var _seq = 0;
+function nextO() { return Date.now() * 1000 + (++_seq % 1000); }
+var SM_MISC = { megacredit: 1, chairman: 1, delegate: 1, party_leader: 1 };
+var SM_CATS = { resources: 1, tiles: 1, globalparameters: 1, tags: 1, parties: 1 };
+function canSmart(l) {
+  if (!l || l.type !== "block") return false;
+  var c = cat(l);
+  return !!(SM_CATS[c] || (c === "misc" && SM_MISC[src(l)]));
+}
+function smKind(l) {
+  var s = src(l), c = cat(l);
+  if (s === "megacredit") return "mc";
+  if (c === "globalparameters") return "gp";
+  if (c === "parties" || s === "chairman") return "one";
+  return "icon";
+}
+function natRatio(l) {
+  var s = src(l);
+  if (s === "temperature") return 35 / 118;
+  if (s === "venus") return 125 / 71;
+  var b = bl(l), o = b && b.obj;
+  if (o && o.naturalWidth && o.naturalHeight) return o.naturalWidth / o.naturalHeight;
+  return (l.width && l.height) ? l.width / l.height : 1;
+}
+function protoW(str, size) { _mctx.font = "normal normal " + Math.round(size) + "px Prototype"; return _mctx.measureText(str).width; }
+// Nombre écrit par-dessus une icône (anciens projets, import) : on le reprend comme quantité.
+function overlayNumber(l, remove) {
+  var found = null;
+  ids().forEach(function (id) {
+    var t2 = L(id); if (found || !t2 || t2.type !== "text") return;
+    var m = String(t2.data || "").trim().match(/^([-−+]?)(\d+)$/); if (!m) return;
+    var cx = t2.justify === "center" ? t2.x : t2.justify === "right" ? t2.x - 10 : t2.x + 10;
+    if (cx < l.x - 4 || cx > l.x + l.width + 4 || t2.y < l.y || t2.y > l.y + l.height + 8) return;
+    found = { id: id, n: Number(m[2]), neg: m[1] === "-" || m[1] === "−" };
+  });
+  if (found && remove) removeLayer(found.id);
+  return found;
+}
+function ensureSm(l) {
+  if (!l || l._sm || !canSmart(l)) return l && l._sm;
+  l._sm = { n: 1, g: "", row: "pos", o: nextO() };
+  if (smKind(l) === "mc") { var ov = overlayNumber(l, true); if (ov) { l._sm.n = Math.max(1, ov.n); l._sm.neg = ov.neg; } }
+  return l._sm;
+}
+function smCount(l) {
+  var sm = l._sm; if (!sm) return 1;
+  var k = smKind(l);
+  if (k === "one" || (k === "gp" && l._inReq)) return 1;
+  return Math.max(1, sm.n | 0);
+}
+// Découpe d'une icône intelligente pour une hauteur h : [signe] [chiffre] icône(s).
+function smParts(l, h) {
+  var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
+  var neg = !!(sm.neg && !sm.g && !l._inReq);
+  if (k === "mc") {
+    parts.push({ k: "img", x: 0, w: iw });
+    parts.push({ k: "in", s: (neg ? "-" : "") + Math.max(1, sm.n | 0), x: 0, w: iw });
+    return { w: iw, parts: parts };
+  }
+  if (neg) { var sw = protoW("-", h * 0.7); parts.push({ k: "txt", s: "-", x: 0, w: sw, size: h * 0.7 }); x += sw + gap; }
+  if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
+  var n = smCount(l);
+  if (n >= 4) {
+    var ds = h * 0.78, dw = protoW(String(n), ds);
+    parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7;
+    parts.push({ k: "img", x: x, w: iw }); x += iw;
+  } else {
+    for (var i = 0; i < n; i++) { if (i) x += gap; parts.push({ k: "img", x: x, w: iw }); x += iw; }
+  }
+  return { w: x, parts: parts };
+}
+function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
+function needsSmartDraw(l) {
+  if (!l || !l._sm) return false;
+  return smKind(l) === "mc" || !!(l._sm.neg && !l._sm.g && !l._inReq) || smCount(l) > 1;
+}
+E.ownsObg = function (l) { return needsSmartDraw(l); };
+E.drawSmart = function (ctx, l, img) {
+  if (!needsSmartDraw(l)) return false;
+  var h = Number(l.height) || 1, P = smParts(l, h), s = P.w > 0 ? (Number(l.width) || P.w) / P.w : 1;
+  var hh = h * s, y0 = l.y + (h - hh) / 2;
+  P.parts.forEach(function (p) {
+    var x = l.x + p.x * s, w = p.w * s;
+    ctx.save();
+    if (p.k === "img") {
+      if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
+      ctx.drawImage(img, x, y0, w, hh);
+    } else {
+      var fs = p.k === "in" ? hh * 0.5 : p.size * s;
+      if (p.k === "in") { while (fs > 8 && protoW(p.s, fs) > w * 0.78) fs--; }
+      ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
+      ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
+      ctx.textAlign = p.k === "in" ? "center" : "left";
+      ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, y0 + hh / 2 + fs * 0.06);
+    }
+    ctx.restore();
+  });
+  return true;
+};
+
+// ---------- Calques : retirer, ranger au-dessus d'un autre ----------
+function removeLayer(id) {
+  var div = $(id); if (!div || id === "dragdropdiv0") return;
+  if (domParams.parentNode === div) div.removeChild(domParams);
+  delete aLayers[id];
+  div.parentNode.removeChild(div);
+  if (selectedLayerId === id) selectedLayerId = null;
+  var gi = groupSelection.indexOf(id); if (gi >= 0) groupSelection.splice(gi, 1);
+}
+function moveAbove(id, anchorId) {
+  var d = $(id), a = $(anchorId); if (!d || !a || d === a) return;
+  var list = $("layerlist");
+  // Juste au-dessus de l'ancre et de ce qui la suit déjà (ses autres icônes).
+  var next = a.nextSibling;
+  while (next && next !== d && L(next.id) && ((L(next.id)._sm && L(anchorId)._sid && L(next.id)._sm.g === L(anchorId)._sid) || (L(anchorId).type === "block" && L(next.id)._inReq))) next = next.nextSibling;
+  if (next === d) return;
+  list.insertBefore(d, next);
+}
+
+// ---------- Boîte de production ----------
+function sid(box) { if (!box._sid) box._sid = "pb" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); return box._sid; }
+function members(box) {
+  if (!box || !box._sid) return [];
+  return ids().filter(function (id) { var l = L(id); return l && l._sm && l._sm.g === box._sid; });
+}
+function boxOf(l) {
+  if (!l || !l._sm || !l._sm.g) return null;
+  var out = null;
+  ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid === l._sm.g) out = b; });
+  return out;
+}
+function prodBoxAt(x, y) {
+  var list = ids(), hit = null;
+  for (var i = list.length - 1; i >= 0 && !hit; i--) {
+    var b = L(list[i]);
+    if (b && b.type === "production" && x >= b.x - 6 && x <= b.x + b.width + 6 && y >= b.y - 6 && y <= b.y + b.height + 6) hit = b;
+  }
+  return hit;
+}
+function prodH(box) {
+  var rb = reqBoxLayer();
+  if (box._inReq && rb) return Math.max(14, Math.round(rb.height * 0.85 / 1.4));
+  return box._H || 62;
+}
+E.arrangeProd = arrangeProd;
+function arrangeProd(box) {
+  if (!box || box.type !== "production") return;
+  var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
+  var both = neg.length && pos.length, rb = reqBoxLayer(), inReq = !!(box._inReq && rb);
+  function build(H) {
+    function rowEls(list, sign) {
+      var els = [];
+      if (sign) els.push({ k: "sign", s: sign, w: protoW(sign, H * 0.7) + H * 0.08 });
+      var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
+      main.forEach(function (l) { l.height = Math.round(H * (cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); els.push({ k: "item", l: l, w: l.width }); });
+      if (tg.length) {
+        els.push({ k: "slash", w: H * 0.38 });
+        tg.forEach(function (l) { l.height = Math.round(H * 0.92); l.width = smartWidth(l); els.push({ k: "item", l: l, w: l.width }); });
+      }
+      return els;
+    }
+    var nE = neg.length ? rowEls(neg, "-") : null, pE = pos.length ? rowEls(pos, both ? "+" : "") : null, lines = [];
+    if (box._lay === "h" && nE && pE) lines = [nE.concat([{ k: "gap", w: H * 0.15 }], pE)];
+    else { if (nE) lines.push(nE); if (pE) lines.push(pE); }
+    lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w }; });
+    var W = 0; lines.forEach(function (ln) { W = Math.max(W, ln.w); });
+    return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * H * 0.22 : 0, H: H };
+  }
+  var H = prodH(box), lay = build(H);
+  if (inReq) {
+    box.height = Math.round(rb.height * 0.85);
+    var avail = box.height - 2 * H * 0.12;
+    if (lay.Hc > avail && lay.lines.length) lay = build(Math.max(10, Math.floor(H * avail / lay.Hc)));
+  }
+  var padX = lay.H * 0.3, padY = lay.H * 0.18;
+  if (box._manual && !inReq && lay.lines.length) {
+    var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - 2 * padY) / Math.max(1, lay.Hc));
+    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * 0.3; padY = lay.H * 0.18; }
+  } else if (!lay.lines.length) {
+    if (!box._manual && !inReq) { var c0 = box.x + box.width / 2; box.width = 110; box.height = 110; box.x = Math.round(c0 - 55); }
+    if (inReq) box.width = box.height;
+  } else {
+    var cx = box.x + box.width / 2;
+    box.width = Math.round(lay.W + 2 * padX);
+    if (!inReq) { box.height = Math.round(lay.Hc + 2 * padY); box.x = Math.round(cx - box.width / 2); }
+  }
+  box._aw = box.width; box._ah = box.height;
+  var top = box.y + (box.height - lay.Hc) / 2, deco = [];
+  lay.lines.forEach(function (ln, i) {
+    var cy = top + i * lay.H * 1.22 + lay.H / 2, x = box.x + (box.width - ln.w) / 2;
+    ln.els.forEach(function (e, j) {
+      if (j) x += lay.H * 0.16;
+      if (e.k === "item") {
+        e.l.x = Math.round(x); e.l.y = Math.round(cy - e.l.height / 2);
+        e.l._rx = e.l.x - box.x; e.l._ry = e.l.y - box.y; e.l._auto = false; e.l._inReq = false;
+      } else if (e.k === "sign") deco.push({ k: "txt", s: e.s, x: x - box.x, cy: cy - box.y, size: lay.H * 0.7 });
+      else if (e.k === "slash") deco.push({ k: "slash", x: x - box.x, cy: cy - box.y, w: e.w, h: lay.H });
+      x += e.w;
+    });
+  });
+  box._deco = deco; box._px = box.x; box._py = box.y;
+  if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
+}
+E.drawProdDeco = function (ctx, box) {
+  (box._deco || []).forEach(function (d) {
+    var x = box.x + d.x, cy = box.y + d.cy;
+    if (d.k === "txt") {
+      ctx.save(); ctx.font = "normal normal " + Math.round(d.size) + "px Prototype"; ctx.fillStyle = "#000000";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(d.s, x, cy + d.size * 0.06); ctx.restore();
+    } else if (d.k === "slash") {
+      var bi = idxOf("misc", "bar"), b = bi >= 0 ? blockList[bi] : null;
+      if (b && b.obj && b.obj.complete && b.obj.naturalWidth) {
+        var hh = d.h * 0.95, ww = hh * b.obj.naturalWidth / b.obj.naturalHeight;
+        ctx.drawImage(b.obj, x + (d.w - ww) / 2, cy - hh / 2, ww, hh);
+      } else {
+        if (b && !b.obj && typeof fetchBlock === "function") fetchBlock(bi);
+        ctx.save(); ctx.font = "normal normal " + Math.round(d.h * 0.9) + "px Prototype"; ctx.fillStyle = "#000000";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("/", x + d.w / 2, cy); ctx.restore();
+      }
+    }
+  });
+};
+// Une boîte qui contient déjà des icônes (ancien projet, import) : elles deviennent ses icônes.
+function adoptInto(box) {
+  if (members(box).length) return;
+  var b = { x: box.x, y: box.y, w: box.width, h: box.height };
+  ids().forEach(function (id) {
+    var l = L(id); if (!canSmart(l) || (l._sm && l._sm.g) || l._inReq) return;
+    var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+    if (cx < b.x || cx > b.x + b.w || cy < b.y || cy > b.y + b.h) return;
+    ensureSm(l);
+    l._sm.g = sid(box); l._sm.row = l._sm.neg ? "neg" : "pos"; l._sm.neg = false; l._sm.o = l.x + l.y * 10;
+  });
+}
+function joinProd(id, box, row) {
+  var l = L(id); if (!l || !box) return;
+  sid(box); adoptInto(box);
+  ensureSm(l);
+  var old = boxOf(l);
+  var same = members(box).map(L).filter(function (m) {
+    return m !== l && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg;
+  })[0];
+  if (same) { same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); }
+  else {
+    l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; l._sm.o = nextO(); l._inReq = false; l._auto = false;
+    moveAbove(id, idOf(box));
+  }
+  if (old && old !== box) arrangeProd(old);
+  arrangeProd(box);
+  if (box._inReq) arrangeReq();
+}
+function leaveProd(l) {
+  var box = boxOf(l); if (!box) return;
+  l._sm.g = ""; l._sm.row = "pos";
+  arrangeProd(box); if (box._inReq) arrangeReq();
+}
+function rowAt(box, y) { return y < box.y + box.height / 2 ? "neg" : "pos"; }
+E.afterAddProduction = function (id, box) {
+  if (E.quiet) return;
+  sid(box);
+  if (E.dropping) return;
+  box.width = 110; box.height = 110;
+  if (vertical()) placeInBody(id);
+  arrangeProd(box);
+  fixDescription();
+};
+E.afterDropBox = function (id, box, x, y) {
+  if (E.quiet || !box) return;
+  sid(box);
+  var rb = reqBoxLayer();
+  if (rb && inBox(rb, x, y)) { box._inReq = true; box._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); arrangeProd(box); arrangeReq(); }
+  else { box.width = 110; box.height = 110; box.x = Math.round(x - 55); box.y = Math.round(y - 55); arrangeProd(box); }
+  E.refreshTexts(); fixDescription();
+};
+// Appelé au début de chaque dessin : les icônes suivent leur boîte, et une boîte redimensionnée à la main passe en mode manuel.
+function followBox(b) {
+  members(b).forEach(function (mid) { var m = L(mid); if (m._rx !== undefined) { m.x = b.x + m._rx; m.y = b.y + m._ry; } });
+  b._px = b.x; b._py = b.y;
+}
+E.sync = function () {
+  if (E.quiet) return;
+  ids().forEach(function (id) {
+    var b = L(id); if (!b || b.type !== "production" || !b._sid) return;
+    if (b._aw !== undefined && !b._inReq && (b.width !== b._aw || b.height !== b._ah)) { b._manual = true; arrangeProd(b); return; }
+    if (b._px !== undefined && (b.x !== b._px || b.y !== b._py)) followBox(b);
+  });
+  var rb = reqBoxLayer();
+  if (rb && rb._px !== undefined && (rb.x !== rb._px || rb.y !== rb._py)) arrangeReq();
+};
+
+// ---------- Pendant un glisser : la boîte montre ses deux zones (baisse en haut, hausse en bas) ----------
+E.hover = null;
+E.dragHover = function (x, y, idx) {
+  var b = idx !== null && idx !== undefined ? blockList[idx] : null;
+  var ok = b && (SM_CATS[b.putUnder] || (b.putUnder === "misc" && SM_MISC[b.src]));
+  var nh = ok ? { x: x, y: y } : null;
+  if (JSON.stringify(nh) === JSON.stringify(E.hover)) return;
+  E.hover = nh; drawProject();
+};
+function drawHover(ctx) {
+  var pt = E.hover;
+  if (!pt && typeof layerToDrag !== "undefined" && layerToDrag && !resizeHandle && canSmart(layerToDrag) && $("cmcanvas").classList.contains("dragging")) {
+    pt = { x: layerToDrag.x + layerToDrag.width / 2, y: layerToDrag.y + layerToDrag.height / 2 };
+  }
+  if (!pt) return;
+  var b = prodBoxAt(pt.x, pt.y); if (!b) return;
+  var half = b.height / 2, top = pt.y < b.y + half;
+  ctx.save();
+  ctx.fillStyle = top ? "rgba(220,40,40,0.45)" : "rgba(220,40,40,0.18)"; ctx.fillRect(b.x, b.y, b.width, half);
+  ctx.fillStyle = top ? "rgba(40,170,60,0.18)" : "rgba(40,170,60,0.45)"; ctx.fillRect(b.x, b.y + half, b.width, half);
+  ctx.strokeStyle = "#ffffff"; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b.x, b.y + half); ctx.lineTo(b.x + b.width, b.y + half); ctx.stroke();
+  var fs = Math.max(12, Math.min(20, Math.round(b.height / 6)));
+  ctx.font = "bold " + fs + "px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
+  ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
+  ctx.fillText("− Baisse", b.x + b.width / 2, b.y + half / 2); ctx.fillText("+ Hausse", b.x + b.width / 2, b.y + half * 1.5);
+  ctx.restore();
+}
+
+// ---------- Pastille ◀ n ▶ sous l'icône sélectionnée ----------
+var GP_STEP = { oxygen: 1, temperature: 2, venus: 2 }, GP_MIN = { oxygen: 0, temperature: -30, venus: 0 }, GP_MAX = { oxygen: 14, temperature: 8, venus: 30 };
+function gpDefault(l) {
+  var isMax = reqBoxLayer() && src(reqBoxLayer()) === "max_big", s = src(l);
+  return s === "temperature" ? -10 : s === "oxygen" ? (isMax ? 4 : 5) : (isMax ? 8 : 6);
+}
+function gpValue(l) { ensureSm(l); if (l._sm.v === undefined) l._sm.v = gpDefault(l); return l._sm.v; }
+function gpLabel(l) {
+  var v = gpValue(l), s = src(l);
+  return s === "temperature" ? (v > 0 ? "+" : "") + v + "°C" : v + "%";
+}
+function reflow(l) {
+  var box = boxOf(l);
+  if (box) { arrangeProd(box); if (box._inReq) arrangeReq(); }
+  else if (l._inReq) arrangeReq();
+  else {
+    var cx = l.x + l.width / 2, wasAuto = stillAuto(l);
+    l.width = smartWidth(l); l.x = Math.round(cx - l.width / 2);
+    if (wasAuto) { l._ax = l.x; l._ay = l.y; relayoutAuto(); }
+  }
+}
+E.changeN = function (id, d) {
+  var l = L(id); if (!l) return;
+  ensureSm(l);
+  if (smKind(l) === "gp" && l._inReq) {
+    var s = src(l), v = gpValue(l) + d * (GP_STEP[s] || 1);
+    l._sm.v = Math.max(GP_MIN[s], Math.min(GP_MAX[s], v));
+    arrangeReq();
+  } else {
+    var n = (l._sm.n || 1) + d;
+    if (n <= 0) {
+      var box = boxOf(l), inReq = l._inReq;
+      removeLayer(id); deselectAll();
+      if (box) { arrangeProd(box); if (box._inReq) arrangeReq(); } else if (inReq) arrangeReq(); else relayoutAuto();
+    } else { l._sm.n = n; reflow(l); }
+  }
+  E.refreshTexts(); fixDescription();
+  drawProject(); saveToHistory();
+};
+E.toggleSm = function (id, what) {
+  var l = L(id); if (!l) return;
+  ensureSm(l);
+  if (what === "neg") l._sm.neg = !l._sm.neg;
+  else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; }
+  reflow(l);
+  E.refreshTexts(); fixDescription();
+  drawProject(); saveToHistory();
+};
+function stepperEl() {
+  var el = $("sm-stepper");
+  if (!el) {
+    el = document.createElement("div"); el.id = "sm-stepper";
+    el.addEventListener("mousedown", function (e) { e.stopPropagation(); e.preventDefault(); });
+    var wrap = $("canvas-main-wrap") || document.body;
+    if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
+    wrap.appendChild(el);
+  }
+  return el;
+}
+E.updateStepper = function () {
+  var el = $("sm-stepper"), id = selectedLayerId, l = id ? L(id) : null;
+  var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
+  if (!l || !canSmart(l) || smKind(l) === "one" || dragging || !vertical() && !l._sm) { if (el) el.style.display = "none"; return; }
+  el = stepperEl();
+  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + !!l.obg + "|" + !!l._inReq;
+  if (el._key !== key) {
+    el._key = key; el.innerHTML = "";
+    function btn(txt, title, fn, on) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.title = title;
+      if (on) b.className = "on";
+      b.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
+      el.appendChild(b); return b;
+    }
+    var gpReq = smKind(l) === "gp" && l._inReq;
+    btn("◀", gpReq ? "Baisser la valeur" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
+    var lab = document.createElement("span"); lab.className = "sm-n";
+    lab.textContent = gpReq ? gpLabel(l) : String((l._sm && l._sm.n) || 1);
+    el.appendChild(lab);
+    btn("▶", gpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
+    var inBoxOrReq = !!(boxOf(l) || l._inReq);
+    if (!inBoxOrReq && cat(l) !== "tags") btn("−", "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, l._sm && l._sm.neg);
+    if (!gpReq && blockList[l.iNum] && blockList[l.iNum].otherbg && !l._inReq) btn("👤", "Autre joueur (fond rouge)", function () { E.toggleSm(id, "obg"); }, l.obg);
+  }
+  // Position : sous l'icône (ou sous sa boîte), à l'échelle du canvas affiché.
+  var cv = $("cmcanvas"), box = boxOf(l), r = box ? { x: box.x, y: box.y, w: box.width, h: box.height } : rectOf(l);
+  if (l._inReq) { var rb = reqBoxLayer(); if (rb) r = { x: l.x, y: rb.y, w: l.width, h: rb.height }; }
+  var sc = cv.getBoundingClientRect().width / cv.width;
+  el.style.display = "flex";
+  var cx = cv.offsetLeft + (r.x + r.w / 2) * sc, ty = cv.offsetTop + (r.y + r.h) * sc + 8;
+  el.style.left = Math.round(cx - el.offsetWidth / 2) + "px"; el.style.top = Math.round(ty) + "px";
+};
+
+// ============================================================
+// DESCRIPTION AUTOMATIQUE (sans IA, rien n'est envoyé) : le site lit les icônes et écrit le texte
+// avec les tournures officielles françaises. Le texte se met à jour tout seul tant qu'on ne l'a pas modifié.
+// ============================================================
+var RES_FR = { megacredit: ["M€", "M€"], steel: ["acier", "aciers"], titanium: ["titane", "titanes"], plant: ["plante", "plantes"],
+  power: ["énergie", "énergies"], heat: ["chaleur", "chaleurs"], card: ["carte", "cartes"], animal: ["animal", "animaux"],
+  microbe: ["microbe", "microbes"], floater: ["flotteur", "flotteurs"], science: ["ressource Science", "ressources Science"],
+  fighter: ["chasseur", "chasseurs"], data: ["donnée", "données"], asteroid: ["astéroïde", "astéroïdes"],
+  radiation: ["radiation", "radiations"], ore: ["minerai", "minerais"], wild: ["ressource", "ressources"], TR: ["NT", "NT"] };
+var PROD_OF = { megacredit: "de M€", steel: "d’acier", titanium: "de titane", plant: "de plantes", power: "d’énergie", heat: "de chaleur" };
+var CARD_RES = { animal: 1, microbe: 1, floater: 1, science: 1, fighter: 1, data: 1, asteroid: 1, radiation: 1, ore: 1 };
+var TAG_FR = { building: "Construction", space: "Espace", science: "Science", power: "Énergie", earth: "Terre", jovian: "Jovien",
+  venus: "Vénus", plant: "Plante", microbe: "Microbe", animal: "Animal", city: "Cité", event: "Événement", mars: "Mars", moon: "Lune",
+  wild: "Joker", galactic: "Galactique", infrastructure: "Infrastructure", mercury: "Mercure", radioactive: "Radioactif", planetary: "Planétaire" };
+var TILE_FR = { city: "Cité", greenery: "Forêt", greenery_no_O2: "Forêt", ocean: "Océan", "off-world_city": "Cité" };
+var PARTY_FR = { reds: "Rouges", greens: "Verts", scientists: "Scientifiques", unity: "Unité", mars_first: "Mars d’abord", kelvinists: "Kelvinistes",
+  bureacrats: "Bureaucrates", centrists: "Centristes", empower: "Empower", populists: "Populistes", spome: "Spome", transhumanists: "Transhumanistes" };
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function low(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+function joinFr(list, word) { list = list.filter(Boolean); if (list.length < 2) return list[0] || ""; return list.slice(0, -1).join(", ") + " " + (word || "et") + " " + list[list.length - 1]; }
+function nOf(l) { if (l._sm) return Math.max(1, l._sm.n || 1); var ov = smKind(l) === "mc" ? overlayNumber(l, false) : null; return ov ? ov.n : 1; }
+function qty(n, s) { var f = RES_FR[s] || [s, s]; return s === "megacredit" ? n + " M€" : n + " " + (n > 1 ? f[1] : f[0]); }
+function tagName(s) { return TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
+// Une icône du corps -> { imp: « Gagnez 2 plantes », inf: « gagner 2 plantes » }
+function clauseFor(l) {
+  if (!l) return null;
+  if (l.type === "production") { var p = prodSentence(l); return p ? { imp: p, inf: low(p).replace(/^augmentez/, "augmenter").replace(/^diminuez/, "diminuer") } : null; }
+  var c = cat(l), s = src(l), n = nOf(l), neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg;
+  if (c === "resources" || s === "megacredit") {
+    var q = qty(n, s);
+    if (s === "TR") return { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
+    if (neg) return other ? { imp: "Retirez jusqu’à " + q + " à n’importe quel joueur", inf: "retirer jusqu’à " + q + " à n’importe quel joueur" }
+      : CARD_RES[s] ? { imp: "Retirez " + q + " de cette carte", inf: "retirer " + q + " de cette carte" } : { imp: "Perdez " + q, inf: "perdre " + q };
+    if (s === "card") return { imp: "Piochez " + (n > 1 ? n + " cartes" : "une carte"), inf: "piocher " + (n > 1 ? n + " cartes" : "une carte") };
+    if (CARD_RES[s]) return { imp: "Ajoutez " + q + " sur cette carte", inf: "ajouter " + q + " sur cette carte" };
+    return { imp: "Gagnez " + q, inf: "gagner " + q };
+  }
+  if (c === "tiles") {
+    var t2;
+    if (TILE_FR[s]) t2 = n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s];
+    else if (s === "colony" || s === "colony_tile") t2 = n > 1 ? n + " colonies" : "une colonie";
+    else t2 = "cette tuile";
+    return { imp: "Placez " + t2, inf: "placer " + t2 };
+  }
+  if (c === "globalparameters") {
+    var g = s === "oxygen" ? "l’oxygène" : s === "temperature" ? "la température" : "Vénus";
+    return { imp: "Augmentez " + g + " de " + n, inf: "augmenter " + g + " de " + n };
+  }
+  return null;
+}
+function prodSentence(box) {
+  var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  if (!mem.length) return "";
+  function part(list, own) {
+    var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
+    var parts = main.map(function (l) {
+      var s = src(l), of = PROD_OF[s] || ("de " + (RES_FR[s] ? RES_FR[s][1] : s)), n = nOf(l);
+      return (l.obg && !own ? "n’importe quelle production " : "votre production ") + of + " de " + n;
+    });
+    var txt = joinFr(parts);
+    if (tg.length) {
+      var t0 = tg[0], k = nOf(t0), nm = joinFr(tg.map(function (t3) { return tagName(src(t3)); }), "ou");
+      txt += k > 1 ? " par groupe de " + k + " badges " + nm + " en votre possession" : " pour chaque badge " + nm + " en votre possession";
+    }
+    return txt;
+  }
+  var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
+  var out = "";
+  if (neg.length) out = "Diminuez " + part(neg);
+  if (pos.length) out += (out ? " et augmentez " : "Augmentez ") + part(pos, true);
+  return out;
+}
+// Phrase du prérequis.
+function reqSentence() {
+  var box = reqBoxLayer(); if (!box) return "";
+  var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], extra = [];
+  var tags = icons.filter(function (l) { return cat(l) === "tags"; });
+  tags.forEach(function (l) { var n = nOf(l); need.push(n > 1 ? n + " badges " + tagName(src(l)) : "un badge " + tagName(src(l))); });
+  icons.forEach(function (l) {
+    var c = cat(l), s = src(l), n = nOf(l);
+    if (c === "tags") return;
+    if (l.type === "production") {
+      var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags"; })[0];
+      if (m) need.push("une production " + (PROD_OF[src(m)] || "de " + src(m)));
+      return;
+    }
+    if (c === "globalparameters") {
+      var v = gpValue(l);
+      if (s === "oxygen") extra.push(isMax ? "Le niveau d’oxygène doit être de " + v + "% ou moins" : "Nécessite au moins " + v + "% d’oxygène");
+      else if (s === "temperature") extra.push("La température doit être de " + (v > 0 ? "+" : "") + v + "°C ou " + (isMax ? "moins" : "plus"));
+      else extra.push("Vénus doit être de " + v + "% ou " + (isMax ? "moins" : "plus"));
+      return;
+    }
+    if (c === "parties") { extra.push("Le parti " + (PARTY_FR[s] || cap(s)) + " doit être au pouvoir"); return; }
+    if (s === "chairman") { extra.push("Vous devez être Président"); return; }
+    if (s === "party_leader") { need.push(n > 1 ? n + " chefs de parti" : "un chef de parti"); return; }
+    if (s === "delegate") { need.push(n > 1 ? n + " délégués" : "un délégué"); return; }
+    if (c === "tiles") {
+      if (TILE_FR[s]) need.push(n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
+      else if (s === "colony" || s === "colony_tile") need.push(n > 1 ? n + " colonies" : "une colonie");
+      return;
+    }
+    if (s === "TR") { need.push("un NT d’au moins " + n); return; }
+    if (s === "wild") { need.push(n + " types de ressources différents"); return; }
+    need.push(qty(n, s));
+  });
+  var out = [];
+  if (need.length) out.push("Nécessite " + (isMax && need.length ? "au maximum " : "") + joinFr(need));
+  return out.concat(extra);
+}
+// Rangées d'effet / d'action d'une carte bleue (flèche rouge ou deux-points), de haut en bas.
+function topRows() {
+  var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
+  var anchors = ids().map(L).filter(function (l) {
+    if (cat(l) !== "misc" || (src(l) !== "arrow" && src(l) !== "colon")) return false;
+    var cy = l.y + l.height / 2; return cy >= bt[0] - 10 && cy <= bt[1];
+  }).sort(function (a, b) { return a.y - b.y; });
+  var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : "effect", left: [], right: [] }; });
+  ids().forEach(function (id) {
+    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
+    rows.forEach(function (rw) { var d = Math.abs(cy - (rw.a.y + rw.a.height / 2)); if (d < 75 && (!best || d < best.d)) best = { rw: rw, d: d }; });
+    if (best) (cx < best.rw.a.x + best.rw.a.width / 2 ? best.rw.left : best.rw.right).push(l);
+  });
+  rows.forEach(function (rw) { rw.left.sort(function (a, b) { return a.x - b.x; }); rw.right.sort(function (a, b) { return a.x - b.x; }); });
+  return rows;
+}
+function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }
+function verbMerge(list) {
+  // « Gagnez 2 plantes » + « Gagnez 1 acier » -> « Gagnez 2 plantes et 1 acier »
+  var out = [];
+  list.forEach(function (c) {
+    var v = c.split(" ")[0], prev = out[out.length - 1];
+    if (prev && prev.v === v && (v === "Gagnez" || v === "Placez" || v === "gagner" || v === "placer")) prev.rest.push(c.slice(v.length + 1));
+    else out.push({ v: v, rest: [c.slice(v.length + 1)] });
+  });
+  return out.map(function (o) { return o.v + " " + joinFr(o.rest); });
+}
+function rowText(rw) {
+  var R = rw.right.map(clauseFor).filter(Boolean), Lc = rw.left.map(clauseFor).filter(Boolean);
+  if (!R.length && !Lc.length) return "";
+  if (rw.kind === "action") {
+    if (!rw.left.length) return "Action : " + verbMerge(R.map(function (c) { return c.imp; })).join(" et ");
+    var allCard = rw.left.every(function (l) { return CARD_RES[src(l)]; });
+    var cost = joinFr(rw.left.map(function (l) { return l.type === "production" ? null : qty(nOf(l), src(l)); }));
+    var gain = verbMerge(R.map(function (c) { return c.inf; })).join(" et ");
+    return "Action : " + (allCard ? "Retirez " + cost + " de cette carte" : "Dépensez " + cost) + (gain ? " pour " + gain : "");
+  }
+  // Effet : déclencheur à gauche des deux-points, résultat à droite.
+  var trig = "";
+  var tg = rw.left.filter(function (l) { return cat(l) === "tags"; });
+  if (tg.length) trig = "Lorsque vous jouez un badge " + joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou");
+  else if (rw.left.length) {
+    var l0 = rw.left[0], c0 = cat(l0), s0 = src(l0);
+    if (c0 === "tiles") trig = "Lorsque vous placez " + (TILE_FR[s0] ? "une tuile " + TILE_FR[s0] : s0 === "colony" ? "une colonie" : "une tuile");
+    else if (c0 === "globalparameters") trig = "Lorsque vous augmentez " + (s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus");
+    else if (s0 === "card") trig = "Lorsque vous piochez une carte";
+    else trig = "Lorsque vous gagnez " + qty(nOf(l0), s0);
+  }
+  var res;
+  var only = rw.right.length === 1 ? rw.right[0] : null;
+  if (only && smKind(only) === "mc" && only._sm && only._sm.neg) res = "vous payez " + nOf(only) + " M€ de moins";
+  else res = low(verbMerge(R.map(function (c) { return c.imp; })).join(" et "));
+  return "Effet : " + (trig ? trig + ", " + res : cap(res));
+}
+function bodyClauses(rows) {
+  var bt = bodyTop(), list = ids().map(L).filter(function (l) {
+    if (!l || (l.type !== "production" && !canSmart(l)) || (l._sm && l._sm.g) || l._inReq || inTopRow(l, rows)) return false;
+    if (l.type === "production" && l._inReq) return false;
+    var r = rectOf(l); if (!r || r.y < 200) return false;
+    return r.y + r.h / 2 > bt - 30 && r.y < 1000;
+  }).sort(function (a, b) { return Math.abs(a.y - b.y) > 40 ? a.y - b.y : a.x - b.x; });
+  return verbMerge(list.map(clauseFor).filter(Boolean).map(function (c) { return c.imp; }));
+}
+E.generateDescription = function () {
+  var rows = topRows(), parts = reqSentence() || [];
+  parts = parts.concat(bodyClauses(rows));
+  return parts.length ? parts.join(". ") + "." : "";
+};
+var DESC_PLACEHOLDERS = ["Description de carte (effet immédiat éventuel)."];
+var EFFECT_PLACEHOLDERS = ["Effet : lorsque… (texte de l’effet)", "Action : … (texte de l’action)", "Effet : … (texte de l’effet)", "Action : … OU … (texte de l’action)"];
+function isAutoable(t2, kind) {
+  if (!t2 || t2.type !== "text") return false;
+  if (t2._autoText !== undefined && t2.data === t2._autoText) return true;
+  var known = kind === "description" ? knownTexts("description").concat(DESC_PLACEHOLDERS) : knownTexts("effect_action").concat(EFFECT_PLACEHOLDERS);
+  return known.indexOf(t2.data) >= 0;
+}
+function setAuto(t2, txt) { if (!txt || t2.data === txt) return false; t2.data = txt; t2._autoText = txt; return true; }
+// Textes d'effet / d'action : un par rangée (les deux actions « OU » partagent un seul texte).
+function effectTexts() {
+  var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
+  return ids().map(L).filter(function (l) {
+    if (!l || l.type !== "text") return false;
+    var g = l.role || guessRole(l);
+    return (g === "effect" || g === "effect2") && l.y >= bt[0] - 20 && l.y <= bt[1] + 40;
+  }).sort(function (a, b) { return a.y - b.y; });
+}
+function orText() { return ids().map(L).filter(function (l) { return l && l.type === "text" && l.role === "or"; })[0] || null; }
+E.refreshTexts = function (force) {
+  if (E.quiet || !vertical()) return false;
+  var changed = false, r = roles(), d = r.description ? L(r.description) : null;
+  if (d && (force || isAutoable(d, "description"))) { if (setAuto(d, E.generateDescription())) { changed = true; E.autoDescription(r.description, true); } }
+  var rows = topRows(), texts = effectTexts(), or = orText();
+  var groups = [];
+  rows.forEach(function (rw, i) {
+    // Deux actions séparées par « OU » : une seule phrase.
+    if (or && i > 0 && rw.kind === "action" && rows[i - 1].kind === "action" && or.y > rows[i - 1].a.y && or.y < rw.a.y + rw.a.height) {
+      var g0 = groups[groups.length - 1]; g0.txt = g0.txt && rowText(rw) ? g0.txt + ", OU " + low(rowText(rw).replace(/^Action : /, "")) : g0.txt || rowText(rw); return;
+    }
+    groups.push({ txt: rowText(rw) });
+  });
+  groups.forEach(function (g, i) {
+    var t2 = texts[i]; if (!t2 || !g.txt) return;
+    if (force || isAutoable(t2, "effect")) { if (setAuto(t2, g.txt + ".")) { changed = true; if (t2.width > 700) { t2.width = 640; t2.x = 413; } } }
+  });
+  return changed;
+};
+
+// Panneau d'une boîte de production : forme en hauteur / en longueur, retour à la forme automatique.
+function prodPanel(id, box) {
+  var div = document.createElement("div");
+  div.id = "ergo-auto-btns";
+  div.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
+  function b(txt, title, on, fn) {
+    var bt = document.createElement("button"); bt.className = "btn " + (on ? "btn-p" : "btn-g"); bt.style.flex = "1"; bt.innerText = txt; bt.title = title;
+    bt.onclick = function (ev) { ev.stopPropagation(); sid(box); fn(); arrangeProd(box); if (box._inReq) arrangeReq(); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); prodPanelRefresh(id, box); };
+    div.appendChild(bt);
+  }
+  b("▤ En hauteur", "Baisse et hausse sur deux lignes (standard officiel)", box._lay !== "h", function () { box._lay = "v"; });
+  b("▭ En longueur", "Tout sur une seule ligne, pour laisser de la place au texte", box._lay === "h", function () { box._lay = "h"; });
+  if (box._manual) b("✨ Réajuster automatiquement", "Revenir à la forme automatique de la boîte", false, function () { box._manual = false; });
+  var tip = document.createElement("div");
+  tip.style.cssText = "flex-basis:100%;font-size:11px;color:var(--muted);";
+  tip.textContent = "Glisse une ressource en haut de la boîte pour une baisse, en bas pour une hausse. Un badge à droite = « par badge ».";
+  div.appendChild(tip);
+  domParams.insertBefore(div, domParams.firstChild);
+}
+function prodPanelRefresh(id, box) { var o = $("ergo-auto-btns"); if (o) o.remove(); if (selectedLayerId === id) prodPanel(id, box); }
+
 // ---------- Petit message en bas de l'écran ----------
 function toast(msg) {
   var el = $("ergo-toast");
@@ -10146,8 +10965,49 @@ function initSections() {
   };
 }
 
+// ---------- Ressources : boîte de production d'abord, puis le plateau joueur, puis les autres ----------
+var RES_ORDER = ["megacredit", "steel", "titanium", "plant", "power", "heat", "TR", "card", "animal", "microbe", "floater",
+  "science", "asteroid", "fighter", "data", "radiation", "ore", "wild"];
+function sortResources() {
+  var host = $("resources"); if (!host) return;
+  var kids = Array.prototype.slice.call(host.children), owners = [], prod = $("sb-prod-res");
+  kids.forEach(function (k) { if (k.classList.contains("sb-icon") && k !== prod) owners.push(k); });
+  function rank(el) { var i = Number(el.id.slice(5)), b = blockList[i]; var r = b ? RES_ORDER.indexOf(b.src) : -1; return r < 0 ? 99 : r; }
+  owners.sort(function (a, b) { return rank(a) - rank(b); });
+  if (prod) host.appendChild(prod);
+  owners.forEach(function (o) {
+    host.appendChild(o);
+    var b = blockList[Number(o.id.slice(5))], f = b && b.folderOwner ? $("sbfolder-" + b.folderOwner) : null;
+    if (f && f.parentNode === host) host.appendChild(f);
+  });
+}
+function setupResources() {
+  var host = $("resources"); if (!host || $("sb-prod-res")) return;
+  var a = document.createElement("a"); a.href = "#"; a.id = "sb-prod-res"; a.className = "sb-icon"; a.draggable = true;
+  a.title = "Boîte de production : glisse des ressources dedans (en haut = baisse, en bas = hausse)";
+  var cv = document.createElement("canvas"); cv.width = 76; cv.height = 76; cv.style.cssText = "width:38px;height:38px;border-radius:3px;";
+  var c = cv.getContext("2d"), g = c.createLinearGradient(0, 0, 0, 76);
+  g.addColorStop(0, "#9d6c43"); g.addColorStop(1, "#5a412c"); c.fillStyle = g; c.fillRect(6, 6, 64, 64);
+  c.strokeStyle = "#c0c0c0"; c.lineWidth = 5; c.strokeRect(6, 6, 64, 64);
+  var lbl = document.createElement("span"); lbl.innerText = "Production";
+  a.appendChild(cv); a.appendChild(lbl);
+  a.addEventListener("click", function (e) { e.preventDefault(); addProduction(); });
+  a.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", "production"); e.dataTransfer.effectAllowed = "copy"; window._sbDragType = "production"; });
+  host.insertBefore(a, host.firstChild);
+  var orig = window._registerBlockInMenu, tmr = null;
+  if (typeof orig === "function") {
+    window._registerBlockInMenu = function () {
+      var out = orig.apply(this, arguments);
+      clearTimeout(tmr); tmr = setTimeout(sortResources, 30);
+      return out;
+    };
+  }
+  sortResources();
+}
+
 function init() {
   wrapReqButtons();
+  setupResources();
   E.setTagMode(tagMode);
   E.renderHome();
   initSections();
