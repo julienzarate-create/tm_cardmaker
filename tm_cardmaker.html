@@ -8513,6 +8513,11 @@ function compute(r, usesOverride, countOverride) {
       c.gainNeeded = Math.max(0, (price - val) / tMid);
     }
     c.cost = Math.max(0, Math.round(tMid * g + val - 3));
+    if (withReq) {
+      // Coût du prérequis : une utilisation de moins pour être rentable.
+      var tNo = Math.max(1, TARGET.uses[0]), exNo = tNo * g + val - 3, exWith = tMid * g + val - 3;
+      c.reqCost = { kind: 'engine', usesNo: tNo, usesWith: tMid, costNo: Math.max(0, Math.round(exNo)), costWith: c.cost, eur: exNo - exWith, pct: (exNo - exWith) / Math.max(1, exNo + 3) };
+    }
     return c;
   }
   // Carte verte, rouge, ou bleue sans action chiffrable.
@@ -8527,6 +8532,11 @@ function compute(r, usesOverride, countOverride) {
   c.big = A.big; c.redReq = A.redReq; c.redBig = A.redBig; c.adjusted = A.adj;
   c.exact = A.adj - 3;
   c.cost = Math.max(0, Math.round(c.exact));
+  if (r.requirement.kind !== 'none') {
+    // Coût du prérequis : prix conseillé sans le prérequis, avec, et décote en % du prix total (coût + 3) sans prérequis.
+    var rate0 = rq.rate; rq.rate = 0; var A0 = adjusted(val); rq.rate = rate0;
+    c.reqCost = { kind: 'project', costNo: Math.max(0, Math.round(A0.adj - 3)), costWith: c.cost, eur: A0.adj - A.adj, pct: (A0.adj - A.adj) / Math.max(1, A0.adj) };
+  }
   c.gained = gain - A.redReq - A.redBig;
   if (printed !== null) {
     c.net = c.gained - c.paid;
@@ -8609,8 +8619,23 @@ function row(label, v, detail, cls) {
 }
 function money(v) { return esc(fr(v)) + ' M€'; }
 // Blocs COÛT et GAIN, puis bilan. Tout change en direct avec les curseurs.
+function reqCostHtml(r, c) {
+  var q = c.reqCost; if (!q) return '';
+  var lab = esc(r.requirement.label || c.reqLabel);
+  var h = '<div class="eq-sec eq-reqcost"><div class="eq-lab">Coût du prérequis : ' + lab + '</div><table class="eq-tab">';
+  if (q.kind === 'engine') {
+    h += row('Sans prérequis', 'rentable en ' + plural(q.usesNo, 'utilisation') + ' · coût ' + q.costNo + ' M€');
+    h += row('Avec le prérequis', 'rentable en ' + plural(q.usesWith, 'utilisation') + ' · coût ' + q.costWith + ' M€');
+    h += row('<b>Décote</b>', '<b>' + money(q.eur) + ' · ' + esc(pct(q.pct)) + '</b>', 'une utilisation de moins, en % du prix total de la carte');
+  } else {
+    h += row('Coût conseillé sans prérequis', q.costNo + ' M€');
+    h += row('Coût conseillé avec le prérequis', q.costWith + ' M€');
+    h += row('<b>Décote</b>', '<b>' + money(q.eur) + ' · ' + esc(pct(q.pct)) + '</b>', 'en % du prix total de la carte (coût + 3) sans prérequis');
+  }
+  return h + '</table></div>';
+}
 function liveHtml(r, c) {
-  var h = [], neg = c.lines.filter(function (l) { return l.v < 0; }), pos = c.lines.filter(function (l) { return l.v >= 0; });
+  var h = [reqCostHtml(r, c)], neg = c.lines.filter(function (l) { return l.v < 0; }), pos = c.lines.filter(function (l) { return l.v >= 0; });
   var lineHtml = function (l) { return row((l.unknown ? '⚠️ ' : '') + esc(l.label), money(Math.abs(l.v)), l.detail); };
   // COÛT
   h.push('<div class="eq-sec"><div class="eq-lab">Coût : ce que la carte te fait payer</div><table class="eq-tab">');
@@ -8701,7 +8726,6 @@ function renderResult(r, c) {
   }
   h.push(sliders.join(''));
   h.push('<div id="eq-live">' + liveHtml(r, c) + '</div>');
-  if (r.requirement.kind !== 'none' && c.mode === 'engine') h.push('<p class="eq-muted">Prérequis : ' + esc(r.requirement.label || c.reqLabel) + ' (cible ramenée à ' + plural(c.target[1], 'utilisation') + ').</p>');
   if (r.requirement.kind !== 'none' && (c.mode === 'prelude' || c.mode === 'corporation')) h.push('<p class="eq-muted">Prérequis : ' + esc(r.requirement.label || c.reqLabel) + ' (pris en compte par Claude).</p>');
 
   if (r.engine) {
@@ -9534,7 +9558,10 @@ E.autoDescription = function (id, silent) {
     var cx0 = l.x + l.width / 2;
     orig[i] = { x: Math.round(cx0 - nat.w / 2), y: l.y, w: nat.w, h: nat.h };
   });
+  // Les boîtes de production rapetissent avec les icônes posées à côté (même taille d'icône partout, comme sur les cartes officielles).
+  var pboxes = obsIds.map(L).filter(function (l) { return l && l.type === "production" && !l._inReq && !l._manual; });
   function scaleIcons(f) {
+    pboxes.forEach(function (bx) { var nh = Math.round(92 * f); if (bx._H !== nh) { bx._H = nh; arrangeProd(bx); } });
     var u = null;
     icons.forEach(function (i) { var o = orig[i]; if (!u) u = { x: o.x, y: o.y, x1: o.x + o.w }; else { u.x = Math.min(u.x, o.x); u.y = Math.min(u.y, o.y); u.x1 = Math.max(u.x1, o.x + o.w); } });
     if (!u) return;
@@ -10344,7 +10371,10 @@ function smParts(l, h) {
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
   if (n >= 4) {
-    var ds = h * 0.78, dw = protoW(String(n), ds);
+    // Cartes officielles : hauteur du chiffre = 50 % de la hauteur d'une icône carrée (police 0,7 × icône) ;
+    // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
+    // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
+    var ds = l._inReq ? h * 0.5 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
     parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7;
     parts.push({ k: "img", x: x, w: iw }); x += iw;
   } else {
@@ -10423,7 +10453,7 @@ function prodBoxAt(x, y) {
 function prodH(box) {
   var rb = reqBoxLayer();
   if (box._inReq && rb) return Math.max(14, Math.round(rb.height * 0.85 / 1.4));
-  return box._H || 62;
+  return box._H || 92;   // même taille qu'une icône posée à côté (cartes officielles)
 }
 E.arrangeProd = arrangeProd;
 function arrangeProd(box) {
@@ -10431,12 +10461,14 @@ function arrangeProd(box) {
   var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
   var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
   var both = neg.length && pos.length, rb = reqBoxLayer(), inReq = !!(box._inReq && rb);
+  // Fond rouge « autre joueur » : la boîte grandit pour garder sa marge marron autour du cadre rouge.
+  var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
   function build(H) {
     function rowEls(list, sign) {
       var els = [];
       if (sign) els.push({ k: "sign", s: sign, w: protoW(sign, H * 0.7) + H * 0.08 });
       var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
-      main.forEach(function (l) { l.height = Math.round(H * (cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); els.push({ k: "item", l: l, w: l.width }); });
+      main.forEach(function (l) { l.height = Math.round(H * (cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); var op = l.obg ? (Number(l.obgSize) || 6) : 0; els.push({ k: "item", l: l, w: l.width + 2 * op, op: op }); });
       if (tg.length) {
         els.push({ k: "slash", w: H * 0.38 });
         tg.forEach(function (l) { l.height = Math.round(H * 0.92); l.width = smartWidth(l); els.push({ k: "item", l: l, w: l.width }); });
@@ -10448,7 +10480,7 @@ function arrangeProd(box) {
     else { if (nE) lines.push(nE); if (pE) lines.push(pE); }
     lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w }; });
     var W = 0; lines.forEach(function (ln) { W = Math.max(W, ln.w); });
-    return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * H * 0.22 : 0, H: H };
+    return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * (H * 0.22 + 2 * obgPad) : 0, H: H };
   }
   var H = prodH(box), lay = build(H);
   if (inReq) {
@@ -10456,10 +10488,10 @@ function arrangeProd(box) {
     var avail = box.height - 2 * H * 0.12;
     if (lay.Hc > avail && lay.lines.length) lay = build(Math.max(10, Math.floor(H * avail / lay.Hc)));
   }
-  var padX = lay.H * 0.3, padY = lay.H * 0.18;
+  var padX = lay.H * 0.3 + obgPad, padY = lay.H * 0.18 + obgPad;
   if (box._manual && !inReq && lay.lines.length) {
     var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - 2 * padY) / Math.max(1, lay.Hc));
-    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * 0.3; padY = lay.H * 0.18; }
+    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * 0.3 + obgPad; padY = lay.H * 0.18 + obgPad; }
   } else if (!lay.lines.length) {
     if (!box._manual && !inReq) { var c0 = box.x + box.width / 2; box.width = 110; box.height = 110; box.x = Math.round(c0 - 55); }
     if (inReq) box.width = box.height;
@@ -10471,11 +10503,11 @@ function arrangeProd(box) {
   box._aw = box.width; box._ah = box.height;
   var top = box.y + (box.height - lay.Hc) / 2, deco = [];
   lay.lines.forEach(function (ln, i) {
-    var cy = top + i * lay.H * 1.22 + lay.H / 2, x = box.x + (box.width - ln.w) / 2;
+    var cy = top + i * (lay.H * 1.22 + 2 * obgPad) + lay.H / 2, x = box.x + (box.width - ln.w) / 2;
     ln.els.forEach(function (e, j) {
       if (j) x += lay.H * 0.16;
       if (e.k === "item") {
-        e.l.x = Math.round(x); e.l.y = Math.round(cy - e.l.height / 2);
+        e.l.x = Math.round(x + (e.op || 0)); e.l.y = Math.round(cy - e.l.height / 2);
         e.l._rx = e.l.x - box.x; e.l._ry = e.l.y - box.y; e.l._auto = false; e.l._inReq = false;
       } else if (e.k === "sign") deco.push({ k: "txt", s: e.s, x: x - box.x, cy: cy - box.y, size: lay.H * 0.7 });
       else if (e.k === "slash") deco.push({ k: "slash", x: x - box.x, cy: cy - box.y, w: e.w, h: lay.H });
@@ -10662,7 +10694,9 @@ function stepperEl() {
 E.updateStepper = function () {
   var el = $("sm-stepper"), id = selectedLayerId, l = id ? L(id) : null;
   var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
-  if (!l || !canSmart(l) || smKind(l) === "one" || dragging || !vertical() && !l._sm) { if (el) el.style.display = "none"; return; }
+  // Pas de pastille sur un badge posé dans les emplacements en haut à droite (seulement dans le corps, la case de prérequis ou une boîte de production).
+  var topTag = l && cat(l) === "tags" && !l._inReq && !boxOf(l) && inTagZone(l.x + l.width / 2, l.y + l.height / 2);
+  if (!l || !canSmart(l) || smKind(l) === "one" || topTag || dragging || !vertical() && !l._sm) { if (el) el.style.display = "none"; return; }
   el = stepperEl();
   var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + !!l.obg + "|" + !!l._inReq;
   if (el._key !== key) {
@@ -10768,8 +10802,13 @@ function prodSentence(box) {
 function reqSentence() {
   var box = reqBoxLayer(); if (!box) return "";
   var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], extra = [];
-  var tags = icons.filter(function (l) { return cat(l) === "tags"; });
-  tags.forEach(function (l) { var n = nOf(l); need.push(n > 1 ? n + " badges " + tagName(src(l)) : "un badge " + tagName(src(l))); });
+  var tags = icons.filter(function (l) { return cat(l) === "tags"; }), played = [];
+  // Formules des cartes officielles françaises : « Nécessite 3 badges Science », « Nécessite d'avoir au moins 5 cartes Évènements jouées ».
+  tags.forEach(function (l) {
+    var n = nOf(l);
+    if (src(l) === "event") played.push(n + (n > 1 ? " cartes Évènements jouées" : " carte Évènement jouée"));
+    else need.push(n + (n > 1 ? " badges " : " badge ") + tagName(src(l)));
+  });
   icons.forEach(function (l) {
     var c = cat(l), s = src(l), n = nOf(l);
     if (c === "tags") return;
@@ -10799,7 +10838,8 @@ function reqSentence() {
     need.push(qty(n, s));
   });
   var out = [];
-  if (need.length) out.push("Nécessite " + (isMax && need.length ? "au maximum " : "") + joinFr(need));
+  if (need.length) out.push(isMax ? "Nécessite d’avoir au plus " + joinFr(need) : "Nécessite " + joinFr(need));
+  if (played.length) out.push("Nécessite d’avoir " + (isMax ? "au plus " : "au moins ") + joinFr(played));
   return out.concat(extra);
 }
 // Rangées d'effet / d'action d'une carte bleue (flèche rouge ou deux-points), de haut en bas.
