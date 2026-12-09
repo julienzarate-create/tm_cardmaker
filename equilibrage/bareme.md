@@ -1,4 +1,4 @@
-# Barème d'équilibrage (version 2, 9 décembre 2026)
+# Barème d'équilibrage (version 3, 9 décembre 2026)
 
 Ce document est la base de calcul pour le bouton « Équilibrage de la carte » et le générateur.
 Toutes les valeurs sont **fixes** : plus aucune fourchette. On calcule avec les décimales et on arrondit seulement le résultat final.
@@ -61,7 +61,15 @@ Exception : le délégué (le lobby n'est pas un vrai projet standard), fixé à
 
 Prix réel = coût imprimé + 3 M€ (achat de la carte).
 
-**Coût conseillé = valeur × (1 − réduction grosse carte) × (1 − réduction prérequis) − 3**, arrondi à la fin.
+**Coût conseillé = (PV + reste × (1 − réduction prérequis)) × (1 − réduction grosse carte) − 3**, arrondi à la fin.
+
+La réduction du prérequis ne s'applique pas aux PV (mesuré : 34 % sur les cartes de production, 11 % sur les cartes surtout en PV).
+
+### Affichage : blocs Coût et Gain
+
+- **Coût** = coût imprimé + 3 (achat) + tout ce que la carte fait payer (pertes de production, PV négatifs, ressources dépensées).
+- **Gain** = tout ce que la carte rapporte (ressources, productions, tuiles, PV, badges, action × utilisations), moins la réduction du prérequis et la réduction des grosses cartes.
+- **Bilan** = gain − coût, puis le coût conseillé.
 
 L'ancien coefficient « × 0,90 » est supprimé : mesuré à nouveau avec ces valeurs fixes sur 140 cartes officielles simples,
 une carte typique coûte exactement sa valeur (rapport médian prix réel ÷ valeur = 1,00).
@@ -82,18 +90,41 @@ une carte typique coûte exactement sa valeur (rapport médian prix réel ÷ val
 | 20 à 29 M€ | 10 % |
 | 30 M€ et plus | 12 % |
 
-### Réduction pour les prérequis (mesurée sur les cartes officielles)
+### Réduction pour les prérequis (selon la quantité demandée)
 
-| Type de prérequis | Réduction |
+**Pistes** : réduction = coefficient × avancement sur la piste (0 au départ, 1 au bout). Coefficients recalés sur la partie hors PV des cartes officielles.
+
+| Prérequis minimum | Piste | Coefficient | Exemple |
+|---|---|---|---|
+| Température | −30 °C → +8 °C | 66 % | −10 °C : 34,7 % ; +4 °C : 59 % |
+| Océans | 0 → 9 | 80 % | 3 océans : 26,7 % |
+| Oxygène | 0 → 14 % | 50 % | 7 % : 25 % |
+| Vénus | 0 → 30 % | 40 % | 14 % : 18,7 % |
+| NT | 20 → 45 | 66 % | |
+| Cités à soi | 0 → 4 | 66 % | |
+| Cités en jeu (tous joueurs) | 0 → 12 | 66 % | |
+| Colonies à soi | 0 → 3 | 66 % | |
+| Colonies en jeu (tous joueurs) | 0 → 10 | 66 % | |
+
+Si la quantité n'est pas lue, l'avancement compte pour 50 %.
+
+**Badges** : nombre de cartes à jouer pour les avoir = nombre de badges ÷ part du badge dans le jeu
+(Construction 23 %, Espace 21,2 %, Science 13,7 %, Terre 10,4 %, Énergie 8,2 %, Plante 7,6 %, Vénus 7,2 %, Lune 7,1 %, Cité 6,4 %,
+Jovien 4,7 %, Microbe 4,6 %, Animal 3,3 %…).
+
+| Cartes à jouer | Réduction |
 |---|---|
-| Température minimum | 35 % |
-| Oxygène minimum | 30 % |
-| NT minimum | 30 % |
-| Badges minimum | 25 % |
-| Autre prérequis minimum | 20 % |
-| Océans minimum | 15 % |
-| Vénus minimum | 10 % |
-| Prérequis maximum (à jouer tôt) | 15 % |
+| Moins de 10 | 20 % |
+| 10 à 19 | 28 % |
+| 20 à 29 | 35 % |
+| 30 et plus | 38 % |
+
+**Réductions fixes** : parti au pouvoir (Turmoil) 31 %, autre prérequis minimum 20 %, prérequis maximum 20 %.
+Les effets sur les adversaires valent 0.
+
+### Production « par … » (par badge, par cité…)
+
+Valeur = valeur par unité × nombre. Un curseur change le nombre, et le site affiche **« Rentable à partir de X … »** : le plus petit nombre pour lequel le bilan est positif ou nul.
 
 Verdict : écart de 1 M€ ou moins = équilibrée ; 2 à 3 = un peu chère ou un peu forte ; plus de 3 = trop chère ou trop forte.
 
@@ -104,6 +135,7 @@ Verdict : écart de 1 M€ ou moins = équilibrée ; 2 à 3 = un peu chère ou u
 - Cible : 4 utilisations (équilibrée de 3 à 5) ; 3 avec un prérequis (équilibrée de 2 à 4).
 - Référence officielle : Pompage de l'Aquifère (coût 18, 8 M€ → 1 océan) = 4 utilisations.
 - **Curseur « nombre d'utilisations »** : part de l'estimation de Claude ; le bilan de la partie (valeur immédiate + gain × utilisations − prix réel) change en direct.
+- **Valeur demandée à l'action** : si on enlève tout le reste de la carte, l'action doit rapporter (prix réel − valeur immédiate) ÷ cible par utilisation. Quand Claude n'est pas sûr de son estimation, le site le signale et demande si c'est cohérent.
 - **Alerte de grosse variance** : affichée si, avec 2 utilisations de moins et 2 de plus, la carte passe de « pas rentable » (bilan négatif) à « très rentable » (bilan au-dessus de la moitié de son prix).
 
 ## 5. Préludes
@@ -114,6 +146,7 @@ Valeur totale visée : **23 M€**. Équilibré de 21 à 28, un peu faible ou fo
 
 Valeur totale visée : **60 M€** = M€ de départ + ressources + productions + badges + effet (gain × utilisations, avec le curseur).
 Équilibrée de 55 à 65.
+Le site affiche la valeur que l'effet doit avoir pour atteindre 60 M€, et le nombre d'utilisations pour y arriver.
 
 ## Sources
 
