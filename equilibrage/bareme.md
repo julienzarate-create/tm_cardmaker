@@ -1,142 +1,123 @@
-# Barème d'équilibrage (version 1, 6 décembre 2026)
+# Barème d'équilibrage (version 2, 9 décembre 2026)
 
 Ce document est la base de calcul pour le bouton « Équilibrage de la carte » et le générateur.
-Chaque valeur a une fourchette : la borne basse et la borne haute viennent du tableau de Julien et des sources en ligne.
-Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : « ⚠️ cet élément n'est pas dans la base, valeur estimée par Claude, attention ».
+Toutes les valeurs sont **fixes** : plus aucune fourchette. On calcule avec les décimales et on arrondit seulement le résultat final.
+Les valeurs sont aussi modifiables dans l'écran d'équilibrage (« Barème utilisé ») ; les changements sont gardés dans le navigateur.
+Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : « ⚠️ élément absent du barème, valeur estimée par Claude, attention ».
 
-## 1. Valeurs de base (en M€)
+## 1. Valeurs fixes (en M€)
 
-| Élément | Julien | Fourchette |
+| Élément | Valeur | Remarque |
 |---|---|---|
-| 1 cran de température / oxygène / Vénus | 10 | 10 à 12 |
-| 1 NT | 10 | 10 à 11 |
-| Tuile océan | 14 | 14 à 15 |
-| Tuile forêt | 19 | 19 à 20 |
-| Tuile cité | 16 | 16 à 21 |
-| Cité dans l'espace | 5 à 8 | 5 à 8 |
-| Placement de tuile spéciale | 4 | 4 |
-| Production M€ | 5 | 4,5 à 5 |
-| Production énergie | 7 | 7 |
-| Production chaleur | 6 | 4 à 6 |
-| Production plante | 10 | 8 à 10 |
-| Production acier | 8 | 7 à 8 |
-| Production titane | 10 | 10 à 12 |
-| 1 PV | 5 | 2 (début) à 8 (fin) |
-| -1 PV | -5 | -5 |
-| 1 plante | 2 | 2 à 2,9 |
-| 1 acier | 2 | 2 |
-| 1 titane | 3 | 3 |
-| 1 énergie | 1 à 2 | 1 à 2 |
-| 1 chaleur | 1 | 1 à 1,75 |
-| 1 carte piochée | 2 | 2 à 4 (carte utile 3, carte inutile 1) |
-| Badge science | 4 à 5 | 4 à 5 |
-| Badge jovien | 2 | 2 |
-| 1 PV par badge jovien | 15 | 15 |
-| Badge joker | 7 | 7 |
-| Autre badge | 1 | 1 |
-| 1 animal | 2,5 à 5 | 2,5 à 5 |
-| 1 microbe | 1 à 2,5 | 1 à 2,5 |
-| Commencez gratuitement (colonies) | 7 | 7 |
-| Placer une colonie | 11 à 15 | 11 à 15 |
-| Flotte marchande | 5 | 5 |
-| Délégué | 3 à 5 | 3 à 5 (le lobby coûte 5) |
-| Corporation | environ 60 au départ | |
+| 1 cran de température / oxygène / Vénus | 10 | |
+| 1 NT | 10 | |
+| Tuile Océan | 14 | Réservoir Souterrain : prix réel 14 |
+| Tuile Forêt | 19 | |
+| Tuile Cité | 16 | |
+| Cité dans l'espace | 3 | |
+| Tuile spéciale | 4 | |
+| Colonie | 13 | projet standard 17 moins 4 |
+| Flotte marchande | 5 | |
+| Commencez gratuitement (colonies) | 7 | |
+| Délégué | 4 | médiane des cartes officielles qui donnent des délégués |
+| Production M€ | 5 | |
+| Production acier | 8 | |
+| Production titane | 10 | |
+| Production plantes | 10 | |
+| Production énergie | 7 | |
+| Production chaleur | 6 | |
+| 1 M€ | 1 | |
+| 1 acier | 2 | |
+| 1 titane | 3 | |
+| 1 plante | 2,375 | une Forêt = 8 plantes = 19 |
+| 1 énergie | 1,5 | |
+| 1 chaleur | 1 | |
+| 1 carte piochée | 2 | moyenne entre garder (3) et vendre (1) |
+| 1 PV | 5 | |
+| -1 PV | -5 | |
+| Badge Science | 5 | |
+| Badge Jovien | 2 | |
+| Badge Joker | 7 | |
+| Badge Événement | 0 | |
+| Autre badge | 1 | |
+| 1 PV par badge Jovien | 15 | |
 
-Valeur tirée d'un projet standard = prix du projet moins 3 à 4 M€ (le prix d'achat d'une carte).
+Règle des projets standard : un élément vaut **4 M€ de moins** que le projet standard qui le donne
+(océan 18 → 14, forêt 23 → 19, température 14 → 10, cité 25 − 5 de production → 16, colonie 17 → 13).
+Exception : le délégué (le lobby n'est pas un vrai projet standard), fixé à 4.
 
-## 2. Prix réel d'une carte
+## 2. Ressources de carte (animaux, microbes, flotteurs…)
+
+1. **La ressource reste sur la carte et donne des PV** : 1 ressource = 5 ÷ nombre de ressources pour 1 PV.
+   Ex. 1 PV par animal : 1 animal = 5. 1 PV pour 3 microbes : 1 microbe = 1,67. Ces PV ne sont pas comptés une deuxième fois.
+2. **La ressource reste sur la carte et sert à autre chose (cycle)** : gain du cycle complet ÷ nombre d'actions du cycle.
+   Ex. 3 actions « +1 microbe » puis 1 action « retirez 3 microbes : +1 température » = 10 ÷ 4 = 2,5 par utilisation.
+3. **La ressource est ajoutée sur une AUTRE carte** : valeur du meilleur usage officiel, ramenée par action.
+   - Animal : 5 (Oiseaux, Poissons, Bétail : 1 PV par animal)
+   - Microbe : 3,33 (Bactéries Productrices de GES : 3 actions pour +1 température, 10 ÷ 3)
+   - Flotteur : 3,5 (Deuterium Export : 2 actions pour +1 production d'énergie, 7 ÷ 2)
+
+## 3. Prix conseillé d'une carte verte ou rouge
 
 Prix réel = coût imprimé + 3 M€ (achat de la carte).
 
-## 3. Calibrage mesuré sur les cartes officielles
+**Coût conseillé = valeur × (1 − réduction grosse carte) × (1 − réduction prérequis) − 3**, arrondi à la fin.
 
-Mesure faite sur 142 cartes officielles « simples » (sans action ni effet permanent), toutes extensions.
-Détail : cartes-officielles-analyse.csv.
+L'ancien coefficient « × 0,90 » est supprimé : mesuré à nouveau avec ces valeurs fixes sur 140 cartes officielles simples,
+une carte typique coûte exactement sa valeur (rapport médian prix réel ÷ valeur = 1,00).
 
-- Une carte officielle sans prérequis coûte en moyenne 90 % de sa valeur au barème.
-  Prix réel conseillé ≈ valeur × 0,90.
+| Coût de la carte | Rapport médian mesuré |
+|---|---|
+| 0 à 9 (52 cartes) | 1,09 |
+| 10 à 19 (54 cartes) | 1,00 |
+| 20 à 29 (25 cartes) | 0,93 |
+| 30 et plus (9 cartes) | 1,00 |
 
-### Décote des grosses cartes (en plus)
+### Réduction des grosses cartes
 
-| Coût de la carte | Décote |
+| Coût de la carte | Réduction |
 |---|---|
 | 0 à 9 M€ | 0 % |
-| 10 à 19 M€ | environ 5 à 6 % |
-| 20 à 29 M€ | environ 10 à 11 % |
-| 30 M€ et plus | environ 10 à 12 % (seulement 6 cartes mesurées) |
+| 10 à 19 M€ | 5 % |
+| 20 à 29 M€ | 10 % |
+| 30 M€ et plus | 12 % |
 
-### Réduction pour les prérequis (en pourcentage)
+### Réduction pour les prérequis (mesurée sur les cartes officielles)
 
-Plus le prérequis est atteint tard dans la partie, plus la réduction est forte.
-
-| Type de prérequis | Réduction mesurée |
+| Type de prérequis | Réduction |
 |---|---|
-| Température minimum | environ 35 % |
-| Badges (ex. 3 science) | environ 25 % |
-| Océans minimum | environ 15 % |
-| Oxygène minimum | environ 30 % (3 cartes) |
-| Prérequis maximum (à jouer tôt) | environ 15 à 20 %, jugé au cas par cas |
-| Moyenne, tous prérequis minimum | environ 25 % |
+| Température minimum | 35 % |
+| Oxygène minimum | 30 % |
+| NT minimum | 30 % |
+| Badges minimum | 25 % |
+| Autre prérequis minimum | 20 % |
+| Océans minimum | 15 % |
+| Vénus minimum | 10 % |
+| Prérequis maximum (à jouer tôt) | 15 % |
 
-Échantillons petits (3 à 21 cartes par type) : ce sont des ordres de grandeur.
+Verdict : écart de 1 M€ ou moins = équilibrée ; 2 à 3 = un peu chère ou un peu forte ; plus de 3 = trop chère ou trop forte.
 
-Décidé avec Julien : on garde ces réductions des cartes officielles (pas le compromis de 15 à 25 %), même si certaines cartes fan sont plus généreuses.
+## 4. Cartes à action : « Rentable au bout de X utilisations »
 
-## 4. Résultat affiché
+- Une utilisation = une activation de l'action (cycles ramenés par utilisation, voir section 2).
+- X = (prix réel − valeur immédiate) ÷ gain par utilisation, arrondi au-dessus.
+- Cible : 4 utilisations (équilibrée de 3 à 5) ; 3 avec un prérequis (équilibrée de 2 à 4).
+- Référence officielle : Pompage de l'Aquifère (coût 18, 8 M€ → 1 océan) = 4 utilisations.
+- **Curseur « nombre d'utilisations »** : part de l'estimation de Claude ; le bilan de la partie (valeur immédiate + gain × utilisations − prix réel) change en direct.
+- **Alerte de grosse variance** : affichée si, avec 2 utilisations de moins et 2 de plus, la carte passe de « pas rentable » (bilan négatif) à « très rentable » (bilan au-dessus de la moitié de son prix).
 
-Le bouton donne une fourchette de prix, le détail ligne par ligne, les éléments absents du barème, 2 ou 3 ajustements proposés et une comparaison avec des cartes officielles proches.
+## 5. Préludes
 
-## 5. Préludes (mesuré sur 35 Préludes officiels simples)
+Valeur totale visée : **23 M€**. Équilibré de 21 à 28, un peu faible ou fort au-delà, faible sous 18, trop fort au-dessus de 30.
 
-Un Prélude n'a pas de coût : sa valeur totale au barème doit tomber dans la cible.
+## 6. Corporations
 
-- Valeur médiane : 23 M€
-- Fourchette normale : 21 à 28 M€
-- En dessous de 18 M€ : Prélude faible. Au-dessus de 30 M€ : Prélude fort.
-
-## 6. Corporations (mesuré sur 84 corporations officielles)
-
-Paquet de départ = M€ de départ + productions + ressources + badges, calculés avec le barème.
-
-- Paquet de départ médian : 48 M€ (fourchette normale 41 à 55 M€)
-- Valeur totale visée : environ 60 M€ (la Corporation débutante, sans effet, vaut 62 M€ au barème)
-- Valeur de l'effet ou de l'action de la corporation = 60 moins le paquet de départ, soit en général 5 à 20 M€
-- Plus l'effet est puissant, plus le paquet de départ doit être petit (exemples : Polaris, Pristar, Odyssey vers 33 M€)
-
-## 7. Cartes bleues : valeur d'une action ou d'un effet
-
-Mesure : prix réel de la carte, corrigé du coefficient 0,90 et des prérequis, moins sa valeur immédiate.
-Ce qui reste est ce que vaut l'action ou l'effet.
-
-| Type | Valeur médiane | Fourchette normale |
-|---|---|---|
-| Action (ex. convertir une ressource) | 12 M€ | 9 à 17 M€ |
-| Effet permanent déclenché | 9 M€ | 6 à 16 M€ |
-| Réduction de coût sur des cartes | 8 M€ | très variable (0 à 16 M€) |
-| 1 PV par animal (+1 animal par action) | 18 M€ | 16 à 21 M€ |
-| 1 PV pour 2 animaux | 12 M€ | 12 à 18 M€ |
-| 1 PV pour 2 microbes | environ 14 M€ | 10 à 17 M€ (3 cartes) |
-| 1 PV pour 3 microbes | environ 10 M€ | 7 à 11 M€ (3 cartes) |
-| 1 PV pour 4 microbes | environ 7 M€ | 1 carte |
-| 1 PV pour 2 ou 3 flottants | environ 10 à 15 M€ | peu de cartes |
-
-Ces chiffres sont des ordres de grandeur : chaque action est différente, Claude doit expliquer son estimation.
-
-## 8. Cartes à action : « Rentable au bout de X utilisations » (décidé avec Julien)
-
-- Une utilisation = une activation de l'action.
-- Une action en plusieurs tours est ramenée à un gain par utilisation (ex. Asteroid Shunting : 6 M€ puis retrait gratuit pour 1 NT = +4 en 2 utilisations, soit +2 par utilisation).
-- À rembourser = prix réel (coût + 3) moins la valeur immédiate (PV, badges, effets à la pose).
-- X = à rembourser ÷ gain par utilisation, arrondi au-dessus.
-- Hypothèse : ces cartes se jouent au tour 1 à 3, partie d'environ 10 générations, donc 7 à 9 utilisations possibles, dans la limite du plateau (9 océans, plafonds de température et d'oxygène).
-- Une carte d'action doit devenir non rentable vers le milieu de la partie.
-- Référence officielle : Pompage de l'Aquifère (coût 18, 8 M€ → 1 océan) = rentable au bout de 4 utilisations.
-- Verdict : 3 à 5 utilisations = équilibrée ; 6 ou plus = trop chère ; 2 ou moins = trop forte.
+Valeur totale visée : **60 M€** = M€ de départ + ressources + productions + badges + effet (gain × utilisations, avec le curseur).
+Équilibrée de 55 à 65.
 
 ## Sources
 
-- Tableau de valeurs de Julien (valeurs-julien.pdf)
+- Tableau de valeurs de Julien (valeurs-julien.pdf) et décisions prises avec lui le 9 décembre 2026
+- Mesures sur les cartes officielles : projet open source terraforming-mars (github.com/terraforming-mars/terraforming-mars, GPL-3.0)
 - Analyse coût-bénéfice de TM : https://indianascones.github.io/Terraforming-Mars-cost-benefit-analysis/Terraforming_Mars_cost_benefit_codeless.html
-- Valeur des ressources, des productions et du PV : https://gamesstrategyandtactics.blogspot.com/2018/12/
-- Fil Reddit « référence pour créer des cartes » : https://www.reddit.com/r/TerraformingMarsGame/comments/1l7wdo6/
-- Liste des cartes officielles : projet open source terraforming-mars (github.com/terraforming-mars/terraforming-mars)
+- Valeur des ressources : http://gamesstrategyandtactics.blogspot.com/2018/12/terraforming-mars-valuing-resources.html
