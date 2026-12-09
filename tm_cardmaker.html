@@ -7213,7 +7213,7 @@ function renderReview() {
   }
   if (f.vp) {
     var vpTxt = f.vp.kind === 'fixed' ? f.vp.value + ' PV' : f.vp.kind === 'per_resource' ? f.vp.value + ' PV par groupe de ' + f.vp.per + ' ' + iconLabel(f.vp.resource) :
-      f.vp.kind === 'negative' ? '-' + f.vp.value + ' PV (non géré en version 1, ignoré)' : 'PV particuliers (ignorés)';
+      f.vp.kind === 'negative' ? '-' + f.vp.value + ' PV' : 'PV particuliers (ignorés)';
     h.push('<div class="imp-row"><div class="imp-lab">Points de victoire</div><label class="imp-chip"><input type="checkbox" id="imp-vp-on" checked> ' + esc(vpTxt) + '</label></div>');
   }
   if (f.body.length) {
@@ -7382,7 +7382,7 @@ function itemBox(it, H) {
   return { w: H, h: H };
 }
 // Seuls les PV fixes et par ressource sont dessinés (pastille) ; les autres ne prennent pas de place.
-function vpDrawn(vp) { return !!(vp && (vp.kind === 'fixed' || vp.kind === 'per_resource')); }
+function vpDrawn(vp) { return !!(vp && (vp.kind === 'fixed' || vp.kind === 'per_resource' || vp.kind === 'negative')); }
 function itemGap(a, b) {
   // Effets distincts côte à côte bien espacés (Julien) ; dans une même case de production, plus serrés.
   if (a.type === 'icon' && b.type === 'icon') return a.production && b.production ? 0.16 : 0.45;
@@ -7817,7 +7817,7 @@ function buildCardInner(e) {
   });
   if (e.vp) step('Points de victoire', function () {
     var bg = blockIndex('VPs/blank');
-    if (bg >= 0 && (e.vp.kind === 'fixed' || e.vp.kind === 'per_resource')) addBlock(bg);
+    if (bg >= 0 && vpDrawn(e.vp)) addBlock(bg);
     if (e.vp.kind === 'fixed') {
       var v = Math.max(1, Math.min(5, e.vp.value)), idx = blockIndex('VPs/' + v);
       if (idx < 0) throw new Error('valeur non gérée');
@@ -7862,6 +7862,14 @@ function buildCardInner(e) {
         var rl = addBlock(ri);
         rl.width = sz; rl.height = sz; rl.x = Math.round(cur + gapIcon); rl.y = Math.round(iconCy - sz / 2); rl._appliedPreset = 'PV';
       }
+    } else if (e.vp.kind === 'negative') {
+      // Comme sur le site : signe « - » (VPs/VPnegative) + chiffre avec le préréglage « Négatif ».
+      var neg = blockIndex('VPs/VPnegative');
+      if (neg >= 0) addBlock(neg);
+      var nv = Math.max(1, Math.min(5, Math.abs(e.vp.value) || 1)), nIdx = blockIndex('VPs/' + nv);
+      if (nIdx < 0) throw new Error('valeur non gérée');
+      if (Math.abs(e.vp.value) > 5) report.push('PV : -' + Math.abs(e.vp.value) + ' ramené à -5 (pas d’image au-delà)');
+      addBlock(nIdx); applyVPMode(lastLayerId(), true);
     } else {
       report.push('PV : ce type de points de victoire n’est pas encore géré');
     }
