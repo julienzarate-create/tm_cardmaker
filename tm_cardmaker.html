@@ -2751,7 +2751,17 @@ function drawProject() {
         if (!blockList[layer.iNum].obj) {
           fetchBlock(layer.iNum);
         } else if (blockList[layer.iNum].obj.complete) {
-          ctx.drawImage(blockList[layer.iNum].obj, layer.x, layer.y, layer.width, layer.height);
+          var _bimg = blockList[layer.iNum].obj, _bsrc = blockList[layer.iNum].src;
+          if ((_bsrc === "min_medium" || _bsrc === "max_big") && _bimg.naturalWidth) {
+            // Case de prérequis : les deux bouts gardent leur forme, seul le milieu s'allonge (ou rétrécit).
+            var _s = layer.height / _bimg.naturalHeight, _lc = 70, _rc = 40;
+            var _lw = Math.min(_lc * _s, layer.width / 2), _rw = Math.min(_rc * _s, layer.width / 2);
+            ctx.drawImage(_bimg, 0, 0, _lc, _bimg.naturalHeight, layer.x, layer.y, _lw, layer.height);
+            ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
+            ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
+          } else {
+            ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
+          }
         }
         break;
 
@@ -9408,37 +9418,65 @@ function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; 
 function inBox(box, x, y) { return box && x >= box.x - 10 && x <= box.x + box.width + 10 && y >= box.y - 10 && y <= box.y + box.height + 10; }
 var REQ_CATS = { tags: 1, resources: 1, globalparameters: 1, tiles: 1, parties: 1 };
 function reqTextLayer() { var id = ids().filter(function (i) { return L(i) && L(i).role === "req"; })[0]; return id ? L(id) : null; }
+// Icônes de la case : celles marquées, plus toute icône posée dans la case (bouton « Prérequis » du panneau).
+function reqIcons(box) {
+  return ids().map(L).filter(function (l) {
+    if (!l || l.type !== "block" || !REQ_CATS[cat(l)]) return false;
+    if (l._inReq) return true;
+    var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+    if (cy < 200 && cx > box.x && cx < box.x + Math.max(box.width, 120) + 40 && cy > box.y - 10 && cy < box.y + box.height + 10) { l._inReq = true; return true; }
+    return false;
+  });
+}
+// Texte par défaut, comme sur les cartes : « 5% » + oxygène, « -10°C » + température, « 3 » + badge ;
+// case rouge (maximum) : « max 4% ». Pas de « min » sur une case jaune.
+function reqDefaultText(box, icons) {
+  var isMax = box && src(box) === "max_big";
+  var s0 = icons.length ? src(icons[0]) : "";
+  var v = s0 === "temperature" ? (isMax ? "-10°C" : "-10°C") : s0 === "oxygen" ? (isMax ? "4%" : "5%") : s0 === "venus" ? (isMax ? "8%" : "6%") : "1";
+  return (isMax ? "max " : "") + v;
+}
 function arrangeReq() {
   var box = reqBoxLayer(); if (!box) return;
-  var icons = ids().map(L).filter(function (l) { return l && l._inReq; });
+  var icons = reqIcons(box);
   var cy = box.y + box.height * 0.494;
   icons.forEach(function (l) {
-    var s2 = src(l), round = !/temperature|venus/.test(s2), ratio = (l.width && l.height) ? l.width / l.height : 1;
+    var s2 = src(l), round = !/temperature|venus/.test(s2);
+    var nat = (l._reqRatio) || ((l.width && l.height) ? l.width / l.height : 1);
+    if (s2 === "temperature") nat = 35 / 118; else if (s2 === "venus") nat = 125 / 71;
+    l._reqRatio = nat;
     var h = Math.round(box.height * (round ? 0.97 : 0.8));
-    l.height = h; l.width = Math.round(h * ratio); l.y = Math.round(cy - h / 2); l.obg = false;
+    if (s2 === "temperature") h = Math.round(box.height * 1.05);
+    l.height = h; l.width = Math.max(8, Math.round(h * nat)); l.y = Math.round(cy - h / 2); l.obg = false;
   });
-  var total = icons.reduce(function (s, l) { return s + l.width; }, 0) + 2 * Math.max(0, icons.length - 1);
-  var txt = reqTextLayer(), left = box.x + 20, tw = 0;
+  var txt = reqTextLayer();
+  // Le texte suit l'icône tant que tu ne l'as pas modifié toi-même.
+  if (txt && (!txt._autoText || txt.data === txt._autoText)) { txt.data = reqDefaultText(box, icons); txt._autoText = txt.data; }
+  var total = icons.reduce(function (s, l) { return s + l.width; }, 0) + 4 * Math.max(0, icons.length - 1);
+  var tw = 0;
   if (txt) { setFont(txt); tw = _mctx.measureText(txt.data).width; }
-  // La case s'élargit vers la droite si le texte et les icônes ne tiennent pas.
-  var need = left + (txt ? tw + 10 : 0) + total + 4;
-  if (need > box.x + box.width * 0.965) box.width = Math.ceil((need - box.x) / 0.965) + 2;
-  var x = box.x + box.width * 0.965 + 2 - total;
-  icons.forEach(function (l) { l.x = Math.round(x); x += l.width + 2; });
+  // La case prend exactement la longueur de son contenu (elle s'allonge et se raccourcit).
+  // Bouts de l'image (dessinés sans déformation) : 70 px à gauche, 26 px de bord à droite, à l'échelle de la hauteur.
+  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3, gap = (txt && icons.length) ? 6 : 0;
+  if (!txt && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
+  else box.width = Math.max(Math.round(300 * sc), Math.round(padL + tw + gap + total + padR));
+  box.lockedRatio = false;
+  var x = box.x + box.width - padR - total;
+  icons.forEach(function (l) { l.x = Math.round(x); x += l.width + 4; });
   if (txt) {
-    var firstX = icons.length ? icons[0].x : box.x + box.width * 0.965;
-    txt.justify = "center"; txt.x = Math.round((left + firstX) / 2); txt.width = Math.max(60, Math.round(firstX - left));
+    var left = box.x + padL, right = icons.length ? icons[0].x - gap : box.x + box.width - padR;
+    txt.justify = "center"; txt.x = Math.round((left + right) / 2); txt.width = Math.max(40, Math.round(right - left) + 4);
     txt.y = Math.round(cy + 0.368 * txt.height);
   }
 }
 function ensureReqText(defaultData) {
   var txt = reqTextLayer(); if (txt) return txt;
   var box = reqBoxLayer();
-  var data = defaultData || (box && src(box) === "max_big" ? "max 1" : "min 1");
+  var data = defaultData || reqDefaultText(box, box ? reqIcons(box) : []);
   var t2 = addTextBox(data);
   var p = (blockDefaults.text || []).filter(function (x) { return x.label === "Prérequis"; })[0] || { x: 253, y: 133, height: 30 };
   t2.x = p.x; t2.y = p.y; t2.height = p.height || 30; t2.width = 120; t2.font = "Prototype"; t2.style = "normal"; t2.weight = "normal";
-  t2.color = "#000000"; t2.justify = "center"; t2.role = "req"; t2._appliedPreset = "Prérequis";
+  t2.color = "#000000"; t2.justify = "center"; t2.role = "req"; t2._appliedPreset = "Prérequis"; t2._autoText = data;
   setName(idOf(t2), ROLE_NAMES.req);
   return t2;
 }
@@ -9448,6 +9486,28 @@ function putInReq(id) {
   ensureReqText();
   arrangeReq();
   return true;
+}
+// Boutons « Corps de carte / Prérequis » du panneau : l'icône rejoint ou quitte la case, qui se recale.
+function wrapReqButtons() {
+  ["applyGPMode", "applyBodyReqMode"].forEach(function (fn) {
+    var orig = window[fn]; if (typeof orig !== "function") return;
+    window[fn] = function (layerId, isRequisite) {
+      orig.apply(this, arguments);
+      var l = L(layerId); if (!l || E.quiet) return;
+      if (isRequisite && reqBoxLayer()) { putInReq(layerId); }
+      else if (!isRequisite && l._inReq) { l._inReq = false; arrangeReq(); }
+      drawProject();
+    };
+  });
+  // Modifier le texte (ou la case) du prérequis recale la longueur de la case en direct.
+  var origUV = window.updateValue;
+  window.updateValue = function (th) {
+    origUV.apply(this, arguments);
+    try {
+      var id = th.parentNode.parentNode.parentNode.parentNode.id, l = L(id);
+      if (l && (l.role === "req" || (cat(l) === "requisites" && th.id !== "inputwidth"))) { arrangeReq(); drawProject(); }
+    } catch (e) {}
+  };
 }
 
 // ---------- Gradient : toujours derrière tout, calé sur l'illustration (point 17) ----------
@@ -9485,6 +9545,9 @@ E.afterAddBlock = function (id, layer, b) {
   if (E.quiet || !b) return;
   var c = b.putUnder;
   if (b.caGradient) { fitGradient(layer); orderGradients(); return; }
+  if (c === "requisites" && vertical() && (b.src === "max_big" || b.src === "min_medium")) {
+    arrangeReq(); return;
+  }
   if (!vertical()) {
     // Prélude / corporation : les badges vont aussi dans la première place libre de leur modèle.
     if (c === "tags" && !E.dropping) {
@@ -9684,7 +9747,6 @@ E.addReadyText = function (kind) {
   } else if (kind === "req") {
     if (!reqBoxLayer()) addBlock(idxOf("requisites", "min_medium"));
     l = ensureReqText(); id = idOf(l);
-    ids().forEach(function (i) { var x = L(i); if (x && x._inReq === undefined && REQ_CATS[cat(x)] && x._appliedPreset === "Prérequis") x._inReq = true; });
     arrangeReq();
   }
   if (id) { deselectAll(); selectId(id); }
@@ -9821,6 +9883,7 @@ function initSections() {
 }
 
 function init() {
+  wrapReqButtons();
   E.setTagMode(tagMode);
   E.renderHome();
   initSections();
