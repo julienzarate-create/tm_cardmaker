@@ -624,7 +624,7 @@ input[type=number] { width: auto; }
 #canvas-main-wrap { position: relative; display: inline-block; }
 /* Menu de l'astérisque (règles officielles) et barre « Harmoniser » (phase de test du 9 décembre) */
 #ast-menu { position: absolute; z-index: 30; display: none; }
-#ast-menu select { font: 13px Roboto, sans-serif; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--gold); background: #1c2233; color: #fff; max-width: 420px; }
+#ast-menu select { font: 12px Roboto, sans-serif; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--gold); background: #1c2233; color: #fff; width: auto; max-width: 240px; }
 #harmo-bar { position: absolute; top: 8px; right: 8px; z-index: 25; display: none; gap: 4px; }
 #harmo-bar button { font: 600 12px Roboto, sans-serif; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--gold); background: #1c2233e6; color: #fff; cursor: pointer; }
 #harmo-bar button:hover { background: var(--mars); }
@@ -1973,7 +1973,7 @@ var blockDefaults = {
   resources: [
     {label:"Standard", x:413, y:643, width:92,  height:92},
     {label:"Card",     x:413, y:643, width:88,  height:122},
-    {label:"TR",       x:413, y:643, width:151, height:112},
+    {label:"TR",       x:413, y:643, width:166, height:123},   // officiel 55×40 pour une ressource de 30 (point 18)
     {label:"Prérequis",x:276, y:87,  width:67,  height:67,  lockedRatio:true, obg:true, obgSize:5}
   ],
   VPs: [
@@ -1991,29 +1991,29 @@ var blockDefaults = {
   ],
   // Presets globalparameters : "Corps de carte" et "Prérequis" pour chaque icône
   globalparameters: [
-    {label:"Corps de carte (Oxygen)", x:413, y:643, width:118, height:118},
+    {label:"Corps de carte (Oxygen)", x:413, y:643, width:141, height:141},
     {label:"Prérequis (Oxygen)",      x:252, y:90,  width:75,  height:75},
-    {label:"Corps de carte (Temp)",   x:413, y:643, width:35,  height:118},
+    {label:"Corps de carte (Temp)",   x:413, y:643, width:42,  height:141},
     {label:"Prérequis (Temp)",        x:285, y:84,  width:22,  height:75},
-    {label:"Corps de carte (Venus)",  x:413, y:643, width:125, height:71},
+    {label:"Corps de carte (Venus)",  x:413, y:643, width:220, height:123},
     {label:"Prérequis (Venus)",       x:237, y:95,  width:79,  height:45}
   ],
   misc: [
     {label:"MC",          x:413, y:643, width:92,  height:92},
     {label:"Arrow",       x:413, y:429, width:116, height:55},
     {label:"Asterisk",    x:413, y:643, width:55,  height:55},
-    {label:"Slash",       x:413, y:643, width:35,  height:93},
+    {label:"Slash",       x:413, y:643, width:17,  height:69},   // session 2, point 16 : 75 % d'une ressource, trait fin
     {label:"Chairman",    x:413, y:643, width:77,  height:99},
     {label:"Colon",       x:413, y:643, width:11,  height:55},
     {label:"Delegate",    x:413, y:643, width:77,  height:99},
     {label:"Effect (bg)", x:631, y:307, width:346, height:36},
-    {label:"Influence",   x:413, y:643, width:68,  height:71},
+    {label:"Influence",   x:413, y:643, width:117, height:123},
     {label:"Party Leader",x:413, y:643, width:77,  height:99},
     {label:"Tag Holder 0",x:969, y:103, width:257, height:89},
     {label:"Tag Holder 1",x:898, y:103, width:257, height:89},
     {label:"Tag Holder 2",x:794, y:103, width:257, height:89}
   ],
-  parties: [{label:"Party", x:413, y:643, width:169, height:122}],
+  parties: [{label:"Party", x:413, y:643, width:187, height:135}],
   production: [
     {label:"1x height",   height:143},
     {label:"2x height",   height:235},
@@ -9305,7 +9305,7 @@ var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_big_
 var SIDE_L = 90, SIDE_R = 736;          // bords utiles de la zone de texte
 var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
 var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
-var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 82;
+var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 92;   // badge du corps = hauteur d'une ressource (session 2, point 17)
 
 // ---------- Utilitaires ----------
 function $(id) { return document.getElementById(id); }
@@ -9612,7 +9612,8 @@ function putDesc(d, x0, x1, top) {
 function bodyIconIds() {
   return ids().filter(function (id) {
     var l = L(id); if (!l || l._inReq || (l._sm && l._sm.g) || isAst(l) || topRowOf(l) || l.role === "req") return false;
-    if (!(isIcon(l) || l.type === "production")) return false;
+    var isBar = l.type === "block" && cat(l) === "misc" && src(l) === "bar";
+    if (!(isIcon(l) || l.type === "production" || isBar)) return false;
     var c = cat(l); if (c === "VPs" || c === "requisites" || c === "templates" || c === "icons_extensions") return false;
     if (c === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
     var rc = rectOf(l); if (!rc || rc.y + rc.h < bodyTop() - 20 || rc.y > 1060) return false;
@@ -9809,27 +9810,48 @@ function relayoutAuto() {
   var z = bodyZone();
   var autos = ids().filter(function (id) { var l = L(id); if (l && l._auto && !stillAuto(l)) l._auto = false; return stillAuto(L(id)); });
   if (!autos.length) return;
-  var gap = 16, rows = [], row = null, y = z.topCenter;
+  // Espacements officiels (jeu en ligne : marges de 3 px autour d'une ressource, 4 px autour d'une tuile, pour une
+  // ressource de 30 px) : ~20 entre deux icônes, ~27 entre deux tuiles (session 2, point 19).
+  // « ressource / badge » : un seul bloc serré, jamais coupé entre deux rangées (point 15).
+  var GAP = 20, GAP_TILES = 27, GAP_SLASH = 8;
+  function isBarL(l) { return l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"; }
+  function gapBetween(a, b) {
+    if (isBarL(a) || isBarL(b)) return GAP_SLASH;
+    return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
+  }
+  function wOf(l) { return (Number(l.width) || 92) + astW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
+  // Blocs : une icône seule, ou [icône / icône (/ icône…)] reliés par des « / ».
+  var units = [], i = 0;
+  while (i < autos.length) {
+    var u = [autos[i]]; i++;
+    while (i + 1 < autos.length && isBarL(L(autos[i])) && !isBarL(L(u[u.length - 1]))) { u.push(autos[i], autos[i + 1]); i += 2; }
+    units.push(u);
+  }
+  function unitW(u) { var w = 0; u.forEach(function (id, k) { w += wOf(L(id)) + (k ? gapBetween(L(u[k - 1]), L(id)) : 0); }); return w; }
+  function unitH(u) { var h = 0; u.forEach(function (id) { h = Math.max(h, Number(L(id).height) || 92); }); return h; }
+  var rows = [], row = null, y = z.topCenter;
   // Largeur utile d'une rangée qui commence en y : on s'arrête avant la pastille PV si la rangée la touche.
   function span(yy, h) { return (z.vp && yy + h > z.vp.top) ? [z.left, z.vp.left] : [z.left, z.right]; }
-  autos.forEach(function (id) {
-    var l = L(id), w = (Number(l.width) || 92) + astW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0), h = Number(l.height) || 92;
+  units.forEach(function (u) {
+    var w = unitW(u), h = unitH(u);
+    var g = row ? gapBetween(L(row.ids[row.ids.length - 1]), L(u[0])) : 0;
     var sp = span(row ? row.y : y, Math.max(h, row ? row.h : 0)), maxW = sp[1] - sp[0] - 10;
-    if (!row || row.w + gap + w > maxW) {
+    if (!row || row.w + g + w > maxW) {
       var ny = row ? row.y + row.h + 14 : y;
-      row = { ids: [], w: -gap, h: 0, y: ny }; rows.push(row);
+      row = { ids: [], w: 0, h: 0, y: ny }; rows.push(row); g = 0;
     }
-    row.ids.push(id); row.w += gap + w; row.h = Math.max(row.h, h);
+    row.ids = row.ids.concat(u); row.w += g + w; row.h = Math.max(row.h, h);
   });
   rows.forEach(function (rw) {
     var sp = span(rw.y, rw.h), y = rw.y;
     var x = Math.round((sp[0] + sp[1]) / 2 - rw.w / 2);
-    rw.ids.forEach(function (id) {
+    rw.ids.forEach(function (id, k) {
       var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
+      if (k) x += gapBetween(L(rw.ids[k - 1]), l);
       l.x = x + op; l.y = Math.round(y + (rw.h - l.height) / 2);
       l._ax = l.x; l._ay = l.y;
       if (l.type === "production") followBox(l);
-      x += (Number(l.width) || 92) + 2 * op + astW(l) + gap;
+      x += wOf(l);
     });
   });
   followAsterisks();
@@ -9975,7 +9997,11 @@ function putInReq(id) {
     var other = reqIcons(box).filter(function (m) { return m !== l && m.type === "block" && cat(m) === "VPs"; })[0];
     if (other) { ensureSm(other); other._sm.v = s0 === "VPnegative" ? -Math.abs(vpValue(other)) : (Number(s0) ? Number(s0) : vpValue(other)); removeLayer(id); arrangeReq(); handleVPChange(true); return true; }
     if (bi >= 0) { l.iNum = bi; if (!blockList[bi].obj) fetchBlock(bi); }
-    l._inReq = true; l.obg = false; l._ar = 1; ensureSm(l); l._sm.v = v0;
+    // Session 2, point 14 : la pastille PV du corps de carte est verrouillée à sa création ; dans l'encadré de
+    // prérequis elle doit rester cliquable, sinon sa barre ◀ ▶ n'apparaît jamais.
+    var keepV = l._inReq && l._sm && l._sm.v !== undefined;   // déjà dans la case (simple clic) : on garde sa valeur
+    l._inReq = true; l.obg = false; l._ar = 1; ensureSm(l); if (!keepV) l._sm.v = v0; l.locked = false;
+    var dv = $(id), lk = dv ? dv.querySelector(".layer-lock") : null; if (lk) lk.innerText = "🔓";
   }
   if (l._sm && l._sm.g) leaveProd(l);
   // Même badge (ou même tuile) déjà dans la case : on augmente la quantité au lieu d'ajouter une icône.
@@ -10153,6 +10179,8 @@ E.afterDrop = function (id, layer, x, y) {
   } else if (canReq(layer) && inBox(reqBoxLayer(), x, y)) {
     putInReq(id);
     if (c === "VPs") handleVPChange(true);
+    // L'icône déposée dans l'encadré est sélectionnée : sa barre ◀ ▶ apparaît tout de suite (point 14).
+    if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) {} }, 0); }
   } else if (c === "tags" && inTagZone(x, y)) {
     var k = freeTagSlot(id); if (k < 0) k = 0;
     putTagInSlot(layer, k);
@@ -10557,8 +10585,8 @@ function smKind(l) {
 }
 function natRatio(l) {
   var s = src(l);
-  if (s === "temperature") return 35 / 118;
-  if (s === "venus") return 125 / 71;
+  if (s === "temperature") return 42 / 141;
+  if (s === "venus") return 220 / 123;   // proportions de l'image (point 18)
   var b = bl(l), o = b && b.obj;
   if (o && o.naturalWidth && o.naturalHeight) return (l._ar = o.naturalWidth / o.naturalHeight);
   // Image pas encore chargée (première utilisation de l'icône) : proportions mémorisées, sinon carrée.
@@ -10794,7 +10822,7 @@ E.drawProdDeco = function (ctx, box) {
     } else if (d.k === "slash") {
       var bi = idxOf("misc", "bar"), b = bi >= 0 ? blockList[bi] : null;
       if (b && b.obj && b.obj.complete && b.obj.naturalWidth) {
-        var hh = d.h * 0.95, ww = hh * b.obj.naturalWidth / b.obj.naturalHeight;
+        var hh = d.h * 0.75, ww = hh * b.obj.naturalWidth / b.obj.naturalHeight * 0.65;   // « / » fin, 75 % des icônes (point 16)
         ctx.drawImage(b.obj, x + (d.w - ww) / 2, cy - hh / 2, ww, hh);
       } else {
         if (b && !b.obj && typeof fetchBlock === "function") fetchBlock(bi);
@@ -11049,7 +11077,8 @@ E.updateStepper = function () {
   // Position : sous l'icône (ou sous sa boîte), à l'échelle du canvas affiché.
   var cv = $("cmcanvas"), box = boxOf(l), r = box ? { x: box.x, y: box.y, w: box.width, h: box.height } : rectOf(l);
   if (l._inReq) { var rb = reqBoxLayer(); if (rb) r = { x: l.x, y: rb.y, w: l.width, h: rb.height }; }
-  var sc = cv.getBoundingClientRect().width / cv.width;
+  // Pixels CSS de la carte SANS le zoom (le zoom s'applique aussi à la barre) : session 2, point 12.
+  var sc = (cv.offsetWidth || cv.width) / cv.width;
   el.style.display = "flex";
   var cx = cv.offsetLeft + (r.x + r.w / 2) * sc, ty = cv.offsetTop + (r.y + r.h) * sc + 8;
   el.style.left = Math.round(cx - el.offsetWidth / 2) + "px"; el.style.top = Math.round(ty) + "px";
@@ -11479,7 +11508,7 @@ function astTarget(a) {
 function astsOf(t) { if (!t || !t._uid) return []; return ids().map(L).filter(function (l) { return isAst(l) && l._ast && l._ast.t === t._uid; }); }
 function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : null; }
 // Largeur occupée par l'astérisque d'une icône (pour que la rangée lui garde sa place).
-function astW(t) { var a = astsOf(t)[0]; if (!a) return 0; var f = a._ast && a._ast.fx !== undefined ? a._ast.fx : AST_FX; return Math.max(0, Math.round(f * astH(t) + a.width * (1 - AST_PAD))) + 4; }
+function astW(t) { return astsOf(t)[0] ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
 function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
 function nearestIcon(x, y, exceptId) {
   var best = null;
@@ -11499,13 +11528,12 @@ function lastIcon(exceptId) {
 // Cartes officielles (Bactoviral Research, Industrial Center, Mars Nomads) : le signe * fait ~22 % de la hauteur
 // de son icône, juste à droite, son haut un peu au-dessus du bord de l'icône (session 2, point 7).
 // L'image misc/asterisc.png a une marge : le signe n'occupe que 59 % du carré (40 à 153 sur 193 px).
-var AST_GLYPH = 0.22, AST_PAD = 40 / 193, AST_SIZE = AST_GLYPH / (113 / 193);
-var AST_FX = 0.03 - AST_PAD * AST_SIZE, AST_FY = -0.05 - AST_PAD * AST_SIZE;
+// Session 2, point 13 : le signe * est un CARACTÈRE de taille fixe (jeu officiel : police 23 px pour une ressource
+// de 30 px) : il fait toujours ~26 px de haut (28 % d'une ressource), quelle que soit l'icône ou sa taille.
+var AST_PAD = 40 / 193, AST_GLYPH_PX = 26, AST_LAYER = Math.round(AST_GLYPH_PX / (113 / 193));
+var AST_GAP = 2, AST_UP = 4;   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
 function astH(t) { return Math.max(20, Number(t && t.height) || 92); }
-function sizeAst(a, t) {
-  var h = Math.max(14, Math.round(astH(t) * AST_SIZE));
-  a.width = h; a.height = h; a.lockedRatio = true;
-}
+function sizeAst(a, t) { a.width = AST_LAYER; a.height = AST_LAYER; a.lockedRatio = true; }
 function attachAsterisk(id, target, dropped) {
   var a = L(id); if (!a) return;
   if (target && !isIcon(target)) target = target._sm && target._sm.g ? target : (target.type === "production" ? target : null);
@@ -11535,9 +11563,10 @@ function followAsterisks() {
     var t = astTarget(a); if (!t) return;
     var r = rectOf(t);
     // Toujours à la place officielle, proportionnelle à l'icône : elle suit quand l'icône grandit, rétrécit ou bouge (points 7 et 9).
-    a._ast.fx = AST_FX; a._ast.fy = AST_FY; delete a._ast.dx; delete a._ast.dy;
-    var H = astH(t); sizeAst(a, t);
-    a.x = Math.round(r.x + r.w + a._ast.fx * H); a.y = Math.round(r.y + a._ast.fy * H);
+    delete a._ast.fx; delete a._ast.fy; delete a._ast.dx; delete a._ast.dy;
+    sizeAst(a, t);
+    var pad = AST_PAD * a.width;
+    a.x = Math.round(r.x + r.w + AST_GAP - pad); a.y = Math.round(r.y - AST_UP - pad);
   });
 }
 E.followAsterisks = followAsterisks;
@@ -11678,7 +11707,9 @@ function updateAstMenu() {
     };
     el.appendChild(sel);
   }
-  var cv = $("cmcanvas"), r = rectOf(a), sc = cv.getBoundingClientRect().width / cv.width;
+  var cv = $("cmcanvas"), r = rectOf(a), sc = (cv.offsetWidth || cv.width) / cv.width;
+  // Sous l'icône ET l'astérisque, centré sur l'icône : le menu ne recouvre jamais ni l'une ni l'autre (point 12).
+  if (t) { var tr0 = rectOf(t), bot = Math.max(tr0.y + tr0.h, r.y + r.h); r = { x: tr0.x, y: bot - tr0.h, w: tr0.w, h: tr0.h }; }
   el.style.display = "flex";
   el.style.left = Math.round(cv.offsetLeft + (r.x + r.w / 2) * sc - el.offsetWidth / 2) + "px";
   el.style.top = Math.round(cv.offsetTop + (r.y + r.h) * sc + 8) + "px";
@@ -11747,11 +11778,11 @@ function officialSize(l) {
   if (c === "tags") return { w: TAG_SMALL, h: TAG_SMALL };
   if (b.defW && b.defH) return { w: b.defW, h: b.defH };
   if (c === "tiles") return { w: s === "greenery" ? 169 : 142, h: (s === "colony" || s === "trade") ? 120 : 142 };
-  if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 151, h: 112 }; return { w: 92, h: 92 }; }
-  if (c === "globalparameters") { if (s === "temperature") return { w: 35, h: 118 }; if (s === "venus") return { w: 125, h: 71 }; return { w: 118, h: 118 }; }
-  if (c === "parties") return { w: 169, h: 122 };
+  if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 166, h: 123 }; return { w: 92, h: 92 }; }
+  if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return { w: 220, h: 123 }; return { w: 141, h: 141 }; }
+  if (c === "parties") return { w: 187, h: 135 };
   if (c === "misc") {
-    var m = { megacredit: [92, 92], arrow: [116, 55], bar: [35, 93], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [68, 71], party_leader: [77, 99] }[s];
+    var m = { megacredit: [92, 92], arrow: [116, 55], bar: [17, 69], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [117, 123], party_leader: [77, 99] }[s];
     if (m) return { w: m[0], h: m[1] };
   }
   return null;
