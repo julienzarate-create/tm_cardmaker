@@ -4547,7 +4547,7 @@ function dragEnd(event) {
   resizeStartFrame = null;
   document.getElementById("cmcanvas").classList.remove("dragging");
   // La barre d'options (◀ ▶, fond rouge) et le menu de l'astérisque réapparaissent dès qu'on relâche (session 2, point 4).
-  if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.updateStepper(); } catch (e) {} }
+  if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.followAsterisks(); TMErgo.updateStepper(); drawProject(); } catch (e) {} }
 }
 
 function drag(event) {
@@ -10200,7 +10200,19 @@ E.afterMove = function (id) {
     E.refreshTexts(); return;
   }
   if (cat(l) === "misc" && src(l) === "bar" && prodBoxAt(cx, cy)) { var bb = prodBoxAt(cx, cy); slashInto(bb, rowAt(bb, cy), id); E.refreshTexts(); return; }
-  if (l._ast) { var tg0 = astTarget(l); if (tg0) { var tr = rectOf(tg0); l._ast.dx = l.x - (tr.x + tr.w); l._ast.dy = l.y - tr.y; } E.refreshTexts(); return; }
+  if (l._ast) {
+    // Astérisque lâchée SUR une autre icône : elle s'y accroche ; sinon elle garde sa nouvelle place par rapport à son icône.
+    var tg0 = astTarget(l), acx = l.x + l.width / 2, acy = l.y + l.height / 2, other = null;
+    ids().forEach(function (oid) {
+      var o = L(oid); if (!isIcon(o) || o === tg0 || o === l) return;
+      var orc = rectOf(o); if (acx >= orc.x - 10 && acx <= orc.x + orc.w + 10 && acy >= orc.y - 10 && acy <= orc.y + orc.h + 10) other = o;
+    });
+    if (other) {
+      if (tg0 && l._ast.rule) { astRemoved(tg0, l._ast.rule); delete tg0._astRule; reflowFor(tg0); }
+      attachAsterisk(id, other, true); if (tg0) reflowFor(tg0);
+    } else if (tg0) { var tr = rectOf(tg0), H0 = astH(tg0); l._ast.fx = (l.x - (tr.x + tr.w)) / H0; l._ast.fy = (l.y - tr.y) / H0; delete l._ast.dx; delete l._ast.dy; }
+    followAsterisks(); E.refreshTexts(); fixDescription(); return;
+  }
   var pb = canSmart(l) ? prodBoxAt(cx, cy) : null;
   if (pb && boxOf(l) === pb) {
     var row = rowAt(pb, cy);
@@ -11442,7 +11454,7 @@ function astTarget(a) {
 function astsOf(t) { if (!t || !t._uid) return []; return ids().map(L).filter(function (l) { return isAst(l) && l._ast && l._ast.t === t._uid; }); }
 function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : null; }
 // Largeur occupée par l'astérisque d'une icône (pour que la rangée lui garde sa place).
-function astW(t) { var a = astsOf(t)[0]; return a ? Math.round(a.width * 0.6) + 2 : 0; }
+function astW(t) { var a = astsOf(t)[0]; if (!a) return 0; var f = a._ast && a._ast.fx !== undefined ? a._ast.fx : AST_FX; return Math.max(0, Math.round(f * astH(t) + a.width * (1 - AST_PAD))) + 4; }
 function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
 function nearestIcon(x, y, exceptId) {
   var best = null;
@@ -11459,8 +11471,14 @@ function lastIcon(exceptId) {
   for (var i = list.length - 1; i >= 0 && !out; i--) { if (list[i] !== exceptId && isIcon(L(list[i])) && !L(list[i])._inReq) out = L(list[i]); }
   return out;
 }
+// Cartes officielles (Bactoviral Research, Industrial Center, Mars Nomads) : le signe * fait ~22 % de la hauteur
+// de son icône, juste à droite, son haut un peu au-dessus du bord de l'icône (session 2, point 7).
+// L'image misc/asterisc.png a une marge : le signe n'occupe que 59 % du carré (40 à 153 sur 193 px).
+var AST_GLYPH = 0.22, AST_PAD = 40 / 193, AST_SIZE = AST_GLYPH / (113 / 193);
+var AST_FX = 0.03 - AST_PAD * AST_SIZE, AST_FY = -0.05 - AST_PAD * AST_SIZE;
+function astH(t) { return Math.max(20, Number(t && t.height) || 92); }
 function sizeAst(a, t) {
-  var h = Math.max(28, Math.round((t ? t.height : 92) * 0.5));
+  var h = Math.max(14, Math.round(astH(t) * AST_SIZE));
   a.width = h; a.height = h; a.lockedRatio = true;
 }
 function attachAsterisk(id, target, dropped) {
@@ -11491,8 +11509,12 @@ function followAsterisks() {
     var a = L(id); if (!isAst(a) || !a._ast) return;
     var t = astTarget(a); if (!t) return;
     var r = rectOf(t);
-    if (a._ast.dx === undefined) { a._ast.dx = -Math.round(a.width * 0.2) + 2; a._ast.dy = -Math.round(a.height * 0.2); }
-    a.x = Math.round(r.x + r.w + a._ast.dx); a.y = Math.round(r.y + a._ast.dy);
+    // L'astérisque qu'on est en train de faire glisser suit la souris, pas son icône (session 2, point 6).
+    if (typeof layerToDrag !== "undefined" && layerToDrag === a && !resizeHandle && $("cmcanvas").classList.contains("dragging")) return;
+    // Taille et décalage proportionnels à l'icône : ils suivent quand elle grandit ou rétrécit (point 7).
+    if (a._ast.fx === undefined) { a._ast.fx = AST_FX; a._ast.fy = AST_FY; delete a._ast.dx; delete a._ast.dy; }
+    var H = astH(t); sizeAst(a, t);
+    a.x = Math.round(r.x + r.w + a._ast.fx * H); a.y = Math.round(r.y + a._ast.fy * H);
   });
 }
 E.followAsterisks = followAsterisks;
