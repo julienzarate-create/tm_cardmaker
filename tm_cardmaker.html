@@ -4522,6 +4522,9 @@ function dragStart(event) {
       if (insideDiv) insideDiv.onclick.call(insideDiv);
       layerToDrag = layer;
       layerToDragId = layerDivs[i].id;
+      // Astérisque attrapée : c'est son icône qui se déplace, l'astérisque reste collée à elle (session 2, point 9).
+      var ownerId = window.TMErgo && TMErgo.astOwner ? TMErgo.astOwner(layerDivs[i].id) : null;
+      if (ownerId && aLayers[ownerId] && !aLayers[ownerId].locked) { layerToDrag = aLayers[ownerId]; layerToDragId = ownerId; layer = layerToDrag; }
       dragOffsetX = layer.x - mouse.x;
       dragOffsetY = layer.y - mouse.y;
       document.getElementById("cmcanvas").classList.add("dragging");
@@ -9366,8 +9369,8 @@ E.textBounds = function (layer) {
 E.frameRect = function (layer) {
   var tb = E.textBounds(layer), w = Number(layer.width) || tb.w, x = layer.x;
   if (layer.justify === "center") x = layer.x - w / 2; else if (layer.justify === "right") x = layer.x - w;
-  var h = layer._frame && layer._frame.h ? layer._frame.h : tb.h;
-  return { x: Math.round(x), y: Math.round(tb.y), w: Math.round(w), h: Math.round(h) };
+  var h = layer._frame && layer._frame.h ? layer._frame.h : tb.h, dy = layer._frame && layer._frame.dy ? layer._frame.dy : 0;
+  return { x: Math.round(x), y: Math.round(tb.y + dy), w: Math.round(w), h: Math.round(h) };
 };
 // Poignées sur les textes « longs » : description, textes d'action et d'effet, texte d'ambiance, textes libres en Pagella.
 E.textHasHandles = function (layer) {
@@ -10185,6 +10188,8 @@ E.iconAt = function (x, y) {
   }
   return out;
 };
+// Icône à laquelle une astérisque est collée (pour déplacer l'ensemble).
+E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = astTarget(a); return t ? idOf(t) : null; };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
@@ -10200,19 +10205,7 @@ E.afterMove = function (id) {
     E.refreshTexts(); return;
   }
   if (cat(l) === "misc" && src(l) === "bar" && prodBoxAt(cx, cy)) { var bb = prodBoxAt(cx, cy); slashInto(bb, rowAt(bb, cy), id); E.refreshTexts(); return; }
-  if (l._ast) {
-    // Astérisque lâchée SUR une autre icône : elle s'y accroche ; sinon elle garde sa nouvelle place par rapport à son icône.
-    var tg0 = astTarget(l), acx = l.x + l.width / 2, acy = l.y + l.height / 2, other = null;
-    ids().forEach(function (oid) {
-      var o = L(oid); if (!isIcon(o) || o === tg0 || o === l) return;
-      var orc = rectOf(o); if (acx >= orc.x - 10 && acx <= orc.x + orc.w + 10 && acy >= orc.y - 10 && acy <= orc.y + orc.h + 10) other = o;
-    });
-    if (other) {
-      if (tg0 && l._ast.rule) { astRemoved(tg0, l._ast.rule); delete tg0._astRule; reflowFor(tg0); }
-      attachAsterisk(id, other, true); if (tg0) reflowFor(tg0);
-    } else if (tg0) { var tr = rectOf(tg0), H0 = astH(tg0); l._ast.fx = (l.x - (tr.x + tr.w)) / H0; l._ast.fy = (l.y - tr.y) / H0; delete l._ast.dx; delete l._ast.dy; }
-    followAsterisks(); E.refreshTexts(); fixDescription(); return;
-  }
+  if (l._ast) { followAsterisks(); E.refreshTexts(); return; }   // l'astérisque ne se détache pas de son icône (point 9)
   var pb = canSmart(l) ? prodBoxAt(cx, cy) : null;
   if (pb && boxOf(l) === pb) {
     var row = rowAt(pb, cy);
@@ -11190,7 +11183,8 @@ function reqSentence() {
       (red ? inPlay : need).push(tg);
       return;
     }
-    if (c === "VPs") { extra.push("Nécessite d’avoir " + most + vpValue(l) + " PV"); return; }   // point 15
+    // Prérequis en PV (session 2, point 10) : seuls les PV fixes comptent.
+    if (c === "VPs") { extra.push(isMax ? "Nécessite d’avoir " + vpValue(l) + " PV FIXES ou moins sur vos cartes jouées" : "Nécessite au moins " + vpValue(l) + " PV FIXES sur vos cartes jouées"); return; }
     if (l.type === "production") {
       var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags"; })[0];
       if (m) need.push("une production " + (PROD_OF[src(m)] || "de " + src(m)));
@@ -11286,7 +11280,38 @@ function bodyClauses(rows) {
     var r = rectOf(l); if (!r || r.y < 200) return false;
     return r.y + r.h / 2 > bt - 30 && r.y < 1000;
   }).sort(function (a, b) { return Math.abs(a.y - b.y) > 40 ? a.y - b.y : a.x - b.x; });
-  return verbMerge(mergeSame(list).map(function (e) { return clauseFor(e.l, e.n); }).filter(Boolean).map(function (c) { return c.imp; }));
+  // « ressource / badge » (ou tuile) hors boîte de production : « … pour chaque badge Science en votre possession » (session 2, point 11).
+  var perAfter = [], skip = [];
+  ids().map(L).forEach(function (b) {
+    if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b) || b._inReq || inTopRow(b, rows)) return;
+    var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
+    var row = list.filter(function (l) { var r = rectOf(l); return Math.abs(r.y + r.h / 2 - bcy) < Math.max(40, br.h * 0.6); });
+    var right = row.filter(function (l) { return rectOf(l).x >= br.x + br.w / 2; }).sort(function (a, c) { return a.x - c.x; });
+    var left = row.filter(function (l) { return rectOf(l).x < br.x + br.w / 2 && l.type !== "production"; }).sort(function (a, c) { return a.x - c.x; });
+    // Ce qui suit le « / » jusqu'au prochain « / » éventuel : on prend les icônes collées (badges ou tuiles).
+    var per = [];
+    var first = right[0] ? cat(right[0]) : "";
+    if (first === "tiles") per.push(right[0]);
+    else if (first === "tags") for (var i = 0; i < right.length && cat(right[i]) === "tags"; i++) per.push(right[i]);
+    if (!per.length || !left.length) return;
+    perAfter.push({ last: left[left.length - 1], phrase: perPhrase(per) });
+    skip = skip.concat(per);
+  });
+  list = list.filter(function (l) { return skip.indexOf(l) < 0; });
+  return verbMerge(mergeSame(list).map(function (e) {
+    var c = clauseFor(e.l, e.n); if (!c) return c;
+    perAfter.forEach(function (pa) { if (pa.last === e.l) c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; });
+    return c;
+  }).filter(Boolean).map(function (c) { return c.imp; }));
+}
+function perPhrase(per) {
+  var tg = per.filter(function (l) { return cat(l) === "tags"; });
+  if (tg.length) return tagPerPhrase(tg);
+  var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
+  var one = TILE_FR[s0] ? "tuile " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonie" : "tuile spéciale";
+  var many = TILE_FR[s0] ? "tuiles " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonies" : "tuiles spéciales";
+  var owner = red ? "en jeu" : "en votre possession";
+  return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
 }
 E.generateDescription = function () {
   var rows = topRows(), parts = reqSentence() || [];
@@ -11509,10 +11534,8 @@ function followAsterisks() {
     var a = L(id); if (!isAst(a) || !a._ast) return;
     var t = astTarget(a); if (!t) return;
     var r = rectOf(t);
-    // L'astérisque qu'on est en train de faire glisser suit la souris, pas son icône (session 2, point 6).
-    if (typeof layerToDrag !== "undefined" && layerToDrag === a && !resizeHandle && $("cmcanvas").classList.contains("dragging")) return;
-    // Taille et décalage proportionnels à l'icône : ils suivent quand elle grandit ou rétrécit (point 7).
-    if (a._ast.fx === undefined) { a._ast.fx = AST_FX; a._ast.fy = AST_FY; delete a._ast.dx; delete a._ast.dy; }
+    // Toujours à la place officielle, proportionnelle à l'icône : elle suit quand l'icône grandit, rétrécit ou bouge (points 7 et 9).
+    a._ast.fx = AST_FX; a._ast.fy = AST_FY; delete a._ast.dx; delete a._ast.dy;
     var H = astH(t); sizeAst(a, t);
     a.x = Math.round(r.x + r.w + a._ast.fx * H); a.y = Math.round(r.y + a._ast.fy * H);
   });
@@ -11771,11 +11794,35 @@ E.harmonize = function (delta) {
   if (body.length) relayoutAuto();
   followAsterisks();
   // 3) Description en 28, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
-  if (r.description) E.autoDescription(r.description, true); else { applyBodyF(1); relayoutAuto(); }
+  if (r.description) harmoDescription(L(r.description), r.description); else { applyBodyF(1); relayoutAuto(); }
+  // Textes d'action / d'effet dans un cadre réglé à la main : le cadre se recentre sous sa rangée (point 8).
+  if (whole) effectTexts().forEach(function (t2) { if (t2._frame) centerFrameAt(t2, 413, null); });
   arrangeReq(); E.layoutFlavor();
   drawProject(); saveToHistory();
   toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée." : "Sélection harmonisée."));
 };
+// Session 2, point 8 : un cadre de texte réglé à la main garde sa taille, mais « Harmoniser » le replace là où
+// le site mettrait la description, et centre le texte dedans (en largeur et en hauteur).
+function centerFrameAt(t2, cx, cy) {
+  var fw = Number(t2.width) || 300, fh = t2._frame ? t2._frame.h : 0, f0 = E.frameRect(t2);
+  t2.justify = "center"; if (t2.role === "description" || t2.role === "effect" || t2.role === "effect2") t2.height = DESC_H;
+  cx = Math.max(SIDE_L + fw / 2, Math.min(SIDE_R - fw / 2, cx));
+  if (cy === null || cy === undefined) cy = f0.y + f0.h / 2;
+  t2.x = Math.round(cx);
+  var tb = E.textBounds(t2), top = cy - fh / 2, pad = Math.max(0, (fh - tb.h) / 2), textTop = top + pad;
+  t2.y = Math.round(t2.y + (textTop - tb.y));
+  if (t2._frame) t2._frame.dy = -Math.round(pad);   // le cadre commence au-dessus du texte : texte centré en hauteur
+}
+function harmoDescription(d, id) {
+  if (!d || !d._frame) { E.autoDescription(id, true); return; }
+  var fw = d.width, fh = d._frame.h;
+  // Place automatique de la description (sans cadre), puis on y remet le cadre à sa taille.
+  delete d._frame; E.autoDescription(id, true);
+  var b = E.textBounds(d), cx = d.justify === "center" ? d.x : b.x + b.w / 2, cy = b.y + b.h / 2;
+  d.width = fw; d._frame = { h: fh };
+  centerFrameAt(d, cx, b.y + fh / 2);   // le haut du cadre là où commencerait le texte automatique
+  if (descOverlaps()) E.autoDescription(id, true);   // icônes réduites si le cadre les touche
+}
 function buildHarmoBar() {
   if ($("harmo-bar")) return;
   var bar = document.createElement("div"); bar.id = "harmo-bar";
