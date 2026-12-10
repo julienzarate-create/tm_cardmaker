@@ -2835,7 +2835,7 @@ function drawProject() {
       var sw = Number(selLayer.width) || 0;
       var sh = Number(selLayer.height) || 0;
       if (selLayer.type === "text") {
-        var stb = window.TMErgo ? TMErgo.textBounds(selLayer) : null;
+        var stb = window.TMErgo ? TMErgo.frameRect(selLayer) : null;
         if (stb) { sx = stb.x; sy = stb.y; sw = stb.w; sh = stb.h; }
         else {
           if (selLayer.justify === "center") sx = sx - sw / 2;
@@ -2851,8 +2851,8 @@ function drawProject() {
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Dessiner les poignées de redimensionnement aux 4 coins (blocs non-texte)
-      if (selLayer.type !== "text" && selLayer.type !== "line") {
+      // Dessiner les poignées de redimensionnement aux 4 coins (blocs, et encadrés de texte : session 2, point 1)
+      if (selLayer.type !== "line" && (selLayer.type !== "text" || (window.TMErgo && TMErgo.textHasHandles(selLayer)))) {
         var hx = [sx - 4, sx + sw + 4 - HANDLE_SIZE];
         var hy = [sy - 4, sy + sh + 4 - HANDLE_SIZE];
         ctx.save();
@@ -4313,6 +4313,7 @@ var resizeStartH = 0;
 var resizeStartLayerX = 0;
 var resizeStartLayerY = 0;
 var HANDLE_SIZE = 10; // taille des poignées en pixels canvas
+var resizeStartFrame = null; // encadré d'un texte au début du redimensionnement
 var _sbDragIdx = null; // index du bloc en cours de drag depuis la sidebar
 var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
 
@@ -4414,7 +4415,7 @@ function getLayerDisplayRect(layer) {
   var sw = Number(layer.width) || 0;
   var sh = Number(layer.height) || 0;
   if (layer.type === "text") {
-    var tb = window.TMErgo ? TMErgo.textBounds(layer) : null;
+    var tb = window.TMErgo ? TMErgo.frameRect(layer) : null;
     if (tb) { sx = tb.x; sy = tb.y; sw = tb.w; sh = tb.h; }
     else {
       if (layer.justify === "center") sx = sx - sw / 2;
@@ -4426,7 +4427,8 @@ function getLayerDisplayRect(layer) {
 }
 
 function getResizeHandle(layer, mx, my) {
-  if (layer.type === "text" || layer.type === "line" || layer.type === "base") return null;
+  if (layer.type === "line" || layer.type === "base") return null;
+  if (layer.type === "text" && !(window.TMErgo && TMErgo.textHasHandles(layer))) return null;
   // No Requirement : pas de redimensionnement
   if (layer.type === "block" && blockList[layer.iNum] && blockList[layer.iNum].src === "normal") return null;
   var r = getLayerDisplayRect(layer);
@@ -4460,6 +4462,8 @@ function dragStart(event) {
       resizeStartH = Number(selLayer.height);
       resizeStartLayerX = Number(selLayer.x);
       resizeStartLayerY = Number(selLayer.y);
+      resizeStartFrame = selLayer.type === "text" && window.TMErgo ? TMErgo.frameRect(selLayer) : null;
+      if (resizeStartFrame) resizeStartFrame.asc = Number(selLayer.y) - TMErgo.textBounds(selLayer).y;
       layerToDrag = selLayer;
       layerToDragId = selectedLayerId;
       document.getElementById("cmcanvas").classList.add("dragging");
@@ -4508,6 +4512,12 @@ function dragStart(event) {
     var layer = aLayers[layerDivs[i].id];
     if (layer.locked) continue;
     if (clickIsWithinLayer(layer, mouse.x, mouse.y)) {
+      // Un texte posé par-dessus une icône de la case de prérequis ou un astérisque ne doit pas « voler » le clic
+      // (sinon la petite barre d'options de l'icône disparaît aussitôt : session 2, point 4).
+      if (layer.type === "text" && window.TMErgo) {
+        var altId = TMErgo.iconAt(mouse.x, mouse.y);
+        if (altId && document.getElementById(altId)) { layer = aLayers[altId]; for (var ai = 0; ai < layerDivs.length; ai++) if (layerDivs[ai].id === altId) { i = ai; break; } }
+      }
       var insideDiv = layerDivs[i].querySelector(".inside");
       if (insideDiv) insideDiv.onclick.call(insideDiv);
       layerToDrag = layer;
@@ -4534,7 +4544,10 @@ function dragEnd(event) {
   layerToDrag = null;
   layerToDragId = null;
   resizeHandle = null;
+  resizeStartFrame = null;
   document.getElementById("cmcanvas").classList.remove("dragging");
+  // La barre d'options (◀ ▶, fond rouge) et le menu de l'astérisque réapparaissent dès qu'on relâche (session 2, point 4).
+  if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.updateStepper(); } catch (e) {} }
 }
 
 function drag(event) {
@@ -4549,6 +4562,18 @@ function drag(event) {
     var newW = resizeStartW, newH = resizeStartH;
     var newX = resizeStartLayerX, newY = resizeStartLayerY;
     var ratio = resizeStartH / resizeStartW;
+    // Encadré de texte (session 2, point 1) : il délimite la zone d'écriture, le texte garde sa taille.
+    if (layerToDrag.type === "text" && resizeStartFrame) {
+      var f0 = resizeStartFrame, fx = f0.x, fy = f0.y, fw = f0.w, fh = f0.h;
+      if (resizeHandle === "se" || resizeHandle === "ne") fw = Math.max(60, f0.w + dx); else { fw = Math.max(60, f0.w - dx); fx = f0.x + f0.w - fw; }
+      if (resizeHandle === "se" || resizeHandle === "sw") fh = Math.max(20, f0.h + dy); else { fh = Math.max(20, f0.h - dy); fy = f0.y + f0.h - fh; }
+      TMErgo.setFrame(layerToDrag, { x: Math.round(fx), y: Math.round(fy), w: Math.round(fw), h: Math.round(fh), asc: f0.asc });
+      var iwT = document.getElementById("inputwidth"); if (iwT) iwT.value = layerToDrag.width;
+      var ixT = document.getElementById("inputx"); if (ixT) ixT.value = layerToDrag.x;
+      var iyT = document.getElementById("inputy"); if (iyT) iyT.value = layerToDrag.y;
+      drawProject();
+      return;
+    }
 
     // Redimensionnement libre pour production et effect
     // Largeur seule (hauteur figée) pour min_medium et max_big
@@ -9336,6 +9361,30 @@ E.textBounds = function (layer) {
   var top = layer.y - asc, bottom = layer.y + (lines.length - 1) * (h + ls) + desc;
   return { x: x, y: top, w: maxW, h: bottom - top, lines: lines.length };
 };
+// Encadré d'un texte (session 2, point 1) : la zone d'écriture (largeur de retour à la ligne × hauteur choisie).
+// Sans encadré réglé à la main, c'est la largeur de retour à la ligne et la hauteur du texte.
+E.frameRect = function (layer) {
+  var tb = E.textBounds(layer), w = Number(layer.width) || tb.w, x = layer.x;
+  if (layer.justify === "center") x = layer.x - w / 2; else if (layer.justify === "right") x = layer.x - w;
+  var h = layer._frame && layer._frame.h ? layer._frame.h : tb.h;
+  return { x: Math.round(x), y: Math.round(tb.y), w: Math.round(w), h: Math.round(h) };
+};
+// Poignées sur les textes « longs » : description, textes d'action et d'effet, texte d'ambiance, textes libres en Pagella.
+E.textHasHandles = function (layer) {
+  if (!layer || layer.type !== "text") return false;
+  var g = layer.role || guessRole(layer);
+  if (g === "cost" || g === "title" || g === "fanmade" || g === "req") return false;
+  return g === "description" || g === "effect" || g === "effect2" || g === "flavor" || layer.font === "Pagella";
+};
+E.setFrame = function (layer, f) {
+  var g = layer.role || guessRole(layer);
+  if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 28, même si l'encadré est petit
+  layer.width = f.w;
+  if (layer.justify === "center") layer.x = Math.round(f.x + f.w / 2); else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;
+  var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);
+  layer.y = Math.round(f.y + asc);
+  layer._frame = { h: f.h };
+};
 // Rectangle occupé par n'importe quel calque.
 function rectOf(layer) {
   if (!layer) return null;
@@ -9554,6 +9603,45 @@ function putDesc(d, x0, x1, top) {
   b = E.textBounds(d);
   return b.y + b.h;
 }
+// ---------- Taille commune des icônes du corps de carte (session 2, points 2 et 3) ----------
+// Chaque icône garde sa taille de base (_defW/_defH : taille officielle, × réglage fin du bouton −/+).
+// Toutes les icônes du corps sont affichées à « base × facteur commun » : jamais de tailles qui dérivent.
+function bodyIconIds() {
+  return ids().filter(function (id) {
+    var l = L(id); if (!l || l._inReq || (l._sm && l._sm.g) || isAst(l) || topRowOf(l) || l.role === "req") return false;
+    if (!(isIcon(l) || l.type === "production")) return false;
+    var c = cat(l); if (c === "VPs" || c === "requisites" || c === "templates" || c === "icons_extensions") return false;
+    if (c === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
+    var rc = rectOf(l); if (!rc || rc.y + rc.h < bodyTop() - 20 || rc.y > 1060) return false;
+    return true;
+  });
+}
+function bodyF() { var b = aLayers.dragdropdiv0; return b && b._bodyF ? b._bodyF : 1; }
+function ensureDef(l) {
+  if (l._defW && l._defH) return;
+  if (l._natW && l._natH) { l._defW = l._natW; l._defH = l._natH; }
+  else { var f = bodyF(); l._defW = Math.round(l.width / f); l._defH = Math.round(l.height / f); }
+  delete l._natW; delete l._natH;
+}
+function sizeIcon(l, f) {
+  if (l.type === "production") { if (!l._manual) { var nh = Math.round(92 * (l._uf || 1) * f); if (l._H !== nh) { l._H = nh; arrangeProd(l); } } return; }
+  ensureDef(l);
+  var ow = l.width, oh = l.height, cx = l.x + ow / 2, cy = l.y + oh / 2;
+  l.height = Math.max(8, Math.round(l._defH * f));
+  l.width = l._sm ? smartWidth(l) : Math.max(4, Math.round(l._defW * f));
+  l._sw = l.width;
+  if (stillAuto(l)) return;                       // rangées automatiques : relayoutAuto les replace
+  l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2);
+}
+function applyBodyF(f) {
+  var b = aLayers.dragdropdiv0; if (b) b._bodyF = f;
+  bodyIconIds().forEach(function (id) {
+    var l = L(id), wasAuto = stillAuto(l);
+    sizeIcon(l, f);
+    if (wasAuto) { l._ax = l.x; l._ay = l.y; }
+  });
+}
+E.applyBodyF = applyBodyF;
 var DESC_H = 28;   // RÈGLE CAPITALE (Julien) : la description est toujours en 28, réduite seulement si rien d'autre ne marche (point 9).
 E.autoDescription = function (id, silent) {
   var r = roles(); id = id || r.description;
@@ -9564,32 +9652,11 @@ E.autoDescription = function (id, silent) {
   var short = auto && d._autoShort && d._autoShort !== full ? d._autoShort : null;
   function setTxt(t) { d.data = t; if (auto) d._autoText = t; }
   var obsIds = obstacleIds([id]);
-  // Les icônes (pas les petits textes) peuvent rapetisser si la place manque : jamais de chevauchement.
-  var icons = obsIds.filter(function (i) { var l = L(i); return l.type !== "text" && l.type !== "production" && !(l._sm && l._sm.g); });
-  var orig = {};
-  // Taille « naturelle » : celle d'avant une réduction automatique (elles regrandissent quand la place revient).
-  icons.forEach(function (i) {
-    var l = L(i), nat = (l._natW && l.width === l._sw) ? { w: l._natW, h: l._natH } : { w: l.width, h: l.height };
-    if (!(l._natW && l.width === l._sw)) { delete l._natW; delete l._natH; }
-    var cx0 = l.x + l.width / 2;
-    orig[i] = { x: Math.round(cx0 - nat.w / 2), y: l.y, w: nat.w, h: nat.h };
-  });
-  // Les boîtes de production rapetissent avec les icônes posées à côté (même taille d'icône partout, comme sur les cartes officielles).
-  var pboxes = obsIds.map(L).filter(function (l) { return l && l.type === "production" && !l._inReq && !l._manual; });
-  function scaleIcons(f) {
-    pboxes.forEach(function (bx) { var nh = Math.round(92 * f); if (bx._H !== nh) { bx._H = nh; arrangeProd(bx); } });
-    var u = null;
-    icons.forEach(function (i) { var o = orig[i]; if (!u) u = { x: o.x, y: o.y, x1: o.x + o.w }; else { u.x = Math.min(u.x, o.x); u.y = Math.min(u.y, o.y); u.x1 = Math.max(u.x1, o.x + o.w); } });
-    if (!u) return;
-    var cx = (u.x + u.x1) / 2;
-    icons.forEach(function (i) {
-      var l = L(i), o = orig[i];
-      if (f < 1 && !l._natW) { l._natW = o.w; l._natH = o.h; }
-      l.width = Math.round(o.w * f); l.height = Math.round(o.h * f); l._sw = l.width;
-      l.x = Math.round(cx + (o.x - cx) * f); l.y = Math.round(u.y + (o.y - u.y) * f);
-      if (l._auto) { l._ax = l.x; l._ay = l.y; }
-    });
-  }
+  // Les icônes du corps rapetissent TOUTES ENSEMBLE, à partir de leur taille officielle (session 2, points 2-3) :
+  // taille = taille de base (proportions du jeu d'origine × réglage fin −/+) × un facteur commun à toute la carte.
+  var icons = bodyIconIds().filter(function (i) { return L(i).type !== "production"; });
+  var pboxes = bodyIconIds().map(L).filter(function (l) { return l.type === "production" && !l._manual; });
+  function scaleIcons(f) { applyBodyF(f); }
   function rightFor(bottom) { return (vp && bottom > vp.top) ? Math.min(z.right, vp.left) : z.right; }
   function tryAll() {
     var obs = unionRect(obsIds);
@@ -9647,6 +9714,13 @@ E.autoDescription = function (id, silent) {
   }
   // Ordre : tout en taille normale ; puis sans les précisions facultatives ; puis icônes un peu plus petites ;
   // en tout dernier recours seulement, le texte passe sous 28.
+  if (d._frame) {
+    // Encadré réglé à la main (point 1) : le texte ne bouge pas et reste en 28, seules les icônes rapetissent si besoin.
+    var okF = false;
+    [1, 0.9, 0.8, 0.7, 0.6].forEach(function (f) { if (okF) return; applyBodyF(f); relayoutAuto(); followAsterisks(); okF = !descOverlaps(); });
+    d.role = "description";
+    return okF;
+  }
   var placed = false, steps = [{ f: 1, shrink: 0, t: full }];
   if (short) steps.push({ f: 1, shrink: 0, t: short });
   [0.9, 0.8, 0.7, 0.6].forEach(function (f) { steps.push({ f: f, shrink: 0, t: short || full }); });
@@ -9673,11 +9747,26 @@ function descOverlaps() {
   if (vp && db.x + db.w > vp.left && db.y + db.h > vp.top) hit = true;
   return hit;
 }
-function fixDescription() { if (descOverlaps()) E.autoDescription(null, true); }
+// Icônes du corps qui n'ont pas la taille commune (icône ajoutée, réglée à la main…) : on remet tout d'aplomb.
+function bodySizesOff() {
+  var f = bodyF();
+  return bodyIconIds().some(function (id) {
+    var l = L(id); if (l.type === "production") return !l._manual && l._H !== Math.round(92 * (l._uf || 1) * f);
+    if (!l._defH) return f < 1;
+    return Math.abs(l.height - Math.round(l._defH * f)) > 1;
+  });
+}
+function fixDescription() {
+  if (vertical() && !E.quiet && (bodySizesOff() || bodyF() < 1)) {
+    if (roles().description) { E.autoDescription(null, true); return; }
+    applyBodyF(1); relayoutAuto(); return;
+  }
+  if (descOverlaps()) E.autoDescription(null, true);
+}
 
 // ---------- Texte d'ambiance et sa ligne selon la pastille PV (points 2 et 18) ----------
 E.layoutFlavor = function () {
-  var r = roles(); if (!vertical() || !r.flavor) return;
+  var r = roles(); if (!vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
   var fl = L(r.flavor), ln = r.line ? L(r.line) : null, v = vpLayer();
   if (v) {
     // À la hauteur du texte d'ambiance, le bord visible de la pastille est à ~12 % de sa largeur.
@@ -10026,7 +10115,7 @@ E.afterAddBlockCore = function (id, layer, b) {
   if (c === "tags") {
     var k = tagMode === "top" ? freeTagSlot(id) : -1;
     if (k >= 0) { putTagInSlot(layer, k); return; }
-    layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag";
+    layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL;
     placeInBody(id); fixDescription(); return;
   }
   if (!BODY_CATS[c]) return;
@@ -10067,7 +10156,7 @@ E.afterDrop = function (id, layer, x, y) {
   } else {
     if (c === "tags") {
       // Badge déposé dans le texte : petite taille, là où on le lâche.
-      layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag";
+      layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL;
       layer.x = Math.round(x - TAG_SMALL / 2); layer.y = Math.round(y - TAG_SMALL / 2);
     }
     // Zone du haut d'une carte bleue : l'icône s'aligne sur la flèche (ou les deux-points).
@@ -10086,8 +10175,22 @@ E.afterDrop = function (id, layer, x, y) {
   E.refreshTexts();
   fixDescription();
 };
+// Icône de la case de prérequis ou astérisque sous la souris (prioritaires sur un texte posé par-dessus).
+E.iconAt = function (x, y) {
+  var list = ids(), out = null;
+  for (var i = list.length - 1; i >= 0 && !out; i--) {
+    var l = L(list[i]); if (!l || l.locked || l.type === "text") continue;
+    if (!(isAst(l) || (l._inReq && (isIcon(l) || l.type === "production")))) continue;
+    var r = rectOf(l); if (x >= r.x - 2 && x <= r.x + r.w + 2 && y >= r.y - 2 && y <= r.y + r.h + 2) out = list[i];
+  }
+  return out;
+};
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
+  // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
+  if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
+    var fR = bodyF(); l._defW = Math.round(l.width / fR); l._defH = Math.round(l.height / fR); delete l._natW; delete l._natH;
+  }
   E.hover = null;
   var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2, rb = reqBoxLayer();
   if (l.type === "production") {
@@ -10128,6 +10231,8 @@ E.afterDelete = function () {
   else arrangeReq();
   // Icône supprimée : son astérisque part avec elle.
   ids().forEach(function (id) { var a = L(id); if (isAst(a) && a._ast && a._ast.t && !astTarget(a)) removeLayer(id); });
+  // Astérisque supprimée : l'icône redevient normale (Cité dans l'espace -> Cité…), session 2 point 5.
+  ids().forEach(function (id) { var t = L(id); if (t && t._astRule && !astsOf(t).length) { astRemoved(t, t._astRule); delete t._astRule; reflowFor(t); } });
   E.refreshTexts();
   if (BLUE_TOP[E.templateName()]) E.layoutTopRows();
   fixDescription();
@@ -10889,7 +10994,7 @@ E.toggleSm = function (id, what) {
   var l = L(id); if (!l) return;
   ensureSm(l);
   if (what === "neg") l._sm.neg = !l._sm.neg;
-  else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; }
+  else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; syncCardObg(l); }
   reflow(l);
   E.refreshTexts(); fixDescription();
   drawProject(); saveToHistory();
@@ -11292,7 +11397,8 @@ var AST_RULES = {
     { t: "ADJACENTE À AUCUNE AUTRE TUILE" } ],
   ocean: [ { t: "SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN" }, { t: "ADJACENTE À AUCUNE AUTRE TUILE" } ],
   tile: [
-    { t: "ADJACENTE À AUCUNE AUTRE TUILE" }, { t: "ADJACENTE À UNE TUILE CITÉ" }, { t: "ADJACENTE À L’UNE DE VOS AUTRES TUILES" },
+    { t: "ADJACENTE À AUCUNE AUTRE TUILE" }, { t: "ADJACENTE À UNE TUILE CITÉ" }, { t: "ADJACENTE À UNE TUILE FORÊT" }, { t: "ADJACENTE À L’UNE DE VOS AUTRES TUILES" },
+    { t: "SUR UNE TUILE OCÉAN" },
     { t: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" }, { t: "SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN" }, { t: "SUR UNE ZONE VOLCANIQUE" },
     { t: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE" }, { t: "SUR LA ZONE RÉSERVÉE" }, { t: "SUR MARS" } ],
   colony: [ { t: "ELLE PEUT ÊTRE PLACÉE SUR UNE TUILE COLONIE OÙ VOUS AVEZ DÉJÀ UNE COLONIE", m: "sentence" } ],
@@ -11365,7 +11471,7 @@ function attachAsterisk(id, target, dropped) {
   // Une seule astérisque par icône.
   astsOf(target).forEach(function (o) { if (o !== a) removeLayer(idOf(o)); });
   a._ast = { t: uidOf(target), rule: "", m: "after" };
-  if (target.type === "block" && cat(target) === "tiles" && src(target) === "greenery_no_O2") { a._ast.rule = "SANS AUGMENTER L’OXYGÈNE"; }
+  if (target.type === "block" && autoAstRule(target)) { a._ast.rule = autoAstRule(target); target._astRule = a._ast.rule; }
   sizeAst(a, target); a._auto = false;
   moveAbove(id, idOf(target));
   reflowFor(target);
@@ -11392,9 +11498,76 @@ function followAsterisks() {
 E.followAsterisks = followAsterisks;
 function followAll() { followAsterisks(); fixDescription(); }
 // Une icône avec l'astérisque créée pour une forêt sans oxygène (point 19).
+// Session 2, point 5 : l'astérisque et l'icône sont liées dans les deux sens.
+// Règle choisie -> l'icône change ; icône posée -> sa règle officielle s'ajoute ; astérisque retirée -> icône normale.
+var AST_SWAP = [
+  { from: "city", to: "off-world_city", rule: "DANS L’ESPACE" },
+  { from: "greenery", to: "greenery_no_O2", rule: "SANS AUGMENTER L’OXYGÈNE" },
+  { from: "city", to: "sp_oceanic_city", rule: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" }
+];
+// Règle de placement officielle ajoutée d'office quand on pose la tuile (point 5 f).
+var AUTO_AST = {
+  greenery_no_O2: "SANS AUGMENTER L’OXYGÈNE", "off-world_city": "DANS L’ESPACE",
+  sp_oceanic_city: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN", sp_mohole_area: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
+  sp_natural_preserve: "ADJACENTE À AUCUNE AUTRE TUILE", sp_ecological_zone: "ADJACENTE À UNE TUILE FORÊT",
+  sp_industrial_center: "ADJACENTE À UNE TUILE CITÉ", sp_lava_flows: "SUR UNE ZONE VOLCANIQUE",
+  sp_mining_area: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
+  sp_ocean_farm: "SUR UNE TUILE OCÉAN", sp_ocean_sanctuary: "SUR UNE TUILE OCÉAN"
+};
+var AST_CARD_OPP = "TOUS VOS ADVERSAIRES PIOCHENT 1 CARTE", AST_TAG_OPP = "possédé par vos ADVERSAIRES";
+function autoAstRule(l) { return l && cat(l) === "tiles" ? AUTO_AST[src(l)] || "" : ""; }
+// Change l'image d'une icône en gardant sa taille et sa place.
+function swapSrc(l, newSrc) {
+  var i = idxOf(cat(l), newSrc); if (i < 0 || src(l) === newSrc) return false;
+  var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+  l.iNum = i; delete l._ar;
+  l.width = l._sm ? smartWidth(l) : Math.round(l.height * natRatio(l));
+  if (!stillAuto(l)) { l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2); }
+  var dv = $(idOf(l)); if (dv) { var im = dv.querySelector("img"); if (im) im.src = blockList[i].putUnder + "/" + newSrc + ".png"; }
+  return true;
+}
+// La règle de l'astérisque « a » vient de changer (ancienne règle : oldRule).
+function syncAstIcon(a, oldRule) {
+  var t = astTarget(a); if (!t || t.type !== "block") return;
+  var rule = a._ast ? a._ast.rule : "", c = cat(t), s = src(t);
+  if (c === "tiles") {
+    AST_SWAP.forEach(function (w) { if (s === w.to && rule !== w.rule) { swapSrc(t, w.from); s = w.from; } });
+    AST_SWAP.forEach(function (w) { if (s === w.from && rule === w.rule && src(t) === s) swapSrc(t, w.to); });
+  } else if (c === "tags") {
+    if (rule === AST_TAG_OPP && !t.obg) { t.obg = true; t.obgSize = t.obgSize || 6; a._ast.obg = true; }
+    else if (rule !== AST_TAG_OPP && oldRule === AST_TAG_OPP && t.obg && a._ast.obg) { t.obg = false; a._ast.obg = false; }
+  } else if (s === "card") {
+    if (rule === AST_CARD_OPP && !t.obg) { t.obg = true; t.obgSize = t.obgSize || 6; }
+    else if (rule !== AST_CARD_OPP && oldRule === AST_CARD_OPP && t.obg) t.obg = false;
+  }
+  t._astRule = rule;
+  if (typeof reflow === "function") reflow(t);
+}
+// Astérisque supprimée : l'icône reprend sa forme normale.
+function astRemoved(t, rule) {
+  if (!t || t.type !== "block" || !rule) return;
+  if (cat(t) === "tiles") AST_SWAP.forEach(function (w) { if (src(t) === w.to && rule === w.rule) swapSrc(t, w.from); });
+  else if (src(t) === "card" && rule === AST_CARD_OPP) t.obg = false;
+  else if (cat(t) === "tags" && rule === AST_TAG_OPP) t.obg = false;
+}
+// Fond rouge mis / retiré sur une carte piochée : l'astérisque « TOUS VOS ADVERSAIRES PIOCHENT » suit.
+function syncCardObg(l) {
+  if (!l || src(l) !== "card" || l._inReq || boxOf(l) || !vertical()) return;
+  var a = astsOf(l)[0];
+  if (l.obg && !a) addAstWithRule(l, AST_CARD_OPP);
+  else if (!l.obg && a && a._ast.rule === AST_CARD_OPP) { removeLayer(idOf(a)); reflowFor(l); }
+}
+function addAstWithRule(l, rule) {
+  var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
+  var keepSel = selectedLayerId;
+  E.quiet = true; var a = addBlock(ai); E.quiet = false;
+  attachAsterisk(idOf(a), l);
+  var al = L(idOf(a)); if (al && al._ast) { al._ast.rule = rule; al._ast.m = rule === AST_CARD_OPP ? "sentence" : "after"; l._astRule = rule; }
+  if (keepSel && L(keepSel)) { deselectAll(); selectId(keepSel); }
+}
 function autoAsteriskFor(id) {
   var l = L(id); if (!l || !vertical()) return;
-  if (!(cat(l) === "tiles" && src(l) === "greenery_no_O2") || astsOf(l).length) return;
+  if (!autoAstRule(l) || astsOf(l).length) return;
   var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
   var keepSel = selectedLayerId;
   E.quiet = true; var a = addBlock(ai); E.quiet = false;
@@ -11405,6 +11578,9 @@ function autoAsteriskFor(id) {
 function applyAst(l, c) {
   var r = astRule(l); if (!r || !c) return c;
   var t = r.rule, m = r.m || "after";
+  // La phrase dit déjà la même chose (Cité dans l'espace, cartes des adversaires…) : pas de doublon.
+  var key = t.toUpperCase().split(" ").slice(0, 4).join(" ");
+  if (c.imp && c.imp.toUpperCase().indexOf(key) >= 0) return c;
   if (m === "where") {
     var de = /retire|retirer|Retirez/.test(c.imp);
     var rep = (de ? "de " : "sur ") + t;
@@ -11445,12 +11621,14 @@ function updateAstMenu() {
     }
     sel.onchange = function () {
       if (!a._ast) a._ast = { t: t ? uidOf(t) : "", rule: "" };
+      var oldRule = a._ast.rule || "";
       if (sel.value === "free") {
         var v = prompt("Règle de l’astérisque (elle sera écrite en MAJUSCULES dans la description) :", a._ast.rule || "");
         if (v === null) { el._key = ""; return; }
         a._ast.rule = v.trim().toUpperCase(); a._ast.m = "after";
       } else if (sel.value.charAt(0) === "r") { var r = rules[Number(sel.value.slice(1))]; a._ast.rule = r.t; a._ast.m = r.m || "after"; }
       else if (sel.value === "") a._ast.rule = "";
+      syncAstIcon(a, oldRule);
       E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
     };
     el.appendChild(sel);
@@ -11505,7 +11683,7 @@ E.layoutTopRows = function (onlyRows) {
       x += agap - gap; a.x = x; x += a.width + agap;
       rw.right.forEach(function (l) { var op = l.obg ? (Number(l.obgSize) || 6) : 0; l.x = x + op; l.y = Math.round(cy0 - l.height / 2); if (l.type === "production") followBox(l); x += wOf(l) + gap; l._top = true; l._auto = false; });
       followAsterisks();
-      if (!t2) { done = true; break; }
+      if (!t2 || t2._frame) { done = true; break; }   // encadré réglé à la main : on n'y touche pas (session 2, point 1)
       t2.height = TOP_STEPS[k][1]; t2.justify = "center"; t2.x = 413; t2.width = 640; t2.lineSpace = t2.lineSpace || 4;
       var top = cy0 + rowH / 2 + 6;
       t2.y = Math.round(top + t2.height * 0.75);
@@ -11518,6 +11696,21 @@ E.layoutTopRows = function (onlyRows) {
 // ---------- Bouton « Harmoniser » (point 12) ----------
 // Sur demande : range et remet à la bonne taille ce qui est sélectionné (ou toute la carte si rien ne l'est),
 // puis replace la description en 28. Les boutons − / + règlent finement la taille des icônes.
+// Taille officielle d'une icône du corps de carte (mêmes valeurs que quand on l'ajoute à la carte).
+function officialSize(l) {
+  var c = cat(l), s = src(l), b = bl(l) || {};
+  if (c === "tags") return { w: TAG_SMALL, h: TAG_SMALL };
+  if (b.defW && b.defH) return { w: b.defW, h: b.defH };
+  if (c === "tiles") return { w: s === "greenery" ? 169 : 142, h: (s === "colony" || s === "trade") ? 120 : 142 };
+  if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 151, h: 112 }; return { w: 92, h: 92 }; }
+  if (c === "globalparameters") { if (s === "temperature") return { w: 35, h: 118 }; if (s === "venus") return { w: 125, h: 71 }; return { w: 118, h: 118 }; }
+  if (c === "parties") return { w: 169, h: 122 };
+  if (c === "misc") {
+    var m = { megacredit: [92, 92], arrow: [116, 55], bar: [35, 93], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [68, 71], party_leader: [77, 99] }[s];
+    if (m) return { w: m[0], h: m[1] };
+  }
+  return null;
+}
 function natSize(l) {
   if (l._defW && l._defH) return { w: l._defW, h: l._defH };
   if (l._natW && l._natH) return { w: l._natW, h: l._natH };
@@ -11541,17 +11734,13 @@ E.harmonize = function (delta) {
   });
   if (touched.length) E.layoutTopRows(touched);
   // 2) Icônes du corps de la carte : taille naturelle (× réglage fin), rangées centrées.
-  var body = ids().filter(function (id) {
-    var l = L(id); if (!l || l._inReq || (l._sm && l._sm.g) || isAst(l) || topRowOf(l)) return false;
-    if (!(isIcon(l) || l.type === "production")) return false;
-    var rc = rectOf(l); if (!rc || rc.y < 200 || rc.y > 1000) return false;
-    return whole || sel.indexOf(id) >= 0;
-  });
+  // Sans −/+ : retour à la taille OFFICIELLE (proportions du jeu d'origine), position rangée (session 2, point 3).
+  var body = bodyIconIds().filter(function (id) { return whole || sel.indexOf(id) >= 0; });
   body.forEach(function (id) {
     var l = L(id);
     if (l.type === "production") { l._manual = false; l._uf = delta ? Math.max(0.5, Math.min(1.4, (l._uf || 1) * f)) : 1; l._H = Math.round(92 * l._uf); arrangeProd(l); }
     else {
-      var n = natSize(l); if (delta) { n = { w: Math.round(n.w * f), h: Math.round(n.h * f) }; }
+      var n = delta ? natSize(l) : (officialSize(l) || natSize(l)); if (delta) { n = { w: Math.round(n.w * f), h: Math.round(n.h * f) }; }
       l._defW = n.w; l._defH = n.h; delete l._natW; delete l._natH;
       l.height = n.h; l.width = l._sm ? smartWidth(l) : n.w;
     }
@@ -11560,7 +11749,7 @@ E.harmonize = function (delta) {
   if (body.length) relayoutAuto();
   followAsterisks();
   // 3) Description en 28, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
-  if (r.description) E.autoDescription(r.description, true);
+  if (r.description) E.autoDescription(r.description, true); else { applyBodyF(1); relayoutAuto(); }
   arrangeReq(); E.layoutFlavor();
   drawProject(); saveToHistory();
   toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée." : "Sélection harmonisée."));
@@ -11570,7 +11759,7 @@ function buildHarmoBar() {
   var bar = document.createElement("div"); bar.id = "harmo-bar";
   bar.addEventListener("mousedown", function (e) { e.stopPropagation(); });
   function b(txt, title, fn) { var x = document.createElement("button"); x.type = "button"; x.textContent = txt; x.title = title; x.onclick = function (e) { e.stopPropagation(); fn(); }; bar.appendChild(x); return x; }
-  b("✨ Harmoniser", "Range et remet à la bonne taille la sélection (ou toute la carte si rien n’est sélectionné). La description revient en 28.", function () { E.harmonize(0); });
+  b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 28.", function () { E.harmonize(0); });
   b("−", "Icônes un peu plus petites", function () { E.harmonize(-1); });
   b("+", "Icônes un peu plus grandes", function () { E.harmonize(1); });
   var wrap = $("canvas-main-wrap") || document.body; wrap.appendChild(bar);
