@@ -9338,6 +9338,14 @@ var E = {};
 window.TMErgo = E;
 E.quiet = false;      // vrai pendant l'import d'une carte (qui fait sa propre mise en page)
 E.dropping = false;   // vrai pendant un glisser-déposer depuis la barre latérale
+// Session 2, point 73 : bouton « 🧲 Aimant ». Coupé, plus RIEN n'est automatique (placement, aimantation, tailles, boîtes,
+// prérequis, PV, textes écrits tout seuls, astérisques d'office, réarrangement au changement de modèle) : seuls les
+// boutons cliqués exprès agissent (Harmoniser, ◀ ▶, − / +, « Réglage auto », la barre sous une icône).
+// Le réglage est gardé avec le projet (calque de fond, comme la version d'Harmoniser).
+E._explicit = 0;
+function magnetOff() { var b = aLayers.dragdropdiv0; return !!(b && b._magOff) && !E._explicit; }
+E.magnetOff = function () { return magnetOff(); };
+function explicitly(fn) { return function () { E._explicit++; try { return fn.apply(this, arguments); } finally { E._explicit--; } }; }
 
 // ---------- Géométrie des modèles (coordonnées de la carte) ----------
 // Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).
@@ -9859,6 +9867,7 @@ function descSteps(M, full, short) {
   return st;
 }
 E.autoDescription = function (id, silent) {
+  if (magnetOff()) return false;
   var r = roles(); id = id || r.description;
   var d = L(id); if (!d || !vertical()) return false;
   var z = bodyZone(), vp = z.vp, h0 = DESC_H, M = hm();
@@ -9882,6 +9891,17 @@ E.autoDescription = function (id, silent) {
       var topA = obs ? obs.y1 + 14 : z.topCenter;
       var bottom = putDesc(d, z.left, z.right, topA);
       if (vp && bottom > vp.top) bottom = putDesc(d, z.left, rightFor(2000), topA);
+      // Session 2, point 67 : sans icônes dans le corps, le texte est centré en hauteur dans la zone libre
+      // (entre l'onglet FAN MADE et le texte d'ambiance), comme les cartes officielles sans icônes.
+      if (!obs && bottom <= z.bottom) {
+        var tbA = E.textBounds(d), padA = Math.floor((z.bottom - z.topCenter - tbA.h) / 2);
+        if (padA > 4) {
+          var b2 = putDesc(d, z.left, z.right, z.topCenter + padA);
+          if (vp && b2 > vp.top) b2 = putDesc(d, z.left, rightFor(2000), z.topCenter + padA);
+          if (b2 <= z.bottom) return true;
+          bottom = putDesc(d, z.left, rightFor(vp ? 2000 : 0), topA);
+        }
+      }
       return bottom <= z.bottom;
     };
     var B = function () {   // à droite des icônes
@@ -9945,17 +9965,57 @@ E.autoDescription = function (id, silent) {
     if (st.f < 1 && st.h === 28 && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;
     setTxt(st.t); delete d._flow;
     applyBodyF(st.f); relayoutAuto(); followAsterisks(); d.height = st.h; d.lineSpace = st.ls;
-    placed = tryAll(!!st.flow);
+    placed = tryAll(!!st.flow) && layoutViable(id);
   }
-  if (!placed) { setTxt(short || full); delete d._flow; applyBodyF(M.compact ? 0.75 : 1); d.height = h0; d.lineSpace = 4; relayoutAuto(); tryAll(false); }
+  // Point 81 : chaque version doit rester viable coûte que coûte : on continue de réduire les icônes, puis le texte.
+  if (!placed) {
+    var RESCUE = [[0.55, 22], [0.5, 22], [0.45, 22], [0.4, 21], [0.38, 20], [0.35, 19], [0.32, 18], [0.3, 17], [0.27, 16], [0.24, 15], [0.2, 14], [0.17, 13], [0.14, 12]];
+    var last = steps[steps.length - 1] || { f: 1 };
+    for (var q = 0; q < RESCUE.length && !placed; q++) {
+      if (RESCUE[q][0] >= last.f && RESCUE[q][1] >= (last.h || 28)) continue;
+      setTxt(short || full); delete d._flow;
+      applyBodyF(Math.min(last.f, RESCUE[q][0])); relayoutAuto(); followAsterisks(); d.height = RESCUE[q][1]; d.lineSpace = 0;
+      placed = tryAll(true) && layoutViable(id);
+    }
+  }
+  // (sinon on garde la plus petite version essayée : elle déborde le moins possible)
   followAsterisks();
   if (!silent) {
     if (!placed) toast("Pas assez de place : raccourcis la description ou réduis les icônes.");
+    else if (d.height < 22) toast("Texte réduit à " + d.height + " px pour que tout tienne dans la carte : raccourcis la description pour l’agrandir.");
     else if (d.height < h0) toast("Description réduite de " + (h0 - d.height) + " px pour tout faire tenir.");
   }
   d.role = "description";
   return placed;
 };
+// Session 2, points 76 et 81 (PRIORITÉ ABSOLUE) : une mise en page est « viable » quand toutes les icônes et tout le texte
+// restent dans la carte : icônes dans la zone grise (sous le bandeau FAN MADE, au-dessus du texte d'ambiance et de sa ligne,
+// jamais sous la pastille PV), description dans la même zone et sur aucune icône.
+function layoutViable(descId) {
+  if (!vertical()) return true;
+  var z = bodyZone(), vp = z.vp, ok = true;
+  var list = bodyIconIds().slice();
+  ids().forEach(function (i) { var a = L(i); if (isAst(a) && astTarget(a) && list.indexOf(idOf(astTarget(a))) >= 0) list.push(i); });
+  list.forEach(function (i) {
+    var r = rectOf(L(i)); if (!r) return;
+    if (r.x < 36 || r.x + r.w > 790 || r.y < z.top - 34 || r.y + r.h > z.bottom + 4) ok = false;
+    if (vp && r.x + r.w > vp.left && r.y + r.h > vp.top) ok = false;
+  });
+  var d = descId ? L(descId) : null;
+  if (ok && d && String(d.data || "").trim()) {
+    var fl = E.flowLines(d);
+    if (fl) {
+      setFont(d); var hh = Number(d.height) || 28;
+      fl.forEach(function (ln) { var w = _mctx.measureText(ln.t).width; if (ln.cx - w / 2 < z.left - 24 || ln.cx + w / 2 > z.right + 24 || ln.by + hh * 0.22 > z.bottom + 4) ok = false; });
+    } else {
+      var tb = E.textBounds(d);
+      if (tb.x < z.left - 24 || tb.x + tb.w > z.right + 24 || tb.y + tb.h > z.bottom + 4 || tb.y < z.top - 34) ok = false;
+    }
+    if (ok && descOverlaps()) ok = false;
+  }
+  return ok;
+}
+E.layoutViable = function () { return layoutViable(roles().description); };
 function descOverlaps() {
   var r = roles(), d = r.description ? L(r.description) : null; if (!d) return false;
   var fl = E.flowLines(d);
@@ -9985,6 +10045,7 @@ function bodySizesOff() {
   });
 }
 function fixDescription() {
+  if (magnetOff()) return;
   if (vertical() && !E.quiet && (bodySizesOff() || bodyF() < 1)) {
     if (roles().description) { E.autoDescription(null, true); return; }
     applyBodyF(1); relayoutAuto(); return;
@@ -9994,7 +10055,7 @@ function fixDescription() {
 
 // ---------- Texte d'ambiance et sa ligne selon la pastille PV (points 2 et 18) ----------
 E.layoutFlavor = function () {
-  var r = roles(); if (!vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
+  var r = roles(); if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
   var fl = L(r.flavor), ln = r.line ? L(r.line) : null, v = vpLayer();
   if (v) {
     // À la hauteur du texte d'ambiance, le bord visible de la pastille est à ~12 % de sa largeur.
@@ -10030,7 +10091,7 @@ function handleVPChange(force) {
 var BODY_CATS = { resources: 1, tiles: 1, globalparameters: 1, parties: 1, misc: 1, tags: 1, custom_assets: 0 };
 function stillAuto(l) { return l && l._auto && l.x === l._ax && l.y === l._ay; }
 function relayoutAuto() {
-  if (!vertical()) return;
+  if (!vertical() || magnetOff()) return;
   var z = bodyZone();
   var autos = ids().filter(function (id) { var l = L(id); if (l && l._auto && !stillAuto(l)) l._auto = false; return stillAuto(L(id)); });
   if (!autos.length) return;
@@ -10050,7 +10111,11 @@ function relayoutAuto() {
   var units = [], i = 0;
   while (i < autos.length) {
     var u = [autos[i]]; i++;
-    while (i + 1 < autos.length && isBarL(L(autos[i])) && !isBarL(L(u[u.length - 1]))) { u.push(autos[i], autos[i + 1]); i += 2; }
+    while (i + 1 < autos.length && isBarL(L(autos[i])) && !isBarL(L(u[u.length - 1]))) {
+      u.push(autos[i], autos[i + 1]); i += 2;
+      // Plusieurs badges après le « / » (« 1 M€ / 3 badges Radioactif ») : ils restent dans le même bloc (session 2, point 81).
+      while (i < autos.length && cat(L(autos[i])) === "tags" && cat(L(u[u.length - 1])) === "tags") { u.push(autos[i]); i++; }
+    }
     units.push(u);
   }
   // Après un « / », les badges / ressources identiques sont superposés (Solar Probe, point 28) ; ailleurs, côte à côte.
@@ -10359,8 +10424,25 @@ E.afterAddImage = function (id) {
 };
 
 // ---------- Crochets appelés par l'éditeur ----------
+// Aimant coupé : une icône cliquée dans la barre latérale arrive au milieu de la zone grise (en cascade), sans rien ranger.
+function magnetPlace(id, layer, b) {
+  var c = b.putUnder;
+  if (!BODY_CATS[c] && c !== "tags") return false;
+  if (c === "misc" && (b.src === "effect" || b.src === "corp_tag_holder")) return false;
+  if (!layer.width) layer.width = 92; if (!layer.height) layer.height = 92;
+  if (c === "tags") { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
+  if (!layer._defW) { layer._defW = layer.width; layer._defH = layer.height; }
+  if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer.width = smartWidth(layer); }
+  layer._auto = false;
+  if (E.dropping) return true;   // glissée depuis la barre latérale : elle reste où on la lâche
+  var z = bodyZone(), k = (E._magN = ((E._magN || 0) + 1) % 8);
+  layer.x = Math.round(413 - layer.width / 2 + k * 18); layer.y = Math.round(z.topCenter + 20 + k * 18);
+  layer._auto = false;
+  return true;
+}
 E.afterAddBlock = function (id, layer, b) {
   if (E.quiet || !b) return;
+  if (magnetOff() && vertical() && magnetPlace(id, layer, b)) return;
   var prevSel = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null;
   // « / » cliqué juste après une boîte de production (ou une de ses icônes) : il va dans la boîte (point 5).
   if (b.putUnder === "misc" && b.src === "bar" && vertical() && !E.dropping) {
@@ -10472,6 +10554,7 @@ function clearReq() {
 }
 E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
+  if (magnetOff()) { E.hover = null; if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer._auto = false; } return; }   // aimant coupé : l'icône reste où on la lâche
   var c = cat(layer);
   E.hover = null;
   if (c === "VPs" && !(canReq(layer) && inBox(reqBoxLayer(), x, y))) return;
@@ -10527,6 +10610,7 @@ E.iconAt = function (x, y) {
 E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = astTarget(a); return t ? idOf(t) : null; };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
+  if (magnetOff()) { E.hover = null; if (l._auto) l._auto = false; followAsterisks(); return; }
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
   if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
     var fR = bodyF(); l._defW = Math.round(l.width / fR); l._defH = Math.round(l.height / fR); delete l._natW; delete l._natH;
@@ -10574,6 +10658,7 @@ E.afterDelete = function () {
   ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid) sids[b._sid] = b; });
   ids().forEach(function (id) { var l = L(id); if (l && l._sm && l._sm.g && !sids[l._sm.g]) removeLayer(id); });
   Object.keys(sids).forEach(function (k) { arrangeProd(sids[k]); });
+  if (magnetOff()) return;
   handleVPChange();
   // Pastille PV supprimée : ses icônes redeviennent des icônes du texte.
   if (!vpLayer()) vpIcons().forEach(function (l) { delete l._inVP; l.height = 92; l.width = smartWidth(l); l._auto = true; l._ax = l.x; l._ay = l.y; });
@@ -10619,6 +10704,8 @@ E.onSelect = function (id, layer) {
     : role === "flavor" ? "Recentre le texte d’ambiance et sa ligne (décalés à gauche s’il y a des PV)" : "Range le texte et les icônes dans la case du prérequis";
   b.onclick = function (ev) {
     ev.stopPropagation();
+    E._explicit++;
+    try {
     if (role === "description") {
       // Réécrit la description d'après les icônes de la carte, puis la place.
       var gen = E.generateDescription();
@@ -10628,6 +10715,7 @@ E.onSelect = function (id, layer) {
     }
     else if (role === "flavor") E.layoutFlavor();
     else arrangeReq();
+    } finally { E._explicit--; }
     ["x", "y", "width"].forEach(function (k) { var el = $("input" + k); if (el && layer[k] !== undefined) el.value = Math.round(layer[k]); });
     var hEl = $("inputheight"); if (hEl) hEl.value = layer.height;
     drawProject(); saveToHistory();
@@ -10651,6 +10739,7 @@ E.afterImport = function () {
 
 // ---------- Changement de modèle : tout se réorganise (point 16) ----------
 E.afterSwap = function (oldTpl, newTpl) {
+  if (magnetOff()) { refreshNames(); return; }
   if (!vertical() || !BODY_TOP[oldTpl] || !BODY_TOP[newTpl]) { refreshNames(); return; }
   var dy = BODY_TOP[newTpl] - BODY_TOP[oldTpl];
   var r = roles(), keep = {};
@@ -10978,7 +11067,16 @@ function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : String(Math.max
 // top −8 px) : tuile de 40 px -> taille 0,5 L, gauche 0,725 L, haut −0,2 L ; carte de 30 px -> 0,67 L, 0,63 L, −0,27 L.
 // Point 43 : jusqu'à deux symboles (le second à gauche du premier, avec un petit « / » s'ils sont reliés par « ou »).
 // Point 52 : coût « ou moins » = petit « ≤ » noir collé à gauche du petit M€.
-function subList(l) { var sm = l._sm || {}; return [sm.sub, sm.sub2].filter(Boolean); }
+// Session 2, point 65 : le badge Événement est toujours le premier symbole (à gauche), quel que soit l'ordre des clics.
+// Session 2, point 80 : deux tuiles côte à côte dans une rangée d'effet se collent d'office (« aimant ») = adjacence ;
+// le bouton ⬡⬡ peut forcer ou défaire le lien (adj true / false).
+function adjOn(a, b, top) {
+  if (!a || !b || a.type !== "block" || b.type !== "block" || cat(a) !== "tiles" || cat(b) !== "tiles") return false;
+  var v = b._sm ? b._sm.adj : undefined;
+  if (v === true) return true; if (v === false) return false;
+  return !!top && !magnetOff() && src(a) !== "trade" && src(b) !== "trade";
+}
+function subList(l) { var sm = l._sm || {}, a = [sm.sub, sm.sub2].filter(Boolean); if (a.length > 1 && a[1] === "event") a.reverse(); return a; }
 function subParts(l, x, iw, h) {
   var sm = l._sm || {}, out = [], isT = cat(l) === "tiles";
   if (sm.cost && src(l) === "card") {
@@ -10988,7 +11086,9 @@ function subParts(l, x, iw, h) {
   }
   var subs = subList(l);
   if (subs.length) {
-    var ss = iw * (isT ? 0.5 : 0.67), sx = x + iw * (isT ? 0.725 : 0.63), sy = -iw * (isT ? 0.2 : 0.27);
+    // Session 2, point 74 : sur une tuile, position mesurée sur le modèle de Julien (tests/lot6/badge-espace-reference.png) :
+    // 45 % de la largeur, posé sur le coin haut droit de l'hexagone, sans dépasser au-dessus.
+    var ss = iw * (isT ? 0.45 : 0.67), sx = x + iw * (isT ? 0.77 : 0.63), sy = -iw * (isT ? 0.02 : 0.27);
     out.push({ k: "sub", sub: subs[0], x: sx, w: ss, y: sy, h: ss });
     if (subs[1]) {
       // Le second symbole se lit après le premier, à sa droite (il ne cache jamais le petit M€ du coût).
@@ -11045,6 +11145,11 @@ function smParts(l, h) {
     var step = sm.ov && n > 1 && !l.obg ? -iw / 3 : gap;
     for (var i = 0; i < n; i++) { if (i) x += step; parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw; }
   }
+  // Session 2, point 79 : « X » dans une tuile vide = une tuile qui vous appartient (convention fan).
+  if (sm.own && src(l) === "empty") {
+    var ip = parts.filter(function (p0) { return p0.k === "img"; })[0];
+    if (ip) { var xf = h * 0.55, xw1 = protoW("X", xf); parts.push({ k: "txt", s: "X", x: ip.x + (ip.w - xw1) / 2, w: xw1, size: xf }); }
+  }
   // Le symbole officiel dépasse à droite de l'icône : la rangée lui garde sa place.
   var mr = x; parts.forEach(function (p) { if (p.k === "sub") mr = Math.max(mr, p.x + p.w); });
   return { w: mr, parts: parts };
@@ -11053,7 +11158,7 @@ function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.heigh
 function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
   var sm = l._sm;
-  return smKind(l) === "mc" || smKind(l) === "vp" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || (l._inVP && (sm.n || 1) > 1);
+  return smKind(l) === "mc" || smKind(l) === "vp" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
 // Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
@@ -11160,11 +11265,14 @@ function boxOf(l) {
   ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid === l._sm.g) out = b; });
   return out;
 }
+// Petite boîte : pendant le glisser, les zones Baisse / Hausse débordent au-dessus et au-dessous pour rester faciles à viser (point 72).
+function prodMargin(b) { return b && b.type === "production" ? Math.max(6, Math.round((130 - (Number(b.height) || 130)) / 2)) : 6; }
 function prodBoxAt(x, y) {
   var list = ids(), hit = null;
   for (var i = list.length - 1; i >= 0 && !hit; i--) {
     var b = L(list[i]);
-    if (b && b.type === "production" && x >= b.x - 6 && x <= b.x + b.width + 6 && y >= b.y - 6 && y <= b.y + b.height + 6) hit = b;
+    var m = prodMargin(b);
+    if (b && b.type === "production" && x >= b.x - 6 && x <= b.x + b.width + 6 && y >= b.y - m && y <= b.y + b.height + m) hit = b;
   }
   return hit;
 }
@@ -11246,8 +11354,10 @@ function arrangeProd(box) {
   });
   box._deco = deco; box._px = box.x; box._py = box.y;
   // Limite baisse / hausse : entre la dernière ligne de baisse et la première de hausse.
-  box._splitRel = box._nNeg ? Math.round(top - box.y + box._nNeg * (lay.H * 1.22 + 2 * obgPad) - lay.H * 0.11 - obgPad)
-    : lay.lines.length ? Math.round(top - box.y + lay.H * 0.4) : null;   // pas encore de baisse : la moitié haute de la première ligne
+  // Session 2, point 72 : une seule sorte de ligne (que des baisses ou que des hausses) -> zones Baisse / Hausse moitié-moitié ;
+  // les deux sortes -> la limite passe entre les lignes.
+  box._splitRel = box._nNeg && lay.lines.length > box._nNeg ? Math.round(top - box.y + box._nNeg * (lay.H * 1.22 + 2 * obgPad) - lay.H * 0.11 - obgPad)
+    : null;
   if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
   followAsterisks();
 }
@@ -11414,15 +11524,15 @@ function drawHover(ctx) {
   }
   if (!pt) return;
   var b = prodBoxAt(pt.x, pt.y); if (!b) return;
-  var half = Math.round(splitY(b) - b.y), rest = b.height - half, top = pt.y < b.y + half;
+  var mg = prodMargin(b), half = Math.round(splitY(b) - b.y), rest = b.height - half, top = pt.y < b.y + half;
   ctx.save();
-  ctx.fillStyle = top ? "rgba(220,40,40,0.45)" : "rgba(220,40,40,0.18)"; ctx.fillRect(b.x, b.y, b.width, half);
-  ctx.fillStyle = top ? "rgba(40,170,60,0.18)" : "rgba(40,170,60,0.45)"; ctx.fillRect(b.x, b.y + half, b.width, rest);
+  ctx.fillStyle = top ? "rgba(220,40,40,0.45)" : "rgba(220,40,40,0.18)"; ctx.fillRect(b.x, b.y - mg, b.width, half + mg);
+  ctx.fillStyle = top ? "rgba(40,170,60,0.18)" : "rgba(40,170,60,0.45)"; ctx.fillRect(b.x, b.y + half, b.width, rest + mg);
   ctx.strokeStyle = "#ffffff"; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b.x, b.y + half); ctx.lineTo(b.x + b.width, b.y + half); ctx.stroke();
   var fs = Math.max(12, Math.min(20, Math.round(b.height / 6)));
   ctx.font = "bold " + fs + "px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
   ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
-  ctx.fillText("− Baisse", b.x + b.width / 2, b.y + Math.max(fs, half / 2)); ctx.fillText("+ Hausse", b.x + b.width / 2, b.y + half + rest / 2);
+  ctx.fillText("− Baisse", b.x + b.width / 2, b.y - mg + (half + mg) / 2); ctx.fillText("+ Hausse", b.x + b.width / 2, b.y + half + (rest + mg) / 2);
   ctx.restore();
 }
 
@@ -11497,6 +11607,8 @@ E.setSm = function (id, key, val) {
   var l = L(id); if (!l) return;
   ensureSm(l);
   if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
+  // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
+  if (key === "own" && val) astsOf(l).forEach(function (a) { if (a._ast && a._ast.h78 && !a._ast.rule) removeLayer(idOf(a)); });
   reflow(l); if (!boxOf(l) && !l._inReq && topRowOf(l)) E.layoutTopRows();
   E.refreshTexts(); fixDescription(); followAsterisks();
   drawProject(); saveToHistory();
@@ -11619,7 +11731,10 @@ E.updateStepper = function () {
     var subOk = !l._inReq && !l._inVP && (src(l) === "card" || src(l) === "city" || src(l) === "empty");
     if (subOk) btn("◉", "Symbole sur l’icône", function () { el._subOpen = !el._subOpen; el._key = ""; E.updateStepper(); }, !!(l._sm && (l._sm.sub || l._sm.cost)) || el._subOpen);
     // Deux tuiles collées = adjacence (HydroSol, Martian Natural Mechanics), points 61 et 64.
-    if (canSmart(l) && cat(l) === "tiles" && !inBoxOrReq && !l._inVP) btn("⬡⬡", "Collée à la tuile de gauche (adjacente)", function () { E.setSm(id, "adj", !(l._sm && l._sm.adj)); }, !!(l._sm && l._sm.adj));
+    var adjAct = !!(l._sm && (l._sm.adj === true || (l._sm.adj !== false && topRowOf(l) && !magnetOff())));
+    if (canSmart(l) && cat(l) === "tiles" && !inBoxOrReq && !l._inVP) btn("⬡⬡", "Collée à la tuile de gauche (adjacente)", function () { E.setSm(id, "adj", !adjAct); }, adjAct);
+    // Session 2, point 79 : tuile vide marquée d'un X = une de vos tuiles.
+    if (canSmart(l) && src(l) === "empty" && !l._inVP) btn("X", "Tuile vous appartenant (X dans la tuile)", function () { E.setSm(id, "own", !(l._sm && l._sm.own)); }, !!(l._sm && l._sm.own));
     if (astBtnOk(l)) btn("✱", astsOf(l).length ? "Retirer l’astérisque" : "Ajouter une astérisque (puis choisir sa règle)", function () { E.toggleAst(id); }, astsOf(l).length > 0);
     if (subOk && el._subOpen) {
       var cur = subList(l);
@@ -11724,6 +11839,7 @@ function tileNoun(l, n) {
   var s = src(l), sub = l._sm && l._sm.sub === "space" && s === "city", moon = l._sm && l._sm.sub === "moon" ? " SUR LA LUNE" : "";
   if (s === "city_or_special") return n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : "une TUILE SPÉCIALE OU CITÉ";
   // Tuile vide / tuile « ? » : n'importe quelle tuile (Ingrid, Red Tourism Wave, HydroSol…), session 2 points 61 et 64.
+  if (s === "empty" && l._sm && l._sm.own) return (n > 1 ? n + " de vos tuiles" : "une de vos tuiles") + moon;
   if (s === "empty" || s === "any_tile") return (n > 1 ? n + " tuiles" : "une tuile") + moon;
   if (moon) return (TILE_FR[s] ? (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]) : (n > 1 ? n + " tuiles" : "une tuile")) + moon;
   var t2;
@@ -11764,7 +11880,7 @@ function cardSub(l, n) {
     out = adj.map(function (b) { return b.adj; }).join("") + sans.map(function (b) { return b.sans; }).join("");
     if (avec.length) out += " avec " + joinFr(avec.map(function (b) { return b.avec; }));
   }
-  if (sm.cost) out += (out.indexOf(" avec") >= 0 ? " et" : "") + " ayant un coût de base de " + sm.cost + " M€ ou " + (sm.costLe ? "moins" : "plus");
+  if (sm.cost) out += " ayant un coût de base de " + sm.cost + " M€ ou " + (sm.costLe ? "moins" : "plus");
   return out;
 }
 function tagName(s) { return s === "multitag" ? "différent" : TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
@@ -11776,7 +11892,7 @@ function sameKey(l) {
   // Session 2, point 53 : deux cartes avec des symboles, un coût minimal, « payable avec » ou une valeur X
   // différents ne sont jamais regroupées.
   var sm = l._sm || {};
-  return [cat(l), src(l), !!sm.neg, !!sm.pos, !!l.obg, r ? r.rule : "", sm.sub || "", sm.sub2 || "", sm.subOr ? 1 : 0, sm.cost || "", sm.costLe ? 1 : 0, sm.pay || "", sm.x || "", sm.adj ? 1 : 0].join("|");
+  return [cat(l), src(l), !!sm.neg, !!sm.pos, !!l.obg, r ? r.rule : "", sm.sub || "", sm.sub2 || "", sm.subOr ? 1 : 0, sm.cost || "", sm.costLe ? 1 : 0, sm.pay || "", sm.x || "", sm.adj ? 1 : 0, sm.own ? 1 : 0].join("|");
 }
 function mergeSame(list) {
   var out = [], seen = {};
@@ -11794,8 +11910,11 @@ function tagPerPhrase(tg) {
   var t0 = tg[0], k = nOf(t0);
   if (tg.every(function (t3) { return src(t3) === "multitag"; }))
     return k > 1 ? " par groupe de " + k + " badges différents que vous avez en jeu" : " pour chaque badge différent que vous avez en jeu";
+  // Session 2, point 83 : plusieurs badges identiques après le « / » = un groupe (« par groupe de 3 badges Radioactif »).
+  var tgAll = tg;
+  if (tg.length > 1 && tg.every(function (t3) { return src(t3) === src(t0); })) { k = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0); tg = [t0]; }
   var nm = joinFr(tg.map(function (t3) { return tagName(src(t3)); }), "ou");
-  var owner = tg.some(function (t3) { return t3.obg; }) ? "en jeu" : "en votre possession", extra = "";
+  var owner = tgAll.some(function (t3) { return t3.obg; }) ? "en jeu" : "en votre possession", extra = "";
   tg.forEach(function (t3) { var r = astRule(t3); if (!r) return; if (r.m === "owner") owner = r.rule; else extra += " " + r.rule; });
   return (k > 1 ? " par groupe de " + k + " badges " + nm + " " : " pour chaque badge " + nm + " ") + owner + extra;
 }
@@ -11821,7 +11940,8 @@ function clauseBase0(l, nOverride) {
   if (s === "cathedral" && !neg) { var ct = n > 1 ? n + " Cathédrales dans des Cités" : "une Cathédrale dans une Cité"; return { imp: "Construisez " + ct, inf: "construire " + ct }; }
   if (c === "resources" || s === "megacredit") {
     var q = qtyL(l, n) + payNote(l);
-    if (s === "TR") return { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
+    // Session 2, point 82 : NT précédé d'un « − » = « Diminuez votre NT de N » (formule officielle).
+    if (s === "TR") return neg ? { imp: "Diminuez votre NT de " + n, inf: "diminuer votre NT de " + n } : { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
     if (neg) return other ? { imp: "Retirez jusqu’à " + q + " à n’importe quel joueur", inf: "retirer jusqu’à " + q + " à n’importe quel joueur" }
       : CARD_RES[s] ? { imp: "Retirez " + q + " de cette carte", inf: "retirer " + q + " de cette carte" } : { imp: "Perdez " + q, inf: "perdre " + q };
     // Cartes en fond rouge : ce sont tous vos adversaires qui piochent (Sponsored Academies, point 7).
@@ -11936,8 +12056,8 @@ function topRows() {
   }).sort(function (a, b) { return a.y - b.y; });
   var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
   ids().forEach(function (id) {
-    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l)) || (l._sm && l._sm.g) || l._inReq) return;
-    if (l._inVP) return;
+    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    if (l._inVP || (isBarG(l) && boxOf(l))) return;
     var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
     rows.forEach(function (rw) { var d = Math.abs(cy - (rw.a.y + rw.a.height / 2)); if (d < 75 && (!best || d < best.d)) best = { rw: rw, d: d }; });
     // Une icône déjà rangée dans une rangée y reste, même sur sa deuxième ligne (point 51).
@@ -11954,6 +12074,8 @@ function topRows() {
   return rows;
 }
 E.topRows = function () { return topRows(); };
+// « / » posé dans une rangée d'effet (session 2, point 71) : rangé et mis à l'échelle avec les icônes, sans texte propre.
+function isBarG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"); }
 function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }
 function verbMerge(list) {
   // « Gagnez 2 plantes » + « Gagnez 1 acier » -> « Gagnez 2 plantes et 1 acier »
@@ -11965,9 +12087,17 @@ function verbMerge(list) {
   });
   return out.map(function (o) { return o.v + " " + joinFr(o.rest); });
 }
+// Session 2, point 77 : « Gagnez 5 plantes ou 4 aciers » : le verbe n'est pas répété après « ou » quand c'est le même
+// (les cartes officielles ne le répètent que s'il change : « Ajoutez 1 astéroïde… OU gagnez… »).
+function orJoin(prev, prevLast, next) {
+  var nv = next.split(" ")[0];
+  if (prevLast && nv.toLowerCase() === String(prevLast).toLowerCase() && next.length > nv.length + 1) return prev + " ou " + next.slice(nv.length + 1);
+  return prev + " ou " + low(next);
+}
+function lastVerbOf(list) { var t = list[list.length - 1] || ""; return t.split(" ")[0]; }
 // Suite de clauses avec les « OU » posés entre les icônes (point 27) : « gagnez 1 plante ou ajoutez 1 microbe… ».
 function clauseRuns(items, form, glue) {
-  var runs = [[]], ors = [];
+  var runs = [[]], ors = [], lv = "";
   mergeSame(items).forEach(function (e) {
     if (isOrL(e.l)) { if (runs[runs.length - 1].length) { runs.push([]); ors.push(true); } return; }
     var c = clauseFor(e.l, e.n); if (c && c[form]) runs[runs.length - 1].push(c[form]);
@@ -11975,8 +12105,8 @@ function clauseRuns(items, form, glue) {
   var out = "";
   runs.forEach(function (r, i) {
     if (!r.length) return;
-    var t = verbMerge(r).map(function (x, j) { return j ? low(x) : x; }).join(glue || " et ");
-    out = out ? out + " ou " + low(t) : t;
+    var vm = verbMerge(r), t = vm.map(function (x, j) { return j ? low(x) : x; }).join(glue || " et ");
+    out = out ? orJoin(out, lv, t) : t; lv = lastVerbOf(vm);
   });
   return out;
 }
@@ -12002,7 +12132,7 @@ function actionCost(left) {
 }
 function isMcL(l) { return !!(l && l.type === "block" && smKind(l) === "mc"); }
 function rowText(rw) {
-  var left = rw.left.filter(function (l) { return !isOrL(l); }), right = rw.right, realR = right.filter(function (l) { return !isOrL(l); });
+  var left = rw.left.filter(function (l) { return !isOrL(l) && !isBarG(l); }), right = rw.right.filter(function (l) { return !isBarG(l); }), realR = right.filter(function (l) { return !isOrL(l); });
   if (!realR.length && !left.length) return "";
   // « ressource = valeur » (Stormcraft, Carbon Nanosystems, point 31)
   if (rw.kind === "equals") {
@@ -12038,6 +12168,12 @@ function rowText(rw) {
     else trig = "Lorsque vous jouez un badge " + nm;
     if (rl && rl.rule) trig += ", " + rl.rule;
   } else if (left.length) {
+    // Session 2, point 80 : paire de tuiles collées. On pose la tuile de droite (à côté du « : »), sauf si seule celle de
+    // gauche a le fond rouge (HydroSol) ; l'autre est la voisine. Tuile vide rouge en voisine = Martian Natural Mechanics.
+    var pairNb = null, pl0 = left[0], pl1 = left[1];
+    if (left.length === 2 && adjOn(pl0, pl1, true) && !((src(pl1) === "empty" || src(pl1) === "any_tile") && pl1.obg && !pl0.obg)) {
+      if (pl0.obg && !pl1.obg) { pairNb = pl1; } else { pairNb = pl0; left = [pl1, pl0]; }
+    }
     var l0 = left[0], c0 = cat(l0), s0 = src(l0);
     if (c0 === "tiles" && (s0 === "empty" || s0 === "any_tile")) {
       // Tuile vide ou « ? » : n'importe quelle tuile (Adamas, Martian Natural Mechanics), session 2 point 61.
@@ -12057,7 +12193,11 @@ function rowText(rw) {
     if (tr0 && tr0.rule && (tr0.m || "after") === "after" && trig.toUpperCase().indexOf(tr0.rule.toUpperCase()) < 0) trig += " " + tr0.rule;
     // Deux tuiles collées (adjacence, points 61 et 64) : HydroSol « … est placée à côté d’une de vos tuiles » ;
     // seconde tuile vide en rouge (Martian Natural Mechanics) : « … par tuile adjacente ».
-    var adjT = left[1] && cat(left[1]) === "tiles" && left[1]._sm && left[1]._sm.adj ? left[1] : null;
+    var adjT = pairNb ? null : (left[1] && adjOn(left[0], left[1], true) ? left[1] : null);
+    if (pairNb) {
+      var sn = src(pairNb), own = pairNb._sm && pairNb._sm.own;
+      trig += " adjacente à " + (sn === "empty" && own ? "une de vos tuiles" : (sn === "empty" || sn === "any_tile") ? (pairNb.obg ? "une tuile d’un ADVERSAIRE" : "une tuile") : tileNoun(pairNb, 1));
+    }
     if (adjT) {
       var sa = src(adjT);
       if ((sa === "empty" || sa === "any_tile") && adjT.obg) perAdj = " par tuile adjacente";
@@ -12133,12 +12273,13 @@ function bodyClauses(rows) {
     var c = clauseFor(l, e.n); if (!c) continue;
     runs[runs.length - 1].push(withPer(e, c).imp);
   }
-  var out = [];
+  var out = [], lvB = "";
   runs.forEach(function (r, i) {
     if (!r.length) return;
     var m = verbMerge(r);
-    if (i && out.length) { out[out.length - 1] += " ou " + low(m[0]); out = out.concat(m.slice(1)); }
+    if (i && out.length) { out[out.length - 1] = orJoin(out[out.length - 1], lvB, m[0]); out = out.concat(m.slice(1)); }
     else out = out.concat(m);
+    lvB = lastVerbOf(m);
   });
   return out;
 }
@@ -12148,6 +12289,7 @@ function perPhrase(per) {
   if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
   var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
   // « / tuile vide » : Hermetic Order of Mars ; « / tuile ? » : chacune de vos tuiles (points 61 et 64).
+  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles en votre possession" : " pour chaque tuile en votre possession";
   if (s0 === "empty") return red ? " pour chaque ZONE VIDE ADJACENTE À UNE TUILE" : " pour chaque ZONE VIDE ADJACENTE À VOS TUILES";
   if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "en votre possession") : " pour chaque tuile " + (red ? "en jeu" : "en votre possession");
   var one = s0 === "city_or_special" ? "TUILE SPÉCIALE OU CITÉ" : TILE_FR[s0] ? "tuile " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonie" : "tuile spéciale";
@@ -12181,7 +12323,7 @@ function effectTexts() {
 }
 function orText() { return ids().map(L).filter(function (l) { return l && l.type === "text" && l.role === "or"; })[0] || null; }
 E.refreshTexts = function (force) {
-  if (E.quiet || !vertical()) return false;
+  if (E.quiet || !vertical() || (magnetOff() && !force)) return false;
   var changed = false, r = roles(), d = r.description ? L(r.description) : null;
   if (d && (force || isAutoable(d, "description"))) {
     var full = E.generateDescription(); SHORT = true; var sh = E.generateDescription(); SHORT = false;
@@ -12445,7 +12587,7 @@ function astRemoved(t, rule) {
 }
 // Fond rouge mis / retiré sur une carte piochée : l'astérisque « TOUS VOS ADVERSAIRES PIOCHENT » suit.
 function syncCardObg(l) {
-  if (!l || src(l) !== "card" || l._inReq || boxOf(l) || !vertical()) return;
+  if (magnetOff() || !l || src(l) !== "card" || l._inReq || boxOf(l) || !vertical()) return;
   var a = astsOf(l)[0];
   if (l.obg && !a) addAstWithRule(l, AST_CARD_OPP);
   else if (!l.obg && a && a._ast.rule === AST_CARD_OPP) { removeLayer(idOf(a)); reflowFor(l); }
@@ -12458,13 +12600,24 @@ function addAstWithRule(l, rule) {
   var al = L(idOf(a)); if (al && al._ast) { al._ast.rule = rule; al._ast.m = rule === AST_CARD_OPP ? "sentence" : "after"; l._astRule = rule; }
   if (keepSel && L(keepSel)) { deselectAll(); selectId(keepSel); }
 }
+// Session 2, point 78 : « M€ / tuile vide » = Ordre Hermétique de Mars, Vague de tourisme rouge : l'astérisque officielle suit la tuile
+// (elle renvoie à « ZONE VIDE ADJACENTE À VOS TUILES », déjà écrit par la description).
+function emptyAfterBar(l) {
+  if (!l || cat(l) !== "tiles" || src(l) !== "empty" || boxOf(l) || l._inReq || (l._sm && l._sm.own)) return false;
+  var r = rectOf(l), cy = r.y + r.h / 2;
+  return ids().map(L).some(function (b) {
+    if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b)) return false;
+    var br = rectOf(b); return Math.abs(br.y + br.h / 2 - cy) < Math.max(40, r.h * 0.5) && br.x + br.w <= r.x + 12 && r.x - (br.x + br.w) < 70;
+  });
+}
 function autoAsteriskFor(id) {
-  var l = L(id); if (!l || !vertical()) return;
-  if (!autoAstRule(l) || astsOf(l).length) return;
+  var l = L(id); if (!l || !vertical() || magnetOff()) return;
+  if ((!autoAstRule(l) && !emptyAfterBar(l)) || astsOf(l).length) return;
   var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
-  var keepSel = selectedLayerId;
+  var keepSel = selectedLayerId, h78 = !autoAstRule(l);
   E.quiet = true; var a = addBlock(ai); E.quiet = false;
   attachAsterisk(idOf(a), l);
+  var al0 = L(idOf(a)); if (h78 && al0 && al0._ast) al0._ast.h78 = true;
   if (keepSel && L(keepSel)) { deselectAll(); selectId(keepSel); }
 }
 // Règle d'astérisque appliquée à la phrase d'une icône.
@@ -12540,7 +12693,10 @@ function updateAstMenu() {
 // le texte d'action / d'effet reste en 28 et passe dessous ; s'il manque de la place, icônes ET texte rapetissent un peu.
 // Session 2, point 55 : d'abord les icônes jusqu'à 75 %, puis l'interligne 4 -> 0, puis le texte jusqu'à 22 avec les icônes jusqu'à 60 %.
 var TOP_STEPS = [[1, 28, 4], [0.92, 28, 4], [0.85, 28, 4], [0.8, 28, 4], [0.75, 28, 4], [0.75, 28, 2], [0.75, 28, 0], [0.72, 27, 0], [0.7, 26, 0],
-  [0.67, 25, 0], [0.65, 24, 0], [0.62, 23, 0], [0.6, 22, 0], [0.55, 22, 0], [0.5, 22, 0]];
+  [0.67, 25, 0], [0.65, 24, 0], [0.62, 23, 0], [0.6, 22, 0], [0.55, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
+// Version « Grandes icônes » des rangées du haut : le texte rapetisse avant les icônes (point 70).
+var TOP_STEPS_BIG = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
+  [0.8, 22, 0], [0.75, 22, 0], [0.7, 22, 0], [0.6, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
 function topRowOf(l) { var rows = topRows(); for (var i = 0; i < rows.length; i++) if (rows[i].left.indexOf(l) >= 0 || rows[i].right.indexOf(l) >= 0) return rows[i]; return null; }
 function topTextFor(rows) {
   // Chaque texte d'effet / d'action appartient à la rangée juste au-dessus de lui.
@@ -12559,24 +12715,36 @@ function hasPlus(l) { return !!(l && ((l._sm && l._sm.pos) || (l.type === "produ
 // - une partie droite trop longue passe sur deux lignes (Neptunian Power Consultants : « − 5 M€ » puis « + boîte + ressource ») ;
 // - une icône (ou une flèche) déplacée à la main reste où on l'a lâchée, jusqu'au prochain « Harmoniser ».
 E.layoutTopRows = function () {
-  var bt = BLUE_TOP[E.templateName()]; if (!bt) return;
+  var bt = BLUE_TOP[E.templateName()]; if (!bt || magnetOff()) return;
   var rows = topRows(); if (!rows.length) return;
   var txts = topTextFor(rows), dual = rows.length > 1, baseH = dual ? 66 : 80;
-  var uf = Math.min.apply(null, rows.map(function (rw) { return rw.a._rowF || 1; }));
+  // Session 2, point 70 : les 10 versions d'« Harmoniser » changent aussi les rangées du haut des cartes bleues.
+  var MV = hm(), STEPS = MV.big ? TOP_STEPS_BIG : TOP_STEPS;
+  var modeF = MV.big ? 1.12 : MV.compact ? 0.8 : MV.textFirst ? 0.86 : MV.above ? 0.92 : 1;
+  var uf = Math.min.apply(null, rows.map(function (rw) { return rw.a._rowF || 1; })) * modeF;
   function wOf(l) { return l.width + (l.obg ? 2 * (Number(l.obgSize) || 6) : 0) + astW(l) + preW(l); }
-  function gapOf(a, b, gap) { return (b && b._sm && b._sm.adj && cat(a) === "tiles" && cat(b) === "tiles") ? 0 : gap; }
+  function gapOf(a, b, gap) { return adjOn(a, b, true) ? 0 : (isBarG(a) || isBarG(b)) ? Math.round(gap * 0.45) : gap; }
   function lineW(list, gap) { var w = 0; list.forEach(function (l, i) { w += wOf(l) + (i ? gapOf(list[i - 1], l, gap) : 0); }); return w; }
   function sizeAll(H) {
     rows.forEach(function (rw) {
       rw.left.concat(rw.right).forEach(function (l) {
         if (l.type === "production") { if (l._H !== H) { l._H = H; arrangeProd(l); } }
         else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
+        else if (isBarG(l)) { l.height = Math.round(H * 0.75); l.width = Math.max(4, Math.round(l.height * 17 / 69)); }
         else { ensureSm(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); }
       });
+      // Session 2, points 69 et 71 : flèche, deux-points et « = » suivent la taille des icônes de la rangée
+      // (tailles officielles 116×55, 11×55 et 46×30 pour une icône de 92).
+      var a = rw.a, off = { arrow: [116, 55], colon: [11, 55], equals: [46, 30] }[src(a)];
+      if (off && !a._man) {
+        var acy = a.y + a.height / 2, acx = a.x + a.width / 2;
+        a.height = Math.max(6, Math.round(off[1] * H / 92)); a.width = Math.max(4, Math.round(off[0] * H / 92));
+        a.y = Math.round(acy - a.height / 2); a.x = Math.round(acx - a.width / 2);
+      }
     });
   }
-  function plan(H) {
-    var gap = Math.round(H * 0.18), agap = Math.round(H * 0.22), out = [];
+  function plan(H, noSplit) {
+    var gap = Math.round(H * 0.18 * (MV.gapF || 1)), agap = Math.round(H * 0.22 * (MV.gapF ? Math.sqrt(MV.gapF) : 1)), out = [];
     rows.forEach(function (rw) {
       var left = rw.left.filter(function (l) { return !l._man; }), right = rw.right.filter(function (l) { return !l._man; });
       var Lw = left.length ? lineW(left, gap) + agap : agap, r1 = right, r2 = [];
@@ -12587,22 +12755,34 @@ E.layoutTopRows = function () {
         if (k < 0) k = nept ? 1 : Math.ceil(right.length / 2);
         r1 = right.slice(0, k); r2 = right.slice(k);
       }
-      if (nept) split();
-      var Rw = Math.max(lineW(r1, gap), lineW(r2, gap)) + agap;
-      if (!nept && right.length > 1 && Lw + rw.a.width + Rw > 650) { split(); Rw = Math.max(lineW(r1, gap), lineW(r2, gap)) + agap; }
+      // Session 2, point 68 : la partie droite reste sur une seule ligne tant qu'elle tient ; sinon elle passe sur deux lignes
+      // (coupure avant le « + », ou après le « − M€ » de Neptunian Power Consultants).
+      var Rw = lineW(right, gap) + agap;
+      if (!noSplit && right.length > 1 && (Lw + rw.a.width + Rw > 650 || (MV.above && right.length > 2))) { split(); Rw = Math.max(lineW(r1, gap), lineW(r2, gap)) + agap; }
       var hMax = H; rw.left.concat(rw.right).forEach(function (l) { if (!l._man) hMax = Math.max(hMax, l.height); });
       out.push({ rw: rw, left: left, r1: r1, r2: r2, Lw: Lw, Rw: Rw, gap: gap, agap: agap, hMax: hMax });
     });
     return out;
   }
-  for (var k = 0; k < TOP_STEPS.length; k++) {
-    var H = Math.round(baseH * TOP_STEPS[k][0] * uf);
+  // Une ligne si elle tient à l'une des tailles prévues ; sinon seulement, la partie droite passe sur deux lignes.
+  var oneLine = false;
+  for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && !oneLine; k0++) {
+    var H0 = Math.round(baseH * STEPS[k0][0] * uf); sizeAll(H0);
+    oneLine = plan(H0, true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; });
+  }
+  if (MV.above) oneLine = false;
+  for (var k = 0; k < STEPS.length; k++) {
+    var H = Math.round(baseH * STEPS[k][0] * uf);
     sizeAll(H);
-    var P = plan(H), maxL = 0, maxR = 0, tooWide = false;
+    var P = plan(H, oneLine), maxL = 0, maxR = 0, tooWide = false;
     P.forEach(function (q) { maxL = Math.max(maxL, q.Lw); maxR = Math.max(maxR, q.Rw); if (q.Lw + q.rw.a.width + q.Rw > 660) tooWide = true; });
-    if (tooWide && k < TOP_STEPS.length - 1) continue;
-    // Axe commun des flèches / deux-points : le bloc le plus large de chaque côté reste dans la carte, l'ensemble centré.
+    if (tooWide && k < STEPS.length - 1) continue;
+    // Axe commun des flèches / deux-points : le bloc le plus large de chaque côté reste dans la carte, l'ensemble centré
+    // (versions « Icônes à gauche » / « à droite » : le bloc est calé sur un bord).
     var axis = Math.round(413 + (maxL - maxR) / 2);
+    var aw2 = rows[0].a.width / 2;
+    if (MV.align === "left") axis = Math.round(Math.min(axis, SIDE_L - 20 + maxL + aw2));
+    else if (MV.align === "right") axis = Math.round(Math.max(axis, SIDE_R + 20 - maxR - aw2));
     var allFit = true;
     P.forEach(function (q, i) {
       var rw = q.rw, a = rw.a, cy0 = a.y + a.height / 2;
@@ -12635,7 +12815,7 @@ E.layoutTopRows = function () {
       if (t2._frame) { fitFrame(t2); return; }   // encadré réglé à la main : limite stricte, le texte coule dedans (point 58)
       var next = rows[i + 1], limit = next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
-      t2.height = TOP_STEPS[k][1]; t2.lineSpace = TOP_STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = 640; delete t2._flow;
+      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = 640; delete t2._flow;
       var top = rowBottom + 6;
       t2.y = Math.round(top + t2.height * 0.75);
       var b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2);
@@ -12655,7 +12835,7 @@ E.layoutTopRows = function () {
       if (b.y + b.h > limit) allFit = false;
     });
     followAsterisks();
-    if (allFit || k === TOP_STEPS.length - 1) break;
+    if (allFit || k === STEPS.length - 1) break;
   }
 };
 
@@ -12716,7 +12896,12 @@ E.harmonize = function (delta) {
   if (body.length) relayoutAuto();
   followAsterisks();
   // 3) Description en 28, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
-  if (r.description) harmoDescription(L(r.description), r.description); else { applyBodyF(1); relayoutAuto(); }
+  if (r.description) harmoDescription(L(r.description), r.description);
+  else {
+    // Sans description : les icônes rapetissent jusqu'à tenir dans la carte (point 81).
+    var fs0 = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2];
+    for (var q0 = 0; q0 < fs0.length; q0++) { applyBodyF(fs0[q0]); relayoutAuto(); followAsterisks(); if (layoutViable(null)) break; }
+  }
   // Textes d'action / d'effet dans un cadre réglé à la main : le cadre se recentre sous sa rangée (point 8).
   if (whole) effectTexts().forEach(function (t2) { if (t2._frame) centerFrameAt(t2, 413, null); });
   arrangeReq(); E.layoutFlavor();
@@ -12738,17 +12923,16 @@ E.harmoVersion = function (dir) {
   var before = layoutSig(), start = hmIndex(), m = start;
   E._silentHarmo = true;
   try {
-    for (var k = 0; k < 10; k++) {
-      m = ((m - 1 + dir + 10) % 10) + 1;
-      b._hmode = m; groupSelection = []; selectedLayerId = null;
-      E.harmonize(0);
-      if (layoutSig() !== before || m === start) break;
-    }
+    // Session 2, points 70 et 81 : toujours 10 versions, on avance d'un cran à chaque clic (jamais de saut de 1 à 10).
+    m = ((m - 1 + dir + 10) % 10) + 1;
+    b._hmode = m; groupSelection = []; selectedLayerId = null;
+    E.harmonize(0);
   } finally { E._silentHarmo = false; }
   updateHarmoLabel();
   toast("Version " + hmIndex() + "/10 : " + hm().n);
 };
 function updateHarmoLabel() {
+  updateMagnetBtn();
   var lab = $("harmo-ver"); if (!lab) return;
   lab.textContent = hmIndex() + "/10"; lab.title = "Version de mise en page : " + hm().n;
 }
@@ -12787,6 +12971,8 @@ function buildHarmoBar() {
   b("▶", "Version suivante de la mise en page (jusqu’à 10 : équilibrée, grandes icônes, icônes à gauche…)", function () { E.harmoVersion(1); });
   b("−", "Icônes un peu plus petites", function () { E.harmonize(-1); });
   b("+", "Icônes un peu plus grandes", function () { E.harmonize(1); });
+  var mg = b("🧲 Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
+  updateMagnetBtn();
   var wrap = $("canvas-main-wrap") || document.body; wrap.appendChild(bar);
 }
 
@@ -12873,6 +13059,22 @@ function setupResources() {
   sortResources();
 }
 
+// Boutons cliqués exprès : ils agissent même quand l'aimant est coupé (point 73).
+["harmonize", "harmoVersion", "changeN", "toggleSm", "setSm", "pickSub", "setSubs", "toggleAst"].forEach(function (n) { if (typeof E[n] === "function") E[n] = explicitly(E[n]); });
+E.toggleMagnet = function () {
+  var b = aLayers.dragdropdiv0; if (!b) return;
+  if (b._magOff) delete b._magOff; else b._magOff = true;
+  updateMagnetBtn(); saveToHistory();
+  toast(b._magOff ? "Aimant coupé : plus rien ne bouge ni ne s’écrit tout seul. Harmoniser et la barre sous une icône marchent toujours." : "Aimant remis : placement et textes automatiques.");
+};
+function updateMagnetBtn() {
+  var x = $("magnet-btn"); if (!x) return;
+  var off = !!(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._magOff);
+  x.textContent = off ? "🧲 Aimant coupé" : "🧲 Aimant";
+  x.style.background = off ? "#c62828" : ""; x.style.color = off ? "#fff" : "";
+  x.title = off ? "Aimant coupé : rien n’est automatique. Clique pour remettre le placement et les textes automatiques." : "Coupe tout ce qui est automatique (placement, aimantation, tailles, textes écrits tout seuls…) pour reprendre la main";
+}
+E.updateMagnetBtn = updateMagnetBtn;
 function init() {
   wrapReqButtons();
   setupResources();
