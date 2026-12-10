@@ -228,6 +228,14 @@ body {
 #sm-stepper button:hover { background: #5a6472; }
 #sm-stepper button.on { background: #c0392b; }
 #sm-stepper .sm-n { min-width: 34px; text-align: center; font-weight: bold; }
+/* Session 2, points 20 à 32 : bonhomme rouge (autre joueur), menus compacts, rangée « symbole sur l'icône » */
+#sm-stepper { flex-wrap: wrap; justify-content: center; max-width: 360px; }
+#sm-stepper button svg { width: 14px; height: 16px; vertical-align: middle; fill: #e0412f; }
+#sm-stepper button.on svg { fill: #fff; }
+#sm-stepper button img { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; }
+#sm-stepper select { height: 24px; border: none; border-radius: 12px; background: #444b55; color: #fff; font-size: 12px; padding: 0 4px; cursor: pointer; }
+#sm-stepper .sm-sep { width: 1px; height: 18px; background: #5a6472; margin: 0 1px; }
+#sm-stepper .sm-row { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding-top: 4px; border-top: 1px solid #444b55; margin-top: 2px; }
 .sb-icon .sb-sub-btn {
   position: absolute; right: 2px; bottom: 2px; min-width: 18px; max-width: none; height: 16px; padding: 0 4px;
   border-radius: 8px; background: var(--rust); color: #fff; font-size: 10px; line-height: 16px;
@@ -1841,7 +1849,7 @@ var blockList = [
   {putUnder:"tiles",            text:"",                      src:"greenery_no_O2", otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"greenery",  otherbg:"tiles_otherbg"},
   {putUnder:"tiles",            text:"",                      src:"ocean",     otherbg:"tiles_otherbg"},
-  {putUnder:"tiles",            text:"",                      src:"off-world_city", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles",            text:"",                      src:"off-world_city", otherbg:"tiles_otherbg", noMenu:true},
   {putUnder:"tiles",            text:"",                      src:"special",   otherbg:"tiles_otherbg", folderOwner:"special_tiles"},
   {putUnder:"tiles",            text:"",                      src:"trade",    otherbg:"tiles_colony_otherbg"},
   {putUnder:"VPs",              text:"VP 1/",                 src:"1_for"},
@@ -1937,7 +1945,16 @@ var blockList = [
   // Lot 3 (2026-12-07)
   {putUnder:"tiles",            text:"",                      src:"colony_tile", folder:"colonies", defW:168, defH:84},
   {putUnder:"misc",             text:"",                      src:"red_cross",   defW:80, defH:80},
-  {putUnder:"misc",             text:"",                      src:"swap_arrows", defW:96, defH:80}
+  {putUnder:"misc",             text:"",                      src:"swap_arrows", defW:96, defH:80},
+  // Lot 4 (2026-12-10, session 2 points 31 à 41)
+  {putUnder:"resources",        text:"",                      src:"disease",       otherbg:"res_otherbg"},
+  {putUnder:"resources",        text:"",                      src:"graphene",      otherbg:"res_otherbg"},
+  {putUnder:"resources",        text:"",                      src:"power_heat",    otherbg:"res_otherbg"},
+  {putUnder:"resources",        text:"",                      src:"diverse",       otherbg:"res_otherbg"},
+  {putUnder:"resources",        text:"",                      src:"hydroelectric", otherbg:"res_otherbg"},
+  {putUnder:"tiles",            text:"",                      src:"city_or_special", otherbg:"tiles_otherbg"},
+  {putUnder:"misc",             text:"",                      src:"equals", defW:46, defH:30},
+  {putUnder:"misc",             text:"",                      src:"or",     defW:61, defH:38}
 ];
 
 var hiddenImage = {};
@@ -2966,7 +2983,7 @@ function drawProduction(ctx, layer) {
   ctx.fillRect(xpos,             ypos + height - border, width,  border);
   ctx.fillRect(xpos,             ypos,             border, height);
   ctx.fillRect(xpos + width - border, ypos,        border, height);
-  if (window.TMErgo && layer._deco) TMErgo.drawProdDeco(ctx, layer);
+  if (window.TMErgo && (layer._deco || layer._sign)) TMErgo.drawProdDeco(ctx, layer);
 }
 
 function drawEffect(ctx, layer) {
@@ -3187,6 +3204,8 @@ function _registerBlockInMenu(idx) {
 
   // menuSection : bouton rangé dans une autre section que son dossier d'image (ex. M€ dans Ressources).
   var container = document.getElementById(bl.menuSection || bl.putUnder);
+  // noMenu : bloc gardé pour les anciens projets, mais plus proposé dans la barre latérale.
+  if (bl.noMenu) icon.style.display = "none";
   if (bl.folder) {
     // Rangé dans un sous-dossier : n'encombre pas la section principale.
     var fgrid = _getSubFolder(bl.folder, bl.putUnder);
@@ -5890,24 +5909,26 @@ function applyLangToBlockList() {
           heat:'Chaleur', microbe:'Microbe', plant:'Plante', power:'Énergie',
           radiation:'Radiation', science:'Science', steel:'Acier', titanium:'Titane',
           TR:'NT', wild:'Joker', asteroid:'Astéroïde', ore:'Minerai',
-          card_corp:'Carte Corporation', card_prelude:'Carte Prélude' },
+          card_corp:'Carte Corporation', card_prelude:'Carte Prélude',
+          disease:'Maladie', graphene:'Graphène', power_heat:'Énergie ou chaleur', diverse:'Types différents', hydroelectric:'Hydroélectrique' },
     en: { animal:'Animal', card:'Card', data:'Data', fighter:'Fighter', floater:'Floater',
           heat:'Heat', microbe:'Microbe', plant:'Plant', power:'Power',
           radiation:'Radiation', science:'Science', steel:'Steel', titanium:'Titanium',
           TR:'TR', wild:'Wild', asteroid:'Asteroid', ore:'Ore',
-          card_corp:'Corporation card', card_prelude:'Prelude card' }
+          card_corp:'Corporation card', card_prelude:'Prelude card',
+          disease:'Disease', graphene:'Graphene', power_heat:'Power or heat', diverse:'Different types', hydroelectric:'Hydroelectric' }
   };
   var tileNames = {
     fr: { city:'Cité', colony:'Colonie', empty:'Vide', greenery_no_O2:'Forêt sans O₂',
           greenery:'Forêt', ocean:'Océan', 'off-world_city':'Cité hors-monde',
           special:'Spéciale', special_antenna:'Antenne', trade:'Commerce',
           sp_bio_fertilizer:'Usine de bio-engrais', sp_capital:'Capitale', sp_commercial_district:'Quartier commercial', sp_ecological_zone:'Zone écologique', sp_industrial_center:'Centre industriel', sp_lava_flows:'Fleuves de lave', sp_natural_preserve:'Préservation de la nature', sp_crater:'Cratère', sp_mining_area:'Carrière', sp_mohole_area:'Zone de Mohole', sp_nuclear_zone:'Zone nucléaire', sp_ocean_farm:'Ferme océanique', sp_ocean_sanctuary:'Sanctuaire océanique', sp_oceanic_city:'Cité océanique', sp_solar_farm:'Ferme solaire', sp_restricted_area:'Zone interdite', sp_erosion:'Érosion', sp_dust_storm:'Tempête',
-          mars_space:'Case de Mars', mars_space_group3:'Groupe de 3 cases', colony_tile:'Tuile colonie' },
+          mars_space:'Case de Mars', mars_space_group3:'Groupe de 3 cases', colony_tile:'Tuile colonie', city_or_special:'Cité ou spéciale' },
     en: { city:'City', colony:'Colony', empty:'Empty', greenery_no_O2:'Greenery no O₂',
           greenery:'Greenery', ocean:'Ocean', 'off-world_city':'Off-world city',
           special:'Special', special_antenna:'Antenna', trade:'Trade',
           sp_bio_fertilizer:'Bio-fertilizer facility', sp_capital:'Capital', sp_commercial_district:'Commercial district', sp_ecological_zone:'Ecological zone', sp_industrial_center:'Industrial center', sp_lava_flows:'Lava flows', sp_natural_preserve:'Natural preserve', sp_crater:'Crater', sp_mining_area:'Mining area', sp_mohole_area:'Mohole area', sp_nuclear_zone:'Nuclear zone', sp_ocean_farm:'Ocean farm', sp_ocean_sanctuary:'Ocean sanctuary', sp_oceanic_city:'Oceanic city', sp_solar_farm:'Solar farm', sp_restricted_area:'Restricted area', sp_erosion:'Erosion', sp_dust_storm:'Dust storm',
-          mars_space:'Mars space', mars_space_group3:'3-space group', colony_tile:'Colony tile' }
+          mars_space:'Mars space', mars_space_group3:'3-space group', colony_tile:'Colony tile', city_or_special:'City or special' }
   };
   var partyNames = {
     fr: { bureacrats:'Bureaucrates', centrists:'Centristes', empower:'Émancipateurs',
@@ -5937,11 +5958,11 @@ function applyLangToBlockList() {
     fr: { megacredit:'M€', arrow:'Action', asterisc:'Astérisque', bar:'Slash',
           chairman:'Président', colon:'Deux-points', delegate:'Délégué', influence:'Influence',
           party_leader:'Chef de parti', corp_tag_holder:'Support badge', effect:'Effet (fond)',
-          plus_minus:'Plus ou moins', milestone:'Jalon', red_cross:'Croix rouge', swap_arrows:'Échange' },
+          plus_minus:'Plus ou moins', milestone:'Jalon', red_cross:'Croix rouge', swap_arrows:'Échange', equals:'Égal', or:'OU' },
     en: { megacredit:'M€', arrow:'Action', asterisc:'Asterisk', bar:'Slash',
           chairman:'Chairman', colon:'Colon', delegate:'Delegate', influence:'Influence',
           party_leader:'Party Leader', corp_tag_holder:'Tag Holder', effect:'Effect (bg)',
-          plus_minus:'Plus or minus', milestone:'Milestone', red_cross:'Red cross', swap_arrows:'Swap' }
+          plus_minus:'Plus or minus', milestone:'Milestone', red_cross:'Red cross', swap_arrows:'Swap', equals:'Equals', or:'OR' }
   };
 
   var allNameMaps = [tagNames, resNames, tileNames, partyNames, gpNames, tplNames, miscNames];
@@ -6716,7 +6737,13 @@ var FR_NAMES = {
   'tiles/colony_tile':'tuile colonie du plateau Colonies (capsule bleu foncé arrondie avec une planète), différente du marqueur colonie triangulaire',
   'misc/red_cross':'grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée',
   'misc/swap_arrows':'deux flèches rouges courbes d’échange','misc/milestone':'Jalon (médaille dorée sur une barre, avec « TM »)',
-  'globalparameters/oxygen':'oxygène','globalparameters/temperature':'température','globalparameters/venus':'Vénus'
+  'globalparameters/oxygen':'oxygène','globalparameters/temperature':'température','globalparameters/venus':'Vénus',
+  'resources/disease':'ressource maladie (virus rouge)','resources/graphene':'ressource graphène (hexagones)',
+  'resources/power_heat':'ressource énergie OU chaleur (carré coupé en deux : éclair violet à gauche, flammes à droite)',
+  'resources/diverse':'types de ressources différentes (point d’interrogation sur fond multicolore)',
+  'resources/hydroelectric':'ressource hydroélectrique (vagues blanches et barrage sur fond bleu)',
+  'tiles/city_or_special':'tuile Cité OU spéciale (hexagone coupé en deux : gris à gauche, brun à droite)',
+  'misc/equals':'signe égal « = »','misc/or':'mot « OU » entre deux lignes ou deux icônes'
 };
 function catalog(cats) {
   var out = [];
@@ -9489,6 +9516,7 @@ function deselectAll() {
   var gm = $("groupmode"); if (gm) gm.checked = false;
 }
 E.deselectAll = deselectAll;
+E.selectId = function (id) { selectId(id); };
 function selectId(id) {
   var div = $(id); if (!div) return;
   var ins = div.querySelector(".inside"); if (ins && !div.classList.contains("selected")) ins.onclick.call(ins);
@@ -9819,7 +9847,7 @@ function relayoutAuto() {
     if (isBarL(a) || isBarL(b)) return GAP_SLASH;
     return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
   }
-  function wOf(l) { return (Number(l.width) || 92) + astW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
+  function wOf(l) { return (Number(l.width) || 92) + astW(l) + preW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
   // Blocs : une icône seule, ou [icône / icône (/ icône…)] reliés par des « / ».
   var units = [], i = 0;
   while (i < autos.length) {
@@ -9827,6 +9855,14 @@ function relayoutAuto() {
     while (i + 1 < autos.length && isBarL(L(autos[i])) && !isBarL(L(u[u.length - 1]))) { u.push(autos[i], autos[i + 1]); i += 2; }
     units.push(u);
   }
+  // Après un « / », les badges / ressources identiques sont superposés (Solar Probe, point 28) ; ailleurs, côte à côte.
+  units.forEach(function (u) {
+    u.forEach(function (id, k) {
+      var l = L(id); if (!l || !l._sm || !canSmart(l)) return;
+      var ov = k >= 2 && isBarL(L(u[k - 1]));
+      if (!!l._sm.ov !== ov) { if (ov) l._sm.ov = true; else delete l._sm.ov; l.width = smartWidth(l); }
+    });
+  });
   function unitW(u) { var w = 0; u.forEach(function (id, k) { w += wOf(L(id)) + (k ? gapBetween(L(u[k - 1]), L(id)) : 0); }); return w; }
   function unitH(u) { var h = 0; u.forEach(function (id) { h = Math.max(h, Number(L(id).height) || 92); }); return h; }
   var rows = [], row = null, y = z.topCenter;
@@ -9848,7 +9884,7 @@ function relayoutAuto() {
     rw.ids.forEach(function (id, k) {
       var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
       if (k) x += gapBetween(L(rw.ids[k - 1]), l);
-      l.x = x + op; l.y = Math.round(y + (rw.h - l.height) / 2);
+      l.x = x + op + preW(l); l.y = Math.round(y + (rw.h - l.height) / 2);
       l._ax = l.x; l._ay = l.y;
       if (l.type === "production") followBox(l);
       x += wOf(l);
@@ -10096,8 +10132,13 @@ E.afterAddBlock = function (id, layer, b) {
     putInReq(id); E.refreshTexts(); fixDescription(); return;
   }
   // Flèche, deux-points ou icône d'une rangée d'action / d'effet sélectionnée : l'icône cliquée va juste après, dans la rangée.
-  if ((canSmart(layer)) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
-    var isAnchor = cat(prevSel) === "misc" && (src(prevSel) === "arrow" || src(prevSel) === "colon");
+  // « = » cliqué quand les deux-points d'un effet sont sélectionnés : il les remplace (point 31).
+  if (b.putUnder === "misc" && b.src === "equals" && prevSel && cat(prevSel) === "misc" && src(prevSel) === "colon" && vertical() && !E.dropping) {
+    layer.width = 46; layer.height = 30; layer.x = Math.round(prevSel.x + prevSel.width / 2 - 23); layer.y = Math.round(prevSel.y + prevSel.height / 2 - 15); layer._auto = false;
+    var pid = idOf(prevSel); removeLayer(pid); E.layoutTopRows(); E.refreshTexts(); fixDescription(); return;
+  }
+  if ((canSmart(layer) || isOrL(layer)) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
+    var isAnchor = cat(prevSel) === "misc" && (src(prevSel) === "arrow" || src(prevSel) === "colon" || src(prevSel) === "equals");
     var rowOfPrev = isAnchor ? null : topRowOf(prevSel);
     var anc = isAnchor ? prevSel : rowOfPrev ? rowOfPrev.a : null;
     if (anc) {
@@ -10248,7 +10289,7 @@ E.afterMove = function (id) {
   if (cat(l) === "VPs") { E.layoutFlavor(); }
   E.refreshTexts();
   // Rangée d'action / d'effet : l'icône déplacée (ou la flèche) se recale, la rangée reste centrée (point 11).
-  if (BLUE_TOP[E.templateName()] && (topRowOf(l) || (cat(l) === "misc" && (src(l) === "arrow" || src(l) === "colon")))) E.layoutTopRows();
+  if (BLUE_TOP[E.templateName()] && (topRowOf(l) || (cat(l) === "misc" && (src(l) === "arrow" || src(l) === "colon" || src(l) === "equals" || src(l) === "or")))) E.layoutTopRows();
   followAsterisks();
 };
 E.afterDelete = function () {
@@ -10501,10 +10542,13 @@ function dualTop(kind, r) {
   if (kind === "ee") { addAnchor("colon", DUAL_Y.row1, arrow); removeLayer(r.arrow); arrow = null; }
   else { arrow.x = Math.round(413 - arrow.width / 2); arrow.y = DUAL_Y.row1; }
   if (kind === "aa") {
-    var or = addTextBox("OU");
-    or.font = "Prototype"; or.style = "normal"; or.weight = "normal"; or.color = "#000000"; or.height = 30; or.justify = "center";
-    or.x = 413; or.y = DUAL_Y.or + 10; or.width = 120; or.role = "or"; setName(idOf(or), "OU");
-    addAnchor("arrow", DUAL_Y.row2or, arrow);
+    // « OU » en gras officiel, en début de deuxième ligne (session 2, point 27).
+    var a2 = addAnchor("arrow", DUAL_Y.row2or, arrow), oi = idxOf("misc", "or");
+    if (oi >= 0 && a2) {
+      E.quiet = true; var or = addBlock(oi); E.quiet = false;
+      or.height = 36; or.width = 58; or.x = a2.x - 90; or.y = Math.round(a2.y + a2.height / 2 - 18); or._auto = false;
+      if (arrow) or.locked = arrow.locked;
+    }
     tx.y = DUAL_Y.textOr; tx.data = "Action : … OU … (texte de l’action)";
   } else {
     addAnchor(kind === "ae" || kind === "ee" ? "colon" : "arrow", DUAL_Y.row2, arrow || tx);
@@ -10634,20 +10678,47 @@ function smCount(l) {
   return Math.max(1, sm.n | 0);
 }
 // Découpe d'une icône intelligente pour une hauteur h : [signe] [chiffre] icône(s).
+// Session 2 : « + » (point 22), M€ « payable avec » (26), symbole sur l'icône (29, 30), valeurs X (32),
+// badges identiques superposés après un « / » (28).
+function smImg(putUnder, s) {
+  var i = idxOf(putUnder, s); if (i < 0) return null;
+  var b = blockList[i]; if (!b.obj && typeof fetchBlock === "function") fetchBlock(i);
+  return b.obj && b.obj.complete && b.obj.naturalWidth ? b.obj : null;
+}
+var MC_X = ["X", "2X", "X+2", "?", "-X"];
+function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : String(Math.max(1, sm.n | 0)); }
+// Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
+function subParts(l, x, iw, h) {
+  var sm = l._sm || {}, out = [];
+  if (sm.cost && src(l) === "card") { var cs = iw * 0.52; out.push({ k: "coin", s: String(sm.cost), x: x - cs * 0.22, w: cs, y: -cs * 0.18, h: cs }); }
+  if (sm.sub) { var ss = iw * (cat(l) === "tiles" ? 0.42 : 0.5); out.push({ k: "sub", sub: sm.sub, x: x + iw - ss * (cat(l) === "tiles" ? 0.95 : 0.78), w: ss, y: cat(l) === "tiles" ? h * 0.02 : -ss * 0.18, h: ss }); }
+  return out;
+}
 function smParts(l, h) {
   var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
-  var neg = !!(sm.neg && !sm.g && !l._inReq);
+  var neg = !!(sm.neg && !sm.g && !l._inReq), pos = !!(sm.pos && !sm.neg && !sm.g && !l._inReq);
   if (k === "mc") {
-    parts.push({ k: "img", x: 0, w: iw });
-    parts.push({ k: "in", s: (neg ? "-" : "") + Math.max(1, sm.n | 0), x: 0, w: iw });
-    return { w: iw, parts: parts };
+    if (pos) { var pw = protoW("+", h * 0.7); parts.push({ k: "txt", s: "+", x: 0, w: pw, size: h * 0.7 }); x = pw + gap; }
+    parts.push({ k: "img", x: x, w: iw });
+    parts.push({ k: "in", s: (neg && !sm.x ? "-" : "") + mcLabel(l), x: x, w: iw });
+    x += iw;
+    // « payable avec » : petites icônes acier / titane entre parenthèses, en haut à droite de la pièce (Icy Impactors).
+    if (sm.pay && !l._inReq) {
+      var ps = h * 0.36, py = -h * 0.04, list = sm.pay === "both" ? ["steel", "titanium"] : [sm.pay], fs = ps * 1.15;
+      var ow = protoW("(", fs), cw = protoW(")", fs);
+      x -= h * 0.04;
+      parts.push({ k: "txt", s: "(", x: x, w: ow, size: fs, ty: py + ps / 2 }); x += ow;
+      list.forEach(function (r, i) { if (i) x += ps * 0.08; parts.push({ k: "res", src: r, x: x, w: ps, y: py, h: ps }); x += ps; });
+      parts.push({ k: "txt", s: ")", x: x, w: cw, size: fs, ty: py + ps / 2 }); x += cw;
+    }
+    return { w: x, parts: parts };
   }
   if (k === "vp") {   // pastille PV avec son nombre dedans (négatif possible)
     parts.push({ k: "img", x: 0, w: iw });
     parts.push({ k: "in", s: vpLabel(l), x: 0, w: iw, vp: true });
     return { w: iw, parts: parts };
   }
-  if (neg) { var sw = protoW("-", h * 0.7); parts.push({ k: "txt", s: "-", x: 0, w: sw, size: h * 0.7 }); x += sw + gap; }
+  if (neg || pos) { var sg = neg ? "-" : "+", sw = protoW(sg, h * 0.7); parts.push({ k: "txt", s: sg, x: 0, w: sw, size: h * 0.7 }); x += sw + gap; }
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
   if (n >= 4) {
@@ -10656,18 +10727,47 @@ function smParts(l, h) {
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
     var ds = l._inReq ? h * 0.5 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
     parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7;
-    parts.push({ k: "img", x: x, w: iw }); x += iw;
+    parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
   } else {
-    for (var i = 0; i < n; i++) { if (i) x += gap; parts.push({ k: "img", x: x, w: iw }); x += iw; }
+    // Après un « / » : badges / ressources identiques superposés, décalés d'un tiers (Solar Probe, point 28).
+    var step = sm.ov && n > 1 && !l.obg ? -iw * 2 / 3 : gap;
+    for (var i = 0; i < n; i++) { if (i) x += step; parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw; }
   }
   return { w: x, parts: parts };
 }
 function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
 function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
-  return smKind(l) === "mc" || smKind(l) === "vp" || !!(l._sm.neg && !l._sm.g && !l._inReq) || smCount(l) > 1;
+  var sm = l._sm;
+  return smKind(l) === "mc" || smKind(l) === "vp" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.cost;
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
+// Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
+function drawSub(ctx, sub, x, y, w) {
+  var r = w / 2, cx = x + r, cy = y + r, img = null;
+  if (sub === "floater") img = smImg("resources", "floater");
+  else if (sub === "blue" || sub === "req" || sub === "notag") img = null;
+  else img = smImg("tags", sub);
+  ctx.save();
+  if (img) { ctx.drawImage(img, x, y, w, w); ctx.restore(); return; }
+  if (sub === "blue") {   // petite carte bleue
+    var cw = w * 0.62, ch = w * 0.86, gx = cx - cw / 2, gy = cy - ch / 2;
+    ctx.fillStyle = "#1f6fc5"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.5, w * 0.07);
+    ctx.beginPath(); ctx.rect(gx, gy, cw, ch); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillRect(gx + cw * 0.15, gy + ch * 0.12, cw * 0.7, ch * 0.16);
+  } else if (sub === "req") {   // petit encadré de prérequis (orangé)
+    var rw = w * 0.92, rh = w * 0.5, rx = cx - rw / 2, ry = cy - rh / 2;
+    var g = ctx.createLinearGradient(0, ry, 0, ry + rh); g.addColorStop(0, "#ffb347"); g.addColorStop(1, "#e07b00");
+    ctx.fillStyle = g; ctx.strokeStyle = "#000"; ctx.lineWidth = Math.max(1.2, w * 0.05);
+    ctx.beginPath(); ctx.moveTo(rx + rh * 0.3, ry); ctx.lineTo(rx + rw, ry); ctx.lineTo(rx + rw - rh * 0.3, ry + rh); ctx.lineTo(rx, ry + rh); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (sub === "notag") {   // badge barré : « sans badge »
+    ctx.fillStyle = "#d9d9d9"; ctx.strokeStyle = "#000"; ctx.lineWidth = Math.max(1.5, w * 0.08);
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#c0392b"; ctx.lineWidth = Math.max(2, w * 0.12);
+    ctx.beginPath(); ctx.moveTo(cx - r * 0.55, cy + r * 0.55); ctx.lineTo(cx + r * 0.55, cy - r * 0.55); ctx.stroke();
+  }
+  ctx.restore();
+}
 E.drawSmart = function (ctx, l, img) {
   if (!needsSmartDraw(l)) return false;
   var h = Number(l.height) || 1, P = smParts(l, h), s = P.w > 0 ? (Number(l.width) || P.w) / P.w : 1;
@@ -10678,13 +10778,23 @@ E.drawSmart = function (ctx, l, img) {
     if (p.k === "img") {
       if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
       ctx.drawImage(img, x, y0, w, hh);
+    } else if (p.k === "res") {
+      var ri = smImg("resources", p.src); if (ri) ctx.drawImage(ri, x, y0 + p.y * s, w, p.h * s);
+    } else if (p.k === "sub") {
+      drawSub(ctx, p.sub, x, y0 + p.y * s, w);
+    } else if (p.k === "coin") {   // coût minimal d'une carte : petite pièce M€ en haut à gauche (Advertising)
+      var ci = smImg("misc", "megacredit"), cy0 = y0 + p.y * s, ch = p.h * s;
+      if (ci) ctx.drawImage(ci, x, cy0, w, ch);
+      var cf = ch * 0.5; while (cf > 6 && protoW(p.s, cf) > w * 0.8) cf--;
+      ctx.font = "normal normal " + Math.round(cf) + "px Prototype"; ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(p.s, x + w / 2, cy0 + ch / 2 + cf * 0.06);
     } else {
       var fs = p.k === "in" ? hh * (p.vp ? 0.56 : 0.5) : p.size * s;
       if (p.k === "in") { while (fs > 8 && protoW(p.s, fs) > w * (p.vp ? 0.62 : 0.78)) fs--; }
       ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
       ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
       ctx.textAlign = p.k === "in" ? "center" : "left";
-      ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, y0 + hh / 2 + fs * 0.06);
+      ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06);
     }
     ctx.restore();
   });
@@ -10760,7 +10870,7 @@ function arrangeProd(box) {
         var b2 = sign && (fixed.length || !out.length) ? [signEl()] : [];
         per.forEach(function (l) { b2.push(item(l, cat(l) === "tiles" ? 1.05 : 1)); });
         b2.push({ k: "slash", w: H * 0.38 });
-        tg.forEach(function (l) { b2.push(item(l, 0.92)); });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, 0.92)); });
         out.push(b2);
       }
       return out;
@@ -10813,7 +10923,16 @@ function arrangeProd(box) {
   if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
   followAsterisks();
 }
+// Signe « − » / « + » devant une boîte de production (point 40 m) : il prend sa place à gauche de la boîte.
+function signSize(b) { return Math.min(64, (Number(b.height) || 100) * 0.55); }
+function preW(l) { if (!l || l.type !== "production" || !l._sign) return 0; var fs = signSize(l); return Math.round(protoW(l._sign, fs) + fs * 0.3); }
+E.preW = preW;
 E.drawProdDeco = function (ctx, box) {
+  if (box._sign) {
+    var fs0 = signSize(box);
+    ctx.save(); ctx.font = "normal normal " + Math.round(fs0) + "px Prototype"; ctx.fillStyle = "#000000";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(box._sign, box.x - preW(box), box.y + box.height / 2 + fs0 * 0.06); ctx.restore();
+  }
   (box._deco || []).forEach(function (d) {
     var x = box.x + d.x, cy = box.y + d.cy;
     if (d.k === "txt") {
@@ -11012,6 +11131,11 @@ E.changeN = function (id, d) {
   } else if (smKind(l) === "vp") {
     l._sm.v = Math.max(-20, Math.min(40, vpValue(l) + d));
     arrangeReq();
+  } else if (smKind(l) === "mc" && !l._inReq && (l._sm.x || ((l._sm.n || 1) + d <= 0 && d < 0))) {
+    // M€ : en dessous de 1 on passe à X (puis le menu propose 2X, X+2, ?, −X) ; au-dessus de X on revient à 1 (point 32).
+    if (l._sm.x && d > 0) { delete l._sm.x; l._sm.n = 1; reflow(l); }
+    else if (l._sm.x && d < 0) { removeLayer(id); deselectAll(); relayoutAuto(); }
+    else { l._sm.x = "X"; reflow(l); }
   } else {
     var n = (l._sm.n || 1) + d;
     if (n <= 0) {
@@ -11025,23 +11149,74 @@ E.changeN = function (id, d) {
 };
 E.toggleSm = function (id, what) {
   var l = L(id); if (!l) return;
+  if (l.type === "production") {   // signe « − » / « + » devant une boîte de production (point 40 m)
+    var sg = what === "neg" ? "-" : what === "pos" ? "+" : "";
+    l._sign = l._sign === sg ? "" : sg;
+    reflowAround(l); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return;
+  }
   ensureSm(l);
-  if (what === "neg") l._sm.neg = !l._sm.neg;
+  if (what === "neg") { l._sm.neg = !l._sm.neg; if (l._sm.neg) l._sm.pos = false; }
+  else if (what === "pos") { l._sm.pos = !l._sm.pos; if (l._sm.pos) l._sm.neg = false; }
   else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; syncCardObg(l); }
   reflow(l);
   E.refreshTexts(); fixDescription();
   drawProject(); saveToHistory();
 };
+// Réglage d'une option de l'icône (symbole, coût minimal, payable avec, valeur X).
+E.setSm = function (id, key, val) {
+  var l = L(id); if (!l) return;
+  ensureSm(l);
+  if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
+  reflow(l); if (!boxOf(l) && !l._inReq && topRowOf(l)) E.layoutTopRows();
+  E.refreshTexts(); fixDescription(); followAsterisks();
+  drawProject(); saveToHistory();
+};
+// Une boîte de production a changé de largeur (signe ajouté) : la rangée se réarrange.
+function reflowAround(l) {
+  if (stillAuto(l)) { relayoutAuto(); fixDescription(); }
+  else if (topRowOf(l)) E.layoutTopRows();
+}
+// Bouton ✱ de la barre : ajoute une astérisque à l'icône (et ouvre son menu de règles), ou la retire (point 20).
+E.toggleAst = function (id) {
+  var l = L(id); if (!l) return;
+  var list = astsOf(l);
+  if (list.length) {
+    list.forEach(function (a) { var rule = a._ast ? a._ast.rule : ""; removeLayer(idOf(a)); astRemoved(l, rule); });
+    reflowFor(l); if (typeof reflow === "function" && l._sm) reflow(l);
+    E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+    return;
+  }
+  var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
+  E.quiet = true; var a = addBlock(ai); E.quiet = false;
+  var aid = idOf(a);
+  attachAsterisk(aid, l, false, true);
+  E.refreshTexts(); fixDescription();
+  deselectAll(); selectId(aid);
+  drawProject(); saveToHistory();
+  try { updateAstMenu(); } catch (e) {}
+};
 function stepperEl() {
   var el = $("sm-stepper");
   if (!el) {
     el = document.createElement("div"); el.id = "sm-stepper";
-    el.addEventListener("mousedown", function (e) { e.stopPropagation(); e.preventDefault(); });
+    el.addEventListener("mousedown", function (e) { if (e.target && e.target.tagName === "SELECT") { e.stopPropagation(); return; } e.stopPropagation(); e.preventDefault(); });
     var wrap = $("canvas-main-wrap") || document.body;
     if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
     wrap.appendChild(el);
   }
   return el;
+}
+// Bonhomme « autre joueur » (point 21) : rouge sur fond gris, blanc sur fond rouge quand il est actif.
+var SVG_PLAYER = '<svg viewBox="0 0 14 16" aria-hidden="true"><circle cx="7" cy="4" r="3.3"/><path d="M1 16c0-4.2 2.7-7 6-7s6 2.8 6 7z"/></svg>';
+var SUB_TAGS = ["building", "space", "science", "power", "earth", "jovian", "venus", "plant", "microbe", "animal", "city", "event", "mars", "moon", "wild"];
+var SUB_OTHER = [["blue", "Carte bleue"], ["req", "Carte avec un prérequis"], ["notag", "Carte sans badge"], ["floater", "Carte avec une ressource flotteur"], ["multitag", "Badge différent"]];
+// Icônes qui reçoivent le bouton ✱ : tout le corps de carte et les boîtes de production, jamais la case de prérequis.
+function astBtnOk(l) {
+  if (!l || !vertical() || l._inReq || isAst(l)) return false;
+  if (l.type === "production") return !l._inReq;
+  if (l.type !== "block") return false;
+  if (cat(l) === "VPs") return src(l) !== "vp_bg";
+  return canSmart(l);
 }
 E.updateStepper = function () {
   try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) {}
@@ -11049,30 +11224,77 @@ E.updateStepper = function () {
   var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
   // Pas de pastille sur un badge posé dans les emplacements en haut à droite (seulement dans le corps, la case de prérequis ou une boîte de production).
   var topTag = l && cat(l) === "tags" && !l._inReq && !boxOf(l) && inTagZone(l.x + l.width / 2, l.y + l.height / 2);
-  if (!l || !canSmart(l) || (smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg)) || topTag || dragging || !vertical() && !l._sm) { if (el) el.style.display = "none"; return; }
+  var smartOk = l && canSmart(l) && !(smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg) && !astBtnOk(l));
+  if (!l || topTag || dragging || (!smartOk && !astBtnOk(l)) || (!vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
   el = stepperEl();
-  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + !!l.obg + "|" + !!l._inReq;
+  var isBox = l.type === "production";
+  if (el._subFor !== id) el._subOpen = false;
+  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + !!l.obg + "|" + !!l._inReq + "|" + astsOf(l).length + "|" + (l._sign || "") + "|" + !!el._subOpen;
   if (el._key !== key) {
-    el._key = key; el.innerHTML = "";
-    function btn(txt, title, fn, on) {
-      var b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.title = title;
+    el._key = key; el.innerHTML = ""; el._subFor = id;
+    var host = el;
+    function btn(txt, title, fn, on, html) {
+      var b = document.createElement("button"); b.type = "button"; if (html) b.innerHTML = txt; else b.textContent = txt; b.title = title;
       if (on) b.className = "on";
       b.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
-      el.appendChild(b); return b;
+      host.appendChild(b); return b;
     }
-    var gpReq = smKind(l) === "gp" && l._inReq, vpReq = smKind(l) === "vp";
-    if (smKind(l) !== "one") {
-      btn("◀", gpReq || vpReq ? "Baisser la valeur" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
+    function sel(options, value, title, fn) {
+      var s2 = document.createElement("select"); s2.title = title;
+      options.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; s2.appendChild(op); });
+      s2.value = value;
+      s2.addEventListener("change", function (e) { e.stopPropagation(); fn(s2.value); });
+      s2.addEventListener("click", function (e) { e.stopPropagation(); });
+      host.appendChild(s2); return s2;
+    }
+    var k = isBox ? "box" : canSmart(l) ? smKind(l) : "plain";
+    var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
+    if (canSmart(l) && k !== "one") {
+      btn("◀", gpReq || vpReq ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
       var lab = document.createElement("span"); lab.className = "sm-n";
-      lab.textContent = gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : String((l._sm && l._sm.n) || 1);
+      lab.textContent = gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
+      // Valeurs en lettres du M€ (point 32)
+      if (k === "mc" && l._sm && l._sm.x) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
     }
     var inBoxOrReq = !!(boxOf(l) || l._inReq);
-    if (!inBoxOrReq && cat(l) !== "tags") btn("−", "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, l._sm && l._sm.neg);
+    // Signes « − » et « + » : l'un ou l'autre (point 22), aussi devant une boîte de production (point 40 m).
+    if (isBox || (canSmart(l) && !inBoxOrReq && cat(l) !== "tags" && k !== "vp" && k !== "one")) {
+      var on1 = isBox ? l._sign === "-" : l._sm && l._sm.neg, on2 = isBox ? l._sign === "+" : l._sm && l._sm.pos;
+      btn("−", isBox ? "Signe moins devant la boîte" : "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, on1);
+      btn("+", isBox ? "Signe plus devant la boîte" : "Gain : signe plus devant l’icône", function () { E.toggleSm(id, "pos"); }, on2);
+    }
     // Fond rouge « autre joueur » partout où l'icône peut l'avoir : corps, boîte, après un « / », case de prérequis (points 25 et 27).
     var obgTitle = l._inReq ? "En jeu : compte les éléments de tous les joueurs (fond rouge)" : cat(l) === "tags" ? "Badges en jeu / des adversaires (fond rouge)" : src(l) === "card" ? "Tous vos adversaires (fond rouge)" : "Autre joueur (fond rouge)";
-    if (!gpReq && !vpReq && blockList[l.iNum] && blockList[l.iNum].otherbg) btn("👤", obgTitle, function () { E.toggleSm(id, "obg"); }, l.obg);
+    if (canSmart(l) && !gpReq && !vpReq && blockList[l.iNum] && blockList[l.iNum].otherbg) btn(SVG_PLAYER, obgTitle, function () { E.toggleSm(id, "obg"); }, l.obg, true);
+    // M€ « payable avec » (point 26)
+    if (k === "mc" && !inBoxOrReq) sel([["", "payable avec…"], ["steel", "(acier)"], ["titanium", "(titane)"], ["both", "(acier et titane)"]], (l._sm && l._sm.pay) || "", "Payable avec de l’acier et / ou du titane", function (v) { E.setSm(id, "pay", v); });
+    // Symbole sur l'icône (points 29 et 30) : cartes (badge, carte bleue…, coût minimal) et tuiles Cité (badge Espace).
+    var subOk = !l._inReq && (src(l) === "card" || src(l) === "city");
+    if (subOk) btn("◉", "Symbole sur l’icône", function () { el._subOpen = !el._subOpen; el._key = ""; E.updateStepper(); }, !!(l._sm && (l._sm.sub || l._sm.cost)) || el._subOpen);
+    if (astBtnOk(l)) btn("✱", astsOf(l).length ? "Retirer l’astérisque" : "Ajouter une astérisque (puis choisir sa règle)", function () { E.toggleAst(id); }, astsOf(l).length > 0);
+    if (subOk && el._subOpen) {
+      var row = document.createElement("div"); row.className = "sm-row"; el.appendChild(row); host = row;
+      var cur = (l._sm && l._sm.sub) || "";
+      btn("Aucun", "Pas de symbole", function () { E.setSm(id, "sub", ""); }, !cur);
+      if (src(l) === "city") {
+        var bs = btn('<img src="tags/space.png" alt="">', "Badge Espace : cité dans l’espace", function () { E.setSm(id, "sub", cur === "space" ? "" : "space"); }, cur === "space", true);
+      } else {
+        SUB_TAGS.forEach(function (t) { btn('<img src="tags/' + t + '.png" alt="">', "Carte avec un badge " + (TAG_FR[t] || t), function () { E.setSm(id, "sub", cur === t ? "" : t); }, cur === t, true); });
+        SUB_OTHER.forEach(function (o) {
+          var ic = o[0] === "floater" ? '<img src="resources/floater.png" alt="">' : o[0] === "multitag" ? '<img src="tags/multitag.png" alt="">' : o[0] === "blue" ? "🟦" : o[0] === "req" ? "▱" : "⊘";
+          btn(ic, o[1], function () { E.setSm(id, "sub", cur === o[0] ? "" : o[0]); }, cur === o[0], true);
+        });
+        var cost = l._sm && l._sm.cost;
+        btn("M€ ≥", "Carte ayant un coût de base de N M€ ou plus (petit M€ en haut à gauche)", function () { E.setSm(id, "cost", cost ? 0 : 20); }, !!cost);
+        if (cost) {
+          btn("◀", "Coût minimal plus bas", function () { E.setSm(id, "cost", Math.max(1, cost - 1)); });
+          var cl = document.createElement("span"); cl.className = "sm-n"; cl.textContent = cost; row.appendChild(cl);
+          btn("▶", "Coût minimal plus haut", function () { E.setSm(id, "cost", Math.min(99, cost + 1)); });
+        }
+      }
+    }
   }
   // Position : sous l'icône (ou sous sa boîte), à l'échelle du canvas affiché.
   var cv = $("cmcanvas"), box = boxOf(l), r = box ? { x: box.x, y: box.y, w: box.width, h: box.height } : rectOf(l);
@@ -11092,9 +11314,13 @@ var RES_FR = { megacredit: ["M€", "M€"], steel: ["acier", "aciers"], titaniu
   power: ["énergie", "énergies"], heat: ["chaleur", "chaleurs"], card: ["carte", "cartes"], animal: ["animal", "animaux"],
   microbe: ["microbe", "microbes"], floater: ["flotteur", "flotteurs"], science: ["ressource Science", "ressources Science"],
   fighter: ["chasseur", "chasseurs"], data: ["donnée", "données"], asteroid: ["astéroïde", "astéroïdes"],
-  radiation: ["radiation", "radiations"], ore: ["minerai", "minerais"], wild: ["ressource", "ressources"], TR: ["NT", "NT"] };
-var PROD_OF = { megacredit: "de M€", steel: "d’acier", titanium: "de titane", plant: "de plantes", power: "d’énergie", heat: "de chaleur" };
-var CARD_RES = { animal: 1, microbe: 1, floater: 1, science: 1, fighter: 1, data: 1, asteroid: 1, radiation: 1, ore: 1 };
+  radiation: ["radiation", "radiations"], ore: ["minerai", "minerais"], wild: ["ressource standard", "ressources standard"], TR: ["NT", "NT"],
+  // Session 2, points 33 à 41 (formulations officielles : nom nu, seul « ressource Science » garde le mot ressource)
+  disease: ["maladie", "maladies"], graphene: ["graphène", "graphènes"], power_heat: ["énergie ou chaleur", "énergies ou chaleurs"],
+  diverse: ["type de ressource différente", "types de ressources différentes"], hydroelectric: ["ressource hydroélectrique", "ressources hydroélectriques"] };
+var PROD_OF = { megacredit: "de M€", steel: "d’acier", titanium: "de titane", plant: "de plantes", power: "d’énergie", heat: "de chaleur", power_heat: "d’énergie ou de chaleur" };
+var CARD_RES = { animal: 1, microbe: 1, floater: 1, science: 1, fighter: 1, data: 1, asteroid: 1, radiation: 1, ore: 1, disease: 1, graphene: 1, hydroelectric: 1 };
+var RES_FEM = { science: 1, data: 1, radiation: 1, disease: 1, hydroelectric: 1, card: 1, plant: 1, heat: 1, power: 1, power_heat: 1, wild: 1, diverse: 1 };
 var TAG_FR = { building: "Construction", space: "Espace", science: "Science", power: "Énergie", earth: "Terre", jovian: "Jovien",
   venus: "Vénus", plant: "Plante", microbe: "Microbe", animal: "Animal", city: "Cité", event: "Événement", mars: "Mars", moon: "Lune",
   wild: "Joker", galactic: "Galactique", infrastructure: "Infrastructure", mercury: "Mercure", radioactive: "Radioactif", planetary: "Planétaire" };
@@ -11106,11 +11332,49 @@ function low(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
 function joinFr(list, word) { list = list.filter(Boolean); if (list.length < 2) return list[0] || ""; return list.slice(0, -1).join(", ") + " " + (word || "et") + " " + list[list.length - 1]; }
 function nOf(l) { if (l._sm) return Math.max(1, l._sm.n || 1); var ov = smKind(l) === "mc" ? overlayNumber(l, false) : null; return ov ? ov.n : 1; }
 function qty(n, s) { var f = RES_FR[s] || [s, s]; return s === "megacredit" ? n + " M€" : n + " " + (n > 1 ? f[1] : f[0]); }
+// Quantité d'une icône, avec la valeur en lettres du M€ (X, 2X…, point 32).
+function qtyL(l, n) { var x = l && l._sm && smKind(l) === "mc" ? l._sm.x : ""; return x ? x.replace("-", "−") + " M€" : qty(n, src(l)); }
+// M€ payable avec de l'acier / du titane (point 26) ; « may » : tournure de Neptunian Power Consultants.
+function payNote(l, may) {
+  var p = l && l._sm && smKind(l) === "mc" && !l._inReq ? l._sm.pay : ""; if (!p) return "";
+  if (may) return p === "steel" ? " (vous pouvez utiliser l’acier)" : p === "titanium" ? " (vous pouvez utiliser le titane)" : " (vous pouvez utiliser l’acier et le titane)";
+  return p === "steel" ? " (l’acier peut être utilisé)" : p === "titanium" ? " (le titane peut être utilisé)" : " (l’acier et le titane peuvent être utilisés)";
+}
+function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
+// Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
+function tileNoun(l, n) {
+  var s = src(l), sub = l._sm && l._sm.sub === "space" && s === "city";
+  if (s === "city_or_special") return n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : "une TUILE SPÉCIALE OU CITÉ";
+  var t2;
+  if (TILE_FR[s]) t2 = n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s];
+  else if (s === "colony" || s === "colony_tile") t2 = n > 1 ? n + " colonies" : "une colonie";
+  else t2 = n > 1 ? n + " de ces tuiles" : "cette tuile";
+  // Cité hors de Mars (badge Espace sur la tuile, point 30) : texte officiel de Stanford Torus.
+  if (s === "off-world_city" || sub) t2 += " DANS L’ESPACE" + (SHORT ? "" : ", en dehors et détachée" + (n > 1 ? "s" : "") + " de la planète");
+  return t2;
+}
+function tilePlural(l) {
+  var s = src(l);
+  if (s === "city_or_special") return "TUILES SPÉCIALES OU CITÉS";
+  return TILE_FR[s] ? "tuiles " + TILE_FR[s] : (s === "colony" || s === "colony_tile") ? "colonies" : "tuiles spéciales";
+}
+// Précision d'une carte piochée / jouée : symbole sur l'icône et coût minimal (point 29).
+function cardSub(l, n) {
+  var sm = l._sm || {}, out = "";
+  if (sm.sub === "event") out = " Événement" + (n > 1 ? "s" : "");
+  else if (sm.sub === "blue") out = n > 1 ? " bleues" : " bleue";
+  else if (sm.sub === "req") out = " avec un prérequis";
+  else if (sm.sub === "notag") out = " sans badge";
+  else if (sm.sub === "floater") out = " avec un symbole flotteur";
+  else if (sm.sub) out = " avec un badge " + tagName(sm.sub);
+  if (sm.cost) out += (out && out.indexOf(" avec") >= 0 ? " et" : "") + " ayant un coût de base de " + sm.cost + " M€ ou plus";
+  return out;
+}
 function tagName(s) { return s === "multitag" ? "différent" : TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
 var SHORT = false;   // vrai pendant la fabrication de la version courte de la description (précisions facultatives retirées)
 // Icônes identiques regroupées : deux cités -> « Placez 2 tuiles Cité » (point 17).
 function sameKey(l) {
-  if (!l || l.type !== "block") return null;
+  if (!l || l.type !== "block" || !canSmart(l)) return null;
   var r = astRule(l);
   return [cat(l), src(l), !!(l._sm && l._sm.neg), !!l.obg, r ? r.rule : ""].join("|");
 }
@@ -11141,13 +11405,13 @@ function clauseBase(l, nOverride) {
   var c = cat(l), s = src(l), n = nOverride || nOf(l), neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg;
   if (s === "delegate") { var dl = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dl + " dans n’importe quel parti", inf: "placer " + dl + " dans n’importe quel parti" }; }
   if (c === "resources" || s === "megacredit") {
-    var q = qty(n, s);
+    var q = qtyL(l, n) + payNote(l);
     if (s === "TR") return { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
     if (neg) return other ? { imp: "Retirez jusqu’à " + q + " à n’importe quel joueur", inf: "retirer jusqu’à " + q + " à n’importe quel joueur" }
       : CARD_RES[s] ? { imp: "Retirez " + q + " de cette carte", inf: "retirer " + q + " de cette carte" } : { imp: "Perdez " + q, inf: "perdre " + q };
     // Cartes en fond rouge : ce sont tous vos adversaires qui piochent (Sponsored Academies, point 7).
     if (s === "card" && other) return { imp: "Tous vos ADVERSAIRES piochent " + (n > 1 ? n + " cartes" : "1 carte"), inf: "faire piocher " + (n > 1 ? n + " cartes" : "1 carte") + " à tous vos ADVERSAIRES" };
-    if (s === "card") return { imp: "Piochez " + (n > 1 ? n + " cartes" : "une carte"), inf: "piocher " + (n > 1 ? n + " cartes" : "une carte") };
+    if (s === "card") { var cd = (n > 1 ? n + " cartes" : "une carte") + cardSub(l, n); return { imp: "Piochez " + cd, inf: "piocher " + cd }; }
     if (CARD_RES[s]) return { imp: "Ajoutez " + q + " sur cette carte", inf: "ajouter " + q + " sur cette carte" };
     return { imp: "Gagnez " + q, inf: "gagner " + q };
   }
@@ -11156,11 +11420,9 @@ function clauseBase(l, nOverride) {
     // Commerce (extension Colonies) : ce n'est pas une tuile, c'est l'action de commercer (point 20).
     if (s === "trade") return n > 1 ? { imp: "Commercez avec " + n + " colonies", inf: "commercer avec " + n + " colonies" } : { imp: "Commercez avec une colonie", inf: "commercer avec une colonie" };
     if (s === "empty" || s === "mars_space" || s === "mars_space_group3") return null;
-    if (TILE_FR[s]) t2 = n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s];
-    else if (s === "colony" || s === "colony_tile") t2 = n > 1 ? n + " colonies" : "une colonie";
-    else t2 = n > 1 ? n + " de ces tuiles" : "cette tuile";
-    // Cité hors de Mars : texte officiel de Stanford Torus ; la fin est retirée si la place manque (point 18).
-    if (s === "off-world_city") t2 += " DANS L’ESPACE" + (SHORT ? "" : ", en dehors et détachée de la planète");
+    // Tuile retirée (signe moins, Kaguya Tech, point 22) : « Retirez 1 de vos tuiles Forêt ».
+    if (neg) return { imp: "Retirez " + n + " de vos " + tilePlural(l), inf: "retirer " + n + " de vos " + tilePlural(l) };
+    t2 = tileNoun(l, n);
     return { imp: "Placez " + t2, inf: "placer " + t2 };
   }
   if (c === "globalparameters") {
@@ -11234,12 +11496,14 @@ function reqSentence() {
       var tl = null;
       if (TILE_FR[s]) tl = red ? n + (n > 1 ? " tuiles " : " tuile ") + TILE_FR[s] : (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
       else if (s === "colony" || s === "colony_tile") tl = red ? n + (n > 1 ? " colonies" : " colonie") : (n > 1 ? n + " colonies" : "une colonie");
+      else if (s === "city_or_special") tl = n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : (red ? "1" : "une") + " TUILE SPÉCIALE OU CITÉ";
       else if (s !== "empty") tl = red ? n + (n > 1 ? " tuiles spéciales" : " tuile spéciale") : (n > 1 ? n + " de ces tuiles" : "cette tuile");
       if (tl) (red ? inPlay : need).push(tl);
       return;
     }
     if (s === "TR") { need.push("un NT d’au moins " + n); return; }
-    if (s === "wild") { need.push(n + " types de ressources différents"); return; }
+    // Types de ressources différentes (Diversity Support, point 37)
+    if (s === "diverse") { extra.push(isMax ? "Nécessite que vous possédiez au plus " + n + " types de ressources différentes" : "Nécessite que vous possédiez " + n + " types de ressources différentes"); return; }
     need.push(qty(n, s));
   });
   var out = [];
@@ -11251,17 +11515,20 @@ function reqSentence() {
 function topRows() {
   var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
   var anchors = ids().map(L).filter(function (l) {
-    if (cat(l) !== "misc" || (src(l) !== "arrow" && src(l) !== "colon")) return false;
+    if (cat(l) !== "misc" || (src(l) !== "arrow" && src(l) !== "colon" && src(l) !== "equals")) return false;
     var cy = l.y + l.height / 2; return cy >= bt[0] - 10 && cy <= bt[1];
   }).sort(function (a, b) { return a.y - b.y; });
-  var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : "effect", left: [], right: [] }; });
+  var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
   ids().forEach(function (id) {
-    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l)) || (l._sm && l._sm.g) || l._inReq) return;
     var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
     rows.forEach(function (rw) { var d = Math.abs(cy - (rw.a.y + rw.a.height / 2)); if (d < 75 && (!best || d < best.d)) best = { rw: rw, d: d }; });
     if (best) (cx < best.rw.a.x + best.rw.a.width / 2 ? best.rw.left : best.rw.right).push(l);
   });
-  rows.forEach(function (rw) { rw.left.sort(function (a, b) { return a.x - b.x; }); rw.right.sort(function (a, b) { return a.x - b.x; }); });
+  rows.forEach(function (rw) {
+    // Un « OU » à gauche de la flèche ouvre toujours la ligne (deuxième action, point 27).
+    rw.left.sort(function (a, b) { return (isOrL(b) - isOrL(a)) || a.x - b.x; }); rw.right.sort(function (a, b) { return a.x - b.x; });
+  });
   return rows;
 }
 function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }
@@ -11275,36 +11542,102 @@ function verbMerge(list) {
   });
   return out.map(function (o) { return o.v + " " + joinFr(o.rest); });
 }
+// Suite de clauses avec les « OU » posés entre les icônes (point 27) : « gagnez 1 plante ou ajoutez 1 microbe… ».
+function clauseRuns(items, form, glue) {
+  var runs = [[]], ors = [];
+  mergeSame(items).forEach(function (e) {
+    if (isOrL(e.l)) { if (runs[runs.length - 1].length) { runs.push([]); ors.push(true); } return; }
+    var c = clauseFor(e.l, e.n); if (c && c[form]) runs[runs.length - 1].push(c[form]);
+  });
+  var out = "";
+  runs.forEach(function (r, i) {
+    if (!r.length) return;
+    var t = verbMerge(r).map(function (x, j) { return j ? low(x) : x; }).join(glue || " et ");
+    out = out ? out + " ou " + low(t) : t;
+  });
+  return out;
+}
+// Coût d'une action (à gauche de la flèche) : production qui baisse, ressources retirées, M€ dépensés (point 40 i, j).
+function actionCost(left) {
+  var spend = [], remove = [], prods = [];
+  left.forEach(function (l) {
+    if (l.type === "production") {
+      members(l).map(L).filter(function (m) { return cat(m) !== "tags"; }).forEach(function (m) { prods.push("votre production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + nOf(m)); });
+      return;
+    }
+    var s0 = src(l), q = qtyL(l, nOf(l));
+    if (CARD_RES[s0]) {
+      var r = astRule(l);
+      remove.push(q + (r && r.m === "where" ? " de " + r.rule : l.obg ? " de n’importe quelle carte" : " de cette carte"));
+    } else spend.push(q + payNote(l));
+  });
+  var parts = [];
+  if (prods.length) parts.push("Diminuez " + joinFr(prods));
+  if (spend.length) parts.push("Dépensez " + joinFr(spend));
+  if (remove.length) parts.push("Retirez " + joinFr(remove));
+  return parts.map(function (p, i) { return i ? low(p) : p; }).join(" et ");
+}
+function isMcL(l) { return !!(l && l.type === "block" && smKind(l) === "mc"); }
 function rowText(rw) {
-  var R = mergeSame(rw.right).map(function (e) { return clauseFor(e.l, e.n); }).filter(Boolean), Lc = rw.left.map(function (l) { return clauseFor(l); }).filter(Boolean);
-  if (!R.length && !Lc.length) return "";
+  var left = rw.left.filter(function (l) { return !isOrL(l); }), right = rw.right, realR = right.filter(function (l) { return !isOrL(l); });
+  if (!realR.length && !left.length) return "";
+  // « ressource = valeur » (Stormcraft, Carbon Nanosystems, point 31)
+  if (rw.kind === "equals") {
+    var ea = left[0], eb = realR[0]; if (!ea || !eb) return "";
+    var es = src(ea), pl = RES_FR[es] ? RES_FR[es][1] : es;
+    return "Effet : Vous pouvez dépenser les " + pl + (CARD_RES[es] ? " de cette carte" : "") + " pour " + qtyL(eb, nOf(eb)) + " " + (RES_FEM[es] ? "chacune" : "chacun");
+  }
   if (rw.kind === "action") {
-    if (!rw.left.length) return "Action : " + verbMerge(R.map(function (c) { return c.imp; })).join(" et ");
-    var allCard = rw.left.every(function (l) { return CARD_RES[src(l)]; });
-    var cost = joinFr(rw.left.map(function (l) { return l.type === "production" ? null : qty(nOf(l), src(l)); }));
-    var gain = verbMerge(R.map(function (c) { return c.inf; })).join(" et ");
-    return "Action : " + (allCard ? "Retirez " + cost + " de cette carte" : "Dépensez " + cost) + (gain ? " pour " + gain : "");
+    if (!left.length) return "Action : " + clauseRuns(right, "imp");
+    var gain = clauseRuns(right, "inf");
+    return "Action : " + actionCost(left) + (gain ? " pour " + gain : "");
   }
-  // Effet : déclencheur à gauche des deux-points, résultat à droite.
+  // Effet « acier : + 1 M€ » (Rego Plastics, Advanced Alloys, PhoboLog, point 39)
+  var only = realR.length === 1 ? realR[0] : null;
+  if (left.length && only && isMcL(only) && !(only._sm && only._sm.neg) && left.every(function (l) { return src(l) === "steel" || src(l) === "titanium"; })) {
+    var v = nOf(only), names = [];
+    if (left.some(function (l) { return src(l) === "steel"; })) names.push("acier");
+    if (left.some(function (l) { return src(l) === "titanium"; })) names.push("titane");
+    var subj = names.map(function (x) { return "chaque " + x; }).join(" et ");
+    return "Effet : " + cap(subj) + " en votre possession " + (names.length > 1 ? "valent " : "vaut ") + v + " M€ supplémentaire" + (v > 1 ? "s" : "");
+  }
+  // Effet : déclencheur à gauche des deux-points, résultat à droite (point 40 a à k).
   var trig = "";
-  var tg = rw.left.filter(function (l) { return cat(l) === "tags"; });
-  if (tg.length) trig = "Lorsque vous jouez un badge " + joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou");
-  else if (rw.left.length) {
-    var l0 = rw.left[0], c0 = cat(l0), s0 = src(l0);
-    if (c0 === "tiles") trig = "Lorsque vous placez " + (TILE_FR[s0] ? "une tuile " + TILE_FR[s0] : s0 === "colony" ? "une colonie" : "une tuile");
+  var tg = left.filter(function (l) { return cat(l) === "tags"; });
+  if (tg.length) {
+    var nm = joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou");
+    var anyRed = tg.some(function (l) { return l.obg; }), rl = tg.map(astRule).filter(Boolean)[0], hasAst = tg.some(function (l) { return astsOf(l).length; });
+    if (!anyRed && tg.length === 1 && src(tg[0]) === "event" && !hasAst) trig = "Après avoir joué une carte Événement";
+    else if (anyRed) trig = "Lorsque n’importe quel joueur joue un badge " + nm;
+    else if (hasAst && !rl) trig = "Lorsque vous jouez une carte avec un badge " + nm;
+    else trig = "Lorsque vous jouez un badge " + nm;
+    if (rl && rl.rule) trig += ", " + rl.rule;
+  } else if (left.length) {
+    var l0 = left[0], c0 = cat(l0), s0 = src(l0);
+    if (c0 === "tiles") {
+      if (s0 === "trade") trig = "Lorsque vous commercez";
+      else if (l0.obg) trig = s0 === "city" || s0 === "off-world_city" ? "Lorsqu’une Cité est placée" : (s0 === "colony" || s0 === "colony_tile") ? "Lorsqu’une colonie est placée"
+        : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une TUILE SPÉCIALE OU CITÉ est placée" : "Lorsqu’une tuile spéciale est placée";
+      else trig = "Lorsque vous placez " + tileNoun(l0, 1);
+    }
     else if (c0 === "globalparameters") trig = "Lorsque vous augmentez " + (s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus");
-    else if (s0 === "card") trig = "Lorsque vous piochez une carte";
-    else trig = "Lorsque vous gagnez " + qty(nOf(l0), s0);
+    else if (s0 === "card") trig = l0._sm && (l0._sm.sub || l0._sm.cost) ? "Lorsque vous jouez une carte" + cardSub(l0, 1) : "Lorsque vous achetez une carte";
+    else trig = "Lorsque vous gagnez " + qtyL(l0, nOf(l0));
   }
-  var res;
-  var only = rw.right.length === 1 ? rw.right[0] : null;
-  if (only && smKind(only) === "mc" && only._sm && only._sm.neg) res = "vous payez " + nOf(only) + " M€ de moins";
-  else res = low(verbMerge(R.map(function (c) { return c.imp; })).join(" et "));
+  var res, first = realR[0];
+  if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; if (!trig) trig = "Lorsque vous jouez une carte"; }
+  else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {
+    // « − 5 M€ + gains » : paiement facultatif (Neptunian Power Consultants, point 40 l).
+    var rest = right.slice(right.indexOf(first) + 1);
+    res = "vous POUVEZ payer " + qtyL(first, nOf(first)) + payNote(first, true) + " pour " + clauseRuns(rest, "inf");
+  }
+  else res = low(clauseRuns(right, "imp"));
+  if (!res) return "";
   return "Effet : " + (trig ? trig + ", " + res : cap(res));
 }
 function bodyClauses(rows) {
   var bt = bodyTop(), list = ids().map(L).filter(function (l) {
-    if (!l || (l.type !== "production" && !canSmart(l)) || (l._sm && l._sm.g) || l._inReq || inTopRow(l, rows)) return false;
+    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l)) || (l._sm && l._sm.g) || l._inReq || inTopRow(l, rows)) return false;
     if (l.type === "production" && l._inReq) return false;
     var r = rectOf(l); if (!r || r.y < 200) return false;
     return r.y + r.h / 2 > bt - 30 && r.y < 1000;
@@ -11316,29 +11649,61 @@ function bodyClauses(rows) {
     var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
     var row = list.filter(function (l) { var r = rectOf(l); return Math.abs(r.y + r.h / 2 - bcy) < Math.max(40, br.h * 0.6); });
     var right = row.filter(function (l) { return rectOf(l).x >= br.x + br.w / 2; }).sort(function (a, c) { return a.x - c.x; });
-    var left = row.filter(function (l) { return rectOf(l).x < br.x + br.w / 2 && l.type !== "production"; }).sort(function (a, c) { return a.x - c.x; });
+    var left = row.filter(function (l) { return rectOf(l).x < br.x + br.w / 2 && l.type !== "production" && !isOrL(l); }).sort(function (a, c) { return a.x - c.x; });
     // Ce qui suit le « / » jusqu'au prochain « / » éventuel : on prend les icônes collées (badges ou tuiles).
     var per = [];
     var first = right[0] ? cat(right[0]) : "";
     if (first === "tiles") per.push(right[0]);
     else if (first === "tags") for (var i = 0; i < right.length && cat(right[i]) === "tags"; i++) per.push(right[i]);
+    else if (right[0] && src(right[0]) === "diverse") per.push(right[0]);
     if (!per.length || !left.length) return;
     perAfter.push({ last: left[left.length - 1], phrase: perPhrase(per) });
     skip = skip.concat(per);
   });
   list = list.filter(function (l) { return skip.indexOf(l) < 0; });
-  return verbMerge(mergeSame(list).map(function (e) {
-    var c = clauseFor(e.l, e.n); if (!c) return c;
-    perAfter.forEach(function (pa) { if (pa.last === e.l) c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; });
-    return c;
-  }).filter(Boolean).map(function (c) { return c.imp; }));
+  // Clauses dans l'ordre, avec les « OU » (point 27) et les paires « − … + … » (point 22) :
+  // « − forêt + cité » -> « Retirez 1 de vos tuiles Forêt. Placez-y une tuile Cité » (Kaguya Tech) ;
+  // « − microbe ✱ + 5 plantes » -> « Dépensez 1 microbe de N'IMPORTE QUELLE carte en votre possession pour gagner 5 plantes » (Soil Enrichment).
+  var ents = mergeSame(list), runs = [[]];
+  function withPer(e, c) { perAfter.forEach(function (pa) { if (pa.last === e.l) c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; }); return c; }
+  function isPlus(l) { return l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+")); }
+  for (var k = 0; k < ents.length; k++) {
+    var e = ents[k], l = e.l;
+    if (isOrL(l)) { if (runs[runs.length - 1].length) runs.push([]); continue; }
+    var nx = ents[k + 1];
+    if (l._sm && l._sm.neg && !l.obg && nx && isPlus(nx.l)) {
+      var cn = clauseFor(nx.l, nx.n);
+      if (cat(l) === "tiles" && cat(nx.l) === "tiles" && cn) {
+        runs[runs.length - 1].push("Retirez " + e.n + " de vos " + tilePlural(l));
+        runs[runs.length - 1].push(cn.imp.replace(/^Placez /, "Placez-y "));
+        k++; continue;
+      }
+      if (cn) {
+        var s0 = src(l), cost = qtyL(l, e.n) + payNote(l);
+        if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + r0.rule : " de cette carte"; }
+        runs[runs.length - 1].push("Dépensez " + cost + " pour " + withPer(nx, cn).inf);
+        k++; continue;
+      }
+    }
+    var c = clauseFor(l, e.n); if (!c) continue;
+    runs[runs.length - 1].push(withPer(e, c).imp);
+  }
+  var out = [];
+  runs.forEach(function (r, i) {
+    if (!r.length) return;
+    var m = verbMerge(r);
+    if (i && out.length) { out[out.length - 1] += " ou " + low(m[0]); out = out.concat(m.slice(1)); }
+    else out = out.concat(m);
+  });
+  return out;
 }
 function perPhrase(per) {
   var tg = per.filter(function (l) { return cat(l) === "tags"; });
   if (tg.length) return tagPerPhrase(tg);
+  if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
   var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
-  var one = TILE_FR[s0] ? "tuile " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonie" : "tuile spéciale";
-  var many = TILE_FR[s0] ? "tuiles " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonies" : "tuiles spéciales";
+  var one = s0 === "city_or_special" ? "TUILE SPÉCIALE OU CITÉ" : TILE_FR[s0] ? "tuile " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonie" : "tuile spéciale";
+  var many = tilePlural(t0);
   var owner = red ? "en jeu" : "en votre possession";
   return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
 }
@@ -11384,7 +11749,8 @@ E.refreshTexts = function (force) {
   var groups = [];
   rows.forEach(function (rw, i) {
     // Deux actions séparées par « OU » : une seule phrase.
-    if (or && i > 0 && rw.kind === "action" && rows[i - 1].kind === "action" && or.y > rows[i - 1].a.y && or.y < rw.a.y + rw.a.height) {
+    var lead = rw.left.length && isOrL(rw.left[0]);   // « OU » posé en début de ligne (point 27)
+    if (i > 0 && rw.kind === "action" && rows[i - 1].kind === "action" && (lead || (or && or.y > rows[i - 1].a.y && or.y < rw.a.y + rw.a.height))) {
       var g0 = groups[groups.length - 1]; g0.txt = g0.txt && rowText(rw) ? g0.txt + ", OU " + low(rowText(rw).replace(/^Action : /, "")) : g0.txt || rowText(rw); return;
     }
     groups.push({ txt: rowText(rw) });
@@ -11457,7 +11823,7 @@ var AST_RULES = {
   city: [
     { t: "ADJACENTE À AUCUNE AUTRE TUILE" }, { t: "ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ" }, { t: "SUR UNE ZONE VOLCANIQUE" },
     { t: "SUR LA ZONE RÉSERVÉE" }, { t: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE" }, { t: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" },
-    { t: "SUR MARS" }, { t: "DANS L’ESPACE" } ],
+    { t: "SUR MARS" }, { t: "SANS TENIR COMPTE DES RÈGLES DE PLACEMENT", m: "comma" } ],
   greenery: [
     { t: "SANS AUGMENTER L’OXYGÈNE" }, { t: "EN IGNORANT LES RESTRICTIONS D’ADJACENCE" }, { t: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" },
     { t: "ADJACENTE À AUCUNE AUTRE TUILE" } ],
@@ -11508,7 +11874,7 @@ function astTarget(a) {
 function astsOf(t) { if (!t || !t._uid) return []; return ids().map(L).filter(function (l) { return isAst(l) && l._ast && l._ast.t === t._uid; }); }
 function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : null; }
 // Largeur occupée par l'astérisque d'une icône (pour que la rangée lui garde sa place).
-function astW(t) { return astsOf(t)[0] ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
+function astW(t) { return astsOf(t)[0] && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
 function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
 function nearestIcon(x, y, exceptId) {
   var best = null;
@@ -11534,9 +11900,9 @@ var AST_PAD = 40 / 193, AST_GLYPH_PX = 26, AST_LAYER = Math.round(AST_GLYPH_PX /
 var AST_GAP = 2, AST_UP = 4;   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
 function astH(t) { return Math.max(20, Number(t && t.height) || 92); }
 function sizeAst(a, t) { a.width = AST_LAYER; a.height = AST_LAYER; a.lockedRatio = true; }
-function attachAsterisk(id, target, dropped) {
+function attachAsterisk(id, target, dropped, force) {
   var a = L(id); if (!a) return;
-  if (target && !isIcon(target)) target = target._sm && target._sm.g ? target : (target.type === "production" ? target : null);
+  if (target && !isIcon(target) && !force) target = target._sm && target._sm.g ? target : (target.type === "production" ? target : null);
   if (!target && !dropped) target = lastIcon(id);
   if (!target) { if (!dropped) { a.width = 52; a.height = 52; placeInBody(id); } return; }
   // Une seule astérisque par icône.
@@ -11566,6 +11932,8 @@ function followAsterisks() {
     delete a._ast.fx; delete a._ast.fy; delete a._ast.dx; delete a._ast.dy;
     sizeAst(a, t);
     var pad = AST_PAD * a.width;
+    // Pastille PV : le signe se met juste après le chiffre, dans le rond (« 1* », Search for Life, session 2 point 20).
+    if (cat(t) === "VPs") { a.x = Math.round(r.x + r.w * 0.62 - pad); a.y = Math.round(r.y + r.h * 0.28 - pad); return; }
     a.x = Math.round(r.x + r.w + AST_GAP - pad); a.y = Math.round(r.y - AST_UP - pad);
   });
 }
@@ -11575,13 +11943,12 @@ function followAll() { followAsterisks(); fixDescription(); }
 // Session 2, point 5 : l'astérisque et l'icône sont liées dans les deux sens.
 // Règle choisie -> l'icône change ; icône posée -> sa règle officielle s'ajoute ; astérisque retirée -> icône normale.
 var AST_SWAP = [
-  { from: "city", to: "off-world_city", rule: "DANS L’ESPACE" },
   { from: "greenery", to: "greenery_no_O2", rule: "SANS AUGMENTER L’OXYGÈNE" },
   { from: "city", to: "sp_oceanic_city", rule: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" }
 ];
 // Règle de placement officielle ajoutée d'office quand on pose la tuile (point 5 f).
 var AUTO_AST = {
-  greenery_no_O2: "SANS AUGMENTER L’OXYGÈNE", "off-world_city": "DANS L’ESPACE",
+  greenery_no_O2: "SANS AUGMENTER L’OXYGÈNE",
   sp_oceanic_city: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN", sp_mohole_area: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
   sp_natural_preserve: "ADJACENTE À AUCUNE AUTRE TUILE", sp_ecological_zone: "ADJACENTE À UNE TUILE FORÊT",
   sp_industrial_center: "ADJACENTE À UNE TUILE CITÉ", sp_lava_flows: "SUR UNE ZONE VOLCANIQUE",
@@ -11662,6 +12029,7 @@ function applyAst(l, c) {
     return { imp: c.imp + " " + rep, inf: c.inf + " " + rep };
   }
   if (m === "sentence") return { imp: c.imp + ". " + t, inf: c.inf + ", " + t };
+  if (m === "comma") return { imp: c.imp + ", " + t, inf: c.inf + ", " + t };
   return { imp: c.imp + " " + t, inf: c.inf + " " + t };
 }
 // Menu de l'astérisque sélectionnée : sous l'astérisque, comme la pastille ◀ n ▶.
@@ -11746,18 +12114,19 @@ E.layoutTopRows = function (onlyRows) {
       var all = rw.left.concat(rw.right), w = 0, rowH = H;
       all.forEach(function (l) {
         if (l.type === "production") { l._H = Math.round(H * 0.7); arrangeProd(l); }
+        else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
         else { ensureSm(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); }
         rowH = Math.max(rowH, l.height);
       });
-      function wOf(l) { return l.width + (l.obg ? 2 * (Number(l.obgSize) || 6) : 0) + astW(l); }
+      function wOf(l) { return l.width + (l.obg ? 2 * (Number(l.obgSize) || 6) : 0) + astW(l) + preW(l); }
       rw.left.forEach(function (l) { w += wOf(l) + gap; });
       rw.right.forEach(function (l) { w += wOf(l) + gap; });
       w += a.width + 2 * agap - 2 * gap;
       if (w > 650 && k < TOP_STEPS.length - 1) continue;
       var x = Math.round(413 - w / 2);
-      rw.left.forEach(function (l) { var op = l.obg ? (Number(l.obgSize) || 6) : 0; l.x = x + op; l.y = Math.round(cy0 - l.height / 2); if (l.type === "production") followBox(l); x += wOf(l) + gap; l._top = true; l._auto = false; });
+      rw.left.forEach(function (l) { var op = (l.obg ? (Number(l.obgSize) || 6) : 0) + preW(l); l.x = x + op; l.y = Math.round(cy0 - l.height / 2); if (l.type === "production") followBox(l); x += wOf(l) + gap; l._top = true; l._auto = false; });
       x += agap - gap; a.x = x; x += a.width + agap;
-      rw.right.forEach(function (l) { var op = l.obg ? (Number(l.obgSize) || 6) : 0; l.x = x + op; l.y = Math.round(cy0 - l.height / 2); if (l.type === "production") followBox(l); x += wOf(l) + gap; l._top = true; l._auto = false; });
+      rw.right.forEach(function (l) { var op = (l.obg ? (Number(l.obgSize) || 6) : 0) + preW(l); l.x = x + op; l.y = Math.round(cy0 - l.height / 2); if (l.type === "production") followBox(l); x += wOf(l) + gap; l._top = true; l._auto = false; });
       followAsterisks();
       if (!t2 || t2._frame) { done = true; break; }   // encadré réglé à la main : on n'y touche pas (session 2, point 1)
       t2.height = TOP_STEPS[k][1]; t2.justify = "center"; t2.x = 413; t2.width = 640; t2.lineSpace = t2.lineSpace || 4;
@@ -11908,8 +12277,8 @@ function initSections() {
 }
 
 // ---------- Ressources : boîte de production d'abord, puis le plateau joueur, puis les autres ----------
-var RES_ORDER = ["megacredit", "steel", "titanium", "plant", "power", "heat", "TR", "card", "animal", "microbe", "floater",
-  "science", "asteroid", "fighter", "data", "radiation", "ore", "wild"];
+var RES_ORDER = ["megacredit", "steel", "titanium", "plant", "power", "heat", "power_heat", "TR", "card", "animal", "microbe", "floater",
+  "science", "asteroid", "fighter", "data", "radiation", "ore", "disease", "graphene", "hydroelectric", "wild", "diverse"];
 function sortResources() {
   var host = $("resources"); if (!host) return;
   var kids = Array.prototype.slice.call(host.children), owners = [], prod = $("sb-prod-res");
