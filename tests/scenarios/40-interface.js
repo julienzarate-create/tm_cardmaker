@@ -1,4 +1,4 @@
-// Ce que l'utilisateur lit à l'écran : barre de gauche (ordre, noms, sous-dossiers), traductions FR / EN,
+// Ce que l'utilisateur lit à l'écran : barre de gauche (ordre, noms, sous-dossiers), écran d'accueil,
 // panneau de réglages d'un calque, barre ◀ n ▶ sous une icône, menu de l'astérisque, paramètres, tutoriel.
 'use strict';
 
@@ -32,17 +32,12 @@ function aides() {
 }
 
 const S = [
-  { nom: 'barre-de-gauche-francais-anglais', page: async () => {
+  { nom: 'barre-de-gauche-et-accueil', page: async () => {
     const out = {};
-    out.fr = T.barre(); out.accueilFr = T.lignes('#start-screen');
-    setLang('en'); await T.pause(80);
-    out.en = T.barre(); out.accueilEn = T.lignes('#start-screen');
+    out.barre = T.barre(); out.accueil = T.lignes('#start-screen');
     await T.demarrer('green_normal'); T.clic('resources/plant');
-    out.calquesEn = T.calques().map(function (c) { return c.nom; });
-    TMAssist.tick(); out.pageEn = T.lignes('body');
-    setLang('fr'); await T.pause(80);
-    TMAssist.tick(); out.pageFr = T.lignes('body');
-    out.frApresRetour = JSON.stringify(T.barre()) === JSON.stringify(out.fr) ? 'identique' : T.barre();
+    out.calques = T.calques().map(function (c) { return c.nom; });
+    TMAssist.tick(); out.page = T.lignes('body');
     return out;
   } },
   { nom: 'panneau-de-reglages-par-type-de-calque', page: async () => {
@@ -96,7 +91,6 @@ const S = [
     openSettings(); await T.pause(50);
     for (const t of ['params', 'help', 'tos']) { switchSettingsTab(t); await T.pause(30); out['reglages-' + t] = T.lignes('#settings-overlay'); }
     closeSettings();
-    setLang('en'); await T.pause(50); openSettings(); switchSettingsTab('help'); out['reglages-help-en'] = T.lignes('#settings-overlay'); closeSettings(); setLang('fr'); await T.pause(50);
     await T.demarrer('green_normal');
     startTutorial(); await T.pause(200);
     out.tutoriel = [];
@@ -135,10 +129,7 @@ const S = [
     out.apresEntree = T.calques().slice(avant2).map(function (c) { return c.calque.element; });
     champ.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     out.apresEchap = { texte: champ.value, resultats: zone.children.length, croixVisible: document.getElementById('sb-search-clear').style.display !== 'none' };
-    // En anglais : le champ et les noms suivent la langue.
-    setLang('en'); await T.pause(200);
-    out.anglais = { invite: champ.placeholder, ocean: taper('ocean'), aucun: document.getElementById('sb-search-empty').textContent };
-    setLang('fr'); await T.pause(200); taper('');
+    out.invite = champ.placeholder; taper('');
     out.description = T.textes();
     return out;
   } },

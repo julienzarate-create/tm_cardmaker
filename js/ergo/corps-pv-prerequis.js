@@ -14,6 +14,9 @@ function relayoutAuto() {
   var GAP = Math.round(20 * gF), GAP_TILES = Math.round(27 * gF), GAP_SLASH = 8;
   function isBarL(l) { return l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"; }
   function gapBetween(a, b) {
+    // Badges / ressources identiques posés à la suite après un « / » : superposés comme dans la boîte de production,
+    // chacun décalé des 2/3 de sa largeur (correction après les tests de la PR 31).
+    if (b && b._ovPrev && a && !a.obg && !b.obg) return -Math.round((Number(a.width) || 92) / 3);
     if (isBarL(a) || isBarL(b)) return GAP_SLASH;
     if (b && b._sm && b._sm.adj && cat(a) === "tiles" && cat(b) === "tiles") return 0;   // tuiles collées = adjacence (point 61)
     return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
@@ -52,7 +55,16 @@ function relayoutAuto() {
     }
   }
   // Après un « / », les badges / ressources identiques sont superposés (Solar Probe, point 28) ; ailleurs, côte à côte.
+  // Même chose quand ils sont posés en plusieurs calques : chacun chevauche le précédent (_ovPrev, lu par gapBetween).
   units.forEach(function (u) {
+    var bar = -1;
+    u.forEach(function (id, k) {
+      var l = L(id); if (!l) return;
+      if (isBarL(l)) { bar = k; delete l._ovPrev; return; }
+      var prev = k ? L(u[k - 1]) : null;
+      var ovp = bar >= 0 && k >= bar + 2 && !!prev && !isBarL(prev) && (cat(l) === "tags" || cat(l) === "resources") && !!sameKey(l) && sameKey(l) === sameKey(prev);
+      if (ovp) l._ovPrev = true; else delete l._ovPrev;
+    });
     u.forEach(function (id, k) {
       var l = L(id); if (!l || !l._sm || !canSmart(l)) return;
       var ov = k >= 2 && isBarL(L(u[k - 1]));

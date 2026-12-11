@@ -34,7 +34,7 @@ Un test qui échoue sans raison voulue = un bug à corriger dans le code, pas un
 | `10-import` | 16 cartes importées (fiches officielles : verte, bleue, rouge, prélude, corporation, prérequis, PV…) via l'écran de relecture |
 | `20-editeur` | 18 cartes créées dans l'éditeur : clics, glisser-déposer, ◀ n ▶, Harmoniser, changement de modèle, aimant, annuler… |
 | `30-matrice` | **chaque élément de la barre de gauche** essayé dans 18 situations (corps, ×3, X, négatif, adversaire, production, prérequis, action, effet, pastille PV…) : description, textes d'effet et équilibrage |
-| `40-interface` | barre de gauche FR / EN, recherche d'un élément, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |
+| `40-interface` | barre de gauche et écran d’accueil, recherche d'un élément, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |
 | `50-sauvegardes` | anciens projets rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique (format actuel et ancien format à numéros), ancien format SliceOfBread |
 | `60-api` | requêtes exactes envoyées à Claude et à OpenAI (import, équilibrage, générateur, écriture, illustrations) et affichage des réponses et des erreurs |
 | `70-equilibrage` | calculs du barème sur 19 cartes types, fenêtre de résultat, barème modifié, consignes et schémas |

@@ -11,7 +11,7 @@ function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else lo
 // Textes par défaut connus pour un rôle (« description », « flavor », « card_name », « effect_action »), en français et en anglais.
 function knownTexts(key) {
   var out = [];
-  ["fr", "en"].forEach(function (l) { if (I18N[l] && I18N[l]["default_" + key]) out.push(I18N[l]["default_" + key]); });
+  if (I18N.fr["default_" + key]) out.push(I18N.fr["default_" + key]);
   if (typeof DEFAULT_CARD_TEXTS !== "undefined" && DEFAULT_CARD_TEXTS[key]) out = out.concat(DEFAULT_CARD_TEXTS[key]);
   return out;
 }

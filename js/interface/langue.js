@@ -1,14 +1,11 @@
 // ============================================================
-// SYSTÈME I18N — Traductions FR / EN
+// TEXTES DE L'INTERFACE — appliqués au démarrage (le site est uniquement en français)
 // ============================================================
 
 // ============================================================
 // APPLICATION DE LA LANGUE
 // ============================================================
 function applyLang() {
-  // Boutons lang toggle
-  document.getElementById('lang-fr').classList.toggle('active', LANG === 'fr');
-  document.getElementById('lang-en').classList.toggle('active', LANG === 'en');
 
   // Écran de démarrage
   var startSub = document.querySelector('.start-sub');
@@ -190,8 +187,6 @@ function applyLang() {
   // Labels blockList (noms icônes sidebar)
   applyLangToBlockList();
 
-  // Presets labels
-  applyLangToPresets();
 
   // Boutons GP/VP dynamiques
   applyLangToGPVPButtons();
@@ -209,7 +204,6 @@ function applyLangToLayers() {
     fr: { production: 'Production', effect: 'Boîte effet', line: 'Ligne', base: 'Base' },
     en: { production: 'Production', effect: 'Effect Box', line: 'Line', base: 'Base' }
   };
-  var other = LANG === 'fr' ? 'en' : 'fr';
   var layerDivs = document.getElementsByClassName('divRec');
   for (var i = 0; i < layerDivs.length; i++) {
     var lid = layerDivs[i].id;
@@ -286,7 +280,7 @@ function applyLangToDefaultTexts() {
 }
 
 function applyLangToBlockList() {
-  // Les noms des boutons (fr, en) sont écrits dans les fiches du catalogue (js/catalogue.js).
+  // Les noms des boutons (fr) sont écrits dans les fiches du catalogue (js/catalogue.js).
   Object.keys(SUB_FOLDER_TITLES).forEach(function (k) {
     var fb = document.getElementById("sbfolder-" + k);
     if (fb) fb.getElementsByClassName("sb-folder-title")[0].innerText = _subFolderTitle(k);
@@ -298,7 +292,7 @@ function applyLangToBlockList() {
     if (bl.hidden) continue;
     var newName = null;
 
-    if (bl.fr !== undefined) newName = bl[LANG] !== undefined ? bl[LANG] : bl.fr;
+    if (bl.fr !== undefined) newName = bl.fr;
 
     if (newName !== null) {
       bl.text = newName;
@@ -309,57 +303,6 @@ function applyLangToBlockList() {
       }
     }
   }
-}
-
-function applyLangToPresets() {
-  // Mise à jour des labels dans blockDefaults
-  var presetsMap = {
-    fr: {
-      'First Tag':'1er Badge', 'Second Tag':'2ème Badge', 'Third Tag':'3ème Badge',
-      'Small Tag':'Petit Badge', 'First (Prel)':'1er (Pré)', 'Second (Prel)':'2ème (Pré)',
-      'Third (Prel)':'3ème (Pré)', 'First (Corp)':'1er (Corp)', 'Second (Corp)':'2ème (Corp)',
-      'Vertical Card':'Carte verticale', 'Horizontal Card':'Carte horizontale',
-      'Card Cost':'Coût de carte', 'Card Name':'Nom de carte', 'Description':'Description',
-      'Flavor Text':'Texte d\'ambiance', 'FAN MADE':'FAN MADE',
-      'Standard':'Standard', 'Card':'Carte', 'TR':'NT', 'No Req':'Sans prérequis',
-      'Max':'Max', 'Min':'Min', 'Standard tile':'Tuile standard',
-      'Positive':'Positif', 'Negative':'Négatif', 'Positif':'Positif', 'Négatif':'Négatif',
-      'Party':'Parti', 'MC':'M€', 'Arrow':'Action', 'Asterisk':'Astérisque', 'Slash':'Slash',
-      'Chairman':'Président', 'Colon':'Deux-points', 'Delegate':'Délégué',
-      'Effect (bg)':'Effet (fond)', 'Influence':'Influence', 'Party Leader':'Chef de parti',
-      'Tag Holder 0':'Support badge 0', 'Tag Holder 1':'Support badge 1', 'Tag Holder 2':'Support badge 2',
-      'Flavor 1 ligne':'Ambiance 1 ligne', 'Flavor 2 lignes':'Ambiance 2 lignes',
-      'Flavor 1 ligne + PV':'Ambiance 1 ligne + PV', 'Flavor 2 lignes + PV':'Ambiance 2 lignes + PV',
-      'Corps de carte (Oxygen)':'Corps carte (Oxygène)', 'Prérequis (Oxygen)':'Prérequis (Oxygène)',
-      'Corps de carte (Temp)':'Corps carte (Temp)', 'Prérequis (Temp)':'Prérequis (Temp)',
-      'Corps de carte (Venus)':'Corps carte (Vénus)', 'Prérequis (Venus)':'Prérequis (Vénus)',
-      '1x height':'1x hauteur', '2x height':'2x hauteur', '1x width':'1x largeur',
-      '1.5x width':'1.5x largeur', '2x width':'2x largeur', '2.5x width':'2.5x largeur', '3x width':'3x largeur'
-    },
-    en: {
-      '1er Badge':'First Tag', '2ème Badge':'Second Tag', '3ème Badge':'Third Tag',
-      'Petit Badge':'Small Tag', '1er (Pré)':'First (Prel)', '2ème (Pré)':'Second (Prel)',
-      '3ème (Pré)':'Third (Prel)', '1er (Corp)':'First (Corp)', '2ème (Corp)':'Second (Corp)',
-      'Carte verticale':'Vertical Card', 'Carte horizontale':'Horizontal Card',
-      'Coût de carte':'Card Cost', 'Nom de carte':'Card Name',
-      "Texte d'ambiance":"Flavor Text",
-      'Sans prérequis':'No Req', 'Tuile standard':'Standard tile',
-      'Positif':'Positive', 'Négatif':'Negative',
-      'Parti':'Party', 'Action':'Arrow label', 'Astérisque':'Asterisk',
-      'Président':'Chairman', 'Deux-points':'Colon', 'Délégué':'Delegate',
-      'Effet (fond)':'Effect (bg)', 'Chef de parti':'Party Leader',
-      'Support badge 0':'Tag Holder 0', 'Support badge 1':'Tag Holder 1', 'Support badge 2':'Tag Holder 2',
-      'Ambiance 1 ligne':'Flavor 1 ligne', 'Ambiance 2 lignes':'Flavor 2 lignes',
-      'Ambiance 1 ligne + PV':'Flavor 1 ligne + PV', 'Ambiance 2 lignes + PV':'Flavor 2 lignes + PV',
-      'Corps carte (Oxygène)':'Card body (Oxygen)', 'Prérequis (Oxygène)':'Requirement (Oxygen)',
-      'Corps carte (Temp)':'Card body (Temp)', 'Prérequis (Temp)':'Requirement (Temp)',
-      'Corps carte (Vénus)':'Card body (Venus)', 'Prérequis (Vénus)':'Requirement (Venus)',
-      '1x hauteur':'1x height', '2x hauteur':'2x height', '1x largeur':'1x width',
-      '1.5x largeur':'1.5x width', '2x largeur':'2x width', '2.5x largeur':'2.5x width', '3x largeur':'3x width'
-    }
-  };
-  // On ne traduit pas les labels dans blockDefaults dynamiquement (trop complexe),
-  // on met à jour les options du select presets à l'affichage via selectLayer
 }
 
 function applyLangToGPVPButtons() {
