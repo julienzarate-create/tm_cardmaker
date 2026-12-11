@@ -173,6 +173,18 @@ function clauseBase0(l, nOverride) {
     if (coin) return { imp: "Ajoutez " + q + " sur " + coin, inf: "ajouter " + q + " sur " + coin };
     // Cartes en fond rouge : ce sont tous vos adversaires qui piochent (Sponsored Academies, point 7).
     if (s === "card" && other) return { imp: "Tous vos ADVERSAIRES piochent " + (n > 1 ? n + " cartes" : "1 carte"), inf: "faire piocher " + (n > 1 ? n + " cartes" : "1 carte") + " à tous vos ADVERSAIRES" };
+    // Session 4, point 137 : carte avec un symbole (badge, Événement…) = formule officielle « Révélez des cartes de la pioche
+    // jusqu'à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres » (Acquired Space Agency).
+    // Badge Joker en coin : le joueur choisit le badge (hormis Joker).
+    if (s === "card" && subList(l).length) {
+      var nb = n > 1 ? n + " cartes" : "1 carte", fin = " : ajoutez " + (n > 1 ? "ces cartes" : "cette carte") + " à votre main et défaussez les autres";
+      if (subList(l).indexOf("wild") >= 0) {
+        var rv = "révélez des cartes de la pioche jusqu’à avoir " + nb + " avec ce badge" + fin;
+        return { imp: "Choisissez un badge (hormis Joker), puis " + rv, inf: "choisir un badge (hormis Joker), puis " + rv };
+      }
+      var rv2 = "des cartes de la pioche jusqu’à avoir " + nb + cardSub(l, n) + fin;
+      return { imp: "Révélez " + rv2, inf: "révéler " + rv2 };
+    }
     if (s === "card") { var cd = (n > 1 ? n + " cartes" : "une carte") + cardSub(l, n); return { imp: "Piochez " + cd, inf: "piocher " + cd }; }
     if (CARD_RES[s]) return { imp: "Ajoutez " + q + " sur cette carte", inf: "ajouter " + q + " sur cette carte" };
     return { imp: "Gagnez " + q, inf: "gagner " + q };

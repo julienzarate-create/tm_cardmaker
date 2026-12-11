@@ -11,6 +11,8 @@ var B_DEFAULT = {
   prod_plants: [10, 'production de plantes'], prod_energy: [7, 'production d’énergie'], prod_heat: [6, 'production de chaleur'],
   megacredits: [1, 'M€'], steel: [2, 'acier'], titanium: [3, 'titane'], plants: [2.375, 'plante'], energy: [1.5, 'énergie'], heat: [1, 'chaleur'],
   card: [2, 'carte piochée'],
+  // Session 4, points 135 et 137 : pioche ciblée, mesurée sur les cartes officielles (Système d'aqueducs 2,6, Agence spatiale rachetée 2,5…).
+  card_targeted: [2.5, 'carte piochée avec un badge ou un type imposé'], card_choice: [4, 'carte piochée avec un badge au choix (Joker)'],
   temperature: [10, 'cran de température'], oxygen: [10, 'cran d’oxygène'], venus: [10, 'cran de Vénus'], tr: [10, 'NT'],
   ocean: [14, 'tuile Océan'], greenery: [19, 'tuile Forêt'], city: [16, 'tuile Cité'], space_city: [3, 'Cité dans l’espace'],
   special_tile: [4, 'tuile spéciale'], vp: [5, 'PV'],
@@ -18,7 +20,8 @@ var B_DEFAULT = {
   colony: [13, 'colonie'], trade_fleet: [5, 'flotte marchande'], free_trade: [7, 'commerce gratuit'], delegate: [4, 'délégué'],
   vp_per_jovian: [15, '1 PV par badge Jovien'],
   // Session 4, points 133-134 : effets permanents mesurés sur des cartes officielles SANS prérequis (prix + 3 − reste de la carte).
-  titanium_value: [6, 'valeur du titane +1 (Alliages de Mercure, PhoboLog)'], steel_value: [4, 'valeur de l’acier +1 (Alliages Avancés)'],
+  // Point 138 : acier et titane à la même valeur, celle qui colle le mieux à Alliages Avancés, Rego Plastics, Alliages de Mercure et PhoboLog.
+  titanium_value: [5, 'valeur du titane +1'], steel_value: [5, 'valeur de l’acier +1'],
   discount_all: [7.5, 'réduction de 1 M€ sur toutes les cartes (Catapulte terrestre)'], discount_space: [3.5, 'réduction de 1 M€ sur les cartes Espace (Station spatiale)'],
   discount_venus: [2.5, 'réduction de 1 M€ sur les cartes Vénus (Relais vénusien)'], discount_earth: [1, 'réduction de 1 M€ sur les cartes Terre (Bureau terrien)'],
   req_adjust: [5, 'prérequis ajustés de ±2 (Technologie d’adaptation)'], sp_bonus: [4, '+3 M€ après chaque projet standard (Technologie standard)']
@@ -143,6 +146,7 @@ function buildSystemPrompt() {
     'RÈGLES',
     '1. "items" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.',
     '   EFFETS PERMANENTS À VALEUR FIXE : mets-les dans "items" (jamais dans "engine"), qty = ampleur de l’effet : titanium_value (« chaque titane vaut 1 M€ de plus » = qty 1, +2 = qty 2), steel_value (idem pour l’acier), discount_all (« vos cartes coûtent N M€ de moins » = qty N), discount_space / discount_venus / discount_earth (réduction de N M€ sur les cartes de ce badge = qty N), req_adjust (« prérequis ajustés de ±2 » = qty 1, ±4 = qty 2), sp_bonus (« gagnez 3 M€ après chaque projet standard » = qty 1). Si la carte n’a pas d’autre action ou effet, "engine" = null.',
+    '   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge.',
     '   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.',
     '   Ressource ajoutée sur une AUTRE carte : clés animal, microbe, floater (valeur du meilleur usage officiel). Pour une autre ressource ajoutée ailleurs, utilise "other".',
     '   Si un élément n’existe pas dans le barème, utilise key "other", qty 1, et "estimate" = ta valeur fixe en M€ pour l’élément entier. Sinon estimate = null.',
@@ -555,8 +559,10 @@ function features(r) {
   return f;
 }
 var KIND_CODE = { automated: 'P', event: 'E', active: 'A', prelude: 'R', corporation: 'C' };
+// Session 4, point 136 : on ne compare qu'avec les extensions officielles en boîte (pas Underworld, Pathfinders, la Lune, Ares).
+var OFFICIAL_SETS = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
 function similar(r) {
-  var db = window.TM_OFFICIAL_CARDS || [];
+  var db = (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return OFFICIAL_SETS[c.m]; });
   var f = features(r), fk = Object.keys(f), code = KIND_CODE[r.kind];
   if (!fk.length) return [];
   var group = (code === 'R' || code === 'C') ? [code] : ['P', 'E', 'A'];

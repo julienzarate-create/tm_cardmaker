@@ -65,6 +65,14 @@
     2,
     "carte piochée"
    ],
+   "card_choice": [
+    4,
+    "carte piochée avec un badge au choix (Joker)"
+   ],
+   "card_targeted": [
+    2.5,
+    "carte piochée avec un badge ou un type imposé"
+   ],
    "city": [
     16,
     "tuile Cité"
@@ -178,8 +186,8 @@
     "acier"
    ],
    "steel_value": [
-    4,
-    "valeur de l’acier +1 (Alliages Avancés)"
+    5,
+    "valeur de l’acier +1"
    ],
    "temperature": [
     10,
@@ -190,8 +198,8 @@
     "titane"
    ],
    "titanium_value": [
-    6,
-    "valeur du titane +1 (Alliages de Mercure, PhoboLog)"
+    5,
+    "valeur du titane +1"
    ],
    "tr": [
     10,
@@ -238,8 +246,8 @@
    "Action : MOVE THE NOMADS to an adjacent, non-reserved empty area and collect THE PLACEMENT BONUS PLACEZ LES NOMADES sur une zone non réservée et vide.",
    "Mission Saint Joseph de Cupertino (St. Joseph of Cupertino Mission) · coût 7 · Promo",
    "Action : Pay 5 M€ (STEEL MAY BE USED) to build 1 Cathedral in a city. Max 1 per city. City owner can pay 2 M€ to draw 1 card. 1 VP par Cité avec une Cathédrale dedans.",
-   "Darkside Incubation Plant · coût 11 · Lune",
-   "Spend 1 titanium. 1 VP for every 2 microbes here. Action: Add 1 microbe here, or spend 2 microbes to raise the habitat rate 1 step.",
+   "Utilisation de chaleur directe (Directed Heat Usage) · coût 1 · Promo",
+   "Action : Spend 3 heat to gain either 4 M€ or 2 plants.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "bleue-action-avec-prerequis": [
@@ -269,10 +277,10 @@
    "Cartes officielles proches",
    "Robots Auto-réplicants (Self-replicating Robots) · coût 7 · Promo · prérequis : science count 2",
    "Action : Reveal and place a SPACE OR BUILDING card here from hand, and place 2 resources on it, OR double the resources on a card here. Nécessite 2 badges Science.",
-   "Earthquake Machine · coût 10 · Underworld · prérequis : science count 2",
-   "Action : Spend 1 energy to excavate an underground resource. Requires 2 science tags. Decrease any plant production 1 step.",
-   "Nobel Labs · coût 8 · Pathfinders · prérequis : science count 4",
-   "Action : Add 2 microbes OR 2 data OR 2 floaters to ANY card. Requires 4 science tags.",
+   "Extrêmophiles (Extremophiles) · coût 3 · Vénus · prérequis : science count 2",
+   "Action : Ajoutez 1 microbe à N'IMPORTE QUELLE carte Nécessite 2 badges Science. 1 PV par groupe de 3 microbes sur cette carte.",
+   "Nomades de Mars (Mars Nomads) · coût 13 · Promo",
+   "Action : MOVE THE NOMADS to an adjacent, non-reserved empty area and collect THE PLACEMENT BONUS PLACEZ LES NOMADES sur une zone non réservée et vide.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "corporation": [
@@ -298,10 +306,10 @@
    "Cartes officielles proches",
    "Ecoline · 36 M€ de départ · Base",
    "Effet : You may always pay 7 plants, instead of 8, to place greenery. Vous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
-   "Arborist Collective · 40 M€ de départ · Underworld",
-   "Effet : After you play an event card with a base cost of 14 or less, put an activist resource on this card. Action : Spend 2 activists here to increase your plant production 1 step and gain 2 plants. You start with 40 M€, 2 plants and 2 plant production.",
    "Aphrodite · 47 M€ de départ · Vénus",
    "Effet : Whenever Venus is terraformed 1 step, you gain 2 M€. Vous commencez avec une production de plantes de 1 et 47M€.",
+   "EcoTec · 42 M€ de départ · Prélude 2",
+   "Effet : When you play a bio tag, gain 1 plant or add a microbe to ANY card. Vous commencez avec 42M€. Augmentez votre production de plantes de 1.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "echelle-par-badge": [
@@ -322,22 +330,22 @@
    "Coût conseillé : 17 M€ (16,95 avant arrondi : gain après réductions − 3)",
    "Rentable à partir de 4 badges Terre.",
    "Cartes officielles proches",
-   "Lobbying Network · coût 5 · Underworld",
-   "Gain 1 corruption.",
-   "Private Security · coût 8 · Pathfinders",
-   "Global Audit · coût 2 · Underworld",
-   "Every player with the lowest number of crime tags INCLUDING EVENTS gains 1 TR, if possible.",
+   "Attaque en Justice (Law Suit) · coût 2 · Promo",
+   "Volez 3 M€ à un joueur qui a RETIRÉ VOS RESSOURCES OU DIMINUÉ VOTRE PRODUCTION lors de cette génération. Placez cette carte face cachée dans la pile des ÉVÈNEMENTS DE CE JOUEUR.",
+   "Manipulation du Marché (Market Manipulation) · coût 1 · Colonies",
+   "Mines Lunaires (Lunar Mining) · coût 11 · Colonies",
+   "Augmentez votre production de titane de 1 par groupe de 2 badges Terre que vous avez en jeu, y compris celui-ci.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "fondation-nova-prerequis-5-science": [
    "Trop forte · Test (carte bleue (action ou effet))",
-   "Coût conseillé : 28 M€ (coût actuel : 20).",
+   "Coût conseillé : 27 M€ (coût actuel : 20).",
    "Prérequis : 5 badges Science",
-   "Valeur de la carte sans prérequis\t49 M€",
-   "Décote du prérequis (38 % de la valeur hors PV, 39 M€)\t−14,82 M€",
-   "Valeur avec le prérequis\t34,18 M€",
-   "Réduction des grosses cartes\t−3,42 M€",
-   "Coût conseillé (valeur après réduction − 3 (achat de la carte), arrondi)\t28 M€",
+   "Valeur de la carte sans prérequis\t48 M€",
+   "Décote du prérequis (38 % de la valeur hors PV, 38 M€)\t−14,44 M€",
+   "Valeur avec le prérequis\t33,56 M€",
+   "Réduction des grosses cartes\t−3,36 M€",
+   "Coût conseillé (valeur après réduction − 3 (achat de la carte), arrondi)\t27 M€",
    "Les PV ne subissent pas la décote : ils comptent autant si la carte est jouée tard.",
    "Coût : ce que la carte te fait payer",
    "Coût imprimé\t20 M€",
@@ -347,20 +355,20 @@
    "prod_titanium (2 × 10)\t20 M€",
    "prod_heat (2 × 6)\t12 M€",
    "vp (2 × 5)\t10 M€",
-   "titanium_value (1 × 6)\t6 M€",
+   "titanium_value (1 × 5)\t5 M€",
    "Badge Construction\t1 M€",
-   "Réduction du prérequis : 5 badges Science (38 % de la valeur hors PV ; 5 badges Science : tableau des badges)\t−14,82 M€",
-   "Réduction des grosses cartes (10 %)\t−3,42 M€",
-   "Total gain\t30,76 M€",
-   "Bilan (gain − coût) : +7,76 M€",
-   "Coût conseillé : 28 M€ (27,76 avant arrondi : gain après réductions − 3)",
+   "Réduction du prérequis : 5 badges Science (38 % de la valeur hors PV ; 5 badges Science : tableau des badges)\t−14,44 M€",
+   "Réduction des grosses cartes (10 %)\t−3,36 M€",
+   "Total gain\t30,2 M€",
+   "Bilan (gain − coût) : +7,2 M€",
+   "Coût conseillé : 27 M€ (27,2 avant arrondi : gain après réductions − 3)",
    "Cartes officielles proches",
-   "Geothermal Network · coût 14 · Underworld · prérequis : undergroundTokens 3",
-   "Requires 3 underground tokens. Increase your heat production 3 steps.",
    "Mesure de la Sous-croûte (Sub-Crust Measurements) · coût 20 · Promo · prérequis : science count 2",
    "Action : Draw a card. Nécessite 2 badges Science.",
    "IA Centrale (AI Central) · coût 21 · Base · prérequis : science count 3",
    "Action : Piochez 2 cartes Nécessite 3 badges Science. Diminuez votre production d'énergie de 1.",
+   "Énergie Tectonique (Tectonic Stress Power) · coût 18 · Base · prérequis : science count 2",
+   "Nécessite 2 badge Science. Augmentez votre production d'énergie de 3.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "memoire": null,
@@ -378,10 +386,10 @@
    "Cartes officielles proches",
    "Banque Partenaire (Allied Bank) · Prélude · Prélude",
    "Augmentez votre production de M€ de 4. Gagnez 3 M€.",
-   "The New Space Race · Prélude · Pathfinders",
-   "REVEALED BEFORE ANY OTHER PRELUDE. You become starting player for the game. Choose and set a ruling policy for the first generation. Gain 12 M€.",
    "Arcanes du pouvoir (Corridors of Power) · Prélude · Prélude 2",
    "Effet : Each time you become party leader, draw 1 card. Augmentez votre NT de 1 et gagnez 4M€.",
+   "Don (Donation) · Prélude · Prélude",
+   "Gagnez 21 M€.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "premierChamp": [

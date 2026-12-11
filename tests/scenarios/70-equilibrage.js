@@ -27,6 +27,7 @@ const CAS = {
   'fondation-nova-prerequis-5-science': carte({ kind: 'active', cost: 20, tags: ['building'], items: [it('prod_titanium', 2), it('prod_heat', 2), it('vp', 2), it('titanium_value', 1)], requirement: { kind: 'tag_min', label: '5 badges Science', amount: 5, tag: 'science' } }),
   'bleue-action-avec-prerequis': carte({ kind: 'active', cost: 11, tags: ['microbe'], items: [it('microbe', 2)], requirement: { kind: 'tag_min', label: '2 badges Science', amount: 2, tag: 'science' }, engine: { kind: 'action', label: 'ajouter 1 microbe', gain: 3.33, uses: 5, confident: true, reasoning: '' } }),
   'effets-fixes-reductions': carte({ kind: 'active', cost: 15, tags: ['space'], items: [it('discount_space', 2), it('discount_all', 1), it('steel_value', 1), it('req_adjust', 1), it('sp_bonus', 1), it('discount_venus', 2), it('discount_earth', 3), it('vp', 1)] }),
+  'pioche-ciblee-et-au-choix': carte({ cost: 14, items: [it('card_targeted', 2), it('card_choice', 1), it('titanium_value', 1), it('steel_value', 1)] }),
   'pertes': carte({ cost: 4, items: [it('megacredits', -6), it('prod_heat', -2), it('vp', -1), it('tr', 2)] })
 };
 
