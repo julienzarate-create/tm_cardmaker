@@ -1400,11 +1400,19 @@
      "exact": -28,
      "gain": 0,
      "gained": 0,
-     "headline": "Coût conseillé : 0 M€.",
+     "headline": "Valeur -25 M€ (pas de coût imprimé lu).",
      "lines": [
       {
        "detail": "-5 × 5",
+       "id": "dragdropdiv61",
+       "key": "vp",
        "label": "-5 PV",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": -5,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": -25,
        "vp": true
@@ -1421,6 +1429,7 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": -25,

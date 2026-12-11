@@ -166,7 +166,7 @@ function generate() {
   var signal = st.abort.signal;
   callClaude(key, model, signal).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); renderStats();
+    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); if (window.TMCost) TMCost.noter('generateur', cost); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var out;

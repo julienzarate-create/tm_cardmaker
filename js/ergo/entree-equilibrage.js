@@ -39,25 +39,26 @@ function fixedVPValue() {
 function balItems0(l, ctx, opt) {
   opt = opt || {};
   var out = [], s = src(l), c = cat(l);
-  function push(key, q, label, id) { out.push({ key: key, qty: q, label: label, id: id || idOf(l) }); }
+  function push(key, q, label, id) { var it = { key: key, qty: q, label: label, id: id || idOf(l) }; if (key === "other") { try { it.nm = balName(l); } catch (e) {} } out.push(it); }
   if (l.type === "production") {
     members(l).map(L).forEach(function (m) {
       if (perItem(m) || isOrL(m)) return;
-      var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? null : nOf(m), neg = prodNeg(m), other = !!(m.obg || l.obg);
+      var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? xQty(m) : nOf(m), neg = prodNeg(m), other = !!(m.obg || l.obg);
       var lab = "production " + (PROD_OF[src(m)] || src(m));
       if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
-      if (n === null || !k || !B_HAS("prod_" + k)) { push("other", 0, lab + (n === null ? " de X" : ""), idOf(m)); return; }
-      push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + n, idOf(m));
+      if (!k || !B_HAS("prod_" + k)) { push("other", 0, lab, idOf(m)); return; }
+      push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + (m._sm && m._sm.x ? xLab(m) + xSuffix() : n), idOf(m));
     });
     if (l._sign === "-") out.forEach(function (it) { it.qty = -it.qty; });
     return out;
   }
-  var n = l._sm && l._sm.x && smKind(l) !== "vp" ? null : nOf(l);
+  var isX = !!(l._sm && l._sm.x && smKind(l) !== "vp" && !l._inReq);
+  var n = isX ? xQty(l) : nOf(l);
   var neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg, sgn = neg ? -1 : 1;
   var lab = (neg ? "− " : "") + (n === null ? "X " + balName(l) : c === "tiles" ? (n > 1 ? n + " " + tilePlural(l) : "1 " + balName(l)) : c === "globalparameters" ? n + (n > 1 ? " crans de " : " cran de ") + balName(l) : RES_FR[s] ? qty(n, s) : n + " " + balName(l));
-  if (n === null) { push("other", 0, lab); return out; }
+  if (isX) { lab = (neg ? "− " : "") + xLab(l) + " " + (RES_FR[s] ? (RES_FR[s][1] || RES_FR[s][0]) : balName(l)) + xSuffix(); if (xNeg(l)) { neg = true; sgn = -1; } }
   if (opt.discount && s === "megacredit" && neg) { push("megacredits", n, "réduction de " + n + " M€"); return out; }
-  if (c === "resources" || s === "megacredit" || s === "delegate") {
+  if (c === "resources" || s === "megacredit" || s === "delegate" || (c === "misc" && BAL_RES[s])) {
     if (other && (neg || s === "card")) { push("zero", 0, lab + " (adversaire : 0, barème)"); return out; }
     if (CARD_RES[s] && ctx && ctx.vpRes === s) { push("vp", sgn * n * ctx.vpPer, lab + " sur cette carte (" + fr2(ctx.vpPer) + " PV chacun)"); return out; }
     var k = BAL_RES[s];
@@ -78,10 +79,23 @@ function balItems0(l, ctx, opt) {
   }
   if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
   if (c === "misc" && s === "delegate") { push("delegate", n, lab); return out; }
-  if (c === "tags" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals)$/.test(s))) return out;
+  if (c === "tags" || c === "parties" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals|generation|standard_projects|red_cross|effect|corp_tag_holder|req_diagonal)$/.test(s))) return out;
   push("other", 0, lab);
   return out;
 }
+// Point 143 : quantités en lettres (X, 2X, X+2, ?, −X). X se règle dans l'onglet Équilibrage (3 par défaut).
+E.balX = 3;
+function xForm(l) { return String((l && l._sm && l._sm.x) || "X"); }
+function xNeg(l) { return /^-/.test(xForm(l)); }
+function xQty(l) {
+  var f = xForm(l), X = E.balX;
+  if (f === "2X") return 2 * X;
+  if (f === "X+2") return X + 2;
+  return X;
+}
+function xLab(l) { return xForm(l).replace("-", "−"); }
+function xSuffix() { return " (X = " + fr2(E.balX) + ")"; }
+function cardHasX() { return ids().map(L).some(function (l) { return l && l._sm && l._sm.x && smKind(l) !== "vp" && !l._inReq; }); }
 function cardSubLabel(l, n) { try { return typeof cardSub === "function" ? cardSub(l, n) : ""; } catch (e) { return ""; } }
 var _balB = null;
 function B_HAS(k) { if (!_balB) { try { _balB = window.TMBalance.bareme().B; } catch (e) { _balB = {}; } } return !!_balB[k]; }
@@ -89,11 +103,23 @@ function B_VAL(k) { if (!_balB) B_HAS(k); return _balB[k] ? _balB[k][0] : 0; }
 function fr2(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
 function itemsValue(list) { return list.reduce(function (s, it) { return s + (it.key === "other" || it.key === "zero" ? 0 : it.qty * B_VAL(it.key)); }, 0); }
 // Défaut pour une production / un gain « par badge » ou « par tuile » : nombre estimé, réglable dans le panneau.
-function perCountDefault(per) {
-  var p0 = per[0], k = nOf(p0), red = per.some(function (l) { return l.obg; });
-  var base = cat(p0) === "tags" ? (red ? 8 : 4) : (red ? 6 : 3);
-  return Math.max(1, Math.round(base / Math.max(1, k)));
+// Point 150 (validé le 11 décembre) : nombre de badges supposé, mesuré sur les cartes officielles « par badge »
+// (Cartel, Satellites, Worms, Power Grid, Sulphur Exports, Medical Lab, Insects, Galilean Waystation…), arrondi à 0,5.
+// Toujours cette valeur, même avec un prérequis de badges (le prérequis baisse seulement le prix).
+var TAG_COUNT = { earth: 2.5, space: 2.5, microbe: 2.5, power: 3, venus: 3.5, building: 5, plant: 1.5, jovian: 2.5 };
+var TAG_COUNT_OTHER = 3;
+function perCountInfo(per) {
+  var p0 = per[0], k = Math.max(1, nOf(p0)), red = per.some(function (l) { return l.obg; });
+  if (cat(p0) === "tags") {
+    var t = src(p0), base = TAG_COUNT[t] !== undefined ? TAG_COUNT[t] : TAG_COUNT_OTHER, why = TAG_COUNT[t] !== undefined ? "mesuré sur les cartes officielles" : "badge non mesuré : 3 par défaut";
+    // Badges de tous les joueurs : le double (Jovien : déjà mesuré tous joueurs, Galilean Waystation).
+    if (red && t !== "jovian") { base *= 2; why += ", × 2 pour tous les joueurs"; }
+    var v = Math.max(0.5, Math.round(base / k * 2) / 2);
+    return { n: v, why: why + (k > 1 ? ", par groupe de " + k : "") };
+  }
+  return { n: Math.max(1, Math.round((red ? 6 : 3) / k)), why: "estimation par défaut" };
 }
+function perCountDefault(per) { return perCountInfo(per).n; }
 function perLabel(per) { return perPhrase(per); }
 E.balanceInput = function () {
   _balB = null;
@@ -123,7 +149,9 @@ E.balanceInput = function () {
   // Corps de la carte (mêmes icônes que la description automatique).
   var rows = topRows(), bt = bodyTop();
   var list = ids().map(L).filter(function (l) {
-    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
+    // Point 142 : toute icône Divers du corps est lue (un élément inconnu devient une ligne « non compté », jamais ignoré en silence).
+    var miscAny = l && l.type === "block" && cat(l) === "misc";
+    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l) && !miscAny) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
     if (cat(l) === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
     var rc = rectOf(l); if (!rc || rc.y < 200) return false;
     return rc.y + rc.h / 2 > bt - 30 && rc.y < 1000;
@@ -179,11 +207,12 @@ E.balanceInput = function () {
   if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit });
   scal.forEach(function (sc, i) {
     var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = perCountDefault(sc.per);
-    if (!r.scaling) r.scaling = { label: sc.label, unit: perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf) };
+    if (!r.scaling) r.scaling = { label: sc.label, unit: perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf), why: perCountInfo(sc.per).why };
     else r.items.push({ key: "other", qty: 1, label: sc.label, estimate: pu * cnt, id: idOf(sc.per[0]) });
     if (sc.items.some(function (it) { return it.key === "other"; })) r.items.push({ key: "other", qty: 0, label: sc.label + " (élément hors barème)" });
   });
   delete r.vpPer;
+  if (cardHasX()) r.hasX = E.balX;
   // Cartes bleues : actions et effets (rangées du haut). Valeur d'une utilisation = gain − dépense.
   var acts = [], effs = [];
   rows.forEach(function (rw) {
@@ -226,6 +255,7 @@ E.balanceInput = function () {
       else if (c === "tiles" && (s === "city" || s === "off-world_city")) { q.kind = ic.obg ? "cities_all_min" : "cities_own_min"; q.amount = n; }
       else if (c === "tiles" && (s === "colony" || s === "colony_tile")) { q.kind = ic.obg ? "colonies_all_min" : "colonies_own_min"; q.amount = n; }
       else if (s === "TR") { q.kind = "tr_min"; q.amount = n; }
+      else if (s === "diverse") { q.kind = "types_min"; q.amount = n; }
       else if (c === "tags") { q.kind = "tag_min"; q.amount = n; q.tag = s === "multitag" ? "wild" : s; }
       else if (c === "parties" || s === "chairman") q.kind = "party";
       else q.kind = "other_min";
@@ -240,6 +270,29 @@ function perUnitName(per) {
 }
 // Petits outils pour le panneau d'aide (lot 7).
 E.removeLayer = function (id) { removeLayer(id); };
+// Session 5, point 159 : boutons « Appliquer » des propositions de Claude.
+// Calque d'une icône (clé « dossier/image ») posée dans le corps de la carte.
+E.findKeyLayer = function (key) {
+  var hit = ids().map(L).filter(function (l) { return l && l.type === "block" && blockList[l.iNum] && Catalogue.cle(blockList[l.iNum]) === key; });
+  var body = hit.filter(function (l) { return !l._inReq && !l._inVP; });
+  return (body[0] || hit[0]) ? idOf(body[0] || hit[0]) : null;
+};
+function afterChange() { try { relayoutAuto(); } catch (e) {} try { E.refreshTexts(); fixDescription(); } catch (e) {} drawProject(); saveToHistory(); }
+E.removeForBalance = function (id) { var l = L(id); if (!l) return false; var bx = boxOf(l); removeLayer(id); deselectAll(); if (bx) { arrangeProd(bx); if (bx._inReq) arrangeReq(); } afterChange(); return true; };
+// Remplacer : on retire l'icône et on dépose la nouvelle au même endroit (même placement automatique qu'un glisser-déposer).
+E.replaceForBalance = function (id, key) {
+  var l = L(id), p = key.split("/"), n = -1;
+  for (var i = 0; i < blockList.length; i++) if (blockList[i].putUnder === p[0] && blockList[i].src === p[1] && !blockList[i].hidden) { n = i; break; }
+  if (!l || n < 0) return false;
+  var cx = l.x + (l.width || 0) / 2, cy = l.y + (l.height || 0) / 2, q = nOf(l);
+  removeLayer(id); deselectAll();
+  var c = $("cmcanvas"), r = c.getBoundingClientRect(), before = Object.keys(aLayers);
+  _sbDragIdx = n;
+  c.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, clientX: r.left + cx * r.width / c.width, clientY: r.top + cy * r.height / c.height }));
+  var nid = Object.keys(aLayers).filter(function (k) { return before.indexOf(k) < 0 && aLayers[k].type === "block" && aLayers[k].iNum === n; })[0];
+  if (nid && q > 1) { E._explicit++; try { E.changeN(nid, q - 1); } finally { E._explicit--; } }
+  afterChange(); return !!nid;
+};
 E.vpLayerId = function () { var v = vpLayer(); return v ? idOf(v) : null; };
 E.applyCost = function (n) {
   var ro = roles(); if (!ro.cost) return false;

@@ -110,7 +110,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 36,
      "zeros": []
     },
     "nbCalques": 13,
@@ -285,7 +285,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 28.375,
+     "valeur": 25.5375,
      "zeros": []
     },
     "nbCalques": 12,
@@ -393,7 +393,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -449,7 +449,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 40,
      "zeros": []
     },
     "nbCalques": 13,
@@ -501,7 +501,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 30,
+     "valeur": 27,
      "zeros": []
     },
     "nbCalques": 10,
@@ -641,7 +641,8 @@
       ],
       "label": "1 PV par oxygen en votre possession",
       "perUnit": 5,
-      "unit": "oxygen"
+      "unit": "oxygen",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -653,7 +654,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -984,7 +985,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 36,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1159,7 +1160,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 28.375,
+     "valeur": 25.5375,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1267,7 +1268,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1323,7 +1324,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 40,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1375,7 +1376,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 30,
+     "valeur": 27,
      "zeros": []
     },
     "nbCalques": 10,
@@ -1515,7 +1516,8 @@
       ],
       "label": "1 PV par temperature en votre possession",
       "perUnit": 5,
-      "unit": "temperature"
+      "unit": "temperature",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -1527,7 +1529,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1858,7 +1860,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 36,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2033,7 +2035,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 28.375,
+     "valeur": 25.5375,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2141,7 +2143,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2197,7 +2199,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 40,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2249,7 +2251,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 30,
+     "valeur": 27,
      "zeros": []
     },
     "nbCalques": 10,
@@ -2389,7 +2391,8 @@
       ],
       "label": "1 PV par venus en votre possession",
       "perUnit": 5,
-      "unit": "venus"
+      "unit": "venus",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -2401,7 +2404,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,

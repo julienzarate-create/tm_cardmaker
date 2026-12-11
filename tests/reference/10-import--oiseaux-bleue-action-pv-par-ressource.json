@@ -445,29 +445,55 @@
     "calcul": {
      "cost": 22,
      "count": 0,
+     "ecart": 12,
      "gain": 10.75,
      "gain1": 5,
      "gainNeeded": 0.5625,
+     "gainUses": 20,
      "gained": 30.75,
-     "headline": "Coût conseillé : 22 M€ (coût actuel : 10). Rentable au bout de 1 utilisation (cible : 4, équilibrée de 3 à 5).",
+     "headline": "Avec 4 utilisations : valeur 25 M€ · prix réel 13 M€ · écart +12 M€. Rentable au bout de 1 utilisation.",
      "lines": [
       {
        "detail": "1 × 2,38",
+       "id": "dragdropdiv15",
+       "key": "plants",
        "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
        "unknown": false,
        "v": 2.375,
        "vp": false
       },
       {
        "detail": "1 × 2,38",
+       "id": "dragdropdiv16",
+       "key": "plants",
        "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
        "unknown": false,
        "v": 2.375,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": "dragdropdiv22",
+       "key": "animal",
        "label": "1 animal",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
@@ -485,6 +511,7 @@
      "netPlus": 27.75,
      "paid": 13,
      "price": 13,
+     "redReq": 5.491071428571429,
      "req": {
       "detail": "5 % d’oxygène : avancement 35,71 % (piste de 0 à 14) × coefficient 50 %",
       "rate": 0.17857142857142858
@@ -505,9 +532,11 @@
       4,
       5
      ],
+     "uncounted": [],
      "unknown": [],
      "uses": 4,
-     "value": 10.75,
+     "value": 25.25892857142857,
+     "valueRaw": 30.75,
      "variance": false,
      "verdict": [
       "bad",

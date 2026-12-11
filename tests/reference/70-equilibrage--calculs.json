@@ -7,6 +7,18 @@
      5,
      "animal ajouté sur une autre carte"
     ],
+    "any_tile": [
+     4,
+     "tuile au choix (comme une tuile spéciale)"
+    ],
+    "asteroid": [
+     2,
+     "astéroïde sur une autre carte (Rotator Impacts : 10 − 6 en 2 actions)"
+    ],
+    "award": [
+     20,
+     "Récompense"
+    ],
     "card": [
      2,
      "carte piochée"
@@ -15,9 +27,17 @@
      4,
      "carte piochée avec un badge au choix (Joker)"
     ],
+    "card_swap": [
+     1,
+     "échange de carte"
+    ],
     "card_targeted": [
      2.5,
      "carte piochée avec un badge ou un type imposé"
+    ],
+    "cathedral": [
+     5,
+     "Cathédrale (aucune carte officielle)"
     ],
     "city": [
      16,
@@ -26,6 +46,18 @@
     "colony": [
      13,
      "colonie"
+    ],
+    "colony_track": [
+     2.75,
+     "cran sur toutes les pistes de colonie (Early Colonization)"
+    ],
+    "corp_card": [
+     65,
+     "carte Corporation jouée (Merger : 23 + 42)"
+    ],
+    "data": [
+     3,
+     "donnée (aucune carte officielle)"
     ],
     "delegate": [
      4,
@@ -47,9 +79,17 @@
      2.5,
      "réduction de 1 M€ sur les cartes Vénus (Relais vénusien)"
     ],
+    "disease": [
+     4,
+     "maladie (Hospitals)"
+    ],
     "energy": [
      1.5,
      "énergie"
+    ],
+    "fighter": [
+     5,
+     "chasseur (Security Fleet : 1 PV)"
     ],
     "floater": [
      3.5,
@@ -59,6 +99,10 @@
      7,
      "commerce gratuit"
     ],
+    "graphene": [
+     4,
+     "graphène (Carbon Nanosystems : 4 M€)"
+    ],
     "greenery": [
      19,
      "tuile Forêt"
@@ -66,6 +110,10 @@
     "heat": [
      1,
      "chaleur"
+    ],
+    "hydroelectric": [
+     5,
+     "ressource hydroélectrique (1 PV)"
     ],
     "megacredits": [
      1,
@@ -75,9 +123,17 @@
      3.33,
      "microbe ajouté sur une autre carte"
     ],
+    "milestone": [
+     8,
+     "Objectif"
+    ],
     "ocean": [
      14,
      "tuile Océan"
+    ],
+    "ore": [
+     3,
+     "minerai (aucune carte officielle)"
     ],
     "oxygen": [
      10,
@@ -86,6 +142,10 @@
     "plants": [
      2.375,
      "plante"
+    ],
+    "prelude_card": [
+     23,
+     "carte Prélude jouée"
     ],
     "prod_energy": [
      7,
@@ -111,9 +171,17 @@
      10,
      "production de titane"
     ],
+    "radiation": [
+     3,
+     "radiation (aucune carte officielle)"
+    ],
     "req_adjust": [
      5,
      "prérequis ajustés de ±2 (Technologie d’adaptation)"
+    ],
+    "res_science": [
+     4,
+     "ressource Science sur une autre carte (Applied Science : 6 pour 23)"
     ],
     "sp_bonus": [
      4,
@@ -166,6 +234,10 @@
     "vp_per_jovian": [
      15,
      "1 PV par badge Jovien"
+    ],
+    "wild_res": [
+     3,
+     "ressource standard au choix (le titane)"
     ]
    },
    "REQ": {
@@ -221,6 +293,10 @@
      0.66,
      "NT minimum : coefficient"
     ],
+    "types_min": [
+     0.6,
+     "types de ressources différents : décote à 9 types (en dégradé)"
+    ],
     "venus_min": [
      0.4,
      "Vénus minimum : coefficient"
@@ -263,7 +339,7 @@
     ]
    }
   },
-  "consigne": "Tu es un expert de l’équilibrage des cartes du jeu Terraforming Mars (toutes extensions). On te montre une carte (souvent fan-made).\nOn peut aussi te donner la liste des calques d’une carte en cours de création (textes et icônes du site, avec leur position) : sers-t’en pour lire la carte, même sans image. Les noms d’icônes indiquent le type (tags/… = badge, resources/… = ressource, requisites/… = case de prérequis, VPs/… = PV, productionboxes/… = cadre de production).\nTa tâche : lire la carte et la décrire avec le barème ci-dessous. Le site fait lui-même le calcul final : sois précis sur les éléments et les quantités.\nToutes les valeurs sont FIXES : ne donne jamais de fourchette. Calcule avec les décimales.\n\nBARÈME (valeur fixe en M€ pour 1 unité, clé à utiliser dans \"items\") :\n- prod_megacredits : 5 M€ (production de M€)\n- prod_steel : 8 M€ (production d’acier)\n- prod_titanium : 10 M€ (production de titane)\n- prod_plants : 10 M€ (production de plantes)\n- prod_energy : 7 M€ (production d’énergie)\n- prod_heat : 6 M€ (production de chaleur)\n- megacredits : 1 M€ (M€)\n- steel : 2 M€ (acier)\n- titanium : 3 M€ (titane)\n- plants : 2,38 M€ (plante)\n- energy : 1,5 M€ (énergie)\n- heat : 1 M€ (chaleur)\n- card : 2 M€ (carte piochée)\n- card_targeted : 2,5 M€ (carte piochée avec un badge ou un type imposé)\n- card_choice : 4 M€ (carte piochée avec un badge au choix (Joker))\n- temperature : 10 M€ (cran de température)\n- oxygen : 10 M€ (cran d’oxygène)\n- venus : 10 M€ (cran de Vénus)\n- tr : 10 M€ (NT)\n- ocean : 14 M€ (tuile Océan)\n- greenery : 19 M€ (tuile Forêt)\n- city : 16 M€ (tuile Cité)\n- space_city : 3 M€ (Cité dans l’espace)\n- special_tile : 4 M€ (tuile spéciale)\n- vp : 5 M€ (PV)\n- animal : 5 M€ (animal ajouté sur une autre carte)\n- microbe : 3,33 M€ (microbe ajouté sur une autre carte)\n- floater : 3,5 M€ (flotteur ajouté sur une autre carte)\n- colony : 13 M€ (colonie)\n- trade_fleet : 5 M€ (flotte marchande)\n- free_trade : 7 M€ (commerce gratuit)\n- delegate : 4 M€ (délégué)\n- vp_per_jovian : 15 M€ (1 PV par badge Jovien)\n- titanium_value : 5 M€ (valeur du titane +1)\n- steel_value : 5 M€ (valeur de l’acier +1)\n- discount_all : 7,5 M€ (réduction de 1 M€ sur toutes les cartes (Catapulte terrestre))\n- discount_space : 3,5 M€ (réduction de 1 M€ sur les cartes Espace (Station spatiale))\n- discount_venus : 2,5 M€ (réduction de 1 M€ sur les cartes Vénus (Relais vénusien))\n- discount_earth : 1 M€ (réduction de 1 M€ sur les cartes Terre (Bureau terrien))\n- req_adjust : 5 M€ (prérequis ajustés de ±2 (Technologie d’adaptation))\n- sp_bonus : 4 M€ (+3 M€ après chaque projet standard (Technologie standard))\nBadges : Science 5, Jovien 2, Joker 7, Événement 0, autres badges 1.\n\nRÈGLES\n1. \"items\" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.\n   EFFETS PERMANENTS À VALEUR FIXE : mets-les dans \"items\" (jamais dans \"engine\"), qty = ampleur de l’effet : titanium_value (« chaque titane vaut 1 M€ de plus » = qty 1, +2 = qty 2), steel_value (idem pour l’acier), discount_all (« vos cartes coûtent N M€ de moins » = qty N), discount_space / discount_venus / discount_earth (réduction de N M€ sur les cartes de ce badge = qty N), req_adjust (« prérequis ajustés de ±2 » = qty 1, ±4 = qty 2), sp_bonus (« gagnez 3 M€ après chaque projet standard » = qty 1). Si la carte n’a pas d’autre action ou effet, \"engine\" = null.\n   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge.\n   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.\n   Ressource ajoutée sur une AUTRE carte : clés animal, microbe, floater (valeur du meilleur usage officiel). Pour une autre ressource ajoutée ailleurs, utilise \"other\".\n   Si un élément n’existe pas dans le barème, utilise key \"other\", qty 1, et \"estimate\" = ta valeur fixe en M€ pour l’élément entier. Sinon estimate = null.\n   label = libellé court en français (vocabulaire officiel : badge, NT, M€, tuile Forêt, tuile Cité, production).\n2. \"requirement\" : choisis la catégorie du prérequis parmi la liste ci-dessous, avec \"amount\" (la quantité demandée) et \"tag\" (le type de badge pour tag_min, sinon null) :\n- none : aucun prérequis\n- temperature_min : température minimum (amount = °C, ex. -10)\n- ocean_min : océans minimum (amount = nombre)\n- oxygen_min : oxygène minimum (amount = %)\n- venus_min : Vénus minimum (amount = %)\n- tr_min : NT minimum (amount = NT)\n- cities_own_min : nombre de cités À TOI (amount)\n- cities_all_min : nombre de cités EN JEU, tous joueurs (amount)\n- colonies_own_min : nombre de colonies À TOI (amount)\n- colonies_all_min : nombre de colonies EN JEU, tous joueurs (amount)\n- tag_min : badges minimum (amount = nombre de badges, tag = type de badge)\n- party : parti Turmoil au pouvoir ou délégués (amount = null)\n- other_min : autre prérequis minimum (amount = la quantité si elle existe)\n- max : n’importe quel prérequis MAXIMUM, à jouer tôt (amount = null)\n   S’il y a plusieurs prérequis, prends le plus contraignant.\n2 bis. \"scaling\" (sinon null) : si la carte donne quelque chose selon un compte (ex. « +1 production de M€ par badge Terre », « 1 M€ par cité en jeu »), ne le mets PAS dans \"items\". Mets ici : label, unit (ce qu’on compte, au pluriel, ex. « badges Terre »), perUnit = valeur en M€ pour 1 unité comptée (avec le barème, ex. 1 production de M€ = 5), count = ton estimation réaliste du compte au moment de jouer la carte. L’utilisateur pourra changer ce compte avec un curseur.\n3. \"engine\" (null si la carte n’a ni action, ni effet permanent, ni PV par ressource) :\n   - \"gain\" = gain NET en M€ par utilisation (valeur gagnée moins ce qu’on paie pour l’utiliser), calculé avec le barème. Une seule valeur.\n   - Ressource qui reste sur cette carte et donne des PV : 1 ressource = 5 ÷ (nombre de ressources pour 1 PV). Ex. 1 PV par animal : 1 animal = 5 M€ ; 1 PV pour 3 microbes : 1 microbe = 1,67 M€. Ces PV ne sont pas comptés une deuxième fois dans \"items\".\n   - Ressource qui reste sur cette carte et sert à autre chose (cycle) : calcule le cycle complet et divise par le nombre d’actions du cycle. Ex. « ajoutez 1 microbe » ou « retirez 3 microbes : +1 cran de température » = 4 actions pour 10 M€, donc gain = 2,5 par utilisation. Ex. « payez 6 M€ pour 1 astéroïde » ou « retirez 1 astéroïde : 1 NT » = 2 actions pour 10 - 6 = 4, donc gain = 2 par utilisation.\n   - \"confident\" = false si l’action ou l’effet est technique et que tu n’es pas sûr de sa valeur : le site montrera alors à l’utilisateur la valeur que l’effet devrait avoir pour que la carte soit équilibrée, et lui demandera si elle est cohérente.\n   - \"uses\" = ton estimation du nombre réaliste d’utilisations dans la partie (un seul nombre entier). Une partie dure environ 10 générations ; une carte à action se joue au tour 1 à 3, donc environ 8 utilisations, moins si le plateau la limite (9 océans pour toute la table, plafonds de température et d’oxygène) ou si le prérequis oblige à la jouer tard. Pour un effet déclenché, compte le nombre de déclenchements attendus. L’utilisateur peut ensuite changer ce nombre avec un curseur.\n   - Pour une corporation, l’effet ou l’action de la corporation va ici. \"cost\" = M€ de départ, \"items\" = ressources et productions de départ.\n4. \"cost\" = coût imprimé (null pour un Prélude).\n\nCALCUL QUE FERA LE SITE (pour que tes propositions soient cohérentes)\n- Carte verte ou rouge : coût conseillé = (PV + reste de la valeur × (1 - réduction du prérequis)) × (1 - réduction grosse carte) - 3 (achat de la carte), arrondi à la fin. La réduction du prérequis ne s’applique pas aux PV.\n  Réduction des grosses cartes : 5 % de 10 à 19 M€, 10 % de 20 à 29 M€, 12 % à 30 M€ et plus.\n  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : 66 % × avancement entre -30 °C et +8 °C ; océans : 80 % × avancement de 0 à 9). Badges : de 20 % à 38 % selon la rareté et le nombre. Maximum : 20 %.\n- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Cible : 4 utilisations. Avec un prérequis, la même décote que pour les autres cartes s’applique à la valeur hors PV (immédiat + gain × 4). Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.\n- Prélude : valeur totale visée 23 M€.\n- Corporation : M€ de départ + ressources + productions + effet (gain × utilisations) ≈ 60 M€.\n\n\"explanation\" : 2 à 4 phrases en français simple, sur ce qui rend la carte forte ou faible.\n\"proposals\" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée (changer le coût, un nombre, le prérequis…). Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.\nSi l’image ne montre pas de carte Terraforming Mars, cardFound = false.",
+  "consigne": "Tu es un expert de l’équilibrage des cartes du jeu Terraforming Mars (toutes extensions). On te montre une carte (souvent fan-made).\nOn peut aussi te donner la liste des calques d’une carte en cours de création (textes et icônes du site, avec leur position) : sers-t’en pour lire la carte, même sans image. Les noms d’icônes indiquent le type (tags/… = badge, resources/… = ressource, requisites/… = case de prérequis, VPs/… = PV, productionboxes/… = cadre de production).\nTa tâche : lire la carte et la décrire avec le barème ci-dessous. Le site fait lui-même le calcul final : sois précis sur les éléments et les quantités.\nToutes les valeurs sont FIXES : ne donne jamais de fourchette. Calcule avec les décimales.\n\nBARÈME (valeur fixe en M€ pour 1 unité, clé à utiliser dans \"items\") :\n- prod_megacredits : 5 M€ (production de M€)\n- prod_steel : 8 M€ (production d’acier)\n- prod_titanium : 10 M€ (production de titane)\n- prod_plants : 10 M€ (production de plantes)\n- prod_energy : 7 M€ (production d’énergie)\n- prod_heat : 6 M€ (production de chaleur)\n- megacredits : 1 M€ (M€)\n- steel : 2 M€ (acier)\n- titanium : 3 M€ (titane)\n- plants : 2,38 M€ (plante)\n- energy : 1,5 M€ (énergie)\n- heat : 1 M€ (chaleur)\n- card : 2 M€ (carte piochée)\n- card_targeted : 2,5 M€ (carte piochée avec un badge ou un type imposé)\n- card_choice : 4 M€ (carte piochée avec un badge au choix (Joker))\n- temperature : 10 M€ (cran de température)\n- oxygen : 10 M€ (cran d’oxygène)\n- venus : 10 M€ (cran de Vénus)\n- tr : 10 M€ (NT)\n- ocean : 14 M€ (tuile Océan)\n- greenery : 19 M€ (tuile Forêt)\n- city : 16 M€ (tuile Cité)\n- space_city : 3 M€ (Cité dans l’espace)\n- special_tile : 4 M€ (tuile spéciale)\n- vp : 5 M€ (PV)\n- animal : 5 M€ (animal ajouté sur une autre carte)\n- microbe : 3,33 M€ (microbe ajouté sur une autre carte)\n- floater : 3,5 M€ (flotteur ajouté sur une autre carte)\n- colony : 13 M€ (colonie)\n- trade_fleet : 5 M€ (flotte marchande)\n- free_trade : 7 M€ (commerce gratuit)\n- delegate : 4 M€ (délégué)\n- vp_per_jovian : 15 M€ (1 PV par badge Jovien)\n- titanium_value : 5 M€ (valeur du titane +1)\n- steel_value : 5 M€ (valeur de l’acier +1)\n- discount_all : 7,5 M€ (réduction de 1 M€ sur toutes les cartes (Catapulte terrestre))\n- discount_space : 3,5 M€ (réduction de 1 M€ sur les cartes Espace (Station spatiale))\n- discount_venus : 2,5 M€ (réduction de 1 M€ sur les cartes Vénus (Relais vénusien))\n- discount_earth : 1 M€ (réduction de 1 M€ sur les cartes Terre (Bureau terrien))\n- req_adjust : 5 M€ (prérequis ajustés de ±2 (Technologie d’adaptation))\n- sp_bonus : 4 M€ (+3 M€ après chaque projet standard (Technologie standard))\n- res_science : 4 M€ (ressource Science sur une autre carte (Applied Science : 6 pour 23))\n- asteroid : 2 M€ (astéroïde sur une autre carte (Rotator Impacts : 10 − 6 en 2 actions))\n- fighter : 5 M€ (chasseur (Security Fleet : 1 PV))\n- hydroelectric : 5 M€ (ressource hydroélectrique (1 PV))\n- graphene : 4 M€ (graphène (Carbon Nanosystems : 4 M€))\n- disease : 4 M€ (maladie (Hospitals))\n- wild_res : 3 M€ (ressource standard au choix (le titane))\n- data : 3 M€ (donnée (aucune carte officielle))\n- ore : 3 M€ (minerai (aucune carte officielle))\n- radiation : 3 M€ (radiation (aucune carte officielle))\n- cathedral : 5 M€ (Cathédrale (aucune carte officielle))\n- prelude_card : 23 M€ (carte Prélude jouée)\n- corp_card : 65 M€ (carte Corporation jouée (Merger : 23 + 42))\n- colony_track : 2,75 M€ (cran sur toutes les pistes de colonie (Early Colonization))\n- any_tile : 4 M€ (tuile au choix (comme une tuile spéciale))\n- milestone : 8 M€ (Objectif)\n- award : 20 M€ (Récompense)\n- card_swap : 1 M€ (échange de carte)\nBadges : Science 5, Jovien 2, Joker 7, Événement 0, autres badges 1.\n\nRÈGLES\n1. \"items\" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.\n   EFFETS PERMANENTS À VALEUR FIXE : mets-les dans \"items\" (jamais dans \"engine\"), qty = ampleur de l’effet : titanium_value (« chaque titane vaut 1 M€ de plus » = qty 1, +2 = qty 2), steel_value (idem pour l’acier), discount_all (« vos cartes coûtent N M€ de moins » = qty N), discount_space / discount_venus / discount_earth (réduction de N M€ sur les cartes de ce badge = qty N), req_adjust (« prérequis ajustés de ±2 » = qty 1, ±4 = qty 2), sp_bonus (« gagnez 3 M€ après chaque projet standard » = qty 1). Si la carte n’a pas d’autre action ou effet, \"engine\" = null.\n   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge.\n   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.\n   LIS AUSSI TOUS LES TEXTES de la carte (description, texte d’action ou d’effet) : un effet écrit qui n’a pas d’icône (« vous payez 1 M€ de moins… », « chaque titane vaut… », etc.) compte aussi. Ne compte jamais deux fois un effet montré à la fois en icône et en texte.\n   Ressource ajoutée sur une AUTRE carte : clés animal, microbe, floater (valeur du meilleur usage officiel). Pour une autre ressource ajoutée ailleurs, utilise \"other\".\n   Si un élément n’existe pas dans le barème, utilise key \"other\", qty 1, et \"estimate\" = ta valeur fixe en M€ pour l’élément entier. Sinon estimate = null.\n   label = libellé court en français (vocabulaire officiel : badge, NT, M€, tuile Forêt, tuile Cité, production).\n2. \"requirement\" : choisis la catégorie du prérequis parmi la liste ci-dessous, avec \"amount\" (la quantité demandée) et \"tag\" (le type de badge pour tag_min, sinon null) :\n- none : aucun prérequis\n- temperature_min : température minimum (amount = °C, ex. -10)\n- ocean_min : océans minimum (amount = nombre)\n- oxygen_min : oxygène minimum (amount = %)\n- venus_min : Vénus minimum (amount = %)\n- tr_min : NT minimum (amount = NT)\n- cities_own_min : nombre de cités À TOI (amount)\n- cities_all_min : nombre de cités EN JEU, tous joueurs (amount)\n- colonies_own_min : nombre de colonies À TOI (amount)\n- colonies_all_min : nombre de colonies EN JEU, tous joueurs (amount)\n- tag_min : badges minimum (amount = nombre de badges, tag = type de badge)\n- party : parti Turmoil au pouvoir ou délégués (amount = null)\n- other_min : autre prérequis minimum (amount = la quantité si elle existe)\n- types_min : nombre minimum de TYPES de ressources différents (amount = nombre de types)\n- max : n’importe quel prérequis MAXIMUM, à jouer tôt (amount = null)\n   S’il y a plusieurs prérequis, prends le plus contraignant.\n2 bis. \"scaling\" (sinon null) : si la carte donne quelque chose selon un compte (ex. « +1 production de M€ par badge Terre », « 1 M€ par cité en jeu »), ne le mets PAS dans \"items\". Mets ici : label, unit (ce qu’on compte, au pluriel, ex. « badges Terre »), perUnit = valeur en M€ pour 1 unité comptée (avec le barème, ex. 1 production de M€ = 5), count = ton estimation réaliste du compte au moment de jouer la carte. L’utilisateur pourra changer ce compte avec un curseur.\n3. \"engine\" (null si la carte n’a ni action, ni effet permanent, ni PV par ressource) :\n   - \"gain\" = gain NET en M€ par utilisation (valeur gagnée moins ce qu’on paie pour l’utiliser), calculé avec le barème. Une seule valeur.\n   - Ressource qui reste sur cette carte et donne des PV : 1 ressource = 5 ÷ (nombre de ressources pour 1 PV). Ex. 1 PV par animal : 1 animal = 5 M€ ; 1 PV pour 3 microbes : 1 microbe = 1,67 M€. Ces PV ne sont pas comptés une deuxième fois dans \"items\".\n   - Ressource qui reste sur cette carte et sert à autre chose (cycle) : calcule le cycle complet et divise par le nombre d’actions du cycle. Ex. « ajoutez 1 microbe » ou « retirez 3 microbes : +1 cran de température » = 4 actions pour 10 M€, donc gain = 2,5 par utilisation. Ex. « payez 6 M€ pour 1 astéroïde » ou « retirez 1 astéroïde : 1 NT » = 2 actions pour 10 - 6 = 4, donc gain = 2 par utilisation.\n   - \"confident\" = false si l’action ou l’effet est technique et que tu n’es pas sûr de sa valeur : le site montrera alors à l’utilisateur la valeur que l’effet devrait avoir pour que la carte soit équilibrée, et lui demandera si elle est cohérente.\n   - \"uses\" = ton estimation du nombre réaliste d’utilisations dans la partie (un seul nombre entier). Une partie dure environ 10 générations ; une carte à action se joue au tour 1 à 3, donc environ 8 utilisations, moins si le plateau la limite (9 océans pour toute la table, plafonds de température et d’oxygène) ou si le prérequis oblige à la jouer tard. Pour un effet déclenché, compte le nombre de déclenchements attendus. L’utilisateur peut ensuite changer ce nombre avec un curseur.\n   - Pour une corporation, l’effet ou l’action de la corporation va ici. \"cost\" = M€ de départ, \"items\" = ressources et productions de départ.\n4. \"cost\" = coût imprimé (null pour un Prélude).\n\nCALCUL QUE FERA LE SITE (pour que tes propositions soient cohérentes)\n- Carte verte ou rouge : coût conseillé = (PV + reste de la valeur × (1 - réduction du prérequis)) × (1 - réduction grosse carte) - 3 (achat de la carte), arrondi à la fin. La réduction du prérequis ne s’applique pas aux PV.\n  Réduction des grosses cartes : 5 % de 10 à 19 M€, 10 % de 20 à 29 M€, 12 % à 30 M€ et plus.\n  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : 66 % × avancement entre -30 °C et +8 °C ; océans : 80 % × avancement de 0 à 9). Badges : de 20 % à 38 % selon la rareté et le nombre. Maximum : 20 %.\n- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Cible : 4 utilisations. Avec un prérequis, la même décote que pour les autres cartes s’applique à la valeur hors PV (immédiat + gain × 4). Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.\n- Prélude : valeur totale visée 23 M€.\n- Corporation : M€ de départ + ressources + productions + effet (gain × utilisations) ≈ 60 M€.\n\n\"explanation\" : 2 ou 3 phrases de résumé en français simple : la carte est-elle forte ou faible, et pourquoi.\n\nANALYSE DE JOUEUR EXPERT (\"expert\")\nÉcris comme un des meilleurs joueurs de Terraforming Mars qui commente la carte pour un créateur de cartes. Sois concret, chiffré, sans phrases vides. Chaque champ : 2 à 4 phrases en français simple.\nCe que savent les joueurs experts (forums BoardGameGeek et Reddit, guides de stratégie, analyses chiffrées des joueurs compétitifs) :\n- Une partie dure 8 à 12 générations (plus longue à 2 joueurs, plus courte à 4-5 ; plus courte avec beaucoup de terraformation directe). Une production rapporte une fois par génération restante : jouée en génération 1-2 elle rend 8 à 10 fois, en génération 7 elle ne rend presque plus rien. Les productions et les moteurs (actions, réductions, ressources sur carte) sont des cartes de début de partie ; les PV, les tuiles et la terraformation directe (NT, paramètres) gardent leur valeur jusqu’à la fin.\n- Le tempo compte : un gros coût en début de partie retarde tout le reste (moins de cartes achetées, moins de projets). Une carte chère et lente à rentabiliser est souvent « surévaluée ». La comparaison de base est toujours l’alternative simple : un projet standard (cité, forêt, océan, température) ou une carte de production simple (ex. 3 productions de M€ pour 10 M€).\n- Les prérequis réduisent la fenêtre de jeu : un prérequis minimum élevé repousse la carte en fin de partie (quand la production ne vaut plus grand-chose), un prérequis maximum oblige à la jouer tôt ou jamais. Une carte qui doit être jouée tôt mais coûte cher en tempo est piégeuse.\n- Les badges ont une valeur de synergie (Science pour les prérequis et les pioches, Jovien pour les PV par badge Jovien, Terre/Espace pour les réductions, Construction/Espace payables en acier/titane). Une carte sans badge perd ces synergies ; un badge Événement disparaît (pas de synergie durable).\n- Les ressources sur carte (animaux, microbes, flotteurs) ne valent que si on peut en ajouter souvent : une carte « 1 PV par animal » sans moyen d’ajouter des animaux est faible. Les cibles comptent (avoir une carte qui accueille les ressources).\n- Les pistes partagées s’épuisent : 9 océans pour toute la table, plafonds de température, d’oxygène et de Vénus. Un effet qui dépend d’un paramètre presque fini perd sa valeur ; être le premier à les prendre vaut cher.\n- Variance : une carte a une forte variance quand sa valeur dépend beaucoup de la situation (badges déjà posés, combos, nombre de joueurs, moment). Les experts la jugent souvent « nulle en général mais excellente dans tel cas » : donne ce cas précis avec un exemple chiffré.\n- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.\n\"expert.timing\" : à quel moment la jouer (génération ou phase de partie) et pourquoi. \"expert.strong\" : les situations où elle est très forte (combos, corporations, cartes officielles qui vont avec, avec leur nom). \"expert.weak\" : quand elle est faible ou injouable. \"expert.risks\" : ce qui peut mal tourner (prérequis jamais atteint, ressources sans cible, piste épuisée, tempo). \"expert.variance\" : stable ou forte variance, avec un exemple chiffré du meilleur et du pire cas.\n\n\"proposals\" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée. Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.\n   \"action\" : ce que le site doit faire sur la carte quand l’utilisateur clique « Appliquer ». type = \"cost\" (changer le coût : newCost rempli), \"remove\" (retirer une icône), \"replace\" (remplacer une icône par une autre), \"quantity\" (changer le nombre d’une icône : delta = +1, -1, +2…), ou \"none\" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).\n   target = clé de l’icône concernée telle qu’elle apparaît dans la liste des calques (« Icône dossier/image », ex. tiles/city), sinon \"\". newKey = clé de la nouvelle icône pour \"replace\" (choisie dans la liste ci-dessous), sinon \"\". delta = null sauf pour \"quantity\".\n   Clés d’icônes possibles : misc/megacredit (M€), resources/steel (Acier), resources/titanium (Titane), resources/plant (Plante), resources/power (Énergie), resources/heat (Chaleur), resources/power_heat (Énergie ou chaleur), resources/TR (NT), resources/card (Carte), resources/animal (Animal), resources/microbe (Microbe), resources/floater (Flotteur), resources/science (Science), resources/asteroid (Astéroïde), resources/fighter (Fighter), resources/data (Data), resources/radiation (Radiation), resources/ore (Minerai), resources/disease (Maladie), resources/graphene (Graphène), resources/hydroelectric (Hydroélectrique), resources/cathedral (Cathédrale), resources/wild (Joker), resources/diverse (Types différents), resources/card_corp (Carte Corporation), resources/card_prelude (Carte Prélude), tiles/city (Cité), tiles/colony (Colonie), tiles/empty (Vide), tiles/greenery_no_O2 (Forêt sans O₂), tiles/greenery (Forêt), tiles/ocean (Océan), tiles/special (Spéciale), tiles/trade (Commerce), tiles/special_antenna (Antenne), tiles/mars_space (Case de Mars), tiles/mars_space_group3 (Groupe de 3 cases), tiles/sp_bio_fertilizer (Usine de bio-engrais), tiles/sp_capital (Capitale), tiles/sp_commercial_district (Quartier commercial), tiles/sp_ecological_zone (Zone écologique), tiles/sp_industrial_center (Centre industriel), tiles/sp_lava_flows (Fleuves de lave), tiles/sp_natural_preserve (Préservation de la nature), tiles/sp_crater (Cratère), tiles/sp_mining_area (Carrière), tiles/sp_mohole_area (Zone de Mohole), tiles/sp_nuclear_zone (Zone nucléaire), tiles/sp_ocean_farm (Ferme océanique), tiles/sp_ocean_sanctuary (Sanctuaire océanique), tiles/sp_oceanic_city (Cité océanique), tiles/sp_solar_farm (Ferme solaire), tiles/sp_restricted_area (Zone interdite), tiles/sp_erosion (Érosion), tiles/sp_dust_storm (Tempête), tiles/colony_tile (Tuile colonie), tiles/colony_plus1 (Colonie +1), tiles/merchant_fleet (Flotte marchande), tiles/city_or_special (Cité ou spéciale), tiles/any_tile (Tuile ?), globalparameters/oxygen (Oxygène), globalparameters/temperature (Température), globalparameters/venus (Vénus), misc/arrow (Action), misc/asterisc (Astérisque), misc/chairman (Président), misc/colon (Deux-points), misc/delegate (Délégué), misc/influence (Influence), misc/party_leader (Chef de parti), misc/corp_tag_holder (Support badge), misc/effect (Effet (fond)), misc/plus_minus (Plus ou moins), misc/milestone (Objectif), misc/red_cross (Croix rouge), misc/swap_arrows (Échange), misc/equals (Égal), misc/or (OU), misc/award (Récompense), misc/standard_projects (Projets standards), misc/generation (Génération).\nSi l’image ne montre pas de carte Terraforming Mars, cardFound = false.",
   "nettoyage": {
    "cardFound": true,
    "cost": null,
@@ -274,6 +350,13 @@
     "label": "",
     "reasoning": "",
     "uses": 4
+   },
+   "expert": {
+    "risks": "",
+    "strong": "",
+    "timing": "",
+    "variance": "",
+    "weak": ""
    },
    "explanation": "",
    "items": [
@@ -294,16 +377,34 @@
    "name": "",
    "proposals": [
     {
+     "action": {
+      "delta": null,
+      "newKey": "",
+      "target": "",
+      "type": "cost"
+     },
      "label": "p1",
      "newCost": 1,
      "why": ""
     },
     {
+     "action": {
+      "delta": null,
+      "newKey": "",
+      "target": "",
+      "type": "cost"
+     },
      "label": "p2",
      "newCost": 2,
      "why": ""
     },
     {
+     "action": {
+      "delta": null,
+      "newKey": "",
+      "target": "",
+      "type": "cost"
+     },
      "label": "p3",
      "newCost": 3,
      "why": ""
@@ -325,15 +426,25 @@
     "base": {
      "cost": 18,
      "count": 0,
+     "ecart": 10,
      "gain": 7.66,
      "gain1": 3.33,
      "gainNeeded": 1.585,
+     "gainUses": 16.65,
      "gained": 24.31,
-     "headline": "Rentable au bout de 2 utilisations (cible : 4, équilibrée de 3 à 5).",
+     "headline": "Avec 5 utilisations : valeur 24 M€ · prix réel 14 M€ · écart +10 M€. Rentable au bout de 2 utilisations.",
      "lines": [
       {
        "detail": "2 × 3,33",
+       "id": null,
+       "key": "microbe",
        "label": "microbe",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 3.33,
        "unknown": false,
        "v": 6.66,
        "vp": false
@@ -351,6 +462,7 @@
      "netPlus": 16.970000000000002,
      "paid": 14,
      "price": 14,
+     "redReq": 0,
      "req": {
       "detail": "",
       "rate": 0
@@ -362,9 +474,11 @@
       4,
       5
      ],
+     "uncounted": [],
      "unknown": [],
      "uses": 5,
-     "value": 7.66,
+     "value": 24.31,
+     "valueRaw": 24.31,
      "variance": false,
      "verdict": [
       "bad",
@@ -387,6 +501,7 @@
        "m": "Promo",
        "n": "Mars Nomads",
        "q": "",
+       "u": "X59",
        "x": [
         "eng_action"
        ]
@@ -403,6 +518,7 @@
        "m": "Promo",
        "n": "St. Joseph of Cupertino Mission",
        "q": "",
+       "u": "X64",
        "x": [
         "eng_action"
        ]
@@ -419,6 +535,7 @@
        "m": "Promo",
        "n": "Directed Heat Usage",
        "q": "",
+       "u": "X48",
        "x": [
         "eng_action"
        ]
@@ -436,15 +553,25 @@
     "base": {
      "cost": 12,
      "count": 0,
+     "ecart": 4,
      "gain": 7.66,
      "gain1": 3.33,
      "gainNeeded": 1.585,
+     "gainUses": 16.65,
      "gained": 24.31,
-     "headline": "Coût conseillé : 12 M€ (coût actuel : 11). Rentable au bout de 2 utilisations (cible : 4, équilibrée de 3 à 5).",
+     "headline": "Avec 5 utilisations : valeur 18 M€ · prix réel 14 M€ · écart +4 M€. Rentable au bout de 2 utilisations.",
      "lines": [
       {
        "detail": "2 × 3,33",
+       "id": null,
+       "key": "microbe",
        "label": "microbe",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 3.33,
        "unknown": false,
        "v": 6.66,
        "vp": false
@@ -462,6 +589,7 @@
      "netPlus": 16.970000000000002,
      "paid": 14,
      "price": 14,
+     "redReq": 6.8068,
      "req": {
       "detail": "2 badges Science : tableau des badges",
       "rate": 0.28
@@ -482,20 +610,22 @@
       4,
       5
      ],
+     "uncounted": [],
      "unknown": [],
      "uses": 5,
-     "value": 7.66,
+     "value": 17.5032,
+     "valueRaw": 24.31,
      "variance": false,
      "verdict": [
-      "ok",
-      "Équilibrée"
+      "bad",
+      "Trop forte"
      ],
      "vp": 0,
      "x": 2
     },
     "compte2": [
-     "ok",
-     "Équilibrée"
+     "bad",
+     "Trop forte"
     ],
     "proches": [
      {
@@ -507,6 +637,7 @@
        "m": "Promo",
        "n": "Self-replicating Robots",
        "q": "science count 2",
+       "u": "210",
        "x": [
         "eng_action",
         "req_tag_min"
@@ -524,6 +655,7 @@
        "m": "Vénus",
        "n": "Extremophiles",
        "q": "science count 2",
+       "u": "224",
        "x": [
         "eng_action",
         "req_tag_min",
@@ -545,6 +677,7 @@
        "m": "Promo",
        "n": "Mars Nomads",
        "q": "",
+       "u": "X59",
        "x": [
         "eng_action"
        ]
@@ -554,19 +687,21 @@
      }
     ],
     "utilisations8": [
-     "ok",
-     "Équilibrée"
+     "bad",
+     "Trop forte"
     ]
    },
    "bleue-effet-reduction": {
     "base": {
      "cost": 11,
      "count": 0,
+     "ecart": -3,
      "gain": 6,
      "gain1": 2,
      "gainNeeded": 3.75,
+     "gainUses": 12,
      "gained": 18,
-     "headline": "Rentable au bout de 8 utilisations (cible : 4, équilibrée de 3 à 5).",
+     "headline": "Avec 6 utilisations : valeur 18 M€ · prix réel 21 M€ · écart -3 M€. Rentable au bout de 8 utilisations.",
      "lines": [
       {
        "detail": "",
@@ -586,6 +721,7 @@
      "netPlus": 1,
      "paid": 21,
      "price": 21,
+     "redReq": 0,
      "req": {
       "detail": "",
       "rate": 0
@@ -597,21 +733,23 @@
       4,
       5
      ],
+     "uncounted": [],
      "unknown": [],
      "uses": 6,
      "usesWarn": "Avec 6 utilisations, la carte n’est jamais rentable.",
-     "value": 6,
+     "value": 18,
+     "valueRaw": 18,
      "variance": false,
      "verdict": [
-      "bad",
-      "Trop chère"
+      "warn",
+      "Un peu chère"
      ],
      "vp": 0,
      "x": 8
     },
     "compte2": [
-     "bad",
-     "Trop chère"
+     "warn",
+     "Un peu chère"
     ],
     "proches": [
      {
@@ -623,6 +761,7 @@
        "m": "Base",
        "n": "Space Station",
        "q": "",
+       "u": "025",
        "x": [
         "discount",
         "eng_effect",
@@ -642,6 +781,7 @@
        "m": "Base",
        "n": "Anti-Gravity Technology",
        "q": "science count 7",
+       "u": "150",
        "x": [
         "discount",
         "eng_effect",
@@ -662,6 +802,7 @@
        "m": "Colonies",
        "n": "Warp Drive",
        "q": "science count 5",
+       "u": "C49",
        "x": [
         "discount",
         "eng_effect",
@@ -675,8 +816,8 @@
      }
     ],
     "utilisations8": [
-     "bad",
-     "Trop chère"
+     "ok",
+     "Équilibrée"
     ]
    },
    "bleue-gain-nul": {
@@ -686,15 +827,17 @@
      "cost": 0,
      "count": 0,
      "delta": 5,
+     "ecart": -8,
      "exact": -3,
      "gain": 0,
      "gained": 0,
-     "headline": "Coût conseillé : 0 M€ (coût actuel : 5).",
+     "headline": "Valeur 0 M€ · prix réel 8 M€ (5 imprimés + 3 d’achat) · écart -8 M€.",
      "lines": [],
      "loss": 0,
      "mode": "project",
      "net": -8,
      "paid": 8,
+     "price": 8,
      "redBig": 0,
      "redReq": 0,
      "req": {
@@ -703,6 +846,7 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 0,
@@ -726,6 +870,7 @@
        "m": "Promo",
        "n": "St. Joseph of Cupertino Mission",
        "q": "",
+       "u": "X64",
        "x": [
         "eng_action"
        ]
@@ -742,6 +887,7 @@
        "m": "Promo",
        "n": "Directed Heat Usage",
        "q": "",
+       "u": "X48",
        "x": [
         "eng_action"
        ]
@@ -758,6 +904,7 @@
        "m": "Promo",
        "n": "Mars Nomads",
        "q": "",
+       "u": "X59",
        "x": [
         "eng_action"
        ]
@@ -775,15 +922,25 @@
     "base": {
      "cost": 8,
      "count": 0,
+     "ecart": -1,
      "gain": 1,
      "gain1": 5,
      "gainNeeded": 5.25,
+     "gainUses": 20,
      "gained": 21,
-     "headline": "Rentable au bout de 5 utilisations (cible : 4, équilibrée de 3 à 5).",
+     "headline": "Avec 4 utilisations : valeur 11 M€ · prix réel 12 M€ · écart -1 M€. Rentable au bout de 5 utilisations.",
      "lines": [
       {
        "detail": "-1 × 10",
+       "id": null,
+       "key": "prod_plants",
        "label": "prod_plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": -1,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": -10,
        "vp": false
@@ -801,6 +958,7 @@
      "netPlus": 9,
      "paid": 22,
      "price": 12,
+     "redReq": 0,
      "req": {
       "detail": "",
       "rate": 0
@@ -812,10 +970,12 @@
       4,
       5
      ],
+     "uncounted": [],
      "unknown": [],
      "uses": 4,
      "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
-     "value": -9,
+     "value": 11,
+     "valueRaw": 11,
      "variance": true,
      "verdict": [
       "ok",
@@ -838,6 +998,7 @@
        "m": "Base",
        "n": "Livestock",
        "q": "oxygen 9",
+       "u": "184",
        "x": [
         "eng_action",
         "prod_megacredits",
@@ -861,6 +1022,7 @@
        "m": "Base",
        "n": "Fish",
        "q": "temperature 2",
+       "u": "052",
        "x": [
         "eng_action",
         "req_temperature_min",
@@ -882,6 +1044,7 @@
        "m": "Base",
        "n": "Birds",
        "q": "oxygen 13",
+       "u": "072",
        "x": [
         "eng_action",
         "req_oxygen_min",
@@ -896,35 +1059,60 @@
      }
     ],
     "utilisations8": [
-     "ok",
-     "Équilibrée"
+     "bad",
+     "Trop forte"
     ]
    },
    "corporation": {
     "base": {
      "count": 0,
+     "ecart": 20,
      "effectNeeded": -4.125,
      "engineValue": 16,
      "gain": 64.125,
-     "headline": "Valeur totale : 80 M€ (valeur visée : 60 M€).",
+     "headline": "Valeur : 80 M€ · valeur visée : 60 M€ · écart : +20 M€.",
      "lines": [
       {
        "detail": "36 × 1",
+       "id": null,
+       "key": "megacredits",
        "label": "megacredits",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 36,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": 36,
        "vp": false
       },
       {
        "detail": "2 × 10",
+       "id": null,
+       "key": "prod_plants",
        "label": "prod_plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 20,
        "vp": false
       },
       {
        "detail": "3 × 2,38",
+       "id": null,
+       "key": "plants",
        "label": "plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 2.375,
        "unknown": false,
        "v": 7.125,
        "vp": false
@@ -946,7 +1134,9 @@
      "scaling": null,
      "start": 0,
      "startAdvice": 0,
+     "target": 60,
      "total": 80.125,
+     "uncounted": [],
      "unknown": [],
      "uses": 8,
      "usesToTarget": 0,
@@ -971,6 +1161,7 @@
        "m": "Base",
        "n": "Ecoline",
        "q": "",
+       "u": "R17",
        "x": [
         "eng_effect",
         "plants",
@@ -990,6 +1181,7 @@
        "m": "Vénus",
        "n": "Aphrodite",
        "q": "",
+       "u": "R01",
        "x": [
         "eng_effect",
         "prod_plants",
@@ -1009,6 +1201,7 @@
        "m": "Prélude 2",
        "n": "EcoTec",
        "q": "",
+       "u": "PC04",
        "x": [
         "eng_effect",
         "prod_plants",
@@ -1032,91 +1225,188 @@
      "cost": 73,
      "count": 0,
      "delta": -38,
+     "ecart": 38,
      "exact": 73.12,
      "gain": 86.5,
      "gained": 76.12,
-     "headline": "Coût conseillé : 73 M€ (coût actuel : 35).",
+     "headline": "Valeur 76 M€ · prix réel 38 M€ (35 imprimés + 3 d’achat) · écart +38 M€.",
      "lines": [
       {
        "detail": "1 × 13",
+       "id": null,
+       "key": "colony",
        "label": "colony",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 13,
        "unknown": false,
        "v": 13,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "trade_fleet",
        "label": "trade_fleet",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "2 × 4",
+       "id": null,
+       "key": "delegate",
        "label": "delegate",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 4,
        "unknown": false,
        "v": 8,
        "vp": false
       },
       {
        "detail": "2 × 10",
+       "id": null,
+       "key": "venus",
        "label": "venus",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 20,
        "vp": false
       },
       {
        "detail": "3 × 3,5",
+       "id": null,
+       "key": "floater",
        "label": "floater",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 3.5,
        "unknown": false,
        "v": 10.5,
        "vp": false
       },
       {
        "detail": "1 × 4",
+       "id": null,
+       "key": "special_tile",
        "label": "special_tile",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 4,
        "unknown": false,
        "v": 4,
        "vp": false
       },
       {
        "detail": "1 × 3",
+       "id": null,
+       "key": "space_city",
        "label": "space_city",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 3,
        "unknown": false,
        "v": 3,
        "vp": false
       },
       {
        "detail": "1 × 7",
+       "id": null,
+       "key": "free_trade",
        "label": "free_trade",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 7,
        "unknown": false,
        "v": 7,
        "vp": false
       },
       {
-       "detail": "estimation de Claude",
+       "detail": "non compté",
+       "id": null,
+       "key": "other",
        "label": "science",
-       "unknown": true,
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": true,
+       "unit": null,
+       "unknown": false,
        "v": 0,
        "vp": false
       },
       {
        "detail": "4 × 1",
+       "id": null,
+       "key": "heat",
        "label": "heat",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 4,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": 4,
        "vp": false
       },
       {
        "detail": "3 × 2",
+       "id": null,
+       "key": "steel",
        "label": "steel",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 2,
        "unknown": false,
        "v": 6,
        "vp": false
       },
       {
        "detail": "2 × 1,5",
+       "id": null,
+       "key": "energy",
        "label": "energy",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 1.5,
        "unknown": false,
        "v": 3,
        "vp": false
@@ -1141,6 +1431,7 @@
      "mode": "project",
      "net": 38.120000000000005,
      "paid": 38,
+     "price": 38,
      "redBig": 10.379999999999999,
      "redReq": 0,
      "req": {
@@ -1149,11 +1440,12 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
-     "unknown": [
+     "uncounted": [
       "science"
      ],
+     "unknown": [],
      "uses": 0,
-     "value": 86.5,
+     "value": 76.12,
      "verdict": [
       "bad",
       "Trop forte"
@@ -1174,6 +1466,7 @@
        "m": "Vénus",
        "n": "Giant Solar Shade",
        "q": "",
+       "u": "229",
        "x": [
         "tag_space",
         "tag_venus",
@@ -1192,6 +1485,7 @@
        "m": "Prélude 2",
        "n": "Venus Allies",
        "q": "",
+       "u": "P87",
        "x": [
         "megacredits",
         "tag_space",
@@ -1212,6 +1506,7 @@
        "m": "Vénus",
        "n": "Orbital Reflectors",
        "q": "",
+       "u": "242",
        "x": [
         "prod_heat",
         "tag_space",
@@ -1236,10 +1531,11 @@
      "cost": 17,
      "count": 4,
      "delta": -3,
+     "ecart": 3,
      "exact": 16.95,
      "gain": 21,
      "gained": 19.95,
-     "headline": "Coût conseillé : 17 M€ (coût actuel : 14).",
+     "headline": "Valeur 20 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +3 M€.",
      "lines": [
       {
        "detail": "",
@@ -1257,6 +1553,7 @@
      "mode": "project",
      "net": 2.9499999999999993,
      "paid": 17,
+     "price": 17,
      "redBig": 1.05,
      "redReq": 0,
      "req": {
@@ -1270,9 +1567,10 @@
       "perUnit": 5,
       "unit": "badges Terre"
      },
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 21,
+     "value": 19.95,
      "verdict": [
       "warn",
       "Un peu forte"
@@ -1293,6 +1591,7 @@
        "m": "Promo",
        "n": "Law Suit",
        "q": "",
+       "u": "X06",
        "x": [
         "tag_earth"
        ]
@@ -1309,6 +1608,7 @@
        "m": "Colonies",
        "n": "Market Manipulation",
        "q": "",
+       "u": "C23",
        "x": [
         "tag_earth"
        ]
@@ -1325,6 +1625,7 @@
        "m": "Colonies",
        "n": "Lunar Mining",
        "q": "",
+       "u": "C22",
        "x": [
         "prod_titanium",
         "tag_earth"
@@ -1346,63 +1647,128 @@
      "cost": 34,
      "count": 0,
      "delta": -19,
+     "ecart": 19,
      "exact": 34.4,
      "gain": 42.5,
      "gained": 37.4,
-     "headline": "Coût conseillé : 34 M€ (coût actuel : 15).",
+     "headline": "Valeur 37 M€ · prix réel 18 M€ (15 imprimés + 3 d’achat) · écart +19 M€.",
      "lines": [
       {
        "detail": "2 × 3,5",
+       "id": null,
+       "key": "discount_space",
        "label": "discount_space",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 3.5,
        "unknown": false,
        "v": 7,
        "vp": false
       },
       {
        "detail": "1 × 7,5",
+       "id": null,
+       "key": "discount_all",
        "label": "discount_all",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 7.5,
        "unknown": false,
        "v": 7.5,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "steel_value",
        "label": "steel_value",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "req_adjust",
        "label": "req_adjust",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "1 × 4",
+       "id": null,
+       "key": "sp_bonus",
        "label": "sp_bonus",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 4,
        "unknown": false,
        "v": 4,
        "vp": false
       },
       {
        "detail": "2 × 2,5",
+       "id": null,
+       "key": "discount_venus",
        "label": "discount_venus",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "3 × 1",
+       "id": null,
+       "key": "discount_earth",
        "label": "discount_earth",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": 3,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "vp",
        "label": "vp",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": true
@@ -1417,6 +1783,7 @@
      "mode": "project",
      "net": 19.4,
      "paid": 18,
+     "price": 18,
      "redBig": 5.1,
      "redReq": 0,
      "req": {
@@ -1425,9 +1792,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 42.5,
+     "value": 37.4,
      "verdict": [
       "bad",
       "Trop forte"
@@ -1448,6 +1816,7 @@
        "m": "Promo",
        "n": "Interplanetary Trade",
        "q": "",
+       "u": "X05",
        "x": [
         "tag_space",
         "vp"
@@ -1465,6 +1834,7 @@
        "m": "Colonies",
        "n": "Galilean Waystation",
        "q": "",
+       "u": "C13",
        "x": [
         "prod_megacredits",
         "tag_space",
@@ -1483,6 +1853,7 @@
        "m": "Colonies",
        "n": "Pioneer Settlement",
        "q": "colonies 1 max",
+       "u": "C29",
        "x": [
         "req_max",
         "tag_space",
@@ -1505,35 +1876,68 @@
      "cost": 27,
      "count": 0,
      "delta": -7,
+     "ecart": 7,
      "exact": 27.204000000000004,
      "gain": 48,
      "gained": 30.204,
-     "headline": "Coût conseillé : 27 M€ (coût actuel : 20).",
+     "headline": "Valeur 30 M€ · prix réel 23 M€ (20 imprimés + 3 d’achat) · écart +7 M€.",
      "lines": [
       {
        "detail": "2 × 10",
+       "id": null,
+       "key": "prod_titanium",
        "label": "prod_titanium",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 20,
        "vp": false
       },
       {
        "detail": "2 × 6",
+       "id": null,
+       "key": "prod_heat",
        "label": "prod_heat",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 6,
        "unknown": false,
        "v": 12,
        "vp": false
       },
       {
        "detail": "2 × 5",
+       "id": null,
+       "key": "vp",
        "label": "vp",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 10,
        "vp": true
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "titanium_value",
        "label": "titanium_value",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
@@ -1548,6 +1952,7 @@
      "mode": "project",
      "net": 7.204000000000001,
      "paid": 23,
+     "price": 23,
      "redBig": 3.3560000000000003,
      "redReq": 14.44,
      "req": {
@@ -1565,9 +1970,10 @@
      },
      "reqLabel": "badges minimum",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 48,
+     "value": 30.204000000000004,
      "verdict": [
       "bad",
       "Trop forte"
@@ -1588,6 +1994,7 @@
        "m": "Promo",
        "n": "Sub-Crust Measurements",
        "q": "science count 2",
+       "u": "X29",
        "x": [
         "card",
         "eng_action",
@@ -1610,6 +2017,7 @@
        "m": "Base",
        "n": "AI Central",
        "q": "science count 3",
+       "u": "208",
        "x": [
         "card",
         "eng_action",
@@ -1632,6 +2040,7 @@
        "m": "Base",
        "n": "Tectonic Stress Power",
        "q": "science count 2",
+       "u": "145",
        "x": [
         "prod_energy",
         "req_tag_min",
@@ -1656,35 +2065,68 @@
      "cost": 0,
      "count": 0,
      "delta": 4,
+     "ecart": -10,
      "exact": -6,
      "gain": 20,
      "gained": 20,
-     "headline": "Coût conseillé : 0 M€ (coût actuel : 4).",
+     "headline": "Valeur -3 M€ · prix réel 7 M€ (4 imprimés + 3 d’achat) · écart -10 M€.",
      "lines": [
       {
        "detail": "-6 × 1",
+       "id": null,
+       "key": "megacredits",
        "label": "megacredits",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": -6,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": -6,
        "vp": false
       },
       {
        "detail": "-2 × 6",
+       "id": null,
+       "key": "prod_heat",
        "label": "prod_heat",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": -2,
+       "uncounted": false,
+       "unit": 6,
        "unknown": false,
        "v": -12,
        "vp": false
       },
       {
        "detail": "-1 × 5",
+       "id": null,
+       "key": "vp",
        "label": "vp",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": -1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": -5,
        "vp": true
       },
       {
        "detail": "2 × 10",
+       "id": null,
+       "key": "tr",
        "label": "tr",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 20,
        "vp": false
@@ -1694,6 +2136,7 @@
      "mode": "project",
      "net": -10,
      "paid": 30,
+     "price": 7,
      "redBig": 0,
      "redReq": 0,
      "req": {
@@ -1702,6 +2145,7 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": -3,
@@ -1725,6 +2169,7 @@
        "m": "Base",
        "n": "Bribed Committee",
        "q": "",
+       "u": "112",
        "x": [
         "tag_earth",
         "tr",
@@ -1743,6 +2188,7 @@
        "m": "Base",
        "n": "Energy Tapping",
        "q": "",
+       "u": "201",
        "x": [
         "tag_power",
         "vp_neg"
@@ -1760,6 +2206,7 @@
        "m": "Base",
        "n": "Hackers",
        "q": "",
+       "u": "125",
        "x": [
         "prod_energy_neg",
         "prod_megacredits",
@@ -1782,35 +2229,68 @@
      "cost": 15,
      "count": 0,
      "delta": -1,
+     "ecart": 1,
      "exact": 15.05,
      "gain": 19,
      "gained": 18.05,
-     "headline": "Coût conseillé : 15 M€ (coût actuel : 14).",
+     "headline": "Valeur 18 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +1 M€.",
      "lines": [
       {
        "detail": "2 × 2,5",
+       "id": null,
+       "key": "card_targeted",
        "label": "card_targeted",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "1 × 4",
+       "id": null,
+       "key": "card_choice",
        "label": "card_choice",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 4,
        "unknown": false,
        "v": 4,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "titanium_value",
        "label": "titanium_value",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "steel_value",
        "label": "steel_value",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
@@ -1820,6 +2300,7 @@
      "mode": "project",
      "net": 1.0500000000000007,
      "paid": 17,
+     "price": 17,
      "redBig": 0.9500000000000001,
      "redReq": 0,
      "req": {
@@ -1828,9 +2309,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 19,
+     "value": 18.05,
      "verdict": [
       "ok",
       "Équilibrée"
@@ -1850,12 +2332,21 @@
    "prelude": {
     "base": {
      "count": 0,
+     "ecart": -1,
      "gain": 22,
-     "headline": "Valeur totale : 22 M€ (valeur visée : 23 M€).",
+     "headline": "Valeur : 22 M€ · valeur visée : 23 M€ · écart : -1 M€.",
      "lines": [
       {
        "detail": "21 × 1",
+       "id": null,
+       "key": "megacredits",
        "label": "megacredits",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 21,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": 21,
        "vp": false
@@ -1875,6 +2366,8 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "target": 23,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 22,
@@ -1898,6 +2391,7 @@
        "m": "Prélude",
        "n": "Allied Bank",
        "q": "",
+       "u": "P01",
        "x": [
         "megacredits",
         "prod_megacredits",
@@ -1916,6 +2410,7 @@
        "m": "Prélude 2",
        "n": "Corridors of Power",
        "q": "",
+       "u": "P47",
        "x": [
         "eng_effect",
         "megacredits",
@@ -1935,6 +2430,7 @@
        "m": "Prélude",
        "n": "Donation",
        "q": "",
+       "u": "P08",
        "x": [
         "megacredits"
        ]
@@ -1951,26 +2447,51 @@
    "prelude-production": {
     "base": {
      "count": 0,
+     "ecart": -1,
      "gain": 22,
-     "headline": "Valeur totale : 22 M€ (valeur visée : 23 M€).",
+     "headline": "Valeur : 22 M€ · valeur visée : 23 M€ · écart : -1 M€.",
      "lines": [
       {
        "detail": "1 × 8",
+       "id": null,
+       "key": "prod_steel",
        "label": "prod_steel",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 8,
        "unknown": false,
        "v": 8,
        "vp": false
       },
       {
        "detail": "1 × 10",
+       "id": null,
+       "key": "prod_titanium",
        "label": "prod_titanium",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 10,
        "vp": false
       },
       {
        "detail": "2 × 2",
+       "id": null,
+       "key": "steel",
        "label": "steel",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2,
        "unknown": false,
        "v": 4,
        "vp": false
@@ -1985,6 +2506,8 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "target": 23,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 22,
@@ -2008,6 +2531,7 @@
        "m": "Prélude",
        "n": "Metals Company",
        "q": "",
+       "u": "P20",
        "x": [
         "prod_megacredits",
         "prod_steel",
@@ -2026,6 +2550,7 @@
        "m": "Prélude",
        "n": "Mining Operations",
        "q": "",
+       "u": "P21",
        "x": [
         "prod_steel",
         "steel",
@@ -2044,6 +2569,7 @@
        "m": "Promo",
        "n": "Head Start",
        "q": "",
+       "u": "X43",
        "x": [
         "steel"
        ]
@@ -2064,21 +2590,38 @@
      "cost": 23,
      "count": 0,
      "delta": 2,
+     "ecart": -2,
      "exact": 23.1,
      "gain": 29,
      "gained": 26.1,
-     "headline": "Coût conseillé : 23 M€ (coût actuel : 25).",
+     "headline": "Valeur 26 M€ · prix réel 28 M€ (25 imprimés + 3 d’achat) · écart -2 M€.",
      "lines": [
       {
        "detail": "2 × 10",
+       "id": null,
+       "key": "tr",
        "label": "tr",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 20,
        "vp": false
       },
       {
        "detail": "2 × 2",
+       "id": null,
+       "key": "card",
        "label": "card",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2,
        "unknown": false,
        "v": 4,
        "vp": false
@@ -2093,6 +2636,7 @@
      "mode": "project",
      "net": -1.8999999999999986,
      "paid": 28,
+     "price": 28,
      "redBig": 2.9000000000000004,
      "redReq": 0,
      "req": {
@@ -2101,9 +2645,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 29,
+     "value": 26.1,
      "verdict": [
       "warn",
       "Un peu chère"
@@ -2124,6 +2669,7 @@
        "m": "Base",
        "n": "Invention Contest",
        "q": "",
+       "u": "192",
        "x": [
         "card",
         "tag_science"
@@ -2141,6 +2687,7 @@
        "m": "Base",
        "n": "Research",
        "q": "",
+       "u": "090",
        "x": [
         "card",
         "tag_science",
@@ -2159,6 +2706,7 @@
        "m": "Colonies",
        "n": "Research Colony",
        "q": "",
+       "u": "C34",
        "x": [
         "card",
         "colony",
@@ -2182,35 +2730,68 @@
      "cost": 21,
      "count": 0,
      "delta": -4,
+     "ecart": 4,
      "exact": 20.715000000000003,
      "gain": 50.75,
      "gained": 23.715,
-     "headline": "Coût conseillé : 21 M€ (coût actuel : 17).",
+     "headline": "Valeur 24 M€ · prix réel 20 M€ (17 imprimés + 3 d’achat) · écart +4 M€.",
      "lines": [
       {
        "detail": "2 × 5",
+       "id": null,
+       "key": "prod_megacredits",
        "label": "prod_megacredits",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 10,
        "vp": false
       },
       {
        "detail": "3 × 10",
+       "id": null,
+       "key": "prod_plants",
        "label": "prod_plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 30,
        "vp": false
       },
       {
        "detail": "2 × 2,38",
+       "id": null,
+       "key": "plants",
        "label": "plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.375,
        "unknown": false,
        "v": 4.75,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "vp",
        "label": "vp",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": true
@@ -2225,6 +2806,7 @@
      "mode": "project",
      "net": 3.715,
      "paid": 20,
+     "price": 20,
      "redBig": 2.6350000000000002,
      "redReq": 24.4,
      "req": {
@@ -2242,9 +2824,10 @@
      },
      "reqLabel": "océans minimum : coefficient",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 50.75,
+     "value": 23.715000000000003,
      "verdict": [
       "bad",
       "Trop forte"
@@ -2265,6 +2848,7 @@
        "m": "Base",
        "n": "Kelp Farming",
        "q": "oceans 6",
+       "u": "055",
        "x": [
         "plants",
         "prod_megacredits",
@@ -2286,6 +2870,7 @@
        "m": "Base",
        "n": "Farming",
        "q": "temperature 4",
+       "u": "118",
        "x": [
         "plants",
         "prod_megacredits",
@@ -2307,6 +2892,7 @@
        "m": "Base",
        "n": "Tundra Farming",
        "q": "temperature -6",
+       "u": "169",
        "x": [
         "plants",
         "prod_megacredits",
@@ -2332,21 +2918,38 @@
      "cost": 5,
      "count": 0,
      "delta": 5,
+     "ecart": -5,
      "exact": 4.678571428571429,
      "gain": 10,
      "gained": 7.678571428571429,
-     "headline": "Coût conseillé : 5 M€ (coût actuel : 10).",
+     "headline": "Valeur 8 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -5 M€.",
      "lines": [
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "animal",
        "label": "animal",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": false
       },
       {
        "detail": "1 × 5",
+       "id": null,
+       "key": "vp",
        "label": "vp",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 5,
        "vp": true
@@ -2356,6 +2959,7 @@
      "mode": "project",
      "net": -5.321428571428571,
      "paid": 13,
+     "price": 13,
      "redBig": 0,
      "redReq": 2.3214285714285716,
      "req": {
@@ -2373,9 +2977,10 @@
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 10,
+     "value": 7.678571428571429,
      "verdict": [
       "bad",
       "Trop chère"
@@ -2396,6 +3001,7 @@
        "m": "Base",
        "n": "Breathing Filters",
        "q": "oxygen 7",
+       "u": "114",
        "x": [
         "req_oxygen_min",
         "tag_science",
@@ -2414,6 +3020,7 @@
        "m": "Base",
        "n": "Zeppelins",
        "q": "oxygen 5",
+       "u": "129",
        "x": [
         "prod_megacredits",
         "req_oxygen_min",
@@ -2432,6 +3039,7 @@
        "m": "Colonies",
        "n": "Community Services",
        "q": "",
+       "u": "C04",
        "x": [
         "vp"
        ]
@@ -2452,14 +3060,23 @@
      "cost": 16,
      "count": 0,
      "delta": -8,
+     "ecart": 8,
      "exact": 16,
      "gain": 20,
      "gained": 19,
-     "headline": "Coût conseillé : 16 M€ (coût actuel : 8).",
+     "headline": "Valeur 19 M€ · prix réel 11 M€ (8 imprimés + 3 d’achat) · écart +8 M€.",
      "lines": [
       {
        "detail": "2 × 10",
+       "id": null,
+       "key": "prod_plants",
        "label": "prod_plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 20,
        "vp": false
@@ -2469,6 +3086,7 @@
      "mode": "project",
      "net": 8,
      "paid": 11,
+     "price": 11,
      "redBig": 1,
      "redReq": 0,
      "req": {
@@ -2477,9 +3095,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 20,
+     "value": 19,
      "verdict": [
       "bad",
       "Trop forte"
@@ -2500,6 +3119,7 @@
        "m": "Base",
        "n": "Adapted Lichen",
        "q": "",
+       "u": "048",
        "x": [
         "prod_plants",
         "tag_plant"
@@ -2517,6 +3137,7 @@
        "m": "Base",
        "n": "Nitrophilic Moss",
        "q": "oceans 3",
+       "u": "146",
        "x": [
         "prod_plants",
         "req_ocean_min",
@@ -2535,6 +3156,7 @@
        "m": "Base",
        "n": "Worms",
        "q": "oxygen 4",
+       "u": "130",
        "x": [
         "prod_plants",
         "req_oxygen_min",
@@ -2557,28 +3179,53 @@
      "cost": 25,
      "count": 0,
      "delta": -4,
+     "ecart": 4,
      "exact": 24.900000000000002,
      "gain": 31,
      "gained": 27.9,
-     "headline": "Coût conseillé : 25 M€ (coût actuel : 21).",
+     "headline": "Valeur 28 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart +4 M€.",
      "lines": [
       {
        "detail": "1 × 10",
+       "id": null,
+       "key": "temperature",
        "label": "temperature",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 10,
        "vp": false
       },
       {
        "detail": "1 × 14",
+       "id": null,
+       "key": "ocean",
        "label": "ocean",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 14,
        "unknown": false,
        "v": 14,
        "vp": false
       },
       {
        "detail": "2 × 3",
+       "id": null,
+       "key": "titanium",
        "label": "titanium",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 3,
        "unknown": false,
        "v": 6,
        "vp": false
@@ -2598,6 +3245,7 @@
      "mode": "project",
      "net": 3.8999999999999986,
      "paid": 24,
+     "price": 24,
      "redBig": 3.1,
      "redReq": 0,
      "req": {
@@ -2606,9 +3254,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 31,
+     "value": 27.900000000000002,
      "verdict": [
       "bad",
       "Trop forte"
@@ -2629,6 +3278,7 @@
        "m": "Base",
        "n": "Comet",
        "q": "",
+       "u": "010",
        "x": [
         "ocean",
         "tag_space",
@@ -2647,6 +3297,7 @@
        "m": "Base",
        "n": "Big Asteroid",
        "q": "",
+       "u": "011",
        "x": [
         "tag_space",
         "temperature",
@@ -2665,6 +3316,7 @@
        "m": "Base",
        "n": "Asteroid",
        "q": "",
+       "u": "009",
        "x": [
         "tag_space",
         "temperature",
@@ -2689,11 +3341,19 @@
      "exact": 12.2,
      "gain": 16,
      "gained": 15.2,
-     "headline": "Coût conseillé : 12 M€.",
+     "headline": "Valeur 15 M€ (pas de coût imprimé lu).",
      "lines": [
       {
        "detail": "1 × 16",
+       "id": null,
+       "key": "city",
        "label": "city",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 16,
        "unknown": false,
        "v": 16,
        "vp": false
@@ -2710,6 +3370,7 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 16,
@@ -2725,6 +3386,7 @@
        "m": "Promo",
        "n": "Stanford Torus",
        "q": "",
+       "u": "X12",
        "x": [
         "city",
         "tag_city",
@@ -2744,6 +3406,7 @@
        "m": "Base",
        "n": "Ganymede Colony",
        "q": "",
+       "u": "081",
        "x": [
         "city",
         "tag_city",
@@ -2764,6 +3427,7 @@
        "m": "Vénus",
        "n": "Gyropolis",
        "q": "",
+       "u": "230",
        "x": [
         "city",
         "prod_energy_neg",
@@ -2784,28 +3448,53 @@
      "cost": 17,
      "count": 0,
      "delta": 3,
+     "ecart": -3,
      "exact": 16.95,
      "gain": 26,
      "gained": 24.95,
-     "headline": "Coût conseillé : 17 M€ (coût actuel : 20).",
+     "headline": "Valeur 20 M€ · prix réel 23 M€ (20 imprimés + 3 d’achat) · écart -3 M€.",
      "lines": [
       {
        "detail": "2 × 7",
+       "id": null,
+       "key": "prod_energy",
        "label": "prod_energy",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 7,
        "unknown": false,
        "v": 14,
        "vp": false
       },
       {
        "detail": "-1 × 5",
+       "id": null,
+       "key": "prod_megacredits",
        "label": "prod_megacredits",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": -1,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": -5,
        "vp": false
       },
       {
        "detail": "1 × 10",
+       "id": null,
+       "key": "tr",
        "label": "tr",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 10,
        "unknown": false,
        "v": 10,
        "vp": false
@@ -2825,6 +3514,7 @@
      "mode": "project",
      "net": -3.0500000000000007,
      "paid": 28,
+     "price": 23,
      "redBig": 1.05,
      "redReq": 0,
      "req": {
@@ -2833,9 +3523,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 21,
+     "value": 19.95,
      "verdict": [
       "warn",
       "Un peu chère"
@@ -2856,6 +3547,7 @@
        "m": "Base",
        "n": "Nuclear Power",
        "q": "",
+       "u": "045",
        "x": [
         "prod_energy",
         "prod_megacredits_neg",
@@ -2875,6 +3567,7 @@
        "m": "Base",
        "n": "Peroxide Power",
        "q": "",
+       "u": "089",
        "x": [
         "prod_energy",
         "prod_megacredits_neg",
@@ -2894,6 +3587,7 @@
        "m": "Base",
        "n": "Fueled Generators",
        "q": "",
+       "u": "100",
        "x": [
         "prod_energy",
         "prod_megacredits_neg",
@@ -2917,36 +3611,69 @@
      "cost": 21,
      "count": 0,
      "delta": -6,
+     "ecart": 6,
      "exact": 20.75,
      "gain": 25,
      "gained": 23.75,
-     "headline": "Coût conseillé : 21 M€ (coût actuel : 15).",
+     "headline": "Valeur 24 M€ · prix réel 18 M€ (15 imprimés + 3 d’achat) · écart +6 M€.",
      "lines": [
       {
        "detail": "2 × 5",
+       "id": null,
+       "key": "vp",
        "label": "vp",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 10,
        "vp": true
       },
       {
        "detail": "2 × 2",
+       "id": null,
+       "key": "card",
        "label": "card",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2,
        "unknown": false,
        "v": 4,
        "vp": false
       },
       {
        "detail": "estimation de Claude",
+       "id": null,
+       "key": "other",
        "label": "effet maison",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": null,
        "unknown": true,
        "v": 4,
        "vp": false
       },
       {
-       "detail": "estimation de Claude",
+       "detail": "non compté",
+       "id": null,
+       "key": "other",
        "label": "inconnu sans estimation",
-       "unknown": true,
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": true,
+       "unit": null,
+       "unknown": false,
        "v": 0,
        "vp": false
       },
@@ -2965,6 +3692,7 @@
      "mode": "project",
      "net": 5.75,
      "paid": 18,
+     "price": 18,
      "redBig": 1.25,
      "redReq": 0,
      "req": {
@@ -2973,12 +3701,14 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
-     "unknown": [
-      "effet maison",
+     "uncounted": [
       "inconnu sans estimation"
      ],
+     "unknown": [
+      "effet maison"
+     ],
      "uses": 0,
-     "value": 25,
+     "value": 23.75,
      "verdict": [
       "bad",
       "Trop forte"
@@ -2999,6 +3729,7 @@
        "m": "Vénus",
        "n": "Io Sulphur Research",
        "q": "",
+       "u": "232",
        "x": [
         "tag_jovian",
         "tag_science",
@@ -3017,6 +3748,7 @@
        "m": "Base",
        "n": "Research",
        "q": "",
+       "u": "090",
        "x": [
         "card",
         "tag_science",
@@ -3035,6 +3767,7 @@
        "m": "Base",
        "n": "Lagrange Observatory",
        "q": "",
+       "u": "196",
        "x": [
         "card",
         "tag_science",
@@ -3058,21 +3791,38 @@
      "cost": 21,
      "count": 0,
      "delta": -9,
+     "ecart": 9,
      "exact": 21.4125,
      "gain": 27.125,
      "gained": 24.4125,
-     "headline": "Coût conseillé : 21 M€ (coût actuel : 12).",
+     "headline": "Valeur 24 M€ · prix réel 15 M€ (12 imprimés + 3 d’achat) · écart +9 M€.",
      "lines": [
       {
        "detail": "3 × 2,38",
+       "id": null,
+       "key": "plants",
        "label": "plants",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 2.375,
        "unknown": false,
        "v": 7.125,
        "vp": false
       },
       {
        "detail": "1 × 19",
+       "id": null,
+       "key": "greenery",
        "label": "greenery",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 19,
        "unknown": false,
        "v": 19,
        "vp": false
@@ -3087,6 +3837,7 @@
      "mode": "project",
      "net": 9.412500000000001,
      "paid": 15,
+     "price": 15,
      "redBig": 2.7125000000000004,
      "redReq": 0,
      "req": {
@@ -3095,9 +3846,10 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 27.125,
+     "value": 24.4125,
      "verdict": [
       "bad",
       "Trop forte"
@@ -3118,6 +3870,7 @@
        "m": "Base",
        "n": "Plantation",
        "q": "science count 2",
+       "u": "193",
        "x": [
         "greenery",
         "req_tag_min",
@@ -3136,6 +3889,7 @@
        "m": "Base",
        "n": "Greenhouses",
        "q": "",
+       "u": "096",
        "x": [
         "plants",
         "tag_building",
@@ -3154,6 +3908,7 @@
        "m": "Base",
        "n": "Mangrove",
        "q": "temperature 4",
+       "u": "059",
        "x": [
         "greenery",
         "req_temperature_min",
@@ -3232,6 +3987,34 @@
       }
      ]
     },
+    "expert": {
+     "additionalProperties": false,
+     "properties": {
+      "risks": {
+       "type": "string"
+      },
+      "strong": {
+       "type": "string"
+      },
+      "timing": {
+       "type": "string"
+      },
+      "variance": {
+       "type": "string"
+      },
+      "weak": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "timing",
+      "strong",
+      "weak",
+      "risks",
+      "variance"
+     ],
+     "type": "object"
+    },
     "explanation": {
      "type": "string"
     },
@@ -3292,6 +4075,24 @@
          "discount_earth",
          "req_adjust",
          "sp_bonus",
+         "res_science",
+         "asteroid",
+         "fighter",
+         "hydroelectric",
+         "graphene",
+         "disease",
+         "wild_res",
+         "data",
+         "ore",
+         "radiation",
+         "cathedral",
+         "prelude_card",
+         "corp_card",
+         "colony_track",
+         "any_tile",
+         "milestone",
+         "award",
+         "card_swap",
          "other"
         ],
         "type": "string"
@@ -3330,6 +4131,44 @@
      "items": {
       "additionalProperties": false,
       "properties": {
+       "action": {
+        "additionalProperties": false,
+        "properties": {
+         "delta": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "newKey": {
+          "type": "string"
+         },
+         "target": {
+          "type": "string"
+         },
+         "type": {
+          "enum": [
+           "cost",
+           "remove",
+           "replace",
+           "quantity",
+           "none"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "type",
+         "target",
+         "newKey",
+         "delta"
+        ],
+        "type": "object"
+       },
        "label": {
         "type": "string"
        },
@@ -3350,7 +4189,8 @@
       "required": [
        "label",
        "why",
-       "newCost"
+       "newCost",
+       "action"
       ],
       "type": "object"
      },
@@ -3384,6 +4224,7 @@
         "tag_min",
         "party",
         "other_min",
+        "types_min",
         "max"
        ],
        "type": "string"
@@ -3497,6 +4338,7 @@
     "scaling",
     "engine",
     "explanation",
+    "expert",
     "proposals"
    ],
    "type": "object"

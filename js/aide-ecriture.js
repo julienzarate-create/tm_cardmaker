@@ -87,10 +87,10 @@ function setTab(t) {
 var lastSig = '', bal = { uses: null, count: null, input: null, calc: null };
 function tick() {
   if (tab !== 'bal' || !E || !E.balanceInput || !TB()) return;
-  if (document.hidden) return;
+  if (document.hidden || bal.dragging) return;
   var inp;
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
-  var sig = JSON.stringify(inp) + '|' + bal.uses + '|' + bal.count;
+  var sig = JSON.stringify(inp) + '|' + bal.uses + '|' + bal.count + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
   if (sig === lastSig) return;
   lastSig = sig;
   renderBalance(inp);
@@ -99,111 +99,111 @@ function tick() {
 function prep(inp) {
   var r = JSON.parse(JSON.stringify(inp.r)), zeros = [];
   r.items = r.items.filter(function (it) { if (it.key === 'zero') { zeros.push(it.label); return false; } return true; });
+  TB().applyManual(r);
   return { r: r, zeros: zeros };
 }
 function calc(r) { return TB().compute(r, bal.uses, bal.count); }
-// Distance à l'équilibre (0 = équilibrée), pour comparer les micro-ajustements.
-function gap(r, c) {
-  if (c.mode === 'engine') return c.x == null ? 99 : Math.max(0, c.target[0] - c.x, c.x - c.target[2]) + Math.abs(c.x - c.target[1]) * 0.1;
-  if (c.mode === 'prelude') { var tp = TB().bareme().TARGET.prelude[0]; return Math.abs(c.value - tp); }
-  if (c.mode === 'corporation') { var tc = TB().bareme().TARGET.corporation[0]; return Math.abs(c.total - tc); }
-  return c.delta == null ? 99 : Math.abs(c.delta);
-}
+// Distance à l'équilibre (0 = équilibre parfait), pour comparer les micro-ajustements.
+function gap(r, c) { return c.ecart == null ? 99 : Math.abs(c.ecart); }
 function renderBalance(inp) {
   var P = prep(inp), r = P.r, c, h = '';
   try { c = calc(r); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Calcul impossible : ' + esc(e.message || e) + '</div>'; return; }
-  bal.input = inp; bal.calc = c;
+  bal.input = inp; bal.calc = c; bal.r = r;
   var kindFr = (TB().kindFr || {})[r.kind] || r.kind;
   var nothing = !r.items.length && !r.tags.length && !r.engine && !r.scaling;
-  var v = c.verdict || ['none', r.cost == null && c.mode !== 'prelude' && c.mode !== 'corporation' ? 'Pas de coût sur la carte' : 'À compléter'];
-  if (nothing) v = ['none', 'Carte vide'];
-  h += '<div class="as-v as-v-' + v[0] + '">' + esc(v[1]) + '</div>';
-  h += '<div class="as-muted">' + esc(kindFr) + (r.cost != null ? ' · coût imprimé ' + r.cost + ' M€' : '') + '</div>';
+  // Point 154 : un seul bouton Claude, en haut de l'onglet (avec le prix d'un clic, point 162).
+  h += '<button class="as-btn" id="as-deep" style="width:100%">⚖️ Analyse par Claude' + (window.TMCost ? TMCost.indice('equilibrage') : '') + '</button>';
+  h += '<div class="as-muted" style="margin:3px 0 6px">' + esc(kindFr) + ' · calcul local instantané avec le barème, sans frais.</div>';
   // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
-  if (r.costId) h += '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>';
+  var price = r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>' : '';
   if (nothing) {
+    h += '<div class="eqp-v none">Carte vide</div>' + price;
     h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
   } else {
-    h += gaugeHtml(r, c);
-    h += mainLine(r, c);
-    h += detailHtml(r, c);
+    h += TB().panelHtml(r, c, { live: true, price: price, gauge: gaugeHtml(r, c), askMention: true, x: r.hasX != null ? E.balX : null });
     var sg = suggestions(r, c);
     if (sg.length) {
       h += '<div class="as-sec">Micro-ajustements</div>';
       sg.forEach(function (s, i) { h += '<button class="as-btn alt as-sug" data-sg="' + i + '">' + esc(s.label) + '<br><small>→ ' + esc(s.after) + '</small></button>'; });
     }
     bal.sugs = sg;
-    var miss = c.unknown || [];
-    if (miss.length) h += '<div class="as-sec">Absent du barème</div>' + miss.map(function (m) { return '<div class="as-warn">⚠️ ' + esc(m) + ' : compté 0, à estimer (l’analyse détaillée par Claude peut le chiffrer)</div>'; }).join('');
     if (P.zeros.length) h += '<div class="as-muted">Compté 0 (règle du barème : nuire à un adversaire ne vaut rien) : ' + esc(P.zeros.join(', ')) + '</div>';
     (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
   }
-  h += '<div class="as-sec">Analyse détaillée</div><button class="as-btn alt" id="as-deep">⚖️ Équilibrage de la carte (Claude)</button>' +
-    '<div class="as-muted">Calcul local avec le barème (visible dans « Barème utilisé » de l’analyse détaillée).</div>';
-  $('as-bal').innerHTML = h;
-  $('as-bal').querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
-  $('as-bal').querySelectorAll('[data-st]').forEach(function (b) {
+  var box = $('as-bal');
+  box.innerHTML = h;
+  box.querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
+  box.querySelectorAll('[data-eqs]').forEach(function (b) {
     b.onclick = function () {
-      var k = b.getAttribute('data-st'), d = Number(b.getAttribute('data-d'));
+      var k = b.getAttribute('data-eqs'), d = Number(b.getAttribute('data-d'));
       if (k === 'uses') bal.uses = Math.max(1, (bal.uses != null ? bal.uses : bal.calc.uses) + d);
-      else bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
+      else if (k === 'count') bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
+      else if (k === 'count-reset') bal.count = null;
+      else if (k === 'x') E.balX = Math.max(0, (E.balX || 0) + d);
+      else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
       lastSig = ''; tick();
     };
   });
-  $('as-bal').querySelectorAll('[data-cost]').forEach(function (b) {
+  box.querySelectorAll('[data-man-del]').forEach(function (b) { b.onclick = function () { TB().manualSet(b.getAttribute('data-man-del'), null); lastSig = ''; tick(); }; });
+  box.querySelectorAll('[data-cost]').forEach(function (b) {
     b.onclick = function () { var cur = bal.input && bal.input.r.cost != null ? bal.input.r.cost : 0; E.applyCost(Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
   });
-  var deep = $('as-deep'); if (deep) deep.onclick = function () { try { TB().open(); } catch (e) {} };
+  var deep = $('as-deep'); if (deep) deep.onclick = function () { try { (TB().analyzeCurrent || TB().open)(); } catch (e) {} };
+  wireGauge(r, c);
+}
+// Point 146 : jauge. Écart 0 = curseur dans la zone vert foncé du centre (« Équilibre parfait »).
+// Le curseur se glisse à la souris : il change le prix de la carte comme les boutons − et +.
+var GAUGE_SCALE = 8;
+function gaugePos(r, c) {
+  if (c.ecart == null) return null;
+  var sc = c.mode === 'prelude' ? 12 : c.mode === 'corporation' ? 20 : GAUGE_SCALE;
+  return Math.max(-1, Math.min(1, -c.ecart / sc));
 }
 function gaugeHtml(r, c) {
-  var pos = null, lo = 'Trop forte', hi = 'Trop chère';
-  if (c.mode === 'engine' && c.x != null) { pos = (c.x - c.target[1]) / 4; }
-  else if (c.mode === 'prelude') { var tp = TB().bareme().TARGET.prelude[0]; pos = (tp - c.value) / 12; lo = 'Trop fort'; hi = 'Trop faible'; }
-  else if (c.mode === 'corporation') { var tc = TB().bareme().TARGET.corporation[0]; pos = (tc - c.total) / 20; lo = 'Trop forte'; hi = 'Trop faible'; }
-  else if (c.delta != null) pos = c.delta / 8;
-  if (pos === null) return '';
-  pos = Math.max(-1, Math.min(1, pos));
-  return '<div class="as-gauge"><i style="left:' + (50 + pos * 48) + '%"></i></div><div class="as-glab"><span>' + lo + '</span><span>Équilibrée</span><span>' + hi + '</span></div>';
+  var pos = gaugePos(r, c); if (pos === null) return '';
+  var lo = c.mode === 'prelude' ? 'Trop fort' : 'Trop forte', hi = c.mode === 'prelude' || c.mode === 'corporation' ? 'Trop faible' : 'Trop chère';
+  var drag = r.costId && r.cost != null && (c.mode === 'project' || c.mode === 'engine');
+  return '<div class="eqp-gauge' + (c.ecart === 0 ? ' perfect' : '') + '" id="as-gauge"' + (drag ? ' title="Glisse le curseur pour changer le prix de la carte"' : ' style="cursor:default"') + '><span class="zone"></span><span class="mark"></span><i style="left:' + (50 + pos * 48) + '%"></i></div>' +
+    '<div class="eqp-glab"><span>' + lo + '</span><span class="c" id="as-gauge-lab">Équilibre parfait</span><span>' + hi + '</span></div>';
 }
-function mainLine(r, c) {
-  if (c.mode === 'engine') {
-    var h = '<div class="as-big">Gain par utilisation : <b>' + fr(c.gain1) + ' M€</b>';
-    if (c.x != null) h += '<br>Rentable au bout de <b>' + c.x + '</b> utilisation' + (c.x > 1 ? 's' : '') + ' (cible ' + c.target[1] + ')';
-    h += '<br>Coût conseillé : <b>' + c.cost + ' M€</b></div>';
-    return h;
+function wireGauge(r, c) {
+  var g = $('as-gauge'); if (!g || !r.costId || r.cost == null || !(c.mode === 'project' || c.mode === 'engine')) return;
+  var cur = g.querySelector('i'), lab = $('as-gauge-lab'), want = null;
+  function at(ev) {
+    var rc = g.getBoundingClientRect(), pct = Math.max(2, Math.min(98, (ev.clientX - rc.left) / rc.width * 100));
+    var e = Math.round(-((pct - 50) / 48) * GAUGE_SCALE);
+    if (Math.abs((pct - 50) / 48 * GAUGE_SCALE) < 0.6) e = 0;   // le curseur « s'accroche » au centre
+    var cost = Math.max(0, Math.min(99, r.cost + (c.ecart - e)));
+    cur.style.left = (50 + Math.max(-1, Math.min(1, -e / GAUGE_SCALE)) * 48) + '%';
+    g.classList.toggle('perfect', e === 0);
+    lab.textContent = 'Prix : ' + cost + ' M€' + (e === 0 ? ' · équilibre parfait' : '');
+    want = cost;
   }
-  if (c.mode === 'prelude') return '<div class="as-big">Valeur <b>' + fr(Math.round(c.value)) + ' M€</b> / cible ' + TB().bareme().TARGET.prelude[0] + ' M€</div>';
-  if (c.mode === 'corporation') return '<div class="as-big">Valeur <b>' + fr(Math.round(c.total)) + ' M€</b> / cible ' + TB().bareme().TARGET.corporation[0] + ' M€</div>';
-  var h2 = '<div class="as-big">Valeur <b>' + fr(Math.round(c.adjusted)) + ' M€</b>';
-  if (r.cost != null) h2 += ' / Coût <b>' + r.cost + ' + 3</b>';
-  h2 += '<br>Coût conseillé : <b>' + c.cost + ' M€</b></div>';
-  return h2;
-}
-function detailHtml(r, c) {
-  var h = '<details' + (lsGet('tm_assist_det') === '0' ? '' : ' open') + ' id="as-det"><summary>Détail du calcul</summary><table class="as-tab2">';
-  c.lines.forEach(function (l) {
-    h += '<tr><td>' + esc(l.label) + (l.detail ? ' <span class="as-muted">(' + esc(l.detail) + ')</span>' : '') + (l.unknown ? ' ⚠️' : '') + '</td><td class="n">' + (l.v > 0 ? '+' : '') + fr(l.v) + '</td></tr>';
+  g.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault(); bal.dragging = true; try { g.setPointerCapture(ev.pointerId); } catch (e) {} at(ev);
+    function mv(e2) { at(e2); }
+    function up() {
+      g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up);
+      bal.dragging = false;
+      if (want !== null && want !== r.cost) E.applyCost(want);
+      lastSig = ''; tick();
+    }
+    g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
   });
-  if (c.redReq) h += '<tr><td>Réduction du prérequis <span class="as-muted">(' + esc(c.req.detail || c.reqLabel) + ')</span></td><td class="n">−' + fr(c.redReq) + '</td></tr>';
-  if (c.redBig) h += '<tr><td>Réduction grosse carte</td><td class="n">−' + fr(c.redBig) + '</td></tr>';
-  if (c.mode === 'engine' && r.engine) h += '<tr><td>' + esc(r.engine.label) + '</td><td class="n">+' + fr(c.gain1) + ' / util.</td></tr>';
-  h += '</table>';
-  if (r.scaling) h += '<div class="as-step">' + esc(r.scaling.unit || 'unités') + ' comptés : <button class="as-btn alt" data-st="count" data-d="-1">−</button><b>' + c.count + '</b><button class="as-btn alt" data-st="count" data-d="1">+</button></div><br>';
-  if (c.mode === 'engine') h += '<div class="as-step">Utilisations : <button class="as-btn alt" data-st="uses" data-d="-1">−</button><b>' + c.uses + '</b><button class="as-btn alt" data-st="uses" data-d="1">+</button></div>';
-  if (r.requirement && r.requirement.kind !== 'none') h += '<div class="as-muted">Prérequis : ' + esc(r.requirement.label || c.reqLabel) + '</div>';
-  return h + '</details>';
 }
-document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'as-det') lsSet('tm_assist_det', e.target.open ? '1' : '0'); }, true);
-// Micro-ajustements : coût conseillé, ±1 sur un élément, ±1 PV. On garde ceux qui rapprochent le plus de l'équilibre.
+// Micro-ajustements : prix pour l'équilibre parfait, ±1 sur un élément, ±1 PV. On garde ceux qui rapprochent le plus de l'équilibre.
 function suggestions(r, c) {
   var out = [], g0 = gap(r, c);
   if (g0 < 0.5 || (c.verdict && c.verdict[0] === 'ok')) return out;
   var proj = c.mode === 'project' || c.mode === 'engine';
-  if (proj && c.cost != null && r.cost != null && c.cost !== r.cost && r.costId) out.push({ kind: 'cost', v: c.cost, label: 'Mettre le coût à ' + c.cost + ' M€', after: verdictAfter(r, function (x) { x.cost = c.cost; }), g: -1 });
+  if (proj && r.cost != null && r.costId && c.ecart) {
+    var nc = Math.max(0, r.cost + c.ecart);
+    out.push({ kind: 'cost', v: nc, label: 'Mettre le prix à ' + nc + ' M€', after: verdictAfter(r, function (x) { x.cost = nc; }), g: -1 });
+  }
   var cands = [];
-  var tooStrong = c.mode === 'engine' ? c.x < c.target[1] : c.mode === 'prelude' ? c.value > TB().bareme().TARGET.prelude[0] : c.mode === 'corporation' ? c.total > TB().bareme().TARGET.corporation[0] : c.delta < 0;
+  var tooStrong = c.ecart > 0;
   r.items.forEach(function (it, i) {
-    if (!it.id || it.key === 'other' || !it.qty) return;
+    if (!it.id || it.key === 'other' || !it.qty || /\(X = /.test(it.label || '')) return;
     var d = tooStrong ? -1 : 1, sgn = it.qty > 0 ? 1 : -1;
     // Gain : −1 si trop forte. Perte (qty < 0) : une perte de plus si trop forte.
     var dq = it.qty > 0 ? d : -d, newQ = it.qty + dq;
@@ -214,12 +214,12 @@ function suggestions(r, c) {
     if (it.key === 'vp' && sgn < 0) lab = (dn > 0 ? '−1 PV de plus' : '−1 PV de moins');
     cands.push({ kind: 'n', id: it.id, d: it.key === 'vp' ? (newQ - it.qty) : dn, label: lab, mod: function (x) { x.items[i].qty = newQ; } });
   });
-  // Ajouter / retirer 1 PV quand la carte n'en a pas.
+  // Ajouter 1 PV quand la carte n'en a pas.
   if (!r.items.some(function (it) { return it.key === 'vp'; }) && !tooStrong && E.vpLayerId && E.vpLayerId()) cands.push({ kind: 'n', id: E.vpLayerId(), d: 1, label: '+1 PV', mod: function (x) { x.items.push({ key: 'vp', qty: 1, label: 'PV' }); } });
   cands.forEach(function (cd) {
     var x = JSON.parse(JSON.stringify(r)); cd.mod(x);
     var cx = calc(x), gx = gap(x, cx);
-    if (gx < g0 - 0.3 && (!cx.verdict || cx.verdict[0] !== 'bad')) { cd.g = gx; cd.after = (cx.verdict ? cx.verdict[1] : '') + (cx.mode === 'project' ? ', coût conseillé ' + cx.cost : cx.mode === 'engine' && cx.x != null ? ', rentable en ' + cx.x : ''); out.push(cd); }
+    if (gx < g0 - 0.3 && (!cx.verdict || cx.verdict[0] !== 'bad')) { cd.g = gx; cd.after = (cx.verdict ? cx.verdict[1] : '') + (cx.ecart != null ? ', écart ' + (cx.ecart > 0 ? '+' : '') + cx.ecart : ''); out.push(cd); }
   });
   out.sort(function (a, b) { return a.g - b.g; });
   var cost = out.filter(function (s) { return s.kind === 'cost'; }), rest = out.filter(function (s) { return s.kind !== 'cost'; });
@@ -297,18 +297,18 @@ function renderWriting() {
   // Titres
   h += '<div class="as-sec">Titres</div>';
   h += hintHtml('t');
-  h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + '</button>';
+  h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + (busy.t ? '' : cout('titres')) + '</button>';
   h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : ''); });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
-  h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + '</button>';
+  h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>';
   h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
-    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? '⏳ Vérification…' : '🔍 Vérifier titre, texte et effets') + '</button>';
+    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? '⏳ Vérification…' : '🔍 Vérifier titre, texte et effets' + cout('verification')) + '</button>';
     if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
   }
   // Illustrations
@@ -455,6 +455,7 @@ function callClaude(kind, text) {
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
+    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees' }[kind] || 'autre', cost);
     var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
     return { j: j, cost: cost };
@@ -541,19 +542,22 @@ function imagesHtml() {
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += hintHtml('i');
-  h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + '</button>';
-  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles</button>';
+  h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + (IMG.busy ? '' : coutImg(4, true)) + '</button>';
+  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles' + coutImg(4, false) + '</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p * 4)) + ' pour 4 images (' + esc(fmtUsd(p)) + ' l’une) + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + esc(it.err || '⏳') + '</div>') +
         '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
-        (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée</button>' : '') + '</div>';
+        (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
   if (IMG.prev && IMG.prev.length) h += '<details><summary>Images précédentes (' + IMG.prev.length + ')</summary><div class="as-imgs">' + IMG.prev.map(function (it, i) { return '<div class="as-img"><img src="' + it.url + '" data-prev="' + i + '" title="Cliquer pour la mettre sur la carte"><b>' + esc(STYLES[it.style][0]) + '</b></div>'; }).join('') + '</div></details>';
   return h;
 }
+// Point 162 : petit prix estimé à côté de chaque bouton payant.
+function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
+function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
 function wireImages(box) {
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
@@ -637,6 +641,7 @@ function drawOne(key, prompt) {
       throw new Error(m);
     }
     var d0 = (r.d.data || [])[0] || {};
+    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne() || TMCost.DEFAUT.images);
     if (d0.b64_json) return 'data:image/png;base64,' + d0.b64_json;
     if (d0.url) return d0.url;
     throw new Error('réponse sans image');
@@ -751,7 +756,42 @@ function openKeys() {
   fillKeys();
   var sec = $('keys-section'); if (sec) { sec.scrollIntoView({ block: 'start' }); var f = !$('key-claude').value ? $('key-claude') : $('key-openai'); f.focus(); }
 }
-function boot() { mount(); keysSection(); }
+// ---------- ⚙️ Paramètres → Dépenses d'API (point 164) ----------
+function depensesSection() {
+  var host = $('stab-params'); if (!host || $('depenses-section') || !window.TMCost) return;
+  var sec = document.createElement('div');
+  sec.className = 'smod-section'; sec.id = 'depenses-section';
+  var k = $('keys-section');
+  if (k && k.nextSibling) host.insertBefore(sec, k.nextSibling); else host.appendChild(sec);
+  renderDepenses();
+  document.addEventListener('tm-depense', renderDepenses);
+  var btn = $('settings-btn'); if (btn) btn.addEventListener('click', renderDepenses);
+}
+function renderDepenses() {
+  var sec = $('depenses-section'); if (!sec) return;
+  var l = TMCost.liste(), tot = 0, byK = {}, byD = {};
+  l.forEach(function (e) {
+    tot += e.usd; byK[e.k] = (byK[e.k] || 0) + e.usd;
+    var d = new Date(e.t).toLocaleDateString('fr-FR'); byD[d] = (byD[d] || 0) + e.usd;
+  });
+  var F = TMCost.format, h = '<div class="smod-section-title">Dépenses d’API</div>';
+  h += '<div class="smod-label">Estimation des sommes payées avec tes clés (gardée dans ce navigateur). Le montant exact est sur ta facture Anthropic / OpenAI.</div>';
+  if (!l.length) h += '<div class="smod-label" style="margin-top:6px">Aucune dépense notée pour l’instant.</div>';
+  else {
+    h += '<div class="smod-label" style="margin-top:6px"><b>Total : ' + F(tot) + '</b> (' + l.length + ' appel' + (l.length > 1 ? 's' : '') + ')</div>';
+    h += '<div class="smod-label" style="margin-top:6px">Par fonction</div><table>' + Object.keys(byK).sort(function (x, y) { return byK[y] - byK[x]; }).map(function (x) {
+      return '<tr><td>' + esc(TMCost.NOMS[x] || x) + '</td><td class="n">' + F(byK[x]) + '</td></tr>'; }).join('') + '</table>';
+    h += '<div class="smod-label">Par jour</div><table>' + Object.keys(byD).slice(0, 14).map(function (x) { return '<tr><td>' + esc(x) + '</td><td class="n">' + F(byD[x]) + '</td></tr>'; }).join('') + '</table>';
+    h += '<details><summary class="smod-label">Détail des derniers appels</summary><table>' + l.slice(0, 60).map(function (e) {
+      var d = new Date(e.t);
+      return '<tr><td>' + esc(d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + '</td><td>' + esc(TMCost.NOMS[e.k] || e.k) + '</td><td class="n">' + F(e.usd) + '</td></tr>';
+    }).join('') + '</table></details>';
+  }
+  h += '<div class="smod-row"><button class="smod-btn" id="dep-reset">Remettre à zéro</button></div>';
+  sec.innerHTML = h;
+  $('dep-reset').onclick = function () { TMCost.vider(); renderDepenses(); TMCost.majBoutons && TMCost.majBoutons(); };
+}
+function boot() { mount(); keysSection(); depensesSection(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 window.TMAssist = { resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

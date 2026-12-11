@@ -10,7 +10,7 @@
    {
     "adresse": "https://api.anthropic.com/v1/messages",
     "corps": {
-     "max_tokens": 8000,
+     "max_tokens": 12000,
      "messages": [
       {
        "content": [
@@ -99,6 +99,34 @@
            }
           ]
          },
+         "expert": {
+          "additionalProperties": false,
+          "properties": {
+           "risks": {
+            "type": "string"
+           },
+           "strong": {
+            "type": "string"
+           },
+           "timing": {
+            "type": "string"
+           },
+           "variance": {
+            "type": "string"
+           },
+           "weak": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "timing",
+           "strong",
+           "weak",
+           "risks",
+           "variance"
+          ],
+          "type": "object"
+         },
          "explanation": {
           "type": "string"
          },
@@ -159,6 +187,24 @@
               "discount_earth",
               "req_adjust",
               "sp_bonus",
+              "res_science",
+              "asteroid",
+              "fighter",
+              "hydroelectric",
+              "graphene",
+              "disease",
+              "wild_res",
+              "data",
+              "ore",
+              "radiation",
+              "cathedral",
+              "prelude_card",
+              "corp_card",
+              "colony_track",
+              "any_tile",
+              "milestone",
+              "award",
+              "card_swap",
               "other"
              ],
              "type": "string"
@@ -197,6 +243,44 @@
           "items": {
            "additionalProperties": false,
            "properties": {
+            "action": {
+             "additionalProperties": false,
+             "properties": {
+              "delta": {
+               "anyOf": [
+                {
+                 "type": "number"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "newKey": {
+               "type": "string"
+              },
+              "target": {
+               "type": "string"
+              },
+              "type": {
+               "enum": [
+                "cost",
+                "remove",
+                "replace",
+                "quantity",
+                "none"
+               ],
+               "type": "string"
+              }
+             },
+             "required": [
+              "type",
+              "target",
+              "newKey",
+              "delta"
+             ],
+             "type": "object"
+            },
             "label": {
              "type": "string"
             },
@@ -217,7 +301,8 @@
            "required": [
             "label",
             "why",
-            "newCost"
+            "newCost",
+            "action"
            ],
            "type": "object"
           },
@@ -251,6 +336,7 @@
              "tag_min",
              "party",
              "other_min",
+             "types_min",
              "max"
             ],
             "type": "string"
@@ -364,6 +450,7 @@
          "scaling",
          "engine",
          "explanation",
+         "expert",
          "proposals"
         ],
         "type": "object"
@@ -376,7 +463,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu es un expert de l’équilibrage des cartes du jeu Terraforming Mars (toutes extensions). On te montre une carte (souvent fan-made).\nOn peut aussi te donner la liste des calques d’une carte en cours de création (textes et icônes du site, avec leur position) : sers-t’en pour lire la carte, même sans image. Les noms d’icônes indiquent le type (tags/… = badge, resources/… = ressource, requisites/… = case de prérequis, VPs/… = PV, productionboxes/… = cadre de production).\nTa tâche : lire la carte et la décrire avec le barème ci-dessous. Le site fait lui-même le calcul final : sois précis sur les éléments et les quantités.\nToutes les valeurs sont FIXES : ne donne jamais de fourchette. Calcule avec les décimales.\n\nBARÈME (valeur fixe en M€ pour 1 unité, clé à utiliser dans \"items\") :\n- prod_megacredits : 5 M€ (production de M€)\n- prod_steel : 8 M€ (production d’acier)\n- prod_titanium : 10 M€ (production de titane)\n- prod_plants : 10 M€ (production de plantes)\n- prod_energy : 7 M€ (production d’énergie)\n- prod_heat : 6 M€ (production de chaleur)\n- megacredits : 1 M€ (M€)\n- steel : 2 M€ (acier)\n- titanium : 3 M€ (titane)\n- plants : 2,38 M€ (plante)\n- energy : 1,5 M€ (énergie)\n- heat : 1 M€ (chaleur)\n- card : 2 M€ (carte piochée)\n- card_targeted : 2,5 M€ (carte piochée avec un badge ou un type imposé)\n- card_choice : 4 M€ (carte piochée avec un badge au choix (Joker))\n- temperature : 10 M€ (cran de température)\n- oxygen : 10 M€ (cran d’oxygène)\n- venus : 10 M€ (cran de Vénus)\n- tr : 10 M€ (NT)\n- ocean : 14 M€ (tuile Océan)\n- greenery : 19 M€ (tuile Forêt)\n- city : 16 M€ (tuile Cité)\n- space_city : 3 M€ (Cité dans l’espace)\n- special_tile : 4 M€ (tuile spéciale)\n- vp : 5 M€ (PV)\n- animal : 5 M€ (animal ajouté sur une autre carte)\n- microbe : 3,33 M€ (microbe ajouté sur une autre carte)\n- floater : 3,5 M€ (flotteur ajouté sur une autre carte)\n- colony : 13 M€ (colonie)\n- trade_fleet : 5 M€ (flotte marchande)\n- free_trade : 7 M€ (commerce gratuit)\n- delegate : 4 M€ (délégué)\n- vp_per_jovian : 15 M€ (1 PV par badge Jovien)\n- titanium_value : 5 M€ (valeur du titane +1)\n- steel_value : 5 M€ (valeur de l’acier +1)\n- discount_all : 7,5 M€ (réduction de 1 M€ sur toutes les cartes (Catapulte terrestre))\n- discount_space : 3,5 M€ (réduction de 1 M€ sur les cartes Espace (Station spatiale))\n- discount_venus : 2,5 M€ (réduction de 1 M€ sur les cartes Vénus (Relais vénusien))\n- discount_earth : 1 M€ (réduction de 1 M€ sur les cartes Terre (Bureau terrien))\n- req_adjust : 5 M€ (prérequis ajustés de ±2 (Technologie d’adaptation))\n- sp_bonus : 4 M€ (+3 M€ après chaque projet standard (Technologie standard))\nBadges : Science 5, Jovien 2, Joker 7, Événement 0, autres badges 1.\n\nRÈGLES\n1. \"items\" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.\n   EFFETS PERMANENTS À VALEUR FIXE : mets-les dans \"items\" (jamais dans \"engine\"), qty = ampleur de l’effet : titanium_value (« chaque titane vaut 1 M€ de plus » = qty 1, +2 = qty 2), steel_value (idem pour l’acier), discount_all (« vos cartes coûtent N M€ de moins » = qty N), discount_space / discount_venus / discount_earth (réduction de N M€ sur les cartes de ce badge = qty N), req_adjust (« prérequis ajustés de ±2 » = qty 1, ±4 = qty 2), sp_bonus (« gagnez 3 M€ après chaque projet standard » = qty 1). Si la carte n’a pas d’autre action ou effet, \"engine\" = null.\n   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge.\n   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.\n   Ressource ajoutée sur une AUTRE carte : clés animal, microbe, floater (valeur du meilleur usage officiel). Pour une autre ressource ajoutée ailleurs, utilise \"other\".\n   Si un élément n’existe pas dans le barème, utilise key \"other\", qty 1, et \"estimate\" = ta valeur fixe en M€ pour l’élément entier. Sinon estimate = null.\n   label = libellé court en français (vocabulaire officiel : badge, NT, M€, tuile Forêt, tuile Cité, production).\n2. \"requirement\" : choisis la catégorie du prérequis parmi la liste ci-dessous, avec \"amount\" (la quantité demandée) et \"tag\" (le type de badge pour tag_min, sinon null) :\n- none : aucun prérequis\n- temperature_min : température minimum (amount = °C, ex. -10)\n- ocean_min : océans minimum (amount = nombre)\n- oxygen_min : oxygène minimum (amount = %)\n- venus_min : Vénus minimum (amount = %)\n- tr_min : NT minimum (amount = NT)\n- cities_own_min : nombre de cités À TOI (amount)\n- cities_all_min : nombre de cités EN JEU, tous joueurs (amount)\n- colonies_own_min : nombre de colonies À TOI (amount)\n- colonies_all_min : nombre de colonies EN JEU, tous joueurs (amount)\n- tag_min : badges minimum (amount = nombre de badges, tag = type de badge)\n- party : parti Turmoil au pouvoir ou délégués (amount = null)\n- other_min : autre prérequis minimum (amount = la quantité si elle existe)\n- max : n’importe quel prérequis MAXIMUM, à jouer tôt (amount = null)\n   S’il y a plusieurs prérequis, prends le plus contraignant.\n2 bis. \"scaling\" (sinon null) : si la carte donne quelque chose selon un compte (ex. « +1 production de M€ par badge Terre », « 1 M€ par cité en jeu »), ne le mets PAS dans \"items\". Mets ici : label, unit (ce qu’on compte, au pluriel, ex. « badges Terre »), perUnit = valeur en M€ pour 1 unité comptée (avec le barème, ex. 1 production de M€ = 5), count = ton estimation réaliste du compte au moment de jouer la carte. L’utilisateur pourra changer ce compte avec un curseur.\n3. \"engine\" (null si la carte n’a ni action, ni effet permanent, ni PV par ressource) :\n   - \"gain\" = gain NET en M€ par utilisation (valeur gagnée moins ce qu’on paie pour l’utiliser), calculé avec le barème. Une seule valeur.\n   - Ressource qui reste sur cette carte et donne des PV : 1 ressource = 5 ÷ (nombre de ressources pour 1 PV). Ex. 1 PV par animal : 1 animal = 5 M€ ; 1 PV pour 3 microbes : 1 microbe = 1,67 M€. Ces PV ne sont pas comptés une deuxième fois dans \"items\".\n   - Ressource qui reste sur cette carte et sert à autre chose (cycle) : calcule le cycle complet et divise par le nombre d’actions du cycle. Ex. « ajoutez 1 microbe » ou « retirez 3 microbes : +1 cran de température » = 4 actions pour 10 M€, donc gain = 2,5 par utilisation. Ex. « payez 6 M€ pour 1 astéroïde » ou « retirez 1 astéroïde : 1 NT » = 2 actions pour 10 - 6 = 4, donc gain = 2 par utilisation.\n   - \"confident\" = false si l’action ou l’effet est technique et que tu n’es pas sûr de sa valeur : le site montrera alors à l’utilisateur la valeur que l’effet devrait avoir pour que la carte soit équilibrée, et lui demandera si elle est cohérente.\n   - \"uses\" = ton estimation du nombre réaliste d’utilisations dans la partie (un seul nombre entier). Une partie dure environ 10 générations ; une carte à action se joue au tour 1 à 3, donc environ 8 utilisations, moins si le plateau la limite (9 océans pour toute la table, plafonds de température et d’oxygène) ou si le prérequis oblige à la jouer tard. Pour un effet déclenché, compte le nombre de déclenchements attendus. L’utilisateur peut ensuite changer ce nombre avec un curseur.\n   - Pour une corporation, l’effet ou l’action de la corporation va ici. \"cost\" = M€ de départ, \"items\" = ressources et productions de départ.\n4. \"cost\" = coût imprimé (null pour un Prélude).\n\nCALCUL QUE FERA LE SITE (pour que tes propositions soient cohérentes)\n- Carte verte ou rouge : coût conseillé = (PV + reste de la valeur × (1 - réduction du prérequis)) × (1 - réduction grosse carte) - 3 (achat de la carte), arrondi à la fin. La réduction du prérequis ne s’applique pas aux PV.\n  Réduction des grosses cartes : 5 % de 10 à 19 M€, 10 % de 20 à 29 M€, 12 % à 30 M€ et plus.\n  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : 66 % × avancement entre -30 °C et +8 °C ; océans : 80 % × avancement de 0 à 9). Badges : de 20 % à 38 % selon la rareté et le nombre. Maximum : 20 %.\n- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Cible : 4 utilisations. Avec un prérequis, la même décote que pour les autres cartes s’applique à la valeur hors PV (immédiat + gain × 4). Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.\n- Prélude : valeur totale visée 23 M€.\n- Corporation : M€ de départ + ressources + productions + effet (gain × utilisations) ≈ 60 M€.\n\n\"explanation\" : 2 à 4 phrases en français simple, sur ce qui rend la carte forte ou faible.\n\"proposals\" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée (changer le coût, un nombre, le prérequis…). Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.\nSi l’image ne montre pas de carte Terraforming Mars, cardFound = false.",
+       "text": "Tu es un expert de l’équilibrage des cartes du jeu Terraforming Mars (toutes extensions). On te montre une carte (souvent fan-made).\nOn peut aussi te donner la liste des calques d’une carte en cours de création (textes et icônes du site, avec leur position) : sers-t’en pour lire la carte, même sans image. Les noms d’icônes indiquent le type (tags/… = badge, resources/… = ressource, requisites/… = case de prérequis, VPs/… = PV, productionboxes/… = cadre de production).\nTa tâche : lire la carte et la décrire avec le barème ci-dessous. Le site fait lui-même le calcul final : sois précis sur les éléments et les quantités.\nToutes les valeurs sont FIXES : ne donne jamais de fourchette. Calcule avec les décimales.\n\nBARÈME (valeur fixe en M€ pour 1 unité, clé à utiliser dans \"items\") :\n- prod_megacredits : 5 M€ (production de M€)\n- prod_steel : 8 M€ (production d’acier)\n- prod_titanium : 10 M€ (production de titane)\n- prod_plants : 10 M€ (production de plantes)\n- prod_energy : 7 M€ (production d’énergie)\n- prod_heat : 6 M€ (production de chaleur)\n- megacredits : 1 M€ (M€)\n- steel : 2 M€ (acier)\n- titanium : 3 M€ (titane)\n- plants : 2,38 M€ (plante)\n- energy : 1,5 M€ (énergie)\n- heat : 1 M€ (chaleur)\n- card : 2 M€ (carte piochée)\n- card_targeted : 2,5 M€ (carte piochée avec un badge ou un type imposé)\n- card_choice : 4 M€ (carte piochée avec un badge au choix (Joker))\n- temperature : 10 M€ (cran de température)\n- oxygen : 10 M€ (cran d’oxygène)\n- venus : 10 M€ (cran de Vénus)\n- tr : 10 M€ (NT)\n- ocean : 14 M€ (tuile Océan)\n- greenery : 19 M€ (tuile Forêt)\n- city : 16 M€ (tuile Cité)\n- space_city : 3 M€ (Cité dans l’espace)\n- special_tile : 4 M€ (tuile spéciale)\n- vp : 5 M€ (PV)\n- animal : 5 M€ (animal ajouté sur une autre carte)\n- microbe : 3,33 M€ (microbe ajouté sur une autre carte)\n- floater : 3,5 M€ (flotteur ajouté sur une autre carte)\n- colony : 13 M€ (colonie)\n- trade_fleet : 5 M€ (flotte marchande)\n- free_trade : 7 M€ (commerce gratuit)\n- delegate : 4 M€ (délégué)\n- vp_per_jovian : 15 M€ (1 PV par badge Jovien)\n- titanium_value : 5 M€ (valeur du titane +1)\n- steel_value : 5 M€ (valeur de l’acier +1)\n- discount_all : 7,5 M€ (réduction de 1 M€ sur toutes les cartes (Catapulte terrestre))\n- discount_space : 3,5 M€ (réduction de 1 M€ sur les cartes Espace (Station spatiale))\n- discount_venus : 2,5 M€ (réduction de 1 M€ sur les cartes Vénus (Relais vénusien))\n- discount_earth : 1 M€ (réduction de 1 M€ sur les cartes Terre (Bureau terrien))\n- req_adjust : 5 M€ (prérequis ajustés de ±2 (Technologie d’adaptation))\n- sp_bonus : 4 M€ (+3 M€ après chaque projet standard (Technologie standard))\n- res_science : 4 M€ (ressource Science sur une autre carte (Applied Science : 6 pour 23))\n- asteroid : 2 M€ (astéroïde sur une autre carte (Rotator Impacts : 10 − 6 en 2 actions))\n- fighter : 5 M€ (chasseur (Security Fleet : 1 PV))\n- hydroelectric : 5 M€ (ressource hydroélectrique (1 PV))\n- graphene : 4 M€ (graphène (Carbon Nanosystems : 4 M€))\n- disease : 4 M€ (maladie (Hospitals))\n- wild_res : 3 M€ (ressource standard au choix (le titane))\n- data : 3 M€ (donnée (aucune carte officielle))\n- ore : 3 M€ (minerai (aucune carte officielle))\n- radiation : 3 M€ (radiation (aucune carte officielle))\n- cathedral : 5 M€ (Cathédrale (aucune carte officielle))\n- prelude_card : 23 M€ (carte Prélude jouée)\n- corp_card : 65 M€ (carte Corporation jouée (Merger : 23 + 42))\n- colony_track : 2,75 M€ (cran sur toutes les pistes de colonie (Early Colonization))\n- any_tile : 4 M€ (tuile au choix (comme une tuile spéciale))\n- milestone : 8 M€ (Objectif)\n- award : 20 M€ (Récompense)\n- card_swap : 1 M€ (échange de carte)\nBadges : Science 5, Jovien 2, Joker 7, Événement 0, autres badges 1.\n\nRÈGLES\n1. \"items\" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.\n   EFFETS PERMANENTS À VALEUR FIXE : mets-les dans \"items\" (jamais dans \"engine\"), qty = ampleur de l’effet : titanium_value (« chaque titane vaut 1 M€ de plus » = qty 1, +2 = qty 2), steel_value (idem pour l’acier), discount_all (« vos cartes coûtent N M€ de moins » = qty N), discount_space / discount_venus / discount_earth (réduction de N M€ sur les cartes de ce badge = qty N), req_adjust (« prérequis ajustés de ±2 » = qty 1, ±4 = qty 2), sp_bonus (« gagnez 3 M€ après chaque projet standard » = qty 1). Si la carte n’a pas d’autre action ou effet, \"engine\" = null.\n   CARTES PIOCHÉES : card = pioche normale ; card_targeted = cartes révélées jusqu’à en avoir N avec un badge ou un type imposé (« 2 cartes avec un badge Espace », « 2 cartes Événement ») ; card_choice = même chose mais le joueur choisit le badge.\n   Une tuile Océan ou Forêt inclut déjà son cran de paramètre et son NT : ne les ajoute pas en plus. Les PV fixes de la carte vont dans la clé vp.\n   LIS AUSSI TOUS LES TEXTES de la carte (description, texte d’action ou d’effet) : un effet écrit qui n’a pas d’icône (« vous payez 1 M€ de moins… », « chaque titane vaut… », etc.) compte aussi. Ne compte jamais deux fois un effet montré à la fois en icône et en texte.\n   Ressource ajoutée sur une AUTRE carte : clés animal, microbe, floater (valeur du meilleur usage officiel). Pour une autre ressource ajoutée ailleurs, utilise \"other\".\n   Si un élément n’existe pas dans le barème, utilise key \"other\", qty 1, et \"estimate\" = ta valeur fixe en M€ pour l’élément entier. Sinon estimate = null.\n   label = libellé court en français (vocabulaire officiel : badge, NT, M€, tuile Forêt, tuile Cité, production).\n2. \"requirement\" : choisis la catégorie du prérequis parmi la liste ci-dessous, avec \"amount\" (la quantité demandée) et \"tag\" (le type de badge pour tag_min, sinon null) :\n- none : aucun prérequis\n- temperature_min : température minimum (amount = °C, ex. -10)\n- ocean_min : océans minimum (amount = nombre)\n- oxygen_min : oxygène minimum (amount = %)\n- venus_min : Vénus minimum (amount = %)\n- tr_min : NT minimum (amount = NT)\n- cities_own_min : nombre de cités À TOI (amount)\n- cities_all_min : nombre de cités EN JEU, tous joueurs (amount)\n- colonies_own_min : nombre de colonies À TOI (amount)\n- colonies_all_min : nombre de colonies EN JEU, tous joueurs (amount)\n- tag_min : badges minimum (amount = nombre de badges, tag = type de badge)\n- party : parti Turmoil au pouvoir ou délégués (amount = null)\n- other_min : autre prérequis minimum (amount = la quantité si elle existe)\n- types_min : nombre minimum de TYPES de ressources différents (amount = nombre de types)\n- max : n’importe quel prérequis MAXIMUM, à jouer tôt (amount = null)\n   S’il y a plusieurs prérequis, prends le plus contraignant.\n2 bis. \"scaling\" (sinon null) : si la carte donne quelque chose selon un compte (ex. « +1 production de M€ par badge Terre », « 1 M€ par cité en jeu »), ne le mets PAS dans \"items\". Mets ici : label, unit (ce qu’on compte, au pluriel, ex. « badges Terre »), perUnit = valeur en M€ pour 1 unité comptée (avec le barème, ex. 1 production de M€ = 5), count = ton estimation réaliste du compte au moment de jouer la carte. L’utilisateur pourra changer ce compte avec un curseur.\n3. \"engine\" (null si la carte n’a ni action, ni effet permanent, ni PV par ressource) :\n   - \"gain\" = gain NET en M€ par utilisation (valeur gagnée moins ce qu’on paie pour l’utiliser), calculé avec le barème. Une seule valeur.\n   - Ressource qui reste sur cette carte et donne des PV : 1 ressource = 5 ÷ (nombre de ressources pour 1 PV). Ex. 1 PV par animal : 1 animal = 5 M€ ; 1 PV pour 3 microbes : 1 microbe = 1,67 M€. Ces PV ne sont pas comptés une deuxième fois dans \"items\".\n   - Ressource qui reste sur cette carte et sert à autre chose (cycle) : calcule le cycle complet et divise par le nombre d’actions du cycle. Ex. « ajoutez 1 microbe » ou « retirez 3 microbes : +1 cran de température » = 4 actions pour 10 M€, donc gain = 2,5 par utilisation. Ex. « payez 6 M€ pour 1 astéroïde » ou « retirez 1 astéroïde : 1 NT » = 2 actions pour 10 - 6 = 4, donc gain = 2 par utilisation.\n   - \"confident\" = false si l’action ou l’effet est technique et que tu n’es pas sûr de sa valeur : le site montrera alors à l’utilisateur la valeur que l’effet devrait avoir pour que la carte soit équilibrée, et lui demandera si elle est cohérente.\n   - \"uses\" = ton estimation du nombre réaliste d’utilisations dans la partie (un seul nombre entier). Une partie dure environ 10 générations ; une carte à action se joue au tour 1 à 3, donc environ 8 utilisations, moins si le plateau la limite (9 océans pour toute la table, plafonds de température et d’oxygène) ou si le prérequis oblige à la jouer tard. Pour un effet déclenché, compte le nombre de déclenchements attendus. L’utilisateur peut ensuite changer ce nombre avec un curseur.\n   - Pour une corporation, l’effet ou l’action de la corporation va ici. \"cost\" = M€ de départ, \"items\" = ressources et productions de départ.\n4. \"cost\" = coût imprimé (null pour un Prélude).\n\nCALCUL QUE FERA LE SITE (pour que tes propositions soient cohérentes)\n- Carte verte ou rouge : coût conseillé = (PV + reste de la valeur × (1 - réduction du prérequis)) × (1 - réduction grosse carte) - 3 (achat de la carte), arrondi à la fin. La réduction du prérequis ne s’applique pas aux PV.\n  Réduction des grosses cartes : 5 % de 10 à 19 M€, 10 % de 20 à 29 M€, 12 % à 30 M€ et plus.\n  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : 66 % × avancement entre -30 °C et +8 °C ; océans : 80 % × avancement de 0 à 9). Badges : de 20 % à 38 % selon la rareté et le nombre. Maximum : 20 %.\n- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Cible : 4 utilisations. Avec un prérequis, la même décote que pour les autres cartes s’applique à la valeur hors PV (immédiat + gain × 4). Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.\n- Prélude : valeur totale visée 23 M€.\n- Corporation : M€ de départ + ressources + productions + effet (gain × utilisations) ≈ 60 M€.\n\n\"explanation\" : 2 ou 3 phrases de résumé en français simple : la carte est-elle forte ou faible, et pourquoi.\n\nANALYSE DE JOUEUR EXPERT (\"expert\")\nÉcris comme un des meilleurs joueurs de Terraforming Mars qui commente la carte pour un créateur de cartes. Sois concret, chiffré, sans phrases vides. Chaque champ : 2 à 4 phrases en français simple.\nCe que savent les joueurs experts (forums BoardGameGeek et Reddit, guides de stratégie, analyses chiffrées des joueurs compétitifs) :\n- Une partie dure 8 à 12 générations (plus longue à 2 joueurs, plus courte à 4-5 ; plus courte avec beaucoup de terraformation directe). Une production rapporte une fois par génération restante : jouée en génération 1-2 elle rend 8 à 10 fois, en génération 7 elle ne rend presque plus rien. Les productions et les moteurs (actions, réductions, ressources sur carte) sont des cartes de début de partie ; les PV, les tuiles et la terraformation directe (NT, paramètres) gardent leur valeur jusqu’à la fin.\n- Le tempo compte : un gros coût en début de partie retarde tout le reste (moins de cartes achetées, moins de projets). Une carte chère et lente à rentabiliser est souvent « surévaluée ». La comparaison de base est toujours l’alternative simple : un projet standard (cité, forêt, océan, température) ou une carte de production simple (ex. 3 productions de M€ pour 10 M€).\n- Les prérequis réduisent la fenêtre de jeu : un prérequis minimum élevé repousse la carte en fin de partie (quand la production ne vaut plus grand-chose), un prérequis maximum oblige à la jouer tôt ou jamais. Une carte qui doit être jouée tôt mais coûte cher en tempo est piégeuse.\n- Les badges ont une valeur de synergie (Science pour les prérequis et les pioches, Jovien pour les PV par badge Jovien, Terre/Espace pour les réductions, Construction/Espace payables en acier/titane). Une carte sans badge perd ces synergies ; un badge Événement disparaît (pas de synergie durable).\n- Les ressources sur carte (animaux, microbes, flotteurs) ne valent que si on peut en ajouter souvent : une carte « 1 PV par animal » sans moyen d’ajouter des animaux est faible. Les cibles comptent (avoir une carte qui accueille les ressources).\n- Les pistes partagées s’épuisent : 9 océans pour toute la table, plafonds de température, d’oxygène et de Vénus. Un effet qui dépend d’un paramètre presque fini perd sa valeur ; être le premier à les prendre vaut cher.\n- Variance : une carte a une forte variance quand sa valeur dépend beaucoup de la situation (badges déjà posés, combos, nombre de joueurs, moment). Les experts la jugent souvent « nulle en général mais excellente dans tel cas » : donne ce cas précis avec un exemple chiffré.\n- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.\n\"expert.timing\" : à quel moment la jouer (génération ou phase de partie) et pourquoi. \"expert.strong\" : les situations où elle est très forte (combos, corporations, cartes officielles qui vont avec, avec leur nom). \"expert.weak\" : quand elle est faible ou injouable. \"expert.risks\" : ce qui peut mal tourner (prérequis jamais atteint, ressources sans cible, piste épuisée, tempo). \"expert.variance\" : stable ou forte variance, avec un exemple chiffré du meilleur et du pire cas.\n\n\"proposals\" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée. Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.\n   \"action\" : ce que le site doit faire sur la carte quand l’utilisateur clique « Appliquer ». type = \"cost\" (changer le coût : newCost rempli), \"remove\" (retirer une icône), \"replace\" (remplacer une icône par une autre), \"quantity\" (changer le nombre d’une icône : delta = +1, -1, +2…), ou \"none\" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).\n   target = clé de l’icône concernée telle qu’elle apparaît dans la liste des calques (« Icône dossier/image », ex. tiles/city), sinon \"\". newKey = clé de la nouvelle icône pour \"replace\" (choisie dans la liste ci-dessous), sinon \"\". delta = null sauf pour \"quantity\".\n   Clés d’icônes possibles : misc/megacredit (M€), resources/steel (Acier), resources/titanium (Titane), resources/plant (Plante), resources/power (Énergie), resources/heat (Chaleur), resources/power_heat (Énergie ou chaleur), resources/TR (NT), resources/card (Carte), resources/animal (Animal), resources/microbe (Microbe), resources/floater (Flotteur), resources/science (Science), resources/asteroid (Astéroïde), resources/fighter (Fighter), resources/data (Data), resources/radiation (Radiation), resources/ore (Minerai), resources/disease (Maladie), resources/graphene (Graphène), resources/hydroelectric (Hydroélectrique), resources/cathedral (Cathédrale), resources/wild (Joker), resources/diverse (Types différents), resources/card_corp (Carte Corporation), resources/card_prelude (Carte Prélude), tiles/city (Cité), tiles/colony (Colonie), tiles/empty (Vide), tiles/greenery_no_O2 (Forêt sans O₂), tiles/greenery (Forêt), tiles/ocean (Océan), tiles/special (Spéciale), tiles/trade (Commerce), tiles/special_antenna (Antenne), tiles/mars_space (Case de Mars), tiles/mars_space_group3 (Groupe de 3 cases), tiles/sp_bio_fertilizer (Usine de bio-engrais), tiles/sp_capital (Capitale), tiles/sp_commercial_district (Quartier commercial), tiles/sp_ecological_zone (Zone écologique), tiles/sp_industrial_center (Centre industriel), tiles/sp_lava_flows (Fleuves de lave), tiles/sp_natural_preserve (Préservation de la nature), tiles/sp_crater (Cratère), tiles/sp_mining_area (Carrière), tiles/sp_mohole_area (Zone de Mohole), tiles/sp_nuclear_zone (Zone nucléaire), tiles/sp_ocean_farm (Ferme océanique), tiles/sp_ocean_sanctuary (Sanctuaire océanique), tiles/sp_oceanic_city (Cité océanique), tiles/sp_solar_farm (Ferme solaire), tiles/sp_restricted_area (Zone interdite), tiles/sp_erosion (Érosion), tiles/sp_dust_storm (Tempête), tiles/colony_tile (Tuile colonie), tiles/colony_plus1 (Colonie +1), tiles/merchant_fleet (Flotte marchande), tiles/city_or_special (Cité ou spéciale), tiles/any_tile (Tuile ?), globalparameters/oxygen (Oxygène), globalparameters/temperature (Température), globalparameters/venus (Vénus), misc/arrow (Action), misc/asterisc (Astérisque), misc/chairman (Président), misc/colon (Deux-points), misc/delegate (Délégué), misc/influence (Influence), misc/party_leader (Chef de parti), misc/corp_tag_holder (Support badge), misc/effect (Effet (fond)), misc/plus_minus (Plus ou moins), misc/milestone (Objectif), misc/red_cross (Croix rouge), misc/swap_arrows (Échange), misc/equals (Égal), misc/or (OU), misc/award (Récompense), misc/standard_projects (Projets standards), misc/generation (Génération).\nSi l’image ne montre pas de carte Terraforming Mars, cardFound = false.",
        "type": "text"
       }
      ]
@@ -391,37 +478,54 @@
    }
   ],
   "resultat": [
-   "Équilibrée · Comète (carte rouge (événement))",
-   "Coût conseillé : 21 M€ (coût actuel : 21).",
-   "⚠️ Élément(s) absent(s) du barème, valeur estimée par Claude, attention : retirer 3 plantes.",
-   "Coût : ce que la carte te fait payer",
-   "Coût imprimé\t21 M€",
-   "Achat de la carte\t3 M€",
-   "Total coût\t24 M€",
-   "Gain : ce que la carte te rapporte",
-   "1 température (1 × 10)\t10 M€",
-   "1 océan (1 × 14)\t14 M€",
-   "⚠️ retirer 3 plantes (estimation de Claude)\t2 M€",
-   "Badge Espace\t1 M€",
-   "Badge Événement\t0 M€",
-   "Réduction des grosses cartes (10 %)\t−2,7 M€",
-   "Total gain\t24,3 M€",
-   "Bilan (gain − coût) : +0,3 M€",
-   "Coût conseillé : 21 M€ (21,3 avant arrondi : gain après réductions − 3)",
-   "Analyse de Claude",
+   "Comète (carte rouge (événement))",
+   "Équilibre parfait ✓",
+   "Valeur de la carte",
+   "24 M€",
+   "Prix réel (21 imprimés + 3 d’achat)",
+   "24 M€",
+   "Écart",
+   "0 M€",
+   "CE QUE RAPPORTE LA CARTE",
+   "1 température",
+   "+10",
+   "1 océan",
+   "+14",
+   "≈ retirer 3 plantes",
+   "+2",
+   "estimation de Claude",
+   "Badge Espace",
+   "+1",
+   "Badge Événement",
+   "0",
+   "Total",
+   "27",
+   "RÉDUCTIONS",
+   "Grosse carte",
+   "10 % → −3",
+   "Valeur de la carte",
+   "24 M€",
+   "Analyse de Claude (joueur expert)",
    "Carte proche de la valeur attendue.",
    "Propositions",
    "Baisser le coût",
    "Un peu chère",
-   "Appliquer : coût 19",
+   "Appliquer : coût 19 M€",
+   "Après « Appliquer », Ctrl+Z annule le changement.",
    "Cartes officielles proches",
-   "Comète (Comet) · coût 21 · Base",
+   "Comète (Comet)",
+   "coût 21 · Base",
    "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu'à 3 plantes à n'importe quel joueur.",
-   "Astéroïde de Glace Géant (Giant Ice Asteroid) · coût 36 · Base",
+   "Ouvrir sur ssimeonoff ↗",
+   "Astéroïde de Glace Géant (Giant Ice Asteroid)",
+   "coût 36 · Base",
    "Augmentez la température de 2 et placez 2 tuiles Océan. Retirez jusqu'à 6 plantes à n'importe quel joueur.",
-   "Astéroïde de Glace (Ice Asteroid) · coût 23 · Base",
+   "Ouvrir sur ssimeonoff ↗",
+   "Astéroïde de Glace (Ice Asteroid)",
+   "coût 23 · Base",
    "Placez 2 tuiles Océan.",
-   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+   "Ouvrir sur ssimeonoff ↗",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0) ; visuels de ssimeonoff.github.io."
   ],
   "statut": [
    "Analyse terminée (0.041 $)."

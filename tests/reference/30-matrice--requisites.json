@@ -43,7 +43,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 6.4,
      "zeros": []
     },
     "nbCalques": 12,
@@ -174,7 +174,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 2,
+     "valeur": 1.6,
      "zeros": []
     },
     "nbCalques": 10,
@@ -218,7 +218,7 @@
       "label": "Vous devez posséder 1 plante au maximum",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 12.8,
      "zeros": []
     },
     "nbCalques": 12,
@@ -303,7 +303,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.2,
      "zeros": []
     },
     "nbCalques": 12,
@@ -745,7 +745,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 12,
@@ -920,7 +920,7 @@
       "label": "Nécessite que vous possédiez 1 plante",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 12.8,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1005,7 +1005,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1443,7 +1443,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1607,7 +1607,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 11,
@@ -1684,7 +1684,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 12,

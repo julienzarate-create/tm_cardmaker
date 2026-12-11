@@ -42,6 +42,43 @@ Si un élément de la carte n'est pas dans ce barème, l'équilibrage affiche : 
 | Autre badge | 1 | |
 | 1 PV par badge Jovien | 15 | |
 
+### Ajouts de la session 5 (11 décembre 2026)
+
+| Élément | Valeur | Raison |
+|---|---|---|
+| Ressource science (sur une autre carte) | 4 | arrondi de 3,83 |
+| Astéroïde (sur une autre carte) | 2 | Rotator Impacts : payer 6, dépenser pour Vénus 10, écart 4 en 2 actions |
+| Chasseur | 5 | 1 PV par chasseur |
+| Hydroélectrique | 5 | |
+| Graphène | 4 | |
+| Maladie | 4 | |
+| Ressource joker (standard) | 3 | |
+| Données, minerai, radiation | 3 | |
+| Cathédrale | 5 | |
+| Carte Prélude | 23 | valeur visée d'un prélude |
+| Carte Corporation | 65 | Merger : prélude 23 + 42 payés |
+| Colonie +1 (par cran) | 2,75 | Early Colonization |
+| Tuile « ? » (n'importe laquelle) | 4 | comme une tuile spéciale |
+| Tuile retirée | 0 | |
+| Flotte marchande | 5 | |
+| Objectif | 8 | |
+| Récompense | 20 | |
+| Échange de carte | 1 | |
+| Badges sans prix (Galactique, Infrastructure…) | 1 chacun | |
+| Pastilles Projets standards, Génération, croix rouge, partis Turmoil | 0 | |
+
+Influence, chef de parti et président : **pas de valeur pour l'instant** (affichés « non comptés », l'utilisateur peut régler « Ma valeur », gardée dans le navigateur).
+
+**Badges comptés pour une production « par badge »** (mesuré sur les cartes officielles qui donnent une production par badge, arrondi à 0,5) :
+Terre 2,5 · Espace 2,5 · Microbe 2,5 · Énergie 3 · Vénus 3,5 · Construction 5 · Plante 1,5 · Jovien (tous joueurs) 2,5 · autres badges 3.
+Le prérequis de badge ne relève jamais ce nombre : il baisse seulement le prix.
+
+**Prérequis « types de ressources différents »** : décote 60 % pour 9 types, proportionnelle au nombre (n ÷ 9 × 60 %).
+
+**Quantité X** : réglable (3 par défaut), pour X, 2X, X+2, −X.
+
+**Prix entiers** : le calcul garde les décimales, l'affichage arrondit à la fin. **Écart = valeur − prix réel** : 0 = équilibre parfait, ±1 = équilibrée.
+
 Règle des projets standard : un élément vaut **4 M€ de moins** que le projet standard qui le donne
 (océan 18 → 14, forêt 23 → 19, température 14 → 10, cité 25 − 5 de production → 16, colonie 17 → 13).
 Exception : le délégué (le lobby n'est pas un vrai projet standard), fixé à 4.

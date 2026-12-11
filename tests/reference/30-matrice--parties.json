@@ -40,7 +40,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 bureacrats → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -51,7 +51,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -89,19 +89,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 bureacrats"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 bureacrats",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -153,13 +147,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 bureacrats"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -209,11 +197,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 bureacrats"
       ]
      ],
      "erreur": null,
@@ -267,11 +250,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 bureacrats"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -286,7 +264,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -321,13 +299,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 bureacrats"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -392,7 +364,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -428,19 +400,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 bureacrats"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 bureacrats",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -488,13 +454,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 bureacrats"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -580,13 +540,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 bureacrats"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -635,7 +589,8 @@
       ],
       "label": "1 PV par bureacrats en votre possession",
       "perUnit": 5,
-      "unit": "bureacrats"
+      "unit": "bureacrats",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -647,7 +602,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -900,7 +855,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 centrists → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -911,7 +866,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -949,19 +904,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 centrists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 centrists",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -1013,13 +962,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 centrists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1069,11 +1012,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 centrists"
       ]
      ],
      "erreur": null,
@@ -1127,11 +1065,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 centrists"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -1146,7 +1079,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1181,13 +1114,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 centrists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1252,7 +1179,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1288,19 +1215,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 centrists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 centrists",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -1348,13 +1269,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 centrists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1440,13 +1355,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 centrists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1495,7 +1404,8 @@
       ],
       "label": "1 PV par centrists en votre possession",
       "perUnit": 5,
-      "unit": "centrists"
+      "unit": "centrists",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -1507,7 +1417,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1760,7 +1670,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 empower → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -1771,7 +1681,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1809,19 +1719,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 empower"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 empower",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -1873,13 +1777,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 empower"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1929,11 +1827,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 empower"
       ]
      ],
      "erreur": null,
@@ -1987,11 +1880,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 empower"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -2006,7 +1894,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2041,13 +1929,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 empower"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2112,7 +1994,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2148,19 +2030,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 empower"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 empower",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -2208,13 +2084,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 empower"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2300,13 +2170,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 empower"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2355,7 +2219,8 @@
       ],
       "label": "1 PV par empower en votre possession",
       "perUnit": 5,
-      "unit": "empower"
+      "unit": "empower",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -2367,7 +2232,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2620,7 +2485,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 greens → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -2631,7 +2496,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2669,19 +2534,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 greens"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 greens",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -2733,13 +2592,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 greens"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2789,11 +2642,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 greens"
       ]
      ],
      "erreur": null,
@@ -2847,11 +2695,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 greens"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -2866,7 +2709,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2901,13 +2744,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 greens"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2972,7 +2809,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -3008,19 +2845,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 greens"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 greens",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -3068,13 +2899,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 greens"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3160,13 +2985,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 greens"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3215,7 +3034,8 @@
       ],
       "label": "1 PV par greens en votre possession",
       "perUnit": 5,
-      "unit": "greens"
+      "unit": "greens",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -3227,7 +3047,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -3480,7 +3300,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 kelvinists → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -3491,7 +3311,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -3529,19 +3349,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 kelvinists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 kelvinists",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -3593,13 +3407,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 kelvinists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3649,11 +3457,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 kelvinists"
       ]
      ],
      "erreur": null,
@@ -3707,11 +3510,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 kelvinists"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -3726,7 +3524,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -3761,13 +3559,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 kelvinists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3832,7 +3624,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -3868,19 +3660,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 kelvinists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 kelvinists",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -3928,13 +3714,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 kelvinists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4020,13 +3800,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 kelvinists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4075,7 +3849,8 @@
       ],
       "label": "1 PV par kelvinists en votre possession",
       "perUnit": 5,
-      "unit": "kelvinists"
+      "unit": "kelvinists",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -4087,7 +3862,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -4340,7 +4115,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 mars_first → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -4351,7 +4126,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -4389,19 +4164,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 mars_first"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 mars_first",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -4453,13 +4222,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 mars_first"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4509,11 +4272,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 mars_first"
       ]
      ],
      "erreur": null,
@@ -4567,11 +4325,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 mars_first"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -4586,7 +4339,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -4621,13 +4374,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 mars_first"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4692,7 +4439,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -4728,19 +4475,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 mars_first"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 mars_first",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -4788,13 +4529,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 mars_first"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4880,13 +4615,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 mars_first"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4935,7 +4664,8 @@
       ],
       "label": "1 PV par mars_first en votre possession",
       "perUnit": 5,
-      "unit": "mars_first"
+      "unit": "mars_first",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -4947,7 +4677,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -5200,7 +4930,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 populists → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -5211,7 +4941,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -5249,19 +4979,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 populists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 populists",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -5313,13 +5037,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 populists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5369,11 +5087,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 populists"
       ]
      ],
      "erreur": null,
@@ -5427,11 +5140,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 populists"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -5446,7 +5154,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -5481,13 +5189,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 populists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5552,7 +5254,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -5588,19 +5290,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 populists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 populists",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -5648,13 +5344,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 populists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5740,13 +5430,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 populists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5795,7 +5479,8 @@
       ],
       "label": "1 PV par populists en votre possession",
       "perUnit": 5,
-      "unit": "populists"
+      "unit": "populists",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -5807,7 +5492,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -6060,7 +5745,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 reds → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -6071,7 +5756,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6109,19 +5794,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 reds"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 reds",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -6173,13 +5852,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 reds"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6229,11 +5902,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 reds"
       ]
      ],
      "erreur": null,
@@ -6287,11 +5955,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 reds"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -6306,7 +5969,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -6341,13 +6004,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 reds"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6412,7 +6069,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6448,19 +6105,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 reds"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 reds",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -6508,13 +6159,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 reds"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6600,13 +6245,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 reds"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6655,7 +6294,8 @@
       ],
       "label": "1 PV par reds en votre possession",
       "perUnit": 5,
-      "unit": "reds"
+      "unit": "reds",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -6667,7 +6307,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -6920,7 +6560,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 scientists → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -6931,7 +6571,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6969,19 +6609,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 scientists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 scientists",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -7033,13 +6667,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 scientists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7089,11 +6717,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 scientists"
       ]
      ],
      "erreur": null,
@@ -7147,11 +6770,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 scientists"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -7166,7 +6784,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -7201,13 +6819,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 scientists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7272,7 +6884,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7308,19 +6920,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 scientists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 scientists",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -7368,13 +6974,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 scientists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7460,13 +7060,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 scientists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7515,7 +7109,8 @@
       ],
       "label": "1 PV par scientists en votre possession",
       "perUnit": 5,
-      "unit": "scientists"
+      "unit": "scientists",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -7527,7 +7122,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -7780,7 +7375,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 spome → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -7791,7 +7386,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7829,19 +7424,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 spome"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 spome",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -7893,13 +7482,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 spome"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7949,11 +7532,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 spome"
       ]
      ],
      "erreur": null,
@@ -8007,11 +7585,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 spome"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -8026,7 +7599,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -8061,13 +7634,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 spome"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8132,7 +7699,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8168,19 +7735,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 spome"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 spome",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -8228,13 +7789,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 spome"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8320,13 +7875,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 spome"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8375,7 +7924,8 @@
       ],
       "label": "1 PV par spome en votre possession",
       "perUnit": 5,
-      "unit": "spome"
+      "unit": "spome",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -8387,7 +7937,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -8640,7 +8190,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 transhumanists → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -8651,7 +8201,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8689,19 +8239,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 transhumanists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 transhumanists",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -8753,13 +8297,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 transhumanists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8809,11 +8347,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 transhumanists"
       ]
      ],
      "erreur": null,
@@ -8867,11 +8400,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 transhumanists"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -8886,7 +8414,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -8921,13 +8449,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 transhumanists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8992,7 +8514,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9028,19 +8550,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 transhumanists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 transhumanists",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -9088,13 +8604,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 transhumanists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9180,13 +8690,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 transhumanists"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9235,7 +8739,8 @@
       ],
       "label": "1 PV par transhumanists en votre possession",
       "perUnit": 5,
-      "unit": "transhumanists"
+      "unit": "transhumanists",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -9247,7 +8752,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -9500,7 +9005,7 @@
       "confident": true,
       "gain": 2,
       "kind": "action",
-      "label": "action : 1 unity → 1 carte",
+      "label": "action : 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -9511,7 +9016,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9549,19 +9054,13 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "action : 1 unity"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "kind": "action",
-      "label": "action : 1 M€ → 1 unity",
+      "label": "action : 1 M€ → ",
       "reasoning": "",
       "uses": 4
      },
@@ -9613,13 +9112,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 unity"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9669,11 +9162,6 @@
        "steel",
        1,
        "1 acier"
-      ],
-      [
-       "other",
-       0,
-       "1 unity"
       ]
      ],
      "erreur": null,
@@ -9727,11 +9215,6 @@
        "1 tuile Cité"
       ],
       [
-       "other",
-       0,
-       "1 unity"
-      ],
-      [
        "plants",
        1,
        "1 plante"
@@ -9746,7 +9229,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -9781,13 +9264,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "1 unity"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9852,7 +9329,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9888,19 +9365,13 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "effet : 1 unity"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "kind": "effect",
-      "label": "effet : 1 unity",
+      "label": "effet : ",
       "reasoning": "",
       "uses": 4
      },
@@ -9948,13 +9419,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "3 unity"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -10040,13 +9505,7 @@
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "− 1 unity"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -10095,7 +9554,8 @@
       ],
       "label": "1 PV par unity en votre possession",
       "perUnit": 5,
-      "unit": "unity"
+      "unit": "unity",
+      "why": "estimation par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -10107,7 +9567,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,

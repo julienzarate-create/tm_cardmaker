@@ -270,8 +270,9 @@
    "equilibrage": {
     "calcul": {
      "count": 0,
+     "ecart": -23,
      "gain": 0,
-     "headline": "Valeur totale : 0 M€ (valeur visée : 23 M€).",
+     "headline": "Valeur : 0 M€ · valeur visée : 23 M€ · écart : -23 M€.",
      "lines": [],
      "loss": 0,
      "mode": "prelude",
@@ -282,6 +283,8 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "target": 23,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 0,

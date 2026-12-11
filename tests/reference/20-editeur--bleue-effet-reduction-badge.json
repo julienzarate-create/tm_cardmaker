@@ -376,15 +376,25 @@
    "calcul": {
     "cost": 17,
     "count": 0,
+    "ecart": 6,
     "gain": 12,
     "gain1": 2,
     "gainNeeded": 0.5,
+    "gainUses": 8,
     "gained": 20,
-    "headline": "Rentable au bout de 1 utilisation (cible : 4, équilibrée de 3 à 5).",
+    "headline": "Avec 4 utilisations : valeur 20 M€ · prix réel 14 M€ · écart +6 M€. Rentable au bout de 1 utilisation.",
     "lines": [
      {
       "detail": "2 × 3",
+      "id": "dragdropdiv16",
+      "key": "titanium",
       "label": "2 titanes",
+      "manual": false,
+      "mk": null,
+      "nm": null,
+      "qty": 2,
+      "uncounted": false,
+      "unit": 3,
       "unknown": false,
       "v": 6,
       "vp": false
@@ -407,6 +417,7 @@
     "netPlus": 10,
     "paid": 14,
     "price": 14,
+    "redReq": 0,
     "req": {
      "detail": "",
      "rate": 0
@@ -418,9 +429,11 @@
      4,
      5
     ],
+    "uncounted": [],
     "unknown": [],
     "uses": 4,
-    "value": 12,
+    "value": 20,
+    "valueRaw": 20,
     "variance": false,
     "verdict": [
      "bad",

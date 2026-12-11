@@ -434,15 +434,25 @@
    "calcul": {
     "cost": 15,
     "count": 0,
+    "ecart": 2,
     "gain": 10,
     "gain1": 2,
     "gainNeeded": 1.5,
+    "gainUses": 8,
     "gained": 18,
-    "headline": "Rentable au bout de 3 utilisations (cible : 4, équilibrée de 3 à 5).",
+    "headline": "Avec 4 utilisations : valeur 18 M€ · prix réel 16 M€ · écart +2 M€. Rentable au bout de 3 utilisations.",
     "lines": [
      {
       "detail": "1 × 10",
+      "id": "dragdropdiv19",
+      "key": "prod_plants",
       "label": "production de plantes de 1",
+      "manual": false,
+      "mk": null,
+      "nm": null,
+      "qty": 1,
+      "uncounted": false,
+      "unit": 10,
       "unknown": false,
       "v": 10,
       "vp": false
@@ -455,6 +465,7 @@
     "netPlus": 6,
     "paid": 16,
     "price": 16,
+    "redReq": 0,
     "req": {
      "detail": "",
      "rate": 0
@@ -466,13 +477,15 @@
      4,
      5
     ],
+    "uncounted": [],
     "unknown": [],
     "uses": 4,
-    "value": 10,
+    "value": 18,
+    "valueRaw": 18,
     "variance": false,
     "verdict": [
-     "ok",
-     "Équilibrée"
+     "warn",
+     "Un peu forte"
     ],
     "vp": 0,
     "x": 3

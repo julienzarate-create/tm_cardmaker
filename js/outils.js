@@ -46,3 +46,40 @@ var TMClaude = {
     });
   }
 };
+
+// ---------- Dépenses d'API (session 5, points 162 et 164) ----------
+// Chaque appel payant (Claude ou OpenAI) est noté ici avec son coût ESTIMÉ (jetons utilisés × prix connus, ou prix d'une image).
+// Le montant réel facturé reste celui des sites d'Anthropic et d'OpenAI. Gardé dans ce navigateur.
+var TMCost = {
+  LS: 'tm_depenses_api', MAX: 400,
+  NOMS: { import: 'Import d’une carte', equilibrage: 'Analyse d’équilibrage (Claude)', generateur: 'Générateur de cartes', titres: 'Titres', ambiance: 'Textes d’ambiance',
+    verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', images: 'Illustrations (OpenAI)', autre: 'Autre' },
+  // Estimation par défaut d'un clic (en $), utilisée tant qu'il n'y a pas d'historique pour ce bouton.
+  DEFAUT: { import: 0.08, equilibrage: 0.12, generateur: 0.25, titres: 0.03, ambiance: 0.02, verification: 0.02, idees: 0.02, images: 0.02 },
+  liste: function () { try { var l = JSON.parse(localStorage.getItem(TMCost.LS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
+  noter: function (genre, usd, n) {
+    if (!(usd >= 0)) return;
+    var l = TMCost.liste(); l.unshift({ t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 });
+    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e) {}
+  },
+  vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) {} },
+  // Coût moyen d'un clic sur ce bouton (les 10 derniers), sinon l'estimation par défaut.
+  moyenne: function (genre) {
+    var l = TMCost.liste().filter(function (e) { return e.k === genre; }).slice(0, 10);
+    if (!l.length) return TMCost.DEFAUT[genre] || 0.05;
+    return l.reduce(function (s, e) { return s + e.usd / (e.n || 1); }, 0) / l.length;
+  },
+  format: function (usd) { var v = Number(usd) || 0; return (v < 0.1 ? v.toFixed(3) : v.toFixed(2)).replace('.', ',') + ' $'; },
+  // Petit texte « ≈ 0,05 $ » à côté d'un bouton payant. n = nombre d'unités (ex. 4 images).
+  indice: function (genre, n, prixUnite) {
+    var u = prixUnite != null ? prixUnite : TMCost.moyenne(genre);
+    return '<span class="tm-cout" title="Estimation du coût de ce clic (ta clé API). Détail dans ⚙️ Paramètres → Dépenses d’API.">≈ ' + TMCost.format(u * (n || 1)) + '</span>';
+  }
+};
+// Remplit les emplacements « ≈ prix » posés dans la page (boutons fixes du HTML).
+TMCost.majBoutons = function () {
+  document.querySelectorAll('.tm-cout-slot[data-cout]').forEach(function (el) { el.innerHTML = TMCost.indice(el.getAttribute('data-cout')); });
+};
+document.addEventListener('tm-depense', TMCost.majBoutons);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TMCost.majBoutons); else TMCost.majBoutons();

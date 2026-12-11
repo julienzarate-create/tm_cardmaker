@@ -373,7 +373,7 @@ function analyze() {
     if (!r.res.ok) throw new Error(apiErrorMessage(r.res, r.data));
     var data = r.data;
     var cost = usageCost(model, data.usage);
-    addStats(cost); st.cost = cost; renderStats();
+    addStats(cost); if (window.TMCost) TMCost.noter('import', cost); st.cost = cost; renderStats();
     if (data.stop_reason === 'refusal') throw new Error('Claude a refusé d’analyser cette image.');
     var text = (data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var fiche;

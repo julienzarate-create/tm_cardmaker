@@ -369,10 +369,11 @@
    "equilibrage": {
     "calcul": {
      "count": 0,
+     "ecart": -60,
      "effectNeeded": 60,
      "engineValue": 0,
      "gain": 0,
-     "headline": "Valeur totale : 0 M€ (valeur visée : 60 M€).",
+     "headline": "Valeur : 0 M€ · valeur visée : 60 M€ · écart : -60 M€.",
      "lines": [],
      "loss": 0,
      "mode": "corporation",
@@ -385,7 +386,9 @@
      "scaling": null,
      "start": 0,
      "startAdvice": 60,
+     "target": 60,
      "total": 0,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 0,
@@ -755,8 +758,9 @@
    "equilibrage": {
     "calcul": {
      "count": 0,
+     "ecart": -23,
      "gain": 0,
-     "headline": "Valeur totale : 0 M€ (valeur visée : 23 M€).",
+     "headline": "Valeur : 0 M€ · valeur visée : 23 M€ · écart : -23 M€.",
      "lines": [],
      "loss": 0,
      "mode": "prelude",
@@ -767,6 +771,8 @@
      },
      "reqLabel": "aucun",
      "scaling": null,
+     "target": 23,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 0,
