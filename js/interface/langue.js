@@ -18,23 +18,7 @@ function applyLang() {
   var tplLabel = document.querySelector('.tpl-label');
   if (tplLabel) tplLabel.textContent = t('start_choose');
 
-  // Cartes template écran démarrage
-  var tplCards = document.querySelectorAll('.tpl-card');
-  var tplKeys = [
-    {name:'tpl_green_name', sub:'tpl_green_sub'},
-    {name:'tpl_blue_name',  sub:'tpl_blue_sub'},
-    {name:'tpl_red_name',   sub:'tpl_red_sub'},
-    {name:'tpl_prelude_name', sub:'tpl_prelude_sub'},
-    {name:'tpl_corp_name',  sub:'tpl_corp_sub'}
-  ];
-  tplCards.forEach(function(card, i) {
-    if (tplKeys[i]) {
-      var nm = card.querySelector('.tpl-name');
-      var sb = card.querySelector('.tpl-sub');
-      if (nm) nm.textContent = t(tplKeys[i].name);
-      if (sb) sb.textContent = t(tplKeys[i].sub);
-    }
-  });
+  // (Les cartes de l'écran de démarrage sont dessinées par TMErgo.renderHome, js/ergo/pose-et-presets.js.)
 
   // Invitation tutoriel
   var tutp = document.querySelector('#tuto-invite p');

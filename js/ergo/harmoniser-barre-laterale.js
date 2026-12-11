@@ -181,13 +181,13 @@ function initSections() {
 }
 
 // ---------- Ressources : boîte de production d'abord, puis le plateau joueur, puis les autres ----------
-var RES_ORDER = ["megacredit", "steel", "titanium", "plant", "power", "heat", "power_heat", "TR", "card", "animal", "microbe", "floater",
-  "science", "asteroid", "fighter", "data", "radiation", "ore", "disease", "graphene", "hydroelectric", "cathedral", "wild", "diverse"];
+// Ordre des boutons de la rubrique Ressources = ordre des fiches du catalogue (js/catalogue.js) ; le M€, rangé ici
+// bien que son image soit dans misc/, et la boîte de production sont remis à leur place.
 function sortResources() {
   var host = $("resources"); if (!host) return;
   var kids = Array.prototype.slice.call(host.children), owners = [], prod = $("sb-prod-res");
   kids.forEach(function (k) { if (k.classList.contains("sb-icon") && k !== prod) owners.push(k); });
-  function rank(el) { var i = Number(el.id.slice(5)), b = blockList[i]; var r = b ? RES_ORDER.indexOf(b.src) : -1; return r < 0 ? 99 : r; }
+  function rank(el) { return Number(el.id.slice(5)); }
   owners.sort(function (a, b) { return rank(a) - rank(b); });
   if (prod) host.appendChild(prod);
   owners.forEach(function (o) {
