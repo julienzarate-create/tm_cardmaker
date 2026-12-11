@@ -210,6 +210,17 @@ const S = [
       ['blue_big_top', { dual: 'ae' }], ['blue_normal', { dual: 'aa' }], ['blue_big_bottom', { dual: 'ee' }], ['red_normal'], ['red_normal', { vp: true }], ['red_small_bottom'], ['prelude'], ['corporation']];
     for (const p of liste) { await T.demarrer(p[0], p[1]); out[p[0] + (p[1] ? ' ' + JSON.stringify(p[1]) : '')] = T.calques(); }
     return out;
+  } },
+  { nom: 'badges-identiques-superposes-apres-le-slash', page: async () => {
+    // « 1 M€ / 3 badges Science » posés en 5 clics, hors boîte de production : les 3 badges se chevauchent tout seuls.
+    await T.demarrer('green_normal');
+    TMErgo.setTagMode('body');
+    T.clic('misc/megacredit'); await T.pause(200); T.clic('misc/bar'); await T.pause(200);
+    for (let i = 0; i < 3; i++) { T.clic('tags/science'); await T.pause(200); }
+    T.clic('resources/plant'); await T.pause(200);   // une autre icône ensuite : côte à côte, pas superposée
+    T.deselectionner();
+    TMErgo.setTagMode('top');
+    return T.etat();
   } }
 ];
 

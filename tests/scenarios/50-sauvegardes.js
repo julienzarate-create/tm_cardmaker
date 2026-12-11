@@ -96,7 +96,7 @@ S.push({ nom: 'reprise-automatique-apres-fermeture', image: true, noeud: async p
   await page.evaluate(() => document.fonts.ready);
   await page.addScriptTag({ path: path.join(__dirname, '..', 'outils', 'aide-page.js') });
   await page.waitForTimeout(600);
-  const apres = await page.evaluate(async () => { await T.attendreImages(); return { accueilVisible: document.getElementById('start-screen').style.display !== 'none', calques: T.calques() }; });
+  const apres = await page.evaluate(async () => { await T.attendreImages(); return { accueilVisible: document.getElementById('start-screen').style.display !== 'none', boutonRevenirALaCarte: getComputedStyle(document.getElementById('start-back')).display !== 'none', calques: T.calques() }; });
   return { avant, apres };
 } });
 

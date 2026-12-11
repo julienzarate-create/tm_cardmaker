@@ -23,12 +23,6 @@ function switchSettingsTab(tab) {
   document.getElementById('tab-tos').classList.toggle('active', tab === 'tos');
 }
 
-function setLang(lang) {
-  LANG = lang;
-  localStorage.setItem('tm_lang', lang);
-  applyLang();
-}
-
 function toggleWatermark(on) {
   WATERMARK_ON = on;
   localStorage.setItem('tm_watermark', on ? '1' : '0');
@@ -47,7 +41,7 @@ function resetTutorial() {
   TUTORIAL_DONE = false;
   var btn = document.querySelector('.smod-btn[onclick="resetTutorial()"]');
   if (btn) {
-    btn.textContent = LANG === 'fr' ? '✓ Sera actif au prochain lancement' : '✓ Will activate on next launch';
+    btn.textContent = '✓ Sera actif au prochain lancement';
     setTimeout(function() { btn.textContent = t('tuto_reset_btn'); }, 2500);
   }
 }
@@ -118,7 +112,7 @@ function showTutStep(step) {
   if (!steps || step >= steps.length) { endTutorial(); return; }
   var s = steps[step];
   var total = steps.length;
-  document.getElementById('tut-step-label').textContent = (LANG === 'fr' ? 'Étape ' : 'Step ') + (step+1) + ' ' + t('tut_of') + ' ' + total;
+  document.getElementById('tut-step-label').textContent = 'Étape ' + (step+1) + ' ' + t('tut_of') + ' ' + total;
   document.getElementById('tut-title').textContent = s.title;
   document.getElementById('tut-text').innerHTML = s.text;
   var nextBtn = document.getElementById('tut-next-btn');

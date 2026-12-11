@@ -3,6 +3,7 @@
  "resultat": {
   "apres": {
    "accueilVisible": true,
+   "boutonRevenirALaCarte": true,
    "calques": [
     {
      "calque": {

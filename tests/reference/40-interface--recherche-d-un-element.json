@@ -1,16 +1,6 @@
 {
  "erreursJs": [],
  "resultat": {
-  "anglais": {
-   "aucun": "No element found.",
-   "invite": "🔎 Search an element (ocean, steel…)",
-   "ocean": [
-    "tiles/ocean = Ocean",
-    "tiles/sp_ocean_farm = Ocean farm",
-    "tiles/sp_ocean_sanctuary = Ocean sanctuary",
-    "tiles/sp_oceanic_city = Oceanic city"
-   ]
-  },
   "apresClic": [
    "tiles/sp_ocean_farm",
    "misc/asterisc"
@@ -35,6 +25,7 @@
    "title": "",
    "titleId": "dragdropdiv4"
   },
+  "invite": "🔎 Rechercher un élément (océan, acier…)",
   "messageAucun": [
    0,
    true,

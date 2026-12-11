@@ -471,16 +471,6 @@ input[type=number] { width: auto; }
 .smod-label { color: var(--muted); font-size: 12px; }
 
 /* Toggle langue FR/EN */
-.lang-toggle {
-  display: flex; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
-}
-.lang-btn {
-  padding: 6px 18px; background: transparent; border: none; color: var(--muted);
-  font-size: 12px; font-family: "Montserrat", sans-serif; font-weight: 700;
-  cursor: pointer; transition: all 0.15s; letter-spacing: 0.05em;
-}
-.lang-btn.active { background: var(--mars); color: #fff; }
-.lang-btn:hover:not(.active) { color: var(--text); }
 
 /* Checkbox settings */
 .smod-cb { accent-color: var(--rust); width: 14px; height: 14px; cursor: pointer; }

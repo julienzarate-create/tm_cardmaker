@@ -1,7 +1,7 @@
 // ============================================================
-// SYSTÈME I18N — Traductions FR / EN
+// TEXTES DE L'INTERFACE (français)
 // ============================================================
-var LANG = localStorage.getItem('tm_lang') || 'fr';
+// Le site est uniquement en français (l'anglais a été retiré à la demande de Julien, décembre 2026).
 var WATERMARK_ON = localStorage.getItem('tm_watermark') === null ? false : localStorage.getItem('tm_watermark') === '1';
 var TUTORIAL_DONE = localStorage.getItem('tm_tutorial_done') === '1';
 
@@ -67,8 +67,6 @@ var I18N = {
     // Settings
     settings_title: "Paramètres",
     tab_params: "Paramètres", tab_help: "Aide", tab_tos: "Conditions",
-    lang_section: "Langue / Language",
-    lang_label: "Langue de l'interface",
     display_section: "Affichage",
     watermark_label: "Afficher les raccourcis en filigrane",
     tuto_section: "Tutoriel",
@@ -179,190 +177,17 @@ var I18N = {
     // Boutons GP/VP
     btn_corps: "Corps de carte", btn_prereq: "Prérequis",
     btn_positif: "Positif", btn_negatif: "Négatif",
-  },
-  en: {
-    // Start screen
-    start_subtitle: "Create your own cards for Terraforming Mars",
-    start_load: "📂 Load project",
-    start_choose: "Choose a card type",
-    tpl_green_name: "Green Card", tpl_green_sub: "Standard",
-    tpl_blue_name: "Blue Card", tpl_blue_sub: "Standard",
-    tpl_red_name: "Red Card", tpl_red_sub: "Standard",
-    tpl_prelude_name: "Prelude", tpl_prelude_sub: "Horizontal",
-    tpl_corp_name: "Corporation", tpl_corp_sub: "Horizontal",
-    tuto_invite_text: "This is your first visit! Would you like a guided tour of the tool?",
-    tuto_invite_start: "🎓 Start tutorial",
-    tuto_invite_skip: "Skip",
-    // Sidebar
-    sb_subtitle: "Fan Made Tool",
-    btn_undo: "↩ Undo", btn_redo: "Redo ↪",
-    btn_new: "＋ New card",
-    search_placeholder: "🔎 Search an element (ocean, steel…)", search_none: "No element found.", search_clear: "Clear search",
-    sec_file: "File", sec_tags: "Tags", sec_vps: "Victory Points",
-    sec_parties: "Parties", sec_resources: "Resources", sec_tiles: "Tiles",
-    sec_tools: "Text & tools", sec_requisites: "Requirements",
-    sec_global: "Global Parameters", sec_misc: "Misc", sec_templates: "Templates",
-    file_save: "💾 Save", file_open: "📂 Open project", file_export: "📦 Export project",
-    tool_textbox: "🔤 Text box", tool_production: "⬛ Production box",
-    tool_effect: "✦ Effect box", tool_line: "— Line",
-    tool_webimg: "🌐 Web image", tool_localimg: "📁 Local image", tool_webfont: "🔡 Web font",
-    // Layer panel
-    layers_title: "Layers",
-    layers_hint: "Double-click on text = edit",
-    group_mode: "Group mode",
-    // Params
-    pt_position: "Position & Size",
-    pl_x: "X", pl_y: "Y", pl_width: "Width", pl_height: "Height",
-    pl_ratio: "Fixed ratio", pl_angle: "Angle", pl_len: "Length",
-    pt_crop: "Image crop",
-    pl_opacity: "Opacity %", pl_sx: "Source X", pl_sy: "Source Y",
-    pl_sw: "Source W", pl_sh: "Source H",
-    pl_otherbg: "Other bg", pl_yellowob: "Yellow outline", pl_thickness: "Thickness",
-    pl_lockedh: "Lock height",
-    pt_text: "Text",
-    pl_content: "Content", pl_linespace: "Line spacing", pl_font: "Font",
-    pl_style: "Style", pl_weight: "Weight", pl_align: "Alignment",
-    style_normal: "Normal", style_italic: "Italic",
-    weight_normal: "Normal", weight_bold: "Bold",
-    align_center: "Center", align_left: "Left", align_right: "Right",
-    pt_color: "Color", pl_color: "Color",
-    preset_select: "Select…",
-    preset_label: "Preset:",
-    // Loading
-    loading_label: "Loading:",
-    // Modals
-    modal_webimg_title: "Load web image",
-    modal_webimg_url: "Image URL:",
-    modal_webimg_ph: "https://example.com/image.png",
-    modal_cancel: "Cancel", modal_load: "Load",
-    modal_font_title: "Load web font",
-    modal_font_url: "Google Fonts URL:",
-    modal_font_ph: "https://fonts.googleapis.com/css2?family=...",
-    // Settings
-    settings_title: "Settings",
-    tab_params: "Settings", tab_help: "Help", tab_tos: "Terms",
-    lang_section: "Langue / Language",
-    lang_label: "Interface language",
-    display_section: "Display",
-    watermark_label: "Show shortcuts as watermark",
-    tuto_section: "Tutorial",
-    tuto_reset_label: "Re-enable tutorial on next launch",
-    tuto_reset_btn: "Re-enable",
-    layout_section: "Layout",
-    layout_reset_label: "Reset sidebar sizes to default",
-    layout_reset_btn: "Reset",
-    // Help — shortcuts
-    shortcuts_section: "Keyboard shortcuts",
-    sc_th_key: "Key", sc_th_action: "Action",
-    sc_undo: "Undo", sc_redo: "Redo",
-    sc_key_del: "Del / Backspace", sc_del: "Delete layer",
-    sc_move1: "Move 1px", sc_move25: "Move 25px",
-    sc_resizev: "Resize vertically",
-    sc_resizeh: "Resize horizontally",
-    sc_group: "Add/remove from group",
-    sc_key_dbl: "Double-click", sc_edit: "Edit text",
-    // Guide
-    guide_section: "Quick start guide",
-    guide_1: "<strong>Choose a card type</strong> from the home screen or via \"New card\".",
-    guide_2: "<strong>Add elements</strong> from the sidebar: tags, resources, tiles, text…",
-    guide_3: "<strong>Move</strong> elements by clicking and dragging on the canvas.",
-    guide_4: "<strong>Resize</strong> using the orange squares at the corners of the selected element.",
-    guide_5: "<strong>Reorder layers</strong> by drag and drop in the right panel.",
-    guide_6: "<strong>Export</strong> via File → Save (PNG) or Export project.",
-    // Terms of use
-    tos_fryx_title: "FryxGames Rules",
-    tos_fryx_text: "Cards created with this tool are <strong>unofficial fan-made content</strong>. According to Jacob Fryxelius (FryxGames): mark all your cards \"Fan Made\", do not use copyrighted artwork without permission, and do not commercialize fan-made content in any form.",
-    tos_gpl_title: "Tool License (GPL v3)",
-    tos_gpl_text: "This tool is free software under the <strong>GNU GPL v3</strong> license. You are free to use, modify and redistribute it, provided any modified version remains under GPL v3. <strong>No commercial use</strong> of the tool itself is permitted. Source code: <a href=\"https://github.com/julienzarate-create/tm_cardmaker\" target=\"_blank\">github.com/julienzarate-create/tm_cardmaker</a>",
-    tos_assets_title: "FryxGames Assets",
-    tos_assets_text: "The names, mechanics, visuals and graphic elements of the Terraforming Mars game are the property of <strong>FryxGames / Asmodee</strong>. This tool is neither affiliated with nor endorsed by FryxGames.",
-    tos_images_title: "Third-party Images",
-    tos_images_text: "If you import images from the web or your computer, you are <strong>solely responsible</strong> for verifying that you have the necessary rights to use and distribute them.",
-    tos_share_title: "Sharing Cards",
-    tos_share_text: "When sharing your creations, always mention their <strong>fan-made and unofficial</strong> nature to avoid any confusion with official FryxGames content.",
-    tos_warranty_title: "No Warranty",
-    tos_warranty_text: "This tool is provided <strong>\"as is\"</strong>, without any warranty of fitness or function, in accordance with the GPL v3 license. Unsaved data may be lost if the browser is closed.",
-    tos_privacy_title: "Personal Data",
-    tos_privacy_text: "This tool runs <strong>entirely in your browser</strong>. Your creations remain on your machine. Only exception: the optional \"Import a card\" feature sends the chosen image to Anthropic's API (Claude) using your own API key, which stays in your browser and is never included in your projects.",
-    tos_attribution_title: "Attribution",
-    tos_attribution_text: "This tool is based on the original work of <strong>SliceOfBread</strong>. If you redistribute or fork it, please include this attribution.",
-    // Tutorial
-    tut_skip: "Skip", tut_next: "Next →", tut_finish: "Finish",
-    tut_of: "/",
-    tut_steps: [
-      { title: "The sidebar", text: "The left sidebar contains all available elements. You can <strong>expand or shrink</strong> it by dragging its right edge. Click a <strong>tab</strong> to expand or collapse it." },
-      { title: "Add elements", text: "<strong>Click</strong> a badge, a tile, or a global parameter to add them to the card. Try adding one of each type!", auto: true },
-      { title: "Move an element", text: "Click an element on the canvas and <strong>drag it</strong> to reposition it. The tutorial will advance automatically once a move is detected.", auto: true },
-      { title: "Resize an element", text: "Use the <strong>orange squares at the corners</strong> to resize the selected element. The tutorial will advance when a resize is detected.", auto: true },
-      { title: "Layer panel", text: "<strong>Drag and drop</strong> layers up and down to bring them forward or send them back. The panel also lets you fine-tune position and dimensions.", auto: true },
-      { title: "Local image", text: "Click <strong>Local image</strong> in the sidebar to import an illustration from your computer.", auto: true },
-      { title: "Requirements", text: "Click a requirement (<strong>Min</strong> or <strong>Max</strong>) to add it to the card.", auto: true },
-      { title: "Adjust requirement", text: "You can freely adjust the <strong>width</strong> of the requirement by dragging its edges directly on the canvas." },
-      { title: "Other background", text: "Select a layer that supports it, then click <strong>Other bg</strong> in the parameters panel to add a colored border around it.", auto: true },
-      { title: "Keyboard shortcuts", text: "Here are the keyboard shortcuts available while working:<br><em>(See the watermark in the corner for a quick reference.)</em>" }
-    ],
-    // Confirmations
-    confirm_new: "Delete current work and start over?",
-    confirm_locked: "This layer is locked. Delete anyway?",
-    confirm_done: "Click when done.",
-    confirm_resize: "Data seems saved at old size. Automatically resize?",
-    alert_not_image: "This file is not an image.",
-    alert_load_error: "Error loading file.",
-    alert_project_error: "Error loading project: ",
-    alert_local_files: "Local files not reloaded. You must do it manually.",
-    // blockList labels
-    bl_arrow: "Action", bl_asterisk: "Asterisk", bl_slash: "Slash",
-    bl_chairman: "Chairman", bl_delegate: "Delegate", bl_influence: "Influence",
-    bl_party_leader: "Party Leader", bl_tag_holder: "Tag Holder",
-    bl_effect_bg: "Effect (bg)", bl_megacredit: "M€",
-    bl_max_req: "Max Requirement", bl_min_req: "Min Requirement", bl_no_req: "No Requirement",
-    bl_vp_bg: "VP background", bl_vp_neg: "-VP", bl_vp_nfor: "/ VP",
-    // Presets labels
-    pr_card_cost: "Card Cost", pr_card_name: "Card Name",
-    pr_description: "Description", pr_flavor: "Flavor Text",
-    pr_fan_made: "FAN MADE",
-    pr_no_req: "No Req", pr_max: "Max", pr_min: "Min",
-    pr_std_tile: "Standard tile", pr_positif: "Positive", pr_negatif: "Negative",
-    pr_corps: "Card body", pr_prerequis: "Requirement",
-    pr_flavor1: "Flavor 1 line", pr_flavor2: "Flavor 2 lines",
-    // Templates sidebar
-    tpl_list: {
-      green_normal: "🟢 Green Standard", green_small_bottom: "🟢 Green Small Bottom",
-      green_big_bottom: "🟢 Green Big Bottom", blue_normal: "🔵 Blue Standard",
-      blue_big_bottom: "🔵 Blue Big Bottom", blue_big_top: "🔵 Blue Big Top",
-      red_normal: "🔴 Red Standard", red_small_bottom: "🔴 Red Small Bottom",
-      prelude: "💜 Prelude", corporation: "🏢 Corporation"
-    },
-    // Default layer texts
-    default_card_name: "CARD NAME",
-    default_description: "Card description. Multiple lines and they can be much, much, much longer 'V space' controls the spacing between lines",
-    default_flavor: "Flavor text!",
-    default_effect_action: "Effect or Action text!",
-    default_replace: "Replace this text!",
-    // Layer names
-    layer_text: "Text:",
-    layer_production: "Production",
-    layer_effect: "Effect Box",
-    layer_line: "Line",
-    layer_local: "Local:",
-    layer_web: "Web image",
-    layer_base: "Base",
-    // Lock
-    lock_lock: "Lock", lock_unlock: "Unlock",
-    // Group
-    grp_mode: "Group mode",
-    // GP/VP buttons
-    btn_corps: "Card body", btn_prereq: "Requirement",
-    btn_positif: "Positive", btn_negatif: "Negative",
   }
 };
 
 // Textes par défaut des cartes (pour détecter si modifié)
 var DEFAULT_CARD_TEXTS = {
+  // Textes par défaut, y compris les versions anglaises des anciens projets (reconnus et remplacés par le français).
   card_name:   ["CARD NAME", "NOM DE LA CARTE"],
   description: [
     "Card description\nMultiple lines\nand they can be much, much, much longer\n'V space' controls the spacing between lines",
-    "Description de carte\nPlusieurs lignes\net elles peuvent être beaucoup, beaucoup plus longues\n'Interligne' contrôle l'espacement entre les lignes"
+    "Description de carte\nPlusieurs lignes\net elles peuvent être beaucoup, beaucoup plus longues\n'Interligne' contrôle l'espacement entre les lignes",
+    "Card description. Multiple lines and they can be much, much, much longer 'V space' controls the spacing between lines"
   ],
   flavor:      ["Flavor text!", "Texte d'ambiance !"],
   effect_action: ["Effect or Action text!", "Texte d'effet ou d'action !"],
@@ -370,5 +195,5 @@ var DEFAULT_CARD_TEXTS = {
 };
 
 function t(key) {
-  return (I18N[LANG] && I18N[LANG][key] !== undefined) ? I18N[LANG][key] : (I18N['fr'][key] || key);
+  return I18N.fr[key] !== undefined ? I18N.fr[key] : key;
 }

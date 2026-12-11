@@ -119,17 +119,16 @@ function fetchBlock(num) {
 // Un bloc avec folderOwner:"x" porte le mini-bouton ; les blocs avec folder:"x" vont dans le sous-dossier.
 // Pour ranger un nouvel asset : lui ajouter folder:"x" dans blockList (toujours à la FIN de la liste).
 var SUB_FOLDER_TITLES = {
-  special_tiles: { fr: "Tuiles spéciales", en: "Special tiles" },
-  mars_spaces:   { fr: "Cases de Mars",    en: "Mars spaces" },
-  card_types:    { fr: "Types de cartes",  en: "Card types" },
-  turmoil:       { fr: "Turmoil",          en: "Turmoil" },
-  colonies:      { fr: "Colonies",         en: "Colonies" },
-  cubes:         { fr: "Cubes",            en: "Cubes" }
+  special_tiles: { fr: "Tuiles spéciales" },
+  mars_spaces:   { fr: "Cases de Mars" },
+  card_types:    { fr: "Types de cartes" },
+  turmoil:       { fr: "Turmoil" },
+  colonies:      { fr: "Colonies" },
+  cubes:         { fr: "Cubes" }
 };
 function _subFolderTitle(key) {
   var t2 = SUB_FOLDER_TITLES[key]; if (!t2) return key;
-  var lang = (typeof LANG !== "undefined" && LANG === "en") ? "en" : "fr";
-  return t2[lang];
+  return t2.fr;
 }
 function _getSubFolder(key, putUnder) {
   var box = document.getElementById("sbfolder-" + key);
@@ -291,6 +290,9 @@ function allLoadingDone(loadautosave) {
     if (loadautosave) {
       // La sentinelle _jz (fichier de ce site) est reconnue et retirée par loadFrom.
       loadFrom(JSON.parse(localStorage.getItem("autosave")), true);
+      // Une carte en cours a été rechargée (F5, réouverture du site) : l'écran d'accueil propose d'y revenir.
+      var back = document.getElementById("start-back");
+      if (back && Object.keys(aLayers).length > 1) back.style.display = "inline-block";
     } else {
       drawProject();
     }

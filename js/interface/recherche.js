@@ -23,7 +23,7 @@ function chercher(texte) {
   var mots = q.split(' '), out = [];
   blockList.forEach(function (f, i) {
     if (f.hidden || f.noMenu || f.putUnder === 'templates' || !bouton(i)) return;
-    var noms = simple([f.fr, f.en, f.text].join(' '));
+    var noms = simple([f.fr, f.text].join(' '));
     var dossier = f.folder && typeof _subFolderTitle === 'function' ? _subFolderTitle(f.folder) : '';
     var plus = simple([Array.isArray(f.mot) ? f.mot.join(' ') : f.mot, f.src, RUBRIQUES[f.menuSection || f.putUnder], dossier].join(' '));
     var ia = simple(f.ia);

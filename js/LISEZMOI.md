@@ -7,7 +7,7 @@ l'ordre de ce tableau.
 | Fichier | Rôle |
 |---|---|
 | `ajustement-images.js` | rangement des images de l'utilisateur dans un projet exporté |
-| `traductions.js` | tous les textes de l'interface, en français et en anglais |
+| `traductions.js` | tous les textes de l’interface (le site est uniquement en français) |
 | `outils.js` | petites fonctions communes (`$`, `esc`, `lsGet`, `lsSet`) et **l'unique appel à Claude** (`TMClaude.appeler`) |
 | `catalogue.js` | **le catalogue des éléments** : une fiche par élément (voir plus bas) |
 | `editeur/etat.js` | état de l'éditeur, annuler / refaire |
@@ -21,7 +21,7 @@ l'ordre de ce tableau.
 | `editeur/modeles.js` | changement de modèle, verrous |
 | `editeur/divers.js` | données cachées dans l'image, zoom, nom de fichier, largeur des colonnes |
 | `editeur/demarrage.js` | démarrage du site |
-| `interface/langue.js` | application de la langue à toute la page |
+| `interface/langue.js` | application des textes de l’interface à toute la page |
 | `interface/reglages-tutoriel.js` | fenêtre ⚙ Paramètres, tutoriel |
 | `interface/recherche.js` | champ de recherche au-dessus de la barre de gauche |
 | `interface/copier-zoom-comparer.js` | copier / coller un calque, zoom, comparaison avec une image |
@@ -47,7 +47,7 @@ Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions
 
 1. Déposer l'image dans le dossier de sa rubrique : `tags/`, `resources/`, `tiles/`, `misc/`…
 2. Ajouter **une ligne** dans `js/catalogue.js`, dans la bonne rubrique. Les champs sont expliqués en tête du fichier :
-   noms français et anglais du bouton, description pour l'import, mot de la description automatique, ligne du barème,
+   nom du bouton, description pour l'import, mot de la description automatique, ligne du barème,
    sous-dossier… Tout le site lit cette fiche : barre de gauche, recherche, import, description automatique, équilibrage.
 3. Si l'élément demande une tournure de phrase particulière, elle s'écrit dans `ergo/description-auto.js`.
 4. `node tests/outils/version.js` puis `node tests/lancer.js` (voir `tests/LISEZMOI.md`).
