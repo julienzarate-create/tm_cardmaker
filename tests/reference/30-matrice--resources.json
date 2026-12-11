@@ -707,7 +707,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus un NT d’au moins 1.",
+    "description": "Votre NT doit être de 1 ou moins.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -718,7 +718,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus un NT d’au moins 1",
+      "label": "Votre NT doit être de 1 ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -786,6 +786,7 @@
       "g": "pbmxj3ej56l30e",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -839,6 +840,7 @@
       "g": "pbmxj3ej5rp2j3",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -1625,7 +1627,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 animal.",
+    "description": "Vous devez posséder 1 animal au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1636,7 +1638,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 animal",
+      "label": "Vous devez posséder 1 animal au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -1669,7 +1671,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 animaux.",
+    "description": "Nécessite que vous possédiez 2 animaux.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1680,7 +1682,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 animaux",
+      "label": "Nécessite que vous possédiez 2 animaux",
       "tag": null
      },
      "valeur": 0,
@@ -1704,6 +1706,7 @@
       "g": "pbmxj3ejhte0od",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -1757,6 +1760,7 @@
       "g": "pbmxj3ejie7rmx",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -2557,7 +2561,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 astéroïde.",
+    "description": "Vous devez posséder 1 astéroïde au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2568,7 +2572,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 astéroïde",
+      "label": "Vous devez posséder 1 astéroïde au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -2601,7 +2605,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 astéroïdes.",
+    "description": "Nécessite que vous possédiez 2 astéroïdes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2612,7 +2616,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 astéroïdes",
+      "label": "Nécessite que vous possédiez 2 astéroïdes",
       "tag": null
      },
      "valeur": 0,
@@ -2636,6 +2640,7 @@
       "g": "pbmxj3ek6p8rm4",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -2689,6 +2694,7 @@
       "g": "pbmxj3ek7alqwn",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -2803,19 +2809,19 @@
       "k": "umxj3ejdc4kld3",
       "s": "L"
      },
-     "height": 74,
+     "height": 58,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 299,
-     "y": 257
+     "width": 41,
+     "x": 323,
+     "y": 265
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 carte pour piocher une carte."
+     "Action : Défaussez une carte pour piocher une carte."
     ],
     "equilibrage": {
      "echelle": null,
@@ -3387,7 +3393,7 @@
      "x": 336,
      "y": 679
     },
-    "description": "Perdez 1 carte.",
+    "description": "Défaussez une carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3491,7 +3497,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 carte.",
+    "description": "Vous devez posséder 1 carte au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3502,7 +3508,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 carte",
+      "label": "Vous devez posséder 1 carte au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -3535,7 +3541,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 cartes.",
+    "description": "Nécessite que vous possédiez 2 cartes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3546,7 +3552,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 cartes",
+      "label": "Nécessite que vous possédiez 2 cartes",
       "tag": null
      },
      "valeur": 0,
@@ -3570,6 +3576,7 @@
       "g": "pbmxj3ejbl6wb0",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -3623,6 +3630,7 @@
       "g": "pbmxj3ejc6g3sw",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -4431,7 +4439,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 card_corp.",
+    "description": "Vous devez posséder 1 card_corp au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4442,7 +4450,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 card_corp",
+      "label": "Vous devez posséder 1 card_corp au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -4475,7 +4483,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 card_corp.",
+    "description": "Nécessite que vous possédiez 2 card_corp.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4486,7 +4494,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 card_corp",
+      "label": "Nécessite que vous possédiez 2 card_corp",
       "tag": null
      },
      "valeur": 0,
@@ -4510,6 +4518,7 @@
       "g": "pbmxj3em35c7og",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -4563,6 +4572,7 @@
       "g": "pbmxj3em3qgjix",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -5371,7 +5381,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 card_prelude.",
+    "description": "Vous devez posséder 1 card_prelude au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5382,7 +5392,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 card_prelude",
+      "label": "Vous devez posséder 1 card_prelude au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -5415,7 +5425,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 card_prelude.",
+    "description": "Nécessite que vous possédiez 2 card_prelude.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5426,7 +5436,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 card_prelude",
+      "label": "Nécessite que vous possédiez 2 card_prelude",
       "tag": null
      },
      "valeur": 0,
@@ -5450,6 +5460,7 @@
       "g": "pbmxj3em9dawzp",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -5503,6 +5514,7 @@
       "g": "pbmxj3em9yn80u",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -6311,7 +6323,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 Cathédrale.",
+    "description": "Vous devez posséder 1 Cathédrale au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6322,7 +6334,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 Cathédrale",
+      "label": "Vous devez posséder 1 Cathédrale au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -6355,7 +6367,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 Cathédrales.",
+    "description": "Nécessite que vous possédiez 2 Cathédrales.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6366,7 +6378,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 Cathédrales",
+      "label": "Nécessite que vous possédiez 2 Cathédrales",
       "tag": null
      },
      "valeur": 0,
@@ -6390,6 +6402,7 @@
       "g": "pbmxj3elkhxp1p",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -6443,6 +6456,7 @@
       "g": "pbmxj3ell28h3l",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -7243,7 +7257,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 donnée.",
+    "description": "Vous devez posséder 1 donnée au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7254,7 +7268,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 donnée",
+      "label": "Vous devez posséder 1 donnée au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -7287,7 +7301,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 données.",
+    "description": "Nécessite que vous possédiez 2 données.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7298,7 +7312,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 données",
+      "label": "Nécessite que vous possédiez 2 données",
       "tag": null
      },
      "valeur": 0,
@@ -7322,6 +7336,7 @@
       "g": "pbmxj3ekj55ihp",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -7375,6 +7390,7 @@
       "g": "pbmxj3ekjq4jo7",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -8175,7 +8191,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 maladie.",
+    "description": "Vous devez posséder 1 maladie au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8186,7 +8202,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 maladie",
+      "label": "Vous devez posséder 1 maladie au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -8219,7 +8235,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 maladies.",
+    "description": "Nécessite que vous possédiez 2 maladies.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8230,7 +8246,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 maladies",
+      "label": "Nécessite que vous possédiez 2 maladies",
       "tag": null
      },
      "valeur": 0,
@@ -8254,6 +8270,7 @@
       "g": "pbmxj3el1tww8r",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -8307,6 +8324,7 @@
       "g": "pbmxj3el2e742a",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -9194,6 +9212,7 @@
       "g": "pbmxj3elwxph2n",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -9247,6 +9266,7 @@
       "g": "pbmxj3elxitdnm",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -10047,7 +10067,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 chasseur.",
+    "description": "Vous devez posséder 1 chasseur au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10058,7 +10078,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 chasseur",
+      "label": "Vous devez posséder 1 chasseur au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -10091,7 +10111,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 chasseurs.",
+    "description": "Nécessite que vous possédiez 2 chasseurs.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10102,7 +10122,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 chasseurs",
+      "label": "Nécessite que vous possédiez 2 chasseurs",
       "tag": null
      },
      "valeur": 0,
@@ -10126,6 +10146,7 @@
       "g": "pbmxj3ekcxozsh",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -10179,6 +10200,7 @@
       "g": "pbmxj3ekdivqua",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -10965,7 +10987,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 flotteur.",
+    "description": "Vous devez posséder 1 flotteur au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10976,7 +10998,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 flotteur",
+      "label": "Vous devez posséder 1 flotteur au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -11009,7 +11031,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 flotteurs.",
+    "description": "Nécessite que vous possédiez 2 flotteurs.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11020,7 +11042,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 flotteurs",
+      "label": "Nécessite que vous possédiez 2 flotteurs",
       "tag": null
      },
      "valeur": 0,
@@ -11044,6 +11066,7 @@
       "g": "pbmxj3eju9bbd9",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -11097,6 +11120,7 @@
       "g": "pbmxj3ejuu4nnd",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -11897,7 +11921,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 graphène.",
+    "description": "Vous devez posséder 1 graphène au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11908,7 +11932,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 graphène",
+      "label": "Vous devez posséder 1 graphène au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -11941,7 +11965,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 graphènes.",
+    "description": "Nécessite que vous possédiez 2 graphènes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11952,7 +11976,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 graphènes",
+      "label": "Nécessite que vous possédiez 2 graphènes",
       "tag": null
      },
      "valeur": 0,
@@ -11976,6 +12000,7 @@
       "g": "pbmxj3el810g3w",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -12029,6 +12054,7 @@
       "g": "pbmxj3el8mnbs5",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -12823,7 +12849,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 chaleur.",
+    "description": "Vous devez posséder 1 chaleur au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12834,7 +12860,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 chaleur",
+      "label": "Vous devez posséder 1 chaleur au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -12867,7 +12893,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 chaleurs.",
+    "description": "Nécessite que vous possédiez 2 chaleurs.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12878,7 +12904,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 chaleurs",
+      "label": "Nécessite que vous possédiez 2 chaleurs",
       "tag": null
      },
      "valeur": 0,
@@ -12902,6 +12928,7 @@
       "g": "pbmxj3eisqxyaa",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -12955,6 +12982,7 @@
       "g": "pbmxj3eitbtkny",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -13755,7 +13783,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 ressource hydroélectrique.",
+    "description": "Vous devez posséder 1 ressource hydroélectrique au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13766,7 +13794,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 ressource hydroélectrique",
+      "label": "Vous devez posséder 1 ressource hydroélectrique au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -13799,7 +13827,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 ressources hydroélectriques.",
+    "description": "Nécessite que vous possédiez 2 ressources hydroélectriques.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13810,7 +13838,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 ressources hydroélectriques",
+      "label": "Nécessite que vous possédiez 2 ressources hydroélectriques",
       "tag": null
      },
      "valeur": 0,
@@ -13834,6 +13862,7 @@
       "g": "pbmxj3ele9p859",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -13887,6 +13916,7 @@
       "g": "pbmxj3eleujwez",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -14673,7 +14703,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 microbe.",
+    "description": "Vous devez posséder 1 microbe au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14684,7 +14714,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 microbe",
+      "label": "Vous devez posséder 1 microbe au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -14717,7 +14747,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 microbes.",
+    "description": "Nécessite que vous possédiez 2 microbes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14728,7 +14758,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 microbes",
+      "label": "Nécessite que vous possédiez 2 microbes",
       "tag": null
      },
      "valeur": 0,
@@ -14752,6 +14782,7 @@
       "g": "pbmxj3ejo1vs70",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -14805,6 +14836,7 @@
       "g": "pbmxj3ejomyetg",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -15605,7 +15637,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 minerai.",
+    "description": "Vous devez posséder 1 minerai au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15616,7 +15648,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 minerai",
+      "label": "Vous devez posséder 1 minerai au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -15649,7 +15681,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 minerais.",
+    "description": "Nécessite que vous possédiez 2 minerais.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15660,7 +15692,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 minerais",
+      "label": "Nécessite que vous possédiez 2 minerais",
       "tag": null
      },
      "valeur": 0,
@@ -15684,6 +15716,7 @@
       "g": "pbmxj3ekvlssew",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -15737,6 +15770,7 @@
       "g": "pbmxj3ekw662kl",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -16531,7 +16565,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 plante.",
+    "description": "Vous devez posséder 1 plante au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16542,7 +16576,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 plante",
+      "label": "Vous devez posséder 1 plante au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -16575,7 +16609,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 plantes.",
+    "description": "Nécessite que vous possédiez 2 plantes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16586,7 +16620,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 plantes",
+      "label": "Nécessite que vous possédiez 2 plantes",
       "tag": null
      },
      "valeur": 0,
@@ -16610,6 +16644,7 @@
       "g": "pbmxj3eigan417",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -16663,6 +16698,7 @@
       "g": "pbmxj3eigvv0g3",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -17455,7 +17491,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 énergie.",
+    "description": "Vous devez posséder 1 énergie au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17466,7 +17502,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 énergie",
+      "label": "Vous devez posséder 1 énergie au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -17499,7 +17535,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 énergies.",
+    "description": "Nécessite que vous possédiez 2 énergies.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17510,7 +17546,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 énergies",
+      "label": "Nécessite que vous possédiez 2 énergies",
       "tag": null
      },
      "valeur": 0,
@@ -17534,6 +17570,7 @@
       "g": "pbmxj3eimixa82",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -17587,6 +17624,7 @@
       "g": "pbmxj3ein3w0r2",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -18379,7 +18417,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 énergie ou chaleur.",
+    "description": "Vous devez posséder 1 énergie ou chaleur au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18390,7 +18428,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 énergie ou chaleur",
+      "label": "Vous devez posséder 1 énergie ou chaleur au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -18423,7 +18461,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 énergies ou chaleurs.",
+    "description": "Nécessite que vous possédiez 2 énergies ou chaleurs.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18434,7 +18472,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 énergies ou chaleurs",
+      "label": "Nécessite que vous possédiez 2 énergies ou chaleurs",
       "tag": null
      },
      "valeur": 0,
@@ -18458,6 +18496,7 @@
       "g": "pbmxj3eiyy0t3o",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -18511,6 +18550,7 @@
       "g": "pbmxj3eizjjcbq",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -19311,7 +19351,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 radiation.",
+    "description": "Vous devez posséder 1 radiation au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19322,7 +19362,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 radiation",
+      "label": "Vous devez posséder 1 radiation au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -19355,7 +19395,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 radiations.",
+    "description": "Nécessite que vous possédiez 2 radiations.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19366,7 +19406,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 radiations",
+      "label": "Nécessite que vous possédiez 2 radiations",
       "tag": null
      },
      "valeur": 0,
@@ -19390,6 +19430,7 @@
       "g": "pbmxj3ekpdqw5r",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -19443,6 +19484,7 @@
       "g": "pbmxj3ekpyfhme",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -20243,7 +20285,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 ressource Science.",
+    "description": "Vous devez posséder 1 ressource Science au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20254,7 +20296,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 ressource Science",
+      "label": "Vous devez posséder 1 ressource Science au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -20287,7 +20329,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 ressources Science.",
+    "description": "Nécessite que vous possédiez 2 ressources Science.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20298,7 +20340,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 ressources Science",
+      "label": "Nécessite que vous possédiez 2 ressources Science",
       "tag": null
      },
      "valeur": 0,
@@ -20322,6 +20364,7 @@
       "g": "pbmxj3ek0hfl40",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -20375,6 +20418,7 @@
       "g": "pbmxj3ek12pk8k",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -21169,7 +21213,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 acier.",
+    "description": "Vous devez posséder 1 acier au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21180,7 +21224,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 acier",
+      "label": "Vous devez posséder 1 acier au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -21213,7 +21257,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 aciers.",
+    "description": "Nécessite que vous possédiez 2 aciers.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21224,7 +21268,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 aciers",
+      "label": "Nécessite que vous possédiez 2 aciers",
       "tag": null
      },
      "valeur": 0,
@@ -21248,6 +21292,7 @@
       "g": "pbmxj3ei3u931e",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -21301,6 +21346,7 @@
       "g": "pbmxj3ei4f367k",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -22095,7 +22141,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 titane.",
+    "description": "Vous devez posséder 1 titane au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22106,7 +22152,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 titane",
+      "label": "Vous devez posséder 1 titane au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -22139,7 +22185,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 titanes.",
+    "description": "Nécessite que vous possédiez 2 titanes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22150,7 +22196,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 titanes",
+      "label": "Nécessite que vous possédiez 2 titanes",
       "tag": null
      },
      "valeur": 0,
@@ -22174,6 +22220,7 @@
       "g": "pbmxj3eia2g3oc",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -22227,6 +22274,7 @@
       "g": "pbmxj3eian49iv",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -23035,7 +23083,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 ressource standard.",
+    "description": "Vous devez posséder 1 ressource standard au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23046,7 +23094,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 ressource standard",
+      "label": "Vous devez posséder 1 ressource standard au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -23079,7 +23127,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 ressources standard.",
+    "description": "Nécessite que vous possédiez 2 ressources standard.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23090,7 +23138,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 ressources standard",
+      "label": "Nécessite que vous possédiez 2 ressources standard",
       "tag": null
      },
      "valeur": 0,
@@ -23114,6 +23162,7 @@
       "g": "pbmxj3elqp0wv4",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -23167,6 +23216,7 @@
       "g": "pbmxj3elra96r1",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,

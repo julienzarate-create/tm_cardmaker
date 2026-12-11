@@ -27,3 +27,10 @@
   gap: 12px; align-items: center; max-width: 80vw; background: var(--navy); border: 1px solid var(--rust);
   border-radius: 8px; padding: 10px 14px; color: var(--text); font-size: 12px; box-shadow: 0 6px 30px rgba(0,0,0,0.6); }
 @media (max-width: 640px) { .imp-cols { grid-template-columns: 1fr; } }
+/* Écarts de texte après un import (session 4, point 106) */
+#imp-ecarts { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 1050; max-width: min(760px, 90vw); max-height: 40vh; overflow: auto;
+  background: var(--navy); border: 1px solid #e0a030; border-radius: 8px; padding: 8px 12px; color: var(--text); font-size: 12px; box-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+#imp-ecarts .ie-head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; color: #ffd58a; }
+#imp-ecarts .ie-head b { margin-right: auto; }
+#imp-ecarts .ie-row { border-top: 1px solid var(--border); padding: 6px 0; display: grid; gap: 3px; }
+#imp-ecarts .ie-lab { color: var(--muted); }

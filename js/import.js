@@ -44,6 +44,19 @@ var SYMBOLS = ['-', '+', '/', ':', '*', '=', 'OR', 'arrow', 'X'];
 
 // ---------- Utilitaires ----------
 function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+// Session 4, point 108 : écriture française des valeurs (« 6% », « -10°C » collés), « oxygène » en minuscule dans
+// une phrase, noms de badges avec majuscule et au singulier (« 3 badges Science »).
+var TAG_NAMES_FR = ['Plante', 'Microbe', 'Science', 'Jovien', 'Terre', 'Vénus', 'Espace', 'Construction', 'Énergie', 'Animal', 'Cité', 'Événement', 'Joker', 'Mars', 'Lune'];
+function frFix(t) {
+  t = String(t || '').replace(/(\d)[ \u00a0]+%/g, '$1%').replace(/(\d)[ \u00a0]*°[ \u00a0]*C/g, '$1°C');
+  t = t.replace(/([^.!?:\s][ \u00a0]|[’'])Oxygène/g, '$1oxygène');
+  t = t.replace(/\b(badges?) ([a-zéèêàîôûç]+)/g, function (m, b, w) {
+    var hit = TAG_NAMES_FR.filter(function (n) { var nl = n.toLowerCase(); return w === nl || w === nl + 's'; })[0];
+    return hit ? b + ' ' + hit : m;
+  });
+  t = t.replace(/\bbadges (Science|Plante|Terre|Espace|Construction|Énergie|Jovien|Vénus|Cité)s\b/g, 'badges $1');
+  return t;
+}
 var NAME_INDEX = {};
 Object.keys(DATA.names).forEach(function (k) { NAME_INDEX[norm(k)] = DATA.names[k]; });
 function fmtUsd(v) { return v < 0.1 ? v.toFixed(3) + ' $' : v.toFixed(2) + ' $'; }
@@ -138,7 +151,7 @@ function buildSystemPrompt() {
     '  short = a French title of your own, SHORT so it keeps the native title size: ideally 18 characters or fewer, never more than 22, 1 to 3 words, punchy like official Terraforming Mars titles (e.g. "Comète", "Forêt protégée", "Mines de titane"). If the original title is not coherent, invent ONE fictional explanation that ties all the effects and the art together, and title it accordingly: it may be radically different from the original. Example: "Directed Sabotage Impact" (place an ocean, raise the temperature, remove up to 6 M€ from any player, art of an explosive impact) -> an ice comet deliberately diverted onto a rival: the ice gives the ocean, the impact heats Mars, the target loses money -> short "Comète déviée".',
     '  reason = one short French sentence explaining how the proposed title justifies every effect (e.g. "La glace de la comète crée l\u2019océan, l\u2019impact réchauffe Mars, et la cible y perd des M€."). shortFlavor = a French flavor text that matches the proposed title and story, same rules as flavor (no final period, under 85 characters with VP, under 100 without), witty and in the tone of the game (e.g. "Un accident ? Personne ne pourra le prouver"); "" if the faithful flavor already fits the proposed title well.',
     '- tags: the round tag icons in the top-right corner, left to right, from the closed list only. An event card has the "event" tag (down arrow).',
-    '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised: "+4 °C", "-10 °C", "6 %", "max 4 %", "3" (number before repeated icons), "" when only icons. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
+    '- requirement: the box next to the cost (null if none). mode "max" when the box is red or says max/maximum, else "min". valueText = the value printed in the box, normalised with NO space before % or °C: "+4°C", "-10°C", "6%", "max 4%", "3" (number before repeated icons), "" when only icons. icons = the icons in the box from the closed list, one entry per drawn icon (two microbe tags -> two entries). source = what the box shows, in words.',
     '- vp: victory points in the circle (usually a Mars planet) at the bottom right. fixed: value = number. per_resource: value = VP gained, per = how many resources per VP (1 if one each), resource = icon id. negative: value = absolute number. null if no VP.',
     '- effectAction: only the text starting with Effect:/Action: (blue cards). fr must start with "Effet : " or "Action : ".',
     '- description: keep the French concise (same rules, no padding words) so it fits the card at its normal size, especially when the card also has icon rows.',
@@ -162,7 +175,8 @@ function buildSystemPrompt() {
     '- Requirements: "Nécessite 3 tuiles Océan.", "Nécessite au moins 4% d\'oxygène.", "Nécessite 3 badges Science.", "La température doit être de +4°C ou plus.", "La température doit être de -12°C ou moins.", "Nécessite que Vénus soit à 6% ou plus."',
     '- Terms: tag = badge; building = Construction; space = Espace; power/energy tag = Énergie; event = Événement; greenery = Forêt; city = Cité; ocean = Océan; TR = NT; MC/megacredits = M€ (written "2 M€"); VP = PV; "here"/"on this card" = "sur cette carte"; ANY = N\'IMPORTE QUEL(LE); EACH OPPONENT = CHAQUE ADVERSAIRE; standard resource = ressource standard.',
     '- Never use: verdure, indicateur, symbole (for a tag), Bâtiment, Spatial, crans, VP, MC.',
-    '- Tag names are capitalised after "badge": badge Plante, badge Microbe, badge Science, badge Jovien, badge Terre, badge Vénus, badge Espace, badge Construction, badge Énergie, badge Animal.',
+    '- Tag names are capitalised after "badge" and stay singular even when "badges" is plural: badge Plante, badge Microbe, badge Science, badge Jovien, badge Terre, badge Vénus, badge Espace, badge Construction, badge Énergie, badge Animal; "3 badges Science" (never "Sciences"). In requirements only, the official cards write "badge Microbes" and "badge Animaux".',
+    '- Percentages and degrees are glued to the number: "6%", "-10°C". Global parameters are lowercase inside a sentence: "l\'oxygène", "d\'oxygène", "la température".',
     '- Resources take the plural: "Gagnez 2 titanes", "4 aciers", "3 chaleurs", "2 énergies", "2 plantes".',
     '- "When you play a X tag" -> "Lorsque vous jouez un badge X". "Remove N resources here" -> "Retirez N ressources de cette carte". "Spend N energy" -> "Dépensez N énergies". Keep uppercase emphasis from the source.',
     '- French typography: a space before ":" (Effet : , Action : ).',
@@ -416,7 +430,7 @@ function sanitize(f) {
     (Array.isArray(r.icons) ? r.icons : []).forEach(function (i) {
       if (ICONS.indexOf(i) >= 0) icons.push(i); else out.ignored.push({ what: 'icône de prérequis ' + i, why: 'absente du catalogue du site' });
     });
-    out.requirement = { mode: r.mode === 'max' ? 'max' : 'min', valueText: String(r.valueText || ''), icons: icons, source: String(r.source || '') };
+    out.requirement = { mode: r.mode === 'max' ? 'max' : 'min', valueText: frFix(String(r.valueText || '')), icons: icons, source: String(r.source || '') };
   }
   if (f.vp && typeof f.vp === 'object') {
     out.vp = { kind: ['fixed', 'per_resource', 'negative'].indexOf(f.vp.kind) >= 0 ? f.vp.kind : 'other',
@@ -999,7 +1013,7 @@ function collectEdits() {
     req: f.requirement && $('imp-req-on') && $('imp-req-on').checked ? { mode: f.requirement.mode, icons: f.requirement.icons, valueText: g('imp-req-val') } : null,
     vp: f.vp && $('imp-vp-on') && $('imp-vp-on').checked ? f.vp : null,
     art: f.artBox && $('imp-art-on') && $('imp-art-on').checked ? cropArt(f.artBox) : null,
-    effect: f.effectAction ? g('imp-effect') : '', description: g('imp-desc'), flavor: g('imp-flavor'),
+    effect: frFix(f.effectAction ? g('imp-effect') : ''), description: frFix(g('imp-desc')), flavor: g('imp-flavor'),
     body: f.body.length && $('imp-body-on') && $('imp-body-on').checked ? f.body : []
   };
 }
@@ -1063,10 +1077,11 @@ function buildCardInner(e) {
     d.data = e.description.replace(/(\d) (?=\S)/g, '$1\u00a0');
     // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
     var vpPreset = (blockDefaults.VPs || [])[0];
-    if (vpDrawn(e.vp) && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 12);
-    // Description centrée (Julien), dans toute la zone libre : jusqu'au bord de la carte, ou jusqu'à la pastille PV.
+    if (vpDrawn(e.vp) && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 24);
+    // Description centrée (Julien), dans toute la zone libre : jusqu'au bord de la carte, ou jusqu'à la pastille PV
+    // sans la toucher (session 4, point 107).
     if (d.justify === 'left') {
-      var right = vpDrawn(e.vp) && vpPreset ? Math.min(726, vpPreset.x - 12) : 726;
+      var right = vpDrawn(e.vp) && vpPreset ? Math.min(726, vpPreset.x - 24) : 726;
       d.width = Math.max(d.width, right - d.x);
       d.justify = 'center'; d.x = Math.round(d.x + d.width / 2);
       balanceCentered(d);
@@ -1246,6 +1261,60 @@ function finishCreate(e) {
   if (report.length) lines.push(report.join(' · '));
   if (!e.artPlaced) lines.push('Pense à ajouter l’illustration générée avec le prompt.');
   showBanner(lines.join(' '));
+  try { findEcarts(); renderEcarts(); } catch (err) { console.warn('Écarts de texte :', err); }
+}
+
+// ---------- Écarts de texte (session 4, point 106) ----------
+// La carte importée garde son texte tel qu'il est écrit. L'éditeur compare ce texte à la description qu'il écrit lui-même
+// avec les tournures officielles, phrase par phrase, et propose chaque écart : Appliquer / Ignorer / Tout appliquer.
+// Seulement pour une carte importée, jamais pour un texte tapé à la main.
+var ecarts = [];
+function plainFr(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9%+-]+/g, ' ').trim(); }
+function sentencesOf(t) { return String(t || '').replace(/\u00a0/g, ' ').split(/\n+|(?<=\.)\s+/).map(function (x) { return x.trim().replace(/\.$/, ''); }).filter(Boolean); }
+function findEcarts() {
+  ecarts = [];
+  var r = window.TMErgo && TMErgo.roles ? TMErgo.roles() : {}, d = r.description ? aLayers[r.description] : null;
+  if (!d || !d.data || !TMErgo.generateDescription) return;
+  var imp = sentencesOf(d.data), off = sentencesOf(TMErgo.generateDescription()), used = [];
+  off.forEach(function (o) {
+    var po = plainFr(o); if (!po || imp.some(function (i) { return plainFr(i) === po; })) return;
+    var ow = po.split(' ').filter(function (w) { return w.length > 2; }), best = null;
+    imp.forEach(function (i) {
+      if (used.indexOf(i) >= 0) return;
+      var iw = plainFr(i).split(' ').filter(function (w) { return w.length > 2; });
+      var common = ow.filter(function (w) { return iw.indexOf(w) >= 0; }).length, sc = common / Math.max(1, Math.max(ow.length, iw.length));
+      if (sc >= 0.34 && (!best || sc > best.sc)) best = { i: i, sc: sc };
+    });
+    if (best) { used.push(best.i); ecarts.push({ from: best.i, to: o }); }
+  });
+}
+function applyEcart(k) {
+  var x = ecarts[k], r = TMErgo.roles(), d = r.description ? aLayers[r.description] : null; if (!x || !d) return;
+  var t = d.data.replace(/\u00a0/g, ' '), at = t.indexOf(x.from);
+  if (at >= 0) d.data = (t.slice(0, at) + x.to + t.slice(at + x.from.length)).replace(/(\d) (?=\S)/g, '$1\u00a0');
+  ecarts.splice(k, 1);
+}
+function renderEcarts() {
+  var box = $('imp-ecarts');
+  if (!ecarts.length) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement('div'); box.id = 'imp-ecarts'; document.body.appendChild(box); }
+  var h = ['<div class="ie-head"><b>⚠ ' + ecarts.length + ' écart' + (ecarts.length > 1 ? 's' : '') + ' de texte</b> avec les tournures officielles' +
+    ' <button type="button" class="btn btn-g" data-ie="all">Tout appliquer</button> <button type="button" class="btn btn-g" data-ie="close" title="Fermer">✕</button></div>'];
+  ecarts.forEach(function (x, k) {
+    h.push('<div class="ie-row"><div><span class="ie-lab">Carte :</span> ' + esc(x.from) + '</div><div><span class="ie-lab">Officiel :</span> ' + esc(x.to) + '</div>' +
+      '<div><button type="button" class="btn btn-g" data-ie="ok" data-k="' + k + '">Appliquer</button> <button type="button" class="btn btn-g" data-ie="no" data-k="' + k + '">Ignorer</button></div></div>');
+  });
+  box.innerHTML = h.join('');
+  box.onclick = function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var a = b.getAttribute('data-ie'), k = Number(b.getAttribute('data-k'));
+    if (a === 'all') { while (ecarts.length) applyEcart(0); }
+    else if (a === 'ok') applyEcart(k);
+    else if (a === 'no') ecarts.splice(k, 1);
+    else if (a === 'close') ecarts = [];
+    if (a !== 'no' && a !== 'close') { try { drawProject(); saveToHistory(); } catch (e2) {} }
+    renderEcarts();
+  };
 }
 function showBanner(text) {
   var b = $('imp-banner');
@@ -1294,7 +1363,7 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 // Exposé pour les tests
-window.TMImport = { sanitize: sanitize, buildCard: buildCard, templateKey: templateKey, placeArt: placeArt, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt,
+window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, buildCard: buildCard, templateKey: templateKey, placeArt: placeArt, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt,
   buildSchema: buildSchema, renderReview: function (f) { st.fiche = sanitize(f); renderReview(); showStep('review'); $('imp-overlay').classList.remove('hidden'); },
   collectEdits: collectEdits, onCreate: onCreate,
   // Partagé avec le bouton « Équilibrage de la carte » (même clé, même modèle, même compteur de coût).

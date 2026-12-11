@@ -101,7 +101,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -143,8 +143,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 390,
-      "x": 315,
+      "width": 394,
+      "x": 309,
       "y": 810
      },
      "id": "dragdropdiv6",

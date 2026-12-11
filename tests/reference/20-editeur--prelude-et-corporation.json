@@ -267,6 +267,7 @@
        "n": 1,
        "neg": false,
        "o": 1797000000084010,
+       "psg": "",
        "row": "pos"
       },
       "element": "resources/steel",
@@ -652,6 +653,7 @@
        "n": 1,
        "neg": false,
        "o": 1797000000035004,
+       "psg": "",
        "row": "pos"
       },
       "element": "resources/steel",

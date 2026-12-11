@@ -44,7 +44,9 @@ var AST_RULES = {
     { t: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE" }, { t: "SUR LA ZONE RÉSERVÉE" }, { t: "SUR MARS" },
     { t: "SUR UNE ZONE SANS BONUS DE PLACEMENT" } ],
   colony: [ { t: "ELLE PEUT ÊTRE PLACÉE SUR UNE TUILE COLONIE OÙ VOUS AVEZ DÉJÀ UNE COLONIE", m: "sentence" } ],
-  tag: [ { t: "Y COMPRIS LES ÉVÉNEMENTS" }, { t: "possédé par vos ADVERSAIRES", m: "owner", label: "POSSÉDÉS PAR VOS ADVERSAIRES" }, { t: "Y COMPRIS CELUI-CI" } ],
+  tag: [ { t: "Y COMPRIS LES ÉVÉNEMENTS" }, { t: "possédé par vos ADVERSAIRES", m: "owner", label: "POSSÉDÉS PAR VOS ADVERSAIRES" }, { t: "Y COMPRIS CELUI-CI" }, { t: "SAUF CELUI-CI" } ],
+  // Session 4, point 123 : pastille « Projets standards ».
+  sp: [ { t: "SAUF VENTE DE BREVETS" } ],
   card: [
     { t: "TOUS VOS ADVERSAIRES PIOCHENT 1 CARTE", m: "sentence" }, { t: "JOUEZ UNE CARTE DE VOTRE MAIN, EN IGNORANT LES PRÉREQUIS GLOBAUX", m: "sentence" },
     { t: "REPRENEZ EN MAIN 1 DE VOS CARTES VERTES OU BLEUES JOUÉES", m: "sentence" } ],
@@ -69,6 +71,7 @@ function astKind(t) {
     return "tile";
   }
   if (c === "tags") return "tag";
+  if (s === "standard_projects") return "sp";
   if (s === "card") return "card";
   if (s === "cathedral") return "cathedral";
   if (CARD_RES[s]) return "cardres";

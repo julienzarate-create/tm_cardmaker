@@ -25,7 +25,7 @@ var I18N = {
     btn_new: "＋ Nouvelle carte",
     search_placeholder: "🔎 Rechercher un élément (océan, acier…)", search_none: "Aucun élément trouvé.", search_clear: "Effacer la recherche",
     sec_file: "Fichier", sec_tags: "Badges", sec_vps: "Points de victoire",
-    sec_parties: "Partis", sec_resources: "Ressources", sec_tiles: "Tuiles",
+    sec_parties: "Partis", sec_extensions: "Extensions", sec_resources: "Ressources", sec_tiles: "Tuiles",
     sec_tools: "Texte & outils", sec_requisites: "Prérequis",
     sec_global: "Paramètres globaux", sec_misc: "Divers", sec_templates: "Modèles",
     file_save: "💾 Sauvegarder", file_open: "📂 Ouvrir projet", file_export: "📦 Exporter projet",

@@ -30,7 +30,13 @@ function payNote(l, may) {
   if (may) return p === "steel" ? " (vous pouvez utiliser l’acier)" : p === "titanium" ? " (vous pouvez utiliser le titane)" : " (vous pouvez utiliser l’acier et le titane)";
   return p === "steel" ? " (l’acier peut être utilisé)" : p === "titanium" ? " (le titane peut être utilisé)" : " (l’acier et le titane peuvent être utilisés)";
 }
-function isMiscAct(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "award"); }
+// Symboles Divers lus par la description sans être des icônes à quantité : récompense, objectif, échange (session 4, point 125).
+var MISC_ACT = { award: 1, milestone: 1, swap_arrows: 1 };
+function isMiscAct(l) { return !!(l && l.type === "block" && cat(l) === "misc" && MISC_ACT[src(l)]); }
+function isSwap(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "swap_arrows"); }
+function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && cat(l) === "resources"); }
+// Règle fan (session 4, point 114) : reculer une piste globale ne donne pas son bonus, et un bonus déjà obtenu ne se regagne pas.
+var GP_BACK_RULE = "Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné";
 function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
 // Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
 function tileNoun(l, n) {
@@ -142,16 +148,29 @@ function clauseBase0(l, nOverride) {
   if (l.type === "production") { var p = prodSentence(l); return p ? { imp: p, inf: low(p).replace(/^augmentez/, "augmenter").replace(/^diminuez/, "diminuer").replace(/\. Augmentez/, ", et augmenter") } : null; }
   var c = cat(l), s = src(l), n = nOverride || nOf(l), neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg;
   if (s === "delegate") { var dl = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dl + " dans n’importe quel parti", inf: "placer " + dl + " dans n’importe quel parti" }; }
-  // Plaque « RÉCOMPENSE » (Vitor, Committee Representative), point 63.
-  if (c === "misc" && s === "award") return { imp: "Financez gratuitement une récompense", inf: "financer gratuitement une récompense" };
+  // Plaque « RÉCOMPENSE » et « Objectif » seuls (session 4, point 125) : en plus de la limite de 3.
+  if (c === "misc" && s === "award") return { imp: "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées", inf: "financer une récompense encore libre, même si 3 récompenses ont déjà été financées" };
+  if (c === "misc" && s === "milestone") return { imp: "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés", inf: "valider un objectif encore libre, même si 3 objectifs ont déjà été validés" };
+  // Échange seul : passer son tour (point 125).
+  if (c === "misc" && s === "swap_arrows") return { imp: "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour)", inf: "passer votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour)" };
+  // Colonies (points 119 et 121).
+  if (s === "colony_plus1") return { imp: "Progressez TOUTES les tuiles Colonie de " + n, inf: "progresser TOUTES les tuiles Colonie de " + n };
+  if (s === "merchant_fleet") { var fm = n > 1 ? n + " flottes de commerce" : "1 flotte de commerce"; return { imp: "Gagnez " + fm, inf: "gagner " + fm }; }
   // Cathédrale (St. Joseph of Cupertino Mission), point 62.
   if (s === "cathedral" && !neg) { var ct = n > 1 ? n + " Cathédrales dans des Cités" : "une Cathédrale dans une Cité"; return { imp: "Construisez " + ct, inf: "construire " + ct }; }
   if (c === "resources" || s === "megacredit") {
     var q = qtyL(l, n) + payNote(l);
     // Session 2, point 82 : NT précédé d'un « − » = « Diminuez votre NT de N » (formule officielle).
     if (s === "TR") return neg ? { imp: "Diminuez votre NT de " + n, inf: "diminuer votre NT de " + n } : { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
+    // Badge en coin d'une ressource de carte (session 4, point 117) : « sur une carte Jovien ».
+    var coin = l._sm && l._sm.sub && (CARD_RES[s] || s === "wild" || s === "diverse") ? "une carte " + tagName(l._sm.sub) : "";
+    if (coin && (s === "wild" || s === "diverse")) q = n + (n > 1 ? " ressources" : " ressource");
+    // Carte défaussée (point 124) : « Défaussez une carte ».
+    if (neg && s === "card" && !other) { var dc = n > 1 ? n + " cartes" : "une carte"; return { imp: "Défaussez " + dc, inf: "défausser " + dc }; }
+    if (neg && coin) return { imp: "Retirez " + q + " d’" + coin, inf: "retirer " + q + " d’" + coin };
     if (neg) return other ? { imp: "Retirez jusqu’à " + q + " à n’importe quel joueur", inf: "retirer jusqu’à " + q + " à n’importe quel joueur" }
       : CARD_RES[s] ? { imp: "Retirez " + q + " de cette carte", inf: "retirer " + q + " de cette carte" } : { imp: "Perdez " + q, inf: "perdre " + q };
+    if (coin) return { imp: "Ajoutez " + q + " sur " + coin, inf: "ajouter " + q + " sur " + coin };
     // Cartes en fond rouge : ce sont tous vos adversaires qui piochent (Sponsored Academies, point 7).
     if (s === "card" && other) return { imp: "Tous vos ADVERSAIRES piochent " + (n > 1 ? n + " cartes" : "1 carte"), inf: "faire piocher " + (n > 1 ? n + " cartes" : "1 carte") + " à tous vos ADVERSAIRES" };
     if (s === "card") { var cd = (n > 1 ? n + " cartes" : "une carte") + cardSub(l, n); return { imp: "Piochez " + cd, inf: "piocher " + cd }; }
@@ -171,6 +190,8 @@ function clauseBase0(l, nOverride) {
   }
   if (c === "globalparameters") {
     var g = s === "oxygen" ? "l’oxygène" : s === "temperature" ? "la température" : "Vénus";
+    // Signe moins (point 114) : la piste recule ; la règle fan est ajoutée à la fin de la description.
+    if (neg) return { imp: "Diminuez " + g + " de " + n, inf: "diminuer " + g + " de " + n };
     return { imp: "Augmentez " + g + " de " + n, inf: "augmenter " + g + " de " + n };
   }
   return null;
@@ -178,32 +199,71 @@ function clauseBase0(l, nOverride) {
 function prodSentence(box) {
   var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
   if (!mem.length) return "";
+  // « OU » dans la boîte (session 4, point 116, Lunar Exports) : « Augmentez votre production de plantes de 2 ou votre production de M€ de 5 ».
+  if (mem.some(isOrL)) {
+    var runs = [[]]; mem.forEach(function (l) { if (isOrL(l)) runs.push([]); else runs[runs.length - 1].push(l); });
+    var out = "", lv = "";
+    runs.filter(function (r) { return r.length; }).forEach(function (r) { var t = prodSentenceOf(box, r); if (!t) return; out = out ? orJoin(out, lv, t) : t; lv = t.split(" ")[0]; });
+    return out;
+  }
+  return prodSentenceOf(box, mem);
+}
+function prodSentenceOf(box, mem) {
   function prodOf(l, own) {
     var s = src(l), of = PROD_OF[s] || ("de " + (RES_FR[s] ? RES_FR[s][1] : s)), n = xOf(l) || nOf(l);
     return applyAst(l, { imp: (l.obg && !own ? "n’importe quelle production " : "votre production ") + of + " de " + n, inf: "" }).imp;
   }
+  // Après le « / » : badges, tuiles (point 115) ou pastille Génération (point 128).
+  function perOf(tg) {
+    var tags = tg.filter(function (l) { return cat(l) === "tags"; });
+    if (tags.length) return tagPerPhrase(tags);
+    if (tg.some(function (l) { return src(l) === "generation"; })) return GEN_PER;
+    return perPhrase(tg);
+  }
   // Une rangée -> { fixed : « votre production de M€ de 1 », per : « votre production d'acier de 1 pour chaque badge… » }
   function part(list, own, row) {
-    var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
+    var main = list.filter(function (l) { return !perItem(l); }), tg = list.filter(perItem);
     var per = tg.length ? perSet(box, row, main) : [];
     var fixed = main.filter(function (l) { return per.indexOf(l) < 0; });
-    return { fixed: joinFr(fixed.map(function (l) { return prodOf(l, own); })), per: tg.length ? joinFr(per.map(function (l) { return prodOf(l, own); })) + tagPerPhrase(tg) : "" };
+    return { fixed: joinFr(fixed.map(function (l) { return prodOf(l, own); })), per: tg.length ? (joinFr(per.map(function (l) { return prodOf(l, own); })) || "votre production") + perOf(tg) : "" };
   }
-  var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
-  var N = neg.length ? part(neg, false, "neg") : null, P = pos.length ? part(pos, true, "pos") : null, s1 = "", s2 = "";
+  // Session 4, point 113 : chaque icône porte son signe (− = baisse) ; les badges / tuiles du « / » suivent la ligne de leur ressource.
+  function rowOf(l) { return l._sm.row === "neg" ? "neg" : "pos"; }
+  // Un badge (ou une tuile) après le « / » suit les ressources de sa ligne ; seul dans sa ligne, il garde son propre signe.
+  var neg = mem.filter(function (l) {
+    if (!perItem(l)) return prodNeg(l);
+    var mn = mem.filter(function (m) { return !perItem(m) && rowOf(m) === rowOf(l); });
+    return mn.length ? mn.every(prodNeg) : prodNeg(l);
+  });
+  var pos = mem.filter(function (l) { return neg.indexOf(l) < 0; });
+  function split(list) { var a = list.filter(function (l) { return rowOf(l) === "neg"; }), b = list.filter(function (l) { return rowOf(l) !== "neg"; }); return [a, b]; }
+  function parts(list, own) {
+    var sp = split(list), fx = [], pr = [];
+    [["neg", sp[0]], ["pos", sp[1]]].forEach(function (r) { if (!r[1].length) return; var p0 = part(r[1], own, r[0]); if (p0.fixed) fx.push(p0.fixed); if (p0.per) pr.push(p0.per); });
+    return { fixed: joinFr(fx), per: joinFr(pr) };
+  }
+  var N = neg.length ? parts(neg, false) : null, P = pos.length ? parts(pos, true) : null, s1 = "", s2 = "";
   if (N) s1 = "Diminuez " + joinFr([N.fixed, N.per]);
   if (P) {
     // Production fixe et production « par badge » : deux phrases, comme Advanced Power Grid.
     if (P.fixed && P.per) { s1 += (s1 ? " et augmentez " : "Augmentez ") + P.fixed; s2 = "Augmentez " + P.per; }
-    else s1 += (s1 ? " et augmentez " : "Augmentez ") + (P.fixed || P.per);
+    else if (P.fixed || P.per) s1 += (s1 ? " et augmentez " : "Augmentez ") + (P.fixed || P.per);
   }
   return s2 ? s1 + ". " + s2 : s1;
 }
+// « … pour chaque génération » (session 4, point 128) : la génération en cours compte (génération 5 = 5 fois).
+var GEN_PER = " pour chaque génération jouée, y compris celle-ci";
 // Phrase du prérequis (formules des cartes officielles françaises).
 // Fond rouge sur une icône de la case = « en jeu » : tous les joueurs comptent (Rad-Suits, Martian Zoo…, point 25).
+// Session 4 (points 104, 105, 109, 110, 126) : tournures relevées dans les textes officiels français
+// (projet terraforming-mars, src/locales/fr) : « Nécessite 3 tuiles Océan », « Nécessite 3 tuiles Océan ou moins »,
+// « Nécessite que vous possédiez une tuile Forêt », « Nécessite au moins 2 Cités en jeu », « Nécessite 2 badges Science »,
+// « un badge Microbes », « un badge Animaux ».
+var REQ_TAG = { microbe: "Microbes", animal: "Animaux" };
+function reqTagName(s) { return REQ_TAG[s] || tagName(s); }
 function reqSentence() {
   var box = reqBoxLayer(); if (!box) return "";
-  var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], extra = [];
+  var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], own = [], extra = [];
   var most = isMax ? "au plus " : "au moins ";
   icons.forEach(function (l) {
     var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg;
@@ -214,15 +274,17 @@ function reqSentence() {
         else extra.push("Nécessite que vous ayez joué " + most + ev);   // point 24
         return;
       }
-      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : n + (n > 1 ? " badges " : " badge ") + tagName(s);
-      (red ? inPlay : need).push(tg);
+      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n > 1 ? n + " badges " : "un badge ") + reqTagName(s);
+      if (red) inPlay.push(tg.replace(/^un badge/, "1 badge"));
+      else if (isMax) extra.push("Vous devez posséder " + tg.replace(/^un badge/, "1 badge") + " au maximum");   // point 110
+      else need.push(tg);
       return;
     }
     // Prérequis en PV (session 2, point 10) : seuls les PV fixes comptent.
     if (c === "VPs") { extra.push(isMax ? "Nécessite d’avoir " + vpValue(l) + " PV FIXES ou moins sur vos cartes jouées" : "Nécessite au moins " + vpValue(l) + " PV FIXES sur vos cartes jouées"); return; }
     if (l.type === "production") {
-      var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags"; })[0];
-      if (m) need.push("une production " + (PROD_OF[src(m)] || "de " + src(m)));
+      var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags" && !isOrL(x); })[0];
+      if (m) extra.push("Nécessite une production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + nOf(m) + (isMax ? " ou moins" : ""));   // point 105
       return;
     }
     if (c === "globalparameters") {
@@ -232,26 +294,38 @@ function reqSentence() {
       else extra.push("Vénus doit être de " + v + "% ou " + (isMax ? "moins" : "plus"));
       return;
     }
+    // Pastille « Gen N » (point 126).
+    if (s === "generation") { extra.push("Nécessite que la partie soit à la génération " + genValue(l) + " ou " + (isMax ? "moins" : "plus")); return; }
     if (c === "parties") { extra.push("Le parti " + (PARTY_FR[s] || cap(s)) + " doit être au pouvoir"); return; }
     if (s === "chairman") { extra.push("Vous devez être Président"); return; }
     if (s === "party_leader") { need.push(n > 1 ? n + " chefs de parti" : "un chef de parti"); return; }
     if (s === "delegate") { need.push(n > 1 ? n + " délégués" : "un délégué"); return; }
     if (c === "tiles") {
+      // Océans : on les compte tous, sans propriétaire (« Nécessite 3 tuiles Océan », « … ou moins »).
+      if (s === "ocean") { extra.push("Nécessite " + (n > 1 ? n + " tuiles Océan" : "une tuile Océan") + (isMax ? " ou moins" : "")); return; }
       var tl = null;
-      if (TILE_FR[s]) tl = red ? n + (n > 1 ? " tuiles " : " tuile ") + TILE_FR[s] : (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
+      if (red && (s === "city" || s === "off-world_city")) tl = n + (n > 1 ? " Cités" : " Cité");
+      else if (TILE_FR[s]) tl = red ? n + (n > 1 ? " tuiles " : " tuile ") + TILE_FR[s] : (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
       else if (s === "colony" || s === "colony_tile") tl = red ? n + (n > 1 ? " colonies" : " colonie") : (n > 1 ? n + " colonies" : "une colonie");
       else if (s === "city_or_special") tl = n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : (red ? "1" : "une") + " TUILE SPÉCIALE OU CITÉ";
       else if (s !== "empty") tl = red ? n + (n > 1 ? " tuiles spéciales" : " tuile spéciale") : (n > 1 ? n + " de ces tuiles" : "cette tuile");
-      if (tl) (red ? inPlay : need).push(tl);
+      if (!tl) return;
+      if (red) inPlay.push(tl);
+      else if (isMax) extra.push("Vous devez posséder " + tl.replace(/^une /, "1 ") + " au maximum");
+      else own.push(tl);
       return;
     }
-    if (s === "TR") { need.push("un NT d’au moins " + n); return; }
+    // NT (point 109) : « Votre NT doit être de N ou moins ».
+    if (s === "TR") { if (isMax) extra.push("Votre NT doit être de " + n + " ou moins"); else need.push("un NT d’au moins " + n); return; }
     // Types de ressources différentes (Diversity Support, point 37)
     if (s === "diverse") { extra.push(isMax ? "Nécessite que vous possédiez au plus " + n + " types de ressources différentes" : "Nécessite que vous possédiez " + n + " types de ressources différentes"); return; }
-    need.push(qty(n, s));
+    // Ressources possédées (point 104) : « Nécessite que vous possédiez 4 plantes ».
+    if (isMax) extra.push("Vous devez posséder " + qty(n, s) + " au maximum");
+    else own.push(qty(n, s));
   });
   var out = [];
   if (need.length) out.push(isMax ? "Nécessite d’avoir au plus " + joinFr(need) : "Nécessite " + joinFr(need));
+  if (own.length) out.push("Nécessite que vous possédiez " + joinFr(own));
   if (inPlay.length) out.push("Nécessite " + most + joinFr(inPlay) + " en jeu");
   return out.concat(extra);
 }
@@ -320,9 +394,14 @@ function linkZone(lk, cands) {
     Lm = []; for (var i = left.length - 1; i >= 0; i--) { if (Lm.length && sameKey(left[i]) !== sameKey(Lm[0])) break; Lm.unshift(left[i]); }
     // Après : une tuile, une suite de badges, ou « ressources différentes ».
     Rm = []; var f = right[0] ? cat(right[0]) : "";
-    if (f === "tiles") Rm.push(right[0]);
+    if (f === "tiles") { Rm.push(right[0]); for (var j0 = 1; j0 < right.length && cat(right[j0]) === "tiles" && src(right[j0]) === src(right[0]); j0++) Rm.push(right[j0]); }
     else if (f === "tags") for (var j = 0; j < right.length && cat(right[j]) === "tags"; j++) Rm.push(right[j]);
-    else if (right[0] && src(right[0]) === "diverse") Rm.push(right[0]);
+    else if (right[0] && (src(right[0]) === "diverse" || src(right[0]) === "generation")) Rm.push(right[0]);
+    // « boîte de production / Gen » (session 4, point 128) : la boîte juste avant le « / » compte.
+    if (right[0] && src(right[0]) === "generation" && !Lm.length) {
+      var pl = free.filter(function (l) { var c = cx(l); return l.type === "production" && c < cxl && c > lo; }).sort(function (a, b) { return a.x - b.x; });
+      if (pl.length) Lm.push(pl[pl.length - 1]);
+    }
   } else { Lm = left; Rm = right; }
   ids().map(L).forEach(function (l) { if (l && l._zone && l._zone.k === id && zoneItem(l)) (l._zone.s === "R" ? Rm : Lm).push(l); });
   function uniq(a) { return a.filter(function (x, k) { return a.indexOf(x) === k; }).sort(function (p, q) { return p.x - q.x; }); }
@@ -486,13 +565,14 @@ function clauseRuns(items, form, glue) {
 }
 // Coût d'une action (à gauche de la flèche) : production qui baisse, ressources retirées, M€ dépensés (point 40 i, j).
 function actionCost(left) {
-  var spend = [], remove = [], prods = [];
+  var spend = [], remove = [], prods = [], discard = [];
   left.forEach(function (l) {
     if (l.type === "production") {
-      members(l).map(L).filter(function (m) { return cat(m) !== "tags"; }).forEach(function (m) { prods.push("votre production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + nOf(m)); });
+      members(l).map(L).filter(function (m) { return !perItem(m) && !isOrL(m); }).forEach(function (m) { prods.push("votre production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + nOf(m)); });
       return;
     }
     var s0 = src(l), q = qtyL(l, nOf(l));
+    if (s0 === "card" && !l.obg) { discard.push(nOf(l) > 1 ? nOf(l) + " cartes" : "une carte"); return; }   // point 124
     if (CARD_RES[s0]) {
       var r = astRule(l);
       remove.push(q + (r && r.m === "where" ? " de " + r.rule : l.obg ? " de n’importe quelle carte" : " de cette carte"));
@@ -502,6 +582,7 @@ function actionCost(left) {
   if (prods.length) parts.push("Diminuez " + joinFr(prods));
   if (spend.length) parts.push("Dépensez " + joinFr(spend));
   if (remove.length) parts.push("Retirez " + joinFr(remove));
+  if (discard.length) parts.push("Défaussez " + joinFr(discard));
   return parts.map(function (p, i) { return i ? low(p) : p; }).join(" et ");
 }
 function isMcL(l) { return !!(l && l.type === "block" && smKind(l) === "mc"); }
@@ -524,6 +605,13 @@ function rowText(rw) {
     var cost = "", clv = "";
     cruns.filter(function (r) { return r.length; }).forEach(function (r) { var t = actionCost(r); if (!t) return; cost = cost ? orJoin(cost, clv, t) : t; clv = t.split(" ")[0]; });
     return "Action : " + cost + (gain ? " pour " + gain : "");
+  }
+  // « ± N » (session 4, point 112, Adaptation Technology) : ajuster les prérequis des cartes jouées.
+  var pm = realR.filter(function (l) { return src(l) === "plus_minus"; })[0];
+  if (pm) {
+    var gps = left.filter(function (l) { return cat(l) === "globalparameters"; });
+    var which = gps.length === 1 ? ({ oxygen: "d’oxygène", temperature: "de température", venus: "de Vénus" })[src(gps[0])] : "globaux", pn = nOf(pm);
+    return "Effet : Vous pouvez ajuster les prérequis " + which + " des cartes que vous jouez de +" + pn + "/-" + pn;
   }
   // Effet « acier : + 1 M€ » (Rego Plastics, Advanced Alloys, PhoboLog, point 39)
   var only = realR.length === 1 ? realR[0] : null;
@@ -569,7 +657,14 @@ function rowText(rw) {
       if (pl0.obg && !pl1.obg) { pairNb = pl1; } else { pairNb = pl0; left = [pl1, pl0]; }
     }
     var l0 = left[0], c0 = cat(l0), s0 = src(l0);
-    if (c0 === "tiles" && (s0 === "empty" || s0 === "any_tile")) {
+    if (s0 === "standard_projects") {
+      // Session 4, point 123 (Standard Technology) : « Après avoir payé le coût d’un projet standard, sauf Vente de brevets, … ».
+      var spr = astRule(l0);
+      trig = "Après avoir payé le coût d’un projet standard" + (spr && /BREVETS/.test(spr.rule) ? ", sauf Vente de brevets" : "");
+    } else if (s0 === "generation") {
+      // Session 4, point 128 : « Gen : » = au début de chaque génération ; « Génération N : » = au début de la génération N.
+      trig = genValue(l0) ? "Au début de la génération " + genValue(l0) : "Au début de chaque génération";
+    } else if (c0 === "tiles" && (s0 === "empty" || s0 === "any_tile")) {
       // Tuile vide ou « ? » : n'importe quelle tuile (Adamas, Martian Natural Mechanics), session 2 point 61.
       trig = l0.obg ? "Lorsqu’une tuile est placée" : "Lorsque vous placez une tuile";
       if (l0._sm && l0._sm.sub === "moon") trig += " SUR LA LUNE";
@@ -579,7 +674,7 @@ function rowText(rw) {
         : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une TUILE SPÉCIALE OU CITÉ est placée" : "Lorsqu’une tuile spéciale est placée";
       else trig = "Lorsque vous placez " + tileNoun(l0, 1);
     }
-    else if (c0 === "globalparameters") trig = "Lorsque vous augmentez " + (s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus");
+    else if (c0 === "globalparameters") trig = "Lorsque vous " + (l0._sm && l0._sm.neg ? "diminuez " : "augmentez ") + (s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus");
     else if (s0 === "card") trig = l0._sm && (l0._sm.sub || l0._sm.cost) ? "Lorsque vous jouez une carte" + cardSub(l0, 1) : "Lorsque vous achetez une carte";
     else trig = "Lorsque vous gagnez " + qtyL(l0, nOf(l0));
     // Règle de placement de l'astérisque sur la tuile du déclencheur (« SUR UNE ZONE SANS BONUS DE PLACEMENT »).
@@ -633,6 +728,10 @@ function bodyClauses(rows) {
     skip = skip.concat(per);
   });
   list = list.filter(function (l) { return skip.indexOf(l) < 0; });
+  // Session 4, point 125 : « carte ⇄ carte » = échange d'une carte avec un autre joueur, qui choisit la carte qu'il donne.
+  for (var si = 1; si < list.length - 1; si++) {
+    if (isSwap(list[si]) && isCardL(list[si - 1]) && isCardL(list[si + 1])) list.splice(si - 1, 3, { type: "swapcards", n: nOf(list[si - 1]) });
+  }
   // Clauses dans l'ordre, avec les « OU » (point 27) et les paires « − … + … » (point 22) :
   // « − forêt + cité » -> « Retirez 1 de vos tuiles Forêt. Placez-y une tuile Cité » (Kaguya Tech) ;
   // « − microbe ✱ + 5 plantes » -> « Dépensez 1 microbe de N'IMPORTE QUELLE carte en votre possession pour gagner 5 plantes » (Soil Enrichment).
@@ -643,7 +742,17 @@ function bodyClauses(rows) {
   for (var k = 0; k < ents.length; k++) {
     var e = ents[k], l = e.l;
     if (isOrL(l)) { if (runs[runs.length - 1].length) runs.push([]); continue; }
+    if (l.type === "swapcards") {
+      var sc = l.n > 1 ? l.n + " cartes" : "une carte";
+      runs[runs.length - 1].push("Échangez " + sc + " de votre main contre " + sc + " de la main d’un autre joueur, qui choisit " + (l.n > 1 ? "les cartes qu’il vous donne" : "la carte qu’il vous donne"));
+      continue;
+    }
     var nx = ents[k + 1];
+    // Session 4, point 124 : « + carte − carte » = « Piochez une carte, puis défaussez une carte de votre main ».
+    if (isCardL(l) && isPlus(l) && !l.obg && nx && isCardL(nx.l) && nx.l._sm && nx.l._sm.neg && !nx.l.obg) {
+      var cp = clauseFor(l, e.n);
+      if (cp) { runs[runs.length - 1].push(cp.imp + ", puis défaussez " + (nx.n > 1 ? nx.n + " cartes" : "une carte") + " de votre main"); k++; continue; }
+    }
     if (l._sm && l._sm.neg && !l.obg && nx && isPlus(nx.l)) {
       var cn = clauseFor(nx.l, nx.n);
       if (cat(l) === "tiles" && cat(nx.l) === "tiles" && cn) {
@@ -651,6 +760,8 @@ function bodyClauses(rows) {
         runs[runs.length - 1].push(cn.imp.replace(/^Placez /, "Placez-y "));
         k++; continue;
       }
+      // « − carte + carte » (point 124) : « Défaussez une carte pour piocher une carte ».
+      if (cn && isCardL(l)) { runs[runs.length - 1].push("Défaussez " + (e.n > 1 ? e.n + " cartes" : "une carte") + " pour " + withPer(nx, cn).inf); k++; continue; }
       if (cn) {
         var s0 = src(l), cost = qtyL(l, e.n) + payNote(l);
         if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + r0.rule : " de cette carte"; }
@@ -675,7 +786,12 @@ function perPhrase(per) {
   var tg = per.filter(function (l) { return cat(l) === "tags"; });
   if (tg.length) return tagPerPhrase(tg);
   if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
+  if (src(per[0]) === "generation") return GEN_PER;
   var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
+  // Tuiles identiques posées à la suite après le « / » (session 4, point 115) : un groupe (« par groupe de 3 tuiles Océan »).
+  if (per.length > 1 && per.every(function (t3) { return src(t3) === s0; })) k = per.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
+  // Les Océans n'appartiennent à personne : ils se comptent toujours « en jeu ».
+  if (s0 === "ocean") return k > 1 ? " pour chaque groupe de " + k + " tuiles Océan en jeu" : " pour chaque tuile Océan en jeu";
   // « / tuile vide » : Hermetic Order of Mars ; « / tuile ? » : chacune de vos tuiles (points 61 et 64).
   if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles en votre possession" : " pour chaque tuile en votre possession";
   if (s0 === "empty") return red ? " pour chaque ZONE VIDE ADJACENTE À UNE TUILE" : " pour chaque ZONE VIDE ADJACENTE À VOS TUILES";
@@ -689,5 +805,7 @@ E.generateDescription = function () {
   var rows = topRows(), parts = reqSentence() || [];
   parts = parts.concat(bodyClauses(rows));
   var vs = vpSentence(); if (vs) parts.push(vs);
+  // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
+  if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);
   return parts.length ? parts.join(". ") + "." : "";
 };

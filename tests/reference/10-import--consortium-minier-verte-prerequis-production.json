@@ -103,7 +103,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -145,8 +145,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 396,
-      "x": 320,
+      "width": 392,
+      "x": 314,
       "y": 839
      },
      "id": "dragdropdiv6",
@@ -455,7 +455,7 @@
       "requirement": {
        "amount": null,
        "kind": "other_min",
-       "label": "Nécessite 1 titane",
+       "label": "Nécessite que vous possédiez 1 titane",
        "tag": null
       },
       "scaling": null,

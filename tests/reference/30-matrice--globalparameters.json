@@ -135,7 +135,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 141,
+     "_sw": 220,
      "height": 141,
      "name": "",
      "obg": true,
@@ -146,7 +146,7 @@
      "x": 303,
      "y": 733
     },
-    "description": "Augmentez l’oxygène de 1.",
+    "description": "Diminuez l’oxygène de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -572,7 +572,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 141,
+     "_sw": 220,
      "height": 141,
      "name": "",
      "params": "allimages allpreset",
@@ -581,7 +581,7 @@
      "x": 303,
      "y": 679
     },
-    "description": "Augmentez l’oxygène de 1.",
+    "description": "Diminuez l’oxygène de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -762,6 +762,7 @@
       "g": "pbmxj3ei3u931e",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -813,6 +814,7 @@
       "g": "pbmxj3ei4f367k",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -1007,7 +1009,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 42,
+     "_sw": 121,
      "height": 141,
      "name": "",
      "obg": true,
@@ -1018,7 +1020,7 @@
      "x": 353,
      "y": 733
     },
-    "description": "Augmentez la température de 1.",
+    "description": "Diminuez la température de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1444,7 +1446,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 42,
+     "_sw": 121,
      "height": 141,
      "name": "",
      "params": "allimages allpreset",
@@ -1453,7 +1455,7 @@
      "x": 353,
      "y": 679
     },
-    "description": "Augmentez la température de 1.",
+    "description": "Diminuez la température de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1634,6 +1636,7 @@
       "g": "pbmxj3eiagg3oc",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -1685,6 +1688,7 @@
       "g": "pbmxj3eib149iv",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -1879,7 +1883,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 220,
+     "_sw": 289,
      "height": 123,
      "name": "",
      "obg": true,
@@ -1890,7 +1894,7 @@
      "x": 269,
      "y": 733
     },
-    "description": "Augmentez Vénus de 1.",
+    "description": "Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2316,7 +2320,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 220,
+     "_sw": 289,
      "height": 123,
      "name": "",
      "params": "allimages allpreset",
@@ -2325,7 +2329,7 @@
      "x": 269,
      "y": 679
     },
-    "description": "Augmentez Vénus de 1.",
+    "description": "Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2506,6 +2510,7 @@
       "g": "pbmxj3eih2n417",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -2557,6 +2562,7 @@
       "g": "pbmxj3eihnv0g3",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,

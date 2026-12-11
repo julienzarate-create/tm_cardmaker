@@ -11,7 +11,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enw38nuwa",
+     "_rowA": "umxj3eo8jfmc5w",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20,7 +20,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3enw38nuwa",
+      "k": "umxj3eo8jfmc5w",
       "s": "L"
      },
      "height": 61,
@@ -71,7 +71,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enwo5lviv",
+     "_rowA": "umxj3eo944g0f3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -80,7 +80,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3enwo5lviv",
+      "k": "umxj3eo944g0f3",
       "s": "R"
      },
      "height": 78,
@@ -382,7 +382,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enx9f92tj",
+     "_rowA": "umxj3eo9p3sftc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -391,7 +391,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3enx9f92tj",
+      "k": "umxj3eo9p3sftc",
       "s": "L"
      },
      "height": 78,
@@ -442,7 +442,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enxu501ay",
+     "_rowA": "umxj3eoaau9yyy",
      "_sm": {
       "g": "",
       "n": 1,
@@ -451,7 +451,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3enxu501ay",
+      "k": "umxj3eoaau9yyy",
       "s": "R"
      },
      "height": 59,
@@ -743,7 +743,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -754,7 +754,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -789,7 +789,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -800,7 +800,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -819,36 +819,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3enuchzke",
+      "g": "pbmxj3eo6szag1",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "any_tile",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de any_tile de 1.",
+    "description": "Augmentez votre production pour chaque tuile en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production any_tile"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -874,36 +870,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3enuxlfxc",
+      "g": "pbmxj3eo7dedv0",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "any_tile",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de any_tile de 1.",
+    "description": "Diminuez votre production pour chaque tuile en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production any_tile"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1705,7 +1697,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une tuile Cité.",
+    "description": "Vous devez posséder 1 tuile Cité au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1716,7 +1708,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une tuile Cité",
+      "label": "Vous devez posséder 1 tuile Cité au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -1751,7 +1743,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 tuiles Cité.",
+    "description": "Nécessite que vous possédiez 2 tuiles Cité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1762,7 +1754,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "cities_own_min",
-      "label": "Nécessite 2 tuiles Cité",
+      "label": "Nécessite que vous possédiez 2 tuiles Cité",
       "tag": null
      },
      "valeur": 0,
@@ -1781,36 +1773,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "city",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de city de 1.",
+    "description": "Augmentez votre production pour chaque tuile Cité en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production city"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1836,36 +1824,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "city",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de city de 1.",
+    "description": "Diminuez votre production pour chaque tuile Cité en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production city"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1949,7 +1933,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enpvr8xig",
+     "_rowA": "umxj3eo2b85xqo",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1958,7 +1942,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3enpvr8xig",
+      "k": "umxj3eo2b85xqo",
       "s": "L"
      },
      "height": 59,
@@ -2011,7 +1995,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enqgg18m3",
+     "_rowA": "umxj3eo2w8ahum",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2020,7 +2004,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3enqgg18m3",
+      "k": "umxj3eo2w8ahum",
       "s": "R"
      },
      "height": 59,
@@ -2314,7 +2298,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enr1s7e7j",
+     "_rowA": "umxj3eo3h3ah14",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2323,7 +2307,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3enr1s7e7j",
+      "k": "umxj3eo3h3ah14",
       "s": "L"
      },
      "height": 55,
@@ -2374,7 +2358,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enrm8ko4i",
+     "_rowA": "umxj3eo42tcl8z",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2383,7 +2367,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3enrm8ko4i",
+      "k": "umxj3eo42tcl8z",
       "s": "R"
      },
      "height": 59,
@@ -2667,7 +2651,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une TUILE SPÉCIALE OU CITÉ.",
+    "description": "Vous devez posséder 1 TUILE SPÉCIALE OU CITÉ au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2678,7 +2662,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une TUILE SPÉCIALE OU CITÉ",
+      "label": "Vous devez posséder 1 TUILE SPÉCIALE OU CITÉ au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -2713,7 +2697,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 TUILES SPÉCIALES OU CITÉS.",
+    "description": "Nécessite que vous possédiez 2 TUILES SPÉCIALES OU CITÉS.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2724,7 +2708,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 TUILES SPÉCIALES OU CITÉS",
+      "label": "Nécessite que vous possédiez 2 TUILES SPÉCIALES OU CITÉS",
       "tag": null
      },
      "valeur": 0,
@@ -2743,36 +2727,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eno4w2gd",
+      "g": "pbmxj3eo0kskgg",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "city_or_special",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de city_or_special de 1.",
+    "description": "Augmentez votre production pour chaque TUILE SPÉCIALE OU CITÉ en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production city_or_special"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2798,36 +2778,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3enoprfgf",
+      "g": "pbmxj3eo15ony8",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "city_or_special",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de city_or_special de 1.",
+    "description": "Diminuez votre production pour chaque TUILE SPÉCIALE OU CITÉ en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production city_or_special"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3629,7 +3605,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une colonie.",
+    "description": "Vous devez posséder 1 colonie au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3640,7 +3616,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une colonie",
+      "label": "Vous devez posséder 1 colonie au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -3675,7 +3651,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 colonies.",
+    "description": "Nécessite que vous possédiez 2 colonies.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3686,7 +3662,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "colonies_own_min",
-      "label": "Nécessite 2 colonies",
+      "label": "Nécessite que vous possédiez 2 colonies",
       "tag": null
      },
      "valeur": 0,
@@ -3705,36 +3681,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eia2g3oc",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "colony",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 112,
-     "x": 357,
-     "y": 717
+     "width": 106,
+     "x": 384,
+     "y": 720
     },
-    "description": "Augmentez votre production de colony de 1.",
+    "description": "Augmentez votre production pour chaque colonie en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production colony"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3760,36 +3732,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eian49iv",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "colony",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 112,
-     "x": 382,
-     "y": 717
+     "width": 106,
+     "x": 411,
+     "y": 720
     },
-    "description": "Diminuez votre production de colony de 1.",
+    "description": "Diminuez votre production pour chaque colonie en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production colony"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3845,6 +3813,942 @@
        "other",
        0,
        "X colonie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "tiles/colony_plus1": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enpvr8xig",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enpvr8xig",
+      "s": "L"
+     },
+     "height": 59,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 118,
+     "x": 288,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 colony_plus1 pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "kind": "action",
+      "label": "action : 1 tuile colony plus1 → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enqgg18m3",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enqgg18m3",
+      "s": "R"
+     },
+     "height": 59,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 118,
+     "x": 430,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€ pour progresser TOUTES les tuiles Colonie de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 tuile colony plus1"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 tuile colony plus1",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 306,
+     "_ay": 733,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 168,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 215,
+     "x": 306,
+     "y": 733
+    },
+    "description": "Progressez TOUTES les tuiles Colonie de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 tuile colony plus1 retirée (0)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 tuile colony plus1 retirée (0)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 385,
+     "_ay": 683,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 168,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 168,
+     "x": 385,
+     "y": 683
+    },
+    "description": "Gagnez 1 acier. Progressez TOUTES les tuiles Colonie de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 tuile colony plus1"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 348,
+     "_ay": 708,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 168,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 168,
+     "x": 348,
+     "y": 708
+    },
+    "description": "Placez une tuile Cité. Progressez TOUTES les tuiles Colonie de 1. Gagnez 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 tuile colony plus1"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 18.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 329,
+     "_ay": 679,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 168,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 168,
+     "x": 329,
+     "y": 679
+    },
+    "description": "Progressez TOUTES les tuiles Colonie de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 tuile colony plus1"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enr1s7e7j",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enr1s7e7j",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 156,
+     "x": 278,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous placez cette tuile, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enrm8ko4i",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enrm8ko4i",
+      "s": "R"
+     },
+     "height": 59,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 118,
+     "x": 396,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous jouez un badge Science, progressez TOUTES les tuiles Colonie de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 tuile colony plus1"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "kind": "effect",
+      "label": "effet : 1 tuile colony plus1",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 151,
+     "_ay": 679,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 524,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 524,
+     "x": 151,
+     "y": 679
+    },
+    "description": "Progressez TOUTES les tuiles Colonie de 3.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 tuiles spéciales"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 168,
+     "x": 80,
+     "y": 300
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 306,
+     "_ay": 679,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 168,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 215,
+     "x": 306,
+     "y": 679
+    },
+    "description": "Progressez TOUTES les tuiles Colonie de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 tuile colony plus1 retirée (0)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 tuile colony plus1 retirée (0)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 40,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 658,
+     "y": 925
+    },
+    "description": "1 PV par tuile spéciale en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par tuile spéciale en votre possession",
+      "perUnit": 5,
+      "unit": "tuiles"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "height": 66,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 132,
+     "x": 265,
+     "y": 89
+    },
+    "description": "Vous devez posséder cette tuile au maximum.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Vous devez posséder cette tuile au maximum",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "height": 66,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 272,
+     "x": 202,
+     "y": 89
+    },
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 77,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3eno4w2gd",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "",
+      "row": "pos"
+     },
+     "_tileSrc": "colony_plus1",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 184,
+     "x": 345,
+     "y": 720
+    },
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": false,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 129,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3enoprfgf",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "-",
+      "row": "neg"
+     },
+     "_tileSrc": "colony_plus1",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 184,
+     "x": 372,
+     "y": 720
+    },
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 2,
+     "_auto": true,
+     "_ax": 309,
+     "_ay": 679,
+     "_bodyHeight": 84,
+     "_bodyWidth": 168,
+     "_defH": 84,
+     "_defW": 168,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "_sw": 209,
+     "_tileSrc": "colony_plus1",
+     "height": 84,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 209,
+     "x": 309,
+     "y": 679
+    },
+    "description": "Progressez TOUTES les tuiles Colonie de X.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X tuile colony plus1"
       ]
      ],
      "erreur": null,
@@ -4567,7 +5471,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une colonie.",
+    "description": "Vous devez posséder 1 colonie au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4578,7 +5482,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une colonie",
+      "label": "Vous devez posséder 1 colonie au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -4611,7 +5515,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 colonies.",
+    "description": "Nécessite que vous possédiez 2 colonies.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4622,7 +5526,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "colonies_own_min",
-      "label": "Nécessite 2 colonies",
+      "label": "Nécessite que vous possédiez 2 colonies",
       "tag": null
      },
      "valeur": 0,
@@ -4641,34 +5545,30 @@
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3enhwuvax",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "colony_tile",
-     "height": 97,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 194,
-     "x": 316,
-     "y": 717
+     "width": 184,
+     "x": 345,
+     "y": 720
     },
-    "description": "Augmentez votre production de colony_tile de 1.",
+    "description": "Augmentez votre production pour chaque colonie en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production colony_tile"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4694,34 +5594,30 @@
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3enih3ag5",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "colony_tile",
-     "height": 97,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 194,
-     "x": 341,
-     "y": 717
+     "width": 184,
+     "x": 372,
+     "y": 720
     },
-    "description": "Diminuez votre production de colony_tile de 1.",
+    "description": "Diminuez votre production pour chaque colonie en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production colony_tile"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5611,36 +6507,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eigan417",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "empty",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de empty de 1.",
+    "description": "Augmentez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production empty"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5666,36 +6558,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "empty",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de empty de 1.",
+    "description": "Diminuez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production empty"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6497,7 +7385,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une tuile Forêt.",
+    "description": "Vous devez posséder 1 tuile Forêt au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6508,7 +7396,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une tuile Forêt",
+      "label": "Vous devez posséder 1 tuile Forêt au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -6543,7 +7431,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 tuiles Forêt.",
+    "description": "Nécessite que vous possédiez 2 tuiles Forêt.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6554,7 +7442,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 tuiles Forêt",
+      "label": "Nécessite que vous possédiez 2 tuiles Forêt",
       "tag": null
      },
      "valeur": 0,
@@ -6573,36 +7461,32 @@
      "_bodyWidth": 169,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eiu3jcbq",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "greenery",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 100,
-     "x": 363,
-     "y": 717
+     "width": 95,
+     "x": 389,
+     "y": 720
     },
-    "description": "Augmentez votre production de greenery de 1.",
+    "description": "Augmentez votre production pour chaque tuile Forêt en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production greenery"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6628,36 +7512,32 @@
      "_bodyWidth": 169,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eiuotvmm",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "greenery",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 100,
-     "x": 388,
-     "y": 717
+     "width": 95,
+     "x": 416,
+     "y": 720
     },
-    "description": "Diminuez votre production de greenery de 1.",
+    "description": "Diminuez votre production pour chaque tuile Forêt en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production greenery"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7491,7 +8371,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une tuile Forêt.",
+    "description": "Vous devez posséder 1 tuile Forêt au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7502,7 +8382,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une tuile Forêt",
+      "label": "Vous devez posséder 1 tuile Forêt au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -7537,7 +8417,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 tuiles Forêt.",
+    "description": "Nécessite que vous possédiez 2 tuiles Forêt.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7548,7 +8428,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 tuiles Forêt",
+      "label": "Nécessite que vous possédiez 2 tuiles Forêt",
       "tag": null
      },
      "valeur": 0,
@@ -7567,36 +8447,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3einh9bmc",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de greenery_no_O2 de 1.",
+    "description": "Augmentez votre production pour chaque tuile Forêt en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production greenery_no_O2"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7622,36 +8498,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eio2xyaa",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de greenery_no_O2 de 1.",
+    "description": "Diminuez votre production pour chaque tuile Forêt en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production greenery_no_O2"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8417,7 +9289,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8428,7 +9300,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -8463,7 +9335,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8474,7 +9346,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -8493,36 +9365,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejp7bbd9",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "mars_space",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de mars_space de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production mars_space"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8548,36 +9416,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejps4nnd",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "mars_space",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de mars_space de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production mars_space"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9317,7 +10181,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9328,7 +10192,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -9361,7 +10225,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9372,7 +10236,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -9391,34 +10255,30 @@
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejvffl40",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 97,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 365,
-     "y": 717
+     "width": 91,
+     "x": 391,
+     "y": 720
     },
-    "description": "Augmentez votre production de mars_space_group3 de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production mars_space_group3"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9444,34 +10304,30 @@
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejw0pk8k",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 97,
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 390,
-     "y": 717
+     "width": 91,
+     "x": 418,
+     "y": 720
     },
-    "description": "Diminuez votre production de mars_space_group3 de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production mars_space_group3"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9525,6 +10381,942 @@
        "other",
        0,
        "X tuile mars space group3"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "tiles/merchant_fleet": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enw38nuwa",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enw38nuwa",
+      "s": "L"
+     },
+     "height": 59,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 60,
+     "x": 317,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 merchant_fleet pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "kind": "action",
+      "label": "action : 1 tuile merchant fleet → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enwo5lviv",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enwo5lviv",
+      "s": "R"
+     },
+     "height": 59,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 60,
+     "x": 459,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€ pour gagner 1 flotte de commerce."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 tuile merchant fleet"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 tuile merchant fleet",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 341,
+     "_ay": 733,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 145,
+     "x": 341,
+     "y": 733
+    },
+    "description": "Gagnez 1 flotte de commerce.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 tuile merchant fleet retirée (0)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 tuile merchant fleet retirée (0)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 423,
+     "_ay": 679,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 423,
+     "y": 679
+    },
+    "description": "Gagnez 1 acier et 1 flotte de commerce.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 tuile merchant fleet"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 386,
+     "_ay": 704,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 386,
+     "y": 704
+    },
+    "description": "Placez une tuile Cité. Gagnez 1 flotte de commerce et 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 tuile merchant fleet"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 18.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 367,
+     "_ay": 679,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 367,
+     "y": 679
+    },
+    "description": "Gagnez 1 flotte de commerce.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 tuile merchant fleet"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enx9f92tj",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enx9f92tj",
+      "s": "L"
+     },
+     "height": 78,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 79,
+     "x": 317,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous placez cette tuile, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3enxu501ay",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3enxu501ay",
+      "s": "R"
+     },
+     "height": 59,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 60,
+     "x": 425,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous jouez un badge Science, gagnez 1 flotte de commerce."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 tuile merchant fleet"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "kind": "effect",
+      "label": "effet : 1 tuile merchant fleet",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 262,
+     "_ay": 679,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 302,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 302,
+     "x": 262,
+     "y": 679
+    },
+    "description": "Gagnez 3 flottes de commerce.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 tuiles spéciales"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 80,
+     "y": 300
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 341,
+     "_ay": 679,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 145,
+     "x": 341,
+     "y": 679
+    },
+    "description": "Gagnez 1 flotte de commerce.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 tuile merchant fleet retirée (0)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 tuile merchant fleet retirée (0)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 76,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 77,
+     "x": 658,
+     "y": 907
+    },
+    "description": "1 PV par tuile spéciale en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par tuile spéciale en votre possession",
+      "perUnit": 5,
+      "unit": "tuiles"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "height": 66,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 67,
+     "x": 265,
+     "y": 89
+    },
+    "description": "Vous devez posséder cette tuile au maximum.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Vous devez posséder cette tuile au maximum",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "height": 66,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 142,
+     "x": 202,
+     "y": 89
+    },
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 77,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3enuchzke",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "",
+      "row": "pos"
+     },
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 390,
+     "y": 720
+    },
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": false,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 129,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3enuxlfxc",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "-",
+      "row": "neg"
+     },
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 417,
+     "y": 720
+    },
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0147058823529411,
+     "_auto": true,
+     "_ax": 344,
+     "_ay": 679,
+     "_bodyHeight": 92,
+     "_bodyWidth": 93,
+     "_defH": 92,
+     "_defW": 93,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "_sw": 138,
+     "_tileSrc": "merchant_fleet",
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 138,
+     "x": 344,
+     "y": 679
+    },
+    "description": "Gagnez X flottes de commerce.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X tuile merchant fleet"
       ]
      ],
      "erreur": null,
@@ -10271,7 +12063,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus une tuile Océan.",
+    "description": "Nécessite une tuile Océan ou moins.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10282,7 +12074,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus une tuile Océan",
+      "label": "Nécessite une tuile Océan ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -10347,36 +12139,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ej0bp2j3",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "ocean",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de ocean de 1.",
+    "description": "Augmentez votre production pour chaque tuile Océan en jeu.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production ocean"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -10402,36 +12190,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ej0wplxg",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "ocean",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de ocean de 1.",
+    "description": "Diminuez votre production pour chaque tuile Océan en jeu.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production ocean"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11233,7 +13017,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11244,7 +13028,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -11279,7 +13063,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11290,7 +13074,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -11309,36 +13093,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek1n8rm4",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_bio_fertilizer de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_bio_fertilizer"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11364,36 +13144,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek28lqwn",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_bio_fertilizer de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_bio_fertilizer"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12195,7 +13971,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12206,7 +13982,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -12241,7 +14017,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12252,7 +14028,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -12271,36 +14047,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek7vozsh",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_capital",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_capital de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_capital"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12326,36 +14098,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek8gvqua",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_capital",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_capital de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_capital"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -13157,7 +14925,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13168,7 +14936,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -13203,7 +14971,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13214,7 +14982,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -13233,36 +15001,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eke35ihp",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_commercial_district de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_commercial_district"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -13288,36 +15052,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekeo4jo7",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_commercial_district de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_commercial_district"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -14119,7 +15879,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14130,7 +15890,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -14165,7 +15925,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14176,7 +15936,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -14195,36 +15955,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elen1dm5",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_crater",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_crater de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_crater"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -14250,36 +16006,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elf8kq2t",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_crater",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_crater de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_crater"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -15081,7 +16833,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15092,7 +16844,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -15127,7 +16879,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15138,7 +16890,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -15157,36 +16909,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3enborm4t",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_dust_storm de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_dust_storm"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -15212,36 +16960,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3enc94a1v",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_dust_storm de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_dust_storm"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -16055,7 +17799,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16066,7 +17810,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -16101,7 +17845,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16112,7 +17856,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -16131,36 +17875,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eklaz8fo",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_ecological_zone de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_ecological_zone"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -16186,36 +17926,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eklvssew",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_ecological_zone de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_ecological_zone"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -17019,7 +18755,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17030,7 +18766,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -17065,7 +18801,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17076,7 +18812,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -17095,36 +18831,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3en5gkkqm",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_erosion",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_erosion de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_erosion"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -17150,36 +18882,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3en61xfu3",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_erosion",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_erosion de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_erosion"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -17993,7 +19721,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18004,7 +19732,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -18039,7 +19767,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18050,7 +19778,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -18069,36 +19797,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eksv0g3w",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_industrial_center de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_industrial_center"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -18124,36 +19848,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ektgnbs5",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_industrial_center de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_industrial_center"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -18969,7 +20689,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18980,7 +20700,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -19015,7 +20735,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19026,7 +20746,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -19045,36 +20765,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el0g8h3l",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_lava_flows de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_lava_flows"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -19100,36 +20816,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el11x5e4",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_lava_flows de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_lava_flows"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -19945,7 +21657,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19956,7 +21668,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -19991,7 +21703,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20002,7 +21714,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -20021,36 +21733,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elluqbxd",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_mining_area de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_mining_area"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -20076,36 +21784,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elmfwjq4",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_mining_area de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_mining_area"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -20921,7 +22625,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20932,7 +22636,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -20967,7 +22671,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20978,7 +22682,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -20997,36 +22701,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eltf0v6w",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_mohole_area de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_mohole_area"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -21052,36 +22752,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elu0xuvj",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_mohole_area de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_mohole_area"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -21897,7 +23593,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21908,7 +23604,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -21943,7 +23639,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21954,7 +23650,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -21973,36 +23669,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el81b47s",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_natural_preserve de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_natural_preserve"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -22028,36 +23720,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el8mkazk",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_natural_preserve de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_natural_preserve"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -22861,7 +24549,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22872,7 +24560,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -22907,7 +24595,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22918,7 +24606,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -22937,36 +24625,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3em01l83j",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_nuclear_zone de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_nuclear_zone"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -22992,36 +24676,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3em0m2i52",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_nuclear_zone de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_nuclear_zone"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -23835,7 +25515,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23846,7 +25526,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -23881,7 +25561,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23892,7 +25572,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -23911,36 +25591,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3em78d0cd",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_ocean_farm de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_ocean_farm"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -23966,36 +25642,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3em7tp7qw",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_ocean_farm de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_ocean_farm"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -24811,7 +26483,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24822,7 +26494,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -24857,7 +26529,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24868,7 +26540,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -24887,36 +26559,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emetcbq6",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_ocean_sanctuary de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_ocean_sanctuary"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -24942,36 +26610,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emfefvyp",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_ocean_sanctuary de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_ocean_sanctuary"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -25787,7 +27451,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25798,7 +27462,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -25833,7 +27497,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25844,7 +27508,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -25863,36 +27527,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emme9u80",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_oceanic_city de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_oceanic_city"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -25918,36 +27578,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emmzswei",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_oceanic_city de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_oceanic_city"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -26751,7 +28407,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26762,7 +28418,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -26797,7 +28453,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26808,7 +28464,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -26827,36 +28483,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emz8dwzd",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_restricted_area de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_restricted_area"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -26882,36 +28534,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emztz249",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_restricted_area de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_restricted_area"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -27713,7 +29361,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27724,7 +29372,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -27759,7 +29407,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27770,7 +29418,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -27789,36 +29437,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emt0p44i",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de sp_solar_farm de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_solar_farm"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -27844,36 +29488,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3emtl0b06",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de sp_solar_farm de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production sp_solar_farm"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -28675,7 +30315,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28686,7 +30326,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -28721,7 +30361,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28732,7 +30372,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -28751,36 +30391,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ej6j6wb0",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "special",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de special de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production special"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -28806,36 +30442,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ej74g3sw",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "special",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de special de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production special"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -29637,7 +31269,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29648,7 +31280,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -29683,7 +31315,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29694,7 +31326,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -29713,36 +31345,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejizvs70",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "special_antenna",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 371,
-     "y": 717
+     "width": 80,
+     "x": 397,
+     "y": 720
     },
-    "description": "Augmentez votre production de special_antenna de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production special_antenna"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -29768,36 +31396,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejjkyetg",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "special_antenna",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 396,
-     "y": 717
+     "width": 80,
+     "x": 424,
+     "y": 720
     },
-    "description": "Diminuez votre production de special_antenna de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production special_antenna"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -30599,7 +32223,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir au plus cette tuile.",
+    "description": "Vous devez posséder cette tuile au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30610,7 +32234,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus cette tuile",
+      "label": "Vous devez posséder cette tuile au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -30645,7 +32269,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite 2 de ces tuiles.",
+    "description": "Nécessite que vous possédiez 2 de ces tuiles.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30656,7 +32280,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 de ces tuiles",
+      "label": "Nécessite que vous possédiez 2 de ces tuiles",
       "tag": null
      },
      "valeur": 0,
@@ -30675,36 +32299,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 14,
+     "_rx": 77,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejcre0od",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tileSrc": "trade",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 112,
-     "x": 357,
-     "y": 717
+     "width": 106,
+     "x": 384,
+     "y": 720
     },
-    "description": "Augmentez votre production de trade de 1.",
+    "description": "Augmentez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production trade"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -30730,36 +32350,32 @@
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
      "_inReq": false,
-     "_rx": 79,
-     "_ry": 14,
+     "_rx": 129,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejdc7rmx",
       "n": 1,
       "neg": false,
+      "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tileSrc": "trade",
-     "height": 97,
+     "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 112,
-     "x": 382,
-     "y": 717
+     "width": 106,
+     "x": 411,
+     "y": 720
     },
-    "description": "Diminuez votre production de trade de 1.",
+    "description": "Diminuez votre production pour chaque tuile spéciale en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production trade"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],

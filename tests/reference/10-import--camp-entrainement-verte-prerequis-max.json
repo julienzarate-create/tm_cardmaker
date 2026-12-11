@@ -10,7 +10,7 @@
    "imp-desc": "L’oxygène doit être de 5 % ou moins.",
    "imp-flavor": "Se préparer à coloniser les lunes de Jupiter",
    "imp-req-on": true,
-   "imp-req-val": "max 5 %",
+   "imp-req-val": "max 5%",
    "imp-title": "Camp d'Entraînement",
    "imp-tpl": "green_small_bottom",
    "imp-vp-on": true
@@ -103,7 +103,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -133,7 +133,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "L’oxygène doit être de 5 % ou moins.",
+      "data": "L’oxygène doit être de 5% ou moins.",
       "font": "Pagella",
       "height": 28,
       "justify": "center",
@@ -145,8 +145,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 236,
-      "x": 320,
+      "width": 240,
+      "x": 314,
       "y": 770
      },
      "id": "dragdropdiv6",
@@ -259,21 +259,21 @@
      "calque": {
       "_appliedPreset": "Prérequis",
       "color": "#000000",
-      "data": "max 5 %",
+      "data": "max 5%",
       "font": "Prototype",
-      "height": 28,
+      "height": 30,
       "justify": "center",
       "lineSpace": 4,
       "params": "allimages color alltext allpreset",
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 117,
+      "width": 116,
       "x": 259,
-      "y": 132
+      "y": 133
      },
      "id": "dragdropdiv13",
-     "nom": "Texte:max 5 %"
+     "nom": "Texte:max 5%"
     },
     {
      "calque": {
@@ -405,7 +405,7 @@
    "modele": "green_small_bottom",
    "textes": {
     "cost": "8",
-    "description": "L’oxygène doit être de 5 % ou moins.",
+    "description": "L’oxygène doit être de 5% ou moins.",
     "effects": [],
     "flavor": "Se préparer à coloniser les lunes de Jupiter",
     "flavorId": "dragdropdiv8",

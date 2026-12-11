@@ -11,7 +11,7 @@
    "imp-effect": "Action : Ajoutez 1 animal sur cette carte.",
    "imp-flavor": "Cui-cui !",
    "imp-req-on": true,
-   "imp-req-val": "13 %",
+   "imp-req-val": "13%",
    "imp-title": "Oiseaux",
    "imp-tpl": "blue_normal",
    "imp-vp-on": true
@@ -104,7 +104,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -134,7 +134,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
+      "data": "Requiert 13% d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
       "font": "Pagella",
       "height": 25,
       "justify": "center",
@@ -368,7 +368,7 @@
      "calque": {
       "_appliedPreset": "Prérequis",
       "color": "#000000",
-      "data": "13 %",
+      "data": "13%",
       "font": "Prototype",
       "height": 30,
       "justify": "center",
@@ -377,12 +377,12 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 66,
+      "width": 62,
       "x": 233,
       "y": 133
      },
      "id": "dragdropdiv19",
-     "nom": "Texte:13 %"
+     "nom": "Texte:13%"
     },
     {
      "calque": {
@@ -568,7 +568,7 @@
    "modele": "blue_normal",
    "textes": {
     "cost": "10",
-    "description": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
+    "description": "Requiert 13% d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
     "effects": [
      "Action : Ajoutez 1 animal sur cette carte."
     ],

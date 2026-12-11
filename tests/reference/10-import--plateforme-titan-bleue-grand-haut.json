@@ -100,7 +100,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -609,7 +609,7 @@
    "Icônes de la carte",
    "Recréer les icônes avec les blocs du site",
    "Zone d’effet : → [ressource flotteur (badge Jovien)]",
-   "Zone d’effet : OU [ressource flotteur] → [flotte commerciale]",
+   "Zone d’effet : OU [ressource flotteur] → [commerce]",
    "Corps : [ressource flotteur (badge Jovien)] [ressource flotteur (badge Jovien)]",
    "Action",
    "Action: Add 1 floater to ANY JOVIAN CARD or spend 1 floater here to trade for free.",

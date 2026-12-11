@@ -88,7 +88,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 214
+     "y": 218
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -230,6 +230,7 @@
       "n": 2,
       "neg": false,
       "o": 1797000000021002,
+      "psg": "-",
       "row": "neg"
      },
      "element": "resources/power",
@@ -260,6 +261,7 @@
       "n": 5,
       "neg": false,
       "o": 1797000000035004,
+      "psg": "+",
       "row": "pos"
      },
      "element": "misc/megacredit",

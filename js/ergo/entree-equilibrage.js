@@ -42,8 +42,8 @@ function balItems0(l, ctx, opt) {
   function push(key, q, label, id) { out.push({ key: key, qty: q, label: label, id: id || idOf(l) }); }
   if (l.type === "production") {
     members(l).map(L).forEach(function (m) {
-      if (cat(m) === "tags") return;
-      var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? null : nOf(m), neg = m._sm.row === "neg", other = !!(m.obg || l.obg);
+      if (perItem(m) || isOrL(m)) return;
+      var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? null : nOf(m), neg = prodNeg(m), other = !!(m.obg || l.obg);
       var lab = "production " + (PROD_OF[src(m)] || src(m));
       if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
       if (n === null || !k || !B_HAS("prod_" + k)) { push("other", 0, lab + (n === null ? " de X" : ""), idOf(m)); return; }
@@ -149,7 +149,7 @@ E.balanceInput = function () {
       var tg = members(l).map(L).filter(function (m) { return cat(m) === "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; });
       if (!tg.length) return;
       var per = perSet(l, row);
-      scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (row === "neg" ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
+      scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
         per: tg, label: "production" + tagPerPhrase(tg) });
       l._balSkip = (l._balSkip || []).concat(per.map(idOf));
     });

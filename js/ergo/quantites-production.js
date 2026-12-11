@@ -6,7 +6,9 @@
 // ============================================================
 var _seq = 0;
 function nextO() { return Date.now() * 1000 + (++_seq % 1000); }
-var SM_MISC = Catalogue.table("qte", ["misc"]);    // symboles Divers qui se comptent (champ « qte » des fiches)
+var SM_MISC = Catalogue.table("qte", ["misc"]);
+Object.assign(SM_MISC, Catalogue.table("seul", ["misc"]));   // pastille « Projets standards » : lue comme une icône, sans quantité
+var SM_COIN = Catalogue.table("coin", ["resources"]);       // ressources qui peuvent porter un badge en coin (point 117)    // symboles Divers qui se comptent (champ « qte » des fiches)
 var SM_CATS = { resources: 1, tiles: 1, globalparameters: 1, tags: 1, parties: 1 };
 function canSmart(l) {
   if (!l || l.type !== "block") return false;
@@ -19,9 +21,25 @@ function smKind(l) {
   if (c === "VPs") return "vp";
   if (s === "megacredit") return "mc";
   if (c === "globalparameters") return "gp";
-  if (c === "parties" || s === "chairman") return "one";
+  if (c === "parties" || s === "chairman" || SM_ONE[s]) return "one";
+  if (s === "generation") return "gen";
   return "icon";
 }
+// Éléments sans quantité (pastille « Projets standards »…) : champ « seul » des fiches.
+var SM_ONE = Catalogue.table("seul", ["misc", "tiles"]);
+// ---------- Signe d'une icône dans une boîte de production (session 4, point 113) ----------
+// Chaque icône de la boîte a son propre signe : aucun, « − » ou « + » (_sm.psg), quelle que soit sa ligne.
+// Anciens projets et import (sans _sm.psg) : la ligne du haut = baisse (« − »), la ligne du bas = « + » s'il y a des baisses.
+function prodSign(l) {
+  var sm = l && l._sm; if (!sm) return "";
+  if (sm.psg !== undefined) return sm.psg;
+  if (sm.row === "neg") return "-";
+  var b = boxOf(l);
+  return b && members(b).some(function (m) { var o = L(m); return o && o._sm && o._sm.psg === undefined && o._sm.row === "neg"; }) ? "+" : "";
+}
+function prodNeg(l) { return prodSign(l) === "-"; }
+// Ce qui va après le « / » d'une boîte : badges, tuiles (point 115), pastille Génération (point 128).
+function perItem(l) { var c = cat(l); return c === "tags" || c === "tiles" || src(l) === "generation"; }
 function natRatio(l) {
   var s = src(l);
   if (s === "temperature") return 42 / 141;
@@ -69,7 +87,7 @@ function ensureSm(l) {
 function smCount(l) {
   var sm = l._sm; if (!sm) return 1;
   var k = smKind(l);
-  if (k === "one" || k === "vp" || (k === "gp" && l._inReq) || (sm.x && !l._inReq)) return 1;
+  if (k === "one" || k === "vp" || k === "gen" || (k === "gp" && l._inReq) || (sm.x && !l._inReq)) return 1;
   return Math.max(1, sm.n | 0);
 }
 // Découpe d'une icône intelligente pour une hauteur h : [signe] [chiffre] icône(s).
@@ -114,6 +132,17 @@ function subParts(l, x, iw, h) {
     out.push({ k: "coin", s: String(sm.cost), x: cx0, w: cs, y: -cs * 0.18, h: cs });
   }
   var subs = subList(l);
+  // Session 4, point 122 : « carte avec un prérequis » = encadré en diagonale jaune / rouge, 70 % de la largeur de la carte, en haut à droite.
+  if (subs.length === 1 && subs[0] === "req" && src(l) === "card") {
+    var rw0 = iw * 0.7; out.push({ k: "sub", sub: "req", x: x + iw * 0.44, w: rw0, y: -iw * 0.08, h: rw0 * 203 / 500 });
+    return out;
+  }
+  // Session 4, point 117 : badge en coin d'une ressource de carte (flotteur Jovien, animal Vénus…), petit, en haut à droite.
+  var isR = cat(l) === "resources" && src(l) !== "card";
+  if (subs.length && isR) {
+    var rs = iw * 0.5; out.push({ k: "sub", sub: subs[0], x: x + iw * 0.7, w: rs, y: -iw * 0.2, h: rs });
+    return out;
+  }
   if (subs.length) {
     // Session 2, point 74 : sur une tuile, position mesurée sur le modèle de Julien (tests/lot6/badge-espace-reference.png) :
     // 45 % de la largeur, posé sur le coin haut droit de l'hexagone, sans dépasser au-dessus.
@@ -128,8 +157,36 @@ function subParts(l, x, iw, h) {
   }
   return out;
 }
+// Pastille « Génération » (session 4, points 126 et 128) : dessinée par le site, avec son texte.
+// Dans l'encadré de prérequis : « Gen N », hauteur = celle de l'encadré, même longueur en minimum et en maximum.
+function genValue(l) { ensureSm(l); if (l._sm.v === undefined) l._sm.v = l._inReq ? 2 : 0; if (l._inReq && l._sm.v < 1) l._sm.v = 1; return l._sm.v; }
+function genLabel(l) { var v = genValue(l); return l._inReq ? "Gen " + v : v ? "Génération " + v : "Génération"; }
+function genWidth(l, h) { return l._inReq ? h * 2.09 : Math.max(h * 1.6, protoW(genLabel(l), h * 0.5) + h * 0.7); }
+function drawGenPill(ctx, x, y, w, h, label) {
+  function rr(x0, y0, w0, h0, r) {
+    ctx.beginPath(); ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + w0 - r, y0); ctx.arcTo(x0 + w0, y0, x0 + w0, y0 + r, r); ctx.lineTo(x0 + w0, y0 + h0 - r);
+    ctx.arcTo(x0 + w0, y0 + h0, x0 + w0 - r, y0 + h0, r); ctx.lineTo(x0 + r, y0 + h0); ctx.arcTo(x0, y0 + h0, x0, y0 + h0 - r, r); ctx.lineTo(x0, y0 + r); ctx.arcTo(x0, y0, x0 + r, y0, r); ctx.closePath();
+  }
+  ctx.save();
+  rr(x, y, w, h, h * 0.3); ctx.fillStyle = "#000000"; ctx.fill();
+  var b = Math.max(1, h * 0.035), g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, "#ffeb14"); g.addColorStop(0.12, "#ffeb14"); g.addColorStop(0.13, "#fbb018"); g.addColorStop(0.7, "#fbb018"); g.addColorStop(1, "#ce5622");
+  rr(x + b, y + b, w - 2 * b, h - 2 * b, h * 0.28); ctx.fillStyle = g; ctx.fill();
+  rr(x + w * 0.05, y + h * 0.15, w * 0.9, h * 0.7, h * 0.22); ctx.fillStyle = "#fbb018"; ctx.fill();
+  var fs = h * 0.52; while (fs > 6 && protoW(label, fs) > w * 0.84) fs--;
+  ctx.font = "normal normal " + Math.round(fs) + "px Prototype"; ctx.fillStyle = "#000000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(label, x + w / 2, y + h / 2 + fs * 0.06);
+  ctx.restore();
+}
 function smParts(l, h) {
   var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
+  if (k === "gen") { var gw = genWidth(l, h); return { w: gw, parts: [{ k: "gen", s: genLabel(l), x: 0, w: gw }] }; }
+  // « ± N » (session 4, point 112) : le symbole puis le chiffre.
+  if (src(l) === "plus_minus") {
+    var pn = String(Math.max(1, sm.n | 0)), ps0 = h * 0.7, pw0 = protoW(pn, ps0);
+    parts.push({ k: "img", x: 0, w: iw }); parts.push({ k: "txt", s: pn, x: iw + gap * 0.5, w: pw0, size: ps0 });
+    return { w: iw + gap * 0.5 + pw0, parts: parts };
+  }
   var neg = !!(sm.neg && !sm.g && !l._inReq), pos = !!(sm.pos && !sm.neg && !sm.g && !l._inReq);
   if (k === "mc") {
     // Signes « − » / « + » officiels (minus.png 12×8, plus.png 12×12 pour une ressource de 30 : 40 % de sa hauteur),
@@ -187,14 +244,15 @@ function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.heigh
 function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
   var sm = l._sm;
-  return smKind(l) === "mc" || smKind(l) === "vp" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
+  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
 // Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
 function drawSub(ctx, sub, x, y, w) {
   var r = w / 2, cx = x + r, cy = y + r, img = null;
   if (sub === "floater") img = smImg("resources", "floater");
-  else if (sub === "blue" || sub === "req" || sub === "notag") img = null;
+  else if (sub === "req") { var rq = smImg("misc", "req_diagonal"); if (rq) { ctx.drawImage(rq, x, y, w, w * rq.naturalHeight / rq.naturalWidth); return; } }
+  else if (sub === "blue" || sub === "notag") img = null;
   else if (sub.indexOf("r:") === 0) img = smImg("resources", sub.slice(2));
   else if (sub.indexOf("t:") === 0) img = smImg("tiles", sub.slice(2));
   else img = smImg("tags", sub);
@@ -226,6 +284,7 @@ E.drawSmart = function (ctx, l, img) {
   P.parts.forEach(function (p) {
     var x = l.x + p.x * s, w = p.w * s;
     ctx.save();
+    if (p.k === "gen") { drawGenPill(ctx, x, y0, w, hh, p.s); ctx.restore(); return; }
     if (p.k === "img") {
       if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
       ctx.drawImage(img, x, y0, w, hh);
@@ -315,32 +374,40 @@ function arrangeProd(box) {
   if (!box || box.type !== "production") return;
   var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
   var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
-  var both = neg.length && pos.length, rb = reqBoxLayer(), inReq = !!(box._inReq && rb);
+  var rb = reqBoxLayer(), inReq = !!(box._inReq && rb);
   // Fond rouge « autre joueur » : la boîte grandit pour garder sa marge marron autour du cadre rouge.
   var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
   function build(H) {
     function item(l, hf) { l.height = Math.round(H * hf); l.width = smartWidth(l); var op = l.obg ? (Number(l.obgSize) || 6) : 0; return { k: "item", l: l, w: l.width + 2 * op + astW(l), op: op }; }
     // Une rangée (baisse ou hausse) donne une ou deux lignes. Comme sur les cartes officielles (Advanced Power Grid,
     // Gyropolis) : la production fixe sur une ligne, la production « par badge » (ressource / badge) sur la suivante.
-    function rowLines(list, sign, rowKey) {
-      var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
+    // Session 4, point 113 : chaque icône porte son signe ; un signe n'est dessiné qu'au changement de signe dans la ligne.
+    // Point 116 : un « OU » peut se poser dans la boîte (Lunar Exports : 2 plantes OU 5 M€ dans une seule boîte).
+    function rowLines(list, rowKey) {
+      var main = list.filter(function (l) { return !perItem(l); }), tg = list.filter(perItem);
       var slash = tg.length || box._slash === rowKey, per = [];
       if (slash) {
-        per = perSet(box, rowKey, main);
+        per = perSet(box, rowKey, main.filter(function (l) { return !isOrL(l); }));
       }
       var fixed = main.filter(function (l) { return per.indexOf(l) < 0; }), out = [];
-      function signEl() { return { k: "sign", s: sign, w: H * SIGN_F }; }
-      if (fixed.length) { var a = sign ? [signEl()] : []; fixed.forEach(function (l) { a.push(item(l, cat(l) === "tiles" ? 1.05 : 1)); }); out.push(a); }
+      function put(a, l, hf) {
+        if (isOrL(l)) { a._sg = ""; a.push(item(l, 0.45)); return; }
+        var sg = prodSign(l);
+        if (sg && sg !== a._sg) a.push({ k: "sign", s: sg, w: H * SIGN_F });
+        a._sg = sg; a.push(item(l, hf));
+      }
+      if (fixed.length) { var a = []; fixed.forEach(function (l) { put(a, l, cat(l) === "tiles" ? 1.05 : 1); }); out.push(a); }
       if (slash) {
-        var b2 = sign && (fixed.length || !out.length) ? [signEl()] : [];
-        per.forEach(function (l) { b2.push(item(l, cat(l) === "tiles" ? 1.05 : 1)); });
+        var b2 = [];
+        if (!per.length && tg.length && prodSign(tg[0])) b2.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
+        per.forEach(function (l) { put(b2, l, 1); });
         b2.push({ k: "slash", w: H * 0.38 });
-        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, 0.92)); });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? 1.0 : 0.92)); });
         out.push(b2);
       }
       return out;
     }
-    var nL = neg.length || box._slash === "neg" ? rowLines(neg, "-", "neg") : [], pL = pos.length || box._slash === "pos" ? rowLines(pos, both ? "+" : "", "pos") : [], lines = [];
+    var nL = neg.length || box._slash === "neg" ? rowLines(neg, "neg") : [], pL = pos.length || box._slash === "pos" ? rowLines(pos, "pos") : [], lines = [];
     if (box._lay === "h" && (nL.length + pL.length) > 1) {
       var one = []; nL.concat(pL).forEach(function (els, i) { if (i) one.push({ k: "gap", w: H * 0.15 }); one = one.concat(els); }); lines = [one];
     } else lines = nL.concat(pL);
@@ -417,28 +484,34 @@ E.drawProdDeco = function (ctx, box) {
   });
 };
 // Une boîte qui contient déjà des icônes (ancien projet, import) : elles deviennent ses icônes.
-function adoptInto(box) {
+function adoptInto(box, except) {
   if (members(box).length) return;
   var b = { x: box.x, y: box.y, w: box.width, h: box.height };
   ids().forEach(function (id) {
-    var l = L(id); if (!canSmart(l) || (l._sm && l._sm.g) || l._inReq) return;
+    var l = L(id); if (!canSmart(l) || (l._sm && l._sm.g) || l._inReq || l === except) return;
     var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
     if (cx < b.x || cx > b.x + b.w || cy < b.y || cy > b.y + b.h) return;
     ensureSm(l);
     l._sm.g = sid(box); l._sm.row = l._sm.neg ? "neg" : "pos"; l._sm.neg = false; l._sm.o = l.x + l.y * 10;
   });
 }
-function joinProd(id, box, row) {
+// sign : signe de l'icône qui arrive (session 4, point 113) ; sans signe donné, une nouvelle icône n'en a pas.
+function joinProd(id, box, row, sign) {
   var l = L(id); if (!l || !box) return;
-  sid(box); adoptInto(box);
-  ensureSm(l);
-  var old = boxOf(l);
-  var same = members(box).map(L).filter(function (m) {
-    return m !== l && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg;
+  var old = boxOf(l);   // avant l'adoption : l'icône qu'on dépose n'est pas une ancienne icône de la boîte
+  sid(box); adoptInto(box, l);
+  if (isOrL(l)) { if (!l._sm) l._sm = { n: 1, o: nextO() }; } else ensureSm(l);
+  if (!old || old !== box || l._sm.psg === undefined) {
+    if (sign !== undefined) l._sm.psg = sign;
+    else if (!old) l._sm.psg = l._sm.neg ? "-" : l._sm.pos ? "+" : "";
+  }
+  if (isOrL(l) || perItem(l)) l._sm.psg = "";
+  var same = isOrL(l) ? null : members(box).map(L).filter(function (m) {
+    return m !== l && !isOrL(m) && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg && prodSign(m) === l._sm.psg;
   })[0];
   if (same) { same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); }
   else {
-    l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; l._sm.o = nextO(); l._inReq = false; l._auto = false;
+    l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; if (l._sm.pos) delete l._sm.pos; l._sm.o = nextO(); l._inReq = false; l._auto = false;
     moveAbove(id, idOf(box));
   }
   if (old && old !== box) arrangeProd(old);
@@ -447,7 +520,7 @@ function joinProd(id, box, row) {
 }
 // Ressources « par badge » d'une rangée, telles qu'affichées.
 function perSet(box, row, mainList) {
-  var main = mainList || members(box).map(L).filter(function (m) { return cat(m) !== "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; }).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  var main = mainList || members(box).map(L).filter(function (m) { return !perItem(m) && !isOrL(m) && (m._sm.row === "neg" ? "neg" : "pos") === row; }).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
   if (box._perAll) return main.slice();
   var per = main.filter(function (m) { return m._sm.per; });
   if (!per.length && main.length) per = [main[main.length - 1]];
@@ -466,9 +539,9 @@ function slashInto(box, row, slashId) {
 // Une ressource déplacée sur la ligne du « / » passe « par badge », remontée sur la ligne fixe, elle redevient fixe.
 function perFromDrop(box, l, r) {
   var row = l._sm.row === "neg" ? "neg" : "pos";
-  var main = members(box).map(L).filter(function (m) { return cat(m) !== "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; });
-  if (!main.length) return;
-  if (cat(l) === "tags") {
+  var main = members(box).map(L).filter(function (m) { return !perItem(m) && !isOrL(m) && (m._sm.row === "neg" ? "neg" : "pos") === row; });
+  if (!main.length || isOrL(l)) return;
+  if (perItem(l)) {
     var left = r.x, best = null;
     main.forEach(function (m) {
       var d = Math.abs(left - (m.x + m.width)) + Math.abs((r.y + r.h / 2) - (m.y + m.height / 2)) * 0.6;
@@ -476,8 +549,8 @@ function perFromDrop(box, l, r) {
     });
     box._perAll = false;
     main.forEach(function (m) { m._sm.per = m === best.m; });
-  } else if (members(box).map(L).some(function (m) { return cat(m) === "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; })) {
-    var tg = members(box).map(L).filter(function (m) { return cat(m) === "tags"; })[0];
+  } else if (members(box).map(L).some(function (m) { return perItem(m) && (m._sm.row === "neg" ? "neg" : "pos") === row; })) {
+    var tg = members(box).map(L).filter(perItem)[0];
     // On fige d'abord ce qui est affiché (ressource « par badge » par défaut = la dernière).
     var cur = perSet(box, row);
     main.forEach(function (m) { m._sm.per = cur.indexOf(m) >= 0; }); box._perAll = false;
@@ -506,6 +579,11 @@ E.afterAddProduction = function (id, box) {
   sid(box);
   if (E.dropping) return;
   box.width = 110; box.height = 110;
+  // Session 4, point 102 : encadré de prérequis cliqué (ou une de ses icônes sélectionnée) -> la boîte va dans l'encadré ;
+  // zone active à gauche / à droite d'une flèche -> la boîte va dans la rangée.
+  var ps = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null, zn = !ps ? E.zone : null, rb = reqBoxLayer();
+  if (vertical() && rb && ((zn && zn.k === "req") || (ps && (ps._inReq || ps.role === "req")))) { E.afterDropBox(id, box, rb.x + rb.width / 2, rb.y + rb.height / 2); return; }
+  if (vertical() && zn && zn.k === "row" && BLUE_TOP[E.templateName()] && zoneRowPlace(id, box, zn)) { arrangeProd(box); E.layoutTopRows(); return; }
   if (vertical()) placeInBody(id);
   arrangeProd(box);
   fixDescription();
@@ -561,7 +639,8 @@ function drawHover(ctx) {
   var fs = Math.max(12, Math.min(20, Math.round(b.height / 6)));
   ctx.font = "bold " + fs + "px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
   ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
-  ctx.fillText("− Baisse", b.x + b.width / 2, b.y - mg + (half + mg) / 2); ctx.fillText("+ Hausse", b.x + b.width / 2, b.y + half + (rest + mg) / 2);
+  // Session 4, point 113 : la ligne ne décide plus du signe (boutons − / + de chaque icône).
+  ctx.fillText("Ligne du haut", b.x + b.width / 2, b.y - mg + (half + mg) / 2); ctx.fillText("Ligne du bas", b.x + b.width / 2, b.y + half + (rest + mg) / 2);
   ctx.restore();
 }
 
@@ -592,7 +671,11 @@ function reflow(l) {
 E.changeN = function (id, d) {
   var l = L(id); if (!l) return;
   ensureSm(l);
-  if (smKind(l) === "gp" && l._inReq) {
+  if (smKind(l) === "gen") {
+    // Génération : 0 = « Génération » (chaque génération), puis 1, 2, 3… ; dans l'encadré de prérequis, 1 au minimum.
+    l._sm.v = Math.max(l._inReq ? 1 : 0, Math.min(20, genValue(l) + d));
+    reflow(l); if (l._inReq) arrangeReq();
+  } else if (smKind(l) === "gp" && l._inReq) {
     var s = src(l), v = gpValue(l) + d * (GP_STEP[s] || 1);
     l._sm.v = Math.max(GP_MIN[s], Math.min(GP_MAX[s], v));
     arrangeReq();
@@ -624,6 +707,14 @@ E.toggleSm = function (id, what) {
     reflowAround(l); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return;
   }
   ensureSm(l);
+  // Icône d'une boîte de production : son propre signe (session 4, point 113).
+  var pbx = boxOf(l);
+  if (pbx && (what === "neg" || what === "pos")) {
+    var want = what === "neg" ? "-" : "+";
+    l._sm.psg = prodSign(l) === want ? "" : want;
+    arrangeProd(pbx); if (pbx._inReq) arrangeReq();
+    E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return;
+  }
   if (what === "neg") { l._sm.neg = !l._sm.neg; if (l._sm.neg) l._sm.pos = false; }
   else if (what === "pos") { l._sm.pos = !l._sm.pos; if (l._sm.pos) l._sm.neg = false; }
   else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; syncCardObg(l); }
@@ -757,9 +848,9 @@ E.updateStepper = function () {
     var k = isBox ? "box" : canSmart(l) ? smKind(l) : "plain";
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
     if (canSmart(l) && k !== "one") {
-      btn("◀", gpReq || vpReq ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
+      btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
       var lab = document.createElement("span"); lab.className = "sm-n";
-      lab.textContent = gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
+      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
       // Valeurs en lettres du M€ (point 32)
@@ -767,10 +858,11 @@ E.updateStepper = function () {
     }
     var inBoxOrReq = !!(boxOf(l) || l._inReq);
     // Signes « − » et « + » : l'un ou l'autre (point 22), aussi devant une boîte de production (point 40 m).
-    if (isBox || (canSmart(l) && !inBoxOrReq && !l._inVP && cat(l) !== "tags" && k !== "vp" && k !== "one")) {
-      var on1 = isBox ? l._sign === "-" : l._sm && l._sm.neg, on2 = isBox ? l._sign === "+" : l._sm && l._sm.pos;
-      btn("−", isBox ? "Signe moins devant la boîte" : "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, on1);
-      btn("+", isBox ? "Signe plus devant la boîte" : "Gain : signe plus devant l’icône", function () { E.toggleSm(id, "pos"); }, on2);
+    var inBx = !!boxOf(l) && !perItem(l) && k !== "gen";
+    if (isBox || inBx || (canSmart(l) && !inBoxOrReq && !l._inVP && cat(l) !== "tags" && k !== "vp" && k !== "one" && k !== "gen")) {
+      var on1 = isBox ? l._sign === "-" : inBx ? prodSign(l) === "-" : l._sm && l._sm.neg, on2 = isBox ? l._sign === "+" : inBx ? prodSign(l) === "+" : l._sm && l._sm.pos;
+      btn("−", isBox ? "Signe moins devant la boîte" : inBx ? "Baisse de cette production (signe moins)" : "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, on1);
+      btn("+", isBox ? "Signe plus devant la boîte" : inBx ? "Hausse de cette production (signe plus)" : "Gain : signe plus devant l’icône", function () { E.toggleSm(id, "pos"); }, on2);
     }
     // Fond rouge « autre joueur » partout où l'icône peut l'avoir : corps, boîte, après un « / », case de prérequis (points 25 et 27).
     var obgTitle = l._inReq ? "En jeu : compte les éléments de tous les joueurs (fond rouge)" : cat(l) === "tags" ? "Badges en jeu / des adversaires (fond rouge)" : src(l) === "card" ? "Tous vos adversaires (fond rouge)" : "Autre joueur (fond rouge)";
@@ -778,7 +870,7 @@ E.updateStepper = function () {
     // M€ « payable avec » (point 26)
     if (k === "mc" && !inBoxOrReq) sel([["", "payable avec…"], ["steel", "(acier)"], ["titanium", "(titane)"], ["both", "(acier et titane)"]], (l._sm && l._sm.pay) || "", "Payable avec de l’acier et / ou du titane", function (v) { E.setSm(id, "pay", v); });
     // Symbole sur l'icône (points 29 et 30) : cartes (badge, carte bleue…, coût minimal) et tuiles Cité (badge Espace).
-    var subOk = !l._inReq && !l._inVP && (src(l) === "card" || src(l) === "city" || src(l) === "empty");
+    var subOk = !l._inReq && !l._inVP && (src(l) === "card" || src(l) === "city" || src(l) === "empty" || (cat(l) === "resources" && SM_COIN[src(l)]));
     if (subOk) btn("◉", "Symbole sur l’icône", function () { el._subOpen = !el._subOpen; el._key = ""; E.updateStepper(); }, !!(l._sm && (l._sm.sub || l._sm.cost)) || el._subOpen);
     // Deux tuiles collées = adjacence (HydroSol, Martian Natural Mechanics), points 61 et 64.
     var adjAct = !!(l._sm && (l._sm.adj === true || (l._sm.adj !== false && topRowOf(l) && !magnetOff())));
@@ -792,7 +884,12 @@ E.updateStepper = function () {
       function on(v) { return cur.indexOf(v) >= 0; }
       var tabsRow = document.createElement("div"); tabsRow.className = "sm-row sm-tabs"; el.appendChild(tabsRow);
       var row = document.createElement("div"); row.className = "sm-row"; el.appendChild(row);
-      if (src(l) !== "card") {
+      if (cat(l) === "resources" && src(l) !== "card") {
+        // Session 4, point 117 : badge en coin d'une ressource de carte (Jovien ou Vénus).
+        host = row;
+        btn("Aucun", "Pas de badge en coin", function () { E.setSm(id, "sub", ""); }, !cur.length);
+        ["jovian", "venus"].forEach(function (t) { btn('<img src="tags/' + t + '.png" alt="">', "Badge " + TAG_FR[t] + " en coin : sur une carte " + TAG_FR[t], function () { E.setSm(id, "sub", on(t) ? "" : t); }, on(t), true); });
+      } else if (src(l) !== "card") {
         // Tuiles : seulement les symboles officiels (Espace sur une Cité, Lune sur une Cité ou une tuile vide), point 60.
         host = row;
         btn("Aucun", "Pas de symbole", function () { E.setSm(id, "sub", ""); }, !cur.length);

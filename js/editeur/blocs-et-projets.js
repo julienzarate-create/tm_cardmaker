@@ -122,7 +122,7 @@ var SUB_FOLDER_TITLES = {
   special_tiles: { fr: "Tuiles spéciales" },
   mars_spaces:   { fr: "Cases de Mars" },
   card_types:    { fr: "Types de cartes" },
-  turmoil:       { fr: "Turmoil" },
+  turmoil:       { fr: "Turmoil (partis, délégués…)" },
   colonies:      { fr: "Colonies" },
   cubes:         { fr: "Cubes" }
 };
@@ -130,8 +130,9 @@ function _subFolderTitle(key) {
   var t2 = SUB_FOLDER_TITLES[key]; if (!t2) return key;
   return t2.fr;
 }
+var _subFolderBoxes = {};   // sous-dossiers déjà créés (un sous-dossier peut exister avant d'être placé dans la page)
 function _getSubFolder(key, putUnder) {
-  var box = document.getElementById("sbfolder-" + key);
+  var box = _subFolderBoxes[key] || document.getElementById("sbfolder-" + key);
   if (!box) {
     box = document.createElement("div");
     box.id = "sbfolder-" + key;
@@ -142,6 +143,7 @@ function _getSubFolder(key, putUnder) {
     var grid = document.createElement("div");
     grid.className = "sb-folder-grid";
     box.appendChild(title); box.appendChild(grid);
+    _subFolderBoxes[key] = box;
     var container = document.getElementById(putUnder);
     if (container) container.appendChild(box);
   }
@@ -227,12 +229,12 @@ function _registerBlockInMenu(idx) {
   if (bl.noMenu) icon.style.display = "none";
   if (bl.folder) {
     // Rangé dans un sous-dossier : n'encombre pas la section principale.
-    var fgrid = _getSubFolder(bl.folder, bl.putUnder);
+    var fgrid = _getSubFolder(bl.folder, bl.menuSection || bl.putUnder);
     fgrid.appendChild(icon);
     _updateSubFolderCount(bl.folder);
   } else if (container) {
     container.appendChild(icon);
-    if (bl.folderOwner) _attachSubFolder(icon, bl.folderOwner, bl.putUnder);
+    if (bl.folderOwner) _attachSubFolder(icon, bl.folderOwner, bl.menuSection || bl.putUnder);
   }
 
   // Templates : aussi dans fromTemplate

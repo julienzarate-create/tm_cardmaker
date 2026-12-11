@@ -230,6 +230,7 @@ function selectId(id) {
 var lasso = null;
 E.startLasso = function (mouse) {
   deselectAll();
+  E.zone = null;
   lasso = { x0: mouse.x, y0: mouse.y, x1: mouse.x, y1: mouse.y };
   drawProject();
 };
@@ -243,6 +244,8 @@ E.endLasso = function () {
   if (!lasso) return false;
   var r = { x: Math.min(lasso.x0, lasso.x1), y: Math.min(lasso.y0, lasso.y1), w: Math.abs(lasso.x1 - lasso.x0), h: Math.abs(lasso.y1 - lasso.y0) };
   lasso = null;
+  // Simple clic dans le vide : la zone cliquée devient la « zone active » (session 4, point 102).
+  if (r.w <= 6 && r.h <= 6) E.zone = zoneAtPoint(r.x, r.y);
   if (r.w > 6 || r.h > 6) {
     // Comme sur le bureau de Windows : tout ce qui touche le cadre est sélectionné.
     // Ni la Base, ni le cadre de la carte, ni l'illustration, ni les calques verrouillés.
