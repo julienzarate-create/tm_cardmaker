@@ -1,0 +1,570 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 0.75,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/green_big_bottom",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Verte Grand bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Verte Grand bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "element": "requisites/normal",
+     "height": 60,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "18",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "ZONE MINIÈRE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 562
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.",
+     "_autoText": "Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.",
+     "color": "#000000",
+     "data": "Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 630,
+     "x": 413,
+     "y": 892
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8658280922431866,
+     "_auto": true,
+     "_ax": 119,
+     "_ay": 629,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 142,
+     "_defW": 142,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "city",
+     "_uid": "umxj3ei32931ez",
+     "element": "tiles/city",
+     "height": 107,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 119,
+     "y": 629
+    },
+    "id": "dragdropdiv9",
+    "nom": "Cité"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Asterisk",
+     "_ast": {
+      "m": "after",
+      "rule": "",
+      "t": "umxj3ei32931ez"
+     },
+     "_auto": false,
+     "element": "misc/asterisc",
+     "height": 44,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 44,
+     "x": 205,
+     "y": 616
+    },
+    "id": "dragdropdiv10",
+    "nom": "Astérisque"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
+     "_auto": true,
+     "_ax": 273,
+     "_ay": 629,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 142,
+     "_defW": 142,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000021002,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "sp_mining_area",
+     "_uid": "umxj3ei3g367k8",
+     "element": "tiles/sp_mining_area",
+     "height": 107,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 273,
+     "y": 629
+    },
+    "id": "dragdropdiv11",
+    "nom": "Carrière"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Asterisk",
+     "_ast": {
+      "m": "after",
+      "rule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
+      "t": "umxj3ei3g367k8"
+     },
+     "_auto": false,
+     "element": "misc/asterisc",
+     "height": 44,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 44,
+     "x": 359,
+     "y": 616
+    },
+    "id": "dragdropdiv12",
+    "nom": "Astérisque"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 420,
+     "_ay": 648,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "steel",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000035003,
+      "row": "pos"
+     },
+     "_sw": 69,
+     "element": "resources/steel",
+     "height": 69,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 69,
+     "x": 420,
+     "y": 648
+    },
+    "id": "dragdropdiv13",
+    "nom": "Acier"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.865424430641822,
+     "_auto": true,
+     "_ax": 509,
+     "_ay": 629,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 142,
+     "_defW": 142,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000042004,
+      "row": "pos"
+     },
+     "_sw": 198,
+     "_tileSrc": "ocean",
+     "element": "tiles/ocean",
+     "height": 107,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 198,
+     "x": 509,
+     "y": 629
+    },
+    "id": "dragdropdiv14",
+    "nom": "Océan"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8661087866108786,
+     "_astRule": "SANS AUGMENTER L’OXYGÈNE",
+     "_auto": true,
+     "_ax": 350,
+     "_ay": 750,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 142,
+     "_defW": 142,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000049005,
+      "row": "pos"
+     },
+     "_sw": 93,
+     "_tileSrc": "greenery_no_O2",
+     "_uid": "umxj3ei48ks5mq",
+     "element": "tiles/greenery_no_O2",
+     "height": 107,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 93,
+     "x": 350,
+     "y": 750
+    },
+    "id": "dragdropdiv15",
+    "nom": "Forêt sans O₂"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Asterisk",
+     "_ast": {
+      "m": "after",
+      "rule": "SANS AUGMENTER L’OXYGÈNE",
+      "t": "umxj3ei48ks5mq"
+     },
+     "_auto": false,
+     "element": "misc/asterisc",
+     "height": 44,
+     "lockedRatio": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 44,
+     "x": 436,
+     "y": 737
+    },
+    "id": "dragdropdiv16",
+    "nom": "Astérisque"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 51.92,
+    "big": 0.12,
+    "cost": 49,
+    "count": 0,
+    "delta": -31,
+    "exact": 48.92,
+    "gain": 69,
+    "gained": 61.92,
+    "headline": "Coût conseillé : 49 M€ (coût actuel : 18).",
+    "lines": [
+     {
+      "detail": "1 × 16",
+      "label": "1 tuile Cité",
+      "unknown": false,
+      "v": 16,
+      "vp": false
+     },
+     {
+      "detail": "1 × 4",
+      "label": "1 tuile mining area",
+      "unknown": false,
+      "v": 4,
+      "vp": false
+     },
+     {
+      "detail": "1 × 2",
+      "label": "1 acier",
+      "unknown": false,
+      "v": 2,
+      "vp": false
+     },
+     {
+      "detail": "2 × 14",
+      "label": "2 tuiles Océan",
+      "unknown": false,
+      "v": 28,
+      "vp": false
+     },
+     {
+      "detail": "1 × 19",
+      "label": "1 tuile Forêt",
+      "unknown": false,
+      "v": 19,
+      "vp": false
+     },
+     {
+      "detail": "-1 × 10",
+      "label": "sans augmenter l’oxygène",
+      "unknown": false,
+      "v": -10,
+      "vp": false
+     }
+    ],
+    "loss": 10,
+    "mode": "project",
+    "net": 30.92,
+    "paid": 31,
+    "redBig": 7.08,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "unknown": [],
+    "uses": 0,
+    "value": 59,
+    "verdict": [
+     "bad",
+     "Trop forte"
+    ],
+    "vp": 0
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 18,
+     "costId": "dragdropdiv2",
+     "engine": null,
+     "items": [
+      {
+       "id": "dragdropdiv9",
+       "key": "city",
+       "label": "1 tuile Cité",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv11",
+       "key": "special_tile",
+       "label": "1 tuile mining area",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv13",
+       "key": "steel",
+       "label": "1 acier",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv14",
+       "key": "ocean",
+       "label": "2 tuiles Océan",
+       "qty": 2
+      },
+      {
+       "id": "dragdropdiv15",
+       "key": "greenery",
+       "label": "1 tuile Forêt",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv15",
+       "key": "oxygen",
+       "label": "sans augmenter l’oxygène",
+       "qty": -1
+      }
+     ],
+     "kind": "automated",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": []
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "green_big_bottom",
+  "textes": {
+   "cost": "18",
+   "description": "Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.",
+   "effects": [],
+   "flavor": "",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [],
+   "template": "green_big_bottom",
+   "title": "ZONE MINIÈRE",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

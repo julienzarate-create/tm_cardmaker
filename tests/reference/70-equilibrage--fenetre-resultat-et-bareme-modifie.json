@@ -1,0 +1,349 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresModification": {
+   "adjusted": 24.4125,
+   "big": 0.1,
+   "cost": 21,
+   "count": 0,
+   "delta": -9,
+   "exact": 21.4125,
+   "gain": 27.125,
+   "gained": 24.4125,
+   "headline": "Coût conseillé : 21 M€ (coût actuel : 12).",
+   "lines": [
+    {
+     "detail": "3 × 2,38",
+     "label": "plants",
+     "unknown": false,
+     "v": 7.125,
+     "vp": false
+    },
+    {
+     "detail": "1 × 19",
+     "label": "greenery",
+     "unknown": false,
+     "v": 19,
+     "vp": false
+    },
+    {
+     "detail": "",
+     "label": "Badge Plante",
+     "v": 1
+    }
+   ],
+   "loss": 0,
+   "mode": "project",
+   "net": 9.412500000000001,
+   "paid": 15,
+   "redBig": 2.7125000000000004,
+   "redReq": 0,
+   "req": {
+    "detail": "",
+    "rate": 0
+   },
+   "reqLabel": "aucun",
+   "scaling": null,
+   "unknown": [],
+   "uses": 0,
+   "value": 27.125,
+   "verdict": [
+    "bad",
+    "Trop forte"
+   ],
+   "vp": 0
+  },
+  "bareme": [
+   "Barème utilisé (valeurs fixes, modifiables)"
+  ],
+  "baremeApres": {
+   "animal": [
+    5,
+    "animal ajouté sur une autre carte"
+   ],
+   "card": [
+    2,
+    "carte piochée"
+   ],
+   "city": [
+    16,
+    "tuile Cité"
+   ],
+   "colony": [
+    13,
+    "colonie"
+   ],
+   "delegate": [
+    4,
+    "délégué"
+   ],
+   "energy": [
+    1.5,
+    "énergie"
+   ],
+   "floater": [
+    3.5,
+    "flotteur ajouté sur une autre carte"
+   ],
+   "free_trade": [
+    7,
+    "commerce gratuit"
+   ],
+   "greenery": [
+    19,
+    "tuile Forêt"
+   ],
+   "heat": [
+    1,
+    "chaleur"
+   ],
+   "megacredits": [
+    1,
+    "M€"
+   ],
+   "microbe": [
+    3.33,
+    "microbe ajouté sur une autre carte"
+   ],
+   "ocean": [
+    14,
+    "tuile Océan"
+   ],
+   "oxygen": [
+    10,
+    "cran d’oxygène"
+   ],
+   "plants": [
+    2.375,
+    "plante"
+   ],
+   "prod_energy": [
+    7,
+    "production d’énergie"
+   ],
+   "prod_heat": [
+    6,
+    "production de chaleur"
+   ],
+   "prod_megacredits": [
+    9,
+    "production de M€"
+   ],
+   "prod_plants": [
+    10,
+    "production de plantes"
+   ],
+   "prod_steel": [
+    8,
+    "production d’acier"
+   ],
+   "prod_titanium": [
+    10,
+    "production de titane"
+   ],
+   "space_city": [
+    3,
+    "Cité dans l’espace"
+   ],
+   "special_tile": [
+    4,
+    "tuile spéciale"
+   ],
+   "steel": [
+    2,
+    "acier"
+   ],
+   "temperature": [
+    10,
+    "cran de température"
+   ],
+   "titanium": [
+    3,
+    "titane"
+   ],
+   "tr": [
+    10,
+    "NT"
+   ],
+   "trade_fleet": [
+    5,
+    "flotte marchande"
+   ],
+   "venus": [
+    10,
+    "cran de Vénus"
+   ],
+   "vp": [
+    5,
+    "PV"
+   ],
+   "vp_per_jovian": [
+    15,
+    "1 PV par badge Jovien"
+   ]
+  },
+  "bleue-action": [
+   "Trop forte · Test (carte bleue (action ou effet))",
+   "Rentable au bout de 2 utilisations (cible : 4, équilibrée de 3 à 5).",
+   "Si on enlève tout le reste de la carte, l’action doit rapporter 1,59 M€ par utilisation pour être rentable au bout de 4 utilisations (Claude l’estime à 3,33 M€).",
+   "Nombre d’utilisations dans la partie : 5",
+   "Estimation de Claude : 5. Bouge le curseur selon le moment où tu penses jouer la carte.",
+   "Coût : ce que la carte te fait payer",
+   "Coût imprimé\t11 M€",
+   "Achat de la carte\t3 M€",
+   "Total coût\t14 M€",
+   "Gain : ce que la carte te rapporte",
+   "microbe (2 × 3,33)\t6,66 M€",
+   "Badge Microbe\t1 M€",
+   "ajouter 1 microbe (3,33 × 5 utilisations)\t16,65 M€",
+   "Total gain\t24,31 M€",
+   "Bilan (gain − coût) : +10,31 M€",
+   "Coût conseillé : 18 M€ (rentable pile au bout de 4 utilisations)",
+   "Action : ajouter 1 microbe",
+   "Gain net par utilisation : 3,33 M€ (calculé par Claude avec le barème)",
+   "Cartes officielles proches",
+   "Nomades de Mars (Mars Nomads) · coût 13 · Promo",
+   "Action : MOVE THE NOMADS to an adjacent, non-reserved empty area and collect THE PLACEMENT BONUS PLACEZ LES NOMADES sur une zone non réservée et vide.",
+   "Mission Saint Joseph de Cupertino (St. Joseph of Cupertino Mission) · coût 7 · Promo",
+   "Action : Pay 5 M€ (STEEL MAY BE USED) to build 1 Cathedral in a city. Max 1 per city. City owner can pay 2 M€ to draw 1 card. 1 VP par Cité avec une Cathédrale dedans.",
+   "Darkside Incubation Plant · coût 11 · Lune",
+   "Spend 1 titanium. 1 VP for every 2 microbes here. Action: Add 1 microbe here, or spend 2 microbes to raise the habitat rate 1 step.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "corporation": [
+   "Corporation trop forte · Test (corporation)",
+   "Valeur totale : 80 M€ (valeur visée : 60 M€).",
+   "Pour atteindre 60 M€, l’effet doit valoir 0 M€ sur la partie, soit 0 utilisation à 2 M€.",
+   "Nombre d’utilisations dans la partie : 8",
+   "Estimation de Claude : 8. Bouge le curseur selon le moment où tu penses jouer la carte.",
+   "Coût : ce que la carte te fait payer",
+   "Rien à payer\t0 M€",
+   "Total coût\t0 M€",
+   "Gain : ce que la carte te rapporte",
+   "M€ de départ\t0 M€",
+   "megacredits (36 × 1)\t36 M€",
+   "prod_plants (2 × 10)\t20 M€",
+   "plants (3 × 2,38)\t7,13 M€",
+   "Badge Plante\t1 M€",
+   "forêt à 7 plantes (2 × 8 utilisations)\t16 M€",
+   "Total gain\t80,13 M€",
+   "Valeur totale : 80,13 M€ pour une cible de 60 M€. M€ de départ conseillés : 0.",
+   "Effet permanent : forêt à 7 plantes",
+   "Gain net par utilisation : 2 M€ (calculé par Claude avec le barème)",
+   "Cartes officielles proches",
+   "Ecoline · 36 M€ de départ · Base",
+   "Effet : You may always pay 7 plants, instead of 8, to place greenery. Vous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
+   "Arborist Collective · 40 M€ de départ · Underworld",
+   "Effet : After you play an event card with a base cost of 14 or less, put an activist resource on this card. Action : Spend 2 activists here to increase your plant production 1 step and gain 2 plants. You start with 40 M€, 2 plants and 2 plant production.",
+   "Aphrodite · 47 M€ de départ · Vénus",
+   "Effet : Whenever Venus is terraformed 1 step, you gain 2 M€. Vous commencez avec une production de plantes de 1 et 47M€.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "echelle-par-badge": [
+   "Un peu forte · Test (carte verte (automatique))",
+   "Coût conseillé : 17 M€ (coût actuel : 14).",
+   "1 M€ de production par badge Terre : 4 badges Terre",
+   "Estimation de Claude : 4. Bouge le curseur pour voir la valeur selon le nombre.",
+   "Coût : ce que la carte te fait payer",
+   "Coût imprimé\t14 M€",
+   "Achat de la carte\t3 M€",
+   "Total coût\t17 M€",
+   "Gain : ce que la carte te rapporte",
+   "Badge Terre\t1 M€",
+   "1 M€ de production par badge Terre (5 × 4 badges Terre)\t20 M€",
+   "Réduction des grosses cartes (5 %)\t−1,05 M€",
+   "Total gain\t19,95 M€",
+   "Bilan (gain − coût) : +2,95 M€",
+   "Coût conseillé : 17 M€ (16,95 avant arrondi : gain après réductions − 3)",
+   "Rentable à partir de 4 badges Terre.",
+   "Cartes officielles proches",
+   "Lobbying Network · coût 5 · Underworld",
+   "Gain 1 corruption.",
+   "Private Security · coût 8 · Pathfinders",
+   "Global Audit · coût 2 · Underworld",
+   "Every player with the lowest number of crime tags INCLUDING EVENTS gains 1 TR, if possible.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "memoire": "{\"B\":{\"prod_megacredits\":9}}",
+  "prelude": [
+   "Prélude équilibré · Test (Prélude)",
+   "Valeur totale : 22 M€ (valeur visée : 23 M€).",
+   "Coût : ce que la carte te fait payer",
+   "Rien à payer\t0 M€",
+   "Total coût\t0 M€",
+   "Gain : ce que la carte te rapporte",
+   "megacredits (21 × 1)\t21 M€",
+   "Badge Terre\t1 M€",
+   "Total gain\t22 M€",
+   "Valeur (gain − coût) : 22 M€ pour une cible de 23 M€.",
+   "Cartes officielles proches",
+   "Banque Partenaire (Allied Bank) · Prélude · Prélude",
+   "Augmentez votre production de M€ de 4. Gagnez 3 M€.",
+   "The New Space Race · Prélude · Pathfinders",
+   "REVEALED BEFORE ANY OTHER PRELUDE. You become starting player for the game. Choose and set a ruling policy for the first generation. Gain 12 M€.",
+   "Arcanes du pouvoir (Corridors of Power) · Prélude · Prélude 2",
+   "Effet : Each time you become party leader, draw 1 card. Augmentez votre NT de 1 et gagnez 4M€.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "premierChamp": [
+   null,
+   null,
+   "5"
+  ],
+  "prerequis-oxygene-min": [
+   "Trop chère · Test (carte verte (automatique))",
+   "Coût conseillé : 5 M€ (coût actuel : 10).",
+   "Coût du prérequis : 13 % d’oxygène",
+   "Coût conseillé sans prérequis\t7 M€",
+   "Coût conseillé avec le prérequis\t5 M€",
+   "Décote (en % du prix total de la carte (coût + 3) sans prérequis)\t2,32 M€ · 23,21 %",
+   "Coût : ce que la carte te fait payer",
+   "Coût imprimé\t10 M€",
+   "Achat de la carte\t3 M€",
+   "Total coût\t13 M€",
+   "Gain : ce que la carte te rapporte",
+   "animal (1 × 5)\t5 M€",
+   "vp (1 × 5)\t5 M€",
+   "Réduction du prérequis : 13 % d’oxygène (46,43 % de la partie hors PV ; 13 % d’oxygène : avancement 92,86 % (piste de 0 à 14) × coefficient 50 %)\t−2,32 M€",
+   "Total gain\t7,68 M€",
+   "Bilan (gain − coût) : -5,32 M€",
+   "Coût conseillé : 5 M€ (4,68 avant arrondi : gain après réductions − 3)",
+   "Cartes officielles proches",
+   "Masques Respiratoires (Breathing Filters) · coût 11 · Base · prérequis : oxygen 7",
+   "Nécessite au moins 7% d'oxygène.",
+   "Zeppelins · coût 13 · Base · prérequis : oxygen 5",
+   "Nécessite au moins 5% d'oxygène. Augmentez votre production de M€ de 1 pour chaque tuile Cité SUR MARS.",
+   "Services Communautaires (Community Services) · coût 13 · Colonies",
+   "Augmentez votre production de M€ de 1 pour chaque CARTE SANS BADGE, y compris celle-ci.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "verte-pv-et-inconnu": [
+   "Trop forte · Test (carte verte (automatique))",
+   "Coût conseillé : 21 M€ (coût actuel : 15).",
+   "⚠️ Élément(s) absent(s) du barème, valeur estimée par Claude, attention : effet maison, inconnu sans estimation.",
+   "Coût : ce que la carte te fait payer",
+   "Coût imprimé\t15 M€",
+   "Achat de la carte\t3 M€",
+   "Total coût\t18 M€",
+   "Gain : ce que la carte te rapporte",
+   "vp (2 × 5)\t10 M€",
+   "card (2 × 2)\t4 M€",
+   "⚠️ effet maison (estimation de Claude)\t4 M€",
+   "⚠️ inconnu sans estimation (estimation de Claude)\t0 M€",
+   "Badge Science\t5 M€",
+   "Badge Jovien\t2 M€",
+   "Réduction des grosses cartes (5 %)\t−1,25 M€",
+   "Total gain\t23,75 M€",
+   "Bilan (gain − coût) : +5,75 M€",
+   "Coût conseillé : 21 M€ (20,75 avant arrondi : gain après réductions − 3)",
+   "Cartes officielles proches",
+   "Étude du Soufre de Io (Io Sulphur Research) · coût 17 · Vénus",
+   "Piochez 1 carte, ou piochez 3 cartes si vous avez au moins 3 badges Vénus.",
+   "Recherche (Research) · coût 11 · Base",
+   "Compte comme le fait de jouer 2 cartes Science. Piochez 2 cartes.",
+   "Observatoire Lagrange (Lagrange Observatory) · coût 9 · Base",
+   "Piochez 1 carte.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ]
+ }
+}

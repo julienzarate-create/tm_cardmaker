@@ -1,0 +1,330 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": "identique",
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 826,
+      "params": "color",
+      "type": "base",
+      "width": 1126
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/prelude",
+      "height": 826,
+      "locked": true,
+      "name": "Cadre : Prélude",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 1126,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Prélude"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "NOM DE LA CARTE",
+      "font": "Prototype",
+      "height": 48,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 826,
+      "x": 563,
+      "y": 218
+     },
+     "id": "dragdropdiv2",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#ce809f",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 563,
+      "y": 500
+     },
+     "id": "dragdropdiv3",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "P R E L U D E",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 826,
+      "x": 563,
+      "y": 99
+     },
+     "id": "dragdropdiv4",
+     "nom": "Texte:P R E L U D E"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 550,
+      "x": 110,
+      "y": 560
+     },
+     "id": "dragdropdiv5",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 563,
+      "y": 723
+     },
+     "id": "dragdropdiv6",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First (Prel)",
+      "_ar": 1.002202643171806,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000133015,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/earth",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 937,
+      "y": 67
+     },
+     "id": "dragdropdiv7",
+     "nom": "Terre"
+    },
+    {
+     "calque": {
+      "_ah": 125,
+      "_aw": 147,
+      "_deco": [],
+      "_nNeg": 0,
+      "_px": 225,
+      "_py": 503,
+      "_sid": "pbmxj3ei6kdius",
+      "_splitRel": null,
+      "height": 125,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 147,
+      "x": 225,
+      "y": 503
+     },
+     "id": "dragdropdiv8",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "steel",
+      "_rx": 28,
+      "_ry": 17,
+      "_sm": {
+       "g": "pbmxj3ei6kdius",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000154017,
+       "row": "pos"
+      },
+      "element": "resources/steel",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 253,
+      "y": 520
+     },
+     "id": "dragdropdiv9",
+     "nom": "Acier"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_miscReqSrc": "megacredit",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000161018,
+       "row": "pos"
+      },
+      "element": "misc/megacredit",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 473,
+      "y": 532
+     },
+     "id": "dragdropdiv10",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000168019,
+       "row": "pos"
+      },
+      "element": "resources/card",
+      "height": 122,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 88,
+      "x": 595,
+      "y": 517
+     },
+     "id": "dragdropdiv11",
+     "nom": "Carte"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "count": 0,
+     "gain": 0,
+     "headline": "Valeur totale : 0 M€ (valeur visée : 23 M€).",
+     "lines": [],
+     "loss": 0,
+     "mode": "prelude",
+     "paid": null,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 0,
+     "verdict": [
+      "bad",
+      "Prélude faible"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": null,
+      "costId": null,
+      "engine": null,
+      "items": [],
+      "kind": "prelude",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "",
+    "description": "",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv6",
+    "kind": "prelude",
+    "tags": [],
+    "template": "prelude",
+    "title": "",
+    "titleId": "dragdropdiv2"
+   }
+  }
+ }
+}

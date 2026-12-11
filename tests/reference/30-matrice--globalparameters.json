@@ -1,0 +1,2621 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "globalparameters/oxygen": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ei5zks5mq",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei5zks5mq",
+      "s": "L"
+     },
+     "height": 74,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 74,
+     "x": 288,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 oxygen pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -8,
+      "kind": "action",
+      "label": "action : 1 cran de oxygène → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ei6k80fhp",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei6k80fhp",
+      "s": "R"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 58,
+     "x": 463,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€ pour augmenter l’oxygène de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 9,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 cran de oxygène",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": true,
+     "_ax": 303,
+     "_ay": 733,
+     "_defH": 141,
+     "_defW": 141,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 141,
+     "height": 141,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 303,
+     "y": 733
+    },
+    "description": "Augmentez l’oxygène de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "oxygen",
+       -1,
+       "− 1 cran de oxygène"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": -10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": true,
+     "_ax": 399,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 141,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 141,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 141,
+     "x": 399,
+     "y": 679
+    },
+    "description": "Gagnez 1 acier. Augmentez l’oxygène de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "oxygen",
+       1,
+       "1 cran de oxygène"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 12,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": true,
+     "_ax": 358,
+     "_ay": 680,
+     "_defH": 141,
+     "_defW": 141,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 141,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 141,
+     "x": 358,
+     "y": 680
+    },
+    "description": "Placez une tuile Cité. Augmentez l’oxygène de 1. Gagnez 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "oxygen",
+       1,
+       "1 cran de oxygène"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 28.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": true,
+     "_ax": 343,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 141,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 141,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 141,
+     "x": 343,
+     "y": 679
+    },
+    "description": "Augmentez l’oxygène de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "oxygen",
+       1,
+       "1 cran de oxygène"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ei75diusv",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei75diusv",
+      "s": "L"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 58,
+     "x": 339,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous augmentez l’oxygène, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ei7q0x9di",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei7q0x9di",
+      "s": "R"
+     },
+     "height": 54,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 54,
+     "x": 426,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous jouez un badge Science, augmentez l’oxygène de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 10,
+      "kind": "effect",
+      "label": "effet : 1 cran de oxygène",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": true,
+     "_ax": 185,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 141,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 456,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 456,
+     "x": 185,
+     "y": 679
+    },
+    "description": "Augmentez l’oxygène de 3.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "oxygen",
+       3,
+       "3 crans de oxygène"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 30,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 141,
+     "x": 413,
+     "y": 643
+    },
+    "description": "Augmentez l’oxygène de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "oxygen",
+       1,
+       "1 cran de oxygène"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 10,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": true,
+     "_ax": 303,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 141,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 141,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 303,
+     "y": 679
+    },
+    "description": "Augmentez l’oxygène de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "oxygen",
+       -1,
+       "− 1 cran de oxygène"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": -10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 67,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 67,
+     "x": 658,
+     "y": 912
+    },
+    "description": "1 PV par oxygen en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par oxygen en votre possession",
+      "perUnit": 5,
+      "unit": "oxygen"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 4
+     },
+     "height": 66,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 66,
+     "x": 320,
+     "y": 89
+    },
+    "description": "Le niveau d’oxygène doit être de 4% ou moins.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Le niveau d’oxygène doit être de 4% ou moins",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max 4%"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 6
+     },
+     "height": 66,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 66,
+     "x": 254,
+     "y": 89
+    },
+    "description": "Nécessite au moins 6% d’oxygène.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": 6,
+      "kind": "oxygen_min",
+      "label": "Nécessite au moins 6% d’oxygène",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "6%"
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ei3u931e",
+      "n": 1,
+      "neg": false,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 367,
+     "y": 720
+    },
+    "description": "Augmentez votre production de oxygen de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production oxygen"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Oxygen)",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 79,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ei4f367k",
+      "n": 1,
+      "neg": false,
+      "row": "neg"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 392,
+     "y": 720
+    },
+    "description": "Diminuez votre production de oxygen de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production oxygen"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
+    "prerequisTexte": null
+   }
+  },
+  "globalparameters/temperature": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eiclvggnh",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eiclvggnh",
+      "s": "L"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 17,
+     "x": 335,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 temperature pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -8,
+      "kind": "action",
+      "label": "action : 1 cran de température → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eid6zt1nn",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eid6zt1nn",
+      "s": "R"
+     },
+     "height": 56,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 17,
+     "x": 481,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€ pour augmenter la température de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 9,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 cran de température",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": true,
+     "_ax": 353,
+     "_ay": 733,
+     "_defH": 141,
+     "_defW": 42,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 42,
+     "height": 141,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 121,
+     "x": 353,
+     "y": 733
+    },
+    "description": "Augmentez la température de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "temperature",
+       -1,
+       "− 1 cran de température"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": -10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": true,
+     "_ax": 448,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 42,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 42,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 42,
+     "x": 448,
+     "y": 679
+    },
+    "description": "Gagnez 1 acier. Augmentez la température de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "temperature",
+       1,
+       "1 cran de température"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 12,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": true,
+     "_ax": 408,
+     "_ay": 680,
+     "_defH": 141,
+     "_defW": 42,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 42,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 42,
+     "x": 408,
+     "y": 680
+    },
+    "description": "Placez une tuile Cité. Augmentez la température de 1. Gagnez 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "temperature",
+       1,
+       "1 cran de température"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 28.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": true,
+     "_ax": 392,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 42,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 42,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 42,
+     "x": 392,
+     "y": 679
+    },
+    "description": "Augmentez la température de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "temperature",
+       1,
+       "1 cran de température"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eidrupr0y",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eidrupr0y",
+      "s": "L"
+     },
+     "height": 56,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 17,
+     "x": 362,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous augmentez la température, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eiechzkx0",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eiechzkx0",
+      "s": "R"
+     },
+     "height": 54,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 16,
+     "x": 445,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous jouez un badge Science, augmentez la température de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 10,
+      "kind": "effect",
+      "label": "effet : 1 cran de température",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": true,
+     "_ax": 333,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 42,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 160,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 160,
+     "x": 333,
+     "y": 679
+    },
+    "description": "Augmentez la température de 3.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "temperature",
+       3,
+       "3 crans de température"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 30,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 42,
+     "x": 413,
+     "y": 643
+    },
+    "description": "Augmentez la température de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "temperature",
+       1,
+       "1 cran de température"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 10,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": true,
+     "_ax": 353,
+     "_ay": 679,
+     "_defH": 141,
+     "_defW": 42,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 42,
+     "height": 141,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 121,
+     "x": 353,
+     "y": 679
+    },
+    "description": "Augmentez la température de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "temperature",
+       -1,
+       "− 1 cran de température"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": -10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 67,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 20,
+     "x": 658,
+     "y": 912
+    },
+    "description": "1 PV par temperature en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par temperature en votre possession",
+      "perUnit": 5,
+      "unit": "temperature"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": -10
+     },
+     "height": 66,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 20,
+     "x": 338,
+     "y": 89
+    },
+    "description": "La température doit être de -10°C ou moins.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "La température doit être de -10°C ou moins",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max -10°C"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": -8
+     },
+     "height": 66,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 20,
+     "x": 265,
+     "y": 89
+    },
+    "description": "La température doit être de -8°C ou plus.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": -8,
+      "kind": "temperature_min",
+      "label": "La température doit être de -8°C ou plus",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "-8°C"
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3eiagg3oc",
+      "n": 1,
+      "neg": false,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 27,
+     "x": 399,
+     "y": 720
+    },
+    "description": "Augmentez votre production de temperature de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production temperature"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Temp)",
+     "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_gpSrc": "temperature",
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 79,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3eib149iv",
+      "n": 1,
+      "neg": false,
+      "row": "neg"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 27,
+     "x": 424,
+     "y": 720
+    },
+    "description": "Diminuez votre production de temperature de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production temperature"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
+    "prerequisTexte": null
+   }
+  },
+  "globalparameters/venus": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eij7lh0w6",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eij7lh0w6",
+      "s": "L"
+     },
+     "height": 74,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 132,
+     "x": 259,
+     "y": 257
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 venus pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -8,
+      "kind": "action",
+      "label": "action : 1 cran de Vénus → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eijs39m1e",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eijs39m1e",
+      "s": "R"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 104,
+     "x": 440,
+     "y": 265
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€ pour augmenter Vénus de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 9,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 cran de Vénus",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": true,
+     "_ax": 269,
+     "_ay": 733,
+     "_defH": 123,
+     "_defW": 220,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 220,
+     "height": 123,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 289,
+     "x": 269,
+     "y": 733
+    },
+    "description": "Augmentez Vénus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "venus",
+       -1,
+       "− 1 cran de Vénus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": -10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": true,
+     "_ax": 359,
+     "_ay": 679,
+     "_defH": 123,
+     "_defW": 220,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 220,
+     "height": 123,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 359,
+     "y": 679
+    },
+    "description": "Gagnez 1 acier. Augmentez Vénus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "venus",
+       1,
+       "1 cran de Vénus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 12,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": true,
+     "_ax": 319,
+     "_ay": 689,
+     "_defH": 123,
+     "_defW": 220,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 220,
+     "height": 123,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 319,
+     "y": 689
+    },
+    "description": "Placez une tuile Cité. Augmentez Vénus de 1. Gagnez 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "venus",
+       1,
+       "1 cran de Vénus"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 28.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": true,
+     "_ax": 303,
+     "_ay": 679,
+     "_defH": 123,
+     "_defW": 220,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 220,
+     "height": 123,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 303,
+     "y": 679
+    },
+    "description": "Augmentez Vénus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "venus",
+       1,
+       "1 cran de Vénus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eikd51pmm",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eikd51pmm",
+      "s": "L"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 104,
+     "x": 316,
+     "y": 265
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous augmentez Vénus, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3eikyy7bbg",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eikyy7bbg",
+      "s": "R"
+     },
+     "height": 54,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 97,
+     "x": 405,
+     "y": 258
+    },
+    "description": "",
+    "effets": [
+     "Effet : Lorsque vous jouez un badge Science, augmentez Vénus de 1."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 10,
+      "kind": "effect",
+      "label": "effet : 1 cran de Vénus",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": true,
+     "_ax": 68,
+     "_ay": 679,
+     "_defH": 123,
+     "_defW": 220,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 690,
+     "height": 123,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 690,
+     "x": 68,
+     "y": 679
+    },
+    "description": "Augmentez Vénus de 3.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "venus",
+       3,
+       "3 crans de Vénus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 30,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 123,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 413,
+     "y": 643
+    },
+    "description": "Augmentez Vénus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "venus",
+       1,
+       "1 cran de Vénus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 10,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": true,
+     "_ax": 269,
+     "_ay": 679,
+     "_defH": 123,
+     "_defW": 220,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 220,
+     "height": 123,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 289,
+     "x": 269,
+     "y": 679
+    },
+    "description": "Augmentez Vénus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "venus",
+       -1,
+       "− 1 cran de Vénus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": -10,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 45,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 658,
+     "y": 923
+    },
+    "description": "1 PV par venus en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par venus en votre possession",
+      "perUnit": 5,
+      "unit": "venus"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 8
+     },
+     "height": 60,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 107,
+     "x": 320,
+     "y": 92
+    },
+    "description": "Vénus doit être de 8% ou moins.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Vénus doit être de 8% ou moins",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max 8%"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 8
+     },
+     "height": 60,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 107,
+     "x": 254,
+     "y": 92
+    },
+    "description": "Vénus doit être de 8% ou plus.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": 8,
+      "kind": "venus_min",
+      "label": "Vénus doit être de 8% ou plus",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "8%"
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3eih2n417",
+      "n": 1,
+      "neg": false,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 165,
+     "x": 330,
+     "y": 720
+    },
+    "description": "Augmentez votre production de venus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production venus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte (Venus)",
+     "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_gpSrc": "venus",
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 79,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3eihnv0g3",
+      "n": 1,
+      "neg": false,
+      "row": "neg"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 165,
+     "x": 355,
+     "y": 720
+    },
+    "description": "Diminuez votre production de venus de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production venus"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
+    "prerequisTexte": null
+   }
+  }
+ }
+}

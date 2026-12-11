@@ -1,0 +1,679 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "champ4": true,
+   "champ5": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "36",
+   "imp-desc": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
+   "imp-flavor": "Une énorme livraison venue de la Terre",
+   "imp-title": "Grand Convoi",
+   "imp-tpl": "red_normal",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/red_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Rouge",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Rouge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "36",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "GRAND CONVOI",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#c36a17",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 685
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 390,
+      "x": 315,
+      "y": 810
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Une énorme livraison venue de la Terre",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/event",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Événement"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "element": "tags/space",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv10",
+     "nom": "Espace"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Third Tag",
+      "_tagSrc": true,
+      "element": "tags/earth",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 420,
+      "y": 67
+     },
+     "id": "dragdropdiv11",
+     "nom": "Terre"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 87,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 76,
+      "x": 280,
+      "y": 725
+     },
+     "id": "dragdropdiv12",
+     "nom": "Océan"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "element": "resources/card",
+      "height": 84,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 391,
+      "y": 727
+     },
+     "id": "dragdropdiv13",
+     "nom": "Carte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "element": "resources/card",
+      "height": 84,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 485,
+      "y": 727
+     },
+     "id": "dragdropdiv14",
+     "nom": "Carte"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "5",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 35,
+      "x": 239,
+      "y": 887
+     },
+     "id": "dragdropdiv15",
+     "nom": "Texte:5"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 76,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 76,
+      "x": 259,
+      "y": 832
+     },
+     "id": "dragdropdiv16",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "OU",
+      "font": "Prototype",
+      "height": 42,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 62,
+      "x": 390,
+      "y": 886
+     },
+     "id": "dragdropdiv17",
+     "nom": "Texte:OU"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "4",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 35,
+      "x": 458,
+      "y": 887
+     },
+     "id": "dragdropdiv18",
+     "nom": "Texte:4"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "animal",
+      "element": "resources/animal",
+      "height": 76,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 76,
+      "x": 479,
+      "y": 832
+     },
+     "id": "dragdropdiv19",
+     "nom": "Animal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "element": "misc/asterisc",
+      "height": 38,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 38,
+      "x": 564,
+      "y": 851
+     },
+     "id": "dragdropdiv20",
+     "nom": "Astérisque"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "*",
+      "font": "Prototype",
+      "height": 38,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 38,
+      "x": 583,
+      "y": 884
+     },
+     "id": "dragdropdiv21",
+     "nom": "Texte:*"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv22",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "2",
+      "element": "VPs/2",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv23",
+     "nom": "2 PV"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 33.6375,
+     "big": 0.1,
+     "cost": 31,
+     "count": 0,
+     "delta": 5,
+     "exact": 30.637500000000003,
+     "gain": 37.375,
+     "gained": 33.6375,
+     "headline": "Coût conseillé : 31 M€ (coût actuel : 36).",
+     "lines": [
+      {
+       "detail": "2 × 5",
+       "label": "2 PV",
+       "unknown": false,
+       "v": 10,
+       "vp": true
+      },
+      {
+       "detail": "1 × 14",
+       "label": "1 tuile Océan",
+       "unknown": false,
+       "v": 14,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2",
+       "label": "1 carte",
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2",
+       "label": "1 carte",
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "1 × 5",
+       "label": "1 animal",
+       "unknown": false,
+       "v": 5,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Événement",
+       "v": 0
+      },
+      {
+       "detail": "",
+       "label": "Badge Espace",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Terre",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -5.362499999999997,
+     "paid": 39,
+     "redBig": 3.7375000000000003,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 37.375,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 10
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 36,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv22",
+        "key": "vp",
+        "label": "2 PV",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "ocean",
+        "label": "1 tuile Océan",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv13",
+        "key": "card",
+        "label": "1 carte",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv14",
+        "key": "card",
+        "label": "1 carte",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv16",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv19",
+        "key": "animal",
+        "label": "1 animal",
+        "qty": 1
+       }
+      ],
+      "kind": "event",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "event",
+       "space",
+       "earth"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "red_normal",
+   "textes": {
+    "cost": "36",
+    "description": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
+    "effects": [],
+    "flavor": "Une énorme livraison venue de la Terre",
+    "flavorId": "dragdropdiv8",
+    "kind": "event",
+    "tags": [
+     "Événement",
+     "Espace",
+     "Terre"
+    ],
+    "template": "red_normal",
+    "title": "GRAND CONVOI",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Large Convoy",
+   "✓ taille native",
+   "Badges",
+   "badge Terre badge Espace (étoile noire et jaune) badge Événement",
+   "Points de victoire",
+   "2 PV",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : [tuile Océan] [carte] [carte]",
+   "Corps : 5 [plante] OU 4 [ressource animal] *",
+   "Description",
+   "Place an ocean tile and draw 2 cards. Gain 5 plants, or add 4 animals to ANOTHER card.",
+   "Texte d’ambiance",
+   "Huge delivery from Earth.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

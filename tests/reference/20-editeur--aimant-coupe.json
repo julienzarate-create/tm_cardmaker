@@ -1,0 +1,905 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "coupe": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "_magOff": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/green_normal",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "element": "requisites/normal",
+     "height": 60,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Gagnez 1 acier.",
+     "_autoText": "Gagnez 1 acier.",
+     "color": "#000000",
+     "data": "Gagnez 1 acier.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 198,
+     "x": 413,
+     "y": 805
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 367,
+     "_ay": 679,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "steel",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_sw": 92,
+     "element": "resources/steel",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 367,
+     "y": 679
+    },
+    "id": "dragdropdiv9",
+    "nom": "Acier"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "titanium",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000014002,
+      "row": "pos"
+     },
+     "element": "resources/titanium",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 385,
+     "y": 717
+    },
+    "id": "dragdropdiv10",
+    "nom": "Titane"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 142,
+     "_defW": 142,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000021003,
+      "row": "pos"
+     },
+     "_tileSrc": "city",
+     "element": "tiles/city",
+     "height": 142,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 142,
+     "x": 378,
+     "y": 735
+    },
+    "id": "dragdropdiv11",
+    "nom": "Cité"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "First Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_defH": 92,
+     "_defW": 92,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028004,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "element": "tags/building",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 421,
+     "y": 753
+    },
+    "id": "dragdropdiv12",
+    "nom": "Construction"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "plant",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000035005,
+      "row": "pos"
+     },
+     "element": "resources/plant",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 152,
+     "y": 852
+    },
+    "id": "dragdropdiv13",
+    "nom": "Plante"
+   },
+   {
+    "calque": {
+     "_ah": 110,
+     "_aw": 110,
+     "_deco": [],
+     "_nNeg": 0,
+     "_px": 545,
+     "_py": 703,
+     "_sid": "pbmxj3ei3u931e",
+     "_splitRel": null,
+     "height": 110,
+     "params": "allimages allpreset",
+     "type": "production",
+     "width": 110,
+     "x": 545,
+     "y": 703
+    },
+    "id": "dragdropdiv14",
+    "nom": "Production"
+   }
+  ],
+  "fin": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 0.75,
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "NOM DE LA CARTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+      "_autoText": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+      "_flow": {
+       "key": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.|28|4|Pagella|normal|normal|646",
+       "lines": [
+        {
+         "by": 703,
+         "cx": 204,
+         "t": "Gagnez 1 acier, 1"
+        },
+        {
+         "by": 735,
+         "cx": 204,
+         "t": "titane et 1"
+        },
+        {
+         "by": 767,
+         "cx": 204,
+         "t": "chaleur. Placez"
+        },
+        {
+         "by": 799,
+         "cx": 236,
+         "t": "une tuile Cité. Gagnez"
+        },
+        {
+         "by": 831,
+         "cx": 236,
+         "t": "1 plante."
+        }
+       ],
+       "x0": 413,
+       "y0": 703
+      },
+      "color": "#000000",
+      "data": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 646,
+      "x": 413,
+      "y": 703
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 334,
+      "_ay": 679,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "steel",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 69,
+      "element": "resources/steel",
+      "height": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 69,
+      "x": 334,
+      "y": 679
+     },
+     "id": "dragdropdiv9",
+     "nom": "Acier"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "titanium",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014002,
+       "row": "pos"
+      },
+      "_sw": 69,
+      "element": "resources/titanium",
+      "height": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 69,
+      "x": 398,
+      "y": 730
+     },
+     "id": "dragdropdiv10",
+     "nom": "Titane"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_ar": 0.8658280922431866,
+      "_auto": false,
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_defH": 142,
+      "_defW": 142,
+      "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021003,
+       "row": "pos"
+      },
+      "_sw": 93,
+      "_tileSrc": "city",
+      "element": "tiles/city",
+      "height": 107,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 93,
+      "x": 403,
+      "y": 753
+     },
+     "id": "dragdropdiv11",
+     "nom": "Cité"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_defH": 92,
+      "_defW": 92,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000028004,
+       "row": "pos"
+      },
+      "_sw": 69,
+      "_tagSrc": true,
+      "element": "tags/building",
+      "height": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 69,
+      "x": 434,
+      "y": 766
+     },
+     "id": "dragdropdiv12",
+     "nom": "Construction"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000035005,
+       "row": "pos"
+      },
+      "_sw": 69,
+      "element": "resources/plant",
+      "height": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 69,
+      "x": 165,
+      "y": 865
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_H": 69,
+      "_ah": 110,
+      "_aw": 110,
+      "_deco": [],
+      "_nNeg": 0,
+      "_px": 545,
+      "_py": 703,
+      "_sid": "pbmxj3ei3u931e",
+      "_splitRel": null,
+      "height": 110,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 110,
+      "x": 545,
+      "y": 703
+     },
+     "id": "dragdropdiv14",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 423,
+      "_ay": 679,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "heat",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000049006,
+       "row": "pos"
+      },
+      "_sw": 69,
+      "element": "resources/heat",
+      "height": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 69,
+      "x": 423,
+      "y": 679
+     },
+     "id": "dragdropdiv15",
+     "nom": "Chaleur"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 23.15625,
+     "big": 0.05,
+     "cost": 20,
+     "count": 0,
+     "delta": -10,
+     "exact": 20.15625,
+     "gain": 24.375,
+     "gained": 23.15625,
+     "headline": "Coût conseillé : 20 M€ (coût actuel : 10).",
+     "lines": [
+      {
+       "detail": "1 × 2",
+       "label": "1 acier",
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      },
+      {
+       "detail": "1 × 1",
+       "label": "1 chaleur",
+       "unknown": false,
+       "v": 1,
+       "vp": false
+      },
+      {
+       "detail": "1 × 3",
+       "label": "1 titane",
+       "unknown": false,
+       "v": 3,
+       "vp": false
+      },
+      {
+       "detail": "1 × 16",
+       "label": "1 tuile Cité",
+       "unknown": false,
+       "v": 16,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": 10.15625,
+     "paid": 13,
+     "redBig": 1.21875,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 24.375,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "steel",
+        "label": "1 acier",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv15",
+        "key": "heat",
+        "label": "1 chaleur",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv10",
+        "key": "titanium",
+        "label": "1 titane",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv11",
+        "key": "city",
+        "label": "1 tuile Cité",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv13",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

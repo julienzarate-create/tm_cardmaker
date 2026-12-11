@@ -1,0 +1,17 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "nbRequetes": 8,
+  "stats": [],
+  "statuts": [
+   "Clé API refusée. Vérifie-la dans les réglages de l’import.",
+   "Accès refusé par l’API (403). forbidden",
+   "Trop de requêtes ou crédit épuisé (429). rate limit",
+   "Le service est surchargé, réessaie dans un instant.",
+   "Erreur de l’API (500). boom",
+   "Claude a refusé d’analyser cette image.",
+   "Réponse illisible (end_turn). Réessaie.",
+   "Aucune carte Terraforming Mars trouvée sur l’image."
+  ]
+ }
+}

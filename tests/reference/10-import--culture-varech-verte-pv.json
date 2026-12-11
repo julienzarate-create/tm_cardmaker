@@ -1,0 +1,605 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "17",
+   "imp-desc": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
+   "imp-flavor": "Le varech est une ressource précieuse",
+   "imp-req-on": true,
+   "imp-req-val": "6",
+   "imp-title": "Culture du Varech",
+   "imp-tpl": "green_normal",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 147,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv17",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "17",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "CULTURE DU VARECH",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 404,
+      "x": 320,
+      "y": 839
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Le varech est une ressource précieuse",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "height": 125,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 291,
+      "x": 134,
+      "y": 679
+     },
+     "id": "dragdropdiv10",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_miscReqSrc": "megacredit",
+      "element": "misc/megacredit",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 162,
+      "y": 696
+     },
+     "id": "dragdropdiv11",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "2",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 92,
+      "x": 208,
+      "y": 758
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte:2"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "3",
+      "font": "Prototype",
+      "height": 55,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 40,
+      "x": 281,
+      "y": 762
+     },
+     "id": "dragdropdiv13",
+     "nom": "Texte:3"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 305,
+      "y": 696
+     },
+     "id": "dragdropdiv14",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 466,
+      "y": 696
+     },
+     "id": "dragdropdiv15",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 600,
+      "y": 696
+     },
+     "id": "dragdropdiv16",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 266,
+      "y": 93
+     },
+     "id": "dragdropdiv18",
+     "nom": "Océan"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "color": "#000000",
+      "data": "6",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 62,
+      "x": 233,
+      "y": 133
+     },
+     "id": "dragdropdiv19",
+     "nom": "Texte:6"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv20",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv21",
+     "nom": "1 PV"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 13.513749999999998,
+     "big": 0.05,
+     "cost": 11,
+     "count": 0,
+     "delta": 6,
+     "exact": 10.513749999999998,
+     "gain": 15.125,
+     "gained": 13.51375,
+     "headline": "Coût conseillé : 11 M€ (coût actuel : 17).",
+     "lines": [
+      {
+       "detail": "1 × 5",
+       "label": "1 PV",
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "detail": "2 × 1",
+       "label": "2 M€",
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Plante",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -6.48625,
+     "paid": 20,
+     "redBig": 0.71125,
+     "redReq": 0.9,
+     "req": {
+      "detail": "1 océan(s) : avancement 11,11 % (piste de 0 à 9) × coefficient 80 %",
+      "rate": 0.08888888888888889
+     },
+     "reqCost": {
+      "costNo": 11,
+      "costWith": 11,
+      "eur": 0.8550000000000004,
+      "kind": "project",
+      "pct": 0.059504132231404994
+     },
+     "reqLabel": "océans minimum : coefficient",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 15.125,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 17,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv20",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv11",
+        "key": "megacredits",
+        "label": "2 M€",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv14",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv15",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv16",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": 1,
+       "kind": "ocean_min",
+       "label": "Nécessite une tuile Océan",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "plant"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "17",
+    "description": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
+    "effects": [],
+    "flavor": "Le varech est une ressource précieuse",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Plante"
+    ],
+    "template": "green_normal",
+    "title": "CULTURE DU VARECH",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Kelp Farming",
+   "✓ taille native",
+   "Badges",
+   "badge Plante",
+   "Prérequis",
+   "Minimum : tuile Océan Valeur affichée :",
+   "Points de victoire",
+   "1 PV",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : [2 M€ (production)] 3 [plante (production)] [plante] [plante]",
+   "Description",
+   "Requires 6 ocean tiles. Increase your M€ production 2 steps and your plant production 3 steps. Gain 2 plants.",
+   "Texte d’ambiance",
+   "Seaweed is a valuable resource.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

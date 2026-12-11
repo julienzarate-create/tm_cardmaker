@@ -1,0 +1,492 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/green_normal",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Min",
+     "_hidePresetMenu": true,
+     "_px": 180,
+     "_py": 92,
+     "element": "requisites/min_medium",
+     "height": 60,
+     "locked": true,
+     "lockedHeight": true,
+     "lockedRatio": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 149,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv11",
+    "nom": "Prérequis minimum"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_gpSrc": "oxygen",
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000014002,
+      "row": "pos",
+      "v": 9
+     },
+     "element": "globalparameters/oxygen",
+     "height": 66,
+     "name": "",
+     "obg": false,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 66,
+     "x": 254,
+     "y": 89
+    },
+    "id": "dragdropdiv12",
+    "nom": "Oxygène"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "12",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "BOSQUET",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.",
+     "_autoText": "Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.",
+     "color": "#000000",
+     "data": "Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 360,
+     "x": 310,
+     "y": 855
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne + PV",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 169,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Un coin de verdure",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 469,
+     "x": 335,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Standard",
+     "_hidePresetMenu": true,
+     "element": "VPs/blank",
+     "height": 223,
+     "locked": true,
+     "name": "",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv9",
+    "nom": "Fond PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Positif",
+     "_hidePresetMenu": true,
+     "_vpSrc": "1",
+     "element": "VPs/1",
+     "height": 223,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv10",
+    "nom": "1 PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_autoText": "9%",
+     "color": "#000000",
+     "data": "9%",
+     "font": "Prototype",
+     "height": 30,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte du prérequis",
+     "params": "allimages color alltext allpreset",
+     "role": "req",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 50,
+     "x": 225,
+     "y": 133
+    },
+    "id": "dragdropdiv13",
+    "nom": "Texte du prérequis"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 261,
+     "_ay": 704,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "plant",
+     "_sm": {
+      "g": "",
+      "n": 4,
+      "o": 1797000000021003,
+      "row": "pos"
+     },
+     "_sw": 139,
+     "element": "resources/plant",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 139,
+     "x": 261,
+     "y": 704
+    },
+    "id": "dragdropdiv14",
+    "nom": "Plante"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 1.0292887029288702,
+     "_auto": true,
+     "_ax": 420,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 169,
+     "_defH": 142,
+     "_defW": 169,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028004,
+      "row": "pos"
+     },
+     "_sw": 169,
+     "_tileSrc": "greenery",
+     "element": "tiles/greenery",
+     "height": 142,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 146,
+     "x": 420,
+     "y": 679
+    },
+    "id": "dragdropdiv15",
+    "nom": "Forêt"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "First Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000035005,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "element": "tags/plant",
+     "height": 110,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 642,
+     "y": 67
+    },
+    "id": "dragdropdiv16",
+    "nom": "Plante"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 23.766964285714284,
+    "big": 0.05,
+    "cost": 21,
+    "count": 0,
+    "delta": -9,
+    "exact": 20.766964285714284,
+    "gain": 34.5,
+    "gained": 23.766964285714284,
+    "headline": "Coût conseillé : 21 M€ (coût actuel : 12).",
+    "lines": [
+     {
+      "detail": "1 × 5",
+      "label": "1 PV",
+      "unknown": false,
+      "v": 5,
+      "vp": true
+     },
+     {
+      "detail": "4 × 2,38",
+      "label": "4 plantes",
+      "unknown": false,
+      "v": 9.5,
+      "vp": false
+     },
+     {
+      "detail": "1 × 19",
+      "label": "1 tuile Forêt",
+      "unknown": false,
+      "v": 19,
+      "vp": false
+     },
+     {
+      "detail": "",
+      "label": "Badge Plante",
+      "v": 1
+     }
+    ],
+    "loss": 0,
+    "mode": "project",
+    "net": 8.766964285714284,
+    "paid": 15,
+    "redBig": 1.2508928571428573,
+    "redReq": 9.482142857142858,
+    "req": {
+     "detail": "9 % d’oxygène : avancement 64,29 % (piste de 0 à 14) × coefficient 50 %",
+     "rate": 0.32142857142857145
+    },
+    "reqCost": {
+     "costNo": 28,
+     "costWith": 21,
+     "eur": 7.283035714285717,
+     "kind": "project",
+     "pct": 0.23455831608005528
+    },
+    "reqLabel": "oxygène minimum : coefficient",
+    "scaling": null,
+    "unknown": [],
+    "uses": 0,
+    "value": 34.5,
+    "verdict": [
+     "bad",
+     "Trop forte"
+    ],
+    "vp": 5
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 12,
+     "costId": "dragdropdiv2",
+     "engine": null,
+     "items": [
+      {
+       "id": "dragdropdiv9",
+       "key": "vp",
+       "label": "1 PV",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv14",
+       "key": "plants",
+       "label": "4 plantes",
+       "qty": 4
+      },
+      {
+       "id": "dragdropdiv15",
+       "key": "greenery",
+       "label": "1 tuile Forêt",
+       "qty": 1
+      }
+     ],
+     "kind": "automated",
+     "requirement": {
+      "amount": 9,
+      "kind": "oxygen_min",
+      "label": "Nécessite au moins 9% d’oxygène",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": [
+      "plant"
+     ]
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "green_normal",
+  "textes": {
+   "cost": "12",
+   "description": "Nécessite au moins 9% d’oxygène. Gagnez 4 plantes. Placez une tuile Forêt.",
+   "effects": [],
+   "flavor": "Un coin de verdure",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [
+    "Plante"
+   ],
+   "template": "green_normal",
+   "title": "BOSQUET",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

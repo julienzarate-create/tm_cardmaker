@@ -1,0 +1,1472 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "conversion": [
+   [
+    "Carte Verte",
+    "templates/green_normal"
+   ],
+   [
+    "ancien 38",
+    "requisites/normal"
+   ],
+   [
+    "ancien 30",
+    "parties/transhumanists"
+   ],
+   [
+    "ancien 31",
+    "parties/unity"
+   ],
+   [
+    "ancien 32",
+    "productionboxes/nxn"
+   ],
+   [
+    "ancien 36",
+    "resources/animal"
+   ],
+   [
+    "ancien 39",
+    "resources/animal"
+   ],
+   [
+    "ancien 40",
+    "resources/card"
+   ],
+   [
+    "ancien 41",
+    "resources/floater"
+   ],
+   [
+    "ancien 42",
+    "resources/heat"
+   ],
+   [
+    "ancien 43",
+    "resources/microbe"
+   ],
+   [
+    "ancien 44",
+    "resources/plant"
+   ],
+   [
+    "ancien 45",
+    "resources/power"
+   ],
+   [
+    "ancien 46",
+    "resources/radiation"
+   ],
+   [
+    "ancien 47",
+    "resources/science"
+   ],
+   [
+    "ancien 48",
+    "resources/steel"
+   ],
+   [
+    "ancien 49",
+    "resources/titanium"
+   ],
+   [
+    "ancien 50",
+    "resources/TR"
+   ],
+   [
+    "ancien 51",
+    "resources/wild"
+   ],
+   [
+    "ancien 52",
+    "tags/animal"
+   ],
+   [
+    "ancien 53",
+    "tags/building"
+   ],
+   [
+    "ancien 54",
+    "tags/city"
+   ],
+   [
+    "ancien 55",
+    "tags/earth"
+   ],
+   [
+    "ancien 56",
+    "tags/event"
+   ],
+   [
+    "ancien 57",
+    "tags/jovian"
+   ],
+   [
+    "ancien 58",
+    "tags/mars"
+   ],
+   [
+    "ancien 59",
+    "tags/jovian"
+   ],
+   [
+    "ancien 60",
+    "tags/mars"
+   ],
+   [
+    "ancien 61",
+    "tags/microbe"
+   ],
+   [
+    "ancien 62",
+    "tags/moon"
+   ],
+   [
+    "ancien 63",
+    "tags/microbe"
+   ],
+   [
+    "ancien 64",
+    "tags/planetary"
+   ],
+   [
+    "ancien 65",
+    "tags/plant"
+   ],
+   [
+    "ancien 66",
+    "tags/power"
+   ],
+   [
+    "ancien 67",
+    "tags/plant"
+   ],
+   [
+    "ancien 68",
+    "tags/power"
+   ],
+   [
+    "ancien 69",
+    "tags/space"
+   ],
+   [
+    "ancien 70",
+    "tags/science"
+   ],
+   [
+    "ancien 71",
+    "tags/space"
+   ],
+   [
+    "ancien 72",
+    "tags/venus"
+   ],
+   [
+    "ancien 73",
+    "tags/wild"
+   ],
+   [
+    "ancien 74",
+    "tiles/city"
+   ],
+   [
+    "ancien 75",
+    "tiles/colony"
+   ],
+   [
+    "ancien 76",
+    "tiles/empty"
+   ],
+   [
+    "ancien 77",
+    "tiles/greenery_no_O2"
+   ],
+   [
+    "ancien 78",
+    "tiles/greenery"
+   ],
+   [
+    "ancien 79",
+    "tiles/ocean"
+   ],
+   [
+    "ancien 80",
+    "tiles/off-world_city"
+   ],
+   [
+    "ancien 81",
+    "tiles/special"
+   ],
+   [
+    "ancien 82",
+    "tiles/trade"
+   ],
+   [
+    "ancien 89",
+    "VPs/5"
+   ],
+   [
+    "ancien 90",
+    "VPs/blank"
+   ],
+   [
+    "ancien 91",
+    "VPs/VPnegative"
+   ],
+   [
+    "ancien 92",
+    "VPs/n_for"
+   ],
+   [
+    "ancien 93",
+    "VPs/vp_bg"
+   ],
+   [
+    "ancien 94",
+    "misc/party_leader"
+   ],
+   [
+    "ancien 95",
+    "templates/prelude"
+   ],
+   [
+    "ancien 96",
+    "templates/corporation"
+   ],
+   [
+    "ancien 97",
+    "misc/corp_tag_holder"
+   ],
+   [
+    "ancien 98",
+    "misc/effect"
+   ],
+   [
+    "ancien 99",
+    "tags/multitag"
+   ]
+  ],
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 38",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 250
+     },
+     "id": "dragdropdiv10",
+     "nom": "ancien 38"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "element": "parties/transhumanists",
+      "height": 60,
+      "name": "ancien 30",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 20,
+      "y": 250
+     },
+     "id": "dragdropdiv2",
+     "nom": "ancien 30"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "element": "parties/unity",
+      "height": 60,
+      "name": "ancien 31",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 85,
+      "y": 250
+     },
+     "id": "dragdropdiv3",
+     "nom": "ancien 31"
+    },
+    {
+     "calque": {
+      "element": "productionboxes/nxn",
+      "height": 60,
+      "name": "ancien 32",
+      "params": "allimages",
+      "type": "block",
+      "width": 60,
+      "x": 150,
+      "y": 250
+     },
+     "id": "dragdropdiv4",
+     "nom": "ancien 32"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "animal",
+      "element": "resources/animal",
+      "height": 60,
+      "name": "ancien 36",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 410,
+      "y": 250
+     },
+     "id": "dragdropdiv8",
+     "nom": "ancien 36"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "animal",
+      "element": "resources/animal",
+      "height": 60,
+      "name": "ancien 39",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 605,
+      "y": 250
+     },
+     "id": "dragdropdiv11",
+     "nom": "ancien 39"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "element": "resources/card",
+      "height": 60,
+      "name": "ancien 40",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 670,
+      "y": 250
+     },
+     "id": "dragdropdiv12",
+     "nom": "ancien 40"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "element": "resources/floater",
+      "height": 60,
+      "name": "ancien 41",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 735,
+      "y": 250
+     },
+     "id": "dragdropdiv13",
+     "nom": "ancien 41"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "heat",
+      "element": "resources/heat",
+      "height": 60,
+      "name": "ancien 42",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 20,
+      "y": 315
+     },
+     "id": "dragdropdiv14",
+     "nom": "ancien 42"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "element": "resources/microbe",
+      "height": 60,
+      "name": "ancien 43",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 85,
+      "y": 315
+     },
+     "id": "dragdropdiv15",
+     "nom": "ancien 43"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 60,
+      "name": "ancien 44",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 150,
+      "y": 315
+     },
+     "id": "dragdropdiv16",
+     "nom": "ancien 44"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "power",
+      "element": "resources/power",
+      "height": 60,
+      "name": "ancien 45",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 215,
+      "y": 315
+     },
+     "id": "dragdropdiv17",
+     "nom": "ancien 45"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "radiation",
+      "element": "resources/radiation",
+      "height": 60,
+      "name": "ancien 46",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 280,
+      "y": 315
+     },
+     "id": "dragdropdiv18",
+     "nom": "ancien 46"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "science",
+      "element": "resources/science",
+      "height": 60,
+      "name": "ancien 47",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 345,
+      "y": 315
+     },
+     "id": "dragdropdiv19",
+     "nom": "ancien 47"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "steel",
+      "element": "resources/steel",
+      "height": 60,
+      "name": "ancien 48",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 410,
+      "y": 315
+     },
+     "id": "dragdropdiv20",
+     "nom": "ancien 48"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "titanium",
+      "element": "resources/titanium",
+      "height": 60,
+      "name": "ancien 49",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 475,
+      "y": 315
+     },
+     "id": "dragdropdiv21",
+     "nom": "ancien 49"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "TR",
+      "_hidePresetMenu": true,
+      "_resSrc": "TR",
+      "element": "resources/TR",
+      "height": 60,
+      "name": "ancien 50",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 315
+     },
+     "id": "dragdropdiv22",
+     "nom": "ancien 50"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "wild",
+      "element": "resources/wild",
+      "height": 60,
+      "name": "ancien 51",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 605,
+      "y": 315
+     },
+     "id": "dragdropdiv23",
+     "nom": "ancien 51"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/animal",
+      "height": 60,
+      "name": "ancien 52",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 670,
+      "y": 315
+     },
+     "id": "dragdropdiv24",
+     "nom": "ancien 52"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "element": "tags/building",
+      "height": 60,
+      "name": "ancien 53",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 735,
+      "y": 315
+     },
+     "id": "dragdropdiv25",
+     "nom": "ancien 53"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Third Tag",
+      "_tagSrc": true,
+      "element": "tags/city",
+      "height": 60,
+      "name": "ancien 54",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 20,
+      "y": 380
+     },
+     "id": "dragdropdiv26",
+     "nom": "ancien 54"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/earth",
+      "height": 60,
+      "name": "ancien 55",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 85,
+      "y": 380
+     },
+     "id": "dragdropdiv27",
+     "nom": "ancien 55"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/event",
+      "height": 60,
+      "name": "ancien 56",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 150,
+      "y": 380
+     },
+     "id": "dragdropdiv28",
+     "nom": "ancien 56"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/jovian",
+      "height": 60,
+      "name": "ancien 57",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 215,
+      "y": 380
+     },
+     "id": "dragdropdiv29",
+     "nom": "ancien 57"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/mars",
+      "height": 60,
+      "name": "ancien 58",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 280,
+      "y": 380
+     },
+     "id": "dragdropdiv30",
+     "nom": "ancien 58"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/jovian",
+      "height": 60,
+      "name": "ancien 59",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 345,
+      "y": 380
+     },
+     "id": "dragdropdiv31",
+     "nom": "ancien 59"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/mars",
+      "height": 60,
+      "name": "ancien 60",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 410,
+      "y": 380
+     },
+     "id": "dragdropdiv32",
+     "nom": "ancien 60"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/microbe",
+      "height": 60,
+      "name": "ancien 61",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 475,
+      "y": 380
+     },
+     "id": "dragdropdiv33",
+     "nom": "ancien 61"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/moon",
+      "height": 60,
+      "name": "ancien 62",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 380
+     },
+     "id": "dragdropdiv34",
+     "nom": "ancien 62"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/microbe",
+      "height": 60,
+      "name": "ancien 63",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 605,
+      "y": 380
+     },
+     "id": "dragdropdiv35",
+     "nom": "ancien 63"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/planetary",
+      "height": 60,
+      "name": "ancien 64",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 670,
+      "y": 380
+     },
+     "id": "dragdropdiv36",
+     "nom": "ancien 64"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 60,
+      "name": "ancien 65",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 735,
+      "y": 380
+     },
+     "id": "dragdropdiv37",
+     "nom": "ancien 65"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/power",
+      "height": 60,
+      "name": "ancien 66",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 20,
+      "y": 445
+     },
+     "id": "dragdropdiv38",
+     "nom": "ancien 66"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 60,
+      "name": "ancien 67",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 85,
+      "y": 445
+     },
+     "id": "dragdropdiv39",
+     "nom": "ancien 67"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/power",
+      "height": 60,
+      "name": "ancien 68",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 150,
+      "y": 445
+     },
+     "id": "dragdropdiv40",
+     "nom": "ancien 68"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/space",
+      "height": 60,
+      "name": "ancien 69",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 215,
+      "y": 445
+     },
+     "id": "dragdropdiv41",
+     "nom": "ancien 69"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/science",
+      "height": 60,
+      "name": "ancien 70",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 280,
+      "y": 445
+     },
+     "id": "dragdropdiv42",
+     "nom": "ancien 70"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/space",
+      "height": 60,
+      "name": "ancien 71",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 345,
+      "y": 445
+     },
+     "id": "dragdropdiv43",
+     "nom": "ancien 71"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/venus",
+      "height": 60,
+      "name": "ancien 72",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 410,
+      "y": 445
+     },
+     "id": "dragdropdiv44",
+     "nom": "ancien 72"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/wild",
+      "height": 60,
+      "name": "ancien 73",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 475,
+      "y": 445
+     },
+     "id": "dragdropdiv45",
+     "nom": "ancien 73"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "city",
+      "element": "tiles/city",
+      "height": 60,
+      "name": "ancien 74",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 445
+     },
+     "id": "dragdropdiv46",
+     "nom": "ancien 74"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 120,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "colony",
+      "element": "tiles/colony",
+      "height": 60,
+      "name": "ancien 75",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_colony_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 605,
+      "y": 445
+     },
+     "id": "dragdropdiv47",
+     "nom": "ancien 75"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "empty",
+      "element": "tiles/empty",
+      "height": 60,
+      "name": "ancien 76",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 670,
+      "y": 445
+     },
+     "id": "dragdropdiv48",
+     "nom": "ancien 76"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "greenery_no_O2",
+      "element": "tiles/greenery_no_O2",
+      "height": 60,
+      "name": "ancien 77",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 735,
+      "y": 445
+     },
+     "id": "dragdropdiv49",
+     "nom": "ancien 77"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 169,
+      "_hidePresetMenu": true,
+      "_tileSrc": "greenery",
+      "element": "tiles/greenery",
+      "height": 60,
+      "name": "ancien 78",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 20,
+      "y": 510
+     },
+     "id": "dragdropdiv50",
+     "nom": "ancien 78"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 60,
+      "name": "ancien 79",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 85,
+      "y": 510
+     },
+     "id": "dragdropdiv51",
+     "nom": "ancien 79"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "off-world_city",
+      "element": "tiles/off-world_city",
+      "height": 60,
+      "name": "ancien 80",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 150,
+      "y": 510
+     },
+     "id": "dragdropdiv52",
+     "nom": "ancien 80"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "special",
+      "element": "tiles/special",
+      "height": 60,
+      "name": "ancien 81",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 215,
+      "y": 510
+     },
+     "id": "dragdropdiv53",
+     "nom": "ancien 81"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 120,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "trade",
+      "element": "tiles/trade",
+      "height": 60,
+      "name": "ancien 82",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_colony_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 280,
+      "y": 510
+     },
+     "id": "dragdropdiv54",
+     "nom": "ancien 82"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "5",
+      "element": "VPs/5",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 89",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 735,
+      "y": 510
+     },
+     "id": "dragdropdiv61",
+     "nom": "ancien 89"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 90",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 20,
+      "y": 575
+     },
+     "id": "dragdropdiv62",
+     "nom": "ancien 90"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/VPnegative",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 91",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 85,
+      "y": 575
+     },
+     "id": "dragdropdiv63",
+     "nom": "ancien 91"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/n_for",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 92",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 150,
+      "y": 575
+     },
+     "id": "dragdropdiv64",
+     "nom": "ancien 92"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/vp_bg",
+      "height": 60,
+      "locked": true,
+      "name": "ancien 93",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 215,
+      "y": 575
+     },
+     "id": "dragdropdiv65",
+     "nom": "ancien 93"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Party Leader",
+      "_miscReqSrc": "party_leader",
+      "element": "misc/party_leader",
+      "height": 60,
+      "name": "ancien 94",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 280,
+      "y": 575
+     },
+     "id": "dragdropdiv66",
+     "nom": "ancien 94"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/prelude",
+      "height": 60,
+      "name": "ancien 95",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 345,
+      "y": 575
+     },
+     "id": "dragdropdiv67",
+     "nom": "ancien 95"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/corporation",
+      "height": 60,
+      "name": "ancien 96",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 410,
+      "y": 575
+     },
+     "id": "dragdropdiv68",
+     "nom": "ancien 96"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Tag Holder 0",
+      "element": "misc/corp_tag_holder",
+      "height": 60,
+      "name": "ancien 97",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 475,
+      "y": 575
+     },
+     "id": "dragdropdiv69",
+     "nom": "ancien 97"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Effect (bg)",
+      "element": "misc/effect",
+      "height": 60,
+      "name": "ancien 98",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 540,
+      "y": 575
+     },
+     "id": "dragdropdiv70",
+     "nom": "ancien 98"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "element": "tags/multitag",
+      "height": 60,
+      "name": "ancien 99",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 60,
+      "x": 605,
+      "y": 575
+     },
+     "id": "dragdropdiv71",
+     "nom": "ancien 99"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "ANCIENNE CARTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 600,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv72",
+     "nom": "Texte:ANCIENNE CARTE"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": -25,
+     "big": 0,
+     "cost": 0,
+     "count": 0,
+     "exact": -28,
+     "gain": 0,
+     "gained": 0,
+     "headline": "Coût conseillé : 0 M€.",
+     "lines": [
+      {
+       "detail": "-5 × 5",
+       "label": "-5 PV",
+       "unknown": false,
+       "v": -25,
+       "vp": true
+      }
+     ],
+     "loss": 25,
+     "mode": "project",
+     "paid": null,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": -25,
+     "vp": -25
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": null,
+      "costId": null,
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv61",
+        "key": "vp",
+        "label": "-5 PV",
+        "qty": -5
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "",
+    "description": "",
+    "effects": [],
+    "flavor": "",
+    "flavorId": null,
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "ANCIENNE CARTE",
+    "titleId": "dragdropdiv72"
+   }
+  }
+ }
+}

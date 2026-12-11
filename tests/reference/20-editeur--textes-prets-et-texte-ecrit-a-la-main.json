@@ -1,0 +1,468 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/blue_normal",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Min",
+     "_hidePresetMenu": true,
+     "_px": 180,
+     "_py": 92,
+     "element": "requisites/min_medium",
+     "height": 60,
+     "locked": true,
+     "lockedHeight": true,
+     "lockedRatio": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 147,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv13",
+    "nom": "Prérequis minimum"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Gagnez 1 plante.",
+     "_autoText": "Gagnez 1 plante.",
+     "color": "#000000",
+     "data": "Texte écrit à la main, qui ne doit plus être remplacé.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 638,
+     "x": 413,
+     "y": 951
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "element": "misc/arrow",
+     "height": 48,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 101,
+     "x": 363,
+     "y": 273
+    },
+    "id": "dragdropdiv7",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'effet ou d'action !",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 364
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 311,
+     "_ay": 824,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "plant",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_sw": 92,
+     "element": "resources/plant",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 311,
+     "y": 824
+    },
+    "id": "dragdropdiv11",
+    "nom": "Plante"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 423,
+     "_ay": 824,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "steel",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000014002,
+      "row": "pos"
+     },
+     "_sw": 92,
+     "element": "resources/steel",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 423,
+     "y": 824
+    },
+    "id": "dragdropdiv12",
+    "nom": "Acier"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_autoText": "",
+     "color": "#000000",
+     "data": "",
+     "font": "Prototype",
+     "height": 30,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte du prérequis",
+     "params": "allimages color alltext allpreset",
+     "role": "req",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 120,
+     "x": 260,
+     "y": 133
+    },
+    "id": "dragdropdiv14",
+    "nom": "Texte du prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'effet ou d'action !",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 359
+    },
+    "id": "dragdropdiv15",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Remplacez ce texte !",
+     "font": "Prototype",
+     "height": 21,
+     "justify": "center",
+     "lineSpace": 4,
+     "params": "allimages color alltext allpreset",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 600,
+     "x": 413,
+     "y": 563
+    },
+    "id": "dragdropdiv16",
+    "nom": "Texte:Remplacez ce texte !"
+   },
+   {
+    "calque": {
+     "height": 300,
+     "params": "allimages allpreset",
+     "type": "effect",
+     "width": 400,
+     "x": 213,
+     "y": 413
+    },
+    "id": "dragdropdiv17",
+    "nom": "Boîte effet"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 4.375,
+    "big": 0,
+    "cost": 1,
+    "count": 0,
+    "delta": 9,
+    "exact": 1.375,
+    "gain": 4.375,
+    "gained": 4.375,
+    "headline": "Coût conseillé : 1 M€ (coût actuel : 10).",
+    "lines": [
+     {
+      "detail": "1 × 2,38",
+      "label": "1 plante",
+      "unknown": false,
+      "v": 2.375,
+      "vp": false
+     },
+     {
+      "detail": "1 × 2",
+      "label": "1 acier",
+      "unknown": false,
+      "v": 2,
+      "vp": false
+     }
+    ],
+    "loss": 0,
+    "mode": "project",
+    "net": -8.625,
+    "paid": 13,
+    "redBig": 0,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "unknown": [],
+    "uses": 0,
+    "value": 4.375,
+    "verdict": [
+     "bad",
+     "Trop chère"
+    ],
+    "vp": 0
+   },
+   "entree": {
+    "notes": [
+     "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+    ],
+    "r": {
+     "cost": 10,
+     "costId": "dragdropdiv2",
+     "engine": {
+      "confident": true,
+      "gain": 0,
+      "kind": "action",
+      "label": "action : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "items": [
+      {
+       "id": "dragdropdiv11",
+       "key": "plants",
+       "label": "1 plante",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv12",
+       "key": "steel",
+       "label": "1 acier",
+       "qty": 1
+      }
+     ],
+     "kind": "active",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": []
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "blue_normal",
+  "textes": {
+   "cost": "10",
+   "description": "Texte écrit à la main, qui ne doit plus être remplacé.",
+   "effects": [],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_normal",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

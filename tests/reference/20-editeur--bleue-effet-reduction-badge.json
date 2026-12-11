@@ -1,0 +1,489 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/blue_normal",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "element": "requisites/normal",
+     "height": 60,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "11",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "CHANTIER ORBITAL",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Gagnez 2 titanes.",
+     "_autoText": "Gagnez 2 titanes.",
+     "color": "#000000",
+     "data": "Gagnez 2 titanes.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 214,
+     "x": 413,
+     "y": 950
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_autoText": "Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.",
+     "color": "#000000",
+     "data": "Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.",
+     "font": "Pagella",
+     "height": 26,
+     "justify": "center",
+     "lineSpace": 0,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 338
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "_uid": "umxj3ei32931ez",
+     "element": "misc/colon",
+     "height": 33,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 7,
+     "x": 393,
+     "y": 268
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Small Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_defH": 92,
+     "_defW": 92,
+     "_rowA": "umxj3ei32931ez",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei32931ez",
+      "s": "L"
+     },
+     "element": "tags/space",
+     "height": 52,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 52,
+     "x": 329,
+     "y": 259
+    },
+    "id": "dragdropdiv12",
+    "nom": "Espace"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "MC",
+     "_ar": 1,
+     "_auto": false,
+     "_miscReqSrc": "megacredit",
+     "_rowA": "umxj3ei32931ez",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "neg": true,
+      "o": 1797000000021002,
+      "pos": false,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei32931ez",
+      "s": "R"
+     },
+     "element": "misc/megacredit",
+     "height": 56,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages mc_otherbg allpreset",
+     "type": "block",
+     "width": 87,
+     "x": 412,
+     "y": 257
+    },
+    "id": "dragdropdiv13",
+    "nom": "M€"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "First Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028003,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "element": "tags/space",
+     "height": 110,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 642,
+     "y": 67
+    },
+    "id": "dragdropdiv14",
+    "nom": "Espace"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Second Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000035004,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "element": "tags/science",
+     "height": 110,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 531,
+     "y": 67
+    },
+    "id": "dragdropdiv15",
+    "nom": "Science"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 316,
+     "_ay": 824,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "titanium",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000042005,
+      "row": "pos"
+     },
+     "_sw": 195,
+     "element": "resources/titanium",
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 195,
+     "x": 316,
+     "y": 824
+    },
+    "id": "dragdropdiv16",
+    "nom": "Titane"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "cost": 17,
+    "count": 0,
+    "gain": 12,
+    "gain1": 2,
+    "gainNeeded": 0.5,
+    "gained": 20,
+    "headline": "Rentable au bout de 1 utilisation (cible : 4, équilibrée de 3 à 5).",
+    "lines": [
+     {
+      "detail": "2 × 3",
+      "label": "2 titanes",
+      "unknown": false,
+      "v": 6,
+      "vp": false
+     },
+     {
+      "detail": "",
+      "label": "Badge Espace",
+      "v": 1
+     },
+     {
+      "detail": "",
+      "label": "Badge Science",
+      "v": 5
+     }
+    ],
+    "loss": 0,
+    "mode": "engine",
+    "net": 6,
+    "netMinus": 2,
+    "netPlus": 10,
+    "paid": 14,
+    "price": 14,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "target": [
+     3,
+     4,
+     5
+    ],
+    "unknown": [],
+    "uses": 4,
+    "value": 12,
+    "variance": false,
+    "verdict": [
+     "bad",
+     "Trop forte"
+    ],
+    "vp": 0,
+    "x": 1
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 11,
+     "costId": "dragdropdiv2",
+     "engine": {
+      "confident": true,
+      "gain": 2,
+      "kind": "effect",
+      "label": "effet : réduction de 2 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "items": [
+      {
+       "id": "dragdropdiv16",
+       "key": "titanium",
+       "label": "2 titanes",
+       "qty": 2
+      }
+     ],
+     "kind": "active",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": [
+      "space",
+      "science"
+     ]
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "blue_normal",
+  "textes": {
+   "cost": "11",
+   "description": "Gagnez 2 titanes.",
+   "effects": [
+    "Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins."
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [
+    "Espace",
+    "Science"
+   ],
+   "template": "blue_normal",
+   "title": "CHANTIER ORBITAL",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

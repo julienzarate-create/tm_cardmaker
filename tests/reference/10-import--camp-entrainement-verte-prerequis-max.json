@@ -1,0 +1,455 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "champ4": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-cost": "8",
+   "imp-desc": "L’oxygène doit être de 5 % ou moins.",
+   "imp-flavor": "Se préparer à coloniser les lunes de Jupiter",
+   "imp-req-on": true,
+   "imp-req-val": "max 5 %",
+   "imp-title": "Camp d'Entraînement",
+   "imp-tpl": "green_small_bottom",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_small_bottom",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Verte Petit bas",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Verte Petit bas"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Max",
+      "_hidePresetMenu": true,
+      "element": "requisites/max_big",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 200,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv11",
+     "nom": "Prérequis maximum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "8",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "CAMP D'ENTRAÎNEMENT",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 664
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "L’oxygène doit être de 5 % ou moins.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 236,
+      "x": 320,
+      "y": 770
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Se préparer à coloniser les lunes de Jupiter",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/building",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Construction"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "element": "tags/jovian",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv10",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis (Oxygen)",
+      "_ar": 0.9978991596638656,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos",
+       "v": 4
+      },
+      "element": "globalparameters/oxygen",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 317,
+      "y": 93
+     },
+     "id": "dragdropdiv12",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "color": "#000000",
+      "data": "max 5 %",
+      "font": "Prototype",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 117,
+      "x": 259,
+      "y": 132
+     },
+     "id": "dragdropdiv13",
+     "nom": "Texte:max 5 %"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv14",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "2",
+      "element": "VPs/2",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv15",
+     "nom": "2 PV"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 12.4,
+     "big": 0,
+     "cost": 9,
+     "count": 0,
+     "delta": -1,
+     "exact": 9.4,
+     "gain": 13,
+     "gained": 12.4,
+     "headline": "Coût conseillé : 9 M€ (coût actuel : 8).",
+     "lines": [
+      {
+       "detail": "2 × 5",
+       "label": "2 PV",
+       "unknown": false,
+       "v": 10,
+       "vp": true
+      },
+      {
+       "detail": "",
+       "label": "Badge Construction",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Jovien",
+       "v": 2
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": 1.4000000000000004,
+     "paid": 11,
+     "redBig": 0,
+     "redReq": 0.6000000000000001,
+     "req": {
+      "detail": "réduction fixe",
+      "rate": 0.2
+     },
+     "reqCost": {
+      "costNo": 10,
+      "costWith": 9,
+      "eur": 0.5999999999999996,
+      "kind": "project",
+      "pct": 0.04615384615384613
+     },
+     "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 13,
+     "verdict": [
+      "ok",
+      "Équilibrée"
+     ],
+     "vp": 10
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 8,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv14",
+        "key": "vp",
+        "label": "2 PV",
+        "qty": 2
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "max",
+       "label": "Le niveau d’oxygène doit être de 4% ou moins",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "building",
+       "jovian"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_small_bottom",
+   "textes": {
+    "cost": "8",
+    "description": "L’oxygène doit être de 5 % ou moins.",
+    "effects": [],
+    "flavor": "Se préparer à coloniser les lunes de Jupiter",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Construction",
+     "Jovien"
+    ],
+    "template": "green_small_bottom",
+    "title": "CAMP D'ENTRAÎNEMENT",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Colonizer Training Camp",
+   "✓ taille native",
+   "Badges",
+   "badge Jovien badge Construction",
+   "Prérequis",
+   "Maximum : oxygène Valeur affichée :",
+   "Points de victoire",
+   "2 PV",
+   "Description",
+   "Oxygen must be 5% or less.",
+   "Texte d’ambiance",
+   "Preparing for settlement of the moons of Jupiter.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pas assez de place pour les icônes, la description et le texte d’ambiance : raccourcis la description Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "",
+   "imp-desc": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
+   "imp-flavor": "Une production organique de carburants",
+   "imp-title": "Biocarburants",
+   "imp-tpl": "prelude"
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 826,
+      "params": "color",
+      "type": "base",
+      "width": 1126
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/prelude",
+      "height": 826,
+      "locked": true,
+      "name": "Cadre : Prélude",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 1126,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Prélude"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "BIOCARBURANTS",
+      "font": "Prototype",
+      "height": 48,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 826,
+      "x": 563,
+      "y": 218
+     },
+     "id": "dragdropdiv2",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#ce809f",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 563,
+      "y": 500
+     },
+     "id": "dragdropdiv3",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "P R E L U D E",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 826,
+      "x": 563,
+      "y": 99
+     },
+     "id": "dragdropdiv4",
+     "nom": "Texte:P R E L U D E"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
+      "font": "Pagella",
+      "height": 18,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 314,
+      "x": 549,
+      "y": 756
+     },
+     "id": "dragdropdiv5",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Une production organique de carburants",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 563,
+      "y": 723
+     },
+     "id": "dragdropdiv6",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First (Prel)",
+      "_tagSrc": true,
+      "element": "tags/microbe",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 937,
+      "y": 67
+     },
+     "id": "dragdropdiv7",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "height": 63,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 127,
+      "x": 90,
+      "y": 742
+     },
+     "id": "dragdropdiv8",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "power",
+      "element": "resources/power",
+      "height": 46,
+      "name": "",
+      "obg": false,
+      "obgSize": 3,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 104,
+      "y": 751
+     },
+     "id": "dragdropdiv9",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 46,
+      "name": "",
+      "obg": false,
+      "obgSize": 3,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 157,
+      "y": 751
+     },
+     "id": "dragdropdiv10",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 46,
+      "name": "",
+      "obg": false,
+      "obgSize": 3,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 238,
+      "y": 751
+     },
+     "id": "dragdropdiv11",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "element": "resources/plant",
+      "height": 46,
+      "name": "",
+      "obg": false,
+      "obgSize": 3,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 304,
+      "y": 751
+     },
+     "id": "dragdropdiv12",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "count": 0,
+     "gain": 8.625,
+     "headline": "Valeur totale : 9 M€ (valeur visée : 23 M€).",
+     "lines": [
+      {
+       "detail": "1 × 1,5",
+       "label": "1 énergie",
+       "unknown": false,
+       "v": 1.5,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "prelude",
+     "paid": null,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 8.625,
+     "verdict": [
+      "bad",
+      "Prélude faible"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": null,
+      "costId": null,
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "energy",
+        "label": "1 énergie",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv10",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv11",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "prelude",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "prelude",
+   "textes": {
+    "cost": "",
+    "description": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
+    "effects": [],
+    "flavor": "Une production organique de carburants",
+    "flavorId": "dragdropdiv6",
+    "kind": "prelude",
+    "tags": [],
+    "template": "prelude",
+    "title": "BIOCARBURANTS",
+    "titleId": "dragdropdiv2"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "à vérifier",
+   "Titre",
+   "Biofuels",
+   "✓ taille native",
+   "Badges",
+   "badge Microbe",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : [énergie (production)] [plante (production)] [plante] [plante]",
+   "Description",
+   "Increase your energy and plant production 1 step. Gain 2 plants.",
+   "Texte d’ambiance",
+   "Organic production of fuels.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

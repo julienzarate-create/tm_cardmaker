@@ -1,0 +1,602 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. PV : ce type de points de victoire n’est pas encore géré Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "champ4": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "26",
+   "imp-desc": "Requiert 4 tuiles Océan. Placez cette tuile. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5. 1 PV supplémentaire pour chaque tuile Océan adjacente à cette tuile Cité.",
+   "imp-flavor": "Idéalement située et dotée de toutes les installations, voici la vraie capitale de Mars",
+   "imp-req-on": true,
+   "imp-req-val": "4",
+   "imp-title": "Capitale",
+   "imp-tpl": "green_big_bottom",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_big_bottom",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Verte Grand bas",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Verte Grand bas"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 147,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv19",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "26",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "CAPITALE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 562
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Requiert 4 tuiles Océan. Placez cette tuile. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5. 1 PV supplémentaire pour chaque tuile Océan adjacente à cette tuile Cité.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 520,
+      "x": 418,
+      "y": 789
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 986
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Idéalement située et dotée de toutes les installations, voici la vraie capitale de Mars",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 413,
+      "y": 1011
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/building",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Construction"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "element": "tags/city",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv10",
+     "nom": "Cité"
+    },
+    {
+     "calque": {
+      "height": 125,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 489,
+      "x": 102,
+      "y": 629
+     },
+     "id": "dragdropdiv11",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "-",
+      "font": "Prototype",
+      "height": 51,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 24,
+      "x": 138,
+      "y": 710
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte:-"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "power",
+      "element": "resources/power",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 180,
+      "y": 646
+     },
+     "id": "dragdropdiv13",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "power",
+      "element": "resources/power",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 286,
+      "y": 646
+     },
+     "id": "dragdropdiv14",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "+",
+      "font": "Prototype",
+      "height": 51,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 35,
+      "x": 425,
+      "y": 710
+     },
+     "id": "dragdropdiv15",
+     "nom": "Texte:+"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_miscReqSrc": "megacredit",
+      "element": "misc/megacredit",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 471,
+      "y": 646
+     },
+     "id": "dragdropdiv16",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "5",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 92,
+      "x": 517,
+      "y": 708
+     },
+     "id": "dragdropdiv17",
+     "nom": "Texte:5"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_capital",
+      "element": "tiles/sp_capital",
+      "height": 106,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 632,
+      "y": 639
+     },
+     "id": "dragdropdiv18",
+     "nom": "Capitale"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 266,
+      "y": 93
+     },
+     "id": "dragdropdiv20",
+     "nom": "Océan"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "color": "#000000",
+      "data": "4",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 62,
+      "x": 233,
+      "y": 133
+     },
+     "id": "dragdropdiv21",
+     "nom": "Texte:4"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 12.755555555555555,
+     "big": 0,
+     "cost": 10,
+     "count": 0,
+     "delta": 16,
+     "exact": 9.755555555555555,
+     "gain": 14,
+     "gained": 12.755555555555556,
+     "headline": "Coût conseillé : 10 M€ (coût actuel : 26).",
+     "lines": [
+      {
+       "detail": "1 × 1,5",
+       "label": "1 énergie",
+       "unknown": false,
+       "v": 1.5,
+       "vp": false
+      },
+      {
+       "detail": "1 × 1,5",
+       "label": "1 énergie",
+       "unknown": false,
+       "v": 1.5,
+       "vp": false
+      },
+      {
+       "detail": "5 × 1",
+       "label": "5 M€",
+       "unknown": false,
+       "v": 5,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile capital",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Construction",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Cité",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -16.244444444444444,
+     "paid": 29,
+     "redBig": 0,
+     "redReq": 1.2444444444444445,
+     "req": {
+      "detail": "1 océan(s) : avancement 11,11 % (piste de 0 à 9) × coefficient 80 %",
+      "rate": 0.08888888888888889
+     },
+     "reqCost": {
+      "costNo": 10,
+      "costWith": 10,
+      "eur": 0.5444444444444443,
+      "kind": "project",
+      "pct": 0.040935672514619874
+     },
+     "reqLabel": "océans minimum : coefficient",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 14,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 26,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv13",
+        "key": "energy",
+        "label": "1 énergie",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv14",
+        "key": "energy",
+        "label": "1 énergie",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv16",
+        "key": "megacredits",
+        "label": "5 M€",
+        "qty": 5
+       },
+       {
+        "id": "dragdropdiv18",
+        "key": "special_tile",
+        "label": "1 tuile capital",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": 1,
+       "kind": "ocean_min",
+       "label": "Nécessite une tuile Océan",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "building",
+       "city"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_big_bottom",
+   "textes": {
+    "cost": "26",
+    "description": "Requiert 4 tuiles Océan. Placez cette tuile. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5. 1 PV supplémentaire pour chaque tuile Océan adjacente à cette tuile Cité.",
+    "effects": [],
+    "flavor": "Idéalement située et dotée de toutes les installations, voici la vraie capitale de Mars",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Construction",
+     "Cité"
+    ],
+    "template": "green_big_bottom",
+    "title": "CAPITALE",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre",
+   "Capital",
+   "✓ taille native",
+   "Badges",
+   "badge Cité badge Construction",
+   "Prérequis",
+   "Minimum : tuile Océan Valeur affichée :",
+   "Points de victoire",
+   "PV particuliers (ignorés)",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : - [énergie (production)] [énergie (production)] + [5 M€ (production)] [tuile spéciale blanche : ville sous un dôme]",
+   "Description",
+   "Requires 4 ocean tiles. Place this tile. Decrease your energy production 2 steps and increase your M€ production 5 steps. 1 additional VP for each ocean tile adjacent to this city tile.",
+   "Texte d’ambiance",
+   "With its ideal placement and all its facilities, this is the true capital of Mars.",
+   "Sur la carte : 2 lignes",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

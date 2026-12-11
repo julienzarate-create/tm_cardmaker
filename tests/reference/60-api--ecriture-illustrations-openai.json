@@ -1,0 +1,485 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 1,
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "alpha": 100,
+      "filename": "illustration générée",
+      "height": 365,
+      "iNum": 0,
+      "params": "allimages clipimages",
+      "sheight": 218,
+      "swidth": 400,
+      "sx": 0,
+      "sy": 41,
+      "type": "userFile",
+      "width": 669,
+      "x": 79,
+      "y": 233
+     },
+     "id": "dragdropdiv10",
+     "nom": "Local:illustration générée"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "SERRE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "Gagnez 1 plante.",
+      "_autoText": "Gagnez 1 plante.",
+      "color": "#000000",
+      "data": "Gagnez 1 plante.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 214,
+      "x": 413,
+      "y": 806
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 367,
+      "_ay": 679,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 92,
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 367,
+      "y": 679
+     },
+     "id": "dragdropdiv9",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 2.375,
+     "big": 0,
+     "cost": 0,
+     "count": 0,
+     "delta": 10,
+     "exact": -0.625,
+     "gain": 2.375,
+     "gained": 2.375,
+     "headline": "Coût conseillé : 0 M€ (coût actuel : 10).",
+     "lines": [
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -10.625,
+     "paid": 13,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 2.375,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "Gagnez 1 plante.",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "SERRE",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "panneau": [
+   "Effets et titre remplis : les textes d’ambiance suivront ton titre.",
+   "TITRES",
+   "🎤",
+   "✨ Proposer 10 titres",
+   "TEXTES D’AMBIANCE",
+   "🎤",
+   "Longueur max :",
+   "1 ligne",
+   "2 lignes",
+   "3 lignes",
+   "Mélange",
+   "✨ Proposer 10 textes",
+   "COHÉRENCE",
+   "🔍 Vérifier titre, texte et effets",
+   "ILLUSTRATIONS",
+   "Modèle et qualité des images : ⚙️ Paramètres → Clés API",
+   "🎤",
+   "💡 Autres idées🖌️ Autres styles",
+   "Environ 0.080 $ pour 4 images (0.020 $ l’une) + quelques centimes de Claude pour les idées.",
+   "Charte officielle",
+   "Idée 1",
+   "🎨 Variantes de cette idée",
+   "Peinture à l’huile épique",
+   "Idée 2",
+   "🎨 Variantes de cette idée",
+   "SF rétro années 70",
+   "Idée 3",
+   "🎨 Variantes de cette idée",
+   "Manga / anime",
+   "Idée 4",
+   "🎨 Variantes de cette idée",
+   "Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).",
+   "4 images prêtes : clique sur celle que tu veux.",
+   "Claude : 1 appel(s), 0.081 $ au total (import, équilibrage et écriture)."
+  ],
+  "requetes": [
+   {
+    "adresse": "https://api.anthropic.com/v1/messages",
+    "corps": {
+     "max_tokens": 4000,
+     "messages": [
+      {
+       "content": [
+        {
+         "text": "Type : carte verte (automatique), coût 10 M€\nTexte de la carte : Gagnez 1 plante.\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : Charte officielle, Peinture à l’huile épique, SF rétro années 70, Manga / anime. Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.",
+         "type": "text"
+        }
+       ],
+       "role": "user"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "output_config": {
+      "effort": "low",
+      "format": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "ideas": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "fr": {
+             "type": "string"
+            },
+            "prompt": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "fr",
+            "prompt"
+           ],
+           "type": "object"
+          },
+          "type": "array"
+         }
+        },
+        "required": [
+         "ideas"
+        ],
+        "type": "object"
+       },
+       "type": "json_schema"
+      }
+     },
+     "system": [
+      {
+       "cache_control": {
+        "type": "ephemeral"
+       },
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte (son effet principal). Chaque titre suit l’angle imposé, les 10 sont très différents. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "type": "text"
+      }
+     ]
+    },
+    "entetes": {
+     "anthropic-dangerous-direct-browser-access": "true",
+     "anthropic-version": "2026-10-21",
+     "content-type": "application/json",
+     "x-api-key": "cle-de-test-claude"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "prompt": "A scene number 1. Art style: photorealistic, like a real photograph taken on Mars or in a near-future space industry setting, natural light, rusty orange Martian palette, simple framing, cinematic realism. Card illustration, one clear central subject readable at small size, meaning obvious at a glance. Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.",
+     "quality": "medium",
+     "size": "1536x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "prompt": "A scene number 2. Art style: epic classical oil painting, visible brushstrokes, golden hour, romantic grandeur. Card illustration, one clear central subject readable at small size, meaning obvious at a glance. Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.",
+     "quality": "medium",
+     "size": "1536x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "prompt": "A scene number 3. Art style: retro 1970s science fiction paperback cover painting, airbrushed, bold shapes, warm vintage colors. Card illustration, one clear central subject readable at small size, meaning obvious at a glance. Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.",
+     "quality": "medium",
+     "size": "1536x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "prompt": "A scene number 4. Art style: anime style illustration, clean cel shading, expressive, vivid sky. Card illustration, one clear central subject readable at small size, meaning obvious at a glance. Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.",
+     "quality": "medium",
+     "size": "1536x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   }
+  ]
+ }
+}

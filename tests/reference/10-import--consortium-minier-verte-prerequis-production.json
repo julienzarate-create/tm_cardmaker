@@ -1,0 +1,522 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "13",
+   "imp-desc": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
+   "imp-flavor": "Votre emprise sur le marché du titane se resserre",
+   "imp-req-on": true,
+   "imp-req-val": "",
+   "imp-title": "Consortium Minier",
+   "imp-tpl": "green_normal",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 147,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv15",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "13",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "CONSORTIUM MINIER",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 396,
+      "x": 320,
+      "y": 839
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 164,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Votre emprise sur le marché du titane se resserre",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 479,
+      "x": 330,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/jovian",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "height": 125,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 382,
+      "x": 222,
+      "y": 679
+     },
+     "id": "dragdropdiv10",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "-",
+      "font": "Prototype",
+      "height": 51,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 24,
+      "x": 259,
+      "y": 760
+     },
+     "id": "dragdropdiv11",
+     "nom": "Texte:-"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "titanium",
+      "element": "resources/titanium",
+      "height": 92,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 300,
+      "y": 696
+     },
+     "id": "dragdropdiv12",
+     "nom": "Titane"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "+",
+      "font": "Prototype",
+      "height": 51,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 35,
+      "x": 438,
+      "y": 760
+     },
+     "id": "dragdropdiv13",
+     "nom": "Texte:+"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "titanium",
+      "element": "resources/titanium",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 484,
+      "y": 696
+     },
+     "id": "dragdropdiv14",
+     "nom": "Titane"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_bodyHeight": 92,
+      "_bodyWidth": 92,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_resSrc": "titanium",
+      "element": "resources/titanium",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 266,
+      "y": 93
+     },
+     "id": "dragdropdiv16",
+     "nom": "Titane"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv17",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv18",
+     "nom": "1 PV"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 11.4,
+     "big": 0,
+     "cost": 8,
+     "count": 0,
+     "delta": 5,
+     "exact": 8.4,
+     "gain": 13,
+     "gained": 11.4,
+     "headline": "Coût conseillé : 8 M€ (coût actuel : 13).",
+     "lines": [
+      {
+       "detail": "1 × 5",
+       "label": "1 PV",
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "detail": "1 × 3",
+       "label": "1 titane",
+       "unknown": false,
+       "v": 3,
+       "vp": false
+      },
+      {
+       "detail": "1 × 3",
+       "label": "1 titane",
+       "unknown": false,
+       "v": 3,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Jovien",
+       "v": 2
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -4.6,
+     "paid": 16,
+     "redBig": 0,
+     "redReq": 1.6,
+     "req": {
+      "detail": "réduction fixe",
+      "rate": 0.2
+     },
+     "reqCost": {
+      "costNo": 10,
+      "costWith": 8,
+      "eur": 1.5999999999999996,
+      "kind": "project",
+      "pct": 0.12307692307692306
+     },
+     "reqLabel": "autre prérequis minimum (fixe)",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 13,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 13,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv17",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "titanium",
+        "label": "1 titane",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv14",
+        "key": "titanium",
+        "label": "1 titane",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "other_min",
+       "label": "Nécessite 1 titane",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "jovian"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "13",
+    "description": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
+    "effects": [],
+    "flavor": "Votre emprise sur le marché du titane se resserre",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Jovien"
+    ],
+    "template": "green_normal",
+    "title": "CONSORTIUM MINIER",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Asteroid Mining Consortium",
+   "✓ taille native",
+   "Badges",
+   "badge Jovien",
+   "Prérequis",
+   "Minimum : titane (étoile, fond noir) Valeur affichée :",
+   "Points de victoire",
+   "1 PV",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : - [titane (n’importe quel joueur, production)] + [titane (production)]",
+   "Description",
+   "Requires that you have titanium production. Decrease any titanium production 1 step and increase your own 1 step.",
+   "Texte d’ambiance",
+   "Your hold on the titanium market tightens.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

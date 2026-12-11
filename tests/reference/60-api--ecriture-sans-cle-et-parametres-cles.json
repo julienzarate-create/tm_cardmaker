@@ -1,0 +1,95 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "champs": [
+   [
+    "key-claude",
+    "password",
+    ""
+   ],
+   [
+    "key-openai",
+    "password",
+    ""
+   ],
+   [
+    "key-oai-model",
+    "select-one",
+    "gpt-image-2.6-flare"
+   ],
+   [
+    "key-oai-q",
+    "select-one",
+    "medium"
+   ],
+   [
+    "key-oai-custom",
+    "text",
+    ""
+   ],
+   [
+    "cb-watermark",
+    "checkbox",
+    "on"
+   ]
+  ],
+  "nbRequetes": 0,
+  "reglages": [
+   "Paramètres",
+   "✕",
+   "Paramètres",
+   "Aide",
+   "Conditions",
+   "Clés APIClé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambianceClé OpenAI : illustrationsModèle d’imageRapide et pas cher (brouillons)Meilleure qualité (plus cher)Qualité d’imageBasseMoyenneHauteAutre modèle (nom exact)EnregistrerEffacer les clésLes clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.",
+   "Langue / Language",
+   "Langue de l'interface",
+   "FR",
+   "EN",
+   "Affichage",
+   "Afficher les raccourcis en filigrane",
+   "Tutoriel",
+   "Réactiver le tutoriel au prochain lancement",
+   "Réactiver",
+   "Mise en page",
+   "Réinitialiser la taille des sidebars",
+   "Réinitialiser",
+   "Raccourcis clavier",
+   "ToucheAction",
+   "Ctrl+ZAnnuler",
+   "Ctrl+YRefaire",
+   "Suppr / BackspaceSupprimer calque",
+   "← ↑ → ↓Déplacer de 1px",
+   "Shift + ← ↑ → ↓Déplacer de 25px",
+   "Alt + ↑ ↓Redimensionner verticalement",
+   "Alt + ← →Redimensionner horizontalement",
+   "Ctrl + clicAjouter/retirer du groupe",
+   "Double-clicÉditer un texte",
+   "Guide de démarrage rapide",
+   "1Choisir un type de carte depuis l'écran d'accueil (bouton 🏠 Accueil).",
+   "2Ajouter des éléments depuis la sidebar : badges, ressources, tuiles, textes…",
+   "3Déplacer les éléments en cliquant-glissant sur le canvas.",
+   "4Redimensionner avec les carrés oranges aux coins de l'élément sélectionné.",
+   "5Ordonner les calques par glisser-déposer dans le panneau de droite.",
+   "6Exporter via Fichier → Sauvegarder (PNG) ou Exporter projet.",
+   "Règles FryxGames",
+   "Les cartes créées avec cet outil sont du contenu fan-made non officiel. Selon Jacob Fryxelius (FryxGames) : marquez toutes vos cartes \"Fan Made\", n'utilisez pas d'illustrations sous droits d'auteur sans permission, et ne commercialisez pas le contenu fan-made sous quelque forme que ce soit.",
+   "Licence de l'outil (GPL v3)",
+   "Cet outil est un logiciel libre sous licence GNU GPL v3. Vous êtes libre de l'utiliser, le modifier et le redistribuer, à condition que toute version modifiée reste sous GPL v3. Aucun usage commercial de l'outil lui-même n'est autorisé. Code source : github.com/julienzarate-create/tm_cardmaker",
+   "Assets FryxGames",
+   "Les noms, mécaniques, visuels et éléments graphiques du jeu Terraforming Mars sont la propriété de FryxGames / Asmodee. Cet outil n'est ni affilié ni endorsé par FryxGames.",
+   "Images tierces",
+   "Si vous importez des images depuis le web ou votre ordinateur, vous êtes seul responsable de vérifier que vous disposez des droits nécessaires pour les utiliser et les diffuser.",
+   "Partage des cartes",
+   "Lors du partage de vos créations, mentionnez toujours leur caractère fan-made et non officiel afin d'éviter toute confusion avec du contenu officiel FryxGames.",
+   "Aucune garantie",
+   "Cet outil est fourni \"tel quel\", sans garantie de fonctionnement, conformément à la licence GPL v3. Les données non sauvegardées peuvent être perdues en cas de fermeture du navigateur.",
+   "Données personnelles",
+   "Cet outil fonctionne entièrement dans votre navigateur. Vos créations restent sur votre machine. Seule exception : la fonction facultative « Importer une carte » envoie l'image choisie à l'API d'Anthropic (Claude) avec votre propre clé API, qui reste stockée dans votre navigateur et n'est jamais incluse dans vos projets.",
+   "Attribution",
+   "Cet outil est basé sur le travail original de SliceOfBread. En cas de redistribution ou de fork, merci de mentionner cette attribution."
+  ],
+  "sansCle": [
+   "Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API."
+  ]
+ }
+}

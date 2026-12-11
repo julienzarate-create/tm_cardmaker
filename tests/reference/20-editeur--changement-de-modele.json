@@ -1,0 +1,2505 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "etapes": {
+   "blue_big_top": {
+    "calques": [
+     {
+      "calque": {
+       "_bodyF": 0.4,
+       "_ergoVP": true,
+       "color": "#ffffff",
+       "height": 1126,
+       "params": "color",
+       "type": "base",
+       "width": 826
+      },
+      "id": "dragdropdiv0",
+      "nom": "Base"
+     },
+     {
+      "calque": {
+       "element": "templates/blue_big_top",
+       "height": 1126,
+       "locked": true,
+       "name": "Cadre : Bleue Grand haut",
+       "params": "allimages",
+       "type": "block",
+       "width": 826,
+       "x": 0,
+       "y": 0
+      },
+      "id": "dragdropdiv21",
+      "nom": "Cadre : Bleue Grand haut"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Min",
+       "_hidePresetMenu": true,
+       "_px": 180,
+       "_py": 92,
+       "element": "requisites/min_medium",
+       "height": 60,
+       "locked": true,
+       "lockedHeight": true,
+       "lockedRatio": false,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 88,
+       "x": 180,
+       "y": 92
+      },
+      "id": "dragdropdiv15",
+      "nom": "Prérequis minimum"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_ar": 0.865424430641822,
+       "_auto": false,
+       "_bodyHeight": 142,
+       "_bodyWidth": 142,
+       "_hidePresetMenu": true,
+       "_inReq": true,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000042005,
+        "row": "pos"
+       },
+       "_tileSrc": "ocean",
+       "element": "tiles/ocean",
+       "height": 66,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tiles_otherbg allpreset",
+       "type": "block",
+       "width": 57,
+       "x": 202,
+       "y": 89
+      },
+      "id": "dragdropdiv16",
+      "nom": "Océan"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "14",
+       "font": "Prototype",
+       "height": 66,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Coût",
+       "params": "allimages color alltext allpreset",
+       "role": "cost",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 100,
+       "x": 118,
+       "y": 147
+      },
+      "id": "dragdropdiv2",
+      "nom": "Coût"
+     },
+     {
+      "calque": {
+       "_titleH": 46,
+       "color": "#000000",
+       "data": "SERRES CHAUFFÉES",
+       "font": "Prototype",
+       "height": 46,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Titre",
+       "params": "allimages color alltext allpreset",
+       "role": "title",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 665,
+       "x": 413,
+       "y": 214
+      },
+      "id": "dragdropdiv4",
+      "nom": "Titre"
+     },
+     {
+      "calque": {
+       "color": "#0c5e84",
+       "data": "FAN MADE",
+       "font": "Prototype",
+       "height": 24,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Fan made",
+       "params": "allimages color alltext allpreset",
+       "role": "fanmade",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 150,
+       "x": 413,
+       "y": 849
+      },
+      "id": "dragdropdiv5",
+      "nom": "Fan made"
+     },
+     {
+      "calque": {
+       "_autoFull": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "_autoText": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "color": "#000000",
+       "data": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "font": "Pagella",
+       "height": 21,
+       "justify": "center",
+       "lineSpace": 0,
+       "locked": false,
+       "name": "Description",
+       "params": "allimages color alltext allpreset",
+       "role": "description",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 424,
+       "x": 310,
+       "y": 967
+      },
+      "id": "dragdropdiv6",
+      "nom": "Description"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Flavor 1 ligne + PV",
+       "angle": 0,
+       "color": "#000000",
+       "len": 333,
+       "locked": true,
+       "name": "Ligne d’ambiance",
+       "opacity": 1,
+       "params": "allangle alllen allpreset color",
+       "type": "line",
+       "width": 2,
+       "x": 169,
+       "y": 1012
+      },
+      "id": "dragdropdiv7",
+      "nom": "Ligne d’ambiance"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "Il y fait bon",
+       "font": "Pagella",
+       "height": 22,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Texte d’ambiance",
+       "params": "allimages color alltext allpreset",
+       "role": "flavor",
+       "style": "italic",
+       "type": "text",
+       "weight": "bold",
+       "width": 469,
+       "x": 335,
+       "y": 1037
+      },
+      "id": "dragdropdiv8",
+      "nom": "Texte d’ambiance"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Standard",
+       "_hidePresetMenu": true,
+       "element": "VPs/blank",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "obg": false,
+       "obgSize": 2,
+       "params": "allimages vp_otherbg allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv9",
+      "nom": "Fond PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Positif",
+       "_hidePresetMenu": true,
+       "_vpSrc": "1",
+       "element": "VPs/1",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv10",
+      "nom": "1 PV"
+     },
+     {
+      "calque": {
+       "_H": 37,
+       "_ah": 50,
+       "_aw": 59,
+       "_deco": [],
+       "_nNeg": 0,
+       "_px": 328,
+       "_py": 887,
+       "_sid": "pbmxj3ei2v931e",
+       "_splitRel": null,
+       "height": 50,
+       "params": "allimages allpreset",
+       "type": "production",
+       "width": 59,
+       "x": 328,
+       "y": 887
+      },
+      "id": "dragdropdiv11",
+      "nom": "Production"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": false,
+       "_hidePresetMenu": true,
+       "_inReq": false,
+       "_resSrc": "heat",
+       "_rx": 11,
+       "_ry": 7,
+       "_sm": {
+        "g": "pbmxj3ei2v931e",
+        "n": 1,
+        "neg": false,
+        "o": 1797000000021002,
+        "row": "pos"
+       },
+       "element": "resources/heat",
+       "height": 37,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 37,
+       "x": 339,
+       "y": 894
+      },
+      "id": "dragdropdiv12",
+      "nom": "Chaleur"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": true,
+       "_ax": 292,
+       "_ay": 874,
+       "_defH": 92,
+       "_defW": 92,
+       "_hidePresetMenu": true,
+       "_resSrc": "plant",
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000028003,
+        "row": "pos"
+       },
+       "_sw": 37,
+       "element": "resources/plant",
+       "height": 37,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 37,
+       "x": 292,
+       "y": 874
+      },
+      "id": "dragdropdiv13",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "First Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000035004,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/plant",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 642,
+       "y": 67
+      },
+      "id": "dragdropdiv14",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_autoText": "",
+       "color": "#000000",
+       "data": "",
+       "font": "Prototype",
+       "height": 30,
+       "justify": "center",
+       "lineSpace": 4,
+       "name": "Texte du prérequis",
+       "params": "allimages color alltext allpreset",
+       "role": "req",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 61,
+       "x": 231,
+       "y": 133
+      },
+      "id": "dragdropdiv17",
+      "nom": "Texte du prérequis"
+     }
+    ],
+    "textes": {
+     "cost": "14",
+     "description": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+     "effects": [],
+     "flavor": "Il y fait bon",
+     "flavorId": "dragdropdiv8",
+     "kind": "active",
+     "tags": [
+      "Plante"
+     ],
+     "template": "blue_big_top",
+     "title": "SERRES CHAUFFÉES",
+     "titleId": "dragdropdiv4"
+    }
+   },
+   "blue_normal": {
+    "calques": [
+     {
+      "calque": {
+       "_bodyF": 0.55,
+       "_ergoVP": true,
+       "color": "#ffffff",
+       "height": 1126,
+       "params": "color",
+       "type": "base",
+       "width": 826
+      },
+      "id": "dragdropdiv0",
+      "nom": "Base"
+     },
+     {
+      "calque": {
+       "element": "templates/blue_normal",
+       "height": 1126,
+       "locked": true,
+       "name": "Cadre : Carte Bleue",
+       "params": "allimages",
+       "type": "block",
+       "width": 826,
+       "x": 0,
+       "y": 0
+      },
+      "id": "dragdropdiv18",
+      "nom": "Cadre : Carte Bleue"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Min",
+       "_hidePresetMenu": true,
+       "_px": 180,
+       "_py": 92,
+       "element": "requisites/min_medium",
+       "height": 60,
+       "locked": true,
+       "lockedHeight": true,
+       "lockedRatio": false,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 88,
+       "x": 180,
+       "y": 92
+      },
+      "id": "dragdropdiv15",
+      "nom": "Prérequis minimum"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_ar": 0.865424430641822,
+       "_auto": false,
+       "_bodyHeight": 142,
+       "_bodyWidth": 142,
+       "_hidePresetMenu": true,
+       "_inReq": true,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000042005,
+        "row": "pos"
+       },
+       "_tileSrc": "ocean",
+       "element": "tiles/ocean",
+       "height": 66,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tiles_otherbg allpreset",
+       "type": "block",
+       "width": 57,
+       "x": 202,
+       "y": 89
+      },
+      "id": "dragdropdiv16",
+      "nom": "Océan"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "14",
+       "font": "Prototype",
+       "height": 66,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Coût",
+       "params": "allimages color alltext allpreset",
+       "role": "cost",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 100,
+       "x": 118,
+       "y": 147
+      },
+      "id": "dragdropdiv2",
+      "nom": "Coût"
+     },
+     {
+      "calque": {
+       "_titleH": 46,
+       "color": "#000000",
+       "data": "SERRES CHAUFFÉES",
+       "font": "Prototype",
+       "height": 46,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Titre",
+       "params": "allimages color alltext allpreset",
+       "role": "title",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 665,
+       "x": 413,
+       "y": 214
+      },
+      "id": "dragdropdiv4",
+      "nom": "Titre"
+     },
+     {
+      "calque": {
+       "color": "#0c5e84",
+       "data": "FAN MADE",
+       "font": "Prototype",
+       "height": 24,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Fan made",
+       "params": "allimages color alltext allpreset",
+       "role": "fanmade",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 150,
+       "x": 413,
+       "y": 798
+      },
+      "id": "dragdropdiv5",
+      "nom": "Fan made"
+     },
+     {
+      "calque": {
+       "_autoFull": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "_autoText": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "color": "#000000",
+       "data": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "font": "Pagella",
+       "height": 22,
+       "justify": "center",
+       "lineSpace": 0,
+       "locked": false,
+       "name": "Description",
+       "params": "allimages color alltext allpreset",
+       "role": "description",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 328,
+       "x": 310,
+       "y": 945
+      },
+      "id": "dragdropdiv6",
+      "nom": "Description"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Flavor 1 ligne + PV",
+       "angle": 0,
+       "color": "#000000",
+       "len": 333,
+       "locked": true,
+       "name": "Ligne d’ambiance",
+       "opacity": 1,
+       "params": "allangle alllen allpreset color",
+       "type": "line",
+       "width": 2,
+       "x": 169,
+       "y": 1012
+      },
+      "id": "dragdropdiv7",
+      "nom": "Ligne d’ambiance"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "Il y fait bon",
+       "font": "Pagella",
+       "height": 22,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Texte d’ambiance",
+       "params": "allimages color alltext allpreset",
+       "role": "flavor",
+       "style": "italic",
+       "type": "text",
+       "weight": "bold",
+       "width": 469,
+       "x": 335,
+       "y": 1037
+      },
+      "id": "dragdropdiv8",
+      "nom": "Texte d’ambiance"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Standard",
+       "_hidePresetMenu": true,
+       "element": "VPs/blank",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "obg": false,
+       "obgSize": 2,
+       "params": "allimages vp_otherbg allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv9",
+      "nom": "Fond PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Positif",
+       "_hidePresetMenu": true,
+       "_vpSrc": "1",
+       "element": "VPs/1",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv10",
+      "nom": "1 PV"
+     },
+     {
+      "calque": {
+       "_H": 51,
+       "_ah": 69,
+       "_aw": 82,
+       "_deco": [],
+       "_nNeg": 0,
+       "_px": 272,
+       "_py": 846,
+       "_sid": "pbmxj3ei2v931e",
+       "_splitRel": null,
+       "height": 69,
+       "params": "allimages allpreset",
+       "type": "production",
+       "width": 82,
+       "x": 272,
+       "y": 846
+      },
+      "id": "dragdropdiv11",
+      "nom": "Production"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": false,
+       "_hidePresetMenu": true,
+       "_inReq": false,
+       "_resSrc": "heat",
+       "_rx": 16,
+       "_ry": 9,
+       "_sm": {
+        "g": "pbmxj3ei2v931e",
+        "n": 1,
+        "neg": false,
+        "o": 1797000000021002,
+        "row": "pos"
+       },
+       "element": "resources/heat",
+       "height": 51,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 51,
+       "x": 288,
+       "y": 855
+      },
+      "id": "dragdropdiv12",
+      "nom": "Chaleur"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": true,
+       "_ax": 285,
+       "_ay": 824,
+       "_defH": 92,
+       "_defW": 92,
+       "_hidePresetMenu": true,
+       "_resSrc": "plant",
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000028003,
+        "row": "pos"
+       },
+       "_sw": 51,
+       "element": "resources/plant",
+       "height": 51,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 51,
+       "x": 285,
+       "y": 824
+      },
+      "id": "dragdropdiv13",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "First Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000035004,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/plant",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 642,
+       "y": 67
+      },
+      "id": "dragdropdiv14",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_autoText": "",
+       "color": "#000000",
+       "data": "",
+       "font": "Prototype",
+       "height": 30,
+       "justify": "center",
+       "lineSpace": 4,
+       "name": "Texte du prérequis",
+       "params": "allimages color alltext allpreset",
+       "role": "req",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 61,
+       "x": 231,
+       "y": 133
+      },
+      "id": "dragdropdiv17",
+      "nom": "Texte du prérequis"
+     }
+    ],
+    "textes": {
+     "cost": "14",
+     "description": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+     "effects": [],
+     "flavor": "Il y fait bon",
+     "flavorId": "dragdropdiv8",
+     "kind": "active",
+     "tags": [
+      "Plante"
+     ],
+     "template": "blue_normal",
+     "title": "SERRES CHAUFFÉES",
+     "titleId": "dragdropdiv4"
+    }
+   },
+   "green_big_bottom": {
+    "calques": [
+     {
+      "calque": {
+       "_bodyF": 1,
+       "_ergoVP": true,
+       "color": "#ffffff",
+       "height": 1126,
+       "params": "color",
+       "type": "base",
+       "width": 826
+      },
+      "id": "dragdropdiv0",
+      "nom": "Base"
+     },
+     {
+      "calque": {
+       "element": "templates/green_big_bottom",
+       "height": 1126,
+       "locked": true,
+       "name": "Cadre : Verte Grand bas",
+       "params": "allimages",
+       "type": "block",
+       "width": 826,
+       "x": 0,
+       "y": 0
+      },
+      "id": "dragdropdiv20",
+      "nom": "Cadre : Verte Grand bas"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Min",
+       "_hidePresetMenu": true,
+       "_px": 180,
+       "_py": 92,
+       "element": "requisites/min_medium",
+       "height": 60,
+       "locked": true,
+       "lockedHeight": true,
+       "lockedRatio": false,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 88,
+       "x": 180,
+       "y": 92
+      },
+      "id": "dragdropdiv15",
+      "nom": "Prérequis minimum"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_ar": 0.865424430641822,
+       "_auto": false,
+       "_bodyHeight": 142,
+       "_bodyWidth": 142,
+       "_hidePresetMenu": true,
+       "_inReq": true,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000042005,
+        "row": "pos"
+       },
+       "_tileSrc": "ocean",
+       "element": "tiles/ocean",
+       "height": 66,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tiles_otherbg allpreset",
+       "type": "block",
+       "width": 57,
+       "x": 202,
+       "y": 89
+      },
+      "id": "dragdropdiv16",
+      "nom": "Océan"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "14",
+       "font": "Prototype",
+       "height": 66,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Coût",
+       "params": "allimages color alltext allpreset",
+       "role": "cost",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 100,
+       "x": 118,
+       "y": 147
+      },
+      "id": "dragdropdiv2",
+      "nom": "Coût"
+     },
+     {
+      "calque": {
+       "_titleH": 46,
+       "color": "#000000",
+       "data": "SERRES CHAUFFÉES",
+       "font": "Prototype",
+       "height": 46,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Titre",
+       "params": "allimages color alltext allpreset",
+       "role": "title",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 665,
+       "x": 413,
+       "y": 214
+      },
+      "id": "dragdropdiv4",
+      "nom": "Titre"
+     },
+     {
+      "calque": {
+       "color": "#24770d",
+       "data": "FAN MADE",
+       "font": "Prototype",
+       "height": 24,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Fan made",
+       "params": "allimages color alltext allpreset",
+       "role": "fanmade",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 150,
+       "x": 413,
+       "y": 562
+      },
+      "id": "dragdropdiv5",
+      "nom": "Fan made"
+     },
+     {
+      "calque": {
+       "_autoFull": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "_autoText": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "color": "#000000",
+       "data": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "font": "Pagella",
+       "height": 28,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": false,
+       "name": "Description",
+       "params": "allimages color alltext allpreset",
+       "role": "description",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 566,
+       "x": 413,
+       "y": 811
+      },
+      "id": "dragdropdiv6",
+      "nom": "Description"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Flavor 1 ligne + PV",
+       "angle": 0,
+       "color": "#000000",
+       "len": 333,
+       "locked": true,
+       "name": "Ligne d’ambiance",
+       "opacity": 1,
+       "params": "allangle alllen allpreset color",
+       "type": "line",
+       "width": 2,
+       "x": 169,
+       "y": 1012
+      },
+      "id": "dragdropdiv7",
+      "nom": "Ligne d’ambiance"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "Il y fait bon",
+       "font": "Pagella",
+       "height": 22,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Texte d’ambiance",
+       "params": "allimages color alltext allpreset",
+       "role": "flavor",
+       "style": "italic",
+       "type": "text",
+       "weight": "bold",
+       "width": 469,
+       "x": 335,
+       "y": 1037
+      },
+      "id": "dragdropdiv8",
+      "nom": "Texte d’ambiance"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Standard",
+       "_hidePresetMenu": true,
+       "element": "VPs/blank",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "obg": false,
+       "obgSize": 2,
+       "params": "allimages vp_otherbg allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv9",
+      "nom": "Fond PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Positif",
+       "_hidePresetMenu": true,
+       "_vpSrc": "1",
+       "element": "VPs/1",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv10",
+      "nom": "1 PV"
+     },
+     {
+      "calque": {
+       "_H": 92,
+       "_ah": 125,
+       "_aw": 147,
+       "_deco": [],
+       "_nNeg": 0,
+       "_px": 241,
+       "_py": 651,
+       "_sid": "pbmxj3ei2v931e",
+       "_splitRel": null,
+       "height": 125,
+       "params": "allimages allpreset",
+       "type": "production",
+       "width": 147,
+       "x": 241,
+       "y": 651
+      },
+      "id": "dragdropdiv11",
+      "nom": "Production"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": false,
+       "_hidePresetMenu": true,
+       "_inReq": false,
+       "_resSrc": "heat",
+       "_rx": 28,
+       "_ry": 17,
+       "_sm": {
+        "g": "pbmxj3ei2v931e",
+        "n": 1,
+        "neg": false,
+        "o": 1797000000021002,
+        "row": "pos"
+       },
+       "element": "resources/heat",
+       "height": 92,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 92,
+       "x": 269,
+       "y": 668
+      },
+      "id": "dragdropdiv12",
+      "nom": "Chaleur"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": true,
+       "_ax": 367,
+       "_ay": 629,
+       "_defH": 92,
+       "_defW": 92,
+       "_hidePresetMenu": true,
+       "_resSrc": "plant",
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000028003,
+        "row": "pos"
+       },
+       "_sw": 92,
+       "element": "resources/plant",
+       "height": 92,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 92,
+       "x": 367,
+       "y": 629
+      },
+      "id": "dragdropdiv13",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "First Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000035004,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/plant",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 642,
+       "y": 67
+      },
+      "id": "dragdropdiv14",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_autoText": "",
+       "color": "#000000",
+       "data": "",
+       "font": "Prototype",
+       "height": 30,
+       "justify": "center",
+       "lineSpace": 4,
+       "name": "Texte du prérequis",
+       "params": "allimages color alltext allpreset",
+       "role": "req",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 61,
+       "x": 231,
+       "y": 133
+      },
+      "id": "dragdropdiv17",
+      "nom": "Texte du prérequis"
+     }
+    ],
+    "textes": {
+     "cost": "14",
+     "description": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+     "effects": [],
+     "flavor": "Il y fait bon",
+     "flavorId": "dragdropdiv8",
+     "kind": "automated",
+     "tags": [
+      "Plante"
+     ],
+     "template": "green_big_bottom",
+     "title": "SERRES CHAUFFÉES",
+     "titleId": "dragdropdiv4"
+    }
+   },
+   "red_normal": {
+    "calques": [
+     {
+      "calque": {
+       "_bodyF": 1,
+       "_ergoVP": true,
+       "color": "#ffffff",
+       "height": 1126,
+       "params": "color",
+       "type": "base",
+       "width": 826
+      },
+      "id": "dragdropdiv0",
+      "nom": "Base"
+     },
+     {
+      "calque": {
+       "element": "templates/red_normal",
+       "height": 1126,
+       "locked": true,
+       "name": "Cadre : Carte Rouge",
+       "params": "allimages",
+       "type": "block",
+       "width": 826,
+       "x": 0,
+       "y": 0
+      },
+      "id": "dragdropdiv22",
+      "nom": "Cadre : Carte Rouge"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Min",
+       "_hidePresetMenu": true,
+       "_px": 180,
+       "_py": 92,
+       "element": "requisites/min_medium",
+       "height": 60,
+       "locked": true,
+       "lockedHeight": true,
+       "lockedRatio": false,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 88,
+       "x": 180,
+       "y": 92
+      },
+      "id": "dragdropdiv15",
+      "nom": "Prérequis minimum"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_ar": 0.865424430641822,
+       "_auto": false,
+       "_bodyHeight": 142,
+       "_bodyWidth": 142,
+       "_hidePresetMenu": true,
+       "_inReq": true,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000042005,
+        "row": "pos"
+       },
+       "_tileSrc": "ocean",
+       "element": "tiles/ocean",
+       "height": 66,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tiles_otherbg allpreset",
+       "type": "block",
+       "width": 57,
+       "x": 202,
+       "y": 89
+      },
+      "id": "dragdropdiv16",
+      "nom": "Océan"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "14",
+       "font": "Prototype",
+       "height": 66,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Coût",
+       "params": "allimages color alltext allpreset",
+       "role": "cost",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 100,
+       "x": 118,
+       "y": 147
+      },
+      "id": "dragdropdiv2",
+      "nom": "Coût"
+     },
+     {
+      "calque": {
+       "_titleH": 46,
+       "color": "#000000",
+       "data": "SERRES CHAUFFÉES",
+       "font": "Prototype",
+       "height": 46,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Titre",
+       "params": "allimages color alltext allpreset",
+       "role": "title",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 665,
+       "x": 413,
+       "y": 214
+      },
+      "id": "dragdropdiv4",
+      "nom": "Titre"
+     },
+     {
+      "calque": {
+       "color": "#c36a17",
+       "data": "FAN MADE",
+       "font": "Prototype",
+       "height": 24,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Fan made",
+       "params": "allimages color alltext allpreset",
+       "role": "fanmade",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 150,
+       "x": 413,
+       "y": 685
+      },
+      "id": "dragdropdiv5",
+      "nom": "Fan made"
+     },
+     {
+      "calque": {
+       "_autoFull": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "_autoText": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "color": "#000000",
+       "data": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "font": "Pagella",
+       "height": 28,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": false,
+       "name": "Description",
+       "params": "allimages color alltext allpreset",
+       "role": "description",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 416,
+       "x": 310,
+       "y": 906
+      },
+      "id": "dragdropdiv6",
+      "nom": "Description"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Flavor 1 ligne + PV",
+       "angle": 0,
+       "color": "#000000",
+       "len": 333,
+       "locked": true,
+       "name": "Ligne d’ambiance",
+       "opacity": 1,
+       "params": "allangle alllen allpreset color",
+       "type": "line",
+       "width": 2,
+       "x": 169,
+       "y": 1012
+      },
+      "id": "dragdropdiv7",
+      "nom": "Ligne d’ambiance"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "Il y fait bon",
+       "font": "Pagella",
+       "height": 22,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Texte d’ambiance",
+       "params": "allimages color alltext allpreset",
+       "role": "flavor",
+       "style": "italic",
+       "type": "text",
+       "weight": "bold",
+       "width": 469,
+       "x": 335,
+       "y": 1037
+      },
+      "id": "dragdropdiv8",
+      "nom": "Texte d’ambiance"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Standard",
+       "_hidePresetMenu": true,
+       "element": "VPs/blank",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "obg": false,
+       "obgSize": 2,
+       "params": "allimages vp_otherbg allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv9",
+      "nom": "Fond PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Positif",
+       "_hidePresetMenu": true,
+       "_vpSrc": "1",
+       "element": "VPs/1",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv10",
+      "nom": "1 PV"
+     },
+     {
+      "calque": {
+       "_H": 92,
+       "_ah": 125,
+       "_aw": 147,
+       "_deco": [],
+       "_nNeg": 0,
+       "_px": 284,
+       "_py": 746,
+       "_sid": "pbmxj3ei2v931e",
+       "_splitRel": null,
+       "height": 125,
+       "params": "allimages allpreset",
+       "type": "production",
+       "width": 147,
+       "x": 284,
+       "y": 746
+      },
+      "id": "dragdropdiv11",
+      "nom": "Production"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": false,
+       "_hidePresetMenu": true,
+       "_inReq": false,
+       "_resSrc": "heat",
+       "_rx": 28,
+       "_ry": 17,
+       "_sm": {
+        "g": "pbmxj3ei2v931e",
+        "n": 1,
+        "neg": false,
+        "o": 1797000000021002,
+        "row": "pos"
+       },
+       "element": "resources/heat",
+       "height": 92,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 92,
+       "x": 312,
+       "y": 763
+      },
+      "id": "dragdropdiv12",
+      "nom": "Chaleur"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": true,
+       "_ax": 367,
+       "_ay": 733,
+       "_defH": 92,
+       "_defW": 92,
+       "_hidePresetMenu": true,
+       "_resSrc": "plant",
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000028003,
+        "row": "pos"
+       },
+       "_sw": 92,
+       "element": "resources/plant",
+       "height": 92,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 92,
+       "x": 367,
+       "y": 733
+      },
+      "id": "dragdropdiv13",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "First Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000035004,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/plant",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 642,
+       "y": 67
+      },
+      "id": "dragdropdiv14",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_autoText": "",
+       "color": "#000000",
+       "data": "",
+       "font": "Prototype",
+       "height": 30,
+       "justify": "center",
+       "lineSpace": 4,
+       "name": "Texte du prérequis",
+       "params": "allimages color alltext allpreset",
+       "role": "req",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 61,
+       "x": 231,
+       "y": 133
+      },
+      "id": "dragdropdiv17",
+      "nom": "Texte du prérequis"
+     }
+    ],
+    "textes": {
+     "cost": "14",
+     "description": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+     "effects": [],
+     "flavor": "Il y fait bon",
+     "flavorId": "dragdropdiv8",
+     "kind": "event",
+     "tags": [
+      "Plante"
+     ],
+     "template": "red_normal",
+     "title": "SERRES CHAUFFÉES",
+     "titleId": "dragdropdiv4"
+    }
+   },
+   "red_small_bottom": {
+    "calques": [
+     {
+      "calque": {
+       "_bodyF": 0.8,
+       "_ergoVP": true,
+       "color": "#ffffff",
+       "height": 1126,
+       "params": "color",
+       "type": "base",
+       "width": 826
+      },
+      "id": "dragdropdiv0",
+      "nom": "Base"
+     },
+     {
+      "calque": {
+       "element": "templates/red_small_bottom",
+       "height": 1126,
+       "locked": true,
+       "name": "Cadre : Rouge Petit bas",
+       "params": "allimages",
+       "type": "block",
+       "width": 826,
+       "x": 0,
+       "y": 0
+      },
+      "id": "dragdropdiv19",
+      "nom": "Cadre : Rouge Petit bas"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Min",
+       "_hidePresetMenu": true,
+       "_px": 180,
+       "_py": 92,
+       "element": "requisites/min_medium",
+       "height": 60,
+       "locked": true,
+       "lockedHeight": true,
+       "lockedRatio": false,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 88,
+       "x": 180,
+       "y": 92
+      },
+      "id": "dragdropdiv15",
+      "nom": "Prérequis minimum"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_ar": 0.865424430641822,
+       "_auto": false,
+       "_bodyHeight": 142,
+       "_bodyWidth": 142,
+       "_hidePresetMenu": true,
+       "_inReq": true,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000042005,
+        "row": "pos"
+       },
+       "_tileSrc": "ocean",
+       "element": "tiles/ocean",
+       "height": 66,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tiles_otherbg allpreset",
+       "type": "block",
+       "width": 57,
+       "x": 202,
+       "y": 89
+      },
+      "id": "dragdropdiv16",
+      "nom": "Océan"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "14",
+       "font": "Prototype",
+       "height": 66,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Coût",
+       "params": "allimages color alltext allpreset",
+       "role": "cost",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 100,
+       "x": 118,
+       "y": 147
+      },
+      "id": "dragdropdiv2",
+      "nom": "Coût"
+     },
+     {
+      "calque": {
+       "_titleH": 46,
+       "color": "#000000",
+       "data": "SERRES CHAUFFÉES",
+       "font": "Prototype",
+       "height": 46,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Titre",
+       "params": "allimages color alltext allpreset",
+       "role": "title",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 665,
+       "x": 413,
+       "y": 214
+      },
+      "id": "dragdropdiv4",
+      "nom": "Titre"
+     },
+     {
+      "calque": {
+       "color": "#c36a17",
+       "data": "FAN MADE",
+       "font": "Prototype",
+       "height": 24,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Fan made",
+       "params": "allimages color alltext allpreset",
+       "role": "fanmade",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 150,
+       "x": 413,
+       "y": 718
+      },
+      "id": "dragdropdiv5",
+      "nom": "Fan made"
+     },
+     {
+      "calque": {
+       "_autoFull": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "_autoText": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "color": "#000000",
+       "data": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+       "font": "Pagella",
+       "height": 28,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": false,
+       "name": "Description",
+       "params": "allimages color alltext allpreset",
+       "role": "description",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 416,
+       "x": 310,
+       "y": 923
+      },
+      "id": "dragdropdiv6",
+      "nom": "Description"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Flavor 1 ligne + PV",
+       "angle": 0,
+       "color": "#000000",
+       "len": 333,
+       "locked": true,
+       "name": "Ligne d’ambiance",
+       "opacity": 1,
+       "params": "allangle alllen allpreset color",
+       "type": "line",
+       "width": 2,
+       "x": 169,
+       "y": 1012
+      },
+      "id": "dragdropdiv7",
+      "nom": "Ligne d’ambiance"
+     },
+     {
+      "calque": {
+       "color": "#000000",
+       "data": "Il y fait bon",
+       "font": "Pagella",
+       "height": 22,
+       "justify": "center",
+       "lineSpace": 4,
+       "locked": true,
+       "name": "Texte d’ambiance",
+       "params": "allimages color alltext allpreset",
+       "role": "flavor",
+       "style": "italic",
+       "type": "text",
+       "weight": "bold",
+       "width": 469,
+       "x": 335,
+       "y": 1037
+      },
+      "id": "dragdropdiv8",
+      "nom": "Texte d’ambiance"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Standard",
+       "_hidePresetMenu": true,
+       "element": "VPs/blank",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "obg": false,
+       "obgSize": 2,
+       "params": "allimages vp_otherbg allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv9",
+      "nom": "Fond PV"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Positif",
+       "_hidePresetMenu": true,
+       "_vpSrc": "1",
+       "element": "VPs/1",
+       "height": 223,
+       "locked": true,
+       "name": "",
+       "params": "allimages allpreset",
+       "type": "block",
+       "width": 223,
+       "x": 542,
+       "y": 836
+      },
+      "id": "dragdropdiv10",
+      "nom": "1 PV"
+     },
+     {
+      "calque": {
+       "_H": 74,
+       "_ah": 101,
+       "_aw": 118,
+       "_deco": [],
+       "_nNeg": 0,
+       "_px": 255,
+       "_py": 787,
+       "_sid": "pbmxj3ei2v931e",
+       "_splitRel": null,
+       "height": 101,
+       "params": "allimages allpreset",
+       "type": "production",
+       "width": 118,
+       "x": 255,
+       "y": 787
+      },
+      "id": "dragdropdiv11",
+      "nom": "Production"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": false,
+       "_hidePresetMenu": true,
+       "_inReq": false,
+       "_resSrc": "heat",
+       "_rx": 22,
+       "_ry": 14,
+       "_sm": {
+        "g": "pbmxj3ei2v931e",
+        "n": 1,
+        "neg": false,
+        "o": 1797000000021002,
+        "row": "pos"
+       },
+       "element": "resources/heat",
+       "height": 74,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 74,
+       "x": 277,
+       "y": 801
+      },
+      "id": "dragdropdiv12",
+      "nom": "Chaleur"
+     },
+     {
+      "calque": {
+       "_appliedPreset": null,
+       "_ar": 1,
+       "_auto": true,
+       "_ax": 376,
+       "_ay": 765,
+       "_defH": 92,
+       "_defW": 92,
+       "_hidePresetMenu": true,
+       "_resSrc": "plant",
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000028003,
+        "row": "pos"
+       },
+       "_sw": 74,
+       "element": "resources/plant",
+       "height": 74,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages res_otherbg allpreset",
+       "type": "block",
+       "width": 74,
+       "x": 376,
+       "y": 765
+      },
+      "id": "dragdropdiv13",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "First Tag",
+       "_ar": 1,
+       "_auto": false,
+       "_sm": {
+        "g": "",
+        "n": 1,
+        "o": 1797000000035004,
+        "row": "pos"
+       },
+       "_tagSrc": true,
+       "element": "tags/plant",
+       "height": 110,
+       "name": "",
+       "obg": false,
+       "obgSize": 6,
+       "params": "allimages tag_otherbg allpreset",
+       "type": "block",
+       "width": 110,
+       "x": 642,
+       "y": 67
+      },
+      "id": "dragdropdiv14",
+      "nom": "Plante"
+     },
+     {
+      "calque": {
+       "_appliedPreset": "Prérequis",
+       "_autoText": "",
+       "color": "#000000",
+       "data": "",
+       "font": "Prototype",
+       "height": 30,
+       "justify": "center",
+       "lineSpace": 4,
+       "name": "Texte du prérequis",
+       "params": "allimages color alltext allpreset",
+       "role": "req",
+       "style": "normal",
+       "type": "text",
+       "weight": "normal",
+       "width": 61,
+       "x": 231,
+       "y": 133
+      },
+      "id": "dragdropdiv17",
+      "nom": "Texte du prérequis"
+     }
+    ],
+    "textes": {
+     "cost": "14",
+     "description": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+     "effects": [],
+     "flavor": "Il y fait bon",
+     "flavorId": "dragdropdiv8",
+     "kind": "event",
+     "tags": [
+      "Plante"
+     ],
+     "template": "red_small_bottom",
+     "title": "SERRES CHAUFFÉES",
+     "titleId": "dragdropdiv4"
+    }
+   }
+  },
+  "fin": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 1,
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv23",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 88,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv15",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.865424430641822,
+      "_auto": false,
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000042005,
+       "row": "pos"
+      },
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 66,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 57,
+      "x": 202,
+      "y": 89
+     },
+     "id": "dragdropdiv16",
+     "nom": "Océan"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "14",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "SERRES CHAUFFÉES",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+      "_autoText": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+      "color": "#000000",
+      "data": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 416,
+      "x": 310,
+      "y": 852
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Il y fait bon",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv9",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv10",
+     "nom": "1 PV"
+    },
+    {
+     "calque": {
+      "_H": 92,
+      "_ah": 125,
+      "_aw": 147,
+      "_deco": [],
+      "_nNeg": 0,
+      "_px": 284,
+      "_py": 692,
+      "_sid": "pbmxj3ei2v931e",
+      "_splitRel": null,
+      "height": 125,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 147,
+      "x": 284,
+      "y": 692
+     },
+     "id": "dragdropdiv11",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "heat",
+      "_rx": 28,
+      "_ry": 17,
+      "_sm": {
+       "g": "pbmxj3ei2v931e",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "element": "resources/heat",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 312,
+      "y": 709
+     },
+     "id": "dragdropdiv12",
+     "nom": "Chaleur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 367,
+      "_ay": 679,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000028003,
+       "row": "pos"
+      },
+      "_sw": 92,
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 92,
+      "x": 367,
+      "y": 679
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000035004,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv14",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_autoText": "",
+      "color": "#000000",
+      "data": "",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 61,
+      "x": 231,
+      "y": 133
+     },
+     "id": "dragdropdiv17",
+     "nom": "Texte du prérequis"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 13.541666666666666,
+     "big": 0,
+     "cost": 11,
+     "count": 0,
+     "delta": 3,
+     "exact": 10.541666666666666,
+     "gain": 14.375,
+     "gained": 13.541666666666666,
+     "headline": "Coût conseillé : 11 M€ (coût actuel : 14).",
+     "lines": [
+      {
+       "detail": "1 × 5",
+       "label": "1 PV",
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "detail": "1 × 6",
+       "label": "production de chaleur de 1",
+       "unknown": false,
+       "v": 6,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Plante",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -3.458333333333334,
+     "paid": 17,
+     "redBig": 0,
+     "redReq": 0.8333333333333334,
+     "req": {
+      "detail": "1 océan(s) : avancement 11,11 % (piste de 0 à 9) × coefficient 80 %",
+      "rate": 0.08888888888888889
+     },
+     "reqCost": {
+      "costNo": 11,
+      "costWith": 11,
+      "eur": 0.11458333333333393,
+      "kind": "project",
+      "pct": 0.008390541571319647
+     },
+     "reqLabel": "océans minimum : coefficient",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 14.375,
+     "verdict": [
+      "warn",
+      "Un peu chère"
+     ],
+     "vp": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 14,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "prod_heat",
+        "label": "production de chaleur de 1",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv13",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": 1,
+       "kind": "ocean_min",
+       "label": "Nécessite une tuile Océan",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "plant"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "14",
+    "description": "Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.",
+    "effects": [],
+    "flavor": "Il y fait bon",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Plante"
+    ],
+    "template": "green_normal",
+    "title": "SERRES CHAUFFÉES",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

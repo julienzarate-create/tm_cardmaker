@@ -1,0 +1,325 @@
+// ============================================================
+// ERGONOMIE (2026-12-07, demandé par Julien) : créer une carte le plus vite possible.
+// Presets de cartes, zones par modèle, placement automatique des icônes et de la description,
+// badges intelligents, prérequis, PV automatiques, lasso, cadre de sélection ajusté au texte…
+// Les autres scripts appellent ce module via window.TMErgo (toujours testé avant l'appel).
+// ============================================================
+"use strict";
+var E = {};
+window.TMErgo = E;
+E.quiet = false;      // vrai pendant l'import d'une carte (qui fait sa propre mise en page)
+E.dropping = false;   // vrai pendant un glisser-déposer depuis la barre latérale
+// Session 2, point 73 : bouton « 🧲 Aimant ». Coupé, plus RIEN n'est automatique (placement, aimantation, tailles, boîtes,
+// prérequis, PV, textes écrits tout seuls, astérisques d'office, réarrangement au changement de modèle) : seuls les
+// boutons cliqués exprès agissent (Harmoniser, ◀ ▶, − / +, « Réglage auto », la barre sous une icône).
+// Le réglage est gardé avec le projet (calque de fond, comme la version d'Harmoniser).
+E._explicit = 0;
+function magnetOff() { var b = aLayers.dragdropdiv0; return !!(b && b._magOff) && !E._explicit; }
+E.magnetOff = function () { return magnetOff(); };
+function explicitly(fn) { return function () { E._explicit++; try { return fn.apply(this, arguments); } finally { E._explicit--; } }; }
+
+// ---------- Géométrie des modèles (coordonnées de la carte) ----------
+// Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).
+var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832 };
+// Fenêtre transparente de l'illustration [x0, y0, x1, y1].
+var ART = {
+  green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
+  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
+  red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
+  prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
+};
+// Zone grise du haut des cartes bleues (action / effet), entre le bandeau de titre et l'illustration.
+var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_big_top: [250, 510] };
+var SIDE_L = 90, SIDE_R = 736;          // bords utiles de la zone de texte
+var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
+var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
+var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 92;   // badge du corps = hauteur d'une ressource (session 2, point 17)
+
+// ---------- Utilitaires ----------
+function ids() { var out = [], k = $("layerlist").children; for (var i = 0; i < k.length; i++) out.push(k[i].id); return out; }
+function L(id) { return aLayers[id]; }
+function bl(layer) { return layer && layer.type === "block" ? blockList[layer.iNum] : null; }
+function cat(layer) { var b = bl(layer); return b ? b.putUnder : ""; }
+function src(layer) { var b = bl(layer); return b ? b.src : ""; }
+function idxOf(putUnder, s) { for (var i = 0; i < blockList.length; i++) if (blockList[i].putUnder === putUnder && blockList[i].src === s) return i; return -1; }
+function isFrame(layer) { return cat(layer) === "templates"; }
+function isImage(layer) { return layer && (layer.type === "userFile" || layer.type === "webFile" || layer.type === "embedded"); }
+function isGradient(layer) { var b = bl(layer); return !!(b && b.caGradient); }
+function vertical() { var b = aLayers.dragdropdiv0; return !b || b.width < b.height; }
+function idOf(layer) { for (var k in aLayers) if (aLayers[k] === layer) return k; return null; }
+var VP_VALUES = ["1_for", "1", "2_for", "2", "3", "4", "5"];
+
+E.templateName = function () {
+  var list = ids();
+  for (var i = 0; i < list.length; i++) { var l = L(list[i]); if (isFrame(l)) return src(l); }
+  return currentTemplateName;
+};
+function bodyTop(tpl) { return BODY_TOP[tpl || E.templateName()] || 700; }
+
+var _mctx = document.createElement("canvas").getContext("2d");
+function setFont(layer) { _mctx.font = (layer.style || "normal") + " " + (layer.weight || "normal") + " " + layer.height + "px " + layer.font; }
+// Retour à la ligne exactement comme drawProject.
+function wrapLines(layer) {
+  setFont(layer);
+  var fl0 = E.flowLines ? E.flowLines(layer) : null; if (fl0) return fl0.map(function (ln) { return ln.t; });
+  var out = [];
+  String(layer.data == null ? "" : layer.data).split("\n").forEach(function (line) {
+    var spl = line.split(" ");
+    while (spl.length) {
+      var o = spl.shift();
+      while (spl.length && _mctx.measureText(o + " " + spl[0]).width < layer.width) o += " " + spl.shift();
+      out.push(o);
+    }
+  });
+  return out;
+}
+function countLines(layer) { return wrapLines(layer).length; }
+
+// Cadre réel d'un texte : toutes ses lignes, largeur de la plus longue (point 6).
+E.textBounds = function (layer) {
+  var fl = E.flowLines ? E.flowLines(layer) : null;
+  if (fl && fl.length) {
+    // Texte qui contourne les icônes (point 57) : chaque ligne a son centre et sa largeur.
+    setFont(layer);
+    var hh = Number(layer.height) || 20, x0 = 1e9, x1 = -1e9;
+    fl.forEach(function (ln) { var w = _mctx.measureText(ln.t).width; x0 = Math.min(x0, ln.cx - w / 2); x1 = Math.max(x1, ln.cx + w / 2); });
+    var t0 = fl[0].by - hh * 0.75, b0 = fl[fl.length - 1].by + hh * 0.22;
+    return { x: x0, y: t0, w: x1 - x0, h: b0 - t0, lines: fl.length };
+  }
+  var lines = wrapLines(layer), h = Number(layer.height) || 20, ls = Number(layer.lineSpace) || 0;
+  var maxW = 0, asc = h * 0.75, desc = h * 0.22;
+  lines.forEach(function (ln, i) {
+    var m = _mctx.measureText(ln || " ");
+    maxW = Math.max(maxW, m.width);
+    if (i === 0 && m.actualBoundingBoxAscent) asc = Math.max(h * 0.55, m.actualBoundingBoxAscent);
+    if (i === lines.length - 1 && m.actualBoundingBoxDescent !== undefined) desc = Math.max(2, m.actualBoundingBoxDescent);
+  });
+  if (!lines.length) { lines = [""]; maxW = 20; }
+  maxW = Math.max(maxW, 12);
+  var x = layer.x;
+  if (layer.justify === "center") x = layer.x - maxW / 2; else if (layer.justify === "right") x = layer.x - maxW;
+  var top = layer.y - asc, bottom = layer.y + (lines.length - 1) * (h + ls) + desc;
+  return { x: x, y: top, w: maxW, h: bottom - top, lines: lines.length };
+};
+// Encadré d'un texte (session 2, point 1) : la zone d'écriture (largeur de retour à la ligne × hauteur choisie).
+// Sans encadré réglé à la main, c'est la largeur de retour à la ligne et la hauteur du texte.
+E.frameRect = function (layer) {
+  var tb = E.textBounds(layer), w = Number(layer.width) || tb.w, x = layer.x;
+  if (layer.justify === "center") x = layer.x - w / 2; else if (layer.justify === "right") x = layer.x - w;
+  var h = layer._frame && layer._frame.h ? layer._frame.h : tb.h, dy = layer._frame && layer._frame.dy ? layer._frame.dy : 0;
+  return { x: Math.round(x), y: Math.round(tb.y + dy), w: Math.round(w), h: Math.round(h) };
+};
+// Poignées sur les textes « longs » : description, textes d'action et d'effet, texte d'ambiance, textes libres en Pagella.
+E.textHasHandles = function (layer) {
+  if (!layer || layer.type !== "text") return false;
+  var g = layer.role || guessRole(layer);
+  if (g === "cost" || g === "title" || g === "fanmade" || g === "req") return false;
+  return g === "description" || g === "effect" || g === "effect2" || g === "flavor" || layer.font === "Pagella";
+};
+E.setFrame = function (layer, f) {
+  var g = layer.role || guessRole(layer);
+  if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 28, même si l'encadré est petit
+  layer.width = f.w;
+  if (layer.justify === "center") layer.x = Math.round(f.x + f.w / 2); else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;
+  var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);
+  layer.y = Math.round(f.y + asc);
+  layer._frame = { h: f.h };
+};
+// Rectangle occupé par n'importe quel calque.
+function rectOf(layer) {
+  if (!layer) return null;
+  if (layer.type === "text") return E.textBounds(layer);
+  if (layer.type === "line") return { x: layer.x, y: layer.y - 2, w: layer.len, h: 4 };
+  var x = Number(layer.x) || 0, y = Number(layer.y) || 0, w = Number(layer.width) || 0, h = Number(layer.height) || 0;
+  if (layer.obg) { var o = Number(layer.obgSize) || 6; x -= o; y -= o; w += 2 * o; h += 2 * o; }
+  return { x: x, y: y, w: w, h: h };
+}
+function inter(a, b, m) { m = m || 0; return a && b && a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m; }
+
+// ---------- Rôles des calques (coût, titre, description…) ----------
+function guessRole(layer) {
+  if (!layer || layer.type !== "text") return null;
+  if (layer.role) return layer.role;
+  var d = String(layer.data || "");
+  if (d === "FAN MADE") return "fanmade";
+  if (knownTexts("description").indexOf(d) >= 0) return "description";
+  if (knownTexts("flavor").indexOf(d) >= 0) return "flavor";
+  if (knownTexts("effect_action").indexOf(d) >= 0) return "effect";
+  if (knownTexts("card_name").indexOf(d) >= 0) return "title";
+  if (layer.font === "Prototype" && layer.height >= 55 && Math.abs(layer.x - 118) < 20 && layer.y < 200) return "cost";
+  if (layer.font === "Prototype" && layer.y > 180 && layer.y < 250 && layer.height >= 30 && Math.abs(layer.x - 413) < 30) return "title";
+  if (layer.font === "Pagella" && layer.style === "italic" && layer.y > 950) return "flavor";
+  return null;
+}
+function roles() {
+  var r = {};
+  ids().forEach(function (id) {
+    var l = L(id); if (!l) return;
+    if (l.type === "line") { if (!r.line) r.line = id; return; }
+    if (cat(l) === "misc" && src(l) === "arrow" && !r.arrow) r.arrow = id;
+    if (cat(l) === "misc" && src(l) === "colon" && !r.colon) r.colon = id;
+    if (cat(l) === "requisites" && (src(l) === "max_big" || src(l) === "min_medium")) r.reqBox = id;
+    if (isFrame(l)) r.frame = id;
+    var g = guessRole(l);
+    if (g && !r[g]) r[g] = id;
+  });
+  // Description sans texte par défaut (projet ancien) : le plus long texte Pagella droit de la zone grise.
+  if (!r.description) {
+    var best = null, top = bodyTop();
+    ids().forEach(function (id) {
+      var l = L(id);
+      if (!l || l.type !== "text" || l.font !== "Pagella" || l.style === "italic" || l.role) return;
+      if (l.y < top - 20 || l.y > 1000) return;
+      if (!best || String(l.data).length > String(L(best).data).length) best = id;
+    });
+    if (best) r.description = best;
+  }
+  return r;
+}
+E.roles = roles;
+
+// ---------- Noms clairs dans la liste des calques (point 12) ----------
+var ROLE_NAMES = { cost: "Coût", title: "Titre", fanmade: "Fan made", description: "Description",
+  flavor: "Texte d’ambiance", effect: "Texte d’effet", effect2: "Texte d’effet (2ᵉ)", req: "Texte du prérequis" };
+function setName(id, name) {
+  var div = $(id); if (!div || !L(id)) return;
+  var inp = div.querySelector('input[type=text]'); if (!inp) return;
+  inp.value = name; L(id).name = name;
+}
+function refreshNames() {
+  var r = roles();
+  Object.keys(ROLE_NAMES).forEach(function (k) { if (r[k]) setName(r[k], ROLE_NAMES[k]); });
+  if (r.line) setName(r.line, "Ligne d’ambiance");
+  ids().forEach(function (id) {
+    var l = L(id); if (!l) return;
+    if (l.type === "block") {
+      var b = bl(l); if (!b) return;
+      var inp = $(id).querySelector('input[type=text]');
+      // Noms restés en anglais (créés avant la traduction de la barre) : on reprend le libellé traduit.
+      if (inp && b.text && /^(Max Requirement|Min Requirement|No Requirement|VP background|-VP|\/ VP)$/.test(inp.value)) setName(id, b.text);
+      if (isFrame(l) && inp && inp.value.indexOf("Cadre") !== 0) setName(id, "Cadre : " + (b.text || src(l)));
+    }
+  });
+}
+E.refreshNames = refreshNames;
+
+// ---------- Sélection : tout désélectionner, lasso (points 5 et 21) ----------
+function deselectAll() {
+  if (typeof removeKeyInputFocus === "function") removeKeyInputFocus();
+  var nodes = $("layerlist").children;
+  for (var i = 0; i < nodes.length; i++) {
+    if (nodes[i].classList.contains("selected")) {
+      if (domParams.parentNode === nodes[i]) nodes[i].removeChild(domParams);
+      nodes[i].classList.remove("selected");
+    }
+  }
+  selectedLayerId = null;
+  groupSelection = [];
+  var cbs = document.getElementsByClassName("groupcheck");
+  for (var c = 0; c < cbs.length; c++) { cbs[c].checked = false; cbs[c].classList.add("vis-hidden"); }
+  var gm = $("groupmode"); if (gm) gm.checked = false;
+}
+E.deselectAll = deselectAll;
+E.selectId = function (id) { selectId(id); };
+function selectId(id) {
+  var div = $(id); if (!div) return;
+  var ins = div.querySelector(".inside"); if (ins && !div.classList.contains("selected")) ins.onclick.call(ins);
+}
+
+var lasso = null;
+E.startLasso = function (mouse) {
+  deselectAll();
+  lasso = { x0: mouse.x, y0: mouse.y, x1: mouse.x, y1: mouse.y };
+  drawProject();
+};
+E.moveLasso = function (event) {
+  if (!lasso) return false;
+  var m = getMousePos(event); lasso.x1 = m.x; lasso.y1 = m.y;
+  drawProject();
+  return true;
+};
+E.endLasso = function () {
+  if (!lasso) return false;
+  var r = { x: Math.min(lasso.x0, lasso.x1), y: Math.min(lasso.y0, lasso.y1), w: Math.abs(lasso.x1 - lasso.x0), h: Math.abs(lasso.y1 - lasso.y0) };
+  lasso = null;
+  if (r.w > 6 || r.h > 6) {
+    // Comme sur le bureau de Windows : tout ce qui touche le cadre est sélectionné.
+    // Ni la Base, ni le cadre de la carte, ni l'illustration, ni les calques verrouillés.
+    var hit = ids().filter(function (id) {
+      var l = L(id);
+      if (!l || l.type === "base" || isFrame(l) || isImage(l) || isGradient(l) || l.locked) return false;
+      return inter(rectOf(l), r);
+    });
+    if (hit.length === 1) selectId(hit[0]);
+    else if (hit.length > 1) {
+      groupSelection = hit.slice();
+      $("groupmode").checked = true;
+      var divs = document.getElementsByClassName("divRec");
+      for (var i = 0; i < divs.length; i++) {
+        var cb = divs[i].querySelector(".groupcheck"); if (!cb) continue;
+        cb.classList.remove("vis-hidden");
+        cb.checked = hit.indexOf(divs[i].id) >= 0;
+      }
+    }
+  }
+  drawProject();
+  return true;
+};
+E.drawLasso = function (ctx) {
+  try { drawHover(ctx); E.updateStepper(); } catch (e) {}
+  if (!lasso) return;
+  var x = Math.min(lasso.x0, lasso.x1), y = Math.min(lasso.y0, lasso.y1), w = Math.abs(lasso.x1 - lasso.x0), h = Math.abs(lasso.y1 - lasso.y0);
+  ctx.save();
+  ctx.fillStyle = "rgba(68,170,255,0.12)"; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "#44aaff"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h);
+  ctx.restore();
+};
+
+// ---------- Zones de la carte ----------
+function vpLayer() {
+  var best = null;
+  ids().forEach(function (id) {
+    var l = L(id);
+    if (cat(l) === "VPs" && !l._inReq && (src(l) === "blank" || VP_VALUES.indexOf(src(l)) >= 0)) { if (!best || l.width > best.width) best = l; }
+  });
+  return best;
+}
+function vpBox() { var v = vpLayer(); return v ? { left: v.x - 12, top: v.y + 15, x: v.x, w: v.width } : null; }
+// Zone où vont les icônes et la description (zone grise du bas).
+function bodyZone() {
+  var r = roles(), bt = bodyTop();
+  var ln = r.line ? L(r.line) : null, fl = r.flavor ? L(r.flavor) : null;
+  var lim = ln ? ln.y - 12 : fl ? E.textBounds(fl).y - 10 : 1040;
+  return { top: bt + 12, topCenter: bt + 42, bottom: lim, left: SIDE_L, right: SIDE_R, vp: vpBox() };
+}
+function topFor(z, x0, x1) { return (x1 > TAB_L && x0 < TAB_R) ? z.topCenter : z.top; }
+
+// Calques qui « occupent » la zone du texte (icônes, boîtes, petits textes) : la description les évite.
+function obstacleIds(exclude) {
+  var r = roles(), skip = {};
+  ["description", "flavor", "line", "fanmade", "cost", "title", "frame"].forEach(function (k) { if (r[k]) skip[r[k]] = 1; });
+  (exclude || []).forEach(function (k) { skip[k] = 1; });
+  var z = bodyZone();
+  return ids().filter(function (id) {
+    var l = L(id);
+    if (!l || skip[id] || l.type === "base" || isImage(l) || isGradient(l) || l.type === "line" || l._inVP) return false;
+    if (isAst(l) && l._ast && astTarget(l) && astTarget(l)._inVP) return false;
+    var c = cat(l);
+    if (c === "templates" || c === "requisites" || c === "icons_extensions" || c === "VPs") return false;
+    var rc = rectOf(l); if (!rc || rc.w <= 0) return false;
+    if (rc.y + rc.h < z.top - 30 || rc.y > z.bottom + 10) return false;   // hors de la zone du texte
+    if (rc.y < 200) return false;                                          // bandeau (badges, prérequis)
+    return true;
+  });
+}
+function unionRect(list) {
+  var b = null;
+  list.forEach(function (id) {
+    var r = rectOf(L(id)); if (!r) return;
+    if (!b) b = { x: r.x, y: r.y, x1: r.x + r.w, y1: r.y + r.h };
+    else { b.x = Math.min(b.x, r.x); b.y = Math.min(b.y, r.y); b.x1 = Math.max(b.x1, r.x + r.w); b.y1 = Math.max(b.y1, r.y + r.h); }
+  });
+  if (b) { b.w = b.x1 - b.x; b.h = b.y1 - b.y; }
+  return b;
+}

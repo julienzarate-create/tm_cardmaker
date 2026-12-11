@@ -1,0 +1,437 @@
+"use strict";
+// ---------- Description : réglage automatique (point 15) ----------
+function balanceCentered(d) {
+  var n = countLines(d), w = d.width;
+  while (w > 200) { d.width = w - 8; if (countLines(d) > n) break; w -= 8; }
+  d.width = w;
+}
+// Place la description centrée entre x0 et x1, haut du texte en « top ». Renvoie le bas du texte.
+function putDesc(d, x0, x1, top) {
+  delete d._flow;
+  d.justify = "center"; d.width = Math.max(120, Math.round(x1 - x0)); d.x = Math.round((x0 + x1) / 2);
+  balanceCentered(d);
+  d.y = Math.round(top + d.height * 0.75);
+  var b = E.textBounds(d);
+  d.y = Math.round(d.y + (top - b.y));   // le haut des lettres tombe pile sur « top »
+  b = E.textBounds(d);
+  return b.y + b.h;
+}
+// ---------- Taille commune des icônes du corps de carte (session 2, points 2 et 3) ----------
+// Chaque icône garde sa taille de base (_defW/_defH : taille officielle, × réglage fin du bouton −/+).
+// Toutes les icônes du corps sont affichées à « base × facteur commun » : jamais de tailles qui dérivent.
+function bodyIconIds() {
+  return ids().filter(function (id) {
+    var l = L(id); if (!l || l._inReq || l._inVP || (l._sm && l._sm.g) || isAst(l) || topRowOf(l) || l.role === "req") return false;
+    var isBar = l.type === "block" && cat(l) === "misc" && src(l) === "bar";
+    if (!(isIcon(l) || l.type === "production" || isBar || isOrL(l))) return false;
+    var c = cat(l); if (c === "VPs" || c === "requisites" || c === "templates" || c === "icons_extensions") return false;
+    if (c === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
+    var rc = rectOf(l); if (!rc || rc.y + rc.h < bodyTop() - 20 || rc.y > 1060) return false;
+    return true;
+  });
+}
+function bodyF() { var b = aLayers.dragdropdiv0; return b && b._bodyF ? b._bodyF : 1; }
+function ensureDef(l) {
+  if (l._defW && l._defH) return;
+  if (l._natW && l._natH) { l._defW = l._natW; l._defH = l._natH; }
+  else { var f = bodyF(); l._defW = Math.round(l.width / f); l._defH = Math.round(l.height / f); }
+  delete l._natW; delete l._natH;
+}
+function sizeIcon(l, f) {
+  if (l.type === "production") { if (!l._manual) { var nh = Math.round(92 * (l._uf || 1) * f); if (l._H !== nh) { l._H = nh; arrangeProd(l); } } return; }
+  ensureDef(l);
+  if (l._gW && l._gH) { l.height = l._gH; l.width = l._sm ? smartWidth(l) : l._gW; return; }   // redimensionnée en groupe : reste ainsi jusqu'à « Harmoniser » (point 100)
+  var ow = l.width, oh = l.height, cx = l.x + ow / 2, cy = l.y + oh / 2;
+  l.height = Math.max(8, Math.round(l._defH * f));
+  l.width = l._sm ? smartWidth(l) : Math.max(4, Math.round(l._defW * f));
+  l._sw = l.width;
+  if (stillAuto(l)) return;                       // rangées automatiques : relayoutAuto les replace
+  l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2);
+}
+function applyBodyF(f) {
+  var b = aLayers.dragdropdiv0; if (b) b._bodyF = f;
+  bodyIconIds().forEach(function (id) {
+    var l = L(id), wasAuto = stillAuto(l);
+    sizeIcon(l, f);
+    if (wasAuto) { l._ax = l.x; l._ay = l.y; }
+  });
+}
+E.applyBodyF = applyBodyF;
+// ---------- Versions d'« Harmoniser » : ◀ N/10 ▶ (session 2, point 56) ----------
+var HMODES = [null,
+  { n: "Équilibré" },
+  { n: "Grandes icônes", big: 1 },
+  { n: "Icônes à gauche", align: "left", col: 0.42 },
+  { n: "Icônes à gauche, grandes", align: "left", col: 0.42, big: 1 },
+  { n: "Une seule ligne", single: 1 },
+  { n: "Une seule ligne, texte prioritaire", single: 1, textFirst: 1 },
+  { n: "Aéré", gapF: 1.6 },
+  { n: "Texte au-dessus des icônes", above: 1 },
+  { n: "Icônes à droite", align: "right", col: 0.42 },
+  { n: "Compact", gapF: 0.6, compact: 1 }];
+function hmIndex() { var b = aLayers.dragdropdiv0; return b && b._hmode >= 1 && b._hmode <= 10 ? b._hmode : 1; }
+function hm() { return HMODES[hmIndex()]; }
+E.hmIndex = hmIndex;
+var DESC_H = 28;   // RÈGLE CAPITALE (Julien) : la description est toujours en 28, réduite seulement si rien d'autre ne marche (point 9).
+// ---------- Texte qui contourne les icônes (session 2, points 57 et 58) ----------
+// Chaque ligne a sa propre largeur : la plus grande plage libre de sa hauteur (entre les icônes, la boîte de
+// production, la pastille PV…), et le texte est centré dans cette plage.
+function flowKey(d) { return [d.data, d.height, d.lineSpace, d.font, d.style, d.weight, d.width].join("|"); }
+E.flowLines = function (d) {
+  var f = d && d._flow; if (!f || f.key !== flowKey(d)) return null;
+  var dx = d.x - f.x0, dy = d.y - f.y0;
+  return f.lines.map(function (ln) { return { t: ln.t, cx: ln.cx + dx, by: ln.by + dy }; });
+};
+function spansAt(x0, x1, y0, y1, obs) {
+  var sp = [[x0, x1]];
+  obs.forEach(function (o) {
+    if (o.y >= y1 || o.y + o.h <= y0) return;
+    var ns = [];
+    sp.forEach(function (s0) {
+      if (o.x + o.w <= s0[0] || o.x >= s0[1]) { ns.push(s0); return; }
+      if (o.x > s0[0]) ns.push([s0[0], o.x]);
+      if (o.x + o.w < s0[1]) ns.push([o.x + o.w, s0[1]]);
+    });
+    sp = ns;
+  });
+  return sp;
+}
+// Met le texte d en lignes dans le rectangle R en évitant les rectangles obs. Renvoie { lines, bottom, fits, rest }.
+function flowIn(d, R, obs, top, minSpan) {
+  setFont(d);
+  var h = Number(d.height) || 28, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
+  var paras = String(d.data == null ? "" : d.data).split("\n").map(function (p0) { return p0.split(" ").filter(function (w) { return w !== ""; }); });
+  var pi = 0, words = paras[0] || [], guard = 0;
+  while (pi < paras.length && guard++ < 400) {
+    if (!words.length) { pi++; words = paras[pi] || []; if (pi < paras.length && !words.length) y += lh; continue; }
+    if (y + h > R.y + R.h + 0.5) break;
+    var sp = spansAt(R.x, R.x + R.w, y, y + h * 1.02, obs), best = null;
+    sp.forEach(function (s0) { if (!best || s0[1] - s0[0] > best[1] - best[0]) best = s0; });
+    if (!best || best[1] - best[0] < (minSpan || 110)) { y += Math.max(6, Math.round(lh / 3)); continue; }
+    var line = [];
+    while (words.length) {
+      var tr = line.concat([words[0]]).join(" ");
+      if (_mctx.measureText(tr).width <= best[1] - best[0] - 4 || !line.length && _mctx.measureText(words[0]).width > best[1] - best[0] - 4 && best[1] - best[0] >= R.w * 0.9) line.push(words.shift());
+      else break;
+    }
+    if (!line.length) { y += Math.max(6, Math.round(lh / 3)); continue; }
+    out.push({ t: line.join(" "), cx: Math.round((best[0] + best[1]) / 2), by: Math.round(y + asc) });
+    y += lh;
+  }
+  var rest = words.length || pi < paras.length - 1;
+  var bottom = out.length ? out[out.length - 1].by + h * 0.22 : y;
+  return { lines: out, bottom: bottom, fits: !rest && bottom <= R.y + R.h + 0.5, top: out.length ? out[0].by - asc : y };
+}
+function applyFlow(d, res, cx, w) {
+  d.justify = "center"; d.x = Math.round(cx); d.width = Math.round(w);
+  d.y = res.lines.length ? res.lines[0].by : d.y;
+  d._flow = { key: flowKey(d), x0: d.x, y0: d.y, lines: res.lines };
+}
+// Rectangles des icônes à éviter (marge d'environ un espace entre icônes).
+function flowObstacles(exceptId, m) {
+  m = m === undefined ? 16 : m;
+  var out = obstacleIds([exceptId]).map(function (i) { var r = rectOf(L(i)); return { x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m }; });
+  var vp = vpBox(); if (vp) out.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
+  return out;
+}
+// Description qui coule dans toute la zone grise, autour des icônes (point 57).
+function flowDesc(d, z, exceptId) {
+  var obs = flowObstacles(exceptId);
+  // L'onglet FAN MADE descend au centre du haut de la zone.
+  obs.push({ x: TAB_L, y: z.top - 60, w: TAB_R - TAB_L, h: z.topCenter - z.top + 60 });
+  var R = { x: z.left, y: z.top, w: z.right - z.left, h: z.bottom - z.top };
+  // Une ligne n'est posée que dans une plage d'au moins un tiers de la largeur (pas de mot isolé dans un coin).
+  var res = flowIn(d, R, obs, z.top, Math.max(110, R.w * 0.34));
+  if (!res.fits) return false;
+  applyFlow(d, res, (z.left + z.right) / 2, z.right - z.left);
+  return true;
+}
+// Encadré réglé à la main = limite stricte (point 58) : le texte coule dedans autour des icônes qui le touchent ;
+// s'il ne tient pas, l'interligne baisse (4 -> 0) puis la police (28 -> 22). Toujours rien : contour rouge.
+var FRAME_STEPS = [[28, 4], [28, 3], [28, 2], [28, 1], [28, 0], [27, 0], [26, 0], [25, 0], [24, 0], [23, 0], [22, 0]];
+function fitFrame(d, id, R) {
+  if (!d || !d._frame) return false;
+  id = id || idOf(d);
+  R = R || E.frameRect(d);
+  var g = d.role || guessRole(d);
+  var obs = [];
+  ids().forEach(function (oid) {
+    if (oid === id) return;
+    var l = L(oid); if (!l || l.type === "text" || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || isFrame(l)) return;
+    var c = cat(l); if (c === "templates" || c === "icons_extensions") return;
+    if (c === "VPs" && l !== vpLayer()) return;
+    var r = rectOf(l); if (!r || !inter(r, R)) return;
+    if (r.w > R.w * 1.5 && r.h > R.h * 1.5) return;   // grand fond derrière tout le cadre
+    obs.push({ x: r.x - 12, y: r.y - 12, w: r.w + 24, h: r.h + 24 });
+  });
+  var vp = vpBox(); if (vp && (g === "description")) obs.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
+  var done = null;
+  for (var k = 0; k < FRAME_STEPS.length && !done; k++) {
+    d.height = FRAME_STEPS[k][0]; d.lineSpace = FRAME_STEPS[k][1];
+    var res = flowIn(d, R, obs, R.y);
+    if (res.fits) {
+      // Centré en hauteur dans le cadre quand il reste de la place.
+      var pad = Math.floor((R.y + R.h - res.bottom) / 2);
+      if (pad > 2) { var r2 = flowIn(d, R, obs, R.y + pad); if (r2.fits) res = r2; }
+      done = res;
+    }
+  }
+  d._overflow = !done;
+  if (!done) { d.height = 22; d.lineSpace = 0; done = flowIn(d, { x: R.x, y: R.y, w: R.w, h: 4000 }, obs, R.y); }
+  applyFlow(d, done, R.x + R.w / 2, R.w);
+  var tb = E.textBounds(d);
+  d._frame = { h: R.h, dy: Math.round(R.y - tb.y) };
+  return !d._overflow;
+}
+E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(layer)); if (g === "description" || g === "effect" || g === "effect2") { delete layer._flow; fitFrame(layer, null, R); } };
+
+// Session 2, point 55 : ordre validé. Tailles officielles, texte en 28 et interligne 4, tout centré ;
+// puis icônes jusqu'à 75 % ; puis interligne 4 -> 0 ; puis texte jusqu'à 22 avec les icônes jusqu'à 60 %.
+// Le texte qui contourne les icônes (point 57) est essayé avant de réduire le texte ou l'interligne.
+function descSteps(M, full, short) {
+  var t0 = short || full, st = [{ f: 1, ls: 4, h: 28, t: full }];
+  if (short) st.push({ f: 1, ls: 4, h: 28, t: short });
+  if (M.compact) return [{ f: 0.75, ls: 0, h: 28, t: full }, { f: 0.75, ls: 0, h: 28, t: t0, flow: 1 }, { f: 0.7, ls: 0, h: 26, t: t0, flow: 1 }, { f: 0.65, ls: 0, h: 24, t: t0, flow: 1 }, { f: 0.6, ls: 0, h: 22, t: t0, flow: 1 }];
+  if (M.big) {
+    st.push({ f: 1, ls: 4, h: 28, t: t0, flow: 1 }); st.push({ f: 1, ls: 2, h: 28, t: t0, flow: 1 }); st.push({ f: 1, ls: 0, h: 28, t: t0, flow: 1 });
+    [27, 26, 25, 24, 23, 22].forEach(function (h) { st.push({ f: 1, ls: 0, h: h, t: t0, flow: 1 }); });
+    return st;
+  }
+  var fs = M.textFirst ? [0.9, 0.8, 0.7, 0.6, 0.5, 0.45] : [0.9, 0.8, 0.75];
+  fs.forEach(function (f) { st.push({ f: f, ls: 4, h: 28, t: t0 }); });
+  var fl = fs[fs.length - 1];
+  st.push({ f: fl, ls: 4, h: 28, t: t0, flow: 1 });
+  st.push({ f: fl, ls: 2, h: 28, t: t0, flow: 1 });
+  st.push({ f: fl, ls: 0, h: 28, t: t0, flow: 1 });
+  [[0.72, 27], [0.7, 26], [0.67, 25], [0.65, 24], [0.62, 23], [0.6, 22]].forEach(function (p) { st.push({ f: Math.min(fl, p[0]), ls: 0, h: p[1], t: t0, flow: 1 }); });
+  return st;
+}
+E.autoDescription = function (id, silent) {
+  if (magnetOff()) return false;
+  var r = roles(); id = id || r.description;
+  var d = L(id); if (!d || !vertical()) return false;
+  var z = bodyZone(), vp = z.vp, h0 = DESC_H, M = hm();
+  // Texte automatique : version complète, et version courte sans les précisions facultatives (point 18).
+  var auto = d._autoText !== undefined && d.data === d._autoText, full = auto && d._autoFull ? d._autoFull : d.data;
+  var short = auto && d._autoShort && d._autoShort !== full ? d._autoShort : null;
+  function setTxt(t) { d.data = t; if (auto) d._autoText = t; }
+  var obsIds = obstacleIds([id]);
+  var icons = bodyIconIds().filter(function (i) { return L(i).type !== "production"; });
+  var pboxes = bodyIconIds().map(L).filter(function (l) { return l.type === "production" && !l._manual; });
+  function rightFor(bottom) { return (vp && bottom > vp.top) ? Math.min(z.right, vp.left) : z.right; }
+  if (d._frame) {
+    // Encadré réglé à la main (points 1 et 58) : limite stricte, le texte coule dedans ; les icônes ne bougent pas.
+    delete d._flow; d.role = "description";
+    return fitFrame(d, id);
+  }
+  function tryAll(allowFlow) {
+    var obs = unionRect(obsIds);
+    if (M.single && obs && obs.w > z.right - z.left + 4) return false;   // la ligne d'icônes doit tenir dans la carte
+    var A = function () {
+      var topA = obs ? obs.y1 + 14 : z.topCenter;
+      var bottom = putDesc(d, z.left, z.right, topA);
+      if (vp && bottom > vp.top) bottom = putDesc(d, z.left, rightFor(2000), topA);
+      // Session 2, point 67 : sans icônes dans le corps, le texte est centré en hauteur dans la zone libre
+      // (entre l'onglet FAN MADE et le texte d'ambiance), comme les cartes officielles sans icônes.
+      if (!obs && bottom <= z.bottom) {
+        var tbA = E.textBounds(d), padA = Math.floor((z.bottom - z.topCenter - tbA.h) / 2);
+        if (padA > 4) {
+          var b2 = putDesc(d, z.left, z.right, z.topCenter + padA);
+          if (vp && b2 > vp.top) b2 = putDesc(d, z.left, rightFor(2000), z.topCenter + padA);
+          if (b2 <= z.bottom) return true;
+          bottom = putDesc(d, z.left, rightFor(vp ? 2000 : 0), topA);
+        }
+      }
+      return bottom <= z.bottom;
+    };
+    var B = function () {   // à droite des icônes
+      if (!obs) return false;
+      var x0 = obs.x1 + 22, x1 = rightFor(2000);
+      if (x1 - x0 < 200) return false;
+      putDesc(d, x0, x1, topFor(z, x0, x1));
+      var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
+      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
+      return bottom <= z.bottom;
+    };
+    var C = function () {   // à gauche des icônes
+      if (!obs) return false;
+      var x0 = z.left, x1 = obs.x - 22;
+      if (x1 - x0 < 200) return false;
+      putDesc(d, x0, x1, topFor(z, x0, x1)); var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
+      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
+      return bottom <= z.bottom;
+    };
+    var A2 = function () {   // icônes rangées à gauche, texte à droite (cartes officielles quand la place manque)
+      if (!obs) return false;
+      var mov = obsIds.filter(function (i) { return stillAuto(L(i)); });
+      if (!mov.length || mov.length !== obsIds.filter(function (i) { return !(L(i)._sm && L(i)._sm.g) && !isAst(L(i)); }).length) return false;
+      var dx = z.left - obs.x; if (dx > -10) return false;
+      mov.forEach(function (i) { var l = L(i); l.x += dx; l._ax = l.x; if (l.type === "production") followBox(l); });
+      followAsterisks();
+      var o2 = unionRect(obsIds), x0 = o2.x1 + 22, x1 = rightFor(2000);
+      if (x1 - x0 >= 200) {
+        putDesc(d, x0, x1, topFor(z, x0, x1));
+        var tb = E.textBounds(d), cy = o2.y + o2.h / 2;
+        var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
+        if (bottom <= z.bottom) return true;
+      }
+      relayoutAuto(); obsIds.forEach(function (i) { if (L(i).type === "production") followBox(L(i)); }); followAsterisks();
+      return false;
+    };
+    var D = function () {   // au-dessus des icônes
+      if (!obs) return false;
+      var bottom = putDesc(d, z.left, rightFor(obs.y), z.topCenter);
+      return bottom <= obs.y - 12;
+    };
+    var TOP = function () {   // texte en haut, icônes rangées dessous (version 8)
+      var bottom = putDesc(d, z.left, z.right, z.topCenter);
+      var bb0 = aLayers.dragdropdiv0; if (bb0) bb0._hTop = Math.round(bottom + 16);
+      relayoutAuto(); followAsterisks();
+      var o3 = unionRect(bodyIconIds()), ok = bottom <= z.bottom && (!o3 || o3.y1 <= z.bottom + 4) && !descOverlaps();
+      if (o3 && vp && o3.x1 > vp.left && o3.y1 > vp.top) ok = false;
+      if (!ok) { if (bb0) delete bb0._hTop; relayoutAuto(); followAsterisks(); }
+      return ok;
+    };
+    var FLOW = function () { return flowDesc(d, z, id); };
+    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : [A, A2, B, C, D];
+    if (allowFlow && cands.indexOf(FLOW) < 0) cands.push(FLOW);
+    if (!allowFlow) cands = cands.filter(function (c0) { return c0 !== FLOW; });
+    for (var i = 0; i < cands.length; i++) { if (M.above && cands[i] !== TOP) relayoutAuto(); if (cands[i]()) return true; }
+    return false;
+  }
+  var placed = false, steps = descSteps(M, full, short);
+  for (var k = 0; k < steps.length && !placed; k++) {
+    var st = steps[k];
+    if (st.f < 1 && st.h === 28 && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;
+    setTxt(st.t); delete d._flow;
+    applyBodyF(st.f); relayoutAuto(); followAsterisks(); d.height = st.h; d.lineSpace = st.ls;
+    placed = tryAll(!!st.flow) && layoutViable(id);
+  }
+  // Point 81 : chaque version doit rester viable coûte que coûte : on continue de réduire les icônes, puis le texte.
+  if (!placed) {
+    var RESCUE = [[0.55, 22], [0.5, 22], [0.45, 22], [0.4, 21], [0.38, 20], [0.35, 19], [0.32, 18], [0.3, 17], [0.27, 16], [0.24, 15], [0.2, 14], [0.17, 13], [0.14, 12]];
+    var last = steps[steps.length - 1] || { f: 1 };
+    for (var q = 0; q < RESCUE.length && !placed; q++) {
+      if (RESCUE[q][0] >= last.f && RESCUE[q][1] >= (last.h || 28)) continue;
+      setTxt(short || full); delete d._flow;
+      applyBodyF(Math.min(last.f, RESCUE[q][0])); relayoutAuto(); followAsterisks(); d.height = RESCUE[q][1]; d.lineSpace = 0;
+      placed = tryAll(true) && layoutViable(id);
+    }
+  }
+  // (sinon on garde la plus petite version essayée : elle déborde le moins possible)
+  followAsterisks();
+  if (!silent) {
+    if (!placed) toast("Pas assez de place : raccourcis la description ou réduis les icônes.");
+    else if (d.height < 22) toast("Texte réduit à " + d.height + " px pour que tout tienne dans la carte : raccourcis la description pour l’agrandir.");
+    else if (d.height < h0) toast("Description réduite de " + (h0 - d.height) + " px pour tout faire tenir.");
+  }
+  d.role = "description";
+  return placed;
+};
+// Session 2, points 76 et 81 (PRIORITÉ ABSOLUE) : une mise en page est « viable » quand toutes les icônes et tout le texte
+// restent dans la carte : icônes dans la zone grise (sous le bandeau FAN MADE, au-dessus du texte d'ambiance et de sa ligne,
+// jamais sous la pastille PV), description dans la même zone et sur aucune icône.
+function layoutViable(descId) {
+  if (!vertical()) return true;
+  var z = bodyZone(), vp = z.vp, ok = true;
+  var list = bodyIconIds().slice();
+  ids().forEach(function (i) { var a = L(i); if (isAst(a) && astTarget(a) && list.indexOf(idOf(astTarget(a))) >= 0) list.push(i); });
+  list.forEach(function (i) {
+    var r = rectOf(L(i)); if (!r) return;
+    if (r.x < 36 || r.x + r.w > 790 || r.y < z.top - 34 || r.y + r.h > z.bottom + 4) ok = false;
+    if (vp && r.x + r.w > vp.left && r.y + r.h > vp.top) ok = false;
+  });
+  var d = descId ? L(descId) : null;
+  if (ok && d && String(d.data || "").trim()) {
+    var fl = E.flowLines(d);
+    if (fl) {
+      setFont(d); var hh = Number(d.height) || 28;
+      fl.forEach(function (ln) { var w = _mctx.measureText(ln.t).width; if (ln.cx - w / 2 < z.left - 24 || ln.cx + w / 2 > z.right + 24 || ln.by + hh * 0.22 > z.bottom + 4) ok = false; });
+    } else {
+      var tb = E.textBounds(d);
+      if (tb.x < z.left - 24 || tb.x + tb.w > z.right + 24 || tb.y + tb.h > z.bottom + 4 || tb.y < z.top - 34) ok = false;
+    }
+    if (ok && descOverlaps()) ok = false;
+  }
+  return ok;
+}
+E.layoutViable = function () { return layoutViable(roles().description); };
+function descOverlaps() {
+  var r = roles(), d = r.description ? L(r.description) : null; if (!d) return false;
+  var fl = E.flowLines(d);
+  if (fl) {
+    // Texte qui contourne : on vérifie ligne par ligne.
+    setFont(d);
+    var hh = Number(d.height) || 28, hit2 = false, vp2 = vpBox(), obs2 = obstacleIds([r.description]).map(function (i) { return rectOf(L(i)); });
+    fl.forEach(function (ln) {
+      var w = _mctx.measureText(ln.t).width, lr = { x: ln.cx - w / 2, y: ln.by - hh * 0.75, w: w, h: hh * 0.97 };
+      obs2.forEach(function (o) { if (inter(lr, o, 4)) hit2 = true; });
+      if (vp2 && lr.x + lr.w > vp2.left && lr.y + lr.h > vp2.top) hit2 = true;
+    });
+    return hit2;
+  }
+  var db = E.textBounds(d), hit = false, vp = vpBox();
+  obstacleIds([r.description]).forEach(function (id) { if (inter(db, rectOf(L(id)), 6)) hit = true; });
+  if (vp && db.x + db.w > vp.left && db.y + db.h > vp.top) hit = true;
+  return hit;
+}
+// Icônes du corps qui n'ont pas la taille commune (icône ajoutée, réglée à la main…) : on remet tout d'aplomb.
+function bodySizesOff() {
+  var f = bodyF();
+  return bodyIconIds().some(function (id) {
+    var l = L(id); if (l.type === "production") return !l._manual && l._H !== Math.round(92 * (l._uf || 1) * f);
+    if (!l._defH) return f < 1;
+    return Math.abs(l.height - Math.round(l._defH * f)) > 1;
+  });
+}
+function fixDescription() {
+  if (magnetOff()) return;
+  if (vertical() && !E.quiet && (bodySizesOff() || bodyF() < 1)) {
+    if (roles().description) { E.autoDescription(null, true); return; }
+    applyBodyF(1); relayoutAuto(); return;
+  }
+  if (descOverlaps()) E.autoDescription(null, true);
+}
+
+// ---------- Texte d'ambiance et sa ligne selon la pastille PV (points 2 et 18) ----------
+// Session 3, point 93 : largeur réelle d'une ligne de texte d'ambiance (plus courte quand le rond de PV mord dessus).
+E.flavorInfo = function () {
+  var r = roles(); if (!r.flavor || !L(r.flavor)) return null;
+  var fl = L(r.flavor), v = vpLayer(), w;
+  if (fl._frame && E.frameRect(fl)) w = E.frameRect(fl).w;
+  else if (v && vertical()) w = v.x + Math.round(v.width * 0.12) - 100;
+  else w = vertical() ? 600 : Number(fl.width) || 600;
+  return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + (Number(fl.height) || 22) + "px " + (fl.font || "Pagella") };
+};
+E.layoutFlavor = function () {
+  var r = roles(); if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
+  var fl = L(r.flavor), ln = r.line ? L(r.line) : null, v = vpLayer();
+  if (v) {
+    // À la hauteur du texte d'ambiance, le bord visible de la pastille est à ~12 % de sa largeur.
+    var rightEdge = v.x + Math.round(v.width * 0.12), best = null;
+    [100, 90].forEach(function (left) {
+      fl.width = rightEdge - left; var n = countLines(fl);
+      if (!best || n < best.n) best = { n: n, left: left };
+    });
+    fl.width = rightEdge - best.left; fl.x = Math.round((best.left + rightEdge) / 2);
+    if (ln) ln.x = Math.round(fl.x - ln.len / 2);
+  } else {
+    fl.width = 600; fl.x = 413;
+    if (ln) ln.x = 254;
+  }
+  fl.justify = "center";
+  var n = countLines(fl), shift = (n - 1) * (Number(fl.height) + Number(fl.lineSpace || 0));
+  fl.y = FLAVOR_Y - shift;
+  if (ln) { ln.y = LINE_Y - shift; ln._appliedPreset = (n > 1 ? "Flavor 2 lignes" : "Flavor 1 ligne") + (v ? " + PV" : ""); }
+};
+function handleVPChange(force) {
+  var base = aLayers.dragdropdiv0; if (!base || !vertical()) return;
+  var has = !!vpLayer();
+  if (!force && base._ergoVP === has) return;
+  var first = base._ergoVP === undefined && !force;
+  base._ergoVP = has;
+  if (first) return;   // projet chargé : on ne bouge rien tant que rien ne change
+  E.layoutFlavor();
+  relayoutAuto();
+  E.autoDescription(null, true);
+}

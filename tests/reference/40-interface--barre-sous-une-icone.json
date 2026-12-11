@@ -1,0 +1,156 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "badgeCorps": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button «  » (Badges en jeu / des adversaires (fond rouge))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "badgeHaut": null,
+  "badgePrerequis": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button «  » (En jeu : compte les éléments de tous les joueurs (fond rouge))"
+  ],
+  "boiteProduction": [
+   "button « − » (Signe moins devant la boîte)",
+   "button « + » (Signe plus devant la boîte)",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "carte": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Tous vos adversaires (fond rouge))",
+   "button « ◉ » (Symbole sur l’icône)",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "cout": [
+   "button « ◀ » (Prix plus bas (−1 M€))",
+   "span.sm-costgap «  »",
+   "button « ▶ » (Prix plus haut (+1 M€))"
+  ],
+  "coutAction": [
+   "button « ◀ » (Une de moins (sous 1 : valeur X))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "select « ▶payable avec… | (acier) | (titane) | (acier et titane) » (Payable avec de l’acier et / ou du titane)",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "dansProduction": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "delegue": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "fleche": null,
+  "gainAction": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "megacredit": [
+   "button « ◀ » (Une de moins (sous 1 : valeur X))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "select « ▶payable avec… | (acier) | (titane) | (acier et titane) » (Payable avec de l’acier et / ou du titane)",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "menuAsterisque": [
+   "— Règle de l’astérisque —",
+   "ADJACENTE À AUCUNE AUTRE TUILE",
+   "ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ",
+   "SUR UNE ZONE VOLCANIQUE",
+   "SUR LA ZONE RÉSERVÉE",
+   "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
+   "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
+   "SUR MARS",
+   "SANS TENIR COMPTE DES RÈGLES DE PLACEMENT",
+   "Autre (texte libre)…"
+  ],
+  "nt": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "oxygenePrerequis": [
+   "button « ◀ » (Baisser la valeur)",
+   "span.sm-n « 5% »",
+   "button « ▶ » (Monter la valeur)"
+  ],
+  "parametre": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "parti": [
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "pvPrerequis": [
+   "button « ◀ » (Baisser la valeur)",
+   "span.sm-n « 1 PV »",
+   "button « ▶ » (Monter la valeur)"
+  ],
+  "ressource": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "tuile": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button « ◉ » (Symbole sur l’icône)",
+   "button « ⬡⬡ » (Collée à la tuile de gauche (adjacente))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "tuileSpeciale": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button « ⬡⬡ » (Collée à la tuile de gauche (adjacente))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ]
+ }
+}

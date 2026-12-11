@@ -1,0 +1,357 @@
+"use strict";
+// ---------- Icônes du corps : rangée centrée dans la zone du texte (point 8) ----------
+var BODY_CATS = { resources: 1, tiles: 1, globalparameters: 1, parties: 1, misc: 1, tags: 1, custom_assets: 0 };
+function stillAuto(l) { return l && l._auto && l.x === l._ax && l.y === l._ay; }
+function relayoutAuto() {
+  if (!vertical() || magnetOff()) return;
+  var z = bodyZone();
+  var autos = ids().filter(function (id) { var l = L(id); if (l && l._auto && !stillAuto(l)) l._auto = false; return stillAuto(L(id)); });
+  if (!autos.length) return;
+  // Espacements officiels (jeu en ligne : marges de 3 px autour d'une ressource, 4 px autour d'une tuile, pour une
+  // ressource de 30 px) : ~20 entre deux icônes, ~27 entre deux tuiles (session 2, point 19).
+  // « ressource / badge » : un seul bloc serré, jamais coupé entre deux rangées (point 15).
+  var HMo = hm(), gF = HMo.gapF || 1;
+  var GAP = Math.round(20 * gF), GAP_TILES = Math.round(27 * gF), GAP_SLASH = 8;
+  function isBarL(l) { return l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"; }
+  function gapBetween(a, b) {
+    if (isBarL(a) || isBarL(b)) return GAP_SLASH;
+    if (b && b._sm && b._sm.adj && cat(a) === "tiles" && cat(b) === "tiles") return 0;   // tuiles collées = adjacence (point 61)
+    return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
+  }
+  function wOf(l) { return (Number(l.width) || 92) + astW(l) + preW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
+  // Session 3, point 87 : une icône déposée dans une case d'un « / » ou d'un « OU » est rangée de son côté du lien.
+  autos.slice().forEach(function (lid) {
+    var lk = L(lid); if (!lk || !(isBarL(lk) || isOrL(lk)) || !lk._uid) return;
+    ["L", "R"].forEach(function (sd) {
+      var mem = autos.filter(function (m) { var o = L(m); return o && o._zone && o._zone.k === lk._uid && o._zone.s === sd; });
+      if (!mem.length) return;
+      autos = autos.filter(function (m) { return mem.indexOf(m) < 0; });
+      var at = autos.indexOf(lid); autos.splice(sd === "L" ? at : at + 1, 0, ...mem);
+    });
+  });
+  // Blocs : une icône seule, ou [icône / icône (/ icône…)] reliés par des « / ».
+  var units = [], i = 0;
+  while (i < autos.length) {
+    var u = [autos[i]]; i++;
+    while (i + 1 < autos.length && isBarL(L(autos[i])) && !isBarL(L(u[u.length - 1]))) {
+      u.push(autos[i], autos[i + 1]); i += 2;
+      // Plusieurs badges après le « / » (« 1 M€ / 3 badges Radioactif ») : ils restent dans le même bloc (session 2, point 81).
+      while (i < autos.length && cat(L(autos[i])) === "tags" && cat(L(u[u.length - 1])) === "tags") { u.push(autos[i]); i++; }
+    }
+    units.push(u);
+  }
+  // « 3 plantes / badge » posées en 3 icônes : les icônes identiques (ou déposées dans la case) avant le « / » restent dans le bloc.
+  for (var ui = units.length - 1; ui > 0; ui--) {
+    var uu = units[ui]; if (uu.length < 3 || !isBarL(L(uu[1]))) continue;
+    var bar0 = L(uu[1]), head = L(uu[0]);
+    while (ui > 0 && units[ui - 1].length === 1) {
+      var pv = L(units[ui - 1][0]);
+      var mem = (pv._zone && bar0._uid && pv._zone.k === bar0._uid && pv._zone.s === "L") || (!pv._zone && sameKey(pv) && sameKey(pv) === sameKey(head));
+      if (!mem || isBarL(pv) || isOrL(pv)) break;
+      uu.unshift(units[ui - 1][0]); units.splice(ui - 1, 1); ui--;
+    }
+  }
+  // Après un « / », les badges / ressources identiques sont superposés (Solar Probe, point 28) ; ailleurs, côte à côte.
+  units.forEach(function (u) {
+    u.forEach(function (id, k) {
+      var l = L(id); if (!l || !l._sm || !canSmart(l)) return;
+      var ov = k >= 2 && isBarL(L(u[k - 1]));
+      if (!!l._sm.ov !== ov) { if (ov) l._sm.ov = true; else delete l._sm.ov; l.width = smartWidth(l); }
+    });
+  });
+  function unitW(u) { var w = 0; u.forEach(function (id, k) { w += wOf(L(id)) + (k ? gapBetween(L(u[k - 1]), L(id)) : 0); }); return w; }
+  function unitH(u) { var h = 0; u.forEach(function (id) { h = Math.max(h, Number(L(id).height) || 92); }); return h; }
+  var b0 = aLayers.dragdropdiv0, y = E._startY || (HMo.above && b0 && b0._hTop) || z.topCenter, rows = [], row = null;
+  // Largeur utile d'une rangée qui commence en y : on s'arrête avant la pastille PV si la rangée la touche.
+  function span(yy, h) { return (z.vp && yy + h > z.vp.top) ? [z.left, z.vp.left] : [z.left, z.right]; }
+  units.forEach(function (u) {
+    var w = unitW(u), h = unitH(u);
+    var g = row ? gapBetween(L(row.ids[row.ids.length - 1]), L(u[0])) : 0;
+    var sp = span(row ? row.y : y, Math.max(h, row ? row.h : 0)), maxW = sp[1] - sp[0] - 10;
+    // Versions d'« Harmoniser » (point 56) : une seule ligne, ou une colonne d'icônes à gauche / à droite.
+    if (HMo.single) maxW = 1e9; else if (HMo.col) maxW = Math.min(maxW, Math.max(wOf(L(u[0])) + 4, (z.right - z.left) * HMo.col));
+    if (!row || row.w + g + w > maxW) {
+      var ny = row ? row.y + row.h + Math.round(14 * gF) : y;
+      row = { ids: [], w: 0, h: 0, y: ny }; rows.push(row); g = 0;
+    }
+    row.ids = row.ids.concat(u); row.w += g + w; row.h = Math.max(row.h, h);
+  });
+  rows.forEach(function (rw) {
+    var sp = span(rw.y, rw.h), y = rw.y;
+    var x = HMo.align === "left" ? sp[0] + 6 : HMo.align === "right" ? Math.round(sp[1] - rw.w - 6) : Math.round((sp[0] + sp[1]) / 2 - rw.w / 2);
+    rw.ids.forEach(function (id, k) {
+      var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
+      if (k) x += gapBetween(L(rw.ids[k - 1]), l);
+      l.x = x + op + preW(l); l.y = Math.round(y + (rw.h - l.height) / 2);
+      l._ax = l.x; l._ay = l.y;
+      if (l.type === "production") followBox(l);
+      x += wOf(l);
+    });
+  });
+  followAsterisks();
+}
+function placeInBody(id) {
+  var l = L(id); if (!l) return;
+  if (!l.width) l.width = 92; if (!l.height) l.height = 92;
+  l._auto = true; l._ax = l.x; l._ay = l.y;
+  relayoutAuto();
+}
+
+// ---------- Icône dans la pastille PV : « 1 PV par … » (session 2, point 49) ----------
+// L'icône posée dans la pastille appartient aux PV : elle tient dans le rond (à droite du « 1/ »), n'est pas lue comme
+// une icône du texte, et la description finit par la phrase officielle (« 1 PV par maladie sur cette carte »).
+function vpCircle() { return vpLayer(); }
+function inVPCircle(x, y) { var v = vpCircle(); return !!(v && x >= v.x + v.width * 0.12 && x <= v.x + v.width * 0.9 && y >= v.y + v.height * 0.12 && y <= v.y + v.height * 0.9); }
+function fitVP(l) {
+  var v = vpCircle(); if (!v || !l) return;
+  ensureSm(l);
+  var hf = src(l) === "card" ? 0.36 : cat(l) === "tiles" ? 0.34 : 0.3;
+  l.height = Math.round(v.height * hf); l.width = smartWidth(l);
+  var room = v.width * 0.36;   // de la fin du « 1/ » au bord intérieur du rond
+  if (l.width > room) { l.height = Math.max(12, Math.round(l.height * room / l.width)); l.width = smartWidth(l); }
+  l.x = Math.round(v.x + v.width * 0.52); l.y = Math.round(v.y + v.height * 0.49 - l.height / 2);
+  l._auto = false; l._inVP = true; l._vpx = v.x; l._vpy = v.y;
+}
+function setInVP(id) {
+  var l = L(id); if (!l || !canSmart(l) || l._inReq || (l._sm && l._sm.g)) return false;
+  l._inVP = true; l._auto = false; fitVP(l);
+  // L'icône passe au-dessus de la pastille.
+  var v = vpCircle(); if (v) moveAbove(id, idOf(v));
+  return true;
+}
+function vpIcons() { return ids().map(L).filter(function (l) { return l && l._inVP && canSmart(l); }); }
+function vpForValue() {
+  var out = 1;
+  ids().map(L).forEach(function (l) { if (cat(l) === "VPs" && /^(\d)_for$/.test(src(l))) out = Number(src(l).charAt(0)); });
+  return out;
+}
+function vpSentence() {
+  var l = vpIcons()[0]; if (!l) return "";
+  var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg, ph = "";
+  var own = red ? "en jeu" : "en votre possession";
+  if (s === "cathedral") ph = "par Cité avec une Cathédrale dedans";
+  else if (c === "tags") ph = (n > 1 ? "par groupe de " + n + " badges " : "par badge ") + tagName(s) + " " + own;
+  else if (c === "tiles") {
+    var one = TILE_FR[s] ? "tuile " + TILE_FR[s] : (s === "colony" || s === "colony_tile") ? "colonie" : s === "empty" || s === "any_tile" ? "tuile" : "tuile spéciale";
+    ph = (n > 1 ? "par groupe de " + n + " " + tilePlural(l) : "par " + one) + " " + own;
+  } else if (CARD_RES[s]) { var f = RES_FR[s] || [s, s]; ph = (n > 1 ? "par groupe de " + n + " " + f[1] : "par " + f[0]) + " sur cette carte"; }
+  else { var f2 = RES_FR[s] || [s, s]; ph = n > 1 ? "par groupe de " + n + " " + f2[1] + " " + own : "par " + f2[0] + " " + own; }
+  var r = astRule(l); if (r && r.rule && (r.m || "after") === "after") ph += " " + r.rule;
+  return vpForValue() + " PV " + ph;
+}
+E.vpSentence = function () { return vpSentence(); };
+
+// ---------- Badges (points 9 et 22) ----------
+var tagMode = "top";
+try { var tm0 = localStorage.getItem("tm_tagmode"); tagMode = tm0 === "body" || tm0 === "req" ? tm0 : "top"; } catch (e) {}
+E.setTagMode = function (m) {
+  tagMode = m === "body" || m === "req" ? m : "top";
+  try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) {}
+  document.querySelectorAll(".tag-mode-btn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === tagMode); });
+};
+function freeTagSlot(exceptId) {
+  for (var k = 0; k < TAG_SLOTS.length; k++) {
+    var s = TAG_SLOTS[k], used = false;
+    ids().forEach(function (id) {
+      if (id === exceptId) return;
+      var l = L(id);
+      if (cat(l) === "tags" && Math.abs(l.x - s.x) < 40 && Math.abs(l.y - s.y) < 40) used = true;
+    });
+    if (!used) return k;
+  }
+  return -1;
+}
+function putTagInSlot(l, k) {
+  var p = blockDefaults.tags[k];
+  l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; l._auto = false;
+}
+function inTagZone(x, y) { return vertical() && y < 195 && x > 390; }
+
+// ---------- Prérequis : icônes et texte rangés dans la case (point 22 et textes prêts) ----------
+function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; }
+function inBox(box, x, y) { return box && x >= box.x - 10 && x <= box.x + box.width + 10 && y >= box.y - 10 && y <= box.y + box.height + 10; }
+var REQ_CATS = { tags: 1, resources: 1, globalparameters: 1, tiles: 1, parties: 1 };
+var REQ_MISC = Catalogue.table("req", ["misc"]);   // symboles Divers acceptés dans l'encadré de prérequis (champ « req » des fiches)
+// Ce qui peut aller dans la case de prérequis : badges, ressources, tuiles, paramètres, partis, président, chefs de parti, boîte de production.
+var REQ_VP = { blank: 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, VPnegative: 1 };
+function canReq(l) {
+  if (!l) return false;
+  if (l.type === "production") return true;
+  if (l.type !== "block") return false;
+  var c = cat(l);
+  if (c === "VPs") return !!REQ_VP[src(l)];
+  return !!(REQ_CATS[c] || (c === "misc" && REQ_MISC[src(l)]));
+}
+function reqTextLayer() { var id = ids().filter(function (i) { return L(i) && L(i).role === "req"; })[0]; return id ? L(id) : null; }
+// Icônes de la case : celles marquées, plus toute icône posée dans la case (bouton « Prérequis » du panneau).
+function reqIcons(box) {
+  return ids().map(L).filter(function (l) {
+    if (!canReq(l) || (l._sm && l._sm.g)) return false;
+    if (l._inReq) return true;
+    if (l.type === "production") return false;
+    var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+    if (cy < 200 && inBox(box, cx, cy)) { l._inReq = true; return true; }
+    return false;
+  });
+}
+// Texte par défaut, comme sur les cartes : « 5% » + oxygène, « -10°C » + température, « 3 » + badge ;
+// case rouge (maximum) : « max 4% ». Pas de « min » sur une case jaune.
+function reqDefaultText(box, icons) {
+  // Comme sur les cartes officielles : « 5% » + oxygène, « -10°C » + température ; un badge seul n'a pas de chiffre
+  // (1 à 3 : icônes répétées, à partir de 4 : chiffre dessiné avec l'icône). Case rouge : « max » devant.
+  var isMax = box && src(box) === "max_big";
+  var gp = icons.filter(function (l) { return cat(l) === "globalparameters"; })[0];
+  if (gp) return (isMax ? "max " : "") + gpLabel(gp);
+  return isMax ? "max" : "";
+}
+// Hauteur des icônes dans la case (proportions du jeu officiel : un badge 30 px, une tuile ou un paramètre 34 px).
+function reqHF(l) {
+  if (l.type === "production") return 0.85;
+  var c = cat(l), s = src(l);
+  if (c === "VPs") return 1.08;
+  if (c === "tiles" || c === "globalparameters" || c === "parties" || s === "TR") return s === "venus" ? 1.0 : 1.1;
+  return 0.97;
+}
+function arrangeReq() {
+  var box = reqBoxLayer(); if (!box) return;
+  box._px = box.x; box._py = box.y;
+  // Ordre d'arrivée dans la case (le premier glissé reste à gauche).
+  var icons = reqIcons(box).sort(function (a, b) { var oa = (a._sm && a._sm.o) || a._reqO || 0, ob = (b._sm && b._sm.o) || b._reqO || 0; return oa - ob || a.x - b.x; });
+  var cy = box.y + box.height * 0.494;
+  icons.forEach(function (l) {
+    if (l.type === "production") { l._inReq = true; l.y = Math.round(cy - box.height * 0.85 / 2); arrangeProd(l); return; }
+    ensureSm(l);
+    var h = Math.round(box.height * reqHF(l));
+    // Le fond rouge reste possible dans la case (« en jeu », point 25), sauf pour les paramètres globaux et les PV.
+    if (smKind(l) === "gp" || smKind(l) === "vp") l.obg = false;
+    l.height = h; l.width = smartWidth(l); l.y = Math.round(cy - h / 2);
+    if (smKind(l) === "gp") gpValue(l);
+  });
+  var txt = reqTextLayer();
+  // Le texte suit les icônes tant que tu ne l'as pas modifié toi-même.
+  if (txt && (!txt._autoText && txt._autoText !== "" || txt.data === txt._autoText || /^(max )?1$/.test(txt.data))) { txt.data = reqDefaultText(box, icons); txt._autoText = txt.data; }
+  function opOf(l) { return l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0; }
+  var total = icons.reduce(function (s2, l) { return s2 + l.width + opOf(l); }, 0) + 6 * Math.max(0, icons.length - 1);
+  var tw = 0;
+  if (txt && txt.data) { setFont(txt); tw = _mctx.measureText(txt.data).width; }
+  // La case prend exactement la longueur de son contenu (elle s'allonge et se raccourcit).
+  // Bouts de l'image (dessinés sans déformation) : 70 px à gauche, 26 px de bord à droite, à l'échelle de la hauteur.
+  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3, gap = (tw && icons.length) ? 6 : 0;
+  if (!tw && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
+  else box.width = Math.max(Math.round(300 * sc), Math.round(padL + tw + gap + total + padR));
+  box.lockedRatio = false;
+  // Sans texte, les icônes sont centrées dans la partie droite de la case.
+  var x = tw ? box.x + box.width - padR - total : box.x + padL + (box.width - padL - padR - total) / 2;
+  icons.forEach(function (l) {
+    var op = opOf(l) / 2;
+    l.x = Math.round(x + op);
+    if (l.type === "production") followBox(l);
+    x += l.width + 2 * op + 6;
+  });
+  followAsterisks();
+  if (txt) {
+    var left = box.x + padL, right = icons.length && tw ? icons[0].x - gap : box.x + box.width - padR;
+    txt.justify = "center"; txt.x = Math.round((left + right) / 2); txt.width = Math.max(40, Math.round(right - left) + 4);
+    txt.y = Math.round(cy + 0.368 * txt.height);
+  }
+  box._px = box.x; box._py = box.y;
+}
+function ensureReqText(defaultData) {
+  var txt = reqTextLayer(); if (txt) return txt;
+  var box = reqBoxLayer();
+  var data = defaultData || reqDefaultText(box, box ? reqIcons(box) : []);
+  var t2 = addTextBox(data);
+  var p = (blockDefaults.text || []).filter(function (x) { return x.label === "Prérequis"; })[0] || { x: 253, y: 133, height: 30 };
+  t2.x = p.x; t2.y = p.y; t2.height = p.height || 30; t2.width = 120; t2.font = "Prototype"; t2.style = "normal"; t2.weight = "normal";
+  t2.color = "#000000"; t2.justify = "center"; t2.role = "req"; t2._appliedPreset = "Prérequis"; t2._autoText = data;
+  setName(idOf(t2), ROLE_NAMES.req);
+  return t2;
+}
+function putInReq(id) {
+  var l = L(id), box = reqBoxLayer(); if (!l || !box) return false;
+  if (l.type === "block" && cat(l) === "VPs") {
+    // Fond PV ou chiffre PV : une pastille PV avec sa valeur (« Nécessite d’avoir au moins 5 PV »), négative possible.
+    var s0 = src(l), v0 = s0 === "VPnegative" ? -1 : (Number(s0) || 1), bi = idxOf("VPs", "blank");
+    var other = reqIcons(box).filter(function (m) { return m !== l && m.type === "block" && cat(m) === "VPs"; })[0];
+    if (other) { ensureSm(other); other._sm.v = s0 === "VPnegative" ? -Math.abs(vpValue(other)) : (Number(s0) ? Number(s0) : vpValue(other)); removeLayer(id); arrangeReq(); handleVPChange(true); return true; }
+    if (bi >= 0) { l.iNum = bi; if (!blockList[bi].obj) fetchBlock(bi); }
+    // Session 2, point 14 : la pastille PV du corps de carte est verrouillée à sa création ; dans l'encadré de
+    // prérequis elle doit rester cliquable, sinon sa barre ◀ ▶ n'apparaît jamais.
+    var keepV = l._inReq && l._sm && l._sm.v !== undefined;   // déjà dans la case (simple clic) : on garde sa valeur
+    l._inReq = true; l.obg = false; l._ar = 1; ensureSm(l); if (!keepV) l._sm.v = v0; l.locked = false;
+    var dv = $(id), lk = dv ? dv.querySelector(".layer-lock") : null; if (lk) lk.innerText = "🔓";
+  }
+  if (l._sm && l._sm.g) leaveProd(l);
+  // Même badge (ou même tuile) déjà dans la case : on augmente la quantité au lieu d'ajouter une icône.
+  if (l.type === "block" && smKind(l) !== "gp" && smKind(l) !== "one") {
+    var same = reqIcons(box).filter(function (m) { return m !== l && m.type === "block" && cat(m) === cat(l) && src(m) === src(l); })[0];
+    if (same) { ensureSm(same); ensureSm(l); same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); arrangeReq(); return true; }
+  }
+  if (l.type === "block") ensureSm(l);
+  moveAbove(id, idOf(box));
+  if (!l._inReq) { if (l._sm) l._sm.o = nextO(); else l._reqO = nextO(); }
+  l._inReq = true; l._auto = false; l._appliedPreset = "Prérequis";
+  ensureReqText();
+  arrangeReq();
+  return true;
+}
+// Boutons « Corps de carte / Prérequis » du panneau : l'icône rejoint ou quitte la case, qui se recale.
+function wrapReqButtons() {
+  ["applyGPMode", "applyBodyReqMode"].forEach(function (fn) {
+    var orig = window[fn]; if (typeof orig !== "function") return;
+    window[fn] = function (layerId, isRequisite) {
+      orig.apply(this, arguments);
+      var l = L(layerId); if (!l || E.quiet) return;
+      if (isRequisite && reqBoxLayer()) { putInReq(layerId); }
+      else if (!isRequisite && l._inReq) { l._inReq = false; arrangeReq(); }
+      drawProject();
+    };
+  });
+  // Modifier le texte (ou la case) du prérequis recale la longueur de la case en direct.
+  var origUV = window.updateValue;
+  window.updateValue = function (th) {
+    origUV.apply(this, arguments);
+    try {
+      var id = th.parentNode.parentNode.parentNode.parentNode.id, l = L(id);
+      if (l && (l.role === "req" || (cat(l) === "requisites" && th.id !== "inputwidth"))) { arrangeReq(); drawProject(); }
+      // Description ou texte d'action tapé à la main : il reste en 28 et se replace (points 9 et 10).
+      if (l && l.type === "text" && th.id === "inputdata" && vertical()) {
+        var rr = roles(), isDesc = id === rr.description, isTop = (l.role === "effect" || l.role === "effect2") && BLUE_TOP[E.templateName()];
+        if (isDesc || isTop) {
+          clearTimeout(E._typeT);
+          E._typeT = setTimeout(function () { if (!L(id)) return; if (isDesc) E.autoDescription(id, true); else E.layoutTopRows(); drawProject(); }, 350);
+        }
+      }
+    } catch (e) {}
+  };
+}
+
+// ---------- Gradient : toujours derrière tout, calé sur l'illustration (point 17) ----------
+function artWin(tpl) { return ART[tpl || E.templateName()]; }
+function fitGradient(l) {
+  var w = artWin(); if (!w || !l) return;
+  l.x = w[0] - 4; l.y = w[1] - 26; l.width = w[2] - w[0] + 8; l.height = w[3] + 8 - l.y; l.lockedRatio = false;
+}
+function orderGradients() {
+  var list = $("layerlist"), r = roles(), frame = r.frame ? $(r.frame) : null; if (!frame) return;
+  ids().forEach(function (id) {
+    if (!isGradient(L(id))) return;
+    var div = $(id);
+    if (div.nextSibling !== frame) list.insertBefore(div, frame);
+  });
+}
+function fitImageToArt(l, win) {
+  var img = userImageList[l.iNum]; if (!img || !win) return;
+  var iw = img.width || l.swidth, ih = img.height || l.sheight;
+  var ww = win[2] - win[0], wh = win[3] - win[1], r2 = Math.max(ww / iw, wh / ih);
+  var sw = ww / r2, sh = wh / r2;
+  l.x = win[0]; l.y = win[1]; l.width = ww; l.height = wh;
+  l.sx = Math.round((iw - sw) / 2); l.sy = Math.round((ih - sh) / 2); l.swidth = Math.round(sw); l.sheight = Math.round(sh);
+}
+E.afterAddImage = function (id) {
+  var l = L(id); if (!l) return;
+  var img = userImageList[l.iNum];
+  // Une grande image = l'illustration : elle remplit la fenêtre du modèle sans être déformée.
+  if (img && (img.width >= 400 || img.height >= 400)) fitImageToArt(l, artWin());
+  orderGradients();
+};

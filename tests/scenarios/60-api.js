@@ -1,0 +1,180 @@
+// Fonctions qui appellent Claude ou OpenAI (import, équilibrage par Claude, générateur, aide à l'écriture, illustrations).
+// AUCUN appel réel : les réponses sont simulées. On enregistre la requête exacte que le site enverrait
+// (adresse, en-têtes, consigne, schéma…) et ce que le site affiche avec la réponse.
+'use strict';
+const crypto = require('crypto'), path = require('path');
+const CARTE_TEST = path.join(__dirname, '..', 'fichiers', 'carte-a-importer.jpg');   // image au format exact d'une carte : analysée directement
+const PHOTO_TEST = path.join(__dirname, '..', 'fichiers', 'photo-de-carte.jpg');     // photo plus large : passe par l'étape de recadrage
+
+// Remplace les grosses données d'image par leur empreinte (la requête reste comparable, la référence reste petite).
+function alleger(v) {
+  if (Array.isArray(v)) return v.map(alleger);
+  if (v && typeof v === 'object') {
+    const o = {};
+    Object.keys(v).forEach(k => { o[k] = (k === 'data' && typeof v[k] === 'string' && v[k].length > 500) ? '(image ' + v[k].length + ' car., sha256 ' + crypto.createHash('sha256').update(v[k]).digest('hex').slice(0, 16) + ')' : alleger(v[k]); });
+    return o;
+  }
+  return v;
+}
+// Pose les fausses API. reponses = liste de réponses servies dans l'ordre (la dernière est répétée).
+async function fausseApi(page, reponses) {
+  const requetes = []; let n = 0;
+  await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async route => {
+    const rq = route.request(), h = rq.headers(), garde = {};
+    ['content-type', 'x-api-key', 'anthropic-version', 'anthropic-dangerous-direct-browser-access', 'authorization'].forEach(k => { if (h[k] !== undefined) garde[k] = h[k]; });
+    let corps = rq.postData(); try { corps = alleger(JSON.parse(corps)); } catch (e) {}
+    requetes.push({ methode: rq.method(), adresse: rq.url(), entetes: garde, corps: corps });
+    const r = reponses[Math.min(n++, reponses.length - 1)];
+    await route.fulfill({ status: r.status || 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.body) });
+  });
+  return requetes;
+}
+function claude(obj, usage) {
+  return { body: { id: 'msg_test', type: 'message', role: 'assistant', stop_reason: 'end_turn', content: [{ type: 'text', text: typeof obj === 'string' ? obj : JSON.stringify(obj) }],
+    usage: usage || { input_tokens: 12000, output_tokens: 900, cache_creation_input_tokens: 3000, cache_read_input_tokens: 0 } } };
+}
+function erreur(status, message) { return { status: status, body: { type: 'error', error: { type: 'x', message: message } } }; }
+function memoire(page, prefixes) {
+  return page.evaluate(p => { const o = {}; Object.keys(localStorage).sort().forEach(k => { if (p.some(x => k.indexOf(x) === 0)) o[k] = localStorage.getItem(k); }); return o; }, prefixes);
+}
+const texte = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); return e ? (e.offsetParent === null ? e.textContent : e.innerText).replace(/\n{2,}/g, '\n').split('\n').map(x => x.trim()).filter(Boolean) : null; }, sel);
+
+const FICHE = { cardFound: true, language: 'en', cardType: 'red', layout: 'normal', cost: 21,
+  title: { source: 'Comet', fr: 'Comète', coherent: true, short: '', reason: '', shortFlavor: '' }, tags: ['space', 'event'], requirement: null, vp: null, effectAction: null,
+  description: { source: 'Raise temperature 1 step and place an ocean tile.', fr: 'Augmentez la température de 1 et placez une tuile Océan.' }, flavor: { source: 'Prepare to be catered!', fr: 'Préparez-vous à être servis !' },
+  artPrompt: 'a comet', artBox: { left: 100, top: 210, right: 900, bottom: 530 },
+  body: [{ zone: 'body', items: [{ type: 'icon', icon: 'globalparameters/temperature', value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, { type: 'icon', icon: 'tiles/ocean', value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }] }],
+  ignored: [], uncertain: [] };
+const BILAN = { cardFound: true, name: 'Comète', kind: 'event', cost: 21, tags: ['space', 'event'],
+  items: [{ key: 'temperature', qty: 1, label: '1 température', estimate: null }, { key: 'ocean', qty: 1, label: '1 océan', estimate: null }, { key: 'other', qty: 1, label: 'retirer 3 plantes', estimate: 2 }],
+  requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: null,
+  explanation: 'Carte proche de la valeur attendue.', proposals: [{ label: 'Baisser le coût', why: 'Un peu chère', newCost: 19 }] };
+
+async function ouvrirImport(page) { await page.evaluate(() => { document.querySelector('.imp-open').click(); document.getElementById('imp-key').value = 'cle-de-test-claude'; }); }
+const visible = (page, sel) => page.waitForFunction(s => { const e = document.querySelector(s); return e && e.offsetParent !== null; }, sel, { timeout: 8000 });
+async function attendreFin(page, sel) { await page.waitForFunction(s => { const e = document.querySelector(s); return e && e.offsetParent !== null; }, sel, { timeout: 8000 }); await page.waitForTimeout(150); }
+
+module.exports = [
+  { nom: 'import-analyse-puis-creation', image: true, noeud: async (page) => {
+    const requetes = await fausseApi(page, [claude(FICHE)]);
+    await ouvrirImport(page);
+    await page.setInputFiles('#imp-file', CARTE_TEST);
+    await attendreFin(page, '#imp-review-body');
+    const relecture = await texte(page, '#imp-review-body'), statut = await texte(page, '#imp-status'), stats = await texte(page, '#imp-stats');
+    await page.click('#imp-create');
+    await page.waitForTimeout(600);
+    return { requetes, relecture, statut, stats, bandeau: await texte(page, '#imp-banner span'), memoire: await memoire(page, ['tm_import']), etat: await page.evaluate(() => T.etat()) };
+  } },
+  { nom: 'import-recadrage-puis-repli-sans-schema', noeud: async (page) => {
+    const requetes = await fausseApi(page, [erreur(400, 'output_config.format: json_schema is not supported'), claude('Voici la fiche : ' + JSON.stringify(FICHE) + ' Fin.')]);
+    await ouvrirImport(page);
+    await page.setInputFiles('#imp-file', PHOTO_TEST);
+    await visible(page, '#imp-crop-go');
+    const statutRecadrage = await texte(page, '#imp-status');
+    await page.click('#imp-crop-go');
+    await attendreFin(page, '#imp-review-body');
+    return { requetes, statutRecadrage, statut: await texte(page, '#imp-status'), champs: await page.evaluate(() => ({ titre: document.getElementById('imp-title').value, cout: document.getElementById('imp-cost').value, modele: document.getElementById('imp-tpl').value })) };
+  } },
+  { nom: 'import-erreurs', noeud: async (page) => {
+    const cas = [erreur(401, 'invalid x-api-key'), erreur(403, 'forbidden'), erreur(429, 'rate limit'), erreur(529, 'overloaded'), erreur(500, 'boom'),
+      { body: { stop_reason: 'refusal', content: [], usage: { input_tokens: 10, output_tokens: 1 } } }, claude('pas de json ici'), claude(Object.assign({}, FICHE, { cardFound: false }))];
+    const requetes = await fausseApi(page, cas), statuts = [];
+    await ouvrirImport(page);
+    for (let i = 0; i < cas.length; i++) {
+      await page.setInputFiles('#imp-file', PHOTO_TEST);
+      await visible(page, '#imp-crop-full');
+      await page.click('#imp-crop-full');
+      await visible(page, '#imp-step-pick');
+      statuts.push(await page.evaluate(() => document.getElementById('imp-status').textContent));
+    }
+    return { nbRequetes: requetes.length, statuts, stats: await texte(page, '#imp-stats') };
+  } },
+  { nom: 'equilibrage-par-claude-carte-en-cours', noeud: async (page) => {
+    const requetes = await fausseApi(page, [claude(BILAN)]);
+    await page.evaluate(async () => {
+      await T.demarrer('red_normal'); T.clic('globalparameters/temperature'); T.deselectionner(); T.clic('tiles/ocean'); TMErgo.applyCost(21); TMErgo.applyTitle('Comète');
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude');
+      TMBalance.open(); document.getElementById('eq-model').value = 'claude-sonnet-5-5';
+    });
+    await page.click('#eq-current');
+    await attendreFin(page, '#eq-result');
+    return { requetes, resultat: await texte(page, '#eq-result'), statut: await texte(page, '#eq-status'), memoire: await memoire(page, ['tm_import']) };
+  } },
+  { nom: 'equilibrage-par-claude-image-et-erreur', noeud: async (page) => {
+    const requetes = await fausseApi(page, [erreur(401, 'invalid x-api-key'), erreur(400, 'schema too complex for output_config'), claude(BILAN)]);
+    await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMBalance.open(); });
+    await page.setInputFiles('#eq-file', CARTE_TEST);
+    await page.waitForFunction(() => /Clé API refusée/.test(document.getElementById('eq-status').textContent), null, { timeout: 8000 });
+    const statut1 = await texte(page, '#eq-status');
+    await page.setInputFiles('#eq-file', CARTE_TEST);
+    await attendreFin(page, '#eq-result');
+    return { requetes, statut1, resultat: await texte(page, '#eq-result'), statut: await texte(page, '#eq-status') };
+  } },
+  { nom: 'generateur-trois-versions', noeud: async (page) => {
+    const v = (titre, cout) => ({ fiche: Object.assign({}, FICHE, { cost: cout, title: Object.assign({}, FICHE.title, { fr: titre, source: titre }) }), balance: Object.assign({}, BILAN, { name: titre, cost: cout }) });
+    const requetes = await fausseApi(page, [claude({ simple: v('Comète simple', 15), moyenne: v('Comète moyenne', 21), complexe: v('Comète complexe', 30) })]);
+    await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMGenerator.open(); document.getElementById('gen-theme').value = 'une comète de glace'; });
+    await page.click('#gen-go');
+    await page.waitForFunction(() => /versions générées/.test(document.getElementById('gen-status').textContent), null, { timeout: 8000 });
+    const liste = await texte(page, '#gen-list'), statut = await texte(page, '#gen-status');
+    const hist = await page.evaluate(() => JSON.parse(localStorage.getItem('tm_gen_history')).map(h => ({ niveau: h.level, titre: h.fiche.title.fr, cout: h.fiche.cost, verdict: h.verdict, resume: h.headline, demande: h.prompt, depuisCarte: h.fromCurrent })));
+    return { requetes, liste, statut, historique: hist, contraintes: await page.evaluate(() => TMGenerator.constraintsText()) };
+  } },
+  { nom: 'generateur-depuis-la-carte-en-cours', noeud: async (page) => {
+    const requetes = await fausseApi(page, [erreur(429, 'credit')]);
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal'); T.clic('resources/plant'); T.deselectionner(); T.clic('tags/plant'); TMErgo.applyTitle('Serre');
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMGenerator.open();
+      const c = document.getElementById('gen-from-current'); if (c && !c.checked) c.click();
+    });
+    await page.click('#gen-go');
+    await page.waitForFunction(() => /429/.test(document.getElementById('gen-status').textContent), null, { timeout: 8000 });
+    return { requetes, statut: await texte(page, '#gen-status') };
+  } },
+  { nom: 'ecriture-titres-ambiance-coherence', noeud: async (page) => {
+    const titres = { titles: Array.from({ length: 10 }, (_, i) => ({ title: 'Titre proposé ' + (i + 1), idea: 'idée ' + (i + 1) })) };
+    const ambiances = { flavors: Array.from({ length: 10 }, (_, i) => ({ text: 'Texte d’ambiance numéro ' + (i + 1) + '.', tone: ['sérieux', 'ironique', 'humoristique'][i % 3] })), effectIdeas: ['Gagnez 2 plantes'] };
+    const requetes = await fausseApi(page, [claude(titres), claude(ambiances), claude({ ok: false, comment: 'Le titre ne parle pas de plantes.' })]);
+    await page.evaluate(async () => {
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude');
+      await T.demarrer('green_normal'); T.clic('resources/plant'); T.deselectionner(); T.clic('tags/plant');
+      TMAssist.setTab('wri');
+    });
+    await page.click('#as-gen-t'); await page.waitForFunction(() => /^Fait/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 8000 });
+    const apresTitres = await texte(page, '#as-wri');
+    await page.click('[data-ap="t2"]'); await page.waitForTimeout(120);
+    await page.click('[data-lk="t0"]'); await page.waitForTimeout(50);
+    await page.click('#as-gen-f'); await page.waitForFunction(() => /^Fait/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 8000 });
+    await page.click('[data-ap="f1"]'); await page.waitForTimeout(120);
+    await page.click('#as-check'); await page.waitForFunction(() => /Le titre ne parle pas/.test(document.getElementById('as-wri').innerText), null, { timeout: 8000 });
+    return { requetes, apresTitres, fin: await texte(page, '#as-wri'), textes: await page.evaluate(() => T.textes()), memoire: await memoire(page, ['tm_assist_writing', 'tm_assist_hist', 'tm_import_stats']) };
+  } },
+  { nom: 'ecriture-illustrations-openai', image: true, noeud: async (page) => {
+    // Petite image PNG rouge 4×3 renvoyée par la fausse API OpenAI.
+    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 400; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#b5371f'; x.fillRect(0, 0, 400, 300); x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(200, 150, 90, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
+    const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Idée ' + i, prompt: 'A scene number ' + i })) };
+    const requetes = await fausseApi(page, [claude(idees), { body: { data: [{ b64_json: png }] } }]);
+    await page.evaluate(async () => {
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
+      await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre');
+      TMAssist.setTab('wri');
+    });
+    await page.click('#as-img-new');
+    await page.waitForFunction(() => /4 images prêtes/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 10000 });
+    const panneau = await texte(page, '#as-wri');
+    await page.click('[data-use="1"]'); await page.waitForTimeout(600);
+    return { requetes, panneau, etat: await page.evaluate(() => T.etat()) };
+  } },
+  { nom: 'ecriture-sans-cle-et-parametres-cles', noeud: async (page) => {
+    const requetes = await fausseApi(page, [erreur(500, 'x')]);
+    await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('wri'); });
+    await page.click('#as-gen-t'); await page.waitForTimeout(200);
+    const sansCle = await texte(page, '#as-wst');
+    await page.click('#as-img-new');
+    await page.waitForFunction(() => { const o = document.getElementById('settings-overlay'), k = document.getElementById('key-claude'); return o && !o.classList.contains('hidden') && k && k.offsetParent !== null; }, null, { timeout: 8000 });
+    await page.waitForTimeout(300);
+    const reglages = await texte(page, '#settings-overlay');
+    const champs = await page.evaluate(() => Array.from(document.querySelectorAll('#settings-overlay input, #settings-overlay select')).filter(e => e.offsetParent !== null).map(e => [e.id, e.type, e.value]));
+    return { nbRequetes: requetes.length, sansCle, reglages, champs };
+  } }
+];

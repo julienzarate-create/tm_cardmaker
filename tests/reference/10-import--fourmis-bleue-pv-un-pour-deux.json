@@ -1,0 +1,561 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "9",
+   "imp-desc": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
+   "imp-effect": "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.",
+   "imp-flavor": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
+   "imp-req-on": true,
+   "imp-req-val": "4 %",
+   "imp-title": "Fourmis",
+   "imp-tpl": "blue_normal",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Bleue",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Bleue"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 147,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv14",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "9",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "FOURMIS",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 798
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 390,
+      "x": 315,
+      "y": 860
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "element": "misc/arrow",
+      "height": 55,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 116,
+      "x": 355,
+      "y": 265
+     },
+     "id": "dragdropdiv7",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 640,
+      "x": 413,
+      "y": 360
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 986
+     },
+     "id": "dragdropdiv9",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1011
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "element": "tags/microbe",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv11",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "element": "resources/microbe",
+      "height": 80,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 257,
+      "y": 253
+     },
+     "id": "dragdropdiv12",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "element": "resources/microbe",
+      "height": 80,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 489,
+      "y": 253
+     },
+     "id": "dragdropdiv13",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis (Oxygen)",
+      "_ar": 0.9978991596638656,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos",
+       "v": 5
+      },
+      "element": "globalparameters/oxygen",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 266,
+      "y": 93
+     },
+     "id": "dragdropdiv15",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "color": "#000000",
+      "data": "4 %",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 62,
+      "x": 233,
+      "y": 133
+     },
+     "id": "dragdropdiv16",
+     "nom": "Texte:4 %"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv17",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 529,
+      "y": 836
+     },
+     "id": "dragdropdiv18",
+     "nom": "1 PV/"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "2",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 67,
+      "x": 658,
+      "y": 976
+     },
+     "id": "dragdropdiv19",
+     "nom": "Texte:2"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "PV",
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "element": "resources/microbe",
+      "height": 49,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 49,
+      "x": 686,
+      "y": 927
+     },
+     "id": "dragdropdiv20",
+     "nom": "Microbe"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 3.556785714285714,
+     "big": 0,
+     "cost": 1,
+     "count": 0,
+     "delta": 8,
+     "exact": 0.5567857142857142,
+     "gain": 4.33,
+     "gained": 3.556785714285714,
+     "headline": "Coût conseillé : 1 M€ (coût actuel : 9).",
+     "lines": [
+      {
+       "detail": "1 × 3,33",
+       "label": "1 microbe",
+       "unknown": false,
+       "v": 3.33,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Microbe",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -8.443214285714285,
+     "paid": 12,
+     "redBig": 0,
+     "redReq": 0.7732142857142857,
+     "req": {
+      "detail": "5 % d’oxygène : avancement 35,71 % (piste de 0 à 14) × coefficient 50 %",
+      "rate": 0.17857142857142858
+     },
+     "reqCost": {
+      "costNo": 1,
+      "costWith": 1,
+      "eur": 0.7732142857142859,
+      "kind": "project",
+      "pct": 0.1785714285714286
+     },
+     "reqLabel": "oxygène minimum : coefficient",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 4.33,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "r": {
+      "cost": 9,
+      "costId": "dragdropdiv2",
+      "engine": {
+       "confident": true,
+       "gain": 0,
+       "kind": "action",
+       "label": "action : 1 microbe → 1 microbe",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv20",
+        "key": "microbe",
+        "label": "1 microbe",
+        "qty": 1
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": 5,
+       "kind": "oxygen_min",
+       "label": "Nécessite au moins 5% d’oxygène",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "microbe"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "blue_normal",
+   "textes": {
+    "cost": "9",
+    "description": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
+    "effects": [
+     "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte."
+    ],
+    "flavor": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [
+     "Microbe"
+    ],
+    "template": "blue_normal",
+    "title": "FOURMIS",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Ants",
+   "✓ taille native",
+   "Badges",
+   "badge Microbe",
+   "Prérequis",
+   "Minimum : oxygène Valeur affichée :",
+   "Points de victoire",
+   "1 PV par groupe de 2 ressource microbe",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Zone d’effet : [ressource microbe (n’importe quel joueur)] → [ressource microbe]",
+   "Action",
+   "Action: Remove 1 microbe from any card to add 1 to this card.",
+   "Description",
+   "Requires 4% oxygen. 1 VP per 2 microbes on this card.",
+   "Texte d’ambiance",
+   "Although an important part of many ecosystems, ants can also be detrimental to other organisms.",
+   "Sur la carte : 2 lignes",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}
