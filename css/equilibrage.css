@@ -33,5 +33,14 @@
 .eq-uses input[type=range] { width: 100%; accent-color: var(--gold); }
 .eq-bar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; }
 .eq-bar-grid label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--text); }
-.eq-bar-grid label.eq-changed span { color: var(--gold); font-weight: 700; }
+.eq-bar-grid input:disabled { opacity: .6; cursor: not-allowed; }
+.eq-locked-tab td { opacity: .8; }
 .eq-bar-grid input { width: 70px; padding: 3px 6px; background: #0a1828; border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-size: 12px; text-align: right; }
+
+/* Session 4 : glisser une image (point 130), historique des analyses (point 131). */
+.eq-dropping { outline: 3px dashed var(--gold) !important; outline-offset: 3px; }
+.eq-hist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.eq-hist-item { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 112px; padding: 6px; background: #0a1828; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 11px; }
+.eq-hist-item:hover { border-color: var(--gold); }
+.eq-hist-item img { width: 96px; border-radius: 4px; }
+.eq-hist-item span { color: var(--muted, #9aa); font-size: 10px; }

@@ -623,15 +623,17 @@
      "redBig": 3.4864000000000006,
      "redReq": 7.466,
      "req": {
-      "detail": "1 badge Science : environ 7 cartes à jouer pour les avoir",
+      "detail": "1 badge Science : tableau des badges",
       "rate": 0.2
      },
      "reqCost": {
-      "costNo": 34,
-      "costWith": 28,
-      "eur": 5.8727999999999945,
-      "kind": "project",
-      "pct": 0.15765736743766495
+      "big": 3.4864000000000006,
+      "cost": 28,
+      "eur": 7.466,
+      "rate": 0.2,
+      "value0": 42.33,
+      "value1": 34.864,
+      "vp": 5
      },
      "reqLabel": "badges minimum",
      "scaling": null,

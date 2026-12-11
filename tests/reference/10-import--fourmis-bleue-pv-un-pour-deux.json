@@ -446,11 +446,13 @@
       "rate": 0.17857142857142858
      },
      "reqCost": {
-      "costNo": 1,
-      "costWith": 1,
-      "eur": 0.7732142857142859,
-      "kind": "project",
-      "pct": 0.1785714285714286
+      "big": 0,
+      "cost": 1,
+      "eur": 0.7732142857142857,
+      "rate": 0.17857142857142858,
+      "value0": 4.33,
+      "value1": 3.556785714285714,
+      "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,

@@ -54,7 +54,7 @@
    "vp": 0
   },
   "bareme": [
-   "Barème utilisé (valeurs fixes, modifiables)"
+   "Barème utilisé (valeurs fixes, non modifiables)"
   ],
   "baremeApres": {
    "animal": [
@@ -76,6 +76,22 @@
    "delegate": [
     4,
     "délégué"
+   ],
+   "discount_all": [
+    7.5,
+    "réduction de 1 M€ sur toutes les cartes (Catapulte terrestre)"
+   ],
+   "discount_earth": [
+    1,
+    "réduction de 1 M€ sur les cartes Terre (Bureau terrien)"
+   ],
+   "discount_space": [
+    3.5,
+    "réduction de 1 M€ sur les cartes Espace (Station spatiale)"
+   ],
+   "discount_venus": [
+    2.5,
+    "réduction de 1 M€ sur les cartes Vénus (Relais vénusien)"
    ],
    "energy": [
     1.5,
@@ -126,7 +142,7 @@
     "production de chaleur"
    ],
    "prod_megacredits": [
-    9,
+    5,
     "production de M€"
    ],
    "prod_plants": [
@@ -141,6 +157,14 @@
     10,
     "production de titane"
    ],
+   "req_adjust": [
+    5,
+    "prérequis ajustés de ±2 (Technologie d’adaptation)"
+   ],
+   "sp_bonus": [
+    4,
+    "+3 M€ après chaque projet standard (Technologie standard)"
+   ],
    "space_city": [
     3,
     "Cité dans l’espace"
@@ -153,6 +177,10 @@
     2,
     "acier"
    ],
+   "steel_value": [
+    4,
+    "valeur de l’acier +1 (Alliages Avancés)"
+   ],
    "temperature": [
     10,
     "cran de température"
@@ -160,6 +188,10 @@
    "titanium": [
     3,
     "titane"
+   ],
+   "titanium_value": [
+    6,
+    "valeur du titane +1 (Alliages de Mercure, PhoboLog)"
    ],
    "tr": [
     10,
@@ -208,6 +240,39 @@
    "Action : Pay 5 M€ (STEEL MAY BE USED) to build 1 Cathedral in a city. Max 1 per city. City owner can pay 2 M€ to draw 1 card. 1 VP par Cité avec une Cathédrale dedans.",
    "Darkside Incubation Plant · coût 11 · Lune",
    "Spend 1 titanium. 1 VP for every 2 microbes here. Action: Add 1 microbe here, or spend 2 microbes to raise the habitat rate 1 step.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "bleue-action-avec-prerequis": [
+   "Équilibrée · Test (carte bleue (action ou effet))",
+   "Coût conseillé : 12 M€ (coût actuel : 11). Rentable au bout de 2 utilisations (cible : 4, équilibrée de 3 à 5).",
+   "Si on enlève tout le reste de la carte, l’action doit rapporter 1,59 M€ par utilisation pour être rentable au bout de 4 utilisations (Claude l’estime à 3,33 M€).",
+   "Nombre d’utilisations dans la partie : 5",
+   "Estimation de Claude : 5. Bouge le curseur selon le moment où tu penses jouer la carte.",
+   "Prérequis : 2 badges Science",
+   "Valeur de la carte sans prérequis (action comptée 4 fois)\t20,98 M€",
+   "Décote du prérequis (28 % de la valeur hors PV, 20,98 M€)\t−5,87 M€",
+   "Valeur avec le prérequis\t15,11 M€",
+   "Coût conseillé (valeur − 3 (achat de la carte), arrondi)\t12 M€",
+   "Coût : ce que la carte te fait payer",
+   "Coût imprimé\t11 M€",
+   "Achat de la carte\t3 M€",
+   "Total coût\t14 M€",
+   "Gain : ce que la carte te rapporte",
+   "microbe (2 × 3,33)\t6,66 M€",
+   "Badge Microbe\t1 M€",
+   "ajouter 1 microbe (3,33 × 5 utilisations)\t16,65 M€",
+   "Total gain\t24,31 M€",
+   "Bilan (gain − coût) : +10,31 M€",
+   "Coût conseillé : 12 M€ (rentable pile au bout de 4 utilisations)",
+   "Action : ajouter 1 microbe",
+   "Gain net par utilisation : 3,33 M€ (calculé par Claude avec le barème)",
+   "Cartes officielles proches",
+   "Robots Auto-réplicants (Self-replicating Robots) · coût 7 · Promo · prérequis : science count 2",
+   "Action : Reveal and place a SPACE OR BUILDING card here from hand, and place 2 resources on it, OR double the resources on a card here. Nécessite 2 badges Science.",
+   "Earthquake Machine · coût 10 · Underworld · prérequis : science count 2",
+   "Action : Spend 1 energy to excavate an underground resource. Requires 2 science tags. Decrease any plant production 1 step.",
+   "Nobel Labs · coût 8 · Pathfinders · prérequis : science count 4",
+   "Action : Add 2 microbes OR 2 data OR 2 floaters to ANY card. Requires 4 science tags.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
   "corporation": [
@@ -264,7 +329,41 @@
    "Every player with the lowest number of crime tags INCLUDING EVENTS gains 1 TR, if possible.",
    "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
   ],
-  "memoire": "{\"B\":{\"prod_megacredits\":9}}",
+  "fondation-nova-prerequis-5-science": [
+   "Trop forte · Test (carte bleue (action ou effet))",
+   "Coût conseillé : 28 M€ (coût actuel : 20).",
+   "Prérequis : 5 badges Science",
+   "Valeur de la carte sans prérequis\t49 M€",
+   "Décote du prérequis (38 % de la valeur hors PV, 39 M€)\t−14,82 M€",
+   "Valeur avec le prérequis\t34,18 M€",
+   "Réduction des grosses cartes\t−3,42 M€",
+   "Coût conseillé (valeur après réduction − 3 (achat de la carte), arrondi)\t28 M€",
+   "Les PV ne subissent pas la décote : ils comptent autant si la carte est jouée tard.",
+   "Coût : ce que la carte te fait payer",
+   "Coût imprimé\t20 M€",
+   "Achat de la carte\t3 M€",
+   "Total coût\t23 M€",
+   "Gain : ce que la carte te rapporte",
+   "prod_titanium (2 × 10)\t20 M€",
+   "prod_heat (2 × 6)\t12 M€",
+   "vp (2 × 5)\t10 M€",
+   "titanium_value (1 × 6)\t6 M€",
+   "Badge Construction\t1 M€",
+   "Réduction du prérequis : 5 badges Science (38 % de la valeur hors PV ; 5 badges Science : tableau des badges)\t−14,82 M€",
+   "Réduction des grosses cartes (10 %)\t−3,42 M€",
+   "Total gain\t30,76 M€",
+   "Bilan (gain − coût) : +7,76 M€",
+   "Coût conseillé : 28 M€ (27,76 avant arrondi : gain après réductions − 3)",
+   "Cartes officielles proches",
+   "Geothermal Network · coût 14 · Underworld · prérequis : undergroundTokens 3",
+   "Requires 3 underground tokens. Increase your heat production 3 steps.",
+   "Mesure de la Sous-croûte (Sub-Crust Measurements) · coût 20 · Promo · prérequis : science count 2",
+   "Action : Draw a card. Nécessite 2 badges Science.",
+   "IA Centrale (AI Central) · coût 21 · Base · prérequis : science count 3",
+   "Action : Piochez 2 cartes Nécessite 3 badges Science. Diminuez votre production d'énergie de 1.",
+   "Liste issue du projet open source terraforming-mars (licence GPL-3.0)."
+  ],
+  "memoire": null,
   "prelude": [
    "Prélude équilibré · Test (Prélude)",
    "Valeur totale : 22 M€ (valeur visée : 23 M€).",
@@ -293,10 +392,12 @@
   "prerequis-oxygene-min": [
    "Trop chère · Test (carte verte (automatique))",
    "Coût conseillé : 5 M€ (coût actuel : 10).",
-   "Coût du prérequis : 13 % d’oxygène",
-   "Coût conseillé sans prérequis\t7 M€",
-   "Coût conseillé avec le prérequis\t5 M€",
-   "Décote (en % du prix total de la carte (coût + 3) sans prérequis)\t2,32 M€ · 23,21 %",
+   "Prérequis : 13 % d’oxygène",
+   "Valeur de la carte sans prérequis\t10 M€",
+   "Décote du prérequis (46,43 % de la valeur hors PV, 5 M€)\t−2,32 M€",
+   "Valeur avec le prérequis\t7,68 M€",
+   "Coût conseillé (valeur − 3 (achat de la carte), arrondi)\t5 M€",
+   "Les PV ne subissent pas la décote : ils comptent autant si la carte est jouée tard.",
    "Coût : ce que la carte te fait payer",
    "Coût imprimé\t10 M€",
    "Achat de la carte\t3 M€",
@@ -304,7 +405,7 @@
    "Gain : ce que la carte te rapporte",
    "animal (1 × 5)\t5 M€",
    "vp (1 × 5)\t5 M€",
-   "Réduction du prérequis : 13 % d’oxygène (46,43 % de la partie hors PV ; 13 % d’oxygène : avancement 92,86 % (piste de 0 à 14) × coefficient 50 %)\t−2,32 M€",
+   "Réduction du prérequis : 13 % d’oxygène (46,43 % de la valeur hors PV ; 13 % d’oxygène : avancement 92,86 % (piste de 0 à 14) × coefficient 50 %)\t−2,32 M€",
    "Total gain\t7,68 M€",
    "Bilan (gain − coût) : -5,32 M€",
    "Coût conseillé : 5 M€ (4,68 avant arrondi : gain après réductions − 3)",
