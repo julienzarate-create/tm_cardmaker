@@ -1,0 +1,452 @@
+"use strict";
+// ============================================================
+// AUTOSAVE — FIX : ne plus écrire pendant le drag
+// ============================================================
+// COMPATIBILITÉ FICHIERS SLICEOFBREAD ORIGINAL
+// Table de remapping : iNum original SliceOfBread -> iNum de notre fork
+// Établie empiriquement depuis des fichiers projet réels (ancres: megacredit=11, bar=15,
+// max_big=33, min_medium=37, tags/power=68, tiles/city=74)
+var legacyBlockRemap = {
+  // Calibré empiriquement sur 17 fichiers Raw SliceOfBread originaux.
+  // Zones ✓ = confirmées par params (res_otherbg, tag_otherbg, tiles_otherbg, mc_otherbg)
+  //           ou par corrélation visuelle carte/iNum.
+  // Zones (d) = déduites par contiguïté.
+
+  // REQUISITES : min_medium=37✓, normal=38(d)
+  37: 34,   // requisites/min_medium ✓
+  38: 35,   // requisites/normal (d)
+
+  // RESOURCES : commence à 39✓ (sans res_otherbg_hidden ni data ni fighter)
+  39: 36,   // resources/animal ✓
+  40: 37,   // resources/card ✓
+  41: 40,   // resources/floater ✓ (data[38]+fighter[39] insérés dans notre fork)
+  42: 41,   // resources/heat ✓
+  43: 42,   // resources/microbe ✓
+  // 44=plant, 45=power, 46=radiation... sont IDENTIQUES entre original et notre fork ✓
+
+  // TAGS : ancres ✓ sur earth=55, event=56, jovian=57, mars=58,
+  //        microbe=63, plant=67, power=68, science=70, space=71, venus=72, wild=73
+  //        (52-54 = animal,building,city supposés identiques)
+  //        (59-62, 64-66, 69 = tags extras de SoB non remappés car inconnus)
+  57: 59,   // tags/jovian ✓
+  58: 60,   // tags/mars ✓
+  63: 61,   // tags/microbe ✓
+  67: 65,   // tags/plant ✓
+  68: 66,   // tags/power ✓
+  70: 68,   // tags/science ✓
+  71: 69,   // tags/space ✓
+  72: 70,   // tags/venus ✓
+  73: 71,   // tags/wild ✓
+
+  // TILES : commence à 74✓ (décalage -2 vs notre liste qui commence à 72)
+  74: 72, 75: 73, 76: 74, 77: 75, 78: 76, 79: 77, 80: 78, 81: 79, 82: 80,
+
+  // VPs : commence à 83✓ (décalage -2 vs notre liste qui commence à 81)
+  83: 81, 84: 82, 85: 83, 86: 84, 87: 85, 88: 86,
+  89: 87, 90: 88, 91: 89, 92: 90, 93: 91,
+
+  // MISC/TEMPLATES fin : décalage -2 (d)
+  94: 92, 95: 93, 96: 94, 97: 95, 98: 96, 99: 97
+};
+
+function applyLegacyRemap(layers) {
+  for (var i = 0; i < layers.length; i++) {
+    var l = layers[i];
+    if (l.type === "block" && typeof l.iNum === "number") {
+      var remapped = legacyBlockRemap[l.iNum];
+      if (remapped !== undefined) l.iNum = remapped;
+    }
+  }
+  return layers;
+}
+
+// ============================================================
+function autoSave(layers) {
+  // Insérer un objet sentinelle en tête pour marquer les fichiers de notre fork
+  var marked = [{_jz:1}].concat(layers);
+  lastAutoSave = projectDataToJson(marked);
+  try {
+    if (typeof Storage !== "undefined") {
+      localStorage.setItem("autosave", lastAutoSave);
+    }
+  } catch(e) {
+    console.warn("Autosave échoué :", e);
+  }
+}
+
+// ============================================================
+// CHARGEMENT DES BLOCS (FIX : addBlockMenuItem et onBlockLoad fusionnés)
+// ============================================================
+function fetchBlock(num) {
+  var imageObj = new Image();
+  imageObj.onload  = onBlockLoad;
+  imageObj.onerror = function() { console.warn("Image introuvable :", blockList[this.dataindex].src); };
+  imageObj.src = blockList[num].putUnder + "/" + blockList[num].src + ".png";
+  imageObj.dataindex = num;
+  blockList[num].obj = imageObj;
+  if (blockList[num].text.indexOf("otherbg") !== -1) {
+    otherBgList[blockList[num].text] = imageObj;
+  }
+}
+
+// ---------- Sous-dossiers de la barre latérale ----------
+// Un bloc avec folderOwner:"x" porte le mini-bouton ; les blocs avec folder:"x" vont dans le sous-dossier.
+// Pour ranger un nouvel asset : lui ajouter folder:"x" dans blockList (toujours à la FIN de la liste).
+var SUB_FOLDER_TITLES = {
+  special_tiles: { fr: "Tuiles spéciales", en: "Special tiles" },
+  mars_spaces:   { fr: "Cases de Mars",    en: "Mars spaces" },
+  card_types:    { fr: "Types de cartes",  en: "Card types" },
+  turmoil:       { fr: "Turmoil",          en: "Turmoil" },
+  colonies:      { fr: "Colonies",         en: "Colonies" },
+  cubes:         { fr: "Cubes",            en: "Cubes" }
+};
+function _subFolderTitle(key) {
+  var t2 = SUB_FOLDER_TITLES[key]; if (!t2) return key;
+  var lang = (typeof LANG !== "undefined" && LANG === "en") ? "en" : "fr";
+  return t2[lang];
+}
+function _getSubFolder(key, putUnder) {
+  var box = document.getElementById("sbfolder-" + key);
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "sbfolder-" + key;
+    box.className = "sb-folder";
+    var title = document.createElement("div");
+    title.className = "sb-folder-title";
+    title.innerText = _subFolderTitle(key);
+    var grid = document.createElement("div");
+    grid.className = "sb-folder-grid";
+    box.appendChild(title); box.appendChild(grid);
+    var container = document.getElementById(putUnder);
+    if (container) container.appendChild(box);
+  }
+  return box.getElementsByClassName("sb-folder-grid")[0];
+}
+function _attachSubFolder(ownerIcon, key, putUnder) {
+  var grid = _getSubFolder(key, putUnder);
+  var box = grid.parentNode;
+  // Le sous-dossier s'ouvre juste sous la ligne du bouton principal.
+  if (ownerIcon.nextSibling) ownerIcon.parentNode.insertBefore(box, ownerIcon.nextSibling.nextSibling || null);
+  else ownerIcon.parentNode.appendChild(box);
+  var btn = document.createElement("span");
+  btn.className = "sb-sub-btn";
+  btn.id = "sbsub-" + key;
+  btn.title = _subFolderTitle(key);
+  btn.innerText = "+";
+  btn.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+  btn.addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var open = !box.classList.contains("open");
+    box.classList.toggle("open", open);
+    ownerIcon.classList.toggle("folder-open", open);
+    btn.innerText = open ? "\u2212" : "+" + (grid.children.length || "");
+  });
+  btn.draggable = false;
+  ownerIcon.appendChild(btn);
+  _updateSubFolderCount(key);
+}
+function _updateSubFolderCount(key) {
+  var btn = document.getElementById("sbsub-" + key);
+  var box = document.getElementById("sbfolder-" + key);
+  if (!btn || !box || box.classList.contains("open")) return;
+  var n = box.getElementsByClassName("sb-folder-grid")[0].children.length;
+  btn.innerText = "+" + (n || "");
+}
+
+function _registerBlockInMenu(idx) {
+  // FIX : une seule fonction pour créer l'élément de menu (remplace addBlockMenuItem + onBlockLoad dupliqués)
+  if (document.getElementById("image" + idx)) return; // déjà présent
+
+  var bl = blockList[idx];
+  if (bl.hidden) {
+    hiddenImage[bl.text] = idx;
+    return;
+  }
+
+  var tmpText = bl.text;
+  if (!tmpText) {
+    tmpText = bl.src.replace(/_/g, " ");
+    tmpText = tmpText.charAt(0).toUpperCase() + tmpText.slice(1);
+    bl.text = tmpText;
+  }
+
+  var icon = document.createElement("a");
+  icon.href    = "#";
+  icon.id      = "image" + idx;
+  icon.className = "sb-icon";
+  icon.onclick = addBlock;
+
+  // Drag depuis sidebar vers canvas
+  icon.draggable = true;
+  icon.addEventListener("dragstart", function(e) {
+    e.dataTransfer.setData("text/plain", String(idx));
+    e.dataTransfer.effectAllowed = "copy";
+    _sbDragIdx = Number(idx);
+  });
+
+  var imgSrc = bl.putUnder + "/" + bl.src + ".png";
+  var img = document.createElement("img");
+  img.src    = imgSrc;
+  img.alt    = tmpText;
+  img.onerror = function() { this.style.display = "none"; };
+
+  var lbl = document.createElement("span");
+  lbl.innerText = tmpText;
+
+  icon.appendChild(img);
+  icon.appendChild(lbl);
+
+  // menuSection : bouton rangé dans une autre section que son dossier d'image (ex. M€ dans Ressources).
+  var container = document.getElementById(bl.menuSection || bl.putUnder);
+  // noMenu : bloc gardé pour les anciens projets, mais plus proposé dans la barre latérale.
+  if (bl.noMenu) icon.style.display = "none";
+  if (bl.folder) {
+    // Rangé dans un sous-dossier : n'encombre pas la section principale.
+    var fgrid = _getSubFolder(bl.folder, bl.putUnder);
+    fgrid.appendChild(icon);
+    _updateSubFolderCount(bl.folder);
+  } else if (container) {
+    container.appendChild(icon);
+    if (bl.folderOwner) _attachSubFolder(icon, bl.folderOwner, bl.putUnder);
+  }
+
+  // Templates : aussi dans fromTemplate
+  if (bl.putUnder === "templates") {
+    var toAdd2 = document.createElement("a");
+    toAdd2.onclick   = addMegaTemplate;
+    toAdd2.innerText = tmpText;
+    toAdd2.href      = "#";
+    toAdd2.id        = "mega" + bl.src;
+    var ft = document.getElementById("fromTemplate");
+    if (ft) ft.appendChild(toAdd2);
+  }
+}
+
+function onBlockLoad() {
+  var idx = this.dataindex;
+  _registerBlockInMenu(idx);
+
+  // Mettre à jour dimensions si pas encore définies
+  for (var l in aLayers) {
+    var lay = aLayers[l];
+    if (lay.type === "block" && lay.iNum === idx) {
+      if (!lay.width)  lay.width  = blockList[idx].obj.width;
+      if (!lay.height) lay.height = blockList[idx].obj.height;
+    }
+  }
+  if (window.TMErgo && TMErgo.onBlockLoad) TMErgo.onBlockLoad(idx);
+  drawProject();
+}
+
+// ============================================================
+// RESET / INITIALISATION
+// ============================================================
+function resetProject(loadautosave) {
+  document.getElementById("layerlist").innerHTML = "";
+  ddcount = 0; aLayers = {}; tagCount = 0;
+  undoHistory = []; undoIndex = -1;
+  antiOverlapCounters = {}; wrapPositions = {};
+  groupSelection = [];
+  document.getElementById("xcanvases").innerHTML = "";
+  aCanvases = [];
+  addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:1126, width:826, params:"color"});
+
+  // Enregistrer les menus de blocs
+  for (var i = 0; i < blockList.length; i++) {
+    _registerBlockInMenu(i);
+  }
+  allLoadingDone(loadautosave);
+}
+
+function allLoadingDone(loadautosave) {
+  document.getElementById("loadprogress").style.display = "none";
+  document.getElementById("cmcanvas").style.display = "block";
+  try {
+    if (loadautosave) {
+      var _as = JSON.parse(localStorage.getItem("autosave"));
+      if (_as && _as[0] && _as[0]._jz) _as.shift(); // retirer la sentinelle _jz
+      loadFrom(_as, true);
+    } else {
+      drawProject();
+    }
+  } catch(e) {
+    drawProject();
+  }
+}
+
+// ============================================================
+// CHARGEMENT / SAUVEGARDE DE PROJET
+// ============================================================
+function loadFrom(saved, autoload, isNativeFork) {
+  reloading    = true;
+  unreloadable = false;
+  // Détection fichier de notre fork vs fichier SliceOfBread original :
+  // Nos fichiers ont {_jz:1} en premier élément ; les fichiers SliceOfBread n'ont pas cette sentinelle.
+  if (isNativeFork) {
+    // déjà nettoyé par l'appelant, rien à faire
+  } else if (saved && saved.length && saved[0]._jz) {
+    saved = saved.slice(1); // retirer la sentinelle, le reste est notre format natif
+  } else {
+    saved = applyLegacyRemap(JSON.parse(JSON.stringify(saved))); // cloner + remappe iNum
+  }
+  var scale = {x:1, y:1, width:1, height:1};
+  try {
+    for (var li = 0; li < saved.length; li++) {
+      var layer = saved[li];
+      var ignore = ["type", "params"];
+      var newLayer = {};
+      switch (layer.type) {
+        case "block":
+          newLayer = addBlock(layer.iNum);
+          ignore.push("iNum");
+          for (var key in layer) {
+            if (ignore.indexOf(key) !== -1) continue;
+            newLayer[key] = scale[key] ? scale[key] * layer[key] : layer[key];
+          }
+          break;
+        case "text":
+          if (layer.filename && !fontList[layer.font]) loadFont(layer.filename);
+          newLayer = addTextBox(layer.data);
+          for (var key2 in layer) {
+            if (ignore.indexOf(key2) !== -1) continue;
+            newLayer[key2] = scale[key2] ? scale[key2] * layer[key2] : layer[key2];
+          }
+          break;
+        case "production":
+        case "effect":
+        case "line":
+          newLayer = type2FuncList[layer.type]();
+          for (var key3 in layer) {
+            if (ignore.indexOf(key3) !== -1) continue;
+            newLayer[key3] = scale[key3] ? scale[key3] * layer[key3] : layer[key3];
+          }
+          break;
+        case "embedded":
+          if (autoload) { unreloadable = true; break; }
+          addLayer(layer.name || ("embed" + layer.iNum), layer);
+          break;
+        case "webFile":
+          reloadWebImage(layer.filename);
+          layer.iNum = -1;
+          addLayer("Web:" + layer.filename, layer);
+          break;
+        case "userFile":
+          if (autoload) { unreloadable = true; break; }
+          layer.iNum = -1;
+          addLayer("Local:" + layer.filename, layer);
+          break;
+        case "base":
+          newLayer = aLayers.dragdropdiv0;
+          for (var key4 in layer) {
+            if (ignore.indexOf(key4) !== -1) continue;
+            newLayer[key4] = layer[key4];
+            if (layer[key4] === 1050) {
+              if (confirm(t("confirm_resize"))) {
+                newLayer.height = 1126; newLayer.width = 826;
+                scale.x = scale.width = 826/750; scale.y = scale.height = 1126/1050;
+                break;
+              }
+            }
+          }
+          break;
+        default:
+          console.warn("Type de calque inconnu :", layer.type);
+          break;
+      }
+      if (layer.name) {
+        var nameEl = document.getElementById("layername" + (ddcount - 1));
+        if (nameEl) nameEl.value = layer.name;
+      }
+    }
+  } catch(e) {
+    console.warn("Erreur lors du chargement :", e);
+  }
+  if (unreloadable) alert(t("alert_local_files"));
+  reloading = false;
+  drawProject();
+}
+
+function projectDataToJson(data) {
+  return JSON.stringify(data).replace(/[\u007F-\uFFFF]/g, function(chr) {
+    return "\\u" + ("0000" + chr.charCodeAt(0).toString(16)).substr(-4);
+  });
+}
+
+function autoSaveImmediately() {
+  var layerDivs = document.getElementsByClassName("divRec");
+  var layers = [];
+  for (var i = 0; i < layerDivs.length; i++) layers.push(aLayers[layerDivs[i].id]);
+  autoSave(layers);
+}
+
+// ============================================================
+// EXPORT / IMPORT DE PROJET
+// ============================================================
+function clickSaveProject() {
+  var layerDivs = document.getElementsByClassName("divRec");
+  var imagesForSaving = [];
+  for (var i = 0; i < layerDivs.length; i++) {
+    var layer = aLayers[layerDivs[i].id];
+    if (layer.type !== "userFile" && layer.type !== "embedded") continue;
+    imagesForSaving.push(userImageList[layer.iNum]);
+  }
+  var imgData = {container:{width:200, height:200}, pos:[]};
+  if (imagesForSaving.length) {
+    imgData = fitImages(imagesForSaving, 200);
+    if (imgData.container.width  < 200) imgData.container.width  = 200;
+    if (imgData.container.height < 200) imgData.container.height = 200;
+    for (var j = 0; j < imagesForSaving.length; j++) {
+      imgData.pos[j].width  = imagesForSaving[j].width;
+      imgData.pos[j].height = imagesForSaving[j].height;
+    }
+  }
+  var posStr = projectDataToJson(imgData.pos);
+  extraRows = Math.ceil(8 + (lastAutoSave.length + posStr.length + 10) / 0.375 / imgData.container.width);
+  for (var k = 0; k < imgData.pos.length; k++) imgData.pos[k].y += extraRows;
+  posStr = projectDataToJson(imgData.pos);
+
+  var c   = document.getElementById("cmcanvas");
+  var ctx = c.getContext("2d");
+  c.height = imgData.container.height + extraRows;
+  c.width  = imgData.container.width;
+
+  var tmp = "tm_cmV01";
+  var imgPlus = ctx.createImageData(imgData.container.width, extraRows);
+  imgPlus.data.fill(255);
+  var p = 0;
+  p = string2array(tmp,         imgPlus.data, p, false);
+  p = string2array(posStr,      imgPlus.data, p, true);
+  p = string2array(lastAutoSave,imgPlus.data, p, true);
+  ctx.putImageData(imgPlus, 0, 0);
+
+  for (var m = 0; m < imgData.pos.length; m++) {
+    ctx.drawImage(imagesForSaving[m], imgData.pos[m].x, imgData.pos[m].y);
+  }
+  setTimeout(saveProjectCont, 100, true);
+}
+
+// Dessin « propre » (sans cadres de sélection ni zones de l'éditeur) le temps de lire l'image.
+function withCleanCanvas(fn) {
+  window.TM_CLEAN = true;
+  try { drawProject(); return fn(); } finally { window.TM_CLEAN = false; drawProject(); }
+}
+function saveProjectCont(need2wait) {
+  // Export du projet (need2wait) : le canevas contient alors les DONNÉES du projet, pas la carte ; le redessiner
+  // les effacerait (le fichier exporté ne pouvait plus être rouvert). Le dessin « propre » ne sert qu'à l'image de la carte.
+  if (!need2wait && !window.TM_CLEAN) { withCleanCanvas(function () { saveProjectCont(need2wait); }); return; }
+  var c = document.getElementById("cmcanvas");
+  var projectlink = document.getElementById("projectlink");
+  var fname = getCardFileName();
+  projectlink.setAttribute("download", fname + ".png");
+  projectlink.setAttribute("href", c.toDataURL("image/png").replace("image/png","image/octet-stream"));
+  projectlink.click();
+  if (need2wait) saveDone();
+}
+
+function saveDone() {
+  confirm(t("confirm_done"));
+  var c = document.getElementById("cmcanvas");
+  c.height -= extraRows;
+  extraRows = 0;
+  drawProject();
+}

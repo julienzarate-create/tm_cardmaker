@@ -1,0 +1,750 @@
+"use strict";
+// ============================================================
+// DRAG & DROP SUR LE CANVAS
+// FIX PRINCIPAL : mouseup sur document, pas sur elem
+// ============================================================
+var layerToDrag  = null;
+var layerToDragId = null;
+var dragOffsetX  = 0;
+var dragOffsetY  = 0;
+var keyFocusLayer = null;
+var groupSelection = []; // liste des layerId dans le groupe courant (Point 16)
+var resizeHandle = null; // coin de redimensionnement actif: 'nw','ne','sw','se'
+var resizeStartX = 0;
+var resizeStartY = 0;
+var resizeStartW = 0;
+var resizeStartH = 0;
+var resizeStartLayerX = 0;
+var resizeStartLayerY = 0;
+var HANDLE_SIZE = 10; // taille des poignées en pixels canvas
+var resizeStartFrame = null; // encadré d'un texte au début du redimensionnement
+var _sbDragIdx = null; // index du bloc en cours de drag depuis la sidebar
+var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
+
+// Drop depuis sidebar sur le canvas
+(function() {
+  var canvas = document.getElementById("cmcanvas");
+  canvas.addEventListener("dragover", function(e) {
+    if (_sbDragIdx === null && _sbDragType === null) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+    if (window.TMErgo && TMErgo.dragHover && _sbDragIdx !== null) {
+      var rect0 = canvas.getBoundingClientRect();
+      TMErgo.dragHover(Math.round((e.clientX - rect0.left) * canvas.width / rect0.width), Math.round((e.clientY - rect0.top) * canvas.height / rect0.height), _sbDragIdx);
+    }
+  }, false);
+  canvas.addEventListener("drop", function(e) {
+    e.preventDefault();
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width  / rect.width;
+    var scaleY = canvas.height / rect.height;
+    var dropX = Math.round((e.clientX - rect.left) * scaleX);
+    var dropY = Math.round((e.clientY - rect.top)  * scaleY);
+
+    if (_sbDragIdx !== null) {
+      // Ajouter le bloc à la position du drop (centré sur le curseur)
+      if (window.TMErgo) TMErgo.dropping = true;
+      var newLayer = addBlock(_sbDragIdx);
+      if (window.TMErgo) TMErgo.dropping = false;
+      if (newLayer) {
+        // Centrer l'élément sur le point de drop
+        var halfW = Math.round((newLayer.width  || 0) / 2);
+        var halfH = Math.round((newLayer.height || 0) / 2);
+        newLayer.x = dropX - halfW;
+        newLayer.y = dropY - halfH;
+        if (window.TMErgo) TMErgo.afterDrop(lastLayerIdCore(), newLayer, dropX, dropY);
+        // Mettre à jour les champs si le panneau est ouvert
+        var ixEl = document.getElementById("inputx"); if (ixEl) ixEl.value = newLayer.x;
+        var iyEl = document.getElementById("inputy"); if (iyEl) iyEl.value = newLayer.y;
+        drawProject();
+        saveToHistory();
+      }
+      _sbDragIdx = null;
+    } else if (_sbDragType !== null) {
+      var newLayer2 = null;
+      if (window.TMErgo) TMErgo.dropping = true;
+      if (_sbDragType === "production") newLayer2 = addProduction();
+      else if (_sbDragType === "effect") newLayer2 = addEffectBox();
+      if (newLayer2) {
+        var halfW2 = Math.round((newLayer2.width  || 0) / 2);
+        var halfH2 = Math.round((newLayer2.height || 0) / 2);
+        newLayer2.x = dropX - halfW2;
+        newLayer2.y = dropY - halfH2;
+        if (window.TMErgo) { TMErgo.dropping = false; TMErgo.afterDropBox(lastLayerIdCore(), newLayer2, dropX, dropY); }
+        var ixEl2 = document.getElementById("inputx"); if (ixEl2) ixEl2.value = newLayer2.x;
+        var iyEl2 = document.getElementById("inputy"); if (iyEl2) iyEl2.value = newLayer2.y;
+        drawProject();
+        saveToHistory();
+      }
+      _sbDragType = null;
+    }
+  }, false);
+  canvas.addEventListener("dragleave", function() {
+    if (window.TMErgo && TMErgo.hover) { TMErgo.hover = null; drawProject(); }
+    _sbDragIdx = null;
+    _sbDragType = null;
+  }, false);
+
+  // Drag depuis les boutons production et effect
+  document.getElementById("sb-prod-btn").addEventListener("click", function(e) { e.preventDefault(); addProduction(); });
+  document.getElementById("sb-prod-btn").addEventListener("dragstart", function(e) {
+    e.dataTransfer.setData("text/plain", "production");
+    e.dataTransfer.effectAllowed = "copy";
+    _sbDragType = "production";
+  });
+  document.getElementById("sb-effect-btn").addEventListener("click", function(e) { e.preventDefault(); addEffectBox(); });
+  document.getElementById("sb-effect-btn").addEventListener("dragstart", function(e) {
+    e.dataTransfer.setData("text/plain", "effect");
+    e.dataTransfer.effectAllowed = "copy";
+    _sbDragType = "effect";
+  });
+})();
+
+function getMousePos(event) {
+  var c    = document.getElementById("cmcanvas");
+  var rect = c.getBoundingClientRect();
+  // Tenir compte de l'échelle d'affichage CSS vs taille réelle du canvas
+  var scaleX = c.width  / rect.width;
+  var scaleY = c.height / rect.height;
+  return {
+    x: (event.clientX - rect.left) * scaleX,
+    y: (event.clientY - rect.top)  * scaleY
+  };
+}
+
+function getLayerDisplayRect(layer) {
+  // Retourne {sx, sy, sw, sh} comme dans drawProject pour le contour de sélection
+  var sx = Number(layer.x) || 0;
+  var sy = Number(layer.y) || 0;
+  var sw = Number(layer.width) || 0;
+  var sh = Number(layer.height) || 0;
+  if (layer.type === "text") {
+    var tb = window.TMErgo ? TMErgo.frameRect(layer) : null;
+    if (tb) { sx = tb.x; sy = tb.y; sw = tb.w; sh = tb.h; }
+    else {
+      if (layer.justify === "center") sx = sx - sw / 2;
+      else if (layer.justify === "right") sx = sx - sw;
+      sy = sy - sh;
+    }
+  }
+  return {sx:sx-4, sy:sy-4, sw:sw+8, sh:sh+8};
+}
+
+// ---------- Session 3, point 100 : redimensionner plusieurs éléments sélectionnés ensemble ----------
+var groupResize = null;
+function groupActive() { var g = document.getElementById("groupmode"); return !!(g && g.checked && groupSelection.length > 1); }
+function groupMembers() { return groupSelection.map(function (id) { return aLayers[id]; }).filter(function (l) { return l && !l.locked && l.type !== "base"; }); }
+function groupBBox() {
+  var m = groupMembers(); if (m.length < 2) return null;
+  var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  m.forEach(function (l) { var r = getLayerDisplayRect(l); x0 = Math.min(x0, r.sx); y0 = Math.min(y0, r.sy); x1 = Math.max(x1, r.sx + r.sw); y1 = Math.max(y1, r.sy + r.sh); });
+  return { x: x0 - 6, y: y0 - 6, w: x1 - x0 + 12, h: y1 - y0 + 12 };
+}
+function groupHandleAt(mx, my) {
+  if (!groupActive()) return null;
+  var b = groupBBox(); if (!b) return null;
+  var hs = HANDLE_SIZE + 4, c = { nw: [b.x, b.y], ne: [b.x + b.w - hs, b.y], sw: [b.x, b.y + b.h - hs], se: [b.x + b.w - hs, b.y + b.h - hs] };
+  for (var h in c) if (mx >= c[h][0] - 3 && mx <= c[h][0] + hs + 3 && my >= c[h][1] - 3 && my <= c[h][1] + hs + 3) return { h: h, b: b };
+  return null;
+}
+function drawGroupBox(ctx) {
+  var b = groupBBox(); if (!b) return;
+  ctx.save(); ctx.strokeStyle = "#44aaff"; ctx.lineWidth = 2; ctx.setLineDash([10, 5]); ctx.strokeRect(b.x, b.y, b.w, b.h); ctx.setLineDash([]);
+  var hs = HANDLE_SIZE + 4; ctx.fillStyle = "#44aaff"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
+  [[b.x, b.y], [b.x + b.w - hs, b.y], [b.x, b.y + b.h - hs], [b.x + b.w - hs, b.y + b.h - hs]].forEach(function (p) { ctx.fillRect(p[0], p[1], hs, hs); ctx.strokeRect(p[0], p[1], hs, hs); });
+  ctx.restore();
+}
+function startGroupResize(hit, mouse) {
+  var b = hit.b, ax = hit.h.indexOf("w") >= 0 ? b.x + b.w : b.x, ay = hit.h.indexOf("n") >= 0 ? b.y + b.h : b.y;
+  groupResize = { h: hit.h, b: b, ax: ax, ay: ay, mx: mouse.x, my: mouse.y,
+    snap: groupMembers().map(function (l) { return { l: l, x: Number(l.x) || 0, y: Number(l.y) || 0, w: Number(l.width) || 0, h: Number(l.height) || 0, H: l._H, len: l.len }; }) };
+}
+function applyGroupResize(mouse) {
+  var g = groupResize; if (!g) return;
+  var sx = g.h.indexOf("w") >= 0 ? -1 : 1, sy = g.h.indexOf("n") >= 0 ? -1 : 1;
+  var nw = g.b.w + sx * (mouse.x - g.mx), nh = g.b.h + sy * (mouse.y - g.my);
+  var k = Math.max(0.2, Math.min(4, (nw / g.b.w + nh / g.b.h) / 2));
+  g.snap.forEach(function (s) {
+    var l = s.l;
+    if (l.type === "block" && l._sm && l._sm.g) return;   // icône d'une boîte de production : la boîte la replace
+    if (l.type === "text") {
+      l.x = Math.round(g.ax + (s.x - g.ax) * k); l.y = Math.round(g.ay + (s.y - g.ay) * k);
+      return;
+    }
+    if (l.type === "line") { l.x = Math.round(g.ax + (s.x - g.ax) * k); l.y = Math.round(g.ay + (s.y - g.ay) * k); l.len = Math.round((s.len || 0) * k); return; }
+    // Coin haut-gauche et taille mis à l'échelle autour du coin fixe.
+    l.x = Math.round(g.ax + (s.x - g.ax) * k); l.y = Math.round(g.ay + (s.y - g.ay) * k);
+    l.width = Math.max(4, Math.round(s.w * k)); l.height = Math.max(4, Math.round(s.h * k));
+    if (l.type === "production" && s.H) { l._H = Math.max(10, Math.round(s.H * k)); l._manual = true; l._auto = false; try { TMErgo.arrangeProd(l); } catch (e) {} }
+    if (l.type === "block") { l._auto = false; l._man = true; }
+  });
+  try { TMErgo.followAsterisks(); } catch (e) {}
+}
+function endGroupResize() {
+  if (!groupResize) return false;
+  groupResize.snap.forEach(function (s) {
+    var l = s.l; if (l.type !== "block" || !window.TMErgo) return;
+    // Nouvelle taille de base de l'icône (comme un redimensionnement à la main).
+    // Taille de base officielle gardée : « Harmoniser » remet les tailles officielles (règle 46).
+    l._gW = l.width; l._gH = l.height;
+  });
+  groupResize = null;
+  try { TMErgo.refreshTexts(); } catch (e) {}
+  drawProject(); autoSaveImmediately(); saveToHistory();
+  document.getElementById("cmcanvas").classList.remove("dragging");
+  return true;
+}
+function getResizeHandle(layer, mx, my) {
+  if (layer.type === "line" || layer.type === "base") return null;
+  if (layer.type === "text" && !(window.TMErgo && TMErgo.textHasHandles(layer))) return null;
+  // No Requirement : pas de redimensionnement
+  if (layer.type === "block" && blockList[layer.iNum] && blockList[layer.iNum].src === "normal") return null;
+  var r = getLayerDisplayRect(layer);
+  var hs = HANDLE_SIZE;
+  var corners = {
+    nw: {x:r.sx,           y:r.sy},
+    ne: {x:r.sx+r.sw-hs,   y:r.sy},
+    sw: {x:r.sx,           y:r.sy+r.sh-hs},
+    se: {x:r.sx+r.sw-hs,   y:r.sy+r.sh-hs}
+  };
+  for (var h in corners) {
+    var c = corners[h];
+    if (mx >= c.x && mx <= c.x+hs && my >= c.y && my <= c.y+hs) return h;
+  }
+  return null;
+}
+
+function dragStart(event) {
+  if (event.ctrlKey) return;
+  var mouse = getMousePos(event);
+
+  // Poignée du cadre de groupe (plusieurs éléments sélectionnés) : tout se redimensionne ensemble (session 3, point 100).
+  var gHit = groupHandleAt(mouse.x, mouse.y);
+  if (gHit) { startGroupResize(gHit, mouse); document.getElementById("cmcanvas").classList.add("dragging"); return; }
+
+  // Vérifier d'abord si on clique sur une poignée du calque sélectionné
+  if (selectedLayerId && aLayers[selectedLayerId]) {
+    var selLayer = aLayers[selectedLayerId];
+    var handle = getResizeHandle(selLayer, mouse.x, mouse.y);
+    if (handle) {
+      resizeHandle = handle;
+      resizeStartX = mouse.x;
+      resizeStartY = mouse.y;
+      resizeStartW = Number(selLayer.width);
+      resizeStartH = Number(selLayer.height);
+      resizeStartLayerX = Number(selLayer.x);
+      resizeStartLayerY = Number(selLayer.y);
+      resizeStartFrame = selLayer.type === "text" && window.TMErgo ? TMErgo.frameRect(selLayer) : null;
+      if (resizeStartFrame) resizeStartFrame.asc = Number(selLayer.y) - TMErgo.textBounds(selLayer).y;
+      layerToDrag = selLayer;
+      layerToDragId = selectedLayerId;
+      document.getElementById("cmcanvas").classList.add("dragging");
+      return;
+    }
+  }
+
+  var layerDivs = document.getElementsByClassName("divRec");
+
+  // Point 7 : si mode groupe actif avec éléments groupés, vérifier si le clic est SUR un élément du groupe
+  var groupChecked = document.getElementById("groupmode").checked;
+  if (groupChecked && groupSelection.length > 0) {
+    var clickOnGroup = false;
+    for (var gi = layerDivs.length - 1; gi >= 0; gi--) {
+      var gl = aLayers[layerDivs[gi].id];
+      if (!gl) continue;
+      if (groupSelection.indexOf(layerDivs[gi].id) !== -1 && clickIsWithinLayer(gl, mouse.x, mouse.y)) {
+        clickOnGroup = true;
+        break;
+      }
+    }
+    if (!clickOnGroup) {
+      // Clic en dehors du groupe : déplacer uniquement l'élément sous le curseur (hors groupe)
+      for (var ni = layerDivs.length - 1; ni >= 0; ni--) {
+        var nl = aLayers[layerDivs[ni].id];
+        if (!nl || nl.locked) continue;
+        if (clickIsWithinLayer(nl, mouse.x, mouse.y)) {
+          var insideDiv2 = layerDivs[ni].querySelector(".inside");
+          if (insideDiv2) insideDiv2.onclick.call(insideDiv2);
+          layerToDrag = nl;
+          layerToDragId = layerDivs[ni].id;
+          dragOffsetX = nl.x - mouse.x;
+          dragOffsetY = nl.y - mouse.y;
+          document.getElementById("cmcanvas").classList.add("dragging");
+          return;
+        }
+      }
+      layerToDrag = null;
+      layerToDragId = null;
+      if (window.TMErgo) TMErgo.startLasso(mouse);
+      return;
+    }
+  }
+
+  for (var i = layerDivs.length - 1; i >= 0; i--) {
+    var layer = aLayers[layerDivs[i].id];
+    if (layer.locked) continue;
+    if (clickIsWithinLayer(layer, mouse.x, mouse.y)) {
+      // Un texte posé par-dessus une icône de la case de prérequis ou un astérisque ne doit pas « voler » le clic
+      // (sinon la petite barre d'options de l'icône disparaît aussitôt : session 2, point 4).
+      if (layer.type === "text" && window.TMErgo) {
+        var altId = TMErgo.iconAt(mouse.x, mouse.y);
+        if (altId && document.getElementById(altId)) { layer = aLayers[altId]; for (var ai = 0; ai < layerDivs.length; ai++) if (layerDivs[ai].id === altId) { i = ai; break; } }
+      }
+      var insideDiv = layerDivs[i].querySelector(".inside");
+      if (insideDiv) insideDiv.onclick.call(insideDiv);
+      layerToDrag = layer;
+      layerToDragId = layerDivs[i].id;
+      // Astérisque attrapée : c'est son icône qui se déplace, l'astérisque reste collée à elle (session 2, point 9).
+      var ownerId = window.TMErgo && TMErgo.astOwner ? TMErgo.astOwner(layerDivs[i].id) : null;
+      if (ownerId && aLayers[ownerId] && !aLayers[ownerId].locked) { layerToDrag = aLayers[ownerId]; layerToDragId = ownerId; layer = layerToDrag; }
+      dragOffsetX = layer.x - mouse.x;
+      dragOffsetY = layer.y - mouse.y;
+      document.getElementById("cmcanvas").classList.add("dragging");
+      return;
+    }
+  }
+  // Session 3, point 86 : le prix (verrouillé) se sélectionne quand même au clic, pour sa barre ◀ prix ▶.
+  if (window.TMErgo) {
+    var costId = TMErgo.roles().cost;
+    if (costId && aLayers[costId] && clickIsWithinLayer(aLayers[costId], mouse.x, mouse.y)) {
+      var cDiv = document.getElementById(costId), cIns = cDiv && cDiv.querySelector(".inside");
+      if (cIns) cIns.onclick.call(cIns);
+      layerToDrag = null; layerToDragId = null;
+      setTimeout(function () { try { TMErgo.updateStepper(); drawProject(); } catch (e) {} }, 0);
+      return;
+    }
+  }
+  // Clic dans le vide : tout se désélectionne, et un glisser trace un cadre de sélection (lasso).
+  layerToDrag = null;
+  layerToDragId = null;
+  if (window.TMErgo) TMErgo.startLasso(mouse);
+}
+
+function dragEnd(event) {
+  if (endGroupResize()) return;
+  if (window.TMErgo && TMErgo.endLasso()) return;
+  if (layerToDrag !== null && window.TMErgo) { TMErgo.afterMove(layerToDragId); drawProject(); }
+  if (layerToDrag !== null) {
+    autoSaveImmediately();
+    saveToHistory();
+  }
+  layerToDrag = null;
+  layerToDragId = null;
+  resizeHandle = null;
+  resizeStartFrame = null;
+  document.getElementById("cmcanvas").classList.remove("dragging");
+  // La barre d'options (◀ ▶, fond rouge) et le menu de l'astérisque réapparaissent dès qu'on relâche (session 2, point 4).
+  if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.followAsterisks(); TMErgo.updateStepper(); drawProject(); } catch (e) {} }
+}
+
+function drag(event) {
+  if (groupResize) { applyGroupResize(getMousePos(event)); drawProject(); return; }
+  if (window.TMErgo && TMErgo.moveLasso(event)) return;
+  if (layerToDrag === null) return;
+  var mouse = getMousePos(event);
+
+  // Mode redimensionnement par poignée
+  if (resizeHandle) {
+    var dx = mouse.x - resizeStartX;
+    var dy = mouse.y - resizeStartY;
+    var newW = resizeStartW, newH = resizeStartH;
+    var newX = resizeStartLayerX, newY = resizeStartLayerY;
+    var ratio = resizeStartH / resizeStartW;
+    // Encadré de texte (session 2, point 1) : il délimite la zone d'écriture, le texte garde sa taille.
+    if (layerToDrag.type === "text" && resizeStartFrame) {
+      var f0 = resizeStartFrame, fx = f0.x, fy = f0.y, fw = f0.w, fh = f0.h;
+      if (resizeHandle === "se" || resizeHandle === "ne") fw = Math.max(60, f0.w + dx); else { fw = Math.max(60, f0.w - dx); fx = f0.x + f0.w - fw; }
+      if (resizeHandle === "se" || resizeHandle === "sw") fh = Math.max(20, f0.h + dy); else { fh = Math.max(20, f0.h - dy); fy = f0.y + f0.h - fh; }
+      TMErgo.setFrame(layerToDrag, { x: Math.round(fx), y: Math.round(fy), w: Math.round(fw), h: Math.round(fh), asc: f0.asc });
+      if (TMErgo.fitFrame) TMErgo.fitFrame(layerToDrag, { x: Math.round(fx), y: Math.round(fy), w: Math.round(fw), h: Math.round(fh) });
+      var iwT = document.getElementById("inputwidth"); if (iwT) iwT.value = layerToDrag.width;
+      var ixT = document.getElementById("inputx"); if (ixT) ixT.value = layerToDrag.x;
+      var iyT = document.getElementById("inputy"); if (iyT) iyT.value = layerToDrag.y;
+      drawProject();
+      return;
+    }
+
+    // Redimensionnement libre pour production et effect
+    // Largeur seule (hauteur figée) pour min_medium et max_big
+    var freeResize = (layerToDrag.type === "production" || layerToDrag.type === "effect");
+    var widthOnlyResize = false;
+    if (layerToDrag.type === "block" && blockList[layerToDrag.iNum]) {
+      var reqSrcR = blockList[layerToDrag.iNum].src;
+      if (reqSrcR === "min_medium" || reqSrcR === "max_big" || reqSrcR === "corp_tag_holder") widthOnlyResize = true;
+    }
+    if (resizeHandle === "se") {
+      newW = Math.max(10, resizeStartW + dx);
+      newH = widthOnlyResize ? resizeStartH : (freeResize ? Math.max(10, resizeStartH + dy) : Math.round(newW * ratio));
+    } else if (resizeHandle === "sw") {
+      newW = Math.max(10, resizeStartW - dx);
+      newH = widthOnlyResize ? resizeStartH : (freeResize ? Math.max(10, resizeStartH + dy) : Math.round(newW * ratio));
+      newX = resizeStartLayerX + resizeStartW - newW;
+    } else if (resizeHandle === "ne") {
+      newW = Math.max(10, resizeStartW + dx);
+      newH = widthOnlyResize ? resizeStartH : (freeResize ? Math.max(10, resizeStartH - dy) : Math.round(newW * ratio));
+      newY = widthOnlyResize ? resizeStartLayerY : (resizeStartLayerY + resizeStartH - newH);
+    } else if (resizeHandle === "nw") {
+      newW = Math.max(10, resizeStartW - dx);
+      newH = widthOnlyResize ? resizeStartH : (freeResize ? Math.max(10, resizeStartH - dy) : Math.round(newW * ratio));
+      newX = resizeStartLayerX + resizeStartW - newW;
+      newY = widthOnlyResize ? resizeStartLayerY : (resizeStartLayerY + resizeStartH - newH);
+    }
+    layerToDrag.width  = Math.round(newW);
+    layerToDrag.height = Math.round(newH);
+    layerToDrag.x = Math.round(newX);
+    layerToDrag.y = Math.round(newY);
+    // Mettre à jour les champs
+    var iw = document.getElementById("inputwidth");  if (iw) iw.value = layerToDrag.width;
+    var ih = document.getElementById("inputheight"); if (ih) ih.value = layerToDrag.height;
+    var ix2 = document.getElementById("inputx");    if (ix2) ix2.value = layerToDrag.x;
+    var iy2 = document.getElementById("inputy");    if (iy2) iy2.value = layerToDrag.y;
+    drawProject();
+    return;
+  }
+
+  var newX = Math.round(mouse.x + dragOffsetX);
+  var newY = Math.round(mouse.y + dragOffsetY);
+  var dx = newX - layerToDrag.x;
+  var dy = newY - layerToDrag.y;
+
+  // Point 16 : déplacement groupé
+  var groupChecked = document.getElementById("groupmode").checked;
+  if (groupChecked && groupSelection.length > 1 && groupSelection.indexOf(layerToDragId) !== -1) {
+    for (var g = 0; g < groupSelection.length; g++) {
+      var gl = aLayers[groupSelection[g]];
+      if (gl && !gl.locked) {
+        gl.x = Math.round(gl.x + dx);
+        gl.y = Math.round(gl.y + dy);
+      }
+    }
+  } else {
+    // Aussi vérifier les checkboxes classiques du panneau
+    var allGroups = document.getElementsByClassName("groupcheck");
+    var anyGroupChecked = false;
+    for (var ag = 0; ag < allGroups.length; ag++) {
+      if (allGroups[ag].checked) { anyGroupChecked = true; break; }
+    }
+    if (anyGroupChecked) {
+      for (var ag2 = 0; ag2 < allGroups.length; ag2++) {
+        if (!allGroups[ag2].checked) continue;
+        var gl2 = aLayers[allGroups[ag2].parentNode.id];
+        if (gl2 && !gl2.locked) {
+          gl2.x = Math.round(gl2.x + dx);
+          gl2.y = Math.round(gl2.y + dy);
+        }
+      }
+    } else {
+      layerToDrag.x = newX;
+      layerToDrag.y = newY;
+    }
+  }
+
+  // Mettre à jour les champs X/Y en temps réel
+  var ix = document.getElementById("inputx");
+  var iy = document.getElementById("inputy");
+  if (ix) ix.value = layerToDrag.x;
+  if (iy) iy.value = layerToDrag.y;
+  drawProject();
+}
+
+// FIX : écouter mouseup sur document (pas seulement sur le canvas)
+var elem = document.getElementById("cmcanvas");
+elem.addEventListener("mousedown", dragStart, false);
+document.addEventListener("mouseup",  dragEnd,  false);
+elem.addEventListener("mousemove", drag,      false);
+
+// ============================================================
+// DÉTECTION DE CLIC SUR LES CALQUES
+// ============================================================
+function clickIsWithinLayer(layer, x, y) {
+  // La Base et le cadre de la carte ne se sélectionnent jamais en cliquant sur la carte (Julien).
+  if (!layer || layer.type === "base" || isCardFrameLayer(layer)) return false;
+  if (layer.type === "text") {
+    if (window.TMErgo) {
+      var tb = TMErgo.textBounds(layer);
+      return x >= tb.x && x <= tb.x + tb.w && y >= tb.y && y <= tb.y + tb.h;
+    }
+    return clickIsWithinText(layer, x - layer.x, (y - layer.y) + layer.height);
+  }
+  if (y < layer.y || y > layer.y + layer.height || x < layer.x || x > layer.x + layer.width) return false;
+  if (clickIsWithinTransparentArea(layer, x - layer.x, y - layer.y)) return false;
+  return true;
+}
+
+function isCardFrameLayer(layer) {
+  return !!(layer && layer.type === "block" && blockList[layer.iNum] && blockList[layer.iNum].putUnder === "templates");
+}
+
+function clickIsWithinTransparentArea(layer, x, y) {
+  if (layer.type !== "block" || !blockList[layer.iNum].obj || !blockList[layer.iNum].obj.complete) return false;
+  try {
+    // FIX : réutiliser le canvas de transparence global au lieu d'en créer un à chaque clic
+    _transparencyCanvas.width  = layer.width;
+    _transparencyCanvas.height = layer.height;
+    _transparencyCtx.clearRect(0, 0, layer.width, layer.height);
+    _transparencyCtx.drawImage(blockList[layer.iNum].obj, 0, 0, layer.width, layer.height);
+    return _transparencyCtx.getImageData(x, y, 1, 1).data[3] === 0;
+  } catch(e) {
+    return false;
+  }
+}
+
+function clickIsWithinText(layer, x, y) {
+  if (y < 0) return false;
+  var c   = document.getElementById("cmcanvas");
+  var ctx = c.getContext("2d");
+  ctx.font = (layer.style || "normal") + " " + layer.weight + " " + layer.height + "px " + layer.font;
+  var lines = layer.data.split("\n");
+  var cnt = 0;
+  for (var ln = 0; ln < lines.length; ln++) {
+    var spl = lines[ln].split(" ");
+    var o = "";
+    while (spl.length) {
+      o = spl.shift();
+      while (spl.length && ctx.measureText(o + " " + spl[0]).width < layer.width) o += " " + spl.shift();
+      cnt++;
+      var lineWidth = ctx.measureText(o).width;
+      if (y < (layer.height + layer.lineSpace) * cnt) {
+        var lx = x;
+        if (layer.justify === "center") lx = x + lineWidth / 2;
+        if (layer.justify === "right")  lx = x + lineWidth;
+        return lx > 0 && lx < lineWidth;
+      }
+    }
+  }
+  return false;
+}
+
+// ============================================================
+// CLAVIER — déplacement fin au clavier
+// ============================================================
+function focusKeyInput(layer) {
+  keyFocusLayer = layer;
+  document.addEventListener("keydown", moveLayerWithKey, false);
+}
+
+function removeKeyInputFocus() {
+  keyFocusLayer = null;
+  document.removeEventListener("keydown", moveLayerWithKey, false);
+}
+
+function moveLayerWithKey(event) {
+  if (!keyFocusLayer) return;
+  if (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA") return;
+  var aspectRatio = keyFocusLayer.height / keyFocusLayer.width;
+  var delta = getMoveDeltas(event, aspectRatio);
+  if (!delta.x && !delta.y && !delta.w && !delta.h) return;
+  if (keyFocusLayer.type === "text" && event.altKey) {
+    delta.x = 0; delta.y = 0;
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      delta.w = 0; delta.h = 2 * Math.sign(delta.h); delta.y = delta.h;
+    } else {
+      delta.h = 0;
+    }
+  }
+  var newW = keyFocusLayer.width  + delta.w;
+  var newH = keyFocusLayer.height + delta.h;
+  if (newW >= 8 && newH >= 8 || delta.w > 0) {
+    keyFocusLayer.x      += delta.x;
+    keyFocusLayer.y      += delta.y;
+    keyFocusLayer.width   = newW;
+    keyFocusLayer.height  = newH;
+    drawProject();
+  }
+  event.preventDefault();
+}
+
+function getMoveDeltas(event, aspectRatio) {
+  var delta     = {x:0, y:0, w:0, h:0};
+  var magnitude = event.shiftKey ? 25 : 1;
+  switch (event.key) {
+    case "ArrowRight": delta.x =  magnitude; break;
+    case "ArrowLeft":  delta.x = -magnitude; break;
+    case "ArrowUp":    delta.y = -magnitude; break;
+    case "ArrowDown":  delta.y =  magnitude; break;
+    default: return delta;
+  }
+  if (event.altKey) {
+    var centered = (delta.y !== 0);
+    delta.w = delta.x - 2 * delta.y;
+    delta.h = delta.w * aspectRatio;
+    delta.x = 0; delta.y = 0;
+    if (centered) { delta.x = -delta.w / 2; delta.y = -delta.h / 2; }
+  }
+  return delta;
+}
+
+// ============================================================
+// DRAG & DROP DES CALQUES DANS LA LISTE
+// FIX : listeners proprement nettoyés pour éviter les fuites mémoire
+// ============================================================
+function sortable(section, onUpdate) {
+  var dragEl, nextEl, dragRect;
+
+  // Supprimer l'ancien listener avant d'en ajouter un nouveau
+  if (section._sortableListener) {
+    section.removeEventListener("dragstart", section._sortableListener, false);
+  }
+
+  function onDragStart(e) {
+    dragEl   = e.target;
+    if (!dragEl.classList.contains("divRec")) return;
+    dragRect = dragEl.getBoundingClientRect();
+    nextEl   = dragEl.nextSibling;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("Text", dragEl.textContent);
+
+    // FIX : on enlève d'abord pour éviter les doublons
+    section.removeEventListener("dragover", onDragOver, false);
+    section.removeEventListener("dragend",  onDragEnd,  false);
+    section.addEventListener("dragover", onDragOver, false);
+    section.addEventListener("dragend",  onDragEnd,  false);
+
+    setTimeout(function() { if (dragEl) dragEl.classList.add("ghost"); }, 0);
+  }
+
+  function onDragOver(e) {
+    // Retirer les params du calque sélectionné pour éviter les conflits
+    var selectedDoms = document.getElementsByClassName("selected");
+    for (var i = selectedDoms.length - 1; i >= 0; i--) {
+      if (domParams.parentNode === selectedDoms[i]) selectedDoms[i].removeChild(domParams);
+      selectedDoms[i].classList.remove("selected");
+    }
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    var target = e.target;
+    // Supprimer l'ancien indicateur d'insertion
+    var oldIndicator = document.getElementById("drop-indicator");
+    if (oldIndicator) oldIndicator.remove();
+    if (target && target !== dragEl && target.nodeName === "DIV") {
+      if (target.classList.contains("inside")) {
+        e.stopPropagation();
+      } else if (target.classList.contains("divRec")) {
+        var targetPos = target.getBoundingClientRect();
+        var indicator = document.createElement("div");
+        indicator.id = "drop-indicator";
+        indicator.style.cssText = "height:3px;background:var(--rust);border-radius:2px;margin:1px 0;pointer-events:none;";
+        if (targetPos.top < dragRect.top) {
+          if (target.id === "dragdropdiv0") return;
+          section.insertBefore(dragEl, target);
+          target.parentNode.insertBefore(indicator, target);
+        } else {
+          section.insertBefore(dragEl, target.nextSibling);
+          target.parentNode.insertBefore(indicator, target.nextSibling);
+        }
+      }
+    }
+  }
+
+  function onDragEnd(e) {
+    e.preventDefault();
+    if (dragEl) dragEl.classList.remove("ghost");
+    var oldIndicator = document.getElementById("drop-indicator");
+    if (oldIndicator) oldIndicator.remove();
+    section.removeEventListener("dragover", onDragOver, false);
+    section.removeEventListener("dragend",  onDragEnd,  false);
+    if (nextEl !== (dragEl && dragEl.nextSibling)) onUpdate(dragEl);
+    drawProject();
+    dragEl = null;
+  }
+
+  section._sortableListener = onDragStart;
+  section.addEventListener("dragstart", onDragStart, false);
+
+  // Rendre draggables (sauf la base)
+  var children = section.children;
+  for (var i = 0; i < children.length; i++) {
+    if (children[i].id !== "dragdropdiv0") children[i].draggable = true;
+  }
+}
+
+// ============================================================
+// DOUBLE-CLIC — SÉLECTIONNE LE CALQUE ET FOCUS SUR "CONTENU"
+// ============================================================
+elem.addEventListener("dblclick", function(event) {
+  var mouse = getMousePos(event);
+  var layerDivs = document.getElementsByClassName("divRec");
+  for (var i = layerDivs.length - 1; i >= 0; i--) {
+    var layer = aLayers[layerDivs[i].id];
+    if (layer.type !== "text") continue;
+    if (clickIsWithinLayer(layer, mouse.x, mouse.y)) {
+      // Sélectionner le calque via son .inside
+      var insideDiv = layerDivs[i].querySelector(".inside");
+      if (insideDiv) {
+        // Désélectionner si pas déjà sélectionné
+        if (!layerDivs[i].classList.contains("selected")) {
+          insideDiv.onclick.call(insideDiv);
+        }
+        // Mettre le focus sur le champ "Contenu" dans le panneau de droite
+        setTimeout(function() {
+          var ta = document.getElementById("inputdata");
+          if (ta) { ta.focus(); ta.select(); }
+        }, 50);
+      }
+      return;
+    }
+  }
+}, false);
+
+// ============================================================
+// MODE GROUPE — Point 16
+// ============================================================
+
+function groupModeToggle() {
+  var checked = document.getElementById("groupmode").checked;
+  var c = document.getElementsByClassName("groupcheck");
+  for (var l = 0; l < c.length; l++) {
+    c[l].checked = false;
+    if (checked) {
+      c[l].classList.remove("vis-hidden");
+      c[l].style.visibility = "";
+    } else {
+      c[l].classList.add("vis-hidden");
+    }
+  }
+  if (!checked) groupSelection = [];
+}
+
+// Ctrl+clic sur canvas : ajouter/retirer du groupe
+// Point 6 : le calque déjà sélectionné (orange) est auto-inclus au premier Ctrl+clic
+elem.addEventListener("click", function(event) {
+  if (!event.ctrlKey) return;
+  event.preventDefault();
+  var mouse = getMousePos(event);
+  var layerDivs = document.getElementsByClassName("divRec");
+  for (var i = layerDivs.length - 1; i >= 0; i--) {
+    var layer = aLayers[layerDivs[i].id];
+    if (!layer || layer.type === "base") continue;
+    if (clickIsWithinLayer(layer, mouse.x, mouse.y)) {
+      var lid = layerDivs[i].id;
+
+      // Point 6 : si un calque est sélectionné (orange) et pas encore dans le groupe, l'y ajouter
+      if (selectedLayerId && selectedLayerId !== lid && groupSelection.indexOf(selectedLayerId) === -1) {
+        groupSelection.push(selectedLayerId);
+        var selDiv = document.getElementById(selectedLayerId);
+        if (selDiv) {
+          var selCb = selDiv.querySelector(".groupcheck");
+          if (selCb) selCb.checked = true;
+        }
+      }
+
+      var idx = groupSelection.indexOf(lid);
+      if (idx === -1) {
+        groupSelection.push(lid);
+      } else {
+        groupSelection.splice(idx, 1);
+      }
+      // Mettre à jour visuellement la checkbox si en mode groupe
+      var cb = layerDivs[i].querySelector(".groupcheck");
+      if (cb) cb.checked = (groupSelection.indexOf(lid) !== -1);
+      // Activer le mode groupe visuellement
+      document.getElementById("groupmode").checked = true;
+      var allCbs = document.getElementsByClassName("groupcheck");
+      for (var g = 0; g < allCbs.length; g++) {
+        allCbs[g].classList.remove("vis-hidden");
+      }
+      drawProject();
+      return;
+    }
+  }
+}, false);

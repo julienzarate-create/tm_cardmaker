@@ -1,0 +1,769 @@
+// ============================================================
+// Lot 7 : colonne d'aide à droite des calques, onglets « ⚖️ Équilibrage » (calcul local, sans IA)
+// et « ✍️ Écriture » (titres et textes d'ambiance par Claude, illustrations par OpenAI).
+// ============================================================
+(function () {
+var E = window.TMErgo;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function jget(k, d) { try { var v = JSON.parse(lsGet(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+function fr(v) { return String(Math.round(v * 100) / 100).replace('.', ','); }
+function S() { return window.TMImport && window.TMImport.shared; }
+function TB() { return window.TMBalance; }
+
+// ---------- Styles ----------
+var css = document.createElement('style');
+css.textContent = [
+  '#assist-panel { background: var(--navy); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px; width: 330px; flex: 0 0 330px; margin-left: 8px;',
+  '  max-height: calc(100vh - 40px); overflow-y: auto; position: sticky; top: 18px; font-size: 12.5px; color: var(--text); word-break: break-word; }',
+  '#cmcanvas { max-width: calc(100vw - var(--sidebar) - 660px) !important; }',
+  '@media (max-width: 900px) { #assist-panel { width: 100%; flex: 1 1 100%; position: static; margin: 10px 0 0; max-height: none; } #cmcanvas { max-width: 100% !important; } }',
+  '.as-tabs { display: flex; gap: 4px; margin: 0 36px 9px 0; border-bottom: 1px solid var(--border); padding-bottom: 7px; }',
+  '.as-tab { flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 6px 4px; cursor: pointer; font-weight: 700; font-size: 12px; }',
+  '.as-tab.on { color: var(--gold); border-color: var(--gold); background: rgba(232,180,60,0.08); }',
+  '.as-v { border-radius: 6px; padding: 7px 9px; margin-bottom: 7px; font-weight: 700; font-size: 14px; }',
+  '.as-v-ok { background: rgba(60,170,90,0.18); border: 1px solid #3caa5a; color: #8fe0a6; }',
+  '.as-v-warn { background: rgba(230,160,40,0.16); border: 1px solid #e6a028; color: #ffcf7a; }',
+  '.as-v-bad { background: rgba(220,60,50,0.16); border: 1px solid #dc3c32; color: #ff9a92; }',
+  '.as-v-none { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); }',
+  '.as-gauge { position: relative; height: 12px; border-radius: 6px; margin: 4px 0 2px; background: linear-gradient(90deg,#dc3c32 0%,#e6a028 25%,#3caa5a 42%,#3caa5a 58%,#e6a028 75%,#dc3c32 100%); }',
+  '.as-gauge i { position: absolute; top: -4px; width: 4px; height: 20px; background: #fff; border-radius: 2px; box-shadow: 0 0 4px #000; transform: translateX(-2px); }',
+  '.as-glab { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 6px; }',
+  '.as-big { font-size: 13px; margin: 4px 0 6px; } .as-big b { color: var(--gold); }',
+  '.as-tab2 { width: 100%; border-collapse: collapse; margin: 4px 0 6px; } .as-tab2 td { padding: 2px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }',
+  '.as-tab2 td.n { text-align: right; white-space: nowrap; } .as-muted { color: var(--muted); font-size: 11px; }',
+  '.as-sec { margin: 8px 0 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }',
+  '.as-warn { color: #ffcf7a; font-size: 11.5px; margin: 3px 0; }',
+  '.as-btn { background: rgba(193,68,14,0.35); border: 1px solid var(--rust); color: var(--text); border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 12px; margin: 2px 2px 2px 0; }',
+  '.as-btn:hover { background: rgba(232,101,26,0.55); } .as-btn:disabled { opacity: 0.45; cursor: default; }',
+  '.as-btn.alt { background: var(--panel); border-color: var(--border); }',
+  '.as-sug { display: block; width: 100%; text-align: left; } .as-sug small { color: var(--muted); }',
+  '.as-step { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; } .as-step button { width: 22px; padding: 1px 0; }',
+  '.as-prop { display: flex; gap: 5px; align-items: flex-start; padding: 4px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); }',
+  '.as-prop .t { flex: 1; cursor: pointer; } .as-prop .t:hover { color: var(--gold); }',
+  '.as-hint { display: flex; gap: 4px; margin: 2px 0 6px; } .as-hint .as-in { flex: 1; min-width: 0; font-size: 12px; }',
+  '.as-mic { background: #2a2f40; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 0 7px; font-size: 14px; } .as-mic.on { background: #c0392b; }',
+  '.as-flen { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--muted); } .as-flen .as-btn { width: auto; margin: 0; padding: 3px 8px; font-size: 11.5px; } .as-flen .as-btn.on { border-color: var(--gold); color: var(--gold); }',
+  '.as-angle { color: var(--gold); font-weight: 600; }',
+  '.as-restyle { font-size: 10.5px; padding: 2px 5px; margin-top: 3px; }',
+  '.as-prop .lk { cursor: pointer; background: none; border: none; font-size: 13px; padding: 0 2px; opacity: 0.45; } .as-prop .lk.on { opacity: 1; }',
+  '.as-title { font-family: Prototype, sans-serif; font-size: 14px; letter-spacing: 0.02em; }',
+  '.as-flav { font-family: Pagella, serif; font-style: italic; font-weight: bold; }',
+  '.as-chip { display: inline-block; font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); margin-left: 4px; font-style: normal; font-family: Roboto, sans-serif; font-weight: normal; }',
+  '.as-chip.ok { color: #8fe0a6; border-color: #3caa5a; } .as-chip.ko { color: #ffcf7a; border-color: #e6a028; }',
+  '.as-in { width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 4px 6px; font-size: 12px; margin: 2px 0 4px; }',
+  '.as-status { font-size: 11.5px; margin: 4px 0; color: var(--muted); } .as-status.err { color: #ff9a92; }',
+  '.as-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }',
+  '.as-img { border: 1px solid var(--border); border-radius: 5px; padding: 3px; background: var(--panel); font-size: 10.5px; }',
+  '.as-img img { width: 100%; display: block; border-radius: 3px; cursor: pointer; } .as-img .ph { height: 92px; display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; }',
+  '.as-img b { color: var(--gold); }',
+  '#assist-panel details summary { cursor: pointer; color: var(--muted); font-size: 11.5px; margin: 4px 0; }'
+].join('\n');
+document.head.appendChild(css);
+
+// ---------- Colonne ----------
+var panel = document.createElement('div');
+panel.id = 'assist-panel';
+panel.innerHTML = '<div class="as-tabs"><button class="as-tab on" data-t="bal">⚖️ Équilibrage</button><button class="as-tab" data-t="wri">✍️ Écriture</button></div>' +
+  '<div id="as-bal"></div><div id="as-wri" style="display:none"></div>';
+function mount() {
+  var area = $('canvas-area'); if (!area || $('assist-panel')) return;
+  var far = $('resize-far-right');
+  if (far && far.parentNode === area) area.insertBefore(panel, far.nextSibling); else area.appendChild(panel);
+  panel.querySelectorAll('.as-tab').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-t')); }; });
+  setTab(lsGet('tm_assist_tab') === 'wri' ? 'wri' : 'bal');
+  setInterval(tick, 800);
+}
+var tab = 'bal';
+function setTab(t) {
+  tab = t; lsSet('tm_assist_tab', t);
+  panel.querySelectorAll('.as-tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
+  $('as-bal').style.display = t === 'bal' ? '' : 'none';
+  $('as-wri').style.display = t === 'wri' ? '' : 'none';
+  if (t === 'bal') { lastSig = ''; tick(); } else renderWriting();
+}
+
+// ============================================================
+// ⚖️ Équilibrage en direct
+// ============================================================
+var lastSig = '', bal = { uses: null, count: null, input: null, calc: null };
+function tick() {
+  if (tab !== 'bal' || !E || !E.balanceInput || !TB()) return;
+  if (document.hidden) return;
+  var inp;
+  try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
+  var sig = JSON.stringify(inp) + '|' + bal.uses + '|' + bal.count;
+  if (sig === lastSig) return;
+  lastSig = sig;
+  renderBalance(inp);
+}
+// Les éléments « adversaire » (0 au barème) sont listés à part, le reste passe au calcul.
+function prep(inp) {
+  var r = JSON.parse(JSON.stringify(inp.r)), zeros = [];
+  r.items = r.items.filter(function (it) { if (it.key === 'zero') { zeros.push(it.label); return false; } return true; });
+  return { r: r, zeros: zeros };
+}
+function calc(r) { return TB().compute(r, bal.uses, bal.count); }
+// Distance à l'équilibre (0 = équilibrée), pour comparer les micro-ajustements.
+function gap(r, c) {
+  if (c.mode === 'engine') return c.x == null ? 99 : Math.max(0, c.target[0] - c.x, c.x - c.target[2]) + Math.abs(c.x - c.target[1]) * 0.1;
+  if (c.mode === 'prelude') { var tp = TB().bareme().TARGET.prelude[0]; return Math.abs(c.value - tp); }
+  if (c.mode === 'corporation') { var tc = TB().bareme().TARGET.corporation[0]; return Math.abs(c.total - tc); }
+  return c.delta == null ? 99 : Math.abs(c.delta);
+}
+function renderBalance(inp) {
+  var P = prep(inp), r = P.r, c, h = '';
+  try { c = calc(r); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Calcul impossible : ' + esc(e.message || e) + '</div>'; return; }
+  bal.input = inp; bal.calc = c;
+  var kindFr = (TB().kindFr || {})[r.kind] || r.kind;
+  var nothing = !r.items.length && !r.tags.length && !r.engine && !r.scaling;
+  var v = c.verdict || ['none', r.cost == null && c.mode !== 'prelude' && c.mode !== 'corporation' ? 'Pas de coût sur la carte' : 'À compléter'];
+  if (nothing) v = ['none', 'Carte vide'];
+  h += '<div class="as-v as-v-' + v[0] + '">' + esc(v[1]) + '</div>';
+  h += '<div class="as-muted">' + esc(kindFr) + (r.cost != null ? ' · coût imprimé ' + r.cost + ' M€' : '') + '</div>';
+  // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
+  if (r.costId) h += '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>';
+  if (nothing) {
+    h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
+  } else {
+    h += gaugeHtml(r, c);
+    h += mainLine(r, c);
+    h += detailHtml(r, c);
+    var sg = suggestions(r, c);
+    if (sg.length) {
+      h += '<div class="as-sec">Micro-ajustements</div>';
+      sg.forEach(function (s, i) { h += '<button class="as-btn alt as-sug" data-sg="' + i + '">' + esc(s.label) + '<br><small>→ ' + esc(s.after) + '</small></button>'; });
+    }
+    bal.sugs = sg;
+    var miss = c.unknown || [];
+    if (miss.length) h += '<div class="as-sec">Absent du barème</div>' + miss.map(function (m) { return '<div class="as-warn">⚠️ ' + esc(m) + ' : compté 0, à estimer (l’analyse détaillée par Claude peut le chiffrer)</div>'; }).join('');
+    if (P.zeros.length) h += '<div class="as-muted">Compté 0 (règle du barème : nuire à un adversaire ne vaut rien) : ' + esc(P.zeros.join(', ')) + '</div>';
+    (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
+  }
+  h += '<div class="as-sec">Analyse détaillée</div><button class="as-btn alt" id="as-deep">⚖️ Équilibrage de la carte (Claude)</button>' +
+    '<div class="as-muted">Calcul local avec le barème (modifiable dans « Barème utilisé » de l’analyse détaillée).</div>';
+  $('as-bal').innerHTML = h;
+  $('as-bal').querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
+  $('as-bal').querySelectorAll('[data-st]').forEach(function (b) {
+    b.onclick = function () {
+      var k = b.getAttribute('data-st'), d = Number(b.getAttribute('data-d'));
+      if (k === 'uses') bal.uses = Math.max(1, (bal.uses != null ? bal.uses : bal.calc.uses) + d);
+      else bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
+      lastSig = ''; tick();
+    };
+  });
+  $('as-bal').querySelectorAll('[data-cost]').forEach(function (b) {
+    b.onclick = function () { var cur = bal.input && bal.input.r.cost != null ? bal.input.r.cost : 0; E.applyCost(Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
+  });
+  var deep = $('as-deep'); if (deep) deep.onclick = function () { try { TB().open(); } catch (e) {} };
+}
+function gaugeHtml(r, c) {
+  var pos = null, lo = 'Trop forte', hi = 'Trop chère';
+  if (c.mode === 'engine' && c.x != null) { pos = (c.x - c.target[1]) / 4; }
+  else if (c.mode === 'prelude') { var tp = TB().bareme().TARGET.prelude[0]; pos = (tp - c.value) / 12; lo = 'Trop fort'; hi = 'Trop faible'; }
+  else if (c.mode === 'corporation') { var tc = TB().bareme().TARGET.corporation[0]; pos = (tc - c.total) / 20; lo = 'Trop forte'; hi = 'Trop faible'; }
+  else if (c.delta != null) pos = c.delta / 8;
+  if (pos === null) return '';
+  pos = Math.max(-1, Math.min(1, pos));
+  return '<div class="as-gauge"><i style="left:' + (50 + pos * 48) + '%"></i></div><div class="as-glab"><span>' + lo + '</span><span>Équilibrée</span><span>' + hi + '</span></div>';
+}
+function mainLine(r, c) {
+  if (c.mode === 'engine') {
+    var h = '<div class="as-big">Gain par utilisation : <b>' + fr(c.gain1) + ' M€</b>';
+    if (c.x != null) h += '<br>Rentable au bout de <b>' + c.x + '</b> utilisation' + (c.x > 1 ? 's' : '') + ' (cible ' + c.target[1] + ')';
+    h += '<br>Coût conseillé : <b>' + c.cost + ' M€</b></div>';
+    return h;
+  }
+  if (c.mode === 'prelude') return '<div class="as-big">Valeur <b>' + fr(Math.round(c.value)) + ' M€</b> / cible ' + TB().bareme().TARGET.prelude[0] + ' M€</div>';
+  if (c.mode === 'corporation') return '<div class="as-big">Valeur <b>' + fr(Math.round(c.total)) + ' M€</b> / cible ' + TB().bareme().TARGET.corporation[0] + ' M€</div>';
+  var h2 = '<div class="as-big">Valeur <b>' + fr(Math.round(c.adjusted)) + ' M€</b>';
+  if (r.cost != null) h2 += ' / Coût <b>' + r.cost + ' + 3</b>';
+  h2 += '<br>Coût conseillé : <b>' + c.cost + ' M€</b></div>';
+  return h2;
+}
+function detailHtml(r, c) {
+  var h = '<details' + (lsGet('tm_assist_det') === '0' ? '' : ' open') + ' id="as-det"><summary>Détail du calcul</summary><table class="as-tab2">';
+  c.lines.forEach(function (l) {
+    h += '<tr><td>' + esc(l.label) + (l.detail ? ' <span class="as-muted">(' + esc(l.detail) + ')</span>' : '') + (l.unknown ? ' ⚠️' : '') + '</td><td class="n">' + (l.v > 0 ? '+' : '') + fr(l.v) + '</td></tr>';
+  });
+  if (c.redReq) h += '<tr><td>Réduction du prérequis <span class="as-muted">(' + esc(c.req.detail || c.reqLabel) + ')</span></td><td class="n">−' + fr(c.redReq) + '</td></tr>';
+  if (c.redBig) h += '<tr><td>Réduction grosse carte</td><td class="n">−' + fr(c.redBig) + '</td></tr>';
+  if (c.mode === 'engine' && r.engine) h += '<tr><td>' + esc(r.engine.label) + '</td><td class="n">+' + fr(c.gain1) + ' / util.</td></tr>';
+  h += '</table>';
+  if (r.scaling) h += '<div class="as-step">' + esc(r.scaling.unit || 'unités') + ' comptés : <button class="as-btn alt" data-st="count" data-d="-1">−</button><b>' + c.count + '</b><button class="as-btn alt" data-st="count" data-d="1">+</button></div><br>';
+  if (c.mode === 'engine') h += '<div class="as-step">Utilisations : <button class="as-btn alt" data-st="uses" data-d="-1">−</button><b>' + c.uses + '</b><button class="as-btn alt" data-st="uses" data-d="1">+</button></div>';
+  if (r.requirement && r.requirement.kind !== 'none') h += '<div class="as-muted">Prérequis : ' + esc(r.requirement.label || c.reqLabel) + '</div>';
+  return h + '</details>';
+}
+document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'as-det') lsSet('tm_assist_det', e.target.open ? '1' : '0'); }, true);
+// Micro-ajustements : coût conseillé, ±1 sur un élément, ±1 PV. On garde ceux qui rapprochent le plus de l'équilibre.
+function suggestions(r, c) {
+  var out = [], g0 = gap(r, c);
+  if (g0 < 0.5 || (c.verdict && c.verdict[0] === 'ok')) return out;
+  var proj = c.mode === 'project' || c.mode === 'engine';
+  if (proj && c.cost != null && r.cost != null && c.cost !== r.cost && r.costId) out.push({ kind: 'cost', v: c.cost, label: 'Mettre le coût à ' + c.cost + ' M€', after: verdictAfter(r, function (x) { x.cost = c.cost; }), g: -1 });
+  var cands = [];
+  var tooStrong = c.mode === 'engine' ? c.x < c.target[1] : c.mode === 'prelude' ? c.value > TB().bareme().TARGET.prelude[0] : c.mode === 'corporation' ? c.total > TB().bareme().TARGET.corporation[0] : c.delta < 0;
+  r.items.forEach(function (it, i) {
+    if (!it.id || it.key === 'other' || !it.qty) return;
+    var d = tooStrong ? -1 : 1, sgn = it.qty > 0 ? 1 : -1;
+    // Gain : −1 si trop forte. Perte (qty < 0) : une perte de plus si trop forte.
+    var dq = it.qty > 0 ? d : -d, newQ = it.qty + dq;
+    if (it.key !== 'vp' && Math.abs(newQ) < 1) return;   // on ne supprime jamais une icône
+    var lay = (window.aLayers || {})[it.id]; if (!lay) return;
+    var dn = Math.abs(newQ) > Math.abs(it.qty) ? 1 : -1;
+    var lab = (dn > 0 ? '+1 ' : '−1 ') + (it.key === 'vp' ? 'PV' : shortLab(it));
+    if (it.key === 'vp' && sgn < 0) lab = (dn > 0 ? '−1 PV de plus' : '−1 PV de moins');
+    cands.push({ kind: 'n', id: it.id, d: it.key === 'vp' ? (newQ - it.qty) : dn, label: lab, mod: function (x) { x.items[i].qty = newQ; } });
+  });
+  // Ajouter / retirer 1 PV quand la carte n'en a pas.
+  if (!r.items.some(function (it) { return it.key === 'vp'; }) && !tooStrong && E.vpLayerId && E.vpLayerId()) cands.push({ kind: 'n', id: E.vpLayerId(), d: 1, label: '+1 PV', mod: function (x) { x.items.push({ key: 'vp', qty: 1, label: 'PV' }); } });
+  cands.forEach(function (cd) {
+    var x = JSON.parse(JSON.stringify(r)); cd.mod(x);
+    var cx = calc(x), gx = gap(x, cx);
+    if (gx < g0 - 0.3 && (!cx.verdict || cx.verdict[0] !== 'bad')) { cd.g = gx; cd.after = (cx.verdict ? cx.verdict[1] : '') + (cx.mode === 'project' ? ', coût conseillé ' + cx.cost : cx.mode === 'engine' && cx.x != null ? ', rentable en ' + cx.x : ''); out.push(cd); }
+  });
+  out.sort(function (a, b) { return a.g - b.g; });
+  var cost = out.filter(function (s) { return s.kind === 'cost'; }), rest = out.filter(function (s) { return s.kind !== 'cost'; });
+  return cost.concat(rest).slice(0, 3);
+}
+function shortLab(it) { return String(it.label || '').replace(/^(−\s*)?\d+\s*/, '').replace(/ de \d+$/, '').replace(/^baisse de /, 'baisse de '); }
+function verdictAfter(r, mod) {
+  var x = JSON.parse(JSON.stringify(r)); mod(x); var cx = calc(x);
+  return cx.verdict ? cx.verdict[1] : 'Équilibrée';
+}
+function applySug(s) {
+  if (!s) return;
+  if (s.kind === 'cost') E.applyCost(s.v);
+  else if (s.kind === 'n') { E._explicit++; try { E.changeN(s.id, s.d); } finally { E._explicit--; } }
+  lastSig = ''; tick();
+}
+
+// ============================================================
+// ✍️ Écriture : titres, textes d'ambiance, illustrations
+// ============================================================
+var LS_W = 'tm_assist_writing', LS_HIST = 'tm_assist_hist';
+var W = jget(LS_W, { titles: [], flavors: [], lockT: [], lockF: [], check: null });
+if (!W.hint) W.hint = { t: '', f: '', i: '' };
+if (!W.flen) W.flen = 'mix';
+function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: W.lockT, lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen })); }
+// Session 3, point 89 : nouvelle carte (modèle, import, projet ouvert) = propositions, cadenas, idées d'images et vérification remises à zéro.
+// L'historique, lui, est gardé.
+function resetCard() {
+  W.titles = []; W.flavors = []; W.lockT = []; W.lockF = []; W.check = null; W.ideas = null; W.hint = { t: '', f: '', i: '' };
+  saveW();
+  if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
+  IMG.ideas = null; IMG.styles = null; IMG.items = [];
+  lastSig = '';
+  try { if (tab === 'wri') renderWriting(); } catch (e) {}
+}
+var busy = {};
+function hist(kind, list) {
+  var h = jget(LS_HIST, []);
+  list.forEach(function (t) { h.unshift({ k: kind, t: t, d: Date.now() }); });
+  lsSet(LS_HIST, JSON.stringify(h.slice(0, 120)));
+}
+function situation(ct) {
+  var eff = !!(ct.description || ct.effects.length);
+  if (eff && ct.title && ct.flavor) return { k: 'all', txt: 'Effets, titre et texte d’ambiance remplis : vérifie la cohérence, ou demande d’autres propositions.' };
+  if (eff && ct.title) return { k: 'title', txt: 'Effets et titre remplis : les textes d’ambiance suivront ton titre.' };
+  if (eff && ct.flavor) return { k: 'flavor', txt: 'Effets et texte d’ambiance remplis : les titres suivront ton texte.' };
+  if (eff) return { k: 'effects', txt: 'Effets seuls : commence par le titre, puis le texte d’ambiance, puis l’illustration.' };
+  if (ct.title) return { k: 'titleonly', txt: 'Titre seul : je propose des textes d’ambiance et des pistes d’effets.' };
+  return { k: 'empty', txt: 'Carte vide : pose d’abord des icônes ou écris un titre.' };
+}
+// Place réelle du texte d'ambiance (plus étroite avec un rond de PV : session 3, point 93).
+function flavorBox() { var f = null; try { f = E.flavorInfo(); } catch (e) {} return f || { width: 600, font: 'italic bold 22px Pagella' }; }
+function flavorLines(t) {
+  var fb = flavorBox(), c = document.createElement('canvas').getContext('2d'); c.font = fb.font;
+  var words = String(t).split(/\s+/), n = 1, line = '';
+  words.forEach(function (w) { var tr = line ? line + ' ' + w : w; if (c.measureText(tr).width > fb.width && line) { n++; line = w; } else line = tr; });
+  return n;
+}
+function charsPerLine() {
+  var fb = flavorBox(), c = document.createElement('canvas').getContext('2d'); c.font = fb.font;
+  var sample = 'Chaque découverte publiée fait germer une nouvelle récolte sur Mars';
+  return Math.max(20, Math.floor(fb.width / (c.measureText(sample).width / sample.length)));
+}
+function hintHtml(k) {
+  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" data-mic="' + k + '" title="Dicter ton idée (micro)">🎤</button>' : '';
+  return '<div class="as-hint"><input class="as-in" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence…" value="' + esc(W.hint[k] || '') + '">' + mic + '</div>';
+}
+function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
+function renderWriting() {
+  var box = $('as-wri'); if (!box) return;
+  var ct = E.cardTexts(), si = situation(ct), sh = S();
+  var h = '<div class="as-status">' + esc(si.txt) + '</div>';
+  var key = sh ? lsGet(sh.lsKey) : '';
+  if (!key) h += '<div class="as-warn">Clé API Claude manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  // Titres
+  h += '<div class="as-sec">Titres</div>';
+  h += hintHtml('t');
+  h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + '</button>';
+  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : ''); });
+  // Textes d'ambiance
+  h += '<div class="as-sec">Textes d’ambiance</div>';
+  h += hintHtml('f');
+  h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + '</button>';
+  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : ''); });
+  if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
+  // Cohérence
+  if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
+    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? '⏳ Vérification…' : '🔍 Vérifier titre, texte et effets') + '</button>';
+    if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
+  }
+  // Illustrations
+  h += imagesHtml();
+  h += '<div class="as-status" id="as-wst"></div>';
+  var hs = jget(LS_HIST, []);
+  if (hs.length) h += '<details><summary>Historique (' + hs.length + ')</summary>' + hs.slice(0, 60).map(function (x, i) { return '<div class="as-prop"><span class="t" data-h="' + i + '">' + (x.k === 't' ? '<span class="as-title">' + esc(String(x.t).toLocaleUpperCase('fr-FR')) + '</span>' : '<span class="as-flav">' + esc(x.t) + '</span>') + '</span></div>'; }).join('') + '</details>';
+  var stx = sh ? sh.getStats() : null;
+  if (stx && stx.count) h += '<div class="as-muted">Claude : ' + stx.count + ' appel(s), ' + esc(sh.fmtUsd(stx.usd)) + ' au total (import, équilibrage et écriture).</div>';
+  box.innerHTML = h;
+  wire(box, hs);
+}
+function propList(k, list, locks, fmt) {
+  if (!list.length) return '';
+  return list.map(function (x, i) {
+    var on = locks.indexOf(x.t) >= 0;
+    return '<div class="as-prop"><button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button><span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span></div>';
+  }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes.</div>';
+}
+function wire(box, hs) {
+  box.querySelectorAll('.as-keys').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); openKeys(); }; });
+  var gt = $('as-gen-t'); if (gt) gt.onclick = function () { generate('t'); };
+  var gf = $('as-gen-f'); if (gf) gf.onclick = function () { generate('f'); };
+  var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
+  box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { W.hint[inp.getAttribute('data-hint')] = inp.value; saveW(); }; });
+  box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
+  box.querySelectorAll('[data-flen]').forEach(function (b) { b.onclick = function () { W.flen = b.getAttribute('data-flen'); saveW(); renderWritingKeep(); }; });
+  box.querySelectorAll('[data-lk]').forEach(function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute('data-lk'), kk = v.charAt(0), i = Number(v.slice(1)), list = kk === 't' ? W.titles : W.flavors, lk = kk === 't' ? W.lockT : W.lockF;
+      var t = list[i].t, p = lk.indexOf(t); if (p >= 0) lk.splice(p, 1); else lk.push(t);
+      saveW(); renderWriting();
+    };
+  });
+  box.querySelectorAll('[data-ap]').forEach(function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute('data-ap'), kk = v.charAt(0), i = Number(v.slice(1));
+      var t = (kk === 't' ? W.titles : W.flavors)[i].t;
+      var ok = kk === 't' ? E.applyTitle(t) : E.applyFlavor(t);
+      wst(ok ? 'Mis sur la carte (Ctrl+Z pour annuler).' : 'Je ne trouve pas le calque du ' + (kk === 't' ? 'titre' : 'texte d’ambiance') + ' sur la carte.', !ok);
+      setTimeout(renderWritingKeep, 50);
+    };
+  });
+  box.querySelectorAll('[data-h]').forEach(function (b) {
+    b.onclick = function () { var x = hs[Number(b.getAttribute('data-h'))]; if (!x) return; var ok = x.k === 't' ? E.applyTitle(x.t) : E.applyFlavor(x.t); wst(ok ? 'Mis sur la carte.' : 'Calque introuvable.', !ok); };
+  });
+  wireImages(box);
+}
+// Dictée (reconnaissance vocale du navigateur, gratuite ; Chrome et Edge) : session 3, point 90.
+var recog = null;
+function dictate(k, btn) {
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { wst('La dictée n’est pas disponible dans ce navigateur (essaie Chrome ou Edge).', true); return; }
+  if (recog) { try { recog.stop(); } catch (e) {} recog = null; return; }
+  var r = new R(); r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1; recog = r;
+  btn.classList.add('on'); wst('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter)');
+  r.onresult = function (e) {
+    var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+    t = t.trim(); if (!t) return;
+    W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
+    var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) inp.value = W.hint[k];
+  };
+  r.onerror = function (e) { wst(e && e.error === 'not-allowed' ? 'Micro refusé : autorise-le dans le navigateur.' : 'Dictée interrompue.', true); };
+  r.onend = function () { recog = null; btn.classList.remove('on'); if ($('as-wst') && /écoute/.test($('as-wst').textContent)) wst('Idée notée.'); };
+  try { r.start(); } catch (e) { recog = null; btn.classList.remove('on'); }
+}
+function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
+function wst(m, err) { var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
+
+// ---------- Appels à Claude ----------
+function cardBrief(ct) {
+  var L = [];
+  L.push('Type : ' + (((TB() && TB().kindFr) || {})[ct.kind] || ct.kind) + (ct.cost ? ', coût ' + ct.cost + ' M€' : ''));
+  if (ct.tags.length) L.push('Badges : ' + ct.tags.join(', '));
+  if (ct.effects.length) L.push('Effets / actions (texte officiel de la carte) : ' + ct.effects.join(' | '));
+  if (ct.description) L.push('Texte de la carte : ' + ct.description);
+  L.push('Titre actuel : ' + (ct.title || '(vide)'));
+  L.push('Texte d’ambiance actuel : ' + (ct.flavor || '(vide)'));
+  return L.join('\n');
+}
+// Session 3, point 92 : 100 angles en 10 familles ; chaque série en tire un par famille, sans répéter avant d'avoir tout vu.
+var ANGLES = [["Cinéma et séries de SF", ["Titre de film de SF détourné", "Titre de série de SF détourné", "Nom de vaisseau culte", "Nom de planète ou de lieu imaginaire célèbre", "Personnage de film de SF", "Robot ou IA de cinéma", "Gadget ou arme de film", "Scène culte évoquée", "Film catastrophe spatial", "Film d'horreur dans l'espace"]], ["Littérature et BD", ["Roman de SF classique", "Personnage de roman de SF", "Concept inventé par un auteur de SF", "Bande dessinée ou manga de SF", "Mythe ou légende revisité", "Conte de fées détourné", "Héros de littérature d'aventure", "Utopie ou dystopie célèbre", "Poème ou vers connu détourné", "Titre de chapitre façon roman-feuilleton"]], ["Expressions et répliques", ["Réplique de film culte détournée", "Proverbe détourné", "Expression française détournée", "Slogan publicitaire parodié", "Devise ou maxime latine", "Cri de ralliement", "Formule de politesse martienne", "Titre de journal à sensation", "Message radio ou code", "Onomatopée"]], ["Vraie science et conquête spatiale", ["Vraie mission spatiale", "Vrai savant ou inventeur", "Vrai rover ou sonde", "Loi ou théorème scientifique", "Unité de mesure", "Élément chimique ou molécule", "Nom latin d'espèce", "Phénomène astronomique", "Expérience scientifique célèbre", "Programme de recherche (sigle)"]], ["Lieux", ["Lieu martien réel (volcan, vallée, cratère)", "Lune ou astéroïde réel", "Station ou colonie imaginaire", "Quartier d'une cité martienne", "Lieu terrestre transposé sur Mars", "Monument futur", "Marché ou bazar", "Laboratoire secret", "Frontière ou zone interdite", "Paradis ou jardin mythique"]], ["Entreprises et pouvoir", ["Corporation au nom qui claque", "Marque futuriste", "Contrat ou clause", "Brevet ou invention déposée", "Fusion d'entreprises", "Cartel ou consortium", "Décret ou loi martienne", "Parti ou mouvement politique", "Syndicat ou guilde", "Banque ou monnaie"]], ["Opérations et événements", ["Opération militaire ou secrète", "Nom de code", "Grande fête ou festival", "Catastrophe ou accident", "Record battu", "Course ou compétition", "Expédition historique de la colonie", "Révolte ou grève", "Découverte fortuite", "Date anniversaire"]], ["Personnages et métiers", ["Surnom d'un pionnier", "Métier futuriste", "Héros local ou légende de la colonie", "Méchant ou rival", "Famille ou dynastie", "Équipe ou escouade", "Créature ou mascotte", "Fantôme ou rumeur", "Gourou ou prophète", "Enfant né sur Mars"]], ["Objets et machines", ["Objet du quotidien futuriste", "Machine géante", "Outil ou instrument", "Véhicule", "Recette ou plat martien", "Boisson ou remède", "Jouet ou jeu", "Vêtement ou équipement", "Œuvre d'art", "Relique ou trésor"]], ["Ton et style", ["Jeu de mots", "Titre ironique", "Titre absurde", "Image poétique", "Titre en un seul mot fort", "Titre-question", "Titre-ordre (à l'impératif)", "Oxymore", "Titre façon western", "Titre façon film noir"]]];
+function pickAngles() {
+  var used = jget('tm_assist_angles', []), out = [];
+  ANGLES.forEach(function (f, fi) {
+    var pool = f[1].map(function (a, ai) { return fi * 10 + ai; }).filter(function (k) { return used.indexOf(k) < 0; });
+    if (!pool.length) { used = used.filter(function (k) { return Math.floor(k / 10) !== fi; }); pool = f[1].map(function (a, ai) { return fi * 10 + ai; }); }
+    var k = pool[Math.floor(Math.random() * pool.length)]; used.push(k); out.push([f[0], f[1][k % 10]]);
+  });
+  lsSet('tm_assist_angles', JSON.stringify(used));
+  for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
+  return out;
+}
+var SYS = [
+  'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
+  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars.',
+  'Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus',
+  '(films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement.',
+  'TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals :',
+  'en lisant le seul nom, on comprend ce que fait la carte (son effet principal). Chaque titre suit l’angle imposé, les 10 sont très différents.',
+  'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
+  '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
+  'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
+].join(' ');
+var SCHEMAS = {
+  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea'], properties: { title: { type: 'string' }, idea: { type: 'string' } } } } } },
+  f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
+  c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
+  i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } }
+};
+function ask(kind, ct, extra) {
+  var b = cardBrief(ct) + '\n\n';
+  if (W.hint && W.hint[kind] && W.hint[kind].trim()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + W.hint[kind].trim() + ' »\n\n';
+  if (kind === 't') {
+    var ang = extra || [];
+    b += 'Propose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
+      '\nPour chacun, "idea" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…).';
+    if (W.lockT.length) b += '\nTitres que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockT.join(' ; ');
+    var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
+    if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
+  } else if (kind === 'f') {
+    var cpl = charsPerLine();
+    if (W.flen === 'mix') b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ ' + cpl + ' caractères) ; mélange les tons.';
+    else b += 'Propose exactement 10 textes d’ambiance qui tiennent chacun sur ' + W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM, soit au plus ' + Math.floor(cpl * Number(W.flen) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères). ' +
+      'C’est un maximum, pas une longueur à remplir : varie les longueurs, et ose parfois des textes très courts et percutants (1 à 3 mots). Mélange les tons.';
+    if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
+    if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
+    var seenF = W.flavors.map(function (x) { return x.t; }); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
+    b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
+  } else if (kind === 'c') {
+    b += 'Vérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ?' +
+      ' "ok" = vrai si tout est cohérent. "comment" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.';
+  } else if (kind === 'i') {
+    b += extra;
+  }
+  return b;
+}
+function callClaude(kind, text) {
+  var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
+  var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
+  var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  function go(schema) {
+    var body = { model: model, max_tokens: 4000, output_config: { effort: kind === 't' ? 'medium' : 'low' }, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }] }] };
+    if (schema) body.output_config.format = { type: 'json_schema', schema: SCHEMAS[kind] };
+    return fetch(sh.apiUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
+  }
+  return go(true).then(function (r) {
+    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return go(false);
+    return r;
+  }).then(function (r) {
+    if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
+    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
+    var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
+    return { j: j, cost: cost };
+  });
+}
+var OFFICIAL = null;
+function isOfficialName(t) {
+  if (!OFFICIAL) { OFFICIAL = {}; (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { if (c && c.n) OFFICIAL[String(c.n).toLowerCase()] = 1; if (c && c.f) OFFICIAL[String(c.f).toLowerCase()] = 1; }); }
+  return !!OFFICIAL[String(t).toLowerCase()];
+}
+function generate(kind) {
+  var ct = E.cardTexts();
+  if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
+  busy[kind] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : 'Claude écrit 10 propositions…');
+  var angles = kind === 't' ? pickAngles() : null;
+  callClaude(kind, ask(kind, ct, angles)).then(function (o) {
+    busy[kind] = 0;
+    if (kind === 't') {
+      var locked = W.titles.filter(function (x) { return W.lockT.indexOf(x.t) >= 0; });
+      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: angles && angles[i] ? angles[i][1] : '' }; })
+        .filter(function (x) { return x.t && !isOfficialName(x.t) && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
+      W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
+    } else if (kind === 'f') {
+      var lockedF = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; });
+      var freshF = (o.j.flavors || []).map(function (x) { return { t: String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''), tone: x.tone || '' }; })
+        .filter(function (x) { return x.t; }).slice(0, 10);
+      W.flavors = lockedF.concat(freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
+    } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
+    saveW(); renderWriting();
+    wst('Fait (' + S().fmtUsd(o.cost) + ').');
+  }).catch(function (e) {
+    busy[kind] = 0; renderWritingKeep();
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic.';
+    wst(m, true);
+  });
+}
+
+// ---------- Illustrations (OpenAI) ----------
+// 20 styles validés avec Julien (11 décembre 2026). Le 1er est toujours proposé ; les 3 autres sont tirés au sort,
+// en évitant ceux vus récemment. Les consignes ne citent jamais un jeu ni un artiste.
+var STYLES = [
+  ['Charte officielle', 'photorealistic, like a real photograph taken on Mars or in a near-future space industry setting, natural light, rusty orange Martian palette, simple framing, cinematic realism'],
+  ['Space opera peint', 'epic space opera digital painting, vast scale, dramatic lighting, rich saturated colors'],
+  ['SF rétro années 70', 'retro 1970s science fiction paperback cover painting, airbrushed, bold shapes, warm vintage colors'],
+  ['Cyberpunk néons', 'cyberpunk digital art, neon lights, night, magenta and cyan glow, high contrast'],
+  ['Concept art industriel', 'industrial concept art, heavy machinery, hard surface design, muted metal tones, production design sketch-painting'],
+  ['Peinture à l’huile épique', 'epic classical oil painting, visible brushstrokes, golden hour, romantic grandeur'],
+  ['Peinture stylisée chaude', 'warm stylized painting with soft volumes, almost 3D, friendly shapes, glowing light, board game illustration feel'],
+  ['Fantasy sombre gravée', 'dark engraved illustration, crosshatching, ink etching, ominous mood, limited palette'],
+  ['Onirique surréaliste', 'dreamlike surrealist poetic painting, floating elements, soft pastel colors, strange calm'],
+  ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel'],
+  ['Livre jeunesse', 'children’s book illustration, gentle, cute, rounded characters, soft colors, soft painted scenic background filling the whole image'],
+  ['Cartoon humoristique', 'humorous cartoon, thick bold outlines, exaggerated expressions, flat bright colors'],
+  ['Manga / anime', 'anime style illustration, clean cel shading, expressive, vivid sky'],
+  ['Animation 3D', '3D animated film still, soft global illumination, appealing stylized characters and props'],
+  ['BD ligne claire', 'European clear-line comic style, uniform clean black outlines, flat colors, precise backgrounds'],
+  ['Icône flat design', 'flat design vector illustration, minimal geometric shapes, bold flat colors, centered symbol placed on a full-bleed colored background (Martian sky gradient, stylized dunes or planets) with a soft halo behind the symbol'],
+  ['Affiche rétro 50s', '1950s retro space-age propaganda poster, bold limited colors, heroic composition, screen-print texture'],
+  ['Pixel art', 'detailed pixel art, 16-bit video game style, limited palette, crisp pixels'],
+  ['Blueprint', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text'],
+  ['Gravure scientifique', 'antique scientific engraving plate, fine line etching, encyclopedia illustration, a detailed engraved landscape or scene fills the whole image on aged sepia paper']
+];
+var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
+var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
+// Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
+var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 }, 'gpt-image-2.6-sunburst': { low: 0.013, medium: 0.053, high: 0.21 } };
+var IMG = { ideas: null, styles: null, items: [], busy: false };
+function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
+function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
+function priceOne() { var p = OAI_PRICE[oaiModel()]; return p ? p[oaiQuality()] : null; }
+function pickStyles() {
+  var recent = jget(LS_RECENT, []), pool = [];
+  for (var i = 1; i < STYLES.length; i++) if (recent.indexOf(i) < 0) pool.push(i);
+  if (pool.length < 3) { pool = []; for (var j = 1; j < STYLES.length; j++) pool.push(j); recent = []; }
+  var out = [0];
+  while (out.length < 4) { var k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; out.push(k); }
+  lsSet(LS_RECENT, JSON.stringify(recent.concat(out.slice(1)).slice(-9)));
+  return out;
+}
+function imagesHtml() {
+  var key = lsGet(LS_OAI), p = priceOne();
+  var h = '<div class="as-sec">Illustrations</div>';
+  if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  h += hintHtml('i');
+  h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + '</button>';
+  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles</button>';
+  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p * 4)) + ' pour 4 images (' + esc(fmtUsd(p)) + ' l’une) + quelques centimes de Claude pour les idées.</div>';
+  if (IMG.items.length) {
+    h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
+      return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + esc(it.err || '⏳') + '</div>') +
+        '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
+        (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée</button>' : '') + '</div>';
+    }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
+  }
+  if (IMG.prev && IMG.prev.length) h += '<details><summary>Images précédentes (' + IMG.prev.length + ')</summary><div class="as-imgs">' + IMG.prev.map(function (it, i) { return '<div class="as-img"><img src="' + it.url + '" data-prev="' + i + '" title="Cliquer pour la mettre sur la carte"><b>' + esc(STYLES[it.style][0]) + '</b></div>'; }).join('') + '</div></details>';
+  return h;
+}
+function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
+function wireImages(box) {
+  var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
+  var s = $('as-img-styles'); if (s) s.onclick = function () { images(false); };
+  box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
+  box.querySelectorAll('[data-prev]').forEach(function (im) { im.onclick = function () { useImage(IMG.prev[Number(im.getAttribute('data-prev'))]); }; });
+  box.querySelectorAll('[data-restyle]').forEach(function (b) { b.onclick = function () { restyle(IMG.items[Number(b.getAttribute('data-restyle'))]); }; });
+}
+function artSize() {
+  var t = E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
+  if (!w) return '1536x1024';
+  var r = (w[2] - w[0]) / (w[3] - w[1]);
+  return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024';
+}
+function images(newIdeas) {
+  var key = lsGet(LS_OAI);
+  if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return; }
+  var ct = E.cardTexts();
+  if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes ou écris un titre : l’image part de la carte.', true); return; }
+  IMG.busy = true;
+  if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
+  var styles = pickStyles();
+  var step = newIdeas || !IMG.ideas ? ideas(ct, styles) : Promise.resolve(IMG.ideas);
+  IMG.items = styles.map(function (s) { return { style: s, fr: '', url: null, err: '' }; });
+  renderWritingKeep(); wst(newIdeas || !IMG.ideas ? 'Claude imagine 4 idées d’images…' : 'Dessin de 4 nouveaux styles…');
+  step.then(function (ids) {
+    IMG.ideas = ids; IMG.styles = styles;
+    IMG.items.forEach(function (it, i) { it.fr = (ids[i] || ids[0]).fr; it.prompt = (ids[i] || ids[0]).prompt; });
+    renderWritingKeep(); wst('OpenAI dessine les 4 images (20 à 60 secondes)…');
+    return Promise.all(IMG.items.map(function (it, i) {
+      var idea = ids[i] || ids[0];
+      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES;
+      return drawOne(key, prompt).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+    }));
+  }).then(function () {
+    IMG.busy = false; renderWritingKeep();
+    var bad = IMG.items.filter(function (x) { return !x.url; });
+    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 images prêtes : clique sur celle que tu veux.', !!bad.length);
+  }).catch(function (e) {
+    IMG.busy = false; IMG.items = IMG.items.filter(function (x) { return x.url; }); renderWritingKeep();
+    wst((e && e.message) || String(e), true);
+  });
+}
+// Session 3, points 95-96 : marge de recadrage autour du sujet, et fond toujours rempli.
+var ART_RULES = 'Card illustration, one clear central subject readable at small size, meaning obvious at a glance. ' +
+  'Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, ' +
+  'nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
+  'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), ' +
+  'never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.';
+function ideas(ct, styles) {
+  var txt = 'Imagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
+    'Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
+    'Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ' +
+    'Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
+    '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
+    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
+  return callClaude('i', ask('i', ct, txt)).then(function (o) {
+    // (l'idée de l'auteur pour les illustrations est ajoutée par ask() quand la case est remplie)
+    var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
+    if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
+    return l.slice(0, 4);
+  });
+}
+function drawOne(key, prompt) {
+  var model = oaiModel(), q = oaiQuality();
+  function go(withQ) {
+    var body = { model: model, prompt: prompt, n: 1, size: artSize() };
+    if (withQ) body.quality = q;
+    return fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { res: res, d: d }; }); });
+  }
+  return go(true).then(function (r) {
+    if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) return go(false);
+    return r;
+  }).then(function (r) {
+    if (!r.res.ok) {
+      var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
+      if (r.res.status === 401) m = 'clé OpenAI refusée';
+      else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans ⚙️ Paramètres → Clés API)';
+      else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
+      throw new Error(m);
+    }
+    var d0 = (r.d.data || [])[0] || {};
+    if (d0.b64_json) return 'data:image/png;base64,' + d0.b64_json;
+    if (d0.url) return d0.url;
+    throw new Error('réponse sans image');
+  }).catch(function (e) {
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
+    throw new Error(m);
+  });
+}
+// Session 3, points 94 et 101 : « Variantes de cette idée » : même idée, 4 scènes vraiment différentes dans 4 autres styles.
+function pickOtherStyles(cur) {
+  var pool = []; for (var i = 0; i < STYLES.length; i++) if (i !== cur) pool.push(i);
+  var out = []; while (out.length < 4 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  return out;
+}
+// Session 3, point 101 : même idée, mais 4 images radicalement différentes (autres scènes, cadrages, moments), chacune dans un autre style.
+function restyle(src) {
+  var key = lsGet(LS_OAI); if (!key || !src || !src.url || IMG.busy) return;
+  var ct = E.cardTexts();
+  IMG.busy = true;
+  IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
+  var styles = pickOtherStyles(src.style);
+  IMG.items = styles.map(function (st) { return { style: st, fr: src.fr, url: null, err: '' }; });
+  renderWritingKeep(); wst('Claude imagine 4 variantes de cette idée…');
+  var txt = 'L’auteur aime cette idée d’illustration : « ' + (src.fr || '') + ' »' + (src.prompt ? ' (description : ' + src.prompt + ')' : '') + '. ' +
+    'Garde la MÊME IDÉE (le même sujet, le même sens), mais imagine 4 images RADICALEMENT différentes entre elles et de l’originale : ' +
+    'autre point de vue, autre cadrage, autre moment de l’histoire, autres éléments mis en avant, autre composition. Jamais la même scène redessinée. ' +
+    'Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (k) { return STYLES[k][0]; }).join(', ') + '. ' +
+    'Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour, décor qui remplit toute l’image. ' +
+    '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
+    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
+  callClaude('i', ask('i', ct, txt)).then(function (o) {
+    var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
+    if (!l.length) throw new Error('Claude n’a pas proposé de variante, réessaie.');
+    IMG.items.forEach(function (it, i) { var v = l[i] || l[0]; it.fr = v.fr; it.prompt = v.prompt; });
+    renderWritingKeep(); wst('OpenAI dessine les 4 variantes (20 à 60 secondes)…');
+    return Promise.all(IMG.items.map(function (it) {
+      return drawOne(key, it.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+    }));
+  }).then(function () {
+    IMG.busy = false; renderWritingKeep();
+    var bad = IMG.items.filter(function (x) { return !x.url; });
+    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 variantes prêtes (l’image de départ est dans « Images précédentes »).', !!bad.length);
+  }).catch(function (e) {
+    IMG.busy = false; IMG.items = IMG.items.filter(function (x) { return x.url; }); renderWritingKeep();
+    wst((e && e.message) || String(e), true);
+  });
+}
+function useImage(it) {
+  if (!it || !it.url) return;
+  var im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = function () {
+    var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    c.getContext('2d').drawImage(im, 0, 0);
+    // L'illustration générée précédente est remplacée (pas empilée).
+    Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée') E.removeLayer(id); });
+    var tpl = E.templateName();
+    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée');
+    if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
+    if (typeof drawProject === 'function') drawProject();
+    if (typeof saveToHistory === 'function') saveToHistory();
+    wst('Illustration mise sur la carte (style ' + STYLES[it.style][0] + ').');
+  };
+  im.onerror = function () { wst('Image illisible.', true); };
+  im.src = it.url;
+}
+
+// ---------- ⚙️ Paramètres → Clés API : les deux clés au même endroit ----------
+function keysSection() {
+  var host = $('stab-params'); if (!host || $('keys-section')) return;
+  var sec = document.createElement('div');
+  sec.className = 'smod-section'; sec.id = 'keys-section';
+  sec.innerHTML = '<div class="smod-section-title">Clés API</div>' +
+    '<div class="smod-label" style="margin-bottom:4px">Clé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambiance</div>' +
+    '<input class="as-in" id="key-claude" type="password" autocomplete="off" placeholder="sk-ant-…">' +
+    '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations</div>' +
+    '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…">' +
+    '<div class="smod-row" style="margin-top:6px"><span class="smod-label">Modèle d’image</span><select class="as-in" id="key-oai-model" style="width:60%"></select></div>' +
+    '<div class="smod-row"><span class="smod-label">Qualité d’image</span><select class="as-in" id="key-oai-q" style="width:60%"><option value="low">Basse</option><option value="medium">Moyenne</option><option value="high">Haute</option></select></div>' +
+    '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
+    '<div class="smod-row"><button class="smod-btn" id="key-save">Enregistrer</button><button class="smod-btn" id="key-forget">Effacer les clés</button></div>' +
+    '<div class="smod-label" id="key-msg">Les clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.</div>';
+  host.insertBefore(sec, host.firstChild);
+  $('key-save').onclick = function () {
+    var sh = S(), c = $('key-claude').value.trim(), o = $('key-openai').value.trim(), cu = $('key-oai-custom').value.trim();
+    if (sh) { if (c) lsSet(sh.lsKey, c); else try { localStorage.removeItem(sh.lsKey); } catch (e) {} }
+    if (o) lsSet(LS_OAI, o); else try { localStorage.removeItem(LS_OAI); } catch (e) {}
+    lsSet(LS_OAI_M, cu || $('key-oai-model').value); lsSet(LS_OAI_Q, $('key-oai-q').value);
+    $('key-msg').textContent = '✅ Enregistré : clé Claude ' + (c ? 'présente' : 'absente') + ', clé OpenAI ' + (o ? 'présente' : 'absente') + '.';
+    syncKeyFields(); if (tab === 'wri') renderWritingKeep();
+  };
+  $('key-forget').onclick = function () {
+    var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) {}
+    fillKeys(); $('key-msg').textContent = 'Clés effacées de ce navigateur.'; syncKeyFields(); if (tab === 'wri') renderWritingKeep();
+  };
+  fillKeys();
+  var btn = $('settings-btn'); if (btn) btn.addEventListener('click', fillKeys);
+}
+function fillKeys() {
+  var sh = S(); if (!$('key-claude')) return;
+  $('key-claude').value = (sh && lsGet(sh.lsKey)) || '';
+  $('key-openai').value = lsGet(LS_OAI) || '';
+  var m = oaiModel();
+  $('key-oai-model').innerHTML = Object.keys(OAI_MODELS).map(function (k) { return '<option value="' + k + '">' + esc(OAI_MODELS[k]) + '</option>'; }).join('') +
+    (OAI_MODELS[m] ? '' : '<option value="' + esc(m) + '">' + esc(m) + '</option>');
+  $('key-oai-model').value = m; $('key-oai-q').value = oaiQuality(); $('key-oai-custom').value = '';
+}
+// Les champs de clé des autres fenêtres (import, équilibrage, générateur) suivent.
+function syncKeyFields() { var sh = S(); ['imp-key', 'eq-key', 'gen-key'].forEach(function (id) { if ($(id) && sh) $(id).value = lsGet(sh.lsKey) || ''; }); }
+function openKeys() {
+  try { openSettings(); switchSettingsTab('params'); } catch (e) {}
+  fillKeys();
+  var sec = $('keys-section'); if (sec) { sec.scrollIntoView({ block: 'start' }); var f = !$('key-claude').value ? $('key-claude') : $('key-openai'); f.focus(); }
+}
+function boot() { mount(); keysSection(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+window.TMAssist = { resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+})();

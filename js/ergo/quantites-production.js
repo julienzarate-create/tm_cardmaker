@@ -1,0 +1,842 @@
+"use strict";
+// ============================================================
+// QUANTITÉS, BOÎTE DE PRODUCTION INTELLIGENTE, PRÉREQUIS (2026-12-09, validé par Julien)
+// Typographie du jeu officiel : de 1 à 3, l'icône est répétée ; à partir de 4, le chiffre puis une seule icône.
+// Le M€ garde une seule pièce avec son chiffre dedans. Tout se règle avec la pastille ◀ n ▶, sans taper de texte.
+// ============================================================
+var _seq = 0;
+function nextO() { return Date.now() * 1000 + (++_seq % 1000); }
+var SM_MISC = { megacredit: 1, chairman: 1, delegate: 1, party_leader: 1 };
+var SM_CATS = { resources: 1, tiles: 1, globalparameters: 1, tags: 1, parties: 1 };
+function canSmart(l) {
+  if (!l || l.type !== "block") return false;
+  var c = cat(l);
+  if (c === "VPs") return !!l._inReq;   // points de victoire dans la case de prérequis (point 15)
+  return !!(SM_CATS[c] || (c === "misc" && SM_MISC[src(l)]));
+}
+function smKind(l) {
+  var s = src(l), c = cat(l);
+  if (c === "VPs") return "vp";
+  if (s === "megacredit") return "mc";
+  if (c === "globalparameters") return "gp";
+  if (c === "parties" || s === "chairman") return "one";
+  return "icon";
+}
+function natRatio(l) {
+  var s = src(l);
+  if (s === "temperature") return 42 / 141;
+  if (s === "venus") return 220 / 123;   // proportions de l'image (point 18)
+  var b = bl(l), o = b && b.obj;
+  if (o && o.naturalWidth && o.naturalHeight) return (l._ar = o.naturalWidth / o.naturalHeight);
+  // Image pas encore chargée (première utilisation de l'icône) : proportions mémorisées, sinon carrée.
+  // Ne jamais les déduire de la taille courante, qu'on vient peut-être de changer (badge étiré, point 2).
+  return l._ar || 1;
+}
+// Une image d'icône finit de charger : les icônes intelligentes qui l'utilisent reprennent leurs vraies proportions.
+E.onBlockLoad = function (idx) {
+  if (E.quiet) return;
+  var hit = false;
+  ids().forEach(function (id) {
+    var l = L(id); if (!l || l.type !== "block" || l.iNum !== idx || !l._sm) return;
+    var o = bl(l).obj; if (!o || !o.naturalWidth) return;
+    var r = o.naturalWidth / o.naturalHeight; if (l._ar === r) return;
+    l._ar = r; hit = true; reflow(l);
+  });
+  if (hit) { followAll(); }
+};
+function protoW(str, size) { _mctx.font = "normal normal " + Math.round(size) + "px Prototype"; return _mctx.measureText(str).width; }
+// Nombre écrit par-dessus une icône (anciens projets, import) : on le reprend comme quantité.
+function overlayNumber(l, remove) {
+  var found = null;
+  ids().forEach(function (id) {
+    var t2 = L(id); if (found || !t2 || t2.type !== "text") return;
+    var m = String(t2.data || "").trim().match(/^([-−+]?)(\d+)$/); if (!m) return;
+    var cx = t2.justify === "center" ? t2.x : t2.justify === "right" ? t2.x - 10 : t2.x + 10;
+    if (cx < l.x - 4 || cx > l.x + l.width + 4 || t2.y < l.y || t2.y > l.y + l.height + 8) return;
+    found = { id: id, n: Number(m[2]), neg: m[1] === "-" || m[1] === "−" };
+  });
+  if (found && remove) removeLayer(found.id);
+  return found;
+}
+function ensureSm(l) {
+  if (!l || l._sm || !canSmart(l)) return l && l._sm;
+  l._sm = { n: 1, g: "", row: "pos", o: nextO() };
+  // Proportions de départ (taille du preset), tant que l'image n'est pas chargée.
+  if (!l._ar && l.width && l.height) { var o0 = bl(l) && bl(l).obj; l._ar = (o0 && o0.naturalWidth) ? o0.naturalWidth / o0.naturalHeight : l.width / l.height; }
+  if (smKind(l) === "mc") { var ov = overlayNumber(l, true); if (ov) { l._sm.n = Math.max(1, ov.n); l._sm.neg = ov.neg; } }
+  return l._sm;
+}
+function smCount(l) {
+  var sm = l._sm; if (!sm) return 1;
+  var k = smKind(l);
+  if (k === "one" || k === "vp" || (k === "gp" && l._inReq) || (sm.x && !l._inReq)) return 1;
+  return Math.max(1, sm.n | 0);
+}
+// Découpe d'une icône intelligente pour une hauteur h : [signe] [chiffre] icône(s).
+// Session 2 : « + » (point 22), M€ « payable avec » (26), symbole sur l'icône (29, 30), valeurs X (32),
+// badges identiques superposés après un « / » (28).
+function smImg(putUnder, s) {
+  var i = idxOf(putUnder, s); if (i < 0) return null;
+  var b = blockList[i]; if (!b.obj && typeof fetchBlock === "function") fetchBlock(i);
+  return b.obj && b.obj.complete && b.obj.naturalWidth ? b.obj : null;
+}
+var MC_X = ["X", "2X", "X+2", "?", "-X"];
+// Signes « − » / « + » : dessinés comme les images officielles (barre de 1/6 de leur largeur), 40 % d'une ressource (point 42).
+var SIGN_F = 0.4, SIGN_GAP = 0.16;
+function drawSign(ctx, s, x, cy, w) {
+  var t = Math.max(2, w / 6);
+  ctx.save(); ctx.fillStyle = "#000000";
+  ctx.fillRect(x, cy - t / 2, w, t);
+  if (s === "+") ctx.fillRect(x + w / 2 - t / 2, cy - w / 2, t, w);
+  ctx.restore();
+}
+function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : String(Math.max(1, sm.n | 0)); }
+// Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
+// Session 2, point 59 : place officielle du symbole (jeu en ligne, cards_v2.less .card-icon : 20×20 px, right −9 px,
+// top −8 px) : tuile de 40 px -> taille 0,5 L, gauche 0,725 L, haut −0,2 L ; carte de 30 px -> 0,67 L, 0,63 L, −0,27 L.
+// Point 43 : jusqu'à deux symboles (le second à gauche du premier, avec un petit « / » s'ils sont reliés par « ou »).
+// Point 52 : coût « ou moins » = petit « ≤ » noir collé à gauche du petit M€.
+// Session 2, point 65 : le badge Événement est toujours le premier symbole (à gauche), quel que soit l'ordre des clics.
+// Session 2, point 80 : deux tuiles côte à côte dans une rangée d'effet se collent d'office (« aimant ») = adjacence ;
+// le bouton ⬡⬡ peut forcer ou défaire le lien (adj true / false).
+function adjOn(a, b, top) {
+  if (!a || !b || a.type !== "block" || b.type !== "block" || cat(a) !== "tiles" || cat(b) !== "tiles") return false;
+  var v = b._sm ? b._sm.adj : undefined;
+  if (v === true) return true; if (v === false) return false;
+  return !!top && !magnetOff() && src(a) !== "trade" && src(b) !== "trade";
+}
+function subList(l) { var sm = l._sm || {}, a = [sm.sub, sm.sub2].filter(Boolean); if (a.length > 1 && a[1] === "event") a.reverse(); return a; }
+function subParts(l, x, iw, h) {
+  var sm = l._sm || {}, out = [], isT = cat(l) === "tiles";
+  if (sm.cost && src(l) === "card") {
+    var cs = iw * 0.52, cx0 = x - cs * 0.22;
+    if (sm.costLe) { var lw = cs * 0.42; out.push({ k: "le", x: cx0 - lw - cs * 0.06, w: lw, y: -cs * 0.18, h: cs }); }
+    out.push({ k: "coin", s: String(sm.cost), x: cx0, w: cs, y: -cs * 0.18, h: cs });
+  }
+  var subs = subList(l);
+  if (subs.length) {
+    // Session 2, point 74 : sur une tuile, position mesurée sur le modèle de Julien (tests/lot6/badge-espace-reference.png) :
+    // 45 % de la largeur, posé sur le coin haut droit de l'hexagone, sans dépasser au-dessus.
+    var ss = iw * (isT ? 0.45 : 0.67), sx = x + iw * (isT ? 0.77 : 0.63), sy = -iw * (isT ? 0.02 : 0.27);
+    out.push({ k: "sub", sub: subs[0], x: sx, w: ss, y: sy, h: ss });
+    if (subs[1]) {
+      // Le second symbole se lit après le premier, à sa droite (il ne cache jamais le petit M€ du coût).
+      var sl = sm.subOr ? ss * 0.32 : 0, x2 = sx + ss * 0.96 + sl;
+      if (sl) out.push({ k: "subslash", x: sx + ss * 0.96, w: sl, y: sy, h: ss });
+      out.push({ k: "sub", sub: subs[1], x: x2, w: ss, y: sy, h: ss });
+    }
+  }
+  return out;
+}
+function smParts(l, h) {
+  var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
+  var neg = !!(sm.neg && !sm.g && !l._inReq), pos = !!(sm.pos && !sm.neg && !sm.g && !l._inReq);
+  if (k === "mc") {
+    // Signes « − » / « + » officiels (minus.png 12×8, plus.png 12×12 pour une ressource de 30 : 40 % de sa hauteur),
+    // posés devant la pièce, jamais dans la pièce (session 2, points 42 et 51).
+    if (pos || neg) { parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: h * SIGN_F }); x = h * (SIGN_F + SIGN_GAP); }
+    parts.push({ k: "img", x: x, w: iw });
+    parts.push({ k: "in", s: mcLabel(l), x: x, w: iw });
+    x += iw;
+    // « payable avec » : petites icônes acier / titane entre parenthèses, en haut à droite de la pièce (Icy Impactors).
+    if (sm.pay && !l._inReq) {
+      var ps = h * 0.36, py = -h * 0.04, list = sm.pay === "both" ? ["steel", "titanium"] : [sm.pay], fs = ps * 1.15;
+      var ow = protoW("(", fs), cw = protoW(")", fs);
+      x -= h * 0.04;
+      parts.push({ k: "txt", s: "(", x: x, w: ow, size: fs, ty: py + ps / 2 }); x += ow;
+      list.forEach(function (r, i) { if (i) x += ps * 0.08; parts.push({ k: "res", src: r, x: x, w: ps, y: py, h: ps }); x += ps; });
+      parts.push({ k: "txt", s: ")", x: x, w: cw, size: fs, ty: py + ps / 2 }); x += cw;
+    }
+    return { w: x, parts: parts };
+  }
+  if (k === "vp") {   // pastille PV avec son nombre dedans (négatif possible)
+    parts.push({ k: "img", x: 0, w: iw });
+    parts.push({ k: "in", s: vpLabel(l), x: 0, w: iw, vp: true });
+    return { w: iw, parts: parts };
+  }
+  if (neg || pos) { parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: h * SIGN_F }); x += h * (SIGN_F + SIGN_GAP); }
+  if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
+  var n = smCount(l);
+  // Valeur X (2X, X+2…) sur n'importe quelle icône : « X » puis une seule icône, comme un chiffre (session 2, point 44).
+  if (sm.x && !l._inReq && k === "icon") {
+    var xs0 = (src(l) === "card" ? h * 0.8 : h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
+    parts.push({ k: "txt", s: sm.x.replace("-", "−"), x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
+    parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
+  } else if (n >= 4 || (l._inVP && n > 1)) {
+    // Cartes officielles : hauteur du chiffre = 50 % de la hauteur d'une icône carrée (police 0,7 × icône) ;
+    // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
+    // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
+    var ds = l._inReq ? h * 0.5 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
+    parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7;
+    parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
+  } else {
+    // Après un « / » : badges / ressources identiques superposés, chacun décalé des 2/3 de sa largeur (Solar Probe, points 28 et 48).
+    var step = sm.ov && n > 1 && !l.obg ? -iw / 3 : gap;
+    for (var i = 0; i < n; i++) { if (i) x += step; parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw; }
+  }
+  // Session 2, point 79 : « X » dans une tuile vide = une tuile qui vous appartient (convention fan).
+  if (sm.own && src(l) === "empty") {
+    var ip = parts.filter(function (p0) { return p0.k === "img"; })[0];
+    if (ip) { var xf = h * 0.55, xw1 = protoW("X", xf); parts.push({ k: "txt", s: "X", x: ip.x + (ip.w - xw1) / 2, w: xw1, size: xf }); }
+  }
+  // Le symbole officiel dépasse à droite de l'icône : la rangée lui garde sa place.
+  var mr = x; parts.forEach(function (p) { if (p.k === "sub") mr = Math.max(mr, p.x + p.w); });
+  return { w: mr, parts: parts };
+}
+function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
+function needsSmartDraw(l) {
+  if (!l || !l._sm) return false;
+  var sm = l._sm;
+  return smKind(l) === "mc" || smKind(l) === "vp" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
+}
+E.ownsObg = function (l) { return needsSmartDraw(l); };
+// Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
+function drawSub(ctx, sub, x, y, w) {
+  var r = w / 2, cx = x + r, cy = y + r, img = null;
+  if (sub === "floater") img = smImg("resources", "floater");
+  else if (sub === "blue" || sub === "req" || sub === "notag") img = null;
+  else if (sub.indexOf("r:") === 0) img = smImg("resources", sub.slice(2));
+  else if (sub.indexOf("t:") === 0) img = smImg("tiles", sub.slice(2));
+  else img = smImg("tags", sub);
+  ctx.save();
+  if (img && sub.indexOf("t:") === 0) { var tw0 = w * img.naturalWidth / img.naturalHeight; ctx.drawImage(img, x + (w - tw0) / 2, y, tw0, w); ctx.restore(); return; }
+  if (img) { ctx.drawImage(img, x, y, w, w); ctx.restore(); return; }
+  if (sub === "blue") {   // petite carte bleue
+    var cw = w * 0.62, ch = w * 0.86, gx = cx - cw / 2, gy = cy - ch / 2;
+    ctx.fillStyle = "#1f6fc5"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.5, w * 0.07);
+    ctx.beginPath(); ctx.rect(gx, gy, cw, ch); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillRect(gx + cw * 0.15, gy + ch * 0.12, cw * 0.7, ch * 0.16);
+  } else if (sub === "req") {   // petit encadré de prérequis (orangé)
+    var rw = w * 0.92, rh = w * 0.5, rx = cx - rw / 2, ry = cy - rh / 2;
+    var g = ctx.createLinearGradient(0, ry, 0, ry + rh); g.addColorStop(0, "#ffb347"); g.addColorStop(1, "#e07b00");
+    ctx.fillStyle = g; ctx.strokeStyle = "#000"; ctx.lineWidth = Math.max(1.2, w * 0.05);
+    ctx.beginPath(); ctx.moveTo(rx + rh * 0.3, ry); ctx.lineTo(rx + rw, ry); ctx.lineTo(rx + rw - rh * 0.3, ry + rh); ctx.lineTo(rx, ry + rh); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (sub === "notag") {   // badge barré : « sans badge »
+    ctx.fillStyle = "#d9d9d9"; ctx.strokeStyle = "#000"; ctx.lineWidth = Math.max(1.5, w * 0.08);
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#c0392b"; ctx.lineWidth = Math.max(2, w * 0.12);
+    ctx.beginPath(); ctx.moveTo(cx - r * 0.55, cy + r * 0.55); ctx.lineTo(cx + r * 0.55, cy - r * 0.55); ctx.stroke();
+  }
+  ctx.restore();
+}
+E.drawSmart = function (ctx, l, img) {
+  if (!needsSmartDraw(l)) return false;
+  var h = Number(l.height) || 1, P = smParts(l, h), s = P.w > 0 ? (Number(l.width) || P.w) / P.w : 1;
+  var hh = h * s, y0 = l.y + (h - hh) / 2;
+  P.parts.forEach(function (p) {
+    var x = l.x + p.x * s, w = p.w * s;
+    ctx.save();
+    if (p.k === "img") {
+      if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
+      ctx.drawImage(img, x, y0, w, hh);
+    } else if (p.k === "res") {
+      var ri = smImg("resources", p.src); if (ri) ctx.drawImage(ri, x, y0 + p.y * s, w, p.h * s);
+    } else if (p.k === "sgn") {
+      drawSign(ctx, p.s, x, y0 + hh / 2, w);
+    } else if (p.k === "sub") {
+      drawSub(ctx, p.sub, x, y0 + p.y * s, w);
+    } else if (p.k === "subslash") {   // « ou » entre deux symboles : petit « / » fin
+      var bsl = smImg("misc", "bar"), sh0 = p.h * s * 0.8, sy0 = y0 + p.y * s + p.h * s * 0.1;
+      if (bsl) { var sw0 = sh0 * bsl.naturalWidth / bsl.naturalHeight * 0.65; ctx.drawImage(bsl, x + (w - sw0) / 2, sy0, sw0, sh0); }
+    } else if (p.k === "le") {   // « ≤ » du coût « ou moins » (point 52)
+      // Dessiné (chevron + barre) comme sur l'aperçu validé : la police Prototype n'a pas ce signe.
+      var sh = p.h * s * 0.5, x1 = x + w, xm = x1 - sh * 0.75, ym = y0 + p.y * s + p.h * s / 2;
+      ctx.strokeStyle = "#000"; ctx.lineWidth = Math.max(1.5, p.h * s * 0.09); ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x1, ym - sh * 0.45); ctx.lineTo(xm, ym - sh * 0.05); ctx.lineTo(x1, ym + sh * 0.35); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xm, ym + sh * 0.5); ctx.lineTo(x1, ym + sh * 0.5); ctx.stroke();
+    } else if (p.k === "coin") {   // coût minimal d'une carte : petite pièce M€ en haut à gauche (Advertising)
+      var ci = smImg("misc", "megacredit"), cy0 = y0 + p.y * s, ch = p.h * s;
+      if (ci) ctx.drawImage(ci, x, cy0, w, ch);
+      var cf = ch * 0.5; while (cf > 6 && protoW(p.s, cf) > w * 0.8) cf--;
+      ctx.font = "normal normal " + Math.round(cf) + "px Prototype"; ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(p.s, x + w / 2, cy0 + ch / 2 + cf * 0.06);
+    } else {
+      var fs = p.k === "in" ? hh * (p.vp ? 0.56 : 0.5) : p.size * s;
+      if (p.k === "in") { while (fs > 8 && protoW(p.s, fs) > w * (p.vp ? 0.62 : 0.78)) fs--; }
+      ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
+      ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
+      ctx.textAlign = p.k === "in" ? "center" : "left";
+      ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06);
+    }
+    ctx.restore();
+  });
+  return true;
+};
+
+// ---------- Calques : retirer, ranger au-dessus d'un autre ----------
+function removeLayer(id) {
+  var div = $(id); if (!div || id === "dragdropdiv0") return;
+  if (domParams.parentNode === div) div.removeChild(domParams);
+  delete aLayers[id];
+  div.parentNode.removeChild(div);
+  if (selectedLayerId === id) selectedLayerId = null;
+  var gi = groupSelection.indexOf(id); if (gi >= 0) groupSelection.splice(gi, 1);
+}
+function moveAbove(id, anchorId) {
+  var d = $(id), a = $(anchorId); if (!d || !a || d === a) return;
+  var list = $("layerlist");
+  // Juste au-dessus de l'ancre et de ce qui la suit déjà (ses autres icônes).
+  var next = a.nextSibling;
+  while (next && next !== d && L(next.id) && ((L(next.id)._sm && L(anchorId)._sid && L(next.id)._sm.g === L(anchorId)._sid) || (L(anchorId).type === "block" && L(next.id)._inReq))) next = next.nextSibling;
+  if (next === d) return;
+  list.insertBefore(d, next);
+}
+
+// ---------- Boîte de production ----------
+function sid(box) { if (!box._sid) box._sid = "pb" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); return box._sid; }
+function members(box) {
+  if (!box || !box._sid) return [];
+  return ids().filter(function (id) { var l = L(id); return l && l._sm && l._sm.g === box._sid; });
+}
+function boxOf(l) {
+  if (!l || !l._sm || !l._sm.g) return null;
+  var out = null;
+  ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid === l._sm.g) out = b; });
+  return out;
+}
+// Petite boîte : pendant le glisser, les zones Baisse / Hausse débordent au-dessus et au-dessous pour rester faciles à viser (point 72).
+function prodMargin(b) { return b && b.type === "production" ? Math.max(6, Math.round((130 - (Number(b.height) || 130)) / 2)) : 6; }
+function prodBoxAt(x, y) {
+  var list = ids(), hit = null;
+  for (var i = list.length - 1; i >= 0 && !hit; i--) {
+    var b = L(list[i]);
+    var m = prodMargin(b);
+    if (b && b.type === "production" && x >= b.x - 6 && x <= b.x + b.width + 6 && y >= b.y - m && y <= b.y + b.height + m) hit = b;
+  }
+  return hit;
+}
+function prodH(box) {
+  var rb = reqBoxLayer();
+  if (box._inReq && rb) return Math.max(14, Math.round(rb.height * 0.85 / 1.4));
+  return box._H || 92;   // même taille qu'une icône posée à côté (cartes officielles)
+}
+E.arrangeProd = arrangeProd;
+function arrangeProd(box) {
+  if (!box || box.type !== "production") return;
+  var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
+  var both = neg.length && pos.length, rb = reqBoxLayer(), inReq = !!(box._inReq && rb);
+  // Fond rouge « autre joueur » : la boîte grandit pour garder sa marge marron autour du cadre rouge.
+  var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
+  function build(H) {
+    function item(l, hf) { l.height = Math.round(H * hf); l.width = smartWidth(l); var op = l.obg ? (Number(l.obgSize) || 6) : 0; return { k: "item", l: l, w: l.width + 2 * op + astW(l), op: op }; }
+    // Une rangée (baisse ou hausse) donne une ou deux lignes. Comme sur les cartes officielles (Advanced Power Grid,
+    // Gyropolis) : la production fixe sur une ligne, la production « par badge » (ressource / badge) sur la suivante.
+    function rowLines(list, sign, rowKey) {
+      var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
+      var slash = tg.length || box._slash === rowKey, per = [];
+      if (slash) {
+        per = perSet(box, rowKey, main);
+      }
+      var fixed = main.filter(function (l) { return per.indexOf(l) < 0; }), out = [];
+      function signEl() { return { k: "sign", s: sign, w: H * SIGN_F }; }
+      if (fixed.length) { var a = sign ? [signEl()] : []; fixed.forEach(function (l) { a.push(item(l, cat(l) === "tiles" ? 1.05 : 1)); }); out.push(a); }
+      if (slash) {
+        var b2 = sign && (fixed.length || !out.length) ? [signEl()] : [];
+        per.forEach(function (l) { b2.push(item(l, cat(l) === "tiles" ? 1.05 : 1)); });
+        b2.push({ k: "slash", w: H * 0.38 });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, 0.92)); });
+        out.push(b2);
+      }
+      return out;
+    }
+    var nL = neg.length || box._slash === "neg" ? rowLines(neg, "-", "neg") : [], pL = pos.length || box._slash === "pos" ? rowLines(pos, both ? "+" : "", "pos") : [], lines = [];
+    if (box._lay === "h" && (nL.length + pL.length) > 1) {
+      var one = []; nL.concat(pL).forEach(function (els, i) { if (i) one.push({ k: "gap", w: H * 0.15 }); one = one.concat(els); }); lines = [one];
+    } else lines = nL.concat(pL);
+    box._nNeg = box._lay === "h" ? 0 : nL.length;   // lignes de baisse (en haut), pour savoir où tombe une icône lâchée
+    lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w }; });
+    var W = 0; lines.forEach(function (ln) { W = Math.max(W, ln.w); });
+    return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * (H * 0.22 + 2 * obgPad) : 0, H: H };
+  }
+  var H = prodH(box), lay = build(H);
+  if (inReq) {
+    box.height = Math.round(rb.height * 0.85);
+    var avail = box.height - 2 * H * 0.12;
+    if (lay.Hc > avail && lay.lines.length) lay = build(Math.max(10, Math.floor(H * avail / lay.Hc)));
+  }
+  var padX = lay.H * 0.3 + obgPad, padY = lay.H * 0.18 + obgPad;
+  if (box._manual && !inReq && lay.lines.length) {
+    var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - 2 * padY) / Math.max(1, lay.Hc));
+    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * 0.3 + obgPad; padY = lay.H * 0.18 + obgPad; }
+  } else if (!lay.lines.length) {
+    if (!box._manual && !inReq) { var c0 = box.x + box.width / 2; box.width = 110; box.height = 110; box.x = Math.round(c0 - 55); }
+    if (inReq) box.width = box.height;
+  } else {
+    var cx = box.x + box.width / 2;
+    box.width = Math.round(lay.W + 2 * padX);
+    if (!inReq) { box.height = Math.round(lay.Hc + 2 * padY); box.x = Math.round(cx - box.width / 2); }
+  }
+  box._aw = box.width; box._ah = box.height;
+  var top = box.y + (box.height - lay.Hc) / 2, deco = [];
+  lay.lines.forEach(function (ln, i) {
+    var cy = top + i * (lay.H * 1.22 + 2 * obgPad) + lay.H / 2, x = box.x + (box.width - ln.w) / 2;
+    ln.els.forEach(function (e, j) {
+      if (j) x += lay.H * 0.16;
+      if (e.k === "item") {
+        e.l.x = Math.round(x + (e.op || 0)); e.l.y = Math.round(cy - e.l.height / 2);
+        e.l._rx = e.l.x - box.x; e.l._ry = e.l.y - box.y; e.l._auto = false; e.l._inReq = false;
+      } else if (e.k === "sign") deco.push({ k: "sgn", s: e.s, x: x - box.x, cy: cy - box.y, w: lay.H * SIGN_F });
+      else if (e.k === "slash") deco.push({ k: "slash", x: x - box.x, cy: cy - box.y, w: e.w, h: lay.H });
+      x += e.w;
+    });
+  });
+  box._deco = deco; box._px = box.x; box._py = box.y;
+  // Limite baisse / hausse : entre la dernière ligne de baisse et la première de hausse.
+  // Session 2, point 72 : une seule sorte de ligne (que des baisses ou que des hausses) -> zones Baisse / Hausse moitié-moitié ;
+  // les deux sortes -> la limite passe entre les lignes.
+  box._splitRel = box._nNeg && lay.lines.length > box._nNeg ? Math.round(top - box.y + box._nNeg * (lay.H * 1.22 + 2 * obgPad) - lay.H * 0.11 - obgPad)
+    : null;
+  if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
+  followAsterisks();
+}
+// Signe « − » / « + » devant une boîte de production (point 40 m) : il prend sa place à gauche de la boîte.
+// Taille du signe devant la boîte = celle devant une icône : 40 % d'une icône de la boîte (point 42).
+function signSize(b) { return (b._H || 92) * SIGN_F; }
+function preW(l) { if (!l || l.type !== "production" || !l._sign) return 0; return Math.round((l._H || 92) * (SIGN_F + SIGN_GAP)); }
+E.preW = preW;
+E.drawProdDeco = function (ctx, box) {
+  if (box._sign) drawSign(ctx, box._sign, box.x - preW(box), box.y + box.height / 2, signSize(box));
+  (box._deco || []).forEach(function (d) {
+    var x = box.x + d.x, cy = box.y + d.cy;
+    if (d.k === "sgn") drawSign(ctx, d.s, x, cy, d.w);
+    else if (d.k === "txt") {
+      ctx.save(); ctx.font = "normal normal " + Math.round(d.size) + "px Prototype"; ctx.fillStyle = "#000000";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(d.s, x, cy + d.size * 0.06); ctx.restore();
+    } else if (d.k === "slash") {
+      var bi = idxOf("misc", "bar"), b = bi >= 0 ? blockList[bi] : null;
+      if (b && b.obj && b.obj.complete && b.obj.naturalWidth) {
+        var hh = d.h * 0.75, ww = hh * b.obj.naturalWidth / b.obj.naturalHeight * 0.65;   // « / » fin, 75 % des icônes (point 16)
+        ctx.drawImage(b.obj, x + (d.w - ww) / 2, cy - hh / 2, ww, hh);
+      } else {
+        if (b && !b.obj && typeof fetchBlock === "function") fetchBlock(bi);
+        ctx.save(); ctx.font = "normal normal " + Math.round(d.h * 0.9) + "px Prototype"; ctx.fillStyle = "#000000";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("/", x + d.w / 2, cy); ctx.restore();
+      }
+    }
+  });
+};
+// Une boîte qui contient déjà des icônes (ancien projet, import) : elles deviennent ses icônes.
+function adoptInto(box) {
+  if (members(box).length) return;
+  var b = { x: box.x, y: box.y, w: box.width, h: box.height };
+  ids().forEach(function (id) {
+    var l = L(id); if (!canSmart(l) || (l._sm && l._sm.g) || l._inReq) return;
+    var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+    if (cx < b.x || cx > b.x + b.w || cy < b.y || cy > b.y + b.h) return;
+    ensureSm(l);
+    l._sm.g = sid(box); l._sm.row = l._sm.neg ? "neg" : "pos"; l._sm.neg = false; l._sm.o = l.x + l.y * 10;
+  });
+}
+function joinProd(id, box, row) {
+  var l = L(id); if (!l || !box) return;
+  sid(box); adoptInto(box);
+  ensureSm(l);
+  var old = boxOf(l);
+  var same = members(box).map(L).filter(function (m) {
+    return m !== l && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg;
+  })[0];
+  if (same) { same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); }
+  else {
+    l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; l._sm.o = nextO(); l._inReq = false; l._auto = false;
+    moveAbove(id, idOf(box));
+  }
+  if (old && old !== box) arrangeProd(old);
+  arrangeProd(box);
+  if (box._inReq) arrangeReq();
+}
+// Ressources « par badge » d'une rangée, telles qu'affichées.
+function perSet(box, row, mainList) {
+  var main = mainList || members(box).map(L).filter(function (m) { return cat(m) !== "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; }).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  if (box._perAll) return main.slice();
+  var per = main.filter(function (m) { return m._sm.per; });
+  if (!per.length && main.length) per = [main[main.length - 1]];
+  return per;
+}
+// « / » dans une boîte : les badges ajoutés ensuite se placent derrière, sur la ligne « par badge » (points 5 et 6).
+function slashInto(box, row, slashId) {
+  sid(box); adoptInto(box);
+  if (slashId) removeLayer(slashId);
+  box._slash = row || "pos";
+  arrangeProd(box); if (box._inReq) arrangeReq();
+  // La boîte reste « active » : le badge cliqué ensuite rejoint la boîte, derrière le « / ».
+  if (!selectedLayerId || !L(selectedLayerId)) selectId(idOf(box));
+}
+// Badge déplacé dans la boîte : il compte pour la ressource juste à sa gauche (M€ / Microbe ou acier / Microbe…).
+// Une ressource déplacée sur la ligne du « / » passe « par badge », remontée sur la ligne fixe, elle redevient fixe.
+function perFromDrop(box, l, r) {
+  var row = l._sm.row === "neg" ? "neg" : "pos";
+  var main = members(box).map(L).filter(function (m) { return cat(m) !== "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; });
+  if (!main.length) return;
+  if (cat(l) === "tags") {
+    var left = r.x, best = null;
+    main.forEach(function (m) {
+      var d = Math.abs(left - (m.x + m.width)) + Math.abs((r.y + r.h / 2) - (m.y + m.height / 2)) * 0.6;
+      if (!best || d < best.d) best = { m: m, d: d };
+    });
+    box._perAll = false;
+    main.forEach(function (m) { m._sm.per = m === best.m; });
+  } else if (members(box).map(L).some(function (m) { return cat(m) === "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; })) {
+    var tg = members(box).map(L).filter(function (m) { return cat(m) === "tags"; })[0];
+    // On fige d'abord ce qui est affiché (ressource « par badge » par défaut = la dernière).
+    var cur = perSet(box, row);
+    main.forEach(function (m) { m._sm.per = cur.indexOf(m) >= 0; }); box._perAll = false;
+    var perLineY = tg.y + tg.height / 2, cy = r.y + r.h / 2;
+    var others = main.filter(function (m) { return m !== l; });
+    var fixedY = null; others.forEach(function (m) { if (!m._sm.per && Math.abs(m.y + m.height / 2 - perLineY) > 10) fixedY = m.y + m.height / 2; });
+    if (fixedY === null) fixedY = perLineY - box.height;   // pas encore de ligne fixe : au-dessus du « / »
+    var toPer = Math.abs(cy - perLineY) < Math.abs(cy - fixedY);
+    if (!toPer && main.filter(function (m) { return m._sm.per && m !== l; }).length === 0 && main.length === 1) toPer = true;
+    l._sm.per = toPer;
+    // Il faut toujours au moins une ressource « par badge » : si on retire la seule, c'est la voisine qui le devient.
+    if (!toPer && !others.some(function (m) { return m._sm.per; })) { if (others.length) others[others.length - 1]._sm.per = true; else l._sm.per = true; }
+  }
+}
+function leaveProd(l) {
+  var box = boxOf(l); if (!box) return;
+  l._sm.g = ""; l._sm.row = "pos";
+  arrangeProd(box); if (box._inReq) arrangeReq();
+}
+// Où tombe une icône lâchée dans la boîte : au-dessus de la limite = baisse, en dessous = hausse.
+// Sans aucune baisse, seule la bande du haut (un quart) crée une baisse.
+function splitY(box) { return box._splitRel != null ? box.y + box._splitRel : box.y + box.height / 2; }
+function rowAt(box, y) { return y < splitY(box) ? "neg" : "pos"; }
+E.afterAddProduction = function (id, box) {
+  if (E.quiet) return;
+  sid(box);
+  if (E.dropping) return;
+  box.width = 110; box.height = 110;
+  if (vertical()) placeInBody(id);
+  arrangeProd(box);
+  fixDescription();
+};
+E.afterDropBox = function (id, box, x, y) {
+  if (E.quiet || !box) return;
+  sid(box);
+  var rb = reqBoxLayer();
+  if (rb && inBox(rb, x, y)) { box._inReq = true; box._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); arrangeProd(box); arrangeReq(); }
+  else { box.width = 110; box.height = 110; box.x = Math.round(x - 55); box.y = Math.round(y - 55); arrangeProd(box); }
+  E.refreshTexts(); fixDescription();
+};
+// Appelé au début de chaque dessin : les icônes suivent leur boîte, et une boîte redimensionnée à la main passe en mode manuel.
+function followBox(b) {
+  members(b).forEach(function (mid) { var m = L(mid); if (m._rx !== undefined) { m.x = b.x + m._rx; m.y = b.y + m._ry; } });
+  b._px = b.x; b._py = b.y;
+}
+E.sync = function () {
+  if (E.quiet) return;
+  ids().forEach(function (id) {
+    var b = L(id); if (!b || b.type !== "production" || !b._sid) return;
+    if (b._aw !== undefined && !b._inReq && (b.width !== b._aw || b.height !== b._ah)) { b._manual = true; arrangeProd(b); return; }
+    if (b._px !== undefined && (b.x !== b._px || b.y !== b._py)) followBox(b);
+  });
+  var rb = reqBoxLayer();
+  if (rb && rb._px !== undefined && (rb.x !== rb._px || rb.y !== rb._py)) arrangeReq();
+  var v0 = vpCircle();
+  vpIcons().forEach(function (l) { if (v0 && (l._vpx !== v0.x || l._vpy !== v0.y)) fitVP(l); });
+  followAsterisks();
+};
+
+// ---------- Pendant un glisser : la boîte montre ses deux zones (baisse en haut, hausse en bas) ----------
+E.hover = null;
+E.dragHover = function (x, y, idx) {
+  var b = idx !== null && idx !== undefined ? blockList[idx] : null;
+  var ok = b && (SM_CATS[b.putUnder] || (b.putUnder === "misc" && SM_MISC[b.src]));
+  var nh = ok ? { x: x, y: y } : null;
+  if (JSON.stringify(nh) === JSON.stringify(E.hover)) return;
+  E.hover = nh; drawProject();
+};
+function drawHover(ctx) {
+  var pt = E.hover;
+  if (!pt && typeof layerToDrag !== "undefined" && layerToDrag && !resizeHandle && canSmart(layerToDrag) && $("cmcanvas").classList.contains("dragging")) {
+    pt = { x: layerToDrag.x + layerToDrag.width / 2, y: layerToDrag.y + layerToDrag.height / 2 };
+  }
+  if (!pt) return;
+  var b = prodBoxAt(pt.x, pt.y); if (!b) return;
+  var mg = prodMargin(b), half = Math.round(splitY(b) - b.y), rest = b.height - half, top = pt.y < b.y + half;
+  ctx.save();
+  ctx.fillStyle = top ? "rgba(220,40,40,0.45)" : "rgba(220,40,40,0.18)"; ctx.fillRect(b.x, b.y - mg, b.width, half + mg);
+  ctx.fillStyle = top ? "rgba(40,170,60,0.18)" : "rgba(40,170,60,0.45)"; ctx.fillRect(b.x, b.y + half, b.width, rest + mg);
+  ctx.strokeStyle = "#ffffff"; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b.x, b.y + half); ctx.lineTo(b.x + b.width, b.y + half); ctx.stroke();
+  var fs = Math.max(12, Math.min(20, Math.round(b.height / 6)));
+  ctx.font = "bold " + fs + "px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
+  ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
+  ctx.fillText("− Baisse", b.x + b.width / 2, b.y - mg + (half + mg) / 2); ctx.fillText("+ Hausse", b.x + b.width / 2, b.y + half + (rest + mg) / 2);
+  ctx.restore();
+}
+
+// ---------- Pastille ◀ n ▶ sous l'icône sélectionnée ----------
+var GP_STEP = { oxygen: 1, temperature: 2, venus: 2 }, GP_MIN = { oxygen: 0, temperature: -30, venus: 0 }, GP_MAX = { oxygen: 14, temperature: 8, venus: 30 };
+function gpDefault(l) {
+  var isMax = reqBoxLayer() && src(reqBoxLayer()) === "max_big", s = src(l);
+  return s === "temperature" ? -10 : s === "oxygen" ? (isMax ? 4 : 5) : (isMax ? 8 : 6);
+}
+function vpValue(l) { ensureSm(l); if (l._sm.v === undefined) l._sm.v = 1; return l._sm.v; }
+function vpLabel(l) { return String(vpValue(l)); }
+function gpValue(l) { ensureSm(l); if (l._sm.v === undefined) l._sm.v = gpDefault(l); return l._sm.v; }
+function gpLabel(l) {
+  var v = gpValue(l), s = src(l);
+  return s === "temperature" ? (v > 0 ? "+" : "") + v + "°C" : v + "%";
+}
+function reflow(l) {
+  if (l._inVP) { fitVP(l); return; }
+  var box = boxOf(l);
+  if (box) { arrangeProd(box); if (box._inReq) arrangeReq(); }
+  else if (l._inReq) arrangeReq();
+  else {
+    var cx = l.x + l.width / 2, wasAuto = stillAuto(l);
+    l.width = smartWidth(l); l.x = Math.round(cx - l.width / 2);
+    if (wasAuto) { l._ax = l.x; l._ay = l.y; relayoutAuto(); }
+  }
+}
+E.changeN = function (id, d) {
+  var l = L(id); if (!l) return;
+  ensureSm(l);
+  if (smKind(l) === "gp" && l._inReq) {
+    var s = src(l), v = gpValue(l) + d * (GP_STEP[s] || 1);
+    l._sm.v = Math.max(GP_MIN[s], Math.min(GP_MAX[s], v));
+    arrangeReq();
+  } else if (smKind(l) === "vp") {
+    l._sm.v = Math.max(-20, Math.min(40, vpValue(l) + d));
+    arrangeReq();
+  } else if ((smKind(l) === "mc" || smKind(l) === "icon") && !l._inReq && !l._inVP && (l._sm.x || ((l._sm.n || 1) + d <= 0 && d < 0))) {
+    // En dessous de 1 on passe à X (puis le menu propose 2X, X+2, ?, −X) ; au-dessus de X on revient à 1.
+    // M€ (point 32), puis toutes les icônes : ressources, tuiles, cartes, badges, dans une boîte ou une rangée (point 44).
+    if (l._sm.x && d > 0) { delete l._sm.x; l._sm.n = 1; reflow(l); }
+    else if (l._sm.x && d < 0) { var bx1 = boxOf(l); removeLayer(id); deselectAll(); if (bx1) { arrangeProd(bx1); if (bx1._inReq) arrangeReq(); } else relayoutAuto(); if (BLUE_TOP[E.templateName()]) E.layoutTopRows(); }
+    else { l._sm.x = "X"; reflow(l); }
+  } else {
+    var n = (l._sm.n || 1) + d;
+    if (n <= 0) {
+      var box = boxOf(l), inReq = l._inReq;
+      removeLayer(id); deselectAll();
+      if (box) { arrangeProd(box); if (box._inReq) arrangeReq(); } else if (inReq) arrangeReq(); else relayoutAuto();
+    } else { l._sm.n = n; reflow(l); }
+  }
+  E.refreshTexts(); fixDescription();
+  drawProject(); saveToHistory();
+};
+E.toggleSm = function (id, what) {
+  var l = L(id); if (!l) return;
+  if (l.type === "production") {   // signe « − » / « + » devant une boîte de production (point 40 m)
+    var sg = what === "neg" ? "-" : what === "pos" ? "+" : "";
+    l._sign = l._sign === sg ? "" : sg;
+    reflowAround(l); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); return;
+  }
+  ensureSm(l);
+  if (what === "neg") { l._sm.neg = !l._sm.neg; if (l._sm.neg) l._sm.pos = false; }
+  else if (what === "pos") { l._sm.pos = !l._sm.pos; if (l._sm.pos) l._sm.neg = false; }
+  else if (what === "obg") { l.obg = !l.obg; if (l.obg && !l.obgSize) l.obgSize = 6; syncCardObg(l); }
+  reflow(l);
+  E.refreshTexts(); fixDescription();
+  drawProject(); saveToHistory();
+};
+// Réglage d'une option de l'icône (symbole, coût minimal, payable avec, valeur X).
+E.setSm = function (id, key, val) {
+  var l = L(id); if (!l) return;
+  ensureSm(l);
+  if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
+  // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
+  if (key === "own" && val) astsOf(l).forEach(function (a) { if (a._ast && a._ast.h78 && !a._ast.rule) removeLayer(idOf(a)); });
+  reflow(l); if (!boxOf(l) && !l._inReq && topRowOf(l)) E.layoutTopRows();
+  E.refreshTexts(); fixDescription(); followAsterisks();
+  drawProject(); saveToHistory();
+};
+// Symboles d'une carte (point 43) : un clic ajoute le symbole (2 au plus, le 3ᵉ remplace le 2ᵉ), un 2ᵉ clic le retire.
+E.pickSub = function (id, v) {
+  var l = L(id); if (!l) return; ensureSm(l);
+  var list = subList(l), i = list.indexOf(v);
+  if (i >= 0) list.splice(i, 1); else if (list.length < 2) list.push(v); else list[1] = v;
+  E.setSubs(id, list);
+};
+E.setSubs = function (id, list) {
+  var l = L(id); if (!l) return; ensureSm(l);
+  if (list[0]) l._sm.sub = list[0]; else delete l._sm.sub;
+  if (list[1]) l._sm.sub2 = list[1]; else { delete l._sm.sub2; delete l._sm.subOr; }
+  E.setSm(id, "_", "");
+};
+// Une boîte de production a changé de largeur (signe ajouté) : la rangée se réarrange.
+function reflowAround(l) {
+  if (stillAuto(l)) { relayoutAuto(); fixDescription(); }
+  else if (topRowOf(l)) E.layoutTopRows();
+}
+// Bouton ✱ de la barre : ajoute une astérisque à l'icône (et ouvre son menu de règles), ou la retire (point 20).
+E.toggleAst = function (id) {
+  var l = L(id); if (!l) return;
+  var list = astsOf(l);
+  if (list.length) {
+    list.forEach(function (a) { var rule = a._ast ? a._ast.rule : ""; removeLayer(idOf(a)); astRemoved(l, rule); });
+    reflowFor(l); if (typeof reflow === "function" && l._sm) reflow(l);
+    E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+    return;
+  }
+  var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
+  E.quiet = true; var a = addBlock(ai); E.quiet = false;
+  var aid = idOf(a);
+  attachAsterisk(aid, l, false, true);
+  E.refreshTexts(); fixDescription();
+  deselectAll(); selectId(aid);
+  drawProject(); saveToHistory();
+  try { updateAstMenu(); } catch (e) {}
+};
+function costStepper(id, l) {
+  // Session 3, point 97 : juste deux flèches de part et d'autre de l'hexagone du prix (le chiffre change dans l'hexagone).
+  var el = stepperEl(), cur = parseInt(String(l.data || "").trim(), 10); if (!(cur >= 0)) cur = 0;
+  var key = "cost|" + id;
+  if (el._key !== key) {
+    el._key = key; el.innerHTML = ""; el._subFor = id;
+    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var c0 = parseInt(String(L(id).data || "").trim(), 10) || 0; E.applyCost(Math.min(99, Math.max(0, c0 + d))); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) {} }); el.appendChild(x); }
+    b("◀", "Prix plus bas (−1 M€)", -1);
+    var gap = document.createElement("span"); gap.className = "sm-costgap"; el.appendChild(gap);
+    b("▶", "Prix plus haut (+1 M€)", 1);
+  }
+  el.classList.add("sm-cost");
+  var cv = $("cmcanvas"), r = rectOf(l), sc = (cv.offsetWidth || cv.width) / cv.width;
+  var HEX = 118, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+  el.style.display = "flex";
+  var g = el.querySelector(".sm-costgap"); if (g) g.style.width = Math.round(HEX * sc) + "px";
+  el.style.left = Math.round(cv.offsetLeft + cx * sc - el.offsetWidth / 2) + "px";
+  el.style.top = Math.round(cv.offsetTop + cy * sc - el.offsetHeight / 2) + "px";
+}
+function stepperEl() {
+  var el = $("sm-stepper");
+  if (!el) {
+    el = document.createElement("div"); el.id = "sm-stepper";
+    el.addEventListener("mousedown", function (e) { if (e.target && e.target.tagName === "SELECT") { e.stopPropagation(); return; } e.stopPropagation(); e.preventDefault(); });
+    var wrap = $("canvas-main-wrap") || document.body;
+    if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
+    wrap.appendChild(el);
+  }
+  return el;
+}
+// Bonhomme « autre joueur » (point 21) : rouge sur fond gris, blanc sur fond rouge quand il est actif.
+var SVG_PLAYER = '<svg viewBox="0 0 14 16" aria-hidden="true"><circle cx="7" cy="4" r="3.3"/><path d="M1 16c0-4.2 2.7-7 6-7s6 2.8 6 7z"/></svg>';
+var SUB_TAGS = ["building", "space", "science", "power", "earth", "jovian", "venus", "plant", "microbe", "animal", "city", "event", "mars", "moon", "wild"];
+var SUB_OTHER = [["event", "Carte Événement"], ["blue", "Carte bleue"], ["req", "Carte avec un prérequis"], ["notag", "Carte sans badge"], ["floater", "Carte avec une ressource flotteur"], ["multitag", "Badge différent"]];
+var SUB_RES = ["floater", "animal", "microbe", "science", "asteroid", "fighter", "data", "radiation", "disease", "plant", "heat", "power", "steel", "titanium", "megacredit"];
+var SUB_TILES = ["city", "greenery", "ocean", "special"];
+// Icônes qui reçoivent le bouton ✱ : tout le corps de carte et les boîtes de production, jamais la case de prérequis.
+function astBtnOk(l) {
+  if (!l || !vertical() || l._inReq || isAst(l)) return false;
+  if (l.type === "production") return !l._inReq;
+  if (l.type !== "block") return false;
+  if (cat(l) === "VPs") return src(l) !== "vp_bg";
+  return canSmart(l);
+}
+E.updateStepper = function () {
+  try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) {}
+  var el = $("sm-stepper"), id = selectedLayerId, l = id ? L(id) : null;
+  var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
+  // Session 3, point 86 : clic sur le prix de la carte -> ◀ prix ▶.
+  if (l && !dragging && l.type === "text" && id === roles().cost) { costStepper(id, l); return; }
+  // Pas de pastille sur un badge posé dans les emplacements en haut à droite (seulement dans le corps, la case de prérequis ou une boîte de production).
+  var topTag = l && cat(l) === "tags" && !l._inReq && !boxOf(l) && inTagZone(l.x + l.width / 2, l.y + l.height / 2);
+  var smartOk = l && canSmart(l) && !(smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg) && !astBtnOk(l));
+  if (!l || topTag || dragging || (!smartOk && !astBtnOk(l)) || (!vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
+  el = stepperEl(); el.classList.remove("sm-cost");
+  var isBox = l.type === "production";
+  if (el._subFor !== id) el._subOpen = false;
+  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + !!l.obg + "|" + !!l._inReq + "|" + astsOf(l).length + "|" + (l._sign || "") + "|" + !!el._subOpen;
+  if (el._key !== key) {
+    el._key = key; el.innerHTML = ""; el._subFor = id;
+    var host = el;
+    function btn(txt, title, fn, on, html) {
+      var b = document.createElement("button"); b.type = "button"; if (html) b.innerHTML = txt; else b.textContent = txt; b.title = title;
+      if (on) b.className = "on";
+      b.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
+      host.appendChild(b); return b;
+    }
+    function sel(options, value, title, fn) {
+      var s2 = document.createElement("select"); s2.title = title;
+      options.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; s2.appendChild(op); });
+      s2.value = value;
+      s2.addEventListener("change", function (e) { e.stopPropagation(); fn(s2.value); });
+      s2.addEventListener("click", function (e) { e.stopPropagation(); });
+      host.appendChild(s2); return s2;
+    }
+    var k = isBox ? "box" : canSmart(l) ? smKind(l) : "plain";
+    var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
+    if (canSmart(l) && k !== "one") {
+      btn("◀", gpReq || vpReq ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
+      var lab = document.createElement("span"); lab.className = "sm-n";
+      lab.textContent = gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
+      el.appendChild(lab);
+      btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
+      // Valeurs en lettres du M€ (point 32)
+      if ((k === "mc" || k === "icon") && l._sm && l._sm.x && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
+    }
+    var inBoxOrReq = !!(boxOf(l) || l._inReq);
+    // Signes « − » et « + » : l'un ou l'autre (point 22), aussi devant une boîte de production (point 40 m).
+    if (isBox || (canSmart(l) && !inBoxOrReq && !l._inVP && cat(l) !== "tags" && k !== "vp" && k !== "one")) {
+      var on1 = isBox ? l._sign === "-" : l._sm && l._sm.neg, on2 = isBox ? l._sign === "+" : l._sm && l._sm.pos;
+      btn("−", isBox ? "Signe moins devant la boîte" : "Perte : la ressource est retirée (signe moins)", function () { E.toggleSm(id, "neg"); }, on1);
+      btn("+", isBox ? "Signe plus devant la boîte" : "Gain : signe plus devant l’icône", function () { E.toggleSm(id, "pos"); }, on2);
+    }
+    // Fond rouge « autre joueur » partout où l'icône peut l'avoir : corps, boîte, après un « / », case de prérequis (points 25 et 27).
+    var obgTitle = l._inReq ? "En jeu : compte les éléments de tous les joueurs (fond rouge)" : cat(l) === "tags" ? "Badges en jeu / des adversaires (fond rouge)" : src(l) === "card" ? "Tous vos adversaires (fond rouge)" : "Autre joueur (fond rouge)";
+    if (canSmart(l) && !gpReq && !vpReq && blockList[l.iNum] && blockList[l.iNum].otherbg) btn(SVG_PLAYER, obgTitle, function () { E.toggleSm(id, "obg"); }, l.obg, true);
+    // M€ « payable avec » (point 26)
+    if (k === "mc" && !inBoxOrReq) sel([["", "payable avec…"], ["steel", "(acier)"], ["titanium", "(titane)"], ["both", "(acier et titane)"]], (l._sm && l._sm.pay) || "", "Payable avec de l’acier et / ou du titane", function (v) { E.setSm(id, "pay", v); });
+    // Symbole sur l'icône (points 29 et 30) : cartes (badge, carte bleue…, coût minimal) et tuiles Cité (badge Espace).
+    var subOk = !l._inReq && !l._inVP && (src(l) === "card" || src(l) === "city" || src(l) === "empty");
+    if (subOk) btn("◉", "Symbole sur l’icône", function () { el._subOpen = !el._subOpen; el._key = ""; E.updateStepper(); }, !!(l._sm && (l._sm.sub || l._sm.cost)) || el._subOpen);
+    // Deux tuiles collées = adjacence (HydroSol, Martian Natural Mechanics), points 61 et 64.
+    var adjAct = !!(l._sm && (l._sm.adj === true || (l._sm.adj !== false && topRowOf(l) && !magnetOff())));
+    if (canSmart(l) && cat(l) === "tiles" && !inBoxOrReq && !l._inVP) btn("⬡⬡", "Collée à la tuile de gauche (adjacente)", function () { E.setSm(id, "adj", !adjAct); }, adjAct);
+    // Session 2, point 79 : tuile vide marquée d'un X = une de vos tuiles.
+    if (canSmart(l) && src(l) === "empty" && !l._inVP) btn("X", "Tuile vous appartenant (X dans la tuile)", function () { E.setSm(id, "own", !(l._sm && l._sm.own)); }, !!(l._sm && l._sm.own));
+    if (astBtnOk(l)) btn("✱", astsOf(l).length ? "Retirer l’astérisque" : "Ajouter une astérisque (puis choisir sa règle)", function () { E.toggleAst(id); }, astsOf(l).length > 0);
+    if (subOk && el._subOpen) {
+      var cur = subList(l);
+      function pick(v) { E.pickSub(id, v); }
+      function on(v) { return cur.indexOf(v) >= 0; }
+      var tabsRow = document.createElement("div"); tabsRow.className = "sm-row sm-tabs"; el.appendChild(tabsRow);
+      var row = document.createElement("div"); row.className = "sm-row"; el.appendChild(row);
+      if (src(l) !== "card") {
+        // Tuiles : seulement les symboles officiels (Espace sur une Cité, Lune sur une Cité ou une tuile vide), point 60.
+        host = row;
+        btn("Aucun", "Pas de symbole", function () { E.setSm(id, "sub", ""); }, !cur.length);
+        if (src(l) === "city") btn('<img src="tags/space.png" alt="">', "Badge Espace : cité dans l’espace", function () { E.setSm(id, "sub", on("space") ? "" : "space"); }, on("space"), true);
+        btn('<img src="tags/moon.png" alt="">', "Badge Lune : sur la Lune", function () { E.setSm(id, "sub", on("moon") ? "" : "moon"); }, on("moon"), true);
+      } else {
+        // Carte : 4 onglets, jusqu'à 2 symboles, reliés par « et » ou « ou » (point 43).
+        var tab = el._subTab || "tags";
+        host = tabsRow;
+        [["tags", "Badges"], ["res", "Ressources"], ["tiles", "Tuiles"], ["type", "Type de carte"]].forEach(function (tb) {
+          btn(tb[1], "Symboles : " + tb[1].toLowerCase(), function () { el._subTab = tb[0]; el._key = ""; E.updateStepper(); }, tab === tb[0]);
+        });
+        if (cur.length === 2) btn(l._sm.subOr ? "ou" : "et", "Deux symboles : « et » (les deux) ou « ou » (l’un ou l’autre, petit « / » entre eux)", function () { E.setSm(id, "subOr", !l._sm.subOr); }, true);
+        if (cur.length) btn("Aucun", "Retirer les symboles", function () { E.setSubs(id, []); });
+        host = row;
+        if (tab === "tags") {
+          SUB_TAGS.concat(["multitag"]).forEach(function (t) { btn('<img src="tags/' + t + '.png" alt="">', t === "multitag" ? "Badge différent" : "Carte avec un badge " + (TAG_FR[t] || t), function () { pick(t); }, on(t), true); });
+        } else if (tab === "res") {
+          SUB_RES.forEach(function (r) { var v = r === "floater" ? "floater" : "r:" + r; btn('<img src="resources/' + r + '.png" alt="">', "Carte avec un symbole " + (RES_FR[r] ? RES_FR[r][0] : r), function () { pick(v); }, on(v), true); });
+        } else if (tab === "tiles") {
+          SUB_TILES.forEach(function (t) { var v = "t:" + t; btn('<img src="tiles/' + t + '.png" alt="">', "Carte avec un symbole de tuile " + (TILE_FR[t] || "spéciale"), function () { pick(v); }, on(v), true); });
+        } else {
+          SUB_OTHER.filter(function (o) { return o[0] !== "floater" && o[0] !== "multitag"; }).forEach(function (o) {
+            var ic = o[0] === "blue" ? "🟦" : o[0] === "req" ? "▱" : o[0] === "event" ? '<img src="tags/event.png" alt="">' : "⊘";
+            btn(ic, o[1], function () { pick(o[0]); }, on(o[0]), true);
+          });
+          var cost = l._sm && l._sm.cost, le = !!(l._sm && l._sm.costLe);
+          btn("M€ ≥", "Carte ayant un coût de base de N M€ ou plus (petit M€ en haut à gauche)", function () { if (cost && !le) E.setSm(id, "cost", 0); else { E.setSm(id, "costLe", 0); if (!cost) E.setSm(id, "cost", 20); } }, !!cost && !le);
+          btn("M€ ≤", "Carte ayant un coût de base de N M€ ou moins (petit « ≤ » devant le M€)", function () { if (cost && le) { E.setSm(id, "cost", 0); E.setSm(id, "costLe", 0); } else { E.setSm(id, "costLe", true); if (!cost) E.setSm(id, "cost", 10); } }, !!cost && le);
+          if (cost) {
+            btn("◀", "Coût plus bas", function () { E.setSm(id, "cost", Math.max(1, cost - 1)); });
+            var cl = document.createElement("span"); cl.className = "sm-n"; cl.textContent = cost; row.appendChild(cl);
+            btn("▶", "Coût plus haut", function () { E.setSm(id, "cost", Math.min(99, cost + 1)); });
+          }
+        }
+      }
+    }
+  }
+  // Position : sous l'icône (ou sous sa boîte), à l'échelle du canvas affiché.
+  var cv = $("cmcanvas"), box = boxOf(l), r = box ? { x: box.x, y: box.y, w: box.width, h: box.height } : rectOf(l);
+  if (l._inReq) { var rb = reqBoxLayer(); if (rb) r = { x: l.x, y: rb.y, w: l.width, h: rb.height }; }
+  // Pixels CSS de la carte SANS le zoom (le zoom s'applique aussi à la barre) : session 2, point 12.
+  var sc = (cv.offsetWidth || cv.width) / cv.width;
+  el.style.display = "flex";
+  var cx = cv.offsetLeft + (r.x + r.w / 2) * sc, ty = cv.offsetTop + (r.y + r.h) * sc + 8;
+  el.style.left = Math.round(cx - el.offsetWidth / 2) + "px"; el.style.top = Math.round(ty) + "px";
+};

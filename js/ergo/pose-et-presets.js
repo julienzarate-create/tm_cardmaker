@@ -1,0 +1,558 @@
+"use strict";
+// ---------- Crochets appelés par l'éditeur ----------
+// Aimant coupé : une icône cliquée dans la barre latérale arrive au milieu de la zone grise (en cascade), sans rien ranger.
+function magnetPlace(id, layer, b) {
+  var c = b.putUnder;
+  if (!BODY_CATS[c] && c !== "tags") return false;
+  if (c === "misc" && (b.src === "effect" || b.src === "corp_tag_holder")) return false;
+  if (!layer.width) layer.width = 92; if (!layer.height) layer.height = 92;
+  if (c === "tags") { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
+  if (!layer._defW) { layer._defW = layer.width; layer._defH = layer.height; }
+  if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer.width = smartWidth(layer); }
+  layer._auto = false;
+  if (E.dropping) return true;   // glissée depuis la barre latérale : elle reste où on la lâche
+  var z = bodyZone(), k = (E._magN = ((E._magN || 0) + 1) % 8);
+  layer.x = Math.round(413 - layer.width / 2 + k * 18); layer.y = Math.round(z.topCenter + 20 + k * 18);
+  layer._auto = false;
+  return true;
+}
+E.afterAddBlock = function (id, layer, b) {
+  if (E.quiet || !b) return;
+  if (magnetOff() && vertical() && magnetPlace(id, layer, b)) return;
+  var prevSel = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null;
+  // « / » cliqué juste après une boîte de production (ou une de ses icônes) : il va dans la boîte (point 5).
+  if (b.putUnder === "misc" && b.src === "bar" && vertical() && !E.dropping) {
+    var sbox = prevSel ? (prevSel.type === "production" ? prevSel : boxOf(prevSel)) : null;
+    if (sbox) { slashInto(sbox, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos", id); return; }
+  }
+  // Astérisque : il se colle à l'icône qu'on vient de poser (point 16).
+  if (b.putUnder === "misc" && b.src === "asterisc" && vertical()) { if (!E.dropping) attachAsterisk(id, prevSel); return; }
+  // Pastille PV sélectionnée : l'icône cliquée va dans le rond (« 1 PV par … », point 49).
+  if (canSmart(layer) && prevSel && vertical() && !E.dropping && !prevSel._inReq && (prevSel._inVP || (cat(prevSel) === "VPs" && prevSel === vpLayer()))) {
+    if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
+  }
+  // Prérequis : clic sur une icône juste après avoir choisi un prérequis (ou une de ses icônes), ou mode « Prérequis » du panneau.
+  if (canReq(layer) && vertical() && !E.dropping && (clickMode(b.putUnder) === "req" || (prevSel && (prevSel._inReq || (cat(prevSel) === "requisites" && src(prevSel) !== "normal") || prevSel.role === "req")))) {
+    if (!reqBoxLayer()) { E.quiet = true; addBlock(idxOf("requisites", "min_medium")); E.quiet = false; E.afterAddBlockCore(lastLayerIdCore(), L(lastLayerIdCore()), blockList[idxOf("requisites", "min_medium")]); }
+    if (canSmart(layer)) ensureSm(layer);
+    putInReq(id); E.refreshTexts(); fixDescription(); return;
+  }
+  // Flèche, deux-points ou icône d'une rangée d'action / d'effet sélectionnée : l'icône cliquée va juste après, dans la rangée.
+  // « = » cliqué quand les deux-points d'un effet sont sélectionnés : il les remplace (point 31).
+  if (b.putUnder === "misc" && b.src === "equals" && prevSel && cat(prevSel) === "misc" && src(prevSel) === "colon" && vertical() && !E.dropping) {
+    layer.width = 46; layer.height = 30; layer.x = Math.round(prevSel.x + prevSel.width / 2 - 23); layer.y = Math.round(prevSel.y + prevSel.height / 2 - 15); layer._auto = false;
+    var pid = idOf(prevSel); removeLayer(pid); E.layoutTopRows(); E.refreshTexts(); fixDescription(); return;
+  }
+  // Une boîte de production (ou une de ses icônes) est sélectionnée : la ressource va dedans, même dans une rangée du haut.
+  if (canSmart(layer) && prevSel && !E.dropping && vertical()) {
+    var pbox0 = prevSel.type === "production" ? prevSel : boxOf(prevSel);
+    if (pbox0) {
+      ensureSm(layer); if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
+      joinProd(id, pbox0, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos");
+      E.refreshTexts(); if (topRowOf(pbox0)) E.layoutTopRows(); fixDescription(); return;
+    }
+  }
+  if ((canSmart(layer) || isOrL(layer)) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
+    var isAnchor = cat(prevSel) === "misc" && (src(prevSel) === "arrow" || src(prevSel) === "colon" || src(prevSel) === "equals");
+    var rowOfPrev = isAnchor ? null : topRowOf(prevSel);
+    var anc = isAnchor ? prevSel : rowOfPrev ? rowOfPrev.a : null;
+    if (anc) {
+      ensureSm(layer); if (!layer.width) layer.width = 80; if (!layer.height) layer.height = 80;
+      // À gauche de la flèche, l'icône reste à gauche (juste après celle sélectionnée) ; sinon elle suit à droite.
+      var onLeft = rowOfPrev && rowOfPrev.left.indexOf(prevSel) >= 0;
+      if (onLeft && !isOrL(layer) && prevSel.height) { layer.height = Math.round(prevSel.height); layer.width = smartWidth(layer); }
+      layer.x = Math.round(onLeft ? prevSel.x + 1 : prevSel.x + prevSel.width + 1); layer.y = Math.round(anc.y + anc.height / 2 - layer.height / 2); layer._auto = false;
+      if (rowOfPrev && !onLeft) layer._rowA = uidOf(anc);
+      if (isOrL(layer)) { if (onLeft) layer.x = Math.round(prevSel.x + prevSel.width + 1); layer._zone = { k: uidOf(anc), s: onLeft ? "L" : "R" }; orToMiddle(layer); }
+      E.layoutTopRows(); E.refreshTexts(); E.layoutTopRows(); fixDescription(); return;
+    }
+  }
+  if (canSmart(layer)) {
+    ensureSm(layer);
+    // Une boîte de production (ou une de ses icônes) est sélectionnée : la ressource cliquée va dedans.
+    var pbox = prevSel ? (prevSel.type === "production" ? prevSel : boxOf(prevSel)) : null;
+    if (pbox && !E.dropping && vertical()) {
+      if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
+      joinProd(id, pbox, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos");
+      E.refreshTexts(); fixDescription(); return;
+    }
+  }
+  // « OU » cliqué avec une icône du corps sélectionnée : il se range juste après elle, dans sa rangée (point 54).
+  if (b.putUnder === "misc" && b.src === "or" && prevSel && stillAuto(prevSel) && vertical() && !E.dropping) moveAbove(id, idOf(prevSel));
+  E.afterAddBlockCore(id, layer, b);
+  if (!E.dropping) E.refreshTexts();
+};
+E.afterAddBlockCore = function (id, layer, b) {
+  var c = b.putUnder;
+  if (b.caGradient) { fitGradient(layer); orderGradients(); return; }
+  if (c === "requisites" && vertical() && (b.src === "max_big" || b.src === "min_medium")) {
+    arrangeReq(); return;
+  }
+  // « Sans prérequis » : la case disparaît, ses icônes et son texte aussi (point 21).
+  if (c === "requisites" && b.src === "normal") { clearReq(); return; }
+  if (!vertical()) {
+    // Prélude / corporation : les badges vont aussi dans la première place libre de leur modèle.
+    if (c === "tags" && !E.dropping) {
+      var suf = E.templateName() === "corporation" ? " (Corp)" : " (Prel)";
+      var slots = blockDefaults.tags.filter(function (x) { return x.label && x.label.indexOf(suf) > 0; });
+      for (var si = 0; si < slots.length; si++) {
+        var sl = slots[si], used = ids().some(function (i2) { var o = L(i2); return i2 !== id && cat(o) === "tags" && Math.abs(o.x - sl.x) < 40 && Math.abs(o.y - sl.y) < 40; });
+        if (!used) { layer.x = sl.x; layer.y = sl.y; layer.width = sl.width; layer.height = sl.height; layer._appliedPreset = sl.label; break; }
+      }
+    }
+    return;
+  }
+  if (c === "VPs") { handleVPChange(true); return; }
+  if (E.dropping) return;   // la position est choisie au moment du dépôt (afterDrop)
+  if (c === "tags") {
+    var k = tagMode === "top" ? freeTagSlot(id) : -1;
+    if (k >= 0) { putTagInSlot(layer, k); return; }
+    layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL;
+    placeInBody(id); fixDescription(); return;
+  }
+  if (!BODY_CATS[c]) return;
+  if (c === "misc" && (b.src === "effect" || b.src === "corp_tag_holder")) return;
+  // « OU » : taille officielle, ~45 % de la hauteur d'une icône (point 54).
+  if (c === "misc" && b.src === "or") { var of0 = bodyF(); layer._defH = 41; layer._defW = Math.round(41 * 61 / 38); layer.height = Math.round(41 * of0); layer.width = Math.round(layer._defW * of0); }
+  if (!layer._defW && layer.width && layer.height) { layer._defW = layer.width; layer._defH = layer.height; }
+  placeInBody(id);
+  autoAsteriskFor(id);
+  fixDescription();
+};
+function clearReq() {
+  ids().forEach(function (id) {
+    var l = L(id); if (!l) return;
+    if (l._inReq || l.role === "req") {
+      if (l.type === "production") members(l).forEach(function (m) { removeLayer(m); });
+      astsOf(l).forEach(function (a) { removeLayer(idOf(a)); });
+      removeLayer(id);
+    }
+  });
+}
+E.afterDrop = function (id, layer, x, y) {
+  if (E.quiet || !layer) return;
+  if (magnetOff()) { E.hover = null; if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer._auto = false; } return; }   // aimant coupé : l'icône reste où on la lâche
+  var c = cat(layer);
+  E.hover = null;
+  if (c === "VPs" && !(canReq(layer) && inBox(reqBoxLayer(), x, y))) return;
+  if (c === "misc" && src(layer) === "bar" && prodBoxAt(x, y)) { var bx0 = prodBoxAt(x, y); slashInto(bx0, rowAt(bx0, y), id); E.refreshTexts(); fixDescription(); return; }
+  if (c === "misc" && src(layer) === "asterisc") { attachAsterisk(id, nearestIcon(x, y, id), true); E.refreshTexts(); fixDescription(); return; }
+  if (canSmart(layer) && inVPCircle(x, y) && !inBox(reqBoxLayer(), x, y) && !prodBoxAt(x, y)) { setInVP(id); E.refreshTexts(); fixDescription(); return; }
+  var pb = canSmart(layer) ? prodBoxAt(x, y) : null;
+  // Case d'un lien (« / », flèche, deux-points, « = », « OU ») : l'icône y est rangée (session 3, points 87-88).
+  if (!pb && !(canReq(layer) && inBox(reqBoxLayer(), x, y)) && !(c === "tags" && inTagZone(x, y)) && zoneItem(layer)) {
+    if (c === "tags" && !layer._defW) { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
+    ensureSm(layer);
+    if (zoneDrop(id, x, y)) { E.refreshTexts(); fixDescription(); return; }
+  }
+  if (pb) {
+    // Lâchée en haut de la boîte : baisse de production ; en bas : hausse.
+    if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
+    joinProd(id, pb, rowAt(pb, y));
+  } else if (canReq(layer) && inBox(reqBoxLayer(), x, y)) {
+    putInReq(id);
+    if (c === "VPs") handleVPChange(true);
+    // L'icône déposée dans l'encadré est sélectionnée : sa barre ◀ ▶ apparaît tout de suite (point 14).
+    if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) {} }, 0); }
+  } else if (c === "tags" && inTagZone(x, y)) {
+    var k = freeTagSlot(id); if (k < 0) k = 0;
+    putTagInSlot(layer, k);
+  } else {
+    if (c === "tags") {
+      // Badge déposé dans le texte : petite taille, là où on le lâche.
+      layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL;
+      layer.x = Math.round(x - TAG_SMALL / 2); layer.y = Math.round(y - TAG_SMALL / 2);
+    }
+    // Zone du haut d'une carte bleue : l'icône s'aligne sur la flèche (ou les deux-points).
+    // Avec deux rangées (action + effet…), c'est la flèche ou les deux-points les plus proches.
+    var tpl = E.templateName(), bt = BLUE_TOP[tpl], anchor = null;
+    ids().forEach(function (aid) {
+      var a = L(aid); if (cat(a) !== "misc" || (src(a) !== "arrow" && src(a) !== "colon")) return;
+      if (!anchor || Math.abs(a.y + a.height / 2 - y) < Math.abs(anchor.y + anchor.height / 2 - y)) anchor = a;
+    });
+    if (bt && anchor && y >= bt[0] && y <= bt[1]) {
+      layer.y = Math.round(anchor.y + anchor.height / 2 - layer.height / 2);
+      if (canSmart(layer)) ensureSm(layer);
+      E.refreshTexts(); E.layoutTopRows(); fixDescription(); return;
+    }
+  }
+  E.refreshTexts();
+  fixDescription();
+};
+// Icône de la case de prérequis ou astérisque sous la souris (prioritaires sur un texte posé par-dessus).
+E.iconAt = function (x, y) {
+  var list = ids(), out = null;
+  for (var i = list.length - 1; i >= 0 && !out; i--) {
+    var l = L(list[i]); if (!l || l.locked || l.type === "text") continue;
+    if (!(isAst(l) || (l._inReq && (isIcon(l) || l.type === "production")))) continue;
+    var r = rectOf(l); if (x >= r.x - 2 && x <= r.x + r.w + 2 && y >= r.y - 2 && y <= r.y + r.h + 2) out = list[i];
+  }
+  return out;
+};
+// Icône à laquelle une astérisque est collée (pour déplacer l'ensemble).
+E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = astTarget(a); return t ? idOf(t) : null; };
+E.afterMove = function (id) {
+  var l = L(id); if (!l || E.quiet) return;
+  if (magnetOff()) { E.hover = null; if (l._auto) l._auto = false; followAsterisks(); return; }
+  // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
+  if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
+    var fR = bodyF(); l._defW = Math.round(l.width / fR); l._defH = Math.round(l.height / fR); delete l._natW; delete l._natH;
+  }
+  E.hover = null;
+  var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2, rb = reqBoxLayer();
+  if (l.type === "production") {
+    sid(l);
+    if (rb && inBox(rb, cx, cy)) { if (!l._inReq) { l._inReq = true; l._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); } arrangeReq(); }
+    else if (l._inReq) { l._inReq = false; arrangeProd(l); followBox(l); arrangeReq(); }
+    E.refreshTexts(); return;
+  }
+  if (cat(l) === "misc" && src(l) === "bar" && prodBoxAt(cx, cy)) { var bb = prodBoxAt(cx, cy); slashInto(bb, rowAt(bb, cy), id); E.refreshTexts(); return; }
+  if (l._ast) { followAsterisks(); E.refreshTexts(); return; }   // l'astérisque ne se détache pas de son icône (point 9)
+  // Icône glissée dans la pastille PV (ou sortie de la pastille), point 49.
+  if (canSmart(l) && !boxOf(l) && !l._inReq && !(typeof resizeHandle !== "undefined" && resizeHandle)) {
+    if (inVPCircle(cx, cy) && !prodBoxAt(cx, cy)) { setInVP(id); followAsterisks(); E.refreshTexts(); fixDescription(); return; }
+    if (l._inVP) { delete l._inVP; l.height = Math.max(l.height, 60); l.width = smartWidth(l); }
+  }
+  if (isOrL(l) && !(typeof resizeHandle !== "undefined" && resizeHandle) && BLUE_TOP[E.templateName()] && orDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
+  var pb = canSmart(l) ? prodBoxAt(cx, cy) : null;
+  if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && !(canReq(l) && inBox(rb, cx, cy)) && !(cat(l) === "tags" && inTagZone(cx, cy)) && zoneItem(l) && !boxOf(l)) {
+    if (zoneDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
+  }
+  if (pb && boxOf(l) === pb) {
+    var row = rowAt(pb, cy);
+    if ((l._sm.row === "neg" ? "neg" : "pos") !== row) joinProd(id, pb, row);
+    else { perFromDrop(pb, l, r); arrangeProd(pb); }   // remise en place (le badge s'accroche à la ressource à sa gauche)
+    if (pb._inReq) arrangeReq();
+  } else if (pb) { joinProd(id, pb, rowAt(pb, cy)); perFromDrop(pb, l, r); arrangeProd(pb); }
+  else if (boxOf(l)) leaveProd(l);
+  else if (canReq(l) && inBox(rb, cx, cy)) putInReq(id);
+  else if (cat(l) === "tags" && inTagZone(cx, cy)) { var k = freeTagSlot(id); if (k >= 0) putTagInSlot(l, k); }
+  else if (l._inReq) { l._inReq = false; arrangeReq(); }
+  if (cat(l) === "VPs") { E.layoutFlavor(); }
+  E.refreshTexts();
+  // Rangée d'action / d'effet : l'icône déplacée (ou la flèche) se recale, la rangée reste centrée (point 11).
+  if (BLUE_TOP[E.templateName()] && (topRowOf(l) || (cat(l) === "misc" && (src(l) === "arrow" || src(l) === "colon" || src(l) === "equals" || src(l) === "or")))) {
+    // Déplacée à la main : elle reste où on l'a lâchée (pas d'aimantation) jusqu'au prochain « Harmoniser » (point 46).
+    if (!(typeof resizeHandle !== "undefined" && resizeHandle)) l._man = true;
+    E.layoutTopRows();
+  }
+  followAsterisks();
+};
+E.afterDelete = function () {
+  if (E.quiet) return;
+  // Boîte supprimée : ses icônes partent avec elle. Icône supprimée : la boîte se recale.
+  var sids = {};
+  ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid) sids[b._sid] = b; });
+  ids().forEach(function (id) { var l = L(id); if (l && l._sm && l._sm.g && !sids[l._sm.g]) removeLayer(id); });
+  Object.keys(sids).forEach(function (k) { arrangeProd(sids[k]); });
+  if (magnetOff()) return;
+  handleVPChange();
+  // Pastille PV supprimée : ses icônes redeviennent des icônes du texte.
+  if (!vpLayer()) vpIcons().forEach(function (l) { delete l._inVP; l.height = 92; l.width = smartWidth(l); l._auto = true; l._ax = l.x; l._ay = l.y; });
+  relayoutAuto();
+  if (reqTextLayer() && !reqBoxLayer()) { /* case supprimée : on garde le texte, l'utilisateur décide */ }
+  else arrangeReq();
+  // Icône supprimée : son astérisque part avec elle.
+  ids().forEach(function (id) { var a = L(id); if (isAst(a) && a._ast && a._ast.t && !astTarget(a)) removeLayer(id); });
+  // Astérisque supprimée : l'icône redevient normale (Cité dans l'espace -> Cité…), session 2 point 5.
+  ids().forEach(function (id) { var t = L(id); if (t && t._astRule && !astsOf(t).length) { astRemoved(t, t._astRule); delete t._astRule; reflowFor(t); } });
+  E.refreshTexts();
+  if (BLUE_TOP[E.templateName()]) E.layoutTopRows();
+  fixDescription();
+};
+E.afterPreset = function (id, dName, preset) {
+  var l = L(id); if (!l) return;
+  if (dName === "text" && preset.font === "Pagella" && preset.style === "normal" && preset.height === 28 && preset.x === undefined) {
+    l.role = "description"; setName(id, ROLE_NAMES.description);
+    E.autoDescription(id);
+  } else if (dName === "line") {
+    var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl) return;
+    var withVP = preset.x !== 254, two = preset.y < 1000;
+    fl.justify = "center";
+    if (withVP) { fl.x = Math.round(l.x + l.len / 2); fl.width = Math.max(300, 569 - 100); }
+    else { fl.x = 413; fl.width = 600; }
+    fl.y = two ? FLAVOR_Y - (fl.height + (fl.lineSpace || 0)) : FLAVOR_Y;
+  }
+};
+E.onSelect = function (id, layer) {
+  var old = $("ergo-auto-btns"); if (old) old.remove();
+  if (layer && layer.type === "production") { prodPanel(id, layer); return; }
+  if (!layer || layer.type !== "text" || !vertical()) return;
+  var role = guessRole(layer), r = roles();
+  if (id === r.description) role = "description";
+  if (role !== "description" && role !== "flavor" && role !== "req") return;
+  var div = document.createElement("div");
+  div.id = "ergo-auto-btns";
+  div.style.cssText = "display:flex;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
+  var b = document.createElement("button");
+  b.className = "btn btn-p"; b.style.flex = "1";
+  b.innerText = "✨ Réglage auto";
+  b.title = role === "description" ? "Place la description dans l’espace libre, sans toucher les icônes ni la pastille PV"
+    : role === "flavor" ? "Recentre le texte d’ambiance et sa ligne (décalés à gauche s’il y a des PV)" : "Range le texte et les icônes dans la case du prérequis";
+  b.onclick = function (ev) {
+    ev.stopPropagation();
+    E._explicit++;
+    try {
+    if (role === "description") {
+      // Réécrit la description d'après les icônes de la carte, puis la place.
+      var gen = E.generateDescription();
+      if (gen) { layer.data = gen; layer._autoText = gen; }
+      E.refreshTexts(true);
+      E.autoDescription(id);
+    }
+    else if (role === "flavor") E.layoutFlavor();
+    else arrangeReq();
+    } finally { E._explicit--; }
+    ["x", "y", "width"].forEach(function (k) { var el = $("input" + k); if (el && layer[k] !== undefined) el.value = Math.round(layer[k]); });
+    var hEl = $("inputheight"); if (hEl) hEl.value = layer.height;
+    drawProject(); saveToHistory();
+  };
+  div.appendChild(b);
+  domParams.insertBefore(div, domParams.firstChild);
+};
+E.afterStart = function (name) {
+  var base = aLayers.dragdropdiv0; if (base) base._ergoVP = false;
+  var r = roles();
+  ["description", "flavor", "effect", "title", "cost", "fanmade"].forEach(function (k) { if (r[k]) L(r[k]).role = k; });
+  refreshNames();
+  if (!E.quiet && r.description && vertical()) E.autoDescription(r.description, true);
+  deselectAll();
+  drawProject();
+};
+E.afterImport = function () {
+  var base = aLayers.dragdropdiv0; if (base) base._ergoVP = !!vpLayer();
+  refreshNames(); deselectAll(); drawProject();
+};
+
+// ---------- Changement de modèle : tout se réorganise (point 16) ----------
+E.afterSwap = function (oldTpl, newTpl) {
+  if (magnetOff()) { refreshNames(); return; }
+  if (!vertical() || !BODY_TOP[oldTpl] || !BODY_TOP[newTpl]) { refreshNames(); return; }
+  var dy = BODY_TOP[newTpl] - BODY_TOP[oldTpl];
+  var r = roles(), keep = {};
+  ["description", "flavor", "line", "fanmade", "cost", "title", "frame", "reqBox"].forEach(function (k) { if (r[k]) keep[r[k]] = 1; });
+  var oldBT = BODY_TOP[oldTpl], oldBlue = BLUE_TOP[oldTpl], newBlue = BLUE_TOP[newTpl];
+  var moved = [];
+  ids().forEach(function (id) {
+    var l = L(id);
+    if (!l || keep[id] || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || l._inReq || l.role === "req") return;
+    var c = cat(l);
+    if (c === "templates" || c === "VPs" || c === "icons_extensions" || c === "requisites") return;
+    var rc = rectOf(l); if (!rc) return;
+    if (rc.y < 200) return;  // badges du haut
+    var cy = rc.y + rc.h / 2;
+    if (cy >= oldBT - 10 && cy < 1000) {          // zone grise du bas : suit le haut de la zone
+      l.y = Math.round(l.y + dy); if (l._auto) { l._ay = l.y; l._ax = l.x; } moved.push(id);
+    } else if (oldBlue && cy >= oldBlue[0] && cy <= oldBlue[1] && !newBlue) {
+      // Bleue -> verte/rouge : les icônes d'action descendent dans la zone du texte.
+      l.y = Math.round(l.y + (BODY_TOP[newTpl] + 42 - oldBlue[0])); moved.push(id);
+      if (l.type === "block") { l._auto = true; l._ax = l.x; l._ay = l.y; }
+    }
+  });
+  // Si la zone a rétréci, les icônes déplacées se resserrent (jusqu'à 60 %) pour laisser de la place au texte.
+  var z = bodyZone(), u = unionRect(moved);
+  if (u && u.y1 > z.bottom - 40) {
+    var f = Math.max(0.6, (z.bottom - 40 - u.y) / u.h);
+    moved.forEach(function (id) {
+      var l = L(id);
+      l.x = Math.round(413 + (l.x - 413) * f); l.y = Math.round(u.y + (l.y - u.y) * f);
+      if (l.type !== "text") { l.width = Math.round(l.width * f); l.height = Math.round(l.height * f); }
+      else l.height = Math.max(14, Math.round(l.height * f));
+      if (l._auto) { l._ax = l.x; l._ay = l.y; }
+    });
+  }
+  relayoutAuto();
+  // Illustration et gradient suivent la nouvelle fenêtre.
+  var ow = ART[oldTpl], nw = ART[newTpl];
+  ids().forEach(function (id) {
+    var l = L(id);
+    if (isGradient(l)) fitGradient(l);
+    else if (isImage(l) && ow && nw && Math.abs(l.x - ow[0]) < 40 && Math.abs(l.y - ow[1]) < 40 && Math.abs(l.width - (ow[2] - ow[0])) < 60) fitImageToArt(l, nw);
+  });
+  orderGradients();
+  if (r.description) E.autoDescription(r.description, true);
+  E.layoutFlavor();
+  refreshNames();
+};
+
+// ---------- Textes prêts à l'emploi (point 19) ----------
+E.addReadyText = function (kind) {
+  if (!Object.keys(aLayers).length) return;
+  var r = roles(), l, id;
+  if (kind === "description") {
+    if (r.description) { E.autoDescription(r.description); selectId(r.description); drawProject(); saveToHistory(); return; }
+    l = addTextBox(t("default_description"));
+    l.font = "Pagella"; l.style = "normal"; l.weight = "normal"; l.height = 28; l.lineSpace = 4; l.color = "#000000"; l.role = "description";
+    id = idOf(l); setName(id, ROLE_NAMES.description);
+    E.autoDescription(id);
+  } else if (kind === "effect") {
+    l = addTextBox(t("default_effect_action"));
+    l.font = "Pagella"; l.style = "normal"; l.weight = "normal"; l.height = 28; l.lineSpace = 4; l.color = "#000000"; l.justify = "center"; l.role = "effect";
+    id = idOf(l); setName(id, ROLE_NAMES.effect);
+    var bt = BLUE_TOP[E.templateName()], anchor = r.arrow ? L(r.arrow) : r.colon ? L(r.colon) : null;
+    if (bt) {
+      // Carte bleue : sous la rangée action / effet, dans la zone du haut.
+      l.x = 413; l.width = 640; l.y = Math.round(anchor ? anchor.y + anchor.height + 38 : bt[1] - 20);
+    } else {
+      // Sous les icônes déjà posées, puis la description se range dessous.
+      var ob = unionRect(obstacleIds([id, r.description].filter(Boolean))), zz = bodyZone();
+      l.x = 413; l.width = 640; l.y = Math.round((ob ? ob.y1 + 12 : zz.topCenter) + l.height * 0.75);
+      if (r.description) E.autoDescription(r.description, true);
+    }
+  } else if (kind === "flavor") {
+    if (r.flavor) { E.layoutFlavor(); selectId(r.flavor); drawProject(); saveToHistory(); return; }
+    l = addTextBox(t("default_flavor"));
+    l.font = "Pagella"; l.style = "italic"; l.weight = "bold"; l.height = 22; l.lineSpace = 4; l.color = "#000000"; l.justify = "center"; l.role = "flavor";
+    id = idOf(l); setName(id, ROLE_NAMES.flavor);
+    if (!r.line) addLine();
+    E.layoutFlavor(); fixDescription();
+  } else if (kind === "req") {
+    if (!reqBoxLayer()) addBlock(idxOf("requisites", "min_medium"));
+    l = ensureReqText(); id = idOf(l);
+    arrangeReq();
+  }
+  if (id) { deselectAll(); selectId(id); }
+  drawProject(); saveToHistory();
+};
+
+// ---------- Presets de cartes sur l'accueil (point 1) ----------
+var PRESETS = [
+  { group: "Verte", items: [
+    { tpl: "green_normal", name: "Standard", sub: "classique" },
+    { tpl: "green_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
+    { tpl: "green_big_bottom", name: "Grand texte", sub: "petite illustration" },
+    { tpl: "green_small_bottom", name: "Grande image", sub: "petit texte" } ] },
+  { group: "Bleue", items: [
+    { tpl: "blue_normal", name: "Action", sub: "flèche rouge" },
+    { tpl: "blue_normal", name: "Effet", sub: "deux-points", colon: true },
+    { tpl: "blue_normal", name: "Action + PV", sub: "flèche + pastille", vp: true },
+    { tpl: "blue_normal", name: "Effet + PV", sub: "deux-points + pastille", colon: true, vp: true },
+    { tpl: "blue_big_top", name: "Action + Effet", sub: "flèche puis deux-points", dual: "ae" },
+    { tpl: "blue_big_top", name: "Deux actions", sub: "flèche OU flèche", dual: "aa" },
+    { tpl: "blue_big_top", name: "Deux effets", sub: "deux-points ×2", dual: "ee" } ] },
+  { group: "Rouge", items: [
+    { tpl: "red_normal", name: "Standard", sub: "événement" },
+    { tpl: "red_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
+    { tpl: "red_small_bottom", name: "Grande image", sub: "petit texte" } ] },
+  { group: "Autres", items: [
+    { tpl: "prelude", name: "Prélude", sub: "horizontale", horiz: true },
+    { tpl: "corporation", name: "Corporation", sub: "horizontale", horiz: true } ] }
+];
+E.startPreset = function (p) {
+  startTemplate(p.tpl);
+  if (!vertical()) return;
+  var r = roles();
+  if (p.colon && r.arrow) {
+    var a = L(r.arrow), ci = idxOf("misc", "colon");
+    if (ci >= 0) {
+      E.quiet = true; var c = addBlock(ci); E.quiet = false;
+      var cw = 11, ch = 55;
+      c.width = cw; c.height = ch; c.x = Math.round(a.x + a.width / 2 - cw / 2); c.y = Math.round(a.y + a.height / 2 - ch / 2);
+      c.locked = a.locked; c._appliedPreset = "Colon";
+      var div = $(r.arrow); if (domParams.parentNode === div) div.removeChild(domParams);
+      delete aLayers[r.arrow]; div.parentNode.removeChild(div);
+    }
+    if (r.effect) L(r.effect).data = "Effet : lorsque… (texte de l’effet)";
+  }
+  if (p.dual) dualTop(p.dual, r);
+  // Cartes bleues : zone du bas plus petite, texte d'exemple plus court pour qu'il tienne tout de suite.
+  if (BLUE_TOP[p.tpl] && r.description) L(r.description).data = "Description de carte (effet immédiat éventuel).";
+  if (p.vp) {
+    E.quiet = true;
+    addBlock(idxOf("VPs", "blank"));
+    addBlock(idxOf("VPs", "1"));
+    E.quiet = false;
+    handleVPChange(true);
+  }
+  if (r.description && aLayers[r.description]) E.autoDescription(r.description, true);
+  refreshNames();
+  deselectAll();
+  drawProject();
+  undoHistory = []; undoIndex = -1;
+  saveToHistory();
+};
+// Deux rangées dans la zone du haut d'une carte bleue (Dirigibles, Titan Floating Launch-Pad, Advanced Alloys…).
+var DUAL_Y = { row1: 262, row2: 398, text1: 352, text2: 488, or: 349, row2or: 372, textOr: 466 };
+function addAnchor(kind, y, like) {
+  var i = idxOf("misc", kind); if (i < 0) return null;
+  E.quiet = true; var a = addBlock(i); E.quiet = false;
+  var w = kind === "arrow" ? 116 : 11;
+  a.width = w; a.height = 55; a.x = Math.round(413 - w / 2); a.y = y; a._appliedPreset = kind === "arrow" ? "Arrow" : "Colon";
+  if (like) a.locked = like.locked;
+  return a;
+}
+function addTopText(data, y, role, model) {
+  var t2 = addTextBox(data);
+  ["font", "style", "weight", "color", "lineSpace"].forEach(function (k) { if (model && model[k] !== undefined) t2[k] = model[k]; });
+  t2.font = t2.font || "Pagella"; t2.height = (model && model.height) || 22; t2.justify = "center"; t2.x = 413; t2.width = 640; t2.y = y; t2.role = role;
+  setName(idOf(t2), ROLE_NAMES[role] || "Texte");
+  return t2;
+}
+function dualTop(kind, r) {
+  var arrow = r.arrow ? L(r.arrow) : null, tx = r.effect ? L(r.effect) : null;
+  if (!arrow || !tx) return;
+  tx.role = "effect"; tx.x = 413; tx.width = 640;
+  if (kind === "ee") { addAnchor("colon", DUAL_Y.row1, arrow); removeLayer(r.arrow); arrow = null; }
+  else { arrow.x = Math.round(413 - arrow.width / 2); arrow.y = DUAL_Y.row1; }
+  if (kind === "aa") {
+    // « OU » en gras officiel, en début de deuxième ligne (session 2, point 27).
+    var a2 = addAnchor("arrow", DUAL_Y.row2or, arrow), oi = idxOf("misc", "or");
+    if (oi >= 0 && a2) {
+      E.quiet = true; var or = addBlock(oi); E.quiet = false;
+      or.height = 36; or.width = 58; or.x = a2.x - 90; or.y = Math.round(a2.y + a2.height / 2 - 18); or._auto = false; or._lead = true;
+      if (arrow) or.locked = arrow.locked;
+    }
+    tx.y = DUAL_Y.textOr; tx.data = "Action : … OU … (texte de l’action)";
+  } else {
+    addAnchor(kind === "ae" || kind === "ee" ? "colon" : "arrow", DUAL_Y.row2, arrow || tx);
+    tx.y = DUAL_Y.text1; tx.data = kind === "ee" ? "Effet : … (texte de l’effet)" : "Action : … (texte de l’action)";
+    addTopText("Effet : … (texte de l’effet)", DUAL_Y.text2, "effect2", tx);
+  }
+}
+function drawThumb(cv, p) {
+  var ctx = cv.getContext("2d"), W = cv.width, H = cv.height, s = W / (p.horiz ? 1126 : 826);
+  var parts = [["templates/" + p.tpl + ".png", 0, 0, p.horiz ? 1126 : 826, p.horiz ? 826 : 1126]];
+  if (p.vp) { parts.push(["VPs/blank.png", 542, 836, 223, 223]); parts.push(["VPs/1.png", 542, 836, 223, 223]); }
+  if (p.dual) {
+    var A = ["misc/arrow.png", 355, 0, 116, 55], C = ["misc/colon.png", 408, 0, 11, 55];
+    var r1 = (p.dual === "ee" ? C : A).slice(), r2 = (p.dual === "aa" ? A : C).slice();
+    r1[2] = DUAL_Y.row1; r2[2] = p.dual === "aa" ? DUAL_Y.row2or : DUAL_Y.row2;
+    parts.push(r1); parts.push(r2);
+  } else if (/^blue/.test(p.tpl)) parts.push(p.colon ? ["misc/colon.png", 408, 265, 11, 55] : ["misc/arrow.png", 355, 265, 116, 55]);
+  var imgs = parts.map(function (pt) { var im = new Image(); im.src = pt[0]; return im; }), left = imgs.length;
+  function paint() {
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+    parts.forEach(function (pt, i) {
+      if (!imgs[i].complete || !imgs[i].naturalWidth) return;
+      // Ligne + texte d'ambiance (gris) pour montrer le décalage avec PV.
+      ctx.drawImage(imgs[i], pt[1] * s, pt[2] * s, pt[3] * s, pt[4] * s);
+    });
+    if (!p.horiz) {
+      ctx.fillStyle = "#555"; var fx = p.vp ? 334 : 413;
+      ctx.fillRect((fx - 166) * s, 1012 * s, 333 * s, Math.max(1, 3 * s));
+      ctx.fillRect((fx - 120) * s, 1026 * s, 240 * s, Math.max(1, 8 * s));
+    }
+  }
+  imgs.forEach(function (im) { im.onload = im.onerror = function () { if (--left <= 0) paint(); }; });
+}
+E.renderHome = function () {
+  var host = $("tpl-presets"); if (!host) return;
+  host.innerHTML = "";
+  PRESETS.forEach(function (g) {
+    var row = document.createElement("div"); row.className = "tpl-group";
+    var nm = document.createElement("div"); nm.className = "tpl-group-name"; nm.textContent = g.group;
+    var cards = document.createElement("div"); cards.className = "tpl-group-cards";
+    g.items.forEach(function (p) {
+      var card = document.createElement("div"); card.className = "tpl-card";
+      card.onclick = function () { E.startPreset(p); };
+      var th = document.createElement("div"); th.className = "tpl-thumb" + (p.horiz ? " horiz" : "");
+      var cv = document.createElement("canvas"); cv.width = p.horiz ? 170 : 124; cv.height = p.horiz ? 124 : 170;
+      th.appendChild(cv); drawThumb(cv, p);
+      var n = document.createElement("div"); n.className = "tpl-name"; n.textContent = p.name;
+      var sb = document.createElement("div"); sb.className = "tpl-sub"; sb.textContent = p.sub;
+      card.appendChild(th); card.appendChild(n); card.appendChild(sb);
+      cards.appendChild(card);
+    });
+    row.appendChild(nm); row.appendChild(cards); host.appendChild(row);
+  });
+};

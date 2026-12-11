@@ -1,0 +1,283 @@
+"use strict";
+// ============================================================
+// RENDU CANVAS
+// ============================================================
+function drawProject() {
+  if (reloading) return;
+  if (window.TMErgo && TMErgo.sync) TMErgo.sync();
+  var c   = document.getElementById("cmcanvas");
+  var ctx = c.getContext("2d");
+  var layerDivs = document.getElementsByClassName("divRec");
+  var imagesForSaving = [];
+
+  for (var i = 0; i < layerDivs.length; i++) {
+    var layer = aLayers[layerDivs[i].id];
+    imagesForSaving.push(layer);
+
+    switch (layer.type) {
+
+      case "base":
+        c.height = layer.height;
+        c.width  = layer.width;
+        ctx.fillStyle = layer.color;
+        ctx.fillRect(0, 0, layer.width, layer.height);
+        break;
+
+      case "block":
+        if (i === 0) { c.height = layer.height; c.width = layer.width; }
+        if (layer.obg && !(window.TMErgo && TMErgo.ownsObg(layer))) drawOtherBg(ctx, layer, layer.x, layer.y, layer.width, layer.height);
+        if (layer.yob) drawYellowOutline(ctx, layer);
+        if (!blockList[layer.iNum].obj) {
+          fetchBlock(layer.iNum);
+        } else if (blockList[layer.iNum].obj.complete) {
+          var _bimg = blockList[layer.iNum].obj, _bsrc = blockList[layer.iNum].src;
+          if ((_bsrc === "min_medium" || _bsrc === "max_big") && _bimg.naturalWidth) {
+            // Case de prérequis : les deux bouts gardent leur forme, seul le milieu s'allonge (ou rétrécit).
+            var _s = layer.height / _bimg.naturalHeight, _lc = 70, _rc = 40;
+            var _lw = Math.min(_lc * _s, layer.width / 2), _rw = Math.min(_rc * _s, layer.width / 2);
+            ctx.drawImage(_bimg, 0, 0, _lc, _bimg.naturalHeight, layer.x, layer.y, _lw, layer.height);
+            ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
+            ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
+          } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart(ctx, layer, _bimg))) {
+            ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
+          }
+        }
+        break;
+
+      case "text":
+        ctx.textAlign = layer.justify;
+        if (!layer.style) layer.style = "normal";
+        ctx.font = layer.style + " " + layer.weight + " " + layer.height + "px " + layer.font;
+        ctx.fillStyle = layer.color;
+        // Texte qui contourne les icônes (session 2, point 57) : lignes posées une à une.
+        var _fl = window.TMErgo && TMErgo.flowLines ? TMErgo.flowLines(layer) : null;
+        if (_fl) { ctx.textAlign = "center"; for (var _fi = 0; _fi < _fl.length; _fi++) ctx.fillText(_fl[_fi].t, _fl[_fi].cx, _fl[_fi].by); break; }
+        var lines = layer.data.split("\n");
+        var cnt = 0;
+        for (var ln = 0; ln < lines.length; ln++) {
+          var spl = lines[ln].split(" ");
+          var o = "";
+          while (spl.length) {
+            o = spl.shift();
+            while (spl.length && ctx.measureText(o + " " + spl[0]).width < layer.width) {
+              o += " " + spl.shift();
+            }
+            ctx.fillText(o, layer.x, layer.y + (layer.height + layer.lineSpace) * cnt);
+            cnt++;
+          }
+        }
+        break;
+
+      case "production":
+        drawProduction(ctx, layer);
+        break;
+
+      case "effect":
+        drawEffect(ctx, layer);
+        break;
+
+      case "userFile":
+      case "embedded":
+      case "webFile":
+        if (layer.iNum !== -1) {
+          if (layer.alpha === undefined) layer.alpha = 100;
+          ctx.globalAlpha = Number(layer.alpha) / 100;
+          ctx.drawImage(userImageList[layer.iNum], layer.sx, layer.sy, layer.swidth, layer.sheight, layer.x, layer.y, layer.width, layer.height);
+          ctx.globalAlpha = 1;
+        }
+        break;
+
+      case "line":
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.lineWidth   = layer.width;
+        ctx.strokeStyle = layer.color;
+        ctx.translate(layer.x, layer.y);
+        ctx.rotate(Math.PI * layer.angle / 180);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(layer.len, 0);
+        ctx.stroke();
+        ctx.restore();
+        break;
+
+      default:
+        console.warn("Type de calque inconnu :", layer.type);
+        break;
+    }
+  }
+  // FIX : autoSave seulement quand le drag est terminé (pas pendant)
+  if (!layerToDrag) autoSave(imagesForSaving);
+
+  // Session 3, points 87-88 : zones en pointillés (éditeur seulement, jamais dans l'image exportée).
+  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawZones) { try { TMErgo.drawZones(ctx); } catch (e) {} }
+  // Dessiner le contour de sélection sur l'élément sélectionné
+  if (!window.TM_CLEAN && selectedLayerId && aLayers[selectedLayerId]) {
+    var selLayer = aLayers[selectedLayerId];
+    if (selLayer.type !== "base" && selLayer.type !== "line") {
+      var sx = Number(selLayer.x) || 0;
+      var sy = Number(selLayer.y) || 0;
+      var sw = Number(selLayer.width) || 0;
+      var sh = Number(selLayer.height) || 0;
+      if (selLayer.type === "text") {
+        var stb = window.TMErgo ? TMErgo.frameRect(selLayer) : null;
+        if (stb) { sx = stb.x; sy = stb.y; sw = stb.w; sh = stb.h; }
+        else {
+          if (selLayer.justify === "center") sx = sx - sw / 2;
+          else if (selLayer.justify === "right") sx = sx - sw;
+          sy = sy - sh;
+        }
+      }
+      ctx.save();
+      // Session 2, point 58 : contour rouge si le texte ne tient pas dans son cadre, même en 22 sans interligne.
+      ctx.strokeStyle = selLayer._overflow && selLayer._frame ? "#e00000" : "#E8651A";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 5]);
+      ctx.strokeRect(sx - 4, sy - 4, sw + 8, sh + 8);
+      ctx.setLineDash([]);
+      // Taille de police affichée dans le coin du cadre quand elle a été réduite.
+      if (selLayer.type === "text" && selLayer._frame && Number(selLayer.height) < 28) {
+        var _lab = selLayer.height + " px" + (Number(selLayer.lineSpace) ? "" : " · interligne 0");
+        ctx.font = "bold 18px Roboto, sans-serif"; var _lw = ctx.measureText(_lab).width + 12;
+        ctx.fillStyle = selLayer._overflow ? "#e00000" : "#E8651A"; ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_lab, sx + sw + 4 - _lw + 6, sy - 18);
+      }
+      ctx.restore();
+
+      // Dessiner les poignées de redimensionnement aux 4 coins (blocs, et encadrés de texte : session 2, point 1)
+      if (selLayer.type !== "line" && (selLayer.type !== "text" || (window.TMErgo && TMErgo.textHasHandles(selLayer)))) {
+        var hx = [sx - 4, sx + sw + 4 - HANDLE_SIZE];
+        var hy = [sy - 4, sy + sh + 4 - HANDLE_SIZE];
+        ctx.save();
+        ctx.fillStyle = "#E8651A";
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 1.5;
+        for (var hxi = 0; hxi < 2; hxi++) {
+          for (var hyi = 0; hyi < 2; hyi++) {
+            ctx.fillRect(hx[hxi], hy[hyi], HANDLE_SIZE, HANDLE_SIZE);
+            ctx.strokeRect(hx[hxi], hy[hyi], HANDLE_SIZE, HANDLE_SIZE);
+          }
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  // Dessiner les contours des éléments du groupe (mode groupe actif)
+  if (!window.TM_CLEAN && document.getElementById("groupmode").checked && groupSelection.length > 0) {
+    var layerDivsG = document.getElementsByClassName("divRec");
+    for (var gi = 0; gi < layerDivsG.length; gi++) {
+      var gid = layerDivsG[gi].id;
+      if (groupSelection.indexOf(gid) === -1) continue;
+      var gl = aLayers[gid];
+      if (!gl || gl.type === "base" || gl.type === "line") continue;
+      var gsx = Number(gl.x) || 0;
+      var gsy = Number(gl.y) || 0;
+      var gsw = Number(gl.width) || 0;
+      var gsh = Number(gl.height) || 0;
+      if (gl.type === "text") {
+        var gtb = window.TMErgo ? TMErgo.textBounds(gl) : null;
+        if (gtb) { gsx = gtb.x; gsy = gtb.y; gsw = gtb.w; gsh = gtb.h; }
+        else {
+          if (gl.justify === "center") gsx = gsx - gsw / 2;
+          else if (gl.justify === "right") gsx = gsx - gsw;
+          gsy = gsy - gsh;
+        }
+      }
+      ctx.save();
+      ctx.strokeStyle = "#44aaff";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(gsx - 4, gsy - 4, gsw + 8, gsh + 8);
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+    drawGroupBox(ctx);
+  }
+  if (window.TMErgo && !window.TM_CLEAN) TMErgo.drawLasso(ctx);
+}
+
+// Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).
+function drawOtherBg(ctx, layer, bx, by, bw, bh) {
+      var bgKey = blockList[layer.iNum].otherbg;
+      var tileSrc = blockList[layer.iNum].src;
+      if (tileSrc === "greenery") bgKey = "tiles_otherbg";
+      if (tileSrc === "off-world_city") bgKey = "tiles_otherbg";
+      var bgImg = otherBgList[bgKey];
+      if (!bgImg) {
+        for (var j = 0; j < blockList.length; j++) {
+          if (blockList[j].text === bgKey) { fetchBlock(j); break; }
+        }
+      } else if (bgImg.complete) {
+        var brdr = layer.obgSize !== undefined ? Number(layer.obgSize) : 6;
+        // Correction offset intrinsèque pour vp_bg (blank) : l'image a une marge intégrée trop large
+        if (blockList[layer.iNum] && blockList[layer.iNum].src === "blank") brdr = brdr - 8;
+        // Offset spécifique pour colony/trade (forme triangulaire) : décaler 3px vers le haut
+        var bgOffsetY = 0;
+        if (tileSrc === "colony" || tileSrc === "trade") bgOffsetY = -3;
+        ctx.drawImage(bgImg, bx-brdr, by-brdr+bgOffsetY, bw+2*brdr, bh+2*brdr);
+      }
+    }
+
+// Extraction des fonctions de dessin complexes pour nettoyer drawProject()
+function drawProduction(ctx, layer) {
+  var sz     = 20;
+  var border = 3;
+  var xpos   = Number(layer.x),   ypos   = Number(layer.y);
+  var width  = Number(layer.width), height = Number(layer.height);
+  var img    = blockList[hiddenImage["prod_nxn"]].obj;
+  var w = width  % sz;
+  var h = height % sz;
+
+  for (var x = xpos; x <= xpos + width; x += sz) {
+    for (var y = ypos; y <= ypos + height; y += sz) {
+      var isLastX = x > xpos + width  - sz;
+      var isLastY = y > ypos + height - sz;
+      if (!isLastX && !isLastY) {
+        ctx.drawImage(img, x, y, sz, sz);
+      } else if (isLastX && isLastY) {
+        ctx.drawImage(img, 0, 0, w, h, x, y, w, h);
+      } else if (isLastX) {
+        ctx.drawImage(img, 0, 0, w, sz, x, y, w, sz);
+      } else {
+        ctx.drawImage(img, 0, 0, sz, h, x, y, sz, h);
+      }
+    }
+  }
+  // Dégradé intérieur
+  var grad = ctx.createLinearGradient(0, ypos, 0, ypos + height);
+  grad.addColorStop(0, "#9d6c43"); grad.addColorStop(1, "#5a412c");
+  ctx.fillStyle = grad;
+  ctx.fillRect(xpos,        ypos + border,           width,  border);
+  ctx.fillRect(xpos,        ypos + height - border*2, width,  border);
+  ctx.fillRect(xpos + border, ypos,                  border, height);
+  ctx.fillRect(xpos + width - border*2, ypos,        border, height);
+  // Dégradé extérieur
+  grad = ctx.createLinearGradient(0, ypos, 0, ypos + height);
+  grad.addColorStop(0, "#505050"); grad.addColorStop(1, "#c0c0c0");
+  ctx.fillStyle = grad;
+  ctx.fillRect(xpos,             ypos,             width,  border);
+  ctx.fillRect(xpos,             ypos + height - border, width,  border);
+  ctx.fillRect(xpos,             ypos,             border, height);
+  ctx.fillRect(xpos + width - border, ypos,        border, height);
+  if (window.TMErgo && (layer._deco || layer._sign)) TMErgo.drawProdDeco(ctx, layer);
+}
+
+function drawEffect(ctx, layer) {
+  var border = 5;
+  var xpos   = Number(layer.x),   ypos   = Number(layer.y);
+  var width  = Number(layer.width), height = Number(layer.height);
+  var stops  = [0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.68, 0.76, 0.84, 0.92];
+  var stopColors = ["#333333", "#999999"];
+  var grd = ctx.createLinearGradient(xpos, ypos, xpos + width, ypos);
+  for (var s = 0; s < stops.length; s++) grd.addColorStop(stops[s], stopColors[s % 2]);
+  grd.addColorStop(1, "#777777");
+  ctx.fillStyle = grd;
+  ctx.fillRect(xpos, ypos, width, height);
+  grd = ctx.createLinearGradient(xpos+border, ypos+border, xpos+width-border, ypos+height-border);
+  var stops2 = [0, 0.07, 0.25, 0.6, 0.85, 1.0];
+  var sc2 = ["#ffffff", "#999999"];
+  for (var s2 = 0; s2 < stops2.length; s2++) grd.addColorStop(stops2[s2], sc2[s2 % 2]);
+  ctx.fillStyle = grd;
+  ctx.fillRect(xpos+border, ypos+border, width-2*border, height-2*border);
+}

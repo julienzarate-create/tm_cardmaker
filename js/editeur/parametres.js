@@ -1,0 +1,630 @@
+"use strict";
+// ============================================================
+// PARAMÈTRES / VALEURS
+// ============================================================
+var arAlt = {
+  width:   ["height",  "lar"],
+  height:  ["width",   "lar"],
+  swidth:  ["sheight", "slar"],
+  sheight: ["swidth",  "slar"]
+};
+
+function updateValue(th) {
+  var layer = th.parentNode.parentNode.parentNode.parentNode;
+  var layerName = layer.id;
+  var fieldName = th.id.slice(5);
+
+  if (th.type === "number") {
+    var newValue = Number(th.value);
+    // Point 5 : effacer le preset mémorisé dès qu'une valeur est modifiée manuellement
+    if (aLayers[layerName]._appliedPreset !== undefined) {
+      aLayers[layerName]._appliedPreset = null;
+      // Remettre le select à "Sélectionner..."
+      var presetsEl = document.getElementById("presets");
+      if (presetsEl) presetsEl.value = "";
+    }
+    // Déplacement groupé
+    if (fieldName === "x" || fieldName === "y") {
+      var gc = layer.getElementsByClassName("groupcheck")[0];
+      if (gc && gc.checked) {
+        var diff = newValue - aLayers[layerName][fieldName];
+        var allGroups = document.getElementsByClassName("groupcheck");
+        for (var g = 0; g < allGroups.length; g++) {
+          if (!allGroups[g].checked) continue;
+          aLayers[allGroups[g].parentNode.id][fieldName] += diff;
+        }
+      }
+    }
+    // Hauteur figée pour min/max requirement
+    if (fieldName === "height" && aLayers[layerName].lockedHeight) {
+      return; // Ignorer toute modification de hauteur
+    }
+    // Ratio proportionnel
+    if (arAlt[fieldName] && !reloading && aLayers[layerName].type !== "text") {
+      var ratioLocked = document.getElementById(arAlt[fieldName][1]).checked;
+      // Si hauteur figée, ne jamais modifier la hauteur même avec ratio
+      if (ratioLocked && !(aLayers[layerName].lockedHeight && arAlt[fieldName][0] === "height")) {
+        var otherValue = newValue * aLayers[layerName][arAlt[fieldName][0]] / aLayers[layerName][fieldName];
+        otherValue = Math.round(otherValue * 1000) / 1000;
+        if (otherValue && Math.abs(otherValue - Math.round(otherValue)) < 0.01) otherValue = Math.round(otherValue);
+        aLayers[layerName][arAlt[fieldName][0]] = otherValue;
+        document.getElementById("input" + arAlt[fieldName][0]).value = otherValue;
+      }
+    }
+    aLayers[layerName][fieldName] = newValue;
+  } else if (th.type === "checkbox") {
+    aLayers[layerName][fieldName] = th.checked;
+    // Persister l'état du ratio fixe par calque
+    if (th.id === "lar") { aLayers[layerName].lockedRatio = th.checked; }
+    // Figer/dégeler la hauteur pour min/max requirement
+    if (th.id === "inputlockedHeight") {
+      aLayers[layerName].lockedHeight = th.checked;
+      var ihEl = document.getElementById("inputheight");
+      if (ihEl) ihEl.disabled = th.checked;
+    }
+  } else {
+    if (th.id === "inputfont") aLayers[layerName].filename = fontList[th.value];
+    aLayers[layerName][fieldName] = th.value;
+  }
+  drawProject();
+  // saveToHistory est appelé uniquement sur les actions structurelles, pas à chaque valeur
+  debounceSaveHistory();
+}
+
+function setPresets(th) {
+  var selVal = document.getElementById("presets").value;
+  if (!selVal) return;
+  var sel      = Number(selVal.slice(9));
+  var layerDom = th.parentNode.parentNode.parentNode.parentNode;
+  var layer    = aLayers[layerDom.id];
+  var dName    = "";
+  if      (layer.type === "block")      dName = blockList[layer.iNum].putUnder;
+  else if (layer.type === "text")       dName = "text";
+  else if (layer.type === "production") dName = "production";
+  else if (layer.type === "line")       dName = "line";
+  if (!dName || !blockDefaults[dName]) return;
+
+  reloading = true;
+  for (var v in blockDefaults[dName][sel]) {
+    if (v === "label") continue;
+    var el = document.getElementById("input" + v);
+    if (!el) continue;
+    el.value = blockDefaults[dName][sel][v];
+    if (dName === "tiles") reloading = false;
+    updateValue(el);
+  }
+  if (dName === "templates") {
+    aLayers["dragdropdiv0"].height = blockDefaults[dName][sel].height;
+    aLayers["dragdropdiv0"].width  = blockDefaults[dName][sel].width;
+  }
+  reloading = false;
+  // Point 5 : mémoriser le preset appliqué
+  layer._appliedPreset = blockDefaults[dName][sel].label;
+  if (window.TMErgo) TMErgo.afterPreset(layerDom.id, dName, blockDefaults[dName][sel]);
+  drawProject();
+}
+
+// Point 10/14 : appliquer mode Normal ou Prérequis pour globalparameters et tiles
+function applyGPMode(layerId, isRequisite) {
+  var layer = aLayers[layerId];
+  if (!layer) return;
+  var preset = null;
+  if (layer._gpSrc) {
+    // Paramètre global
+    var idx = 0;
+    if (layer._gpSrc === "temperature") idx = 2;
+    else if (layer._gpSrc === "venus")  idx = 4;
+    preset = isRequisite ? blockDefaults.globalparameters[idx+1] : blockDefaults.globalparameters[idx];
+  } else if (layer._tileSrc !== undefined) {
+    // Tuile — ratio proportionnel basé sur les dimensions corps de carte
+    if (isRequisite) {
+      // Mémoriser les dimensions corps de carte si pas encore fait
+      if (layer._bodyWidth === undefined) {
+        layer._bodyWidth  = layer.width;
+        layer._bodyHeight = layer.height;
+      }
+      var bw = layer._bodyWidth;
+      var bh = layer._bodyHeight;
+      layer.x      = 284;
+      layer.y      = 97;
+      // Largeur fixée à 80, hauteur proportionnelle (ratio non forcé)
+      layer.width  = 80;
+      layer.height = (bw > 0) ? Math.round(bh * (80 / bw)) : 80;
+      layer.obg    = false; // jamais activé en prérequis
+      layer._appliedPreset = "Prérequis";
+      var ixEl = document.getElementById("inputx");      if (ixEl) ixEl.value = layer.x;
+      var iyEl = document.getElementById("inputy");      if (iyEl) iyEl.value = layer.y;
+      var iwEl = document.getElementById("inputwidth");  if (iwEl) iwEl.value = layer.width;
+      var ihEl = document.getElementById("inputheight"); if (ihEl) ihEl.value = layer.height;
+      drawProject(); saveToHistory(); return;
+    } else {
+      // Standard tile : restaurer dimensions corps de carte
+      if (layer._bodyWidth !== undefined) {
+        layer.width  = layer._bodyWidth;
+        layer.height = layer._bodyHeight;
+      }
+      layer.x = 393; layer.y = 448;
+      layer.obg = false;
+      layer._appliedPreset = "Corps de carte";
+      var ixEl2 = document.getElementById("inputx"); if (ixEl2) ixEl2.value = layer.x;
+      var iyEl2 = document.getElementById("inputy"); if (iyEl2) iyEl2.value = layer.y;
+      var iwEl2 = document.getElementById("inputwidth"); if (iwEl2) iwEl2.value = layer.width;
+      var ihEl2 = document.getElementById("inputheight"); if (ihEl2) ihEl2.value = layer.height;
+      drawProject(); saveToHistory(); return;
+    }
+  }
+  if (preset) {
+    if (preset.x      !== undefined) { layer.x      = preset.x;      var el = document.getElementById("inputx");      if(el) el.value = preset.x; }
+    if (preset.y      !== undefined) { layer.y      = preset.y;      var el2 = document.getElementById("inputy");     if(el2) el2.value = preset.y; }
+    if (preset.width  !== undefined) { layer.width  = preset.width;  var el3 = document.getElementById("inputwidth"); if(el3) el3.value = preset.width; }
+    if (preset.height !== undefined) { layer.height = preset.height; var el4 = document.getElementById("inputheight");if(el4) el4.value = preset.height; }
+    // obg toujours false en prérequis
+    if (isRequisite) {
+      layer.obg = false;
+    } else if (preset.obg !== undefined) {
+      layer.obg = preset.obg; layer.obgSize = preset.obgSize || 6;
+    }
+    layer._appliedPreset = preset.label;
+  }
+  drawProject();
+  saveToHistory();
+}
+
+
+// ============================================================
+// BOUTONS CORPS DE CARTE / PRÉREQUIS — tags, resources, parties, misc ciblés
+// ============================================================
+var REQ_RATIO = 66 / 142; // ratio de réduction tuile standard → prérequis
+
+// Positions prérequis différenciées par type d'élément
+var REQ_POS_RESOURCES  = { x: 289, y: 100 };
+var REQ_POS_BADGES     = { x: 284, y: 97  };
+var REQ_POS_MEGACREDIT = { x: 276, y: 87, width: 67, height: 67 };
+var REQ_POS_CHAIRMAN   = { x: 279, y: 86, width: 55, height: 70 };
+var REQ_POS_TR         = { x: 273, y: 86, width: 89, height: 66 };
+
+function getReqPosForLayer(layer) {
+  // Megacredit
+  if (layer._miscReqSrc === "megacredit") return REQ_POS_MEGACREDIT;
+  // Chairman et party_leader
+  if (layer._miscReqSrc === "delegate" || layer._miscReqSrc === "chairman" || layer._miscReqSrc === "party_leader") return REQ_POS_CHAIRMAN;
+  // TR (ressource)
+  if (layer._resSrc === "TR") return REQ_POS_TR;
+  // Badges (tags)
+  if (layer._tagSrc) return REQ_POS_BADGES;
+  // Ressources et reste (delegate, influence, parties)
+  return REQ_POS_RESOURCES;
+}
+
+function applyBodyReqMode(layerId, isRequisite) {
+  var layer = aLayers[layerId];
+  if (!layer) return;
+
+  if (isRequisite) {
+    // Mémoriser les dimensions corps de carte si pas encore fait
+    if (layer._bodyWidth === undefined) {
+      layer._bodyWidth  = layer.width;
+      layer._bodyHeight = layer.height;
+    }
+    var reqPos = getReqPosForLayer(layer);
+    layer.x   = reqPos.x;
+    layer.y   = reqPos.y;
+    // Si la position définit une taille fixe, l'appliquer directement
+    if (reqPos.width !== undefined) {
+      layer.width  = reqPos.width;
+      layer.height = reqPos.height;
+    } else {
+      var bw = layer._bodyWidth;
+      var bh = layer._bodyHeight;
+      layer.width  = Math.round(bw * REQ_RATIO);
+      layer.height = Math.round(bh * REQ_RATIO);
+    }
+    layer.obg    = false;
+    layer._appliedPreset = "Prérequis";
+  } else {
+    // Retour au corps de carte
+    if (layer._bodyWidth !== undefined) {
+      layer.width  = layer._bodyWidth;
+      layer.height = layer._bodyHeight;
+    }
+    var c = document.getElementById("cmcanvas");
+    layer.x = Math.round(c.width  / 2);
+    layer.y = Math.round(c.height / 2);
+    layer.obg = false;
+    layer._appliedPreset = "Corps de carte";
+  }
+
+  var ixEl = document.getElementById("inputx");      if (ixEl) ixEl.value = layer.x;
+  var iyEl = document.getElementById("inputy");      if (iyEl) iyEl.value = layer.y;
+  var iwEl = document.getElementById("inputwidth");  if (iwEl) iwEl.value = layer.width;
+  var ihEl = document.getElementById("inputheight"); if (ihEl) ihEl.value = layer.height;
+
+  drawProject();
+  saveToHistory();
+}
+
+function applyVPMode(layerId, isNegative) {
+  var layer = aLayers[layerId];
+  if (!layer || layer._vpSrc === undefined) return;
+  var is4vp = (layer._vpSrc === "4");
+  var newX, newY;
+  if (is4vp) {
+    newX = isNegative ? 566 : 533;
+    newY = 833;
+  } else {
+    newX = isNegative ? 562 : 542;
+    newY = 836;
+  }
+  layer.x = newX; layer.y = newY;
+  layer.width = 223; layer.height = 223;
+  layer._appliedPreset = isNegative ? "Négatif" : "Positif";
+  var ixEl = document.getElementById("inputx");      if (ixEl) ixEl.value = newX;
+  var iyEl = document.getElementById("inputy");      if (iyEl) iyEl.value = newY;
+  var iwEl = document.getElementById("inputwidth");  if (iwEl) iwEl.value = 223;
+  var ihEl = document.getElementById("inputheight"); if (ihEl) ihEl.value = 223;
+  drawProject();
+  saveToHistory();
+}
+
+// ---------- Contour jaune (tuiles et ressources) ----------
+// Même principe que « Fond autres » : une case à cocher sur le calque, rien à dessiner à la main.
+// Tuile = hexagone jaune décollé de la tuile ; ressource / M€ = cadre jaune collé au carré.
+function supportsYellowOutline(layer) {
+  if (!layer || layer.type !== "block" || !blockList[layer.iNum]) return false;
+  var b = blockList[layer.iNum];
+  if (b.hidden) return false;
+  if (b.putUnder === "tiles") return b.src !== "colony" && b.src !== "trade";
+  return b.putUnder === "resources" || (b.putUnder === "misc" && b.src === "megacredit");
+}
+function defaultYobSize(layer) { return 5; }
+function yellowOutlineReach(layer) {
+  var sz = layer.yobSize !== undefined ? Number(layer.yobSize) : defaultYobSize(layer);
+  var gap = blockList[layer.iNum].putUnder === "tiles" ? Math.max(3, sz * 0.8) : 0;
+  return gap + sz;
+}
+function drawYellowOutline(ctx, layer) {
+  var b = blockList[layer.iNum];
+  var sz = layer.yobSize !== undefined ? Number(layer.yobSize) : defaultYobSize(layer);
+  if (!(sz > 0)) return;
+  ctx.save();
+  ctx.strokeStyle = "#ffeb00";
+  ctx.lineWidth = sz;
+  ctx.lineJoin = "miter";
+  if (b.putUnder === "tiles") {
+    // Forêt et cité hors Mars : l'image contient un badge à droite, l'hexagone n'occupe que la partie gauche.
+    var nat = b.obj && b.obj.naturalWidth ? b.obj.naturalWidth : 0;
+    var hexW = (nat > 450) ? layer.width * 414 / nat : layer.width;
+    var d = Math.max(3, sz * 0.8) + sz / 2;
+    var cx = layer.x + hexW / 2, cy = layer.y + layer.height / 2;
+    var a = hexW / 2 + d, h = layer.height / 2 + d * 1.1547;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h);
+    ctx.lineTo(cx + a, cy - h / 2);
+    ctx.lineTo(cx + a, cy + h / 2);
+    ctx.lineTo(cx, cy + h);
+    ctx.lineTo(cx - a, cy + h / 2);
+    ctx.lineTo(cx - a, cy - h / 2);
+    ctx.closePath();
+    ctx.stroke();
+  } else {
+    var o = sz / 2;
+    ctx.strokeRect(layer.x - o, layer.y - o, layer.width + sz, layer.height + sz);
+  }
+  ctx.restore();
+}
+
+function addBlock(th) {
+  var layer = {type:"block", name:"", iNum:0, x:0, y:0, width:0, height:0, params:"allimages"};
+  var myIndex = (typeof th === "string" || typeof th === "number") ? th : this.id.slice(5);
+  layer.iNum = Number(myIndex);
+  var thisBlock = blockList[layer.iNum];
+
+  if (thisBlock.otherbg) {
+    layer.params += " " + thisBlock.otherbg;
+    layer.obg = false;
+    // VP blank (fond VP) : épaisseur par défaut = 2, sinon 6
+    layer.obgSize = (thisBlock.src === "blank") ? 2 : 6;
+  }
+  if (blockDefaults[thisBlock.putUnder]) layer.params += " allpreset";
+
+  // Point 8 : Exclusivité pour les prérequis (un seul à la fois)
+  if (thisBlock.putUnder === "requisites") {
+    var layerDivs2 = document.getElementsByClassName("divRec");
+    for (var ri = layerDivs2.length - 1; ri >= 0; ri--) {
+      var rl = aLayers[layerDivs2[ri].id];
+      if (rl && rl.type === "block" && blockList[rl.iNum] && blockList[rl.iNum].putUnder === "requisites") {
+        // Retirer le domParams si attaché à ce calque
+        if (domParams.parentNode === layerDivs2[ri]) layerDivs2[ri].removeChild(domParams);
+        delete aLayers[layerDivs2[ri].id];
+        layerDivs2[ri].parentNode.removeChild(layerDivs2[ri]);
+        break;
+      }
+    }
+    layer.locked = true;
+    layer._insertAtThird = true; // flag pour insertion en 3ème position
+  }
+
+  // Point 15 : Logique VP
+  if (thisBlock.putUnder === "VPs") {
+    var vpSrc = thisBlock.src;
+    var isVPValue = ["1_for","1","2_for","2","3","4","5"].indexOf(vpSrc) !== -1;
+    var isVPBg    = vpSrc === "blank";
+    var isVPSign  = vpSrc === "VPnegative" || vpSrc === "n_for";
+
+    var layerDivs3 = document.getElementsByClassName("divRec");
+    for (var vi = layerDivs3.length - 1; vi >= 0; vi--) {
+      var vl = aLayers[layerDivs3[vi].id];
+      if (!vl || vl.type !== "block" || !blockList[vl.iNum]) continue;
+      var existingSrc = blockList[vl.iNum].src;
+      var existIsValue = ["1_for","1","2_for","2","3","4","5"].indexOf(existingSrc) !== -1;
+      var existIsBg    = existingSrc === "blank";
+      var existIsSign  = existingSrc === "VPnegative" || existingSrc === "n_for";
+
+      // Groupe 1 exclusif : remplacer l'ancien VP valeur
+      if (isVPValue && existIsValue) {
+        if (domParams.parentNode === layerDivs3[vi]) layerDivs3[vi].removeChild(domParams);
+        delete aLayers[layerDivs3[vi].id];
+        layerDivs3[vi].parentNode.removeChild(layerDivs3[vi]);
+        break;
+      }
+      // Groupe 2 on/off : si même type bg, supprimer
+      if (isVPBg && existIsBg) {
+        if (domParams.parentNode === layerDivs3[vi]) layerDivs3[vi].removeChild(domParams);
+        delete aLayers[layerDivs3[vi].id];
+        layerDivs3[vi].parentNode.removeChild(layerDivs3[vi]);
+        break;
+      }
+      // Groupe 3 on/off : si même src exacte (-VP ou /VP), supprimer
+      if (isVPSign && existingSrc === vpSrc) {
+        if (domParams.parentNode === layerDivs3[vi]) layerDivs3[vi].removeChild(domParams);
+        delete aLayers[layerDivs3[vi].id];
+        layerDivs3[vi].parentNode.removeChild(layerDivs3[vi]);
+        break;
+      }
+    }
+    layer.locked = true;
+  }
+
+  // Point 6 & 8 & 10 & 14 : masquer le menu preset pour ressources, tuiles, globalparameters, VPs
+  // (on laisse allpreset dans params mais on le masque via un flag)
+  var noPresetMenu = ["resources","tiles","globalparameters","requisites","VPs"].indexOf(thisBlock.putUnder) !== -1;
+  if (noPresetMenu) {
+    layer._hidePresetMenu = true;
+  }
+
+  // Flag VP pour boutons Positif/Négatif
+  if (thisBlock.putUnder === "VPs") {
+    var isVPValueBlock = ["1_for","1","2_for","2","3","4","5"].indexOf(thisBlock.src) !== -1;
+    if (isVPValueBlock) {
+      layer._vpSrc = thisBlock.src;
+    }
+  }
+
+  // Flags Corps/Prérequis pour tags, resources, parties, misc ciblés
+  if (thisBlock.putUnder === "tags") {
+    layer._tagSrc = true;
+  }
+  if (thisBlock.putUnder === "resources") {
+    layer._resSrc = thisBlock.src;
+  }
+  if (thisBlock.putUnder === "parties") {
+    layer._partySrc = true;
+  }
+  var MISC_REQ_SRCS = ["megacredit","delegate","chairman","party_leader","influence"];
+  if (thisBlock.putUnder === "misc" && MISC_REQ_SRCS.indexOf(thisBlock.src) !== -1) {
+    layer._miscReqSrc = thisBlock.src;
+  }
+
+  applyDefaultPreset(layer, thisBlock.putUnder, thisBlock.src);
+
+  // Point 6 : presets auto pour Card et TR dans ressources
+  if (thisBlock.putUnder === "resources") {
+    if (thisBlock.src === "card") {
+      var cardP = blockDefaults.resources[1];
+      layer.x = cardP.x; layer.y = cardP.y; layer.width = cardP.width; layer.height = cardP.height;
+      layer._appliedPreset = "Card";
+    } else if (thisBlock.src === "TR") {
+      var trP = blockDefaults.resources[2];
+      layer.x = trP.x; layer.y = trP.y; layer.width = trP.width; layer.height = trP.height;
+      layer._appliedPreset = "TR";
+    }
+  }
+
+  // Presets auto pour prérequis
+  if (thisBlock.putUnder === "requisites") {
+    if (thisBlock.src === "max_big") {
+      var mp = blockDefaults.requisites[0];
+      layer.x = mp.x; layer.y = mp.y; layer.width = mp.width; layer.height = mp.height;
+      layer._appliedPreset = "Max";
+      layer.lockedRatio = false;   // ratio fixe décoché
+      layer.lockedHeight = true;   // hauteur figée
+    } else if (thisBlock.src === "min_medium") {
+      var mnp = blockDefaults.requisites[1];
+      layer.x = mnp.x; layer.y = mnp.y; layer.width = mnp.width; layer.height = mnp.height;
+      layer._appliedPreset = "Min";
+      layer.lockedRatio = false;   // ratio fixe décoché
+      layer.lockedHeight = true;   // hauteur figée
+    } else if (thisBlock.src === "normal") {
+      var nrp = blockDefaults.requisites[2];
+      layer.x = nrp.x; layer.y = nrp.y; layer.width = nrp.width; layer.height = nrp.height;
+      layer._appliedPreset = "No Req";
+      layer.locked = true;         // no req : entièrement verrouillé
+    }
+  }
+
+  // Point 10 : presets auto pour paramètres globaux (Corps de carte par défaut)
+  if (thisBlock.putUnder === "globalparameters") {
+    var gpIdx = 0;
+    if (thisBlock.src === "temperature") gpIdx = 2;
+    else if (thisBlock.src === "venus")  gpIdx = 4;
+    var gp = blockDefaults.globalparameters[gpIdx];
+    layer.x = gp.x; layer.y = gp.y; layer.width = gp.width; layer.height = gp.height;
+    layer._appliedPreset = gp.label;
+    // Ajouter boutons Normal/Prérequis via flag
+    layer._gpSrc = thisBlock.src;
+  }
+
+  // Preset auto Positif pour VPs valeur
+  if (thisBlock.putUnder === "VPs" && layer._vpSrc !== undefined) {
+    var is4vpDef = (layer._vpSrc === "4");
+    layer.x = is4vpDef ? 533 : 542;
+    layer.y = is4vpDef ? 833 : 836;
+    layer.width = 223; layer.height = 223;
+    layer._appliedPreset = "Positif";
+  }
+
+  // Preset auto pour misc selon la src — position gérée par le wrap dans applyDefaultPreset
+  if (thisBlock.putUnder === "misc") {
+    var srcToLabel = {
+      "megacredit":"MC", "arrow":"Arrow", "asterisc":"Asterisk", "bar":"Slash",
+      "chairman":"Chairman", "colon":"Colon", "delegate":"Delegate", "effect":"Effect (bg)",
+      "influence":"Influence", "party_leader":"Party Leader",
+      "corp_tag_holder":"Tag Holder 0"
+    };
+    var mLabel = srcToLabel[thisBlock.src];
+    if (mLabel) {
+      for (var mdi = 0; mdi < blockDefaults.misc.length; mdi++) {
+        if (blockDefaults.misc[mdi].label === mLabel) {
+          layer._appliedPreset = mLabel;
+          // Point 18 : Tag Holder et Effect BG centrés sur cartes verticales
+          var cMisc = document.getElementById("cmcanvas");
+          var isVertical = (cMisc.width === 826 && cMisc.height === 1126) || (cMisc.width < cMisc.height);
+          if (isVertical && (mLabel === "Tag Holder 0" || mLabel === "Effect (bg)")) {
+            layer.x = Math.round(cMisc.width / 2 - layer.width / 2);
+            layer.y = Math.round(cMisc.height / 2 - layer.height / 2);
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  // Preset auto pour tuiles avec dimensions correctes selon le type
+  if (thisBlock.putUnder === "tiles") {
+    if (thisBlock.src === "colony" || thisBlock.src === "trade") {
+      layer.width = 142; layer.height = 120;
+    } else if (thisBlock.src === "greenery") {
+      layer.width = 169; layer.height = 142;
+    } else {
+      if (!layer.width)  layer.width  = 142;
+      if (!layer.height) layer.height = 142;
+    }
+    layer._appliedPreset = "Corps de carte";
+    layer._tileSrc = thisBlock.src;
+    // Mémoriser les dimensions corps de carte dès l'ajout
+    layer._bodyWidth  = layer.width;
+    layer._bodyHeight = layer.height;
+  }
+
+  var newLayer = addLayer(thisBlock.text, layer);
+  var newLayerId = lastLayerIdCore();   // l'ergonomie peut créer d'autres calques (texte du prérequis…) : on garde le bon
+  if (!reloading && window.TMErgo) TMErgo.afterAddBlock(newLayerId, newLayer, thisBlock);
+  saveToHistory();
+
+  if (thisBlock.obj) {
+    if (!newLayer.width)  newLayer.width  = thisBlock.obj.width;
+    if (!newLayer.height) newLayer.height = thisBlock.obj.height;
+    drawProject();
+  } else {
+    fetchBlock(layer.iNum);
+  }
+
+  // Point 2 : sélectionner automatiquement le calque nouvellement ajouté (s'il existe encore : un « / » rangé dans une boîte disparaît)
+  var newDiv = document.getElementById(newLayerId);
+  if (newDiv && !newDiv.classList.contains("selected")) {
+    var insideDiv = newDiv.querySelector(".inside");
+    if (insideDiv) insideDiv.onclick.call(insideDiv);
+  }
+
+  return newLayer;
+}
+
+function lastLayerIdCore() { return "dragdropdiv" + (ddcount - 1); }
+
+function addMegaTemplate() {
+  if (!confirm(t("confirm_new"))) return;
+  if (this.id.slice(0,4) !== "mega") return;
+  var mega = this.id.slice(4);
+  if (!megaTemplates[mega]) return;
+  document.getElementById("layerlist").innerHTML = "";
+  ddcount = 0; aLayers = {}; tagCount = 0; undoHistory = []; undoIndex = -1;
+  addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:1126, width:826, params:"color"});
+  loadFrom(megaTemplates[mega].layers, false, true);
+}
+
+type2FuncList.text = addTextBox;
+function addTextBox(th) {
+  var layer = {
+    type:"text", data:"", x:0, y:0, width:110, height:21,
+    color:"#000000", font:"Prototype", style:"normal", weight:"normal",
+    lineSpace:4, justify:"center", params:"allimages color alltext allpreset"
+  };
+  if (typeof th === "string" || typeof th === "number") { layer.data = th; }
+  else { layer.data = t("default_replace"); }
+  var c = document.getElementById("cmcanvas");
+  layer.x = Math.round(c.width / 2);
+  layer.y = Math.round(c.height / 2);
+  layer.width = 600;
+  var newLayer = addLayer(t("layer_text") + layer.data.substr(0, 24), layer);
+  drawProject();
+  // Point 2 : sélection auto (sauf si appelé depuis loadFrom)
+  if (!reloading) {
+    var newDivId = "dragdropdiv" + (ddcount - 1);
+    var newDiv = document.getElementById(newDivId);
+    if (newDiv) { var ins = newDiv.querySelector(".inside"); if (ins) ins.onclick.call(ins); }
+  }
+  return newLayer;
+}
+
+type2FuncList.production = addProduction;
+function addProduction() {
+  var layer = {type:"production", x:200, y:643, width:130, height:130, params:"allimages allpreset"};
+  var newLayer = addLayer(t("layer_production"), layer);
+  if (!reloading && window.TMErgo) TMErgo.afterAddProduction(lastLayerIdCore(), newLayer);
+  var thisBlock = blockList[hiddenImage["prod_nxn"]];
+  if (thisBlock.obj) drawProject(); else fetchBlock(hiddenImage["prod_nxn"]);
+  // Point 2 : sélection auto
+  if (!reloading) {
+    var newDivId = "dragdropdiv" + (ddcount - 1);
+    var newDiv = document.getElementById(newDivId);
+    if (newDiv) { var ins = newDiv.querySelector(".inside"); if (ins) ins.onclick.call(ins); }
+  }
+  return newLayer;
+}
+
+type2FuncList.effect = addEffectBox;
+function addEffectBox() {
+  var c = document.getElementById("cmcanvas");
+  var eW = 400, eH = 300;
+  var layer = {type:"effect", x:Math.round(c.width/2 - eW/2), y:Math.round(c.height/2 - eH/2), width:eW, height:eH, params:"allimages allpreset"};
+  var newLayer = addLayer(t("layer_effect"), layer);
+  drawProject();
+  // Point 2 : sélection auto
+  if (!reloading) {
+    var newDivId = "dragdropdiv" + (ddcount - 1);
+    var newDiv = document.getElementById(newDivId);
+    if (newDiv) { var ins = newDiv.querySelector(".inside"); if (ins) ins.onclick.call(ins); }
+  }
+  return newLayer;
+}
+
+type2FuncList.line = addLine;
+function addLine() {
+  // Une seule ligne autorisée par carte — si elle existe déjà, on ne fait rien
+  var layerDivs = document.getElementsByClassName("divRec");
+  for (var i = 0; i < layerDivs.length; i++) {
+    if (aLayers[layerDivs[i].id] && aLayers[layerDivs[i].id].type === "line") {
+      return aLayers[layerDivs[i].id];
+    }
+  }
+  // Point 12 : valeurs par défaut corrigées + preset allpreset pour ligne
+  var layer = {type:"line", x:254, y:1012, width:2, angle:0, len:333, color:"#000000", opacity:1, locked:true, params:"allangle alllen allpreset color"};
+  layer._appliedPreset = "Flavor 1 ligne";
+  var newLayer = addLayer(t("layer_line"), layer);
+  drawProject();
+  // Point 2 : sélection auto
+  var newDivId = "dragdropdiv" + (ddcount - 1);
+  var newDiv = document.getElementById(newDivId);
+  if (newDiv) { var ins = newDiv.querySelector(".inside"); if (ins) ins.onclick.call(ins); }
+  return newLayer;
+}

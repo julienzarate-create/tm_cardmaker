@@ -1,0 +1,458 @@
+"use strict";
+// ---------- Mode de clic par colonne : « Dans le texte » ou « Prérequis » (point 14) ----------
+var CLICK_MODES = { tiles: "body", globalparameters: "body" };
+try { ["tiles", "globalparameters"].forEach(function (k) { var v = localStorage.getItem("tm_clickmode_" + k); if (v === "req" || v === "body") CLICK_MODES[k] = v; }); } catch (e) {}
+function clickMode(putUnder) { return putUnder === "tags" ? (tagMode === "req" ? "req" : "") : (CLICK_MODES[putUnder] === "req" ? "req" : ""); }
+E.setClickMode = function (putUnder, m) {
+  CLICK_MODES[putUnder] = m === "req" ? "req" : "body";
+  try { localStorage.setItem("tm_clickmode_" + putUnder, CLICK_MODES[putUnder]); } catch (e) {}
+  document.querySelectorAll('.click-mode-btn[data-col="' + putUnder + '"]').forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === CLICK_MODES[putUnder]); });
+};
+function buildClickModeBars() {
+  [["sti", "tiles", "la tuile"], ["sg", "globalparameters", "le paramètre"]].forEach(function (d) {
+    var host = $(d[0]); if (!host || host.querySelector(".tag-mode-bar")) return;
+    var bar = document.createElement("div"); bar.className = "tag-mode-bar"; bar.title = "Où va " + d[2] + " quand on clique dessus";
+    bar.innerHTML = '<span>Un clic place ' + d[2] + ' :</span>';
+    [["body", "Dans le texte"], ["req", "Prérequis"]].forEach(function (m) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tag-mode-btn click-mode-btn"; b.setAttribute("data-col", d[1]); b.setAttribute("data-mode", m[0]);
+      b.textContent = m[1]; b.onclick = function () { E.setClickMode(d[1], m[0]); };
+      bar.appendChild(b);
+    });
+    host.insertBefore(bar, host.firstChild);
+    E.setClickMode(d[1], CLICK_MODES[d[1]]);
+  });
+}
+
+// ---------- Astérisque intelligent (point 16) ----------
+// Il se colle juste après l'icône visée et la suit partout. Un clic dessus ouvre la liste des règles officielles
+// qui existent pour CETTE icône ; la règle choisie s'ajoute en MAJUSCULES dans la description.
+// m : after = ajoutée après la phrase de l'icône ; where = remplace « sur cette carte » ; owner = remplace « en votre possession » ;
+// sentence = nouvelle phrase juste après.
+var AST_RULES = {
+  city: [
+    { t: "ADJACENTE À AUCUNE AUTRE TUILE" }, { t: "ADJACENTE À AU MOINS DEUX AUTRES TUILES CITÉ" }, { t: "SUR UNE ZONE VOLCANIQUE" },
+    { t: "SUR LA ZONE RÉSERVÉE" }, { t: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE" }, { t: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" },
+    { t: "SUR MARS" }, { t: "SANS TENIR COMPTE DES RÈGLES DE PLACEMENT", m: "comma" } ],
+  greenery: [
+    { t: "SANS AUGMENTER L’OXYGÈNE" }, { t: "EN IGNORANT LES RESTRICTIONS D’ADJACENCE" }, { t: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" },
+    { t: "ADJACENTE À AUCUNE AUTRE TUILE" } ],
+  ocean: [ { t: "SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN" }, { t: "ADJACENTE À AUCUNE AUTRE TUILE" } ],
+  tile: [
+    { t: "ADJACENTE À AUCUNE AUTRE TUILE" }, { t: "ADJACENTE À UNE TUILE CITÉ" }, { t: "ADJACENTE À UNE TUILE FORÊT" }, { t: "ADJACENTE À L’UNE DE VOS AUTRES TUILES" },
+    { t: "SUR UNE TUILE OCÉAN" },
+    { t: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" }, { t: "SUR UNE ZONE NON RÉSERVÉE POUR UN OCÉAN" }, { t: "SUR UNE ZONE VOLCANIQUE" },
+    { t: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE" }, { t: "SUR LA ZONE RÉSERVÉE" }, { t: "SUR MARS" },
+    { t: "SUR UNE ZONE SANS BONUS DE PLACEMENT" } ],
+  colony: [ { t: "ELLE PEUT ÊTRE PLACÉE SUR UNE TUILE COLONIE OÙ VOUS AVEZ DÉJÀ UNE COLONIE", m: "sentence" } ],
+  tag: [ { t: "Y COMPRIS LES ÉVÉNEMENTS" }, { t: "possédé par vos ADVERSAIRES", m: "owner", label: "POSSÉDÉS PAR VOS ADVERSAIRES" }, { t: "Y COMPRIS CELUI-CI" } ],
+  card: [
+    { t: "TOUS VOS ADVERSAIRES PIOCHENT 1 CARTE", m: "sentence" }, { t: "JOUEZ UNE CARTE DE VOTRE MAIN, EN IGNORANT LES PRÉREQUIS GLOBAUX", m: "sentence" },
+    { t: "REPRENEZ EN MAIN 1 DE VOS CARTES VERTES OU BLEUES JOUÉES", m: "sentence" } ],
+  cardres: [
+    { t: "UNE AUTRE CARTE", m: "where" }, { t: "N’IMPORTE QUELLE CARTE", m: "where" }, { t: "N’IMPORTE QUELLE CARTE VÉNUS", m: "where" },
+    { t: "N’IMPORTE QUELLE CARTE ANIMAL", m: "where" }, { t: "N’IMPORTE QUELLE CARTE AVEC UNE RESSOURCE", m: "where" } ],
+  delegate: [ { t: "VOUS POUVEZ LES PLACER DANS DES PARTIS DIFFÉRENTS", m: "sentence" }, { t: "NON NEUTRE" } ],
+  cathedral: [ { t: "MAXIMUM UNE PAR CITÉ. LE PROPRIÉTAIRE DE LA CITÉ PEUT DÉPENSER 2 M€ POUR PIOCHER UNE CARTE", m: "sentence" } ],
+  res: [ { t: "POUR CHAQUE ADVERSAIRE" } ],
+  other: []
+};
+function astKind(t) {
+  if (!t) return "other";
+  if (t.type === "production") return "other";
+  var c = cat(t), s = src(t);
+  if (c === "tiles") {
+    if (s === "city" || s === "off-world_city") return "city";
+    if (s === "greenery" || s === "greenery_no_O2") return "greenery";
+    if (s === "ocean") return "ocean";
+    if (s === "colony" || s === "colony_tile") return "colony";
+    if (s === "trade") return "other";
+    return "tile";
+  }
+  if (c === "tags") return "tag";
+  if (s === "card") return "card";
+  if (s === "cathedral") return "cathedral";
+  if (CARD_RES[s]) return "cardres";
+  if (s === "delegate") return "delegate";
+  if (c === "resources" || s === "megacredit") return "res";
+  return "other";
+}
+function uidOf(l) { if (!l._uid) l._uid = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); return l._uid; }
+function isAst(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "asterisc"); }
+function astTarget(a) {
+  if (!a || !a._ast || !a._ast.t) return null;
+  var out = null; ids().forEach(function (id) { var l = L(id); if (l && l._uid === a._ast.t) out = l; });
+  return out;
+}
+function astsOf(t) { if (!t || !t._uid) return []; return ids().map(L).filter(function (l) { return isAst(l) && l._ast && l._ast.t === t._uid; }); }
+function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : null; }
+// Largeur occupée par l'astérisque d'une icône (pour que la rangée lui garde sa place).
+function astW(t) { return astsOf(t)[0] && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
+function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
+function nearestIcon(x, y, exceptId) {
+  var best = null;
+  ids().forEach(function (id) {
+    if (id === exceptId) return;
+    var l = L(id); if (!isIcon(l)) return;
+    var r = rectOf(l), d = Math.hypot(x - (r.x + r.w), y - (r.y + r.h / 2));
+    if (d < 160 && (!best || d < best.d)) best = { l: l, d: d };
+  });
+  return best ? best.l : null;
+}
+function lastIcon(exceptId) {
+  var list = ids(), out = null;
+  for (var i = list.length - 1; i >= 0 && !out; i--) { if (list[i] !== exceptId && isIcon(L(list[i])) && !L(list[i])._inReq) out = L(list[i]); }
+  return out;
+}
+// Cartes officielles (Bactoviral Research, Industrial Center, Mars Nomads) : le signe * fait ~22 % de la hauteur
+// de son icône, juste à droite, son haut un peu au-dessus du bord de l'icône (session 2, point 7).
+// L'image misc/asterisc.png a une marge : le signe n'occupe que 59 % du carré (40 à 153 sur 193 px).
+// Session 2, point 13 : le signe * est un CARACTÈRE de taille fixe (jeu officiel : police 23 px pour une ressource
+// de 30 px) : il fait toujours ~26 px de haut (28 % d'une ressource), quelle que soit l'icône ou sa taille.
+var AST_PAD = 40 / 193, AST_GLYPH_PX = 26, AST_LAYER = Math.round(AST_GLYPH_PX / (113 / 193));
+var AST_GAP = 2, AST_UP = 4;   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
+function astH(t) { return Math.max(20, Number(t && t.height) || 92); }
+function sizeAst(a, t) { a.width = AST_LAYER; a.height = AST_LAYER; a.lockedRatio = true; }
+function attachAsterisk(id, target, dropped, force) {
+  var a = L(id); if (!a) return;
+  if (target && !isIcon(target) && !force) target = target._sm && target._sm.g ? target : (target.type === "production" ? target : null);
+  if (!target && !dropped) target = lastIcon(id);
+  if (!target) { if (!dropped) { a.width = 52; a.height = 52; placeInBody(id); } return; }
+  // Une seule astérisque par icône.
+  astsOf(target).forEach(function (o) { if (o !== a) removeLayer(idOf(o)); });
+  a._ast = { t: uidOf(target), rule: "", m: "after" };
+  if (target.type === "block" && autoAstRule(target)) { a._ast.rule = autoAstRule(target); target._astRule = a._ast.rule; }
+  sizeAst(a, target); a._auto = false;
+  moveAbove(id, idOf(target));
+  reflowFor(target);
+  followAsterisks();
+}
+// L'icône visée a bougé (rangée, boîte, prérequis…) : on la remet en place pour laisser la place à l'astérisque.
+function reflowFor(t) {
+  var box = boxOf(t);
+  if (box) { arrangeProd(box); if (box._inReq) arrangeReq(); }
+  else if (t._inReq) arrangeReq();
+  else if (stillAuto(t)) { relayoutAuto(); fixDescription(); }
+  else if (topRowOf(t)) E.layoutTopRows();
+}
+// Chaque astérisque suit son icône : en haut à droite, collée à elle.
+function followAsterisks() {
+  ids().forEach(function (id) {
+    var a = L(id); if (!isAst(a) || !a._ast) return;
+    var t = astTarget(a); if (!t) return;
+    var r = rectOf(t);
+    // Toujours à la place officielle, proportionnelle à l'icône : elle suit quand l'icône grandit, rétrécit ou bouge (points 7 et 9).
+    delete a._ast.fx; delete a._ast.fy; delete a._ast.dx; delete a._ast.dy;
+    sizeAst(a, t);
+    var pad = AST_PAD * a.width;
+    // Pastille PV : le signe se met juste après le chiffre, dans le rond (« 1* », Search for Life, session 2 point 20).
+    if (cat(t) === "VPs") { a.x = Math.round(r.x + r.w * 0.62 - pad); a.y = Math.round(r.y + r.h * 0.28 - pad); return; }
+    a.x = Math.round(r.x + r.w + AST_GAP - pad); a.y = Math.round(r.y - AST_UP - pad);
+  });
+}
+E.followAsterisks = followAsterisks;
+function followAll() { followAsterisks(); fixDescription(); }
+// Une icône avec l'astérisque créée pour une forêt sans oxygène (point 19).
+// Session 2, point 5 : l'astérisque et l'icône sont liées dans les deux sens.
+// Règle choisie -> l'icône change ; icône posée -> sa règle officielle s'ajoute ; astérisque retirée -> icône normale.
+var AST_SWAP = [
+  { from: "greenery", to: "greenery_no_O2", rule: "SANS AUGMENTER L’OXYGÈNE" },
+  { from: "city", to: "sp_oceanic_city", rule: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN" }
+];
+// Règle de placement officielle ajoutée d'office quand on pose la tuile (point 5 f).
+var AUTO_AST = {
+  greenery_no_O2: "SANS AUGMENTER L’OXYGÈNE",
+  sp_oceanic_city: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN", sp_mohole_area: "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
+  sp_natural_preserve: "ADJACENTE À AUCUNE AUTRE TUILE", sp_ecological_zone: "ADJACENTE À UNE TUILE FORÊT",
+  sp_industrial_center: "ADJACENTE À UNE TUILE CITÉ", sp_lava_flows: "SUR UNE ZONE VOLCANIQUE",
+  sp_mining_area: "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
+  sp_ocean_farm: "SUR UNE TUILE OCÉAN", sp_ocean_sanctuary: "SUR UNE TUILE OCÉAN"
+};
+var AST_CARD_OPP = "TOUS VOS ADVERSAIRES PIOCHENT 1 CARTE", AST_TAG_OPP = "possédé par vos ADVERSAIRES";
+function autoAstRule(l) { return l && cat(l) === "tiles" ? AUTO_AST[src(l)] || "" : ""; }
+// Change l'image d'une icône en gardant sa taille et sa place.
+function swapSrc(l, newSrc) {
+  var i = idxOf(cat(l), newSrc); if (i < 0 || src(l) === newSrc) return false;
+  var cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+  l.iNum = i; delete l._ar;
+  l.width = l._sm ? smartWidth(l) : Math.round(l.height * natRatio(l));
+  if (!stillAuto(l)) { l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2); }
+  var dv = $(idOf(l)); if (dv) { var im = dv.querySelector("img"); if (im) im.src = blockList[i].putUnder + "/" + newSrc + ".png"; }
+  return true;
+}
+// La règle de l'astérisque « a » vient de changer (ancienne règle : oldRule).
+function syncAstIcon(a, oldRule) {
+  var t = astTarget(a); if (!t || t.type !== "block") return;
+  var rule = a._ast ? a._ast.rule : "", c = cat(t), s = src(t);
+  if (c === "tiles") {
+    AST_SWAP.forEach(function (w) { if (s === w.to && rule !== w.rule) { swapSrc(t, w.from); s = w.from; } });
+    AST_SWAP.forEach(function (w) { if (s === w.from && rule === w.rule && src(t) === s) swapSrc(t, w.to); });
+  } else if (c === "tags") {
+    if (rule === AST_TAG_OPP && !t.obg) { t.obg = true; t.obgSize = t.obgSize || 6; a._ast.obg = true; }
+    else if (rule !== AST_TAG_OPP && oldRule === AST_TAG_OPP && t.obg && a._ast.obg) { t.obg = false; a._ast.obg = false; }
+  } else if (s === "card") {
+    if (rule === AST_CARD_OPP && !t.obg) { t.obg = true; t.obgSize = t.obgSize || 6; }
+    else if (rule !== AST_CARD_OPP && oldRule === AST_CARD_OPP && t.obg) t.obg = false;
+  }
+  t._astRule = rule;
+  if (typeof reflow === "function") reflow(t);
+}
+// Astérisque supprimée : l'icône reprend sa forme normale.
+function astRemoved(t, rule) {
+  if (!t || t.type !== "block" || !rule) return;
+  if (cat(t) === "tiles") AST_SWAP.forEach(function (w) { if (src(t) === w.to && rule === w.rule) swapSrc(t, w.from); });
+  else if (src(t) === "card" && rule === AST_CARD_OPP) t.obg = false;
+  else if (cat(t) === "tags" && rule === AST_TAG_OPP) t.obg = false;
+}
+// Fond rouge mis / retiré sur une carte piochée : l'astérisque « TOUS VOS ADVERSAIRES PIOCHENT » suit.
+function syncCardObg(l) {
+  if (magnetOff() || !l || src(l) !== "card" || l._inReq || boxOf(l) || !vertical()) return;
+  var a = astsOf(l)[0];
+  if (l.obg && !a) addAstWithRule(l, AST_CARD_OPP);
+  else if (!l.obg && a && a._ast.rule === AST_CARD_OPP) { removeLayer(idOf(a)); reflowFor(l); }
+}
+function addAstWithRule(l, rule) {
+  var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
+  var keepSel = selectedLayerId;
+  E.quiet = true; var a = addBlock(ai); E.quiet = false;
+  attachAsterisk(idOf(a), l);
+  var al = L(idOf(a)); if (al && al._ast) { al._ast.rule = rule; al._ast.m = rule === AST_CARD_OPP ? "sentence" : "after"; l._astRule = rule; }
+  if (keepSel && L(keepSel)) { deselectAll(); selectId(keepSel); }
+}
+// Session 2, point 78 : « M€ / tuile vide » = Ordre Hermétique de Mars, Vague de tourisme rouge : l'astérisque officielle suit la tuile
+// (elle renvoie à « ZONE VIDE ADJACENTE À VOS TUILES », déjà écrit par la description).
+function emptyAfterBar(l) {
+  if (!l || cat(l) !== "tiles" || src(l) !== "empty" || boxOf(l) || l._inReq || (l._sm && l._sm.own)) return false;
+  var r = rectOf(l), cy = r.y + r.h / 2;
+  return ids().map(L).some(function (b) {
+    if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b)) return false;
+    var br = rectOf(b); return Math.abs(br.y + br.h / 2 - cy) < Math.max(40, r.h * 0.5) && br.x + br.w <= r.x + 12 && r.x - (br.x + br.w) < 70;
+  });
+}
+function autoAsteriskFor(id) {
+  var l = L(id); if (!l || !vertical() || magnetOff()) return;
+  if ((!autoAstRule(l) && !emptyAfterBar(l)) || astsOf(l).length) return;
+  var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
+  var keepSel = selectedLayerId, h78 = !autoAstRule(l);
+  E.quiet = true; var a = addBlock(ai); E.quiet = false;
+  attachAsterisk(idOf(a), l);
+  var al0 = L(idOf(a)); if (h78 && al0 && al0._ast) al0._ast.h78 = true;
+  if (keepSel && L(keepSel)) { deselectAll(); selectId(keepSel); }
+}
+// Règle d'astérisque appliquée à la phrase d'une icône.
+function applyAst(l, c) {
+  var r = astRule(l); if (!r || !c) return c;
+  var t = r.rule, m = r.m || "after";
+  // La phrase dit déjà la même chose (Cité dans l'espace, cartes des adversaires…) : pas de doublon.
+  var key = t.toUpperCase().split(" ").slice(0, 4).join(" ");
+  if (c.imp && c.imp.toUpperCase().indexOf(key) >= 0) return c;
+  if (m === "where") {
+    var de = /retire|retirer|Retirez/.test(c.imp);
+    var rep = (de ? "de " : "sur ") + t;
+    if (/(sur|de) cette carte/.test(c.imp)) return { imp: c.imp.replace(/(sur|de) cette carte/, rep), inf: c.inf.replace(/(sur|de) cette carte/, rep) };
+    return { imp: c.imp + " " + rep, inf: c.inf + " " + rep };
+  }
+  if (m === "sentence") return { imp: c.imp + ". " + t, inf: c.inf + ", " + t };
+  if (m === "comma") return { imp: c.imp + ", " + t, inf: c.inf + ", " + t };
+  return { imp: c.imp + " " + t, inf: c.inf + " " + t };
+}
+// Menu de l'astérisque sélectionnée : sous l'astérisque, comme la pastille ◀ n ▶.
+function astMenuEl() {
+  var el = $("ast-menu");
+  if (!el) {
+    el = document.createElement("div"); el.id = "ast-menu";
+    el.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+    var wrap = $("canvas-main-wrap") || document.body; wrap.appendChild(el);
+  }
+  return el;
+}
+function updateAstMenu() {
+  var id = selectedLayerId, a = id ? L(id) : null, el = $("ast-menu");
+  var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
+  if (!isAst(a) || dragging || !vertical()) { if (el) el.style.display = "none"; return; }
+  el = astMenuEl();
+  var t = astTarget(a), kind = astKind(t), rules = AST_RULES[kind] || [];
+  var key = id + "|" + (a._ast ? a._ast.t + a._ast.rule : "") + "|" + kind;
+  if (el._key !== key) {
+    el._key = key; el.innerHTML = "";
+    var sel = document.createElement("select");
+    function opt(v, txt) { var o = document.createElement("option"); o.value = v; o.textContent = txt; sel.appendChild(o); return o; }
+    opt("", t ? "— Règle de l’astérisque —" : "— Glisse l’astérisque contre une icône —");
+    rules.forEach(function (r, i) { opt("r" + i, r.label || r.t); });
+    opt("free", "Autre (texte libre)…");
+    if (a._ast && a._ast.rule) {
+      var known = rules.some(function (r) { return r.t === a._ast.rule; });
+      if (!known) opt("cur", a._ast.rule);
+      sel.value = known ? "r" + rules.map(function (r) { return r.t; }).indexOf(a._ast.rule) : "cur";
+    }
+    sel.onchange = function () {
+      if (!a._ast) a._ast = { t: t ? uidOf(t) : "", rule: "" };
+      var oldRule = a._ast.rule || "";
+      if (sel.value === "free") {
+        var v = prompt("Règle de l’astérisque (elle sera écrite en MAJUSCULES dans la description) :", a._ast.rule || "");
+        if (v === null) { el._key = ""; return; }
+        a._ast.rule = v.trim().toUpperCase(); a._ast.m = "after";
+      } else if (sel.value.charAt(0) === "r") { var r = rules[Number(sel.value.slice(1))]; a._ast.rule = r.t; a._ast.m = r.m || "after"; }
+      else if (sel.value === "") a._ast.rule = "";
+      syncAstIcon(a, oldRule);
+      E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+    };
+    el.appendChild(sel);
+  }
+  var cv = $("cmcanvas"), r = rectOf(a), sc = (cv.offsetWidth || cv.width) / cv.width;
+  // Sous l'icône ET l'astérisque, centré sur l'icône : le menu ne recouvre jamais ni l'une ni l'autre (point 12).
+  if (t) { var tr0 = rectOf(t), bot = Math.max(tr0.y + tr0.h, r.y + r.h); r = { x: tr0.x, y: bot - tr0.h, w: tr0.w, h: tr0.h }; }
+  el.style.display = "flex";
+  el.style.left = Math.round(cv.offsetLeft + (r.x + r.w / 2) * sc - el.offsetWidth / 2) + "px";
+  el.style.top = Math.round(cv.offsetTop + (r.y + r.h) * sc + 8) + "px";
+}
+
+// ---------- Rangées d'action / d'effet des cartes bleues : centrées automatiquement (points 10 et 11) ----------
+// Toute la rangée [coût] [flèche ou deux-points] [gain] est centrée sur la carte, comme sur les vraies cartes ;
+// le texte d'action / d'effet reste en 28 et passe dessous ; s'il manque de la place, icônes ET texte rapetissent un peu.
+// Session 2, point 55 : d'abord les icônes jusqu'à 75 %, puis l'interligne 4 -> 0, puis le texte jusqu'à 22 avec les icônes jusqu'à 60 %.
+var TOP_STEPS = [[1, 28, 4], [0.92, 28, 4], [0.85, 28, 4], [0.8, 28, 4], [0.75, 28, 4], [0.75, 28, 2], [0.75, 28, 0], [0.72, 27, 0], [0.7, 26, 0],
+  [0.67, 25, 0], [0.65, 24, 0], [0.62, 23, 0], [0.6, 22, 0], [0.55, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
+// Version « Grandes icônes » des rangées du haut : le texte rapetisse avant les icônes (point 70).
+var TOP_STEPS_BIG = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
+  [0.8, 22, 0], [0.75, 22, 0], [0.7, 22, 0], [0.6, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
+function topRowOf(l) { var rows = topRows(); for (var i = 0; i < rows.length; i++) if (rows[i].left.indexOf(l) >= 0 || rows[i].right.indexOf(l) >= 0) return rows[i]; return null; }
+function topTextFor(rows) {
+  // Chaque texte d'effet / d'action appartient à la rangée juste au-dessus de lui.
+  var texts = effectTexts(), map = [];
+  rows.forEach(function () { map.push(null); });
+  texts.forEach(function (t2) {
+    var best = -1; rows.forEach(function (rw, i) { if (rw.a.y < t2.y) best = i; });
+    if (best >= 0 && !map[best]) map[best] = t2;
+  });
+  return map;
+}
+function hasPlus(l) { return !!(l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+"))); }
+// Session 2, points 45, 46, 51 et 54 :
+// - toutes les rangées du haut ont la MÊME taille d'icônes (une seule échelle), boîtes de production comprises ;
+// - les flèches / deux-points des rangées empilées sont alignés sur un même axe vertical ;
+// - une partie droite trop longue passe sur deux lignes (Neptunian Power Consultants : « − 5 M€ » puis « + boîte + ressource ») ;
+// - une icône (ou une flèche) déplacée à la main reste où on l'a lâchée, jusqu'au prochain « Harmoniser ».
+E.layoutTopRows = function () {
+  var bt = BLUE_TOP[E.templateName()]; if (!bt || magnetOff()) return;
+  var rows = topRows(); if (!rows.length) return;
+  var txts = topTextFor(rows), dual = rows.length > 1, baseH = dual ? 66 : 80;
+  // Session 2, point 70 : les 10 versions d'« Harmoniser » changent aussi les rangées du haut des cartes bleues.
+  var MV = hm(), STEPS = MV.big ? TOP_STEPS_BIG : TOP_STEPS;
+  var modeF = MV.big ? 1.12 : MV.compact ? 0.8 : MV.textFirst ? 0.86 : MV.above ? 0.92 : 1;
+  var uf = Math.min.apply(null, rows.map(function (rw) { return rw.a._rowF || 1; })) * modeF;
+  function wOf(l) { return l.width + (l.obg ? 2 * (Number(l.obgSize) || 6) : 0) + astW(l) + preW(l); }
+  function gapOf(a, b, gap) { return adjOn(a, b, true) ? 0 : (isBarG(a) || isBarG(b)) ? Math.round(gap * 0.45) : gap; }
+  function lineW(list, gap) { var w = 0; list.forEach(function (l, i) { w += wOf(l) + (i ? gapOf(list[i - 1], l, gap) : 0); }); return w; }
+  function sizeAll(H) {
+    rows.forEach(function (rw) {
+      rw.left.concat(rw.right).forEach(function (l) {
+        if (l.type === "production") { if (l._H !== H) { l._H = H; arrangeProd(l); } }
+        else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
+        else if (isBarG(l)) { l.height = Math.round(H * 0.75); l.width = Math.max(4, Math.round(l.height * 17 / 69)); }
+        else { ensureSm(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); }
+      });
+      // Session 2, points 69 et 71 : flèche, deux-points et « = » suivent la taille des icônes de la rangée
+      // (tailles officielles 116×55, 11×55 et 46×30 pour une icône de 92).
+      var a = rw.a, off = { arrow: [116, 55], colon: [11, 55], equals: [46, 30] }[src(a)];
+      if (off && !a._man) {
+        var acy = a.y + a.height / 2, acx = a.x + a.width / 2;
+        a.height = Math.max(6, Math.round(off[1] * H / 92)); a.width = Math.max(4, Math.round(off[0] * H / 92));
+        a.y = Math.round(acy - a.height / 2); a.x = Math.round(acx - a.width / 2);
+      }
+    });
+  }
+  function plan(H, noSplit) {
+    var gap = Math.round(H * 0.18 * (MV.gapF || 1)), agap = Math.round(H * 0.22 * (MV.gapF ? Math.sqrt(MV.gapF) : 1)), out = [];
+    rows.forEach(function (rw) {
+      var left = rw.left.filter(function (l) { return !l._man; }), right = rw.right.filter(function (l) { return !l._man; });
+      var Lw = left.length ? lineW(left, gap) + agap : agap, r1 = right, r2 = [];
+      var first = right[0];
+      var nept = rw.kind !== "action" && first && isMcL(first) && first._sm && first._sm.neg && right.length > 1;
+      function split() {
+        var k = -1; right.forEach(function (l, i) { if (k < 0 && i > 0 && hasPlus(l)) k = i; });
+        if (k < 0) k = nept ? 1 : Math.ceil(right.length / 2);
+        r1 = right.slice(0, k); r2 = right.slice(k);
+      }
+      // Session 2, point 68 : la partie droite reste sur une seule ligne tant qu'elle tient ; sinon elle passe sur deux lignes
+      // (coupure avant le « + », ou après le « − M€ » de Neptunian Power Consultants).
+      var Rw = lineW(right, gap) + agap;
+      if (!noSplit && right.length > 1 && (Lw + rw.a.width + Rw > 650 || (MV.above && right.length > 2))) { split(); Rw = Math.max(lineW(r1, gap), lineW(r2, gap)) + agap; }
+      var hMax = H; rw.left.concat(rw.right).forEach(function (l) { if (!l._man) hMax = Math.max(hMax, l.height); });
+      out.push({ rw: rw, left: left, r1: r1, r2: r2, Lw: Lw, Rw: Rw, gap: gap, agap: agap, hMax: hMax });
+    });
+    return out;
+  }
+  // Une ligne si elle tient à l'une des tailles prévues ; sinon seulement, la partie droite passe sur deux lignes.
+  var oneLine = false;
+  for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && !oneLine; k0++) {
+    var H0 = Math.round(baseH * STEPS[k0][0] * uf); sizeAll(H0);
+    oneLine = plan(H0, true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; });
+  }
+  if (MV.above) oneLine = false;
+  for (var k = 0; k < STEPS.length; k++) {
+    var H = Math.round(baseH * STEPS[k][0] * uf);
+    sizeAll(H);
+    var P = plan(H, oneLine), maxL = 0, maxR = 0, tooWide = false;
+    P.forEach(function (q) { maxL = Math.max(maxL, q.Lw); maxR = Math.max(maxR, q.Rw); if (q.Lw + q.rw.a.width + q.Rw > 660) tooWide = true; });
+    if (tooWide && k < STEPS.length - 1) continue;
+    // Axe commun des flèches / deux-points : le bloc le plus large de chaque côté reste dans la carte, l'ensemble centré
+    // (versions « Icônes à gauche » / « à droite » : le bloc est calé sur un bord).
+    var axis = Math.round(413 + (maxL - maxR) / 2);
+    var aw2 = rows[0].a.width / 2;
+    if (MV.align === "left") axis = Math.round(Math.min(axis, SIDE_L - 20 + maxL + aw2));
+    else if (MV.align === "right") axis = Math.round(Math.max(axis, SIDE_R + 20 - maxR - aw2));
+    var allFit = true;
+    P.forEach(function (q, i) {
+      var rw = q.rw, a = rw.a, cy0 = a.y + a.height / 2;
+      if (!a._man) a.x = Math.round(axis - a.width / 2);
+      var x = a.x - q.agap;
+      for (var j = q.left.length - 1; j >= 0; j--) {
+        var l = q.left[j]; x -= wOf(l);
+        var op = (l.obg ? (Number(l.obgSize) || 6) : 0) + preW(l);
+        l.x = Math.round(x + op); l.y = Math.round(cy0 - l.height / 2); if (l.type === "production") followBox(l);
+        l._top = true; l._auto = false; l._rowA = uidOf(a);
+        if (j > 0) x -= gapOf(q.left[j - 1], l, q.gap);
+      }
+      function putLine(list, x0, cy) {
+        var xx = x0;
+        list.forEach(function (l, j2) {
+          if (j2) xx += gapOf(list[j2 - 1], l, q.gap);
+          var op = (l.obg ? (Number(l.obgSize) || 6) : 0) + preW(l);
+          l.x = Math.round(xx + op); l.y = Math.round(cy - l.height / 2); if (l.type === "production") followBox(l);
+          l._top = true; l._auto = false; l._rowA = uidOf(a);
+          xx += wOf(l);
+        });
+      }
+      var rx = a.x + a.width + q.agap;
+      putLine(q.r1, rx, cy0);
+      var lineGap = q.hMax * 1.12, rowBottom = cy0 + q.hMax / 2;
+      if (q.r2.length) { var h2 = 0; q.r2.forEach(function (l) { h2 = Math.max(h2, l.height); }); putLine(q.r2, rx, cy0 + lineGap); rowBottom = cy0 + lineGap + h2 / 2; }
+      rw._bottom = rowBottom;
+      var t2 = txts[i];
+      if (!t2) return;
+      if (t2._frame) { fitFrame(t2); return; }   // encadré réglé à la main : limite stricte, le texte coule dedans (point 58)
+      var next = rows[i + 1], limit = next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
+      if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
+      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = 640; delete t2._flow;
+      var top = rowBottom + 6;
+      t2.y = Math.round(top + t2.height * 0.75);
+      var b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2);
+      // Une seule rangée : le bloc [icônes + texte] est centré en hauteur dans la zone du haut, pour garder
+      // les icônes aussi grandes que possible (point 45).
+      if (rows.length === 1 && !a._man) {
+        var zTop = bt[0] + 4, blockTop = cy0 - q.hMax / 2, blockH = b.y + b.h - blockTop;
+        if (blockH <= limit - zTop) {
+          var dy = Math.round(zTop + (limit - zTop - blockH) / 2 - blockTop);
+          if (dy) {
+            a.y += dy; t2.y += dy;
+            q.left.concat(q.r1, q.r2).forEach(function (l) { l.y += dy; if (l.type === "production") followBox(l); });
+            b = E.textBounds(t2);
+          }
+        }
+      }
+      if (b.y + b.h > limit) allFit = false;
+    });
+    followAsterisks();
+    if (allFit || k === STEPS.length - 1) break;
+  }
+};

@@ -1,0 +1,234 @@
+"use strict";
+// ============================================================
+// ÉTAT GLOBAL
+// ============================================================
+var aLayers = {};       // { divId: layerObject }
+var ddcount  = 0;
+var tagCount = 0;
+var currentTemplateName = "green_normal"; // template actif courant
+var reloading = false;
+var unreloadable = false;
+var projectLoad = false;
+var mostRecentFile = {};
+var userImageList  = [];
+var otherBgList    = {};
+var type2FuncList  = {};
+var fontList = { Prototype: "", Pagella: "", times: "" };
+var lastAutoSave = "";
+var extraRows = 0;
+var aCanvases = [];
+var selectedLayerId = null; // calque actuellement sélectionné
+
+// ============================================================
+// CANVAS DE TRANSPARENCE RÉUTILISABLE (FIX : plus de création à chaque clic)
+// ============================================================
+var _transparencyCanvas = document.createElement("canvas");
+var _transparencyCtx    = _transparencyCanvas.getContext("2d");
+
+// ============================================================
+// DOM PARAMS — nœud unique déplacé dans le calque sélectionné
+// ============================================================
+var domInputfont = document.getElementById("inputfont");
+var domParams    = document.getElementById("params");
+domParams.parentNode.removeChild(domParams);
+domParams.classList.remove("hidden");
+
+// ============================================================
+// HISTORIQUE — Ctrl+Z / Ctrl+Y
+// ============================================================
+var undoHistory = [];
+var undoIndex   = -1;
+var MAX_HISTORY = 50;
+
+function saveToHistory() {
+  if (undoIndex < undoHistory.length - 1) {
+    undoHistory = undoHistory.slice(0, undoIndex + 1);
+  }
+  var layerDivs = document.getElementsByClassName("divRec");
+  var state = { layers: [], order: [] };
+  for (var i = 0; i < layerDivs.length; i++) {
+    var id = layerDivs[i].id;
+    state.order.push(id);
+    var layerCopy = JSON.parse(JSON.stringify(aLayers[id]));
+    // Sauvegarder aussi le nom affiché
+    var nameEl = layerDivs[i].querySelector("input[type=text]");
+    if (nameEl) layerCopy.name = nameEl.value;
+    state.layers.push({ id: id, data: layerCopy });
+  }
+  undoHistory.push(JSON.stringify(state));
+  if (undoHistory.length > MAX_HISTORY) { undoHistory.shift(); }
+  else { undoIndex++; }
+  updateUndoButtons();
+}
+
+function undo() {
+  if (undoIndex <= 0) return;
+  undoIndex--;
+  restoreHistory(undoIndex);
+}
+
+function redo() {
+  if (undoIndex >= undoHistory.length - 1) return;
+  undoIndex++;
+  restoreHistory(undoIndex);
+}
+
+function restoreHistory(idx) {
+  var state = JSON.parse(undoHistory[idx]);
+  var layerlist = document.getElementById("layerlist");
+
+  // Détacher domParams avant de vider le DOM
+  if (domParams.parentNode && domParams.parentNode !== document.getElementById("main-content")) {
+    domParams.parentNode.removeChild(domParams);
+  }
+  selectedLayerId = null;
+
+  // Vider complètement le DOM de la liste de calques
+  layerlist.innerHTML = "";
+
+  // Reconstruire ddcount à partir des IDs sauvegardés
+  var maxId = -1;
+  for (var i = 0; i < state.order.length; i++) {
+    var numPart = parseInt(state.order[i].replace("dragdropdiv",""), 10);
+    if (numPart > maxId) maxId = numPart;
+  }
+  ddcount = maxId + 1;
+
+  // Recréer aLayers et reconstruire les divs DOM
+  aLayers = {};
+  for (var i = 0; i < state.layers.length; i++) {
+    var savedId   = state.layers[i].id;
+    var savedData = state.layers[i].data;
+    aLayers[savedId] = savedData;
+
+    // Recréer le div DOM pour ce calque
+    var isBase = (savedId === "dragdropdiv0");
+    var toAdd = document.createElement("div");
+    toAdd.id = savedId;
+    toAdd.classList.add("divRec");
+    if (!isBase) toAdd.draggable = true;
+
+    if (!isBase) {
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.classList.add("groupcheck"); cb.classList.add("vis-hidden"); cb.checked = false;
+      toAdd.appendChild(cb);
+    }
+
+    var childAdd = document.createElement("div");
+    childAdd.classList.add("inside");
+    childAdd.onclick = selectLayer;
+
+    // Miniature
+    childAdd.appendChild(createLayerThumb(savedData));
+
+    var nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.id = "layername" + savedId.replace("dragdropdiv","");
+    nameInput.maxLength = 20; nameInput.size = 15;
+    nameInput.value = savedData.name || (isBase ? t("layer_base") : savedData.type || "");
+    nameInput.onchange = function() { updateLayerName(this); };
+    childAdd.appendChild(nameInput);
+
+    if (!isBase) {
+      var lk = document.createElement("span");
+      lk.className = "layer-lock";
+      lk.title = savedData.locked ? "Déverrouiller" : "Verrouiller";
+      lk.innerText = savedData.locked ? "🔒" : "🔓";
+      lk.style.cssText = "cursor:pointer;font-size:11px;flex-shrink:0;opacity:0.7;";
+      lk.onclick = function(e) {
+        e.stopPropagation();
+        var divId = this.parentNode.parentNode.id;
+        aLayers[divId].locked = !aLayers[divId].locked;
+        this.innerText = aLayers[divId].locked ? "🔒" : "🔓";
+        this.title = aLayers[divId].locked ? t("lock_unlock") : t("lock_lock");
+        saveToHistory();
+      };
+      childAdd.appendChild(lk);
+
+      var delBtn = document.createElement("button");
+      delBtn.innerHTML = "X"; delBtn.style.float = "right";
+      delBtn.onclick = function(e) { deleteListItem(e, this); };
+      childAdd.appendChild(delBtn);
+    }
+
+    toAdd.appendChild(childAdd);
+    layerlist.appendChild(toAdd);
+  }
+
+  // Réappliquer le tri drag&drop
+  sortable(layerlist, function() {});
+
+  drawProject();
+  updateUndoButtons();
+}
+
+function updateUndoButtons() {
+  var u  = document.getElementById("btn-undo");
+  var r  = document.getElementById("btn-redo");
+  var ut = document.getElementById("btn-undo-top");
+  var rt = document.getElementById("btn-redo-top");
+  var canUndo = undoIndex > 0;
+  var canRedo = undoIndex < undoHistory.length - 1;
+  if (u)  u.disabled  = !canUndo;
+  if (r)  r.disabled  = !canRedo;
+  if (ut) ut.disabled = !canUndo;
+  if (rt) rt.disabled = !canRedo;
+}
+
+var _historySaveTimer = null;
+function debounceSaveHistory() {
+  if (_historySaveTimer) clearTimeout(_historySaveTimer);
+  _historySaveTimer = setTimeout(function() { saveToHistory(); }, 800);
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.ctrlKey && e.key === "z") { e.preventDefault(); undo(); }
+  if (e.ctrlKey && e.key === "y") { e.preventDefault(); redo(); }
+  // Copier le calque sélectionné
+  if (e.ctrlKey && e.key === "c") { e.preventDefault(); copySelectedLayer(); }
+  // Coller le calque copié
+  if (e.ctrlKey && e.key === "v") { e.preventDefault(); pasteLayer(); }
+  // Supprimer le calque sélectionné avec la touche Suppr/Delete
+  if ((e.key === "Delete" || e.key === "Backspace")) {
+    // Point 8 : si mode groupe avec éléments groupés, supprimer tout le groupe
+    var groupChecked = document.getElementById("groupmode").checked;
+    if (groupChecked && groupSelection.length > 0) {
+      e.preventDefault();
+      var toDelete = groupSelection.slice(); // copie
+      for (var gi = 0; gi < toDelete.length; gi++) {
+        var gid = toDelete[gi];
+        if (gid === "dragdropdiv0") continue; // Base intouchable
+        var gDiv = document.getElementById(gid);
+        if (!gDiv) continue;
+        if (domParams.parentNode === gDiv) gDiv.removeChild(domParams);
+        delete aLayers[gid];
+        gDiv.parentNode.removeChild(gDiv);
+      }
+      groupSelection = [];
+      selectedLayerId = null;
+      if (window.TMErgo) TMErgo.afterDelete();
+      drawProject();
+      saveToHistory();
+      return;
+    }
+    // Sinon : supprimer le calque sélectionné individuellement
+    if (selectedLayerId && selectedLayerId !== "dragdropdiv0") {
+      e.preventDefault();
+      var layerToDelete = document.getElementById(selectedLayerId);
+      if (layerToDelete) {
+        var layer = aLayers[selectedLayerId];
+        if (layer && layer.locked) {
+          if (!confirm(t("confirm_locked"))) return;
+        }
+        if (domParams.parentNode === layerToDelete) layerToDelete.removeChild(domParams);
+        delete aLayers[selectedLayerId];
+        layerToDelete.parentNode.removeChild(layerToDelete);
+        selectedLayerId = null;
+        if (window.TMErgo) TMErgo.afterDelete();
+        drawProject();
+        saveToHistory();
+      }
+    }
+  }
+});

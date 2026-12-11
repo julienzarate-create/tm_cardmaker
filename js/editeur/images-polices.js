@@ -1,0 +1,235 @@
+"use strict";
+// ============================================================
+// IMAGES UTILISATEUR
+// ============================================================
+function addUserFile(th) {
+  if (!th.value) return;
+  try {
+    var file = th.files[0];
+    if (file.type && file.type.indexOf("image") === -1) { alert(t("alert_not_image")); return; }
+    mostRecentFile = file;
+    var reader = new FileReader();
+    reader.addEventListener("load", function() {
+      var newI = new Image();
+      newI.onload = userImageLoaded;
+      newI.src    = reader.result;
+      newI.crossOrigin = "Anonymous";
+    });
+    reader.readAsDataURL(file);
+  } catch(e) {
+    projectLoad = false;
+    alert(t("alert_load_error"));
+  }
+  th.value = "";
+}
+
+function getImageFromUrl(url, callback) {
+  var img = new Image();
+  img.setAttribute("crossOrigin", "anonymous");
+  img.onload = function() {
+    var canvas = document.createElement("canvas");
+    canvas.width = this.width; canvas.height = this.height;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(this, 0, 0);
+    var dataURI  = canvas.toDataURL("image/jpg");
+    var byteString = dataURI.split(",")[0].indexOf("base64") >= 0
+      ? atob(dataURI.split(",")[1]) : unescape(dataURI.split(",")[1]);
+    var mimeString = dataURI.split(",")[0].split(":")[1].split(";")[0];
+    var ia = new Uint8Array(byteString.length);
+    for (var i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+    callback(new Blob([ia], {type: mimeString}));
+  };
+  img.src = url;
+}
+
+function loadInitialProject(url) {
+  projectLoad = true;
+  try {
+    getImageFromUrl(url, function(blobImage) {
+      var reader = new FileReader();
+      reader.addEventListener("load", function() {
+        var newI = new Image();
+        newI.onload = userImageLoaded;
+        newI.src    = reader.result;
+        newI.crossOrigin = "Anonymous";
+      });
+      reader.readAsDataURL(blobImage);
+    });
+  } catch(e) {
+    projectLoad = false;
+    alert(t("alert_project_error") + e);
+  }
+}
+
+var oLoadedProject;
+function userImageLoaded() {
+  if (projectLoad) {
+    try {
+      var c = document.getElementById("cmcanvas");
+      var ctx = c.getContext("2d");
+      c.width = this.width; c.height = this.height;
+      ctx.drawImage(this, 0, 0);
+      oLoadedProject = this;
+      setTimeout(function() {
+        try {
+          var c2 = document.getElementById("cmcanvas");
+          var ctx2 = c2.getContext("2d");
+          var imgData = ctx2.getImageData(0, 0, c2.width, c2.height);
+          var tmp = "tm_cmV01";
+          var p   = 0;
+          var ob  = array2string(imgData.data, p, 8);
+          if (ob.str !== tmp) throw "project";
+          p = ob.pos;
+          var posOb   = array2string(imgData.data, p, 0); var posStr   = posOb.str; p = posOb.pos;
+          var layerOb = array2string(imgData.data, p, 0); var layerStr = layerOb.str;
+          var pos = JSON.parse(posStr);
+          var localCanvases = [];
+          for (var ii = 0; ii < pos.length; ii++) {
+            var cvs = document.createElement("CANVAS");
+            cvs.id = "canvas" + ii; cvs.width = pos[ii].width; cvs.height = pos[ii].height;
+            var nctx = cvs.getContext("2d");
+            nctx.drawImage(oLoadedProject, pos[ii].x, pos[ii].y, pos[ii].width, pos[ii].height, 0, 0, pos[ii].width, pos[ii].height);
+            localCanvases.push(cvs);
+          }
+          var newLayers = JSON.parse(layerStr);
+          // Détecter si c'est un fichier de notre fork (sentinelle _jz en tête)
+          var _isNativeFork = (newLayers.length && newLayers[0]._jz);
+          if (_isNativeFork) newLayers.shift();
+          for (var jj = 0; jj < newLayers.length; jj++) {
+            if (newLayers[0] && newLayers[0].type === "base" && aLayers["dragdropdiv0"]) {
+              var base = aLayers["dragdropdiv0"];
+              base.width = newLayers[0].width; base.height = newLayers[0].height; base.color = newLayers[0].color;
+              newLayers.shift(); jj = 0; if (!newLayers.length) break;
+            }
+            if ((newLayers[jj].type === "userFile") || (newLayers[jj].type === "embedded")) {
+              newLayers[jj].iNum = userImageList.length;
+              userImageList.push(localCanvases.shift());
+              newLayers[jj].type = "embedded";
+            }
+          }
+          loadFrom(newLayers, false, _isNativeFork);
+          projectLoad = false;
+          setTimeout(drawProject, 100);
+        } catch(err) {
+          projectLoad = false;
+          console.warn("Erreur de chargement projet :", err);
+        }
+      }, 50);
+    } catch(e) {
+      projectLoad = false;
+    }
+  } else {
+    var layer = {
+      type:"userFile", iNum:userImageList.length,
+      x:0, y:0, width:this.width, height:this.height,
+      alpha:100, sx:0, sy:0, swidth:this.width, sheight:this.height,
+      params:"allimages clipimages"
+    };
+    layer.filename = mostRecentFile.name;
+    userImageList.push(this);
+
+    // Insérer le calque juste après Base (dragdropdiv0), avant le template
+    var layerlist = document.getElementById("layerlist");
+    var baseDiv = document.getElementById("dragdropdiv0");
+
+    var toAddU = document.createElement("div");
+    toAddU.id = "dragdropdiv" + ddcount;
+    toAddU.classList.add("divRec");
+    toAddU.draggable = true;
+
+    var cbU = document.createElement("input");
+    cbU.type = "checkbox"; cbU.classList.add("groupcheck"); cbU.classList.add("vis-hidden"); cbU.checked = false;
+    toAddU.appendChild(cbU);
+
+    var childAddU = document.createElement("div");
+    childAddU.classList.add("inside");
+    childAddU.appendChild(createLayerThumb(layer));
+    childAddU.appendChild(createTextbox(t("layer_local") + layer.filename));
+    childAddU.onclick = selectLayer;
+    childAddU.appendChild(createLockIcon(layer));
+    childAddU.appendChild(deleteButton());
+    toAddU.appendChild(childAddU);
+
+    aLayers[toAddU.id] = layer;
+    ddcount++;
+
+    if (baseDiv && baseDiv.nextSibling) {
+      layerlist.insertBefore(toAddU, baseDiv.nextSibling);
+    } else {
+      layerlist.appendChild(toAddU);
+    }
+    if (window.TMErgo) TMErgo.afterAddImage(toAddU.id);
+    sortable(layerlist, function() {});
+    drawProject();
+  }
+}
+
+// ============================================================
+// IMAGES WEB
+// ============================================================
+function loadWebImage() {
+  var url = document.getElementById("url2load").value;
+  var img = new Image();
+  img.onload = function() { webImageLoaded(img); };
+  img.src = url;
+  img.crossOrigin = "Anonymous";
+  closeOverlay("overlay");
+}
+
+function webImageLoaded(th) {
+  var layer = {
+    type:"webFile", iNum:userImageList.length,
+    x:0, y:0, width:th.width, height:th.height,
+    alpha:100, sx:0, sy:0, swidth:th.width, sheight:th.height,
+    filename:th.src, params:"allimages clipimages"
+  };
+  userImageList.push(th);
+  addLayer(t("layer_web"), layer);
+  drawProject();
+}
+
+function reloadWebImage(url) {
+  var img = new Image();
+  img.onload = function() { webImageReloaded(img); };
+  img.src = url;
+  img.crossOrigin = "Anonymous";
+}
+
+function webImageReloaded(th) {
+  var iNum = userImageList.length;
+  userImageList.push(th);
+  for (var l in aLayers) {
+    if (aLayers[l].type === "webFile" && aLayers[l].filename === th.src && aLayers[l].iNum === -1) {
+      aLayers[l].iNum = iNum;
+    }
+  }
+  drawProject();
+}
+
+// ============================================================
+// POLICES
+// ============================================================
+function loadSpecifiedFont() {
+  var url = document.getElementById("fonturl2load").value;
+  closeOverlay("fontoverlay");
+  loadFont(url);
+}
+
+function loadFont(url) {
+  if (!url.startsWith("http")) {
+    var httpPos = url.indexOf("http");
+    if (httpPos > 0) url = url.slice(httpPos, url.indexOf(url.charAt(httpPos-1), httpPos));
+  }
+  var domLink = document.createElement("link");
+  domLink.href = url; domLink.rel = "stylesheet";
+  document.body.appendChild(domLink);
+
+  var fontName = url.slice(url.indexOf("family=") + 7);
+  fontName = fontName.replace(/["&]/g, ":").slice(0, fontName.indexOf(":"));
+  fontName = fontName.replace(/\+/g, " ");
+
+  var domOpt = document.createElement("option");
+  domOpt.value = fontName; domOpt.style.fontFamily = fontName; domOpt.innerText = fontName;
+  fontList[fontName] = url;
+  domInputfont.appendChild(domOpt);
+}

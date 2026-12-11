@@ -1,0 +1,10 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fichiersAppelesAbsents": [],
+  "fichiersJamaisAppeles": [],
+  "nomsDeclaresDeuxFois": [],
+  "nomsInconnus": [],
+  "tamponDeVersion": "à jour"
+ }
+}

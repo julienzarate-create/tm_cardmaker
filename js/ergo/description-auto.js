@@ -1,0 +1,703 @@
+"use strict";
+// ============================================================
+// DESCRIPTION AUTOMATIQUE (sans IA, rien n'est envoyé) : le site lit les icônes et écrit le texte
+// avec les tournures officielles françaises. Le texte se met à jour tout seul tant qu'on ne l'a pas modifié.
+// ============================================================
+var RES_FR = { megacredit: ["M€", "M€"], steel: ["acier", "aciers"], titanium: ["titane", "titanes"], plant: ["plante", "plantes"],
+  power: ["énergie", "énergies"], heat: ["chaleur", "chaleurs"], card: ["carte", "cartes"], animal: ["animal", "animaux"],
+  microbe: ["microbe", "microbes"], floater: ["flotteur", "flotteurs"], science: ["ressource Science", "ressources Science"],
+  fighter: ["chasseur", "chasseurs"], data: ["donnée", "données"], asteroid: ["astéroïde", "astéroïdes"],
+  radiation: ["radiation", "radiations"], ore: ["minerai", "minerais"], wild: ["ressource standard", "ressources standard"], TR: ["NT", "NT"],
+  // Session 2, points 33 à 41 (formulations officielles : nom nu, seul « ressource Science » garde le mot ressource)
+  disease: ["maladie", "maladies"], graphene: ["graphène", "graphènes"], power_heat: ["énergie ou chaleur", "énergies ou chaleurs"],
+  diverse: ["type de ressource différente", "types de ressources différentes"], hydroelectric: ["ressource hydroélectrique", "ressources hydroélectriques"],
+  cathedral: ["Cathédrale", "Cathédrales"] };
+var PROD_OF = { megacredit: "de M€", steel: "d’acier", titanium: "de titane", plant: "de plantes", power: "d’énergie", heat: "de chaleur", power_heat: "d’énergie ou de chaleur" };
+var CARD_RES = { animal: 1, microbe: 1, floater: 1, science: 1, fighter: 1, data: 1, asteroid: 1, radiation: 1, ore: 1, disease: 1, graphene: 1, hydroelectric: 1 };
+var RES_FEM = { science: 1, data: 1, radiation: 1, disease: 1, hydroelectric: 1, card: 1, plant: 1, heat: 1, power: 1, power_heat: 1, wild: 1, diverse: 1, cathedral: 1 };
+var TAG_FR = { building: "Construction", space: "Espace", science: "Science", power: "Énergie", earth: "Terre", jovian: "Jovien",
+  venus: "Vénus", plant: "Plante", microbe: "Microbe", animal: "Animal", city: "Cité", event: "Événement", mars: "Mars", moon: "Lune",
+  wild: "Joker", galactic: "Galactique", infrastructure: "Infrastructure", mercury: "Mercure", radioactive: "Radioactif", planetary: "Planétaire" };
+var TILE_FR = { city: "Cité", greenery: "Forêt", greenery_no_O2: "Forêt", ocean: "Océan", "off-world_city": "Cité" };
+var PARTY_FR = { reds: "Rouges", greens: "Verts", scientists: "Scientifiques", unity: "Unité", mars_first: "Mars d’abord", kelvinists: "Kelvinistes",
+  bureacrats: "Bureaucrates", centrists: "Centristes", empower: "Empower", populists: "Populistes", spome: "Spome", transhumanists: "Transhumanistes" };
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function low(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+function joinFr(list, word) { list = list.filter(Boolean); if (list.length < 2) return list[0] || ""; return list.slice(0, -1).join(", ") + " " + (word || "et") + " " + list[list.length - 1]; }
+function nOf(l) { if (l._sm) return Math.max(1, l._sm.n || 1); var ov = smKind(l) === "mc" ? overlayNumber(l, false) : null; return ov ? ov.n : 1; }
+function qty(n, s) { var f = RES_FR[s] || [s, s]; return s === "megacredit" ? n + " M€" : n + " " + (n > 1 ? f[1] : f[0]); }
+// Quantité d'une icône, avec la valeur en lettres du M€ (X, 2X…, point 32).
+// Valeur X sur n'importe quelle icône (point 44) : « X titanes », « 2X M€ », « X cartes ».
+function xOf(l) { return l && l.type === "block" && l._sm && l._sm.x && !l._inReq ? l._sm.x.replace("-", "−") : ""; }
+function qtyL(l, n) {
+  var x = xOf(l); if (!x) return qty(n, src(l));
+  var s0 = src(l), f = RES_FR[s0];
+  return x + " " + (s0 === "megacredit" ? "M€" : f ? f[1] : s0);
+}
+// M€ payable avec de l'acier / du titane (point 26) ; « may » : tournure de Neptunian Power Consultants.
+function payNote(l, may) {
+  var p = l && l._sm && smKind(l) === "mc" && !l._inReq ? l._sm.pay : ""; if (!p) return "";
+  if (may) return p === "steel" ? " (vous pouvez utiliser l’acier)" : p === "titanium" ? " (vous pouvez utiliser le titane)" : " (vous pouvez utiliser l’acier et le titane)";
+  return p === "steel" ? " (l’acier peut être utilisé)" : p === "titanium" ? " (le titane peut être utilisé)" : " (l’acier et le titane peuvent être utilisés)";
+}
+function isMiscAct(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "award"); }
+function isOrL(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "or"); }
+// Nom d'une tuile pour la description (« une tuile Cité », « 2 TUILES SPÉCIALES OU CITÉS »…).
+function tileNoun(l, n) {
+  var s = src(l), sub = l._sm && l._sm.sub === "space" && s === "city", moon = l._sm && l._sm.sub === "moon" ? " SUR LA LUNE" : "";
+  if (s === "city_or_special") return n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : "une TUILE SPÉCIALE OU CITÉ";
+  // Tuile vide / tuile « ? » : n'importe quelle tuile (Ingrid, Red Tourism Wave, HydroSol…), session 2 points 61 et 64.
+  if (s === "empty" && l._sm && l._sm.own) return (n > 1 ? n + " de vos tuiles" : "une de vos tuiles") + moon;
+  if (s === "empty" || s === "any_tile") return (n > 1 ? n + " tuiles" : "une tuile") + moon;
+  if (moon) return (TILE_FR[s] ? (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]) : (n > 1 ? n + " tuiles" : "une tuile")) + moon;
+  var t2;
+  if (TILE_FR[s]) t2 = n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s];
+  else if (s === "colony" || s === "colony_tile") t2 = n > 1 ? n + " colonies" : "une colonie";
+  else t2 = n > 1 ? n + " de ces tuiles" : "cette tuile";
+  // Cité hors de Mars (badge Espace sur la tuile, point 30) : texte officiel de Stanford Torus.
+  if (s === "off-world_city" || sub) t2 += " DANS L’ESPACE" + (SHORT ? "" : ", en dehors et détachée" + (n > 1 ? "s" : "") + " de la planète");
+  return t2;
+}
+// Session 2, point 84 : tuile voisine en forme courte, comme les cartes officielles (« adjacente à un Océan »).
+function shortTile(l) {
+  var s = src(l);
+  if (s === "ocean") return "un Océan";
+  if (s === "greenery" || s === "greenery_no_O2") return "une Forêt";
+  if (s === "city" || s === "off-world_city") return "une Cité";
+  if (s === "colony" || s === "colony_tile") return "une colonie";
+  if (s === "city_or_special") return "une TUILE SPÉCIALE OU CITÉ";
+  return "une tuile spéciale";
+}
+function tilePlural(l) {
+  var s = src(l);
+  if (s === "empty" || s === "any_tile") return "tuiles";
+  if (s === "city_or_special") return "TUILES SPÉCIALES OU CITÉS";
+  return TILE_FR[s] ? "tuiles " + TILE_FR[s] : (s === "colony" || s === "colony_tile") ? "colonies" : "tuiles spéciales";
+}
+// Précision d'une carte piochée / jouée : symbole sur l'icône et coût minimal (point 29).
+// Point 43 : deux symboles, reliés par « et » (« une carte Événement avec un badge Espace ») ou par « ou »
+// (« une carte avec un badge Énergie ou Vénus ») ; symboles de ressource (« avec un symbole chaleur ») et de tuile.
+function subBit(v, n) {
+  if (v === "event") return { adj: " Événement" + (n > 1 ? "s" : "") };
+  if (v === "blue") return { adj: n > 1 ? " bleues" : " bleue" };
+  if (v === "notag") return { sans: " sans badge" };
+  if (v === "req") return { avec: "un prérequis" };
+  if (v === "floater") return { avec: "un symbole flotteur" };
+  if (v.indexOf("r:") === 0) { var r0 = v.slice(2); return { avec: "un symbole " + (RES_FR[r0] ? RES_FR[r0][0] : r0) }; }
+  if (v.indexOf("t:") === 0) { var t0 = v.slice(2); return { avec: "un symbole de tuile " + (TILE_FR[t0] || (t0 === "special" ? "spéciale" : t0)) }; }
+  if (v === "multitag") return { avec: "un badge différent", tag: "différent" };
+  return { avec: "un badge " + tagName(v), tag: tagName(v) };
+}
+function cardSub(l, n) {
+  var sm = l._sm || {}, bits = subList(l).map(function (v) { return subBit(v, n); }), out = "";
+  var adj = bits.filter(function (b) { return b.adj; }), sans = bits.filter(function (b) { return b.sans; }), avec = bits.filter(function (b) { return b.avec; });
+  if (sm.subOr && bits.length > 1) {
+    if (avec.length === 2 && avec[0].tag && avec[1].tag) out = " avec un badge " + avec[0].tag + " ou " + avec[1].tag;
+    else out = bits.map(function (b) { return b.adj ? b.adj : b.sans ? b.sans : " avec " + b.avec; }).join(" ou").replace(/^ ou/, "");
+  } else {
+    out = adj.map(function (b) { return b.adj; }).join("") + sans.map(function (b) { return b.sans; }).join("");
+    if (avec.length) out += " avec " + joinFr(avec.map(function (b) { return b.avec; }));
+  }
+  if (sm.cost) out += " ayant un coût de base de " + sm.cost + " M€ ou " + (sm.costLe ? "moins" : "plus");
+  return out;
+}
+function tagName(s) { return s === "multitag" ? "différent" : TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
+var SHORT = false;   // vrai pendant la fabrication de la version courte de la description (précisions facultatives retirées)
+// Icônes identiques regroupées : deux cités -> « Placez 2 tuiles Cité » (point 17).
+function sameKey(l) {
+  if (!l || l.type !== "block" || !canSmart(l)) return null;
+  var r = astRule(l);
+  // Session 2, point 53 : deux cartes avec des symboles, un coût minimal, « payable avec » ou une valeur X
+  // différents ne sont jamais regroupées.
+  var sm = l._sm || {};
+  return [cat(l), src(l), !!sm.neg, !!sm.pos, !!l.obg, r ? r.rule : "", sm.sub || "", sm.sub2 || "", sm.subOr ? 1 : 0, sm.cost || "", sm.costLe ? 1 : 0, sm.pay || "", sm.x || "", sm.adj ? 1 : 0, sm.own ? 1 : 0].join("|");
+}
+function mergeSame(list) {
+  var out = [], seen = {};
+  list.forEach(function (l) {
+    if (isOrL(l)) { seen = {}; out.push({ l: l, n: 1 }); return; }   // jamais de regroupement par-dessus un « OU »
+    if (l && l._sm && l._sm.x) { out.push({ l: l, n: 1 }); return; }
+    var k = sameKey(l);
+    if (k && seen[k] && (cat(l) === "tiles" || smKind(l) !== "gp")) { seen[k].n += nOf(l); return; }
+    var e = { l: l, n: l.type === "block" ? nOf(l) : 1 }; out.push(e); if (k) seen[k] = e;
+  });
+  return out;
+}
+// « pour chaque badge Microbe en votre possession » / « … en jeu » (fond rouge) / « … possédé par vos ADVERSAIRES » (astérisque).
+function tagPerPhrase(tg) {
+  var t0 = tg[0], k = nOf(t0);
+  if (tg.every(function (t3) { return src(t3) === "multitag"; }))
+    return k > 1 ? " par groupe de " + k + " badges différents que vous avez en jeu" : " pour chaque badge différent que vous avez en jeu";
+  // Session 2, point 83 : plusieurs badges identiques après le « / » = un groupe (« par groupe de 3 badges Radioactif »).
+  var tgAll = tg;
+  if (tg.length > 1 && tg.every(function (t3) { return src(t3) === src(t0); })) { k = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0); tg = [t0]; }
+  var nm = joinFr(tg.map(function (t3) { return tagName(src(t3)); }), "ou");
+  var owner = tgAll.some(function (t3) { return t3.obg; }) ? "en jeu" : "en votre possession", extra = "";
+  tg.forEach(function (t3) { var r = astRule(t3); if (!r) return; if (r.m === "owner") owner = r.rule; else extra += " " + r.rule; });
+  return (k > 1 ? " par groupe de " + k + " badges " + nm + " " : " pour chaque badge " + nm + " ") + owner + extra;
+}
+// Une icône du corps -> { imp: « Gagnez 2 plantes », inf: « gagner 2 plantes » }
+function clauseFor(l, nOverride) { return applyAst(l, clauseBase(l, nOverride)); }
+function clauseBase(l, nOverride) {
+  // Valeur X : la phrase est écrite au pluriel puis le nombre est remplacé par X (point 44).
+  var xs = xOf(l);
+  if (xs && smKind(l) !== "mc") {
+    var cx0 = clauseBase0(l, 7777);
+    return cx0 ? { imp: cx0.imp.replace(/7777/g, xs), inf: cx0.inf.replace(/7777/g, xs) } : null;
+  }
+  return clauseBase0(l, nOverride);
+}
+function clauseBase0(l, nOverride) {
+  if (!l) return null;
+  if (l.type === "production") { var p = prodSentence(l); return p ? { imp: p, inf: low(p).replace(/^augmentez/, "augmenter").replace(/^diminuez/, "diminuer").replace(/\. Augmentez/, ", et augmenter") } : null; }
+  var c = cat(l), s = src(l), n = nOverride || nOf(l), neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg;
+  if (s === "delegate") { var dl = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dl + " dans n’importe quel parti", inf: "placer " + dl + " dans n’importe quel parti" }; }
+  // Plaque « RÉCOMPENSE » (Vitor, Committee Representative), point 63.
+  if (c === "misc" && s === "award") return { imp: "Financez gratuitement une récompense", inf: "financer gratuitement une récompense" };
+  // Cathédrale (St. Joseph of Cupertino Mission), point 62.
+  if (s === "cathedral" && !neg) { var ct = n > 1 ? n + " Cathédrales dans des Cités" : "une Cathédrale dans une Cité"; return { imp: "Construisez " + ct, inf: "construire " + ct }; }
+  if (c === "resources" || s === "megacredit") {
+    var q = qtyL(l, n) + payNote(l);
+    // Session 2, point 82 : NT précédé d'un « − » = « Diminuez votre NT de N » (formule officielle).
+    if (s === "TR") return neg ? { imp: "Diminuez votre NT de " + n, inf: "diminuer votre NT de " + n } : { imp: "Augmentez votre NT de " + n, inf: "augmenter votre NT de " + n };
+    if (neg) return other ? { imp: "Retirez jusqu’à " + q + " à n’importe quel joueur", inf: "retirer jusqu’à " + q + " à n’importe quel joueur" }
+      : CARD_RES[s] ? { imp: "Retirez " + q + " de cette carte", inf: "retirer " + q + " de cette carte" } : { imp: "Perdez " + q, inf: "perdre " + q };
+    // Cartes en fond rouge : ce sont tous vos adversaires qui piochent (Sponsored Academies, point 7).
+    if (s === "card" && other) return { imp: "Tous vos ADVERSAIRES piochent " + (n > 1 ? n + " cartes" : "1 carte"), inf: "faire piocher " + (n > 1 ? n + " cartes" : "1 carte") + " à tous vos ADVERSAIRES" };
+    if (s === "card") { var cd = (n > 1 ? n + " cartes" : "une carte") + cardSub(l, n); return { imp: "Piochez " + cd, inf: "piocher " + cd }; }
+    if (CARD_RES[s]) return { imp: "Ajoutez " + q + " sur cette carte", inf: "ajouter " + q + " sur cette carte" };
+    return { imp: "Gagnez " + q, inf: "gagner " + q };
+  }
+  if (c === "tiles") {
+    var t2;
+    // Commerce (extension Colonies) : ce n'est pas une tuile, c'est l'action de commercer (point 20).
+    if (s === "trade") return n > 1 ? { imp: "Commercez avec " + n + " colonies", inf: "commercer avec " + n + " colonies" } : { imp: "Commercez avec une colonie", inf: "commercer avec une colonie" };
+    if (s === "mars_space" || s === "mars_space_group3") return null;
+    if ((s === "empty" || s === "any_tile") && neg) return { imp: "Retirez " + n + " de vos tuiles", inf: "retirer " + n + " de vos tuiles" };
+    // Tuile retirée (signe moins, Kaguya Tech, point 22) : « Retirez 1 de vos tuiles Forêt ».
+    if (neg) return { imp: "Retirez " + n + " de vos " + tilePlural(l), inf: "retirer " + n + " de vos " + tilePlural(l) };
+    t2 = tileNoun(l, n);
+    return { imp: "Placez " + t2, inf: "placer " + t2 };
+  }
+  if (c === "globalparameters") {
+    var g = s === "oxygen" ? "l’oxygène" : s === "temperature" ? "la température" : "Vénus";
+    return { imp: "Augmentez " + g + " de " + n, inf: "augmenter " + g + " de " + n };
+  }
+  return null;
+}
+function prodSentence(box) {
+  var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  if (!mem.length) return "";
+  function prodOf(l, own) {
+    var s = src(l), of = PROD_OF[s] || ("de " + (RES_FR[s] ? RES_FR[s][1] : s)), n = xOf(l) || nOf(l);
+    return applyAst(l, { imp: (l.obg && !own ? "n’importe quelle production " : "votre production ") + of + " de " + n, inf: "" }).imp;
+  }
+  // Une rangée -> { fixed : « votre production de M€ de 1 », per : « votre production d'acier de 1 pour chaque badge… » }
+  function part(list, own, row) {
+    var main = list.filter(function (l) { return cat(l) !== "tags"; }), tg = list.filter(function (l) { return cat(l) === "tags"; });
+    var per = tg.length ? perSet(box, row, main) : [];
+    var fixed = main.filter(function (l) { return per.indexOf(l) < 0; });
+    return { fixed: joinFr(fixed.map(function (l) { return prodOf(l, own); })), per: tg.length ? joinFr(per.map(function (l) { return prodOf(l, own); })) + tagPerPhrase(tg) : "" };
+  }
+  var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
+  var N = neg.length ? part(neg, false, "neg") : null, P = pos.length ? part(pos, true, "pos") : null, s1 = "", s2 = "";
+  if (N) s1 = "Diminuez " + joinFr([N.fixed, N.per]);
+  if (P) {
+    // Production fixe et production « par badge » : deux phrases, comme Advanced Power Grid.
+    if (P.fixed && P.per) { s1 += (s1 ? " et augmentez " : "Augmentez ") + P.fixed; s2 = "Augmentez " + P.per; }
+    else s1 += (s1 ? " et augmentez " : "Augmentez ") + (P.fixed || P.per);
+  }
+  return s2 ? s1 + ". " + s2 : s1;
+}
+// Phrase du prérequis (formules des cartes officielles françaises).
+// Fond rouge sur une icône de la case = « en jeu » : tous les joueurs comptent (Rad-Suits, Martian Zoo…, point 25).
+function reqSentence() {
+  var box = reqBoxLayer(); if (!box) return "";
+  var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], extra = [];
+  var most = isMax ? "au plus " : "au moins ";
+  icons.forEach(function (l) {
+    var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg;
+    if (c === "tags") {
+      if (s === "event") {
+        var ev = n + (n > 1 ? " cartes Événements" : " carte Événement");
+        if (red) inPlay.push(ev + (n > 1 ? " jouées" : " jouée"));
+        else extra.push("Nécessite que vous ayez joué " + most + ev);   // point 24
+        return;
+      }
+      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : n + (n > 1 ? " badges " : " badge ") + tagName(s);
+      (red ? inPlay : need).push(tg);
+      return;
+    }
+    // Prérequis en PV (session 2, point 10) : seuls les PV fixes comptent.
+    if (c === "VPs") { extra.push(isMax ? "Nécessite d’avoir " + vpValue(l) + " PV FIXES ou moins sur vos cartes jouées" : "Nécessite au moins " + vpValue(l) + " PV FIXES sur vos cartes jouées"); return; }
+    if (l.type === "production") {
+      var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags"; })[0];
+      if (m) need.push("une production " + (PROD_OF[src(m)] || "de " + src(m)));
+      return;
+    }
+    if (c === "globalparameters") {
+      var v = gpValue(l);
+      if (s === "oxygen") extra.push(isMax ? "Le niveau d’oxygène doit être de " + v + "% ou moins" : "Nécessite au moins " + v + "% d’oxygène");
+      else if (s === "temperature") extra.push("La température doit être de " + (v > 0 ? "+" : "") + v + "°C ou " + (isMax ? "moins" : "plus"));
+      else extra.push("Vénus doit être de " + v + "% ou " + (isMax ? "moins" : "plus"));
+      return;
+    }
+    if (c === "parties") { extra.push("Le parti " + (PARTY_FR[s] || cap(s)) + " doit être au pouvoir"); return; }
+    if (s === "chairman") { extra.push("Vous devez être Président"); return; }
+    if (s === "party_leader") { need.push(n > 1 ? n + " chefs de parti" : "un chef de parti"); return; }
+    if (s === "delegate") { need.push(n > 1 ? n + " délégués" : "un délégué"); return; }
+    if (c === "tiles") {
+      var tl = null;
+      if (TILE_FR[s]) tl = red ? n + (n > 1 ? " tuiles " : " tuile ") + TILE_FR[s] : (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
+      else if (s === "colony" || s === "colony_tile") tl = red ? n + (n > 1 ? " colonies" : " colonie") : (n > 1 ? n + " colonies" : "une colonie");
+      else if (s === "city_or_special") tl = n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : (red ? "1" : "une") + " TUILE SPÉCIALE OU CITÉ";
+      else if (s !== "empty") tl = red ? n + (n > 1 ? " tuiles spéciales" : " tuile spéciale") : (n > 1 ? n + " de ces tuiles" : "cette tuile");
+      if (tl) (red ? inPlay : need).push(tl);
+      return;
+    }
+    if (s === "TR") { need.push("un NT d’au moins " + n); return; }
+    // Types de ressources différentes (Diversity Support, point 37)
+    if (s === "diverse") { extra.push(isMax ? "Nécessite que vous possédiez au plus " + n + " types de ressources différentes" : "Nécessite que vous possédiez " + n + " types de ressources différentes"); return; }
+    need.push(qty(n, s));
+  });
+  var out = [];
+  if (need.length) out.push(isMax ? "Nécessite d’avoir au plus " + joinFr(need) : "Nécessite " + joinFr(need));
+  if (inPlay.length) out.push("Nécessite " + most + joinFr(inPlay) + " en jeu");
+  return out.concat(extra);
+}
+// Rangées d'effet / d'action d'une carte bleue (flèche rouge ou deux-points), de haut en bas.
+function topRows() {
+  var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
+  var anchors = ids().map(L).filter(function (l) {
+    if (cat(l) !== "misc" || (src(l) !== "arrow" && src(l) !== "colon" && src(l) !== "equals")) return false;
+    var cy = l.y + l.height / 2; return cy >= bt[0] - 10 && cy <= bt[1];
+  }).sort(function (a, b) { return a.y - b.y; });
+  var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
+  ids().forEach(function (id) {
+    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    if (l._inVP || (isBarG(l) && boxOf(l))) return;
+    var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
+    // Déposée dans une case d'action / d'effet (session 3, point 88) : elle y est, quelle que soit sa position.
+    if (l._zone) { var zr = rows.filter(function (rw) { return rw.a._uid === l._zone.k; })[0]; if (zr) { (l._zone.s === "R" ? zr.right : zr.left).push(l); return; } }
+    rows.forEach(function (rw) { if (l._zoneOut && l._zoneOut === rw.a._uid) return; var d = Math.abs(cy - (rw.a.y + rw.a.height / 2)); if (d < 75 && (!best || d < best.d)) best = { rw: rw, d: d }; });
+    // Une icône déjà rangée dans une rangée y reste, même sur sa deuxième ligne (point 51).
+    if (l._rowA) rows.forEach(function (rw) { if (rw.a._uid === l._rowA && Math.abs(cy - (rw.a.y + rw.a.height / 2)) < 170) best = { rw: rw, d: 0 }; });
+    if (best) (cx < best.rw.a.x + best.rw.a.width / 2 ? best.rw.left : best.rw.right).push(l);
+  });
+  rows.forEach(function (rw) {
+    // Le « OU » du modèle « Deux actions » ouvre toujours la ligne (point 27) ; ailleurs, l'ordre est celui des positions (point 54).
+    var acy = rw.a.y + rw.a.height / 2;
+    function ln(l) { return l.y + l.height / 2 > acy + rw.a.height * 0.9 ? 1 : 0; }
+    rw.left.sort(function (a, b) { return ((isOrL(b) && b._lead ? 1 : 0) - (isOrL(a) && a._lead ? 1 : 0)) || a.x - b.x; });
+    rw.right.sort(function (a, b) { return (ln(a) - ln(b)) || a.x - b.x; });
+  });
+  return rows;
+}
+E.topRows = function () { return topRows(); };
+// « / » posé dans une rangée d'effet (session 2, point 71) : rangé et mis à l'échelle avec les icônes, sans texte propre.
+function isBarG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"); }
+function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }
+// ---------- Zones des liens (session 3, points 87-88) ----------
+// Chaque lien (« / » du corps, flèche d'action, deux-points d'effet, « = », « OU » du corps) a deux cases en pointillés,
+// visibles seulement dans l'éditeur : ce qu'on glisse dans une case est lié au lien (l._zone = { k: uid du lien, s: "L" | "R" }).
+// Sans dépôt explicite, les cases contiennent ce que la position des icônes donne (même lecture qu'avant).
+function zoneItem(l) { return !!(l && (l.type === "production" || canSmart(l)) && !(l._sm && l._sm.g) && !l._inReq && !l._inVP && !isOrL(l) && !isBarG(l) && !isAst(l)); }
+function bodyCandidates(rows) {
+  var bt = bodyTop();
+  return ids().map(L).filter(function (l) {
+    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l) && !isBarG(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
+    if (isBarG(l) && boxOf(l)) return false;
+    if (cat(l) === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
+    var rc = rectOf(l); if (!rc || rc.y < 200) return false;
+    return rc.y + rc.h / 2 > bt - 30 && rc.y < 1000;
+  });
+}
+function bodyLinks(rows) { return bodyCandidates(rows).filter(function (l) { return isBarG(l) || isOrL(l); }); }
+function sameRowAs(lk, l) { var a = rectOf(lk), b = rectOf(l); return Math.abs(b.y + b.h / 2 - (a.y + a.h / 2)) < Math.max(40, a.h * 0.6); }
+// Cases d'un lien du corps : { L: [...], R: [...] } triées de gauche à droite.
+function linkZone(lk, cands) {
+  var id = uidOf(lk), br = rectOf(lk), cxl = br.x + br.w / 2;
+  function cx(l) { var r = rectOf(l); return r.x + r.w / 2; }
+  var others = cands.filter(function (l) { return l !== lk && (isBarG(l) || isOrL(l)) && sameRowAs(lk, l); });
+  var lo = -1e9, hi = 1e9;
+  others.forEach(function (o) { var c = cx(o); if (c < cxl) lo = Math.max(lo, c); else hi = Math.min(hi, c); });
+  var free = cands.filter(function (l) { return zoneItem(l) && !l._zone && l._zoneOut !== id && sameRowAs(lk, l); });
+  var left = free.filter(function (l) { var c = cx(l); return c < cxl && c > lo && (l.type !== "production" || isOrL(lk)); }).sort(function (a, b) { return a.x - b.x; });
+  var right = free.filter(function (l) { var c = cx(l); return c >= cxl && c < hi; }).sort(function (a, b) { return a.x - b.x; });
+  var Lm, Rm;
+  if (isBarG(lk)) {
+    // Avant le « / » : les icônes identiques collées (3 plantes séparées = « 3 plantes », point 87).
+    Lm = []; for (var i = left.length - 1; i >= 0; i--) { if (Lm.length && sameKey(left[i]) !== sameKey(Lm[0])) break; Lm.unshift(left[i]); }
+    // Après : une tuile, une suite de badges, ou « ressources différentes ».
+    Rm = []; var f = right[0] ? cat(right[0]) : "";
+    if (f === "tiles") Rm.push(right[0]);
+    else if (f === "tags") for (var j = 0; j < right.length && cat(right[j]) === "tags"; j++) Rm.push(right[j]);
+    else if (right[0] && src(right[0]) === "diverse") Rm.push(right[0]);
+  } else { Lm = left; Rm = right; }
+  ids().map(L).forEach(function (l) { if (l && l._zone && l._zone.k === id && zoneItem(l)) (l._zone.s === "R" ? Rm : Lm).push(l); });
+  function uniq(a) { return a.filter(function (x, k) { return a.indexOf(x) === k; }).sort(function (p, q) { return p.x - q.x; }); }
+  return { L: uniq(Lm), R: uniq(Rm) };
+}
+function zoneOwner(id) { var out = null; ids().forEach(function (k) { var l = L(k); if (l && l._uid === id) out = l; }); return out; }
+// Rectangles des cases (coordonnées de la carte). skip = icône en cours de déplacement (elle ne compte pas dans les cases).
+function zoneRects(skip) {
+  var out = []; if (!vertical()) return out;
+  var rows = topRows();
+  function bbox(m) {
+    m = m.filter(function (l) { return l !== skip; }); if (!m.length) return null;
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    m.forEach(function (l) { var r = rectOf(l); x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); });
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  function mk(lk, kind, Lm, Rm, sub) {
+    var r = rectOf(lk), lb = bbox(Lm), rb = bbox(Rm), cy = r.y + r.h / 2, PAD = sub ? 3 : 8, EMPTY = sub ? 40 : 96;
+    var top = Math.min(cy - 46, lb ? lb.y : 1e9, rb ? rb.y : 1e9) - PAD, bot = Math.max(cy + 46, lb ? lb.y + lb.h : -1e9, rb ? rb.y + rb.h : -1e9) + PAD;
+    var lx0 = lb ? lb.x - PAD : r.x - 4 - EMPTY, lx1 = r.x - 3, rx0 = r.x + r.w + 3, rx1 = rb ? rb.x + rb.w + PAD : r.x + r.w + 4 + EMPTY;
+    lx0 = Math.max(30, lx0); rx1 = Math.min(796, rx1);
+    if (sub) { top = Math.max(top, sub.y + 3); bot = Math.min(bot, sub.y + sub.h - 3); lx0 = Math.max(lx0, sub.x + 3); rx1 = Math.min(rx1, sub.x + sub.w - 3); }
+    var z = { lk: lk, kind: kind, L: { x: lx0, y: top, w: Math.max(20, lx1 - lx0), h: bot - top }, R: { x: rx0, y: top, w: Math.max(20, rx1 - rx0), h: bot - top } };
+    out.push(z); return z;
+  }
+  rows.forEach(function (rw) {
+    var z = mk(rw.a, rw.kind, rw.left.filter(function (l) { return !(isOrL(l) && l._lead); }), rw.right.filter(function (l) { return !isOrL(l); }).length ? rw.right : []);
+    // Session 3, point 99 : un « OU » posé dans une case a ses deux cases à lui (option 1 / option 2), dans la case parente.
+    [["L", rw.left], ["R", rw.right]].forEach(function (sd) {
+      var list = sd[1].filter(function (l) { return !(isOrL(l) && l._lead); });
+      list.forEach(function (o, i) {
+        if (!isOrL(o) || o === skip) return;
+        var a = [], b = [];
+        for (var j = i - 1; j >= 0 && !isOrL(list[j]); j--) a.unshift(list[j]);
+        for (var k = i + 1; k < list.length && !isOrL(list[k]); k++) b.push(list[k]);
+        var sz = mk(o, "subor", a, b, z[sd[0]]); sz.pk = rw.a; sz.ps = sd[0];
+      });
+    });
+  });
+  var cands = bodyCandidates(rows);
+  bodyLinks(rows).forEach(function (lk) { var z = linkZone(lk, cands); mk(lk, isBarG(lk) ? "per" : "or", z.L, z.R); });
+  return out;
+}
+function zoneAt(x, y, skip) {
+  var hit = null;
+  zoneRects(skip).forEach(function (z) {
+    if (z.lk === skip) return;
+    ["L", "R"].forEach(function (sd) { var q = z[sd]; if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) hit = { lk: z.lk, s: sd, rect: q, kind: z.kind, pk: z.pk, ps: z.ps }; });
+  });
+  return hit;
+}
+E.drawZones = function (ctx) {
+  if (!vertical() || typeof aLayers === "undefined") return;
+  var drag = typeof layerToDrag !== "undefined" && layerToDrag && $("cmcanvas") && $("cmcanvas").classList.contains("dragging") ? layerToDrag : null;
+  var zs = zoneRects(drag), hc = null;
+  if (drag && zoneItem(drag)) { var dr = rectOf(drag); hc = { x: dr.x + dr.w / 2, y: dr.y + dr.h / 2 }; }
+  ctx.save();
+  zs.forEach(function (z) {
+    ["L", "R"].forEach(function (sd) {
+      var q = z[sd], on = hc && z.lk !== drag && hc.x >= q.x && hc.x <= q.x + q.w && hc.y >= q.y && hc.y <= q.y + q.h;
+      var sub = z.kind === "subor";
+      if (on) { ctx.fillStyle = sub ? "rgba(255,150,40,0.18)" : "rgba(60,150,255,0.18)"; ctx.fillRect(q.x, q.y, q.w, q.h); }
+      ctx.strokeStyle = sub ? (on ? "rgba(235,120,20,0.95)" : "rgba(235,130,30,0.6)") : on ? "rgba(30,120,255,0.95)" : "rgba(60,140,255,0.55)";
+      ctx.lineWidth = on ? 3 : 2; ctx.setLineDash(sub ? [4, 4] : [7, 5]);
+      ctx.strokeRect(q.x, q.y, q.w, q.h);
+    });
+  });
+  ctx.setLineDash([]); ctx.restore();
+};
+// Dépôt d'une icône : dans une case -> liée ; ailleurs -> détachée (et plus jamais devinée par la position pour ce lien).
+function zoneDrop(id, x, y) {
+  var l = L(id); if (!zoneItem(l) || !vertical()) return false;
+  var hit = zoneAt(x, y, l);
+  if (!hit) {
+    var was = l._zone; delete l._zone;
+    // Encore devinée dans une case par sa position ? On la marque « sortie » de ce lien.
+    zoneRects(null).forEach(function (z) {
+      if (z.kind !== "per" && z.kind !== "or") return;
+      var zz = linkZone(z.lk, bodyCandidates(topRows()));
+      if (zz.L.indexOf(l) >= 0 || zz.R.indexOf(l) >= 0) l._zoneOut = uidOf(z.lk);
+    });
+    if (was) { l._auto = false; }
+    return false;
+  }
+  if (hit.kind === "subor") {
+    // Case d'un « OU » d'action / d'effet : l'icône va dans la case parente, juste à côté du « OU » (point 99).
+    if (boxOf(l)) leaveProd(l);
+    var o = hit.lk, w0 = Number(l.width) || 92;
+    l._zone = { k: uidOf(hit.pk), s: hit.ps }; delete l._zoneOut; delete l._man; l._auto = false;
+    l.y = Math.round(o.y + o.height / 2 - (Number(l.height) || 92) / 2);
+    l.x = Math.round(hit.s === "L" ? o.x - 2 - w0 : o.x + o.width + 2);
+    E.layoutTopRows(); return true;
+  }
+  var k = uidOf(hit.lk), same = l._zone && l._zone.k === k && l._zone.s === hit.s;
+  l._zone = { k: k, s: hit.s }; delete l._zoneOut;
+  if (same) return false;   // simple micro-ajustement dans sa case : l'icône reste où on la lâche (point 46)
+  if (boxOf(l)) leaveProd(l);
+  // Placement physique au bord de la case, côté lien, puis remise en page.
+  var a = rectOf(hit.lk), q = hit.rect, w = Number(l.width) || 92, h = Number(l.height) || 92;
+  l.y = Math.round(a.y + a.h / 2 - h / 2);
+  l.x = Math.round(hit.s === "L" ? Math.min(a.x - 8 - w, q.x + q.w - w - 8) : Math.max(a.x + a.w + 8, q.x + 8));
+  if (hit.kind === "per" || hit.kind === "or") {
+    if (hit.lk._auto && stillAuto(hit.lk)) { l._auto = true; l._ax = l.x; l._ay = l.y; relayoutAuto(); }
+  } else { delete l._man; E.layoutTopRows(); }
+  return true;
+}
+E.zoneRects = function () { return zoneRects(null); };
+// « OU » glissé dans une case d'action / d'effet (point 99) : il se range entre les icônes, là où on le lâche.
+function orDrop(id, x, y) {
+  var o = L(id); if (!isOrL(o) || !vertical() || o._lead) return false;
+  var hit = zoneAt(x, y, o); if (!hit) { if (o._zone) delete o._zone; return false; }
+  var pk = hit.kind === "subor" ? hit.pk : hit.lk, ps = hit.kind === "subor" ? hit.ps : hit.s;
+  if (hit.kind === "per" || hit.kind === "or") return false;   // corps de carte : la position suffit
+  o._zone = { k: uidOf(pk), s: ps }; delete o._man; o._auto = false;
+  o.y = Math.round(pk.y + pk.height / 2 - o.height / 2);
+  E.layoutTopRows(); return true;
+}
+// « OU » ajouté au bord d'une case d'action / d'effet : il va au milieu des icônes (point 99).
+function orToMiddle(o) {
+  var rw = topRowOf(o); if (!rw || o._lead) return;
+  var side = rw.left.indexOf(o) >= 0 ? rw.left : rw.right, list = side.filter(function (l) { return !(isOrL(l) && l._lead); });
+  var i = list.indexOf(o), real = list.filter(function (l) { return !isOrL(l); });
+  if (real.length < 2 || (i > 0 && i < list.length - 1)) return;
+  var k = Math.ceil(real.length / 2), a = real[k - 1], b = real[k];
+  o.x = Math.round((a.x + a.width + b.x) / 2 - o.width / 2);
+  o._zone = { k: uidOf(rw.a), s: side === rw.left ? "L" : "R" };
+}
+E.orDrop = orDrop;
+function verbMerge(list) {
+  // « Gagnez 2 plantes » + « Gagnez 1 acier » -> « Gagnez 2 plantes et 1 acier »
+  var out = [];
+  list.forEach(function (c) {
+    var v = c.split(" ")[0], prev = out[out.length - 1];
+    if (prev && prev.v === v && (v === "Gagnez" || v === "Placez" || v === "gagner" || v === "placer")) prev.rest.push(c.slice(v.length + 1));
+    else out.push({ v: v, rest: [c.slice(v.length + 1)] });
+  });
+  return out.map(function (o) { return o.v + " " + joinFr(o.rest); });
+}
+// Session 2, point 77 : « Gagnez 5 plantes ou 4 aciers » : le verbe n'est pas répété après « ou » quand c'est le même
+// (les cartes officielles ne le répètent que s'il change : « Ajoutez 1 astéroïde… OU gagnez… »).
+function orJoin(prev, prevLast, next) {
+  var nv = next.split(" ")[0];
+  if (prevLast && nv.toLowerCase() === String(prevLast).toLowerCase() && next.length > nv.length + 1) return prev + " ou " + next.slice(nv.length + 1);
+  return prev + " ou " + low(next);
+}
+function lastVerbOf(list) { var t = list[list.length - 1] || ""; return t.split(" ")[0]; }
+// Suite de clauses avec les « OU » posés entre les icônes (point 27) : « gagnez 1 plante ou ajoutez 1 microbe… ».
+function clauseRuns(items, form, glue) {
+  var runs = [[]], ors = [], lv = "";
+  mergeSame(items).forEach(function (e) {
+    if (isOrL(e.l)) { if (runs[runs.length - 1].length) { runs.push([]); ors.push(true); } return; }
+    var c = clauseFor(e.l, e.n); if (c && c[form]) runs[runs.length - 1].push(c[form]);
+  });
+  var out = "";
+  runs.forEach(function (r, i) {
+    if (!r.length) return;
+    var vm = verbMerge(r), t = vm.map(function (x, j) { return j ? low(x) : x; }).join(glue || " et ");
+    out = out ? orJoin(out, lv, t) : t; lv = lastVerbOf(vm);
+  });
+  return out;
+}
+// Coût d'une action (à gauche de la flèche) : production qui baisse, ressources retirées, M€ dépensés (point 40 i, j).
+function actionCost(left) {
+  var spend = [], remove = [], prods = [];
+  left.forEach(function (l) {
+    if (l.type === "production") {
+      members(l).map(L).filter(function (m) { return cat(m) !== "tags"; }).forEach(function (m) { prods.push("votre production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + nOf(m)); });
+      return;
+    }
+    var s0 = src(l), q = qtyL(l, nOf(l));
+    if (CARD_RES[s0]) {
+      var r = astRule(l);
+      remove.push(q + (r && r.m === "where" ? " de " + r.rule : l.obg ? " de n’importe quelle carte" : " de cette carte"));
+    } else spend.push(q + payNote(l));
+  });
+  var parts = [];
+  if (prods.length) parts.push("Diminuez " + joinFr(prods));
+  if (spend.length) parts.push("Dépensez " + joinFr(spend));
+  if (remove.length) parts.push("Retirez " + joinFr(remove));
+  return parts.map(function (p, i) { return i ? low(p) : p; }).join(" et ");
+}
+function isMcL(l) { return !!(l && l.type === "block" && smKind(l) === "mc"); }
+function rowText(rw) {
+  var left = rw.left.filter(function (l) { return !isOrL(l) && !isBarG(l); }), right = rw.right.filter(function (l) { return !isBarG(l); }), realR = right.filter(function (l) { return !isOrL(l); });
+  if (!realR.length && !left.length) return "";
+  // « ressource = valeur » (Stormcraft, Carbon Nanosystems, point 31)
+  if (rw.kind === "equals") {
+    var ea = left[0], eb = realR[0]; if (!ea || !eb) return "";
+    var es = src(ea), pl = RES_FR[es] ? RES_FR[es][1] : es;
+    // Tournure officielle de Stormcraft : « Les flotteurs de cette carte peuvent être utilisés comme 2 chaleurs chacun » (point 47).
+    var fem = !!RES_FEM[es];
+    return "Effet : Les " + pl + (CARD_RES[es] ? " de cette carte" : "") + " peuvent être utilisé" + (fem ? "es" : "s") + " comme " + qtyL(eb, nOf(eb)) + " " + (fem ? "chacune" : "chacun");
+  }
+  if (rw.kind === "action") {
+    if (!left.length) return "Action : " + clauseRuns(right, "imp");
+    var gain = clauseRuns(right, "inf");
+    // Coût avec « OU » (point 99) : « Dépensez 2 M€ ou retirez 1 microbe de cette carte pour … ».
+    var cruns = [[]]; rw.left.forEach(function (l) { if (isOrL(l) && !l._lead) cruns.push([]); else if (!isOrL(l) && !isBarG(l)) cruns[cruns.length - 1].push(l); });
+    var cost = "", clv = "";
+    cruns.filter(function (r) { return r.length; }).forEach(function (r) { var t = actionCost(r); if (!t) return; cost = cost ? orJoin(cost, clv, t) : t; clv = t.split(" ")[0]; });
+    return "Action : " + cost + (gain ? " pour " + gain : "");
+  }
+  // Effet « acier : + 1 M€ » (Rego Plastics, Advanced Alloys, PhoboLog, point 39)
+  var only = realR.length === 1 ? realR[0] : null;
+  if (left.length && only && isMcL(only) && !(only._sm && only._sm.neg) && left.every(function (l) { return src(l) === "steel" || src(l) === "titanium"; })) {
+    var v = nOf(only), names = [];
+    if (left.some(function (l) { return src(l) === "steel"; })) names.push("acier");
+    if (left.some(function (l) { return src(l) === "titanium"; })) names.push("titane");
+    var subj = names.map(function (x) { return "chaque " + x; }).join(" et ");
+    return "Effet : " + cap(subj) + " en votre possession " + (names.length > 1 ? "valent " : "vaut ") + v + " M€ supplémentaire" + (v > 1 ? "s" : "");
+  }
+  // Déclencheur avec « OU » (point 99) : « Lorsque vous placez une tuile Océan ou une tuile Forêt, … ».
+  // (Des badges seuls sont déjà reliés par « ou » plus bas : « Lorsque vous jouez un badge Science ou Terre ».)
+  var tRuns = [[]];
+  rw.left.forEach(function (l) { if (isOrL(l) && !l._lead) tRuns.push([]); else if (!isOrL(l) && !isBarG(l)) tRuns[tRuns.length - 1].push(l); });
+  tRuns = tRuns.filter(function (r) { return r.length; });
+  if (tRuns.length > 1 && !left.every(function (l) { return cat(l) === "tags"; })) {
+    var parts = tRuns.map(function (r) { return rowText({ a: rw.a, kind: rw.kind, left: r, right: rw.right }); }).filter(Boolean);
+    if (parts.length > 1) {
+      var suf = parts[0]; parts.forEach(function (p) { while (suf && p.slice(-suf.length) !== suf) suf = suf.slice(1); });
+      var ci = suf.indexOf(", "); suf = ci >= 0 ? suf.slice(ci) : "";
+      var trs = parts.map(function (p) { return p.replace(/^Effet : /, "").slice(0, p.replace(/^Effet : /, "").length - suf.length); });
+      var head = trs[0].split(" ").slice(0, 3).join(" ") + " ", comb = trs[0];
+      trs.slice(1).forEach(function (t) { comb += " ou " + (t.indexOf(head) === 0 ? t.slice(head.length) : low(t)); });
+      return "Effet : " + comb + suf;
+    }
+  }
+  // Effet : déclencheur à gauche des deux-points, résultat à droite (point 40 a à k).
+  var trig = "", perAdj = "";
+  var tg = left.filter(function (l) { return cat(l) === "tags"; });
+  if (tg.length) {
+    var nm = joinFr(tg.map(function (l) { return tagName(src(l)); }), "ou");
+    var anyRed = tg.some(function (l) { return l.obg; }), rl = tg.map(astRule).filter(Boolean)[0], hasAst = tg.some(function (l) { return astsOf(l).length; });
+    if (!anyRed && tg.length === 1 && src(tg[0]) === "event" && !hasAst) trig = "Après avoir joué une carte Événement";
+    else if (anyRed) trig = "Lorsque n’importe quel joueur joue un badge " + nm;
+    else if (hasAst && !rl) trig = "Lorsque vous jouez une carte avec un badge " + nm;
+    else trig = "Lorsque vous jouez un badge " + nm;
+    if (rl && rl.rule) trig += ", " + rl.rule;
+  } else if (left.length) {
+    // Session 2, point 80 : paire de tuiles collées. On pose la tuile de droite (à côté du « : »), sauf si seule celle de
+    // gauche a le fond rouge (HydroSol) ; l'autre est la voisine. Tuile vide rouge en voisine = Martian Natural Mechanics.
+    var pairNb = null, pl0 = left[0], pl1 = left[1];
+    if (left.length === 2 && adjOn(pl0, pl1, true) && !((src(pl1) === "empty" || src(pl1) === "any_tile") && pl1.obg && !pl0.obg)) {
+      if (pl0.obg && !pl1.obg) { pairNb = pl1; } else { pairNb = pl0; left = [pl1, pl0]; }
+    }
+    var l0 = left[0], c0 = cat(l0), s0 = src(l0);
+    if (c0 === "tiles" && (s0 === "empty" || s0 === "any_tile")) {
+      // Tuile vide ou « ? » : n'importe quelle tuile (Adamas, Martian Natural Mechanics), session 2 point 61.
+      trig = l0.obg ? "Lorsqu’une tuile est placée" : "Lorsque vous placez une tuile";
+      if (l0._sm && l0._sm.sub === "moon") trig += " SUR LA LUNE";
+    } else if (c0 === "tiles") {
+      if (s0 === "trade") trig = "Lorsque vous commercez";
+      else if (l0.obg) trig = s0 === "city" || s0 === "off-world_city" ? "Lorsqu’une Cité est placée" : (s0 === "colony" || s0 === "colony_tile") ? "Lorsqu’une colonie est placée"
+        : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une TUILE SPÉCIALE OU CITÉ est placée" : "Lorsqu’une tuile spéciale est placée";
+      else trig = "Lorsque vous placez " + tileNoun(l0, 1);
+    }
+    else if (c0 === "globalparameters") trig = "Lorsque vous augmentez " + (s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus");
+    else if (s0 === "card") trig = l0._sm && (l0._sm.sub || l0._sm.cost) ? "Lorsque vous jouez une carte" + cardSub(l0, 1) : "Lorsque vous achetez une carte";
+    else trig = "Lorsque vous gagnez " + qtyL(l0, nOf(l0));
+    // Règle de placement de l'astérisque sur la tuile du déclencheur (« SUR UNE ZONE SANS BONUS DE PLACEMENT »).
+    var tr0 = c0 === "tiles" ? astRule(l0) : null;
+    if (tr0 && tr0.rule && (tr0.m || "after") === "after" && trig.toUpperCase().indexOf(tr0.rule.toUpperCase()) < 0) trig += " " + tr0.rule;
+    // Deux tuiles collées (adjacence, points 61 et 64) : HydroSol « … est placée à côté d’une de vos tuiles » ;
+    // seconde tuile vide en rouge (Martian Natural Mechanics) : « … par tuile adjacente ».
+    var adjT = pairNb ? null : (left[1] && adjOn(left[0], left[1], true) ? left[1] : null);
+    if (pairNb) {
+      var sn = src(pairNb), own = pairNb._sm && pairNb._sm.own;
+      trig += " adjacente à " + (sn === "empty" && own ? "une de vos tuiles" : (sn === "empty" || sn === "any_tile") ? (pairNb.obg ? "une tuile d’un ADVERSAIRE" : "une tuile") : shortTile(pairNb));
+    }
+    if (adjT) {
+      var sa = src(adjT);
+      if ((sa === "empty" || sa === "any_tile") && adjT.obg) perAdj = " par tuile adjacente";
+      else trig += " à côté d’" + ((sa === "empty" || sa === "any_tile") ? "une de vos tuiles" : tileNoun(adjT, 1).replace(/^une /, "une "));
+    }
+  }
+  var res, first = realR[0];
+  if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; if (!trig) trig = "Lorsque vous jouez une carte"; }
+  else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {
+    // « − 5 M€ + gains » : paiement facultatif (Neptunian Power Consultants, point 40 l).
+    var rest = right.slice(right.indexOf(first) + 1);
+    res = "vous POUVEZ payer " + qtyL(first, nOf(first)) + payNote(first, true) + " pour " + clauseRuns(rest, "inf");
+  }
+  else res = low(clauseRuns(right, "imp"));
+  if (!res) return "";
+  if (perAdj) res += perAdj;
+  return "Effet : " + (trig ? trig + ", " + res : cap(res));
+}
+function bodyClauses(rows) {
+  var bt = bodyTop(), list = ids().map(L).filter(function (l) {
+    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
+    if (l.type === "production" && l._inReq) return false;
+    var r = rectOf(l); if (!r || r.y < 200) return false;
+    return r.y + r.h / 2 > bt - 30 && r.y < 1000;
+  }).sort(function (a, b) {
+    // Même rangée = centres à la même hauteur (un « OU » est moins haut que les icônes, point 54).
+    var ca = a.y + (Number(a.height) || 0) / 2, cb = b.y + (Number(b.height) || 0) / 2;
+    return Math.abs(ca - cb) > 40 ? ca - cb : a.x - b.x;
+  });
+  // « ressource / badge » (ou tuile) hors boîte de production : « … pour chaque badge Science en votre possession » (session 2, point 11).
+  var perAfter = [], skip = [];
+  ids().map(L).forEach(function (b) {
+    if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b) || b._inReq || inTopRow(b, rows)) return;
+    var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
+    // Cases du « / » (session 3, point 87) : avant = ce qu'on gagne (icônes identiques collées ou déposées), après = « par quoi ».
+    var zb = linkZone(b, bodyCandidates(rows)), per = zb.R, left = zb.L;
+    if (!per.length || !left.length) return;
+    perAfter.push({ last: left[left.length - 1], group: left, phrase: perPhrase(per) });
+    skip = skip.concat(per);
+  });
+  list = list.filter(function (l) { return skip.indexOf(l) < 0; });
+  // Clauses dans l'ordre, avec les « OU » (point 27) et les paires « − … + … » (point 22) :
+  // « − forêt + cité » -> « Retirez 1 de vos tuiles Forêt. Placez-y une tuile Cité » (Kaguya Tech) ;
+  // « − microbe ✱ + 5 plantes » -> « Dépensez 1 microbe de N'IMPORTE QUELLE carte en votre possession pour gagner 5 plantes » (Soil Enrichment).
+  var ents = mergeSame(list), runs = [[]];
+  // La phrase « pour chaque … » va sur l'entrée qui regroupe la dernière icône avant le « / » (les icônes identiques sont fusionnées).
+  function withPer(e, c) { perAfter.forEach(function (pa) { if (!pa.used && (pa.last === e.l || (pa.group.indexOf(e.l) >= 0 && sameKey(e.l) === sameKey(pa.last)))) { pa.used = true; c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; } }); return c; }
+  function isPlus(l) { return l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+")); }
+  for (var k = 0; k < ents.length; k++) {
+    var e = ents[k], l = e.l;
+    if (isOrL(l)) { if (runs[runs.length - 1].length) runs.push([]); continue; }
+    var nx = ents[k + 1];
+    if (l._sm && l._sm.neg && !l.obg && nx && isPlus(nx.l)) {
+      var cn = clauseFor(nx.l, nx.n);
+      if (cat(l) === "tiles" && cat(nx.l) === "tiles" && cn) {
+        runs[runs.length - 1].push("Retirez " + e.n + " de vos " + tilePlural(l));
+        runs[runs.length - 1].push(cn.imp.replace(/^Placez /, "Placez-y "));
+        k++; continue;
+      }
+      if (cn) {
+        var s0 = src(l), cost = qtyL(l, e.n) + payNote(l);
+        if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + r0.rule : " de cette carte"; }
+        runs[runs.length - 1].push("Dépensez " + cost + " pour " + withPer(nx, cn).inf);
+        k++; continue;
+      }
+    }
+    var c = clauseFor(l, e.n); if (!c) continue;
+    runs[runs.length - 1].push(withPer(e, c).imp);
+  }
+  var out = [], lvB = "";
+  runs.forEach(function (r, i) {
+    if (!r.length) return;
+    var m = verbMerge(r);
+    if (i && out.length) { out[out.length - 1] = orJoin(out[out.length - 1], lvB, m[0]); out = out.concat(m.slice(1)); }
+    else out = out.concat(m);
+    lvB = lastVerbOf(m);
+  });
+  return out;
+}
+function perPhrase(per) {
+  var tg = per.filter(function (l) { return cat(l) === "tags"; });
+  if (tg.length) return tagPerPhrase(tg);
+  if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
+  var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
+  // « / tuile vide » : Hermetic Order of Mars ; « / tuile ? » : chacune de vos tuiles (points 61 et 64).
+  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles en votre possession" : " pour chaque tuile en votre possession";
+  if (s0 === "empty") return red ? " pour chaque ZONE VIDE ADJACENTE À UNE TUILE" : " pour chaque ZONE VIDE ADJACENTE À VOS TUILES";
+  if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "en votre possession") : " pour chaque tuile " + (red ? "en jeu" : "en votre possession");
+  var one = s0 === "city_or_special" ? "TUILE SPÉCIALE OU CITÉ" : TILE_FR[s0] ? "tuile " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonie" : "tuile spéciale";
+  var many = tilePlural(t0);
+  var owner = red ? "en jeu" : "en votre possession";
+  return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
+}
+E.generateDescription = function () {
+  var rows = topRows(), parts = reqSentence() || [];
+  parts = parts.concat(bodyClauses(rows));
+  var vs = vpSentence(); if (vs) parts.push(vs);
+  return parts.length ? parts.join(". ") + "." : "";
+};
