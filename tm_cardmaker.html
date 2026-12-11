@@ -2388,6 +2388,7 @@ function startTemplate(name) {
   // Appliquer les verrous selon les règles par template
   applyTemplateLocks(name);
   if (window.TMErgo) TMErgo.afterStart(name);
+  if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
   saveToHistory();
 }
 
@@ -2850,8 +2851,10 @@ function drawProject() {
   // FIX : autoSave seulement quand le drag est terminé (pas pendant)
   if (!layerToDrag) autoSave(imagesForSaving);
 
+  // Session 3, points 87-88 : zones en pointillés (éditeur seulement, jamais dans l'image exportée).
+  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawZones) { try { TMErgo.drawZones(ctx); } catch (e) {} }
   // Dessiner le contour de sélection sur l'élément sélectionné
-  if (selectedLayerId && aLayers[selectedLayerId]) {
+  if (!window.TM_CLEAN && selectedLayerId && aLayers[selectedLayerId]) {
     var selLayer = aLayers[selectedLayerId];
     if (selLayer.type !== "base" && selLayer.type !== "line") {
       var sx = Number(selLayer.x) || 0;
@@ -2903,7 +2906,7 @@ function drawProject() {
   }
 
   // Dessiner les contours des éléments du groupe (mode groupe actif)
-  if (document.getElementById("groupmode").checked && groupSelection.length > 0) {
+  if (!window.TM_CLEAN && document.getElementById("groupmode").checked && groupSelection.length > 0) {
     var layerDivsG = document.getElementsByClassName("divRec");
     for (var gi = 0; gi < layerDivsG.length; gi++) {
       var gid = layerDivsG[gi].id;
@@ -2932,7 +2935,7 @@ function drawProject() {
       ctx.restore();
     }
   }
-  if (window.TMErgo) TMErgo.drawLasso(ctx);
+  if (window.TMErgo && !window.TM_CLEAN) TMErgo.drawLasso(ctx);
 }
 
 // Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).
@@ -3446,7 +3449,13 @@ function clickSaveProject() {
   setTimeout(saveProjectCont, 100, true);
 }
 
+// Dessin « propre » (sans cadres de sélection ni zones de l'éditeur) le temps de lire l'image.
+function withCleanCanvas(fn) {
+  window.TM_CLEAN = true;
+  try { drawProject(); return fn(); } finally { window.TM_CLEAN = false; drawProject(); }
+}
 function saveProjectCont(need2wait) {
+  if (!window.TM_CLEAN) { withCleanCanvas(function () { saveProjectCont(need2wait); }); return; }
   var c = document.getElementById("cmcanvas");
   var projectlink = document.getElementById("projectlink");
   var fname = getCardFileName();
@@ -4565,6 +4574,17 @@ function dragStart(event) {
       return;
     }
   }
+  // Session 3, point 86 : le prix (verrouillé) se sélectionne quand même au clic, pour sa barre ◀ prix ▶.
+  if (window.TMErgo) {
+    var costId = TMErgo.roles().cost;
+    if (costId && aLayers[costId] && clickIsWithinLayer(aLayers[costId], mouse.x, mouse.y)) {
+      var cDiv = document.getElementById(costId), cIns = cDiv && cDiv.querySelector(".inside");
+      if (cIns) cIns.onclick.call(cIns);
+      layerToDrag = null; layerToDragId = null;
+      setTimeout(function () { try { TMErgo.updateStepper(); drawProject(); } catch (e) {} }, 0);
+      return;
+    }
+  }
   // Clic dans le vide : tout se désélectionne, et un glisser trace un cadre de sélection (lasso).
   layerToDrag = null;
   layerToDragId = null;
@@ -5267,12 +5287,13 @@ function _isEffectText(lyr) {
 
 
 function clickNew() {
-  if (confirm(t("confirm_new"))) resetProject(false);
+  if (confirm(t("confirm_new"))) { resetProject(false); if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard(); }
 }
 
 function clickLoadNewProject() {
   if (confirm(t("confirm_new"))) {
     resetProject(false);
+    if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
     clickLoadProject();
   }
 }
@@ -8345,7 +8366,7 @@ var st = { abort: null, result: null, calc: null, preview: null, uses: null, cou
 function snapshotCurrent() {
   var c = $('cmcanvas'), k = Math.min(1, 720 / Math.max(c.width, c.height)), o = document.createElement('canvas');
   o.width = Math.round(c.width * k); o.height = Math.round(c.height * k);
-  o.getContext('2d').drawImage(c, 0, 0, o.width, o.height);
+  withCleanCanvas(function () { o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); });
   return o;
 }
 function showPreview() {
@@ -8382,9 +8403,8 @@ function hasCardInProgress() {
   return typeof aLayers !== 'undefined' && Object.keys(aLayers).length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
 }
 function currentCardB64() {
-  if (typeof drawProject === 'function') { try { selectedLayerId = null; } catch (e) {} drawProject(); }
   var c = $('cmcanvas');
-  return c.toDataURL('image/jpeg', 0.9).split(',')[1];
+  return withCleanCanvas(function () { return c.toDataURL('image/jpeg', 0.9).split(',')[1]; });
 }
 // Description texte des calques de la carte en cours (utilisée en plus de l'image, ou seule si le navigateur
 // interdit de lire le dessin, par exemple quand le site est ouvert en fichier local).
@@ -10054,6 +10074,15 @@ function fixDescription() {
 }
 
 // ---------- Texte d'ambiance et sa ligne selon la pastille PV (points 2 et 18) ----------
+// Session 3, point 93 : largeur réelle d'une ligne de texte d'ambiance (plus courte quand le rond de PV mord dessus).
+E.flavorInfo = function () {
+  var r = roles(); if (!r.flavor || !L(r.flavor)) return null;
+  var fl = L(r.flavor), v = vpLayer(), w;
+  if (fl._frame && E.frameRect(fl)) w = E.frameRect(fl).w;
+  else if (v && vertical()) w = v.x + Math.round(v.width * 0.12) - 100;
+  else w = vertical() ? 600 : Number(fl.width) || 600;
+  return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + (Number(fl.height) || 22) + "px " + (fl.font || "Pagella") };
+};
 E.layoutFlavor = function () {
   var r = roles(); if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
   var fl = L(r.flavor), ln = r.line ? L(r.line) : null, v = vpLayer();
@@ -10107,6 +10136,16 @@ function relayoutAuto() {
     return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
   }
   function wOf(l) { return (Number(l.width) || 92) + astW(l) + preW(l) + (l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0); }
+  // Session 3, point 87 : une icône déposée dans une case d'un « / » ou d'un « OU » est rangée de son côté du lien.
+  autos.slice().forEach(function (lid) {
+    var lk = L(lid); if (!lk || !(isBarL(lk) || isOrL(lk)) || !lk._uid) return;
+    ["L", "R"].forEach(function (sd) {
+      var mem = autos.filter(function (m) { var o = L(m); return o && o._zone && o._zone.k === lk._uid && o._zone.s === sd; });
+      if (!mem.length) return;
+      autos = autos.filter(function (m) { return mem.indexOf(m) < 0; });
+      var at = autos.indexOf(lid); autos.splice(sd === "L" ? at : at + 1, 0, ...mem);
+    });
+  });
   // Blocs : une icône seule, ou [icône / icône (/ icône…)] reliés par des « / ».
   var units = [], i = 0;
   while (i < autos.length) {
@@ -10117,6 +10156,17 @@ function relayoutAuto() {
       while (i < autos.length && cat(L(autos[i])) === "tags" && cat(L(u[u.length - 1])) === "tags") { u.push(autos[i]); i++; }
     }
     units.push(u);
+  }
+  // « 3 plantes / badge » posées en 3 icônes : les icônes identiques (ou déposées dans la case) avant le « / » restent dans le bloc.
+  for (var ui = units.length - 1; ui > 0; ui--) {
+    var uu = units[ui]; if (uu.length < 3 || !isBarL(L(uu[1]))) continue;
+    var bar0 = L(uu[1]), head = L(uu[0]);
+    while (ui > 0 && units[ui - 1].length === 1) {
+      var pv = L(units[ui - 1][0]);
+      var mem = (pv._zone && bar0._uid && pv._zone.k === bar0._uid && pv._zone.s === "L") || (!pv._zone && sameKey(pv) && sameKey(pv) === sameKey(head));
+      if (!mem || isBarL(pv) || isOrL(pv)) break;
+      uu.unshift(units[ui - 1][0]); units.splice(ui - 1, 1); ui--;
+    }
   }
   // Après un « / », les badges / ressources identiques sont superposés (Solar Probe, point 28) ; ailleurs, côte à côte.
   units.forEach(function (u) {
@@ -10562,6 +10612,12 @@ E.afterDrop = function (id, layer, x, y) {
   if (c === "misc" && src(layer) === "asterisc") { attachAsterisk(id, nearestIcon(x, y, id), true); E.refreshTexts(); fixDescription(); return; }
   if (canSmart(layer) && inVPCircle(x, y) && !inBox(reqBoxLayer(), x, y) && !prodBoxAt(x, y)) { setInVP(id); E.refreshTexts(); fixDescription(); return; }
   var pb = canSmart(layer) ? prodBoxAt(x, y) : null;
+  // Case d'un lien (« / », flèche, deux-points, « = », « OU ») : l'icône y est rangée (session 3, points 87-88).
+  if (!pb && !(canReq(layer) && inBox(reqBoxLayer(), x, y)) && !(c === "tags" && inTagZone(x, y)) && zoneItem(layer)) {
+    if (c === "tags" && !layer._defW) { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
+    ensureSm(layer);
+    if (zoneDrop(id, x, y)) { E.refreshTexts(); fixDescription(); return; }
+  }
   if (pb) {
     // Lâchée en haut de la boîte : baisse de production ; en bas : hausse.
     if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
@@ -10631,6 +10687,9 @@ E.afterMove = function (id) {
     if (l._inVP) { delete l._inVP; l.height = Math.max(l.height, 60); l.width = smartWidth(l); }
   }
   var pb = canSmart(l) ? prodBoxAt(cx, cy) : null;
+  if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && !(canReq(l) && inBox(rb, cx, cy)) && !(cat(l) === "tags" && inTagZone(cx, cy)) && zoneItem(l) && !boxOf(l)) {
+    if (zoneDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
+  }
   if (pb && boxOf(l) === pb) {
     var row = rowAt(pb, cy);
     if ((l._sm.row === "neg" ? "neg" : "pos") !== row) joinProd(id, pb, row);
@@ -11650,6 +11709,21 @@ E.toggleAst = function (id) {
   drawProject(); saveToHistory();
   try { updateAstMenu(); } catch (e) {}
 };
+function costStepper(id, l) {
+  var el = stepperEl(), cur = parseInt(String(l.data || "").trim(), 10); if (!(cur >= 0)) cur = 0;
+  var key = "cost|" + id + "|" + cur;
+  if (el._key !== key) {
+    el._key = key; el.innerHTML = ""; el._subFor = id;
+    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); E.applyCost(Math.min(99, Math.max(0, cur + d))); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) {} }); el.appendChild(x); }
+    b("◀", "Prix plus bas (−1 M€)", -1);
+    var lab = document.createElement("span"); lab.className = "sm-n"; lab.textContent = cur + " M€"; el.appendChild(lab);
+    b("▶", "Prix plus haut (+1 M€)", 1);
+  }
+  var cv = $("cmcanvas"), r = rectOf(l), sc = (cv.offsetWidth || cv.width) / cv.width;
+  el.style.display = "flex";
+  var cx = cv.offsetLeft + (r.x + r.w / 2) * sc, ty = cv.offsetTop + (r.y + r.h) * sc + 8;
+  el.style.left = Math.max(0, Math.round(cx - el.offsetWidth / 2)) + "px"; el.style.top = Math.round(ty) + "px";
+}
 function stepperEl() {
   var el = $("sm-stepper");
   if (!el) {
@@ -11679,6 +11753,8 @@ E.updateStepper = function () {
   try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) {}
   var el = $("sm-stepper"), id = selectedLayerId, l = id ? L(id) : null;
   var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
+  // Session 3, point 86 : clic sur le prix de la carte -> ◀ prix ▶.
+  if (l && !dragging && l.type === "text" && id === roles().cost) { costStepper(id, l); return; }
   // Pas de pastille sur un badge posé dans les emplacements en haut à droite (seulement dans le corps, la case de prérequis ou une boîte de production).
   var topTag = l && cat(l) === "tags" && !l._inReq && !boxOf(l) && inTagZone(l.x + l.width / 2, l.y + l.height / 2);
   var smartOk = l && canSmart(l) && !(smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg) && !astBtnOk(l));
@@ -12069,7 +12145,9 @@ function topRows() {
     var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l)) || (l._sm && l._sm.g) || l._inReq) return;
     if (l._inVP || (isBarG(l) && boxOf(l))) return;
     var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
-    rows.forEach(function (rw) { var d = Math.abs(cy - (rw.a.y + rw.a.height / 2)); if (d < 75 && (!best || d < best.d)) best = { rw: rw, d: d }; });
+    // Déposée dans une case d'action / d'effet (session 3, point 88) : elle y est, quelle que soit sa position.
+    if (l._zone) { var zr = rows.filter(function (rw) { return rw.a._uid === l._zone.k; })[0]; if (zr) { (l._zone.s === "R" ? zr.right : zr.left).push(l); return; } }
+    rows.forEach(function (rw) { if (l._zoneOut && l._zoneOut === rw.a._uid) return; var d = Math.abs(cy - (rw.a.y + rw.a.height / 2)); if (d < 75 && (!best || d < best.d)) best = { rw: rw, d: d }; });
     // Une icône déjà rangée dans une rangée y reste, même sur sa deuxième ligne (point 51).
     if (l._rowA) rows.forEach(function (rw) { if (rw.a._uid === l._rowA && Math.abs(cy - (rw.a.y + rw.a.height / 2)) < 170) best = { rw: rw, d: 0 }; });
     if (best) (cx < best.rw.a.x + best.rw.a.width / 2 ? best.rw.left : best.rw.right).push(l);
@@ -12087,6 +12165,124 @@ E.topRows = function () { return topRows(); };
 // « / » posé dans une rangée d'effet (session 2, point 71) : rangé et mis à l'échelle avec les icônes, sans texte propre.
 function isBarG(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "bar"); }
 function inTopRow(l, rows) { return rows.some(function (rw) { return rw.left.indexOf(l) >= 0 || rw.right.indexOf(l) >= 0; }); }
+// ---------- Zones des liens (session 3, points 87-88) ----------
+// Chaque lien (« / » du corps, flèche d'action, deux-points d'effet, « = », « OU » du corps) a deux cases en pointillés,
+// visibles seulement dans l'éditeur : ce qu'on glisse dans une case est lié au lien (l._zone = { k: uid du lien, s: "L" | "R" }).
+// Sans dépôt explicite, les cases contiennent ce que la position des icônes donne (même lecture qu'avant).
+function zoneItem(l) { return !!(l && (l.type === "production" || canSmart(l)) && !(l._sm && l._sm.g) && !l._inReq && !l._inVP && !isOrL(l) && !isBarG(l) && !isAst(l)); }
+function bodyCandidates(rows) {
+  var bt = bodyTop();
+  return ids().map(L).filter(function (l) {
+    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l) && !isBarG(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
+    if (isBarG(l) && boxOf(l)) return false;
+    if (cat(l) === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
+    var rc = rectOf(l); if (!rc || rc.y < 200) return false;
+    return rc.y + rc.h / 2 > bt - 30 && rc.y < 1000;
+  });
+}
+function bodyLinks(rows) { return bodyCandidates(rows).filter(function (l) { return isBarG(l) || isOrL(l); }); }
+function sameRowAs(lk, l) { var a = rectOf(lk), b = rectOf(l); return Math.abs(b.y + b.h / 2 - (a.y + a.h / 2)) < Math.max(40, a.h * 0.6); }
+// Cases d'un lien du corps : { L: [...], R: [...] } triées de gauche à droite.
+function linkZone(lk, cands) {
+  var id = uidOf(lk), br = rectOf(lk), cxl = br.x + br.w / 2;
+  function cx(l) { var r = rectOf(l); return r.x + r.w / 2; }
+  var others = cands.filter(function (l) { return l !== lk && (isBarG(l) || isOrL(l)) && sameRowAs(lk, l); });
+  var lo = -1e9, hi = 1e9;
+  others.forEach(function (o) { var c = cx(o); if (c < cxl) lo = Math.max(lo, c); else hi = Math.min(hi, c); });
+  var free = cands.filter(function (l) { return zoneItem(l) && !l._zone && l._zoneOut !== id && sameRowAs(lk, l); });
+  var left = free.filter(function (l) { var c = cx(l); return c < cxl && c > lo && l.type !== "production"; }).sort(function (a, b) { return a.x - b.x; });
+  var right = free.filter(function (l) { var c = cx(l); return c >= cxl && c < hi; }).sort(function (a, b) { return a.x - b.x; });
+  var Lm, Rm;
+  if (isBarG(lk)) {
+    // Avant le « / » : les icônes identiques collées (3 plantes séparées = « 3 plantes », point 87).
+    Lm = []; for (var i = left.length - 1; i >= 0; i--) { if (Lm.length && sameKey(left[i]) !== sameKey(Lm[0])) break; Lm.unshift(left[i]); }
+    // Après : une tuile, une suite de badges, ou « ressources différentes ».
+    Rm = []; var f = right[0] ? cat(right[0]) : "";
+    if (f === "tiles") Rm.push(right[0]);
+    else if (f === "tags") for (var j = 0; j < right.length && cat(right[j]) === "tags"; j++) Rm.push(right[j]);
+    else if (right[0] && src(right[0]) === "diverse") Rm.push(right[0]);
+  } else { Lm = left; Rm = right; }
+  ids().map(L).forEach(function (l) { if (l && l._zone && l._zone.k === id && zoneItem(l)) (l._zone.s === "R" ? Rm : Lm).push(l); });
+  function uniq(a) { return a.filter(function (x, k) { return a.indexOf(x) === k; }).sort(function (p, q) { return p.x - q.x; }); }
+  return { L: uniq(Lm), R: uniq(Rm) };
+}
+function zoneOwner(id) { var out = null; ids().forEach(function (k) { var l = L(k); if (l && l._uid === id) out = l; }); return out; }
+// Rectangles des cases (coordonnées de la carte). skip = icône en cours de déplacement (elle ne compte pas dans les cases).
+function zoneRects(skip) {
+  var out = []; if (!vertical()) return out;
+  var rows = topRows();
+  function bbox(m) {
+    m = m.filter(function (l) { return l !== skip; }); if (!m.length) return null;
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    m.forEach(function (l) { var r = rectOf(l); x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); });
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  function mk(lk, kind, Lm, Rm) {
+    var r = rectOf(lk), lb = bbox(Lm), rb = bbox(Rm), cy = r.y + r.h / 2, PAD = 8, EMPTY = 96;
+    var top = Math.min(cy - 46, lb ? lb.y : 1e9, rb ? rb.y : 1e9) - PAD, bot = Math.max(cy + 46, lb ? lb.y + lb.h : -1e9, rb ? rb.y + rb.h : -1e9) + PAD;
+    var lx0 = lb ? lb.x - PAD : r.x - 4 - EMPTY, lx1 = r.x - 3, rx0 = r.x + r.w + 3, rx1 = rb ? rb.x + rb.w + PAD : r.x + r.w + 4 + EMPTY;
+    lx0 = Math.max(30, lx0); rx1 = Math.min(796, rx1);
+    out.push({ lk: lk, kind: kind, L: { x: lx0, y: top, w: Math.max(20, lx1 - lx0), h: bot - top }, R: { x: rx0, y: top, w: Math.max(20, rx1 - rx0), h: bot - top } });
+  }
+  rows.forEach(function (rw) { mk(rw.a, rw.kind, rw.left.filter(function (l) { return !(isOrL(l) && l._lead); }), rw.right); });
+  var cands = bodyCandidates(rows);
+  bodyLinks(rows).forEach(function (lk) { var z = linkZone(lk, cands); mk(lk, isBarG(lk) ? "per" : "or", z.L, z.R); });
+  return out;
+}
+function zoneAt(x, y, skip) {
+  var hit = null;
+  zoneRects(skip).forEach(function (z) {
+    if (z.lk === skip) return;
+    ["L", "R"].forEach(function (sd) { var q = z[sd]; if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) hit = { lk: z.lk, s: sd, rect: q, kind: z.kind }; });
+  });
+  return hit;
+}
+E.drawZones = function (ctx) {
+  if (!vertical() || typeof aLayers === "undefined") return;
+  var drag = typeof layerToDrag !== "undefined" && layerToDrag && $("cmcanvas") && $("cmcanvas").classList.contains("dragging") ? layerToDrag : null;
+  var zs = zoneRects(drag), hc = null;
+  if (drag && zoneItem(drag)) { var dr = rectOf(drag); hc = { x: dr.x + dr.w / 2, y: dr.y + dr.h / 2 }; }
+  ctx.save();
+  zs.forEach(function (z) {
+    ["L", "R"].forEach(function (sd) {
+      var q = z[sd], on = hc && z.lk !== drag && hc.x >= q.x && hc.x <= q.x + q.w && hc.y >= q.y && hc.y <= q.y + q.h;
+      if (on) { ctx.fillStyle = "rgba(60,150,255,0.18)"; ctx.fillRect(q.x, q.y, q.w, q.h); }
+      ctx.strokeStyle = on ? "rgba(30,120,255,0.95)" : "rgba(60,140,255,0.55)";
+      ctx.lineWidth = on ? 3 : 2; ctx.setLineDash([7, 5]);
+      ctx.strokeRect(q.x, q.y, q.w, q.h);
+    });
+  });
+  ctx.setLineDash([]); ctx.restore();
+};
+// Dépôt d'une icône : dans une case -> liée ; ailleurs -> détachée (et plus jamais devinée par la position pour ce lien).
+function zoneDrop(id, x, y) {
+  var l = L(id); if (!zoneItem(l) || !vertical()) return false;
+  var hit = zoneAt(x, y, l);
+  if (!hit) {
+    var was = l._zone; delete l._zone;
+    // Encore devinée dans une case par sa position ? On la marque « sortie » de ce lien.
+    zoneRects(null).forEach(function (z) {
+      if (z.kind !== "per" && z.kind !== "or") return;
+      var zz = linkZone(z.lk, bodyCandidates(topRows()));
+      if (zz.L.indexOf(l) >= 0 || zz.R.indexOf(l) >= 0) l._zoneOut = uidOf(z.lk);
+    });
+    if (was) { l._auto = false; }
+    return false;
+  }
+  var k = uidOf(hit.lk), same = l._zone && l._zone.k === k && l._zone.s === hit.s;
+  l._zone = { k: k, s: hit.s }; delete l._zoneOut;
+  if (same) return false;   // simple micro-ajustement dans sa case : l'icône reste où on la lâche (point 46)
+  if (boxOf(l)) leaveProd(l);
+  // Placement physique au bord de la case, côté lien, puis remise en page.
+  var a = rectOf(hit.lk), q = hit.rect, w = Number(l.width) || 92, h = Number(l.height) || 92;
+  l.y = Math.round(a.y + a.h / 2 - h / 2);
+  l.x = Math.round(hit.s === "L" ? Math.min(a.x - 8 - w, q.x + q.w - w - 8) : Math.max(a.x + a.w + 8, q.x + 8));
+  if (hit.kind === "per" || hit.kind === "or") {
+    if (hit.lk._auto && stillAuto(hit.lk)) { l._auto = true; l._ax = l.x; l._ay = l.y; relayoutAuto(); }
+  } else { delete l._man; E.layoutTopRows(); }
+  return true;
+}
+E.zoneRects = function () { return zoneRects(null); };
 function verbMerge(list) {
   // « Gagnez 2 plantes » + « Gagnez 1 acier » -> « Gagnez 2 plantes et 1 acier »
   var out = [];
@@ -12242,17 +12438,10 @@ function bodyClauses(rows) {
   ids().map(L).forEach(function (b) {
     if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b) || b._inReq || inTopRow(b, rows)) return;
     var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
-    var row = list.filter(function (l) { var r = rectOf(l); return Math.abs(r.y + r.h / 2 - bcy) < Math.max(40, br.h * 0.6); });
-    var right = row.filter(function (l) { return rectOf(l).x >= br.x + br.w / 2; }).sort(function (a, c) { return a.x - c.x; });
-    var left = row.filter(function (l) { return rectOf(l).x < br.x + br.w / 2 && l.type !== "production" && !isOrL(l); }).sort(function (a, c) { return a.x - c.x; });
-    // Ce qui suit le « / » jusqu'au prochain « / » éventuel : on prend les icônes collées (badges ou tuiles).
-    var per = [];
-    var first = right[0] ? cat(right[0]) : "";
-    if (first === "tiles") per.push(right[0]);
-    else if (first === "tags") for (var i = 0; i < right.length && cat(right[i]) === "tags"; i++) per.push(right[i]);
-    else if (right[0] && src(right[0]) === "diverse") per.push(right[0]);
+    // Cases du « / » (session 3, point 87) : avant = ce qu'on gagne (icônes identiques collées ou déposées), après = « par quoi ».
+    var zb = linkZone(b, bodyCandidates(rows)), per = zb.R, left = zb.L;
     if (!per.length || !left.length) return;
-    perAfter.push({ last: left[left.length - 1], phrase: perPhrase(per) });
+    perAfter.push({ last: left[left.length - 1], group: left, phrase: perPhrase(per) });
     skip = skip.concat(per);
   });
   list = list.filter(function (l) { return skip.indexOf(l) < 0; });
@@ -12260,7 +12449,8 @@ function bodyClauses(rows) {
   // « − forêt + cité » -> « Retirez 1 de vos tuiles Forêt. Placez-y une tuile Cité » (Kaguya Tech) ;
   // « − microbe ✱ + 5 plantes » -> « Dépensez 1 microbe de N'IMPORTE QUELLE carte en votre possession pour gagner 5 plantes » (Soil Enrichment).
   var ents = mergeSame(list), runs = [[]];
-  function withPer(e, c) { perAfter.forEach(function (pa) { if (pa.last === e.l) c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; }); return c; }
+  // La phrase « pour chaque … » va sur l'entrée qui regroupe la dernière icône avant le « / » (les icônes identiques sont fusionnées).
+  function withPer(e, c) { perAfter.forEach(function (pa) { if (!pa.used && (pa.last === e.l || (pa.group.indexOf(e.l) >= 0 && sameKey(e.l) === sameKey(pa.last)))) { pa.used = true; c = { imp: c.imp + pa.phrase, inf: c.inf + pa.phrase }; } }); return c; }
   function isPlus(l) { return l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+")); }
   for (var k = 0; k < ents.length; k++) {
     var e = ents[k], l = e.l;
@@ -12336,7 +12526,22 @@ function balName(l) {
   return (RES_FR[s] || [s])[0];
 }
 // Éléments du barème pour une icône (ou une boîte de production). ctx : { vpRes, vpPer } pour les ressources qui donnent des PV.
+// Point 85 : un élément illisible ne bloque plus tout le calcul, il devient une ligne « ⚠️ élément non lu ».
 function balItems(l, ctx, opt) {
+  try { return balItems0(l, ctx, opt); }
+  catch (e) { var nm = ""; try { nm = balName(l); } catch (e2) {} return [{ key: "other", qty: 0, label: "élément non lu" + (nm ? " (" + nm + ")" : ""), id: idOf(l) }]; }
+}
+// PV fixes du rond : chiffre (VPs/1…5) et signe « − » (VPs/VPnegative), hors encadré de prérequis.
+function fixedVPValue() {
+  var v = 0, neg = false;
+  ids().map(L).forEach(function (l) {
+    if (!l || cat(l) !== "VPs" || l._inReq) return;
+    if (/^\d+$/.test(src(l))) v = Math.max(v, Number(src(l)));
+    else if (src(l) === "VPnegative") neg = true;
+  });
+  return neg ? -v : v;
+}
+function balItems0(l, ctx, opt) {
   opt = opt || {};
   var out = [], s = src(l), c = cat(l);
   function push(key, q, label, id) { out.push({ key: key, qty: q, label: label, id: id || idOf(l) }); }
@@ -12413,7 +12618,7 @@ E.balanceInput = function () {
       if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
       else r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence() };
     } else {
-      var vv = vpValue(vpL);
+      var vv = fixedVPValue();
       if (vv) r.items.push({ key: "vp", qty: vv, label: vv + " PV", id: idOf(vpL) });
     }
   }
@@ -12433,17 +12638,13 @@ E.balanceInput = function () {
   ids().map(L).forEach(function (b) {
     if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b) || b._inReq || inTopRow(b, rows)) return;
     var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
-    var row = list.filter(function (l) { var q = rectOf(l); return Math.abs(q.y + q.h / 2 - bcy) < Math.max(40, br.h * 0.6); });
-    var right = row.filter(function (l) { return rectOf(l).x >= br.x + br.w / 2; }).sort(function (a, c) { return a.x - c.x; });
-    var left = row.filter(function (l) { return rectOf(l).x < br.x + br.w / 2 && l.type !== "production" && !isOrL(l); }).sort(function (a, c) { return a.x - c.x; });
-    var per = [], first = right[0] ? cat(right[0]) : "";
-    if (first === "tiles") per.push(right[0]);
-    else if (first === "tags") for (var i = 0; i < right.length && cat(right[i]) === "tags"; i++) per.push(right[i]);
-    else if (right[0] && src(right[0]) === "diverse") per.push(right[0]);
+    var zb = linkZone(b, bodyCandidates(rows)), per = zb.R, left = zb.L;
     if (!per.length || !left.length) return;
-    var last = left[left.length - 1];
-    scal.push({ items: balItems(last, ctx), per: per, label: balItems(last, ctx).map(function (it) { return it.label; }).join(", ") + perLabel(per) });
-    skip = skip.concat(per, [last]);
+    // Toutes les icônes avant le « / » comptent (3 plantes séparées = 3 plantes par badge, point 87).
+    var its = []; left.forEach(function (l) { its = its.concat(balItems(l, ctx)); });
+    var lab = mergeSame(left).map(function (e) { return e.n > 1 && RES_FR[src(e.l)] ? qty(e.n, src(e.l)) : balItems(e.l, ctx).map(function (it) { return it.label; }).join(", "); }).join(", ");
+    scal.push({ items: its, per: per, label: lab + perLabel(per) });
+    skip = skip.concat(per, left);
   });
   list = list.filter(function (l) { return skip.indexOf(l) < 0; });
   // Production « par badge » dans une boîte (Advanced Power Grid…).
@@ -13398,6 +13599,11 @@ css.textContent = [
   '.as-step { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; } .as-step button { width: 22px; padding: 1px 0; }',
   '.as-prop { display: flex; gap: 5px; align-items: flex-start; padding: 4px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); }',
   '.as-prop .t { flex: 1; cursor: pointer; } .as-prop .t:hover { color: var(--gold); }',
+  '.as-hint { display: flex; gap: 4px; margin: 2px 0 6px; } .as-hint .as-in { flex: 1; min-width: 0; font-size: 12px; }',
+  '.as-mic { background: #2a2f40; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 0 7px; font-size: 14px; } .as-mic.on { background: #c0392b; }',
+  '.as-flen { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--muted); } .as-flen .as-btn { width: auto; margin: 0; padding: 3px 8px; font-size: 11.5px; } .as-flen .as-btn.on { border-color: var(--gold); color: var(--gold); }',
+  '.as-angle { color: var(--gold); font-weight: 600; }',
+  '.as-restyle { font-size: 10.5px; padding: 2px 5px; margin-top: 3px; }',
   '.as-prop .lk { cursor: pointer; background: none; border: none; font-size: 13px; padding: 0 2px; opacity: 0.45; } .as-prop .lk.on { opacity: 1; }',
   '.as-title { font-family: Prototype, sans-serif; font-size: 14px; letter-spacing: 0.02em; }',
   '.as-flav { font-family: Pagella, serif; font-style: italic; font-weight: bold; }',
@@ -13473,6 +13679,8 @@ function renderBalance(inp) {
   if (nothing) v = ['none', 'Carte vide'];
   h += '<div class="as-v as-v-' + v[0] + '">' + esc(v[1]) + '</div>';
   h += '<div class="as-muted">' + esc(kindFr) + (r.cost != null ? ' · coût imprimé ' + r.cost + ' M€' : '') + '</div>';
+  // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
+  if (r.costId) h += '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>';
   if (nothing) {
     h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
   } else {
@@ -13501,6 +13709,9 @@ function renderBalance(inp) {
       else bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
       lastSig = ''; tick();
     };
+  });
+  $('as-bal').querySelectorAll('[data-cost]').forEach(function (b) {
+    b.onclick = function () { var cur = bal.input && bal.input.r.cost != null ? bal.input.r.cost : 0; E.applyCost(Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
   });
   var deep = $('as-deep'); if (deep) deep.onclick = function () { try { TB().open(); } catch (e) {} };
 }
@@ -13591,7 +13802,19 @@ function applySug(s) {
 // ============================================================
 var LS_W = 'tm_assist_writing', LS_HIST = 'tm_assist_hist';
 var W = jget(LS_W, { titles: [], flavors: [], lockT: [], lockF: [], check: null });
-function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: W.lockT, lockF: W.lockF, check: W.check })); }
+if (!W.hint) W.hint = { t: '', f: '', i: '' };
+if (!W.flen) W.flen = 'mix';
+function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: W.lockT, lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen })); }
+// Session 3, point 89 : nouvelle carte (modèle, import, projet ouvert) = propositions, cadenas, idées d'images et vérification remises à zéro.
+// L'historique, lui, est gardé.
+function resetCard() {
+  W.titles = []; W.flavors = []; W.lockT = []; W.lockF = []; W.check = null; W.ideas = null; W.hint = { t: '', f: '', i: '' };
+  saveW();
+  if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
+  IMG.ideas = null; IMG.styles = null; IMG.items = [];
+  lastSig = '';
+  try { if (tab === 'wri') renderWriting(); } catch (e) {}
+}
 var busy = {};
 function hist(kind, list) {
   var h = jget(LS_HIST, []);
@@ -13607,11 +13830,22 @@ function situation(ct) {
   if (ct.title) return { k: 'titleonly', txt: 'Titre seul : je propose des textes d’ambiance et des pistes d’effets.' };
   return { k: 'empty', txt: 'Carte vide : pose d’abord des icônes ou écris un titre.' };
 }
+// Place réelle du texte d'ambiance (plus étroite avec un rond de PV : session 3, point 93).
+function flavorBox() { var f = null; try { f = E.flavorInfo(); } catch (e) {} return f || { width: 600, font: 'italic bold 22px Pagella' }; }
 function flavorLines(t) {
-  var c = document.createElement('canvas').getContext('2d'); c.font = 'italic bold 22px Pagella';
+  var fb = flavorBox(), c = document.createElement('canvas').getContext('2d'); c.font = fb.font;
   var words = String(t).split(/\s+/), n = 1, line = '';
-  words.forEach(function (w) { var tr = line ? line + ' ' + w : w; if (c.measureText(tr).width > 600 && line) { n++; line = w; } else line = tr; });
+  words.forEach(function (w) { var tr = line ? line + ' ' + w : w; if (c.measureText(tr).width > fb.width && line) { n++; line = w; } else line = tr; });
   return n;
+}
+function charsPerLine() {
+  var fb = flavorBox(), c = document.createElement('canvas').getContext('2d'); c.font = fb.font;
+  var sample = 'Chaque découverte publiée fait germer une nouvelle récolte sur Mars';
+  return Math.max(20, Math.floor(fb.width / (c.measureText(sample).width / sample.length)));
+}
+function hintHtml(k) {
+  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" data-mic="' + k + '" title="Dicter ton idée (micro)">🎤</button>' : '';
+  return '<div class="as-hint"><input class="as-in" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence…" value="' + esc(W.hint[k] || '') + '">' + mic + '</div>';
 }
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
 function renderWriting() {
@@ -13622,12 +13856,15 @@ function renderWriting() {
   if (!key) h += '<div class="as-warn">Clé API Claude manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   // Titres
   h += '<div class="as-sec">Titres</div>';
+  h += hintHtml('t');
   h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + '</button>';
-  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span><span class="as-chip ' + (/native/.test(fitLabel(x.t)) ? 'ok' : 'ko') + '">' + esc(/native/.test(fitLabel(x.t)) ? 'taille native' : 'police réduite') + '</span>' + (x.idea ? '<br><span class="as-muted">' + esc(x.idea) + '</span>' : ''); });
+  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : ''); });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
+  h += hintHtml('f');
+  h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + '</button>';
-  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip">' + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : ''); });
+  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
@@ -13656,6 +13893,9 @@ function wire(box, hs) {
   var gt = $('as-gen-t'); if (gt) gt.onclick = function () { generate('t'); };
   var gf = $('as-gen-f'); if (gf) gf.onclick = function () { generate('f'); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
+  box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { W.hint[inp.getAttribute('data-hint')] = inp.value; saveW(); }; });
+  box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
+  box.querySelectorAll('[data-flen]').forEach(function (b) { b.onclick = function () { W.flen = b.getAttribute('data-flen'); saveW(); renderWritingKeep(); }; });
   box.querySelectorAll('[data-lk]').forEach(function (b) {
     b.onclick = function () {
       var v = b.getAttribute('data-lk'), kk = v.charAt(0), i = Number(v.slice(1)), list = kk === 't' ? W.titles : W.flavors, lk = kk === 't' ? W.lockT : W.lockF;
@@ -13677,6 +13917,24 @@ function wire(box, hs) {
   });
   wireImages(box);
 }
+// Dictée (reconnaissance vocale du navigateur, gratuite ; Chrome et Edge) : session 3, point 90.
+var recog = null;
+function dictate(k, btn) {
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { wst('La dictée n’est pas disponible dans ce navigateur (essaie Chrome ou Edge).', true); return; }
+  if (recog) { try { recog.stop(); } catch (e) {} recog = null; return; }
+  var r = new R(); r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1; recog = r;
+  btn.classList.add('on'); wst('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter)');
+  r.onresult = function (e) {
+    var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+    t = t.trim(); if (!t) return;
+    W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
+    var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) inp.value = W.hint[k];
+  };
+  r.onerror = function (e) { wst(e && e.error === 'not-allowed' ? 'Micro refusé : autorise-le dans le navigateur.' : 'Dictée interrompue.', true); };
+  r.onend = function () { recog = null; btn.classList.remove('on'); if ($('as-wst') && /écoute/.test($('as-wst').textContent)) wst('Idée notée.'); };
+  try { r.start(); } catch (e) { recog = null; btn.classList.remove('on'); }
+}
 function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
 function wst(m, err) { var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
 
@@ -13691,15 +13949,28 @@ function cardBrief(ct) {
   L.push('Texte d’ambiance actuel : ' + (ct.flavor || '(vide)'));
   return L.join('\n');
 }
+// Session 3, point 92 : 100 angles en 10 familles ; chaque série en tire un par famille, sans répéter avant d'avoir tout vu.
+var ANGLES = [["Cinéma et séries de SF", ["Titre de film de SF détourné", "Titre de série de SF détourné", "Nom de vaisseau culte", "Nom de planète ou de lieu imaginaire célèbre", "Personnage de film de SF", "Robot ou IA de cinéma", "Gadget ou arme de film", "Scène culte évoquée", "Film catastrophe spatial", "Film d'horreur dans l'espace"]], ["Littérature et BD", ["Roman de SF classique", "Personnage de roman de SF", "Concept inventé par un auteur de SF", "Bande dessinée ou manga de SF", "Mythe ou légende revisité", "Conte de fées détourné", "Héros de littérature d'aventure", "Utopie ou dystopie célèbre", "Poème ou vers connu détourné", "Titre de chapitre façon roman-feuilleton"]], ["Expressions et répliques", ["Réplique de film culte détournée", "Proverbe détourné", "Expression française détournée", "Slogan publicitaire parodié", "Devise ou maxime latine", "Cri de ralliement", "Formule de politesse martienne", "Titre de journal à sensation", "Message radio ou code", "Onomatopée"]], ["Vraie science et conquête spatiale", ["Vraie mission spatiale", "Vrai savant ou inventeur", "Vrai rover ou sonde", "Loi ou théorème scientifique", "Unité de mesure", "Élément chimique ou molécule", "Nom latin d'espèce", "Phénomène astronomique", "Expérience scientifique célèbre", "Programme de recherche (sigle)"]], ["Lieux", ["Lieu martien réel (volcan, vallée, cratère)", "Lune ou astéroïde réel", "Station ou colonie imaginaire", "Quartier d'une cité martienne", "Lieu terrestre transposé sur Mars", "Monument futur", "Marché ou bazar", "Laboratoire secret", "Frontière ou zone interdite", "Paradis ou jardin mythique"]], ["Entreprises et pouvoir", ["Corporation au nom qui claque", "Marque futuriste", "Contrat ou clause", "Brevet ou invention déposée", "Fusion d'entreprises", "Cartel ou consortium", "Décret ou loi martienne", "Parti ou mouvement politique", "Syndicat ou guilde", "Banque ou monnaie"]], ["Opérations et événements", ["Opération militaire ou secrète", "Nom de code", "Grande fête ou festival", "Catastrophe ou accident", "Record battu", "Course ou compétition", "Expédition historique de la colonie", "Révolte ou grève", "Découverte fortuite", "Date anniversaire"]], ["Personnages et métiers", ["Surnom d'un pionnier", "Métier futuriste", "Héros local ou légende de la colonie", "Méchant ou rival", "Famille ou dynastie", "Équipe ou escouade", "Créature ou mascotte", "Fantôme ou rumeur", "Gourou ou prophète", "Enfant né sur Mars"]], ["Objets et machines", ["Objet du quotidien futuriste", "Machine géante", "Outil ou instrument", "Véhicule", "Recette ou plat martien", "Boisson ou remède", "Jouet ou jeu", "Vêtement ou équipement", "Œuvre d'art", "Relique ou trésor"]], ["Ton et style", ["Jeu de mots", "Titre ironique", "Titre absurde", "Image poétique", "Titre en un seul mot fort", "Titre-question", "Titre-ordre (à l'impératif)", "Oxymore", "Titre façon western", "Titre façon film noir"]]];
+function pickAngles() {
+  var used = jget('tm_assist_angles', []), out = [];
+  ANGLES.forEach(function (f, fi) {
+    var pool = f[1].map(function (a, ai) { return fi * 10 + ai; }).filter(function (k) { return used.indexOf(k) < 0; });
+    if (!pool.length) { used = used.filter(function (k) { return Math.floor(k / 10) !== fi; }); pool = f[1].map(function (a, ai) { return fi * 10 + ai; }); }
+    var k = pool[Math.floor(Math.random() * pool.length)]; used.push(k); out.push([f[0], f[1][k % 10]]);
+  });
+  lsSet('tm_assist_angles', JSON.stringify(used));
+  for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
+  return out;
+}
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
-  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Tout ce que tu écris est original : jamais le nom ni le texte d’une carte officielle,',
-  'jamais le nom d’un jeu, d’un auteur ou d’un artiste.',
-  'TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES : en lisant le seul nom,',
-  'on comprend ce que fait la carte (son effet principal). Les 10 titres sont très différents entre eux : angles variés (technique, lieu martien,',
-  'entreprise, surnom, opération, jeu de mots léger, nom de projet scientifique…).',
-  'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Longueurs variées : 1, 2 ou 3 lignes',
-  '(une ligne ≈ 55 caractères). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
+  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars.',
+  'Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus',
+  '(films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement.',
+  'TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals :',
+  'en lisant le seul nom, on comprend ce que fait la carte (son effet principal). Chaque titre suit l’angle imposé, les 10 sont très différents.',
+  'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
+  '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
   'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
 ].join(' ');
 var SCHEMAS = {
@@ -13710,13 +13981,19 @@ var SCHEMAS = {
 };
 function ask(kind, ct, extra) {
   var b = cardBrief(ct) + '\n\n';
+  if (W.hint && W.hint[kind] && W.hint[kind].trim()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + W.hint[kind].trim() + ' »\n\n';
   if (kind === 't') {
-    b += 'Propose exactement 10 titres. Pour chacun, "idea" = 4 à 8 mots en français qui disent ce que le titre évoque.';
+    var ang = extra || [];
+    b += 'Propose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
+      '\nPour chacun, "idea" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…).';
     if (W.lockT.length) b += '\nTitres que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockT.join(' ; ');
     var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
     if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
   } else if (kind === 'f') {
-    b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes ; mélange les tons.';
+    var cpl = charsPerLine();
+    if (W.flen === 'mix') b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ ' + cpl + ' caractères) ; mélange les tons.';
+    else b += 'Propose exactement 10 textes d’ambiance qui tiennent chacun sur ' + W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM, soit au plus ' + Math.floor(cpl * Number(W.flen) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères). ' +
+      'C’est un maximum, pas une longueur à remplir : varie les longueurs, et ose parfois des textes très courts et percutants (1 à 3 mots). Mélange les tons.';
     if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
     if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
     var seenF = W.flavors.map(function (x) { return x.t; }); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
@@ -13734,7 +14011,7 @@ function callClaude(kind, text) {
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
   function go(schema) {
-    var body = { model: model, max_tokens: 4000, output_config: { effort: 'low' }, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
+    var body = { model: model, max_tokens: 4000, output_config: { effort: kind === 't' ? 'medium' : 'low' }, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content: [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }] }] };
     if (schema) body.output_config.format = { type: 'json_schema', schema: SCHEMAS[kind] };
     return fetch(sh.apiUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body) })
@@ -13760,11 +14037,12 @@ function generate(kind) {
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
   busy[kind] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : 'Claude écrit 10 propositions…');
-  callClaude(kind, ask(kind, ct)).then(function (o) {
+  var angles = kind === 't' ? pickAngles() : null;
+  callClaude(kind, ask(kind, ct, angles)).then(function (o) {
     busy[kind] = 0;
     if (kind === 't') {
       var locked = W.titles.filter(function (x) { return W.lockT.indexOf(x.t) >= 0; });
-      var fresh = (o.j.titles || []).map(function (x) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || '') }; })
+      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: angles && angles[i] ? angles[i][1] : '' }; })
         .filter(function (x) { return x.t && !isOfficialName(x.t) && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
       W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
@@ -13797,16 +14075,16 @@ var STYLES = [
   ['Fantasy sombre gravée', 'dark engraved illustration, crosshatching, ink etching, ominous mood, limited palette'],
   ['Onirique surréaliste', 'dreamlike surrealist poetic painting, floating elements, soft pastel colors, strange calm'],
   ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel'],
-  ['Livre jeunesse', 'children’s book illustration, gentle, cute, rounded characters, soft colors, simple backgrounds'],
+  ['Livre jeunesse', 'children’s book illustration, gentle, cute, rounded characters, soft colors, soft painted scenic background filling the whole image'],
   ['Cartoon humoristique', 'humorous cartoon, thick bold outlines, exaggerated expressions, flat bright colors'],
   ['Manga / anime', 'anime style illustration, clean cel shading, expressive, vivid sky'],
   ['Animation 3D', '3D animated film still, soft global illumination, appealing stylized characters and props'],
   ['BD ligne claire', 'European clear-line comic style, uniform clean black outlines, flat colors, precise backgrounds'],
-  ['Icône flat design', 'flat design vector icon illustration, minimal geometric shapes, few flat colors, no gradients, centered symbol'],
+  ['Icône flat design', 'flat design vector illustration, minimal geometric shapes, bold flat colors, centered symbol placed on a full-bleed colored background (Martian sky gradient, stylized dunes or planets) with a soft halo behind the symbol'],
   ['Affiche rétro 50s', '1950s retro space-age propaganda poster, bold limited colors, heroic composition, screen-print texture'],
   ['Pixel art', 'detailed pixel art, 16-bit video game style, limited palette, crisp pixels'],
   ['Blueprint', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text'],
-  ['Gravure scientifique', 'antique scientific engraving plate, fine line etching, sepia paper, encyclopedia illustration']
+  ['Gravure scientifique', 'antique scientific engraving plate, fine line etching, encyclopedia illustration, a detailed engraved landscape or scene fills the whole image on aged sepia paper']
 ];
 var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
@@ -13830,15 +14108,18 @@ function imagesHtml() {
   var h = '<div class="as-sec">Illustrations</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  h += hintHtml('i');
   h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + '</button>';
   if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p * 4)) + ' pour 4 images (' + esc(fmtUsd(p)) + ' l’une) + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + esc(it.err || '⏳') + '</div>') +
-        '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') + '</div>';
+        '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
+        (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même image (même composition), redessinée dans 4 autres styles">🎨 Autres styles pour cette image</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
+  if (IMG.prev && IMG.prev.length) h += '<details><summary>Images précédentes (' + IMG.prev.length + ')</summary><div class="as-imgs">' + IMG.prev.map(function (it, i) { return '<div class="as-img"><img src="' + it.url + '" data-prev="' + i + '" title="Cliquer pour la mettre sur la carte"><b>' + esc(STYLES[it.style][0]) + '</b></div>'; }).join('') + '</div></details>';
   return h;
 }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
@@ -13846,6 +14127,8 @@ function wireImages(box) {
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false); };
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
+  box.querySelectorAll('[data-prev]').forEach(function (im) { im.onclick = function () { useImage(IMG.prev[Number(im.getAttribute('data-prev'))]); }; });
+  box.querySelectorAll('[data-restyle]').forEach(function (b) { b.onclick = function () { restyle(IMG.items[Number(b.getAttribute('data-restyle'))]); }; });
 }
 function artSize() {
   var t = E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
@@ -13859,6 +14142,7 @@ function images(newIdeas) {
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes ou écris un titre : l’image part de la carte.', true); return; }
   IMG.busy = true;
+  if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
   var styles = pickStyles();
   var step = newIdeas || !IMG.ideas ? ideas(ct, styles) : Promise.resolve(IMG.ideas);
   IMG.items = styles.map(function (s) { return { style: s, fr: '', url: null, err: '' }; });
@@ -13869,7 +14153,7 @@ function images(newIdeas) {
     renderWritingKeep(); wst('OpenAI dessine les 4 images (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it, i) {
       var idea = ids[i] || ids[0];
-      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. Card illustration, one clear central subject readable at small size, meaning obvious at a glance. No text, no letters, no numbers, no logo, no card frame, no border.';
+      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES;
       return drawOne(key, prompt).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
@@ -13881,13 +14165,21 @@ function images(newIdeas) {
     wst((e && e.message) || String(e), true);
   });
 }
+// Session 3, points 95-96 : marge de recadrage autour du sujet, et fond toujours rempli.
+var ART_RULES = 'Card illustration, one clear central subject readable at small size, meaning obvious at a glance. ' +
+  'Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, ' +
+  'nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
+  'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), ' +
+  'never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.';
 function ideas(ct, styles) {
   var txt = 'Imagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
     'Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
     'Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ' +
+    'Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
     '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
   return callClaude('i', ask('i', ct, txt)).then(function (o) {
+    // (l'idée de l'auteur pour les illustrations est ajoutée par ask() quand la case est remplie)
     var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
     if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
     return l.slice(0, 4);
@@ -13909,6 +14201,58 @@ function drawOne(key, prompt) {
       var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
       if (r.res.status === 401) m = 'clé OpenAI refusée';
       else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans ⚙️ Paramètres → Clés API)';
+      else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
+      throw new Error(m);
+    }
+    var d0 = (r.d.data || [])[0] || {};
+    if (d0.b64_json) return 'data:image/png;base64,' + d0.b64_json;
+    if (d0.url) return d0.url;
+    throw new Error('réponse sans image');
+  }).catch(function (e) {
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
+    throw new Error(m);
+  });
+}
+// Session 3, point 94 : même image (envoyée comme modèle), redessinée dans 4 autres styles.
+function pickOtherStyles(cur) {
+  var pool = []; for (var i = 0; i < STYLES.length; i++) if (i !== cur) pool.push(i);
+  var out = []; while (out.length < 4 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  return out;
+}
+function restyle(src) {
+  var key = lsGet(LS_OAI); if (!key || !src || !src.url || IMG.busy) return;
+  IMG.busy = true;
+  IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
+  var styles = pickOtherStyles(src.style);
+  IMG.items = styles.map(function (st) { return { style: st, fr: src.fr, url: null, err: '', prompt: src.prompt }; });
+  renderWritingKeep(); wst('OpenAI redessine l’image dans 4 autres styles (20 à 60 secondes)…');
+  Promise.all(IMG.items.map(function (it) {
+    var prompt = 'Redraw this exact image in a new art style. Keep the same composition, the same subject, the same framing and the same key elements; only the art style changes. ' +
+      'New art style: ' + STYLES[it.style][1] + '. ' + ART_RULES;
+    return drawEdit(key, prompt, src.url).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+  })).then(function () {
+    IMG.busy = false; renderWritingKeep();
+    var bad = IMG.items.filter(function (x) { return !x.url; });
+    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 nouveaux styles prêts (l’image de départ est dans « Images précédentes »).', !!bad.length);
+  });
+}
+function drawEdit(key, prompt, dataUrl) {
+  var model = oaiModel(), q = oaiQuality();
+  return fetch(dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+    function go(withQ) {
+      var fd = new FormData();
+      fd.append('model', model); fd.append('prompt', prompt); fd.append('n', '1'); fd.append('size', artSize());
+      if (withQ) fd.append('quality', q);
+      fd.append('image', blob, 'image.png');
+      return fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { authorization: 'Bearer ' + key }, body: fd })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { res: res, d: d }; }); });
+    }
+    return go(true).then(function (r) { if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) return go(false); return r; });
+  }).then(function (r) {
+    if (!r.res.ok) {
+      var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
+      if (r.res.status === 401) m = 'clé OpenAI refusée';
       else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
       throw new Error(m);
     }
@@ -13990,6 +14334,6 @@ function openKeys() {
 }
 function boot() { mount(); keysSection(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-window.TMAssist = { tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+window.TMAssist = { resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();
 </script>
