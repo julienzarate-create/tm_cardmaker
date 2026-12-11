@@ -40,6 +40,9 @@
      "moteur": {
       "confident": true,
       "gain": -8,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 cran de oxygène → 1 carte",
       "reasoning": "",
@@ -98,6 +101,9 @@
      "moteur": {
       "confident": true,
       "gain": 9,
+      "keys": [
+       "oxygen"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 cran de oxygène",
       "reasoning": "",
@@ -381,6 +387,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -437,6 +446,9 @@
      "moteur": {
       "confident": true,
       "gain": 10,
+      "keys": [
+       "oxygen"
+      ],
       "kind": "effect",
       "label": "effet : 1 cran de oxygène",
       "reasoning": "",
@@ -693,9 +705,10 @@
      "moteur": null,
      "notes": [],
      "prerequis": {
-      "amount": null,
+      "amount": 4,
       "kind": "max",
       "label": "Le niveau d’oxygène doit être de 4% ou moins",
+      "param": "oxygen",
       "tag": null
      },
      "valeur": 0,
@@ -915,6 +928,9 @@
      "moteur": {
       "confident": true,
       "gain": -8,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 cran de température → 1 carte",
       "reasoning": "",
@@ -973,6 +989,9 @@
      "moteur": {
       "confident": true,
       "gain": 9,
+      "keys": [
+       "temperature"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 cran de température",
       "reasoning": "",
@@ -1256,6 +1275,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -1312,6 +1334,9 @@
      "moteur": {
       "confident": true,
       "gain": 10,
+      "keys": [
+       "temperature"
+      ],
       "kind": "effect",
       "label": "effet : 1 cran de température",
       "reasoning": "",
@@ -1568,9 +1593,10 @@
      "moteur": null,
      "notes": [],
      "prerequis": {
-      "amount": null,
+      "amount": -10,
       "kind": "max",
       "label": "La température doit être de -10°C ou moins",
+      "param": "temperature",
       "tag": null
      },
      "valeur": 0,
@@ -1790,6 +1816,9 @@
      "moteur": {
       "confident": true,
       "gain": -8,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 cran de Vénus → 1 carte",
       "reasoning": "",
@@ -1848,6 +1877,9 @@
      "moteur": {
       "confident": true,
       "gain": 9,
+      "keys": [
+       "venus"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 cran de Vénus",
       "reasoning": "",
@@ -2131,6 +2163,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -2187,6 +2222,9 @@
      "moteur": {
       "confident": true,
       "gain": 10,
+      "keys": [
+       "venus"
+      ],
       "kind": "effect",
       "label": "effet : 1 cran de Vénus",
       "reasoning": "",
@@ -2443,9 +2481,10 @@
      "moteur": null,
      "notes": [],
      "prerequis": {
-      "amount": null,
+      "amount": 8,
       "kind": "max",
       "label": "Vénus doit être de 8% ou moins",
+      "param": "venus",
       "tag": null
      },
      "valeur": 0,

@@ -26,8 +26,58 @@ function harmoTargets() {
   var list = groupSelection && groupSelection.length ? groupSelection.slice() : (selectedLayerId ? [selectedLayerId] : []);
   return list.filter(function (id) { return L(id); });
 }
+// Session 5, point 170 : toutes les tuiles d'une même carte ont la même taille (rangées du haut ET corps), à chaque
+// « Harmoniser » et à chaque version. La plus petite taille l'emporte : les autres icônes rapetissent si besoin.
+function tileStdOf(l) { var o = officialSize(l); return l.height * 142 / (o ? o.h : 142); }
+function topTiles() { var out = []; topRows().forEach(function (rw) { rw.left.concat(rw.right).forEach(function (l) { if (l && l.type === "block" && cat(l) === "tiles" && !(l._sm && l._sm.g)) out.push(l); }); }); return out; }
+function bodyTiles() { return bodyIconIds().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "tiles"; }); }
+function unifyTiles(r) {
+  var b = aLayers.dragdropdiv0; if (!b) return;
+  for (var it = 0; it < 3; it++) {
+    var tt = topTiles(), bt0 = bodyTiles();
+    if (!tt.length || !bt0.length) return;
+    var ht = Math.max.apply(null, tt.map(tileStdOf)), hb = Math.max.apply(null, bt0.map(tileStdOf));
+    if (Math.abs(ht - hb) <= 2) return;
+    var target = Math.min(ht, hb);
+    if (ht > target + 2) { b._tileStd = Math.round(target); E.layoutTopRows(); }
+    if (hb > target + 2) {
+      var k = target / hb;
+      bt0.forEach(function (l) { ensureDef(l); l._defW = Math.round(l._defW * k); l._defH = Math.round(l._defH * k); l.height = Math.round(l.height * k); l.width = l._sm ? smartWidth(l) : Math.round(l.width * k); l._ax = l.x; l._ay = l.y; });
+      relayoutAuto(); followAsterisks();
+      if (r.description) harmoDescription(L(r.description), r.description);
+    }
+  }
+}
+// Session 5, points 182 et 183 : « Harmoniser » garde l'ordre dans lequel l'utilisateur a rangé les icônes du corps
+// (de haut en bas, puis de gauche à droite), et met la dépense AVANT le gain comme sur les cartes officielles
+// (« − 4 chaleurs + 8 énergies » = « Dépensez 4 chaleurs pour gagner 8 énergies »).
+function isSpend(l) {
+  return !!(l && l.type === "block" && l._sm && l._sm.neg && !l.obg && !isCardL(l) && (cat(l) === "resources" || (cat(l) === "misc" && src(l) === "megacredit")));
+}
+function orderBody(list) {
+  var ls = list.map(L).filter(Boolean);
+  ls.sort(function (a, b) {
+    var ca = a.y + (Number(a.height) || 0) / 2, cb = b.y + (Number(b.height) || 0) / 2;
+    return Math.abs(ca - cb) > 40 ? ca - cb : a.x - b.x;
+  });
+  // Dans chaque suite d'icônes sans « / » ni « OU », les dépenses passent devant les gains.
+  var out = [], run = [];
+  function flush() {
+    if (run.some(isSpend) && run.some(function (l) { return !isSpend(l) && l._sm && l._sm.pos; })) {
+      run = run.filter(isSpend).concat(run.filter(function (l) { return !isSpend(l); }));
+    }
+    out = out.concat(run); run = [];
+  }
+  ls.forEach(function (l) {
+    var brk = isOrL(l) || (l.type === "block" && cat(l) === "misc" && src(l) === "bar") || l.type === "production";
+    if (brk) { flush(); out.push(l); } else run.push(l);
+  });
+  flush();
+  out.forEach(function (l, i) { l._ord = i; });
+}
 E.harmonize = function (delta) {
   ids().forEach(function (id) { var l = L(id); if (l) { delete l._gW; delete l._gH; } });
+  if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tileStd;
   if (!vertical()) { toast("L’harmonisation automatique marche sur les cartes verticales."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   var f = delta ? (delta > 0 ? 1.1 : 1 / 1.1) : 1;
@@ -44,6 +94,7 @@ E.harmonize = function (delta) {
   // 2) Icônes du corps de la carte : taille naturelle (× réglage fin), rangées centrées.
   // Sans −/+ : retour à la taille OFFICIELLE (proportions du jeu d'origine), position rangée (session 2, point 3).
   var body = bodyIconIds().filter(function (id) { return whole || sel.indexOf(id) >= 0; });
+  if (whole) orderBody(bodyIconIds());
   body.forEach(function (id) {
     var l = L(id);
     if (l.type === "production") { l._manual = false; l._uf = delta ? Math.max(0.5, Math.min(1.4, (l._uf || 1) * f)) : 1; l._H = Math.round(92 * l._uf); arrangeProd(l); }
@@ -56,6 +107,8 @@ E.harmonize = function (delta) {
   });
   if (body.length) relayoutAuto();
   followAsterisks();
+  // Point 184 : l'ordre a pu changer (dépense avant gain) : le texte écrit tout seul suit.
+  try { E.refreshTexts(); } catch (e) {}
   // 3) Description en 28, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
   if (r.description) harmoDescription(L(r.description), r.description);
   else {
@@ -63,13 +116,14 @@ E.harmonize = function (delta) {
     var fs0 = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2];
     for (var q0 = 0; q0 < fs0.length; q0++) { applyBodyF(fs0[q0]); relayoutAuto(); followAsterisks(); if (layoutViable(null)) break; }
   }
+  unifyTiles(r);
   // Textes d'action / d'effet dans un cadre réglé à la main : le cadre se recentre sous sa rangée (point 8).
   if (whole) effectTexts().forEach(function (t2) { if (t2._frame) centerFrameAt(t2, 413, null); });
   arrangeReq(); E.layoutFlavor();
   drawProject(); saveToHistory(); updateHarmoLabel();
-  if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/10 : " + hm().n + ")." : "Sélection harmonisée."));
+  if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." : "Sélection harmonisée."));
 };
-// ◀ N/10 ▶ : jusqu'à 10 mises en page différentes ; une version identique à celle affichée est sautée (point 56).
+// ◀ N/5 ▶ : quelques mises en page différentes ; une version identique à celle affichée est sautée (points 56 et 185).
 function layoutSig() {
   var out = [];
   ids().forEach(function (id) {
@@ -84,18 +138,21 @@ E.harmoVersion = function (dir) {
   var before = layoutSig(), start = hmIndex(), m = start;
   E._silentHarmo = true;
   try {
-    // Session 2, points 70 et 81 : toujours 10 versions, on avance d'un cran à chaque clic (jamais de saut de 1 à 10).
-    m = ((m - 1 + dir + 10) % 10) + 1;
-    b._hmode = m; groupSelection = []; selectedLayerId = null;
-    E.harmonize(0);
+    // On avance d'un cran ; si la version donne exactement la même carte que celle affichée, on passe à la suivante (point 185).
+    for (var tries = 0; tries < HM_N - 1; tries++) {
+      m = ((m - 1 + dir + HM_N) % HM_N) + 1;
+      b._hmode = m; groupSelection = []; selectedLayerId = null;
+      E.harmonize(0);
+      if (layoutSig() !== before) break;
+    }
   } finally { E._silentHarmo = false; }
   updateHarmoLabel();
-  toast("Version " + hmIndex() + "/10 : " + hm().n);
+  toast("Version " + hmIndex() + "/" + HM_N + " : " + hm().n);
 };
 function updateHarmoLabel() {
   updateMagnetBtn();
   var lab = $("harmo-ver"); if (!lab) return;
-  lab.textContent = hmIndex() + "/10"; lab.title = "Version de mise en page : " + hm().n;
+  lab.textContent = hmIndex() + "/" + HM_N; lab.title = "Version de mise en page : " + hm().n;
 }
 E.updateHarmoLabel = updateHarmoLabel;
 // Session 2, point 8 : un cadre de texte réglé à la main garde sa taille, mais « Harmoniser » le replace là où
@@ -121,6 +178,27 @@ function harmoDescription(d, id) {
   d.width = fw; d._frame = { h: fh }; delete d._flow;
   fitFrame(d, id, { x: Math.round(cx - fw / 2), y: Math.round(b.y), w: fw, h: fh });
 }
+// ---------- Zoom de l'illustration (session 5, point 178) ----------
+function selectedImage() { var l = selectedLayerId ? L(selectedLayerId) : null; return l && isImage(l) && !l.locked ? l : null; }
+function zoomImage(l, dir) {
+  var f = dir > 0 ? 1.05 : 1 / 1.05, cx = l.x + l.width / 2, cy = l.y + l.height / 2;
+  l.width = Math.max(20, Math.round(l.width * f)); l.height = Math.max(20, Math.round(l.height * f));
+  l.x = Math.round(cx - l.width / 2); l.y = Math.round(cy - l.height / 2);
+  drawProject();
+}
+// L'image remplit toute la fenêtre d'illustration (comme quand elle vient d'être posée), avec 3 px de débord (point 177).
+function fitImage(l) {
+  var win = window.TMImport && window.TMImport.artWindow && window.TMImport.artWindow[E.templateName()];
+  var im = typeof userImageList !== "undefined" ? userImageList[l.iNum] : null;
+  if (!win || !im) return false;
+  var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height; if (!iw || !ih) return false;
+  var wx = win[0] - 3, wy = win[1] - 3, ww = win[2] - win[0] + 6, wh = win[3] - win[1] + 6, r = Math.max(ww / iw, wh / ih);
+  l.sx = 0; l.sy = 0; l.swidth = iw; l.sheight = ih;
+  l.width = Math.round(iw * r); l.height = Math.round(ih * r);
+  l.x = Math.round(wx + (ww - l.width) / 2); l.y = Math.round(wy + (wh - l.height) / 2);
+  return true;
+}
+E.zoomImage = zoomImage; E.fitImage = fitImage;
 function buildHarmoBar() {
   if ($("harmo-bar")) return;
   var bar = document.createElement("div"); bar.id = "harmo-bar";
@@ -128,10 +206,29 @@ function buildHarmoBar() {
   function b(txt, title, fn) { var x = document.createElement("button"); x.type = "button"; x.textContent = txt; x.title = title; x.onclick = function (e) { e.stopPropagation(); fn(); }; bar.appendChild(x); return x; }
   b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 28.", function () { E.harmonize(0); });
   b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); });
-  var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/10"; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
-  b("▶", "Version suivante de la mise en page (jusqu’à 10 : équilibrée, grandes icônes, icônes à gauche…)", function () { E.harmoVersion(1); });
-  b("−", "Icônes un peu plus petites", function () { E.harmonize(-1); });
-  b("+", "Icônes un peu plus grandes", function () { E.harmonize(1); });
+  var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
+  b("▶", "Version suivante de la mise en page (équilibrée, grandes icônes, icônes à gauche, une seule ligne, compacte)", function () { E.harmoVersion(1); });
+  // Session 5, point 178 : quand une illustration est sélectionnée, − et + la zooment (5 % par clic, en continu si on
+  // garde le bouton appuyé) ; sinon ils règlent la taille des icônes comme avant.
+  function hold(txt, dir) {
+    var x = document.createElement("button"); x.type = "button"; x.textContent = txt; bar.appendChild(x);
+    x.title = dir > 0 ? "Plus grand : l’illustration sélectionnée (zoom), sinon les icônes" : "Plus petit : l’illustration sélectionnée (zoom arrière), sinon les icônes";
+    var t1 = null, t2 = null;
+    function stop() { clearTimeout(t1); clearInterval(t2); t1 = t2 = null; }
+    x.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); e.stopPropagation(); stop();
+      var img = selectedImage();
+      if (!img) { E.harmonize(dir); return; }
+      zoomImage(img, dir); t1 = setTimeout(function () { t2 = setInterval(function () { zoomImage(img, dir); }, 90); }, 420);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { x.addEventListener(ev, function () { var was = !!(t1 || t2); stop(); if (was) { try { saveToHistory(); } catch (e) {} } }); });
+    return x;
+  }
+  hold("−", -1); hold("+", 1);
+  b("⤢ Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
+    var img = selectedImage(); if (!img) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return; }
+    if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); } else toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue.");
+  });
   var mg = b("🧲 Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
   updateMagnetBtn();
   var wrap = $("canvas-main-wrap") || document.body; wrap.appendChild(bar);

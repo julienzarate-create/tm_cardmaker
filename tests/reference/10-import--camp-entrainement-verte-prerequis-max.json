@@ -103,7 +103,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -400,9 +400,10 @@
       ],
       "kind": "automated",
       "requirement": {
-       "amount": null,
+       "amount": 4,
        "kind": "max",
        "label": "Le niveau d’oxygène doit être de 4% ou moins",
+       "param": "oxygen",
        "tag": null
       },
       "scaling": null,

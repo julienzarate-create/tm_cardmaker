@@ -108,7 +108,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -546,16 +546,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 31.377600000000005,
+     "adjusted": 31.917113868613136,
      "big": 0.1,
-     "cost": 28,
+     "cost": 29,
      "count": 0,
-     "delta": -14,
-     "ecart": 14,
-     "exact": 28.377600000000005,
+     "delta": -15,
+     "ecart": 15,
+     "exact": 28.917113868613136,
      "gain": 42.33,
-     "gained": 31.377599999999997,
-     "headline": "Valeur 31 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +14 M€.",
+     "gained": 31.917113868613143,
+     "headline": "Valeur 32 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +15 M€.",
      "lines": [
       {
        "detail": "1 × 5",
@@ -675,22 +675,22 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": 14.377599999999997,
+     "net": 14.917113868613143,
      "paid": 17,
      "price": 17,
-     "redBig": 3.4864000000000006,
-     "redReq": 7.466,
+     "redBig": 3.5463459854014596,
+     "redReq": 6.8665401459854,
      "req": {
-      "detail": "1 badge Science : tableau des badges",
-      "rate": 0.2
+      "detail": "1 badge Science : environ 7 cartes à jouer pour les avoir",
+      "rate": 0.18394160583941604
      },
      "reqCost": {
-      "big": 3.4864000000000006,
-      "cost": 28,
-      "eur": 7.466,
-      "rate": 0.2,
+      "big": 3.5463459854014596,
+      "cost": 29,
+      "eur": 6.8665401459854,
+      "rate": 0.18394160583941604,
       "value0": 42.33,
-      "value1": 34.864,
+      "value1": 35.4634598540146,
       "vp": 5
      },
      "reqLabel": "badges minimum",
@@ -698,7 +698,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 31.377600000000005,
+     "value": 31.917113868613136,
      "verdict": [
       "bad",
       "Trop forte"

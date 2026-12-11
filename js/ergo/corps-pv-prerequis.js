@@ -7,6 +7,14 @@ function relayoutAuto() {
   var z = bodyZone();
   var autos = ids().filter(function (id) { var l = L(id); if (l && l._auto && !stillAuto(l)) l._auto = false; return stillAuto(L(id)); });
   if (!autos.length) return;
+  // Session 5, point 182 : ordre gardé par « Harmoniser » (_ord, lu sur la carte telle que l'utilisateur l'a rangée) ;
+  // une icône ajoutée ensuite passe à la fin, dans l'ordre des calques.
+  var lyr = {}; autos.forEach(function (id, i) { lyr[id] = i; });
+  autos.sort(function (a, b) {
+    var oa = L(a)._ord, ob = L(b)._ord;
+    oa = oa === undefined ? 1e6 + lyr[a] : oa; ob = ob === undefined ? 1e6 + lyr[b] : ob;
+    return oa - ob;
+  });
   // Espacements officiels (jeu en ligne : marges de 3 px autour d'une ressource, 4 px autour d'une tuile, pour une
   // ressource de 30 px) : ~20 entre deux icônes, ~27 entre deux tuiles (session 2, point 19).
   // « ressource / badge » : un seul bloc serré, jamais coupé entre deux rangées (point 15).

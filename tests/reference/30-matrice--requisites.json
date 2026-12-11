@@ -31,6 +31,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -43,7 +46,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 6.4,
+     "valeur": 6,
      "zeros": []
     },
     "nbCalques": 12,
@@ -78,6 +81,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -291,6 +295,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -303,7 +310,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.2,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 12,
@@ -336,6 +343,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -733,6 +741,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -780,6 +791,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -993,6 +1005,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -1038,6 +1053,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -1431,6 +1447,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -1474,6 +1493,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -1672,6 +1692,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -1713,6 +1736,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",

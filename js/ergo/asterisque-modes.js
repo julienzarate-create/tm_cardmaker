@@ -335,6 +335,15 @@ function hasPlus(l) { return !!(l && ((l._sm && l._sm.pos) || (l.type === "produ
 // - les flèches / deux-points des rangées empilées sont alignés sur un même axe vertical ;
 // - une partie droite trop longue passe sur deux lignes (Neptunian Power Consultants : « − 5 M€ » puis « + boîte + ressource ») ;
 // - une icône (ou une flèche) déplacée à la main reste où on l'a lâchée, jusqu'au prochain « Harmoniser ».
+// Session 5, point 170 : une tuile a les proportions officielles (142 pour une ressource de 92, soit ×1,54) aussi dans
+// les rangées du haut, et toutes les tuiles d'une carte ont la même taille (plafond _tileStd posé par « Harmoniser »).
+var TILE_STD = 142 / 92;
+function tileOfficialF(l) { var o = typeof officialSize === "function" ? officialSize(l) : null; return o ? o.h / 142 : 1; }
+function topTileH(l, H) {
+  var b = aLayers.dragdropdiv0, std = H * TILE_STD;
+  if (b && b._tileStd) std = Math.min(std, b._tileStd);
+  return Math.max(8, Math.round(std * tileOfficialF(l)));
+}
 E.layoutTopRows = function () {
   var bt = BLUE_TOP[E.templateName()]; if (!bt || magnetOff()) return;
   var rows = topRows(); if (!rows.length) return;
@@ -352,7 +361,8 @@ E.layoutTopRows = function () {
         if (l.type === "production") { if (l._H !== H) { l._H = H; arrangeProd(l); } }
         else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
         else if (isBarG(l)) { l.height = Math.round(H * 0.75); l.width = Math.max(4, Math.round(l.height * 17 / 69)); }
-        else { ensureSm(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : cat(l) === "tiles" ? 1.05 : 1)); l.width = smartWidth(l); }
+        else if (cat(l) === "tiles") { ensureSm(l); l.height = topTileH(l, H); l.width = smartWidth(l); }
+        else { ensureSm(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : 1)); l.width = smartWidth(l); }
       });
       // Session 2, points 69 et 71 : flèche, deux-points et « = » suivent la taille des icônes de la rangée
       // (tailles officielles 116×55, 11×55 et 46×30 pour une icône de 92).

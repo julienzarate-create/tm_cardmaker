@@ -88,7 +88,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 218
+     "y": 214
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -458,13 +458,15 @@
     "reqLabel": "aucun",
     "scaling": null,
     "target": [
-     3,
+     2,
      4,
-     5
+     6
     ],
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesRange": true,
+    "usesTest": false,
     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
     "value": 5,
     "valueRaw": 5,
@@ -484,6 +486,9 @@
      "engine": {
       "confident": true,
       "gain": 0.5,
+      "keys": [
+       "vp"
+      ],
       "kind": "action",
       "label": "action : 2 M€ → 1 microbe sur cette carte (0,5 PV chacun)",
       "reasoning": "",

@@ -231,15 +231,15 @@ E.balanceInput = function () {
         var v = itemsValue(its.map(function (it) { return { key: it.key, qty: Math.abs(it.qty) }; }));
         if (!i || v < spent) { spent = v; leftIts = its; }
       });
-      acts.push({ g: g - spent, label: (leftIts.length ? leftIts.map(function (it) { return it.label.replace(/^− /, ""); }).join(", ") + " → " : "") + lab });
-    } else effs.push({ g: g, label: lab });
+      acts.push({ g: g - spent, keys: rightIts.map(function (it) { return it.key; }), label: (leftIts.length ? leftIts.map(function (it) { return it.label.replace(/^− /, ""); }).join(", ") + " → " : "") + lab });
+    } else effs.push({ g: g, keys: rightIts.map(function (it) { return it.key; }), label: lab });
   });
   if (acts.length || effs.length) {
-    var gain = 0, lbl = [];
-    if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }
-    effs.forEach(function (e) { gain += e.g; lbl.push("effet : " + e.label); });
+    var gain = 0, lbl = [], keys = [];
+    if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; keys = keys.concat(ba.keys); lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }
+    effs.forEach(function (e) { gain += e.g; keys = keys.concat(e.keys); lbl.push("effet : " + e.label); });
     var T = 4; try { T = window.TMBalance.bareme().TARGET.uses[0]; } catch (e) {}
-    r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "" };
+    r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "", keys: keys.filter(function (k) { return k && k !== "other"; }) };
     if (r.engine.gain <= 0) notes.push("Action / effet : gain par utilisation nul ou négatif d’après le barème.");
   }
   // Prérequis.
@@ -247,8 +247,16 @@ E.balanceInput = function () {
   if (box) {
     var isMax = src(box) === "max_big", ic = reqIcons(box)[0], q = r.requirement;
     q.label = (reqSentence() || []).join(". ");
-    if (isMax) q.kind = "max";
-    else if (ic) {
+    if (isMax) {
+      q.kind = "max";
+      // Point 173 : on garde la piste et la valeur du maximum pour l'alerte « hors des cartes officielles ».
+      if (ic) {
+        var sm = src(ic), cm = cat(ic);
+        if (cm === "globalparameters") { q.param = sm; q.amount = gpValue(ic); }
+        else if (cm === "tiles" && sm === "ocean") { q.param = "ocean"; q.amount = nOf(ic); }
+        else if (cm === "tiles" && (sm === "colony" || sm === "colony_tile")) { q.param = "colony"; q.amount = nOf(ic); }
+      }
+    } else if (ic) {
       var s = src(ic), c = cat(ic), n = nOf(ic);
       if (c === "globalparameters") { q.kind = s + "_min"; q.amount = gpValue(ic); }
       else if (c === "tiles" && s === "ocean") { q.kind = "ocean_min"; q.amount = n; }

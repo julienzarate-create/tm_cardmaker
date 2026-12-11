@@ -973,7 +973,9 @@ function cropArt(box) {
 // le fait pour une image importée), en remplissant la fenêtre d'illustration sans la déformer.
 function placeArt(canvas, tplKey, name) {
   var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
-  var wx = win[0], wy = win[1], ww = win[2] - win[0], wh = win[3] - win[1];
+  // Session 5, point 177 : l'image déborde de 3 px de chaque côté (cachés par le cadre) : plus de colonne blanche au bord.
+  var BLEED = 3;
+  var wx = win[0] - BLEED, wy = win[1] - BLEED, ww = win[2] - win[0] + 2 * BLEED, wh = win[3] - win[1] + 2 * BLEED;
   var r = Math.max(ww / canvas.width, wh / canvas.height);
   var sw = ww / r, sh = wh / r;
   var layer = {

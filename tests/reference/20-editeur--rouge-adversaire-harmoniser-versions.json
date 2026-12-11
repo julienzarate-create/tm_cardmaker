@@ -90,7 +90,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -256,6 +256,7 @@
       "_defW": 46,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_sm": {
        "g": "",
        "n": 1,
@@ -287,6 +288,7 @@
       "_defH": 156,
       "_defW": 156,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
@@ -319,6 +321,7 @@
       "_defH": 101,
       "_defW": 101,
       "_hidePresetMenu": true,
+      "_ord": 2,
       "_resSrc": "plant",
       "_sm": {
        "g": "",
@@ -645,7 +648,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 218
+       "y": 214
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -1015,7 +1018,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 218
+       "y": 214
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -1181,6 +1184,7 @@
        "_defW": 42,
        "_gpSrc": "temperature",
        "_hidePresetMenu": true,
+       "_ord": 0,
        "_sm": {
         "g": "",
         "n": 1,
@@ -1212,6 +1216,7 @@
        "_defH": 142,
        "_defW": 142,
        "_hidePresetMenu": true,
+       "_ord": 1,
        "_sm": {
         "g": "",
         "n": 1,
@@ -1244,6 +1249,7 @@
        "_defH": 92,
        "_defW": 92,
        "_hidePresetMenu": true,
+       "_ord": 2,
        "_resSrc": "plant",
        "_sm": {
         "g": "",
@@ -1412,7 +1418,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 218
+       "y": 214
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -1578,6 +1584,7 @@
        "_defW": 42,
        "_gpSrc": "temperature",
        "_hidePresetMenu": true,
+       "_ord": 0,
        "_sm": {
         "g": "",
         "n": 1,
@@ -1609,6 +1616,7 @@
        "_defH": 142,
        "_defW": 142,
        "_hidePresetMenu": true,
+       "_ord": 1,
        "_sm": {
         "g": "",
         "n": 1,
@@ -1641,6 +1649,7 @@
        "_defH": 92,
        "_defW": 92,
        "_hidePresetMenu": true,
+       "_ord": 2,
        "_resSrc": "plant",
        "_sm": {
         "g": "",
@@ -1724,7 +1733,7 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 1,
+       "_bodyF": 0.9,
        "_ergoVP": true,
        "_hmode": 4,
        "color": "#ffffff",
@@ -1809,7 +1818,7 @@
        "weight": "normal",
        "width": 665,
        "x": 413,
-       "y": 218
+       "y": 214
       },
       "id": "dragdropdiv4",
       "nom": "Titre"
@@ -1840,33 +1849,6 @@
       "calque": {
        "_autoFull": "Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
        "_autoText": "Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
-       "_flow": {
-        "key": "Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.|28|4|Pagella|normal|normal|646",
-        "lines": [
-         {
-          "by": 757,
-          "cx": 517,
-          "t": "Augmentez la température de 1."
-         },
-         {
-          "by": 789,
-          "cx": 517,
-          "t": "Placez une tuile Océan. Retirez"
-         },
-         {
-          "by": 821,
-          "cx": 517,
-          "t": "jusqu’à 3 plantes à n’importe quel"
-         },
-         {
-          "by": 853,
-          "cx": 411,
-          "t": "joueur."
-         }
-        ],
-        "x0": 413,
-        "y0": 757
-       },
        "color": "#000000",
        "data": "Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
        "font": "Pagella",
@@ -1880,9 +1862,9 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 646,
-       "x": 413,
-       "y": 757
+       "width": 360,
+       "x": 310,
+       "y": 896
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1969,26 +1951,27 @@
        "_appliedPreset": "Corps de carte (Temp)",
        "_ar": 0.2978723404255319,
        "_auto": true,
-       "_ax": 96,
+       "_ax": 40,
        "_ay": 734,
        "_defH": 141,
        "_defW": 42,
        "_gpSrc": "temperature",
        "_hidePresetMenu": true,
+       "_ord": 0,
        "_sm": {
         "g": "",
         "n": 1,
         "o": 1797000000007001,
         "row": "pos"
        },
-       "_sw": 42,
+       "_sw": 38,
        "element": "globalparameters/temperature",
-       "height": 141,
+       "height": 127,
        "name": "",
        "params": "allimages allpreset",
        "type": "block",
-       "width": 42,
-       "x": 96,
+       "width": 38,
+       "x": 40,
        "y": 734
       },
       "id": "dragdropdiv11",
@@ -1999,30 +1982,31 @@
        "_appliedPreset": "Corps de carte",
        "_ar": 0.865424430641822,
        "_auto": true,
-       "_ax": 158,
+       "_ax": 98,
        "_ay": 733,
        "_bodyHeight": 142,
        "_bodyWidth": 142,
        "_defH": 142,
        "_defW": 142,
        "_hidePresetMenu": true,
+       "_ord": 1,
        "_sm": {
         "g": "",
         "n": 1,
         "o": 1797000000014002,
         "row": "pos"
        },
-       "_sw": 123,
+       "_sw": 111,
        "_tileSrc": "ocean",
        "element": "tiles/ocean",
-       "height": 142,
+       "height": 128,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
-       "width": 123,
-       "x": 158,
+       "width": 111,
+       "x": 98,
        "y": 733
       },
       "id": "dragdropdiv12",
@@ -2033,11 +2017,12 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 102,
-       "_ay": 889,
+       "_ax": 235,
+       "_ay": 756,
        "_defH": 92,
        "_defW": 92,
        "_hidePresetMenu": true,
+       "_ord": 2,
        "_resSrc": "plant",
        "_sm": {
         "g": "",
@@ -2047,17 +2032,17 @@
         "pos": false,
         "row": "pos"
        },
-       "_sw": 374,
+       "_sw": 339,
        "element": "resources/plant",
-       "height": 92,
+       "height": 83,
        "name": "",
        "obg": true,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 374,
-       "x": 102,
-       "y": 889
+       "width": 339,
+       "x": 235,
+       "y": 756
       },
       "id": "dragdropdiv13",
       "nom": "Plante"

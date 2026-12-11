@@ -44,6 +44,8 @@ css.textContent = [
   '.as-flen { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--muted); } .as-flen .as-btn { width: auto; margin: 0; padding: 3px 8px; font-size: 11.5px; } .as-flen .as-btn.on { border-color: var(--gold); color: var(--gold); }',
   '.as-angle { color: var(--gold); font-weight: 600; }',
   '.as-restyle { font-size: 10.5px; padding: 2px 5px; margin-top: 3px; }',
+  '.as-prop .as-var { flex: 0 0 auto; padding: 1px 5px; margin: 0; font-size: 12px; }',
+  '.as-gal { position: relative; } .as-gal .del { position: absolute; top: 4px; right: 4px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 11px; padding: 0 5px; }',
   '.as-prop .lk { cursor: pointer; background: none; border: none; font-size: 13px; padding: 0 2px; opacity: 0.45; } .as-prop .lk.on { opacity: 1; }',
   '.as-title { font-family: Prototype, sans-serif; font-size: 14px; letter-spacing: 0.02em; }',
   '.as-flav { font-family: Pagella, serif; font-style: italic; font-weight: bold; }',
@@ -90,7 +92,8 @@ function tick() {
   if (document.hidden || bal.dragging) return;
   var inp;
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
-  var sig = JSON.stringify(inp) + '|' + bal.uses + '|' + bal.count + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
+  var bg = TB().bgState ? JSON.stringify(TB().bgState()) : '';
+  var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
   if (sig === lastSig) return;
   lastSig = sig;
   renderBalance(inp);
@@ -112,7 +115,7 @@ function renderBalance(inp) {
   var kindFr = (TB().kindFr || {})[r.kind] || r.kind;
   var nothing = !r.items.length && !r.tags.length && !r.engine && !r.scaling;
   // Point 154 : un seul bouton Claude, en haut de l'onglet (avec le prix d'un clic, point 162).
-  h += '<button class="as-btn" id="as-deep" style="width:100%">⚖️ Analyse par Claude' + (window.TMCost ? TMCost.indice('equilibrage') : '') + '</button>';
+  h += deepHtml();
   h += '<div class="as-muted" style="margin:3px 0 6px">' + esc(kindFr) + ' · calcul local instantané avec le barème, sans frais.</div>';
   // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
   var price = r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>' : '';
@@ -148,9 +151,29 @@ function renderBalance(inp) {
   box.querySelectorAll('[data-cost]').forEach(function (b) {
     b.onclick = function () { var cur = bal.input && bal.input.r.cost != null ? bal.input.r.cost : 0; E.applyCost(Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
   });
-  var deep = $('as-deep'); if (deep) deep.onclick = function () { try { (TB().analyzeCurrent || TB().open)(); } catch (e) {} };
+  wireDeep();
   wireGauge(r, c);
 }
+// Session 5, point 166 : l'analyse de Claude tourne en arrière-plan, sans fenêtre ; on continue à modifier la carte.
+// Quand elle est prête, le bouton devient « Voir l'analyse » (point 165 : rouvrir ne repaie pas).
+function deepHtml() {
+  var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '';
+  if (b.busy) return '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’analyse"><span class="as-spin"></span>Analyse de Claude en cours…</button>' +
+    '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter l’analyse">✕</button></div>' +
+    '<div class="as-muted">Tu peux continuer à modifier la carte : l’analyse porte sur la carte au moment du clic.</div>';
+  if (b.has) return '<div class="as-deep-row"><button class="as-btn" id="as-deep-see">📋 Voir l’analyse de Claude</button>' +
+    '<button class="as-btn alt" id="as-deep" style="flex:0 0 auto" title="Refaire une analyse de la carte actuelle">🔄 Nouvelle' + prix + '</button></div>' +
+    (b.stale ? '<div class="as-warn">La carte a changé depuis cette analyse : son texte est périmé.</div>' : '');
+  return '<button class="as-btn" id="as-deep" style="width:100%">⚖️ Analyse par Claude' + prix + '</button>' +
+    (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
+}
+function wireDeep() {
+  var go = $('as-deep'), see = $('as-deep-see'), stop = $('as-deep-cancel');
+  if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) {} lastSig = ''; tick(); };
+  if (see) see.onclick = function () { try { TB().show(); } catch (e) {} };
+  if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) {} };
+}
+document.addEventListener('tm-balance-state', function () { lastSig = ''; tick(); });
 // Point 146 : jauge. Écart 0 = curseur dans la zone vert foncé du centre (« Équilibre parfait »).
 // Le curseur se glisse à la souris : il change le prix de la carte comme les boutons − et +.
 var GAUGE_SCALE = 8;
@@ -284,7 +307,7 @@ function charsPerLine() {
   return Math.max(20, Math.floor(fb.width / (c.measureText(sample).width / sample.length)));
 }
 function hintHtml(k) {
-  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" data-mic="' + k + '" title="Dicter ton idée (micro)">🎤</button>' : '';
+  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic' + (recog && dic.k === k ? ' on' : '') + '" data-mic="' + k + '" title="Dicter ton idée : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '';
   return '<div class="as-hint"><input class="as-in" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence…" value="' + esc(W.hint[k] || '') + '">' + mic + '</div>';
 }
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
@@ -298,13 +321,14 @@ function renderWriting() {
   h += '<div class="as-sec">Titres</div>';
   h += hintHtml('t');
   h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + (busy.t ? '' : cout('titres')) + '</button>';
-  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : ''); });
+  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : '') +
+    (x.links ? '<br><span class="as-muted">🔗 relie : ' + esc(x.links) + '</span>' : '') + (x.missing ? '<br><span class="as-warn">⚠ n’évoque pas : ' + esc(x.missing) + '</span>' : ''); });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>';
-  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : ''); });
+  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
@@ -325,8 +349,9 @@ function propList(k, list, locks, fmt) {
   if (!list.length) return '';
   return list.map(function (x, i) {
     var on = locks.indexOf(x.t) >= 0;
-    return '<div class="as-prop"><button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button><span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span></div>';
-  }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes.</div>';
+    return '<div class="as-prop"><button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button><span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span>' +
+      '<button class="as-btn alt as-var" data-var="' + k + i + '"' + (busy[k] ? ' disabled' : '') + ' title="10 variantes autour de celle-ci (autres angles, pas des synonymes)' + (window.TMCost ? ', environ ' + esc(TMCost.format(TMCost.moyenne(k === 't' ? 'titres' : 'ambiance'))) : '') + '">🎯</button></div>';
+  }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes. 🎯 = 10 variantes autour d’elle.</div>';
 }
 function wire(box, hs) {
   box.querySelectorAll('.as-keys').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); openKeys(); }; });
@@ -341,6 +366,13 @@ function wire(box, hs) {
       var v = b.getAttribute('data-lk'), kk = v.charAt(0), i = Number(v.slice(1)), list = kk === 't' ? W.titles : W.flavors, lk = kk === 't' ? W.lockT : W.lockF;
       var t = list[i].t, p = lk.indexOf(t); if (p >= 0) lk.splice(p, 1); else lk.push(t);
       saveW(); renderWriting();
+    };
+  });
+  box.querySelectorAll('[data-var]').forEach(function (b) {
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      var v = b.getAttribute('data-var'), kk = v.charAt(0), i = Number(v.slice(1)), x = (kk === 't' ? W.titles : W.flavors)[i];
+      if (x && !busy[kk]) generate(kk, x);
     };
   });
   box.querySelectorAll('[data-ap]').forEach(function (b) {
@@ -358,35 +390,91 @@ function wire(box, hs) {
   wireImages(box);
 }
 // Dictée (reconnaissance vocale du navigateur, gratuite ; Chrome et Edge) : session 3, point 90.
-var recog = null;
+// Session 5, point 181 : le micro reste ouvert jusqu'au second clic, ou jusqu'à 5 secondes de vrai silence ;
+// si le navigateur le coupe plus tôt, il est relancé tout seul. Le texte dicté s'ajoute, rien n'est effacé.
+var recog = null, dic = { k: null, stop: false, silT: null }, SILENCE_MS = 5000;
+function micBtn() { return dic.k ? document.querySelector('[data-mic="' + dic.k + '"]') : null; }
+function armSilence() { clearTimeout(dic.silT); dic.silT = setTimeout(function () { stopDictation('Arrêt après 5 secondes de silence : idée notée.'); }, SILENCE_MS); }
+function stopDictation(msg) {
+  dic.stop = true; clearTimeout(dic.silT);
+  var r = recog; recog = null;
+  if (r) { try { r.stop(); } catch (e) {} }
+  var b = micBtn(); if (b) b.classList.remove('on');
+  if (msg) wst(msg);
+  dic.k = null;
+}
 function dictate(k, btn) {
   var R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) { wst('La dictée n’est pas disponible dans ce navigateur (essaie Chrome ou Edge).', true); return; }
-  if (recog) { try { recog.stop(); } catch (e) {} recog = null; return; }
-  var r = new R(); r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1; recog = r;
-  btn.classList.add('on'); wst('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter)');
-  r.onresult = function (e) {
-    var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
-    t = t.trim(); if (!t) return;
-    W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
-    var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) inp.value = W.hint[k];
-  };
-  r.onerror = function (e) { wst(e && e.error === 'not-allowed' ? 'Micro refusé : autorise-le dans le navigateur.' : 'Dictée interrompue.', true); };
-  r.onend = function () { recog = null; btn.classList.remove('on'); if ($('as-wst') && /écoute/.test($('as-wst').textContent)) wst('Idée notée.'); };
-  try { r.start(); } catch (e) { recog = null; btn.classList.remove('on'); }
+  if (recog) { var same = dic.k === k; stopDictation('Idée notée.'); if (same) return; }
+  dic.k = k; dic.stop = false;
+  btn.classList.add('on'); wst('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter ; arrêt tout seul après 5 secondes de silence)');
+  function start() {
+    var r = new R(); r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; recog = r;
+    r.onresult = function (e) {
+      armSilence();   // on parle encore : le compte des 5 secondes repart de zéro
+      var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
+      t = t.trim(); if (!t) return;
+      W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
+      var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) inp.value = W.hint[k];
+    };
+    r.onerror = function (e) {
+      if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { stopDictation(); wst('Micro refusé : autorise-le dans le navigateur.', true); }
+      // « no-speech », « aborted », « network » : le navigateur a coupé ; on relance dans onend tant qu'on n'a pas fini.
+    };
+    r.onend = function () {
+      if (dic.stop || recog !== r) return;
+      try { start(); } catch (e2) { stopDictation('Dictée interrompue.'); }
+    };
+    try { r.start(); } catch (e) { stopDictation(); wst('Impossible d’ouvrir le micro.', true); }
+  }
+  armSilence();
+  start();
 }
 function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
 function wst(m, err) { var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
 
 // ---------- Appels à Claude ----------
-function cardBrief(ct) {
-  var L = [];
+// Session 5, point 174 : lexique des ressources (« Fighter » = chasseur SPATIAL, pas un chasseur qui chasse).
+var GLOSS = { fighter: 'chasseur (Fighter) = petit vaisseau de combat spatial armé, jamais un chasseur qui chasse des animaux',
+  floater: 'flotteur = ballon ou aérostat qui flotte dans les nuages (souvent sur Vénus)', microbe: 'microbe = culture de bactéries',
+  animal: 'animal = espèce animale vivante acclimatée', science: 'ressource Science = résultats de recherche scientifique',
+  asteroid: 'astéroïde = rocher spatial capturé', data: 'donnée = information numérique, calcul', radiation: 'radiation = rayonnement dangereux',
+  ore: 'minerai = roche riche en métal', disease: 'maladie = épidémie, virus', graphene: 'graphène = matériau de carbone ultra-résistant',
+  hydroelectric: 'ressource hydroélectrique = énergie des barrages', cathedral: 'Cathédrale = grand édifice', TR: 'NT = niveau de terraformation du joueur (son score de terraformation)' };
+// Session 5, point 179 : l'illustration générée posée sur la carte (son idée et sa description, jamais l'image elle-même).
+function placedArt() {
+  var out = null;
+  Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée' && (l._artIdea || l._artPrompt)) out = l; });
+  return out;
+}
+// Fiche complète de la carte envoyée à Claude pour les titres, les textes d'ambiance et les idées d'images (points 174 et 179).
+function cardBrief(ct, kind) {
+  var L = [], inp = null, kinds = {};
+  try { inp = E.balanceInput(); } catch (e) {}
+  Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id], b = l && l.type === 'block' && typeof blockList !== 'undefined' ? blockList[l.iNum] : null; if (b && GLOSS[b.src]) kinds[b.src] = 1; });
+  L.push('FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).');
   L.push('Type : ' + (((TB() && TB().kindFr) || {})[ct.kind] || ct.kind) + (ct.cost ? ', coût ' + ct.cost + ' M€' : ''));
-  if (ct.tags.length) L.push('Badges : ' + ct.tags.join(', '));
-  if (ct.effects.length) L.push('Effets / actions (texte officiel de la carte) : ' + ct.effects.join(' | '));
-  if (ct.description) L.push('Texte de la carte : ' + ct.description);
+  L.push('Badges : ' + (ct.tags.length ? ct.tags.join(', ') : 'aucun'));
+  var r = inp && inp.r;
+  if (r && r.requirement && r.requirement.kind !== 'none' && r.requirement.label) L.push('Prérequis : ' + r.requirement.label);
+  if (ct.effects.length) L.push('Haut de la carte (actions / effets, texte officiel) : ' + ct.effects.join(' | '));
+  if (ct.description) L.push('Bas de la carte (texte officiel) : ' + ct.description);
+  if (r) {
+    var els = (r.items || []).filter(function (it) { return it.label && it.key !== 'zero'; }).map(function (it) { return it.label; });
+    if (r.scaling && r.scaling.label) els.push(r.scaling.label);
+    if (r.engine && r.engine.label) els.push(r.engine.label);
+    if (els.length) L.push('Éléments posés sur la carte (chacun compte) : ' + els.join(' ; '));
+  }
+  var gl = Object.keys(kinds).map(function (k) { return GLOSS[k]; });
+  if (gl.length) L.push('Lexique des ressources de cette carte : ' + gl.join(' ; '));
+  var art = placedArt();
+  if (art) L.push('Illustration actuelle (générée) : ' + (art._artIdea || '') + (art._artPrompt ? ' (scène : ' + art._artPrompt + ')' : ''));
   L.push('Titre actuel : ' + (ct.title || '(vide)'));
   L.push('Texte d’ambiance actuel : ' + (ct.flavor || '(vide)'));
+  // Les propositions gardées (🔒) passent avant tout le reste.
+  if (kind !== 't' && W.lockT.length) L.push('Titres gardés par l’auteur (🔒, prioritaires) : ' + W.lockT.join(' ; '));
+  if (kind !== 'f' && W.lockF.length) L.push('Textes d’ambiance gardés par l’auteur (🔒, prioritaires) : ' + W.lockF.join(' | '));
   return L.join('\n');
 }
 // Session 3, point 92 : 100 angles en 10 familles ; chaque série en tire un par famille, sans répéter avant d'avoir tout vu.
@@ -408,34 +496,51 @@ var SYS = [
   'Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus',
   '(films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement.',
   'TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals :',
-  'en lisant le seul nom, on comprend ce que fait la carte (son effet principal). Chaque titre suit l’angle imposé, les 10 sont très différents.',
+  'en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration)',
+  'et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents.',
+  'Respecte le lexique des ressources donné avec la fiche.',
   'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
   '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
   'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
 ].join(' ');
 var SCHEMAS = {
-  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea'], properties: { title: { type: 'string' }, idea: { type: 'string' } } } } } },
-  f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
+  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea', 'angle', 'links', 'missing'], properties: { title: { type: 'string' }, idea: { type: 'string' }, angle: { type: 'string' }, links: { type: 'string' }, missing: { type: 'string' } } } } } },
+  f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone', 'angle'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] }, angle: { type: 'string' } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
   c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
   i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } }
 };
-function ask(kind, ct, extra) {
-  var b = cardBrief(ct) + '\n\n';
+var LINKS_RULE = '\nPour chacun, "links" = les éléments de la fiche que le titre relie dans son histoire (quelques mots séparés par des virgules, ex. « forêt, chasseurs, prérequis Science ») ; ' +
+  '"missing" = les éléments IMPORTANTS de la fiche que le titre n’évoque pas (vide s’il n’en manque aucun).';
+// Session 5, point 180 : 10 variantes autour d'une proposition aimée (pas des synonymes).
+function variantRule(kind, base) {
+  var what = kind === 't' ? 'le titre' : 'le texte d’ambiance';
+  return 'L’auteur aime ' + what + ' « ' + base.t + ' »' + (base.idea ? ' (idée : ' + base.idea + ')' : '') + '. Propose exactement 10 VARIANTES autour de cette proposition : ' +
+    'même esprit et même histoire, mais PAS des synonymes ni la même phrase reformulée. Chaque variante prend un angle différent ' +
+    '(autre construction, autre référence, autre point de vue, autre ton, autre longueur' + (kind === 't' ? ', jeu de mots, titre en un seul mot' : ', texte très court et percutant') + '…), ' +
+    'nommé dans "angle" (2 à 5 mots). Jamais deux fois le même mot fort d’une variante à l’autre, et le mot principal de l’original revient dans 2 variantes au plus.';
+}
+function ask(kind, ct, extra, around) {
+  var b = cardBrief(ct, kind) + '\n\n';
   if (W.hint && W.hint[kind] && W.hint[kind].trim()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + W.hint[kind].trim() + ' »\n\n';
-  if (kind === 't') {
+  if (kind === 't' && around) {
+    b += variantRule('t', around) + '\n"idea" = 4 à 10 mots en français qui disent ce que le titre évoque.' + LINKS_RULE;
+    var seenV = W.titles.map(function (x) { return x.t; }); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
+  } else if (kind === 't') {
     var ang = extra || [];
     b += 'Propose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
-      '\nPour chacun, "idea" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…).';
+      '\nPour chacun, "idea" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…) ; "angle" = l’angle suivi.' + LINKS_RULE;
     if (W.lockT.length) b += '\nTitres que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockT.join(' ; ');
     var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
     if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
   } else if (kind === 'f') {
     var cpl = charsPerLine();
+    if (around) b += variantRule('f', around) + '\n';
     if (W.flen === 'mix') b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ ' + cpl + ' caractères) ; mélange les tons.';
     else b += 'Propose exactement 10 textes d’ambiance qui tiennent chacun sur ' + W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM, soit au plus ' + Math.floor(cpl * Number(W.flen) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères). ' +
       'C’est un maximum, pas une longueur à remplir : varie les longueurs, et ose parfois des textes très courts et percutants (1 à 3 mots). Mélange les tons.';
     if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
     if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
+    if (!around) b += '\n"angle" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).';
     var seenF = W.flavors.map(function (x) { return x.t; }); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
     b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
   } else if (kind === 'c') {
@@ -466,21 +571,27 @@ function isOfficialName(t) {
   if (!OFFICIAL) { OFFICIAL = {}; (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { if (c && c.n) OFFICIAL[String(c.n).toLowerCase()] = 1; if (c && c.f) OFFICIAL[String(c.f).toLowerCase()] = 1; }); }
   return !!OFFICIAL[String(t).toLowerCase()];
 }
-function generate(kind) {
+function generate(kind, around) {
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
-  busy[kind] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : 'Claude écrit 10 propositions…');
-  var angles = kind === 't' ? pickAngles() : null;
-  callClaude(kind, ask(kind, ct, angles)).then(function (o) {
+  busy[kind] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : around ? 'Claude écrit 10 variantes…' : 'Claude écrit 10 propositions…');
+  var angles = kind === 't' && !around ? pickAngles() : null;
+  callClaude(kind, ask(kind, ct, angles, around)).then(function (o) {
     busy[kind] = 0;
     if (kind === 't') {
+      // Point 180 : la proposition de départ reste en tête (gardée), les variantes suivent.
+      if (around && W.lockT.indexOf(around.t) < 0) W.lockT.push(around.t);
       var locked = W.titles.filter(function (x) { return W.lockT.indexOf(x.t) >= 0; });
-      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: angles && angles[i] ? angles[i][1] : '' }; })
+      if (around) locked = [around].concat(locked.filter(function (x) { return x.t !== around.t; }));
+      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: String(x.angle || '') || (angles && angles[i] ? angles[i][1] : ''),
+        links: String(x.links || ''), missing: String(x.missing || ''), variant: !!around }; })
         .filter(function (x) { return x.t && !isOfficialName(x.t) && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
       W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
+      if (around && W.lockF.indexOf(around.t) < 0) W.lockF.push(around.t);
       var lockedF = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; });
-      var freshF = (o.j.flavors || []).map(function (x) { return { t: String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''), tone: x.tone || '' }; })
+      if (around) lockedF = [around].concat(lockedF.filter(function (x) { return x.t !== around.t; }));
+      var freshF = (o.j.flavors || []).map(function (x) { return { t: String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''), tone: x.tone || '', angle: String(x.angle || ''), variant: !!around }; })
         .filter(function (x) { return x.t; }).slice(0, 10);
       W.flavors = lockedF.concat(freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
     } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
@@ -552,7 +663,12 @@ function imagesHtml() {
         (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
-  if (IMG.prev && IMG.prev.length) h += '<details><summary>Images précédentes (' + IMG.prev.length + ')</summary><div class="as-imgs">' + IMG.prev.map(function (it, i) { return '<div class="as-img"><img src="' + it.url + '" data-prev="' + i + '" title="Cliquer pour la mettre sur la carte"><b>' + esc(STYLES[it.style][0]) + '</b></div>'; }).join('') + '</div></details>';
+  // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
+  if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>🖼️ Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
+    var d = new Date(it.t);
+    return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
+      '<b>' + esc((STYLES[it.style] || ['?'])[0]) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') + '</div>';
+  }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
 }
 // Point 162 : petit prix estimé à côté de chaque bouton payant.
@@ -563,7 +679,9 @@ function wireImages(box) {
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false); };
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
-  box.querySelectorAll('[data-prev]').forEach(function (im) { im.onclick = function () { useImage(IMG.prev[Number(im.getAttribute('data-prev'))]); }; });
+  box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec); else wst('Image introuvable.', true); }); }; });
+  box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
+  var gb = $('as-gal-box'); if (gb) gb.ontoggle = function () { GAL.open = gb.open; };
   box.querySelectorAll('[data-restyle]').forEach(function (b) { b.onclick = function () { restyle(IMG.items[Number(b.getAttribute('data-restyle'))]); }; });
 }
 function artSize() {
@@ -590,7 +708,7 @@ function images(newIdeas) {
     return Promise.all(IMG.items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES;
-      return drawOne(key, prompt).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+      return drawOne(key, prompt).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
     IMG.busy = false; renderWritingKeep();
@@ -679,12 +797,12 @@ function restyle(src) {
     IMG.items.forEach(function (it, i) { var v = l[i] || l[0]; it.fr = v.fr; it.prompt = v.prompt; });
     renderWritingKeep(); wst('OpenAI dessine les 4 variantes (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it) {
-      return drawOne(key, it.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+      return drawOne(key, it.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
     IMG.busy = false; renderWritingKeep();
     var bad = IMG.items.filter(function (x) { return !x.url; });
-    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 variantes prêtes (l’image de départ est dans « Images précédentes »).', !!bad.length);
+    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 variantes prêtes (l’image de départ est dans « Toutes mes images »).', !!bad.length);
   }).catch(function (e) {
     IMG.busy = false; IMG.items = IMG.items.filter(function (x) { return x.url; }); renderWritingKeep();
     wst((e && e.message) || String(e), true);
@@ -701,12 +819,71 @@ function useImage(it) {
     var tpl = E.templateName();
     var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée');
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
+    // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
+    if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
     wst('Illustration mise sur la carte (style ' + STYLES[it.style][0] + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
   im.src = it.url;
+}
+
+// ---------- Galerie des images générées (session 5, point 176) ----------
+// IndexedDB (le stockage local classique est trop petit pour des images) : une vignette + l'image entière + son idée.
+var GAL = { list: [], open: false }, GAL_MAX = 60;
+function galDb() {
+  return new Promise(function (ok, ko) {
+    if (!window.indexedDB) { ko(new Error('IndexedDB indisponible')); return; }
+    var r = indexedDB.open('tm_galerie', 1);
+    r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('img')) r.result.createObjectStore('img', { keyPath: 'id' }); };
+    r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); };
+  });
+}
+function galLoad() {
+  galDb().then(function (db) {
+    var out = [], q = db.transaction('img').objectStore('img').openCursor();
+    q.onsuccess = function (e) {
+      var c = e.target.result;
+      if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t }); c.continue(); return; }
+      GAL.list = out.sort(function (a, b) { return b.t - a.t; });
+      if (tab === 'wri') renderWritingKeep();
+    };
+  }).catch(function () {});
+}
+function galThumb(url) {
+  return new Promise(function (ok) {
+    var im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var k = Math.min(1, 260 / Math.max(1, im.naturalWidth)), c = document.createElement('canvas');
+        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.8));
+      } catch (e) { ok(url); }
+    };
+    im.onerror = function () { ok(url); }; im.src = url;
+  });
+}
+function galAdd(it) {
+  if (!it || !it.url) return;
+  galThumb(it.url).then(function (thumb) {
+    var rec = { id: 'g' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', style: it.style, t: Date.now() };
+    return galDb().then(function (db) {
+      var tx = db.transaction('img', 'readwrite'), os = tx.objectStore('img');
+      os.put(rec);
+      GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t });
+      while (GAL.list.length > GAL_MAX) os.delete(GAL.list.pop().id);
+      tx.oncomplete = function () { if (tab === 'wri') renderWritingKeep(); };
+    });
+  }).catch(function () {});
+}
+function galGet(id) {
+  return galDb().then(function (db) { return new Promise(function (ok) { var q = db.transaction('img').objectStore('img').get(id); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; });
+}
+function galDel(id) {
+  GAL.list = GAL.list.filter(function (x) { return x.id !== id; });
+  galDb().then(function (db) { db.transaction('img', 'readwrite').objectStore('img').delete(id); }).catch(function () {});
+  renderWritingKeep();
 }
 
 // ---------- ⚙️ Paramètres → Clés API : les deux clés au même endroit ----------
@@ -791,7 +968,7 @@ function renderDepenses() {
   sec.innerHTML = h;
   $('dep-reset').onclick = function () { TMCost.vider(); renderDepenses(); TMCost.majBoutons && TMCost.majBoutons(); };
 }
-function boot() { mount(); keysSection(); depensesSection(); }
+function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 window.TMAssist = { resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

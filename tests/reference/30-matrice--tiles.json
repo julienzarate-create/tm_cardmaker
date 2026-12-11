@@ -23,15 +23,15 @@
       "k": "umxj3eo8jfmc5w",
       "s": "L"
      },
-     "height": 61,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 53,
+     "width": 69,
      "x": 317,
-     "y": 264
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -44,6 +44,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile any tile → 1 carte",
       "reasoning": "",
@@ -85,15 +88,15 @@
       "k": "umxj3eo944g0f3",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -106,6 +109,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "any_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile any tile",
       "reasoning": "",
@@ -388,15 +394,15 @@
       "k": "umxj3eo9p3sftc",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -409,6 +415,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -448,15 +457,15 @@
       "k": "umxj3eoaau9yyy",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -469,6 +478,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "any_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile any tile",
       "reasoning": "",
@@ -978,15 +990,15 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -999,6 +1011,9 @@
      "moteur": {
       "confident": true,
       "gain": -14,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile Cité → 1 carte",
       "reasoning": "",
@@ -1040,15 +1055,15 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -1061,6 +1076,9 @@
      "moteur": {
       "confident": true,
       "gain": 15,
+      "keys": [
+       "city"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile Cité",
       "reasoning": "",
@@ -1343,15 +1361,15 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 345,
-     "y": 265
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -1364,6 +1382,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -1403,15 +1424,15 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 59,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 64,
+     "x": 417,
+     "y": 259
     },
     "description": "",
     "effets": [
@@ -1424,6 +1445,9 @@
      "moteur": {
       "confident": true,
       "gain": 16,
+      "keys": [
+       "city"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile Cité",
       "reasoning": "",
@@ -1933,15 +1957,15 @@
       "k": "umxj3eo2b85xqo",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -1954,6 +1978,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile city or special → 1 carte",
       "reasoning": "",
@@ -1995,14 +2022,14 @@
       "k": "umxj3eo2w8ahum",
       "s": "R"
      },
-     "height": 59,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 464,
+     "width": 54,
+     "x": 440,
      "y": 255
     },
     "description": "",
@@ -2016,6 +2043,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile city or special",
       "reasoning": "",
@@ -2298,15 +2328,15 @@
       "k": "umxj3eo3h3ah14",
       "s": "L"
      },
-     "height": 55,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 48,
-     "x": 349,
-     "y": 254
+     "x": 361,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -2319,6 +2349,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -2358,15 +2391,15 @@
       "k": "umxj3eo42tcl8z",
       "s": "R"
      },
-     "height": 59,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 54,
+     "x": 417,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -2379,6 +2412,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile city or special",
       "reasoning": "",
@@ -2895,7 +2931,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 90,
-     "x": 280,
+     "x": 296,
      "y": 255
     },
     "description": "",
@@ -2909,6 +2945,9 @@
      "moteur": {
       "confident": true,
       "gain": -11,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 colonie → 1 carte",
       "reasoning": "",
@@ -2957,7 +2996,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 90,
-     "x": 468,
+     "x": 449,
      "y": 255
     },
     "description": "",
@@ -2971,6 +3010,9 @@
      "moteur": {
       "confident": true,
       "gain": 12,
+      "keys": [
+       "colony"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 colonie",
       "reasoning": "",
@@ -3253,15 +3295,15 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 61,
+     "height": 76,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 70,
-     "x": 333,
-     "y": 264
+     "width": 87,
+     "x": 325,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -3274,6 +3316,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -3313,14 +3358,14 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 59,
+     "height": 65,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 421,
+     "width": 75,
+     "x": 413,
      "y": 255
     },
     "description": "",
@@ -3334,6 +3379,9 @@
      "moteur": {
       "confident": true,
       "gain": 13,
+      "keys": [
+       "colony"
+      ],
       "kind": "effect",
       "label": "effet : 1 colonie",
       "reasoning": "",
@@ -3604,9 +3652,10 @@
      "moteur": null,
      "notes": [],
      "prerequis": {
-      "amount": null,
+      "amount": 1,
       "kind": "max",
       "label": "Vous devez posséder 1 colonie au maximum",
+      "param": "colony",
       "tag": null
      },
      "valeur": 0,
@@ -3843,13 +3892,13 @@
       "k": "umxj3enpvr8xig",
       "s": "L"
      },
-     "height": 59,
+     "height": 53,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 118,
-     "x": 288,
-     "y": 255
+     "width": 106,
+     "x": 291,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -3862,6 +3911,9 @@
      "moteur": {
       "confident": true,
       "gain": -0.75,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile colony plus1 → 1 carte",
       "reasoning": "",
@@ -3903,13 +3955,13 @@
       "k": "umxj3enqgg18m3",
       "s": "R"
      },
-     "height": 59,
+     "height": 53,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 118,
-     "x": 430,
-     "y": 255
+     "width": 106,
+     "x": 439,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -3922,6 +3974,9 @@
      "moteur": {
       "confident": true,
       "gain": 1.75,
+      "keys": [
+       "colony_track"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile colony plus1",
       "reasoning": "",
@@ -4198,13 +4253,13 @@
       "k": "umxj3enr1s7e7j",
       "s": "L"
      },
-     "height": 78,
+     "height": 73,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 156,
-     "x": 278,
-     "y": 255
+     "width": 146,
+     "x": 277,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -4217,6 +4272,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -4256,13 +4314,13 @@
       "k": "umxj3enrm8ko4i",
       "s": "R"
      },
-     "height": 59,
+     "height": 51,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 118,
-     "x": 396,
-     "y": 255
+     "width": 102,
+     "x": 404,
+     "y": 259
     },
     "description": "",
     "effets": [
@@ -4275,6 +4333,9 @@
      "moteur": {
       "confident": true,
       "gain": 2.75,
+      "keys": [
+       "colony_track"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile colony plus1",
       "reasoning": "",
@@ -4766,13 +4827,13 @@
       "k": "umxj3enjnogvvz",
       "s": "L"
      },
-     "height": 59,
+     "height": 53,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 118,
-     "x": 288,
-     "y": 265
+     "width": 106,
+     "x": 291,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -4785,6 +4846,9 @@
      "moteur": {
       "confident": true,
       "gain": -11,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 colonie → 1 carte",
       "reasoning": "",
@@ -4826,13 +4890,13 @@
       "k": "umxj3enk8xhx2g",
       "s": "R"
      },
-     "height": 78,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 156,
-     "x": 435,
-     "y": 255
+     "width": 136,
+     "x": 445,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -4845,6 +4909,9 @@
      "moteur": {
       "confident": true,
       "gain": 12,
+      "keys": [
+       "colony"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 colonie",
       "reasoning": "",
@@ -5121,13 +5188,13 @@
       "k": "umxj3enktmdppb",
       "s": "L"
      },
-     "height": 61,
+     "height": 53,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 122,
-     "x": 307,
-     "y": 264
+     "width": 106,
+     "x": 315,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -5140,6 +5207,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -5179,13 +5249,13 @@
       "k": "umxj3enlekqlob",
       "s": "R"
      },
-     "height": 59,
+     "height": 53,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 118,
-     "x": 396,
-     "y": 255
+     "width": 106,
+     "x": 404,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -5198,6 +5268,9 @@
      "moteur": {
       "confident": true,
       "gain": 13,
+      "keys": [
+       "colony"
+      ],
       "kind": "effect",
       "label": "effet : 1 colonie",
       "reasoning": "",
@@ -5458,9 +5531,10 @@
      "moteur": null,
      "notes": [],
      "prerequis": {
-      "amount": null,
+      "amount": 1,
       "kind": "max",
       "label": "Vous devez posséder 1 colonie au maximum",
+      "param": "colony",
       "tag": null
      },
      "valeur": 0,
@@ -5689,15 +5763,15 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -5710,6 +5784,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile empty → 1 carte",
       "reasoning": "",
@@ -5749,15 +5826,15 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -5776,6 +5853,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile empty",
       "reasoning": "",
@@ -6060,15 +6138,15 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -6081,6 +6159,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -6120,15 +6201,15 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -6147,6 +6228,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : 1 tuile empty",
       "reasoning": "",
@@ -6658,15 +6740,15 @@
       "k": "umxj3eivuufjtc",
       "s": "L"
      },
-     "height": 61,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 63,
-     "x": 312,
-     "y": 264
+     "width": 82,
+     "x": 310,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -6679,6 +6761,9 @@
      "moteur": {
       "confident": true,
       "gain": -17,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile Forêt → 1 carte",
       "reasoning": "",
@@ -6720,15 +6805,15 @@
       "k": "umxj3eiwfoigwv",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 473,
-     "y": 255
+     "width": 82,
+     "x": 442,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -6741,6 +6826,9 @@
      "moteur": {
       "confident": true,
       "gain": 18,
+      "keys": [
+       "greenery"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile Forêt",
       "reasoning": "",
@@ -7023,15 +7111,15 @@
       "k": "umxj3eix0dpgnd",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 61,
-     "x": 340,
-     "y": 255
+     "width": 82,
+     "x": 332,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -7044,6 +7132,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -7083,15 +7174,15 @@
       "k": "umxj3eixll30el",
       "s": "R"
      },
-     "height": 59,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 61,
-     "x": 425,
-     "y": 255
+     "width": 64,
+     "x": 412,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -7104,6 +7195,9 @@
      "moteur": {
       "confident": true,
       "gain": 19,
+      "keys": [
+       "greenery"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile Forêt",
       "reasoning": "",
@@ -7613,15 +7707,15 @@
       "k": "umxj3eip8tkny6",
       "s": "L"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 67,
+     "x": 320,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -7634,6 +7728,9 @@
      "moteur": {
       "confident": true,
       "gain": -27,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile Forêt, sans augmenter l’oxygène → 1 carte",
       "reasoning": "",
@@ -7675,15 +7772,15 @@
       "k": "umxj3eipt5l9e4",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -7696,6 +7793,10 @@
      "moteur": {
       "confident": true,
       "gain": 8,
+      "keys": [
+       "greenery",
+       "oxygen"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile Forêt, sans augmenter l’oxygène",
       "reasoning": "",
@@ -8001,15 +8102,15 @@
       "k": "umxj3eiqetuw8m",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 345,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -8022,6 +8123,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -8061,15 +8165,15 @@
       "k": "umxj3eiqzgt4q5",
       "s": "R"
      },
-     "height": 59,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 54,
+     "x": 417,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -8082,6 +8186,10 @@
      "moteur": {
       "confident": true,
       "gain": 9,
+      "keys": [
+       "greenery",
+       "oxygen"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile Forêt, sans augmenter l’oxygène",
       "reasoning": "",
@@ -8607,15 +8715,15 @@
       "k": "umxj3ejqyza1hl",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -8628,6 +8736,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -8667,15 +8778,15 @@
       "k": "umxj3ejrj3pgan",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -8688,6 +8799,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -8948,15 +9060,15 @@
       "k": "umxj3ejs4x6a54",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -8969,6 +9081,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -9008,15 +9123,15 @@
       "k": "umxj3ejspt08dj",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 434,
-     "y": 255
+     "width": 69,
+     "x": 417,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -9027,6 +9142,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -9518,13 +9634,13 @@
       "k": "umxj3ejx6b1fqr",
       "s": "L"
      },
-     "height": 59,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 59,
-     "x": 317,
-     "y": 255
+     "width": 80,
+     "x": 331,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -9537,6 +9653,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -9576,13 +9695,13 @@
       "k": "umxj3ejxr49p2y",
       "s": "R"
      },
-     "height": 78,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 77,
-     "x": 475,
-     "y": 255
+     "width": 80,
+     "x": 422,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -9595,6 +9714,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -9849,13 +9969,13 @@
       "k": "umxj3ejycibysq",
       "s": "L"
      },
-     "height": 78,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 77,
-     "x": 318,
-     "y": 255
+     "width": 80,
+     "x": 345,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -9868,6 +9988,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -9907,13 +10030,13 @@
       "k": "umxj3ejyx4848b",
       "s": "R"
      },
-     "height": 78,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 77,
-     "x": 430,
-     "y": 255
+     "width": 80,
+     "x": 400,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -9924,6 +10047,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -10397,12 +10521,12 @@
       "k": "umxj3enw38nuwa",
       "s": "L"
      },
-     "height": 59,
+     "height": 58,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 60,
-     "x": 317,
+     "width": 59,
+     "x": 314,
      "y": 255
     },
     "description": "",
@@ -10416,6 +10540,9 @@
      "moteur": {
       "confident": true,
       "gain": -3,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile merchant fleet → 1 carte",
       "reasoning": "",
@@ -10457,12 +10584,12 @@
       "k": "umxj3enwo5lviv",
       "s": "R"
      },
-     "height": 59,
+     "height": 58,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 60,
-     "x": 459,
+     "width": 59,
+     "x": 463,
      "y": 255
     },
     "description": "",
@@ -10476,6 +10603,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "trade_fleet"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile merchant fleet",
       "reasoning": "",
@@ -10752,13 +10882,13 @@
       "k": "umxj3enx9f92tj",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 79,
-     "x": 317,
-     "y": 255
+     "width": 81,
+     "x": 310,
+     "y": 253
     },
     "description": "",
     "effets": [
@@ -10771,6 +10901,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -10810,12 +10943,12 @@
       "k": "umxj3enxu501ay",
       "s": "R"
      },
-     "height": 59,
+     "height": 58,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 60,
-     "x": 425,
+     "width": 59,
+     "x": 427,
      "y": 255
     },
     "description": "",
@@ -10829,6 +10962,9 @@
      "moteur": {
       "confident": true,
       "gain": 5,
+      "keys": [
+       "trade_fleet"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile merchant fleet",
       "reasoning": "",
@@ -11320,15 +11456,15 @@
       "k": "umxj3ej22pvbuf",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -11341,6 +11477,9 @@
      "moteur": {
       "confident": true,
       "gain": -12,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile Océan → 1 carte",
       "reasoning": "",
@@ -11382,15 +11521,15 @@
       "k": "umxj3ej2nzneun",
       "s": "R"
      },
-     "height": 61,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 466,
-     "y": 264
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -11403,6 +11542,9 @@
      "moteur": {
       "confident": true,
       "gain": 13,
+      "keys": [
+       "ocean"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile Océan",
       "reasoning": "",
@@ -11685,15 +11827,15 @@
       "k": "umxj3ej38g6vo2",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 345,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -11706,6 +11848,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -11745,15 +11890,15 @@
       "k": "umxj3ej3t3iwur",
       "s": "R"
      },
-     "height": 59,
+     "height": 62,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 54,
+     "x": 417,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -11766,6 +11911,9 @@
      "moteur": {
       "confident": true,
       "gain": 14,
+      "keys": [
+       "ocean"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile Océan",
       "reasoning": "",
@@ -12036,9 +12184,10 @@
      "moteur": null,
      "notes": [],
      "prerequis": {
-      "amount": null,
+      "amount": 1,
       "kind": "max",
       "label": "Nécessite une tuile Océan ou moins",
+      "param": "ocean",
       "tag": null
      },
      "valeur": 0,
@@ -12275,15 +12424,15 @@
       "k": "umxj3ek3ep4dp4",
       "s": "L"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 67,
+     "x": 320,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -12296,6 +12445,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile bio fertilizer → 1 carte",
       "reasoning": "",
@@ -12337,15 +12489,15 @@
       "k": "umxj3ek3zhnx5t",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -12358,6 +12510,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile bio fertilizer",
       "reasoning": "",
@@ -12640,15 +12795,15 @@
       "k": "umxj3ek4k7jqk6",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -12661,6 +12816,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -12700,15 +12858,15 @@
       "k": "umxj3ek5586kxn",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -12721,6 +12879,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile bio fertilizer",
       "reasoning": "",
@@ -13230,15 +13391,15 @@
       "k": "umxj3ek9mtes27",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 265
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -13251,6 +13412,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile capital → 1 carte",
       "reasoning": "",
@@ -13292,15 +13456,15 @@
       "k": "umxj3eka7p3j4l",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -13313,6 +13477,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile capital",
       "reasoning": "",
@@ -13595,15 +13762,15 @@
       "k": "umxj3ekasu7ymp",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -13616,6 +13783,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -13655,15 +13825,15 @@
       "k": "umxj3ekbdegiy2",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -13676,6 +13846,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile capital",
       "reasoning": "",
@@ -14185,15 +14358,15 @@
       "k": "umxj3ekfujfliq",
       "s": "L"
      },
-     "height": 57,
+     "height": 68,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 49,
-     "x": 324,
-     "y": 257
+     "width": 59,
+     "x": 331,
+     "y": 254
     },
     "description": "",
     "effets": [
@@ -14206,6 +14379,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile commercial district → 1 carte",
       "reasoning": "",
@@ -14247,15 +14423,15 @@
       "k": "umxj3ekgfngkf4",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -14268,6 +14444,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile commercial district",
       "reasoning": "",
@@ -14550,15 +14729,15 @@
       "k": "umxj3ekh0zk7re",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -14571,6 +14750,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -14610,15 +14792,15 @@
       "k": "umxj3ekhlfc1pp",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -14631,6 +14813,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile commercial district",
       "reasoning": "",
@@ -15140,15 +15325,15 @@
       "k": "umxj3elgeawzpi",
       "s": "L"
      },
-     "height": 61,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 53,
+     "width": 69,
      "x": 317,
-     "y": 264
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -15161,6 +15346,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile crater → 1 carte",
       "reasoning": "",
@@ -15202,15 +15390,15 @@
       "k": "umxj3elgzn80ub",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -15223,6 +15411,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile crater",
       "reasoning": "",
@@ -15505,15 +15696,15 @@
       "k": "umxj3elhko1nza",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -15526,6 +15717,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -15565,15 +15759,15 @@
       "k": "umxj3eli5gu8f6",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -15586,6 +15780,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile crater",
       "reasoning": "",
@@ -16095,15 +16292,15 @@
       "k": "umxj3endf825b3",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -16116,6 +16313,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile dust storm → 1 carte",
       "reasoning": "",
@@ -16157,15 +16357,15 @@
       "k": "umxj3ene0sacnm",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -16178,6 +16378,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile dust storm",
       "reasoning": "",
@@ -16460,15 +16663,15 @@
       "k": "umxj3enelvasqe",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -16481,6 +16684,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -16520,15 +16726,15 @@
       "k": "umxj3enf6vg8yu",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -16541,6 +16747,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile dust storm",
       "reasoning": "",
@@ -17050,15 +17259,15 @@
       "k": "umxj3ekn162kl9",
       "s": "L"
      },
-     "height": 59,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 64,
+     "x": 323,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -17071,6 +17280,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile ecological zone → 1 carte",
       "reasoning": "",
@@ -17112,15 +17324,15 @@
       "k": "umxj3eknmdx0z5",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -17133,6 +17345,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile ecological zone",
       "reasoning": "",
@@ -17423,15 +17638,15 @@
       "k": "umxj3eko7a6zol",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -17444,6 +17659,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -17483,15 +17701,15 @@
       "k": "umxj3ekoshmw9i",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -17504,6 +17722,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile ecological zone",
       "reasoning": "",
@@ -18019,15 +18240,15 @@
       "k": "umxj3en7757r46",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 265
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -18040,6 +18261,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile erosion → 1 carte",
       "reasoning": "",
@@ -18081,15 +18305,15 @@
       "k": "umxj3en7s5iy46",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -18102,6 +18326,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile erosion",
       "reasoning": "",
@@ -18384,15 +18611,15 @@
       "k": "umxj3en8dte43p",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -18405,6 +18632,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -18444,15 +18674,15 @@
       "k": "umxj3en8yyu6gk",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -18465,6 +18695,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile erosion",
       "reasoning": "",
@@ -18974,15 +19207,15 @@
       "k": "umxj3ekumd77vt",
       "s": "L"
      },
-     "height": 59,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 64,
+     "x": 323,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -18995,6 +19228,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile industrial center → 1 carte",
       "reasoning": "",
@@ -19036,15 +19272,15 @@
       "k": "umxj3ekv7h2tt9",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -19057,6 +19293,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile industrial center",
       "reasoning": "",
@@ -19347,15 +19586,15 @@
       "k": "umxj3ekvs9697y",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -19368,6 +19607,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -19407,15 +19649,15 @@
       "k": "umxj3ekwdld5qs",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -19428,6 +19670,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile industrial center",
       "reasoning": "",
@@ -19943,15 +20188,15 @@
       "k": "umxj3el27y74ix",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -19964,6 +20209,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile lava flows → 1 carte",
       "reasoning": "",
@@ -20005,15 +20253,15 @@
       "k": "umxj3el2skkha1",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -20026,6 +20274,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile lava flows",
       "reasoning": "",
@@ -20316,15 +20567,15 @@
       "k": "umxj3el3dxaltp",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -20337,6 +20588,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -20376,15 +20630,15 @@
       "k": "umxj3el3y0wv4p",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -20397,6 +20651,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile lava flows",
       "reasoning": "",
@@ -20912,15 +21169,15 @@
       "k": "umxj3elnlql8no",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -20933,6 +21190,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile mining area → 1 carte",
       "reasoning": "",
@@ -20974,15 +21234,15 @@
       "k": "umxj3elo6jbuqh",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -20995,6 +21255,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile mining area",
       "reasoning": "",
@@ -21285,15 +21548,15 @@
       "k": "umxj3elorzvgfu",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -21306,6 +21569,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -21345,15 +21611,15 @@
       "k": "umxj3elpczdplu",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -21366,6 +21632,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile mining area",
       "reasoning": "",
@@ -21881,15 +22150,15 @@
       "k": "umxj3elv6g4p5y",
       "s": "L"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 67,
+     "x": 320,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -21902,6 +22171,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile mohole area → 1 carte",
       "reasoning": "",
@@ -21943,15 +22215,15 @@
       "k": "umxj3elvrcp165",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -21964,6 +22236,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile mohole area",
       "reasoning": "",
@@ -22254,15 +22529,15 @@
       "k": "umxj3elwckpkw3",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -22275,6 +22550,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -22314,15 +22592,15 @@
       "k": "umxj3elwxkjso7",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -22335,6 +22613,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile mohole area",
       "reasoning": "",
@@ -22850,15 +23131,15 @@
       "k": "umxj3el9soobrr",
       "s": "L"
      },
-     "height": 59,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 64,
+     "x": 323,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -22871,6 +23152,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile natural preserve → 1 carte",
       "reasoning": "",
@@ -22912,15 +23196,15 @@
       "k": "umxj3elad1sei1",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -22933,6 +23217,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile natural preserve",
       "reasoning": "",
@@ -23223,15 +23510,15 @@
       "k": "umxj3elayc7ogz",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -23244,6 +23531,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -23283,15 +23573,15 @@
       "k": "umxj3elbjgjix0",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -23304,6 +23594,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile natural preserve",
       "reasoning": "",
@@ -23819,15 +24112,15 @@
       "k": "umxj3em1s524dj",
       "s": "L"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 67,
+     "x": 320,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -23840,6 +24133,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile nuclear zone → 1 carte",
       "reasoning": "",
@@ -23881,15 +24177,15 @@
       "k": "umxj3em2d3vvhr",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -23902,6 +24198,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile nuclear zone",
       "reasoning": "",
@@ -24184,15 +24483,15 @@
       "k": "umxj3em2y98aqf",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -24205,6 +24504,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -24244,15 +24546,15 @@
       "k": "umxj3em3ja624t",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -24265,6 +24567,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile nuclear zone",
       "reasoning": "",
@@ -24774,15 +25079,15 @@
       "k": "umxj3em8za2ly0",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -24795,6 +25100,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile ocean farm → 1 carte",
       "reasoning": "",
@@ -24836,15 +25144,15 @@
       "k": "umxj3em9kwyhsj",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -24857,6 +25165,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile ocean farm",
       "reasoning": "",
@@ -25147,15 +25458,15 @@
       "k": "umxj3ema5vr9ku",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -25168,6 +25479,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -25207,15 +25521,15 @@
       "k": "umxj3emaqjzf8l",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -25228,6 +25542,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile ocean farm",
       "reasoning": "",
@@ -25743,15 +26060,15 @@
       "k": "umxj3emgks0rep",
       "s": "L"
      },
-     "height": 59,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 64,
+     "x": 323,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -25764,6 +26081,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile ocean sanctuary → 1 carte",
       "reasoning": "",
@@ -25805,15 +26125,15 @@
       "k": "umxj3emh5n6r3p",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -25826,6 +26146,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile ocean sanctuary",
       "reasoning": "",
@@ -26116,15 +26439,15 @@
       "k": "umxj3emhqts6ju",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -26137,6 +26460,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -26176,15 +26502,15 @@
       "k": "umxj3emibahziu",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -26197,6 +26523,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile ocean sanctuary",
       "reasoning": "",
@@ -26712,15 +27041,15 @@
       "k": "umxj3emo5ykupz",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -26733,6 +27062,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile oceanic city → 1 carte",
       "reasoning": "",
@@ -26774,15 +27106,15 @@
       "k": "umxj3emoqsmw3n",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -26795,6 +27127,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile oceanic city",
       "reasoning": "",
@@ -27085,15 +27420,15 @@
       "k": "umxj3empbvppkb",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -27106,6 +27441,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -27145,15 +27483,15 @@
       "k": "umxj3empw5tvub",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -27166,6 +27504,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile oceanic city",
       "reasoning": "",
@@ -27681,15 +28022,15 @@
       "k": "umxj3en0zo548m",
       "s": "L"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 67,
+     "x": 320,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -27702,6 +28043,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile restricted area → 1 carte",
       "reasoning": "",
@@ -27743,15 +28087,15 @@
       "k": "umxj3en1klsbps",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -27764,6 +28108,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile restricted area",
       "reasoning": "",
@@ -28046,15 +28393,15 @@
       "k": "umxj3en2549s5y",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -28067,6 +28414,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -28106,15 +28456,15 @@
       "k": "umxj3en2qhzmli",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -28127,6 +28477,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile restricted area",
       "reasoning": "",
@@ -28636,15 +28989,15 @@
       "k": "umxj3emurfqvoq",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -28657,6 +29010,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile solar farm → 1 carte",
       "reasoning": "",
@@ -28698,15 +29054,15 @@
       "k": "umxj3emvc1vztc",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -28719,6 +29075,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile solar farm",
       "reasoning": "",
@@ -29001,15 +29360,15 @@
       "k": "umxj3emvxtt6kf",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -29022,6 +29381,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -29061,15 +29423,15 @@
       "k": "umxj3emwi86w6z",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -29082,6 +29444,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile solar farm",
       "reasoning": "",
@@ -29591,15 +29956,15 @@
       "k": "umxj3ej8a4kld3",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -29612,6 +29977,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile special → 1 carte",
       "reasoning": "",
@@ -29653,15 +30021,15 @@
       "k": "umxj3ej8vrobhs",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -29674,6 +30042,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile special",
       "reasoning": "",
@@ -29956,15 +30327,15 @@
       "k": "umxj3ej9gldgme",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -29977,6 +30348,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -30016,15 +30390,15 @@
       "k": "umxj3eja1syth1",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -30037,6 +30411,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile special",
       "reasoning": "",
@@ -30546,15 +30923,15 @@
       "k": "umxj3ejkq6xqjn",
       "s": "L"
      },
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 321,
-     "y": 255
+     "width": 69,
+     "x": 317,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -30567,6 +30944,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 tuile special antenna → 1 carte",
       "reasoning": "",
@@ -30608,15 +30988,15 @@
       "k": "umxj3ejlbvd7f5",
       "s": "R"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 479,
-     "y": 255
+     "width": 69,
+     "x": 449,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -30629,6 +31009,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 tuile special antenna",
       "reasoning": "",
@@ -30911,15 +31294,15 @@
       "k": "umxj3ejlwkyoux",
       "s": "L"
      },
-     "height": 78,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 322,
-     "y": 255
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -30932,6 +31315,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -30971,15 +31357,15 @@
       "k": "umxj3ejmhc4c6x",
       "s": "R"
      },
-     "height": 59,
+     "height": 77,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 430,
-     "y": 255
+     "width": 67,
+     "x": 417,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -30992,6 +31378,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
       "kind": "effect",
       "label": "effet : 1 tuile special antenna",
       "reasoning": "",
@@ -31508,7 +31897,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 90,
-     "x": 280,
+     "x": 296,
      "y": 255
     },
     "description": "",
@@ -31522,6 +31911,9 @@
      "moteur": {
       "confident": true,
       "gain": -5,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 commerce → 1 carte",
       "reasoning": "",
@@ -31563,15 +31955,15 @@
       "k": "umxj3ejf30oqf1",
       "s": "R"
      },
-     "height": 59,
+     "height": 68,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 455,
-     "y": 255
+     "width": 78,
+     "x": 444,
+     "y": 262
     },
     "description": "",
     "effets": [
@@ -31584,6 +31976,9 @@
      "moteur": {
       "confident": true,
       "gain": 6,
+      "keys": [
+       "free_trade"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 commerce",
       "reasoning": "",
@@ -31873,7 +32268,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 90,
-     "x": 311,
+     "x": 322,
      "y": 255
     },
     "description": "",
@@ -31887,6 +32282,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -31926,14 +32324,14 @@
       "k": "umxj3ejg9c0tmk",
       "s": "R"
      },
-     "height": 59,
+     "height": 65,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 421,
+     "width": 75,
+     "x": 413,
      "y": 255
     },
     "description": "",
@@ -31947,6 +32345,9 @@
      "moteur": {
       "confident": true,
       "gain": 7,
+      "keys": [
+       "free_trade"
+      ],
       "kind": "effect",
       "label": "effet : 1 commerce",
       "reasoning": "",
