@@ -37,7 +37,6 @@ var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et
 var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 92;   // badge du corps = hauteur d'une ressource (session 2, point 17)
 
 // ---------- Utilitaires ----------
-function $(id) { return document.getElementById(id); }
 function ids() { var out = [], k = $("layerlist").children; for (var i = 0; i < k.length; i++) out.push(k[i].id); return out; }
 function L(id) { return aLayers[id]; }
 function bl(layer) { return layer && layer.type === "block" ? blockList[layer.iNum] : null; }
@@ -139,12 +138,6 @@ function rectOf(layer) {
 function inter(a, b, m) { m = m || 0; return a && b && a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m; }
 
 // ---------- Rôles des calques (coût, titre, description…) ----------
-function knownTexts(key) {
-  var out = [];
-  ["fr", "en"].forEach(function (l) { if (I18N[l] && I18N[l]["default_" + key]) out.push(I18N[l]["default_" + key]); });
-  if (typeof DEFAULT_CARD_TEXTS !== "undefined" && DEFAULT_CARD_TEXTS[key]) out = out.concat(DEFAULT_CARD_TEXTS[key]);
-  return out;
-}
 function guessRole(layer) {
   if (!layer || layer.type !== "text") return null;
   if (layer.role) return layer.role;

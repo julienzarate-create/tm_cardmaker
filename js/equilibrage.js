@@ -1,9 +1,5 @@
 (function () {
 'use strict';
-function $(id) { return document.getElementById(id); }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 function S() { return (window.TMImport && window.TMImport.shared) || null; }
 
 // ---------- Barème (voir equilibrage/bareme.md) ----------
@@ -264,25 +260,15 @@ function fileB64(file) {
     r.readAsDataURL(file);
   });
 }
-function callClaude(key, model, src, useSchema, signal) {
-  var sh = S();
+function callClaude(key, model, src, signal) {
   var content = [];
   if (src.b64) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: src.b64 } });
   if (src.text) content.push({ type: 'text', text: src.text });
-  var body = {
-    model: model, max_tokens: 8000, output_config: { effort: 'medium' },
-    system: [{ type: 'text', text: buildSystemPrompt(), cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: content.concat([
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 8000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema,
+    content: function (useSchema) { return content.concat([
       { type: 'text', text: useSchema ? 'Analyse l’équilibrage de cette carte.'
         : 'Analyse l’équilibrage de cette carte et réponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema()) }
-    ]) }]
-  };
-  if (useSchema) body.output_config.format = { type: 'json_schema', schema: buildSchema() };
-  return fetch(sh.apiUrl, {
-    method: 'POST', signal: signal,
-    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' },
-    body: JSON.stringify(body)
-  }).then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
+    ]); } });
 }
 function analyze(src) {
   var sh = S();
@@ -293,10 +279,7 @@ function analyze(src) {
   showStep('busy'); status('');
   st.abort = new AbortController();
   var signal = st.abort.signal;
-  callClaude(key, model, src, true, signal).then(function (r) {
-    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return callClaude(key, model, src, false, signal);
-    return r;
-  }).then(function (r) {
+  callClaude(key, model, src, signal).then(function (r) {
     st.abort = null;
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); renderStats();

@@ -1,9 +1,5 @@
 (function () {
 'use strict';
-function $(id) { return document.getElementById(id); }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 function S() { return (window.TMImport && window.TMImport.shared) || null; }
 var LS_HIST = 'tm_gen_history', MAX_HIST = 80;
 var TAG_FR = { building: 'Construction', space: 'Espace', science: 'Science', power: 'Énergie', earth: 'Terre', jovian: 'Jovien', venus: 'Vénus',
@@ -132,19 +128,8 @@ function userContent(useSchema) {
   content.push({ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) });
   return content;
 }
-function callClaude(key, model, useSchema, signal) {
-  var sh = S();
-  var body = {
-    model: model, max_tokens: 32000, output_config: { effort: 'medium' },
-    system: [{ type: 'text', text: buildSystemPrompt(), cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: userContent(useSchema) }]
-  };
-  if (useSchema) body.output_config.format = { type: 'json_schema', schema: buildSchema() };
-  return fetch(sh.apiUrl, {
-    method: 'POST', signal: signal,
-    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' },
-    body: JSON.stringify(body)
-  }).then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
+function callClaude(key, model, signal) {
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 32000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema, content: userContent });
 }
 
 // ---------- Coût fixé par le barème ----------
@@ -179,10 +164,7 @@ function generate() {
   status('Claude invente 3 versions… (environ 40 à 90 secondes)');
   st.abort = new AbortController();
   var signal = st.abort.signal;
-  callClaude(key, model, true, signal).then(function (r) {
-    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return callClaude(key, model, false, signal);
-    return r;
-  }).then(function (r) {
+  callClaude(key, model, signal).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');

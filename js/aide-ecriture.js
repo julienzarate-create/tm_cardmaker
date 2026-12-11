@@ -4,10 +4,6 @@
 // ============================================================
 (function () {
 var E = window.TMErgo;
-function $(id) { return document.getElementById(id); }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function jget(k, d) { try { var v = JSON.parse(lsGet(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
 function fr(v) { return String(Math.round(v * 100) / 100).replace('.', ','); }
 function S() { return window.TMImport && window.TMImport.shared; }
@@ -454,16 +450,8 @@ function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
-  function go(schema) {
-    var body = { model: model, max_tokens: 4000, output_config: { effort: kind === 't' ? 'medium' : 'low' }, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
-      messages: [{ role: 'user', content: [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }] }] };
-    if (schema) body.output_config.format = { type: 'json_schema', schema: SCHEMAS[kind] };
-    return fetch(sh.apiUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body) })
-      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
-  }
-  return go(true).then(function (r) {
-    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return go(false);
-    return r;
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return SYS; }, schema: function () { return SCHEMAS[kind]; },
+    content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
