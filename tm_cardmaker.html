@@ -7739,7 +7739,7 @@ function cropArt(box) {
 }
 // Ajoute l'image comme calque « fichier local » juste au-dessus de la Base, sous le modèle (comme le site
 // le fait pour une image importée), en remplissant la fenêtre d'illustration sans la déformer.
-function placeArt(canvas, tplKey) {
+function placeArt(canvas, tplKey, name) {
   var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
   var wx = win[0], wy = win[1], ww = win[2] - win[0], wh = win[3] - win[1];
   var r = Math.max(ww / canvas.width, wh / canvas.height);
@@ -7748,7 +7748,7 @@ function placeArt(canvas, tplKey) {
     type: 'userFile', iNum: userImageList.length,
     x: wx, y: wy, width: ww, height: wh, alpha: 100,
     sx: Math.round((canvas.width - sw) / 2), sy: Math.round((canvas.height - sh) / 2), swidth: Math.round(sw), sheight: Math.round(sh),
-    params: 'allimages clipimages', filename: 'illustration importée'
+    params: 'allimages clipimages', filename: name || 'illustration importée'
   };
   userImageList.push(canvas);
   var list = $('layerlist'), base = $('dragdropdiv0');
@@ -7769,7 +7769,7 @@ function placeArt(canvas, tplKey) {
   ddcount++;
   if (base && base.nextSibling) list.insertBefore(div, base.nextSibling); else list.appendChild(div);
   if (typeof sortable === 'function') sortable(list, function () {});
-  return true;
+  return div.id;
 }
 function collectEdits() {
   var f = st.fiche;
@@ -8076,7 +8076,7 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 // Exposé pour les tests
-window.TMImport = { sanitize: sanitize, buildCard: buildCard, templateKey: templateKey, buildSystemPrompt: buildSystemPrompt,
+window.TMImport = { sanitize: sanitize, buildCard: buildCard, templateKey: templateKey, placeArt: placeArt, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt,
   buildSchema: buildSchema, renderReview: function (f) { st.fiche = sanitize(f); renderReview(); showStep('review'); $('imp-overlay').classList.remove('hidden'); },
   collectEdits: collectEdits, onCreate: onCreate,
   // Partagé avec le bouton « Équilibrage de la carte » (même clé, même modèle, même compteur de coût).
@@ -8926,7 +8926,7 @@ function init() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-window.TMBalance = { compute: compute, sanitize: sanitize, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+window.TMBalance = { open: openBalance, compute: compute, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.uses = null; st.count = null; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();
 </script>
@@ -11850,6 +11850,16 @@ function tileNoun(l, n) {
   if (s === "off-world_city" || sub) t2 += " DANS L’ESPACE" + (SHORT ? "" : ", en dehors et détachée" + (n > 1 ? "s" : "") + " de la planète");
   return t2;
 }
+// Session 2, point 84 : tuile voisine en forme courte, comme les cartes officielles (« adjacente à un Océan »).
+function shortTile(l) {
+  var s = src(l);
+  if (s === "ocean") return "un Océan";
+  if (s === "greenery" || s === "greenery_no_O2") return "une Forêt";
+  if (s === "city" || s === "off-world_city") return "une Cité";
+  if (s === "colony" || s === "colony_tile") return "une colonie";
+  if (s === "city_or_special") return "une TUILE SPÉCIALE OU CITÉ";
+  return "une tuile spéciale";
+}
 function tilePlural(l) {
   var s = src(l);
   if (s === "empty" || s === "any_tile") return "tuiles";
@@ -12196,7 +12206,7 @@ function rowText(rw) {
     var adjT = pairNb ? null : (left[1] && adjOn(left[0], left[1], true) ? left[1] : null);
     if (pairNb) {
       var sn = src(pairNb), own = pairNb._sm && pairNb._sm.own;
-      trig += " adjacente à " + (sn === "empty" && own ? "une de vos tuiles" : (sn === "empty" || sn === "any_tile") ? (pairNb.obg ? "une tuile d’un ADVERSAIRE" : "une tuile") : tileNoun(pairNb, 1));
+      trig += " adjacente à " + (sn === "empty" && own ? "une de vos tuiles" : (sn === "empty" || sn === "any_tile") ? (pairNb.obg ? "une tuile d’un ADVERSAIRE" : "une tuile") : shortTile(pairNb));
     }
     if (adjT) {
       var sa = src(adjT);
@@ -12302,6 +12312,261 @@ E.generateDescription = function () {
   parts = parts.concat(bodyClauses(rows));
   var vs = vpSentence(); if (vs) parts.push(vs);
   return parts.length ? parts.join(". ") + "." : "";
+};
+// ---------- Équilibrage en direct (lot 7) : la carte lue icône par icône pour le calcul local du barème ----------
+// Produit l'entrée de TMBalance.compute() : { kind, cost, tags, items, requirement, scaling, engine }.
+// Rien d'IA : les icônes posées donnent les éléments du barème ; ce qui n'y est pas est signalé (valeur 0).
+var BAL_RES = { megacredit: "megacredits", steel: "steel", titanium: "titanium", plant: "plants", power: "energy", heat: "heat", power_heat: "energy",
+  card: "card", TR: "tr", animal: "animal", microbe: "microbe", floater: "floater", delegate: "delegate" };
+var BAL_TILE = { ocean: "ocean", greenery: "greenery", greenery_no_O2: "greenery", city: "city", "off-world_city": "space_city",
+  colony: "colony", colony_tile: "colony", trade: "free_trade", city_or_special: "special_tile", special: "special_tile", special_antenna: "special_tile" };
+function balKind() {
+  var t = E.templateName() || "";
+  if (/^red/.test(t)) return "event";
+  if (/^blue/.test(t)) return "active";
+  if (/prelude/.test(t)) return "prelude";
+  if (/corp/.test(t)) return "corporation";
+  return "automated";
+}
+function balName(l) {
+  var s = src(l), c = cat(l);
+  if (c === "tags") return "badge " + tagName(s);
+  if (c === "tiles") return TILE_FR[s] ? "tuile " + TILE_FR[s] : s === "trade" ? "commerce" : (s === "colony" || s === "colony_tile") ? "colonie" : "tuile " + s.replace(/^sp_/, "").replace(/_/g, " ");
+  if (c === "globalparameters") return s === "oxygen" ? "oxygène" : s === "temperature" ? "température" : "Vénus";
+  return (RES_FR[s] || [s])[0];
+}
+// Éléments du barème pour une icône (ou une boîte de production). ctx : { vpRes, vpPer } pour les ressources qui donnent des PV.
+function balItems(l, ctx, opt) {
+  opt = opt || {};
+  var out = [], s = src(l), c = cat(l);
+  function push(key, q, label, id) { out.push({ key: key, qty: q, label: label, id: id || idOf(l) }); }
+  if (l.type === "production") {
+    members(l).map(L).forEach(function (m) {
+      if (cat(m) === "tags") return;
+      var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? null : nOf(m), neg = m._sm.row === "neg", other = !!(m.obg || l.obg);
+      var lab = "production " + (PROD_OF[src(m)] || src(m));
+      if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
+      if (n === null || !k || !B_HAS("prod_" + k)) { push("other", 0, lab + (n === null ? " de X" : ""), idOf(m)); return; }
+      push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + n, idOf(m));
+    });
+    if (l._sign === "-") out.forEach(function (it) { it.qty = -it.qty; });
+    return out;
+  }
+  var n = l._sm && l._sm.x && smKind(l) !== "vp" ? null : nOf(l);
+  var neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg, sgn = neg ? -1 : 1;
+  var lab = (neg ? "− " : "") + (n === null ? "X " + balName(l) : c === "tiles" ? (n > 1 ? n + " " + tilePlural(l) : "1 " + balName(l)) : c === "globalparameters" ? n + (n > 1 ? " crans de " : " cran de ") + balName(l) : RES_FR[s] ? qty(n, s) : n + " " + balName(l));
+  if (n === null) { push("other", 0, lab); return out; }
+  if (opt.discount && s === "megacredit" && neg) { push("megacredits", n, "réduction de " + n + " M€"); return out; }
+  if (c === "resources" || s === "megacredit" || s === "delegate") {
+    if (other && (neg || s === "card")) { push("zero", 0, lab + " (adversaire : 0, barème)"); return out; }
+    if (CARD_RES[s] && ctx && ctx.vpRes === s) { push("vp", sgn * n * ctx.vpPer, lab + " sur cette carte (" + fr2(ctx.vpPer) + " PV chacun)"); return out; }
+    var k = BAL_RES[s];
+    if (k && B_HAS(k)) push(k, sgn * n, lab); else push("other", 0, lab);
+    return out;
+  }
+  if (c === "tiles") {
+    if (s === "mars_space" || s === "mars_space_group3") return out;
+    if (neg) { push("zero", 0, lab + " retirée (0)"); return out; }
+    var tk = BAL_TILE[s] || (/^sp_/.test(s) ? "special_tile" : null);
+    if (tk === "city" && subList(l).indexOf("space") >= 0) tk = "space_city";
+    if (!tk) { push("other", 0, lab); return out; }
+    push(tk, n, lab);
+    if (s === "greenery_no_O2") push("oxygen", -n, "sans augmenter l’oxygène");
+    return out;
+  }
+  if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
+  if (c === "misc" && s === "delegate") { push("delegate", n, lab); return out; }
+  if (c === "tags" || isOrL(l) || (c === "misc" && /^(bar|asterisc|plus_minus|arrow|colon|equals)$/.test(s))) return out;
+  push("other", 0, lab);
+  return out;
+}
+var _balB = null;
+function B_HAS(k) { if (!_balB) { try { _balB = window.TMBalance.bareme().B; } catch (e) { _balB = {}; } } return !!_balB[k]; }
+function B_VAL(k) { if (!_balB) B_HAS(k); return _balB[k] ? _balB[k][0] : 0; }
+function fr2(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
+function itemsValue(list) { return list.reduce(function (s, it) { return s + (it.key === "other" || it.key === "zero" ? 0 : it.qty * B_VAL(it.key)); }, 0); }
+// Défaut pour une production / un gain « par badge » ou « par tuile » : nombre estimé, réglable dans le panneau.
+function perCountDefault(per) {
+  var p0 = per[0], k = nOf(p0), red = per.some(function (l) { return l.obg; });
+  var base = cat(p0) === "tags" ? (red ? 8 : 4) : (red ? 6 : 3);
+  return Math.max(1, Math.round(base / Math.max(1, k)));
+}
+function perLabel(per) { return perPhrase(per); }
+E.balanceInput = function () {
+  _balB = null;
+  var r = { kind: balKind(), cost: null, tags: [], items: [], requirement: { kind: "none", label: "", amount: null, tag: null }, scaling: null, engine: null };
+  var notes = [];
+  var ro = roles();
+  if (ro.cost) { var cv = String(L(ro.cost).data || "").trim(); if (/^\d+$/.test(cv)) r.cost = Number(cv); }
+  r.costId = ro.cost || null;
+  // Badges du coin en haut à droite.
+  ids().map(L).forEach(function (l) {
+    if (!l || cat(l) !== "tags" || l._inReq || l._inVP) return;
+    if (!inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return;
+    r.tags.push(src(l) === "multitag" ? "wild" : src(l));
+  });
+  // PV : fixes, ou « N PV par ressource sur cette carte ».
+  var vpL = vpLayer(), vpI = vpIcons()[0], ctx = {};
+  if (vpL) {
+    if (vpI) {
+      var k0 = nOf(vpI), per0 = vpForValue() / Math.max(1, k0);
+      if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
+      else r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence() };
+    } else {
+      var vv = vpValue(vpL);
+      if (vv) r.items.push({ key: "vp", qty: vv, label: vv + " PV", id: idOf(vpL) });
+    }
+  }
+  // Corps de la carte (mêmes icônes que la description automatique).
+  var rows = topRows(), bt = bodyTop();
+  var list = ids().map(L).filter(function (l) {
+    if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
+    if (cat(l) === "tags" && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) return false;
+    var rc = rectOf(l); if (!rc || rc.y < 200) return false;
+    return rc.y + rc.h / 2 > bt - 30 && rc.y < 1000;
+  }).sort(function (a, b) {
+    var ca = a.y + (Number(a.height) || 0) / 2, cb = b.y + (Number(b.height) || 0) / 2;
+    return Math.abs(ca - cb) > 40 ? ca - cb : a.x - b.x;
+  });
+  // « ressource / badge » hors boîte : gain « par … » (une seule mise à l'échelle par carte dans le barème).
+  var skip = [], scal = [];
+  ids().map(L).forEach(function (b) {
+    if (!b || cat(b) !== "misc" || src(b) !== "bar" || boxOf(b) || b._inReq || inTopRow(b, rows)) return;
+    var br = rectOf(b), bcy = br.y + br.h / 2; if (br.y < 200 || bcy < bt - 30) return;
+    var row = list.filter(function (l) { var q = rectOf(l); return Math.abs(q.y + q.h / 2 - bcy) < Math.max(40, br.h * 0.6); });
+    var right = row.filter(function (l) { return rectOf(l).x >= br.x + br.w / 2; }).sort(function (a, c) { return a.x - c.x; });
+    var left = row.filter(function (l) { return rectOf(l).x < br.x + br.w / 2 && l.type !== "production" && !isOrL(l); }).sort(function (a, c) { return a.x - c.x; });
+    var per = [], first = right[0] ? cat(right[0]) : "";
+    if (first === "tiles") per.push(right[0]);
+    else if (first === "tags") for (var i = 0; i < right.length && cat(right[i]) === "tags"; i++) per.push(right[i]);
+    else if (right[0] && src(right[0]) === "diverse") per.push(right[0]);
+    if (!per.length || !left.length) return;
+    var last = left[left.length - 1];
+    scal.push({ items: balItems(last, ctx), per: per, label: balItems(last, ctx).map(function (it) { return it.label; }).join(", ") + perLabel(per) });
+    skip = skip.concat(per, [last]);
+  });
+  list = list.filter(function (l) { return skip.indexOf(l) < 0; });
+  // Production « par badge » dans une boîte (Advanced Power Grid…).
+  list.forEach(function (l) {
+    if (l.type !== "production") return;
+    ["pos", "neg"].forEach(function (row) {
+      var tg = members(l).map(L).filter(function (m) { return cat(m) === "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; });
+      if (!tg.length) return;
+      var per = perSet(l, row);
+      scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (row === "neg" ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
+        per: tg, label: "production" + tagPerPhrase(tg) });
+      l._balSkip = (l._balSkip || []).concat(per.map(idOf));
+    });
+  });
+  // « OU » : on garde l'option qui vaut le plus.
+  var runs = [[]];
+  list.forEach(function (l) { if (isOrL(l)) { runs.push([]); return; } runs[runs.length - 1].push(l); });
+  function runItems(run) {
+    var its = [];
+    run.forEach(function (l) {
+      var x = balItems(l, ctx);
+      if (l._balSkip) { x = x.filter(function (it) { return l._balSkip.indexOf(it.id) < 0; }); delete l._balSkip; }
+      its = its.concat(x);
+    });
+    return its;
+  }
+  var runIts = runs.map(runItems).filter(function (x) { return x.length; });
+  if (runIts.length > 1) {
+    var best = 0; runIts.forEach(function (x, i) { if (itemsValue(x) > itemsValue(runIts[best])) best = i; });
+    notes.push("Choix « OU » : l’option la plus forte est comptée.");
+    r.items = r.items.concat(runIts[best]);
+  } else if (runIts.length) r.items = r.items.concat(runIts[0]);
+  // Gains « par … » : le premier devient la mise à l'échelle du barème, les autres sont comptés avec leur estimation.
+  if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit });
+  scal.forEach(function (sc, i) {
+    var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = perCountDefault(sc.per);
+    if (!r.scaling) r.scaling = { label: sc.label, unit: perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf) };
+    else r.items.push({ key: "other", qty: 1, label: sc.label, estimate: pu * cnt, id: idOf(sc.per[0]) });
+    if (sc.items.some(function (it) { return it.key === "other"; })) r.items.push({ key: "other", qty: 0, label: sc.label + " (élément hors barème)" });
+  });
+  delete r.vpPer;
+  // Cartes bleues : actions et effets (rangées du haut). Valeur d'une utilisation = gain − dépense.
+  var acts = [], effs = [];
+  rows.forEach(function (rw) {
+    if (rw.kind === "equals") { notes.push("Rangée « = » non chiffrée."); return; }
+    var rightIts = []; rw.right.forEach(function (l) { rightIts = rightIts.concat(balItems(l, ctx, { discount: rw.kind === "effect" })); });
+    var g = itemsValue(rightIts), lab = rightIts.map(function (it) { return it.label; }).join(", ");
+    rightIts.forEach(function (it) { if (it.key === "other") r.items.push({ key: "other", qty: 0, label: (rw.kind === "action" ? "action : " : "effet : ") + it.label }); });
+    if (rw.kind === "action") {
+      var leftIts = [];
+      rw.left.forEach(function (l) { if (!isOrL(l)) leftIts = leftIts.concat(balItems(l, ctx)); });
+      var spent = itemsValue(leftIts.map(function (it) { return { key: it.key, qty: Math.abs(it.qty) }; }));
+      acts.push({ g: g - spent, label: (leftIts.length ? leftIts.map(function (it) { return it.label.replace(/^− /, ""); }).join(", ") + " → " : "") + lab });
+    } else effs.push({ g: g, label: lab });
+  });
+  if (acts.length || effs.length) {
+    var gain = 0, lbl = [];
+    if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }
+    effs.forEach(function (e) { gain += e.g; lbl.push("effet : " + e.label); });
+    var T = 4; try { T = window.TMBalance.bareme().TARGET.uses[0]; } catch (e) {}
+    r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "" };
+    if (r.engine.gain <= 0) notes.push("Action / effet : gain par utilisation nul ou négatif d’après le barème.");
+  }
+  // Prérequis.
+  var box = reqBoxLayer();
+  if (box) {
+    var isMax = src(box) === "max_big", ic = reqIcons(box)[0], q = r.requirement;
+    q.label = (reqSentence() || []).join(". ");
+    if (isMax) q.kind = "max";
+    else if (ic) {
+      var s = src(ic), c = cat(ic), n = nOf(ic);
+      if (c === "globalparameters") { q.kind = s + "_min"; q.amount = gpValue(ic); }
+      else if (c === "tiles" && s === "ocean") { q.kind = "ocean_min"; q.amount = n; }
+      else if (c === "tiles" && (s === "city" || s === "off-world_city")) { q.kind = ic.obg ? "cities_all_min" : "cities_own_min"; q.amount = n; }
+      else if (c === "tiles" && (s === "colony" || s === "colony_tile")) { q.kind = ic.obg ? "colonies_all_min" : "colonies_own_min"; q.amount = n; }
+      else if (s === "TR") { q.kind = "tr_min"; q.amount = n; }
+      else if (c === "tags") { q.kind = "tag_min"; q.amount = n; q.tag = s === "multitag" ? "wild" : s; }
+      else if (c === "parties" || s === "chairman") q.kind = "party";
+      else q.kind = "other_min";
+    }
+  }
+  return { r: r, notes: notes };
+};
+function perUnitName(per) {
+  var p = per[0], c = cat(p), k = nOf(p);
+  var w = c === "tags" ? "badges " + tagName(src(p)) : c === "tiles" ? "tuiles" : c === "VPs" ? "" : (RES_FR[src(p)] || [src(p), src(p)])[1];
+  return (k > 1 ? "groupes de " + k + " " : "") + w;
+}
+// Petits outils pour le panneau d'aide (lot 7).
+E.removeLayer = function (id) { removeLayer(id); };
+E.vpLayerId = function () { var v = vpLayer(); return v ? idOf(v) : null; };
+E.applyCost = function (n) {
+  var ro = roles(); if (!ro.cost) return false;
+  L(ro.cost).data = String(Math.max(0, Math.round(n)));
+  drawProject(); saveToHistory(); return true;
+};
+// Textes de la carte pour l'aide à l'écriture : vides si ce sont encore les textes par défaut.
+E.cardTexts = function () {
+  var ro = roles();
+  function real(id, key) { if (!id) return ""; var d = String(L(id).data || "").trim(); return knownTexts(key).indexOf(d) >= 0 ? "" : d; }
+  var desc = real(ro.description, "description");
+  if (DESC_PLACEHOLDERS.indexOf(desc) >= 0) desc = "";
+  var eff = effectTexts().map(function (t) { return String(t.data || "").trim(); }).filter(function (d) { return d && EFFECT_PLACEHOLDERS.indexOf(d) < 0 && knownTexts("effect_action").indexOf(d) < 0; });
+  var tags = ids().map(L).filter(function (l) { return l && cat(l) === "tags" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2); }).map(function (l) { return tagName(src(l)); });
+  var auto = ""; try { auto = E.generateDescription(); } catch (e) {}
+  return { title: real(ro.title, "card_name"), flavor: real(ro.flavor, "flavor"), description: desc || auto, effects: eff, tags: tags,
+    cost: ro.cost ? String(L(ro.cost).data || "").trim() : "", template: E.templateName(), kind: balKind(), titleId: ro.title || null, flavorId: ro.flavor || null };
+};
+E.applyTitle = function (txt) {
+  var ro = roles(); if (!ro.title) return false;
+  var l = L(ro.title), up = String(txt || "").toLocaleUpperCase("fr-FR");
+  if (!l._titleH) l._titleH = l.width > 700 ? 48 : 46;
+  l.data = up; l.height = l._titleH;
+  _mctx.font = "normal normal " + l.height + "px " + (l.font || "Prototype");
+  var w = _mctx.measureText(up).width, maxW = l.width > 700 ? l.width : 600;
+  if (w > maxW) l.height = Math.max(24, Math.floor(l.height * maxW / w));
+  drawProject(); saveToHistory(); return true;
+};
+E.applyFlavor = function (txt) {
+  var ro = roles(); if (!ro.flavor) return false;
+  L(ro.flavor).data = String(txt || "").replace(/\.\s*$/, "");
+  E._explicit++; try { E.layoutFlavor(); fixDescription(); } finally { E._explicit--; }
+  drawProject(); saveToHistory(); return true;
 };
 var DESC_PLACEHOLDERS = ["Description de carte (effet immédiat éventuel)."];
 var EFFECT_PLACEHOLDERS = ["Effet : lorsque… (texte de l’effet)", "Action : … (texte de l’action)", "Effet : … (texte de l’effet)", "Action : … OU … (texte de l’action)"];
@@ -13085,5 +13350,606 @@ function init() {
   initSections();
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<script>
+// ============================================================
+// Lot 7 : colonne d'aide à droite des calques, onglets « ⚖️ Équilibrage » (calcul local, sans IA)
+// et « ✍️ Écriture » (titres et textes d'ambiance par Claude, illustrations par OpenAI).
+// ============================================================
+(function () {
+var E = window.TMErgo;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function jget(k, d) { try { var v = JSON.parse(lsGet(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+function fr(v) { return String(Math.round(v * 100) / 100).replace('.', ','); }
+function S() { return window.TMImport && window.TMImport.shared; }
+function TB() { return window.TMBalance; }
+
+// ---------- Styles ----------
+var css = document.createElement('style');
+css.textContent = [
+  '#assist-panel { background: var(--navy); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px; width: 330px; flex: 0 0 330px; margin-left: 8px;',
+  '  max-height: calc(100vh - 40px); overflow-y: auto; position: sticky; top: 18px; font-size: 12.5px; color: var(--text); word-break: break-word; }',
+  '#cmcanvas { max-width: calc(100vw - var(--sidebar) - 660px) !important; }',
+  '@media (max-width: 900px) { #assist-panel { width: 100%; flex: 1 1 100%; position: static; margin: 10px 0 0; max-height: none; } #cmcanvas { max-width: 100% !important; } }',
+  '.as-tabs { display: flex; gap: 4px; margin: 0 36px 9px 0; border-bottom: 1px solid var(--border); padding-bottom: 7px; }',
+  '.as-tab { flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 6px 4px; cursor: pointer; font-weight: 700; font-size: 12px; }',
+  '.as-tab.on { color: var(--gold); border-color: var(--gold); background: rgba(232,180,60,0.08); }',
+  '.as-v { border-radius: 6px; padding: 7px 9px; margin-bottom: 7px; font-weight: 700; font-size: 14px; }',
+  '.as-v-ok { background: rgba(60,170,90,0.18); border: 1px solid #3caa5a; color: #8fe0a6; }',
+  '.as-v-warn { background: rgba(230,160,40,0.16); border: 1px solid #e6a028; color: #ffcf7a; }',
+  '.as-v-bad { background: rgba(220,60,50,0.16); border: 1px solid #dc3c32; color: #ff9a92; }',
+  '.as-v-none { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); }',
+  '.as-gauge { position: relative; height: 12px; border-radius: 6px; margin: 4px 0 2px; background: linear-gradient(90deg,#dc3c32 0%,#e6a028 25%,#3caa5a 42%,#3caa5a 58%,#e6a028 75%,#dc3c32 100%); }',
+  '.as-gauge i { position: absolute; top: -4px; width: 4px; height: 20px; background: #fff; border-radius: 2px; box-shadow: 0 0 4px #000; transform: translateX(-2px); }',
+  '.as-glab { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 6px; }',
+  '.as-big { font-size: 13px; margin: 4px 0 6px; } .as-big b { color: var(--gold); }',
+  '.as-tab2 { width: 100%; border-collapse: collapse; margin: 4px 0 6px; } .as-tab2 td { padding: 2px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }',
+  '.as-tab2 td.n { text-align: right; white-space: nowrap; } .as-muted { color: var(--muted); font-size: 11px; }',
+  '.as-sec { margin: 8px 0 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }',
+  '.as-warn { color: #ffcf7a; font-size: 11.5px; margin: 3px 0; }',
+  '.as-btn { background: rgba(193,68,14,0.35); border: 1px solid var(--rust); color: var(--text); border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 12px; margin: 2px 2px 2px 0; }',
+  '.as-btn:hover { background: rgba(232,101,26,0.55); } .as-btn:disabled { opacity: 0.45; cursor: default; }',
+  '.as-btn.alt { background: var(--panel); border-color: var(--border); }',
+  '.as-sug { display: block; width: 100%; text-align: left; } .as-sug small { color: var(--muted); }',
+  '.as-step { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; } .as-step button { width: 22px; padding: 1px 0; }',
+  '.as-prop { display: flex; gap: 5px; align-items: flex-start; padding: 4px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); }',
+  '.as-prop .t { flex: 1; cursor: pointer; } .as-prop .t:hover { color: var(--gold); }',
+  '.as-prop .lk { cursor: pointer; background: none; border: none; font-size: 13px; padding: 0 2px; opacity: 0.45; } .as-prop .lk.on { opacity: 1; }',
+  '.as-title { font-family: Prototype, sans-serif; font-size: 14px; letter-spacing: 0.02em; }',
+  '.as-flav { font-family: Pagella, serif; font-style: italic; font-weight: bold; }',
+  '.as-chip { display: inline-block; font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); margin-left: 4px; font-style: normal; font-family: Roboto, sans-serif; font-weight: normal; }',
+  '.as-chip.ok { color: #8fe0a6; border-color: #3caa5a; } .as-chip.ko { color: #ffcf7a; border-color: #e6a028; }',
+  '.as-in { width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 4px 6px; font-size: 12px; margin: 2px 0 4px; }',
+  '.as-status { font-size: 11.5px; margin: 4px 0; color: var(--muted); } .as-status.err { color: #ff9a92; }',
+  '.as-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }',
+  '.as-img { border: 1px solid var(--border); border-radius: 5px; padding: 3px; background: var(--panel); font-size: 10.5px; }',
+  '.as-img img { width: 100%; display: block; border-radius: 3px; cursor: pointer; } .as-img .ph { height: 92px; display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; }',
+  '.as-img b { color: var(--gold); }',
+  '#assist-panel details summary { cursor: pointer; color: var(--muted); font-size: 11.5px; margin: 4px 0; }'
+].join('\n');
+document.head.appendChild(css);
+
+// ---------- Colonne ----------
+var panel = document.createElement('div');
+panel.id = 'assist-panel';
+panel.innerHTML = '<div class="as-tabs"><button class="as-tab on" data-t="bal">⚖️ Équilibrage</button><button class="as-tab" data-t="wri">✍️ Écriture</button></div>' +
+  '<div id="as-bal"></div><div id="as-wri" style="display:none"></div>';
+function mount() {
+  var area = $('canvas-area'); if (!area || $('assist-panel')) return;
+  var far = $('resize-far-right');
+  if (far && far.parentNode === area) area.insertBefore(panel, far.nextSibling); else area.appendChild(panel);
+  panel.querySelectorAll('.as-tab').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-t')); }; });
+  setTab(lsGet('tm_assist_tab') === 'wri' ? 'wri' : 'bal');
+  setInterval(tick, 800);
+}
+var tab = 'bal';
+function setTab(t) {
+  tab = t; lsSet('tm_assist_tab', t);
+  panel.querySelectorAll('.as-tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
+  $('as-bal').style.display = t === 'bal' ? '' : 'none';
+  $('as-wri').style.display = t === 'wri' ? '' : 'none';
+  if (t === 'bal') { lastSig = ''; tick(); } else renderWriting();
+}
+
+// ============================================================
+// ⚖️ Équilibrage en direct
+// ============================================================
+var lastSig = '', bal = { uses: null, count: null, input: null, calc: null };
+function tick() {
+  if (tab !== 'bal' || !E || !E.balanceInput || !TB()) return;
+  if (document.hidden) return;
+  var inp;
+  try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
+  var sig = JSON.stringify(inp) + '|' + bal.uses + '|' + bal.count;
+  if (sig === lastSig) return;
+  lastSig = sig;
+  renderBalance(inp);
+}
+// Les éléments « adversaire » (0 au barème) sont listés à part, le reste passe au calcul.
+function prep(inp) {
+  var r = JSON.parse(JSON.stringify(inp.r)), zeros = [];
+  r.items = r.items.filter(function (it) { if (it.key === 'zero') { zeros.push(it.label); return false; } return true; });
+  return { r: r, zeros: zeros };
+}
+function calc(r) { return TB().compute(r, bal.uses, bal.count); }
+// Distance à l'équilibre (0 = équilibrée), pour comparer les micro-ajustements.
+function gap(r, c) {
+  if (c.mode === 'engine') return c.x == null ? 99 : Math.max(0, c.target[0] - c.x, c.x - c.target[2]) + Math.abs(c.x - c.target[1]) * 0.1;
+  if (c.mode === 'prelude') { var tp = TB().bareme().TARGET.prelude[0]; return Math.abs(c.value - tp); }
+  if (c.mode === 'corporation') { var tc = TB().bareme().TARGET.corporation[0]; return Math.abs(c.total - tc); }
+  return c.delta == null ? 99 : Math.abs(c.delta);
+}
+function renderBalance(inp) {
+  var P = prep(inp), r = P.r, c, h = '';
+  try { c = calc(r); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Calcul impossible : ' + esc(e.message || e) + '</div>'; return; }
+  bal.input = inp; bal.calc = c;
+  var kindFr = (TB().kindFr || {})[r.kind] || r.kind;
+  var nothing = !r.items.length && !r.tags.length && !r.engine && !r.scaling;
+  var v = c.verdict || ['none', r.cost == null && c.mode !== 'prelude' && c.mode !== 'corporation' ? 'Pas de coût sur la carte' : 'À compléter'];
+  if (nothing) v = ['none', 'Carte vide'];
+  h += '<div class="as-v as-v-' + v[0] + '">' + esc(v[1]) + '</div>';
+  h += '<div class="as-muted">' + esc(kindFr) + (r.cost != null ? ' · coût imprimé ' + r.cost + ' M€' : '') + '</div>';
+  if (nothing) {
+    h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
+  } else {
+    h += gaugeHtml(r, c);
+    h += mainLine(r, c);
+    h += detailHtml(r, c);
+    var sg = suggestions(r, c);
+    if (sg.length) {
+      h += '<div class="as-sec">Micro-ajustements</div>';
+      sg.forEach(function (s, i) { h += '<button class="as-btn alt as-sug" data-sg="' + i + '">' + esc(s.label) + '<br><small>→ ' + esc(s.after) + '</small></button>'; });
+    }
+    bal.sugs = sg;
+    var miss = c.unknown || [];
+    if (miss.length) h += '<div class="as-sec">Absent du barème</div>' + miss.map(function (m) { return '<div class="as-warn">⚠️ ' + esc(m) + ' : compté 0, à estimer (l’analyse détaillée par Claude peut le chiffrer)</div>'; }).join('');
+    if (P.zeros.length) h += '<div class="as-muted">Compté 0 (règle du barème : nuire à un adversaire ne vaut rien) : ' + esc(P.zeros.join(', ')) + '</div>';
+    (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
+  }
+  h += '<div class="as-sec">Analyse détaillée</div><button class="as-btn alt" id="as-deep">⚖️ Équilibrage de la carte (Claude)</button>' +
+    '<div class="as-muted">Calcul local avec le barème (modifiable dans « Barème utilisé » de l’analyse détaillée).</div>';
+  $('as-bal').innerHTML = h;
+  $('as-bal').querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
+  $('as-bal').querySelectorAll('[data-st]').forEach(function (b) {
+    b.onclick = function () {
+      var k = b.getAttribute('data-st'), d = Number(b.getAttribute('data-d'));
+      if (k === 'uses') bal.uses = Math.max(1, (bal.uses != null ? bal.uses : bal.calc.uses) + d);
+      else bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
+      lastSig = ''; tick();
+    };
+  });
+  var deep = $('as-deep'); if (deep) deep.onclick = function () { try { TB().open(); } catch (e) {} };
+}
+function gaugeHtml(r, c) {
+  var pos = null, lo = 'Trop forte', hi = 'Trop chère';
+  if (c.mode === 'engine' && c.x != null) { pos = (c.x - c.target[1]) / 4; }
+  else if (c.mode === 'prelude') { var tp = TB().bareme().TARGET.prelude[0]; pos = (tp - c.value) / 12; lo = 'Trop fort'; hi = 'Trop faible'; }
+  else if (c.mode === 'corporation') { var tc = TB().bareme().TARGET.corporation[0]; pos = (tc - c.total) / 20; lo = 'Trop forte'; hi = 'Trop faible'; }
+  else if (c.delta != null) pos = c.delta / 8;
+  if (pos === null) return '';
+  pos = Math.max(-1, Math.min(1, pos));
+  return '<div class="as-gauge"><i style="left:' + (50 + pos * 48) + '%"></i></div><div class="as-glab"><span>' + lo + '</span><span>Équilibrée</span><span>' + hi + '</span></div>';
+}
+function mainLine(r, c) {
+  if (c.mode === 'engine') {
+    var h = '<div class="as-big">Gain par utilisation : <b>' + fr(c.gain1) + ' M€</b>';
+    if (c.x != null) h += '<br>Rentable au bout de <b>' + c.x + '</b> utilisation' + (c.x > 1 ? 's' : '') + ' (cible ' + c.target[1] + ')';
+    h += '<br>Coût conseillé : <b>' + c.cost + ' M€</b></div>';
+    return h;
+  }
+  if (c.mode === 'prelude') return '<div class="as-big">Valeur <b>' + fr(Math.round(c.value)) + ' M€</b> / cible ' + TB().bareme().TARGET.prelude[0] + ' M€</div>';
+  if (c.mode === 'corporation') return '<div class="as-big">Valeur <b>' + fr(Math.round(c.total)) + ' M€</b> / cible ' + TB().bareme().TARGET.corporation[0] + ' M€</div>';
+  var h2 = '<div class="as-big">Valeur <b>' + fr(Math.round(c.adjusted)) + ' M€</b>';
+  if (r.cost != null) h2 += ' / Coût <b>' + r.cost + ' + 3</b>';
+  h2 += '<br>Coût conseillé : <b>' + c.cost + ' M€</b></div>';
+  return h2;
+}
+function detailHtml(r, c) {
+  var h = '<details' + (lsGet('tm_assist_det') === '0' ? '' : ' open') + ' id="as-det"><summary>Détail du calcul</summary><table class="as-tab2">';
+  c.lines.forEach(function (l) {
+    h += '<tr><td>' + esc(l.label) + (l.detail ? ' <span class="as-muted">(' + esc(l.detail) + ')</span>' : '') + (l.unknown ? ' ⚠️' : '') + '</td><td class="n">' + (l.v > 0 ? '+' : '') + fr(l.v) + '</td></tr>';
+  });
+  if (c.redReq) h += '<tr><td>Réduction du prérequis <span class="as-muted">(' + esc(c.req.detail || c.reqLabel) + ')</span></td><td class="n">−' + fr(c.redReq) + '</td></tr>';
+  if (c.redBig) h += '<tr><td>Réduction grosse carte</td><td class="n">−' + fr(c.redBig) + '</td></tr>';
+  if (c.mode === 'engine' && r.engine) h += '<tr><td>' + esc(r.engine.label) + '</td><td class="n">+' + fr(c.gain1) + ' / util.</td></tr>';
+  h += '</table>';
+  if (r.scaling) h += '<div class="as-step">' + esc(r.scaling.unit || 'unités') + ' comptés : <button class="as-btn alt" data-st="count" data-d="-1">−</button><b>' + c.count + '</b><button class="as-btn alt" data-st="count" data-d="1">+</button></div><br>';
+  if (c.mode === 'engine') h += '<div class="as-step">Utilisations : <button class="as-btn alt" data-st="uses" data-d="-1">−</button><b>' + c.uses + '</b><button class="as-btn alt" data-st="uses" data-d="1">+</button></div>';
+  if (r.requirement && r.requirement.kind !== 'none') h += '<div class="as-muted">Prérequis : ' + esc(r.requirement.label || c.reqLabel) + '</div>';
+  return h + '</details>';
+}
+document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'as-det') lsSet('tm_assist_det', e.target.open ? '1' : '0'); }, true);
+// Micro-ajustements : coût conseillé, ±1 sur un élément, ±1 PV. On garde ceux qui rapprochent le plus de l'équilibre.
+function suggestions(r, c) {
+  var out = [], g0 = gap(r, c);
+  if (g0 < 0.5 || (c.verdict && c.verdict[0] === 'ok')) return out;
+  var proj = c.mode === 'project' || c.mode === 'engine';
+  if (proj && c.cost != null && r.cost != null && c.cost !== r.cost && r.costId) out.push({ kind: 'cost', v: c.cost, label: 'Mettre le coût à ' + c.cost + ' M€', after: verdictAfter(r, function (x) { x.cost = c.cost; }), g: -1 });
+  var cands = [];
+  var tooStrong = c.mode === 'engine' ? c.x < c.target[1] : c.mode === 'prelude' ? c.value > TB().bareme().TARGET.prelude[0] : c.mode === 'corporation' ? c.total > TB().bareme().TARGET.corporation[0] : c.delta < 0;
+  r.items.forEach(function (it, i) {
+    if (!it.id || it.key === 'other' || !it.qty) return;
+    var d = tooStrong ? -1 : 1, sgn = it.qty > 0 ? 1 : -1;
+    // Gain : −1 si trop forte. Perte (qty < 0) : une perte de plus si trop forte.
+    var dq = it.qty > 0 ? d : -d, newQ = it.qty + dq;
+    if (it.key !== 'vp' && Math.abs(newQ) < 1) return;   // on ne supprime jamais une icône
+    var lay = (window.aLayers || {})[it.id]; if (!lay) return;
+    var dn = Math.abs(newQ) > Math.abs(it.qty) ? 1 : -1;
+    var lab = (dn > 0 ? '+1 ' : '−1 ') + (it.key === 'vp' ? 'PV' : shortLab(it));
+    if (it.key === 'vp' && sgn < 0) lab = (dn > 0 ? '−1 PV de plus' : '−1 PV de moins');
+    cands.push({ kind: 'n', id: it.id, d: it.key === 'vp' ? (newQ - it.qty) : dn, label: lab, mod: function (x) { x.items[i].qty = newQ; } });
+  });
+  // Ajouter / retirer 1 PV quand la carte n'en a pas.
+  if (!r.items.some(function (it) { return it.key === 'vp'; }) && !tooStrong && E.vpLayerId && E.vpLayerId()) cands.push({ kind: 'n', id: E.vpLayerId(), d: 1, label: '+1 PV', mod: function (x) { x.items.push({ key: 'vp', qty: 1, label: 'PV' }); } });
+  cands.forEach(function (cd) {
+    var x = JSON.parse(JSON.stringify(r)); cd.mod(x);
+    var cx = calc(x), gx = gap(x, cx);
+    if (gx < g0 - 0.3 && (!cx.verdict || cx.verdict[0] !== 'bad')) { cd.g = gx; cd.after = (cx.verdict ? cx.verdict[1] : '') + (cx.mode === 'project' ? ', coût conseillé ' + cx.cost : cx.mode === 'engine' && cx.x != null ? ', rentable en ' + cx.x : ''); out.push(cd); }
+  });
+  out.sort(function (a, b) { return a.g - b.g; });
+  var cost = out.filter(function (s) { return s.kind === 'cost'; }), rest = out.filter(function (s) { return s.kind !== 'cost'; });
+  return cost.concat(rest).slice(0, 3);
+}
+function shortLab(it) { return String(it.label || '').replace(/^(−\s*)?\d+\s*/, '').replace(/ de \d+$/, '').replace(/^baisse de /, 'baisse de '); }
+function verdictAfter(r, mod) {
+  var x = JSON.parse(JSON.stringify(r)); mod(x); var cx = calc(x);
+  return cx.verdict ? cx.verdict[1] : 'Équilibrée';
+}
+function applySug(s) {
+  if (!s) return;
+  if (s.kind === 'cost') E.applyCost(s.v);
+  else if (s.kind === 'n') { E._explicit++; try { E.changeN(s.id, s.d); } finally { E._explicit--; } }
+  lastSig = ''; tick();
+}
+
+// ============================================================
+// ✍️ Écriture : titres, textes d'ambiance, illustrations
+// ============================================================
+var LS_W = 'tm_assist_writing', LS_HIST = 'tm_assist_hist';
+var W = jget(LS_W, { titles: [], flavors: [], lockT: [], lockF: [], check: null });
+function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: W.lockT, lockF: W.lockF, check: W.check })); }
+var busy = {};
+function hist(kind, list) {
+  var h = jget(LS_HIST, []);
+  list.forEach(function (t) { h.unshift({ k: kind, t: t, d: Date.now() }); });
+  lsSet(LS_HIST, JSON.stringify(h.slice(0, 120)));
+}
+function situation(ct) {
+  var eff = !!(ct.description || ct.effects.length);
+  if (eff && ct.title && ct.flavor) return { k: 'all', txt: 'Effets, titre et texte d’ambiance remplis : vérifie la cohérence, ou demande d’autres propositions.' };
+  if (eff && ct.title) return { k: 'title', txt: 'Effets et titre remplis : les textes d’ambiance suivront ton titre.' };
+  if (eff && ct.flavor) return { k: 'flavor', txt: 'Effets et texte d’ambiance remplis : les titres suivront ton texte.' };
+  if (eff) return { k: 'effects', txt: 'Effets seuls : commence par le titre, puis le texte d’ambiance, puis l’illustration.' };
+  if (ct.title) return { k: 'titleonly', txt: 'Titre seul : je propose des textes d’ambiance et des pistes d’effets.' };
+  return { k: 'empty', txt: 'Carte vide : pose d’abord des icônes ou écris un titre.' };
+}
+function flavorLines(t) {
+  var c = document.createElement('canvas').getContext('2d'); c.font = 'italic bold 22px Pagella';
+  var words = String(t).split(/\s+/), n = 1, line = '';
+  words.forEach(function (w) { var tr = line ? line + ' ' + w : w; if (c.measureText(tr).width > 600 && line) { n++; line = w; } else line = tr; });
+  return n;
+}
+function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
+function renderWriting() {
+  var box = $('as-wri'); if (!box) return;
+  var ct = E.cardTexts(), si = situation(ct), sh = S();
+  var h = '<div class="as-status">' + esc(si.txt) + '</div>';
+  var key = sh ? lsGet(sh.lsKey) : '';
+  if (!key) h += '<div class="as-warn">Clé API Claude : colle-la ici (la même que pour l’import et l’équilibrage).</div><input class="as-in" id="as-key" type="password" placeholder="sk-ant-…">';
+  // Titres
+  h += '<div class="as-sec">Titres</div>';
+  h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + '</button>';
+  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span><span class="as-chip ' + (/native/.test(fitLabel(x.t)) ? 'ok' : 'ko') + '">' + esc(/native/.test(fitLabel(x.t)) ? 'taille native' : 'police réduite') + '</span>' + (x.idea ? '<br><span class="as-muted">' + esc(x.idea) + '</span>' : ''); });
+  // Textes d'ambiance
+  h += '<div class="as-sec">Textes d’ambiance</div>';
+  h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + '</button>';
+  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip">' + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : ''); });
+  if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
+  // Cohérence
+  if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
+    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? '⏳ Vérification…' : '🔍 Vérifier titre, texte et effets') + '</button>';
+    if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
+  }
+  // Illustrations
+  h += imagesHtml();
+  h += '<div class="as-status" id="as-wst"></div>';
+  var hs = jget(LS_HIST, []);
+  if (hs.length) h += '<details><summary>Historique (' + hs.length + ')</summary>' + hs.slice(0, 60).map(function (x, i) { return '<div class="as-prop"><span class="t" data-h="' + i + '">' + (x.k === 't' ? '<span class="as-title">' + esc(String(x.t).toLocaleUpperCase('fr-FR')) + '</span>' : '<span class="as-flav">' + esc(x.t) + '</span>') + '</span></div>'; }).join('') + '</details>';
+  var stx = sh ? sh.getStats() : null;
+  if (stx && stx.count) h += '<div class="as-muted">Claude : ' + stx.count + ' appel(s), ' + esc(sh.fmtUsd(stx.usd)) + ' au total (import, équilibrage et écriture).</div>';
+  box.innerHTML = h;
+  wire(box, hs);
+}
+function propList(k, list, locks, fmt) {
+  if (!list.length) return '';
+  return list.map(function (x, i) {
+    var on = locks.indexOf(x.t) >= 0;
+    return '<div class="as-prop"><button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button><span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span></div>';
+  }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes.</div>';
+}
+function wire(box, hs) {
+  var k = $('as-key'); if (k) k.onchange = function () { var sh = S(); if (sh && k.value.trim()) { lsSet(sh.lsKey, k.value.trim()); renderWriting(); } };
+  var gt = $('as-gen-t'); if (gt) gt.onclick = function () { generate('t'); };
+  var gf = $('as-gen-f'); if (gf) gf.onclick = function () { generate('f'); };
+  var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
+  box.querySelectorAll('[data-lk]').forEach(function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute('data-lk'), kk = v.charAt(0), i = Number(v.slice(1)), list = kk === 't' ? W.titles : W.flavors, lk = kk === 't' ? W.lockT : W.lockF;
+      var t = list[i].t, p = lk.indexOf(t); if (p >= 0) lk.splice(p, 1); else lk.push(t);
+      saveW(); renderWriting();
+    };
+  });
+  box.querySelectorAll('[data-ap]').forEach(function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute('data-ap'), kk = v.charAt(0), i = Number(v.slice(1));
+      var t = (kk === 't' ? W.titles : W.flavors)[i].t;
+      var ok = kk === 't' ? E.applyTitle(t) : E.applyFlavor(t);
+      wst(ok ? 'Mis sur la carte (Ctrl+Z pour annuler).' : 'Je ne trouve pas le calque du ' + (kk === 't' ? 'titre' : 'texte d’ambiance') + ' sur la carte.', !ok);
+      setTimeout(renderWritingKeep, 50);
+    };
+  });
+  box.querySelectorAll('[data-h]').forEach(function (b) {
+    b.onclick = function () { var x = hs[Number(b.getAttribute('data-h'))]; if (!x) return; var ok = x.k === 't' ? E.applyTitle(x.t) : E.applyFlavor(x.t); wst(ok ? 'Mis sur la carte.' : 'Calque introuvable.', !ok); };
+  });
+  wireImages(box);
+}
+function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
+function wst(m, err) { var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
+
+// ---------- Appels à Claude ----------
+function cardBrief(ct) {
+  var L = [];
+  L.push('Type : ' + (((TB() && TB().kindFr) || {})[ct.kind] || ct.kind) + (ct.cost ? ', coût ' + ct.cost + ' M€' : ''));
+  if (ct.tags.length) L.push('Badges : ' + ct.tags.join(', '));
+  if (ct.effects.length) L.push('Effets / actions (texte officiel de la carte) : ' + ct.effects.join(' | '));
+  if (ct.description) L.push('Texte de la carte : ' + ct.description);
+  L.push('Titre actuel : ' + (ct.title || '(vide)'));
+  L.push('Texte d’ambiance actuel : ' + (ct.flavor || '(vide)'));
+  return L.join('\n');
+}
+var SYS = [
+  'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
+  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Tout ce que tu écris est original : jamais le nom ni le texte d’une carte officielle,',
+  'jamais le nom d’un jeu, d’un auteur ou d’un artiste.',
+  'TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES : en lisant le seul nom,',
+  'on comprend ce que fait la carte (son effet principal). Les 10 titres sont très différents entre eux : angles variés (technique, lieu martien,',
+  'entreprise, surnom, opération, jeu de mots léger, nom de projet scientifique…).',
+  'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Longueurs variées : 1, 2 ou 3 lignes',
+  '(une ligne ≈ 55 caractères). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
+  'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
+].join(' ');
+var SCHEMAS = {
+  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea'], properties: { title: { type: 'string' }, idea: { type: 'string' } } } } } },
+  f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
+  c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
+  i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } }
+};
+function ask(kind, ct, extra) {
+  var b = cardBrief(ct) + '\n\n';
+  if (kind === 't') {
+    b += 'Propose exactement 10 titres. Pour chacun, "idea" = 4 à 8 mots en français qui disent ce que le titre évoque.';
+    if (W.lockT.length) b += '\nTitres que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockT.join(' ; ');
+    var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
+    if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
+  } else if (kind === 'f') {
+    b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes ; mélange les tons.';
+    if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
+    if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
+    var seenF = W.flavors.map(function (x) { return x.t; }); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
+    b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
+  } else if (kind === 'c') {
+    b += 'Vérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ?' +
+      ' "ok" = vrai si tout est cohérent. "comment" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.';
+  } else if (kind === 'i') {
+    b += extra;
+  }
+  return b;
+}
+function callClaude(kind, text) {
+  var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
+  var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude (même clé que pour l’import).'));
+  var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  function go(schema) {
+    var body = { model: model, max_tokens: 4000, output_config: { effort: 'low' }, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }] }] };
+    if (schema) body.output_config.format = { type: 'json_schema', schema: SCHEMAS[kind] };
+    return fetch(sh.apiUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': sh.apiVersion, 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data }; }); });
+  }
+  return go(true).then(function (r) {
+    if (!r.res.ok && r.res.status === 400 && /output_config|format|schema/i.test(JSON.stringify(r.data))) return go(false);
+    return r;
+  }).then(function (r) {
+    if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
+    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
+    var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
+    return { j: j, cost: cost };
+  });
+}
+var OFFICIAL = null;
+function isOfficialName(t) {
+  if (!OFFICIAL) { OFFICIAL = {}; (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { if (c && c.n) OFFICIAL[String(c.n).toLowerCase()] = 1; if (c && c.f) OFFICIAL[String(c.f).toLowerCase()] = 1; }); }
+  return !!OFFICIAL[String(t).toLowerCase()];
+}
+function generate(kind) {
+  var ct = E.cardTexts();
+  if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
+  busy[kind] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : 'Claude écrit 10 propositions…');
+  callClaude(kind, ask(kind, ct)).then(function (o) {
+    busy[kind] = 0;
+    if (kind === 't') {
+      var locked = W.titles.filter(function (x) { return W.lockT.indexOf(x.t) >= 0; });
+      var fresh = (o.j.titles || []).map(function (x) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || '') }; })
+        .filter(function (x) { return x.t && !isOfficialName(x.t) && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
+      W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
+    } else if (kind === 'f') {
+      var lockedF = W.flavors.filter(function (x) { return W.lockF.indexOf(x.t) >= 0; });
+      var freshF = (o.j.flavors || []).map(function (x) { return { t: String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''), tone: x.tone || '' }; })
+        .filter(function (x) { return x.t; }).slice(0, 10);
+      W.flavors = lockedF.concat(freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
+    } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
+    saveW(); renderWriting();
+    wst('Fait (' + S().fmtUsd(o.cost) + ').');
+  }).catch(function (e) {
+    busy[kind] = 0; renderWritingKeep();
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic.';
+    wst(m, true);
+  });
+}
+
+// ---------- Illustrations (OpenAI) ----------
+// 20 styles validés avec Julien (11 décembre 2026). Le 1er est toujours proposé ; les 3 autres sont tirés au sort,
+// en évitant ceux vus récemment. Les consignes ne citent jamais un jeu ni un artiste.
+var STYLES = [
+  ['Charte officielle', 'photorealistic, like a real photograph taken on Mars or in a near-future space industry setting, natural light, rusty orange Martian palette, simple framing, cinematic realism'],
+  ['Space opera peint', 'epic space opera digital painting, vast scale, dramatic lighting, rich saturated colors'],
+  ['SF rétro années 70', 'retro 1970s science fiction paperback cover painting, airbrushed, bold shapes, warm vintage colors'],
+  ['Cyberpunk néons', 'cyberpunk digital art, neon lights, night, magenta and cyan glow, high contrast'],
+  ['Concept art industriel', 'industrial concept art, heavy machinery, hard surface design, muted metal tones, production design sketch-painting'],
+  ['Peinture à l’huile épique', 'epic classical oil painting, visible brushstrokes, golden hour, romantic grandeur'],
+  ['Peinture stylisée chaude', 'warm stylized painting with soft volumes, almost 3D, friendly shapes, glowing light, board game illustration feel'],
+  ['Fantasy sombre gravée', 'dark engraved illustration, crosshatching, ink etching, ominous mood, limited palette'],
+  ['Onirique surréaliste', 'dreamlike surrealist poetic painting, floating elements, soft pastel colors, strange calm'],
+  ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel'],
+  ['Livre jeunesse', 'children’s book illustration, gentle, cute, rounded characters, soft colors, simple backgrounds'],
+  ['Cartoon humoristique', 'humorous cartoon, thick bold outlines, exaggerated expressions, flat bright colors'],
+  ['Manga / anime', 'anime style illustration, clean cel shading, expressive, vivid sky'],
+  ['Animation 3D', '3D animated film still, soft global illumination, appealing stylized characters and props'],
+  ['BD ligne claire', 'European clear-line comic style, uniform clean black outlines, flat colors, precise backgrounds'],
+  ['Icône flat design', 'flat design vector icon illustration, minimal geometric shapes, few flat colors, no gradients, centered symbol'],
+  ['Affiche rétro 50s', '1950s retro space-age propaganda poster, bold limited colors, heroic composition, screen-print texture'],
+  ['Pixel art', 'detailed pixel art, 16-bit video game style, limited palette, crisp pixels'],
+  ['Blueprint', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text'],
+  ['Gravure scientifique', 'antique scientific engraving plate, fine line etching, sepia paper, encyclopedia illustration']
+];
+var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
+var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
+// Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
+var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 }, 'gpt-image-2.6-sunburst': { low: 0.013, medium: 0.053, high: 0.21 } };
+var IMG = { ideas: null, styles: null, items: [], busy: false };
+function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
+function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
+function priceOne() { var p = OAI_PRICE[oaiModel()]; return p ? p[oaiQuality()] : null; }
+function pickStyles() {
+  var recent = jget(LS_RECENT, []), pool = [];
+  for (var i = 1; i < STYLES.length; i++) if (recent.indexOf(i) < 0) pool.push(i);
+  if (pool.length < 3) { pool = []; for (var j = 1; j < STYLES.length; j++) pool.push(j); recent = []; }
+  var out = [0];
+  while (out.length < 4) { var k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; out.push(k); }
+  lsSet(LS_RECENT, JSON.stringify(recent.concat(out.slice(1)).slice(-9)));
+  return out;
+}
+function imagesHtml() {
+  var key = lsGet(LS_OAI), p = priceOne();
+  var h = '<div class="as-sec">Illustrations</div>';
+  h += '<details' + (key ? '' : ' open') + '><summary>Réglages OpenAI' + (key ? ' (clé enregistrée)' : '') + '</summary>' +
+    '<input class="as-in" id="as-oai-key" type="password" placeholder="Clé API OpenAI (sk-…)" value="' + esc(key || '') + '">' +
+    '<select class="as-in" id="as-oai-model">' + Object.keys(OAI_MODELS).map(function (m) { return '<option value="' + m + '"' + (m === oaiModel() ? ' selected' : '') + '>' + esc(OAI_MODELS[m]) + '</option>'; }).join('') +
+    (OAI_MODELS[oaiModel()] ? '' : '<option value="' + esc(oaiModel()) + '" selected>' + esc(oaiModel()) + '</option>') + '</select>' +
+    '<select class="as-in" id="as-oai-q"><option value="low"' + (oaiQuality() === 'low' ? ' selected' : '') + '>Qualité basse</option><option value="medium"' + (oaiQuality() === 'medium' ? ' selected' : '') + '>Qualité moyenne</option><option value="high"' + (oaiQuality() === 'high' ? ' selected' : '') + '>Qualité haute</option></select>' +
+    '<input class="as-in" id="as-oai-custom" placeholder="Autre modèle (nom exact), facultatif"></details>';
+  h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + '</button>';
+  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles</button>';
+  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p * 4)) + ' pour 4 images (' + esc(fmtUsd(p)) + ' l’une) + quelques centimes de Claude pour les idées.</div>';
+  if (IMG.items.length) {
+    h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
+      return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + esc(it.err || '⏳') + '</div>') +
+        '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') + '</div>';
+    }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
+  }
+  return h;
+}
+function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
+function wireImages(box) {
+  var k = $('as-oai-key'); if (k) k.onchange = function () { lsSet(LS_OAI, k.value.trim()); renderWritingKeep(); };
+  var m = $('as-oai-model'); if (m) m.onchange = function () { lsSet(LS_OAI_M, m.value); renderWritingKeep(); };
+  var q = $('as-oai-q'); if (q) q.onchange = function () { lsSet(LS_OAI_Q, q.value); renderWritingKeep(); };
+  var cu = $('as-oai-custom'); if (cu) cu.onchange = function () { if (cu.value.trim()) { lsSet(LS_OAI_M, cu.value.trim()); renderWritingKeep(); } };
+  var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
+  var s = $('as-img-styles'); if (s) s.onclick = function () { images(false); };
+  box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
+}
+function artSize() {
+  var t = E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
+  if (!w) return '1536x1024';
+  var r = (w[2] - w[0]) / (w[3] - w[1]);
+  return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024';
+}
+function images(newIdeas) {
+  var key = lsGet(LS_OAI);
+  if (!key) { wst('Ajoute ta clé API OpenAI dans « Réglages OpenAI ».', true); var d = document.querySelector('#as-wri details'); if (d) d.open = true; return; }
+  var ct = E.cardTexts();
+  if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes ou écris un titre : l’image part de la carte.', true); return; }
+  IMG.busy = true;
+  var styles = pickStyles();
+  var step = newIdeas || !IMG.ideas ? ideas(ct, styles) : Promise.resolve(IMG.ideas);
+  IMG.items = styles.map(function (s) { return { style: s, fr: '', url: null, err: '' }; });
+  renderWritingKeep(); wst(newIdeas || !IMG.ideas ? 'Claude imagine 4 idées d’images…' : 'Dessin de 4 nouveaux styles…');
+  step.then(function (ids) {
+    IMG.ideas = ids; IMG.styles = styles;
+    IMG.items.forEach(function (it, i) { it.fr = (ids[i] || ids[0]).fr; });
+    renderWritingKeep(); wst('OpenAI dessine les 4 images (20 à 60 secondes)…');
+    return Promise.all(IMG.items.map(function (it, i) {
+      var idea = ids[i] || ids[0];
+      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. Card illustration, one clear central subject readable at small size, meaning obvious at a glance. No text, no letters, no numbers, no logo, no card frame, no border.';
+      return drawOne(key, prompt).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+    }));
+  }).then(function () {
+    IMG.busy = false; renderWritingKeep();
+    var bad = IMG.items.filter(function (x) { return !x.url; });
+    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 images prêtes : clique sur celle que tu veux.', !!bad.length);
+  }).catch(function (e) {
+    IMG.busy = false; IMG.items = IMG.items.filter(function (x) { return x.url; }); renderWritingKeep();
+    wst((e && e.message) || String(e), true);
+  });
+}
+function ideas(ct, styles) {
+  var txt = 'Imagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
+    'Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
+    'Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ' +
+    '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
+    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
+  return callClaude('i', ask('i', ct, txt)).then(function (o) {
+    var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
+    if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
+    return l.slice(0, 4);
+  });
+}
+function drawOne(key, prompt) {
+  var model = oaiModel(), q = oaiQuality();
+  function go(withQ) {
+    var body = { model: model, prompt: prompt, n: 1, size: artSize() };
+    if (withQ) body.quality = q;
+    return fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { res: res, d: d }; }); });
+  }
+  return go(true).then(function (r) {
+    if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) return go(false);
+    return r;
+  }).then(function (r) {
+    if (!r.res.ok) {
+      var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
+      if (r.res.status === 401) m = 'clé OpenAI refusée';
+      else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans Réglages OpenAI)';
+      else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
+      throw new Error(m);
+    }
+    var d0 = (r.d.data || [])[0] || {};
+    if (d0.b64_json) return 'data:image/png;base64,' + d0.b64_json;
+    if (d0.url) return d0.url;
+    throw new Error('réponse sans image');
+  }).catch(function (e) {
+    var m = (e && e.message) || String(e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
+    throw new Error(m);
+  });
+}
+function useImage(it) {
+  if (!it || !it.url) return;
+  var im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = function () {
+    var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    c.getContext('2d').drawImage(im, 0, 0);
+    // L'illustration générée précédente est remplacée (pas empilée).
+    Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée') E.removeLayer(id); });
+    var tpl = E.templateName();
+    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée');
+    if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
+    if (typeof drawProject === 'function') drawProject();
+    if (typeof saveToHistory === 'function') saveToHistory();
+    wst('Illustration mise sur la carte (style ' + STYLES[it.style][0] + ').');
+  };
+  im.onerror = function () { wst('Image illisible.', true); };
+  im.src = it.url;
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+window.TMAssist = { tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();
 </script>
