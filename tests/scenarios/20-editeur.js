@@ -214,6 +214,16 @@ const S = [
     for (const p of liste) { await T.demarrer(p[0], p[1]); out[p[0] + (p[1] ? ' ' + JSON.stringify(p[1]) : '')] = T.calques(); }
     return out;
   } },
+  // Session 4, points 135 et 137 : pioche ciblée (badge Espace) et pioche au badge choisi (Joker en coin).
+  { nom: 'pioche-ciblee-et-badge-au-choix', page: async () => {
+    await T.demarrer('green_normal');
+    const a = T.clic('resources/card'); TMErgo.changeN(a, 1); TMErgo.setSubs(a, ['space']);
+    T.deselectionner();
+    const b = T.clic('resources/card'); TMErgo.setSubs(b, ['wild']);
+    T.deselectionner();
+    T.habiller(14, 'Prospection', 'On trouve toujours ce qu’on cherche');
+    return T.etat();
+  } },
   { nom: 'badges-identiques-superposes-apres-le-slash', page: async () => {
     // « 1 M€ / 3 badges Science » posés en 5 clics, hors boîte de production : les 3 badges se chevauchent tout seuls.
     await T.demarrer('green_normal');

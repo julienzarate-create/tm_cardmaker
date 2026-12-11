@@ -1,0 +1,345 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/green_normal",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "element": "requisites/normal",
+     "height": 60,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "14",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "PROSPECTION",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 218
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.",
+     "_autoText": "Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.",
+     "color": "#000000",
+     "data": "Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 622,
+     "x": 413,
+     "y": 836
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "On trouve toujours ce qu’on cherche",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Card",
+     "_ar": 0.698744769874477,
+     "_auto": true,
+     "_ax": 242,
+     "_ay": 679,
+     "_defH": 122,
+     "_defW": 88,
+     "_hidePresetMenu": true,
+     "_resSrc": "card",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000007001,
+      "row": "pos",
+      "sub": "space"
+     },
+     "_sw": 211,
+     "element": "resources/card",
+     "height": 122,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 211,
+     "x": 242,
+     "y": 679
+    },
+    "id": "dragdropdiv9",
+    "nom": "Carte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Card",
+     "_ar": 0.698744769874477,
+     "_auto": true,
+     "_ax": 473,
+     "_ay": 679,
+     "_defH": 122,
+     "_defW": 88,
+     "_hidePresetMenu": true,
+     "_resSrc": "card",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000014002,
+      "row": "pos",
+      "sub": "wild"
+     },
+     "_sw": 111,
+     "element": "resources/card",
+     "height": 122,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 111,
+     "x": 473,
+     "y": 679
+    },
+    "id": "dragdropdiv10",
+    "nom": "Carte"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 9,
+    "big": 0,
+    "cost": 6,
+    "count": 0,
+    "delta": 8,
+    "exact": 6,
+    "gain": 9,
+    "gained": 9,
+    "headline": "Coût conseillé : 6 M€ (coût actuel : 14).",
+    "lines": [
+     {
+      "detail": "2 × 2,5",
+      "label": "2 cartes avec un badge Espace",
+      "unknown": false,
+      "v": 5,
+      "vp": false
+     },
+     {
+      "detail": "1 × 4",
+      "label": "1 carte (badge au choix)",
+      "unknown": false,
+      "v": 4,
+      "vp": false
+     }
+    ],
+    "loss": 0,
+    "mode": "project",
+    "net": -8,
+    "paid": 17,
+    "redBig": 0,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "unknown": [],
+    "uses": 0,
+    "value": 9,
+    "verdict": [
+     "bad",
+     "Trop chère"
+    ],
+    "vp": 0
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 14,
+     "costId": "dragdropdiv2",
+     "engine": null,
+     "items": [
+      {
+       "id": "dragdropdiv9",
+       "key": "card_targeted",
+       "label": "2 cartes avec un badge Espace",
+       "qty": 2
+      },
+      {
+       "id": "dragdropdiv10",
+       "key": "card_choice",
+       "label": "1 carte (badge au choix)",
+       "qty": 1
+      }
+     ],
+     "kind": "automated",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": []
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "green_normal",
+  "textes": {
+   "cost": "14",
+   "description": "Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.",
+   "effects": [],
+   "flavor": "On trouve toujours ce qu’on cherche",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [],
+   "template": "green_normal",
+   "title": "PROSPECTION",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}
