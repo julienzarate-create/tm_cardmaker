@@ -19,8 +19,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/green_normal",
      "height": 1126,
-     "iNum": 0,
      "locked": true,
      "name": "Cadre : Carte Verte",
      "params": "allimages allpreset",
@@ -36,8 +36,8 @@
     "calque": {
      "_appliedPreset": "No Req",
      "_hidePresetMenu": true,
+     "element": "requisites/normal",
      "height": 60,
-     "iNum": 35,
      "locked": true,
      "name": "",
      "params": "allimages allpreset",
@@ -197,8 +197,8 @@
       "row": "pos"
      },
      "_sw": 92,
+     "element": "resources/steel",
      "height": 92,
-     "iNum": 48,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -226,8 +226,8 @@
       "o": 1797000000014002,
       "row": "pos"
      },
+     "element": "resources/titanium",
      "height": 92,
-     "iNum": 49,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -257,8 +257,8 @@
       "row": "pos"
      },
      "_tileSrc": "city",
+     "element": "tiles/city",
      "height": 142,
-     "iNum": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -285,8 +285,8 @@
       "row": "pos"
      },
      "_tagSrc": true,
+     "element": "tags/building",
      "height": 92,
-     "iNum": 53,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -314,8 +314,8 @@
       "o": 1797000000035005,
       "row": "pos"
      },
+     "element": "resources/plant",
      "height": 92,
-     "iNum": 44,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -367,8 +367,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
       "height": 1126,
-      "iNum": 0,
       "locked": true,
       "name": "Cadre : Carte Verte",
       "params": "allimages allpreset",
@@ -384,8 +384,8 @@
      "calque": {
       "_appliedPreset": "No Req",
       "_hidePresetMenu": true,
+      "element": "requisites/normal",
       "height": 60,
-      "iNum": 35,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -577,8 +577,8 @@
        "row": "pos"
       },
       "_sw": 69,
+      "element": "resources/steel",
       "height": 69,
-      "iNum": 48,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -607,8 +607,8 @@
        "row": "pos"
       },
       "_sw": 69,
+      "element": "resources/titanium",
       "height": 69,
-      "iNum": 49,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -639,8 +639,8 @@
       },
       "_sw": 93,
       "_tileSrc": "city",
+      "element": "tiles/city",
       "height": 107,
-      "iNum": 72,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -668,8 +668,8 @@
       },
       "_sw": 69,
       "_tagSrc": true,
+      "element": "tags/building",
       "height": 69,
-      "iNum": 53,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -698,8 +698,8 @@
        "row": "pos"
       },
       "_sw": 69,
+      "element": "resources/plant",
       "height": 69,
-      "iNum": 44,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -751,8 +751,8 @@
        "row": "pos"
       },
       "_sw": 69,
+      "element": "resources/heat",
       "height": 69,
-      "iNum": 41,
       "name": "",
       "obg": false,
       "obgSize": 6,

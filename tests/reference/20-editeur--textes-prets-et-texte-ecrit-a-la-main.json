@@ -18,8 +18,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/blue_normal",
      "height": 1126,
-     "iNum": 3,
      "locked": true,
      "name": "Cadre : Carte Bleue",
      "params": "allimages allpreset",
@@ -37,8 +37,8 @@
      "_hidePresetMenu": true,
      "_px": 180,
      "_py": 92,
+     "element": "requisites/min_medium",
      "height": 60,
-     "iNum": 34,
      "locked": true,
      "lockedHeight": true,
      "lockedRatio": false,
@@ -145,8 +145,8 @@
    {
     "calque": {
      "_appliedPreset": "Arrow",
+     "element": "misc/arrow",
      "height": 48,
-     "iNum": 13,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -238,8 +238,8 @@
       "row": "pos"
      },
      "_sw": 92,
+     "element": "resources/plant",
      "height": 92,
-     "iNum": 44,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -270,8 +270,8 @@
       "row": "pos"
      },
      "_sw": 92,
+     "element": "resources/steel",
      "height": 92,
-     "iNum": 48,
      "name": "",
      "obg": false,
      "obgSize": 6,

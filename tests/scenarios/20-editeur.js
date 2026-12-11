@@ -196,8 +196,8 @@ const S = [
     const b = T.clic('resources/titanium'); await T.pause(900);
     const etapes = {};
     etapes.avant = T.calques().length;
-    undo(); etapes.apresAnnuler = T.calques().map(function (c) { return c.calque.iNum; });
-    redo(); etapes.apresRetablir = T.calques().map(function (c) { return c.calque.iNum; });
+    undo(); etapes.apresAnnuler = T.calques().map(function (c) { return c.calque.element || c.calque.type; });
+    redo(); etapes.apresRetablir = T.calques().map(function (c) { return c.calque.element || c.calque.type; });
     T.selectionner(T.trouver('resources/steel')); copySelectedLayer(); pasteLayer(); etapes.apresColler = T.calques().length;
     T.selectionner(T.trouver('resources/titanium'));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));

@@ -31,8 +31,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_normal",
       "height": 1126,
-      "iNum": 3,
       "locked": true,
       "name": "Cadre : Carte Bleue",
       "params": "allimages allpreset",
@@ -48,8 +48,8 @@
      "calque": {
       "_appliedPreset": "No Req",
       "_hidePresetMenu": true,
+      "element": "requisites/normal",
       "height": 60,
-      "iNum": 35,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -154,8 +154,8 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "element": "misc/arrow",
       "height": 48,
-      "iNum": 13,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
@@ -233,8 +233,8 @@
      "calque": {
       "_appliedPreset": "Standard",
       "_hidePresetMenu": true,
+      "element": "VPs/blank",
       "height": 223,
-      "iNum": 88,
       "locked": true,
       "name": "",
       "obg": false,
@@ -253,8 +253,8 @@
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
       "_vpSrc": "1",
+      "element": "VPs/1",
       "height": 223,
-      "iNum": 82,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -286,8 +286,8 @@
       },
       "_sw": 88,
       "_tileSrc": "ocean",
+      "element": "tiles/ocean",
       "height": 102,
-      "iNum": 77,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -318,8 +318,8 @@
        "row": "pos"
       },
       "_sw": 61,
+      "element": "resources/card",
       "height": 88,
-      "iNum": 37,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -344,8 +344,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/space",
       "height": 110,
-      "iNum": 69,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -375,8 +375,8 @@
        "row": "pos"
       },
       "_sw": 66,
+      "element": "misc/megacredit",
       "height": 66,
-      "iNum": 11,
       "name": "",
       "obg": false,
       "obgSize": 6,

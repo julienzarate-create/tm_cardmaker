@@ -18,8 +18,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/red_small_bottom",
      "height": 1126,
-     "iNum": 7,
      "locked": true,
      "name": "Cadre : Rouge Petit bas",
      "params": "allimages allpreset",
@@ -35,8 +35,8 @@
     "calque": {
      "_appliedPreset": "No Req",
      "_hidePresetMenu": true,
+     "element": "requisites/normal",
      "height": 60,
-     "iNum": 35,
      "locked": true,
      "name": "",
      "params": "allimages allpreset",
@@ -197,8 +197,8 @@
       "row": "pos"
      },
      "_sw": 195,
+     "element": "resources/steel",
      "height": 92,
-     "iNum": 48,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -221,8 +221,8 @@
      "_defW": 66,
      "_sw": 66,
      "_uid": "umxj3ei32931ez",
+     "element": "misc/or",
      "height": 41,
-     "iNum": 177,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
@@ -251,8 +251,8 @@
       "row": "pos"
      },
      "_sw": 92,
+     "element": "resources/titanium",
      "height": 92,
-     "iNum": 49,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -283,8 +283,8 @@
       "x": "2X"
      },
      "_sw": 92,
+     "element": "misc/megacredit",
      "height": 92,
-     "iNum": 11,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -316,8 +316,8 @@
       "sub": "space"
      },
      "_sw": 111,
+     "element": "resources/card",
      "height": 122,
-     "iNum": 37,
      "name": "",
      "obg": false,
      "obgSize": 6,

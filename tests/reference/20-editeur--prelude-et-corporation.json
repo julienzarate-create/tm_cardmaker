@@ -18,8 +18,8 @@
     {
      "calque": {
       "_appliedPreset": "Tag Holder 0",
+      "element": "misc/corp_tag_holder",
       "height": 89,
-      "iNum": 95,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
@@ -34,8 +34,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/corporation",
       "height": 826,
-      "iNum": 94,
       "locked": true,
       "name": "Cadre : Corporation",
       "params": "allimages allpreset",
@@ -63,8 +63,8 @@
     {
      "calque": {
       "_appliedPreset": "Effect (bg)",
+      "element": "misc/effect",
       "height": 36,
-      "iNum": 96,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
@@ -193,8 +193,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/earth",
       "height": 110,
-      "iNum": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -218,8 +218,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/science",
       "height": 110,
-      "iNum": 68,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -269,8 +269,8 @@
        "o": 1797000000084010,
        "row": "pos"
       },
+      "element": "resources/steel",
       "height": 92,
-      "iNum": 48,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -294,8 +294,8 @@
        "o": 1797000000091011,
        "row": "pos"
       },
+      "element": "misc/megacredit",
       "height": 92,
-      "iNum": 11,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -320,8 +320,8 @@
        "o": 1797000000098012,
        "row": "pos"
       },
+      "element": "resources/card",
       "height": 122,
-      "iNum": 37,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -337,8 +337,8 @@
     {
      "calque": {
       "_appliedPreset": "Tag Holder 0",
+      "element": "misc/corp_tag_holder",
       "height": 89,
-      "iNum": 95,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
@@ -352,8 +352,8 @@
     {
      "calque": {
       "_appliedPreset": "Effect (bg)",
+      "element": "misc/effect",
       "height": 36,
-      "iNum": 96,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
@@ -446,8 +446,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/prelude",
       "height": 826,
-      "iNum": 93,
       "locked": true,
       "name": "Cadre : Prélude",
       "params": "allimages allpreset",
@@ -578,8 +578,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/earth",
       "height": 110,
-      "iNum": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -603,8 +603,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/science",
       "height": 110,
-      "iNum": 68,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -654,8 +654,8 @@
        "o": 1797000000035004,
        "row": "pos"
       },
+      "element": "resources/steel",
       "height": 92,
-      "iNum": 48,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -679,8 +679,8 @@
        "o": 1797000000042005,
        "row": "pos"
       },
+      "element": "misc/megacredit",
       "height": 92,
-      "iNum": 11,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -705,8 +705,8 @@
        "o": 1797000000049006,
        "row": "pos"
       },
+      "element": "resources/card",
       "height": 122,
-      "iNum": 37,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -722,8 +722,8 @@
     {
      "calque": {
       "_appliedPreset": "Tag Holder 0",
+      "element": "misc/corp_tag_holder",
       "height": 89,
-      "iNum": 95,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
@@ -737,8 +737,8 @@
     {
      "calque": {
       "_appliedPreset": "Effect (bg)",
+      "element": "misc/effect",
       "height": 36,
-      "iNum": 96,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",

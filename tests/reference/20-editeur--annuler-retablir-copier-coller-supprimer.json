@@ -3,30 +3,30 @@
  "resultat": {
   "etapes": {
    "apresAnnuler": [
-    null,
-    0,
-    35,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    48
+    "base",
+    "templates/green_normal",
+    "requisites/normal",
+    "text",
+    "text",
+    "text",
+    "text",
+    "line",
+    "text",
+    "resources/steel"
    ],
    "apresColler": 12,
    "apresRetablir": [
-    null,
-    0,
-    35,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    48,
-    49
+    "base",
+    "templates/green_normal",
+    "requisites/normal",
+    "text",
+    "text",
+    "text",
+    "text",
+    "line",
+    "text",
+    "resources/steel",
+    "resources/titanium"
    ],
    "apresSuppr": 11,
    "avant": 11
@@ -50,8 +50,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
       "height": 1126,
-      "iNum": 0,
       "locked": true,
       "name": "Cadre : Carte Verte",
       "params": "allimages allpreset",
@@ -67,8 +67,8 @@
      "calque": {
       "_appliedPreset": "No Req",
       "_hidePresetMenu": true,
+      "element": "requisites/normal",
       "height": 60,
-      "iNum": 35,
       "locked": true,
       "name": "Sans prérequis",
       "params": "allimages allpreset",
@@ -228,8 +228,8 @@
        "row": "pos"
       },
       "_sw": 92,
+      "element": "resources/steel",
       "height": 92,
-      "iNum": 48,
       "name": "Acier",
       "obg": false,
       "obgSize": 6,
@@ -261,8 +261,8 @@
       },
       "_srcId": "dragdropdiv9",
       "_sw": 92,
+      "element": "resources/steel",
       "height": 92,
-      "iNum": 48,
       "locked": false,
       "name": "Acier",
       "obg": false,

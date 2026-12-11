@@ -38,8 +38,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
       "height": 1126,
-      "iNum": 0,
       "locked": true,
       "name": "Cadre : Carte Verte",
       "params": "allimages allpreset",
@@ -55,8 +55,8 @@
      "calque": {
       "_appliedPreset": "No Req",
       "_hidePresetMenu": true,
+      "element": "requisites/normal",
       "height": 60,
-      "iNum": 35,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -217,8 +217,8 @@
        "row": "pos"
       },
       "_sw": 92,
+      "element": "resources/plant",
       "height": 92,
-      "iNum": 44,
       "name": "",
       "obg": false,
       "obgSize": 6,

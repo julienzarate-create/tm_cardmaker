@@ -32,8 +32,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/green_small_bottom",
       "height": 1126,
-      "iNum": 1,
       "locked": true,
       "name": "Cadre : Verte Petit bas",
       "params": "allimages allpreset",
@@ -49,8 +49,8 @@
      "calque": {
       "_appliedPreset": "Max",
       "_hidePresetMenu": true,
+      "element": "requisites/max_big",
       "height": 60,
-      "iNum": 33,
       "locked": true,
       "lockedHeight": true,
       "lockedRatio": false,
@@ -196,8 +196,8 @@
      "calque": {
       "_appliedPreset": "First Tag",
       "_tagSrc": true,
+      "element": "tags/building",
       "height": 110,
-      "iNum": 53,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -214,8 +214,8 @@
      "calque": {
       "_appliedPreset": "Second Tag",
       "_tagSrc": true,
+      "element": "tags/jovian",
       "height": 110,
-      "iNum": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -242,8 +242,8 @@
        "row": "pos",
        "v": 4
       },
+      "element": "globalparameters/oxygen",
       "height": 58,
-      "iNum": 8,
       "name": "",
       "obg": false,
       "params": "allimages allpreset",
@@ -279,8 +279,8 @@
      "calque": {
       "_appliedPreset": "Standard",
       "_hidePresetMenu": true,
+      "element": "VPs/blank",
       "height": 223,
-      "iNum": 88,
       "locked": true,
       "name": "",
       "obg": false,
@@ -299,8 +299,8 @@
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
       "_vpSrc": "2",
+      "element": "VPs/2",
       "height": 223,
-      "iNum": 84,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",

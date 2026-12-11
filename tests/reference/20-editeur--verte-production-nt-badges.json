@@ -18,8 +18,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/green_normal",
      "height": 1126,
-     "iNum": 0,
      "locked": true,
      "name": "Cadre : Carte Verte",
      "params": "allimages allpreset",
@@ -35,8 +35,8 @@
     "calque": {
      "_appliedPreset": "No Req",
      "_hidePresetMenu": true,
+     "element": "requisites/normal",
      "height": 60,
-     "iNum": 35,
      "locked": true,
      "name": "",
      "params": "allimages allpreset",
@@ -232,8 +232,8 @@
       "o": 1797000000021002,
       "row": "neg"
      },
+     "element": "resources/power",
      "height": 69,
-     "iNum": 45,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -262,8 +262,8 @@
       "o": 1797000000035004,
       "row": "pos"
      },
+     "element": "misc/megacredit",
      "height": 69,
-     "iNum": 11,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -294,8 +294,8 @@
       "row": "pos"
      },
      "_sw": 260,
+     "element": "resources/TR",
      "height": 92,
-     "iNum": 50,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -320,8 +320,8 @@
       "row": "pos"
      },
      "_tagSrc": true,
+     "element": "tags/building",
      "height": 110,
-     "iNum": 53,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -346,8 +346,8 @@
       "row": "pos"
      },
      "_tagSrc": true,
+     "element": "tags/city",
      "height": 110,
-     "iNum": 54,
      "name": "",
      "obg": false,
      "obgSize": 6,

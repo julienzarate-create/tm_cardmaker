@@ -65,6 +65,8 @@
     return T.ids().map(function (id) {
       var l = JSON.parse(JSON.stringify(aLayers[id] || null)), n = document.getElementById('layername' + id.replace('dragdropdiv', ''));
       if (l && typeof l.data === 'string' && l.data.length > 3000) l.data = '(données ' + l.data.length + ' car.)';
+      // Un élément est désigné par sa clé (« dossier/image »), pas par son numéro du moment dans le catalogue.
+      if (l && l.type === 'block' && blockList[l.iNum]) { l.element = blockList[l.iNum].putUnder + '/' + blockList[l.iNum].src; delete l.iNum; }
       return { id: id, nom: n ? n.value : null, calque: l };
     });
   };

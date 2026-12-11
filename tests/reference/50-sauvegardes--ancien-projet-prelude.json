@@ -18,8 +18,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/prelude",
       "height": 826,
-      "iNum": 93,
       "locked": true,
       "name": "Cadre : Prélude",
       "params": "allimages allpreset",
@@ -150,8 +150,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/earth",
       "height": 110,
-      "iNum": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -201,8 +201,8 @@
        "o": 1797000000154017,
        "row": "pos"
       },
+      "element": "resources/steel",
       "height": 92,
-      "iNum": 48,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -226,8 +226,8 @@
        "o": 1797000000161018,
        "row": "pos"
       },
+      "element": "misc/megacredit",
       "height": 92,
-      "iNum": 11,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -252,8 +252,8 @@
        "o": 1797000000168019,
        "row": "pos"
       },
+      "element": "resources/card",
       "height": 122,
-      "iNum": 37,
       "name": "",
       "obg": false,
       "obgSize": 6,

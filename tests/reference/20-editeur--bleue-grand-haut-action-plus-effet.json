@@ -18,8 +18,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/blue_big_top",
      "height": 1126,
-     "iNum": 5,
      "locked": true,
      "name": "Cadre : Bleue Grand haut",
      "params": "allimages allpreset",
@@ -35,8 +35,8 @@
     "calque": {
      "_appliedPreset": "No Req",
      "_hidePresetMenu": true,
+     "element": "requisites/normal",
      "height": 60,
-     "iNum": 35,
      "locked": true,
      "name": "",
      "params": "allimages allpreset",
@@ -141,8 +141,8 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_uid": "umxj3ei32931ez",
+     "element": "misc/arrow",
      "height": 28,
-     "iNum": 13,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -221,8 +221,8 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_uid": "umxj3ei3n367k8",
+     "element": "misc/colon",
      "height": 28,
-     "iNum": 17,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -275,8 +275,8 @@
       "k": "umxj3ei32931ez",
       "s": "L"
      },
+     "element": "resources/titanium",
      "height": 46,
-     "iNum": 49,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -308,8 +308,8 @@
       "k": "umxj3ei32931ez",
       "s": "R"
      },
+     "element": "resources/floater",
      "height": 46,
-     "iNum": 40,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -342,8 +342,8 @@
       "k": "umxj3ei3n367k8",
       "s": "L"
      },
+     "element": "tags/jovian",
      "height": 42,
-     "iNum": 59,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -375,8 +375,8 @@
       "k": "umxj3ei3n367k8",
       "s": "R"
      },
+     "element": "resources/floater",
      "height": 46,
-     "iNum": 40,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -401,8 +401,8 @@
       "row": "pos"
      },
      "_tagSrc": true,
+     "element": "tags/jovian",
      "height": 110,
-     "iNum": 59,
      "name": "",
      "obg": false,
      "obgSize": 6,

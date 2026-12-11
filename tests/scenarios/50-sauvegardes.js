@@ -133,7 +133,7 @@ S.push({ nom: 'ancien-format-sliceofbread', image: true, page: async () => {
   calques.push({ type: 'text', data: 'ANCIENNE CARTE', x: 413, y: 214, width: 600, height: 46, color: '#000000', font: 'Prototype', style: 'normal', weight: 'normal', lineSpace: 4, justify: 'center', params: 'allimages color alltext allpreset' });
   resetProject(false); loadFrom(calques, false); hideStart();
   await T.pause(200);
-  return { conversion: T.calques().filter(function (c) { return c.calque.type === 'block'; }).map(function (c) { return [c.nom, blockList[c.calque.iNum].putUnder + '/' + blockList[c.calque.iNum].src]; }), etat: await T.etat() };
+  return { conversion: T.calques().filter(function (c) { return c.calque.type === 'block'; }).map(function (c) { return [c.nom, c.calque.element]; }), etat: await T.etat() };
 } });
 
 if (process.env.TESTS_CREER_PROJETS) {

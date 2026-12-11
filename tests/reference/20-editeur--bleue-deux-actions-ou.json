@@ -18,8 +18,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/blue_normal",
      "height": 1126,
-     "iNum": 3,
      "locked": true,
      "name": "Cadre : Carte Bleue",
      "params": "allimages allpreset",
@@ -35,8 +35,8 @@
     "calque": {
      "_appliedPreset": "No Req",
      "_hidePresetMenu": true,
+     "element": "requisites/normal",
      "height": 60,
-     "iNum": 35,
      "locked": true,
      "name": "",
      "params": "allimages allpreset",
@@ -141,8 +141,8 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_uid": "umxj3ei32931ez",
+     "element": "misc/arrow",
      "height": 48,
-     "iNum": 13,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -219,8 +219,8 @@
    {
     "calque": {
      "_appliedPreset": "Arrow",
+     "element": "misc/arrow",
      "height": 55,
-     "iNum": 13,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -237,8 +237,8 @@
      "_appliedPreset": null,
      "_auto": false,
      "_lead": true,
+     "element": "misc/or",
      "height": 36,
-     "iNum": 177,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -269,8 +269,8 @@
       "k": "umxj3ei32931ez",
       "s": "L"
      },
+     "element": "resources/power",
      "height": 80,
-     "iNum": 45,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -302,8 +302,8 @@
       "k": "umxj3ei32931ez",
       "s": "R"
      },
+     "element": "resources/steel",
      "height": 80,
-     "iNum": 48,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -327,8 +327,8 @@
       "o": 1797000000028003,
       "row": "pos"
      },
+     "element": "misc/megacredit",
      "height": 92,
-     "iNum": 11,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -353,8 +353,8 @@
       "o": 1797000000035004,
       "row": "pos"
      },
+     "element": "globalparameters/oxygen",
      "height": 141,
-     "iNum": 8,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",

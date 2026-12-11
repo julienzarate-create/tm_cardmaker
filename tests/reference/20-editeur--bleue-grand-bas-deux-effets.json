@@ -18,8 +18,8 @@
    {
     "calque": {
      "_appliedPreset": "Vertical Card",
+     "element": "templates/blue_big_bottom",
      "height": 1126,
-     "iNum": 4,
      "locked": true,
      "name": "Cadre : Bleue Grand bas",
      "params": "allimages allpreset",
@@ -35,8 +35,8 @@
     "calque": {
      "_appliedPreset": "No Req",
      "_hidePresetMenu": true,
+     "element": "requisites/normal",
      "height": 60,
-     "iNum": 35,
      "locked": true,
      "name": "",
      "params": "allimages allpreset",
@@ -206,8 +206,8 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_uid": "umxj3ei32931ez",
+     "element": "misc/colon",
      "height": 33,
-     "iNum": 17,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -222,8 +222,8 @@
    {
     "calque": {
      "_appliedPreset": "Colon",
+     "element": "misc/colon",
      "height": 55,
-     "iNum": 17,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
@@ -277,8 +277,8 @@
       "k": "umxj3ei32931ez",
       "s": "L"
      },
+     "element": "tiles/city",
      "height": 59,
-     "iNum": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -309,8 +309,8 @@
       "k": "umxj3ei32931ez",
       "s": "R"
      },
+     "element": "misc/megacredit",
      "height": 56,
-     "iNum": 11,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -336,8 +336,8 @@
       "row": "pos"
      },
      "_tagSrc": true,
+     "element": "tags/plant",
      "height": 92,
-     "iNum": 65,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -362,8 +362,8 @@
       "o": 1797000000035004,
       "row": "pos"
      },
+     "element": "resources/plant",
      "height": 92,
-     "iNum": 44,
      "name": "",
      "obg": false,
      "obgSize": 6,
@@ -414,8 +414,8 @@
       "o": 1797000000056006,
       "row": "pos"
      },
+     "element": "resources/plant",
      "height": 92,
-     "iNum": 44,
      "name": "",
      "obg": false,
      "obgSize": 6,

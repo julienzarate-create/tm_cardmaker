@@ -20,8 +20,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
       "height": 1126,
-      "iNum": 0,
       "locked": true,
       "name": "Cadre : Carte Verte",
       "params": "allimages allpreset",
@@ -37,8 +37,8 @@
      "calque": {
       "_appliedPreset": "No Req",
       "_hidePresetMenu": true,
+      "element": "requisites/normal",
       "height": 60,
-      "iNum": 35,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -185,8 +185,8 @@
      "calque": {
       "_appliedPreset": "Standard",
       "_hidePresetMenu": true,
+      "element": "VPs/blank",
       "height": 223,
-      "iNum": 88,
       "locked": true,
       "name": "",
       "obg": false,
@@ -205,8 +205,8 @@
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
       "_vpSrc": "1",
+      "element": "VPs/1",
       "height": 223,
-      "iNum": 82,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -236,8 +236,8 @@
        "row": "pos"
       },
       "_sw": 92,
+      "element": "resources/plant",
       "height": 92,
-      "iNum": 44,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -262,8 +262,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/plant",
       "height": 110,
-      "iNum": 65,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -296,8 +296,8 @@
     {
      "calque": {
       "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
       "height": 1126,
-      "iNum": 0,
       "locked": true,
       "name": "Cadre : Carte Verte",
       "params": "allimages allpreset",
@@ -313,8 +313,8 @@
      "calque": {
       "_appliedPreset": "No Req",
       "_hidePresetMenu": true,
+      "element": "requisites/normal",
       "height": 60,
-      "iNum": 35,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -461,8 +461,8 @@
      "calque": {
       "_appliedPreset": "Standard",
       "_hidePresetMenu": true,
+      "element": "VPs/blank",
       "height": 223,
-      "iNum": 88,
       "locked": true,
       "name": "",
       "obg": false,
@@ -481,8 +481,8 @@
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
       "_vpSrc": "1",
+      "element": "VPs/1",
       "height": 223,
-      "iNum": 82,
       "locked": true,
       "name": "",
       "params": "allimages allpreset",
@@ -512,8 +512,8 @@
        "row": "pos"
       },
       "_sw": 92,
+      "element": "resources/plant",
       "height": 92,
-      "iNum": 44,
       "name": "",
       "obg": false,
       "obgSize": 6,
@@ -538,8 +538,8 @@
        "row": "pos"
       },
       "_tagSrc": true,
+      "element": "tags/plant",
       "height": 110,
-      "iNum": 65,
       "name": "",
       "obg": false,
       "obgSize": 6,
