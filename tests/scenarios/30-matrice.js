@@ -40,7 +40,8 @@ async function matrice(rubrique) {
       return T.deposer(cle, Math.round(bx.x + bx.width / 2), Math.round(bx.y + bx.height * 0.75)); });
     o.productionBaisse = await essai(async function () {
       await T.demarrer('green_normal'); const b = T.deposerBoite('production', 413, 760); const bx = aLayers[b];
-      return T.deposer(cle, Math.round(bx.x + bx.width / 2), Math.round(bx.y + bx.height * 0.2)); });
+      // Session 4, point 113 : la ligne du haut ne donne plus le signe, on clique « − » comme l'utilisateur.
+      const id = T.deposer(cle, Math.round(bx.x + bx.width / 2), Math.round(bx.y + bx.height * 0.2)); regler(function () { TMErgo.toggleSm(id, 'neg'); }); return id; });
     o.prerequisMin = await essai(async function () {
       await T.demarrer('green_normal'); const q = T.clic('requisites/min_medium'); const c = T.centre(q);
       const id = T.deposer(cle, c.x, c.y); await T.pause(5); if (aLayers[id]) regler(function () { TMErgo.changeN(id, 1); }); return aLayers[id] ? id : null; });

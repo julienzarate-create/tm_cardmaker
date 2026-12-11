@@ -564,55 +564,6 @@
    ],
    [
     "misc",
-    "a#image:misc/chairman.sb-icon",
-    "Président +3",
-    "",
-    ""
-   ],
-   [
-    "misc",
-    "span#sbsub-turmoil.sb-sub-btn",
-    "+3",
-    "Turmoil",
-    ""
-   ],
-   [
-    "misc",
-    "div#sbfolder-turmoil.sb-folder",
-    "TurmoilDéléguéInfluenceChef de parti",
-    "",
-    "caché"
-   ],
-   [
-    "sbfolder-turmoil",
-    "div.sb-folder-title",
-    "Turmoil",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-turmoil",
-    "a#image:misc/delegate.sb-icon",
-    "Délégué",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-turmoil",
-    "a#image:misc/influence.sb-icon",
-    "Influence",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-turmoil",
-    "a#image:misc/party_leader.sb-icon",
-    "Chef de parti",
-    "",
-    ""
-   ],
-   [
-    "misc",
     "a#image:misc/colon.sb-icon",
     "Deux-points",
     "",
@@ -642,7 +593,7 @@
    [
     "misc",
     "a#image:misc/milestone.sb-icon",
-    "Jalon",
+    "Objectif",
     "",
     ""
    ],
@@ -682,6 +633,20 @@
     ""
    ],
    [
+    "misc",
+    "a#image:misc/standard_projects.sb-icon",
+    "Projets standards",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/generation.sb-icon",
+    "Génération",
+    "",
+    ""
+   ],
+   [
     "",
     "button.sb-sec-btn.open",
     "TUILES ▼",
@@ -706,41 +671,6 @@
     "tiles",
     "a#image:tiles/city.sb-icon",
     "Cité",
-    "",
-    ""
-   ],
-   [
-    "tiles",
-    "a#image:tiles/colony.sb-icon",
-    "Colonie +1",
-    "",
-    ""
-   ],
-   [
-    "tiles",
-    "span#sbsub-colonies.sb-sub-btn",
-    "+1",
-    "Colonies",
-    ""
-   ],
-   [
-    "tiles",
-    "div#sbfolder-colonies.sb-folder",
-    "ColoniesTuile colonie",
-    "",
-    "caché"
-   ],
-   [
-    "sbfolder-colonies",
-    "div.sb-folder-title",
-    "Colonies",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-colonies",
-    "a#image:tiles/colony_tile.sb-icon",
-    "Tuile colonie",
     "",
     ""
    ],
@@ -977,13 +907,6 @@
    ],
    [
     "tiles",
-    "a#image:tiles/trade.sb-icon",
-    "Commerce",
-    "",
-    ""
-   ],
-   [
-    "tiles",
     "a#image:tiles/city_or_special.sb-icon",
     "Cité ou spéciale",
     "",
@@ -1035,6 +958,202 @@
     "globalparameters",
     "a#image:globalparameters/venus.sb-icon",
     "Vénus",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "EXTENSIONS ▼",
+    "",
+    ""
+   ],
+   [
+    "extensions",
+    "a#image:tiles/colony.sb-icon",
+    "Colonie +4",
+    "",
+    ""
+   ],
+   [
+    "extensions",
+    "span#sbsub-colonies.sb-sub-btn",
+    "+4",
+    "Colonies",
+    ""
+   ],
+   [
+    "extensions",
+    "div#sbfolder-colonies.sb-folder",
+    "ColoniesCommerceTuile colonieColonie +1Flotte marchande",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-colonies",
+    "div.sb-folder-title",
+    "Colonies",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/trade.sb-icon",
+    "Commerce",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/colony_tile.sb-icon",
+    "Tuile colonie",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/colony_plus1.sb-icon",
+    "Colonie +1",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/merchant_fleet.sb-icon",
+    "Flotte marchande",
+    "",
+    ""
+   ],
+   [
+    "extensions",
+    "a#image:misc/chairman.sb-icon",
+    "Président +15",
+    "",
+    ""
+   ],
+   [
+    "extensions",
+    "span#sbsub-turmoil.sb-sub-btn",
+    "+15",
+    "Turmoil (partis, délégués…)",
+    ""
+   ],
+   [
+    "extensions",
+    "div#sbfolder-turmoil.sb-folder",
+    "Turmoil (partis, délégués…)BureaucratesCentristesÉmancipateursVertsKelvinistesPr",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-turmoil",
+    "div.sb-folder-title",
+    "Turmoil (partis, délégués…)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/bureacrats.sb-icon",
+    "Bureaucrates",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/centrists.sb-icon",
+    "Centristes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/empower.sb-icon",
+    "Émancipateurs",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/greens.sb-icon",
+    "Verts",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/kelvinists.sb-icon",
+    "Kelvinistes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/mars_first.sb-icon",
+    "Priorité Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/populists.sb-icon",
+    "Populistes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/reds.sb-icon",
+    "Rouges",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/scientists.sb-icon",
+    "Scientifiques",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/spome.sb-icon",
+    "Spome",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/transhumanists.sb-icon",
+    "Transhumanistes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:parties/unity.sb-icon",
+    "Unitaires",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/delegate.sb-icon",
+    "Délégué",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/influence.sb-icon",
+    "Influence",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/party_leader.sb-icon",
+    "Chef de parti",
     "",
     ""
    ],
@@ -1196,97 +1315,6 @@
     "so",
     "a.sb-item",
     "🔡 Police web",
-    "",
-    ""
-   ],
-   [
-    "",
-    "button.sb-sec-btn",
-    "PARTIS ▼",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/bureacrats.sb-icon",
-    "Bureaucrates",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/centrists.sb-icon",
-    "Centristes",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/empower.sb-icon",
-    "Émancipateurs",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/greens.sb-icon",
-    "Verts",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/kelvinists.sb-icon",
-    "Kelvinistes",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/mars_first.sb-icon",
-    "Priorité Mars",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/populists.sb-icon",
-    "Populistes",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/reds.sb-icon",
-    "Rouges",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/scientists.sb-icon",
-    "Scientifiques",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/spome.sb-icon",
-    "Spome",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/transhumanists.sb-icon",
-    "Transhumanistes",
-    "",
-    ""
-   ],
-   [
-    "parties",
-    "a#image:parties/unity.sb-icon",
-    "Unitaires",
     "",
     ""
    ],
@@ -1815,25 +1843,23 @@
    "Action",
    "Astérisque",
    "Slash",
-   "Président",
-   "+3",
    "Deux-points",
    "Effet (fond)",
    "Plus ou moins",
-   "Jalon",
+   "Objectif",
    "Croix rouge",
    "Échange",
    "Égal",
    "OU",
    "Récompense",
+   "Projets standards",
+   "Génération",
    "TUILES",
    "▼",
    "Un clic place la tuile :",
    "Dans le texte",
    "Prérequis",
    "Cité",
-   "Colonie",
-   "+1",
    "Vide",
    "+2",
    "Forêt sans O₂",
@@ -1841,7 +1867,6 @@
    "Océan",
    "Spéciale",
    "+19",
-   "Commerce",
    "Cité ou spéciale",
    "Tuile ?",
    "PARAMÈTRES GLOBAUX",
@@ -1852,6 +1877,12 @@
    "Oxygène",
    "Température",
    "Vénus",
+   "EXTENSIONS",
+   "▼",
+   "Colonie",
+   "+4",
+   "Président",
+   "+15",
    "POINTS DE VICTOIRE",
    "▼",
    "1 PV/",
@@ -1878,8 +1909,6 @@
    "🌐 Image web",
    "📁 Image locale",
    "🔡 Police web",
-   "PARTIS",
-   "▼",
    "ASSETS PERSO",
    "▼",
    "ICÔNES EXTENSIONS",

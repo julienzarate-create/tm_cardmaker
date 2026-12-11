@@ -1401,7 +1401,7 @@
      "x": 318,
      "y": 733
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1444,7 +1444,7 @@
      "x": 374,
      "y": 702
     },
-    "description": "Gagnez 1 acier. Financez gratuitement une récompense.",
+    "description": "Gagnez 1 acier. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1492,7 +1492,7 @@
      "x": 334,
      "y": 727
     },
-    "description": "Placez une tuile Cité. Financez gratuitement une récompense. Gagnez 1 plante.",
+    "description": "Placez une tuile Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Gagnez 1 plante.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1545,7 +1545,7 @@
      "x": 318,
      "y": 679
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1670,7 +1670,7 @@
      "x": 318,
      "y": 679
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1745,7 +1745,7 @@
      "x": 318,
      "y": 679
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1783,7 +1783,7 @@
      "x": 558,
      "y": 923
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1890,7 +1890,7 @@
      "x": 317,
      "y": 763
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1928,7 +1928,7 @@
      "x": 317,
      "y": 700
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1971,7 +1971,7 @@
      "x": 318,
      "y": 679
     },
-    "description": "Financez gratuitement une récompense.",
+    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3387,6 +3387,7 @@
       "g": "pbmxj3eik6p2j3",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -3437,6 +3438,7 @@
       "g": "pbmxj3eikrplxg",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -5480,6 +5482,7 @@
       "g": "pbmxj3eitbe0od",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -5530,6 +5533,7 @@
       "g": "pbmxj3eitw7rmx",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -6231,7 +6235,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejn2bdkmh",
+     "_uid": "umxj3ejqrbdkmh",
      "height": 22,
      "name": "",
      "params": "allimages allpreset",
@@ -6483,7 +6487,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejnu9i9mm",
+     "_uid": "umxj3ejrj9i9mm",
      "height": 22,
      "name": "",
      "params": "allimages allpreset",
@@ -6858,6 +6862,878 @@
     "equilibrage": {
      "echelle": null,
      "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "misc/generation": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_rowA": "umxj3ek91oobrr",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ek91oobrr",
+      "s": "L"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 182,
+     "x": 253,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 generation pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "kind": "action",
+      "label": "action : 1 generation → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_rowA": "umxj3ek9m1sei1",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ek9m1sei1",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 251,
+     "x": 397,
+     "y": 254
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 generation",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 303,
+     "_ay": 733,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos",
+      "v": 0
+     },
+     "height": 70,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 303,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 364,
+     "_ay": 690,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 210,
+     "x": 364,
+     "y": 690
+    },
+    "description": "Gagnez 1 acier.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 319,
+     "_ay": 715,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "_sw": 220,
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 319,
+     "y": 715
+    },
+    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 generation"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 18.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 308,
+     "_ay": 679,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 210,
+     "x": 308,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_rowA": "umxj3eka7c7ogz",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3eka7c7ogz",
+      "s": "L"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 182,
+     "x": 277,
+     "y": 265
+    },
+    "description": "",
+    "effets": [
+     "Effet : Au début de chaque génération, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_rowA": "umxj3ekasgjix0",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekasgjix0",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 251,
+     "x": 348,
+     "y": 253
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "kind": "effect",
+      "label": "effet : 1 generation",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 288,
+     "_ay": 679,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 2
+     },
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 250,
+     "x": 288,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 210,
+     "x": 80,
+     "y": 300
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 303,
+     "_ay": 679,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos",
+      "v": 0
+     },
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 303,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 generation"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 25,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 81,
+     "x": 658,
+     "y": 933
+    },
+    "description": "1 PV par generation en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par generation en votre possession",
+      "perUnit": 5,
+      "unit": "generation"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 3,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 1
+     },
+     "height": 60,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 125,
+     "x": 205,
+     "y": 92
+    },
+    "description": "Nécessite que la partie soit à la génération 1 ou moins.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que la partie soit à la génération 1 ou moins",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 3,
+     "_auto": false,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 2
+     },
+     "height": 60,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 125,
+     "x": 205,
+     "y": 92
+    },
+    "description": "Nécessite que la partie soit à la génération 2 ou plus.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que la partie soit à la génération 2 ou plus",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 77,
+     "_ry": 26,
+     "_sm": {
+      "g": "pbmxj3ek7ab47s",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "",
+      "row": "pos",
+      "v": 0
+     },
+     "height": 74,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 232,
+     "x": 321,
+     "y": 729
+    },
+    "description": "Augmentez votre production pour chaque génération jouée, y compris celle-ci.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 129,
+     "_ry": 26,
+     "_sm": {
+      "g": "pbmxj3ek7vkazk",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "-",
+      "row": "neg",
+      "v": 0
+     },
+     "height": 74,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 232,
+     "x": 348,
+     "y": 729
+    },
+    "description": "Diminuez votre production pour chaque génération jouée, y compris celle-ci.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 3,
+     "_auto": true,
+     "_ax": 303,
+     "_ay": 679,
+     "_defH": 70,
+     "_defW": 210,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "v": 0
+     },
+     "height": 70,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 220,
+     "x": 303,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 generation"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8293,6 +9169,7 @@
       "g": "pbmxj3ei3u931e",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -8345,6 +9222,7 @@
       "g": "pbmxj3ei4f367k",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -8540,11 +9418,17 @@
      "x": 298,
      "y": 733
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8577,7 +9461,7 @@
      "x": 354,
      "y": 679
     },
-    "description": "Gagnez 1 acier.",
+    "description": "Gagnez 1 acier. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8586,6 +9470,11 @@
        "steel",
        1,
        "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 milestone"
       ]
      ],
      "erreur": null,
@@ -8620,7 +9509,7 @@
      "x": 314,
      "y": 704
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "Placez une tuile Cité. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Gagnez 1 plante.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8629,6 +9518,11 @@
        "city",
        1,
        "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 milestone"
       ],
       [
        "plants",
@@ -8668,11 +9562,17 @@
      "x": 298,
      "y": 679
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8787,11 +9687,17 @@
      "x": 298,
      "y": 679
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8856,11 +9762,17 @@
      "x": 298,
      "y": 679
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8888,7 +9800,7 @@
      "x": 538,
      "y": 899
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8897,6 +9809,11 @@
        "vp",
        1,
        "1 PV"
+      ],
+      [
+       "other",
+       0,
+       "1 milestone"
       ]
      ],
      "erreur": null,
@@ -8990,11 +9907,17 @@
      "x": 297,
      "y": 739
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9022,11 +9945,17 @@
      "x": 297,
      "y": 676
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9059,11 +9988,17 @@
      "x": 298,
      "y": 679
     },
-    "description": "",
+    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 milestone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9087,7 +10022,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejqr8chp5",
+     "_rowA": "umxj3ejuujwezi",
      "_top": true,
      "height": 36,
      "name": "",
@@ -9132,7 +10067,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejrcdo9g8",
+     "_rowA": "umxj3ejvflq7la",
      "_top": true,
      "height": 36,
      "name": "",
@@ -9182,7 +10117,7 @@
      "_ay": 733,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejps9697y",
+     "_uid": "umxj3ejth9697y",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -9220,7 +10155,7 @@
      "_ay": 705,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejspx5e4x",
+     "_uid": "umxj3ejwsxp1p2",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -9265,7 +10200,7 @@
      "_defH": 41,
      "_defW": 66,
      "_sw": 66,
-     "_uid": "umxj3ejt3y74ix",
+     "_uid": "umxj3ejx68h3lc",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -9311,7 +10246,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejp00g3wz",
+     "_uid": "umxj3ejsp0g3wz",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -9346,7 +10281,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejrjf257l",
+     "_rowA": "umxj3ejvm8chp5",
      "_top": true,
      "height": 36,
      "name": "",
@@ -9391,7 +10326,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejs4xp1p2",
+     "_rowA": "umxj3ejw7do9g8",
      "_top": true,
      "height": 36,
      "name": "",
@@ -9439,7 +10374,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejp7nbs5s",
+     "_uid": "umxj3ejswnbs5s",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -9509,7 +10444,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejplh2tt9",
+     "_uid": "umxj3ejtah2tt9",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -9542,7 +10477,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejsb8h3lc",
+     "_uid": "umxj3ejwef257l",
      "height": 38,
      "name": "",
      "params": "allimages allpreset",
@@ -9645,14 +10580,25 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejq6p8591",
-     "height": 38,
+     "_ar": 1.608433734939759,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 42,
+     "_sm": {
+      "g": "pbmxj3ejtold5q",
+      "n": 1,
+      "neg": false,
+      "psg": "",
+      "row": "pos"
+     },
+     "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 61,
-     "x": 381,
-     "y": 767
+     "width": 66,
+     "x": 380,
+     "y": 745
     },
     "description": "",
     "effets": [],
@@ -9678,14 +10624,25 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejqklq7la",
-     "height": 38,
+     "_ar": 1.608433734939759,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 42,
+     "_sm": {
+      "g": "pbmxj3eju9p859",
+      "n": 1,
+      "neg": false,
+      "psg": "-",
+      "row": "neg"
+     },
+     "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 61,
-     "x": 381,
-     "y": 704
+     "width": 66,
+     "x": 380,
+     "y": 745
     },
     "description": "",
     "effets": [],
@@ -9716,7 +10673,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejped77vt",
+     "_uid": "umxj3ejt3d77vt",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -10490,6 +11447,7 @@
       "g": "pbmxj3ej22bbd9",
       "n": 1,
       "neg": false,
+      "psg": "",
       "row": "pos"
      },
      "height": 92,
@@ -10540,6 +11498,7 @@
       "g": "pbmxj3ej2n4nnd",
       "n": 1,
       "neg": false,
+      "psg": "-",
       "row": "neg"
      },
      "height": 92,
@@ -10633,17 +11592,30 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_rowA": "umxj3ejf3tes27",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejf3tes27",
+      "s": "L"
+     },
+     "height": 58,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 263,
-     "y": 265
+     "width": 60,
+     "x": 314,
+     "y": 255
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "Action : Dépensez 1 plus_minus pour piocher une carte."
     ],
     "equilibrage": {
      "echelle": null,
@@ -10674,13 +11646,26 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_rowA": "umxj3ejfop3j4l",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejfop3j4l",
+      "s": "R"
+     },
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 552,
-     "y": 267
+     "width": 83,
+     "x": 481,
+     "y": 254
     },
     "description": "",
     "effets": [
@@ -10717,17 +11702,27 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
-     "_ax": 391,
+     "_ax": 385,
      "_ay": 733,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
+     "obg": true,
+     "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 391,
+     "width": 57,
+     "x": 385,
      "y": 733
     },
     "description": "",
@@ -10754,11 +11749,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
      "_ax": 447,
      "_ay": 698,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
@@ -10797,17 +11798,24 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
-     "_ax": 407,
+     "_ax": 400,
      "_ay": 723,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 57,
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 407,
+     "width": 57,
+     "x": 400,
      "y": 723
     },
     "description": "Placez une tuile Cité. Gagnez 1 plante.",
@@ -10845,11 +11853,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
      "_ax": 391,
      "_ay": 679,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
@@ -10882,17 +11896,30 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_rowA": "umxj3ejg9u7ymp",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejg9u7ymp",
+      "s": "L"
+     },
+     "height": 58,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 314,
-     "y": 265
+     "width": 60,
+     "x": 338,
+     "y": 255
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "Effet : Lorsque vous gagnez 1 plus_minus, gagnez 1 M€."
     ],
     "equilibrage": {
      "echelle": null,
@@ -10923,16 +11950,31 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_rowA": "umxj3ejguegiy2",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ejguegiy2",
+      "s": "R"
+     },
+     "height": 54,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 502,
-     "y": 266
+     "width": 56,
+     "x": 425,
+     "y": 255
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "Effet : Vous pouvez ajuster les prérequis globaux des cartes que vous jouez de +1/-1."
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -10964,17 +12006,23 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
-     "_ax": 391,
+     "_ax": 378,
      "_ay": 679,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 391,
+     "width": 71,
+     "x": 378,
      "y": 679
     },
     "description": "",
@@ -11001,6 +12049,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
@@ -11033,17 +12087,25 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
-     "_ax": 391,
+     "_ax": 385,
      "_ay": 679,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 391,
+     "width": 57,
+     "x": 385,
      "y": 679
     },
     "description": "",
@@ -11070,25 +12132,37 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 67,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 631,
-     "y": 918
+     "width": 69,
+     "x": 658,
+     "y": 912
     },
-    "description": "",
+    "description": "1 PV par plus_minus en votre possession.",
     "effets": [],
     "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par plus_minus en votre possession",
+      "perUnit": 5,
+      "unit": "plus_minus"
+     },
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11098,7 +12172,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 15,
      "zeros": []
     },
     "nbCalques": 12,
@@ -11108,6 +12182,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
@@ -11140,12 +12220,18 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 232,
+     "width": 69,
+     "x": 220,
      "y": 94
     },
     "description": "",
@@ -11172,19 +12258,37 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ejdcozsh",
+      "n": 1,
+      "neg": false,
+      "psg": "",
+      "row": "pos"
+     },
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 390,
-     "y": 758
+     "width": 95,
+     "x": 365,
+     "y": 720
     },
-    "description": "",
+    "description": "Augmentez votre production de plus_minus de 1.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "production plus_minus"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11204,19 +12308,37 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 55,
+     "_ar": 0.8,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 79,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ejdxvqua",
+      "n": 1,
+      "neg": false,
+      "psg": "-",
+      "row": "neg"
+     },
+     "height": 92,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
+     "width": 95,
      "x": 390,
-     "y": 695
+     "y": 720
     },
-    "description": "",
+    "description": "Diminuez votre production de plus_minus de 1.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "production plus_minus"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11236,24 +12358,37 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ar": 0.8,
      "_auto": true,
-     "_ax": 391,
+     "_ax": 385,
      "_ay": 679,
      "_defH": 55,
      "_defW": 44,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 391,
+     "width": 57,
+     "x": 385,
      "y": 679
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "X plus_minus"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11912,6 +13047,842 @@
     "prerequisTexte": null
    }
   },
+  "misc/standard_projects": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_rowA": "umxj3ek2tya3z3",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ek2tya3z3",
+      "s": "L"
+     },
+     "height": 58,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 124,
+     "x": 282,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 standard_projects pour piocher une carte."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "kind": "action",
+      "label": "action : 1 standard_projects → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_rowA": "umxj3ek3ez9z4f",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ek3ez9z4f",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 172,
+     "x": 436,
+     "y": 254
+    },
+    "description": "",
+    "effets": [
+     "Action : Dépensez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "kind": "action",
+      "label": "action : 1 M€ → 1 standard_projects",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": true,
+     "_ax": 302,
+     "_ay": 733,
+     "_defH": 82,
+     "_defW": 176,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 176,
+     "height": 82,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 222,
+     "x": 302,
+     "y": 733
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": true,
+     "_ax": 381,
+     "_ay": 684,
+     "_defH": 82,
+     "_defW": 176,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 381,
+     "y": 684
+    },
+    "description": "Gagnez 1 acier.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": true,
+     "_ax": 341,
+     "_ay": 709,
+     "_defH": 82,
+     "_defW": 176,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 176,
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 341,
+     "y": 709
+    },
+    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 standard_projects"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 18.375,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": true,
+     "_ax": 325,
+     "_ay": 679,
+     "_defH": 82,
+     "_defW": 176,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 325,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_rowA": "umxj3ek3zph2n8",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ek3zph2n8",
+      "s": "L"
+     },
+     "height": 54,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 313,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "Effet : Après avoir payé le coût d’un projet standard, gagnez 1 M€."
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_rowA": "umxj3ek4ktdnmq",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ek4ktdnmq",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 172,
+     "x": 387,
+     "y": 253
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "kind": "effect",
+      "label": "effet : 1 standard_projects",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": true,
+     "_ax": 325,
+     "_ay": 679,
+     "_defH": 82,
+     "_defW": 176,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 325,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 80,
+     "y": 300
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": true,
+     "_ax": 302,
+     "_ay": 679,
+     "_defH": 82,
+     "_defW": 176,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 222,
+     "x": 302,
+     "y": 679
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 37,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 79,
+     "x": 658,
+     "y": 927
+    },
+    "description": "1 PV par standard_projects en votre possession.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par standard_projects en votre possession",
+      "perUnit": 5,
+      "unit": "standard_projects"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 191,
+     "y": 81
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 82,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 176,
+     "x": 166,
+     "y": 81
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 28,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ek12jh7f",
+      "n": 1,
+      "neg": false,
+      "psg": "",
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 197,
+     "x": 314,
+     "y": 720
+    },
+    "description": "Augmentez votre production de standard_projects de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.1463414634146343,
+     "_auto": false,
+     "_inReq": false,
+     "_rx": 79,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ek1ni2v4",
+      "n": 1,
+      "neg": false,
+      "psg": "-",
+      "row": "neg"
+     },
+     "height": 92,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 197,
+     "x": 339,
+     "y": 720
+    },
+    "description": "Diminuez votre production de standard_projects de 1.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "production standard_projects"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": null,
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 9,
+    "prerequisTexte": null
+   }
+  },
   "misc/swap_arrows": {
    "actionCout": {
     "badges": [],
@@ -12014,11 +13985,17 @@
      "x": 365,
      "y": 733
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12051,7 +14028,7 @@
      "x": 421,
      "y": 685
     },
-    "description": "Gagnez 1 acier.",
+    "description": "Gagnez 1 acier. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12060,6 +14037,11 @@
        "steel",
        1,
        "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 swap_arrows"
       ]
      ],
      "erreur": null,
@@ -12094,7 +14076,7 @@
      "x": 381,
      "y": 710
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "Placez une tuile Cité. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Gagnez 1 plante.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12103,6 +14085,11 @@
        "city",
        1,
        "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 swap_arrows"
       ],
       [
        "plants",
@@ -12142,11 +14129,17 @@
      "x": 365,
      "y": 679
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12261,11 +14254,17 @@
      "x": 365,
      "y": 679
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12330,11 +14329,17 @@
      "x": 365,
      "y": 679
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12362,7 +14367,7 @@
      "x": 605,
      "y": 906
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12371,6 +14376,11 @@
        "vp",
        1,
        "1 PV"
+      ],
+      [
+       "other",
+       0,
+       "1 swap_arrows"
       ]
      ],
      "erreur": null,
@@ -12464,11 +14474,17 @@
      "x": 364,
      "y": 746
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12496,11 +14512,17 @@
      "x": 364,
      "y": 683
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12533,11 +14555,17 @@
      "x": 365,
      "y": 679
     },
-    "description": "",
+    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 swap_arrows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],

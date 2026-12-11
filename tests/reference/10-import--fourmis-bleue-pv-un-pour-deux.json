@@ -11,7 +11,7 @@
    "imp-effect": "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.",
    "imp-flavor": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
    "imp-req-on": true,
-   "imp-req-val": "4 %",
+   "imp-req-val": "4%",
    "imp-title": "Fourmis",
    "imp-tpl": "blue_normal",
    "imp-vp-on": true
@@ -104,7 +104,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -134,7 +134,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
+      "data": "Requiert 4% d’oxygène. 1 PV pour 2 microbes sur cette carte.",
       "font": "Pagella",
       "height": 28,
       "justify": "center",
@@ -146,8 +146,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 390,
-      "x": 315,
+      "width": 394,
+      "x": 309,
       "y": 860
      },
      "id": "dragdropdiv6",
@@ -318,7 +318,7 @@
      "calque": {
       "_appliedPreset": "Prérequis",
       "color": "#000000",
-      "data": "4 %",
+      "data": "4%",
       "font": "Prototype",
       "height": 30,
       "justify": "center",
@@ -332,7 +332,7 @@
       "y": 133
      },
      "id": "dragdropdiv16",
-     "nom": "Texte:4 %"
+     "nom": "Texte:4%"
     },
     {
      "calque": {
@@ -505,7 +505,7 @@
    "modele": "blue_normal",
    "textes": {
     "cost": "9",
-    "description": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
+    "description": "Requiert 4% d’oxygène. 1 PV pour 2 microbes sur cette carte.",
     "effects": [
      "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte."
     ],

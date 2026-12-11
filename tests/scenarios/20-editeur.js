@@ -17,7 +17,10 @@ const S = [
     await T.demarrer('green_normal');
     const b = T.deposerBoite('production', 300, 760);
     const e = T.dansBoite(b, 'resources/power', true); TMErgo.changeN(e, 1);
+    // Session 4, point 113 : la ligne ne donne plus le signe, chaque icône a ses boutons − / +.
+    TMErgo.toggleSm(e, 'neg');
     const m = T.dansBoite(b, 'misc/megacredit', false); for (let k = 0; k < 4; k++) TMErgo.changeN(m, 1);
+    TMErgo.toggleSm(m, 'pos');
     T.deselectionner();
     const nt = T.clic('resources/TR'); TMErgo.changeN(nt, 1);
     T.deselectionner(); T.clic('tags/building'); T.clic('tags/city');

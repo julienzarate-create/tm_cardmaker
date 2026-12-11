@@ -2186,7 +2186,7 @@
       "y": 593
      },
      "id": "dragdropdiv124",
-     "nom": "Jalon"
+     "nom": "Objectif"
     },
     {
      "calque": {
@@ -2921,6 +2921,13 @@
        "vp": false
       },
       {
+       "detail": "estimation de Claude",
+       "label": "1 milestone",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
        "detail": "1 × 4",
        "label": "1 tuile bio fertilizer",
        "unknown": false,
@@ -3055,6 +3062,13 @@
       },
       {
        "detail": "estimation de Claude",
+       "label": "1 swap_arrows",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "estimation de Claude",
        "label": "1 maladie",
        "unknown": true,
        "v": 0,
@@ -3118,6 +3132,8 @@
      "unknown": [
       "1 card_corp",
       "1 card_prelude",
+      "1 milestone",
+      "1 swap_arrows",
       "1 maladie",
       "1 graphène",
       "1 type de ressource différente",
@@ -3156,6 +3172,12 @@
         "id": "dragdropdiv122",
         "key": "other",
         "label": "1 card_prelude",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv124",
+        "key": "other",
+        "label": "1 milestone",
         "qty": 0
        },
        {
@@ -3273,6 +3295,12 @@
         "qty": 1
        },
        {
+        "id": "dragdropdiv147",
+        "key": "other",
+        "label": "1 swap_arrows",
+        "qty": 0
+       },
+       {
         "id": "dragdropdiv148",
         "key": "other",
         "label": "1 maladie",
@@ -3326,7 +3354,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "10",
-    "description": "Gagnez 1 card_corp et 1 card_prelude. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une TUILE SPÉCIALE OU CITÉ ou construisez une Cathédrale dans une Cité. Financez gratuitement une récompense. Placez une tuile.",
+    "description": "Gagnez 1 card_corp et 1 card_prelude. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une TUILE SPÉCIALE OU CITÉ ou construisez une Cathédrale dans une Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Placez une tuile.",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",

@@ -634,7 +634,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Animal.",
+    "description": "Vous devez posséder 1 badge Animaux au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -645,7 +645,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Animal",
+      "label": "Vous devez posséder 1 badge Animaux au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -677,7 +677,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Animal.",
+    "description": "Nécessite 2 badges Animaux.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -688,7 +688,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "tag_min",
-      "label": "Nécessite 2 badges Animal",
+      "label": "Nécessite 2 badges Animaux",
       "tag": "animal"
      },
      "valeur": 0,
@@ -711,6 +711,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -724,7 +725,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Animal en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Animal en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -766,6 +767,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -779,7 +781,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Animal en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Animal en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1494,7 +1496,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Construction.",
+    "description": "Vous devez posséder 1 badge Construction au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1505,7 +1507,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Construction",
+      "label": "Vous devez posséder 1 badge Construction au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -1571,6 +1573,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -1584,7 +1587,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Construction en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Construction en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1626,6 +1629,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -1639,7 +1643,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Construction en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Construction en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2354,7 +2358,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Cité.",
+    "description": "Vous devez posséder 1 badge Cité au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2365,7 +2369,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Cité",
+      "label": "Vous devez posséder 1 badge Cité au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -2431,6 +2435,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -2444,7 +2449,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Cité en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Cité en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2486,6 +2491,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -2499,7 +2505,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Cité en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Cité en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3214,7 +3220,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Terre.",
+    "description": "Vous devez posséder 1 badge Terre au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3225,7 +3231,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Terre",
+      "label": "Vous devez posséder 1 badge Terre au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -3291,6 +3297,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -3304,7 +3311,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Terre en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Terre en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3346,6 +3353,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -3359,7 +3367,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Terre en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Terre en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4151,6 +4159,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -4164,7 +4173,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Événement en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Événement en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4206,6 +4215,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -4219,7 +4229,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Événement en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Événement en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4934,7 +4944,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Galactique.",
+    "description": "Vous devez posséder 1 badge Galactique au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4945,7 +4955,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Galactique",
+      "label": "Vous devez posséder 1 badge Galactique au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -5011,6 +5021,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -5024,7 +5035,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Galactique en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Galactique en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5066,6 +5077,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -5079,7 +5091,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Galactique en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Galactique en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5794,7 +5806,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Infrastructure.",
+    "description": "Vous devez posséder 1 badge Infrastructure au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5805,7 +5817,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Infrastructure",
+      "label": "Vous devez posséder 1 badge Infrastructure au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -5871,6 +5883,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -5884,7 +5897,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Infrastructure en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Infrastructure en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5926,6 +5939,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -5936,10 +5950,10 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 86,
-     "x": 420,
+     "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Infrastructure en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Infrastructure en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6654,7 +6668,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Jovien.",
+    "description": "Vous devez posséder 1 badge Jovien au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6665,7 +6679,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Jovien",
+      "label": "Vous devez posséder 1 badge Jovien au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -6731,6 +6745,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -6744,7 +6759,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Jovien en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Jovien en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6786,6 +6801,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -6799,7 +6815,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Jovien en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Jovien en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7514,7 +7530,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Mars.",
+    "description": "Vous devez posséder 1 badge Mars au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7525,7 +7541,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Mars",
+      "label": "Vous devez posséder 1 badge Mars au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -7591,6 +7607,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -7604,7 +7621,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Mars en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Mars en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7646,6 +7663,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -7659,7 +7677,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Mars en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Mars en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8374,7 +8392,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Mercure.",
+    "description": "Vous devez posséder 1 badge Mercure au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8385,7 +8403,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Mercure",
+      "label": "Vous devez posséder 1 badge Mercure au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -8451,6 +8469,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -8464,7 +8483,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Mercure en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Mercure en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8506,6 +8525,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -8519,7 +8539,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Mercure en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Mercure en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9226,7 +9246,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Microbe.",
+    "description": "Vous devez posséder 1 badge Microbes au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9237,7 +9257,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Microbe",
+      "label": "Vous devez posséder 1 badge Microbes au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -9269,7 +9289,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Microbe.",
+    "description": "Nécessite 2 badges Microbes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9280,7 +9300,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "tag_min",
-      "label": "Nécessite 2 badges Microbe",
+      "label": "Nécessite 2 badges Microbes",
       "tag": "microbe"
      },
      "valeur": 0,
@@ -9303,6 +9323,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -9316,7 +9337,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Microbe en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Microbe en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9358,6 +9379,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -9371,7 +9393,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Microbe en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Microbe en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10086,7 +10108,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Lune.",
+    "description": "Vous devez posséder 1 badge Lune au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10097,7 +10119,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Lune",
+      "label": "Vous devez posséder 1 badge Lune au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -10163,6 +10185,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -10176,7 +10199,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Lune en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Lune en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10218,6 +10241,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -10231,7 +10255,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Lune en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Lune en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10946,7 +10970,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge différent.",
+    "description": "Vous devez posséder 1 badge différent au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10957,7 +10981,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge différent",
+      "label": "Vous devez posséder 1 badge différent au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -11023,6 +11047,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -11036,7 +11061,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge différent que vous avez en jeu.",
+    "description": "Augmentez votre production pour chaque badge différent que vous avez en jeu.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11078,6 +11103,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -11091,7 +11117,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge différent que vous avez en jeu.",
+    "description": "Diminuez votre production pour chaque badge différent que vous avez en jeu.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11806,7 +11832,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Planétaire.",
+    "description": "Vous devez posséder 1 badge Planétaire au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11817,7 +11843,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Planétaire",
+      "label": "Vous devez posséder 1 badge Planétaire au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -11883,6 +11909,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -11896,7 +11923,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Planétaire en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Planétaire en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11938,6 +11965,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -11951,7 +11979,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Planétaire en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Planétaire en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12666,7 +12694,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Plante.",
+    "description": "Vous devez posséder 1 badge Plante au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12677,7 +12705,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Plante",
+      "label": "Vous devez posséder 1 badge Plante au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -12743,6 +12771,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -12756,7 +12785,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Plante en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Plante en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12798,6 +12827,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -12811,7 +12841,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Plante en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Plante en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13526,7 +13556,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Énergie.",
+    "description": "Vous devez posséder 1 badge Énergie au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13537,7 +13567,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Énergie",
+      "label": "Vous devez posséder 1 badge Énergie au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -13603,6 +13633,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -13616,7 +13647,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Énergie en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Énergie en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13658,6 +13689,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -13671,7 +13703,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Énergie en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Énergie en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14386,7 +14418,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Radioactif.",
+    "description": "Vous devez posséder 1 badge Radioactif au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14397,7 +14429,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Radioactif",
+      "label": "Vous devez posséder 1 badge Radioactif au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -14463,6 +14495,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -14476,7 +14509,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Radioactif en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Radioactif en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14518,6 +14551,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -14531,7 +14565,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Radioactif en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Radioactif en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15238,7 +15272,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Science.",
+    "description": "Vous devez posséder 1 badge Science au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15249,7 +15283,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Science",
+      "label": "Vous devez posséder 1 badge Science au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -15315,6 +15349,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -15328,7 +15363,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Science en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Science en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15370,6 +15405,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -15383,7 +15419,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Science en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Science en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16098,7 +16134,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Espace.",
+    "description": "Vous devez posséder 1 badge Espace au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16109,7 +16145,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Espace",
+      "label": "Vous devez posséder 1 badge Espace au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -16175,6 +16211,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -16188,7 +16225,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Espace en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Espace en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16230,6 +16267,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -16243,7 +16281,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Espace en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Espace en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16958,7 +16996,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Vénus.",
+    "description": "Vous devez posséder 1 badge Vénus au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16969,7 +17007,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Vénus",
+      "label": "Vous devez posséder 1 badge Vénus au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -17035,6 +17073,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -17048,7 +17087,7 @@
      "x": 361,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Vénus en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Vénus en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17090,6 +17129,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -17100,10 +17140,10 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 152,
-     "x": 387,
+     "x": 388,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Vénus en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Vénus en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17818,7 +17858,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus 1 badge Joker.",
+    "description": "Vous devez posséder 1 badge Joker au maximum.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17829,7 +17869,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 badge Joker",
+      "label": "Vous devez posséder 1 badge Joker au maximum",
       "tag": null
      },
      "valeur": 0,
@@ -17895,6 +17935,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "",
       "row": "pos"
      },
      "_tagSrc": true,
@@ -17908,7 +17949,7 @@
      "x": 394,
      "y": 723
     },
-    "description": "Augmentez  pour chaque badge Joker en votre possession.",
+    "description": "Augmentez votre production pour chaque badge Joker en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17950,6 +17991,7 @@
       "n": 1,
       "neg": false,
       "ov": true,
+      "psg": "-",
       "row": "neg"
      },
      "_tagSrc": true,
@@ -17963,7 +18005,7 @@
      "x": 421,
      "y": 723
     },
-    "description": "Diminuez  pour chaque badge Joker en votre possession.",
+    "description": "Diminuez votre production pour chaque badge Joker en votre possession.",
     "effets": [],
     "equilibrage": {
      "echelle": {

@@ -188,6 +188,7 @@ function showStart() {
   var back = document.getElementById("start-back");
   if (back) back.style.display = (typeof aLayers !== "undefined" && Object.keys(aLayers).length > 0) ? "inline-block" : "none";
   document.getElementById("start-screen").style.display = "flex";
+  var ie = document.getElementById("imp-ecarts"); if (ie) ie.remove();   // écarts de texte de la carte importée précédente
 }
 function hideStart() { document.getElementById("start-screen").style.display = "none"; }
 

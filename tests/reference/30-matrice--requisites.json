@@ -198,7 +198,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Nécessite d’avoir au plus 1 plante. Placez une tuile Cité.",
+    "description": "Vous devez posséder 1 plante au maximum. Placez une tuile Cité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -215,7 +215,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir au plus 1 plante",
+      "label": "Vous devez posséder 1 plante au maximum",
       "tag": null
      },
      "valeur": 16,
@@ -900,7 +900,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Nécessite 1 plante. Placez une tuile Cité.",
+    "description": "Nécessite que vous possédiez 1 plante. Placez une tuile Cité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -917,7 +917,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 1 plante",
+      "label": "Nécessite que vous possédiez 1 plante",
       "tag": null
      },
      "valeur": 16,

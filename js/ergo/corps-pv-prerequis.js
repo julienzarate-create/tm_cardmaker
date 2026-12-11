@@ -40,6 +40,8 @@ function relayoutAuto() {
       u.push(autos[i], autos[i + 1]); i += 2;
       // Plusieurs badges après le « / » (« 1 M€ / 3 badges Radioactif ») : ils restent dans le même bloc (session 2, point 81).
       while (i < autos.length && cat(L(autos[i])) === "tags" && cat(L(u[u.length - 1])) === "tags") { u.push(autos[i]); i++; }
+      // Session 4, point 115 : tuiles identiques après le « / » (3 Océans) : même bloc, superposées.
+      while (i < autos.length && cat(L(autos[i])) === "tiles" && cat(L(u[u.length - 1])) === "tiles" && src(L(autos[i])) === src(L(u[u.length - 1]))) { u.push(autos[i]); i++; }
     }
     units.push(u);
   }
@@ -62,7 +64,7 @@ function relayoutAuto() {
       var l = L(id); if (!l) return;
       if (isBarL(l)) { bar = k; delete l._ovPrev; return; }
       var prev = k ? L(u[k - 1]) : null;
-      var ovp = bar >= 0 && k >= bar + 2 && !!prev && !isBarL(prev) && (cat(l) === "tags" || cat(l) === "resources") && !!sameKey(l) && sameKey(l) === sameKey(prev);
+      var ovp = bar >= 0 && k >= bar + 2 && !!prev && !isBarL(prev) && (cat(l) === "tags" || cat(l) === "resources" || cat(l) === "tiles") && !!sameKey(l) && sameKey(l) === sameKey(prev);
       if (ovp) l._ovPrev = true; else delete l._ovPrev;
     });
     u.forEach(function (id, k) {
@@ -212,6 +214,8 @@ function reqDefaultText(box, icons) {
   // Comme sur les cartes officielles : « 5% » + oxygène, « -10°C » + température ; un badge seul n'a pas de chiffre
   // (1 à 3 : icônes répétées, à partir de 4 : chiffre dessiné avec l'icône). Case rouge : « max » devant.
   var isMax = box && src(box) === "max_big";
+  // Pastille « Gen N » seule : pas de « max », la couleur de l'encadré suffit (même longueur en minimum et en maximum, point 126).
+  if (icons.length && icons.every(function (l) { return src(l) === "generation"; })) return "";
   var gp = icons.filter(function (l) { return cat(l) === "globalparameters"; })[0];
   if (gp) return (isMax ? "max " : "") + gpLabel(gp);
   return isMax ? "max" : "";
@@ -221,6 +225,7 @@ function reqHF(l) {
   if (l.type === "production") return 0.85;
   var c = cat(l), s = src(l);
   if (c === "VPs") return 1.08;
+  if (s === "generation") return 1.0;   // pastille Gen N : toute la hauteur de l'encadré, elle dépasse un peu comme les badges
   if (c === "tiles" || c === "globalparameters" || c === "parties" || s === "TR") return s === "venus" ? 1.0 : 1.1;
   return 0.97;
 }
@@ -249,11 +254,13 @@ function arrangeReq() {
   // La case prend exactement la longueur de son contenu (elle s'allonge et se raccourcit).
   // Bouts de l'image (dessinés sans déformation) : 70 px à gauche, 26 px de bord à droite, à l'échelle de la hauteur.
   var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3, gap = (tw && icons.length) ? 6 : 0;
+  var genOnly = !tw && icons.length === 1 && src(icons[0]) === "generation";
   if (!tw && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
+  else if (genOnly) box.width = Math.round(box.height * 2.9);   // « Gen N » : une seule longueur, entre l'ancien minimum et l'ancien maximum
   else box.width = Math.max(Math.round(300 * sc), Math.round(padL + tw + gap + total + padR));
   box.lockedRatio = false;
-  // Sans texte, les icônes sont centrées dans la partie droite de la case.
-  var x = tw ? box.x + box.width - padR - total : box.x + padL + (box.width - padL - padR - total) / 2;
+  // Sans texte, les icônes sont centrées dans la partie droite de la case ; la pastille « Gen N » au milieu de l'encadré.
+  var x = genOnly ? box.x + (box.width - total) / 2 : tw ? box.x + box.width - padR - total : box.x + padL + (box.width - padL - padR - total) / 2;
   icons.forEach(function (l) {
     var op = opOf(l) / 2;
     l.x = Math.round(x + op);

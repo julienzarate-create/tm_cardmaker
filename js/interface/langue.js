@@ -40,7 +40,7 @@ function applyLang() {
   // Sections sidebar
   var sectionMap = {
     'sf': 'sec_file', 'st': 'sec_tags', 'sv': 'sec_vps',
-    'sp': 'sec_parties', 'sr': 'sec_resources', 'sti': 'sec_tiles',
+    'sxt': 'sec_extensions', 'sr': 'sec_resources', 'sti': 'sec_tiles',
     'so': 'sec_tools', 'sq': 'sec_requisites', 'sg': 'sec_global',
     'sm': 'sec_misc', 'stpl': 'sec_templates'
   };

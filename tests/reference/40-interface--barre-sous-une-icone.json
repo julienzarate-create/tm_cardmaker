@@ -49,6 +49,8 @@
    "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
+   "button « − » (Baisse de cette production (signe moins))",
+   "button « + » (Hausse de cette production (signe plus))",
    "button «  » (Autre joueur (fond rouge))",
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
@@ -68,6 +70,7 @@
    "button « − » (Perte : la ressource est retirée (signe moins))",
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",
+   "button « ◉ » (Symbole sur l’icône)",
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "megacredit": [

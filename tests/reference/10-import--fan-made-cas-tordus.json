@@ -108,7 +108,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -150,8 +150,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 308,
-      "x": 320,
+      "width": 312,
+      "x": 314,
       "y": 770
      },
      "id": "dragdropdiv6",
@@ -698,7 +698,7 @@
       "requirement": {
        "amount": 1,
        "kind": "tag_min",
-       "label": "Nécessite 1 badge Science et 1 badge Science",
+       "label": "Nécessite un badge Science et un badge Science",
        "tag": "science"
       },
       "scaling": null,

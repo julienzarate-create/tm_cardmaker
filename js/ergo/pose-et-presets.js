@@ -1,4 +1,53 @@
 "use strict";
+// ---------- Zone active (session 4, point 102) ----------
+// Un clic dans une zone vide de la carte la rend « active », sans rien dessiner : les éléments cliqués ensuite dans la barre
+// de gauche y vont, l'un après l'autre (encadré de prérequis, emplacements des badges, gauche ou droite de la flèche ou des
+// deux-points, pastille PV, zone de la description). Un élément qui n'a pas sa place dans la zone va dans la description.
+// Échap, un autre clic ou la suppression d'un élément remet la zone à zéro. Sans clic : zone de la description.
+E.zone = null;
+function zoneAtPoint(x, y) {
+  if (!vertical()) return null;
+  var rb = reqBoxLayer();
+  if (rb && inReqDrop(rb, x, y)) return { k: "req" };
+  if (inTagZone(x, y)) return { k: "tags" };
+  var bt = BLUE_TOP[E.templateName()];
+  if (bt && y >= bt[0] - 10 && y <= bt[1]) {
+    var best = null;
+    ids().forEach(function (aid) {
+      var a = L(aid); if (!a || cat(a) !== "misc" || (src(a) !== "arrow" && src(a) !== "colon" && src(a) !== "equals")) return;
+      var d = Math.abs(a.y + a.height / 2 - y); if (!best || d < best.d) best = { a: a, d: d };
+    });
+    if (best) return { k: "row", a: uidOf(best.a), s: x < best.a.x + best.a.width / 2 ? "L" : "R" };
+  }
+  if (inVPCircle(x, y)) return { k: "vp" };
+  return { k: "body" };
+}
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") E.zone = null; });
+// Session 4, point 103 : l'encadré de prérequis attrape un élément lâché un peu à côté de lui (il est fin).
+function inReqDrop(box, x, y) { return !!box && x >= box.x - 24 && x <= box.x + box.width + 24 && y >= box.y - 26 && y <= box.y + box.height + 26; }
+function inBoxStrict(b, x, y) { return !!b && x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height; }
+// Boîte de production visée par un dépôt, sauf si l'élément est lâché près de l'encadré de prérequis, hors de la boîte elle-même.
+function dropBoxAt(l, x, y) {
+  if (!canSmart(l) && !isOrL(l)) return null;
+  var pb = prodBoxAt(x, y); if (!pb) return null;
+  if (canReq(l) && !pb._inReq && inReqDrop(reqBoxLayer(), x, y) && !inBoxStrict(pb, x, y)) return null;
+  return pb;
+}
+// Rangée d'action / d'effet de la zone active : l'élément cliqué se range du bon côté de la flèche.
+function zoneRowPlace(id, layer, z) {
+  var a = zoneOwner(z.a); if (!a || !L(idOf(a))) return false;
+  if (!canSmart(layer) && !isOrL(layer) && layer.type !== "production") return false;
+  if (layer.type === "block" && canSmart(layer)) ensureSm(layer);
+  if (!layer.width) layer.width = 80; if (!layer.height) layer.height = 80;
+  if (layer.type === "block" && canSmart(layer)) layer.width = smartWidth(layer);
+  layer.y = Math.round(a.y + a.height / 2 - layer.height / 2);
+  layer.x = Math.round(z.s === "L" ? a.x - layer.width - 6 - (z.n || 0) : a.x + a.width + 6 + (z.n || 0));
+  z.n = (z.n || 0) + 2;   // l'élément suivant arrive juste après (la rangée se remet en ordre ensuite)
+  layer._auto = false; layer._zone = { k: z.a, s: z.s };
+  if (z.s === "R") layer._rowA = z.a;
+  E.layoutTopRows(); E.refreshTexts(); E.layoutTopRows(); fixDescription();
+  return true;
+}
 // ---------- Crochets appelés par l'éditeur ----------
 // Aimant coupé : une icône cliquée dans la barre latérale arrive au milieu de la zone grise (en cascade), sans rien ranger.
 function magnetPlace(id, layer, b) {
@@ -20,6 +69,15 @@ E.afterAddBlock = function (id, layer, b) {
   if (E.quiet || !b) return;
   if (magnetOff() && vertical() && magnetPlace(id, layer, b)) return;
   var prevSel = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null;
+  // Zone active (point 102) : seulement quand rien n'est sélectionné (un élément sélectionné garde la main).
+  var zn = !prevSel && !E.dropping && vertical() ? E.zone : null;
+  if (zn && zn.k === "row" && BLUE_TOP[E.templateName()] && !(b.putUnder === "misc" && (b.src === "arrow" || b.src === "colon" || b.src === "asterisc")) && zoneRowPlace(id, layer, zn)) return;
+  if (zn && zn.k === "vp" && canSmart(layer) && vpLayer()) { if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; } }
+  if (zn && zn.k === "tags" && b.putUnder === "tags") { var kz = freeTagSlot(id); if (kz >= 0) { putTagInSlot(layer, kz); fixDescription(); return; } }
+  if (zn && zn.k === "body" && b.putUnder === "tags" && tagMode !== "body") {
+    layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL;
+    placeInBody(id); fixDescription(); E.refreshTexts(); return;
+  }
   // « / » cliqué juste après une boîte de production (ou une de ses icônes) : il va dans la boîte (point 5).
   if (b.putUnder === "misc" && b.src === "bar" && vertical() && !E.dropping) {
     var sbox = prevSel ? (prevSel.type === "production" ? prevSel : boxOf(prevSel)) : null;
@@ -32,7 +90,7 @@ E.afterAddBlock = function (id, layer, b) {
     if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
   }
   // Prérequis : clic sur une icône juste après avoir choisi un prérequis (ou une de ses icônes), ou mode « Prérequis » du panneau.
-  if (canReq(layer) && vertical() && !E.dropping && (clickMode(b.putUnder) === "req" || (prevSel && (prevSel._inReq || (cat(prevSel) === "requisites" && src(prevSel) !== "normal") || prevSel.role === "req")))) {
+  if (canReq(layer) && vertical() && !E.dropping && (clickMode(b.putUnder) === "req" || (zn && zn.k === "req") || (prevSel && (prevSel._inReq || (cat(prevSel) === "requisites" && src(prevSel) !== "normal") || prevSel.role === "req")))) {
     if (!reqBoxLayer()) { E.quiet = true; addBlock(idxOf("requisites", "min_medium")); E.quiet = false; E.afterAddBlockCore(lastLayerIdCore(), L(lastLayerIdCore()), blockList[idxOf("requisites", "min_medium")]); }
     if (canSmart(layer)) ensureSm(layer);
     putInReq(id); E.refreshTexts(); fixDescription(); return;
@@ -44,11 +102,12 @@ E.afterAddBlock = function (id, layer, b) {
     var pid = idOf(prevSel); removeLayer(pid); E.layoutTopRows(); E.refreshTexts(); fixDescription(); return;
   }
   // Une boîte de production (ou une de ses icônes) est sélectionnée : la ressource va dedans, même dans une rangée du haut.
-  if (canSmart(layer) && prevSel && !E.dropping && vertical()) {
+  // Session 4 : un « OU » y va aussi (point 116) ; l'icône suivante reprend le signe de celle sélectionnée (point 113).
+  if ((canSmart(layer) || isOrL(layer)) && prevSel && !E.dropping && vertical()) {
     var pbox0 = prevSel.type === "production" ? prevSel : boxOf(prevSel);
     if (pbox0) {
-      ensureSm(layer); if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
-      joinProd(id, pbox0, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos");
+      if (canSmart(layer)) ensureSm(layer); if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
+      joinProd(id, pbox0, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos", prevSel.type === "production" || isOrL(prevSel) ? undefined : prodSign(prevSel));
       E.refreshTexts(); if (topRowOf(pbox0)) E.layoutTopRows(); fixDescription(); return;
     }
   }
@@ -73,7 +132,7 @@ E.afterAddBlock = function (id, layer, b) {
     var pbox = prevSel ? (prevSel.type === "production" ? prevSel : boxOf(prevSel)) : null;
     if (pbox && !E.dropping && vertical()) {
       if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
-      joinProd(id, pbox, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos");
+      joinProd(id, pbox, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos", prevSel.type === "production" || isOrL(prevSel) ? undefined : prodSign(prevSel));
       E.refreshTexts(); fixDescription(); return;
     }
   }
@@ -134,22 +193,22 @@ E.afterDrop = function (id, layer, x, y) {
   if (magnetOff()) { E.hover = null; if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer._auto = false; } return; }   // aimant coupé : l'icône reste où on la lâche
   var c = cat(layer);
   E.hover = null;
-  if (c === "VPs" && !(canReq(layer) && inBox(reqBoxLayer(), x, y))) return;
+  if (c === "VPs" && !(canReq(layer) && inReqDrop(reqBoxLayer(), x, y))) return;
   if (c === "misc" && src(layer) === "bar" && prodBoxAt(x, y)) { var bx0 = prodBoxAt(x, y); slashInto(bx0, rowAt(bx0, y), id); E.refreshTexts(); fixDescription(); return; }
   if (c === "misc" && src(layer) === "asterisc") { attachAsterisk(id, nearestIcon(x, y, id), true); E.refreshTexts(); fixDescription(); return; }
   if (canSmart(layer) && inVPCircle(x, y) && !inBox(reqBoxLayer(), x, y) && !prodBoxAt(x, y)) { setInVP(id); E.refreshTexts(); fixDescription(); return; }
-  var pb = canSmart(layer) ? prodBoxAt(x, y) : null;
+  var pb = dropBoxAt(layer, x, y);
   // Case d'un lien (« / », flèche, deux-points, « = », « OU ») : l'icône y est rangée (session 3, points 87-88).
-  if (!pb && !(canReq(layer) && inBox(reqBoxLayer(), x, y)) && !(c === "tags" && inTagZone(x, y)) && zoneItem(layer)) {
+  if (!pb && !(canReq(layer) && inReqDrop(reqBoxLayer(), x, y)) && !(c === "tags" && inTagZone(x, y)) && zoneItem(layer)) {
     if (c === "tags" && !layer._defW) { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
     ensureSm(layer);
     if (zoneDrop(id, x, y)) { E.refreshTexts(); fixDescription(); return; }
   }
   if (pb) {
-    // Lâchée en haut de la boîte : baisse de production ; en bas : hausse.
+    // Lâchée en haut de la boîte : ligne du haut ; en bas : ligne du bas (le signe se règle avec − / +, point 113).
     if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
     joinProd(id, pb, rowAt(pb, y));
-  } else if (canReq(layer) && inBox(reqBoxLayer(), x, y)) {
+  } else if (canReq(layer) && inReqDrop(reqBoxLayer(), x, y)) {
     putInReq(id);
     if (c === "VPs") handleVPChange(true);
     // L'icône déposée dans l'encadré est sélectionnée : sa barre ◀ ▶ apparaît tout de suite (point 14).
@@ -214,8 +273,9 @@ E.afterMove = function (id) {
     if (l._inVP) { delete l._inVP; l.height = Math.max(l.height, 60); l.width = smartWidth(l); }
   }
   if (isOrL(l) && !(typeof resizeHandle !== "undefined" && resizeHandle) && BLUE_TOP[E.templateName()] && orDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
-  var pb = canSmart(l) ? prodBoxAt(cx, cy) : null;
-  if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && !(canReq(l) && inBox(rb, cx, cy)) && !(cat(l) === "tags" && inTagZone(cx, cy)) && zoneItem(l) && !boxOf(l)) {
+  var pb = dropBoxAt(l, cx, cy);
+  if (pb && boxOf(l) !== pb && canReq(l) && inReqDrop(rb, cx, cy) && !inBoxStrict(pb, cx, cy)) pb = null;
+  if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && !(canReq(l) && inReqDrop(rb, cx, cy)) && !(cat(l) === "tags" && inTagZone(cx, cy)) && zoneItem(l) && !boxOf(l)) {
     if (zoneDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
   }
   if (pb && boxOf(l) === pb) {
@@ -225,7 +285,7 @@ E.afterMove = function (id) {
     if (pb._inReq) arrangeReq();
   } else if (pb) { joinProd(id, pb, rowAt(pb, cy)); perFromDrop(pb, l, r); arrangeProd(pb); }
   else if (boxOf(l)) leaveProd(l);
-  else if (canReq(l) && inBox(rb, cx, cy)) putInReq(id);
+  else if (canReq(l) && inReqDrop(rb, cx, cy)) putInReq(id);
   else if (cat(l) === "tags" && inTagZone(cx, cy)) { var k = freeTagSlot(id); if (k >= 0) putTagInSlot(l, k); }
   else if (l._inReq) { l._inReq = false; arrangeReq(); }
   if (cat(l) === "VPs") { E.layoutFlavor(); }
@@ -240,6 +300,7 @@ E.afterMove = function (id) {
 };
 E.afterDelete = function () {
   if (E.quiet) return;
+  E.zone = null;
   // Boîte supprimée : ses icônes partent avec elle. Icône supprimée : la boîte se recale.
   var sids = {};
   ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid) sids[b._sid] = b; });

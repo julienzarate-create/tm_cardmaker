@@ -230,7 +230,7 @@ function currentCardText() {
       if (l._sm) {
         // Une seule icône peut en représenter plusieurs (dessinées répétées, ou chiffre + icône).
         extra += ', quantité ' + (l._sm.v !== undefined && bl.putUnder === 'globalparameters' && l._inReq ? l._sm.v : (l._sm.n || 1));
-        if (l._sm.g) extra += ', dans une boîte de production (' + (l._sm.row === 'neg' ? 'baisse' : 'hausse') + ')';
+        if (l._sm.g) extra += ', dans une boîte de production (' + ((typeof prodNeg === 'function' ? prodNeg(l) : l._sm.row === 'neg') ? 'baisse' : 'hausse') + ')';
         if (l._sm.neg && !l._sm.g) extra += ', perte';
       }
       if (l.obg) extra += ', autre joueur';
