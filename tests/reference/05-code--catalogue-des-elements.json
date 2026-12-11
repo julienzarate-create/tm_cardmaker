@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "anciennesClesPerdues": [],
+  "anciensNumeros": "181 clés, empreinte f92b25fe5e74",
+  "anciensNumerosPerdus": [],
+  "boutonsSansNom": [],
+  "clesEnDouble": [],
+  "fondsAutreJoueurInconnus": [],
+  "imagesAbsentes": [],
+  "nombreDeFiches": 181,
+  "nonReconnusALImport": [],
+  "sousDossiersSansBouton": []
+ }
+}

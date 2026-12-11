@@ -107,7 +107,7 @@ function userImageLoaded() {
               newLayers[jj].type = "embedded";
             }
           }
-          loadFrom(newLayers, false, _isNativeFork);
+          loadFrom(newLayers, false, _isNativeFork ? "natif" : undefined);
           projectLoad = false;
           setTimeout(drawProject, 100);
         } catch(err) {

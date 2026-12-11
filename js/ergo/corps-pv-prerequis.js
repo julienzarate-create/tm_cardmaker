@@ -171,7 +171,7 @@ function inTagZone(x, y) { return vertical() && y < 195 && x > 390; }
 function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; }
 function inBox(box, x, y) { return box && x >= box.x - 10 && x <= box.x + box.width + 10 && y >= box.y - 10 && y <= box.y + box.height + 10; }
 var REQ_CATS = { tags: 1, resources: 1, globalparameters: 1, tiles: 1, parties: 1 };
-var REQ_MISC = { chairman: 1, delegate: 1, party_leader: 1 };
+var REQ_MISC = Catalogue.table("req", ["misc"]);   // symboles Divers acceptés dans l'encadré de prérequis (champ « req » des fiches)
 // Ce qui peut aller dans la case de prérequis : badges, ressources, tuiles, paramètres, partis, président, chefs de parti, boîte de production.
 var REQ_VP = { blank: 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, VPnegative: 1 };
 function canReq(l) {

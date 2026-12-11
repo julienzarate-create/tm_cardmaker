@@ -2,10 +2,9 @@
 // ---------- Équilibrage en direct (lot 7) : la carte lue icône par icône pour le calcul local du barème ----------
 // Produit l'entrée de TMBalance.compute() : { kind, cost, tags, items, requirement, scaling, engine }.
 // Rien d'IA : les icônes posées donnent les éléments du barème ; ce qui n'y est pas est signalé (valeur 0).
-var BAL_RES = { megacredit: "megacredits", steel: "steel", titanium: "titanium", plant: "plants", power: "energy", heat: "heat", power_heat: "energy",
-  card: "card", TR: "tr", animal: "animal", microbe: "microbe", floater: "floater", delegate: "delegate" };
-var BAL_TILE = { ocean: "ocean", greenery: "greenery", greenery_no_O2: "greenery", city: "city", "off-world_city": "space_city",
-  colony: "colony", colony_tile: "colony", trade: "free_trade", city_or_special: "special_tile", special: "special_tile", special_antenna: "special_tile" };
+// Ligne du barème de chaque élément : champ « bareme » des fiches du catalogue (js/catalogue.js).
+var BAL_RES = Catalogue.table("bareme", ["resources", "misc"]);   // { steel: "steel", plant: "plants", … }
+var BAL_TILE = Catalogue.table("bareme", ["tiles"]);              // { ocean: "ocean", … }
 function balKind() {
   var t = E.templateName() || "";
   if (/^red/.test(t)) return "event";

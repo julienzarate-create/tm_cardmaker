@@ -48,7 +48,7 @@
       "y": 92
      },
      "id": "dragdropdiv2",
-     "nom": "No Requirement"
+     "nom": "Sans prérequis"
     },
     {
      "calque": {
@@ -185,44 +185,38 @@
      "calque": {
       "_appliedPreset": "Standard",
       "_hidePresetMenu": true,
-      "_vpSrc": "4",
       "height": 223,
-      "iNum": 86,
+      "iNum": 88,
       "locked": true,
       "name": "",
       "obg": false,
       "obgSize": 2,
-      "params": "allimages allpreset",
+      "params": "allimages vp_otherbg allpreset",
       "type": "block",
       "width": 223,
       "x": 542,
       "y": 836
      },
      "id": "dragdropdiv9",
-     "nom": "4 VP"
+     "nom": "Fond PV"
     },
     {
      "calque": {
       "_appliedPreset": "Positif",
-      "_bodyHeight": 120,
-      "_bodyWidth": 142,
       "_hidePresetMenu": true,
-      "_tileSrc": "trade",
       "_vpSrc": "1",
       "height": 223,
-      "iNum": 80,
+      "iNum": 82,
       "locked": true,
       "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tiles_colony_otherbg allpreset",
+      "params": "allimages allpreset",
       "type": "block",
       "width": 223,
       "x": 542,
       "y": 836
      },
      "id": "dragdropdiv10",
-     "nom": "Trade"
+     "nom": "1 PV"
     },
     {
      "calque": {
@@ -254,7 +248,7 @@
       "y": 679
      },
      "id": "dragdropdiv11",
-     "nom": "Plant"
+     "nom": "Plante"
     },
     {
      "calque": {
@@ -280,7 +274,7 @@
       "y": 67
      },
      "id": "dragdropdiv12",
-     "nom": "Plant"
+     "nom": "Plante"
     }
    ]
   },

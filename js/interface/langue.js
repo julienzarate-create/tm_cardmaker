@@ -300,90 +300,7 @@ function applyLangToDefaultTexts() {
 }
 
 function applyLangToBlockList() {
-  // Mapping src -> clé i18n
-  var srcToKey = {
-    'arrow': 'bl_arrow', 'asterisc': 'bl_asterisk', 'bar': 'bl_slash',
-    'chairman': 'bl_chairman', 'delegate': 'bl_delegate', 'influence': 'bl_influence',
-    'party_leader': 'bl_party_leader', 'corp_tag_holder': 'bl_tag_holder',
-    'effect': 'bl_effect_bg', 'megacredit': 'bl_megacredit',
-    'max_big': 'bl_max_req', 'min_medium': 'bl_min_req', 'normal': 'bl_no_req',
-    'blank': 'bl_vp_bg', 'VPnegative': 'bl_vp_neg', 'n_for': 'bl_vp_nfor'
-  };
-  // Tags src -> FR name
-  var tagNames = {
-    fr: { animal:'Animal', building:'Construction', city:'Cité', earth:'Terre', event:'Événement',
-          galactic:'Galactique', infrastructure:'Infrastructure', jovian:'Jovien', mars:'Mars',
-          microbe:'Microbe', moon:'Lune', planetary:'Planète', plant:'Plante', power:'Énergie',
-          radioactive:'Radioactif', science:'Science', space:'Espace', venus:'Vénus',
-          wild:'Joker', multitag:'Badge différent', mercury:'Mercure' },
-    en: { animal:'Animal', building:'Building', city:'City', earth:'Earth', event:'Event',
-          galactic:'Galactic', infrastructure:'Infrastructure', jovian:'Jovian', mars:'Mars',
-          microbe:'Microbe', moon:'Moon', planetary:'Planetary', plant:'Plant', power:'Power',
-          radioactive:'Radioactive', science:'Science', space:'Space', venus:'Venus',
-          wild:'Wild', multitag:'Multitag', mercury:'Mercury' }
-  };
-  var resNames = {
-    fr: { animal:'Animal', card:'Carte', data:'Data', fighter:'Fighter', floater:'Flotteur',
-          heat:'Chaleur', microbe:'Microbe', plant:'Plante', power:'Énergie',
-          radiation:'Radiation', science:'Science', steel:'Acier', titanium:'Titane',
-          TR:'NT', wild:'Joker', asteroid:'Astéroïde', ore:'Minerai',
-          card_corp:'Carte Corporation', card_prelude:'Carte Prélude',
-          disease:'Maladie', graphene:'Graphène', power_heat:'Énergie ou chaleur', diverse:'Types différents', hydroelectric:'Hydroélectrique', cathedral:'Cathédrale' },
-    en: { animal:'Animal', card:'Card', data:'Data', fighter:'Fighter', floater:'Floater',
-          heat:'Heat', microbe:'Microbe', plant:'Plant', power:'Power',
-          radiation:'Radiation', science:'Science', steel:'Steel', titanium:'Titanium',
-          TR:'TR', wild:'Wild', asteroid:'Asteroid', ore:'Ore',
-          card_corp:'Corporation card', card_prelude:'Prelude card',
-          disease:'Disease', graphene:'Graphene', power_heat:'Power or heat', diverse:'Different types', hydroelectric:'Hydroelectric', cathedral:'Cathedral' }
-  };
-  var tileNames = {
-    fr: { city:'Cité', colony:'Colonie', empty:'Vide', greenery_no_O2:'Forêt sans O₂',
-          greenery:'Forêt', ocean:'Océan', 'off-world_city':'Cité hors-monde',
-          special:'Spéciale', special_antenna:'Antenne', trade:'Commerce',
-          sp_bio_fertilizer:'Usine de bio-engrais', sp_capital:'Capitale', sp_commercial_district:'Quartier commercial', sp_ecological_zone:'Zone écologique', sp_industrial_center:'Centre industriel', sp_lava_flows:'Fleuves de lave', sp_natural_preserve:'Préservation de la nature', sp_crater:'Cratère', sp_mining_area:'Carrière', sp_mohole_area:'Zone de Mohole', sp_nuclear_zone:'Zone nucléaire', sp_ocean_farm:'Ferme océanique', sp_ocean_sanctuary:'Sanctuaire océanique', sp_oceanic_city:'Cité océanique', sp_solar_farm:'Ferme solaire', sp_restricted_area:'Zone interdite', sp_erosion:'Érosion', sp_dust_storm:'Tempête',
-          mars_space:'Case de Mars', mars_space_group3:'Groupe de 3 cases', colony_tile:'Tuile colonie', city_or_special:'Cité ou spéciale', any_tile:'Tuile ?' },
-    en: { city:'City', colony:'Colony', empty:'Empty', greenery_no_O2:'Greenery no O₂',
-          greenery:'Greenery', ocean:'Ocean', 'off-world_city':'Off-world city',
-          special:'Special', special_antenna:'Antenna', trade:'Trade',
-          sp_bio_fertilizer:'Bio-fertilizer facility', sp_capital:'Capital', sp_commercial_district:'Commercial district', sp_ecological_zone:'Ecological zone', sp_industrial_center:'Industrial center', sp_lava_flows:'Lava flows', sp_natural_preserve:'Natural preserve', sp_crater:'Crater', sp_mining_area:'Mining area', sp_mohole_area:'Mohole area', sp_nuclear_zone:'Nuclear zone', sp_ocean_farm:'Ocean farm', sp_ocean_sanctuary:'Ocean sanctuary', sp_oceanic_city:'Oceanic city', sp_solar_farm:'Solar farm', sp_restricted_area:'Restricted area', sp_erosion:'Erosion', sp_dust_storm:'Dust storm',
-          mars_space:'Mars space', mars_space_group3:'3-space group', colony_tile:'Colony tile', city_or_special:'City or special', any_tile:'Tile ?' }
-  };
-  var partyNames = {
-    fr: { bureacrats:'Bureaucrates', centrists:'Centristes', empower:'Émancipateurs',
-          greens:'Verts', kelvinists:'Kelvinistes', mars_first:'Priorité Mars',
-          populists:'Populistes', reds:'Rouges', scientists:'Scientifiques',
-          spome:'Spome', transhumanists:'Transhumanistes', unity:'Unitaires' },
-    en: { bureacrats:'Bureaucrats', centrists:'Centrists', empower:'Empower',
-          greens:'Greens', kelvinists:'Kelvinists', mars_first:'Mars First',
-          populists:'Populists', reds:'Reds', scientists:'Scientists',
-          spome:'Spome', transhumanists:'Transhumanists', unity:'Unity' }
-  };
-  var gpNames = {
-    fr: { oxygen:'Oxygène', temperature:'Température', venus:'Vénus' },
-    en: { oxygen:'Oxygen', temperature:'Temperature', venus:'Venus' }
-  };
-  var tplNames = {
-    fr: { green_normal:'Carte Verte', green_small_bottom:'Verte Petit bas', green_big_bottom:'Verte Grand bas',
-          blue_normal:'Carte Bleue', blue_big_bottom:'Bleue Grand bas', blue_big_top:'Bleue Grand haut',
-          red_normal:'Carte Rouge', red_small_bottom:'Rouge Petit bas',
-          prelude:'Prélude', corporation:'Corporation' },
-    en: { green_normal:'Green Card', green_small_bottom:'Green Small Bottom', green_big_bottom:'Green Big Bottom',
-          blue_normal:'Blue Card', blue_big_bottom:'Blue Big Bottom', blue_big_top:'Blue Big Top',
-          red_normal:'Red Card', red_small_bottom:'Red Small Bottom',
-          prelude:'Prelude', corporation:'Corporation' }
-  };
-  var miscNames = {
-    fr: { megacredit:'M€', arrow:'Action', asterisc:'Astérisque', bar:'Slash',
-          chairman:'Président', colon:'Deux-points', delegate:'Délégué', influence:'Influence',
-          party_leader:'Chef de parti', corp_tag_holder:'Support badge', effect:'Effet (fond)',
-          plus_minus:'Plus ou moins', milestone:'Jalon', red_cross:'Croix rouge', swap_arrows:'Échange', equals:'Égal', or:'OU', award:'Récompense' },
-    en: { megacredit:'M€', arrow:'Action', asterisc:'Asterisk', bar:'Slash',
-          chairman:'Chairman', colon:'Colon', delegate:'Delegate', influence:'Influence',
-          party_leader:'Party Leader', corp_tag_holder:'Tag Holder', effect:'Effect (bg)',
-          plus_minus:'Plus or minus', milestone:'Milestone', red_cross:'Red cross', swap_arrows:'Swap', equals:'Equals', or:'OR', award:'Award' }
-  };
-
-  var allNameMaps = [tagNames, resNames, tileNames, partyNames, gpNames, tplNames, miscNames];
+  // Les noms des boutons (fr, en) sont écrits dans les fiches du catalogue (js/catalogue.js).
   Object.keys(SUB_FOLDER_TITLES).forEach(function (k) {
     var fb = document.getElementById("sbfolder-" + k);
     if (fb) fb.getElementsByClassName("sb-folder-title")[0].innerText = _subFolderTitle(k);
@@ -395,18 +312,7 @@ function applyLangToBlockList() {
     if (bl.hidden) continue;
     var newName = null;
 
-    // Chercher dans les maps
-    for (var m = 0; m < allNameMaps.length; m++) {
-      if (allNameMaps[m][LANG] && allNameMaps[m][LANG][bl.src] !== undefined) {
-        newName = allNameMaps[m][LANG][bl.src];
-        break;
-      }
-    }
-    // Libellés traduits par clé (prérequis, fond PV, -PV, / PV, symboles) : restaient en anglais.
-    if (newName === null && srcToKey[bl.src] && ["misc", "requisites", "VPs"].indexOf(bl.putUnder) !== -1) newName = t(srcToKey[bl.src]);
-    // VPs numérotés
-    var vpNumMap = {'1_for':'1 PV/', '1':'1 PV', '2_for':'2 PV/', '2':'2 PV', '3':'3 PV', '4':'4 PV', '5':'5 PV'};
-    if (bl.putUnder === 'VPs' && vpNumMap[bl.src]) newName = vpNumMap[bl.src];
+    if (bl.fr !== undefined) newName = bl[LANG] !== undefined ? bl[LANG] : bl.fr;
 
     if (newName !== null) {
       bl.text = newName;

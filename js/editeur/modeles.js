@@ -220,12 +220,12 @@ function applyTemplateLocks(templateName, keepUser) {
     red_small_bottom:  function(lyr) { return _isCardDescription(lyr); },
     // Prélude : seul Card description déverrouillé
     prelude:           function(lyr) { return _isCardDescription(lyr); },
-    // Bleues : Card description + flèche Action (iNum:13) + texte effet/action
+    // Bleues : Card description + flèche Action + texte effet/action
     blue_normal:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_bottom:   function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_top:      function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
-    // Corporation : Card description + Support badge (iNum:95) + Boîte d'effets + Effet fond (iNum:96) + E F F E C T
-    corporation:       function(lyr) { return _isCardDescription(lyr) || lyr.iNum === 95 || lyr.type === "effect" || lyr.iNum === 96 || _isEffectText(lyr); },
+    // Corporation : Card description + Support badge + Boîte d'effets + Effet fond + E F F E C T
+    corporation:       function(lyr) { return _isCardDescription(lyr) || _isBlock(lyr, "misc/corp_tag_holder") || lyr.type === "effect" || _isBlock(lyr, "misc/effect") || _isEffectText(lyr); },
   };
   var rule = unlockRules[templateName] || function() { return false; };
   var layerDivs = document.getElementsByClassName("divRec");
@@ -253,8 +253,9 @@ function _isCardDescription(lyr) {
     lyr.data.indexOf("Description de carte") === 0
   );
 }
+function _isBlock(lyr, cle) { return lyr.type === "block" && lyr.iNum === Catalogue.numero(cle); }
 function _isActionArrow(lyr) {
-  return lyr.type === "block" && lyr.iNum === 13;
+  return _isBlock(lyr, "misc/arrow");
 }
 function _isEffectActionText(lyr) {
   return lyr.type === "text" && lyr.data && (

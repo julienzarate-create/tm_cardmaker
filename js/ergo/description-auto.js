@@ -3,24 +3,14 @@
 // DESCRIPTION AUTOMATIQUE (sans IA, rien n'est envoyé) : le site lit les icônes et écrit le texte
 // avec les tournures officielles françaises. Le texte se met à jour tout seul tant qu'on ne l'a pas modifié.
 // ============================================================
-var RES_FR = { megacredit: ["M€", "M€"], steel: ["acier", "aciers"], titanium: ["titane", "titanes"], plant: ["plante", "plantes"],
-  power: ["énergie", "énergies"], heat: ["chaleur", "chaleurs"], card: ["carte", "cartes"], animal: ["animal", "animaux"],
-  microbe: ["microbe", "microbes"], floater: ["flotteur", "flotteurs"], science: ["ressource Science", "ressources Science"],
-  fighter: ["chasseur", "chasseurs"], data: ["donnée", "données"], asteroid: ["astéroïde", "astéroïdes"],
-  radiation: ["radiation", "radiations"], ore: ["minerai", "minerais"], wild: ["ressource standard", "ressources standard"], TR: ["NT", "NT"],
-  // Session 2, points 33 à 41 (formulations officielles : nom nu, seul « ressource Science » garde le mot ressource)
-  disease: ["maladie", "maladies"], graphene: ["graphène", "graphènes"], power_heat: ["énergie ou chaleur", "énergies ou chaleurs"],
-  diverse: ["type de ressource différente", "types de ressources différentes"], hydroelectric: ["ressource hydroélectrique", "ressources hydroélectriques"],
-  cathedral: ["Cathédrale", "Cathédrales"] };
-var PROD_OF = { megacredit: "de M€", steel: "d’acier", titanium: "de titane", plant: "de plantes", power: "d’énergie", heat: "de chaleur", power_heat: "d’énergie ou de chaleur" };
-var CARD_RES = { animal: 1, microbe: 1, floater: 1, science: 1, fighter: 1, data: 1, asteroid: 1, radiation: 1, ore: 1, disease: 1, graphene: 1, hydroelectric: 1 };
-var RES_FEM = { science: 1, data: 1, radiation: 1, disease: 1, hydroelectric: 1, card: 1, plant: 1, heat: 1, power: 1, power_heat: 1, wild: 1, diverse: 1, cathedral: 1 };
-var TAG_FR = { building: "Construction", space: "Espace", science: "Science", power: "Énergie", earth: "Terre", jovian: "Jovien",
-  venus: "Vénus", plant: "Plante", microbe: "Microbe", animal: "Animal", city: "Cité", event: "Événement", mars: "Mars", moon: "Lune",
-  wild: "Joker", galactic: "Galactique", infrastructure: "Infrastructure", mercury: "Mercure", radioactive: "Radioactif", planetary: "Planétaire" };
-var TILE_FR = { city: "Cité", greenery: "Forêt", greenery_no_O2: "Forêt", ocean: "Océan", "off-world_city": "Cité" };
-var PARTY_FR = { reds: "Rouges", greens: "Verts", scientists: "Scientifiques", unity: "Unité", mars_first: "Mars d’abord", kelvinists: "Kelvinistes",
-  bureacrats: "Bureaucrates", centrists: "Centristes", empower: "Empower", populists: "Populistes", spome: "Spome", transhumanists: "Transhumanistes" };
+// Mots de la description automatique : lus dans les fiches du catalogue (js/catalogue.js), champs mot, prod, surCarte, fem.
+var RES_FR = Catalogue.table("mot", ["resources", "misc"]);     // { steel: ["acier", "aciers"], … }
+var PROD_OF = Catalogue.table("prod", ["resources", "misc"]);   // { steel: "d’acier", … }
+var CARD_RES = Catalogue.table("surCarte", ["resources"]);      // ressources posées sur les cartes
+var RES_FEM = Catalogue.table("fem", ["resources"]);            // mots féminins
+var TAG_FR = Catalogue.table("mot", ["tags"]);                  // { building: "Construction", … }
+var TILE_FR = Catalogue.table("mot", ["tiles"]);                // { city: "Cité", … }
+var PARTY_FR = Catalogue.table("mot", ["parties"]);             // { reds: "Rouges", … }
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 function low(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
 function joinFr(list, word) { list = list.filter(Boolean); if (list.length < 2) return list[0] || ""; return list.slice(0, -1).join(", ") + " " + (word || "et") + " " + list[list.length - 1]; }

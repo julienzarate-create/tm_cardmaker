@@ -1,0 +1,289 @@
+"use strict";
+// ============================================================
+// CATALOGUE DES ÉLÉMENTS — une fiche par élément du site (image posable sur une carte)
+// ============================================================
+// TOUT ce que le site sait d'un élément est écrit ici, sur UNE ligne. Les autres fichiers ne font que lire ces fiches.
+// Pour ajouter un élément : déposer son image dans le dossier de sa rubrique (ex. resources/acier.png), ajouter sa
+// fiche dans la bonne rubrique ci-dessous, puis lancer « node tests/outils/version.js » et « node tests/lancer.js ».
+//
+//   putUnder + src  dossier de l'image + nom du fichier sans « .png ». Les deux ensemble forment la CLÉ de l'élément
+//                   (ex. "resources/steel"). Les projets sauvegardés retrouvent leurs éléments par cette clé :
+//                   ne jamais renommer une clé (ou alors ajouter l'ancienne dans ANCIENNES_CLES, en bas de ce fichier).
+//   fr, en          nom du bouton dans la barre de gauche (français, anglais)
+//   text            nom fixe (éléments sans traduction) ; pour un fond caché : son identifiant
+//   ia              description donnée à Claude pour reconnaître l'élément à l'import d'une carte
+//   mot             mot employé dans la description automatique : ["singulier", "pluriel"] pour une ressource,
+//                   "Nom" pour un badge, une tuile ou un parti
+//   prod            suite de « production … » (ex. "d’acier") : ressource qui peut aller dans une boîte de production
+//   surCarte        1 = ressource qui se pose sur les cartes (« Ajoutez 1 animal sur cette carte »)
+//   fem             1 = mot féminin (accords : « utilisées », « chacune »)
+//   bareme          ligne du barème d'équilibrage qui donne sa valeur en M€
+//   qte             1 = symbole de la rubrique Divers qui se compte (1, 2, 3… avec la barre ◀ n ▶)
+//   req             1 = symbole de la rubrique Divers accepté dans l'encadré de prérequis
+//   otherbg         fond rouge « autre joueur » à utiliser (identifiant d'un fond caché)
+//   menuSection     rubrique de la barre de gauche, si ce n'est pas celle du dossier de l'image
+//   folderOwner     ce bouton porte le petit « +N » qui ouvre le sous-dossier de ce nom
+//   folder          élément rangé dans ce sous-dossier
+//   hidden, noMenu  pas de bouton dans la barre de gauche
+//   defW, defH      taille de départ (sinon : taille standard de la rubrique)
+//   extPos          place fixe d'une icône d'extension ; ca… : réglages des assets perso
+//
+// L'ordre des fiches est l'ordre des boutons dans chaque rubrique de la barre de gauche.
+var CATALOGUE = [
+  {putUnder:"templates", src:"green_normal", fr:"Carte Verte", en:"Green Card"},
+  {putUnder:"templates", src:"green_small_bottom", fr:"Verte Petit bas", en:"Green Small Bottom"},
+  {putUnder:"templates", src:"green_big_bottom", fr:"Verte Grand bas", en:"Green Big Bottom"},
+  {putUnder:"templates", src:"blue_normal", fr:"Carte Bleue", en:"Blue Card"},
+  {putUnder:"templates", src:"blue_big_bottom", fr:"Bleue Grand bas", en:"Blue Big Bottom"},
+  {putUnder:"templates", src:"blue_big_top", fr:"Bleue Grand haut", en:"Blue Big Top"},
+  {putUnder:"templates", src:"red_normal", fr:"Carte Rouge", en:"Red Card"},
+  {putUnder:"templates", src:"red_small_bottom", fr:"Rouge Petit bas", en:"Red Small Bottom"},
+  {putUnder:"globalparameters", src:"oxygen", fr:"Oxygène", en:"Oxygen", ia:"oxygène"},
+  {putUnder:"globalparameters", src:"temperature", fr:"Température", en:"Temperature", ia:"température"},
+  {putUnder:"globalparameters", src:"venus", fr:"Vénus", en:"Venus", ia:"Vénus"},
+  {putUnder:"misc", src:"megacredit", fr:"M€", en:"M€", mot:["M€", "M€"], prod:"de M€", bareme:"megacredits", qte:1, otherbg:"mc_otherbg", menuSection:"resources"},
+  {putUnder:"misc", src:"other_player_background", text:"mc_otherbg", hidden:true},
+  {putUnder:"misc", src:"arrow", fr:"Action", en:"Action"},
+  {putUnder:"misc", src:"asterisc", fr:"Astérisque", en:"Asterisk"},
+  {putUnder:"misc", src:"bar", text:"Slash"},
+  {putUnder:"misc", src:"chairman", fr:"Président", en:"Chairman", req:1, qte:1, folderOwner:"turmoil"},
+  {putUnder:"misc", src:"colon", fr:"Deux-points", en:"Colon"},
+  {putUnder:"misc", src:"delegate", fr:"Délégué", en:"Delegate", bareme:"delegate", req:1, qte:1, folder:"turmoil"},
+  {putUnder:"misc", src:"influence", fr:"Influence", en:"Influence", folder:"turmoil"},
+  {putUnder:"parties", src:"bureacrats", fr:"Bureaucrates", en:"Bureaucrats", mot:"Bureaucrates"},
+  {putUnder:"parties", src:"centrists", fr:"Centristes", en:"Centrists", mot:"Centristes"},
+  {putUnder:"parties", src:"empower", fr:"Émancipateurs", en:"Empower", mot:"Empower"},
+  {putUnder:"parties", src:"greens", fr:"Verts", en:"Greens", mot:"Verts"},
+  {putUnder:"parties", src:"kelvinists", fr:"Kelvinistes", en:"Kelvinists", mot:"Kelvinistes"},
+  {putUnder:"parties", src:"mars_first", fr:"Priorité Mars", en:"Mars First", mot:"Mars d’abord"},
+  {putUnder:"parties", src:"populists", fr:"Populistes", en:"Populists", mot:"Populistes"},
+  {putUnder:"parties", src:"reds", fr:"Rouges", en:"Reds", mot:"Rouges"},
+  {putUnder:"parties", src:"scientists", fr:"Scientifiques", en:"Scientists", mot:"Scientifiques"},
+  {putUnder:"parties", src:"spome", fr:"Spome", en:"Spome", mot:"Spome"},
+  {putUnder:"parties", src:"transhumanists", fr:"Transhumanistes", en:"Transhumanists", mot:"Transhumanistes"},
+  {putUnder:"parties", src:"unity", fr:"Unitaires", en:"Unity", mot:"Unité"},
+  {putUnder:"productionboxes", src:"nxn", text:"prod_nxn", hidden:true},
+  {putUnder:"requisites", src:"max_big", fr:"Prérequis maximum", en:"Max Requirement"},
+  {putUnder:"requisites", src:"min_medium", fr:"Prérequis minimum", en:"Min Requirement"},
+  {putUnder:"requisites", src:"normal", fr:"Sans prérequis", en:"No Requirement"},
+  {putUnder:"resources", src:"animal", fr:"Animal", en:"Animal", ia:"ressource animal (patte)", mot:["animal", "animaux"], surCarte:1, bareme:"animal", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"card", fr:"Carte", en:"Card", ia:"carte", mot:["carte", "cartes"], fem:1, bareme:"card", otherbg:"res_otherbg", folderOwner:"card_types"},
+  {putUnder:"resources", src:"data", fr:"Data", en:"Data", ia:"ressource données", mot:["donnée", "données"], surCarte:1, fem:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"fighter", fr:"Fighter", en:"Fighter", ia:"ressource chasseur", mot:["chasseur", "chasseurs"], surCarte:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"floater", fr:"Flotteur", en:"Floater", ia:"ressource flotteur", mot:["flotteur", "flotteurs"], surCarte:1, bareme:"floater", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"heat", fr:"Chaleur", en:"Heat", ia:"chaleur", mot:["chaleur", "chaleurs"], prod:"de chaleur", fem:1, bareme:"heat", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"microbe", fr:"Microbe", en:"Microbe", ia:"ressource microbe", mot:["microbe", "microbes"], surCarte:1, bareme:"microbe", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"other_player_background", text:"res_otherbg", hidden:true},
+  {putUnder:"resources", src:"plant", fr:"Plante", en:"Plant", ia:"plante (feuille verte)", mot:["plante", "plantes"], prod:"de plantes", fem:1, bareme:"plants", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"power", fr:"Énergie", en:"Power", ia:"énergie (éclair violet)", mot:["énergie", "énergies"], prod:"d’énergie", fem:1, bareme:"energy", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"radiation", fr:"Radiation", en:"Radiation", ia:"radiation", mot:["radiation", "radiations"], surCarte:1, fem:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"science", fr:"Science", en:"Science", ia:"ressource science", mot:["ressource Science", "ressources Science"], surCarte:1, fem:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"steel", fr:"Acier", en:"Steel", ia:"acier (marteau, fond marron)", mot:["acier", "aciers"], prod:"d’acier", bareme:"steel", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"titanium", fr:"Titane", en:"Titanium", ia:"titane (étoile, fond noir)", mot:["titane", "titanes"], prod:"de titane", bareme:"titanium", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"TR", fr:"NT", en:"TR", ia:"NT", mot:["NT", "NT"], bareme:"tr", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"wild", fr:"Joker", en:"Wild", ia:"ressource joker", mot:["ressource standard", "ressources standard"], fem:1, otherbg:"res_otherbg"},
+  {putUnder:"tags", src:"animal", fr:"Animal", en:"Animal", ia:"badge Animal", mot:"Animal", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"building", fr:"Construction", en:"Building", ia:"badge Construction", mot:"Construction", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"city", fr:"Cité", en:"City", ia:"badge Cité", mot:"Cité", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"earth", fr:"Terre", en:"Earth", ia:"badge Terre", mot:"Terre", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"event", fr:"Événement", en:"Event", ia:"badge Événement", mot:"Événement", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"galactic", fr:"Galactique", en:"Galactic", ia:"badge Galactique", mot:"Galactique", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"infrastructure", fr:"Infrastructure", en:"Infrastructure", ia:"badge Infrastructure", mot:"Infrastructure", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"jovian", fr:"Jovien", en:"Jovian", ia:"badge Jovien", mot:"Jovien", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"mars", fr:"Mars", en:"Mars", ia:"badge Mars", mot:"Mars", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"microbe", fr:"Microbe", en:"Microbe", ia:"badge Microbe", mot:"Microbe", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"moon", fr:"Lune", en:"Moon", ia:"badge Lune", mot:"Lune", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"other_player_background", text:"tag_otherbg", hidden:true},
+  {putUnder:"tags", src:"planetary", fr:"Planète", en:"Planetary", ia:"badge Planétaire", mot:"Planétaire", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"plant", fr:"Plante", en:"Plant", ia:"badge Plante", mot:"Plante", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"power", fr:"Énergie", en:"Power", ia:"badge Énergie (éclair violet)", mot:"Énergie", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"radioactive", fr:"Radioactif", en:"Radioactive", ia:"badge Radioactif", mot:"Radioactif", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"science", fr:"Science", en:"Science", ia:"badge Science (atome)", mot:"Science", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"space", fr:"Espace", en:"Space", ia:"badge Espace (étoile noire et jaune)", mot:"Espace", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"venus", fr:"Vénus", en:"Venus", ia:"badge Vénus (V bleu)", mot:"Vénus", otherbg:"tag_otherbg"},
+  {putUnder:"tags", src:"wild", fr:"Joker", en:"Wild", ia:"badge Joker", mot:"Joker", otherbg:"tag_otherbg"},
+  {putUnder:"tiles", src:"city", fr:"Cité", en:"City", ia:"tuile Cité", mot:"Cité", bareme:"city", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles", src:"colony", fr:"Colonie", en:"Colony", ia:"colonie", bareme:"colony", otherbg:"tiles_colony_otherbg", folderOwner:"colonies"},
+  {putUnder:"tiles", src:"empty", fr:"Vide", en:"Empty", ia:"case vide", otherbg:"tiles_otherbg", folderOwner:"mars_spaces"},
+  {putUnder:"tiles", src:"greenery_no_O2", fr:"Forêt sans O₂", en:"Greenery no O₂", ia:"tuile Forêt (sans O2)", mot:"Forêt", bareme:"greenery", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles", src:"greenery", fr:"Forêt", en:"Greenery", ia:"tuile Forêt", mot:"Forêt", bareme:"greenery", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles", src:"ocean", fr:"Océan", en:"Ocean", ia:"tuile Océan", mot:"Océan", bareme:"ocean", otherbg:"tiles_otherbg"},
+  {putUnder:"tiles", src:"off-world_city", fr:"Cité hors-monde", en:"Off-world city", ia:"cité hors Mars", mot:"Cité", bareme:"space_city", otherbg:"tiles_otherbg", noMenu:true},
+  {putUnder:"tiles", src:"special", fr:"Spéciale", en:"Special", ia:"tuile spéciale (hexagone brun vide)", bareme:"special_tile", otherbg:"tiles_otherbg", folderOwner:"special_tiles"},
+  {putUnder:"tiles", src:"trade", fr:"Commerce", en:"Trade", ia:"flotte commerciale", bareme:"free_trade", otherbg:"tiles_colony_otherbg"},
+  {putUnder:"VPs", src:"1_for", fr:"1 PV/", en:"1 PV/"},
+  {putUnder:"VPs", src:"1", fr:"1 PV", en:"1 PV"},
+  {putUnder:"VPs", src:"2_for", fr:"2 PV/", en:"2 PV/"},
+  {putUnder:"VPs", src:"2", fr:"2 PV", en:"2 PV"},
+  {putUnder:"VPs", src:"3", fr:"3 PV", en:"3 PV"},
+  {putUnder:"VPs", src:"4", fr:"4 PV", en:"4 PV"},
+  {putUnder:"VPs", src:"5", fr:"5 PV", en:"5 PV"},
+  {putUnder:"VPs", src:"blank", fr:"Fond PV", en:"VP background", otherbg:"vp_otherbg"},
+  {putUnder:"VPs", src:"VPnegative", fr:"-PV", en:"-VP"},
+  {putUnder:"VPs", src:"n_for", fr:"/ PV", en:"/ VP"},
+  {putUnder:"VPs", src:"vp_bg", text:"vp_otherbg", hidden:true},
+  {putUnder:"misc", src:"party_leader", fr:"Chef de parti", en:"Party Leader", req:1, qte:1, folder:"turmoil"},
+  {putUnder:"templates", src:"prelude", fr:"Prélude", en:"Prelude"},
+  {putUnder:"templates", src:"corporation", fr:"Corporation", en:"Corporation"},
+  {putUnder:"misc", src:"corp_tag_holder", fr:"Support badge", en:"Tag Holder"},
+  {putUnder:"misc", src:"effect", fr:"Effet (fond)", en:"Effect (bg)"},
+  {putUnder:"tags", src:"multitag", fr:"Badge différent", en:"Multitag", ia:"badge différent (multicolore)", otherbg:"tag_otherbg"},
+  {putUnder:"tiles", src:"other_player_background", text:"tiles_otherbg", hidden:true},
+  {putUnder:"tiles", src:"colony_trade_bg", text:"tiles_colony_otherbg", hidden:true},
+  {putUnder:"tags", src:"mercury", fr:"Mercure", en:"Mercury", ia:"badge Mercure", mot:"Mercure", otherbg:"tag_otherbg"},
+  {putUnder:"resources", src:"asteroid", fr:"Astéroïde", en:"Asteroid", ia:"ressource astéroïde", mot:["astéroïde", "astéroïdes"], surCarte:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"ore", fr:"Minerai", en:"Ore", ia:"minerai", mot:["minerai", "minerais"], surCarte:1, otherbg:"res_otherbg"},
+  {putUnder:"custom_assets", src:"cube_bleu", text:"Cube Bleu", caW:100, caH:95, folderOwner:"cubes"},
+  {putUnder:"custom_assets", src:"cube_rouge", text:"Cube Rouge", caW:100, caH:95, folder:"cubes"},
+  {putUnder:"custom_assets", src:"dome1", text:"Dôme", caW:130, caH:130},
+  {putUnder:"custom_assets", src:"picture_gradient", text:"Gradient", caGradient:true},
+  {putUnder:"custom_assets", src:"prelude_back", text:"Dos Prélude", caW:83, caH:58},
+  {putUnder:"custom_assets", src:"projet_standars", text:"Proj. Standard", caW:300, caH:81},
+  {putUnder:"custom_assets", src:"sanctuaire", text:"Sanctuaire", caW:130, caH:142, hidden:true},
+  {putUnder:"custom_assets", src:"wilderness1", text:"Wilderness", caW:130, caH:130},
+  {putUnder:"custom_assets", src:"1_promo_marker", text:"Promo Marker", caW:35, caH:35, caFixedPos:true, caX:56, caY:869},
+  {putUnder:"custom_assets", src:"2_ressource_blanc", text:"Ressource Blanc", caW:150, caH:101},
+  {putUnder:"custom_assets", src:"25ab", text:"25ab", caW:150, caH:150},
+  {putUnder:"custom_assets", src:"cadre", text:"Cadre", caFullCanvas:true},
+  {putUnder:"custom_assets", src:"cadre_rouge", text:"Cadre Rouge", caW:150, caH:173},
+  {putUnder:"custom_assets", src:"card_border", text:"Card Border", caFullCanvas:true},
+  {putUnder:"custom_assets", src:"cercle_rouge_100pct", text:"Cercle Rouge", caW:92, caH:92},
+  {putUnder:"icons_extensions", src:"1A", text:"Base"},
+  {putUnder:"icons_extensions", src:"2prelude", text:"Prélude"},
+  {putUnder:"icons_extensions", src:"3T", text:"Turmoil"},
+  {putUnder:"icons_extensions", src:"4N", text:"Némésis"},
+  {putUnder:"icons_extensions", src:"5_Venus", text:"Vénus"},
+  {putUnder:"icons_extensions", src:"6_violette", text:"Violette"},
+  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2"},
+  {putUnder:"icons_extensions", src:"8_corpera", text:"Corp Era"},
+  {putUnder:"icons_extensions", src:"9_moon", text:"Moon"},
+  {putUnder:"icons_extensions", src:"10_H", text:"Hydrogène"},
+  {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia"},
+  {putUnder:"icons_extensions", src:"12_O", text:"Oxygène"},
+  {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire"},
+  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3"},
+  {putUnder:"icons_extensions", src:"15_violet2", text:"Violet 2"},
+  {putUnder:"icons_extensions", src:"16_colony", text:"Colonie"},
+  {putUnder:"icons_extensions", src:"17_ares ", text:"Arès"},
+  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus"},
+  {putUnder:"icons_extensions", src:"19_colony2", text:"Colonie 2"},
+  {putUnder:"icons_extensions", src:"20_turmoil", text:"Turmoil 2"},
+  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1055, w:40}},
+  {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter"},
+  {putUnder:"tiles", src:"special_antenna", fr:"Antenne", en:"Antenna", ia:"tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)", bareme:"special_tile", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"mars_space", fr:"Case de Mars", en:"Mars space", ia:"case de Mars vide (hexagone au contour noir épais, intérieur transparent)", otherbg:"tiles_otherbg", folder:"mars_spaces"},
+  {putUnder:"tiles", src:"mars_space_group3", fr:"Groupe de 3 cases", en:"3-space group", ia:"groupe de 3 cases de Mars en nid d’abeille (contours noirs)", folder:"mars_spaces", defW:230, defH:206},
+  {putUnder:"resources", src:"card_corp", fr:"Carte Corporation", en:"Corporation card", ia:"carte Corporation (mini-carte avec Mars et la Terre)", otherbg:"res_otherbg", folder:"card_types", defW:125, defH:92},
+  {putUnder:"resources", src:"card_prelude", fr:"Carte Prélude", en:"Prelude card", ia:"carte Prélude (mini-carte avec un dôme sur Mars)", otherbg:"res_otherbg", folder:"card_types", defW:126, defH:92},
+  {putUnder:"misc", src:"plus_minus", fr:"Plus ou moins", en:"Plus or minus", ia:"symbole ± (plus ou moins)", defW:44, defH:55},
+  {putUnder:"misc", src:"milestone", fr:"Jalon", en:"Milestone", ia:"Jalon (médaille dorée sur une barre, avec « TM »)", defW:230, defH:93},
+  {putUnder:"custom_assets", src:"cube_argent", text:"Cube Argent", caW:100, caH:100, folder:"cubes"},
+  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}},
+  {putUnder:"tiles", src:"sp_bio_fertilizer", fr:"Usine de bio-engrais", en:"Bio-fertilizer facility", ia:"tuile spéciale brune : pousse de plante dans la terre (Bio-Fertilizer Facility)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_capital", fr:"Capitale", en:"Capital", ia:"tuile spéciale blanche : ville sous un dôme (Capitale)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_commercial_district", fr:"Quartier commercial", en:"Commercial district", ia:"tuile spéciale brune : symbole € (Quartier commercial)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ecological_zone", fr:"Zone écologique", en:"Ecological zone", ia:"tuile spéciale brune : patte d’animal avec halo vert (Zone écologique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_industrial_center", fr:"Centre industriel", en:"Industrial center", ia:"tuile spéciale brune : usine avec cheminée (Centre industriel)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_lava_flows", fr:"Fleuves de lave", en:"Lava flows", ia:"tuile spéciale brune : volcan (Fleuves de lave)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_natural_preserve", fr:"Préservation de la nature", en:"Natural preserve", ia:"tuile spéciale brune : symbole de Mars ♂ (Préservation de la nature)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_crater", fr:"Cratère", en:"Crater", ia:"tuile spéciale brune : météorite qui tombe (Cratère)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_mining_area", fr:"Carrière", en:"Mining area", ia:"tuile spéciale brune : pelle et pioche croisées (Carrière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_mohole_area", fr:"Zone de Mohole", en:"Mohole area", ia:"tuile spéciale brune : flèche qui sort d’un trou vers un nuage (Zone de Mohole)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_nuclear_zone", fr:"Zone nucléaire", en:"Nuclear zone", ia:"tuile spéciale rouge : symbole radioactif (Zone nucléaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ocean_farm", fr:"Ferme océanique", en:"Ocean farm", ia:"tuile spéciale bleue : algue blanche (Ferme océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ocean_sanctuary", fr:"Sanctuaire océanique", en:"Ocean sanctuary", ia:"tuile spéciale bleue : queue de baleine sur des vagues (Sanctuaire océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_oceanic_city", fr:"Cité océanique", en:"Oceanic city", ia:"tuile spéciale bleue : ville blanche sous dôme (Cité océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_solar_farm", fr:"Ferme solaire", en:"Solar farm", ia:"tuile spéciale brune : soleil avec un éclair (Ferme solaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_restricted_area", fr:"Zone interdite", en:"Restricted area", ia:"tuile spéciale brune : panneau sens interdit (Zone interdite)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_erosion", fr:"Érosion", en:"Erosion", ia:"tuile danger rouge : falaise qui s’effrite (Érosion)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_dust_storm", fr:"Tempête", en:"Dust storm", ia:"tuile danger rouge : nuage et tourbillons de vent (Tempête de poussière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"colony_tile", fr:"Tuile colonie", en:"Colony tile", ia:"tuile colonie du plateau Colonies (capsule bleu foncé arrondie avec une planète), différente du marqueur colonie triangulaire", bareme:"colony", folder:"colonies", defW:168, defH:84},
+  {putUnder:"misc", src:"red_cross", fr:"Croix rouge", en:"Red cross", ia:"grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée", defW:80, defH:80},
+  {putUnder:"misc", src:"swap_arrows", fr:"Échange", en:"Swap", ia:"deux flèches rouges courbes d’échange", defW:96, defH:80},
+  {putUnder:"resources", src:"disease", fr:"Maladie", en:"Disease", ia:"ressource maladie (virus rouge)", mot:["maladie", "maladies"], surCarte:1, fem:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"graphene", fr:"Graphène", en:"Graphene", ia:"ressource graphène (hexagones)", mot:["graphène", "graphènes"], surCarte:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"power_heat", fr:"Énergie ou chaleur", en:"Power or heat", ia:"ressource énergie OU chaleur (carré coupé en deux : éclair violet à gauche, flammes à droite)", mot:["énergie ou chaleur", "énergies ou chaleurs"], prod:"d’énergie ou de chaleur", fem:1, bareme:"energy", otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"diverse", fr:"Types différents", en:"Different types", ia:"types de ressources différentes (point d’interrogation sur fond multicolore)", mot:["type de ressource différente", "types de ressources différentes"], fem:1, otherbg:"res_otherbg"},
+  {putUnder:"resources", src:"hydroelectric", fr:"Hydroélectrique", en:"Hydroelectric", ia:"ressource hydroélectrique (vagues blanches et barrage sur fond bleu)", mot:["ressource hydroélectrique", "ressources hydroélectriques"], surCarte:1, fem:1, otherbg:"res_otherbg"},
+  {putUnder:"tiles", src:"city_or_special", fr:"Cité ou spéciale", en:"City or special", ia:"tuile Cité OU spéciale (hexagone coupé en deux : gris à gauche, brun à droite)", bareme:"special_tile", otherbg:"tiles_otherbg"},
+  {putUnder:"misc", src:"equals", fr:"Égal", en:"Equals", ia:"signe égal « = »", defW:46, defH:30},
+  {putUnder:"misc", src:"or", fr:"OU", en:"OR", ia:"mot « OU » entre deux lignes ou deux icônes", defW:61, defH:38},
+  {putUnder:"resources", src:"cathedral", fr:"Cathédrale", en:"Cathedral", ia:"ressource Cathédrale (silhouette noire de cathédrale sur fond blanc)", mot:["Cathédrale", "Cathédrales"], fem:1, otherbg:"res_otherbg"},
+  {putUnder:"misc", src:"award", fr:"Récompense", en:"Award", ia:"plaque orange « RÉCOMPENSE » (financer une récompense)", defW:190, defH:46},
+  {putUnder:"tiles", src:"any_tile", fr:"Tuile ?", en:"Tile ?", ia:"tuile blanche avec un point d’interrogation « ? » (une de vos tuiles, n’importe laquelle)", otherbg:"tiles_otherbg"}
+];
+
+// ---------- Lecture du catalogue ----------
+var Catalogue = (function () {
+  var parCle = {};
+  CATALOGUE.forEach(function (f, i) {
+    parCle[f.putUnder + "/" + f.src] = i;
+    // Nom affiché dès le chargement, dans la langue choisie (js/interface/langue.js le remet à jour à chaque changement de langue).
+    if (f.text === undefined) f.text = f[LANG] !== undefined ? f[LANG] : (f.fr !== undefined ? f.fr : "");
+  });
+  return {
+    // Clé d'une fiche : "dossier/image".
+    cle: function (f) { return f.putUnder + "/" + f.src; },
+    // Numéro (place dans CATALOGUE) de l'élément qui porte cette clé, ou -1. Ce numéro ne vaut que pendant la session : ne jamais l'enregistrer.
+    numero: function (cle) { if (ANCIENNES_CLES[cle]) cle = ANCIENNES_CLES[cle]; return parCle.hasOwnProperty(cle) ? parCle[cle] : -1; },
+    fiche: function (cle) { var n = this.numero(cle); return n < 0 ? null : CATALOGUE[n]; },
+    // Table { src: valeur du champ } pour les fiches des rubriques données qui renseignent ce champ.
+    table: function (champ, rubriques) {
+      var t = {};
+      CATALOGUE.forEach(function (f) { if (f[champ] !== undefined && rubriques.indexOf(f.putUnder) !== -1) t[f.src] = f[champ]; });
+      return t;
+    },
+    // Table { clé: valeur du champ } pour toutes les fiches qui renseignent ce champ.
+    tableParCle: function (champ) {
+      var t = {};
+      CATALOGUE.forEach(function (f) { if (f[champ] !== undefined) t[f.putUnder + "/" + f.src] = f[champ]; });
+      return t;
+    },
+    // Calque de type « block » lu dans une sauvegarde → numéro de son élément (-1 : élément inconnu).
+    // Nouveau format : le calque porte « cle ». Ancien format (avant décembre 2026) : il porte « iNum », la place de l'élément dans la liste de l'époque.
+    numeroEnregistre: function (calque) {
+      if (typeof calque.cle === "string") return this.numero(calque.cle);
+      if (typeof calque.iNum === "number" && ANCIENS_NUMEROS[calque.iNum]) return this.numero(ANCIENS_NUMEROS[calque.iNum]);
+      return -1;
+    }
+  };
+})();
+
+// ---------- Compatibilité avec les anciens projets ----------
+// Clé renommée → nouvelle clé (vide pour l'instant). Ex. : "resources/data": "resources/donnee".
+var ANCIENNES_CLES = {};
+// Jusqu'en décembre 2026, les projets enregistraient chaque élément par son numéro dans la liste de l'époque.
+// Cette liste figée (numéro → clé) permet de rouvrir ces projets. NE JAMAIS LA MODIFIER, ne rien y ajouter.
+var ANCIENS_NUMEROS = [
+  "templates/green_normal", "templates/green_small_bottom", "templates/green_big_bottom", "templates/blue_normal", "templates/blue_big_bottom", "templates/blue_big_top",
+  "templates/red_normal", "templates/red_small_bottom", "globalparameters/oxygen", "globalparameters/temperature", "globalparameters/venus", "misc/megacredit",
+  "misc/other_player_background", "misc/arrow", "misc/asterisc", "misc/bar", "misc/chairman", "misc/colon",
+  "misc/delegate", "misc/influence", "parties/bureacrats", "parties/centrists", "parties/empower", "parties/greens",
+  "parties/kelvinists", "parties/mars_first", "parties/populists", "parties/reds", "parties/scientists", "parties/spome",
+  "parties/transhumanists", "parties/unity", "productionboxes/nxn", "requisites/max_big", "requisites/min_medium", "requisites/normal",
+  "resources/animal", "resources/card", "resources/data", "resources/fighter", "resources/floater", "resources/heat",
+  "resources/microbe", "resources/other_player_background", "resources/plant", "resources/power", "resources/radiation", "resources/science",
+  "resources/steel", "resources/titanium", "resources/TR", "resources/wild", "tags/animal", "tags/building",
+  "tags/city", "tags/earth", "tags/event", "tags/galactic", "tags/infrastructure", "tags/jovian",
+  "tags/mars", "tags/microbe", "tags/moon", "tags/other_player_background", "tags/planetary", "tags/plant",
+  "tags/power", "tags/radioactive", "tags/science", "tags/space", "tags/venus", "tags/wild",
+  "tiles/city", "tiles/colony", "tiles/empty", "tiles/greenery_no_O2", "tiles/greenery", "tiles/ocean",
+  "tiles/off-world_city", "tiles/special", "tiles/trade", "VPs/1_for", "VPs/1", "VPs/2_for",
+  "VPs/2", "VPs/3", "VPs/4", "VPs/5", "VPs/blank", "VPs/VPnegative",
+  "VPs/n_for", "VPs/vp_bg", "misc/party_leader", "templates/prelude", "templates/corporation", "misc/corp_tag_holder",
+  "misc/effect", "tags/multitag", "tiles/other_player_background", "tiles/colony_trade_bg", "tags/mercury", "resources/asteroid",
+  "resources/ore", "custom_assets/cube_bleu", "custom_assets/cube_rouge", "custom_assets/dome1", "custom_assets/picture_gradient", "custom_assets/prelude_back",
+  "custom_assets/projet_standars", "custom_assets/sanctuaire", "custom_assets/wilderness1", "custom_assets/1_promo_marker", "custom_assets/2_ressource_blanc", "custom_assets/25ab",
+  "custom_assets/cadre", "custom_assets/cadre_rouge", "custom_assets/card_border", "custom_assets/cercle_rouge_100pct", "icons_extensions/1A", "icons_extensions/2prelude",
+  "icons_extensions/3T", "icons_extensions/4N", "icons_extensions/5_Venus", "icons_extensions/6_violette", "icons_extensions/7_venus 2", "icons_extensions/8_corpera",
+  "icons_extensions/9_moon", "icons_extensions/10_H", "icons_extensions/11_silesia", "icons_extensions/12_O", "icons_extensions/13_nuclear", "icons_extensions/14_venus3",
+  "icons_extensions/15_violet2", "icons_extensions/16_colony", "icons_extensions/17_ares ", "icons_extensions/18_violetvenus", "icons_extensions/19_colony2", "icons_extensions/20_turmoil",
+  "icons_extensions/21_epic", "icons_extensions/22_fighter", "tiles/special_antenna", "tiles/mars_space", "tiles/mars_space_group3", "resources/card_corp",
+  "resources/card_prelude", "misc/plus_minus", "misc/milestone", "custom_assets/cube_argent", "icons_extensions/23_B", "tiles/sp_bio_fertilizer",
+  "tiles/sp_capital", "tiles/sp_commercial_district", "tiles/sp_ecological_zone", "tiles/sp_industrial_center", "tiles/sp_lava_flows", "tiles/sp_natural_preserve",
+  "tiles/sp_crater", "tiles/sp_mining_area", "tiles/sp_mohole_area", "tiles/sp_nuclear_zone", "tiles/sp_ocean_farm", "tiles/sp_ocean_sanctuary",
+  "tiles/sp_oceanic_city", "tiles/sp_solar_farm", "tiles/sp_restricted_area", "tiles/sp_erosion", "tiles/sp_dust_storm", "tiles/colony_tile",
+  "misc/red_cross", "misc/swap_arrows", "resources/disease", "resources/graphene", "resources/power_heat", "resources/diverse",
+  "resources/hydroelectric", "tiles/city_or_special", "misc/equals", "misc/or", "resources/cathedral", "misc/award",
+  "tiles/any_tile"
+];

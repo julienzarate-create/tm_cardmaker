@@ -206,7 +206,7 @@ function startTemplate(name) {
   var baseW = isHorizontal ? 1126 : 826;
   var baseH = isHorizontal ? 826 : 1126;
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:baseH, width:baseW, params:"color"});
-  loadFrom(megaTemplates[name].layers, false, true);
+  loadFrom(megaTemplates[name].layers, false, "modele");
   applyCanvasZoom();
   if (window._restoreLayout) window._restoreLayout();
   updateTemplateList();

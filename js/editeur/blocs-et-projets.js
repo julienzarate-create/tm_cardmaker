@@ -3,7 +3,7 @@
 // AUTOSAVE — FIX : ne plus écrire pendant le drag
 // ============================================================
 // COMPATIBILITÉ FICHIERS SLICEOFBREAD ORIGINAL
-// Table de remapping : iNum original SliceOfBread -> iNum de notre fork
+// Table de remapping : iNum original SliceOfBread -> ancien iNum de notre fork (numérotation figée ANCIENS_NUMEROS, js/catalogue.js)
 // Établie empiriquement depuis des fichiers projet réels (ancres: megacredit=11, bar=15,
 // max_big=33, min_medium=37, tags/power=68, tiles/city=74)
 var legacyBlockRemap = {
@@ -61,9 +61,35 @@ function applyLegacyRemap(layers) {
 }
 
 // ============================================================
+// Un calque d'élément est enregistré avec la CLÉ de l'élément ("dossier/image"), jamais avec son numéro :
+// le catalogue peut ainsi être réordonné ou complété sans casser les projets enregistrés.
+function layersForSaving(layers) {
+  return layers.map(function (l) {
+    if (!l || l.type !== "block" || !blockList[l.iNum]) return l;
+    var c = {};
+    for (var k in l) { if (k === "iNum") c.cle = Catalogue.cle(blockList[l.iNum]); else c[k] = l[k]; }
+    return c;
+  });
+}
+// Calques lus dans une sauvegarde → calques de la session (chaque élément retrouve son numéro du moment).
+//   natif = false : fichier du site d'origine (SliceOfBread), numérotation d'origine à convertir d'abord.
+function layersFromSaved(saved, natif) {
+  saved = JSON.parse(JSON.stringify(saved));
+  if (!natif) saved = applyLegacyRemap(saved);
+  var perdus = [];
+  saved.forEach(function (l) {
+    if (!l || l.type !== "block") return;
+    var n = Catalogue.numeroEnregistre(l);
+    if (n < 0) perdus.push(l.cle !== undefined ? l.cle : "n° " + l.iNum);
+    delete l.cle;
+    l.iNum = n;
+  });
+  if (perdus.length) console.warn("Éléments inconnus du catalogue, ignorés à l'ouverture : " + perdus.join(", "));
+  return saved;
+}
 function autoSave(layers) {
   // Insérer un objet sentinelle en tête pour marquer les fichiers de notre fork
-  var marked = [{_jz:1}].concat(layers);
+  var marked = [{_jz:1}].concat(layersForSaving(layers));
   lastAutoSave = projectDataToJson(marked);
   try {
     if (typeof Storage !== "undefined") {
@@ -263,9 +289,8 @@ function allLoadingDone(loadautosave) {
   document.getElementById("cmcanvas").style.display = "block";
   try {
     if (loadautosave) {
-      var _as = JSON.parse(localStorage.getItem("autosave"));
-      if (_as && _as[0] && _as[0]._jz) _as.shift(); // retirer la sentinelle _jz
-      loadFrom(_as, true);
+      // La sentinelle _jz (fichier de ce site) est reconnue et retirée par loadFrom.
+      loadFrom(JSON.parse(localStorage.getItem("autosave")), true);
     } else {
       drawProject();
     }
@@ -277,17 +302,20 @@ function allLoadingDone(loadautosave) {
 // ============================================================
 // CHARGEMENT / SAUVEGARDE DE PROJET
 // ============================================================
-function loadFrom(saved, autoload, isNativeFork) {
+// origine : "modele"  = calques d'un modèle du site (megaTemplates), déjà numérotés pour la session ;
+//           "natif"   = sauvegarde de ce site dont la sentinelle a déjà été retirée par l'appelant ;
+//           (rien)    = sauvegarde à reconnaître : nos fichiers ont {_jz:1} en premier élément, ceux de SliceOfBread non.
+function loadFrom(saved, autoload, origine) {
   reloading    = true;
   unreloadable = false;
-  // Détection fichier de notre fork vs fichier SliceOfBread original :
-  // Nos fichiers ont {_jz:1} en premier élément ; les fichiers SliceOfBread n'ont pas cette sentinelle.
-  if (isNativeFork) {
-    // déjà nettoyé par l'appelant, rien à faire
+  if (origine === "modele") {
+    // rien à convertir
+  } else if (origine === "natif") {
+    saved = layersFromSaved(saved, true);
   } else if (saved && saved.length && saved[0]._jz) {
-    saved = saved.slice(1); // retirer la sentinelle, le reste est notre format natif
+    saved = layersFromSaved(saved.slice(1), true);
   } else {
-    saved = applyLegacyRemap(JSON.parse(JSON.stringify(saved))); // cloner + remappe iNum
+    saved = layersFromSaved(saved, false);
   }
   var scale = {x:1, y:1, width:1, height:1};
   try {
@@ -297,6 +325,7 @@ function loadFrom(saved, autoload, isNativeFork) {
       var newLayer = {};
       switch (layer.type) {
         case "block":
+          if (!blockList[layer.iNum]) continue;   // élément inconnu du catalogue : calque ignoré
           newLayer = addBlock(layer.iNum);
           ignore.push("iNum");
           for (var key in layer) {

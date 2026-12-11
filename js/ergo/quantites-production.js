@@ -6,7 +6,7 @@
 // ============================================================
 var _seq = 0;
 function nextO() { return Date.now() * 1000 + (++_seq % 1000); }
-var SM_MISC = { megacredit: 1, chairman: 1, delegate: 1, party_leader: 1 };
+var SM_MISC = Catalogue.table("qte", ["misc"]);    // symboles Divers qui se comptent (champ « qte » des fiches)
 var SM_CATS = { resources: 1, tiles: 1, globalparameters: 1, tags: 1, parties: 1 };
 function canSmart(l) {
   if (!l || l.type !== "block") return false;

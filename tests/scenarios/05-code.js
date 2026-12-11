@@ -18,7 +18,34 @@ function lister(dossier) {
   return out.sort();
 }
 
+// Lit js/catalogue.js hors du navigateur.
+function chargerCatalogue() {
+  const code = fs.readFileSync(path.join(version.RACINE, 'js/catalogue.js'), 'utf8');
+  return new Function('LANG', code + '\nreturn { CATALOGUE: CATALOGUE, Catalogue: Catalogue, ANCIENS_NUMEROS: ANCIENS_NUMEROS, ANCIENNES_CLES: ANCIENNES_CLES };')('fr');
+}
+
 module.exports = [
+  // Le catalogue des éléments (js/catalogue.js) : fiches complètes, images présentes, anciens projets toujours lisibles.
+  { nom: 'catalogue-des-elements', noeud: async () => {
+    const c = chargerCatalogue(), cles = c.CATALOGUE.map(f => f.putUnder + '/' + f.src);
+    const fonds = new Set(c.CATALOGUE.filter(f => f.hidden).map(f => f.text));
+    const dossiers = new Set(c.CATALOGUE.filter(f => f.folderOwner).map(f => f.folderOwner));
+    return {
+      nombreDeFiches: cles.length,
+      clesEnDouble: cles.filter((k, i) => cles.indexOf(k) !== i),
+      imagesAbsentes: c.CATALOGUE.filter(f => !fs.existsSync(path.join(version.RACINE, f.putUnder, f.src + '.png'))).map(f => f.putUnder + '/' + f.src),
+      boutonsSansNom: c.CATALOGUE.filter(f => !f.hidden && !(f.fr && f.en) && !f.text).map(f => f.putUnder + '/' + f.src),
+      fondsAutreJoueurInconnus: c.CATALOGUE.filter(f => f.otherbg && !fonds.has(f.otherbg)).map(f => f.putUnder + '/' + f.src + ' → ' + f.otherbg),
+      sousDossiersSansBouton: c.CATALOGUE.filter(f => f.folder && !dossiers.has(f.folder)).map(f => f.putUnder + '/' + f.src + ' → ' + f.folder),
+      // Pour information : éléments que l'import ne sait pas reconnaître (pas de champ « ia ») parmi les rubriques proposées à Claude.
+      nonReconnusALImport: c.CATALOGUE.filter(f => !f.hidden && !f.ia && ['tags', 'resources', 'tiles', 'globalparameters'].indexOf(f.putUnder) !== -1).map(f => f.putUnder + '/' + f.src),
+      // Liste figée des anciens numéros : ne doit JAMAIS changer, et chaque clé doit toujours mener à une fiche.
+      anciensNumeros: c.ANCIENS_NUMEROS.length + ' clés, empreinte ' + require('crypto').createHash('sha1').update(c.ANCIENS_NUMEROS.join('|')).digest('hex').slice(0, 12),
+      anciensNumerosPerdus: c.ANCIENS_NUMEROS.filter(k => c.Catalogue.numero(k) < 0),
+      anciennesClesPerdues: Object.keys(c.ANCIENNES_CLES).filter(k => c.Catalogue.numero(k) < 0),
+    };
+  } },
+
   { nom: 'noms-en-double-ou-inconnus', noeud: async () => {
     const html = fs.readFileSync(version.PAGE, 'utf8');
     const appeles = version.fichiers(html), js = appeles.filter(f => /\.js$/.test(f));

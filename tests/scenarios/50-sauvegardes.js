@@ -100,6 +100,30 @@ S.push({ nom: 'reprise-automatique-apres-fermeture', image: true, noeud: async p
   return { avant, apres };
 } });
 
+// Sauvegarde automatique laissée par une version du site d'avant le catalogue : les éléments y sont notés par leur
+// ancien numéro (iNum) et non par leur clé. Elle doit se rouvrir à l'identique.
+S.push({ nom: 'reprise-automatique-ancien-format', image: true, noeud: async page => {
+  await preparer(page);
+  await page.evaluate(async () => {
+    await T.demarrer('blue_normal', { vp: true });
+    T.clic('tiles/ocean'); T.deselectionner(); T.clic('resources/card'); T.deselectionner(); T.clic('tags/space'); T.deselectionner(); T.clic('misc/megacredit');
+    T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+  });
+  const avant = await page.evaluate(() => {
+    const neuf = JSON.parse(localStorage.getItem('autosave'));
+    const ancien = neuf.map(l => { if (l.type !== 'block') return l; const o = Object.assign({}, l); o.iNum = ANCIENS_NUMEROS.indexOf(o.cle); delete o.cle; return o; });
+    localStorage.setItem('autosave', JSON.stringify(ancien));
+    return { calques: T.calques(), formatActuel: neuf.filter(l => l.type === 'block').map(l => [l.cle, l.iNum === undefined ? 'sans numéro' : l.iNum]), ancienFormat: ancien.filter(l => l.type === 'block').map(l => l.iNum) };
+  });
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  await page.addScriptTag({ path: path.join(__dirname, '..', 'outils', 'aide-page.js') });
+  await page.waitForTimeout(600);
+  const apres = await page.evaluate(async () => { await T.attendreImages(); return T.calques(); });
+  const sansNom = c => JSON.stringify(c.map(x => x.calque));
+  return { avant, apresRechargement: sansNom(avant.calques) === sansNom(apres) ? 'identique' : apres };
+} });
+
 S.push({ nom: 'ancien-format-sliceofbread', image: true, page: async () => {
   // Fichier du site d'origine (SliceOfBread) : pas de marqueur, anciens numéros d'éléments à convertir.
   const anciens = [];

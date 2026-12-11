@@ -549,7 +549,7 @@ function addMegaTemplate() {
   document.getElementById("layerlist").innerHTML = "";
   ddcount = 0; aLayers = {}; tagCount = 0; undoHistory = []; undoIndex = -1;
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:1126, width:826, params:"color"});
-  loadFrom(megaTemplates[mega].layers, false, true);
+  loadFrom(megaTemplates[mega].layers, false, "modele");
 }
 
 type2FuncList.text = addTextBox;
