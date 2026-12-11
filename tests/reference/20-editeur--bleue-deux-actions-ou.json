@@ -370,11 +370,13 @@
    "calcul": {
     "cost": 0,
     "count": 0,
+    "ecart": -16,
     "gain": 0,
     "gain1": 0.5,
     "gainNeeded": 4.5,
+    "gainUses": 2,
     "gained": 2,
-    "headline": "Rentable au bout de 36 utilisations (cible : 4, équilibrée de 3 à 5).",
+    "headline": "Avec 4 utilisations : valeur 2 M€ · prix réel 18 M€ · écart -16 M€. Rentable au bout de 36 utilisations.",
     "lines": [],
     "loss": 0,
     "mode": "engine",
@@ -383,6 +385,7 @@
     "netPlus": -15,
     "paid": 18,
     "price": 18,
+    "redReq": 0,
     "req": {
      "detail": "",
      "rate": 0
@@ -394,10 +397,12 @@
      4,
      5
     ],
+    "uncounted": [],
     "unknown": [],
     "uses": 4,
     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
-    "value": 0,
+    "value": 2,
+    "valueRaw": 2,
     "variance": false,
     "verdict": [
      "bad",

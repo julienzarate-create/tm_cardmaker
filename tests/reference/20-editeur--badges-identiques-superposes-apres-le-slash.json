@@ -362,35 +362,45 @@
   ],
   "equilibrage": {
    "calcul": {
-    "adjusted": 6.375,
+    "adjusted": 5.375,
     "big": 0,
     "breakEven": 11,
-    "cost": 3,
-    "count": 4,
-    "delta": 7,
-    "exact": 3.375,
-    "gain": 6.375,
-    "gained": 6.375,
-    "headline": "Coût conseillé : 3 M€ (coût actuel : 10).",
+    "cost": 2,
+    "count": 3,
+    "delta": 8,
+    "ecart": -8,
+    "exact": 2.375,
+    "gain": 5.375,
+    "gained": 5.375,
+    "headline": "Valeur 5 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -8 M€.",
     "lines": [
      {
       "detail": "1 × 2,38",
+      "id": "dragdropdiv14",
+      "key": "plants",
       "label": "1 plante",
+      "manual": false,
+      "mk": null,
+      "nm": null,
+      "qty": 1,
+      "uncounted": false,
+      "unit": 2.375,
       "unknown": false,
       "v": 2.375,
       "vp": false
      },
      {
-      "detail": "1 × 4 badges Science",
+      "detail": "1 × 3 badges Science",
       "label": "1 M€ par groupe de 3 badges Science en votre possession",
       "scaling": true,
-      "v": 4
+      "v": 3
      }
     ],
     "loss": 0,
     "mode": "project",
-    "net": -6.625,
+    "net": -7.625,
     "paid": 13,
+    "price": 13,
     "redBig": 0,
     "redReq": 0,
     "req": {
@@ -399,7 +409,7 @@
     },
     "reqLabel": "aucun",
     "scaling": {
-     "count": 4,
+     "count": 3,
      "ids": [
       "dragdropdiv11",
       "dragdropdiv12",
@@ -407,11 +417,13 @@
      ],
      "label": "1 M€ par groupe de 3 badges Science en votre possession",
      "perUnit": 1,
-     "unit": "badges Science"
+     "unit": "badges Science",
+     "why": "badge non mesuré : 3 par défaut"
     },
+    "uncounted": [],
     "unknown": [],
     "uses": 0,
-    "value": 6.375,
+    "value": 5.375,
     "verdict": [
      "bad",
      "Trop chère"
@@ -440,7 +452,7 @@
       "tag": null
      },
      "scaling": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11",
        "dragdropdiv12",
@@ -448,7 +460,8 @@
       ],
       "label": "1 M€ par groupe de 3 badges Science en votre possession",
       "perUnit": 1,
-      "unit": "badges Science"
+      "unit": "badges Science",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "tags": []
     }

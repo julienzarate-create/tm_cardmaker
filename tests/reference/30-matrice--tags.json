@@ -55,7 +55,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -267,7 +267,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -370,7 +370,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -729,13 +729,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Animal en votre possession",
       "perUnit": 0,
-      "unit": "badges Animal"
+      "unit": "badges Animal",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -785,13 +786,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Animal en votre possession",
       "perUnit": 0,
-      "unit": "badges Animal"
+      "unit": "badges Animal",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -909,7 +911,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1121,7 +1123,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1224,7 +1226,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1449,13 +1451,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 5,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Construction en votre possession",
       "perUnit": 5,
-      "unit": "badges Construction"
+      "unit": "badges Construction",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -1467,7 +1470,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 23.75,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1591,13 +1594,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Construction en votre possession",
       "perUnit": 0,
-      "unit": "badges Construction"
+      "unit": "badges Construction",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -1647,13 +1651,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Construction en votre possession",
       "perUnit": 0,
-      "unit": "badges Construction"
+      "unit": "badges Construction",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -1771,7 +1776,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1983,7 +1988,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2086,7 +2091,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2311,13 +2316,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Cité en votre possession",
       "perUnit": 5,
-      "unit": "badges Cité"
+      "unit": "badges Cité",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -2329,7 +2335,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2453,13 +2459,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Cité en votre possession",
       "perUnit": 0,
-      "unit": "badges Cité"
+      "unit": "badges Cité",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -2509,13 +2516,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Cité en votre possession",
       "perUnit": 0,
-      "unit": "badges Cité"
+      "unit": "badges Cité",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -2633,7 +2641,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2845,7 +2853,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2948,7 +2956,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -3173,13 +3181,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Terre en votre possession",
       "perUnit": 5,
-      "unit": "badges Terre"
+      "unit": "badges Terre",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -3191,7 +3200,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 12.5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -3315,13 +3324,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Terre en votre possession",
       "perUnit": 0,
-      "unit": "badges Terre"
+      "unit": "badges Terre",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -3371,13 +3381,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Terre en votre possession",
       "perUnit": 0,
-      "unit": "badges Terre"
+      "unit": "badges Terre",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -3495,7 +3506,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -3707,7 +3718,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.375,
+     "valeur": 17.45625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -3810,7 +3821,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -4035,13 +4046,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Événement en votre possession",
       "perUnit": 5,
-      "unit": "badges Événement"
+      "unit": "badges Événement",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -4053,7 +4065,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -4177,13 +4189,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Événement en votre possession",
       "perUnit": 0,
-      "unit": "badges Événement"
+      "unit": "badges Événement",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -4233,13 +4246,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Événement en votre possession",
       "perUnit": 0,
-      "unit": "badges Événement"
+      "unit": "badges Événement",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -4357,7 +4371,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -4569,7 +4583,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -4672,7 +4686,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -4897,13 +4911,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Galactique en votre possession",
       "perUnit": 5,
-      "unit": "badges Galactique"
+      "unit": "badges Galactique",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -4915,7 +4930,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -5039,13 +5054,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Galactique en votre possession",
       "perUnit": 0,
-      "unit": "badges Galactique"
+      "unit": "badges Galactique",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -5095,13 +5111,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Galactique en votre possession",
       "perUnit": 0,
-      "unit": "badges Galactique"
+      "unit": "badges Galactique",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -5219,7 +5236,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -5431,7 +5448,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -5534,7 +5551,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -5759,13 +5776,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Infrastructure en votre possession",
       "perUnit": 5,
-      "unit": "badges Infrastructure"
+      "unit": "badges Infrastructure",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -5777,7 +5795,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -5901,13 +5919,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Infrastructure en votre possession",
       "perUnit": 0,
-      "unit": "badges Infrastructure"
+      "unit": "badges Infrastructure",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -5957,13 +5976,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Infrastructure en votre possession",
       "perUnit": 0,
-      "unit": "badges Infrastructure"
+      "unit": "badges Infrastructure",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -6081,7 +6101,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6293,7 +6313,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20.375,
+     "valeur": 19.35625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -6396,7 +6416,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6621,13 +6641,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Jovien en votre possession",
       "perUnit": 5,
-      "unit": "badges Jovien"
+      "unit": "badges Jovien",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -6639,7 +6660,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 12.5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -6763,13 +6784,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Jovien en votre possession",
       "perUnit": 0,
-      "unit": "badges Jovien"
+      "unit": "badges Jovien",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -6819,13 +6841,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Jovien en votre possession",
       "perUnit": 0,
-      "unit": "badges Jovien"
+      "unit": "badges Jovien",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -6943,7 +6966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7155,7 +7178,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -7258,7 +7281,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7483,13 +7506,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Mars en votre possession",
       "perUnit": 5,
-      "unit": "badges Mars"
+      "unit": "badges Mars",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -7501,7 +7525,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -7625,13 +7649,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Mars en votre possession",
       "perUnit": 0,
-      "unit": "badges Mars"
+      "unit": "badges Mars",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -7681,13 +7706,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Mars en votre possession",
       "perUnit": 0,
-      "unit": "badges Mars"
+      "unit": "badges Mars",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -7805,7 +7831,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8017,7 +8043,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -8120,7 +8146,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8345,13 +8371,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Mercure en votre possession",
       "perUnit": 5,
-      "unit": "badges Mercure"
+      "unit": "badges Mercure",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -8363,7 +8390,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -8487,13 +8514,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Mercure en votre possession",
       "perUnit": 0,
-      "unit": "badges Mercure"
+      "unit": "badges Mercure",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -8543,13 +8571,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Mercure en votre possession",
       "perUnit": 0,
-      "unit": "badges Mercure"
+      "unit": "badges Mercure",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -8667,7 +8696,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8879,7 +8908,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -8982,7 +9011,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9341,13 +9370,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Microbe en votre possession",
       "perUnit": 0,
-      "unit": "badges Microbe"
+      "unit": "badges Microbe",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -9397,13 +9427,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Microbe en votre possession",
       "perUnit": 0,
-      "unit": "badges Microbe"
+      "unit": "badges Microbe",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -9521,7 +9552,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9733,7 +9764,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -9836,7 +9867,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -10061,13 +10092,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Lune en votre possession",
       "perUnit": 5,
-      "unit": "badges Lune"
+      "unit": "badges Lune",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -10079,7 +10111,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -10203,13 +10235,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Lune en votre possession",
       "perUnit": 0,
-      "unit": "badges Lune"
+      "unit": "badges Lune",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -10259,13 +10292,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Lune en votre possession",
       "perUnit": 0,
-      "unit": "badges Lune"
+      "unit": "badges Lune",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -10383,7 +10417,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -10595,7 +10629,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 25.375,
+     "valeur": 24.10625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -10698,7 +10732,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -10923,13 +10957,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge différent en votre possession",
       "perUnit": 5,
-      "unit": "badges différent"
+      "unit": "badges différent",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -10941,7 +10976,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -11065,13 +11100,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge différent que vous avez en jeu",
       "perUnit": 0,
-      "unit": "badges différent"
+      "unit": "badges différent",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -11121,13 +11157,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge différent que vous avez en jeu",
       "perUnit": 0,
-      "unit": "badges différent"
+      "unit": "badges différent",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -11245,7 +11282,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -11457,7 +11494,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -11560,7 +11597,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -11785,13 +11822,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Planétaire en votre possession",
       "perUnit": 5,
-      "unit": "badges Planétaire"
+      "unit": "badges Planétaire",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -11803,7 +11841,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -11927,13 +11965,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Planétaire en votre possession",
       "perUnit": 0,
-      "unit": "badges Planétaire"
+      "unit": "badges Planétaire",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -11983,13 +12022,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Planétaire en votre possession",
       "perUnit": 0,
-      "unit": "badges Planétaire"
+      "unit": "badges Planétaire",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -12107,7 +12147,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12319,7 +12359,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -12422,7 +12462,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12647,13 +12687,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 1.5,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Plante en votre possession",
       "perUnit": 5,
-      "unit": "badges Plante"
+      "unit": "badges Plante",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -12665,7 +12706,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 7.5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -12789,13 +12830,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 1.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Plante en votre possession",
       "perUnit": 0,
-      "unit": "badges Plante"
+      "unit": "badges Plante",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -12845,13 +12887,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 1.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Plante en votre possession",
       "perUnit": 0,
-      "unit": "badges Plante"
+      "unit": "badges Plante",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -12969,7 +13012,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -13181,7 +13224,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -13284,7 +13327,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -13509,13 +13552,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Énergie en votre possession",
       "perUnit": 5,
-      "unit": "badges Énergie"
+      "unit": "badges Énergie",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -13527,7 +13571,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -13651,13 +13695,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Énergie en votre possession",
       "perUnit": 0,
-      "unit": "badges Énergie"
+      "unit": "badges Énergie",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -13707,13 +13752,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Énergie en votre possession",
       "perUnit": 0,
-      "unit": "badges Énergie"
+      "unit": "badges Énergie",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -13831,7 +13877,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14043,7 +14089,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -14146,7 +14192,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14371,13 +14417,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Radioactif en votre possession",
       "perUnit": 5,
-      "unit": "badges Radioactif"
+      "unit": "badges Radioactif",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -14389,7 +14436,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -14513,13 +14560,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Radioactif en votre possession",
       "perUnit": 0,
-      "unit": "badges Radioactif"
+      "unit": "badges Radioactif",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -14569,13 +14617,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Radioactif en votre possession",
       "perUnit": 0,
-      "unit": "badges Radioactif"
+      "unit": "badges Radioactif",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -14693,7 +14742,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14905,7 +14954,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 23.375,
+     "valeur": 22.20625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -15008,7 +15057,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15367,13 +15416,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Science en votre possession",
       "perUnit": 0,
-      "unit": "badges Science"
+      "unit": "badges Science",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -15423,13 +15473,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Science en votre possession",
       "perUnit": 0,
-      "unit": "badges Science"
+      "unit": "badges Science",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -15547,7 +15598,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15759,7 +15810,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -15862,7 +15913,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16087,13 +16138,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Espace en votre possession",
       "perUnit": 5,
-      "unit": "badges Espace"
+      "unit": "badges Espace",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -16105,7 +16157,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 12.5,
      "zeros": []
     },
     "nbCalques": 12,
@@ -16229,13 +16281,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Espace en votre possession",
       "perUnit": 0,
-      "unit": "badges Espace"
+      "unit": "badges Espace",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -16285,13 +16338,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 2.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Espace en votre possession",
       "perUnit": 0,
-      "unit": "badges Espace"
+      "unit": "badges Espace",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -16409,7 +16463,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16621,7 +16675,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19.375,
+     "valeur": 18.40625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -16724,7 +16778,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16949,13 +17003,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3.5,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Vénus en votre possession",
       "perUnit": 5,
-      "unit": "badges Vénus"
+      "unit": "badges Vénus",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -16967,7 +17022,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 16.625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -17091,13 +17146,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Vénus en votre possession",
       "perUnit": 0,
-      "unit": "badges Vénus"
+      "unit": "badges Vénus",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -17147,13 +17203,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3.5,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Vénus en votre possession",
       "perUnit": 0,
-      "unit": "badges Vénus"
+      "unit": "badges Vénus",
+      "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
      "erreur": null,
@@ -17271,7 +17328,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17483,7 +17540,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 25.375,
+     "valeur": 24.10625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -17586,7 +17643,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17811,13 +17868,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv11"
       ],
       "label": "1 PV par badge Joker en votre possession",
       "perUnit": 5,
-      "unit": "badges Joker"
+      "unit": "badges Joker",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -17829,7 +17887,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 12,
@@ -17953,13 +18011,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Joker en votre possession",
       "perUnit": 0,
-      "unit": "badges Joker"
+      "unit": "badges Joker",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,
@@ -18009,13 +18068,14 @@
     "effets": [],
     "equilibrage": {
      "echelle": {
-      "count": 4,
+      "count": 3,
       "ids": [
        "dragdropdiv10"
       ],
       "label": "production pour chaque badge Joker en votre possession",
       "perUnit": 0,
-      "unit": "badges Joker"
+      "unit": "badges Joker",
+      "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
      "erreur": null,

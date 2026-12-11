@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=097d1d3d47">
-<link rel="stylesheet" href="css/import.css?v=097d1d3d47">
-<link rel="stylesheet" href="css/equilibrage.css?v=097d1d3d47">
-<link rel="stylesheet" href="css/generateur.css?v=097d1d3d47">
+<link rel="stylesheet" href="css/site.css?v=b4ba161a8a">
+<link rel="stylesheet" href="css/import.css?v=b4ba161a8a">
+<link rel="stylesheet" href="css/equilibrage.css?v=b4ba161a8a">
+<link rel="stylesheet" href="css/generateur.css?v=b4ba161a8a">
 </head>
 
 <body>
@@ -471,31 +471,31 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=097d1d3d47"></script>
+<script src="js/ajustement-images.js?v=b4ba161a8a"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=097d1d3d47"></script>
+<script src="js/traductions.js?v=b4ba161a8a"></script>
 
-<script src="js/outils.js?v=097d1d3d47"></script>
-<script src="js/catalogue.js?v=097d1d3d47"></script>
-<script src="js/editeur/etat.js?v=097d1d3d47"></script>
-<script src="js/editeur/donnees.js?v=097d1d3d47"></script>
-<script src="js/editeur/calques.js?v=097d1d3d47"></script>
-<script src="js/editeur/rendu.js?v=097d1d3d47"></script>
-<script src="js/editeur/blocs-et-projets.js?v=097d1d3d47"></script>
-<script src="js/editeur/parametres.js?v=097d1d3d47"></script>
-<script src="js/editeur/images-polices.js?v=097d1d3d47"></script>
-<script src="js/editeur/souris-clavier.js?v=097d1d3d47"></script>
-<script src="js/editeur/modeles.js?v=097d1d3d47"></script>
-<script src="js/editeur/divers.js?v=097d1d3d47"></script>
-<script src="js/editeur/demarrage.js?v=097d1d3d47"></script>
+<script src="js/outils.js?v=b4ba161a8a"></script>
+<script src="js/catalogue.js?v=b4ba161a8a"></script>
+<script src="js/editeur/etat.js?v=b4ba161a8a"></script>
+<script src="js/editeur/donnees.js?v=b4ba161a8a"></script>
+<script src="js/editeur/calques.js?v=b4ba161a8a"></script>
+<script src="js/editeur/rendu.js?v=b4ba161a8a"></script>
+<script src="js/editeur/blocs-et-projets.js?v=b4ba161a8a"></script>
+<script src="js/editeur/parametres.js?v=b4ba161a8a"></script>
+<script src="js/editeur/images-polices.js?v=b4ba161a8a"></script>
+<script src="js/editeur/souris-clavier.js?v=b4ba161a8a"></script>
+<script src="js/editeur/modeles.js?v=b4ba161a8a"></script>
+<script src="js/editeur/divers.js?v=b4ba161a8a"></script>
+<script src="js/editeur/demarrage.js?v=b4ba161a8a"></script>
 
-<script src="js/interface/langue.js?v=097d1d3d47"></script>
-<script src="js/interface/reglages-tutoriel.js?v=097d1d3d47"></script>
-<script src="js/interface/recherche.js?v=097d1d3d47"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=097d1d3d47"></script>
+<script src="js/interface/langue.js?v=b4ba161a8a"></script>
+<script src="js/interface/reglages-tutoriel.js?v=b4ba161a8a"></script>
+<script src="js/interface/recherche.js?v=b4ba161a8a"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=b4ba161a8a"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -525,8 +525,8 @@
       <canvas id="imp-crop"></canvas>
       <div class="mact">
         <button class="btn btn-g" type="button" id="imp-back">Changer d'image</button>
-        <button class="btn btn-g" type="button" id="imp-crop-full">Analyser l'image entière</button>
-        <button class="btn btn-p" type="button" id="imp-crop-go">Analyser la zone choisie</button>
+        <button class="btn btn-g" type="button" id="imp-crop-full">Analyser l'image entière <span class="tm-cout-slot" data-cout="import"></span></button>
+        <button class="btn btn-p" type="button" id="imp-crop-go">Analyser la zone choisie <span class="tm-cout-slot" data-cout="import"></span></button>
       </div>
     </div>
     <div id="imp-step-busy" style="display:none;text-align:center;padding:20px">
@@ -545,7 +545,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=097d1d3d47"></script>
+<script src="js/import.js?v=b4ba161a8a"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -565,8 +565,8 @@
     </details>
     <div id="eq-step-pick">
       <div class="mact" style="justify-content:flex-start;flex-wrap:wrap">
-        <button class="btn btn-p" type="button" id="eq-current">Analyser la carte en cours</button>
-        <label class="btn btn-g" style="cursor:pointer">Analyser une image de carte…<input id="eq-file" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>
+        <button class="btn btn-p" type="button" id="eq-current">Analyser la carte en cours <span class="tm-cout-slot" data-cout="equilibrage"></span></button>
+        <label class="btn btn-g" style="cursor:pointer">Analyser une image de carte… <span class="tm-cout-slot" data-cout="equilibrage"></span><input id="eq-file" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>
       </div>
       <p class="eq-muted" style="margin-top:6px">Astuce : tu peux aussi glisser une image depuis ton dossier directement sur cette fenêtre.</p>
       <div id="eq-history"></div>
@@ -587,8 +587,8 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=097d1d3d47"></script>
-<script src="js/equilibrage.js?v=097d1d3d47"></script>
+<script src="equilibrage/cartes_officielles.js?v=b4ba161a8a"></script>
+<script src="js/equilibrage.js?v=b4ba161a8a"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -627,7 +627,7 @@
       </div>
     </details>
     <div class="gen-bar">
-      <button class="btn btn-p" type="button" id="gen-go">🎲 Générer 3 versions</button>
+      <button class="btn btn-p" type="button" id="gen-go">🎲 Générer 3 versions <span class="tm-cout-slot" data-cout="generateur"></span></button>
       <button class="btn btn-g" type="button" id="gen-cancel" style="display:none">Annuler</button>
       <span class="gen-filter"><label><input type="checkbox" id="gen-only-kept">Seulement les cartes gardées ⭐</label></span>
     </div>
@@ -636,18 +636,18 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=097d1d3d47"></script>
+<script src="js/generateur.js?v=b4ba161a8a"></script>
 
-<script src="js/ergo/base.js?v=097d1d3d47"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=097d1d3d47"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=097d1d3d47"></script>
-<script src="js/ergo/pose-et-presets.js?v=097d1d3d47"></script>
-<script src="js/ergo/quantites-production.js?v=097d1d3d47"></script>
-<script src="js/ergo/description-auto.js?v=097d1d3d47"></script>
-<script src="js/ergo/entree-equilibrage.js?v=097d1d3d47"></script>
-<script src="js/ergo/asterisque-modes.js?v=097d1d3d47"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=097d1d3d47"></script>
+<script src="js/ergo/base.js?v=b4ba161a8a"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=b4ba161a8a"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=b4ba161a8a"></script>
+<script src="js/ergo/pose-et-presets.js?v=b4ba161a8a"></script>
+<script src="js/ergo/quantites-production.js?v=b4ba161a8a"></script>
+<script src="js/ergo/description-auto.js?v=b4ba161a8a"></script>
+<script src="js/ergo/entree-equilibrage.js?v=b4ba161a8a"></script>
+<script src="js/ergo/asterisque-modes.js?v=b4ba161a8a"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=b4ba161a8a"></script>
 
-<script src="js/aide-ecriture.js?v=097d1d3d47"></script>
+<script src="js/aide-ecriture.js?v=b4ba161a8a"></script>
 </body>
 </html>

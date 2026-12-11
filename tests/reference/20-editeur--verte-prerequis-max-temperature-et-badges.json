@@ -299,14 +299,23 @@
      "cost": 0,
      "count": 0,
      "delta": 10,
+     "ecart": -11,
      "exact": -1.4,
      "gain": 2,
      "gained": 1.6,
-     "headline": "Coût conseillé : 0 M€ (coût actuel : 10).",
+     "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
      "lines": [
       {
        "detail": "1 × 1",
+       "id": "dragdropdiv12",
+       "key": "heat",
        "label": "1 chaleur",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": 1,
        "vp": false
@@ -321,6 +330,7 @@
      "mode": "project",
      "net": -11.4,
      "paid": 13,
+     "price": 13,
      "redBig": 0,
      "redReq": 0.4,
      "req": {
@@ -338,9 +348,10 @@
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 2,
+     "value": 1.6,
      "verdict": [
       "bad",
       "Trop chère"
@@ -692,14 +703,23 @@
      "cost": 0,
      "count": 0,
      "delta": 10,
+     "ecart": -11,
      "exact": -1.4,
      "gain": 2,
      "gained": 1.6,
-     "headline": "Coût conseillé : 0 M€ (coût actuel : 10).",
+     "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
      "lines": [
       {
        "detail": "1 × 1",
+       "id": "dragdropdiv12",
+       "key": "heat",
        "label": "1 chaleur",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 1,
        "unknown": false,
        "v": 1,
        "vp": false
@@ -714,6 +734,7 @@
      "mode": "project",
      "net": -11.4,
      "paid": 13,
+     "price": 13,
      "redBig": 0,
      "redReq": 0.4,
      "req": {
@@ -731,9 +752,10 @@
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 2,
+     "value": 1.6,
      "verdict": [
       "bad",
       "Trop chère"

@@ -44,3 +44,51 @@
 .eq-hist-item:hover { border-color: var(--gold); }
 .eq-hist-item img { width: 96px; border-radius: 4px; }
 .eq-hist-item span { color: var(--muted, #9aa); font-size: 10px; }
+
+/* Session 5 : présentation commune (onglet en direct et fenêtre de Claude), points 145 à 163. */
+.tm-cout { display: inline-block; font-size: 10.5px; color: var(--muted); margin-left: 5px; font-weight: normal; white-space: nowrap; }
+.eqp { font-size: 12.5px; color: var(--text); }
+.eqp-v { border-radius: 7px; padding: 7px 10px; margin: 0 0 6px; font-weight: 700; font-size: 14.5px; }
+.eqp-v.ok { background: rgba(60,170,90,0.18); border: 1px solid #3caa5a; color: #8fe0a6; }
+.eqp-v.warn { background: rgba(230,160,40,0.16); border: 1px solid #e6a028; color: #ffcf7a; }
+.eqp-v.bad { background: rgba(220,60,50,0.16); border: 1px solid #dc3c32; color: #ff9a92; }
+.eqp-v.none { background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+.eqp-v.perfect { background: rgba(30,140,70,0.45); border: 2px solid #46d27a; color: #c9ffd9; box-shadow: 0 0 10px rgba(70,210,122,0.35); }
+.eqp-top { margin: 4px 0 8px; } .eqp-top div { display: flex; justify-content: space-between; padding: 1px 0; }
+.eqp-top b { color: var(--gold); } .eqp-top .eqp-ecart b { font-size: 14px; }
+.eqp-banner { background: rgba(230,160,40,0.12); border: 1px solid #b07a20; border-radius: 6px; padding: 6px 8px; margin: 6px 0; color: #ffcf7a; font-size: 12px; }
+.eqp-sec { margin: 10px 0 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa6c0; }
+.eqp-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.eqp-row .n { white-space: nowrap; font-weight: 600; } .eqp-row .n.p { color: #8fe0a6; } .eqp-row .n.m { color: #ff9a92; }
+.eqp-row.unc .l { color: #ffcf7a; }
+.eqp-d { color: var(--muted); font-size: 11px; margin: 0 0 3px 12px; }
+.eqp-tot { display: flex; justify-content: space-between; font-weight: 700; border-top: 2px solid rgba(255,255,255,0.15); margin-top: 3px; padding-top: 4px; }
+.eqp-final { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-top: 8px; padding: 5px 8px; border-radius: 6px; background: rgba(232,180,60,0.08); border: 1px solid rgba(232,180,60,0.4); }
+.eqp-step { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; background: rgba(0,0,0,0.25); border-radius: 6px; padding: 3px 7px; margin: 2px 0 5px 12px; font-size: 11.5px; color: #c8cede; }
+.eqp-step button { background: var(--panel, #1a2233); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 0 6px; cursor: pointer; font-size: 11.5px; line-height: 18px; }
+.eqp-step button:hover { border-color: var(--gold); }
+.eqp-step b { min-width: 22px; text-align: center; color: var(--gold); }
+.eqp-step .eqp-why { color: var(--muted); font-size: 10.5px; flex-basis: 100%; }
+.eqp-note { color: var(--muted); font-size: 11px; margin: 3px 0; } .eqp-note.w { color: #ffcf7a; }
+/* Jauge (point 146) : zone vert foncé au centre = équilibre parfait, curseur déplaçable. */
+.eqp-gauge { position: relative; height: 14px; border-radius: 7px; margin: 6px 0 2px; cursor: ew-resize; user-select: none; touch-action: none;
+  background: linear-gradient(90deg,#dc3c32 0%,#e6a028 22%,#7cc98f 40%,#7cc98f 60%,#e6a028 78%,#dc3c32 100%); }
+.eqp-gauge .zone { position: absolute; left: 47%; width: 6%; top: 0; bottom: 0; background: #137a3a; border-left: 1px solid #c9ffd9; border-right: 1px solid #c9ffd9; }
+.eqp-gauge .mark { position: absolute; left: 50%; top: -5px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #c9ffd9; transform: translateX(-5px); }
+.eqp-gauge i { position: absolute; top: -4px; width: 6px; height: 22px; background: #fff; border-radius: 3px; box-shadow: 0 0 4px #000; transform: translateX(-3px); }
+.eqp-gauge.perfect i { background: #c9ffd9; box-shadow: 0 0 8px #46d27a; }
+.eqp-glab { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+.eqp-glab .c { color: #8fe0a6; font-weight: 700; }
+/* Fenêtre de Claude : analyse de joueur expert, propositions, cartes officielles en visuel. */
+.eqp-pro h4 { margin: 8px 0 2px; font-size: 12px; color: var(--gold); }
+.eqp-pro p { margin: 0 0 4px; }
+.eqp-sims { display: flex; flex-direction: column; gap: 10px; }
+.eqp-sim { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 11.5px; display: flex; gap: 10px; flex-wrap: wrap; }
+.eqp-sim-frame { position: relative; flex: 0 0 300px; width: 300px; height: 400px; overflow: hidden; border-radius: 6px; background: #0a1828; }
+.eqp-sim-frame iframe { border: 0; width: 100%; height: 100%; background: #fff; }
+.eqp-sim-frame .ko { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 10px; color: var(--muted); background: #0a1828; }
+.eqp-sim-frame.failed .ko { display: flex; }
+.eqp-sim-txt { flex: 1 1 200px; min-width: 180px; }
+.eqp-sim a { color: var(--gold); }
+#depenses-section table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 8px; }
+#depenses-section td { padding: 2px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); } #depenses-section td.n { text-align: right; white-space: nowrap; }

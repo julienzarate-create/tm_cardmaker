@@ -420,11 +420,13 @@
    "calcul": {
     "cost": 29,
     "count": 0,
+    "ecart": 8,
     "gain": 2,
     "gain1": 7.5,
     "gainNeeded": 5.5,
+    "gainUses": 30,
     "gained": 32,
-    "headline": "Rentable au bout de 3 utilisations (cible : 4, équilibrée de 3 à 5).",
+    "headline": "Avec 4 utilisations : valeur 32 M€ · prix réel 24 M€ · écart +8 M€. Rentable au bout de 3 utilisations.",
     "lines": [
      {
       "detail": "",
@@ -439,6 +441,7 @@
     "netPlus": 23,
     "paid": 24,
     "price": 24,
+    "redReq": 0,
     "req": {
      "detail": "",
      "rate": 0
@@ -450,13 +453,15 @@
      4,
      5
     ],
+    "uncounted": [],
     "unknown": [],
     "uses": 4,
-    "value": 2,
+    "value": 32,
+    "valueRaw": 32,
     "variance": true,
     "verdict": [
-     "ok",
-     "Équilibrée"
+     "bad",
+     "Trop forte"
     ],
     "vp": 0,
     "x": 3

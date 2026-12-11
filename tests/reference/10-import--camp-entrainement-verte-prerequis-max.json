@@ -320,14 +320,23 @@
      "cost": 9,
      "count": 0,
      "delta": -1,
+     "ecart": 1,
      "exact": 9.4,
      "gain": 13,
      "gained": 12.4,
-     "headline": "Coût conseillé : 9 M€ (coût actuel : 8).",
+     "headline": "Valeur 12 M€ · prix réel 11 M€ (8 imprimés + 3 d’achat) · écart +1 M€.",
      "lines": [
       {
        "detail": "2 × 5",
+       "id": "dragdropdiv14",
+       "key": "vp",
        "label": "2 PV",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 5,
        "unknown": false,
        "v": 10,
        "vp": true
@@ -347,6 +356,7 @@
      "mode": "project",
      "net": 1.4000000000000004,
      "paid": 11,
+     "price": 11,
      "redBig": 0,
      "redReq": 0.6000000000000001,
      "req": {
@@ -364,9 +374,10 @@
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
      "scaling": null,
+     "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 13,
+     "value": 12.4,
      "verdict": [
       "ok",
       "Équilibrée"

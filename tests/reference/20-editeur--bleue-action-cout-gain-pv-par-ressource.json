@@ -414,15 +414,25 @@
    "calcul": {
     "cost": 2,
     "count": 0,
+    "ecart": -7,
     "gain": 3,
     "gain1": 0.5,
     "gainNeeded": 2.25,
+    "gainUses": 2,
     "gained": 5,
-    "headline": "Rentable au bout de 18 utilisations (cible : 4, équilibrée de 3 à 5).",
+    "headline": "Avec 4 utilisations : valeur 5 M€ · prix réel 12 M€ · écart -7 M€. Rentable au bout de 18 utilisations.",
     "lines": [
      {
       "detail": "1 × 2",
+      "id": "dragdropdiv17",
+      "key": "card",
       "label": "1 carte",
+      "manual": false,
+      "mk": null,
+      "nm": null,
+      "qty": 1,
+      "uncounted": false,
+      "unit": 2,
       "unknown": false,
       "v": 2,
       "vp": false
@@ -440,6 +450,7 @@
     "netPlus": -6,
     "paid": 12,
     "price": 12,
+    "redReq": 0,
     "req": {
      "detail": "",
      "rate": 0
@@ -451,10 +462,12 @@
      4,
      5
     ],
+    "uncounted": [],
     "unknown": [],
     "uses": 4,
     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
-    "value": 3,
+    "value": 5,
+    "valueRaw": 5,
     "variance": false,
     "verdict": [
      "bad",
