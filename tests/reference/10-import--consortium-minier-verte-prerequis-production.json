@@ -408,11 +408,13 @@
       "rate": 0.2
      },
      "reqCost": {
-      "costNo": 10,
-      "costWith": 8,
-      "eur": 1.5999999999999996,
-      "kind": "project",
-      "pct": 0.12307692307692306
+      "big": 0,
+      "cost": 8,
+      "eur": 1.6,
+      "rate": 0.2,
+      "value0": 13,
+      "value1": 11.4,
+      "vp": 5
      },
      "reqLabel": "autre prérequis minimum (fixe)",
      "scaling": null,

@@ -354,11 +354,13 @@
       "rate": 0.2
      },
      "reqCost": {
-      "costNo": 10,
-      "costWith": 9,
-      "eur": 0.5999999999999996,
-      "kind": "project",
-      "pct": 0.04615384615384613
+      "big": 0,
+      "cost": 9,
+      "eur": 0.6000000000000001,
+      "rate": 0.2,
+      "value0": 13,
+      "value1": 12.4,
+      "vp": 10
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
      "scaling": null,

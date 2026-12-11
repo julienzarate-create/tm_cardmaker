@@ -612,7 +612,8 @@ E.sync = function () {
   if (rb && rb._px !== undefined && (rb.x !== rb._px || rb.y !== rb._py)) arrangeReq();
   var v0 = vpCircle();
   vpIcons().forEach(function (l) { if (v0 && (l._vpx !== v0.x || l._vpy !== v0.y)) fitVP(l); });
-  followAsterisks();
+  // Un dessin peut arriver avant que asterisque-modes.js soit chargé (image chargée très tôt à la reprise).
+  if (typeof followAsterisks === "function") followAsterisks();
 };
 
 // ---------- Pendant un glisser : la boîte montre ses deux zones (baisse en haut, hausse en bas) ----------

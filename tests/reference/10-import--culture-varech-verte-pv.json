@@ -479,11 +479,13 @@
       "rate": 0.08888888888888889
      },
      "reqCost": {
-      "costNo": 11,
-      "costWith": 11,
-      "eur": 0.8550000000000004,
-      "kind": "project",
-      "pct": 0.059504132231404994
+      "big": 0.71125,
+      "cost": 11,
+      "eur": 0.9,
+      "rate": 0.08888888888888889,
+      "value0": 15.125,
+      "value1": 14.225,
+      "vp": 5
      },
      "reqLabel": "océans minimum : coefficient",
      "scaling": null,

@@ -23,6 +23,10 @@ const CAS = {
   'corporation': carte({ kind: 'corporation', cost: null, tags: ['plant'], items: [it('megacredits', 36), it('prod_plants', 2), it('plants', 3)], engine: { kind: 'effect', label: 'forêt à 7 plantes', gain: 2, uses: 8, confident: true, reasoning: '' } }),
   'sans-cout': carte({ cost: null, items: [it('city', 1)] }),
   'cout-eleve-colonies-turmoil': carte({ cost: 35, tags: ['space', 'earth', 'venus'], items: [it('colony', 1), it('trade_fleet', 1), it('delegate', 2), it('venus', 2), it('floater', 3), it('special_tile', 1), it('space_city', 1), it('free_trade', 1), it('science', 1), it('heat', 4), it('steel', 3), it('energy', 2)] }),
+  // Session 4 (points 132 à 134) : carte bleue avec prérequis de badges, effets permanents à valeur fixe.
+  'fondation-nova-prerequis-5-science': carte({ kind: 'active', cost: 20, tags: ['building'], items: [it('prod_titanium', 2), it('prod_heat', 2), it('vp', 2), it('titanium_value', 1)], requirement: { kind: 'tag_min', label: '5 badges Science', amount: 5, tag: 'science' } }),
+  'bleue-action-avec-prerequis': carte({ kind: 'active', cost: 11, tags: ['microbe'], items: [it('microbe', 2)], requirement: { kind: 'tag_min', label: '2 badges Science', amount: 2, tag: 'science' }, engine: { kind: 'action', label: 'ajouter 1 microbe', gain: 3.33, uses: 5, confident: true, reasoning: '' } }),
+  'effets-fixes-reductions': carte({ kind: 'active', cost: 15, tags: ['space'], items: [it('discount_space', 2), it('discount_all', 1), it('steel_value', 1), it('req_adjust', 1), it('sp_bonus', 1), it('discount_venus', 2), it('discount_earth', 3), it('vp', 1)] }),
   'pertes': carte({ cost: 4, items: [it('megacredits', -6), it('prod_heat', -2), it('vp', -1), it('tr', 2)] })
 };
 
@@ -42,7 +46,7 @@ module.exports = [
   { nom: 'fenetre-resultat-et-bareme-modifie', args: CAS, page: async (cas) => {
     function lignes(sel) { const el = document.querySelector(sel); return el ? el.innerText.replace(/\n{2,}/g, '\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean) : null; }
     const out = {};
-    for (const n of ['verte-pv-et-inconnu', 'prerequis-oxygene-min', 'bleue-action', 'echelle-par-badge', 'prelude', 'corporation']) { TMBalance.render(cas[n], null); await T.pause(30); out[n] = lignes('#eq-result'); }
+    for (const n of ['verte-pv-et-inconnu', 'prerequis-oxygene-min', 'bleue-action', 'echelle-par-badge', 'prelude', 'corporation', 'fondation-nova-prerequis-5-science', 'bleue-action-avec-prerequis']) { TMBalance.render(cas[n], null); await T.pause(30); out[n] = lignes('#eq-result'); }
     out.bareme = lignes('#eq-bareme') || lignes('#eq-overlay details');
     // Barème personnalisé (comme si l'utilisateur avait changé des valeurs dans « Barème utilisé »).
     const champ = document.querySelector('#eq-overlay input[data-k], #eq-overlay input[type=number]');

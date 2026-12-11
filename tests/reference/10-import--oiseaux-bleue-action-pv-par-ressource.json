@@ -443,13 +443,13 @@
    ],
    "equilibrage": {
     "calcul": {
-     "cost": 23,
+     "cost": 22,
      "count": 0,
      "gain": 10.75,
      "gain1": 5,
-     "gainNeeded": 0.75,
+     "gainNeeded": 0.5625,
      "gained": 30.75,
-     "headline": "Rentable au bout de 1 utilisation (cible : 3, équilibrée de 2 à 4).",
+     "headline": "Coût conseillé : 22 M€ (coût actuel : 10). Rentable au bout de 1 utilisation (cible : 4, équilibrée de 3 à 5).",
      "lines": [
       {
        "detail": "1 × 2,38",
@@ -490,20 +490,20 @@
       "rate": 0.17857142857142858
      },
      "reqCost": {
-      "costNo": 28,
-      "costWith": 23,
-      "eur": 5,
-      "kind": "engine",
-      "pct": 0.16260162601626016,
-      "usesNo": 4,
-      "usesWith": 3
+      "cost": 22,
+      "eur": 5.491071428571429,
+      "extra": "action comptée 4 fois",
+      "rate": 0.17857142857142858,
+      "value0": 30.75,
+      "value1": 25.25892857142857,
+      "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
      "target": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "unknown": [],
      "uses": 4,

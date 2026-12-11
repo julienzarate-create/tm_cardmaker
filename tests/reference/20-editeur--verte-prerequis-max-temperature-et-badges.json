@@ -328,11 +328,13 @@
       "rate": 0.2
      },
      "reqCost": {
-      "costNo": 0,
-      "costWith": 0,
-      "eur": 0.3999999999999999,
-      "kind": "project",
-      "pct": 0.19999999999999996
+      "big": 0,
+      "cost": 0,
+      "eur": 0.4,
+      "rate": 0.2,
+      "value0": 2,
+      "value1": 1.6,
+      "vp": 0
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
      "scaling": null,
@@ -719,11 +721,13 @@
       "rate": 0.2
      },
      "reqCost": {
-      "costNo": 0,
-      "costWith": 0,
-      "eur": 0.3999999999999999,
-      "kind": "project",
-      "pct": 0.19999999999999996
+      "big": 0,
+      "cost": 0,
+      "eur": 0.4,
+      "rate": 0.2,
+      "value0": 2,
+      "value1": 1.6,
+      "vp": 0
      },
      "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
      "scaling": null,

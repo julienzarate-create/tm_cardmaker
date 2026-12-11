@@ -2432,11 +2432,13 @@
       "rate": 0.08888888888888889
      },
      "reqCost": {
-      "costNo": 11,
-      "costWith": 11,
-      "eur": 0.11458333333333393,
-      "kind": "project",
-      "pct": 0.008390541571319647
+      "big": 0,
+      "cost": 11,
+      "eur": 0.8333333333333334,
+      "rate": 0.08888888888888889,
+      "value0": 14.375,
+      "value1": 13.541666666666666,
+      "vp": 5
      },
      "reqLabel": "océans minimum : coefficient",
      "scaling": null,

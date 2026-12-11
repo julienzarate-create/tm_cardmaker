@@ -1328,6 +1328,13 @@ function init() {
   try { if (document.fonts && document.fonts.load) document.fonts.load('40px Prototype'); } catch (e) {}
   document.querySelectorAll('.imp-open').forEach(function (b) {
     b.addEventListener('click', function (ev) { ev.preventDefault(); openImport(); });
+    // Session 4, point 130 : une image glissée depuis l'explorateur sur le bouton ouvre l'import avec cette image.
+    b.addEventListener('dragover', function (ev) { var t = ev.dataTransfer && ev.dataTransfer.types; if (!t || Array.prototype.indexOf.call(t, 'Files') < 0) return; ev.preventDefault(); b.classList.add('eq-dropping'); });
+    b.addEventListener('dragleave', function () { b.classList.remove('eq-dropping'); });
+    b.addEventListener('drop', function (ev) {
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; if (!f) return;
+      ev.preventDefault(); ev.stopPropagation(); b.classList.remove('eq-dropping'); openImport(); loadFile(f);
+    });
   });
   var sel = $('imp-model');
   sel.innerHTML = Object.keys(MODELS).map(function (k) { return '<option value="' + k + '">' + esc(MODELS[k].label) + '</option>'; }).join('');

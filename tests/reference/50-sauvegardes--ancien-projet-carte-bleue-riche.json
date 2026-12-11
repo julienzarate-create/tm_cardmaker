@@ -669,13 +669,13 @@
    ],
    "equilibrage": {
     "calcul": {
-     "cost": 34,
+     "cost": 25,
      "count": 0,
      "gain": 42,
      "gain1": 0.5,
      "gainNeeded": 0,
      "gained": 44,
-     "headline": "Rentable au bout de 0 utilisation (cible : 3, équilibrée de 2 à 4).",
+     "headline": "Coût conseillé : 25 M€ (coût actuel : 9). Rentable au bout de 0 utilisation (cible : 4, équilibrée de 3 à 5).",
      "lines": [
       {
        "detail": "1 × 16",
@@ -721,20 +721,20 @@
       "rate": 0.25
      },
      "reqCost": {
-      "costNo": 34,
-      "costWith": 34,
-      "eur": 0.5,
-      "kind": "engine",
-      "pct": 0.013513513513513514,
-      "usesNo": 4,
-      "usesWith": 3
+      "cost": 25,
+      "eur": 9.25,
+      "extra": "action comptée 4 fois",
+      "rate": 0.25,
+      "value0": 37,
+      "value1": 27.75,
+      "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
      "target": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "unknown": [],
      "uses": 4,
@@ -1492,13 +1492,13 @@
    ],
    "equilibrage": {
     "calcul": {
-     "cost": 34,
+     "cost": 25,
      "count": 0,
      "gain": 42,
      "gain1": 0.5,
      "gainNeeded": 0,
      "gained": 44,
-     "headline": "Rentable au bout de 0 utilisation (cible : 3, équilibrée de 2 à 4).",
+     "headline": "Coût conseillé : 25 M€ (coût actuel : 9). Rentable au bout de 0 utilisation (cible : 4, équilibrée de 3 à 5).",
      "lines": [
       {
        "detail": "1 × 16",
@@ -1544,20 +1544,20 @@
       "rate": 0.25
      },
      "reqCost": {
-      "costNo": 34,
-      "costWith": 34,
-      "eur": 0.5,
-      "kind": "engine",
-      "pct": 0.013513513513513514,
-      "usesNo": 4,
-      "usesWith": 3
+      "cost": 25,
+      "eur": 9.25,
+      "extra": "action comptée 4 fois",
+      "rate": 0.25,
+      "value0": 37,
+      "value1": 27.75,
+      "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
      "target": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "unknown": [],
      "uses": 4,

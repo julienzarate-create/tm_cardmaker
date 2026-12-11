@@ -139,7 +139,7 @@ function renderBalance(inp) {
     (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
   }
   h += '<div class="as-sec">Analyse détaillée</div><button class="as-btn alt" id="as-deep">⚖️ Équilibrage de la carte (Claude)</button>' +
-    '<div class="as-muted">Calcul local avec le barème (modifiable dans « Barème utilisé » de l’analyse détaillée).</div>';
+    '<div class="as-muted">Calcul local avec le barème (visible dans « Barème utilisé » de l’analyse détaillée).</div>';
   $('as-bal').innerHTML = h;
   $('as-bal').querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
   $('as-bal').querySelectorAll('[data-st]').forEach(function (b) {
