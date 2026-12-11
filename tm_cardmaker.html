@@ -13619,7 +13619,7 @@ function renderWriting() {
   var ct = E.cardTexts(), si = situation(ct), sh = S();
   var h = '<div class="as-status">' + esc(si.txt) + '</div>';
   var key = sh ? lsGet(sh.lsKey) : '';
-  if (!key) h += '<div class="as-warn">Clé API Claude : colle-la ici (la même que pour l’import et l’équilibrage).</div><input class="as-in" id="as-key" type="password" placeholder="sk-ant-…">';
+  if (!key) h += '<div class="as-warn">Clé API Claude manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   // Titres
   h += '<div class="as-sec">Titres</div>';
   h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + '</button>';
@@ -13652,7 +13652,7 @@ function propList(k, list, locks, fmt) {
   }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes.</div>';
 }
 function wire(box, hs) {
-  var k = $('as-key'); if (k) k.onchange = function () { var sh = S(); if (sh && k.value.trim()) { lsSet(sh.lsKey, k.value.trim()); renderWriting(); } };
+  box.querySelectorAll('.as-keys').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); openKeys(); }; });
   var gt = $('as-gen-t'); if (gt) gt.onclick = function () { generate('t'); };
   var gf = $('as-gen-f'); if (gf) gf.onclick = function () { generate('f'); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
@@ -13731,7 +13731,7 @@ function ask(kind, ct, extra) {
 }
 function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
-  var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude (même clé que pour l’import).'));
+  var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
   function go(schema) {
     var body = { model: model, max_tokens: 4000, output_config: { effort: 'low' }, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
@@ -13828,12 +13828,8 @@ function pickStyles() {
 function imagesHtml() {
   var key = lsGet(LS_OAI), p = priceOne();
   var h = '<div class="as-sec">Illustrations</div>';
-  h += '<details' + (key ? '' : ' open') + '><summary>Réglages OpenAI' + (key ? ' (clé enregistrée)' : '') + '</summary>' +
-    '<input class="as-in" id="as-oai-key" type="password" placeholder="Clé API OpenAI (sk-…)" value="' + esc(key || '') + '">' +
-    '<select class="as-in" id="as-oai-model">' + Object.keys(OAI_MODELS).map(function (m) { return '<option value="' + m + '"' + (m === oaiModel() ? ' selected' : '') + '>' + esc(OAI_MODELS[m]) + '</option>'; }).join('') +
-    (OAI_MODELS[oaiModel()] ? '' : '<option value="' + esc(oaiModel()) + '" selected>' + esc(oaiModel()) + '</option>') + '</select>' +
-    '<select class="as-in" id="as-oai-q"><option value="low"' + (oaiQuality() === 'low' ? ' selected' : '') + '>Qualité basse</option><option value="medium"' + (oaiQuality() === 'medium' ? ' selected' : '') + '>Qualité moyenne</option><option value="high"' + (oaiQuality() === 'high' ? ' selected' : '') + '>Qualité haute</option></select>' +
-    '<input class="as-in" id="as-oai-custom" placeholder="Autre modèle (nom exact), facultatif"></details>';
+  if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + '</button>';
   if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p * 4)) + ' pour 4 images (' + esc(fmtUsd(p)) + ' l’une) + quelques centimes de Claude pour les idées.</div>';
@@ -13847,10 +13843,6 @@ function imagesHtml() {
 }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
 function wireImages(box) {
-  var k = $('as-oai-key'); if (k) k.onchange = function () { lsSet(LS_OAI, k.value.trim()); renderWritingKeep(); };
-  var m = $('as-oai-model'); if (m) m.onchange = function () { lsSet(LS_OAI_M, m.value); renderWritingKeep(); };
-  var q = $('as-oai-q'); if (q) q.onchange = function () { lsSet(LS_OAI_Q, q.value); renderWritingKeep(); };
-  var cu = $('as-oai-custom'); if (cu) cu.onchange = function () { if (cu.value.trim()) { lsSet(LS_OAI_M, cu.value.trim()); renderWritingKeep(); } };
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false); };
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
@@ -13863,7 +13855,7 @@ function artSize() {
 }
 function images(newIdeas) {
   var key = lsGet(LS_OAI);
-  if (!key) { wst('Ajoute ta clé API OpenAI dans « Réglages OpenAI ».', true); var d = document.querySelector('#as-wri details'); if (d) d.open = true; return; }
+  if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return; }
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes ou écris un titre : l’image part de la carte.', true); return; }
   IMG.busy = true;
@@ -13916,7 +13908,7 @@ function drawOne(key, prompt) {
     if (!r.res.ok) {
       var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
       if (r.res.status === 401) m = 'clé OpenAI refusée';
-      else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans Réglages OpenAI)';
+      else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans ⚙️ Paramètres → Clés API)';
       else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
       throw new Error(m);
     }
@@ -13949,7 +13941,55 @@ function useImage(it) {
   im.src = it.url;
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+// ---------- ⚙️ Paramètres → Clés API : les deux clés au même endroit ----------
+function keysSection() {
+  var host = $('stab-params'); if (!host || $('keys-section')) return;
+  var sec = document.createElement('div');
+  sec.className = 'smod-section'; sec.id = 'keys-section';
+  sec.innerHTML = '<div class="smod-section-title">Clés API</div>' +
+    '<div class="smod-label" style="margin-bottom:4px">Clé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambiance</div>' +
+    '<input class="as-in" id="key-claude" type="password" autocomplete="off" placeholder="sk-ant-…">' +
+    '<div class="smod-label" style="margin:8px 0 4px">Clé OpenAI : illustrations</div>' +
+    '<input class="as-in" id="key-openai" type="password" autocomplete="off" placeholder="sk-…">' +
+    '<div class="smod-row" style="margin-top:6px"><span class="smod-label">Modèle d’image</span><select class="as-in" id="key-oai-model" style="width:60%"></select></div>' +
+    '<div class="smod-row"><span class="smod-label">Qualité d’image</span><select class="as-in" id="key-oai-q" style="width:60%"><option value="low">Basse</option><option value="medium">Moyenne</option><option value="high">Haute</option></select></div>' +
+    '<div class="smod-row"><span class="smod-label">Autre modèle (nom exact)</span><input class="as-in" id="key-oai-custom" style="width:60%" placeholder="facultatif"></div>' +
+    '<div class="smod-row"><button class="smod-btn" id="key-save">Enregistrer</button><button class="smod-btn" id="key-forget">Effacer les clés</button></div>' +
+    '<div class="smod-label" id="key-msg">Les clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.</div>';
+  host.insertBefore(sec, host.firstChild);
+  $('key-save').onclick = function () {
+    var sh = S(), c = $('key-claude').value.trim(), o = $('key-openai').value.trim(), cu = $('key-oai-custom').value.trim();
+    if (sh) { if (c) lsSet(sh.lsKey, c); else try { localStorage.removeItem(sh.lsKey); } catch (e) {} }
+    if (o) lsSet(LS_OAI, o); else try { localStorage.removeItem(LS_OAI); } catch (e) {}
+    lsSet(LS_OAI_M, cu || $('key-oai-model').value); lsSet(LS_OAI_Q, $('key-oai-q').value);
+    $('key-msg').textContent = '✅ Enregistré : clé Claude ' + (c ? 'présente' : 'absente') + ', clé OpenAI ' + (o ? 'présente' : 'absente') + '.';
+    syncKeyFields(); if (tab === 'wri') renderWritingKeep();
+  };
+  $('key-forget').onclick = function () {
+    var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) {}
+    fillKeys(); $('key-msg').textContent = 'Clés effacées de ce navigateur.'; syncKeyFields(); if (tab === 'wri') renderWritingKeep();
+  };
+  fillKeys();
+  var btn = $('settings-btn'); if (btn) btn.addEventListener('click', fillKeys);
+}
+function fillKeys() {
+  var sh = S(); if (!$('key-claude')) return;
+  $('key-claude').value = (sh && lsGet(sh.lsKey)) || '';
+  $('key-openai').value = lsGet(LS_OAI) || '';
+  var m = oaiModel();
+  $('key-oai-model').innerHTML = Object.keys(OAI_MODELS).map(function (k) { return '<option value="' + k + '">' + esc(OAI_MODELS[k]) + '</option>'; }).join('') +
+    (OAI_MODELS[m] ? '' : '<option value="' + esc(m) + '">' + esc(m) + '</option>');
+  $('key-oai-model').value = m; $('key-oai-q').value = oaiQuality(); $('key-oai-custom').value = '';
+}
+// Les champs de clé des autres fenêtres (import, équilibrage, générateur) suivent.
+function syncKeyFields() { var sh = S(); ['imp-key', 'eq-key', 'gen-key'].forEach(function (id) { if ($(id) && sh) $(id).value = lsGet(sh.lsKey) || ''; }); }
+function openKeys() {
+  try { openSettings(); switchSettingsTab('params'); } catch (e) {}
+  fillKeys();
+  var sec = $('keys-section'); if (sec) { sec.scrollIntoView({ block: 'start' }); var f = !$('key-claude').value ? $('key-claude') : $('key-openai'); f.focus(); }
+}
+function boot() { mount(); keysSection(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 window.TMAssist = { tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();
 </script>
