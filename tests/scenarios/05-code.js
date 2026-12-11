@@ -14,7 +14,7 @@ const NAVIGATEUR = ('window document localStorage navigator location console ale
 
 function lister(dossier) {
   const out = [];
-  (function va(d) { fs.readdirSync(path.join(version.RACINE, d), { withFileTypes: true }).forEach(e => { if (e.isDirectory()) va(d + '/' + e.name); else out.push(d + '/' + e.name); }); })(dossier);
+  (function va(d) { fs.readdirSync(path.join(version.RACINE, d), { withFileTypes: true }).forEach(e => { if (e.isDirectory()) va(d + '/' + e.name); else if (/\.(js|css)$/.test(e.name)) out.push(d + '/' + e.name); }); })(dossier);
   return out.sort();
 }
 
