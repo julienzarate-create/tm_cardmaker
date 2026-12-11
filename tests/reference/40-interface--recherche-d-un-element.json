@@ -1,0 +1,150 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "anglais": {
+   "aucun": "No element found.",
+   "invite": "🔎 Search an element (ocean, steel…)",
+   "ocean": [
+    "tiles/ocean = Ocean",
+    "tiles/sp_ocean_farm = Ocean farm",
+    "tiles/sp_ocean_sanctuary = Ocean sanctuary",
+    "tiles/sp_oceanic_city = Oceanic city"
+   ]
+  },
+  "apresClic": [
+   "tiles/sp_ocean_farm",
+   "misc/asterisc"
+  ],
+  "apresEchap": {
+   "croixVisible": false,
+   "resultats": 0,
+   "texte": ""
+  },
+  "apresEntree": [
+   "resources/titanium"
+  ],
+  "description": {
+   "cost": "10",
+   "description": "Placez cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 titane.",
+   "effects": [],
+   "flavor": "",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [],
+   "template": "green_normal",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  },
+  "messageAucun": [
+   0,
+   true,
+   "Aucun élément trouvé."
+  ],
+  "resultats": {
+   "   ": [],
+   "OCEAN": [
+    "tiles/ocean = Océan",
+    "tiles/sp_ocean_farm = Ferme océanique",
+    "tiles/sp_ocean_sanctuary = Sanctuaire océanique",
+    "tiles/sp_oceanic_city = Cité océanique"
+   ],
+   "acier": [
+    "resources/steel = Acier"
+   ],
+   "badge sci": [
+    "tags/science = Science"
+   ],
+   "cases de mars": [
+    "tiles/mars_space = Case de Mars",
+    "tiles/mars_space_group3 = Groupe de 3 cases"
+   ],
+   "cube": [
+    "custom_assets/cube_bleu = Cube Bleu",
+    "custom_assets/cube_rouge = Cube Rouge",
+    "custom_assets/cube_argent = Cube Argent"
+   ],
+   "m€": [
+    "misc/megacredit = M€"
+   ],
+   "nt": [
+    "resources/TR = NT"
+   ],
+   "océan": [
+    "tiles/ocean = Océan",
+    "tiles/sp_ocean_farm = Ferme océanique",
+    "tiles/sp_ocean_sanctuary = Sanctuaire océanique",
+    "tiles/sp_oceanic_city = Cité océanique"
+   ],
+   "ou": [
+    "misc/or = OU",
+    "resources/power_heat = Énergie ou chaleur",
+    "tiles/city_or_special = Cité ou spéciale",
+    "misc/plus_minus = Plus ou moins"
+   ],
+   "pv": [
+    "VPs/VPnegative = -PV",
+    "VPs/n_for = / PV",
+    "VPs/1_for = 1 PV/",
+    "VPs/1 = 1 PV",
+    "VPs/2_for = 2 PV/",
+    "VPs/2 = 2 PV",
+    "VPs/3 = 3 PV",
+    "VPs/4 = 4 PV",
+    "VPs/5 = 5 PV",
+    "VPs/blank = Fond PV"
+   ],
+   "spéciale": [
+    "tiles/special = Spéciale",
+    "tiles/city_or_special = Cité ou spéciale",
+    "tiles/special_antenna = Antenne",
+    "tiles/sp_bio_fertilizer = Usine de bio-engrais",
+    "tiles/sp_capital = Capitale",
+    "tiles/sp_commercial_district = Quartier commercial",
+    "tiles/sp_ecological_zone = Zone écologique",
+    "tiles/sp_industrial_center = Centre industriel",
+    "tiles/sp_lava_flows = Fleuves de lave",
+    "tiles/sp_natural_preserve = Préservation de la nature",
+    "tiles/sp_crater = Cratère",
+    "tiles/sp_mining_area = Carrière",
+    "tiles/sp_mohole_area = Zone de Mohole",
+    "tiles/sp_nuclear_zone = Zone nucléaire",
+    "tiles/sp_ocean_farm = Ferme océanique",
+    "tiles/sp_ocean_sanctuary = Sanctuaire océanique",
+    "tiles/sp_oceanic_city = Cité océanique",
+    "tiles/sp_solar_farm = Ferme solaire",
+    "tiles/sp_restricted_area = Zone interdite",
+    "tiles/sp_erosion = Érosion",
+    "tiles/sp_dust_storm = Tempête"
+   ],
+   "steel": [
+    "resources/steel = Acier"
+   ],
+   "turmoil": [
+    "icons_extensions/3T = Turmoil",
+    "icons_extensions/20_turmoil = Turmoil 2",
+    "parties/bureacrats = Bureaucrates",
+    "parties/centrists = Centristes",
+    "parties/empower = Émancipateurs",
+    "parties/greens = Verts",
+    "parties/kelvinists = Kelvinistes",
+    "parties/mars_first = Priorité Mars",
+    "parties/populists = Populistes",
+    "parties/reds = Rouges",
+    "parties/scientists = Scientifiques",
+    "parties/spome = Spome",
+    "parties/transhumanists = Transhumanistes",
+    "parties/unity = Unitaires",
+    "misc/delegate = Délégué",
+    "misc/influence = Influence",
+    "misc/party_leader = Chef de parti"
+   ],
+   "xyzz": [],
+   "éclair": [
+    "tags/power = Énergie",
+    "resources/power = Énergie",
+    "resources/power_heat = Énergie ou chaleur",
+    "tiles/sp_solar_farm = Ferme solaire"
+   ]
+  }
+ }
+}

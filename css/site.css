@@ -642,3 +642,16 @@ input[type=number] { width: auto; }
 #tuto-invite p { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
 .tuto-invite-btns { display: flex; gap: 10px; justify-content: center; }
 
+
+/* ---------- Recherche d'un élément (au-dessus de la barre de gauche) ---------- */
+.sb-search { margin: 0 10px 10px; }
+.sb-search-row { position: relative; }
+#sb-search { width: 100%; box-sizing: border-box; padding: 8px 28px 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 12px; outline: none; }
+#sb-search:focus { border-color: var(--rust); }
+#sb-search::placeholder { color: var(--muted); }
+#sb-search::-webkit-search-cancel-button { display: none; }
+#sb-search-clear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+#sb-search-clear:hover { background: var(--mars); color: #fff; }
+#sb-search-results { padding: 6px 0 0; }
+#sb-search-results:empty { display: none; }
+#sb-search-empty { padding: 8px 2px 0; font-size: 11px; color: var(--muted); }

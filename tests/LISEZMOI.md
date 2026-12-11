@@ -9,7 +9,7 @@ Ils servent à une seule chose : **être sûr qu'une modification du code n'a ri
 ## Lancer
 
 ```
-node tests/lancer.js                 # tout vérifier (environ 1 min 30)
+node tests/lancer.js                 # tout vérifier (environ 1 min 45)
 node tests/lancer.js matrice         # seulement les scénarios dont le nom contient « matrice »
 node tests/lancer.js --liste         # lister les scénarios
 node tests/lancer.js --maj [noms]    # enregistrer le résultat actuel comme nouvelle référence
@@ -29,12 +29,13 @@ Un test qui échoue sans raison voulue = un bug à corriger dans le code, pas un
 
 | Fichier | Contenu |
 |---|---|
+| `05-code` | le code lui-même : noms déclarés deux fois ou inconnus, fichiers oubliés, tampon de version, catalogue des éléments complet (images, noms, anciens projets) |
 | `00-demarrage` | le site s'ouvre sans erreur, l'accueil propose les modèles |
 | `10-import` | 16 cartes importées (fiches officielles : verte, bleue, rouge, prélude, corporation, prérequis, PV…) via l'écran de relecture |
 | `20-editeur` | 18 cartes créées dans l'éditeur : clics, glisser-déposer, ◀ n ▶, Harmoniser, changement de modèle, aimant, annuler… |
 | `30-matrice` | **chaque élément de la barre de gauche** essayé dans 18 situations (corps, ×3, X, négatif, adversaire, production, prérequis, action, effet, pastille PV…) : description, textes d'effet et équilibrage |
-| `40-interface` | barre de gauche FR / EN, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |
-| `50-sauvegardes` | anciens projets rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique, ancien format SliceOfBread |
+| `40-interface` | barre de gauche FR / EN, recherche d'un élément, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |
+| `50-sauvegardes` | anciens projets rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique (format actuel et ancien format à numéros), ancien format SliceOfBread |
 | `60-api` | requêtes exactes envoyées à Claude et à OpenAI (import, équilibrage, générateur, écriture, illustrations) et affichage des réponses et des erreurs |
 | `70-equilibrage` | calculs du barème sur 19 cartes types, fenêtre de résultat, barème modifié, consignes et schémas |
 

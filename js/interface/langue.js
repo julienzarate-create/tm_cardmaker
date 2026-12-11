@@ -35,6 +35,8 @@ function applyLang() {
   if (btnUndo) btnUndo.textContent = t('btn_undo');
   var btnRedo = document.getElementById('btn-redo');
   if (btnRedo) btnRedo.textContent = t('btn_redo');
+  var sbSearch = document.getElementById('sb-search');
+  if (sbSearch) { sbSearch.placeholder = t('search_placeholder'); document.getElementById('sb-search-empty').textContent = t('search_none'); document.getElementById('sb-search-clear').title = t('search_clear'); if (window.TMRecherche) TMRecherche.afficher(); }
   var newBtn = document.querySelector('.new-btn');
   if (newBtn) newBtn.textContent = t('btn_new');
 

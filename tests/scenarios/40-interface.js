@@ -118,7 +118,30 @@ const S = [
     await T.demarrer('prelude'); T.deposer('misc/megacredit', 400, 580); await voir('prelude');
     TMAssist.setTab('wri'); await T.pause(30); out.ecritureSansCle = T.lignes('#as-wri');
     return out;
-  } }
+  } },
+  { nom: 'recherche-d-un-element', page: async () => {
+    await T.demarrer('green_normal');
+    const champ = document.getElementById('sb-search'), zone = document.getElementById('sb-search-results');
+    function taper(t) { champ.value = t; champ.dispatchEvent(new Event('input')); return Array.prototype.map.call(zone.children, function (a) { return a.getAttribute('data-element') + ' = ' + a.textContent; }); }
+    const out = { resultats: {} };
+    ['océan', 'OCEAN', 'acier', 'steel', 'éclair', 'nt', 'm€', 'ou', 'cube', 'turmoil', 'cases de mars', 'pv', 'badge sci', 'spéciale', 'xyzz', '   '].forEach(function (q) { out.resultats[q] = taper(q); });
+    out.messageAucun = [taper('xyzz').length, document.getElementById('sb-search-empty').style.display !== 'none', document.getElementById('sb-search-empty').textContent];
+    // Un clic sur un résultat pose l'élément comme le bouton d'origine (ici une tuile rangée dans un sous-dossier).
+    taper('ferme océ'); const avant = T.ids().length; zone.firstChild.click(); await T.pause(300);
+    out.apresClic = T.calques().slice(avant).map(function (c) { return c.calque.element; });
+    T.deselectionner();
+    // Entrée pose le premier résultat ; Échap efface la recherche.
+    taper('titane'); const avant2 = T.ids().length; champ.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await T.pause(300);
+    out.apresEntree = T.calques().slice(avant2).map(function (c) { return c.calque.element; });
+    champ.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    out.apresEchap = { texte: champ.value, resultats: zone.children.length, croixVisible: document.getElementById('sb-search-clear').style.display !== 'none' };
+    // En anglais : le champ et les noms suivent la langue.
+    setLang('en'); await T.pause(200);
+    out.anglais = { invite: champ.placeholder, ocean: taper('ocean'), aucun: document.getElementById('sb-search-empty').textContent };
+    setLang('fr'); await T.pause(200); taper('');
+    out.description = T.textes();
+    return out;
+  } },
 ];
 
 const editeur = require('./20-editeur.js');
