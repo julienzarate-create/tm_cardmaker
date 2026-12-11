@@ -1,0 +1,627 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "18",
+   "imp-desc": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
+   "imp-effect": "Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.",
+   "imp-flavor": "La porte du système jovien",
+   "imp-title": "Quai flottant de Titan",
+   "imp-tpl": "blue_big_top",
+   "imp-vp-on": true
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": true,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "height": 1126,
+      "iNum": 5,
+      "locked": true,
+      "name": "Cadre : Bleue Grand haut",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Bleue Grand haut"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "height": 60,
+      "iNum": 35,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "18",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "QUAI FLOTTANT DE TITAN",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 849
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 238,
+      "x": 407,
+      "y": 895
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "height": 55,
+      "iNum": 13,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 116,
+      "x": 355,
+      "y": 265
+     },
+     "id": "dragdropdiv7",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 640,
+      "x": 413,
+      "y": 360
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv9",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "La porte du système jovien",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 59,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv11",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "height": 80,
+      "iNum": 40,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 489,
+      "y": 253
+     },
+     "id": "dragdropdiv12",
+     "nom": "Flotteur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_tagSrc": true,
+      "height": 40,
+      "iNum": 59,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 40,
+      "x": 547,
+      "y": 241
+     },
+     "id": "dragdropdiv13",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "OU",
+      "font": "Prototype",
+      "height": 44,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 65,
+      "x": 200,
+      "y": 309
+     },
+     "id": "dragdropdiv14",
+     "nom": "Texte:OU"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "height": 80,
+      "iNum": 40,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 257,
+      "y": 253
+     },
+     "id": "dragdropdiv15",
+     "nom": "Flotteur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 120,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "trade",
+      "height": 92,
+      "iNum": 80,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_colony_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 489,
+      "y": 247
+     },
+     "id": "dragdropdiv16",
+     "nom": "Commerce"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "height": 64,
+      "iNum": 40,
+      "name": "",
+      "obg": false,
+      "obgSize": 4,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 64,
+      "x": 90,
+      "y": 909
+     },
+     "id": "dragdropdiv17",
+     "nom": "Flotteur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_tagSrc": true,
+      "height": 32,
+      "iNum": 59,
+      "name": "",
+      "obg": false,
+      "obgSize": 4,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 32,
+      "x": 137,
+      "y": 899
+     },
+     "id": "dragdropdiv18",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "height": 64,
+      "iNum": 40,
+      "name": "",
+      "obg": false,
+      "obgSize": 4,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 64,
+      "x": 184,
+      "y": 909
+     },
+     "id": "dragdropdiv19",
+     "nom": "Flotteur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_tagSrc": true,
+      "height": 32,
+      "iNum": 59,
+      "name": "",
+      "obg": false,
+      "obgSize": 4,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 32,
+      "x": 230,
+      "y": 899
+     },
+     "id": "dragdropdiv20",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "height": 223,
+      "iNum": 88,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv21",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "height": 223,
+      "iNum": 82,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv22",
+     "nom": "1 PV"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "cost": 39,
+     "count": 0,
+     "gain": 14,
+     "gain1": 7,
+     "gainNeeded": 1.75,
+     "gained": 42,
+     "headline": "Rentable au bout de 1 utilisation (cible : 4, équilibrée de 3 à 5).",
+     "lines": [
+      {
+       "detail": "1 × 5",
+       "label": "1 PV",
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "detail": "1 × 3,5",
+       "label": "1 flotteur",
+       "unknown": false,
+       "v": 3.5,
+       "vp": false
+      },
+      {
+       "detail": "1 × 3,5",
+       "label": "1 flotteur",
+       "unknown": false,
+       "v": 3.5,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Jovien",
+       "v": 2
+      }
+     ],
+     "loss": 0,
+     "mode": "engine",
+     "net": 21,
+     "netMinus": 7,
+     "netPlus": 35,
+     "paid": 21,
+     "price": 21,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      3,
+      4,
+      5
+     ],
+     "unknown": [],
+     "uses": 4,
+     "value": 14,
+     "variance": false,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 5,
+     "x": 1
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 18,
+      "costId": "dragdropdiv2",
+      "engine": {
+       "confident": true,
+       "gain": 7,
+       "kind": "action",
+       "label": "action : 1 flotteur → 1 flotteur, 1 commerce",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv21",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv17",
+        "key": "floater",
+        "label": "1 flotteur",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv19",
+        "key": "floater",
+        "label": "1 flotteur",
+        "qty": 1
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "jovian"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "blue_big_top",
+   "textes": {
+    "cost": "18",
+    "description": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
+    "effects": [
+     "Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement."
+    ],
+    "flavor": "La porte du système jovien",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [
+     "Jovien"
+    ],
+    "template": "blue_big_top",
+    "title": "QUAI FLOTTANT DE TITAN",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Titan Floating Launch-pad",
+   "✓ taille native",
+   "Badges",
+   "badge Jovien",
+   "Points de victoire",
+   "1 PV",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Zone d’effet : → [ressource flotteur (badge Jovien)]",
+   "Zone d’effet : OU [ressource flotteur] → [flotte commerciale]",
+   "Corps : [ressource flotteur (badge Jovien)] [ressource flotteur (badge Jovien)]",
+   "Action",
+   "Action: Add 1 floater to ANY JOVIAN CARD or spend 1 floater here to trade for free.",
+   "Description",
+   "Add two floaters to ANY JOVIAN CARD.",
+   "Texte d’ambiance",
+   "The gateway to the Jovian system.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

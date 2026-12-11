@@ -1,0 +1,5586 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "accueilEn": [
+   "TM CARD MAKER",
+   "TERRAFORMING MARS — OUTIL FAN MADE",
+   "Create your own cards for Terraforming Mars",
+   "📂 Load project",
+   "📷 Importer une carte",
+   "⚖️ Équilibrer une carte",
+   "🎲 Générer une carte",
+   "CHOOSE A CARD TYPE",
+   "VERTE",
+   "Green Card",
+   "Standard",
+   "Blue Card",
+   "Standard",
+   "Red Card",
+   "Standard",
+   "Prelude",
+   "Horizontal",
+   "BLEUE",
+   "Corporation",
+   "Horizontal",
+   "Effet",
+   "deux-points",
+   "Action + PV",
+   "flèche + pastille",
+   "Effet + PV",
+   "deux-points + pastille",
+   "Action + Effet",
+   "flèche puis deux-points",
+   "Deux actions",
+   "flèche OU flèche",
+   "Deux effets",
+   "deux-points ×2",
+   "ROUGE",
+   "Standard",
+   "événement",
+   "Avec PV",
+   "pastille + ambiance décalée",
+   "Grande image",
+   "petit texte",
+   "AUTRES",
+   "Prélude",
+   "horizontale",
+   "Corporation",
+   "horizontale",
+   "This is your first visit! Would you like a guided tour of the tool?",
+   "Skip",
+   "🎓 Start tutorial"
+  ],
+  "accueilFr": [
+   "TM CARD MAKER",
+   "TERRAFORMING MARS — OUTIL FAN MADE",
+   "Crée tes propres cartes pour Terraforming Mars",
+   "📂 Charger un projet",
+   "📷 Importer une carte",
+   "⚖️ Équilibrer une carte",
+   "🎲 Générer une carte",
+   "CHOISIR UN TYPE DE CARTE",
+   "VERTE",
+   "Standard",
+   "classique",
+   "Avec PV",
+   "pastille + ambiance décalée",
+   "Grand texte",
+   "petite illustration",
+   "Grande image",
+   "petit texte",
+   "BLEUE",
+   "Action",
+   "flèche rouge",
+   "Effet",
+   "deux-points",
+   "Action + PV",
+   "flèche + pastille",
+   "Effet + PV",
+   "deux-points + pastille",
+   "Action + Effet",
+   "flèche puis deux-points",
+   "Deux actions",
+   "flèche OU flèche",
+   "Deux effets",
+   "deux-points ×2",
+   "ROUGE",
+   "Standard",
+   "événement",
+   "Avec PV",
+   "pastille + ambiance décalée",
+   "Grande image",
+   "petit texte",
+   "AUTRES",
+   "Prélude",
+   "horizontale",
+   "Corporation",
+   "horizontale",
+   "C'est votre première visite ! Voulez-vous faire un tour guidé de l'outil ?",
+   "Passer",
+   "🎓 Démarrer le tutoriel"
+  ],
+  "calquesEn": [
+   "Base",
+   "Cadre : Green Card",
+   "No Requirement",
+   "Coût",
+   "Titre",
+   "Fan made",
+   "Description",
+   "Ligne d’ambiance",
+   "Texte d’ambiance",
+   "Plant"
+  ],
+  "en": [
+   [
+    "",
+    "button.sb-sec-btn",
+    "FILE ▼",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "💾 Save",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "📂 Open project",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.imp-open",
+    "📷 Importer une carte (image)",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.eq-open",
+    "⚖️ Équilibrage de la carte",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.gen-open",
+    "🎲 Générateur de cartes",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "📦 Export project",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a#compare-btn.sb-item",
+    "🔀 Comparer avec…",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "REQUIREMENTS ▼",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/max_big.sb-icon",
+    "Max Requirement",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/min_medium.sb-icon",
+    "Min Requirement",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/normal.sb-icon",
+    "No Requirement",
+    "",
+    ""
+   ],
+   [
+    "sq",
+    "a.sb-ready",
+    "🎯 Texte du prérequis",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TAGS ▼",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn.on",
+    "En haut",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/animal.sb-icon",
+    "Animal",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/building.sb-icon",
+    "Building",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/city.sb-icon",
+    "City",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/earth.sb-icon",
+    "Earth",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/event.sb-icon",
+    "Event",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/galactic.sb-icon",
+    "Galactic",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/infrastructure.sb-icon",
+    "Infrastructure",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/jovian.sb-icon",
+    "Jovian",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/mars.sb-icon",
+    "Mars",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/microbe.sb-icon",
+    "Microbe",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/moon.sb-icon",
+    "Moon",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/planetary.sb-icon",
+    "Planetary",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/plant.sb-icon",
+    "Plant",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/power.sb-icon",
+    "Power",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/radioactive.sb-icon",
+    "Radioactive",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/space.sb-icon",
+    "Space",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/venus.sb-icon",
+    "Venus",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/wild.sb-icon",
+    "Wild",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/multitag.sb-icon",
+    "Multitag",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/mercury.sb-icon",
+    "Mercury",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "RESOURCES ▼",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#sb-prod-res.sb-icon",
+    "Production",
+    "Boîte de production : glisse des ressources dedans (en haut = baisse, en bas = hausse)",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:misc/megacredit.sb-icon",
+    "M€",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/steel.sb-icon",
+    "Steel",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/titanium.sb-icon",
+    "Titanium",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/plant.sb-icon",
+    "Plant",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/power.sb-icon",
+    "Power",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/heat.sb-icon",
+    "Heat",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/power_heat.sb-icon",
+    "Power or heat",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/TR.sb-icon",
+    "TR",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/card.sb-icon",
+    "Card +2",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "span#sbsub-card_types.sb-sub-btn",
+    "+2",
+    "Card types",
+    ""
+   ],
+   [
+    "resources",
+    "div#sbfolder-card_types.sb-folder",
+    "Card typesCorporation cardPrelude card",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-card_types",
+    "div.sb-folder-title",
+    "Card types",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-card_types",
+    "a#image:resources/card_corp.sb-icon",
+    "Corporation card",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-card_types",
+    "a#image:resources/card_prelude.sb-icon",
+    "Prelude card",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/animal.sb-icon",
+    "Animal",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/microbe.sb-icon",
+    "Microbe",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/floater.sb-icon",
+    "Floater",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/asteroid.sb-icon",
+    "Asteroid",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/data.sb-icon",
+    "Data",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/radiation.sb-icon",
+    "Radiation",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/ore.sb-icon",
+    "Ore",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/disease.sb-icon",
+    "Disease",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/graphene.sb-icon",
+    "Graphene",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/hydroelectric.sb-icon",
+    "Hydroelectric",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/cathedral.sb-icon",
+    "Cathedral",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/wild.sb-icon",
+    "Wild",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/diverse.sb-icon",
+    "Different types",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "MISC ▼",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/arrow.sb-icon",
+    "Action",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/asterisc.sb-icon",
+    "Asterisk",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/bar.sb-icon",
+    "Slash",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/chairman.sb-icon",
+    "Chairman +3",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "span#sbsub-turmoil.sb-sub-btn",
+    "+3",
+    "Turmoil",
+    ""
+   ],
+   [
+    "misc",
+    "div#sbfolder-turmoil.sb-folder",
+    "TurmoilDelegateInfluenceParty Leader",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-turmoil",
+    "div.sb-folder-title",
+    "Turmoil",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/delegate.sb-icon",
+    "Delegate",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/influence.sb-icon",
+    "Influence",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/party_leader.sb-icon",
+    "Party Leader",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/colon.sb-icon",
+    "Colon",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/corp_tag_holder.sb-icon",
+    "Tag Holder",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/effect.sb-icon",
+    "Effect (bg)",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/plus_minus.sb-icon",
+    "Plus or minus",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/milestone.sb-icon",
+    "Milestone",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/red_cross.sb-icon",
+    "Red cross",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/swap_arrows.sb-icon",
+    "Swap",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/equals.sb-icon",
+    "Equals",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/or.sb-icon",
+    "OR",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/award.sb-icon",
+    "Award",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TILES ▼",
+    "",
+    ""
+   ],
+   [
+    "sti",
+    "button.tag-mode-btn.click-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "sti",
+    "button.tag-mode-btn.click-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/city.sb-icon",
+    "City",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/colony.sb-icon",
+    "Colony +1",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-colonies.sb-sub-btn",
+    "+1",
+    "Colonies",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-colonies.sb-folder",
+    "ColoniesColony tile",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-colonies",
+    "div.sb-folder-title",
+    "Colonies",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/colony_tile.sb-icon",
+    "Colony tile",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/empty.sb-icon",
+    "Empty +2",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-mars_spaces.sb-sub-btn",
+    "+2",
+    "Mars spaces",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-mars_spaces.sb-folder",
+    "Mars spacesMars space3-space group",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "div.sb-folder-title",
+    "Mars spaces",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "a#image:tiles/mars_space.sb-icon",
+    "Mars space",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "a#image:tiles/mars_space_group3.sb-icon",
+    "3-space group",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/greenery_no_O2.sb-icon",
+    "Greenery no O₂",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/greenery.sb-icon",
+    "Greenery",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/ocean.sb-icon",
+    "Ocean",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/off-world_city.sb-icon",
+    "Off-world city",
+    "",
+    "caché"
+   ],
+   [
+    "tiles",
+    "a#image:tiles/special.sb-icon",
+    "Special +19",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-special_tiles.sb-sub-btn",
+    "+19",
+    "Special tiles",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-special_tiles.sb-folder",
+    "Special tilesAntennaBio-fertilizer facilityCapitalCommercial districtEcological ",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-special_tiles",
+    "div.sb-folder-title",
+    "Special tiles",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/special_antenna.sb-icon",
+    "Antenna",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_bio_fertilizer.sb-icon",
+    "Bio-fertilizer facility",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_capital.sb-icon",
+    "Capital",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_commercial_district.sb-icon",
+    "Commercial district",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ecological_zone.sb-icon",
+    "Ecological zone",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_industrial_center.sb-icon",
+    "Industrial center",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_lava_flows.sb-icon",
+    "Lava flows",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_natural_preserve.sb-icon",
+    "Natural preserve",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_crater.sb-icon",
+    "Crater",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mining_area.sb-icon",
+    "Mining area",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mohole_area.sb-icon",
+    "Mohole area",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_nuclear_zone.sb-icon",
+    "Nuclear zone",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ocean_farm.sb-icon",
+    "Ocean farm",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ocean_sanctuary.sb-icon",
+    "Ocean sanctuary",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_oceanic_city.sb-icon",
+    "Oceanic city",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_solar_farm.sb-icon",
+    "Solar farm",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_restricted_area.sb-icon",
+    "Restricted area",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_erosion.sb-icon",
+    "Erosion",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_dust_storm.sb-icon",
+    "Dust storm",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/trade.sb-icon",
+    "Trade",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/city_or_special.sb-icon",
+    "City or special",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/any_tile.sb-icon",
+    "Tile ?",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "GLOBAL PARAMETERS ▼",
+    "",
+    ""
+   ],
+   [
+    "sg",
+    "button.tag-mode-btn.click-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "sg",
+    "button.tag-mode-btn.click-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/oxygen.sb-icon",
+    "Oxygen",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/temperature.sb-icon",
+    "Temperature",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/venus.sb-icon",
+    "Venus",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "VICTORY POINTS ▼",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/1_for.sb-icon",
+    "1 PV/",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/1.sb-icon",
+    "1 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2_for.sb-icon",
+    "2 PV/",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2.sb-icon",
+    "2 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/3.sb-icon",
+    "3 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/4.sb-icon",
+    "4 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/5.sb-icon",
+    "5 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/blank.sb-icon",
+    "VP background",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/VPnegative.sb-icon",
+    "-VP",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/n_for.sb-icon",
+    "/ VP",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TEXT & TOOLS ▼",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "📝 Description",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "⚡ Texte d’effet",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "💬 Texte d’ambiance",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "🎯 Texte de prérequis",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🔤 Text box",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a#sb-prod-btn.sb-item",
+    "⬛ Production box",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a#sb-effect-btn.sb-item",
+    "✦ Effect box",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "— Line",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🌐 Web image",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "📁 Local image",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🔡 Web font",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "PARTIES ▼",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/bureacrats.sb-icon",
+    "Bureaucrats",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/centrists.sb-icon",
+    "Centrists",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/empower.sb-icon",
+    "Empower",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/greens.sb-icon",
+    "Greens",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/kelvinists.sb-icon",
+    "Kelvinists",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/mars_first.sb-icon",
+    "Mars First",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/populists.sb-icon",
+    "Populists",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/reds.sb-icon",
+    "Reds",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/scientists.sb-icon",
+    "Scientists",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/spome.sb-icon",
+    "Spome",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/transhumanists.sb-icon",
+    "Transhumanists",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/unity.sb-icon",
+    "Unity",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "ASSETS PERSO ▼",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_bleu.sb-icon",
+    "Cube Bleu+2",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "span#sbsub-cubes.sb-sub-btn",
+    "+2",
+    "Cubes",
+    ""
+   ],
+   [
+    "custom_assets",
+    "div#sbfolder-cubes.sb-folder",
+    "CubesCube RougeCube Argent",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-cubes",
+    "div.sb-folder-title",
+    "Cubes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_rouge.sb-icon",
+    "Cube Rouge",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_argent.sb-icon",
+    "Cube Argent",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/dome1.sb-icon",
+    "Dôme",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/picture_gradient.sb-icon",
+    "Gradient",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/prelude_back.sb-icon",
+    "Dos Prélude",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/projet_standars.sb-icon",
+    "Proj. Standard",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/wilderness1.sb-icon",
+    "Wilderness",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/1_promo_marker.sb-icon",
+    "Promo Marker",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/2_ressource_blanc.sb-icon",
+    "Ressource Blanc",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/25ab.sb-icon",
+    "25ab",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cadre.sb-icon",
+    "Cadre",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cadre_rouge.sb-icon",
+    "Cadre Rouge",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/card_border.sb-icon",
+    "Card Border",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cercle_rouge_100pct.sb-icon",
+    "Cercle Rouge",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "ICÔNES EXTENSIONS ▼",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/1A.sb-icon",
+    "Base",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/2prelude.sb-icon",
+    "Prélude",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/3T.sb-icon",
+    "Turmoil",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/4N.sb-icon",
+    "Némésis",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/5_Venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/6_violette.sb-icon",
+    "Violette",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/7_venus 2.sb-icon",
+    "Vénus 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/8_corpera.sb-icon",
+    "Corp Era",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/9_moon.sb-icon",
+    "Moon",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/10_H.sb-icon",
+    "Hydrogène",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/11_silesia.sb-icon",
+    "Silésia",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/12_O.sb-icon",
+    "Oxygène",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/13_nuclear.sb-icon",
+    "Nucléaire",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/14_venus3.sb-icon",
+    "Vénus 3",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/15_violet2.sb-icon",
+    "Violet 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/16_colony.sb-icon",
+    "Colonie",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/17_ares .sb-icon",
+    "Arès",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/18_violetvenus.sb-icon",
+    "Violet Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/19_colony2.sb-icon",
+    "Colonie 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/20_turmoil.sb-icon",
+    "Turmoil 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/21_epic.sb-icon",
+    "Épique",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/22_fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/23_B.sb-icon",
+    "B",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "TEMPLATES ▼",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Green Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Green Small Bottom",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Green Big Bottom",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Blue Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Blue Big Bottom",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Blue Big Top",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Red Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Red Small Bottom",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_normal.sb-icon",
+    "Green Card",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_small_bottom.sb-icon",
+    "Green Small Bottom",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_big_bottom.sb-icon",
+    "Green Big Bottom",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_normal.sb-icon",
+    "Blue Card",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_big_bottom.sb-icon",
+    "Blue Big Bottom",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_big_top.sb-icon",
+    "Blue Big Top",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_normal.sb-icon",
+    "Red Card",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_small_bottom.sb-icon",
+    "Red Small Bottom",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/prelude.sb-icon",
+    "Prelude",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/corporation.sb-icon",
+    "Corporation",
+    "",
+    ""
+   ]
+  ],
+  "fr": [
+   [
+    "",
+    "button.sb-sec-btn",
+    "FICHIER ▼",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "💾 Sauvegarder",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "📂 Ouvrir projet",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.imp-open",
+    "📷 Importer une carte (image)",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.eq-open",
+    "⚖️ Équilibrage de la carte",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.gen-open",
+    "🎲 Générateur de cartes",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "📦 Exporter projet",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a#compare-btn.sb-item",
+    "🔀 Comparer avec…",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "PRÉREQUIS ▼",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/max_big.sb-icon",
+    "Prérequis maximum",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/min_medium.sb-icon",
+    "Prérequis minimum",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/normal.sb-icon",
+    "Sans prérequis",
+    "",
+    ""
+   ],
+   [
+    "sq",
+    "a.sb-ready",
+    "🎯 Texte du prérequis",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "BADGES ▼",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn.on",
+    "En haut",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/animal.sb-icon",
+    "Animal",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/building.sb-icon",
+    "Construction",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/city.sb-icon",
+    "Cité",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/earth.sb-icon",
+    "Terre",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/event.sb-icon",
+    "Événement",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/galactic.sb-icon",
+    "Galactique",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/infrastructure.sb-icon",
+    "Infrastructure",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/jovian.sb-icon",
+    "Jovien",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/mars.sb-icon",
+    "Mars",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/microbe.sb-icon",
+    "Microbe",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/moon.sb-icon",
+    "Lune",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/planetary.sb-icon",
+    "Planète",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/plant.sb-icon",
+    "Plante",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/power.sb-icon",
+    "Énergie",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/radioactive.sb-icon",
+    "Radioactif",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/space.sb-icon",
+    "Espace",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/wild.sb-icon",
+    "Joker",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/multitag.sb-icon",
+    "Badge différent",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/mercury.sb-icon",
+    "Mercure",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "RESSOURCES ▼",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#sb-prod-res.sb-icon",
+    "Production",
+    "Boîte de production : glisse des ressources dedans (en haut = baisse, en bas = hausse)",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:misc/megacredit.sb-icon",
+    "M€",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/steel.sb-icon",
+    "Acier",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/titanium.sb-icon",
+    "Titane",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/plant.sb-icon",
+    "Plante",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/power.sb-icon",
+    "Énergie",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/heat.sb-icon",
+    "Chaleur",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/power_heat.sb-icon",
+    "Énergie ou chaleur",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/TR.sb-icon",
+    "NT",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/card.sb-icon",
+    "Carte +2",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "span#sbsub-card_types.sb-sub-btn",
+    "+2",
+    "Types de cartes",
+    ""
+   ],
+   [
+    "resources",
+    "div#sbfolder-card_types.sb-folder",
+    "Types de cartesCarte CorporationCarte Prélude",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-card_types",
+    "div.sb-folder-title",
+    "Types de cartes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-card_types",
+    "a#image:resources/card_corp.sb-icon",
+    "Carte Corporation",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-card_types",
+    "a#image:resources/card_prelude.sb-icon",
+    "Carte Prélude",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/animal.sb-icon",
+    "Animal",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/microbe.sb-icon",
+    "Microbe",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/floater.sb-icon",
+    "Flotteur",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/asteroid.sb-icon",
+    "Astéroïde",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/data.sb-icon",
+    "Data",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/radiation.sb-icon",
+    "Radiation",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/ore.sb-icon",
+    "Minerai",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/disease.sb-icon",
+    "Maladie",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/graphene.sb-icon",
+    "Graphène",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/hydroelectric.sb-icon",
+    "Hydroélectrique",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/cathedral.sb-icon",
+    "Cathédrale",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/wild.sb-icon",
+    "Joker",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/diverse.sb-icon",
+    "Types différents",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "DIVERS ▼",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/arrow.sb-icon",
+    "Action",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/asterisc.sb-icon",
+    "Astérisque",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/bar.sb-icon",
+    "Slash",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/chairman.sb-icon",
+    "Président +3",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "span#sbsub-turmoil.sb-sub-btn",
+    "+3",
+    "Turmoil",
+    ""
+   ],
+   [
+    "misc",
+    "div#sbfolder-turmoil.sb-folder",
+    "TurmoilDéléguéInfluenceChef de parti",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-turmoil",
+    "div.sb-folder-title",
+    "Turmoil",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/delegate.sb-icon",
+    "Délégué",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/influence.sb-icon",
+    "Influence",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/party_leader.sb-icon",
+    "Chef de parti",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/colon.sb-icon",
+    "Deux-points",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/corp_tag_holder.sb-icon",
+    "Support badge",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/effect.sb-icon",
+    "Effet (fond)",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/plus_minus.sb-icon",
+    "Plus ou moins",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/milestone.sb-icon",
+    "Jalon",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/red_cross.sb-icon",
+    "Croix rouge",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/swap_arrows.sb-icon",
+    "Échange",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/equals.sb-icon",
+    "Égal",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/or.sb-icon",
+    "OU",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/award.sb-icon",
+    "Récompense",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TUILES ▼",
+    "",
+    ""
+   ],
+   [
+    "sti",
+    "button.tag-mode-btn.click-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "sti",
+    "button.tag-mode-btn.click-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/city.sb-icon",
+    "Cité",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/colony.sb-icon",
+    "Colonie +1",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-colonies.sb-sub-btn",
+    "+1",
+    "Colonies",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-colonies.sb-folder",
+    "ColoniesTuile colonie",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-colonies",
+    "div.sb-folder-title",
+    "Colonies",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/colony_tile.sb-icon",
+    "Tuile colonie",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/empty.sb-icon",
+    "Vide +2",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-mars_spaces.sb-sub-btn",
+    "+2",
+    "Cases de Mars",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-mars_spaces.sb-folder",
+    "Cases de MarsCase de MarsGroupe de 3 cases",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "div.sb-folder-title",
+    "Cases de Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "a#image:tiles/mars_space.sb-icon",
+    "Case de Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "a#image:tiles/mars_space_group3.sb-icon",
+    "Groupe de 3 cases",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/greenery_no_O2.sb-icon",
+    "Forêt sans O₂",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/greenery.sb-icon",
+    "Forêt",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/ocean.sb-icon",
+    "Océan",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/off-world_city.sb-icon",
+    "Cité hors-monde",
+    "",
+    "caché"
+   ],
+   [
+    "tiles",
+    "a#image:tiles/special.sb-icon",
+    "Spéciale +19",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-special_tiles.sb-sub-btn",
+    "+19",
+    "Tuiles spéciales",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-special_tiles.sb-folder",
+    "Tuiles spécialesAntenneUsine de bio-engraisCapitaleQuartier commercialZone écolo",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-special_tiles",
+    "div.sb-folder-title",
+    "Tuiles spéciales",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/special_antenna.sb-icon",
+    "Antenne",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_bio_fertilizer.sb-icon",
+    "Usine de bio-engrais",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_capital.sb-icon",
+    "Capitale",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_commercial_district.sb-icon",
+    "Quartier commercial",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ecological_zone.sb-icon",
+    "Zone écologique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_industrial_center.sb-icon",
+    "Centre industriel",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_lava_flows.sb-icon",
+    "Fleuves de lave",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_natural_preserve.sb-icon",
+    "Préservation de la nature",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_crater.sb-icon",
+    "Cratère",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mining_area.sb-icon",
+    "Carrière",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mohole_area.sb-icon",
+    "Zone de Mohole",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_nuclear_zone.sb-icon",
+    "Zone nucléaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ocean_farm.sb-icon",
+    "Ferme océanique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ocean_sanctuary.sb-icon",
+    "Sanctuaire océanique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_oceanic_city.sb-icon",
+    "Cité océanique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_solar_farm.sb-icon",
+    "Ferme solaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_restricted_area.sb-icon",
+    "Zone interdite",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_erosion.sb-icon",
+    "Érosion",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_dust_storm.sb-icon",
+    "Tempête",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/trade.sb-icon",
+    "Commerce",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/city_or_special.sb-icon",
+    "Cité ou spéciale",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/any_tile.sb-icon",
+    "Tuile ?",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "PARAMÈTRES GLOBAUX ▼",
+    "",
+    ""
+   ],
+   [
+    "sg",
+    "button.tag-mode-btn.click-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "sg",
+    "button.tag-mode-btn.click-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/oxygen.sb-icon",
+    "Oxygène",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/temperature.sb-icon",
+    "Température",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "POINTS DE VICTOIRE ▼",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/1_for.sb-icon",
+    "1 PV/",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/1.sb-icon",
+    "1 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2_for.sb-icon",
+    "2 PV/",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2.sb-icon",
+    "2 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/3.sb-icon",
+    "3 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/4.sb-icon",
+    "4 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/5.sb-icon",
+    "5 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/blank.sb-icon",
+    "Fond PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/VPnegative.sb-icon",
+    "-PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/n_for.sb-icon",
+    "/ PV",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TEXTE & OUTILS ▼",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "📝 Description",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "⚡ Texte d’effet",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "💬 Texte d’ambiance",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "🎯 Texte de prérequis",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🔤 Zone de texte",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a#sb-prod-btn.sb-item",
+    "⬛ Boîte production",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a#sb-effect-btn.sb-item",
+    "✦ Boîte effet",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "— Ligne",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🌐 Image web",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "📁 Image locale",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🔡 Police web",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "PARTIS ▼",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/bureacrats.sb-icon",
+    "Bureaucrates",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/centrists.sb-icon",
+    "Centristes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/empower.sb-icon",
+    "Émancipateurs",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/greens.sb-icon",
+    "Verts",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/kelvinists.sb-icon",
+    "Kelvinistes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/mars_first.sb-icon",
+    "Priorité Mars",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/populists.sb-icon",
+    "Populistes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/reds.sb-icon",
+    "Rouges",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/scientists.sb-icon",
+    "Scientifiques",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/spome.sb-icon",
+    "Spome",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/transhumanists.sb-icon",
+    "Transhumanistes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/unity.sb-icon",
+    "Unitaires",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "ASSETS PERSO ▼",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_bleu.sb-icon",
+    "Cube Bleu+2",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "span#sbsub-cubes.sb-sub-btn",
+    "+2",
+    "Cubes",
+    ""
+   ],
+   [
+    "custom_assets",
+    "div#sbfolder-cubes.sb-folder",
+    "CubesCube RougeCube Argent",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-cubes",
+    "div.sb-folder-title",
+    "Cubes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_rouge.sb-icon",
+    "Cube Rouge",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_argent.sb-icon",
+    "Cube Argent",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/dome1.sb-icon",
+    "Dôme",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/picture_gradient.sb-icon",
+    "Gradient",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/prelude_back.sb-icon",
+    "Dos Prélude",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/projet_standars.sb-icon",
+    "Proj. Standard",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/wilderness1.sb-icon",
+    "Wilderness",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/1_promo_marker.sb-icon",
+    "Promo Marker",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/2_ressource_blanc.sb-icon",
+    "Ressource Blanc",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/25ab.sb-icon",
+    "25ab",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cadre.sb-icon",
+    "Cadre",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cadre_rouge.sb-icon",
+    "Cadre Rouge",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/card_border.sb-icon",
+    "Card Border",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cercle_rouge_100pct.sb-icon",
+    "Cercle Rouge",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "ICÔNES EXTENSIONS ▼",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/1A.sb-icon",
+    "Base",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/2prelude.sb-icon",
+    "Prélude",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/3T.sb-icon",
+    "Turmoil",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/4N.sb-icon",
+    "Némésis",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/5_Venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/6_violette.sb-icon",
+    "Violette",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/7_venus 2.sb-icon",
+    "Vénus 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/8_corpera.sb-icon",
+    "Corp Era",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/9_moon.sb-icon",
+    "Moon",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/10_H.sb-icon",
+    "Hydrogène",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/11_silesia.sb-icon",
+    "Silésia",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/12_O.sb-icon",
+    "Oxygène",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/13_nuclear.sb-icon",
+    "Nucléaire",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/14_venus3.sb-icon",
+    "Vénus 3",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/15_violet2.sb-icon",
+    "Violet 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/16_colony.sb-icon",
+    "Colonie",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/17_ares .sb-icon",
+    "Arès",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/18_violetvenus.sb-icon",
+    "Violet Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/19_colony2.sb-icon",
+    "Colonie 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/20_turmoil.sb-icon",
+    "Turmoil 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/21_epic.sb-icon",
+    "Épique",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/22_fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/23_B.sb-icon",
+    "B",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "MODÈLES ▼",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Petit bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Grand bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Grand bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Grand haut",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Rouge Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Rouge Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_normal.sb-icon",
+    "Carte Verte",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_small_bottom.sb-icon",
+    "Verte Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_big_bottom.sb-icon",
+    "Verte Grand bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_normal.sb-icon",
+    "Carte Bleue",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_big_bottom.sb-icon",
+    "Bleue Grand bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_big_top.sb-icon",
+    "Bleue Grand haut",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_normal.sb-icon",
+    "Carte Rouge",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_small_bottom.sb-icon",
+    "Rouge Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/prelude.sb-icon",
+    "Prélude",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/corporation.sb-icon",
+    "Corporation",
+    "",
+    ""
+   ]
+  ],
+  "frApresRetour": [
+   [
+    "",
+    "button.sb-sec-btn",
+    "FICHIER ▼",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "💾 Sauvegarder",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "📂 Ouvrir projet",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.imp-open",
+    "📷 Importer une carte (image)",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.eq-open",
+    "⚖️ Équilibrage de la carte",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item.gen-open",
+    "🎲 Générateur de cartes",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a.sb-item",
+    "📦 Exporter projet",
+    "",
+    ""
+   ],
+   [
+    "sf",
+    "a#compare-btn.sb-item",
+    "🔀 Comparer avec…",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "PRÉREQUIS ▼",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/max_big.sb-icon",
+    "Prérequis maximum",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/min_medium.sb-icon",
+    "Prérequis minimum",
+    "",
+    ""
+   ],
+   [
+    "requisites",
+    "a#image:requisites/normal.sb-icon",
+    "Sans prérequis",
+    "",
+    ""
+   ],
+   [
+    "sq",
+    "a.sb-ready",
+    "🎯 Texte du prérequis",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "BADGES ▼",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn.on",
+    "En haut",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "st",
+    "button.tag-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/animal.sb-icon",
+    "Animal",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/building.sb-icon",
+    "Construction",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/city.sb-icon",
+    "Cité",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/earth.sb-icon",
+    "Terre",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/event.sb-icon",
+    "Événement",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/galactic.sb-icon",
+    "Galactique",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/infrastructure.sb-icon",
+    "Infrastructure",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/jovian.sb-icon",
+    "Jovien",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/mars.sb-icon",
+    "Mars",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/microbe.sb-icon",
+    "Microbe",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/moon.sb-icon",
+    "Lune",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/planetary.sb-icon",
+    "Planète",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/plant.sb-icon",
+    "Plante",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/power.sb-icon",
+    "Énergie",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/radioactive.sb-icon",
+    "Radioactif",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/space.sb-icon",
+    "Espace",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/wild.sb-icon",
+    "Joker",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/multitag.sb-icon",
+    "Badge différent",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/mercury.sb-icon",
+    "Mercure",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "RESSOURCES ▼",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#sb-prod-res.sb-icon",
+    "Production",
+    "Boîte de production : glisse des ressources dedans (en haut = baisse, en bas = hausse)",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:misc/megacredit.sb-icon",
+    "M€",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/steel.sb-icon",
+    "Acier",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/titanium.sb-icon",
+    "Titane",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/plant.sb-icon",
+    "Plante",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/power.sb-icon",
+    "Énergie",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/heat.sb-icon",
+    "Chaleur",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/power_heat.sb-icon",
+    "Énergie ou chaleur",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/TR.sb-icon",
+    "NT",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/card.sb-icon",
+    "Carte +2",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "span#sbsub-card_types.sb-sub-btn",
+    "+2",
+    "Types de cartes",
+    ""
+   ],
+   [
+    "resources",
+    "div#sbfolder-card_types.sb-folder",
+    "Types de cartesCarte CorporationCarte Prélude",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-card_types",
+    "div.sb-folder-title",
+    "Types de cartes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-card_types",
+    "a#image:resources/card_corp.sb-icon",
+    "Carte Corporation",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-card_types",
+    "a#image:resources/card_prelude.sb-icon",
+    "Carte Prélude",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/animal.sb-icon",
+    "Animal",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/microbe.sb-icon",
+    "Microbe",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/floater.sb-icon",
+    "Flotteur",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/asteroid.sb-icon",
+    "Astéroïde",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/data.sb-icon",
+    "Data",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/radiation.sb-icon",
+    "Radiation",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/ore.sb-icon",
+    "Minerai",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/disease.sb-icon",
+    "Maladie",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/graphene.sb-icon",
+    "Graphène",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/hydroelectric.sb-icon",
+    "Hydroélectrique",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/cathedral.sb-icon",
+    "Cathédrale",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/wild.sb-icon",
+    "Joker",
+    "",
+    ""
+   ],
+   [
+    "resources",
+    "a#image:resources/diverse.sb-icon",
+    "Types différents",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "DIVERS ▼",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/arrow.sb-icon",
+    "Action",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/asterisc.sb-icon",
+    "Astérisque",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/bar.sb-icon",
+    "Slash",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/chairman.sb-icon",
+    "Président +3",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "span#sbsub-turmoil.sb-sub-btn",
+    "+3",
+    "Turmoil",
+    ""
+   ],
+   [
+    "misc",
+    "div#sbfolder-turmoil.sb-folder",
+    "TurmoilDéléguéInfluenceChef de parti",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-turmoil",
+    "div.sb-folder-title",
+    "Turmoil",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/delegate.sb-icon",
+    "Délégué",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/influence.sb-icon",
+    "Influence",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/party_leader.sb-icon",
+    "Chef de parti",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/colon.sb-icon",
+    "Deux-points",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/corp_tag_holder.sb-icon",
+    "Support badge",
+    "",
+    "caché"
+   ],
+   [
+    "misc",
+    "a#image:misc/effect.sb-icon",
+    "Effet (fond)",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/plus_minus.sb-icon",
+    "Plus ou moins",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/milestone.sb-icon",
+    "Jalon",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/red_cross.sb-icon",
+    "Croix rouge",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/swap_arrows.sb-icon",
+    "Échange",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/equals.sb-icon",
+    "Égal",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/or.sb-icon",
+    "OU",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/award.sb-icon",
+    "Récompense",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TUILES ▼",
+    "",
+    ""
+   ],
+   [
+    "sti",
+    "button.tag-mode-btn.click-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "sti",
+    "button.tag-mode-btn.click-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/city.sb-icon",
+    "Cité",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/colony.sb-icon",
+    "Colonie +1",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-colonies.sb-sub-btn",
+    "+1",
+    "Colonies",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-colonies.sb-folder",
+    "ColoniesTuile colonie",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-colonies",
+    "div.sb-folder-title",
+    "Colonies",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/colony_tile.sb-icon",
+    "Tuile colonie",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/empty.sb-icon",
+    "Vide +2",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-mars_spaces.sb-sub-btn",
+    "+2",
+    "Cases de Mars",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-mars_spaces.sb-folder",
+    "Cases de MarsCase de MarsGroupe de 3 cases",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "div.sb-folder-title",
+    "Cases de Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "a#image:tiles/mars_space.sb-icon",
+    "Case de Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-mars_spaces",
+    "a#image:tiles/mars_space_group3.sb-icon",
+    "Groupe de 3 cases",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/greenery_no_O2.sb-icon",
+    "Forêt sans O₂",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/greenery.sb-icon",
+    "Forêt",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/ocean.sb-icon",
+    "Océan",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/off-world_city.sb-icon",
+    "Cité hors-monde",
+    "",
+    "caché"
+   ],
+   [
+    "tiles",
+    "a#image:tiles/special.sb-icon",
+    "Spéciale +19",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "span#sbsub-special_tiles.sb-sub-btn",
+    "+19",
+    "Tuiles spéciales",
+    ""
+   ],
+   [
+    "tiles",
+    "div#sbfolder-special_tiles.sb-folder",
+    "Tuiles spécialesAntenneUsine de bio-engraisCapitaleQuartier commercialZone écolo",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-special_tiles",
+    "div.sb-folder-title",
+    "Tuiles spéciales",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/special_antenna.sb-icon",
+    "Antenne",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_bio_fertilizer.sb-icon",
+    "Usine de bio-engrais",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_capital.sb-icon",
+    "Capitale",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_commercial_district.sb-icon",
+    "Quartier commercial",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ecological_zone.sb-icon",
+    "Zone écologique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_industrial_center.sb-icon",
+    "Centre industriel",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_lava_flows.sb-icon",
+    "Fleuves de lave",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_natural_preserve.sb-icon",
+    "Préservation de la nature",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_crater.sb-icon",
+    "Cratère",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mining_area.sb-icon",
+    "Carrière",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mohole_area.sb-icon",
+    "Zone de Mohole",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_nuclear_zone.sb-icon",
+    "Zone nucléaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ocean_farm.sb-icon",
+    "Ferme océanique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ocean_sanctuary.sb-icon",
+    "Sanctuaire océanique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_oceanic_city.sb-icon",
+    "Cité océanique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_solar_farm.sb-icon",
+    "Ferme solaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_restricted_area.sb-icon",
+    "Zone interdite",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_erosion.sb-icon",
+    "Érosion",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_dust_storm.sb-icon",
+    "Tempête",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/trade.sb-icon",
+    "Commerce",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/city_or_special.sb-icon",
+    "Cité ou spéciale",
+    "",
+    ""
+   ],
+   [
+    "tiles",
+    "a#image:tiles/any_tile.sb-icon",
+    "Tuile ?",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "PARAMÈTRES GLOBAUX ▼",
+    "",
+    ""
+   ],
+   [
+    "sg",
+    "button.tag-mode-btn.click-mode-btn",
+    "Dans le texte",
+    "",
+    ""
+   ],
+   [
+    "sg",
+    "button.tag-mode-btn.click-mode-btn",
+    "Prérequis",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/oxygen.sb-icon",
+    "Oxygène",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/temperature.sb-icon",
+    "Température",
+    "",
+    ""
+   ],
+   [
+    "globalparameters",
+    "a#image:globalparameters/venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "POINTS DE VICTOIRE ▼",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/1_for.sb-icon",
+    "1 PV/",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/1.sb-icon",
+    "1 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2_for.sb-icon",
+    "2 PV/",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2.sb-icon",
+    "2 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/3.sb-icon",
+    "3 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/4.sb-icon",
+    "4 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/5.sb-icon",
+    "5 PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/blank.sb-icon",
+    "Fond PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/VPnegative.sb-icon",
+    "-PV",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/n_for.sb-icon",
+    "/ PV",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn.open",
+    "TEXTE & OUTILS ▼",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "📝 Description",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "⚡ Texte d’effet",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "💬 Texte d’ambiance",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-ready",
+    "🎯 Texte de prérequis",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🔤 Zone de texte",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a#sb-prod-btn.sb-item",
+    "⬛ Boîte production",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a#sb-effect-btn.sb-item",
+    "✦ Boîte effet",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "— Ligne",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🌐 Image web",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "📁 Image locale",
+    "",
+    ""
+   ],
+   [
+    "so",
+    "a.sb-item",
+    "🔡 Police web",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "PARTIS ▼",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/bureacrats.sb-icon",
+    "Bureaucrates",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/centrists.sb-icon",
+    "Centristes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/empower.sb-icon",
+    "Émancipateurs",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/greens.sb-icon",
+    "Verts",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/kelvinists.sb-icon",
+    "Kelvinistes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/mars_first.sb-icon",
+    "Priorité Mars",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/populists.sb-icon",
+    "Populistes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/reds.sb-icon",
+    "Rouges",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/scientists.sb-icon",
+    "Scientifiques",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/spome.sb-icon",
+    "Spome",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/transhumanists.sb-icon",
+    "Transhumanistes",
+    "",
+    ""
+   ],
+   [
+    "parties",
+    "a#image:parties/unity.sb-icon",
+    "Unitaires",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "ASSETS PERSO ▼",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_bleu.sb-icon",
+    "Cube Bleu+2",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "span#sbsub-cubes.sb-sub-btn",
+    "+2",
+    "Cubes",
+    ""
+   ],
+   [
+    "custom_assets",
+    "div#sbfolder-cubes.sb-folder",
+    "CubesCube RougeCube Argent",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-cubes",
+    "div.sb-folder-title",
+    "Cubes",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_rouge.sb-icon",
+    "Cube Rouge",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_argent.sb-icon",
+    "Cube Argent",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/dome1.sb-icon",
+    "Dôme",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/picture_gradient.sb-icon",
+    "Gradient",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/prelude_back.sb-icon",
+    "Dos Prélude",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/projet_standars.sb-icon",
+    "Proj. Standard",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/wilderness1.sb-icon",
+    "Wilderness",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/1_promo_marker.sb-icon",
+    "Promo Marker",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/2_ressource_blanc.sb-icon",
+    "Ressource Blanc",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/25ab.sb-icon",
+    "25ab",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cadre.sb-icon",
+    "Cadre",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cadre_rouge.sb-icon",
+    "Cadre Rouge",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/card_border.sb-icon",
+    "Card Border",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cercle_rouge_100pct.sb-icon",
+    "Cercle Rouge",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "ICÔNES EXTENSIONS ▼",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/1A.sb-icon",
+    "Base",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/2prelude.sb-icon",
+    "Prélude",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/3T.sb-icon",
+    "Turmoil",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/4N.sb-icon",
+    "Némésis",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/5_Venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/6_violette.sb-icon",
+    "Violette",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/7_venus 2.sb-icon",
+    "Vénus 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/8_corpera.sb-icon",
+    "Corp Era",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/9_moon.sb-icon",
+    "Moon",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/10_H.sb-icon",
+    "Hydrogène",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/11_silesia.sb-icon",
+    "Silésia",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/12_O.sb-icon",
+    "Oxygène",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/13_nuclear.sb-icon",
+    "Nucléaire",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/14_venus3.sb-icon",
+    "Vénus 3",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/15_violet2.sb-icon",
+    "Violet 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/16_colony.sb-icon",
+    "Colonie",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/17_ares .sb-icon",
+    "Arès",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/18_violetvenus.sb-icon",
+    "Violet Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/19_colony2.sb-icon",
+    "Colonie 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/20_turmoil.sb-icon",
+    "Turmoil 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/21_epic.sb-icon",
+    "Épique",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/22_fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/23_B.sb-icon",
+    "B",
+    "",
+    ""
+   ],
+   [
+    "",
+    "button.sb-sec-btn",
+    "MODÈLES ▼",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Petit bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Grand bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Grand bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Grand haut",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Rouge Standard",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Rouge Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_normal.sb-icon",
+    "Carte Verte",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_small_bottom.sb-icon",
+    "Verte Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_big_bottom.sb-icon",
+    "Verte Grand bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_normal.sb-icon",
+    "Carte Bleue",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_big_bottom.sb-icon",
+    "Bleue Grand bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_big_top.sb-icon",
+    "Bleue Grand haut",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_normal.sb-icon",
+    "Carte Rouge",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_small_bottom.sb-icon",
+    "Rouge Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/prelude.sb-icon",
+    "Prélude",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/corporation.sb-icon",
+    "Corporation",
+    "",
+    ""
+   ]
+  ],
+  "pageEn": [
+   "⚙️",
+   "TM CARD MAKER",
+   "FAN MADE TOOL",
+   "↩ Undo",
+   "Redo ↪",
+   "🔍 ZOOM",
+   "102%",
+   "🏠 Accueil",
+   "FILE",
+   "▼",
+   "REQUIREMENTS",
+   "▼",
+   "Max Requirement",
+   "Min Requirement",
+   "No Requirement",
+   "🎯 Texte du prérequis",
+   "ASTUCE : GLISSE UN BADGE, UNE TUILE, UNE RESSOURCE OU UNE BOÎTE DE PRODUCTION SUR LA CASE, IL SE RANGE TOUT SEUL. LE MÊME BADGE GLISSÉ ENCORE = UN DE PLUS (OU ◀ ▶ SOUS L’ICÔNE).",
+   "TAGS",
+   "▼",
+   "Un clic place le badge :",
+   "En haut",
+   "Dans le texte",
+   "Prérequis",
+   "Animal",
+   "Building",
+   "City",
+   "Earth",
+   "Event",
+   "Galactic",
+   "Infrastructure",
+   "Jovian",
+   "Mars",
+   "Microbe",
+   "Moon",
+   "Planetary",
+   "Plant",
+   "Power",
+   "Radioactive",
+   "Science",
+   "Space",
+   "Venus",
+   "Wild",
+   "Multitag",
+   "Mercury",
+   "RESOURCES",
+   "▼",
+   "Production",
+   "M€",
+   "Steel",
+   "Titanium",
+   "Plant",
+   "Power",
+   "Heat",
+   "Power or heat",
+   "TR",
+   "Card",
+   "+2",
+   "Animal",
+   "Microbe",
+   "Floater",
+   "Science",
+   "Asteroid",
+   "Fighter",
+   "Data",
+   "Radiation",
+   "Ore",
+   "Disease",
+   "Graphene",
+   "Hydroelectric",
+   "Cathedral",
+   "Wild",
+   "Different types",
+   "MISC",
+   "▼",
+   "Action",
+   "Asterisk",
+   "Slash",
+   "Chairman",
+   "+3",
+   "Colon",
+   "Effect (bg)",
+   "Plus or minus",
+   "Milestone",
+   "Red cross",
+   "Swap",
+   "Equals",
+   "OR",
+   "Award",
+   "TILES",
+   "▼",
+   "Un clic place la tuile :",
+   "Dans le texte",
+   "Prérequis",
+   "City",
+   "Colony",
+   "+1",
+   "Empty",
+   "+2",
+   "Greenery no O₂",
+   "Greenery",
+   "Ocean",
+   "Special",
+   "+19",
+   "Trade",
+   "City or special",
+   "Tile ?",
+   "GLOBAL PARAMETERS",
+   "▼",
+   "Un clic place le paramètre :",
+   "Dans le texte",
+   "Prérequis",
+   "Oxygen",
+   "Temperature",
+   "Venus",
+   "VICTORY POINTS",
+   "▼",
+   "1 PV/",
+   "1 PV",
+   "2 PV/",
+   "2 PV",
+   "3 PV",
+   "4 PV",
+   "5 PV",
+   "VP background",
+   "-VP",
+   "/ VP",
+   "TEXT & TOOLS",
+   "▼",
+   "TEXTES PRÊTS À L’EMPLOI (UN CLIC = AU BON ENDROIT)",
+   "📝 Description",
+   "⚡ Texte d’effet",
+   "💬 Texte d’ambiance",
+   "🎯 Texte de prérequis",
+   "🔤 Text box",
+   "⬛ Production box",
+   "✦ Effect box",
+   "— Line",
+   "🌐 Web image",
+   "📁 Local image",
+   "🔡 Web font",
+   "PARTIES",
+   "▼",
+   "ASSETS PERSO",
+   "▼",
+   "ICÔNES EXTENSIONS",
+   "▼",
+   "TEMPLATES",
+   "▼",
+   "✨ Harmoniser",
+   "◀",
+   "1/10",
+   "▶",
+   "−",
+   "+",
+   "🧲 Aimant",
+   "◀",
+   "1",
+   "▶",
+   "−",
+   "+",
+   "✱",
+   "LAYERS — DOUBLE-CLICK ON TEXT = EDIT",
+   "🃏",
+   "🔒",
+   "X",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔤",
+   "🔓",
+   "X",
+   "—",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔓",
+   "X",
+   "Card body",
+   "Requirement",
+   "POSITION & TAILLE",
+   "X",
+   "Y",
+   "Largeur",
+   "Ratio fixe",
+   "Hauteur",
+   "Fond autres",
+   "Épaisseur",
+   "Contour jaune",
+   "Épaisseur",
+   "Group mode",
+   "⚖️ Équilibrage",
+   "✍️ Écriture",
+   "Trop chère",
+   "carte verte (automatique) · coût imprimé 10 M€",
+   "Prix de la carte :",
+   "−",
+   "10 M€",
+   "+",
+   "Trop forte",
+   "Équilibrée",
+   "Trop chère",
+   "Valeur 2 M€ / Coût 10 + 3",
+   "Coût conseillé : 0 M€",
+   "Détail du calcul",
+   "1 plante (1 × 2,38)\t+2,38",
+   "MICRO-AJUSTEMENTS",
+   "Mettre le coût à 0 M€",
+   "→ Équilibrée",
+   "ANALYSE DÉTAILLÉE",
+   "⚖️ Équilibrage de la carte (Claude)",
+   "Calcul local avec le barème (modifiable dans « Barème utilisé » de l’analyse détaillée)."
+  ],
+  "pageFr": [
+   "⚙️",
+   "TM CARD MAKER",
+   "OUTIL FAN MADE",
+   "↩ Annuler",
+   "Refaire ↪",
+   "🔍 ZOOM",
+   "102%",
+   "🏠 Accueil",
+   "FICHIER",
+   "▼",
+   "PRÉREQUIS",
+   "▼",
+   "Prérequis maximum",
+   "Prérequis minimum",
+   "Sans prérequis",
+   "🎯 Texte du prérequis",
+   "ASTUCE : GLISSE UN BADGE, UNE TUILE, UNE RESSOURCE OU UNE BOÎTE DE PRODUCTION SUR LA CASE, IL SE RANGE TOUT SEUL. LE MÊME BADGE GLISSÉ ENCORE = UN DE PLUS (OU ◀ ▶ SOUS L’ICÔNE).",
+   "BADGES",
+   "▼",
+   "Un clic place le badge :",
+   "En haut",
+   "Dans le texte",
+   "Prérequis",
+   "Animal",
+   "Construction",
+   "Cité",
+   "Terre",
+   "Événement",
+   "Galactique",
+   "Infrastructure",
+   "Jovien",
+   "Mars",
+   "Microbe",
+   "Lune",
+   "Planète",
+   "Plante",
+   "Énergie",
+   "Radioactif",
+   "Science",
+   "Espace",
+   "Vénus",
+   "Joker",
+   "Badge différent",
+   "Mercure",
+   "RESSOURCES",
+   "▼",
+   "Production",
+   "M€",
+   "Acier",
+   "Titane",
+   "Plante",
+   "Énergie",
+   "Chaleur",
+   "Énergie ou chaleur",
+   "NT",
+   "Carte",
+   "+2",
+   "Animal",
+   "Microbe",
+   "Flotteur",
+   "Science",
+   "Astéroïde",
+   "Fighter",
+   "Data",
+   "Radiation",
+   "Minerai",
+   "Maladie",
+   "Graphène",
+   "Hydroélectrique",
+   "Cathédrale",
+   "Joker",
+   "Types différents",
+   "DIVERS",
+   "▼",
+   "Action",
+   "Astérisque",
+   "Slash",
+   "Président",
+   "+3",
+   "Deux-points",
+   "Effet (fond)",
+   "Plus ou moins",
+   "Jalon",
+   "Croix rouge",
+   "Échange",
+   "Égal",
+   "OU",
+   "Récompense",
+   "TUILES",
+   "▼",
+   "Un clic place la tuile :",
+   "Dans le texte",
+   "Prérequis",
+   "Cité",
+   "Colonie",
+   "+1",
+   "Vide",
+   "+2",
+   "Forêt sans O₂",
+   "Forêt",
+   "Océan",
+   "Spéciale",
+   "+19",
+   "Commerce",
+   "Cité ou spéciale",
+   "Tuile ?",
+   "PARAMÈTRES GLOBAUX",
+   "▼",
+   "Un clic place le paramètre :",
+   "Dans le texte",
+   "Prérequis",
+   "Oxygène",
+   "Température",
+   "Vénus",
+   "POINTS DE VICTOIRE",
+   "▼",
+   "1 PV/",
+   "1 PV",
+   "2 PV/",
+   "2 PV",
+   "3 PV",
+   "4 PV",
+   "5 PV",
+   "Fond PV",
+   "-PV",
+   "/ PV",
+   "TEXTE & OUTILS",
+   "▼",
+   "TEXTES PRÊTS À L’EMPLOI (UN CLIC = AU BON ENDROIT)",
+   "📝 Description",
+   "⚡ Texte d’effet",
+   "💬 Texte d’ambiance",
+   "🎯 Texte de prérequis",
+   "🔤 Zone de texte",
+   "⬛ Boîte production",
+   "✦ Boîte effet",
+   "— Ligne",
+   "🌐 Image web",
+   "📁 Image locale",
+   "🔡 Police web",
+   "PARTIS",
+   "▼",
+   "ASSETS PERSO",
+   "▼",
+   "ICÔNES EXTENSIONS",
+   "▼",
+   "MODÈLES",
+   "▼",
+   "✨ Harmoniser",
+   "◀",
+   "1/10",
+   "▶",
+   "−",
+   "+",
+   "🧲 Aimant",
+   "◀",
+   "1",
+   "▶",
+   "−",
+   "+",
+   "✱",
+   "CALQUES — DOUBLE-CLIC SUR TEXTE = ÉDITER",
+   "🃏",
+   "🔒",
+   "X",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔤",
+   "🔓",
+   "X",
+   "—",
+   "🔒",
+   "X",
+   "🔤",
+   "🔒",
+   "X",
+   "🔓",
+   "X",
+   "Card body",
+   "Requirement",
+   "POSITION & TAILLE",
+   "X",
+   "Y",
+   "Largeur",
+   "Ratio fixe",
+   "Hauteur",
+   "Fond autres",
+   "Épaisseur",
+   "Contour jaune",
+   "Épaisseur",
+   "Mode groupe",
+   "⚖️ Équilibrage",
+   "✍️ Écriture",
+   "Trop chère",
+   "carte verte (automatique) · coût imprimé 10 M€",
+   "Prix de la carte :",
+   "−",
+   "10 M€",
+   "+",
+   "Trop forte",
+   "Équilibrée",
+   "Trop chère",
+   "Valeur 2 M€ / Coût 10 + 3",
+   "Coût conseillé : 0 M€",
+   "Détail du calcul",
+   "1 plante (1 × 2,38)\t+2,38",
+   "MICRO-AJUSTEMENTS",
+   "Mettre le coût à 0 M€",
+   "→ Équilibrée",
+   "ANALYSE DÉTAILLÉE",
+   "⚖️ Équilibrage de la carte (Claude)",
+   "Calcul local avec le barème (modifiable dans « Barème utilisé » de l’analyse détaillée)."
+  ]
+ }
+}

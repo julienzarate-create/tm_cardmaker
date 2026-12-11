@@ -1,0 +1,481 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "champ4": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "21",
+   "imp-desc": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
+   "imp-flavor": "Préparez-vous à être servis !",
+   "imp-title": "Comète",
+   "imp-tpl": "red_normal"
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "height": 1126,
+      "iNum": 6,
+      "locked": true,
+      "name": "Cadre : Carte Rouge",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Rouge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "height": 60,
+      "iNum": 35,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "21",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "COMÈTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#c36a17",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 685
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 482,
+      "x": 413,
+      "y": 810
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Préparez-vous à être servis !",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 56,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Événement"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv10",
+     "nom": "Espace"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_gpSrc": "temperature",
+      "_hidePresetMenu": true,
+      "height": 84,
+      "iNum": 9,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 25,
+      "x": 345,
+      "y": 727
+     },
+     "id": "dragdropdiv11",
+     "nom": "Température"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "ocean",
+      "height": 87,
+      "iNum": 77,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 76,
+      "x": 404,
+      "y": 725
+     },
+     "id": "dragdropdiv12",
+     "nom": "Océan"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "-",
+      "font": "Prototype",
+      "height": 42,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 21,
+      "x": 345,
+      "y": 886
+     },
+     "id": "dragdropdiv13",
+     "nom": "Texte:-"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "3",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 34,
+      "x": 393,
+      "y": 887
+     },
+     "id": "dragdropdiv14",
+     "nom": "Texte:3"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "height": 76,
+      "iNum": 44,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 76,
+      "x": 413,
+      "y": 832
+     },
+     "id": "dragdropdiv15",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 24.6375,
+     "big": 0.1,
+     "cost": 22,
+     "count": 0,
+     "delta": -1,
+     "exact": 21.6375,
+     "gain": 27.375,
+     "gained": 24.6375,
+     "headline": "Coût conseillé : 22 M€ (coût actuel : 21).",
+     "lines": [
+      {
+       "detail": "1 × 10",
+       "label": "1 cran de température",
+       "unknown": false,
+       "v": 10,
+       "vp": false
+      },
+      {
+       "detail": "1 × 14",
+       "label": "1 tuile Océan",
+       "unknown": false,
+       "v": 14,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Événement",
+       "v": 0
+      },
+      {
+       "detail": "",
+       "label": "Badge Espace",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": 0.6374999999999993,
+     "paid": 24,
+     "redBig": 2.7375000000000003,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 27.375,
+     "verdict": [
+      "ok",
+      "Équilibrée"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 21,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv11",
+        "key": "temperature",
+        "label": "1 cran de température",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "ocean",
+        "label": "1 tuile Océan",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv15",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "event",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "event",
+       "space"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "red_normal",
+   "textes": {
+    "cost": "21",
+    "description": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
+    "effects": [],
+    "flavor": "Préparez-vous à être servis !",
+    "flavorId": "dragdropdiv8",
+    "kind": "event",
+    "tags": [
+     "Événement",
+     "Espace"
+    ],
+    "template": "red_normal",
+    "title": "COMÈTE",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Comet",
+   "✓ taille native",
+   "Badges",
+   "badge Espace (étoile noire et jaune) badge Événement",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : [température] [tuile Océan]",
+   "Corps : - 3 [plante (n’importe quel joueur)]",
+   "Description",
+   "Raise temperature 1 step and place an ocean tile. Remove up to 3 plants from any player.",
+   "Texte d’ambiance",
+   "Prepare to be catered!",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

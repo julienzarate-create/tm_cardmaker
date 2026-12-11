@@ -1,0 +1,489 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 0.75,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 0,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "26",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "CAPITALE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+     "_autoText": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+     "color": "#000000",
+     "data": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 510,
+     "x": 413,
+     "y": 916
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "La vraie capitale de Mars",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_H": 69,
+     "_ah": 178,
+     "_aw": 226,
+     "_deco": [
+      {
+       "cy": 46.90999999999997,
+       "k": "sgn",
+       "s": "-",
+       "w": 27.6,
+       "x": 20.680000000000007
+      },
+      {
+       "cy": 131.08999999999992,
+       "k": "sgn",
+       "s": "+",
+       "w": 27.6,
+       "x": 59.18000000000001
+      }
+     ],
+     "_nNeg": 1,
+     "_px": 191,
+     "_py": 703,
+     "_sid": "pbmxj3ei2v931e",
+     "_splitRel": 89,
+     "height": 178,
+     "params": "allimages allpreset",
+     "type": "production",
+     "width": 226,
+     "x": 191,
+     "y": 703
+    },
+    "id": "dragdropdiv9",
+    "nom": "Production"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_resSrc": "power",
+     "_rx": 59,
+     "_ry": 12,
+     "_sm": {
+      "g": "pbmxj3ei2v931e",
+      "n": 2,
+      "neg": false,
+      "o": 1797000000021002,
+      "row": "neg"
+     },
+     "height": 69,
+     "iNum": 45,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 146,
+     "x": 250,
+     "y": 715
+    },
+    "id": "dragdropdiv10",
+    "nom": "Énergie"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "MC",
+     "_ar": 1,
+     "_auto": false,
+     "_inReq": false,
+     "_miscReqSrc": "megacredit",
+     "_rx": 98,
+     "_ry": 97,
+     "_sm": {
+      "g": "pbmxj3ei2v931e",
+      "n": 5,
+      "neg": false,
+      "o": 1797000000035004,
+      "row": "pos"
+     },
+     "height": 69,
+     "iNum": 11,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages mc_otherbg allpreset",
+     "type": "block",
+     "width": 69,
+     "x": 289,
+     "y": 800
+    },
+    "id": "dragdropdiv11",
+    "nom": "M€"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "TR",
+     "_ar": 1.351010101010101,
+     "_auto": true,
+     "_ax": 283,
+     "_ay": 679,
+     "_defH": 123,
+     "_defW": 166,
+     "_hidePresetMenu": true,
+     "_resSrc": "TR",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000042005,
+      "row": "pos"
+     },
+     "_sw": 260,
+     "height": 92,
+     "iNum": 50,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 260,
+     "x": 283,
+     "y": 679
+    },
+    "id": "dragdropdiv12",
+    "nom": "NT"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "First Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000049006,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "height": 110,
+     "iNum": 53,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 642,
+     "y": 67
+    },
+    "id": "dragdropdiv13",
+    "nom": "Construction"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Second Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000056007,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "height": 110,
+     "iNum": 54,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 531,
+     "y": 67
+    },
+    "id": "dragdropdiv14",
+    "nom": "Cité"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 29.7,
+    "big": 0.1,
+    "cost": 27,
+    "count": 0,
+    "delta": -1,
+    "exact": 26.7,
+    "gain": 47,
+    "gained": 43.7,
+    "headline": "Coût conseillé : 27 M€ (coût actuel : 26).",
+    "lines": [
+     {
+      "detail": "2 × 10",
+      "label": "2 NT",
+      "unknown": false,
+      "v": 20,
+      "vp": false
+     },
+     {
+      "detail": "-2 × 7",
+      "label": "baisse de production d’énergie de 2",
+      "unknown": false,
+      "v": -14,
+      "vp": false
+     },
+     {
+      "detail": "5 × 5",
+      "label": "production de M€ de 5",
+      "unknown": false,
+      "v": 25,
+      "vp": false
+     },
+     {
+      "detail": "",
+      "label": "Badge Construction",
+      "v": 1
+     },
+     {
+      "detail": "",
+      "label": "Badge Cité",
+      "v": 1
+     }
+    ],
+    "loss": 14,
+    "mode": "project",
+    "net": 0.7000000000000028,
+    "paid": 43,
+    "redBig": 3.3000000000000003,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "unknown": [],
+    "uses": 0,
+    "value": 33,
+    "verdict": [
+     "ok",
+     "Équilibrée"
+    ],
+    "vp": 0
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 26,
+     "costId": "dragdropdiv2",
+     "engine": null,
+     "items": [
+      {
+       "id": "dragdropdiv12",
+       "key": "tr",
+       "label": "2 NT",
+       "qty": 2
+      },
+      {
+       "id": "dragdropdiv10",
+       "key": "prod_energy",
+       "label": "baisse de production d’énergie de 2",
+       "qty": -2
+      },
+      {
+       "id": "dragdropdiv11",
+       "key": "prod_megacredits",
+       "label": "production de M€ de 5",
+       "qty": 5
+      }
+     ],
+     "kind": "automated",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": [
+      "building",
+      "city"
+     ]
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "green_normal",
+  "textes": {
+   "cost": "26",
+   "description": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+   "effects": [],
+   "flavor": "La vraie capitale de Mars",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [
+    "Construction",
+    "Cité"
+   ],
+   "template": "green_normal",
+   "title": "CAPITALE",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

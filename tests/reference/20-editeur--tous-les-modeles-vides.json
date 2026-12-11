@@ -1,0 +1,3310 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "blue_big_bottom {\"dual\":\"ee\"}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 4,
+     "locked": true,
+     "name": "Cadre : Bleue Grand bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Bleue Grand bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 753
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 574,
+     "x": 413,
+     "y": 895
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Effet : … (texte de l’effet)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 352
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "height": 55,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 11,
+     "x": 408,
+     "y": 262
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "height": 55,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 11,
+     "x": 408,
+     "y": 398
+    },
+    "id": "dragdropdiv12",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Effet : … (texte de l’effet)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte d’effet (2ᵉ)",
+     "params": "allimages color alltext allpreset",
+     "role": "effect2",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 488
+    },
+    "id": "dragdropdiv13",
+    "nom": "Texte d’effet (2ᵉ)"
+   }
+  ],
+  "blue_big_top {\"dual\":\"ae\"}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 5,
+     "locked": true,
+     "name": "Cadre : Bleue Grand haut",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Bleue Grand haut"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 849
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 574,
+     "x": 413,
+     "y": 943
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "height": 55,
+     "iNum": 13,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 355,
+     "y": 262
+    },
+    "id": "dragdropdiv7",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Action : … (texte de l’action)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 352
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "height": 55,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 11,
+     "x": 408,
+     "y": 398
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Effet : … (texte de l’effet)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte d’effet (2ᵉ)",
+     "params": "allimages color alltext allpreset",
+     "role": "effect2",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 488
+    },
+    "id": "dragdropdiv12",
+    "nom": "Texte d’effet (2ᵉ)"
+   }
+  ],
+  "blue_normal": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 3,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 574,
+     "x": 413,
+     "y": 918
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "height": 55,
+     "iNum": 13,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 355,
+     "y": 265
+    },
+    "id": "dragdropdiv7",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'effet ou d'action !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 413,
+     "y": 360
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "blue_normal {\"colon\":true,\"vp\":true}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 3,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 320,
+     "x": 310,
+     "y": 903
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Effet : lorsque… (texte de l’effet)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 413,
+     "y": 360
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne + PV",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 169,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 469,
+     "x": 335,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "height": 55,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 11,
+     "x": 408,
+     "y": 265
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Standard",
+     "_hidePresetMenu": true,
+     "height": 223,
+     "iNum": 88,
+     "locked": true,
+     "name": "",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv12",
+    "nom": "Fond PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Positif",
+     "_hidePresetMenu": true,
+     "_vpSrc": "1",
+     "height": 223,
+     "iNum": 82,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv13",
+    "nom": "1 PV"
+   }
+  ],
+  "blue_normal {\"colon\":true}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 3,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 574,
+     "x": 413,
+     "y": 918
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Effet : lorsque… (texte de l’effet)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 413,
+     "y": 360
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "height": 55,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 11,
+     "x": 408,
+     "y": 265
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   }
+  ],
+  "blue_normal {\"dual\":\"aa\"}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 3,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 574,
+     "x": 413,
+     "y": 918
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "height": 55,
+     "iNum": 13,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 355,
+     "y": 262
+    },
+    "id": "dragdropdiv7",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Action : … OU … (texte de l’action)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 466
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "height": 55,
+     "iNum": 13,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 355,
+     "y": 372
+    },
+    "id": "dragdropdiv11",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": false,
+     "_lead": true,
+     "height": 36,
+     "iNum": 177,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 58,
+     "x": 265,
+     "y": 382
+    },
+    "id": "dragdropdiv12",
+    "nom": "OU"
+   }
+  ],
+  "blue_normal {\"vp\":true}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 3,
+     "locked": true,
+     "name": "Cadre : Carte Bleue",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Bleue"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 798
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 320,
+     "x": 310,
+     "y": 903
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "height": 55,
+     "iNum": 13,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 355,
+     "y": 265
+    },
+    "id": "dragdropdiv7",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'effet ou d'action !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 413,
+     "y": 360
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne + PV",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 169,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 469,
+     "x": 335,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Standard",
+     "_hidePresetMenu": true,
+     "height": 223,
+     "iNum": 88,
+     "locked": true,
+     "name": "",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv11",
+    "nom": "Fond PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Positif",
+     "_hidePresetMenu": true,
+     "_vpSrc": "1",
+     "height": 223,
+     "iNum": 82,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv12",
+    "nom": "1 PV"
+   }
+  ],
+  "corporation": [
+   {
+    "calque": {
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 826,
+     "params": "color",
+     "type": "base",
+     "width": 1126
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Tag Holder 0",
+     "height": 89,
+     "iNum": 95,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 257,
+     "x": 937,
+     "y": 90
+    },
+    "id": "dragdropdiv1",
+    "nom": "Support badge"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 826,
+     "iNum": 94,
+     "locked": true,
+     "name": "Cadre : Corporation",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 1126,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv2",
+    "nom": "Cadre : Corporation"
+   },
+   {
+    "calque": {
+     "height": 300,
+     "locked": false,
+     "params": "allimages allpreset",
+     "type": "effect",
+     "width": 400,
+     "x": 600,
+     "y": 300
+    },
+    "id": "dragdropdiv3",
+    "nom": "Boîte effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Effect (bg)",
+     "height": 36,
+     "iNum": 96,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 346,
+     "x": 631,
+     "y": 307
+    },
+    "id": "dragdropdiv4",
+    "nom": "Effet (fond)"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "E F F E C T",
+     "font": "Prototype",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "params": "allimages color alltext allpreset",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 1126,
+     "x": 800,
+     "y": 333
+    },
+    "id": "dragdropdiv5",
+    "nom": "Texte:E F F E C T"
+   },
+   {
+    "calque": {
+     "color": "#c3c3c3",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 198,
+     "y": 736
+    },
+    "id": "dragdropdiv6",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "C O R P O R A T I O N",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "params": "allimages color alltext allpreset",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 563,
+     "y": 109
+    },
+    "id": "dragdropdiv7",
+    "nom": "Texte:C O R P O R A T I O N"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "left",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 550,
+     "x": 110,
+     "y": 560
+    },
+    "id": "dragdropdiv8",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 563,
+     "y": 723
+    },
+    "id": "dragdropdiv9",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "green_big_bottom": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 2,
+     "locked": true,
+     "name": "Cadre : Verte Grand bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Verte Grand bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 562
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 598,
+     "x": 413,
+     "y": 789
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "green_normal": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 0,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 598,
+     "x": 413,
+     "y": 814
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "green_normal {\"vp\":true}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 0,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 384,
+     "x": 310,
+     "y": 814
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne + PV",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 169,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 469,
+     "x": 335,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Standard",
+     "_hidePresetMenu": true,
+     "height": 223,
+     "iNum": 88,
+     "locked": true,
+     "name": "",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv9",
+    "nom": "Fond PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Positif",
+     "_hidePresetMenu": true,
+     "_vpSrc": "1",
+     "height": 223,
+     "iNum": 82,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv10",
+    "nom": "1 PV"
+   }
+  ],
+  "green_small_bottom": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 1,
+     "locked": true,
+     "name": "Cadre : Verte Petit bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Verte Petit bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 664
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 598,
+     "x": 413,
+     "y": 840
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "prelude": [
+   {
+    "calque": {
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 826,
+     "params": "color",
+     "type": "base",
+     "width": 1126
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 826,
+     "iNum": 93,
+     "locked": true,
+     "name": "Cadre : Prélude",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 1126,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Prélude"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 48,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 563,
+     "y": 218
+    },
+    "id": "dragdropdiv2",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#ce809f",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 563,
+     "y": 500
+    },
+    "id": "dragdropdiv3",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "P R E L U D E",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "params": "allimages color alltext allpreset",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 826,
+     "x": 563,
+     "y": 99
+    },
+    "id": "dragdropdiv4",
+    "nom": "Texte:P R E L U D E"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "left",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 550,
+     "x": 110,
+     "y": 560
+    },
+    "id": "dragdropdiv5",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 563,
+     "y": 723
+    },
+    "id": "dragdropdiv6",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "red_normal": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 6,
+     "locked": true,
+     "name": "Cadre : Carte Rouge",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Rouge"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#c36a17",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 685
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 598,
+     "x": 413,
+     "y": 841
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   }
+  ],
+  "red_normal {\"vp\":true}": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 6,
+     "locked": true,
+     "name": "Cadre : Carte Rouge",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Rouge"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#c36a17",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 685
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 384,
+     "x": 310,
+     "y": 841
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne + PV",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 169,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 469,
+     "x": 335,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Standard",
+     "_hidePresetMenu": true,
+     "height": 223,
+     "iNum": 88,
+     "locked": true,
+     "name": "",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv9",
+    "nom": "Fond PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Positif",
+     "_hidePresetMenu": true,
+     "_vpSrc": "1",
+     "height": 223,
+     "iNum": 82,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv10",
+    "nom": "1 PV"
+   }
+  ],
+  "red_small_bottom": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 7,
+     "locked": true,
+     "name": "Cadre : Rouge Petit bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Rouge Petit bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "10",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "NOM DE LA CARTE",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#c36a17",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 718
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 598,
+     "x": 413,
+     "y": 857
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   }
+  ]
+ }
+}

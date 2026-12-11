@@ -1,0 +1,1651 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "alpha": 100,
+      "filename": "photo-de-carte.jpg",
+      "height": 394,
+      "iNum": 1,
+      "params": "allimages clipimages",
+      "sheight": 939,
+      "swidth": 1600,
+      "sx": 0,
+      "sy": 30,
+      "type": "embedded",
+      "width": 671,
+      "x": 77,
+      "y": 380
+     },
+     "id": "dragdropdiv1",
+     "nom": "embed1"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "height": 1126,
+      "iNum": 3,
+      "locked": true,
+      "name": "Cadre : Carte Bleue",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Carte Bleue"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
+      "height": 60,
+      "iNum": 34,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 147,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.9978991596638656,
+      "_auto": false,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000049005,
+       "row": "pos",
+       "v": 7
+      },
+      "height": 66,
+      "iNum": 8,
+      "name": "",
+      "obg": false,
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 66,
+      "x": 252,
+      "y": 89
+     },
+     "id": "dragdropdiv4",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "9",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv5",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "FOURMILIÈRE GÉANTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv6",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 798
+     },
+     "id": "dragdropdiv7",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+      "_autoText": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+      "color": "#000000",
+      "data": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+      "font": "Pagella",
+      "height": 15,
+      "justify": "center",
+      "lineSpace": 0,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 424,
+      "x": 310,
+      "y": 925
+     },
+     "id": "dragdropdiv8",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "_uid": "umxj3ei39367k8",
+      "height": 35,
+      "iNum": 13,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 73,
+      "x": 377,
+      "y": 266
+     },
+     "id": "dragdropdiv9",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_autoText": "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.",
+      "color": "#000000",
+      "data": "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 0,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 640,
+      "x": 413,
+      "y": 339
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv11",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Petites mais costaudes",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "height": 223,
+      "iNum": 88,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv13",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inVP": true,
+      "_resSrc": "microbe",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000035003,
+       "row": "pos"
+      },
+      "_vpx": 542,
+      "_vpy": 836,
+      "height": 54,
+      "iNum": 42,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 658,
+      "y": 918
+     },
+     "id": "dragdropdiv14",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "height": 223,
+      "iNum": 82,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv15",
+     "nom": "1 PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_miscReqSrc": "megacredit",
+      "_rowA": "umxj3ei39367k8",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei39367k8",
+       "s": "L"
+      },
+      "height": 58,
+      "iNum": 11,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 306,
+      "y": 255
+     },
+     "id": "dragdropdiv16",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "_rowA": "umxj3ei39367k8",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000028002,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei39367k8",
+       "s": "R"
+      },
+      "height": 58,
+      "iNum": 42,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 463,
+      "y": 255
+     },
+     "id": "dragdropdiv17",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_autoText": "7%",
+      "color": "#000000",
+      "data": "7%",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 48,
+      "x": 224,
+      "y": 133
+     },
+     "id": "dragdropdiv18",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
+      "_H": 22,
+      "_ah": 57,
+      "_aw": 73,
+      "_deco": [
+       {
+        "cy": 15.080000000000041,
+        "k": "sgn",
+        "s": "-",
+        "w": 8.8,
+        "x": 19.339999999999975
+       },
+       {
+        "cy": 41.92000000000007,
+        "k": "sgn",
+        "s": "+",
+        "w": 8.8,
+        "x": 6.839999999999975
+       }
+      ],
+      "_nNeg": 1,
+      "_px": 268,
+      "_py": 843,
+      "_sid": "pbmxj3ei48ks5m",
+      "_splitRel": 29,
+      "height": 57,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 73,
+      "x": 268,
+      "y": 843
+     },
+     "id": "dragdropdiv19",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "power",
+      "_rx": 32,
+      "_ry": 4,
+      "_sm": {
+       "g": "pbmxj3ei48ks5m",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000070007,
+       "row": "neg"
+      },
+      "height": 22,
+      "iNum": 45,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 22,
+      "x": 300,
+      "y": 847
+     },
+     "id": "dragdropdiv20",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "plant",
+      "_rx": 19,
+      "_ry": 31,
+      "_sm": {
+       "g": "pbmxj3ei48ks5m",
+       "n": 2,
+       "neg": false,
+       "o": 1797000000084009,
+       "row": "pos"
+      },
+      "height": 22,
+      "iNum": 44,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 47,
+      "x": 287,
+      "y": 874
+     },
+     "id": "dragdropdiv21",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_ar": 0.8658280922431866,
+      "_auto": true,
+      "_ax": 246,
+      "_ay": 824,
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_defH": 142,
+      "_defW": 142,
+      "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000098011,
+       "row": "pos"
+      },
+      "_sw": 29,
+      "_tileSrc": "city",
+      "_uid": "umxj3ei5l80fhp",
+      "height": 34,
+      "iNum": 72,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 29,
+      "x": 246,
+      "y": 824
+     },
+     "id": "dragdropdiv22",
+     "nom": "Cité"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Asterisk",
+      "_ast": {
+       "m": "after",
+       "rule": "",
+       "t": "umxj3ei5l80fhp"
+      },
+      "_auto": false,
+      "height": 44,
+      "iNum": 14,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 44,
+      "x": 268,
+      "y": 811
+     },
+     "id": "dragdropdiv23",
+     "nom": "Astérisque"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 335,
+      "_ay": 830,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "animal",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "neg": true,
+       "o": 1797000000112012,
+       "pos": false,
+       "row": "pos"
+      },
+      "_sw": 34,
+      "height": 22,
+      "iNum": 36,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 34,
+      "x": 335,
+      "y": 830,
+      "yob": true
+     },
+     "id": "dragdropdiv24",
+     "nom": "Animal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000119013,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 61,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv25",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000126014,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 68,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv26",
+     "nom": "Science"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "cost": 34,
+     "count": 0,
+     "gain": 42,
+     "gain1": 0.5,
+     "gainNeeded": 0,
+     "gained": 44,
+     "headline": "Rentable au bout de 0 utilisation (cible : 3, équilibrée de 2 à 4).",
+     "lines": [
+      {
+       "detail": "1 × 16",
+       "label": "1 tuile Cité",
+       "unknown": false,
+       "v": 16,
+       "vp": false
+      },
+      {
+       "detail": "-1 × 7",
+       "label": "baisse de production d’énergie de 1",
+       "unknown": false,
+       "v": -7,
+       "vp": false
+      },
+      {
+       "detail": "2 × 10",
+       "label": "production de plantes de 2",
+       "unknown": false,
+       "v": 20,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Microbe",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Science",
+       "v": 5
+      }
+     ],
+     "loss": 7,
+     "mode": "engine",
+     "net": 25,
+     "netMinus": 24,
+     "netPlus": 26,
+     "paid": 19,
+     "price": 12,
+     "req": {
+      "detail": "7 % d’oxygène : avancement 50 % (piste de 0 à 14) × coefficient 50 %",
+      "rate": 0.25
+     },
+     "reqCost": {
+      "costNo": 34,
+      "costWith": 34,
+      "eur": 0.5,
+      "kind": "engine",
+      "pct": 0.013513513513513514,
+      "usesNo": 4,
+      "usesWith": 3
+     },
+     "reqLabel": "oxygène minimum : coefficient",
+     "scaling": null,
+     "target": [
+      2,
+      3,
+      4
+     ],
+     "unknown": [],
+     "uses": 4,
+     "value": 35,
+     "variance": false,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 0,
+     "x": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 9,
+      "costId": "dragdropdiv5",
+      "engine": {
+       "confident": true,
+       "gain": 0.5,
+       "kind": "action",
+       "label": "action : 2 M€ → 1 microbe sur cette carte (0,5 PV chacun)",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv22",
+        "key": "city",
+        "label": "1 tuile Cité",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv20",
+        "key": "prod_energy",
+        "label": "baisse de production d’énergie de 1",
+        "qty": -1
+       },
+       {
+        "id": "dragdropdiv21",
+        "key": "prod_plants",
+        "label": "production de plantes de 2",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv24",
+        "key": "zero",
+        "label": "− 1 animal (adversaire : 0, barème)",
+        "qty": 0
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": 7,
+       "kind": "oxygen_min",
+       "label": "Nécessite au moins 7% d’oxygène",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "microbe",
+       "science"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": [
+     "− 1 animal (adversaire : 0, barème)"
+    ]
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "9",
+    "description": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+    "effects": [
+     "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte."
+    ],
+    "flavor": "Petites mais costaudes",
+    "flavorId": "dragdropdiv12",
+    "kind": "active",
+    "tags": [
+     "Microbe",
+     "Science"
+    ],
+    "template": "blue_normal",
+    "title": "FOURMILIÈRE GÉANTE",
+    "titleId": "dragdropdiv6"
+   }
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "alpha": 100,
+      "filename": "photo-de-carte.jpg",
+      "height": 394,
+      "iNum": 0,
+      "params": "allimages clipimages",
+      "sheight": 939,
+      "swidth": 1600,
+      "sx": 0,
+      "sy": 30,
+      "type": "embedded",
+      "width": 671,
+      "x": 77,
+      "y": 380
+     },
+     "id": "dragdropdiv1",
+     "nom": "embed0"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "height": 1126,
+      "iNum": 3,
+      "locked": true,
+      "name": "Cadre : Carte Bleue",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Carte Bleue"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
+      "height": 60,
+      "iNum": 34,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 147,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.9978991596638656,
+      "_auto": false,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000049005,
+       "row": "pos",
+       "v": 7
+      },
+      "height": 66,
+      "iNum": 8,
+      "name": "",
+      "obg": false,
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 66,
+      "x": 252,
+      "y": 89
+     },
+     "id": "dragdropdiv4",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "9",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv5",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "FOURMILIÈRE GÉANTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv6",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 798
+     },
+     "id": "dragdropdiv7",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+      "_autoText": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+      "color": "#000000",
+      "data": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+      "font": "Pagella",
+      "height": 15,
+      "justify": "center",
+      "lineSpace": 0,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 424,
+      "x": 310,
+      "y": 925
+     },
+     "id": "dragdropdiv8",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "_uid": "umxj3ei39367k8",
+      "height": 35,
+      "iNum": 13,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 73,
+      "x": 377,
+      "y": 266
+     },
+     "id": "dragdropdiv9",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_autoText": "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.",
+      "color": "#000000",
+      "data": "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 0,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 640,
+      "x": 413,
+      "y": 339
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 169,
+      "y": 1012
+     },
+     "id": "dragdropdiv11",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Petites mais costaudes",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 469,
+      "x": 335,
+      "y": 1037
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "height": 223,
+      "iNum": 88,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv13",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inVP": true,
+      "_resSrc": "microbe",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000035003,
+       "row": "pos"
+      },
+      "_vpx": 542,
+      "_vpy": 836,
+      "height": 54,
+      "iNum": 42,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 80,
+      "x": 658,
+      "y": 918
+     },
+     "id": "dragdropdiv14",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "height": 223,
+      "iNum": 82,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv15",
+     "nom": "1 PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_miscReqSrc": "megacredit",
+      "_rowA": "umxj3ei39367k8",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei39367k8",
+       "s": "L"
+      },
+      "height": 58,
+      "iNum": 11,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 306,
+      "y": 255
+     },
+     "id": "dragdropdiv16",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "_rowA": "umxj3ei39367k8",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000028002,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei39367k8",
+       "s": "R"
+      },
+      "height": 58,
+      "iNum": 42,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 463,
+      "y": 255
+     },
+     "id": "dragdropdiv17",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_autoText": "7%",
+      "color": "#000000",
+      "data": "7%",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 48,
+      "x": 224,
+      "y": 133
+     },
+     "id": "dragdropdiv18",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
+      "_H": 22,
+      "_ah": 57,
+      "_aw": 73,
+      "_deco": [
+       {
+        "cy": 15.080000000000041,
+        "k": "sgn",
+        "s": "-",
+        "w": 8.8,
+        "x": 19.339999999999975
+       },
+       {
+        "cy": 41.92000000000007,
+        "k": "sgn",
+        "s": "+",
+        "w": 8.8,
+        "x": 6.839999999999975
+       }
+      ],
+      "_nNeg": 1,
+      "_px": 268,
+      "_py": 843,
+      "_sid": "pbmxj3ei48ks5m",
+      "_splitRel": 29,
+      "height": 57,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 73,
+      "x": 268,
+      "y": 843
+     },
+     "id": "dragdropdiv19",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "power",
+      "_rx": 32,
+      "_ry": 4,
+      "_sm": {
+       "g": "pbmxj3ei48ks5m",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000070007,
+       "row": "neg"
+      },
+      "height": 22,
+      "iNum": 45,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 22,
+      "x": 300,
+      "y": 847
+     },
+     "id": "dragdropdiv20",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "plant",
+      "_rx": 19,
+      "_ry": 31,
+      "_sm": {
+       "g": "pbmxj3ei48ks5m",
+       "n": 2,
+       "neg": false,
+       "o": 1797000000084009,
+       "row": "pos"
+      },
+      "height": 22,
+      "iNum": 44,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 47,
+      "x": 287,
+      "y": 874
+     },
+     "id": "dragdropdiv21",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_ar": 0.8658280922431866,
+      "_auto": true,
+      "_ax": 246,
+      "_ay": 824,
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_defH": 142,
+      "_defW": 142,
+      "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000098011,
+       "row": "pos"
+      },
+      "_sw": 29,
+      "_tileSrc": "city",
+      "_uid": "umxj3ei5l80fhp",
+      "height": 34,
+      "iNum": 72,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 29,
+      "x": 246,
+      "y": 824
+     },
+     "id": "dragdropdiv22",
+     "nom": "Cité"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Asterisk",
+      "_ast": {
+       "m": "after",
+       "rule": "",
+       "t": "umxj3ei5l80fhp"
+      },
+      "_auto": false,
+      "height": 44,
+      "iNum": 14,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 44,
+      "x": 268,
+      "y": 811
+     },
+     "id": "dragdropdiv23",
+     "nom": "Astérisque"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 335,
+      "_ay": 830,
+      "_defH": 92,
+      "_defW": 92,
+      "_hidePresetMenu": true,
+      "_resSrc": "animal",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "neg": true,
+       "o": 1797000000112012,
+       "pos": false,
+       "row": "pos"
+      },
+      "_sw": 34,
+      "height": 22,
+      "iNum": 36,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 34,
+      "x": 335,
+      "y": 830,
+      "yob": true
+     },
+     "id": "dragdropdiv24",
+     "nom": "Animal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000119013,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 61,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv25",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000126014,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 68,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv26",
+     "nom": "Science"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "cost": 34,
+     "count": 0,
+     "gain": 42,
+     "gain1": 0.5,
+     "gainNeeded": 0,
+     "gained": 44,
+     "headline": "Rentable au bout de 0 utilisation (cible : 3, équilibrée de 2 à 4).",
+     "lines": [
+      {
+       "detail": "1 × 16",
+       "label": "1 tuile Cité",
+       "unknown": false,
+       "v": 16,
+       "vp": false
+      },
+      {
+       "detail": "-1 × 7",
+       "label": "baisse de production d’énergie de 1",
+       "unknown": false,
+       "v": -7,
+       "vp": false
+      },
+      {
+       "detail": "2 × 10",
+       "label": "production de plantes de 2",
+       "unknown": false,
+       "v": 20,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Microbe",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Science",
+       "v": 5
+      }
+     ],
+     "loss": 7,
+     "mode": "engine",
+     "net": 25,
+     "netMinus": 24,
+     "netPlus": 26,
+     "paid": 19,
+     "price": 12,
+     "req": {
+      "detail": "7 % d’oxygène : avancement 50 % (piste de 0 à 14) × coefficient 50 %",
+      "rate": 0.25
+     },
+     "reqCost": {
+      "costNo": 34,
+      "costWith": 34,
+      "eur": 0.5,
+      "kind": "engine",
+      "pct": 0.013513513513513514,
+      "usesNo": 4,
+      "usesWith": 3
+     },
+     "reqLabel": "oxygène minimum : coefficient",
+     "scaling": null,
+     "target": [
+      2,
+      3,
+      4
+     ],
+     "unknown": [],
+     "uses": 4,
+     "value": 35,
+     "variance": false,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 0,
+     "x": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 9,
+      "costId": "dragdropdiv5",
+      "engine": {
+       "confident": true,
+       "gain": 0.5,
+       "kind": "action",
+       "label": "action : 2 M€ → 1 microbe sur cette carte (0,5 PV chacun)",
+       "reasoning": "",
+       "uses": 4
+      },
+      "items": [
+       {
+        "id": "dragdropdiv22",
+        "key": "city",
+        "label": "1 tuile Cité",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv20",
+        "key": "prod_energy",
+        "label": "baisse de production d’énergie de 1",
+        "qty": -1
+       },
+       {
+        "id": "dragdropdiv21",
+        "key": "prod_plants",
+        "label": "production de plantes de 2",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv24",
+        "key": "zero",
+        "label": "− 1 animal (adversaire : 0, barème)",
+        "qty": 0
+       }
+      ],
+      "kind": "active",
+      "requirement": {
+       "amount": 7,
+       "kind": "oxygen_min",
+       "label": "Nécessite au moins 7% d’oxygène",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "microbe",
+       "science"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": [
+     "− 1 animal (adversaire : 0, barème)"
+    ]
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "9",
+    "description": "Nécessite au moins 7% d’oxygène. Placez une tuile Cité. Diminuez votre production d’énergie de 1 et augmentez votre production de plantes de 2. Retirez jusqu’à 1 animal à n’importe quel joueur. 1 PV par groupe de 2 microbes sur cette carte.",
+    "effects": [
+     "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte."
+    ],
+    "flavor": "Petites mais costaudes",
+    "flavorId": "dragdropdiv12",
+    "kind": "active",
+    "tags": [
+     "Microbe",
+     "Science"
+    ],
+    "template": "blue_normal",
+    "title": "FOURMILIÈRE GÉANTE",
+    "titleId": "dragdropdiv6"
+   }
+  }
+ }
+}

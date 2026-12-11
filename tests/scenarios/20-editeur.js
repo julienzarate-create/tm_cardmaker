@@ -1,0 +1,226 @@
+// Création de cartes dans l'éditeur, comme le ferait un utilisateur : clics dans la barre de gauche,
+// glisser-déposer sur la carte, barre ◀ n ▶, Harmoniser, changement de modèle, annuler / rétablir…
+'use strict';
+
+// Petites aides utilisées dans la page par plusieurs scénarios (ajoutées à T avant chaque scénario).
+function aides() {
+  T.ancre = function (nom) { const id = T.trouver('misc/' + nom); return id ? aLayers[id] : null; };
+  T.gaucheDe = function (a, cle, d) { return T.deposer(cle, a.x - (d || 70), Math.round(a.y + a.height / 2)); };
+  T.droiteDe = function (a, cle, d) { return T.deposer(cle, a.x + a.width + (d || 70), Math.round(a.y + a.height / 2)); };
+  T.dansBoite = function (boite, cle, baisse) { const b = aLayers[boite]; return T.deposer(cle, Math.round(b.x + b.width / 2), Math.round(b.y + b.height * (baisse ? 0.2 : 0.8))); };
+  T.role = function (role) { return T.ids().filter(function (i) { return aLayers[i] && aLayers[i].role === role; })[0] || null; };
+  T.habiller = function (cout, titre, ambiance) { TMErgo.applyCost(cout); TMErgo.applyTitle(titre); if (ambiance) TMErgo.applyFlavor(ambiance); };
+}
+
+const S = [
+  { nom: 'verte-production-nt-badges', page: async () => {
+    await T.demarrer('green_normal');
+    const b = T.deposerBoite('production', 300, 760);
+    const e = T.dansBoite(b, 'resources/power', true); TMErgo.changeN(e, 1);
+    const m = T.dansBoite(b, 'misc/megacredit', false); for (let k = 0; k < 4; k++) TMErgo.changeN(m, 1);
+    T.deselectionner();
+    const nt = T.clic('resources/TR'); TMErgo.changeN(nt, 1);
+    T.deselectionner(); T.clic('tags/building'); T.clic('tags/city');
+    T.habiller(26, 'Capitale', 'La vraie capitale de Mars');
+    return T.etat();
+  } },
+  { nom: 'verte-pv-prerequis-oxygene', page: async () => {
+    await T.demarrer('green_normal', { vp: true });
+    const q = T.clic('requisites/min_medium'), c = T.centre(q);
+    const o = T.deposer('globalparameters/oxygen', c.x, c.y); for (let k = 0; k < 4; k++) TMErgo.changeN(o, 1);
+    T.deselectionner();
+    const p = T.clic('resources/plant'); TMErgo.changeN(p, 1); TMErgo.changeN(p, 1); TMErgo.changeN(p, 1);
+    T.deselectionner(); T.clic('tiles/greenery'); T.deselectionner(); T.clic('tags/plant');
+    T.habiller(12, 'Bosquet', 'Un coin de verdure');
+    return T.etat();
+  } },
+  { nom: 'verte-prerequis-max-temperature-et-badges', page: async () => {
+    await T.demarrer('green_small_bottom');
+    const q = T.clic('requisites/max_big'), c = T.centre(q);
+    const t = T.deposer('globalparameters/temperature', c.x, c.y); TMErgo.changeN(t, -1); TMErgo.changeN(t, -1);
+    T.deselectionner();
+    T.clic('resources/heat'); T.deselectionner(); T.clic('tags/power');
+    const e1 = await T.etat();
+    // Le prérequis devient « 2 badges Science » (mode de clic « Prérequis » des badges).
+    TMErgo.removeLayer(t); TMErgo.setTagMode('req');
+    const s1 = T.clic('tags/science'); T.clic('tags/science');
+    TMErgo.setTagMode('top');
+    return { temperature: e1, badges: await T.etat() };
+  } },
+  { nom: 'verte-grand-bas-tuiles-adjacence', page: async () => {
+    await T.demarrer('green_big_bottom');
+    const cite = T.clic('tiles/city'); TMErgo.toggleAst(cite);
+    T.deselectionner();
+    const sp = T.clic('tiles/sp_mining_area'); T.clic('resources/steel');
+    T.deselectionner();
+    const oc = T.clic('tiles/ocean'); TMErgo.changeN(oc, 1);
+    T.deselectionner(); T.clic('tiles/greenery_no_O2');
+    T.habiller(18, 'Zone minière');
+    return T.etat();
+  } },
+  { nom: 'bleue-action-cout-gain-pv-par-ressource', page: async () => {
+    await T.demarrer('blue_normal', { vp: true });
+    const a = T.ancre('arrow');
+    const m = T.gaucheDe(a, 'misc/megacredit'); TMErgo.changeN(m, 1);
+    T.droiteDe(a, 'resources/microbe');
+    const v = T.ids().map(function (i) { return aLayers[i]; }).filter(function (l) { return l.type === 'block' && blockList[l.iNum].putUnder === 'VPs' && blockList[l.iNum].src !== 'blank'; })[0];
+    const pv = T.deposer('resources/microbe', Math.round(v.x + v.width / 2), Math.round(v.y + v.height / 2)); TMErgo.changeN(pv, 1);
+    T.deselectionner(); T.clic('tags/microbe');
+    T.deselectionner(); const c = T.clic('resources/card'); 
+    T.habiller(9, 'Fourmis', 'Petites mais costaudes');
+    return T.etat();
+  } },
+  { nom: 'bleue-effet-reduction-badge', page: async () => {
+    await T.demarrer('blue_normal', { colon: true });
+    const a = T.ancre('colon');
+    T.gaucheDe(a, 'tags/space');
+    const m = T.droiteDe(a, 'misc/megacredit'); TMErgo.changeN(m, 1); TMErgo.toggleSm(m, 'neg');
+    T.deselectionner(); T.clic('tags/space'); T.clic('tags/science');
+    const p = T.clic('resources/titanium'); TMErgo.changeN(p, 1);
+    T.habiller(11, 'Chantier orbital');
+    return T.etat();
+  } },
+  { nom: 'bleue-grand-haut-action-plus-effet', page: async () => {
+    await T.demarrer('blue_big_top', { dual: 'ae' });
+    const a = T.ancre('arrow'), c = T.ancre('colon');
+    T.gaucheDe(a, 'resources/titanium'); const f = T.droiteDe(a, 'resources/floater'); TMErgo.changeN(f, 1);
+    T.gaucheDe(c, 'tags/jovian'); T.droiteDe(c, 'resources/floater');
+    T.deselectionner(); T.clic('tags/jovian');
+    T.habiller(21, 'Dirigeables joviens');
+    return T.etat();
+  } },
+  { nom: 'bleue-deux-actions-ou', page: async () => {
+    await T.demarrer('blue_normal', { dual: 'aa' });
+    const fl = T.ids().filter(function (i) { const l = aLayers[i]; return l.type === 'block' && blockList[l.iNum].src === 'arrow'; }).map(function (i) { return aLayers[i]; }).sort(function (x, y) { return x.y - y.y; });
+    T.gaucheDe(fl[0], 'resources/power'); T.droiteDe(fl[0], 'resources/steel');
+    T.gaucheDe(fl[1], 'misc/megacredit'); const o = T.droiteDe(fl[1], 'globalparameters/oxygen');
+    T.habiller(15, 'Usine double');
+    return T.etat();
+  } },
+  { nom: 'bleue-grand-bas-deux-effets', page: async () => {
+    await T.demarrer('blue_big_bottom', { dual: 'ee' });
+    const dp = T.ids().filter(function (i) { const l = aLayers[i]; return l.type === 'block' && blockList[l.iNum].src === 'colon'; }).map(function (i) { return aLayers[i]; }).sort(function (x, y) { return x.y - y.y; });
+    T.gaucheDe(dp[0], 'tiles/city'); const m = T.droiteDe(dp[0], 'misc/megacredit'); TMErgo.changeN(m, 1);
+    T.gaucheDe(dp[1], 'tags/plant'); T.droiteDe(dp[1], 'resources/plant');
+    T.deselectionner(); const b = T.deposerBoite('production', 413, 880); T.dansBoite(b, 'resources/plant');
+    T.habiller(13, 'Jardins urbains', 'La ville reverdit');
+    return T.etat();
+  } },
+  { nom: 'rouge-adversaire-harmoniser-versions', page: async () => {
+    await T.demarrer('red_normal', { vp: true });
+    T.clic('globalparameters/temperature'); T.deselectionner();
+    T.clic('tiles/ocean'); T.deselectionner();
+    const p = T.clic('resources/plant'); TMErgo.changeN(p, 1); TMErgo.changeN(p, 1); TMErgo.toggleSm(p, 'neg'); TMErgo.toggleSm(p, 'obg');
+    T.deselectionner(); T.clic('tags/space'); T.clic('tags/event');
+    T.habiller(21, 'Comète', 'Préparez-vous à être servis !');
+    const versions = [];
+    TMErgo.harmonize(); versions.push({ v: TMErgo.hmIndex(), calques: T.calques() });
+    for (let k = 0; k < 3; k++) { TMErgo.harmoVersion(1); versions.push({ v: TMErgo.hmIndex(), calques: T.calques() }); }
+    TMErgo.harmoVersion(-1);
+    TMErgo.harmonize(1);
+    return { versions: versions, fin: await T.etat() };
+  } },
+  { nom: 'rouge-petit-bas-ou-et-x', page: async () => {
+    await T.demarrer('red_small_bottom');
+    const s = T.clic('resources/steel'); TMErgo.changeN(s, 1);
+    T.clic('misc/or');
+    const t = T.clic('resources/titanium');
+    T.deselectionner();
+    const m = T.clic('misc/megacredit'); TMErgo.changeN(m, -1); TMErgo.setSm(m, 'x', '2X');
+    T.deselectionner(); const c = T.clic('resources/card'); TMErgo.setSm(c, 'sub', 'space');
+    T.habiller(7, 'Récupération');
+    return T.etat();
+  } },
+  { nom: 'changement-de-modele', page: async () => {
+    await T.demarrer('green_normal', { vp: true });
+    const b = T.deposerBoite('production', 300, 760); T.dansBoite(b, 'resources/heat'); T.deselectionner();
+    T.clic('resources/plant'); T.deselectionner(); T.clic('tags/plant');
+    const q = T.clic('requisites/min_medium'), c = T.centre(q); T.deposer('tiles/ocean', c.x, c.y); T.deselectionner();
+    T.habiller(14, 'Serres chauffées', 'Il y fait bon');
+    const etapes = {};
+    for (const tpl of ['blue_normal', 'red_small_bottom', 'green_big_bottom', 'blue_big_top', 'red_normal']) { swapTemplate(tpl); await T.pause(20); etapes[tpl] = { calques: T.calques(), textes: T.textes() }; }
+    swapTemplate('green_normal'); await T.pause(20);
+    return { etapes: etapes, fin: await T.etat() };
+  } },
+  { nom: 'aimant-coupe', page: async () => {
+    await T.demarrer('green_normal');
+    T.clic('resources/steel');
+    TMErgo.toggleMagnet();
+    T.clic('resources/titanium'); T.clic('tiles/city'); T.clic('tags/building');
+    T.deposer('resources/plant', 200, 900);
+    const b = T.deposerBoite('production', 600, 760);
+    const coupe = T.calques();
+    TMErgo.toggleMagnet();
+    T.deselectionner(); T.clic('resources/heat');
+    return { coupe: coupe, fin: await T.etat() };
+  } },
+  { nom: 'textes-prets-et-texte-ecrit-a-la-main', page: async () => {
+    await T.demarrer('blue_normal');
+    T.clic('resources/plant');
+    const d = T.role('description');
+    T.ecrire(d, 'Texte écrit à la main, qui ne doit plus être remplacé.');
+    T.deselectionner(); T.clic('resources/steel');
+    TMErgo.addReadyText('req'); TMErgo.addReadyText('flavor'); TMErgo.addReadyText('effect'); TMErgo.addReadyText('description');
+    addTextBox(); addLine(); addEffectBox();
+    return T.etat();
+  } },
+  { nom: 'prelude-et-corporation', page: async () => {
+    const out = {};
+    for (const tpl of ['prelude', 'corporation']) {
+      await T.demarrer(tpl);
+      T.clic('tags/earth'); T.clic('tags/science');
+      const b = T.deposerBoite('production', 300, 560); T.dansBoite(b, 'resources/steel'); T.deselectionner();
+      const m = T.deposer('misc/megacredit', 520, 580); T.deposer('resources/card', 640, 580);
+      T.clic('misc/corp_tag_holder'); T.clic('misc/effect');
+      out[tpl] = { calques: T.calques(), textes: T.textes(), equilibrage: T.equilibrage(), png: (await T.attendreImages(), T.png().length) };
+    }
+    return out;
+  } },
+  { nom: 'contour-jaune-fond-adversaire-reglages-du-panneau', page: async () => {
+    await T.demarrer('green_normal');
+    const t = T.clic('tiles/special'); T.selectionner(t);
+    function regler(idChamp, val) { const el = document.getElementById(idChamp); if (el.type === 'checkbox') el.checked = val; else el.value = val; updateValue(el); }
+    regler('inputyob', true); regler('inputyobSize', 8);
+    T.deselectionner(); const r = T.clic('resources/animal'); T.selectionner(r);
+    regler('inputyob', true);
+    const obg = document.getElementById('inputobg'); if (obg) { obg.checked = true; updateValue(obg); }
+    T.deselectionner(); const tx = T.role('title'); T.selectionner(tx);
+    regler('inputdata', 'TITRE SAISI AU PANNEAU'); regler('inputcolor', '#aa0000');
+    T.deselectionner();
+    return T.etat();
+  } },
+  { nom: 'annuler-retablir-copier-coller-supprimer', page: async () => {
+    await T.demarrer('green_normal');
+    saveToHistory();
+    const a = T.clic('resources/steel'); await T.pause(900);
+    const b = T.clic('resources/titanium'); await T.pause(900);
+    const etapes = {};
+    etapes.avant = T.calques().length;
+    undo(); etapes.apresAnnuler = T.calques().map(function (c) { return c.calque.iNum; });
+    redo(); etapes.apresRetablir = T.calques().map(function (c) { return c.calque.iNum; });
+    T.selectionner(T.trouver('resources/steel')); copySelectedLayer(); pasteLayer(); etapes.apresColler = T.calques().length;
+    T.selectionner(T.trouver('resources/titanium'));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+    etapes.apresSuppr = T.calques().length;
+    return { etapes: etapes, fin: await T.etat() };
+  } },
+  { nom: 'tous-les-modeles-vides', page: async () => {
+    const out = {};
+    const liste = [['green_normal'], ['green_normal', { vp: true }], ['green_big_bottom'], ['green_small_bottom'], ['blue_normal'], ['blue_normal', { colon: true }], ['blue_normal', { vp: true }], ['blue_normal', { colon: true, vp: true }],
+      ['blue_big_top', { dual: 'ae' }], ['blue_normal', { dual: 'aa' }], ['blue_big_bottom', { dual: 'ee' }], ['red_normal'], ['red_normal', { vp: true }], ['red_small_bottom'], ['prelude'], ['corporation']];
+    for (const p of liste) { await T.demarrer(p[0], p[1]); out[p[0] + (p[1] ? ' ' + JSON.stringify(p[1]) : '')] = T.calques(); }
+    return out;
+  } }
+];
+
+// Les scénarios qui finissent par T.etat() (ou { fin: T.etat() }) ont aussi leur image de référence.
+const AVEC_IMAGE = { 'prelude-et-corporation': false, 'tous-les-modeles-vides': false };
+const liste = S.map(function (s) {
+  const corps = s.page;
+  return { nom: s.nom, image: AVEC_IMAGE[s.nom] !== false, args: [aides.toString(), corps.toString()], page: async (a) => {
+    (0, eval)('(' + a[0] + ')')();
+    return await (0, eval)('(' + a[1] + ')')();
+  } };
+});
+liste.AIDES = aides.toString();
+module.exports = liste;

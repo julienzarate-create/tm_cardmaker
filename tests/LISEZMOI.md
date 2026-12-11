@@ -1,0 +1,47 @@
+# Tests automatiques du site
+
+Ces tests ouvrent le **vrai site** dans un navigateur (Chromium piloté par Playwright), fabriquent des cartes comme le ferait
+un utilisateur, puis comparent le résultat à une **référence enregistrée** : les calques, les textes écrits tout seuls,
+le calcul d'équilibrage et l'image de la carte au pixel près.
+
+Ils servent à une seule chose : **être sûr qu'une modification du code n'a rien cassé de ce qui marchait**.
+
+## Lancer
+
+```
+node tests/lancer.js                 # tout vérifier (environ 1 min 30)
+node tests/lancer.js matrice         # seulement les scénarios dont le nom contient « matrice »
+node tests/lancer.js --liste         # lister les scénarios
+node tests/lancer.js --maj [noms]    # enregistrer le résultat actuel comme nouvelle référence
+```
+
+Rien à installer dans le dépôt : il faut seulement Node.js et Playwright (avec Chromium) sur la machine qui lance les tests.
+Aucun appel réseau ne sort : les réponses de Claude et d'OpenAI sont simulées, aucune clé API n'est utilisée.
+
+En cas d'échec, le résultat obtenu est écrit dans `tests/_sortie/` (non versionné) pour le comparer à `tests/reference/`.
+
+## Règle d'or
+
+`--maj` ne s'utilise que lorsqu'un changement est **voulu**, après avoir regardé la différence (texte ou image).
+Un test qui échoue sans raison voulue = un bug à corriger dans le code, pas une référence à mettre à jour.
+
+## Ce qui est couvert (`tests/scenarios/`)
+
+| Fichier | Contenu |
+|---|---|
+| `00-demarrage` | le site s'ouvre sans erreur, l'accueil propose les modèles |
+| `10-import` | 16 cartes importées (fiches officielles : verte, bleue, rouge, prélude, corporation, prérequis, PV…) via l'écran de relecture |
+| `20-editeur` | 18 cartes créées dans l'éditeur : clics, glisser-déposer, ◀ n ▶, Harmoniser, changement de modèle, aimant, annuler… |
+| `30-matrice` | **chaque élément de la barre de gauche** essayé dans 18 situations (corps, ×3, X, négatif, adversaire, production, prérequis, action, effet, pastille PV…) : description, textes d'effet et équilibrage |
+| `40-interface` | barre de gauche FR / EN, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |
+| `50-sauvegardes` | anciens projets rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique, ancien format SliceOfBread |
+| `60-api` | requêtes exactes envoyées à Claude et à OpenAI (import, équilibrage, générateur, écriture, illustrations) et affichage des réponses et des erreurs |
+| `70-equilibrage` | calculs du barème sur 19 cartes types, fenêtre de résultat, barème modifié, consignes et schémas |
+
+## Ajouter un test
+
+Quand une nouveauté arrive (un nouvel élément, une nouvelle fonction) : ajouter un scénario dans le fichier qui convient,
+lancer `node tests/lancer.js --maj <nom>`, **regarder** la référence créée (le `.json` et le `.png`), puis la versionner.
+Un nouvel élément de la barre de gauche entre tout seul dans `30-matrice` (il suffit de mettre la référence à jour).
+
+`tests/fichiers/projet-*.png` sont d'anciens projets témoins : ils ne se régénèrent jamais (voir `50-sauvegardes.js`).

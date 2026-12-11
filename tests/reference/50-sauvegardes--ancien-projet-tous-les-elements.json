@@ -1,0 +1,3341 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": "identique",
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "height": 1126,
+      "iNum": 0,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Max",
+      "_hidePresetMenu": true,
+      "height": 60,
+      "iNum": 33,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 200,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv2",
+     "nom": "Prérequis maximum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "NOM DE LA CARTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 598,
+      "x": 413,
+      "y": 814
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte (Oxygen)",
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "height": 46,
+      "iNum": 8,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 250
+     },
+     "id": "dragdropdiv9",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte (Temp)",
+      "_gpSrc": "temperature",
+      "_hidePresetMenu": true,
+      "height": 46,
+      "iNum": 9,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 250
+     },
+     "id": "dragdropdiv10",
+     "nom": "Température"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte (Venus)",
+      "_gpSrc": "venus",
+      "_hidePresetMenu": true,
+      "height": 46,
+      "iNum": 10,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 250
+     },
+     "id": "dragdropdiv11",
+     "nom": "Vénus"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_miscReqSrc": "megacredit",
+      "height": 46,
+      "iNum": 11,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 250
+     },
+     "id": "dragdropdiv12",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "height": 46,
+      "iNum": 13,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 250
+     },
+     "id": "dragdropdiv13",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Asterisk",
+      "height": 46,
+      "iNum": 14,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 250
+     },
+     "id": "dragdropdiv14",
+     "nom": "Astérisque"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Slash",
+      "height": 46,
+      "iNum": 15,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 250
+     },
+     "id": "dragdropdiv15",
+     "nom": "Slash"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Chairman",
+      "_miscReqSrc": "chairman",
+      "height": 46,
+      "iNum": 16,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 250
+     },
+     "id": "dragdropdiv16",
+     "nom": "Président"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Colon",
+      "height": 46,
+      "iNum": 17,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 250
+     },
+     "id": "dragdropdiv17",
+     "nom": "Deux-points"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Delegate",
+      "_miscReqSrc": "delegate",
+      "height": 46,
+      "iNum": 18,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 250
+     },
+     "id": "dragdropdiv18",
+     "nom": "Délégué"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Influence",
+      "_miscReqSrc": "influence",
+      "height": 46,
+      "iNum": 19,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 250
+     },
+     "id": "dragdropdiv19",
+     "nom": "Influence"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 20,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 250
+     },
+     "id": "dragdropdiv20",
+     "nom": "Bureaucrates"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 21,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 250
+     },
+     "id": "dragdropdiv21",
+     "nom": "Centristes"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 22,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 250
+     },
+     "id": "dragdropdiv22",
+     "nom": "Émancipateurs"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 23,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 250
+     },
+     "id": "dragdropdiv23",
+     "nom": "Verts"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 24,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 250
+     },
+     "id": "dragdropdiv24",
+     "nom": "Kelvinistes"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 25,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 299
+     },
+     "id": "dragdropdiv25",
+     "nom": "Priorité Mars"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 26,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 299
+     },
+     "id": "dragdropdiv26",
+     "nom": "Populistes"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 27,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 299
+     },
+     "id": "dragdropdiv27",
+     "nom": "Rouges"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 28,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 299
+     },
+     "id": "dragdropdiv28",
+     "nom": "Scientifiques"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 29,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 299
+     },
+     "id": "dragdropdiv29",
+     "nom": "Spome"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 30,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 299
+     },
+     "id": "dragdropdiv30",
+     "nom": "Transhumanistes"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_partySrc": true,
+      "height": 46,
+      "iNum": 31,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 299
+     },
+     "id": "dragdropdiv31",
+     "nom": "Unitaires"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "animal",
+      "height": 46,
+      "iNum": 36,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 299
+     },
+     "id": "dragdropdiv32",
+     "nom": "Animal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "height": 46,
+      "iNum": 37,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 299
+     },
+     "id": "dragdropdiv33",
+     "nom": "Carte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "data",
+      "height": 46,
+      "iNum": 38,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 299
+     },
+     "id": "dragdropdiv34",
+     "nom": "Data"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "fighter",
+      "height": 46,
+      "iNum": 39,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 299
+     },
+     "id": "dragdropdiv35",
+     "nom": "Fighter"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "height": 46,
+      "iNum": 40,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 299
+     },
+     "id": "dragdropdiv36",
+     "nom": "Flotteur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "heat",
+      "height": 46,
+      "iNum": 41,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 299
+     },
+     "id": "dragdropdiv37",
+     "nom": "Chaleur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "microbe",
+      "height": 46,
+      "iNum": 42,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 299
+     },
+     "id": "dragdropdiv38",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "height": 46,
+      "iNum": 44,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 299
+     },
+     "id": "dragdropdiv39",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "power",
+      "height": 46,
+      "iNum": 45,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 299
+     },
+     "id": "dragdropdiv40",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "radiation",
+      "height": 46,
+      "iNum": 46,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 348
+     },
+     "id": "dragdropdiv41",
+     "nom": "Radiation"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "science",
+      "height": 46,
+      "iNum": 47,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 348
+     },
+     "id": "dragdropdiv42",
+     "nom": "Science"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "steel",
+      "height": 46,
+      "iNum": 48,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 348
+     },
+     "id": "dragdropdiv43",
+     "nom": "Acier"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "titanium",
+      "height": 46,
+      "iNum": 49,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 348
+     },
+     "id": "dragdropdiv44",
+     "nom": "Titane"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "TR",
+      "_hidePresetMenu": true,
+      "_resSrc": "TR",
+      "height": 46,
+      "iNum": 50,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 348
+     },
+     "id": "dragdropdiv45",
+     "nom": "NT"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "wild",
+      "height": 46,
+      "iNum": 51,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 348
+     },
+     "id": "dragdropdiv46",
+     "nom": "Joker"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 52,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 348
+     },
+     "id": "dragdropdiv47",
+     "nom": "Animal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 53,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 348
+     },
+     "id": "dragdropdiv48",
+     "nom": "Construction"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Third Tag",
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 54,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 348
+     },
+     "id": "dragdropdiv49",
+     "nom": "Cité"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 55,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 348
+     },
+     "id": "dragdropdiv50",
+     "nom": "Terre"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 56,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 348
+     },
+     "id": "dragdropdiv51",
+     "nom": "Événement"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 57,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 348
+     },
+     "id": "dragdropdiv52",
+     "nom": "Galactique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 58,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 348
+     },
+     "id": "dragdropdiv53",
+     "nom": "Infrastructure"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 59,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 348
+     },
+     "id": "dragdropdiv54",
+     "nom": "Jovien"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 60,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 348
+     },
+     "id": "dragdropdiv55",
+     "nom": "Mars"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 61,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 348
+     },
+     "id": "dragdropdiv56",
+     "nom": "Microbe"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 62,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 397
+     },
+     "id": "dragdropdiv57",
+     "nom": "Lune"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 64,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 397
+     },
+     "id": "dragdropdiv58",
+     "nom": "Planète"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 65,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 397
+     },
+     "id": "dragdropdiv59",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 66,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 397
+     },
+     "id": "dragdropdiv60",
+     "nom": "Énergie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 67,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 397
+     },
+     "id": "dragdropdiv61",
+     "nom": "Radioactif"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 68,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 397
+     },
+     "id": "dragdropdiv62",
+     "nom": "Science"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 397
+     },
+     "id": "dragdropdiv63",
+     "nom": "Espace"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 70,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 397
+     },
+     "id": "dragdropdiv64",
+     "nom": "Vénus"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 71,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 397
+     },
+     "id": "dragdropdiv65",
+     "nom": "Joker"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "city",
+      "height": 46,
+      "iNum": 72,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 397
+     },
+     "id": "dragdropdiv66",
+     "nom": "Cité"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 120,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "colony",
+      "height": 46,
+      "iNum": 73,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_colony_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 397
+     },
+     "id": "dragdropdiv67",
+     "nom": "Colonie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "empty",
+      "height": 46,
+      "iNum": 74,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 397
+     },
+     "id": "dragdropdiv68",
+     "nom": "Vide"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "greenery_no_O2",
+      "height": 46,
+      "iNum": 75,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 397
+     },
+     "id": "dragdropdiv69",
+     "nom": "Forêt sans O₂"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 169,
+      "_hidePresetMenu": true,
+      "_tileSrc": "greenery",
+      "height": 46,
+      "iNum": 76,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 397
+     },
+     "id": "dragdropdiv70",
+     "nom": "Forêt"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "ocean",
+      "height": 46,
+      "iNum": 77,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 397
+     },
+     "id": "dragdropdiv71",
+     "nom": "Océan"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "off-world_city",
+      "height": 46,
+      "iNum": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 397
+     },
+     "id": "dragdropdiv72",
+     "nom": "Cité hors-monde"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "special",
+      "height": 46,
+      "iNum": 79,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 446
+     },
+     "id": "dragdropdiv73",
+     "nom": "Spéciale"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 120,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "trade",
+      "height": 46,
+      "iNum": 80,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_colony_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 446
+     },
+     "id": "dragdropdiv74",
+     "nom": "Commerce"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Party Leader",
+      "_miscReqSrc": "party_leader",
+      "height": 46,
+      "iNum": 92,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 446
+     },
+     "id": "dragdropdiv75",
+     "nom": "Chef de parti"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Tag Holder 0",
+      "height": 46,
+      "iNum": 95,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 446
+     },
+     "id": "dragdropdiv76",
+     "nom": "Support badge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Effect (bg)",
+      "height": 46,
+      "iNum": 96,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 446
+     },
+     "id": "dragdropdiv77",
+     "nom": "Effet (fond)"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 97,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 446
+     },
+     "id": "dragdropdiv78",
+     "nom": "Badge différent"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_tagSrc": true,
+      "height": 46,
+      "iNum": 100,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 446
+     },
+     "id": "dragdropdiv79",
+     "nom": "Mercure"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "asteroid",
+      "height": 46,
+      "iNum": 101,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 446
+     },
+     "id": "dragdropdiv80",
+     "nom": "Astéroïde"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "ore",
+      "height": 46,
+      "iNum": 102,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 446
+     },
+     "id": "dragdropdiv81",
+     "nom": "Minerai"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 103,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 446
+     },
+     "id": "dragdropdiv82",
+     "nom": "Cube Bleu"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 104,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 446
+     },
+     "id": "dragdropdiv83",
+     "nom": "Cube Rouge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 105,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 446
+     },
+     "id": "dragdropdiv84",
+     "nom": "Dôme"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 106,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 446
+     },
+     "id": "dragdropdiv85",
+     "nom": "Gradient"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 107,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 446
+     },
+     "id": "dragdropdiv86",
+     "nom": "Dos Prélude"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 108,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 446
+     },
+     "id": "dragdropdiv87",
+     "nom": "Proj. Standard"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 110,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 446
+     },
+     "id": "dragdropdiv88",
+     "nom": "Wilderness"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 111,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 495
+     },
+     "id": "dragdropdiv89",
+     "nom": "Promo Marker"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 112,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 495
+     },
+     "id": "dragdropdiv90",
+     "nom": "Ressource Blanc"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 113,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 495
+     },
+     "id": "dragdropdiv91",
+     "nom": "25ab"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 114,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 495
+     },
+     "id": "dragdropdiv92",
+     "nom": "Cadre"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 115,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 495
+     },
+     "id": "dragdropdiv93",
+     "nom": "Cadre Rouge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 116,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 495
+     },
+     "id": "dragdropdiv94",
+     "nom": "Card Border"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 117,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 495
+     },
+     "id": "dragdropdiv95",
+     "nom": "Cercle Rouge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 118,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 495
+     },
+     "id": "dragdropdiv96",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 119,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 495
+     },
+     "id": "dragdropdiv97",
+     "nom": "Prélude"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 120,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 495
+     },
+     "id": "dragdropdiv98",
+     "nom": "Turmoil"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 121,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 495
+     },
+     "id": "dragdropdiv99",
+     "nom": "Némésis"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 122,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 495
+     },
+     "id": "dragdropdiv100",
+     "nom": "Vénus"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 123,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 495
+     },
+     "id": "dragdropdiv101",
+     "nom": "Violette"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 124,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 495
+     },
+     "id": "dragdropdiv102",
+     "nom": "Vénus 2"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 125,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 495
+     },
+     "id": "dragdropdiv103",
+     "nom": "Corp Era"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 126,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 495
+     },
+     "id": "dragdropdiv104",
+     "nom": "Moon"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 127,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 544
+     },
+     "id": "dragdropdiv105",
+     "nom": "Hydrogène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 128,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 544
+     },
+     "id": "dragdropdiv106",
+     "nom": "Silésia"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 129,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 544
+     },
+     "id": "dragdropdiv107",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 130,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 544
+     },
+     "id": "dragdropdiv108",
+     "nom": "Nucléaire"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 131,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 544
+     },
+     "id": "dragdropdiv109",
+     "nom": "Vénus 3"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 132,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 544
+     },
+     "id": "dragdropdiv110",
+     "nom": "Violet 2"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 133,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 544
+     },
+     "id": "dragdropdiv111",
+     "nom": "Colonie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 134,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 544
+     },
+     "id": "dragdropdiv112",
+     "nom": "Arès"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 135,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 544
+     },
+     "id": "dragdropdiv113",
+     "nom": "Violet Vénus"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 136,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 544
+     },
+     "id": "dragdropdiv114",
+     "nom": "Colonie 2"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 137,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 544
+     },
+     "id": "dragdropdiv115",
+     "nom": "Turmoil 2"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 138,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 544
+     },
+     "id": "dragdropdiv116",
+     "nom": "Épique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 139,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 544
+     },
+     "id": "dragdropdiv117",
+     "nom": "Fighter"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "special_antenna",
+      "height": 46,
+      "iNum": 140,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 544
+     },
+     "id": "dragdropdiv118",
+     "nom": "Antenne"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "mars_space",
+      "height": 46,
+      "iNum": 141,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 544
+     },
+     "id": "dragdropdiv119",
+     "nom": "Case de Mars"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 206,
+      "_bodyWidth": 230,
+      "_hidePresetMenu": true,
+      "_tileSrc": "mars_space_group3",
+      "height": 46,
+      "iNum": 142,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 544
+     },
+     "id": "dragdropdiv120",
+     "nom": "Groupe de 3 cases"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "card_corp",
+      "height": 46,
+      "iNum": 143,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 593
+     },
+     "id": "dragdropdiv121",
+     "nom": "Carte Corporation"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "card_prelude",
+      "height": 46,
+      "iNum": 144,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 593
+     },
+     "id": "dragdropdiv122",
+     "nom": "Carte Prélude"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 145,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 593
+     },
+     "id": "dragdropdiv123",
+     "nom": "Plus ou moins"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 146,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 593
+     },
+     "id": "dragdropdiv124",
+     "nom": "Jalon"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 147,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 593
+     },
+     "id": "dragdropdiv125",
+     "nom": "Cube Argent"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 148,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 593
+     },
+     "id": "dragdropdiv126",
+     "nom": "B"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_bio_fertilizer",
+      "height": 46,
+      "iNum": 149,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 593
+     },
+     "id": "dragdropdiv127",
+     "nom": "Usine de bio-engrais"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_capital",
+      "height": 46,
+      "iNum": 150,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 593
+     },
+     "id": "dragdropdiv128",
+     "nom": "Capitale"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_commercial_district",
+      "height": 46,
+      "iNum": 151,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 593
+     },
+     "id": "dragdropdiv129",
+     "nom": "Quartier commercial"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_ecological_zone",
+      "height": 46,
+      "iNum": 152,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 593
+     },
+     "id": "dragdropdiv130",
+     "nom": "Zone écologique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_industrial_center",
+      "height": 46,
+      "iNum": 153,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 593
+     },
+     "id": "dragdropdiv131",
+     "nom": "Centre industriel"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_lava_flows",
+      "height": 46,
+      "iNum": 154,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 593
+     },
+     "id": "dragdropdiv132",
+     "nom": "Fleuves de lave"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_natural_preserve",
+      "height": 46,
+      "iNum": 155,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 593
+     },
+     "id": "dragdropdiv133",
+     "nom": "Préservation de la nature"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_crater",
+      "height": 46,
+      "iNum": 156,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 593
+     },
+     "id": "dragdropdiv134",
+     "nom": "Cratère"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_mining_area",
+      "height": 46,
+      "iNum": 157,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 593
+     },
+     "id": "dragdropdiv135",
+     "nom": "Carrière"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_mohole_area",
+      "height": 46,
+      "iNum": 158,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 593
+     },
+     "id": "dragdropdiv136",
+     "nom": "Zone de Mohole"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_nuclear_zone",
+      "height": 46,
+      "iNum": 159,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 642
+     },
+     "id": "dragdropdiv137",
+     "nom": "Zone nucléaire"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_ocean_farm",
+      "height": 46,
+      "iNum": 160,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 642
+     },
+     "id": "dragdropdiv138",
+     "nom": "Ferme océanique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_ocean_sanctuary",
+      "height": 46,
+      "iNum": 161,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 642
+     },
+     "id": "dragdropdiv139",
+     "nom": "Sanctuaire océanique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_oceanic_city",
+      "height": 46,
+      "iNum": 162,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 642
+     },
+     "id": "dragdropdiv140",
+     "nom": "Cité océanique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_solar_farm",
+      "height": 46,
+      "iNum": 163,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 642
+     },
+     "id": "dragdropdiv141",
+     "nom": "Ferme solaire"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_restricted_area",
+      "height": 46,
+      "iNum": 164,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 642
+     },
+     "id": "dragdropdiv142",
+     "nom": "Zone interdite"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_erosion",
+      "height": 46,
+      "iNum": 165,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 314,
+      "y": 642
+     },
+     "id": "dragdropdiv143",
+     "nom": "Érosion"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "sp_dust_storm",
+      "height": 46,
+      "iNum": 166,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 363,
+      "y": 642
+     },
+     "id": "dragdropdiv144",
+     "nom": "Tempête"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 84,
+      "_bodyWidth": 168,
+      "_hidePresetMenu": true,
+      "_tileSrc": "colony_tile",
+      "height": 46,
+      "iNum": 167,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 412,
+      "y": 642
+     },
+     "id": "dragdropdiv145",
+     "nom": "Tuile colonie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 168,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 461,
+      "y": 642
+     },
+     "id": "dragdropdiv146",
+     "nom": "Croix rouge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 169,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 510,
+      "y": 642
+     },
+     "id": "dragdropdiv147",
+     "nom": "Échange"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "disease",
+      "height": 46,
+      "iNum": 170,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 559,
+      "y": 642
+     },
+     "id": "dragdropdiv148",
+     "nom": "Maladie"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "graphene",
+      "height": 46,
+      "iNum": 171,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 608,
+      "y": 642
+     },
+     "id": "dragdropdiv149",
+     "nom": "Graphène"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "power_heat",
+      "height": 46,
+      "iNum": 172,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 657,
+      "y": 642
+     },
+     "id": "dragdropdiv150",
+     "nom": "Énergie ou chaleur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "diverse",
+      "height": 46,
+      "iNum": 173,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 706,
+      "y": 642
+     },
+     "id": "dragdropdiv151",
+     "nom": "Types différents"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "hydroelectric",
+      "height": 46,
+      "iNum": 174,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 755,
+      "y": 642
+     },
+     "id": "dragdropdiv152",
+     "nom": "Hydroélectrique"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "city_or_special",
+      "height": 46,
+      "iNum": 175,
+      "name": "",
+      "obg": true,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 20,
+      "y": 691
+     },
+     "id": "dragdropdiv153",
+     "nom": "Cité ou spéciale"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 176,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 69,
+      "y": 691
+     },
+     "id": "dragdropdiv154",
+     "nom": "Égal"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_uid": "umxj3ei2v931ez",
+      "height": 46,
+      "iNum": 177,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 118,
+      "y": 691
+     },
+     "id": "dragdropdiv155",
+     "nom": "OU"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_hidePresetMenu": true,
+      "_resSrc": "cathedral",
+      "height": 46,
+      "iNum": 178,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 167,
+      "y": 691
+     },
+     "id": "dragdropdiv156",
+     "nom": "Cathédrale"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "height": 46,
+      "iNum": 179,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 216,
+      "y": 691
+     },
+     "id": "dragdropdiv157",
+     "nom": "Récompense"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_tileSrc": "any_tile",
+      "height": 46,
+      "iNum": 180,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 46,
+      "x": 265,
+      "y": 691
+     },
+     "id": "dragdropdiv158",
+     "nom": "Tuile ?"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "height": 223,
+      "iNum": 88,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv159",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "2",
+      "height": 223,
+      "iNum": 84,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv160",
+     "nom": "2 PV"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 72.512,
+     "big": 0.12,
+     "cost": 70,
+     "count": 0,
+     "delta": -60,
+     "exact": 69.512,
+     "gain": 100.5,
+     "gained": 72.512,
+     "headline": "Coût conseillé : 70 M€ (coût actuel : 10).",
+     "lines": [
+      {
+       "detail": "2 × 5",
+       "label": "2 PV",
+       "unknown": false,
+       "v": 10,
+       "vp": true
+      },
+      {
+       "detail": "estimation de Claude",
+       "label": "1 card_corp",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "estimation de Claude",
+       "label": "1 card_prelude",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile bio fertilizer",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile capital",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile commercial district",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile ecological zone",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile industrial center",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile lava flows",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile natural preserve",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile crater",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile mining area",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile mohole area",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile nuclear zone",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile ocean farm",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile ocean sanctuary",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile oceanic city",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile solar farm",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile restricted area",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile erosion",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile dust storm",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 13",
+       "label": "1 colonie",
+       "unknown": false,
+       "v": 13,
+       "vp": false
+      },
+      {
+       "detail": "estimation de Claude",
+       "label": "1 maladie",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "estimation de Claude",
+       "label": "1 graphène",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "1 × 1,5",
+       "label": "1 énergie ou chaleur",
+       "unknown": false,
+       "v": 1.5,
+       "vp": false
+      },
+      {
+       "detail": "estimation de Claude",
+       "label": "1 type de ressource différente",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "estimation de Claude",
+       "label": "1 ressource hydroélectrique",
+       "unknown": true,
+       "v": 0,
+       "vp": false
+      },
+      {
+       "detail": "1 × 4",
+       "label": "1 tuile city or special",
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": 59.512,
+     "paid": 13,
+     "redBig": 9.888,
+     "redReq": 18.1,
+     "req": {
+      "detail": "réduction fixe",
+      "rate": 0.2
+     },
+     "reqCost": {
+      "costNo": 85,
+      "costWith": 70,
+      "eur": 15.927999999999997,
+      "kind": "project",
+      "pct": 0.18009950248756215
+     },
+     "reqLabel": "prérequis maximum, à jouer tôt (fixe)",
+     "scaling": null,
+     "unknown": [
+      "1 card_corp",
+      "1 card_prelude",
+      "1 maladie",
+      "1 graphène",
+      "1 type de ressource différente",
+      "1 ressource hydroélectrique"
+     ],
+     "uses": 0,
+     "value": 100.5,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 10
+    },
+    "entree": {
+     "notes": [
+      "Choix « OU » : l’option la plus forte est comptée."
+     ],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv3",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv159",
+        "key": "vp",
+        "label": "2 PV",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv121",
+        "key": "other",
+        "label": "1 card_corp",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv122",
+        "key": "other",
+        "label": "1 card_prelude",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv127",
+        "key": "special_tile",
+        "label": "1 tuile bio fertilizer",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv128",
+        "key": "special_tile",
+        "label": "1 tuile capital",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv129",
+        "key": "special_tile",
+        "label": "1 tuile commercial district",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv130",
+        "key": "special_tile",
+        "label": "1 tuile ecological zone",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv131",
+        "key": "special_tile",
+        "label": "1 tuile industrial center",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv132",
+        "key": "special_tile",
+        "label": "1 tuile lava flows",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv133",
+        "key": "special_tile",
+        "label": "1 tuile natural preserve",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv134",
+        "key": "special_tile",
+        "label": "1 tuile crater",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv135",
+        "key": "special_tile",
+        "label": "1 tuile mining area",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv136",
+        "key": "special_tile",
+        "label": "1 tuile mohole area",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv137",
+        "key": "special_tile",
+        "label": "1 tuile nuclear zone",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv138",
+        "key": "special_tile",
+        "label": "1 tuile ocean farm",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv139",
+        "key": "special_tile",
+        "label": "1 tuile ocean sanctuary",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv140",
+        "key": "special_tile",
+        "label": "1 tuile oceanic city",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv141",
+        "key": "special_tile",
+        "label": "1 tuile solar farm",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv142",
+        "key": "special_tile",
+        "label": "1 tuile restricted area",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv143",
+        "key": "special_tile",
+        "label": "1 tuile erosion",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv144",
+        "key": "special_tile",
+        "label": "1 tuile dust storm",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv145",
+        "key": "colony",
+        "label": "1 colonie",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv148",
+        "key": "other",
+        "label": "1 maladie",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv149",
+        "key": "other",
+        "label": "1 graphène",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv150",
+        "key": "energy",
+        "label": "1 énergie ou chaleur",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv151",
+        "key": "other",
+        "label": "1 type de ressource différente",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv152",
+        "key": "other",
+        "label": "1 ressource hydroélectrique",
+        "qty": 0
+       },
+       {
+        "id": "dragdropdiv153",
+        "key": "special_tile",
+        "label": "1 tuile city or special",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "max",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "Gagnez 1 card_corp et 1 card_prelude. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une TUILE SPÉCIALE OU CITÉ ou construisez une Cathédrale dans une Cité. Financez gratuitement une récompense. Placez une tuile.",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

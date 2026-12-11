@@ -3460,7 +3460,9 @@ function withCleanCanvas(fn) {
   try { drawProject(); return fn(); } finally { window.TM_CLEAN = false; drawProject(); }
 }
 function saveProjectCont(need2wait) {
-  if (!window.TM_CLEAN) { withCleanCanvas(function () { saveProjectCont(need2wait); }); return; }
+  // Export du projet (need2wait) : le canevas contient alors les DONNÉES du projet, pas la carte ; le redessiner
+  // les effacerait (le fichier exporté ne pouvait plus être rouvert). Le dessin « propre » ne sert qu'à l'image de la carte.
+  if (!need2wait && !window.TM_CLEAN) { withCleanCanvas(function () { saveProjectCont(need2wait); }); return; }
   var c = document.getElementById("cmcanvas");
   var projectlink = document.getElementById("projectlink");
   var fname = getCardFileName();
@@ -5688,8 +5690,11 @@ function initResizeHandles() {
   } else {
     resetProject(true);
   }
-  // Appliquer la langue et afficher l'invitation tutoriel
-  setTimeout(function() {
+  // Appliquer la langue et afficher l'invitation tutoriel.
+  // applyLang est défini dans un script chargé plus bas : sur une machine lente il n'existait pas encore au bout de 50 ms
+  // (erreur « applyLang is not defined », langue et invitation non appliquées). On attend donc qu'il soit là.
+  setTimeout(function bootLang() {
+    if (typeof applyLang !== "function" || typeof injectTutoInvite !== "function") { setTimeout(bootLang, 30); return; }
     applyLang();
     injectTutoInvite();
   }, 50);
@@ -5777,7 +5782,9 @@ function applyLang() {
   var fileItems = document.querySelectorAll('#sf .sb-item');
   if (fileItems[0]) fileItems[0].textContent = t('file_save');
   if (fileItems[1]) fileItems[1].textContent = t('file_open');
-  if (fileItems[2]) fileItems[2].textContent = t('file_export');
+  // « Exporter projet » : repéré par son action (le 3e lien de la rubrique est « Importer une carte », qui recevait ce libellé par erreur).
+  var exportItem = document.querySelector('#sf .sb-item[onclick^="clickSaveProject"]');
+  if (exportItem) exportItem.textContent = t('file_export');
 
   // Items texte & outils
   var toolItems = document.querySelectorAll('#so .sb-item');

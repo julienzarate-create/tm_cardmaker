@@ -1,0 +1,639 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
+  "champs": {
+   "champ3": true,
+   "champ4": true,
+   "imp-art": "painted science-fiction illustration",
+   "imp-body-on": true,
+   "imp-cost": "31",
+   "imp-desc": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
+   "imp-flavor": "L’azote épaissit l’atmosphère et sert d’engrais",
+   "imp-title": "Astéroïde Riche en Azote",
+   "imp-tpl": "red_small_bottom"
+  },
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "height": 1126,
+      "iNum": 7,
+      "locked": true,
+      "name": "Cadre : Rouge Petit bas",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Rouge Petit bas"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "height": 60,
+      "iNum": 35,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "31",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "ASTÉROÏDE RICHE EN AZOTE",
+      "font": "Prototype",
+      "height": 45,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#c36a17",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 718
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
+      "font": "Pagella",
+      "height": 28,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 562,
+      "x": 413,
+      "y": 860
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "L’azote épaissit l’atmosphère et sert d’engrais",
+      "font": "Pagella",
+      "height": 22,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 600,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 56,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Événement"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Second Tag",
+      "_tagSrc": true,
+      "height": 110,
+      "iNum": 69,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 531,
+      "y": 67
+     },
+     "id": "dragdropdiv10",
+     "nom": "Espace"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "TR",
+      "height": 44,
+      "iNum": 50,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 59,
+      "x": 115,
+      "y": 773
+     },
+     "id": "dragdropdiv11",
+     "nom": "NT"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "TR",
+      "height": 44,
+      "iNum": 50,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 59,
+      "x": 194,
+      "y": 773
+     },
+     "id": "dragdropdiv12",
+     "nom": "NT"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_gpSrc": "temperature",
+      "_hidePresetMenu": true,
+      "height": 48,
+      "iNum": 9,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 14,
+      "x": 273,
+      "y": 771
+     },
+     "id": "dragdropdiv13",
+     "nom": "Température"
+    },
+    {
+     "calque": {
+      "height": 60,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 70,
+      "x": 307,
+      "y": 765
+     },
+     "id": "dragdropdiv14",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "height": 44,
+      "iNum": 44,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 44,
+      "x": 320,
+      "y": 773
+     },
+     "id": "dragdropdiv15",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "OU",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 38,
+      "x": 409,
+      "y": 804
+     },
+     "id": "dragdropdiv16",
+     "nom": "Texte:OU"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_tagSrc": true,
+      "height": 42,
+      "iNum": 65,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 42,
+      "x": 440,
+      "y": 774
+     },
+     "id": "dragdropdiv17",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_tagSrc": true,
+      "height": 42,
+      "iNum": 65,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 42,
+      "x": 502,
+      "y": 774
+     },
+     "id": "dragdropdiv18",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_tagSrc": true,
+      "height": 42,
+      "iNum": 65,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 42,
+      "x": 564,
+      "y": 774
+     },
+     "id": "dragdropdiv19",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": ":",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 12,
+      "x": 613,
+      "y": 804
+     },
+     "id": "dragdropdiv20",
+     "nom": "Texte::"
+    },
+    {
+     "calque": {
+      "height": 60,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 90,
+      "x": 621,
+      "y": 765
+     },
+     "id": "dragdropdiv21",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "4",
+      "font": "Prototype",
+      "height": 26,
+      "justify": "center",
+      "lineSpace": 4,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 23,
+      "x": 642,
+      "y": 804
+     },
+     "id": "dragdropdiv22",
+     "nom": "Texte:4"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte",
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "height": 44,
+      "iNum": 44,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 44,
+      "x": 654,
+      "y": 773
+     },
+     "id": "dragdropdiv23",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 32.175000000000004,
+     "big": 0.1,
+     "cost": 29,
+     "count": 0,
+     "delta": 2,
+     "exact": 29.175000000000004,
+     "gain": 35.75,
+     "gained": 32.175,
+     "headline": "Coût conseillé : 29 M€ (coût actuel : 31).",
+     "lines": [
+      {
+       "detail": "1 × 10",
+       "label": "1 NT",
+       "unknown": false,
+       "v": 10,
+       "vp": false
+      },
+      {
+       "detail": "1 × 10",
+       "label": "1 NT",
+       "unknown": false,
+       "v": 10,
+       "vp": false
+      },
+      {
+       "detail": "1 × 10",
+       "label": "1 cran de température",
+       "unknown": false,
+       "v": 10,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "1 × 2,38",
+       "label": "1 plante",
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Événement",
+       "v": 0
+      },
+      {
+       "detail": "",
+       "label": "Badge Espace",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -1.8250000000000028,
+     "paid": 34,
+     "redBig": 3.575,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "unknown": [],
+     "uses": 0,
+     "value": 35.75,
+     "verdict": [
+      "warn",
+      "Un peu chère"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 31,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv11",
+        "key": "tr",
+        "label": "1 NT",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "tr",
+        "label": "1 NT",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv13",
+        "key": "temperature",
+        "label": "1 cran de température",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv15",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv23",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "event",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "event",
+       "space"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "red_small_bottom",
+   "textes": {
+    "cost": "31",
+    "description": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
+    "effects": [],
+    "flavor": "L’azote épaissit l’atmosphère et sert d’engrais",
+    "flavorId": "dragdropdiv8",
+    "kind": "event",
+    "tags": [
+     "Événement",
+     "Espace"
+    ],
+    "template": "red_small_bottom",
+    "title": "ASTÉROÏDE RICHE EN AZOTE",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "relecture": [
+   "Modèle",
+   "Verte",
+   "Verte, grand bas",
+   "Verte, petit bas",
+   "Bleue",
+   "Bleue, grand bas",
+   "Bleue, grand haut",
+   "Rouge",
+   "Rouge, petit bas",
+   "Prélude",
+   "Corporation",
+   "Coût",
+   "Titre nom officiel VF",
+   "Nitrogen-Rich Asteroid",
+   "⚠ police réduite à 45 px",
+   "Badges",
+   "badge Espace (étoile noire et jaune) badge Événement",
+   "Icônes de la carte",
+   "Recréer les icônes avec les blocs du site",
+   "Corps : [NT] [NT] [température] [plante (production)] OU [badge Plante] [badge Plante] [badge Plante] : 4 [plante (production)]",
+   "Description",
+   "Raise your terraforming rating 2 steps and temperature 1 step. Increase your plant production 1 step, or 4 steps if you have 3 plant tags.",
+   "Texte d’ambiance",
+   "Adding nitrogen to Mars will both thicken the atmosphere and act as fertilizer.",
+   "Sur la carte : 1 ligne",
+   "Prompt d’illustration (Midjourney)",
+   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
+   "Éléments ignorés",
+   "aucun"
+  ]
+ }
+}

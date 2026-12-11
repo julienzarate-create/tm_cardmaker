@@ -1,0 +1,530 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 4,
+     "locked": true,
+     "name": "Cadre : Bleue Grand bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Bleue Grand bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "13",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "JARDINS URBAINS",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 753
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Augmentez votre production de plantes de 1.",
+     "_autoText": "Augmentez votre production de plantes de 1.",
+     "color": "#000000",
+     "data": "Augmentez votre production de plantes de 1.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 566,
+     "x": 413,
+     "y": 985
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_autoText": "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.",
+     "color": "#000000",
+     "data": "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.",
+     "font": "Pagella",
+     "height": 26,
+     "justify": "center",
+     "lineSpace": 0,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 349
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "La ville reverdit",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "_uid": "umxj3ei32931ez",
+     "height": 33,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 7,
+     "x": 408,
+     "y": 278
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "height": 55,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 11,
+     "x": 408,
+     "y": 398
+    },
+    "id": "dragdropdiv12",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Effet : … (texte de l’effet)",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte d’effet (2ᵉ)",
+     "params": "allimages color alltext allpreset",
+     "role": "effect2",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 488
+    },
+    "id": "dragdropdiv13",
+    "nom": "Texte d’effet (2ᵉ)"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8658280922431866,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ei32931ez",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_tileSrc": "city",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei32931ez",
+      "s": "L"
+     },
+     "height": 59,
+     "iNum": 72,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 51,
+     "x": 345,
+     "y": 265
+    },
+    "id": "dragdropdiv14",
+    "nom": "Cité"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "MC",
+     "_ar": 1,
+     "_auto": false,
+     "_miscReqSrc": "megacredit",
+     "_rowA": "umxj3ei32931ez",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000021002,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei32931ez",
+      "s": "R"
+     },
+     "height": 56,
+     "iNum": 11,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages mc_otherbg allpreset",
+     "type": "block",
+     "width": 56,
+     "x": 427,
+     "y": 267
+    },
+    "id": "dragdropdiv15",
+    "nom": "M€"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Small Tag",
+     "_ar": 1,
+     "_defH": 92,
+     "_defW": 92,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028003,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "height": 92,
+     "iNum": 65,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 290,
+     "y": 378
+    },
+    "id": "dragdropdiv16",
+    "nom": "Plante"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_hidePresetMenu": true,
+     "_resSrc": "plant",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000035004,
+      "row": "pos"
+     },
+     "height": 92,
+     "iNum": 44,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 441,
+     "y": 378
+    },
+    "id": "dragdropdiv17",
+    "nom": "Plante"
+   },
+   {
+    "calque": {
+     "_H": 92,
+     "_ah": 125,
+     "_aw": 147,
+     "_deco": [],
+     "_nNeg": 0,
+     "_px": 339,
+     "_py": 825,
+     "_sid": "pbmxj3ei3u367k",
+     "_splitRel": null,
+     "height": 125,
+     "params": "allimages allpreset",
+     "type": "production",
+     "width": 147,
+     "x": 339,
+     "y": 825
+    },
+    "id": "dragdropdiv18",
+    "nom": "Production"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_resSrc": "plant",
+     "_rx": 28,
+     "_ry": 17,
+     "_sm": {
+      "g": "pbmxj3ei3u367k",
+      "n": 1,
+      "neg": false,
+      "o": 1797000000056006,
+      "row": "pos"
+     },
+     "height": 92,
+     "iNum": 44,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 367,
+     "y": 842
+    },
+    "id": "dragdropdiv19",
+    "nom": "Plante"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "cost": 15,
+    "count": 0,
+    "gain": 10,
+    "gain1": 2,
+    "gainNeeded": 1.5,
+    "gained": 18,
+    "headline": "Rentable au bout de 3 utilisations (cible : 4, équilibrée de 3 à 5).",
+    "lines": [
+     {
+      "detail": "1 × 10",
+      "label": "production de plantes de 1",
+      "unknown": false,
+      "v": 10,
+      "vp": false
+     }
+    ],
+    "loss": 0,
+    "mode": "engine",
+    "net": 2,
+    "netMinus": -2,
+    "netPlus": 6,
+    "paid": 16,
+    "price": 16,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "target": [
+     3,
+     4,
+     5
+    ],
+    "unknown": [],
+    "uses": 4,
+    "value": 10,
+    "variance": false,
+    "verdict": [
+     "ok",
+     "Équilibrée"
+    ],
+    "vp": 0,
+    "x": 3
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 13,
+     "costId": "dragdropdiv2",
+     "engine": {
+      "confident": true,
+      "gain": 2,
+      "kind": "effect",
+      "label": "effet : 2 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "items": [
+      {
+       "id": "dragdropdiv19",
+       "key": "prod_plants",
+       "label": "production de plantes de 1",
+       "qty": 1
+      }
+     ],
+     "kind": "active",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": []
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "blue_big_bottom",
+  "textes": {
+   "cost": "13",
+   "description": "Augmentez votre production de plantes de 1.",
+   "effects": [
+    "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€."
+   ],
+   "flavor": "La ville reverdit",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [],
+   "template": "blue_big_bottom",
+   "title": "JARDINS URBAINS",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

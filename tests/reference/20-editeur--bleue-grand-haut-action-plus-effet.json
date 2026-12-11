@@ -1,0 +1,513 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 5,
+     "locked": true,
+     "name": "Cadre : Bleue Grand haut",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Bleue Grand haut"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "21",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "DIRIGEABLES JOVIENS",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#0c5e84",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 849
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Description de carte (effet immédiat éventuel).",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 574,
+     "x": 413,
+     "y": 943
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Arrow",
+     "_uid": "umxj3ei32931ez",
+     "height": 28,
+     "iNum": 13,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 58,
+     "x": 358,
+     "y": 278
+    },
+    "id": "dragdropdiv7",
+    "nom": "Action"
+   },
+   {
+    "calque": {
+     "_autoText": "Action : Dépensez 1 titane pour ajouter 2 flotteurs sur cette carte.",
+     "color": "#000000",
+     "data": "Action : Dépensez 1 titane pour ajouter 2 flotteurs sur cette carte.",
+     "font": "Pagella",
+     "height": 26,
+     "justify": "center",
+     "lineSpace": 0,
+     "locked": false,
+     "name": "Texte d’effet",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 340
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’effet"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv9",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv10",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Colon",
+     "_uid": "umxj3ei3n367k8",
+     "height": 28,
+     "iNum": 17,
+     "locked": false,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 6,
+     "x": 384,
+     "y": 414
+    },
+    "id": "dragdropdiv11",
+    "nom": "Deux-points"
+   },
+   {
+    "calque": {
+     "_autoText": "Effet : Lorsque vous jouez un badge Jovien, ajoutez 1 flotteur sur cette carte.",
+     "color": "#000000",
+     "data": "Effet : Lorsque vous jouez un badge Jovien, ajoutez 1 flotteur sur cette carte.",
+     "font": "Pagella",
+     "height": 26,
+     "justify": "center",
+     "lineSpace": 0,
+     "name": "Texte d’effet (2ᵉ)",
+     "params": "allimages color alltext allpreset",
+     "role": "effect2",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 640,
+     "x": 413,
+     "y": 476
+    },
+    "id": "dragdropdiv12",
+    "nom": "Texte d’effet (2ᵉ)"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "titanium",
+     "_rowA": "umxj3ei32931ez",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei32931ez",
+      "s": "L"
+     },
+     "height": 46,
+     "iNum": 49,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 46,
+     "x": 302,
+     "y": 269
+    },
+    "id": "dragdropdiv13",
+    "nom": "Titane"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "floater",
+     "_rowA": "umxj3ei32931ez",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000021002,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei32931ez",
+      "s": "R"
+     },
+     "height": 46,
+     "iNum": 40,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 98,
+     "x": 426,
+     "y": 269
+    },
+    "id": "dragdropdiv14",
+    "nom": "Flotteur"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Small Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_defH": 92,
+     "_defW": 92,
+     "_rowA": "umxj3ei3n367k8",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028003,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei3n367k8",
+      "s": "L"
+     },
+     "height": 42,
+     "iNum": 59,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 42,
+     "x": 332,
+     "y": 407
+    },
+    "id": "dragdropdiv15",
+    "nom": "Jovien"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "floater",
+     "_rowA": "umxj3ei3n367k8",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000042004,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ei3n367k8",
+      "s": "R"
+     },
+     "height": 46,
+     "iNum": 40,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 46,
+     "x": 400,
+     "y": 405
+    },
+    "id": "dragdropdiv16",
+    "nom": "Flotteur"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "First Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000049005,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "height": 110,
+     "iNum": 59,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 642,
+     "y": 67
+    },
+    "id": "dragdropdiv17",
+    "nom": "Jovien"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "cost": 29,
+    "count": 0,
+    "gain": 2,
+    "gain1": 7.5,
+    "gainNeeded": 5.5,
+    "gained": 32,
+    "headline": "Rentable au bout de 3 utilisations (cible : 4, équilibrée de 3 à 5).",
+    "lines": [
+     {
+      "detail": "",
+      "label": "Badge Jovien",
+      "v": 2
+     }
+    ],
+    "loss": 0,
+    "mode": "engine",
+    "net": 8,
+    "netMinus": -7,
+    "netPlus": 23,
+    "paid": 24,
+    "price": 24,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "target": [
+     3,
+     4,
+     5
+    ],
+    "unknown": [],
+    "uses": 4,
+    "value": 2,
+    "variance": true,
+    "verdict": [
+     "ok",
+     "Équilibrée"
+    ],
+    "vp": 0,
+    "x": 3
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 21,
+     "costId": "dragdropdiv2",
+     "engine": {
+      "confident": true,
+      "gain": 7.5,
+      "kind": "action",
+      "label": "action : 1 titane → 2 flotteurs ; effet : 1 flotteur",
+      "reasoning": "",
+      "uses": 4
+     },
+     "items": [],
+     "kind": "active",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": [
+      "jovian"
+     ]
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "blue_big_top",
+  "textes": {
+   "cost": "21",
+   "description": "",
+   "effects": [
+    "Action : Dépensez 1 titane pour ajouter 2 flotteurs sur cette carte.",
+    "Effet : Lorsque vous jouez un badge Jovien, ajoutez 1 flotteur sur cette carte."
+   ],
+   "flavor": "",
+   "flavorId": "dragdropdiv10",
+   "kind": "active",
+   "tags": [
+    "Jovien"
+   ],
+   "template": "blue_big_top",
+   "title": "DIRIGEABLES JOVIENS",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

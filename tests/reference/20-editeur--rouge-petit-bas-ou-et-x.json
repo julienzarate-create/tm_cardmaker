@@ -1,0 +1,447 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": false,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "height": 1126,
+     "iNum": 7,
+     "locked": true,
+     "name": "Cadre : Rouge Petit bas",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Rouge Petit bas"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "height": 60,
+     "iNum": 35,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "7",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "RÉCUPÉRATION",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#c36a17",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 718
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "Gagnez 2 aciers ou 1 titane et 2X M€. Piochez une carte avec un badge Espace.",
+     "_autoText": "Gagnez 2 aciers ou 1 titane et 2X M€. Piochez une carte avec un badge Espace.",
+     "color": "#000000",
+     "data": "Gagnez 2 aciers ou 1 titane et 2X M€. Piochez une carte avec un badge Espace.",
+     "font": "Pagella",
+     "height": 28,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 502,
+     "x": 413,
+     "y": 921
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 254,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Texte d'ambiance !",
+     "font": "Pagella",
+     "height": 22,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 600,
+     "x": 413,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 95,
+     "_ay": 780,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "steel",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "o": 1797000000007001,
+      "row": "pos"
+     },
+     "_sw": 195,
+     "height": 92,
+     "iNum": 48,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 195,
+     "x": 95,
+     "y": 780
+    },
+    "id": "dragdropdiv9",
+    "nom": "Acier"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 310,
+     "_ay": 806,
+     "_defH": 41,
+     "_defW": 66,
+     "_sw": 66,
+     "_uid": "umxj3ei32931ez",
+     "height": 41,
+     "iNum": 177,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 66,
+     "x": 310,
+     "y": 806
+    },
+    "id": "dragdropdiv10",
+    "nom": "OU"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 396,
+     "_ay": 780,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "titanium",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000021002,
+      "row": "pos"
+     },
+     "_sw": 92,
+     "height": 92,
+     "iNum": 49,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 396,
+     "y": 780
+    },
+    "id": "dragdropdiv11",
+    "nom": "Titane"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "MC",
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 508,
+     "_ay": 780,
+     "_defH": 92,
+     "_defW": 92,
+     "_miscReqSrc": "megacredit",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028003,
+      "row": "pos",
+      "x": "2X"
+     },
+     "_sw": 92,
+     "height": 92,
+     "iNum": 11,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages mc_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 508,
+     "y": 780
+    },
+    "id": "dragdropdiv12",
+    "nom": "M€"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Card",
+     "_ar": 0.698744769874477,
+     "_auto": true,
+     "_ax": 620,
+     "_ay": 765,
+     "_defH": 122,
+     "_defW": 88,
+     "_hidePresetMenu": true,
+     "_resSrc": "card",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000035004,
+      "row": "pos",
+      "sub": "space"
+     },
+     "_sw": 111,
+     "height": 122,
+     "iNum": 37,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 111,
+     "x": 620,
+     "y": 765
+    },
+    "id": "dragdropdiv13",
+    "nom": "Carte"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 5,
+    "big": 0,
+    "cost": 2,
+    "count": 0,
+    "delta": 5,
+    "exact": 2,
+    "gain": 5,
+    "gained": 5,
+    "headline": "Coût conseillé : 2 M€ (coût actuel : 7).",
+    "lines": [
+     {
+      "detail": "1 × 3",
+      "label": "1 titane",
+      "unknown": false,
+      "v": 3,
+      "vp": false
+     },
+     {
+      "detail": "estimation de Claude",
+      "label": "X M€",
+      "unknown": true,
+      "v": 0,
+      "vp": false
+     },
+     {
+      "detail": "1 × 2",
+      "label": "1 carte",
+      "unknown": false,
+      "v": 2,
+      "vp": false
+     }
+    ],
+    "loss": 0,
+    "mode": "project",
+    "net": -5,
+    "paid": 10,
+    "redBig": 0,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "unknown": [
+     "X M€"
+    ],
+    "uses": 0,
+    "value": 5,
+    "verdict": [
+     "bad",
+     "Trop chère"
+    ],
+    "vp": 0
+   },
+   "entree": {
+    "notes": [
+     "Choix « OU » : l’option la plus forte est comptée."
+    ],
+    "r": {
+     "cost": 7,
+     "costId": "dragdropdiv2",
+     "engine": null,
+     "items": [
+      {
+       "id": "dragdropdiv11",
+       "key": "titanium",
+       "label": "1 titane",
+       "qty": 1
+      },
+      {
+       "id": "dragdropdiv12",
+       "key": "other",
+       "label": "X M€",
+       "qty": 0
+      },
+      {
+       "id": "dragdropdiv13",
+       "key": "card",
+       "label": "1 carte",
+       "qty": 1
+      }
+     ],
+     "kind": "event",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": null,
+     "tags": []
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "red_small_bottom",
+  "textes": {
+   "cost": "7",
+   "description": "Gagnez 2 aciers ou 1 titane et 2X M€. Piochez une carte avec un badge Espace.",
+   "effects": [],
+   "flavor": "",
+   "flavorId": "dragdropdiv8",
+   "kind": "event",
+   "tags": [],
+   "template": "red_small_bottom",
+   "title": "RÉCUPÉRATION",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

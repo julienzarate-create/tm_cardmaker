@@ -1,0 +1,64 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   }
+  ],
+  "modele": "green_normal",
+  "modules": [
+   "TMImport",
+   "TMBalance",
+   "TMGenerator",
+   "TMErgo",
+   "TMAssist"
+  ],
+  "vignettes": [
+   "Verte",
+   "Standard",
+   "classique",
+   "Avec PV",
+   "pastille + ambiance décalée",
+   "Grand texte",
+   "petite illustration",
+   "Grande image",
+   "petit texte",
+   "Bleue",
+   "Action",
+   "flèche rouge",
+   "Effet",
+   "deux-points",
+   "Action + PV",
+   "flèche + pastille",
+   "Effet + PV",
+   "deux-points + pastille",
+   "Action + Effet",
+   "flèche puis deux-points",
+   "Deux actions",
+   "flèche OU flèche",
+   "Deux effets",
+   "deux-points ×2",
+   "Rouge",
+   "Standard",
+   "événement",
+   "Avec PV",
+   "pastille + ambiance décalée",
+   "Grande image",
+   "petit texte",
+   "Autres",
+   "Prélude",
+   "horizontale",
+   "Corporation",
+   "horizontale"
+  ]
+ }
+}
