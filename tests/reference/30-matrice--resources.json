@@ -42,6 +42,9 @@
      "moteur": {
       "confident": true,
       "gain": -8,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 NT → 1 carte",
       "reasoning": "",
@@ -102,6 +105,9 @@
      "moteur": {
       "confident": true,
       "gain": 9,
+      "keys": [
+       "tr"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 NT",
       "reasoning": "",
@@ -395,6 +401,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -453,6 +462,9 @@
      "moteur": {
       "confident": true,
       "gain": 10,
+      "keys": [
+       "tr"
+      ],
       "kind": "effect",
       "label": "effet : 1 NT",
       "reasoning": "",
@@ -977,6 +989,9 @@
      "moteur": {
       "confident": true,
       "gain": -3,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 animal → 1 carte",
       "reasoning": "",
@@ -1037,6 +1052,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "animal"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 animal",
       "reasoning": "",
@@ -1330,6 +1348,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -1388,6 +1409,9 @@
      "moteur": {
       "confident": true,
       "gain": 5,
+      "keys": [
+       "animal"
+      ],
       "kind": "effect",
       "label": "effet : 1 animal",
       "reasoning": "",
@@ -1897,6 +1921,9 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 astéroïde → 1 carte",
       "reasoning": "",
@@ -1957,6 +1984,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "asteroid"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 astéroïde",
       "reasoning": "",
@@ -2250,6 +2280,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -2308,6 +2341,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "asteroid"
+      ],
       "kind": "effect",
       "label": "effet : 1 astéroïde",
       "reasoning": "",
@@ -2817,6 +2853,9 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte → 1 carte",
       "reasoning": "",
@@ -2877,6 +2916,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 carte",
       "reasoning": "",
@@ -3172,6 +3214,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -3230,6 +3275,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "effect",
       "label": "effet : 1 carte",
       "reasoning": "",
@@ -3754,6 +3802,9 @@
      "moteur": {
       "confident": true,
       "gain": -63,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 card_corp → 1 carte",
       "reasoning": "",
@@ -3814,6 +3865,9 @@
      "moteur": {
       "confident": true,
       "gain": 64,
+      "keys": [
+       "corp_card"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 card_corp",
       "reasoning": "",
@@ -4107,6 +4161,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -4165,6 +4222,9 @@
      "moteur": {
       "confident": true,
       "gain": 65,
+      "keys": [
+       "corp_card"
+      ],
       "kind": "effect",
       "label": "effet : 1 card_corp",
       "reasoning": "",
@@ -4683,6 +4743,9 @@
      "moteur": {
       "confident": true,
       "gain": -21,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 card_prelude → 1 carte",
       "reasoning": "",
@@ -4743,6 +4806,9 @@
      "moteur": {
       "confident": true,
       "gain": 22,
+      "keys": [
+       "prelude_card"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 card_prelude",
       "reasoning": "",
@@ -5036,6 +5102,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -5094,6 +5163,9 @@
      "moteur": {
       "confident": true,
       "gain": 23,
+      "keys": [
+       "prelude_card"
+      ],
       "kind": "effect",
       "label": "effet : 1 card_prelude",
       "reasoning": "",
@@ -5612,6 +5684,9 @@
      "moteur": {
       "confident": true,
       "gain": -3,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 Cathédrale → 1 carte",
       "reasoning": "",
@@ -5672,6 +5747,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "cathedral"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 Cathédrale",
       "reasoning": "",
@@ -5965,6 +6043,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -6023,6 +6104,9 @@
      "moteur": {
       "confident": true,
       "gain": 5,
+      "keys": [
+       "cathedral"
+      ],
       "kind": "effect",
       "label": "effet : 1 Cathédrale",
       "reasoning": "",
@@ -6541,6 +6625,9 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 donnée → 1 carte",
       "reasoning": "",
@@ -6601,6 +6688,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "data"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 donnée",
       "reasoning": "",
@@ -6894,6 +6984,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -6952,6 +7045,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "data"
+      ],
       "kind": "effect",
       "label": "effet : 1 donnée",
       "reasoning": "",
@@ -7461,6 +7557,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 maladie → 1 carte",
       "reasoning": "",
@@ -7521,6 +7620,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "disease"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 maladie",
       "reasoning": "",
@@ -7814,6 +7916,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -7872,6 +7977,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "disease"
+      ],
       "kind": "effect",
       "label": "effet : 1 maladie",
       "reasoning": "",
@@ -8381,6 +8489,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 type de ressource différente → 1 carte",
       "reasoning": "",
@@ -8445,6 +8556,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → 1 type de ressource différente",
       "reasoning": "",
@@ -8740,6 +8852,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -8804,6 +8919,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : 1 type de ressource différente",
       "reasoning": "",
@@ -9324,6 +9440,9 @@
      "moteur": {
       "confident": true,
       "gain": -3,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 chasseur → 1 carte",
       "reasoning": "",
@@ -9384,6 +9503,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "fighter"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 chasseur",
       "reasoning": "",
@@ -9677,6 +9799,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -9735,6 +9860,9 @@
      "moteur": {
       "confident": true,
       "gain": 5,
+      "keys": [
+       "fighter"
+      ],
       "kind": "effect",
       "label": "effet : 1 chasseur",
       "reasoning": "",
@@ -10244,6 +10372,9 @@
      "moteur": {
       "confident": true,
       "gain": -1.5,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 flotteur → 1 carte",
       "reasoning": "",
@@ -10304,6 +10435,9 @@
      "moteur": {
       "confident": true,
       "gain": 2.5,
+      "keys": [
+       "floater"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 flotteur",
       "reasoning": "",
@@ -10597,6 +10731,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -10655,6 +10792,9 @@
      "moteur": {
       "confident": true,
       "gain": 3.5,
+      "keys": [
+       "floater"
+      ],
       "kind": "effect",
       "label": "effet : 1 flotteur",
       "reasoning": "",
@@ -11164,6 +11304,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 graphène → 1 carte",
       "reasoning": "",
@@ -11224,6 +11367,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "graphene"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 graphène",
       "reasoning": "",
@@ -11517,6 +11663,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -11575,6 +11724,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "graphene"
+      ],
       "kind": "effect",
       "label": "effet : 1 graphène",
       "reasoning": "",
@@ -12084,6 +12236,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 chaleur → 1 carte",
       "reasoning": "",
@@ -12142,6 +12297,9 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [
+       "heat"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 chaleur",
       "reasoning": "",
@@ -12437,6 +12595,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -12495,6 +12656,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "heat"
+      ],
       "kind": "effect",
       "label": "effet : 1 chaleur",
       "reasoning": "",
@@ -13013,6 +13177,9 @@
      "moteur": {
       "confident": true,
       "gain": -3,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 ressource hydroélectrique → 1 carte",
       "reasoning": "",
@@ -13073,6 +13240,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "hydroelectric"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 ressource hydroélectrique",
       "reasoning": "",
@@ -13366,6 +13536,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -13424,6 +13597,9 @@
      "moteur": {
       "confident": true,
       "gain": 5,
+      "keys": [
+       "hydroelectric"
+      ],
       "kind": "effect",
       "label": "effet : 1 ressource hydroélectrique",
       "reasoning": "",
@@ -13933,6 +14109,9 @@
      "moteur": {
       "confident": true,
       "gain": -1.33,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 microbe → 1 carte",
       "reasoning": "",
@@ -13993,6 +14172,9 @@
      "moteur": {
       "confident": true,
       "gain": 2.33,
+      "keys": [
+       "microbe"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 microbe",
       "reasoning": "",
@@ -14286,6 +14468,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -14344,6 +14529,9 @@
      "moteur": {
       "confident": true,
       "gain": 3.33,
+      "keys": [
+       "microbe"
+      ],
       "kind": "effect",
       "label": "effet : 1 microbe",
       "reasoning": "",
@@ -14853,6 +15041,9 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 minerai → 1 carte",
       "reasoning": "",
@@ -14913,6 +15104,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "ore"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 minerai",
       "reasoning": "",
@@ -15206,6 +15400,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -15264,6 +15461,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "ore"
+      ],
       "kind": "effect",
       "label": "effet : 1 minerai",
       "reasoning": "",
@@ -15773,6 +15973,9 @@
      "moteur": {
       "confident": true,
       "gain": -0.37,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 plante → 1 carte",
       "reasoning": "",
@@ -15833,6 +16036,9 @@
      "moteur": {
       "confident": true,
       "gain": 1.38,
+      "keys": [
+       "plants"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 plante",
       "reasoning": "",
@@ -16126,6 +16332,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -16184,6 +16393,9 @@
      "moteur": {
       "confident": true,
       "gain": 2.38,
+      "keys": [
+       "plants"
+      ],
       "kind": "effect",
       "label": "effet : 1 plante",
       "reasoning": "",
@@ -16702,6 +16914,9 @@
      "moteur": {
       "confident": true,
       "gain": 0.5,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 énergie → 1 carte",
       "reasoning": "",
@@ -16760,6 +16975,9 @@
      "moteur": {
       "confident": true,
       "gain": 0.5,
+      "keys": [
+       "energy"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 énergie",
       "reasoning": "",
@@ -17053,6 +17271,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -17111,6 +17332,9 @@
      "moteur": {
       "confident": true,
       "gain": 1.5,
+      "keys": [
+       "energy"
+      ],
       "kind": "effect",
       "label": "effet : 1 énergie",
       "reasoning": "",
@@ -17629,6 +17853,9 @@
      "moteur": {
       "confident": true,
       "gain": 0.5,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 énergie ou chaleur → 1 carte",
       "reasoning": "",
@@ -17687,6 +17914,9 @@
      "moteur": {
       "confident": true,
       "gain": 0.5,
+      "keys": [
+       "energy"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 énergie ou chaleur",
       "reasoning": "",
@@ -17980,6 +18210,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -18038,6 +18271,9 @@
      "moteur": {
       "confident": true,
       "gain": 1.5,
+      "keys": [
+       "energy"
+      ],
       "kind": "effect",
       "label": "effet : 1 énergie ou chaleur",
       "reasoning": "",
@@ -18556,6 +18792,9 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 radiation → 1 carte",
       "reasoning": "",
@@ -18616,6 +18855,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "radiation"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 radiation",
       "reasoning": "",
@@ -18909,6 +19151,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -18967,6 +19212,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "radiation"
+      ],
       "kind": "effect",
       "label": "effet : 1 radiation",
       "reasoning": "",
@@ -19476,6 +19724,9 @@
      "moteur": {
       "confident": true,
       "gain": -2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 ressource Science → 1 carte",
       "reasoning": "",
@@ -19536,6 +19787,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "res_science"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 ressource Science",
       "reasoning": "",
@@ -19829,6 +20083,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -19887,6 +20144,9 @@
      "moteur": {
       "confident": true,
       "gain": 4,
+      "keys": [
+       "res_science"
+      ],
       "kind": "effect",
       "label": "effet : 1 ressource Science",
       "reasoning": "",
@@ -20396,6 +20656,9 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 acier → 1 carte",
       "reasoning": "",
@@ -20456,6 +20719,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "steel"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 acier",
       "reasoning": "",
@@ -20749,6 +21015,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -20807,6 +21076,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "steel"
+      ],
       "kind": "effect",
       "label": "effet : 1 acier",
       "reasoning": "",
@@ -21325,6 +21597,9 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 titane → 1 carte",
       "reasoning": "",
@@ -21385,6 +21660,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "titanium"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 titane",
       "reasoning": "",
@@ -21678,6 +21956,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -21736,6 +22017,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "titanium"
+      ],
       "kind": "effect",
       "label": "effet : 1 titane",
       "reasoning": "",
@@ -22254,6 +22538,9 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 ressource standard → 1 carte",
       "reasoning": "",
@@ -22314,6 +22601,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "wild_res"
+      ],
       "kind": "action",
       "label": "action : 1 M€ → 1 ressource standard",
       "reasoning": "",
@@ -22607,6 +22897,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -22665,6 +22958,9 @@
      "moteur": {
       "confident": true,
       "gain": 3,
+      "keys": [
+       "wild_res"
+      ],
       "kind": "effect",
       "label": "effet : 1 ressource standard",
       "reasoning": "",

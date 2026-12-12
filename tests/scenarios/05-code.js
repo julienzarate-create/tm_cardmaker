@@ -7,7 +7,7 @@ const analyse = require('../outils/analyse-js.js'), version = require('../outils
 
 // Noms fournis par le navigateur (ou par JavaScript) que le site utilise.
 const NAVIGATEUR = ('window document localStorage navigator location console alert confirm prompt fetch setTimeout clearTimeout setInterval clearInterval ' +
-  'requestAnimationFrame getComputedStyle Image FileReader Blob URL AbortController FontFace Event MouseEvent CustomEvent DragEvent ClipboardItem performance ' +
+  'requestAnimationFrame getComputedStyle Image FileReader Blob URL AbortController FontFace Event MouseEvent CustomEvent DragEvent indexedDB ClipboardItem performance ' +
   'Object Array String Number Boolean Math JSON Date RegExp Error Promise Set Map parseInt parseFloat isNaN isFinite undefined NaN Infinity ' +
   'encodeURIComponent decodeURIComponent atob btoa Uint8Array Uint8ClampedArray TextEncoder TextDecoder Storage unescape arguments ' +
   'cmcanvas' /* le <canvas id="cmcanvas"> de la page, que le navigateur rend accessible par son nom */).split(' ');

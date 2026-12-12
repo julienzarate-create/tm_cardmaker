@@ -452,6 +452,12 @@ var elem = document.getElementById("cmcanvas");
 elem.addEventListener("mousedown", dragStart, false);
 document.addEventListener("mouseup",  dragEnd,  false);
 elem.addEventListener("mousemove", drag,      false);
+// Session 5, point 178 : un glisser (déplacement, poignée de taille, lasso) continue quand la souris sort de la carte
+// (au-dessus des colonnes de côté) ; il s'arrête seulement quand on relâche le bouton.
+document.addEventListener("mousemove", function (event) {
+  if (event.target === elem) return;
+  if (layerToDrag !== null || groupResize || (window.TMErgo && TMErgo.lassoActive && TMErgo.lassoActive())) drag(event);
+}, false);
 
 // ============================================================
 // DÉTECTION DE CLIC SUR LES CALQUES

@@ -18,19 +18,21 @@
     },
     {
      "calque": {
+      "_artIdea": "Idée 2",
+      "_artPrompt": "A scene number 2",
       "alpha": 100,
       "filename": "illustration générée",
-      "height": 365,
+      "height": 371,
       "iNum": 0,
       "params": "allimages clipimages",
-      "sheight": 218,
+      "sheight": 220,
       "swidth": 400,
       "sx": 0,
-      "sy": 41,
+      "sy": 40,
       "type": "userFile",
-      "width": 669,
-      "x": 79,
-      "y": 233
+      "width": 675,
+      "x": 76,
+      "y": 230
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration générée"
@@ -108,7 +110,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -371,7 +373,7 @@
       {
        "content": [
         {
-         "text": "Type : carte verte (automatique), coût 10 M€\nTexte de la carte : Gagnez 1 plante.\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : Charte officielle, Peinture à l’huile épique, SF rétro années 70, Manga / anime. Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : aucun\nBas de la carte (texte officiel) : Gagnez 1 plante.\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : Charte officielle, Peinture à l’huile épique, SF rétro années 70, Manga / anime. Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.",
          "type": "text"
         }
        ],
@@ -418,7 +420,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte (son effet principal). Chaque titre suit l’angle imposé, les 10 sont très différents. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration) et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
        "type": "text"
       }
      ]

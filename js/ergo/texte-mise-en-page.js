@@ -57,20 +57,20 @@ function applyBodyF(f) {
   });
 }
 E.applyBodyF = applyBodyF;
-// ---------- Versions d'« Harmoniser » : ◀ N/10 ▶ (session 2, point 56) ----------
+// ---------- Versions d'« Harmoniser » (session 2, point 56 ; session 5, point 185) ----------
+// Point 185 (Julien) : moins de versions, mais toutes différentes et vues sur des cartes officielles.
+// Retirées : « Icônes à droite » (aucune carte officielle), « Texte au-dessus des icônes », et les doublons
+// (« Icônes à gauche, grandes », « Une seule ligne, texte prioritaire », « Aéré »).
 var HMODES = [null,
   { n: "Équilibré" },
   { n: "Grandes icônes", big: 1 },
-  { n: "Icônes à gauche", align: "left", col: 0.42 },
-  { n: "Icônes à gauche, grandes", align: "left", col: 0.42, big: 1 },
+  { n: "Icônes à gauche, texte à droite", align: "left", col: 0.42 },
   { n: "Une seule ligne", single: 1 },
-  { n: "Une seule ligne, texte prioritaire", single: 1, textFirst: 1 },
-  { n: "Aéré", gapF: 1.6 },
-  { n: "Texte au-dessus des icônes", above: 1 },
-  { n: "Icônes à droite", align: "right", col: 0.42 },
   { n: "Compact", gapF: 0.6, compact: 1 }];
-function hmIndex() { var b = aLayers.dragdropdiv0; return b && b._hmode >= 1 && b._hmode <= 10 ? b._hmode : 1; }
+var HM_N = HMODES.length - 1;
+function hmIndex() { var b = aLayers.dragdropdiv0; return b && b._hmode >= 1 && b._hmode <= HM_N ? b._hmode : 1; }
 function hm() { return HMODES[hmIndex()]; }
+E.hmCount = HM_N;
 E.hmIndex = hmIndex;
 var DESC_H = 28;   // RÈGLE CAPITALE (Julien) : la description est toujours en 28, réduite seulement si rien d'autre ne marche (point 9).
 // ---------- Texte qui contourne les icônes (session 2, points 57 et 58) ----------

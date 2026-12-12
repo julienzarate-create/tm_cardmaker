@@ -83,12 +83,26 @@
 .eqp-pro h4 { margin: 8px 0 2px; font-size: 12px; color: var(--gold); }
 .eqp-pro p { margin: 0 0 4px; }
 .eqp-sims { display: flex; flex-direction: column; gap: 10px; }
-.eqp-sim { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 11.5px; display: flex; gap: 10px; flex-wrap: wrap; }
-.eqp-sim-frame { position: relative; flex: 0 0 300px; width: 300px; height: 400px; overflow: hidden; border-radius: 6px; background: #0a1828; }
-.eqp-sim-frame iframe { border: 0; width: 100%; height: 100%; background: #fff; }
-.eqp-sim-frame .ko { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 10px; color: var(--muted); background: #0a1828; }
-.eqp-sim-frame.failed .ko { display: flex; }
-.eqp-sim-txt { flex: 1 1 200px; min-width: 180px; }
-.eqp-sim a { color: var(--gold); }
 #depenses-section table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 8px; }
 #depenses-section td { padding: 2px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); } #depenses-section td.n { text-align: right; white-space: nowrap; }
+/* Session 5, point 168 : fiche des cartes officielles proches, dessinée par le site */
+.eqp-fiche { border-radius: 8px; overflow: hidden; border: 2px solid #3caa5a; background: rgba(255,255,255,0.03); font-size: 11.5px; }
+.eqp-fiche.event { border-color: #dc3c32; } .eqp-fiche.active { border-color: #3a8ee0; } .eqp-fiche.prelude { border-color: #d05fb0; } .eqp-fiche.corp { border-color: #9a9aa8; }
+.eqp-fiche-head { display: flex; align-items: center; gap: 7px; padding: 5px 7px; background: rgba(60,170,90,0.28); }
+.eqp-fiche.event .eqp-fiche-head { background: rgba(220,60,50,0.28); } .eqp-fiche.active .eqp-fiche-head { background: rgba(58,142,224,0.28); }
+.eqp-fiche.prelude .eqp-fiche-head { background: rgba(208,95,176,0.28); } .eqp-fiche.corp .eqp-fiche-head { background: rgba(154,154,168,0.25); }
+.eqp-fiche-cost { flex: 0 0 auto; min-width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: linear-gradient(#ffe27a, #e8b43c); color: #2a1a00; font-weight: 800; font-size: 14px; border: 1px solid #a87a10; }
+.eqp-fiche-name { flex: 1; font-family: Prototype, sans-serif; font-size: 13.5px; color: var(--text); letter-spacing: 0.02em; }
+.eqp-fiche-tags { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+.eqp-fiche-tag { font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--border); color: var(--text); background: rgba(0,0,0,0.25); }
+.eqp-fiche-body { padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+.eqp-fiche-req { color: #ffcf7a; }
+.eqp-fiche-txt { color: var(--text); line-height: 1.35; }
+.eqp-fiche a { color: var(--gold); }
+.eqp-alert { border-color: #e6a028; background: rgba(230,160,40,0.18); font-weight: 600; }
+.eq-stale { background: rgba(230,160,40,0.14); border: 1px solid #e6a028; border-radius: 6px; padding: 6px 9px; margin: 0 0 8px; color: #ffcf7a; font-size: 12px; }
+.eq-stale button { margin-left: 6px; }
+.eqp-stale-txt { opacity: 0.55; }
+.as-spin { display: inline-block; width: 11px; height: 11px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: as-spin 0.8s linear infinite; vertical-align: -1px; margin-right: 5px; }
+@keyframes as-spin { to { transform: rotate(360deg); } }
+.as-deep-row { display: flex; gap: 4px; } .as-deep-row .as-btn { flex: 1; }

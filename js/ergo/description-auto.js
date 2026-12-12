@@ -781,6 +781,12 @@ function bodyClauses(rows) {
         k++; continue;
       }
     }
+    // Session 5, point 184 : le texte suit le sens de lecture. « + 8 énergies − 4 chaleurs » (gain d'abord) :
+    // « Gagnez 8 énergies et perdez 4 chaleurs » ; dans l'autre sens, « Dépensez 4 chaleurs pour gagner 8 énergies » (plus haut).
+    if (isPlus(l) && !l.obg && !isCardL(l) && cat(l) !== "tiles" && nx && nx.l._sm && nx.l._sm.neg && !nx.l.obg && !isCardL(nx.l) && cat(nx.l) !== "tiles" && !isPlus(nx.l)) {
+      var cg = clauseFor(l, e.n), cl = clauseFor(nx.l, nx.n);
+      if (cg && cl) { runs[runs.length - 1].push(withPer(e, cg).imp + " et " + low(withPer(nx, cl).imp)); k++; continue; }
+    }
     var c = clauseFor(l, e.n); if (!c) continue;
     runs[runs.length - 1].push(withPer(e, c).imp);
   }

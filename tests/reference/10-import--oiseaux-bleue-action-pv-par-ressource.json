@@ -104,7 +104,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -443,15 +443,15 @@
    ],
    "equilibrage": {
     "calcul": {
-     "cost": 22,
+     "cost": 21,
      "count": 0,
-     "ecart": 12,
+     "ecart": 11,
      "gain": 10.75,
      "gain1": 5,
-     "gainNeeded": 0.5625,
-     "gainUses": 20,
-     "gained": 30.75,
-     "headline": "Avec 4 utilisations : valeur 25 M€ · prix réel 13 M€ · écart +12 M€. Rentable au bout de 1 utilisation.",
+     "gainNeeded": 1.3898809523809526,
+     "gainUses": 15,
+     "gained": 25.75,
+     "headline": "Avec 3 utilisations : valeur 24 M€ · prix réel 13 M€ · écart +11 M€. Rentable au bout de 1 utilisation.",
      "lines": [
       {
        "detail": "1 × 2,38",
@@ -506,37 +506,39 @@
      ],
      "loss": 0,
      "mode": "engine",
-     "net": 17.75,
-     "netMinus": 7.75,
-     "netPlus": 27.75,
+     "net": 10.830357142857142,
+     "netMinus": 0.8303571428571423,
+     "netPlus": 20.83035714285714,
      "paid": 13,
      "price": 13,
-     "redReq": 5.491071428571429,
+     "redReq": 1.9196428571428572,
      "req": {
       "detail": "5 % d’oxygène : avancement 35,71 % (piste de 0 à 14) × coefficient 50 %",
       "rate": 0.17857142857142858
      },
      "reqCost": {
-      "cost": 22,
-      "eur": 5.491071428571429,
-      "extra": "action comptée 4 fois",
+      "cost": 21,
+      "eur": 1.9196428571428572,
+      "extra": "décote sur la partie immédiate seulement, action comptée 3 fois",
       "rate": 0.17857142857142858,
-      "value0": 30.75,
-      "value1": 25.25892857142857,
+      "value0": 25.75,
+      "value1": 23.830357142857142,
       "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
      "target": [
+      2,
       3,
-      4,
-      5
+      6
      ],
      "uncounted": [],
      "unknown": [],
-     "uses": 4,
-     "value": 25.25892857142857,
-     "valueRaw": 30.75,
+     "uses": 3,
+     "usesRange": true,
+     "usesTest": false,
+     "value": 23.830357142857142,
+     "valueRaw": 25.75,
      "variance": false,
      "verdict": [
       "bad",
@@ -553,6 +555,9 @@
       "engine": {
        "confident": true,
        "gain": 5,
+       "keys": [
+        "animal"
+       ],
        "kind": "action",
        "label": "action : 1 animal",
        "reasoning": "",

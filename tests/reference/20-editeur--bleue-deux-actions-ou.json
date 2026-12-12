@@ -88,7 +88,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 218
+     "y": 214
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -393,13 +393,15 @@
     "reqLabel": "aucun",
     "scaling": null,
     "target": [
-     3,
+     2,
      4,
-     5
+     6
     ],
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesRange": true,
+    "usesTest": false,
     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
     "value": 2,
     "valueRaw": 2,
@@ -419,6 +421,9 @@
      "engine": {
       "confident": true,
       "gain": 0.5,
+      "keys": [
+       "steel"
+      ],
       "kind": "action",
       "label": "action : 1 énergie → 1 acier",
       "reasoning": "",

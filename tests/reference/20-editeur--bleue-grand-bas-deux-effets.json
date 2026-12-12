@@ -88,7 +88,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 218
+     "y": 214
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -145,7 +145,7 @@
      "color": "#000000",
      "data": "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.",
      "font": "Pagella",
-     "height": 26,
+     "height": 24,
      "justify": "center",
      "lineSpace": 0,
      "locked": false,
@@ -157,7 +157,7 @@
      "weight": "normal",
      "width": 640,
      "x": 413,
-     "y": 349
+     "y": 360
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -207,14 +207,14 @@
      "_appliedPreset": "Colon",
      "_uid": "umxj3ei32931ez",
      "element": "misc/colon",
-     "height": 33,
+     "height": 31,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 7,
-     "x": 408,
-     "y": 278
+     "width": 6,
+     "x": 419,
+     "y": 280
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -278,15 +278,15 @@
       "s": "L"
      },
      "element": "tiles/city",
-     "height": 59,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 51,
-     "x": 345,
-     "y": 265
+     "width": 69,
+     "x": 339,
+     "y": 256
     },
     "id": "dragdropdiv14",
     "nom": "Cité"
@@ -310,15 +310,15 @@
       "s": "R"
      },
      "element": "misc/megacredit",
-     "height": 56,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 267
+     "width": 52,
+     "x": 436,
+     "y": 270
     },
     "id": "dragdropdiv15",
     "nom": "M€"
@@ -473,13 +473,15 @@
     "reqLabel": "aucun",
     "scaling": null,
     "target": [
-     3,
+     2,
      4,
-     5
+     6
     ],
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesRange": false,
+    "usesTest": false,
     "value": 18,
     "valueRaw": 18,
     "variance": false,
@@ -498,6 +500,9 @@
      "engine": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 2 M€",
       "reasoning": "",

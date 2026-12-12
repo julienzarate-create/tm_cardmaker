@@ -26,6 +26,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -68,6 +71,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -261,6 +265,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -301,6 +308,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -650,6 +658,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -692,6 +703,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -885,6 +897,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -925,6 +940,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -1274,6 +1290,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -1316,6 +1335,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -1509,6 +1529,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -1549,6 +1572,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -1898,6 +1922,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -1940,6 +1967,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -2133,6 +2161,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -2173,6 +2204,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -2522,6 +2554,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -2564,6 +2599,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -2757,6 +2793,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -2797,6 +2836,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -3146,6 +3186,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -3188,6 +3231,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -3381,6 +3425,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -3421,6 +3468,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -3770,6 +3818,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -3812,6 +3863,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -4005,6 +4057,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -4045,6 +4100,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -4394,6 +4450,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -4436,6 +4495,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -4629,6 +4689,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -4669,6 +4732,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -5018,6 +5082,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -5060,6 +5127,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -5253,6 +5321,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -5293,6 +5364,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -5642,6 +5714,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -5684,6 +5759,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -5877,6 +5953,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -5917,6 +5996,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -6266,6 +6346,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -6308,6 +6391,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -6501,6 +6585,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -6541,6 +6628,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -6890,6 +6978,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -6932,6 +7023,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -7125,6 +7217,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -7165,6 +7260,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -7514,6 +7610,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -7556,6 +7655,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -7749,6 +7849,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -7789,6 +7892,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -8138,6 +8242,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -8180,6 +8287,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -8373,6 +8481,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -8413,6 +8524,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",
@@ -8762,6 +8874,9 @@
      "moteur": {
       "confident": true,
       "gain": 2,
+      "keys": [
+       "card"
+      ],
       "kind": "action",
       "label": "action : 1 carte",
       "reasoning": "",
@@ -8804,6 +8919,7 @@
      "moteur": {
       "confident": true,
       "gain": -1,
+      "keys": [],
       "kind": "action",
       "label": "action : 1 M€ → ",
       "reasoning": "",
@@ -8997,6 +9113,9 @@
      "moteur": {
       "confident": true,
       "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
       "kind": "effect",
       "label": "effet : 1 M€",
       "reasoning": "",
@@ -9037,6 +9156,7 @@
      "moteur": {
       "confident": true,
       "gain": 0,
+      "keys": [],
       "kind": "effect",
       "label": "effet : ",
       "reasoning": "",

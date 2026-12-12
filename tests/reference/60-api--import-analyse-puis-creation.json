@@ -22,17 +22,17 @@
      "calque": {
       "alpha": 100,
       "filename": "illustration importée",
-      "height": 413,
+      "height": 419,
       "iNum": 0,
       "params": "allimages clipimages",
       "sheight": 352,
-      "swidth": 572,
-      "sx": 37,
+      "swidth": 569,
+      "sx": 38,
       "sy": 0,
       "type": "userFile",
-      "width": 671,
-      "x": 79,
-      "y": 237
+      "width": 677,
+      "x": 76,
+      "y": 234
      },
      "id": "dragdropdiv13",
      "nom": "Local:illustration importée"
@@ -109,7 +109,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"

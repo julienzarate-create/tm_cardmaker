@@ -480,7 +480,7 @@
       "weight": "normal",
       "width": 826,
       "x": 563,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv2",
      "nom": "Titre"
@@ -803,7 +803,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 556034,
+   "png": 556250,
    "textes": {
     "cost": "",
     "description": "",

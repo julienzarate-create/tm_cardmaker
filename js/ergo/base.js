@@ -234,6 +234,7 @@ E.startLasso = function (mouse) {
   lasso = { x0: mouse.x, y0: mouse.y, x1: mouse.x, y1: mouse.y };
   drawProject();
 };
+E.lassoActive = function () { return !!lasso; };
 E.moveLasso = function (event) {
   if (!lasso) return false;
   var m = getMousePos(event); lasso.x1 = m.x; lasso.y1 = m.y;

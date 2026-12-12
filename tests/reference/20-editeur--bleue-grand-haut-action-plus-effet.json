@@ -88,7 +88,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 218
+     "y": 214
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -449,13 +449,15 @@
     "reqLabel": "aucun",
     "scaling": null,
     "target": [
-     3,
+     2,
      4,
-     5
+     6
     ],
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesRange": false,
+    "usesTest": false,
     "value": 32,
     "valueRaw": 32,
     "variance": true,
@@ -474,6 +476,10 @@
      "engine": {
       "confident": true,
       "gain": 7.5,
+      "keys": [
+       "floater",
+       "floater"
+      ],
       "kind": "action",
       "label": "action : 1 titane → 2 flotteurs ; effet : 1 flotteur",
       "reasoning": "",

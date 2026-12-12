@@ -675,9 +675,9 @@
      "gain": 42,
      "gain1": 0.5,
      "gainNeeded": 0,
-     "gainUses": 2,
-     "gained": 44,
-     "headline": "Avec 4 utilisations : valeur 28 M€ · prix réel 12 M€ · écart +16 M€. Rentable au bout de 0 utilisation.",
+     "gainUses": 1.5,
+     "gained": 43.5,
+     "headline": "Avec 3 utilisations : valeur 28 M€ · prix réel 12 M€ · écart +16 M€. Rentable au bout de 0 utilisation.",
      "lines": [
       {
        "detail": "1 × 16",
@@ -737,37 +737,39 @@
      ],
      "loss": 7,
      "mode": "engine",
-     "net": 25,
-     "netMinus": 24,
-     "netPlus": 26,
+     "net": 15.75,
+     "netMinus": 14.75,
+     "netPlus": 16.75,
      "paid": 19,
      "price": 12,
-     "redReq": 9.25,
+     "redReq": 8.75,
      "req": {
       "detail": "7 % d’oxygène : avancement 50 % (piste de 0 à 14) × coefficient 50 %",
       "rate": 0.25
      },
      "reqCost": {
       "cost": 25,
-      "eur": 9.25,
-      "extra": "action comptée 4 fois",
+      "eur": 8.75,
+      "extra": "décote sur la partie immédiate seulement, action comptée 3 fois",
       "rate": 0.25,
-      "value0": 37,
+      "value0": 36.5,
       "value1": 27.75,
       "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
      "target": [
+      2,
       3,
-      4,
-      5
+      6
      ],
      "uncounted": [],
      "unknown": [],
-     "uses": 4,
+     "uses": 3,
+     "usesRange": true,
+     "usesTest": false,
      "value": 27.75,
-     "valueRaw": 37,
+     "valueRaw": 36.5,
      "variance": false,
      "verdict": [
       "bad",
@@ -784,6 +786,9 @@
       "engine": {
        "confident": true,
        "gain": 0.5,
+       "keys": [
+        "vp"
+       ],
        "kind": "action",
        "label": "action : 2 M€ → 1 microbe sur cette carte (0,5 PV chacun)",
        "reasoning": "",
@@ -1527,9 +1532,9 @@
      "gain": 42,
      "gain1": 0.5,
      "gainNeeded": 0,
-     "gainUses": 2,
-     "gained": 44,
-     "headline": "Avec 4 utilisations : valeur 28 M€ · prix réel 12 M€ · écart +16 M€. Rentable au bout de 0 utilisation.",
+     "gainUses": 1.5,
+     "gained": 43.5,
+     "headline": "Avec 3 utilisations : valeur 28 M€ · prix réel 12 M€ · écart +16 M€. Rentable au bout de 0 utilisation.",
      "lines": [
       {
        "detail": "1 × 16",
@@ -1589,37 +1594,39 @@
      ],
      "loss": 7,
      "mode": "engine",
-     "net": 25,
-     "netMinus": 24,
-     "netPlus": 26,
+     "net": 15.75,
+     "netMinus": 14.75,
+     "netPlus": 16.75,
      "paid": 19,
      "price": 12,
-     "redReq": 9.25,
+     "redReq": 8.75,
      "req": {
       "detail": "7 % d’oxygène : avancement 50 % (piste de 0 à 14) × coefficient 50 %",
       "rate": 0.25
      },
      "reqCost": {
       "cost": 25,
-      "eur": 9.25,
-      "extra": "action comptée 4 fois",
+      "eur": 8.75,
+      "extra": "décote sur la partie immédiate seulement, action comptée 3 fois",
       "rate": 0.25,
-      "value0": 37,
+      "value0": 36.5,
       "value1": 27.75,
       "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
      "scaling": null,
      "target": [
+      2,
       3,
-      4,
-      5
+      6
      ],
      "uncounted": [],
      "unknown": [],
-     "uses": 4,
+     "uses": 3,
+     "usesRange": true,
+     "usesTest": false,
      "value": 27.75,
-     "valueRaw": 37,
+     "valueRaw": 36.5,
      "variance": false,
      "verdict": [
       "bad",
@@ -1636,6 +1643,9 @@
       "engine": {
        "confident": true,
        "gain": 0.5,
+       "keys": [
+        "vp"
+       ],
        "kind": "action",
        "label": "action : 2 M€ → 1 microbe sur cette carte (0,5 PV chacun)",
        "reasoning": "",

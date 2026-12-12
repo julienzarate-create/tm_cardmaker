@@ -100,7 +100,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -531,13 +531,15 @@
      "reqLabel": "aucun",
      "scaling": null,
      "target": [
-      3,
+      2,
       4,
-      5
+      6
      ],
      "uncounted": [],
      "unknown": [],
      "uses": 4,
+     "usesRange": true,
+     "usesTest": false,
      "value": 42,
      "valueRaw": 42,
      "variance": false,
@@ -556,6 +558,10 @@
       "engine": {
        "confident": true,
        "gain": 7,
+       "keys": [
+        "floater",
+        "free_trade"
+       ],
        "kind": "action",
        "label": "action : 1 flotteur → 1 flotteur, 1 commerce",
        "reasoning": "",

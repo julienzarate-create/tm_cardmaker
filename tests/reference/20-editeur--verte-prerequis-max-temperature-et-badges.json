@@ -119,7 +119,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -523,7 +523,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 214
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -778,9 +778,10 @@
       ],
       "kind": "automated",
       "requirement": {
-       "amount": null,
+       "amount": -14,
        "kind": "max",
        "label": "La température doit être de -14°C ou moins",
+       "param": "temperature",
        "tag": null
       },
       "scaling": null,

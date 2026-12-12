@@ -149,12 +149,12 @@ Si la quantité n'est pas lue, l'avancement compte pour 50 %.
 (Construction 23 %, Espace 21,2 %, Science 13,7 %, Terre 10,4 %, Énergie 8,2 %, Plante 7,6 %, Vénus 7,2 %, Lune 7,1 %, Cité 6,4 %,
 Jovien 4,7 %, Microbe 4,6 %, Animal 3,3 %…).
 
-| Cartes à jouer | Réduction |
-|---|---|
-| Moins de 10 | 20 % |
-| 10 à 19 | 28 % |
-| 20 à 29 | 35 % |
-| 30 et plus | 38 % |
+Réduction continue (session 5, point 172) : **réduction = 10 % + 1,15 % × cartes à jouer, plafonnée à 60 %**.
+Le prix bouge donc à chaque badge en plus (exemple Science 1 à 7 : 18, 27, 35, 44, 52, 60, 60 %).
+
+**Alerte « hors des cartes officielles »** (point 173) : bandeau orange si un prérequis dépasse les maxima officiels
+(badges : Science 7, Terre 4, Énergie 3, Vénus 3, Jovien 2 ; pistes « maximum » : température −20 °C, oxygène 4 %,
+océans 3, Vénus 10 %, colonies 1). Un badge sans carte officielle est comparé à 7 badges Science (environ 51 cartes à jouer).
 
 **Réductions fixes** : parti au pouvoir (Turmoil) 31 %, autre prérequis minimum 20 %, prérequis maximum 20 %.
 Les effets sur les adversaires valent 0.
@@ -169,9 +169,11 @@ Verdict : écart de 1 M€ ou moins = équilibrée ; 2 à 3 = un peu chère ou u
 
 - Une utilisation = une activation de l'action (cycles ramenés par utilisation, voir section 2).
 - X = (prix réel − valeur immédiate) ÷ gain par utilisation, arrondi au-dessus.
-- Cible : 4 utilisations (équilibrée de 3 à 5) ; 3 avec un prérequis (équilibrée de 2 à 4).
+- Cible : 4 utilisations ; 3 avec un prérequis. Le verdict et l'écart sont toujours calculés à la cible (session 5, point 169).
+- Le prérequis ne réduit que la valeur immédiate hors PV, jamais la valeur de l'action (sinon il serait compté deux fois).
+- Plage officielle : les cartes à action sont rentables entre 2 et 6 utilisations ; le rappel ne s'affiche que hors de cette plage.
 - Référence officielle : Pompage de l'Aquifère (coût 18, 8 M€ → 1 océan) = 4 utilisations.
-- **Curseur « nombre d'utilisations »** : part de l'estimation de Claude ; le bilan de la partie (valeur immédiate + gain × utilisations − prix réel) change en direct.
+- **« Tester avec : ◀ n ▶ utilisations »** : sert seulement à tester, le verdict reste celui de la cible.
 - **Valeur demandée à l'action** : si on enlève tout le reste de la carte, l'action doit rapporter (prix réel − valeur immédiate) ÷ cible par utilisation. Quand Claude n'est pas sûr de son estimation, le site le signale et demande si c'est cohérent.
 - **Alerte de grosse variance** : affichée si, avec 2 utilisations de moins et 2 de plus, la carte passe de « pas rentable » (bilan négatif) à « très rentable » (bilan au-dessus de la moitié de son prix).
 
