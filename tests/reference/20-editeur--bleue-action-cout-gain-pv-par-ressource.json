@@ -254,15 +254,15 @@
      "_vpx": 542,
      "_vpy": 836,
      "element": "resources/microbe",
-     "height": 54,
+     "height": 42,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
+     "width": 79,
      "x": 658,
-     "y": 918
+     "y": 924
     },
     "id": "dragdropdiv16",
     "nom": "Microbe"

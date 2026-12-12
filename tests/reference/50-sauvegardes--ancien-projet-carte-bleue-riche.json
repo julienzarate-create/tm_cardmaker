@@ -322,8 +322,8 @@
      "calque": {
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
-      "_vpSrc": "1",
-      "element": "VPs/1",
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
       "height": 223,
       "locked": true,
       "name": "",
@@ -334,7 +334,7 @@
       "y": 836
      },
      "id": "dragdropdiv15",
-     "nom": "1 PV"
+     "nom": "1 PV/"
     },
     {
      "calque": {
@@ -1183,8 +1183,8 @@
      "calque": {
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
-      "_vpSrc": "1",
-      "element": "VPs/1",
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
       "height": 223,
       "locked": true,
       "name": "",

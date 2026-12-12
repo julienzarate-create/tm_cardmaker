@@ -236,7 +236,9 @@ function smParts(l, h) {
     // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
     var ds = l._inReq ? h * 0.5 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
-    parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7;
+    // Session 7, point 246 : dans la pastille PV, le N de « 1/N » a le style du « 1 » (contour jaune), un peu plus petit.
+    if (l._inVP) { ds = (src(l) === "card" ? h * 0.8 : h) * 1.15; dw = protoW(String(n), ds) + ds * 0.16; parts.push({ k: "txt", s: String(n), x: x + ds * 0.08, w: dw, size: ds, vpd: true }); x += dw + gap * 0.5; }
+    else { parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7; }
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
   } else {
     // Après un « / » : badges / ressources identiques superposés, chacun décalé des 2/3 de sa largeur (Solar Probe, points 28 et 48).
@@ -294,6 +296,13 @@ function drawSub(ctx, sub, x, y, w) {
   }
   ctx.restore();
 }
+// Contour du chiffre des PV (orange puis jaune, comme le « 1 » de la pastille) ; le remplissage noir vient après.
+function vpDigitOutline(ctx, txt, x, y, fs) {
+  ctx.save(); ctx.lineJoin = "round";
+  ctx.strokeStyle = "#e8771c"; ctx.lineWidth = Math.max(2, fs * 0.17); ctx.strokeText(txt, x, y);
+  ctx.strokeStyle = "#ffe23a"; ctx.lineWidth = Math.max(1, fs * 0.09); ctx.strokeText(txt, x, y);
+  ctx.restore();
+}
 E.drawSmart = function (ctx, l, img) {
   if (!needsSmartDraw(l)) return false;
   var h = Number(l.height) || 1, P = smParts(l, h), s = P.w > 0 ? (Number(l.width) || P.w) / P.w : 1;
@@ -332,6 +341,7 @@ E.drawSmart = function (ctx, l, img) {
       ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
       ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
       ctx.textAlign = p.k === "in" ? "center" : "left";
+      if (p.vpd) { vpDigitOutline(ctx, p.s, x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06, fs); }
       ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06);
     }
     ctx.restore();
@@ -525,7 +535,7 @@ function arrangeProd(box) {
   if (vpc) {
     var m0 = mem.filter(function (l) { return !isOrL(l); })[0]; vpN = m0 ? Math.max(1, m0._sm.n | 0) : 1;
     vpRoom = vpc.width * 0.41;   // de la fin du « 1/ » au bord intérieur du rond
-    var vpNeed = function (h, W) { vpDs = h * 0.9; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) : 0; vpGap = vpN > 1 ? h * 0.14 : 0; return vpDw + vpGap + W + 2 * (h * 0.3 + obgPad); };
+    var vpNeed = function (h, W) { vpDs = h * 1.4; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) + vpDs * 0.16 : 0; vpGap = vpN > 1 ? h * 0.1 : 0; return vpDw + vpGap + W + 2 * (h * 0.3 + obgPad); };
     var need = vpNeed(H, lay.W);
     if (need > vpRoom) { H = Math.max(10, Math.floor(H * vpRoom / need)); lay = build(H); vpNeed(H, lay.W); }
   }
@@ -568,7 +578,7 @@ function arrangeProd(box) {
       x += e.w;
     });
   });
-  if (vpc && vpN > 1) deco.push({ k: "txt", s: String(vpN), x: -(vpDw + vpGap), cy: box.height / 2, size: vpDs });
+  if (vpc && vpN > 1) deco.push({ k: "txt", s: String(vpN), x: -(vpDw + vpGap) + vpDs * 0.08, cy: box.height / 2, size: vpDs, vpd: true });
   box._deco = deco; box._px = box.x; box._py = box.y; box._geo = geo;
   // Limite baisse / hausse : entre la dernière ligne de baisse et la première de hausse.
   // Session 2, point 72 : une seule sorte de ligne (que des baisses ou que des hausses) -> zones Baisse / Hausse moitié-moitié ;
@@ -590,7 +600,9 @@ E.drawProdDeco = function (ctx, box) {
     if (d.k === "sgn") drawSign(ctx, d.s, x, cy, d.w);
     else if (d.k === "txt") {
       ctx.save(); ctx.font = "normal normal " + Math.round(d.size) + "px Prototype"; ctx.fillStyle = "#000000";
-      ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(d.s, x, cy + d.size * 0.06); ctx.restore();
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      if (d.vpd) vpDigitOutline(ctx, d.s, x, cy + d.size * 0.06, d.size);
+      ctx.fillText(d.s, x, cy + d.size * 0.06); ctx.restore();
     } else if (d.k === "slash") {
       var bi = idxOf("misc", "bar"), b = bi >= 0 ? blockList[bi] : null;
       if (b && b.obj && b.obj.complete && b.obj.naturalWidth) {
@@ -737,7 +749,8 @@ E.sync = function () {
   var rb = reqBoxLayer();
   if (rb && rb._px !== undefined && (rb.x !== rb._px || rb.y !== rb._py)) arrangeReq();
   var v0 = vpCircle();
-  vpIcons().forEach(function (l) { if (v0 && (l._vpx !== v0.x || l._vpy !== v0.y)) fitVP(l); });
+  var vpI0 = vpIcons(); if (vpI0.length) ensureVPFor();   // ancien projet : pastille « 1 » + icône -> « 1/ » (point 245)
+  vpI0.forEach(function (l) { if (v0 && (l._vpx !== v0.x || l._vpy !== v0.y)) fitVP(l); });
   // Un dessin peut arriver avant que asterisque-modes.js soit chargé (image chargée très tôt à la reprise).
   if (typeof followAsterisks === "function") followAsterisks();
 };

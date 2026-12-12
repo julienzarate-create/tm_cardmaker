@@ -176,6 +176,8 @@ module.exports = [
     });
     await page.click('#as-img-new');
     await page.waitForFunction(() => /4 images prêtes/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 10000 });
+    // Les 4 images vont dans la galerie (IndexedDB) un peu après : on attend son compteur (4) avant de lire le panneau.
+    await page.waitForFunction(() => /Toutes mes images \(4\)/.test((document.getElementById('as-wri') || {}).textContent || ''), null, { timeout: 5000 });
     const panneau = await texte(page, '#as-wri');
     await page.click('[data-use="1"]'); await page.waitForTimeout(600);
     return { requetes, panneau, etat: await page.evaluate(() => T.etat()) };

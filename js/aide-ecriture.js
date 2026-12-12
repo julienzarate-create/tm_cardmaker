@@ -887,7 +887,9 @@ function galLoad() {
     q.onsuccess = function (e) {
       var c = e.target.result;
       if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t }); c.continue(); return; }
-      GAL.list = out.sort(function (a, b) { return b.t - a.t; });
+      // Une image ajoutée pendant la lecture (galAdd) est gardée : la lecture ne l'écrase pas.
+      var have = {}; out.forEach(function (x) { have[x.id] = 1; });
+      GAL.list = GAL.list.filter(function (x) { return !have[x.id]; }).concat(out).sort(function (a, b) { return b.t - a.t; });
       if (tab === 'wri') renderWritingKeep();
     };
   }).catch(function () {});
@@ -915,6 +917,7 @@ function galAdd(it) {
       GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t });
       while (GAL.list.length > GAL_MAX) os.delete(GAL.list.pop().id);
       tx.oncomplete = function () { if (tab === 'wri') renderWritingKeep(); };
+      setTimeout(function () { if (tab === 'wri') renderWritingKeep(); }, 0);
     });
   }).catch(function () {});
 }
