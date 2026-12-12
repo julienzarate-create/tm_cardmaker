@@ -15,7 +15,7 @@
   ],
   "description": {
    "cost": "10",
-   "description": "Placez cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 titane.",
+   "description": "(Placez cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 titane.)",
    "effects": [],
    "flavor": "",
    "flavorId": "dragdropdiv8",

@@ -477,7 +477,9 @@ function lexiconWarnings(text) {
 var TEMPLATE_LABELS = {
   green_normal: 'Verte', green_big_bottom: 'Verte, grand bas', green_small_bottom: 'Verte, petit bas',
   blue_normal: 'Bleue', blue_big_bottom: 'Bleue, grand bas', blue_big_top: 'Bleue, grand haut',
-  red_normal: 'Rouge', red_small_bottom: 'Rouge, petit bas', prelude: 'Prélude', corporation: 'Corporation'
+  red_normal: 'Rouge', red_small_bottom: 'Rouge, petit bas', prelude: 'Prélude', corporation: 'Corporation',
+  green_xl_text: 'Verte, très grand texte', green_xl_art: 'Verte, très grande image', red_xl_text: 'Rouge, très grand texte', red_xl_art: 'Rouge, très grande image',
+  blue_xl_top: 'Bleue, grande zone d’actions', blue_xl_art: 'Bleue, très grande image'
 };
 function templateKey(f) {
   if (f.cardType === 'prelude' || f.cardType === 'corporation') return f.cardType;
@@ -522,7 +524,7 @@ function flavorLineCount(text, tplKey, hasVP) {
     var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
     if (src.x + src.width / 2 > rightEdge) {
       var best = 99;
-      [100, 90].forEach(function (left) { fl.width = rightEdge - left; best = Math.min(best, countLines(fl)); });
+      [82].forEach(function (left) { fl.width = rightEdge - left; best = Math.min(best, countLines(fl)); });
       return best;
     }
   }
@@ -610,7 +612,7 @@ function renderReview() {
   ['imp-flavor', 'imp-tpl', 'imp-vp-on'].forEach(function (id) {
     var el = $(id); if (el) el.addEventListener(id === 'imp-flavor' ? 'input' : 'change', updateFlavorInfo);
   });
-  if (document.fonts && document.fonts.load) document.fonts.load('italic bold 22px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
+  if (document.fonts && document.fonts.load) document.fonts.load('italic bold 26px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
   document.querySelectorAll('input[name=imp-tchoice]').forEach(function (r) {
     r.addEventListener('change', function () {
       $('imp-title').value = r.value; $('imp-title-fit').textContent = titleFitLabel(r.value);
@@ -700,7 +702,7 @@ function fitTitle(layer) {
 // ---------- Icônes du corps de carte ----------
 // Haut de la zone grise sous le bandeau FAN MADE, mesuré sur les images des modèles (coordonnées de la carte).
 var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
-  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832 };
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
 var BODY_MAX_W = 640;
 function textWidth(str, h) {
   var c = document.createElement('canvas').getContext('2d');
@@ -885,12 +887,8 @@ function placeBody(B, f, x, y) {
 // seulement les icônes ; les textes gardent leur taille d'origine. Prend la première sans superposition.
 // Description centrée : lignes équilibrées (même nombre de lignes, largeur réduite) pour ne pas laisser
 // un mot seul sur la dernière ligne. Le centre ne bouge pas.
-function balanceCentered(d) {
-  if (!d || d.justify !== 'center' || !d.data) return;
-  var n = countLines(d), w = d.width;
-  while (w > 200) { d.width = w - 8; if (countLines(d) > n) break; w -= 8; }
-  d.width = w;
-}
+// Point 205 : plus de rétrécissement, le cadre garde toute la largeur de la zone grise.
+function balanceCentered(d) { return d; }
 function solveBodyLayout(e, roles, report) {
   var d = roles.description ? aLayers[roles.description] : null;
   var fl = roles.flavor ? aLayers[roles.flavor] : null, ln = roles.line ? aLayers[roles.line] : null;
@@ -901,7 +899,7 @@ function solveBodyLayout(e, roles, report) {
   var lim = ln ? ln.y - 12 : fl ? fl.y - fl.height - 10 : 1040;
   var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(vpDrawn(e.vp) && vpP);
   var vpLeft = hasVP ? vpP.x - 12 : 726, vpTop = hasVP ? vpP.y + 15 : 2000;
-  var leftX = 90, rightX = 726;
+  var leftX = 82, rightX = 746;
   // La description est centrée (x = centre) : on raisonne ici avec son bord gauche.
   var dx0 = d ? (d.justify === 'center' ? d.x - d.width / 2 : d.x) : 100, dw0 = d ? d.width : 550;
   function descBox(x, w, top) {
@@ -953,6 +951,9 @@ var ART_WINDOW = {
   green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
   blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
   red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
+  // Session 6, points 206 et 207 : les 6 modèles « extrêmes » (mêmes pixels que les modèles d'origine, zones déplacées).
+  green_xl_art: [79, 233, 748, 712], green_xl_text: [79, 233, 748, 482], red_xl_art: [79, 237, 750, 738], red_xl_text: [79, 237, 750, 559],
+  blue_xl_top: [77, 608, 748, 915], blue_xl_art: [77, 380, 748, 842],
   prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
 };
 // Découpe la zone d'illustration (en millièmes) dans l'image envoyée à Claude, avec une petite marge
@@ -1044,7 +1045,7 @@ function buildCardInner(e) {
     if (roles.effect) {
       if (e.effect) {
         var ef = aLayers[roles.effect];
-        ef.data = e.effect.replace(/(\d) (?=\S)/g, '$1\u00a0'); ef.width = Math.min(ef.width, 640);
+        ef.data = e.effect.replace(/(\d) (?=\S)/g, '$1\u00a0'); ef.width = Math.min(ef.width, 664);
         // Même police et même taille que la description du modèle.
         var dl = roles.description ? aLayers[roles.description] : null;
         if (dl) { ef.font = dl.font; ef.height = dl.height; ef.style = dl.style; ef.weight = dl.weight; ef.lineSpace = dl.lineSpace; }
@@ -1104,7 +1105,7 @@ function buildCardInner(e) {
         // Toujours le moins de lignes possible, sans jamais toucher à la police native :
         // on essaie un bord gauche un peu plus à gauche (100 puis 90), en gardant le plus à droite à égalité.
         var best = null;
-        [100, 90].forEach(function (left) {
+        [82].forEach(function (left) {
           fl.width = rightEdge - left;
           var n = countLines(fl);
           if (!best || n < best.n) best = { n: n, left: left };
@@ -1249,7 +1250,7 @@ function onCreate() {
   var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
   if (hasProject && !confirm('La carte en cours sera remplacée par la carte importée. Continuer ?')) return;
   var fontsReady = (document.fonts && document.fonts.load)
-    ? Promise.all(['40px Prototype', 'italic bold 22px Pagella', '22px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
+    ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
     : Promise.resolve();
   fontsReady.then(function () { finishCreate(e); });
 }
@@ -1272,7 +1273,7 @@ function finishCreate(e) {
 // Seulement pour une carte importée, jamais pour un texte tapé à la main.
 var ecarts = [];
 function plainFr(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9%+-]+/g, ' ').trim(); }
-function sentencesOf(t) { return String(t || '').replace(/\u00a0/g, ' ').split(/\n+|(?<=\.)\s+/).map(function (x) { return x.trim().replace(/\.$/, ''); }).filter(Boolean); }
+function sentencesOf(t) { return String(t || '').replace(/\u00a0/g, ' ').trim().replace(/^\(([\s\S]*)\)$/, '$1').split(/\n+|(?<=\.)\s+/).map(function (x) { return x.trim().replace(/\.$/, ''); }).filter(Boolean); }
 function findEcarts() {
   ecarts = [];
   var r = window.TMErgo && TMErgo.roles ? TMErgo.roles() : {}, d = r.description ? aLayers[r.description] : null;

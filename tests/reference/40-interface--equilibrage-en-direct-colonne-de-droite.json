@@ -3,7 +3,6 @@
  "resultat": {
   "apresSuggestion": [
    "⚖️ Analyse par Claude≈ 0,12 $",
-   "carte verte (automatique) · calcul local instantané avec le barème, sans frais.",
    "Équilibre parfait ✓",
    "Prix de la carte :",
    "−",
@@ -31,12 +30,12 @@
    "RÉDUCTIONS",
    "Grosse carte",
    "5 % → −1",
+   "coût imprimé de 10 à 19 M€",
    "Valeur de la carte",
    "23 M€"
   ],
   "bleueAction": [
    "⚖️ Analyse par Claude≈ 0,12 $",
-   "carte bleue (action ou effet) · calcul local instantané avec le barème, sans frais.",
    "Trop chère",
    "Prix de la carte :",
    "−",
@@ -74,7 +73,6 @@
   ],
   "carteVide": [
    "⚖️ Analyse par Claude≈ 0,12 $",
-   "carte verte (automatique) · calcul local instantané avec le barème, sans frais.",
    "Carte vide",
    "Prix de la carte :",
    "−",
@@ -100,18 +98,17 @@
    "ILLUSTRATIONS",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "🎤",
+   "🎨 Proposer 1 illustration ≈ 0,040 $",
    "🎨 Proposer 4 illustrations ≈ 0,10 $",
-   "Environ 0.080 $ pour 4 images (0.020 $ l’une) + quelques centimes de Claude pour les idées."
+   "Environ 0.020 $ par image + quelques centimes de Claude pour les idées."
   ],
   "prelude": [
    "⚖️ Analyse par Claude≈ 0,12 $",
-   "Prélude · calcul local instantané avec le barème, sans frais.",
    "Carte vide",
    "Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais."
   ],
   "verteTropForte": [
    "⚖️ Analyse par Claude≈ 0,12 $",
-   "carte verte (automatique) · calcul local instantané avec le barème, sans frais.",
    "Trop forte",
    "Prix de la carte :",
    "−",
@@ -139,6 +136,7 @@
    "RÉDUCTIONS",
    "Grosse carte",
    "5 % → −1",
+   "coût imprimé de 10 à 19 M€",
    "Valeur de la carte",
    "23 M€",
    "MICRO-AJUSTEMENTS",

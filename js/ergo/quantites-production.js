@@ -39,11 +39,19 @@ function prodSign(l) {
 }
 function prodNeg(l) { return prodSign(l) === "-"; }
 // Ce qui va après le « / » d'une boîte : badges, tuiles (point 115), pastille Génération (point 128).
-function perItem(l) { var c = cat(l); return c === "tags" || c === "tiles" || src(l) === "generation"; }
+// Session 6, point 210 : AVANT le « / », seules les 6 ressources du plateau restent dans une boîte de production
+// (M€, acier, titane, plante, énergie, chaleur). APRÈS le « / », tout élément y va (carte, NT, animal, badge, tuile…).
+function isBoardRes(l) { var c = cat(l); return !!l && (c === "resources" || c === "misc") && !!(typeof PROD_OF !== "undefined" && PROD_OF[src(l)]); }
+function autoPer(l) { var c = cat(l); return c === "tags" || c === "tiles" || src(l) === "generation"; }   // ouvre le « / » tout seul
+function perItem(l) { return !!l && !isOrL(l) && !isBoardRes(l); }
+function rowKey(m) { return m._sm && m._sm.row === "neg" ? "neg" : "pos"; }
+function hasSlash(box, row) { return box._slash === row || members(box).map(L).some(function (m) { return perItem(m) && rowKey(m) === row; }); }
+function prodAccepts(box, row, l) { return !l || isOrL(l) || isBoardRes(l) || autoPer(l) || hasSlash(box, row); }
 function natRatio(l) {
   var s = src(l);
-  if (s === "temperature") return 42 / 141;
-  if (s === "venus") return 220 / 123;   // proportions de l'image (point 18)
+  // Session 6, point 215 : seulement les PARAMÈTRES globaux (le badge Vénus, rond, porte le même nom « venus »).
+  if (cat(l) === "globalparameters" && s === "temperature") return 42 / 141;
+  if (cat(l) === "globalparameters" && s === "venus") return 220 / 123;   // proportions de l'image (point 18)
   var b = bl(l), o = b && b.obj;
   if (o && o.naturalWidth && o.naturalHeight) return (l._ar = o.naturalWidth / o.naturalHeight);
   // Image pas encore chargée (première utilisation de l'icône) : proportions mémorisées, sinon carrée.
@@ -229,6 +237,11 @@ function smParts(l, h) {
   } else {
     // Après un « / » : badges / ressources identiques superposés, chacun décalé des 2/3 de sa largeur (Solar Probe, points 28 et 48).
     var step = sm.ov && n > 1 && !l.obg ? -iw / 3 : gap;
+    // Session 6, point 187 : avec un badge en coin, les icônes s'écartent juste assez pour que le badge ne morde pas la voisine.
+    if (n > 1 && step > 0 && (subList(l).length || sm.cost)) {
+      var ovh = 0; subParts(l, 0, iw, h).forEach(function (p0) { if (p0.k === "sub" || p0.k === "subslash") ovh = Math.max(ovh, p0.x + p0.w - iw); });
+      if (ovh > 0) step = Math.max(step, ovh + gap * 0.5);
+    }
     for (var i = 0; i < n; i++) { if (i) x += step; parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw; }
   }
   // Session 2, point 79 : « X » dans une tuile vide = une tuile qui vous appartient (convention fan).
@@ -354,7 +367,23 @@ function boxOf(l) {
   return out;
 }
 // Petite boîte : pendant le glisser, les zones Baisse / Hausse débordent au-dessus et au-dessous pour rester faciles à viser (point 72).
-function prodMargin(b) { return b && b.type === "production" ? Math.max(6, Math.round((130 - (Number(b.height) || 130)) / 2)) : 6; }
+function prodMargin(b) { return b && b.type === "production" ? Math.max(b._nLines >= 2 ? NEWLINE_BAND : 6, Math.round((130 - (Number(b.height) || 130)) / 2)) : 6; }
+// Point 212 : au-delà de deux lignes, une barre « nouvelle ligne » au-dessus et au-dessous de la boîte pendant un glisser.
+var NEWLINE_BAND = 22;
+function newLineAt(box, y) {
+  if (!box || box._lay === "h" || !(box._nLines >= 2) || !members(box).length) return null;
+  if (y > box.y + box.height) return "below";
+  if (y < box.y) return "above";
+  return null;
+}
+function lnRange(box, row) { var a = members(box).map(L).filter(function (m) { return !perItem(m) && !isOrL(m) && rowKey(m) === row; }).map(function (m) { return m._sm.ln || 0; }); return a.length ? { min: Math.min.apply(null, a), max: Math.max.apply(null, a) } : { min: 0, max: -1 }; }
+// Ligne visée par un dépôt sur une barre « nouvelle ligne » : { row, ln }.
+function newLineTarget(box, where) {
+  var hasNeg = members(box).map(L).some(function (m) { return rowKey(m) === "neg"; });
+  if (where === "above") { var rA = hasNeg ? "neg" : "pos"; return { row: rA, ln: lnRange(box, rA).min - 1 }; }
+  return { row: "pos", ln: lnRange(box, "pos").max + 1 };
+}
+E.newLine = function (box) { if (!box) return; box._nextLn = lnRange(box, "pos").max + 1; };
 function prodBoxAt(x, y) {
   var list = ids(), hit = null;
   for (var i = list.length - 1; i >= 0 && !hit; i--) {
@@ -367,7 +396,7 @@ function prodBoxAt(x, y) {
 function prodH(box) {
   var rb = reqBoxLayer();
   if (box._inReq && rb) return Math.max(14, Math.round(rb.height * 0.85 / 1.4));
-  return box._H || 92;   // même taille qu'une icône posée à côté (cartes officielles)
+  return box._H || BODY_H;   // même taille qu'une icône posée à côté (cartes officielles)
 }
 E.arrangeProd = arrangeProd;
 function arrangeProd(box) {
@@ -396,7 +425,9 @@ function arrangeProd(box) {
         if (sg && sg !== a._sg) a.push({ k: "sign", s: sg, w: H * SIGN_F });
         a._sg = sg; a.push(item(l, hf));
       }
-      if (fixed.length) { var a = []; fixed.forEach(function (l) { put(a, l, cat(l) === "tiles" ? 1.05 : 1); }); out.push(a); }
+      // Point 212 : une ligne par numéro de ligne (_sm.ln), sans maximum.
+      var lns = []; fixed.forEach(function (l) { var k = l._sm && l._sm.ln || 0; if (lns.indexOf(k) < 0) lns.push(k); }); lns.sort(function (x, y) { return x - y; });
+      lns.forEach(function (k) { var a = []; fixed.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; }).forEach(function (l) { put(a, l, cat(l) === "tiles" ? 1.05 : 1); }); out.push(a); });
       if (slash) {
         var b2 = [];
         if (!per.length && tg.length && prodSign(tg[0])) b2.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
@@ -411,7 +442,8 @@ function arrangeProd(box) {
     if (box._lay === "h" && (nL.length + pL.length) > 1) {
       var one = []; nL.concat(pL).forEach(function (els, i) { if (i) one.push({ k: "gap", w: H * 0.15 }); one = one.concat(els); }); lines = [one];
     } else lines = nL.concat(pL);
-    box._nNeg = box._lay === "h" ? 0 : nL.length;   // lignes de baisse (en haut), pour savoir où tombe une icône lâchée
+    box._nNeg = box._lay === "h" ? 0 : nL.length;
+    box._nLines = box._lay === "h" ? 1 : nL.length + pL.length;   // lignes de baisse (en haut), pour savoir où tombe une icône lâchée
     lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w }; });
     var W = 0; lines.forEach(function (ln) { W = Math.max(W, ln.w); });
     return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * (H * 0.22 + 2 * obgPad) : 0, H: H };
@@ -459,8 +491,8 @@ function arrangeProd(box) {
 }
 // Signe « − » / « + » devant une boîte de production (point 40 m) : il prend sa place à gauche de la boîte.
 // Taille du signe devant la boîte = celle devant une icône : 40 % d'une icône de la boîte (point 42).
-function signSize(b) { return (b._H || 92) * SIGN_F; }
-function preW(l) { if (!l || l.type !== "production" || !l._sign) return 0; return Math.round((l._H || 92) * (SIGN_F + SIGN_GAP)); }
+function signSize(b) { return (b._H || BODY_H) * SIGN_F; }
+function preW(l) { if (!l || l.type !== "production" || !l._sign) return 0; return Math.round((l._H || BODY_H) * (SIGN_F + SIGN_GAP)); }
 E.preW = preW;
 E.drawProdDeco = function (ctx, box) {
   if (box._sign) drawSign(ctx, box._sign, box.x - preW(box), box.y + box.height / 2, signSize(box));
@@ -496,7 +528,7 @@ function adoptInto(box, except) {
   });
 }
 // sign : signe de l'icône qui arrive (session 4, point 113) ; sans signe donné, une nouvelle icône n'en a pas.
-function joinProd(id, box, row, sign) {
+function joinProd(id, box, row, sign, ln) {
   var l = L(id); if (!l || !box) return;
   var old = boxOf(l);   // avant l'adoption : l'icône qu'on dépose n'est pas une ancienne icône de la boîte
   sid(box); adoptInto(box, l);
@@ -507,11 +539,14 @@ function joinProd(id, box, row, sign) {
   }
   if (isOrL(l) || perItem(l)) l._sm.psg = "";
   var same = isOrL(l) ? null : members(box).map(L).filter(function (m) {
-    return m !== l && !isOrL(m) && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg && prodSign(m) === l._sm.psg;
+    return m !== l && !isOrL(m) && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg && prodSign(m) === l._sm.psg && (m._sm.ln || 0) === (ln !== undefined ? ln : (box._nextLn !== undefined ? box._nextLn : (l._sm.ln || 0)));
   })[0];
   if (same) { same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); }
   else {
     l._sm.g = box._sid; l._sm.row = row; l._sm.neg = false; if (l._sm.pos) delete l._sm.pos; l._sm.o = nextO(); l._inReq = false; l._auto = false;
+    // Point 212 : ligne de la boîte (0 = première ligne de la rangée ; « + ligne » ou dépôt sur une barre « nouvelle ligne »).
+    if (ln !== undefined) l._sm.ln = ln; else if (box._nextLn !== undefined) l._sm.ln = box._nextLn; else if (!old || old !== box) delete l._sm.ln;
+    delete box._nextLn;
     moveAbove(id, idOf(box));
   }
   if (old && old !== box) arrangeProd(old);
@@ -632,6 +667,15 @@ function drawHover(ctx) {
   }
   if (!pt) return;
   var b = prodBoxAt(pt.x, pt.y); if (!b) return;
+  var nl = newLineAt(b, pt.y);
+  if (nl) {
+    var yb = nl === "below" ? b.y + b.height + 4 : b.y - NEWLINE_BAND + 4;
+    ctx.save(); ctx.fillStyle = "rgba(40,170,60,0.35)"; ctx.fillRect(b.x, yb, b.width, NEWLINE_BAND - 8);
+    ctx.strokeStyle = "#ffffff"; ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.strokeRect(b.x, yb, b.width, NEWLINE_BAND - 8);
+    ctx.font = "bold 13px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
+    ctx.fillText("Nouvelle ligne", b.x + b.width / 2, yb + (NEWLINE_BAND - 8) / 2); ctx.restore();
+    return;
+  }
   var mg = prodMargin(b), half = Math.round(splitY(b) - b.y), rest = b.height - half, top = pt.y < b.y + half;
   ctx.save();
   ctx.fillStyle = top ? "rgba(220,40,40,0.45)" : "rgba(220,40,40,0.18)"; ctx.fillRect(b.x, b.y - mg, b.width, half + mg);
@@ -700,6 +744,29 @@ E.changeN = function (id, d) {
   E.refreshTexts(); fixDescription();
   drawProject(); saveToHistory();
 };
+// Session 6, point 203 : une icône posée ou sélectionnée prend directement le nombre tapé au clavier (pavé numérique
+// compris). Deux chiffres tapés vite à la suite font un nombre à deux chiffres (1 puis 2 = 12). Les flèches du clavier
+// gardent leur rôle (déplacer l'élément).
+var _digitBuf = { id: null, t: 0, s: "" };
+document.addEventListener("keydown", function (ev) {
+  if (!/^[0-9]$/.test(ev.key) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  var tg = ev.target, tn = tg && tg.tagName;
+  if (tn === "INPUT" || tn === "TEXTAREA" || tn === "SELECT" || (tg && tg.isContentEditable)) return;
+  var id = selectedLayerId, l = id ? L(id) : null;
+  if (!l || l.type !== "block" || !canSmart(l)) return;
+  var k = smKind(l); if (k !== "mc" && k !== "icon" && k !== "vp" && k !== "gen") return;
+  var now = Date.now();
+  if (_digitBuf.id !== id || now - _digitBuf.t > 900) _digitBuf.s = "";
+  _digitBuf.id = id; _digitBuf.t = now; _digitBuf.s = (_digitBuf.s + ev.key).slice(-2);
+  var v = parseInt(_digitBuf.s, 10); if (isNaN(v)) return;
+  ev.preventDefault();
+  ensureSm(l);
+  if (k === "vp") { E.changeN(id, v - vpValue(l)); return; }
+  if (k === "gen") { E.changeN(id, v - genValue(l)); return; }
+  if (v < 1) return;   // « 0 » seul ne supprime pas l'icône
+  if (l._sm.x) { delete l._sm.x; l._sm.n = 1; }
+  E.changeN(id, v - (l._sm.n || 1));
+});
 E.toggleSm = function (id, what) {
   var l = L(id); if (!l) return;
   if (l.type === "production") {   // signe « − » / « + » devant une boîte de production (point 40 m)

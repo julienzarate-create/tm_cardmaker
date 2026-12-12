@@ -73,11 +73,17 @@ var ALL_TEMPLATES = [
   {name:"green_normal",      get label(){ return t('tpl_list').green_normal; },      horiz:false},
   {name:"green_small_bottom",get label(){ return t('tpl_list').green_small_bottom; }, horiz:false},
   {name:"green_big_bottom",  get label(){ return t('tpl_list').green_big_bottom; },   horiz:false},
+  {name:"green_xl_text",     get label(){ return t('tpl_list').green_xl_text; },      horiz:false},
+  {name:"green_xl_art",      get label(){ return t('tpl_list').green_xl_art; },       horiz:false},
   {name:"blue_normal",       get label(){ return t('tpl_list').blue_normal; },        horiz:false},
   {name:"blue_big_bottom",   get label(){ return t('tpl_list').blue_big_bottom; },    horiz:false},
   {name:"blue_big_top",      get label(){ return t('tpl_list').blue_big_top; },       horiz:false},
+  {name:"blue_xl_top",       get label(){ return t('tpl_list').blue_xl_top; },        horiz:false},
+  {name:"blue_xl_art",       get label(){ return t('tpl_list').blue_xl_art; },        horiz:false},
   {name:"red_normal",        get label(){ return t('tpl_list').red_normal; },         horiz:false},
   {name:"red_small_bottom",  get label(){ return t('tpl_list').red_small_bottom; },   horiz:false},
+  {name:"red_xl_text",       get label(){ return t('tpl_list').red_xl_text; },        horiz:false},
+  {name:"red_xl_art",        get label(){ return t('tpl_list').red_xl_art; },         horiz:false},
   {name:"prelude",           get label(){ return t('tpl_list').prelude; },            horiz:true},
   {name:"corporation",       get label(){ return t('tpl_list').corporation; },        horiz:true}
 ];
@@ -101,7 +107,7 @@ function updateTemplateList() {
     a.href = "#";
     a.className = "sb-item";
     a.textContent = tpl.label;
-    (function(tname){ a.onclick = function(){ swapTemplate(tname); return false; }; })(tpl.name);
+    (function(tname){ a.onclick = function(){ swapTemplate(tname); var b0 = aLayers.dragdropdiv0; if (b0) b0._tplManual = true; return false; }; })(tpl.name);
     stpl.appendChild(a);
   }
 }

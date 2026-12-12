@@ -117,12 +117,12 @@
    },
    {
     "calque": {
-     "_autoFull": "Gagnez 1 acier.",
-     "_autoText": "Gagnez 1 acier.",
+     "_autoFull": "(Gagnez 1 acier.)",
+     "_autoText": "(Gagnez 1 acier.)",
      "color": "#000000",
-     "data": "Gagnez 1 acier.",
+     "data": "(Gagnez 1 acier.)",
      "font": "Pagella",
-     "height": 28,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -132,9 +132,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 198,
-     "x": 413,
-     "y": 805
+     "width": 664,
+     "x": 414,
+     "y": 791
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -162,7 +162,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 22,
+     "height": 26,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -172,7 +172,7 @@
      "style": "italic",
      "type": "text",
      "weight": "bold",
-     "width": 600,
+     "width": 664,
      "x": 413,
      "y": 1037
     },
@@ -184,10 +184,10 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 367,
+     "_ax": 375,
      "_ay": 679,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
      "_resSrc": "steel",
      "_sm": {
@@ -196,16 +196,16 @@
       "o": 1797000000007001,
       "row": "pos"
      },
-     "_sw": 92,
+     "_sw": 78,
      "element": "resources/steel",
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 367,
+     "width": 78,
+     "x": 375,
      "y": 679
     },
     "id": "dragdropdiv9",
@@ -276,8 +276,8 @@
      "_appliedPreset": "First Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_sm": {
       "g": "",
       "n": 1,
@@ -286,14 +286,14 @@
      },
      "_tagSrc": true,
      "element": "tags/building",
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 421,
+     "width": 78,
+     "x": 428,
      "y": 753
     },
     "id": "dragdropdiv12",
@@ -333,6 +333,7 @@
      "_ah": 110,
      "_aw": 110,
      "_deco": [],
+     "_nLines": 0,
      "_nNeg": 0,
      "_px": 545,
      "_py": 703,
@@ -465,44 +466,39 @@
     },
     {
      "calque": {
-      "_autoFull": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
-      "_autoText": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+      "_autoFull": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
+      "_autoText": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
       "_flow": {
-       "key": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.|28|4|Pagella|normal|normal|646",
+       "key": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)|27|4|Pagella|normal|normal|664",
        "lines": [
         {
-         "by": 703,
-         "cx": 204,
-         "t": "Gagnez 1 acier, 1"
+         "by": 699,
+         "cx": 206,
+         "t": "(Gagnez 1 acier, 1"
         },
         {
-         "by": 735,
-         "cx": 204,
-         "t": "titane et 1"
+         "by": 730,
+         "cx": 206,
+         "t": "chaleur et 1 titane."
         },
         {
-         "by": 767,
-         "cx": 204,
-         "t": "chaleur. Placez"
+         "by": 761,
+         "cx": 206,
+         "t": "Placez une tuile"
         },
         {
-         "by": 799,
-         "cx": 236,
-         "t": "une tuile Cité. Gagnez"
-        },
-        {
-         "by": 831,
-         "cx": 236,
-         "t": "1 plante."
+         "by": 792,
+         "cx": 232,
+         "t": "Cité. Gagnez 1 plante.)"
         }
        ],
-       "x0": 413,
-       "y0": 703
+       "x0": 414,
+       "y0": 699
       },
       "color": "#000000",
-      "data": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+      "data": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
       "font": "Pagella",
-      "height": 28,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -512,9 +508,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 646,
-      "x": 413,
-      "y": 703
+      "width": 664,
+      "x": 414,
+      "y": 699
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -542,7 +538,7 @@
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 22,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -552,7 +548,7 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 600,
+      "width": 664,
       "x": 413,
       "y": 1037
      },
@@ -564,10 +560,10 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 334,
+      "_ax": 345,
       "_ay": 679,
-      "_defH": 92,
-      "_defW": 92,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "steel",
       "_sm": {
@@ -576,16 +572,16 @@
        "o": 1797000000007001,
        "row": "pos"
       },
-      "_sw": 69,
+      "_sw": 59,
       "element": "resources/steel",
-      "height": 69,
+      "height": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 69,
-      "x": 334,
+      "width": 59,
+      "x": 345,
       "y": 679
      },
      "id": "dragdropdiv9",
@@ -658,26 +654,26 @@
       "_appliedPreset": "First Tag",
       "_ar": 1,
       "_auto": false,
-      "_defH": 92,
-      "_defW": 92,
+      "_defH": 78,
+      "_defW": 78,
       "_sm": {
        "g": "",
        "n": 1,
        "o": 1797000000028004,
        "row": "pos"
       },
-      "_sw": 69,
+      "_sw": 59,
       "_tagSrc": true,
       "element": "tags/building",
-      "height": 69,
+      "height": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 69,
-      "x": 434,
-      "y": 766
+      "width": 59,
+      "x": 438,
+      "y": 763
      },
      "id": "dragdropdiv12",
      "nom": "Construction"
@@ -714,10 +710,11 @@
     },
     {
      "calque": {
-      "_H": 69,
+      "_H": 59,
       "_ah": 110,
       "_aw": 110,
       "_deco": [],
+      "_nLines": 0,
       "_nNeg": 0,
       "_px": 545,
       "_py": 703,
@@ -738,10 +735,10 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 423,
+      "_ax": 424,
       "_ay": 679,
-      "_defH": 92,
-      "_defW": 92,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "heat",
       "_sm": {
@@ -750,16 +747,16 @@
        "o": 1797000000049006,
        "row": "pos"
       },
-      "_sw": 69,
+      "_sw": 59,
       "element": "resources/heat",
-      "height": 69,
+      "height": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 69,
-      "x": 423,
+      "width": 59,
+      "x": 424,
       "y": 679
      },
      "id": "dragdropdiv15",
@@ -933,7 +930,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "10",
-    "description": "Gagnez 1 acier, 1 titane et 1 chaleur. Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",

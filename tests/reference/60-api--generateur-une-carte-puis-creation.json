@@ -1,0 +1,611 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "carte": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 1,
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Min",
+      "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
+      "element": "requisites/min_medium",
+      "height": 60,
+      "locked": true,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 150,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv10",
+     "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.9978991596638656,
+      "_auto": false,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000042002,
+       "row": "pos",
+       "v": 5
+      },
+      "element": "globalparameters/oxygen",
+      "height": 66,
+      "name": "",
+      "obg": false,
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 66,
+      "x": 255,
+      "y": 89
+     },
+     "id": "dragdropdiv11",
+     "nom": "Oxygène"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "21",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "CHANTIER NAVAL",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "_autoText": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "color": "#000000",
+      "data": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 414,
+      "y": 819
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "On recrute",
+      "font": "Pagella",
+      "height": 26,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_auto": false,
+      "_tagSrc": true,
+      "element": "tags/building",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv9",
+     "nom": "Construction"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_autoText": "5%",
+      "color": "#000000",
+      "data": "5%",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 51,
+      "x": 226,
+      "y": 133
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_auto": true,
+      "_ax": 100,
+      "_ay": 680,
+      "_defH": 104,
+      "_defW": 75,
+      "_hidePresetMenu": true,
+      "_resSrc": "card",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000049003,
+       "row": "pos",
+       "sub": "building"
+      },
+      "_sw": 195,
+      "element": "resources/card",
+      "height": 104,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 195,
+      "x": 100,
+      "y": 680
+     },
+     "id": "dragdropdiv13",
+     "nom": "Carte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 315,
+      "_ay": 693,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "steel",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000056004,
+       "row": "pos"
+      },
+      "_sw": 165,
+      "element": "resources/steel",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 165,
+      "x": 315,
+      "y": 693
+     },
+     "id": "dragdropdiv14",
+     "nom": "Acier"
+    },
+    {
+     "calque": {
+      "_H": 78,
+      "_ah": 106,
+      "_auto": true,
+      "_aw": 229,
+      "_ax": 500,
+      "_ay": 679,
+      "_deco": [
+       {
+        "cy": 53,
+        "h": 78,
+        "k": "slash",
+        "w": 29.64,
+        "x": 113.68000000000006
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 500,
+      "_py": 679,
+      "_sid": "pbmxj3ei4fdius",
+      "_slash": "pos",
+      "_splitRel": null,
+      "height": 106,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 229,
+      "x": 500,
+      "y": 679
+     },
+     "id": "dragdropdiv15",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_inReq": false,
+      "_miscReqSrc": "megacredit",
+      "_rx": 23,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei4fdius",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000077006,
+       "psg": "",
+       "row": "pos"
+      },
+      "element": "misc/megacredit",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 523,
+      "y": 693
+     },
+     "id": "dragdropdiv16",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "card",
+      "_rx": 156,
+      "_ry": 17,
+      "_sm": {
+       "g": "pbmxj3ei4fdius",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000091008,
+       "ov": true,
+       "psg": "",
+       "row": "pos"
+      },
+      "element": "resources/card",
+      "height": 72,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 50,
+      "x": 656,
+      "y": 696
+     },
+     "id": "dragdropdiv18",
+     "nom": "Carte"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 12.321428571428571,
+     "big": 0,
+     "cost": 9,
+     "count": 0,
+     "delta": 12,
+     "ecart": -12,
+     "exact": 9.321428571428571,
+     "gain": 15,
+     "gained": 12.321428571428571,
+     "headline": "Valeur 12 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart -12 M€.",
+     "lines": [
+      {
+       "detail": "2 × 2,5",
+       "id": "dragdropdiv13",
+       "key": "card_targeted",
+       "label": "2 cartes avec un badge Construction",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.5,
+       "unknown": false,
+       "v": 5,
+       "vp": false
+      },
+      {
+       "detail": "2 × 2",
+       "id": "dragdropdiv14",
+       "key": "steel",
+       "label": "2 aciers",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2,
+       "unknown": false,
+       "v": 4,
+       "vp": false
+      },
+      {
+       "detail": "1 × 5",
+       "id": "dragdropdiv16",
+       "key": "prod_megacredits",
+       "label": "production de M€ de 1",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
+       "unknown": false,
+       "v": 5,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Construction",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -11.678571428571429,
+     "paid": 24,
+     "price": 24,
+     "redBig": 0,
+     "redReq": 2.678571428571429,
+     "req": {
+      "detail": "5 % d’oxygène : avancement 35,71 % (piste de 0 à 14) × coefficient 50 %",
+      "rate": 0.17857142857142858
+     },
+     "reqCost": {
+      "big": 0,
+      "cost": 9,
+      "eur": 2.678571428571429,
+      "rate": 0.17857142857142858,
+      "value0": 15,
+      "value1": 12.321428571428571,
+      "vp": 0
+     },
+     "reqLabel": "oxygène minimum : coefficient",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 12.321428571428571,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 21,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv13",
+        "key": "card_targeted",
+        "label": "2 cartes avec un badge Construction",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv14",
+        "key": "steel",
+        "label": "2 aciers",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv16",
+        "key": "prod_megacredits",
+        "label": "production de M€ de 1",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": 5,
+       "kind": "oxygen_min",
+       "label": "Nécessite au moins 5% d’oxygène",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "building"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "21",
+    "description": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+    "effects": [],
+    "flavor": "On recrute",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Construction"
+    ],
+    "template": "green_normal",
+    "title": "CHANTIER NAVAL",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "champActif": "inputdata",
+  "contraintes": "Invente une nouvelle carte.\nDescription de la carte voulue (à suivre de près) : un chantier naval\nContraintes :\n- Type : au choix, varie les types\n- Badges : au choix\n- Extension : au choix (toutes les extensions sont permises)\nCartes déjà générées, à ne pas refaire : Chantier naval\nGraine de variété : (hasard)",
+  "fenetreImportOuverte": false,
+  "historique": [
+   {
+    "cout": 21,
+    "demande": "un chantier naval",
+    "titre": "Chantier naval",
+    "verdict": [
+     "ok",
+     "Équilibre parfait"
+    ]
+   }
+  ],
+  "liste": [
+   "11/12/2026 15:40 · « un chantier naval »",
+   "21",
+   "CHANTIER NAVAL",
+   "Verte · Construction",
+   "Équilibre parfait",
+   "Valeur 24 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart 0 M€.",
+   "Prérequis : 5% oxygen",
+   "Piochez 2 cartes Construction et gagnez 2 aciers.",
+   "On recrute.",
+   "Carte proche de la valeur attendue.",
+   "🎨 a comet",
+   "Créer cette carte",
+   "☆ Garder",
+   "Copier le prompt",
+   "🗑"
+  ],
+  "nbRequetes": 1,
+  "statut": [
+   "Carte générée (0.081 $). Clique sur « Créer cette carte » pour la construire dans l’éditeur."
+  ]
+ }
+}

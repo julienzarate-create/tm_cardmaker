@@ -8,8 +8,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ei5lks5mq",
      "_sm": {
       "g": "",
@@ -22,19 +22,19 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
+     "width": 52,
+     "x": 321,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Retirez 1 animal de cette carte pour piocher une carte."
+     "(Action : Retirez 1 animal de cette carte pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -70,8 +70,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ei6680fhp",
      "_sm": {
       "g": "",
@@ -96,7 +96,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -196,7 +196,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -246,7 +246,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -327,8 +327,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ei6rdiusv",
      "_sm": {
       "g": "",
@@ -341,19 +341,19 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Animal, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Animal, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -389,8 +389,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ei7c0x9di",
      "_sm": {
       "g": "",
@@ -411,7 +411,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -599,7 +599,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Animal en votre possession.",
+    "description": "(1 PV par badge Animal en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -642,7 +642,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Animaux au maximum.",
+    "description": "(Vous devez posséder 1 badge Animaux au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -685,7 +685,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Animaux.",
+    "description": "(Nécessite 2 badges Animaux.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -712,8 +712,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -723,17 +723,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Animal en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -769,8 +769,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -780,17 +780,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Animal en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -872,8 +872,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eibtvggnh",
      "_sm": {
       "g": "",
@@ -886,19 +886,19 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 53,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
-     "y": 267
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 building pour piocher une carte."
+     "(Action : Dépensez 1 building pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -934,8 +934,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eicezt1nn",
      "_sm": {
       "g": "",
@@ -960,7 +960,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1060,7 +1060,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1110,7 +1110,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1191,8 +1191,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiczupr0y",
      "_sm": {
       "g": "",
@@ -1213,11 +1213,11 @@
      "type": "block",
      "width": 50,
      "x": 346,
-     "y": 260
+     "y": 258
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Construction, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Construction, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1253,8 +1253,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eidkhzkx0",
      "_sm": {
       "g": "",
@@ -1275,7 +1275,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -1463,7 +1463,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Construction en votre possession.",
+    "description": "(1 PV par badge Construction en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1515,7 +1515,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Construction au maximum.",
+    "description": "(Vous devez posséder 1 badge Construction au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1558,7 +1558,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Construction.",
+    "description": "(Nécessite 2 badges Construction.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1585,8 +1585,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eia2g3oc",
       "n": 1,
@@ -1596,17 +1596,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Construction en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1642,8 +1642,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eian49iv",
       "n": 1,
@@ -1653,17 +1653,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Construction en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1745,8 +1745,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eii1lh0w6",
      "_sm": {
       "g": "",
@@ -1759,19 +1759,19 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 city pour piocher une carte."
+     "(Action : Dépensez 1 city pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1807,8 +1807,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiim39m1e",
      "_sm": {
       "g": "",
@@ -1833,7 +1833,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1933,7 +1933,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1983,7 +1983,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2064,8 +2064,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eij751pmm",
      "_sm": {
       "g": "",
@@ -2078,19 +2078,19 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
-     "y": 257
+     "width": 52,
+     "x": 344,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Cité, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Cité, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2126,8 +2126,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eijsy7bbg",
      "_sm": {
       "g": "",
@@ -2148,7 +2148,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -2336,7 +2336,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Cité en votre possession.",
+    "description": "(1 PV par badge Cité en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2388,7 +2388,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Cité au maximum.",
+    "description": "(Vous devez posséder 1 badge Cité au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2431,7 +2431,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Cité.",
+    "description": "(Nécessite 2 badges Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2458,8 +2458,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eigan417",
       "n": 1,
@@ -2469,17 +2469,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Cité en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2515,8 +2515,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
       "n": 1,
@@ -2526,17 +2526,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Cité en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2618,8 +2618,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eio9jtgin",
      "_sm": {
       "g": "",
@@ -2632,19 +2632,19 @@
       "k": "umxj3eio9jtgin",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 earth pour piocher une carte."
+     "(Action : Dépensez 1 earth pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2680,8 +2680,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiou6hy6h",
      "_sm": {
       "g": "",
@@ -2706,7 +2706,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2806,7 +2806,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2856,7 +2856,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2937,8 +2937,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eipfjswsd",
      "_sm": {
       "g": "",
@@ -2951,19 +2951,19 @@
       "k": "umxj3eipfjswsd",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
-     "y": 257
+     "width": 52,
+     "x": 344,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Terre, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Terre, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2999,8 +2999,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.002202643171806,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiq09bmcr",
      "_sm": {
       "g": "",
@@ -3021,7 +3021,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -3209,7 +3209,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Terre en votre possession.",
+    "description": "(1 PV par badge Terre en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3261,7 +3261,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Terre au maximum.",
+    "description": "(Vous devez posséder 1 badge Terre au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3304,7 +3304,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Terre.",
+    "description": "(Nécessite 2 badges Terre.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3331,8 +3331,8 @@
      "_ar": 1.002202643171806,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eimixa82",
       "n": 1,
@@ -3342,17 +3342,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Terre en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3388,8 +3388,8 @@
      "_ar": 1.002202643171806,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ein3w0r2",
       "n": 1,
@@ -3399,17 +3399,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Terre en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3491,8 +3491,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiuh5l9e4",
      "_sm": {
       "g": "",
@@ -3505,19 +3505,19 @@
       "k": "umxj3eiuh5l9e4",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 event pour piocher une carte."
+     "(Action : Dépensez 1 event pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3553,8 +3553,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiv2tuw8m",
      "_sm": {
       "g": "",
@@ -3579,7 +3579,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3679,7 +3679,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3729,7 +3729,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3810,8 +3810,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eivngt4q5",
      "_sm": {
       "g": "",
@@ -3832,11 +3832,11 @@
      "type": "block",
      "width": 50,
      "x": 346,
-     "y": 258
+     "y": 256
     },
     "description": "",
     "effets": [
-     "Effet : Après avoir joué une carte Événement, gagnez 1 M€."
+     "(Effet : Après avoir joué une carte Événement, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3872,8 +3872,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eiw826o8v",
      "_sm": {
       "g": "",
@@ -3894,7 +3894,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -4082,7 +4082,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Événement en votre possession.",
+    "description": "(1 PV par badge Événement en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4134,7 +4134,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite que vous ayez joué au plus 1 carte Événement.",
+    "description": "(Nécessite que vous ayez joué au plus 1 carte Événement.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4177,7 +4177,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite que vous ayez joué au moins 2 cartes Événements.",
+    "description": "(Nécessite que vous ayez joué au moins 2 cartes Événements.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4204,8 +4204,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eisqxyaa",
       "n": 1,
@@ -4215,17 +4215,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Événement en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4261,8 +4261,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eitbtkny",
       "n": 1,
@@ -4272,17 +4272,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Événement en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4364,8 +4364,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej0ptvmmj",
      "_sm": {
       "g": "",
@@ -4378,19 +4378,19 @@
       "k": "umxj3ej0ptvmmj",
       "s": "L"
      },
-     "height": 53,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
-     "y": 267
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 galactic pour piocher une carte."
+     "(Action : Dépensez 1 galactic pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4426,8 +4426,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej1aufjtc",
      "_sm": {
       "g": "",
@@ -4452,7 +4452,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4552,7 +4552,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4602,7 +4602,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4683,8 +4683,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej1voigwv",
      "_sm": {
       "g": "",
@@ -4705,11 +4705,11 @@
      "type": "block",
      "width": 52,
      "x": 344,
-     "y": 259
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Galactique, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Galactique, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4745,8 +4745,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej2gdpgnd",
      "_sm": {
       "g": "",
@@ -4767,7 +4767,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -4955,7 +4955,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Galactique en votre possession.",
+    "description": "(1 PV par badge Galactique en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5007,7 +5007,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Galactique au maximum.",
+    "description": "(Vous devez posséder 1 badge Galactique au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5050,7 +5050,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Galactique.",
+    "description": "(Nécessite 2 badges Galactique.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5077,8 +5077,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eiyy0t3o",
       "n": 1,
@@ -5088,17 +5088,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Galactique en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5134,8 +5134,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eizjjcbq",
       "n": 1,
@@ -5145,17 +5145,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Galactique en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5237,8 +5237,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej6xplxgp",
      "_sm": {
       "g": "",
@@ -5251,19 +5251,19 @@
       "k": "umxj3ej6xplxgp",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
+     "width": 52,
+     "x": 321,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 infrastructure pour piocher une carte."
+     "(Action : Dépensez 1 infrastructure pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5299,8 +5299,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej7ipvbuf",
      "_sm": {
       "g": "",
@@ -5325,7 +5325,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5425,7 +5425,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5475,7 +5475,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5556,8 +5556,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej83zneun",
      "_sm": {
       "g": "",
@@ -5578,11 +5578,11 @@
      "type": "block",
      "width": 50,
      "x": 346,
-     "y": 257
+     "y": 258
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Infrastructure, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Infrastructure, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5618,8 +5618,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1.0067567567567568,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ej8og6vo2",
      "_sm": {
       "g": "",
@@ -5640,7 +5640,7 @@
      "type": "block",
      "width": 75,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -5828,7 +5828,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Infrastructure en votre possession.",
+    "description": "(1 PV par badge Infrastructure en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5880,7 +5880,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Infrastructure au maximum.",
+    "description": "(Vous devez posséder 1 badge Infrastructure au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5923,7 +5923,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Infrastructure.",
+    "description": "(Nécessite 2 badges Infrastructure.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5950,8 +5950,8 @@
      "_ar": 1.0067567567567568,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ej56l30e",
       "n": 1,
@@ -5961,17 +5961,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 86,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Infrastructure en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6007,8 +6007,8 @@
      "_ar": 1.0067567567567568,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ej5rp2j3",
       "n": 1,
@@ -6018,17 +6018,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 86,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Infrastructure en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6110,8 +6110,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejd5g3swa",
      "_sm": {
       "g": "",
@@ -6124,19 +6124,19 @@
       "k": "umxj3ejd5g3swa",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 jovian pour piocher une carte."
+     "(Action : Dépensez 1 jovian pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6172,8 +6172,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejdq4kld3",
      "_sm": {
       "g": "",
@@ -6198,7 +6198,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6298,7 +6298,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6348,7 +6348,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6429,8 +6429,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejebrobhs",
      "_sm": {
       "g": "",
@@ -6443,19 +6443,19 @@
       "k": "umxj3ejebrobhs",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Jovien, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Jovien, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6491,8 +6491,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejewldgme",
      "_sm": {
       "g": "",
@@ -6513,7 +6513,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -6701,7 +6701,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Jovien en votre possession.",
+    "description": "(1 PV par badge Jovien en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6753,7 +6753,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Jovien au maximum.",
+    "description": "(Vous devez posséder 1 badge Jovien au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6796,7 +6796,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Jovien.",
+    "description": "(Nécessite 2 badges Jovien.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6823,8 +6823,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejbe3iwu",
       "n": 1,
@@ -6834,17 +6834,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Jovien en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6880,8 +6880,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejbz6wb0",
       "n": 1,
@@ -6891,17 +6891,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Jovien en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6983,8 +6983,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejjd7rmx7",
      "_sm": {
       "g": "",
@@ -6997,19 +6997,19 @@
       "k": "umxj3ejjd7rmx7",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 mars pour piocher une carte."
+     "(Action : Dépensez 1 mars pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7045,8 +7045,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejjy9sl7f",
      "_sm": {
       "g": "",
@@ -7071,7 +7071,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7171,7 +7171,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7221,7 +7221,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7302,8 +7302,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejkj0oqf1",
      "_sm": {
       "g": "",
@@ -7316,19 +7316,19 @@
       "k": "umxj3ejkj0oqf1",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
-     "y": 257
+     "width": 52,
+     "x": 344,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Mars, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Mars, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7364,8 +7364,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejl4a091y",
      "_sm": {
       "g": "",
@@ -7386,7 +7386,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -7574,7 +7574,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Mars en votre possession.",
+    "description": "(1 PV par badge Mars en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7626,7 +7626,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Mars au maximum.",
+    "description": "(Vous devez posséder 1 badge Mars au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7669,7 +7669,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Mars.",
+    "description": "(Nécessite 2 badges Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7696,8 +7696,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejhmsyth",
       "n": 1,
@@ -7707,17 +7707,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Mars en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7753,8 +7753,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eji7e0od",
       "n": 1,
@@ -7764,17 +7764,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Mars en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7856,8 +7856,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elm18h3lc",
      "_sm": {
       "g": "",
@@ -7870,19 +7870,19 @@
       "k": "umxj3elm18h3lc",
       "s": "L"
      },
-     "height": 53,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
-     "y": 267
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 mercury pour piocher une carte."
+     "(Action : Dépensez 1 mercury pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7918,8 +7918,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elmmx5e4x",
      "_sm": {
       "g": "",
@@ -7944,7 +7944,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8044,7 +8044,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8094,7 +8094,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8175,8 +8175,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eln7y74ix",
      "_sm": {
       "g": "",
@@ -8189,19 +8189,19 @@
       "k": "umxj3eln7y74ix",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Mercure, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Mercure, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8237,8 +8237,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elnskkha1",
      "_sm": {
       "g": "",
@@ -8259,7 +8259,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -8447,7 +8447,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Mercure en votre possession.",
+    "description": "(1 PV par badge Mercure en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8499,7 +8499,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Mercure au maximum.",
+    "description": "(Vous devez posséder 1 badge Mercure au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8542,7 +8542,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Mercure.",
+    "description": "(Nécessite 2 badges Mercure.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8569,8 +8569,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elkaf257",
       "n": 1,
@@ -8580,17 +8580,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Mercure en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8626,8 +8626,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elkvxp1p",
       "n": 1,
@@ -8637,17 +8637,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Mercure en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8729,8 +8729,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejplyetg4",
      "_sm": {
       "g": "",
@@ -8743,19 +8743,19 @@
       "k": "umxj3ejplyetg4",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
+     "width": 52,
+     "x": 321,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Retirez 1 microbe de cette carte pour piocher une carte."
+     "(Action : Retirez 1 microbe de cette carte pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8791,8 +8791,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejq66xqjn",
      "_sm": {
       "g": "",
@@ -8817,7 +8817,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8917,7 +8917,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8967,7 +8967,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9048,8 +9048,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejqrvd7f5",
      "_sm": {
       "g": "",
@@ -9062,19 +9062,19 @@
       "k": "umxj3ejqrvd7f5",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Microbe, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Microbe, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9110,8 +9110,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejrckyoux",
      "_sm": {
       "g": "",
@@ -9132,7 +9132,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -9320,7 +9320,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Microbe en votre possession.",
+    "description": "(1 PV par badge Microbe en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9363,7 +9363,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Microbes au maximum.",
+    "description": "(Vous devez posséder 1 badge Microbes au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9406,7 +9406,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Microbes.",
+    "description": "(Nécessite 2 badges Microbes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9433,8 +9433,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejnuc0tm",
       "n": 1,
@@ -9444,17 +9444,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Microbe en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9490,8 +9490,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejofvs70",
       "n": 1,
@@ -9501,17 +9501,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Microbe en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9593,8 +9593,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejvt4nndw",
      "_sm": {
       "g": "",
@@ -9607,19 +9607,19 @@
       "k": "umxj3ejvt4nndw",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 moon pour piocher une carte."
+     "(Action : Dépensez 1 moon pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9655,8 +9655,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejweza1hl",
      "_sm": {
       "g": "",
@@ -9681,7 +9681,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9781,7 +9781,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9831,7 +9831,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9912,8 +9912,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejwz3pgan",
      "_sm": {
       "g": "",
@@ -9926,19 +9926,19 @@
       "k": "umxj3ejwz3pgan",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
-     "y": 257
+     "width": 52,
+     "x": 344,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Lune, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Lune, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9974,8 +9974,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ejxkx6a54",
      "_sm": {
       "g": "",
@@ -9996,7 +9996,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -10184,7 +10184,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Lune en votre possession.",
+    "description": "(1 PV par badge Lune en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10236,7 +10236,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Lune au maximum.",
+    "description": "(Vous devez posséder 1 badge Lune au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10279,7 +10279,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Lune.",
+    "description": "(Nécessite 2 badges Lune.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10306,8 +10306,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3eju2c4c6",
       "n": 1,
@@ -10317,17 +10317,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Lune en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10363,8 +10363,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ejunbbd9",
       "n": 1,
@@ -10374,17 +10374,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Lune en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10466,8 +10466,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elftjwezi",
      "_sm": {
       "g": "",
@@ -10480,19 +10480,19 @@
       "k": "umxj3elftjwezi",
       "s": "L"
      },
-     "height": 53,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
-     "y": 267
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 multitag pour piocher une carte."
+     "(Action : Dépensez 1 multitag pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10528,8 +10528,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elgelq7la",
      "_sm": {
       "g": "",
@@ -10554,7 +10554,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10654,7 +10654,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10704,7 +10704,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10785,8 +10785,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elgz8chp5",
      "_sm": {
       "g": "",
@@ -10799,19 +10799,19 @@
       "k": "umxj3elgz8chp5",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge différent, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge différent, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10847,8 +10847,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elhkdo9g8",
      "_sm": {
       "g": "",
@@ -10869,7 +10869,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -11057,7 +11057,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge différent en votre possession.",
+    "description": "(1 PV par badge différent en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11109,7 +11109,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge différent au maximum.",
+    "description": "(Vous devez posséder 1 badge différent au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11152,7 +11152,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges différents.",
+    "description": "(Nécessite 2 badges différents.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11179,8 +11179,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ele2ld5q",
       "n": 1,
@@ -11190,17 +11190,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge différent que vous avez en jeu.",
+    "description": "(Augmentez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11236,8 +11236,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3elenp859",
       "n": 1,
@@ -11247,17 +11247,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge différent que vous avez en jeu.",
+    "description": "(Diminuez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11339,8 +11339,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek21pk8kl",
      "_sm": {
       "g": "",
@@ -11353,19 +11353,19 @@
       "k": "umxj3ek21pk8kl",
       "s": "L"
      },
-     "height": 53,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
+     "width": 74,
+     "x": 280,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 planetary pour piocher une carte."
+     "(Action : Dépensez 1 planetary pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11401,8 +11401,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek2mb1fqr",
      "_sm": {
       "g": "",
@@ -11427,7 +11427,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11527,7 +11527,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11577,7 +11577,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11658,8 +11658,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek3749p2y",
      "_sm": {
       "g": "",
@@ -11680,11 +11680,11 @@
      "type": "block",
      "width": 52,
      "x": 344,
-     "y": 259
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Planétaire, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Planétaire, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11720,8 +11720,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek3sibysq",
      "_sm": {
       "g": "",
@@ -11742,7 +11742,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -11930,7 +11930,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Planétaire en votre possession.",
+    "description": "(1 PV par badge Planétaire en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11982,7 +11982,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Planétaire au maximum.",
+    "description": "(Vous devez posséder 1 badge Planétaire au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12025,7 +12025,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Planétaire.",
+    "description": "(Nécessite 2 badges Planétaire.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12052,8 +12052,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek0at08d",
       "n": 1,
@@ -12063,17 +12063,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Planétaire en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Planétaire en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12109,8 +12109,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek0vfl40",
       "n": 1,
@@ -12120,17 +12120,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Planétaire en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Planétaire en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12212,8 +12212,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek89lqwnv",
      "_sm": {
       "g": "",
@@ -12226,19 +12226,19 @@
       "k": "umxj3ek89lqwnv",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 plante pour piocher une carte."
+     "(Action : Dépensez 1 plante pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12274,8 +12274,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek8up4dp4",
      "_sm": {
       "g": "",
@@ -12300,7 +12300,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12400,7 +12400,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12450,7 +12450,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12531,8 +12531,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ek9fhnx5t",
      "_sm": {
       "g": "",
@@ -12545,19 +12545,19 @@
       "k": "umxj3ek9fhnx5t",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Plante, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Plante, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12593,8 +12593,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eka07jqk6",
      "_sm": {
       "g": "",
@@ -12615,7 +12615,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -12803,7 +12803,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Plante en votre possession.",
+    "description": "(1 PV par badge Plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12855,7 +12855,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Plante au maximum.",
+    "description": "(Vous devez posséder 1 badge Plante au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12898,7 +12898,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Plante.",
+    "description": "(Nécessite 2 badges Plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12925,8 +12925,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek6i4848",
       "n": 1,
@@ -12936,17 +12936,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Plante en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12982,8 +12982,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ek738rm4",
       "n": 1,
@@ -12993,17 +12993,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Plante en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13085,8 +13085,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekehvqua5",
      "_sm": {
       "g": "",
@@ -13099,19 +13099,19 @@
       "k": "umxj3ekehvqua5",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 énergie pour piocher une carte."
+     "(Action : Dépensez 1 énergie pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13147,8 +13147,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekf2tes27",
      "_sm": {
       "g": "",
@@ -13173,7 +13173,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13273,7 +13273,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13323,7 +13323,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13404,8 +13404,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekfnp3j4l",
      "_sm": {
       "g": "",
@@ -13426,11 +13426,11 @@
      "type": "block",
      "width": 50,
      "x": 346,
-     "y": 258
+     "y": 268
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Énergie, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Énergie, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13466,8 +13466,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekg8u7ymp",
      "_sm": {
       "g": "",
@@ -13488,7 +13488,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -13676,7 +13676,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Énergie en votre possession.",
+    "description": "(1 PV par badge Énergie en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13728,7 +13728,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Énergie au maximum.",
+    "description": "(Vous devez posséder 1 badge Énergie au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13771,7 +13771,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Énergie.",
+    "description": "(Nécessite 2 badges Énergie.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13798,8 +13798,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekcq86kx",
       "n": 1,
@@ -13809,17 +13809,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Énergie en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13855,8 +13855,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekdbozsh",
       "n": 1,
@@ -13866,17 +13866,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Énergie en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13958,8 +13958,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekkp4jo75",
      "_sm": {
       "g": "",
@@ -13972,19 +13972,19 @@
       "k": "umxj3ekkp4jo75",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
-     "y": 257
+     "width": 52,
+     "x": 321,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 radioactive pour piocher une carte."
+     "(Action : Dépensez 1 radioactive pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14020,8 +14020,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eklajfliq",
      "_sm": {
       "g": "",
@@ -14046,7 +14046,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14146,7 +14146,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14196,7 +14196,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14277,8 +14277,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eklvngkf4",
      "_sm": {
       "g": "",
@@ -14299,11 +14299,11 @@
      "type": "block",
      "width": 52,
      "x": 344,
-     "y": 259
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Radioactif, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Radioactif, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14339,8 +14339,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekmgzk7re",
      "_sm": {
       "g": "",
@@ -14361,7 +14361,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -14549,7 +14549,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Radioactif en votre possession.",
+    "description": "(1 PV par badge Radioactif en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14601,7 +14601,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Radioactif au maximum.",
+    "description": "(Vous devez posséder 1 badge Radioactif au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14644,7 +14644,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Radioactif.",
+    "description": "(Nécessite 2 badges Radioactif.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14671,8 +14671,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekiyegiy",
       "n": 1,
@@ -14682,17 +14682,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Radioactif en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14728,8 +14728,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekjj5ihp",
       "n": 1,
@@ -14739,17 +14739,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Radioactif en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14831,8 +14831,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekqxfhmex",
      "_sm": {
       "g": "",
@@ -14857,7 +14857,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Retirez 1 ressource Science de cette carte pour piocher une carte."
+     "(Action : Retirez 1 ressource Science de cette carte pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14893,8 +14893,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekri1n0p2",
      "_sm": {
       "g": "",
@@ -14919,7 +14919,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15019,7 +15019,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15069,7 +15069,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15150,8 +15150,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eks32s4ae",
      "_sm": {
       "g": "",
@@ -15164,19 +15164,19 @@
       "k": "umxj3eks32s4ae",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Science, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15212,8 +15212,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3eksotq50r",
      "_sm": {
       "g": "",
@@ -15234,7 +15234,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -15422,7 +15422,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Science en votre possession.",
+    "description": "(1 PV par badge Science en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15465,7 +15465,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Science au maximum.",
+    "description": "(Vous devez posséder 1 badge Science au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15508,7 +15508,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Science.",
+    "description": "(Nécessite 2 badges Science.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15535,8 +15535,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekp6fc1p",
       "n": 1,
@@ -15546,17 +15546,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Science en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15592,8 +15592,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekprqw5r",
       "n": 1,
@@ -15603,17 +15603,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Science en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15695,8 +15695,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekx562kl9",
      "_sm": {
       "g": "",
@@ -15709,19 +15709,19 @@
       "k": "umxj3ekx562kl9",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 68,
-     "x": 291,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 space pour piocher une carte."
+     "(Action : Dépensez 1 space pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15757,8 +15757,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekxqdx0z5",
      "_sm": {
       "g": "",
@@ -15783,7 +15783,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15883,7 +15883,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15933,7 +15933,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16014,8 +16014,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekyba6zol",
      "_sm": {
       "g": "",
@@ -16028,19 +16028,19 @@
       "k": "umxj3ekyba6zol",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Espace, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Espace, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16076,8 +16076,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ekywhmw9i",
      "_sm": {
       "g": "",
@@ -16098,7 +16098,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -16286,7 +16286,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Espace en votre possession.",
+    "description": "(1 PV par badge Espace en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16338,7 +16338,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Espace au maximum.",
+    "description": "(Vous devez posséder 1 badge Espace au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16381,7 +16381,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Espace.",
+    "description": "(Nécessite 2 badges Espace.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16408,8 +16408,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekvez8fo",
       "n": 1,
@@ -16419,17 +16419,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Espace en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16465,8 +16465,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3ekvzssew",
       "n": 1,
@@ -16476,17 +16476,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Espace en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16568,8 +16568,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3el3d742ar",
      "_sm": {
       "g": "",
@@ -16582,19 +16582,19 @@
       "k": "umxj3el3d742ar",
       "s": "L"
      },
-     "height": 68,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 122,
-     "x": 264,
-     "y": 260
+     "width": 74,
+     "x": 280,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 venus pour piocher une carte."
+     "(Action : Dépensez 1 venus pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16630,8 +16630,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3el3ybdkmh",
      "_sm": {
       "g": "",
@@ -16650,13 +16650,13 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 132,
-     "x": 456,
+     "width": 74,
+     "x": 485,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16708,8 +16708,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 258,
-     "x": 568,
+     "width": 172,
+     "x": 611,
      "y": 67
     },
     "description": "",
@@ -16756,7 +16756,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16806,7 +16806,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16887,8 +16887,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3el4jj2x9r",
      "_sm": {
       "g": "",
@@ -16901,19 +16901,19 @@
       "k": "umxj3el4jj2x9r",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 95,
-     "x": 321,
+     "width": 52,
+     "x": 344,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Vénus, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Vénus, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16949,8 +16949,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3el549i9mm",
      "_sm": {
       "g": "",
@@ -16969,9 +16969,9 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 132,
-     "x": 407,
-     "y": 256
+     "width": 74,
+     "x": 436,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -17023,8 +17023,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 617,
-     "x": 389,
+     "width": 356,
+     "x": 520,
      "y": 67
     },
     "description": "",
@@ -17110,8 +17110,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 258,
-     "x": 568,
+     "width": 172,
+     "x": 611,
      "y": 67
     },
     "description": "",
@@ -17149,17 +17149,17 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 45,
+     "height": 67,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 80,
+     "width": 67,
      "x": 658,
-     "y": 923
+     "y": 912
     },
-    "description": "1 PV par badge Vénus en votre possession.",
+    "description": "(1 PV par badge Vénus en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17207,11 +17207,11 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 104,
+     "width": 58,
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Vénus au maximum.",
+    "description": "(Vous devez posséder 1 badge Vénus au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17250,11 +17250,11 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 214,
+     "width": 123,
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Vénus.",
+    "description": "(Nécessite 2 badges Vénus.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17281,8 +17281,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el1mu9vw",
       "n": 1,
@@ -17292,17 +17292,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 152,
-     "x": 361,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Vénus en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17338,8 +17338,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el27ww8r",
       "n": 1,
@@ -17349,17 +17349,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 152,
-     "x": 388,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Vénus en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17409,8 +17409,8 @@
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 251,
-     "x": 572,
+     "width": 164,
+     "x": 615,
      "y": 67
     },
     "description": "",
@@ -17441,8 +17441,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3el9lnbs5s",
      "_sm": {
       "g": "",
@@ -17455,19 +17455,19 @@
       "k": "umxj3el9lnbs5s",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 317,
+     "width": 52,
+     "x": 321,
      "y": 257
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 ressource standard pour piocher une carte."
+     "(Action : Dépensez 1 ressource standard pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17503,8 +17503,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ela6d77vt",
      "_sm": {
       "g": "",
@@ -17529,7 +17529,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17629,7 +17629,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17679,7 +17679,7 @@
      "x": 642,
      "y": 67
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17760,8 +17760,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elarh2tt9",
      "_sm": {
       "g": "",
@@ -17774,19 +17774,19 @@
       "k": "umxj3elarh2tt9",
       "s": "L"
      },
-     "height": 53,
+     "height": 52,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 53,
-     "x": 342,
-     "y": 257
+     "width": 52,
+     "x": 344,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Joker, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Joker, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17822,8 +17822,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3elbc9697y",
      "_sm": {
       "g": "",
@@ -17844,7 +17844,7 @@
      "type": "block",
      "width": 74,
      "x": 436,
-     "y": 256
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -18032,7 +18032,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par badge Joker en votre possession.",
+    "description": "(1 PV par badge Joker en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -18084,7 +18084,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez posséder 1 badge Joker au maximum.",
+    "description": "(Vous devez posséder 1 badge Joker au maximum.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18127,7 +18127,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 badges Joker.",
+    "description": "(Nécessite 2 badges Joker.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18154,8 +18154,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 20,
+     "_rx": 66,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el7uejem",
       "n": 1,
@@ -18165,17 +18165,17 @@
       "row": "pos"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 394,
-     "y": 723
+     "width": 72,
+     "x": 398,
+     "y": 720
     },
-    "description": "Augmentez votre production pour chaque badge Joker en votre possession.",
+    "description": "(Augmentez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -18211,8 +18211,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 20,
+     "_rx": 109,
+     "_ry": 17,
      "_sm": {
       "g": "pbmxj3el8f0g3w",
       "n": 1,
@@ -18222,17 +18222,17 @@
       "row": "neg"
      },
      "_tagSrc": true,
-     "height": 85,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 421,
-     "y": 723
+     "width": 72,
+     "x": 419,
+     "y": 720
     },
-    "description": "Diminuez votre production pour chaque badge Joker en votre possession.",
+    "description": "(Diminuez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {

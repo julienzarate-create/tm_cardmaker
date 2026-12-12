@@ -1404,13 +1404,6 @@
    ],
    [
     "custom_assets",
-    "a#image:custom_assets/1_promo_marker.sb-icon",
-    "Promo Marker",
-    "",
-    ""
-   ],
-   [
-    "custom_assets",
     "a#image:custom_assets/2_ressource_blanc.sb-icon",
     "Ressource Blanc",
     "",
@@ -1620,6 +1613,13 @@
     ""
    ],
    [
+    "icons_extensions",
+    "a#image:icons_extensions/promo.sb-icon",
+    "Promo",
+    "",
+    ""
+   ],
+   [
     "",
     "button.sb-sec-btn",
     "MODÈLES ▼",
@@ -1650,6 +1650,20 @@
    [
     "stpl",
     "a.sb-item",
+    "🟢 Verte Très grand texte",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🟢 Verte Très grande image",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
     "🔵 Bleue Standard",
     "",
     ""
@@ -1671,6 +1685,20 @@
    [
     "stpl",
     "a.sb-item",
+    "🔵 Bleue Grande zone d’actions",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔵 Bleue Très grande image",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
     "🔴 Rouge Standard",
     "",
     ""
@@ -1679,6 +1707,20 @@
     "stpl",
     "a.sb-item",
     "🔴 Rouge Petit bas",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Rouge Très grand texte",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
+    "🔴 Rouge Très grande image",
     "",
     ""
    ],
@@ -1705,6 +1747,20 @@
    ],
    [
     "templates",
+    "a#image:templates/green_xl_text.sb-icon",
+    "Verte Très grand texte",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/green_xl_art.sb-icon",
+    "Verte Très grande image",
+    "",
+    ""
+   ],
+   [
+    "templates",
     "a#image:templates/blue_normal.sb-icon",
     "Carte Bleue",
     "",
@@ -1726,6 +1782,20 @@
    ],
    [
     "templates",
+    "a#image:templates/blue_xl_top.sb-icon",
+    "Bleue Grande zone d’actions",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_xl_art.sb-icon",
+    "Bleue Très grande image",
+    "",
+    ""
+   ],
+   [
+    "templates",
     "a#image:templates/red_normal.sb-icon",
     "Carte Rouge",
     "",
@@ -1735,6 +1805,20 @@
     "templates",
     "a#image:templates/red_small_bottom.sb-icon",
     "Rouge Petit bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_xl_text.sb-icon",
+    "Rouge Très grand texte",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/red_xl_art.sb-icon",
+    "Rouge Très grande image",
     "",
     ""
    ],
@@ -1971,7 +2055,6 @@
    "⚖️ Équilibrage",
    "✍️ Écriture",
    "⚖️ Analyse par Claude≈ 0,12 $",
-   "carte verte (automatique) · calcul local instantané avec le barème, sans frais.",
    "Trop chère",
    "Prix de la carte :",
    "−",

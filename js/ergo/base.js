@@ -21,20 +21,27 @@ function explicitly(fn) { return function () { E._explicit++; try { return fn.ap
 // ---------- Géométrie des modèles (coordonnées de la carte) ----------
 // Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).
 var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
-  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832 };
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
 // Fenêtre transparente de l'illustration [x0, y0, x1, y1].
 var ART = {
   green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
   blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
   red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
+  // Session 6, points 206 et 207 : les 6 modèles « extrêmes » (mêmes pixels que les modèles d'origine, zones déplacées).
+  green_xl_art: [79, 233, 748, 712], green_xl_text: [79, 233, 748, 482], red_xl_art: [79, 237, 750, 738], red_xl_text: [79, 237, 750, 559],
+  blue_xl_top: [77, 608, 748, 915], blue_xl_art: [77, 380, 748, 842],
   prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
 };
 // Zone grise du haut des cartes bleues (action / effet), entre le bandeau de titre et l'illustration.
-var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_big_top: [250, 510] };
-var SIDE_L = 90, SIDE_R = 736;          // bords utiles de la zone de texte
+var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_big_top: [250, 510], blue_xl_top: [250, 600], blue_xl_art: [250, 372] };
+var SIDE_L = 82, SIDE_R = 746;          // bords utiles de la zone de texte (point 205 : toute la zone grise)
+// Session 6, points 200 et 217 : taille imprimée mesurée sur une carte officielle (Station de péage) :
+// une ressource du corps fait 78 px (0,85 × l'ancienne taille 92), une carte 1/3 plus haute, une boîte de production 78.
+var ICON_K = 0.85, BODY_H = 78;
+var TEXT_W = 664;                       // largeur pleine d'un cadre de texte centré en x 413
 var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
 var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
-var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 92;   // badge du corps = hauteur d'une ressource (session 2, point 17)
+var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 78;   // badge du corps = hauteur d'une ressource (session 2, point 17 ; 78 depuis le point 200)
 
 // ---------- Utilitaires ----------
 function ids() { var out = [], k = $("layerlist").children; for (var i = 0; i < k.length; i++) out.push(k[i].id); return out; }
@@ -119,7 +126,7 @@ E.textHasHandles = function (layer) {
 };
 E.setFrame = function (layer, f) {
   var g = layer.role || guessRole(layer);
-  if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 28, même si l'encadré est petit
+  if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit
   layer.width = f.w;
   if (layer.justify === "center") layer.x = Math.round(f.x + f.w / 2); else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;
   var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);

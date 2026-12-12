@@ -139,12 +139,12 @@
     },
     {
      "calque": {
-      "_autoFull": "Gagnez 1 plante.",
-      "_autoText": "Gagnez 1 plante.",
+      "_autoFull": "(Gagnez 1 plante.)",
+      "_autoText": "(Gagnez 1 plante.)",
       "color": "#000000",
-      "data": "Gagnez 1 plante.",
+      "data": "(Gagnez 1 plante.)",
       "font": "Pagella",
-      "height": 28,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -154,9 +154,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 214,
-      "x": 413,
-      "y": 806
+      "width": 664,
+      "x": 414,
+      "y": 791
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -184,7 +184,7 @@
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 22,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -194,7 +194,7 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 600,
+      "width": 664,
       "x": 413,
       "y": 1037
      },
@@ -206,10 +206,10 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 367,
+      "_ax": 375,
       "_ay": 679,
-      "_defH": 92,
-      "_defW": 92,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
       "_sm": {
@@ -218,16 +218,16 @@
        "o": 1797000000007001,
        "row": "pos"
       },
-      "_sw": 92,
+      "_sw": 78,
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 367,
+      "width": 78,
+      "x": 375,
       "y": 679
      },
      "id": "dragdropdiv9",
@@ -317,7 +317,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "10",
-    "description": "Gagnez 1 plante.",
+    "description": "(Gagnez 1 plante.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",
@@ -346,8 +346,10 @@
    "ILLUSTRATIONS",
    "Modèle et qualité des images : ⚙️ Paramètres → Clés API",
    "🎤",
-   "💡 Autres idées ≈ 0,16 $🖌️ Autres styles ≈ 0,080 $",
-   "Environ 0.080 $ pour 4 images (0.020 $ l’une) + quelques centimes de Claude pour les idées.",
+   "💡 1 autre idée ≈ 0,10 $",
+   "💡 4 autres idées ≈ 0,16 $",
+   "🖌️ Autres styles ≈ 0,080 $",
+   "Environ 0.020 $ par image + quelques centimes de Claude pour les idées.",
    "Charte officielle",
    "Idée 1",
    "🎨 Variantes de cette idée ≈ 0,16 $",
@@ -361,6 +363,7 @@
    "Idée 4",
    "🎨 Variantes de cette idée ≈ 0,16 $",
    "Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).",
+   "🖼️ Toutes mes images (1)",
    "4 images prêtes : clique sur celle que tu veux.",
    "Claude : 1 appel(s), 0.081 $ au total (import, équilibrage et écriture)."
   ],
@@ -373,7 +376,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : aucun\nBas de la carte (texte officiel) : Gagnez 1 plante.\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : Charte officielle, Peinture à l’huile épique, SF rétro années 70, Manga / anime. Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : aucun\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nImagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : Charte officielle, Peinture à l’huile épique, SF rétro années 70, Manga / anime. Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. \"fr\" = l’idée en 6 à 12 mots en français. \"prompt\" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.",
          "type": "text"
         }
        ],

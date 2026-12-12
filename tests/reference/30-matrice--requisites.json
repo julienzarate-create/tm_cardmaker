@@ -22,7 +22,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -72,7 +72,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -158,7 +158,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -202,7 +202,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Vous devez posséder 1 plante au maximum. Placez une tuile Cité.",
+    "description": "(Vous devez posséder 1 plante au maximum. Placez une tuile Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -286,7 +286,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -322,7 +322,7 @@
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
      "_px": 424,
-     "_py": 263,
+     "_py": 264,
      "height": 60,
      "locked": true,
      "lockedHeight": true,
@@ -332,7 +332,7 @@
      "type": "block",
      "width": 200,
      "x": 424,
-     "y": 263
+     "y": 264
     },
     "description": "",
     "effets": [],
@@ -732,7 +732,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -782,7 +782,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -868,7 +868,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -912,7 +912,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Nécessite que vous possédiez 1 plante. Placez une tuile Cité.",
+    "description": "(Nécessite que vous possédiez 1 plante. Placez une tuile Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -996,7 +996,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1032,7 +1032,7 @@
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
      "_px": 450,
-     "_py": 263,
+     "_py": 264,
      "height": 60,
      "locked": true,
      "lockedHeight": true,
@@ -1042,7 +1042,7 @@
      "type": "block",
      "width": 147,
      "x": 450,
-     "y": 263
+     "y": 264
     },
     "description": "",
     "effets": [],
@@ -1438,7 +1438,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1484,7 +1484,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1562,7 +1562,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1602,7 +1602,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1683,7 +1683,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1725,7 +1725,7 @@
      "type": "block",
      "width": 21,
      "x": 513,
-     "y": 263
+     "y": 264
     },
     "description": "",
     "effets": [],

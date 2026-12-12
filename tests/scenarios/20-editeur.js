@@ -210,8 +210,19 @@ const S = [
   { nom: 'tous-les-modeles-vides', page: async () => {
     const out = {};
     const liste = [['green_normal'], ['green_normal', { vp: true }], ['green_big_bottom'], ['green_small_bottom'], ['blue_normal'], ['blue_normal', { colon: true }], ['blue_normal', { vp: true }], ['blue_normal', { colon: true, vp: true }],
-      ['blue_big_top', { dual: 'ae' }], ['blue_normal', { dual: 'aa' }], ['blue_big_bottom', { dual: 'ee' }], ['red_normal'], ['red_normal', { vp: true }], ['red_small_bottom'], ['prelude'], ['corporation']];
+      ['blue_big_top', { dual: 'ae' }], ['blue_normal', { dual: 'aa' }], ['blue_big_bottom', { dual: 'ee' }], ['red_normal'], ['red_normal', { vp: true }], ['red_small_bottom'], ['prelude'], ['corporation'], ['green_xl_art'], ['green_xl_text'], ['red_xl_art'], ['red_xl_text'], ['blue_xl_top'], ['blue_xl_art', { colon: true }]];
     for (const p of liste) { await T.demarrer(p[0], p[1]); out[p[0] + (p[1] ? ' ' + JSON.stringify(p[1]) : '')] = T.calques(); }
+    return out;
+  } },
+  // Session 6, point 208 : la taille de la carte exportée ne change jamais (modèles d'origine et 6 nouveaux modèles,
+  // bordure blanche intégrée sans calque en plus).
+  { nom: 'taille-export-tous-les-modeles', page: async () => {
+    const out = {};
+    for (const tpl of Object.keys(megaTemplates)) {
+      await T.demarrer(tpl);
+      const c = document.getElementById('cmcanvas');
+      out[tpl] = { canevas: c.width + ' x ' + c.height, calques: Object.keys(aLayers).length };
+    }
     return out;
   } },
   // Session 4, points 135 et 137 : pioche ciblée (badge Espace) et pioche au badge choisi (Joker en coin).

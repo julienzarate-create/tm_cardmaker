@@ -1,0 +1,69 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "blue_big_bottom": {
+   "calques": 11,
+   "canevas": "826 x 1126"
+  },
+  "blue_big_top": {
+   "calques": 11,
+   "canevas": "826 x 1126"
+  },
+  "blue_normal": {
+   "calques": 11,
+   "canevas": "826 x 1126"
+  },
+  "blue_xl_art": {
+   "calques": 11,
+   "canevas": "826 x 1126"
+  },
+  "blue_xl_top": {
+   "calques": 11,
+   "canevas": "826 x 1126"
+  },
+  "corporation": {
+   "calques": 10,
+   "canevas": "1126 x 826"
+  },
+  "green_big_bottom": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "green_normal": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "green_small_bottom": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "green_xl_art": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "green_xl_text": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "prelude": {
+   "calques": 7,
+   "canevas": "1126 x 826"
+  },
+  "red_normal": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "red_small_bottom": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "red_xl_art": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  },
+  "red_xl_text": {
+   "calques": 9,
+   "canevas": "826 x 1126"
+  }
+ }
+}

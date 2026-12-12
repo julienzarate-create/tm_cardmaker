@@ -1598,7 +1598,7 @@
     {
      "calque": {
       "_appliedPreset": null,
-      "element": "custom_assets/1_promo_marker",
+      "element": "icons_extensions/promo",
       "height": 46,
       "lockedRatio": true,
       "name": "",
@@ -1609,7 +1609,7 @@
       "y": 495
      },
      "id": "dragdropdiv89",
-     "nom": "Promo Marker"
+     "nom": "Promo"
     },
     {
      "calque": {

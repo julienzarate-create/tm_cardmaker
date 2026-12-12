@@ -1,9 +1,13 @@
 "use strict";
 // ---------- Bouton « Harmoniser » (point 12) ----------
 // Sur demande : range et remet à la bonne taille ce qui est sélectionné (ou toute la carte si rien ne l'est),
-// puis replace la description en 28. Les boutons − / + règlent finement la taille des icônes.
+// puis replace la description en 27. Les boutons − / + règlent finement la taille des icônes.
 // Taille officielle d'une icône du corps de carte (mêmes valeurs que quand on l'ajoute à la carte).
 function officialSize(l) {
+  var o = officialSize0(l); if (!o || cat(l) === "tags") return o;
+  return { w: Math.max(4, Math.round(o.w * ICON_K)), h: Math.max(4, Math.round(o.h * ICON_K)) };
+}
+function officialSize0(l) {
   var c = cat(l), s = src(l), b = bl(l) || {};
   if (c === "tags") return { w: TAG_SMALL, h: TAG_SMALL };
   if (b.defW && b.defH) return { w: b.defW, h: b.defH };
@@ -28,7 +32,7 @@ function harmoTargets() {
 }
 // Session 5, point 170 : toutes les tuiles d'une même carte ont la même taille (rangées du haut ET corps), à chaque
 // « Harmoniser » et à chaque version. La plus petite taille l'emporte : les autres icônes rapetissent si besoin.
-function tileStdOf(l) { var o = officialSize(l); return l.height * 142 / (o ? o.h : 142); }
+function tileStdOf(l) { return l.height / tileOfficialF(l); }
 function topTiles() { var out = []; topRows().forEach(function (rw) { rw.left.concat(rw.right).forEach(function (l) { if (l && l.type === "block" && cat(l) === "tiles" && !(l._sm && l._sm.g)) out.push(l); }); }); return out; }
 function bodyTiles() { return bodyIconIds().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "tiles"; }); }
 function unifyTiles(r) {
@@ -75,11 +79,57 @@ function orderBody(list) {
   flush();
   out.forEach(function (l, i) { l._ord = i; });
 }
+// ---------- Session 6, points 206 et 207 : « Harmoniser » choisit le modèle selon le contenu ----------
+// La plus grande illustration possible tant que les icônes et la description tiennent dans la zone grise.
+// Un modèle choisi à la main dans la liste « Modèle » n'est plus changé (jusqu'à la prochaine nouvelle carte).
+var TPL_FAM = {
+  green: ["green_xl_art", "green_small_bottom", "green_normal", "green_big_bottom", "green_xl_text"],
+  red: ["red_xl_art", "red_small_bottom", "red_normal", "red_xl_text"],
+  blue: ["blue_xl_art", "blue_normal", "blue_big_bottom"]
+};
+function realDescription() {
+  var r = roles(), d = r.description ? L(r.description) : null; if (!d) return null;
+  var t0 = String(d.data || "").trim();
+  if (!t0 || DESC_PLACEHOLDERS.indexOf(t0) >= 0 || knownTexts("description").indexOf(t0) >= 0) return null;
+  return d;
+}
+function neededBodyH() {
+  var icons = bodyIconIds(), u = icons.length ? unionRect(icons) : null, f = bodyF() || 1;
+  var ih = u ? Math.min(260, (u.y1 - u.y) / f) : 0;
+  var d = realDescription(), dh = 0;
+  if (d) {
+    var probe = { data: d.data, font: d.font, style: d.style, weight: d.weight, height: DESC_H, lineSpace: 4, width: vpLayer() ? TEXT_W - 150 : TEXT_W, justify: "center" };
+    dh = countLines(probe) * (DESC_H + 4);
+  }
+  return ih + (ih && dh ? 14 : 0) + dh + 34;
+}
+E.autoTemplate = function () {
+  var b = aLayers.dragdropdiv0, tpl = E.templateName();
+  if (!vertical() || (b && b._tplManual) || typeof swapTemplate !== "function") return false;
+  var fam = tpl.split("_")[0], list = TPL_FAM[fam]; if (!list) return false;
+  var pick = null;
+  if (fam === "blue") {
+    var nRows = topRows().length, bottom = bodyIconIds().length || realDescription();
+    if (!bottom) pick = "blue_xl_top";
+    else if (nRows >= 2) pick = "blue_big_top";
+  }
+  if (!pick) {
+    var need = neededBodyH(), lim = 1000;
+    for (var i = 0; i < list.length && !pick; i++) if (lim - (BODY_TOP[list[i]] + 42) >= need) pick = list[i];
+    if (!pick) pick = list[list.length - 1];
+  }
+  if (!pick || pick === tpl || !megaTemplates[pick]) return false;
+  swapTemplate(pick);
+  if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tplManual;
+  return true;
+};
 E.harmonize = function (delta) {
-  ids().forEach(function (id) { var l = L(id); if (l) { delete l._gW; delete l._gH; } });
-  if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tileStd;
   if (!vertical()) { toast("L’harmonisation automatique marche sur les cartes verticales."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
+  if (whole && !delta) { try { if (E.autoTemplate()) r = roles(); } catch (e) { console.warn(e); } }
+  // Point 217 : seul « Harmoniser » reprend les tailles réglées à la main (toute la carte, ou la sélection).
+  ids().forEach(function (id) { var l = L(id); if (l && (whole || sel.indexOf(id) >= 0)) { delete l._gW; delete l._gH; } });
+  if (aLayers.dragdropdiv0 && whole) delete aLayers.dragdropdiv0._tileStd;
   var f = delta ? (delta > 0 ? 1.1 : 1 / 1.1) : 1;
   // 1) Rangées d'action / d'effet.
   var rows = topRows(), touched = [];
@@ -97,7 +147,7 @@ E.harmonize = function (delta) {
   if (whole) orderBody(bodyIconIds());
   body.forEach(function (id) {
     var l = L(id);
-    if (l.type === "production") { l._manual = false; l._uf = delta ? Math.max(0.5, Math.min(1.4, (l._uf || 1) * f)) : 1; l._H = Math.round(92 * l._uf); arrangeProd(l); }
+    if (l.type === "production") { l._manual = false; l._uf = delta ? Math.max(0.5, Math.min(1.4, (l._uf || 1) * f)) : 1; l._H = Math.round(BODY_H * l._uf); arrangeProd(l); }
     else {
       var n = delta ? natSize(l) : (officialSize(l) || natSize(l)); if (delta) { n = { w: Math.round(n.w * f), h: Math.round(n.h * f) }; }
       l._defW = n.w; l._defH = n.h; delete l._natW; delete l._natH;
@@ -109,7 +159,7 @@ E.harmonize = function (delta) {
   followAsterisks();
   // Point 184 : l'ordre a pu changer (dépense avant gain) : le texte écrit tout seul suit.
   try { E.refreshTexts(); } catch (e) {}
-  // 3) Description en 28, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
+  // 3) Description en 27, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
   if (r.description) harmoDescription(L(r.description), r.description);
   else {
     // Sans description : les icônes rapetissent jusqu'à tenir dans la carte (point 81).
@@ -119,6 +169,8 @@ E.harmonize = function (delta) {
   unifyTiles(r);
   // Textes d'action / d'effet dans un cadre réglé à la main : le cadre se recentre sous sa rangée (point 8).
   if (whole) effectTexts().forEach(function (t2) { if (t2._frame) centerFrameAt(t2, 413, null); });
+  // Session 6, point 199 : le texte d'ambiance revient à sa taille officielle (26).
+  if (whole && r.flavor && L(r.flavor) && !L(r.flavor)._frame) L(r.flavor).height = FLAVOR_H;
   arrangeReq(); E.layoutFlavor();
   drawProject(); saveToHistory(); updateHarmoLabel();
   if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." : "Sélection harmonisée."));
@@ -199,12 +251,34 @@ function fitImage(l) {
   return true;
 }
 E.zoomImage = zoomImage; E.fitImage = fitImage;
+// Session 6, point 201 : molette = zoom de l'illustration, seulement si elle est sélectionnée (cadre orange) ET que la souris
+// est dessus. Le point sous la souris reste en place. Sinon la molette fait défiler la page comme d'habitude.
+(function () {
+  var timer = null;
+  function wire() {
+    var c = document.getElementById("cmcanvas"); if (!c) { setTimeout(wire, 300); return; }
+    c.addEventListener("wheel", function (ev) {
+      var img = selectedImage(); if (!img || !ev.deltaY) return;
+      var r = c.getBoundingClientRect(), px = (ev.clientX - r.left) * c.width / r.width, py = (ev.clientY - r.top) * c.height / r.height;
+      if (px < img.x || px > img.x + img.width || py < img.y || py > img.y + img.height) return;
+      ev.preventDefault();
+      var f = ev.deltaY < 0 ? 1.05 : 1 / 1.05;
+      var w = Math.max(20, Math.round(img.width * f)), h = Math.max(20, Math.round(img.height * f));
+      if (w === 20 || h === 20) return;
+      img.x = Math.round(px - (px - img.x) * w / img.width); img.y = Math.round(py - (py - img.y) * h / img.height);
+      img.width = w; img.height = h;
+      drawProject();
+      clearTimeout(timer); timer = setTimeout(function () { try { saveToHistory(); } catch (e) {} }, 400);
+    }, { passive: false });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+})();
 function buildHarmoBar() {
   if ($("harmo-bar")) return;
   var bar = document.createElement("div"); bar.id = "harmo-bar";
   bar.addEventListener("mousedown", function (e) { e.stopPropagation(); });
   function b(txt, title, fn) { var x = document.createElement("button"); x.type = "button"; x.textContent = txt; x.title = title; x.onclick = function (e) { e.stopPropagation(); fn(); }; bar.appendChild(x); return x; }
-  b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 28.", function () { E.harmonize(0); });
+  b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); });
   b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); });
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
   b("▶", "Version suivante de la mise en page (équilibrée, grandes icônes, icônes à gauche, une seule ligne, compacte)", function () { E.harmoVersion(1); });

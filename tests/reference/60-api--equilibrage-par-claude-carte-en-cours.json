@@ -16,14 +16,14 @@
        "content": [
         {
          "source": {
-          "data": "(image 124340 car., sha256 df11d192ec11b666)",
+          "data": "(image 111660 car., sha256 34acf2a03e6b16ef)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
          "type": "image"
         },
         {
-         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 21 » à x=118, y=147 (taille 66)\n- Texte « COMÈTE » à x=413, y=214 (taille 46)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « Augmentez la température de 1. Placez une tuile Océan. » à x=413, y=910 (taille 28)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 22)\n- Icône globalparameters/temperature à x=321, y=734, 42×141, quantité 1\n- Icône tiles/ocean à x=383, y=733, 123×142, quantité 1",
+         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 21 » à x=118, y=147 (taille 66)\n- Texte « COMÈTE » à x=413, y=214 (taille 46)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez la température de 1. Placez une tuile Océan.) » à x=414, y=888 (taille 27)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 26)\n- Icône globalparameters/temperature à x=334, y=734, 36×120, quantité 1\n- Icône tiles/ocean à x=390, y=733, 105×121, quantité 1",
          "type": "text"
         },
         {
@@ -571,6 +571,7 @@
    "RÉDUCTIONS",
    "Grosse carte",
    "10 % → −3",
+   "coût imprimé de 20 à 29 M€",
    "Valeur de la carte",
    "24 M€",
    "Analyse de Claude (joueur expert)",

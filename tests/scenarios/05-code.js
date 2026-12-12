@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const analyse = require('../outils/analyse-js.js'), version = require('../outils/version.js');
 
 // Noms fournis par le navigateur (ou par JavaScript) que le site utilise.
-const NAVIGATEUR = ('window document localStorage navigator location console alert confirm prompt fetch setTimeout clearTimeout setInterval clearInterval ' +
+const NAVIGATEUR = ('window document MutationObserver localStorage navigator location console alert confirm prompt fetch setTimeout clearTimeout setInterval clearInterval ' +
   'requestAnimationFrame getComputedStyle Image FileReader Blob URL AbortController FontFace Event MouseEvent CustomEvent DragEvent indexedDB ClipboardItem performance ' +
   'Object Array String Number Boolean Math JSON Date RegExp Error Promise Set Map parseInt parseFloat isNaN isFinite undefined NaN Infinity ' +
   'encodeURIComponent decodeURIComponent atob btoa Uint8Array Uint8ClampedArray TextEncoder TextDecoder Storage unescape arguments ' +
@@ -46,6 +46,15 @@ module.exports = [
     };
   } },
 
+  // Session 6, point 208 : les images des modèles gardent leur taille (1703 × 2319 en vertical, 1126 × 826 en horizontal).
+  { nom: 'taille-des-images-de-modeles', noeud: async () => {
+    const out = {};
+    fs.readdirSync(path.join(version.RACINE, 'templates')).filter(f => /\.png$/.test(f)).sort().forEach(f => {
+      const b = fs.readFileSync(path.join(version.RACINE, 'templates', f));
+      out[f] = b.readUInt32BE(16) + ' x ' + b.readUInt32BE(20);
+    });
+    return out;
+  } },
   { nom: 'noms-en-double-ou-inconnus', noeud: async () => {
     const html = fs.readFileSync(version.PAGE, 'utf8');
     const appeles = version.fichiers(html), js = appeles.filter(f => /\.js$/.test(f));

@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Description réduite de 3 px pour que tout tienne sans superposition Pense à ajouter l’illustration générée avec le prompt.",
+  "bandeau": "Carte importée. Description réduite de 1 px pour que tout tienne sans superposition Pense à ajouter l’illustration générée avec le prompt.",
   "champs": {
    "champ3": true,
    "imp-art": "painted science-fiction illustration",
@@ -136,7 +136,7 @@
       "color": "#000000",
       "data": "Requiert 13% d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
       "font": "Pagella",
-      "height": 25,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -146,9 +146,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 266,
-      "x": 397,
-      "y": 843
+      "width": 274,
+      "x": 393,
+      "y": 844
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -174,7 +174,7 @@
       "color": "#000000",
       "data": "Action : Ajoutez 1 animal sur cette carte.",
       "font": "Pagella",
-      "height": 25,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -184,7 +184,7 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 640,
+      "width": 664,
       "x": 413,
       "y": 360
      },
@@ -203,7 +203,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 169,
+      "x": 160,
       "y": 1012
      },
      "id": "dragdropdiv9",
@@ -214,7 +214,7 @@
       "color": "#000000",
       "data": "Cui-cui !",
       "font": "Pagella",
-      "height": 22,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -224,8 +224,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 469,
-      "x": 335,
+      "width": 487,
+      "x": 326,
       "y": 1037
      },
      "id": "dragdropdiv10",
@@ -274,8 +274,8 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 152,
-      "x": 90,
-      "y": 878
+      "x": 82,
+      "y": 881
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -293,8 +293,8 @@
       "type": "text",
       "weight": "normal",
       "width": 12,
-      "x": 109,
-      "y": 918
+      "x": 101,
+      "y": 921
      },
      "id": "dragdropdiv14",
      "nom": "Texte:-"
@@ -312,8 +312,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 46,
-      "x": 129,
-      "y": 886
+      "x": 121,
+      "y": 889
      },
      "id": "dragdropdiv15",
      "nom": "Plante"
@@ -331,8 +331,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 46,
-      "x": 182,
-      "y": 886
+      "x": 174,
+      "y": 889
      },
      "id": "dragdropdiv16",
      "nom": "Plante"
@@ -629,6 +629,12 @@
    "Rouge, petit bas",
    "Prélude",
    "Corporation",
+   "Verte, très grand texte",
+   "Verte, très grande image",
+   "Rouge, très grand texte",
+   "Rouge, très grande image",
+   "Bleue, grande zone d’actions",
+   "Bleue, très grande image",
    "Coût",
    "Titre nom officiel VF",
    "Birds",

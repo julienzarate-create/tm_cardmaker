@@ -55,7 +55,7 @@ var TMCost = {
   NOMS: { import: 'Import d’une carte', equilibrage: 'Analyse d’équilibrage (Claude)', generateur: 'Générateur de cartes', titres: 'Titres', ambiance: 'Textes d’ambiance',
     verification: 'Vérification titre / texte', idees: 'Idées d’illustrations', images: 'Illustrations (OpenAI)', autre: 'Autre' },
   // Estimation par défaut d'un clic (en $), utilisée tant qu'il n'y a pas d'historique pour ce bouton.
-  DEFAUT: { import: 0.08, equilibrage: 0.12, generateur: 0.25, titres: 0.03, ambiance: 0.02, verification: 0.02, idees: 0.02, images: 0.02 },
+  DEFAUT: { import: 0.08, equilibrage: 0.12, generateur: 0.1, titres: 0.03, ambiance: 0.02, verification: 0.02, idees: 0.02, images: 0.02 },
   liste: function () { try { var l = JSON.parse(localStorage.getItem(TMCost.LS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
   noter: function (genre, usd, n) {
     if (!(usd >= 0)) return;

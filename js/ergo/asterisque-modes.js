@@ -311,12 +311,12 @@ function updateAstMenu() {
 
 // ---------- Rangées d'action / d'effet des cartes bleues : centrées automatiquement (points 10 et 11) ----------
 // Toute la rangée [coût] [flèche ou deux-points] [gain] est centrée sur la carte, comme sur les vraies cartes ;
-// le texte d'action / d'effet reste en 28 et passe dessous ; s'il manque de la place, icônes ET texte rapetissent un peu.
+// le texte d'action / d'effet reste en 27 et passe dessous ; s'il manque de la place, icônes ET texte rapetissent un peu.
 // Session 2, point 55 : d'abord les icônes jusqu'à 75 %, puis l'interligne 4 -> 0, puis le texte jusqu'à 22 avec les icônes jusqu'à 60 %.
-var TOP_STEPS = [[1, 28, 4], [0.92, 28, 4], [0.85, 28, 4], [0.8, 28, 4], [0.75, 28, 4], [0.75, 28, 2], [0.75, 28, 0], [0.72, 27, 0], [0.7, 26, 0],
+var TOP_STEPS = [[1, 27, 4], [0.92, 27, 4], [0.85, 27, 4], [0.8, 27, 4], [0.75, 27, 4], [0.75, 27, 2], [0.75, 27, 0], [0.7, 26, 0],
   [0.67, 25, 0], [0.65, 24, 0], [0.62, 23, 0], [0.6, 22, 0], [0.55, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
 // Version « Grandes icônes » des rangées du haut : le texte rapetisse avant les icônes (point 70).
-var TOP_STEPS_BIG = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
+var TOP_STEPS_BIG = [[1, 27, 4], [1, 27, 2], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
   [0.8, 22, 0], [0.75, 22, 0], [0.7, 22, 0], [0.6, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
 function topRowOf(l) { var rows = topRows(); for (var i = 0; i < rows.length; i++) if (rows[i].left.indexOf(l) >= 0 || rows[i].right.indexOf(l) >= 0) return rows[i]; return null; }
 function topTextFor(rows) {
@@ -338,7 +338,7 @@ function hasPlus(l) { return !!(l && ((l._sm && l._sm.pos) || (l.type === "produ
 // Session 5, point 170 : une tuile a les proportions officielles (142 pour une ressource de 92, soit ×1,54) aussi dans
 // les rangées du haut, et toutes les tuiles d'une carte ont la même taille (plafond _tileStd posé par « Harmoniser »).
 var TILE_STD = 142 / 92;
-function tileOfficialF(l) { var o = typeof officialSize === "function" ? officialSize(l) : null; return o ? o.h / 142 : 1; }
+function tileOfficialF(l) { var o = typeof officialSize0 === "function" ? officialSize0(l) : null; return o ? o.h / 142 : 1; }
 function topTileH(l, H) {
   var b = aLayers.dragdropdiv0, std = H * TILE_STD;
   if (b && b._tileStd) std = Math.min(std, b._tileStd);
@@ -359,6 +359,7 @@ E.layoutTopRows = function () {
     rows.forEach(function (rw) {
       rw.left.concat(rw.right).forEach(function (l) {
         if (l.type === "production") { if (l._H !== H) { l._H = H; arrangeProd(l); } }
+        else if (l._gW && l._gH) { l.height = l._gH; l.width = l._sm ? smartWidth(l) : l._gW; }   // taille réglée à la main (point 217)
         else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
         else if (isBarG(l)) { l.height = Math.round(H * 0.75); l.width = Math.max(4, Math.round(l.height * 17 / 69)); }
         else if (cat(l) === "tiles") { ensureSm(l); l.height = topTileH(l, H); l.width = smartWidth(l); }
@@ -446,7 +447,7 @@ E.layoutTopRows = function () {
       if (t2._frame) { fitFrame(t2); return; }   // encadré réglé à la main : limite stricte, le texte coule dedans (point 58)
       var next = rows[i + 1], limit = next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
-      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = 640; delete t2._flow;
+      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = TEXT_W; delete t2._flow;
       var top = rowBottom + 6;
       t2.y = Math.round(top + t2.height * 0.75);
       var b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2);

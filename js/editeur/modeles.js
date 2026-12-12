@@ -218,12 +218,16 @@ function applyTemplateLocks(templateName, keepUser) {
     // Rouges : idem
     red_normal:        function(lyr) { return _isCardDescription(lyr); },
     red_small_bottom:  function(lyr) { return _isCardDescription(lyr); },
+    green_xl_art: function(lyr) { return _isCardDescription(lyr); }, green_xl_text: function(lyr) { return _isCardDescription(lyr); },
+    red_xl_art: function(lyr) { return _isCardDescription(lyr); }, red_xl_text: function(lyr) { return _isCardDescription(lyr); },
     // Prélude : seul Card description déverrouillé
     prelude:           function(lyr) { return _isCardDescription(lyr); },
     // Bleues : Card description + flèche Action + texte effet/action
     blue_normal:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_bottom:   function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_top:      function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
+    blue_xl_top:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
+    blue_xl_art:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     // Corporation : Card description + Support badge + Boîte d'effets + Effet fond + E F F E C T
     corporation:       function(lyr) { return _isCardDescription(lyr) || _isBlock(lyr, "misc/corp_tag_holder") || lyr.type === "effect" || _isBlock(lyr, "misc/effect") || _isEffectText(lyr); },
   };

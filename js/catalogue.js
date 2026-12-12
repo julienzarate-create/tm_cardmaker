@@ -36,11 +36,17 @@ var CATALOGUE = [
   {putUnder:"templates", src:"green_normal", fr:"Carte Verte"},
   {putUnder:"templates", src:"green_small_bottom", fr:"Verte Petit bas"},
   {putUnder:"templates", src:"green_big_bottom", fr:"Verte Grand bas"},
+  {putUnder:"templates", src:"green_xl_text", fr:"Verte Très grand texte"},
+  {putUnder:"templates", src:"green_xl_art", fr:"Verte Très grande image"},
   {putUnder:"templates", src:"blue_normal", fr:"Carte Bleue"},
   {putUnder:"templates", src:"blue_big_bottom", fr:"Bleue Grand bas"},
   {putUnder:"templates", src:"blue_big_top", fr:"Bleue Grand haut"},
+  {putUnder:"templates", src:"blue_xl_top", fr:"Bleue Grande zone d’actions"},
+  {putUnder:"templates", src:"blue_xl_art", fr:"Bleue Très grande image"},
   {putUnder:"templates", src:"red_normal", fr:"Carte Rouge"},
   {putUnder:"templates", src:"red_small_bottom", fr:"Rouge Petit bas"},
+  {putUnder:"templates", src:"red_xl_text", fr:"Rouge Très grand texte"},
+  {putUnder:"templates", src:"red_xl_art", fr:"Rouge Très grande image"},
   {putUnder:"templates", src:"prelude", fr:"Prélude"},
   {putUnder:"templates", src:"corporation", fr:"Corporation"},
 
@@ -208,7 +214,6 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"projet_standars", text:"Proj. Standard", caW:300, caH:81},
   {putUnder:"custom_assets", src:"sanctuaire", text:"Sanctuaire", caW:130, caH:142, hidden:true},
   {putUnder:"custom_assets", src:"wilderness1", text:"Wilderness", caW:130, caH:130},
-  {putUnder:"custom_assets", src:"1_promo_marker", text:"Promo Marker", caW:35, caH:35, caFixedPos:true, caX:56, caY:869},
   {putUnder:"custom_assets", src:"2_ressource_blanc", text:"Ressource Blanc", caW:150, caH:101},
   {putUnder:"custom_assets", src:"25ab", text:"25ab", caW:150, caH:150},
   {putUnder:"custom_assets", src:"cadre", text:"Cadre", caFullCanvas:true},
@@ -240,7 +245,9 @@ var CATALOGUE = [
   {putUnder:"icons_extensions", src:"20_turmoil", text:"Turmoil 2"},
   {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1055, w:40}},
   {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter"},
-  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}}
+  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}},
+  // Session 6, point 209 : ancien « Promo Marker » des assets perso (même taille, même place).
+  {putUnder:"icons_extensions", src:"promo", text:"Promo", extPos:{x:56, y:869, w:35}}
 ];
 
 // ---------- Lecture du catalogue ----------
@@ -280,8 +287,8 @@ var Catalogue = (function () {
 })();
 
 // ---------- Compatibilité avec les anciens projets ----------
-// Clé renommée → nouvelle clé (vide pour l'instant). Ex. : "resources/data": "resources/donnee".
-var ANCIENNES_CLES = {};
+// Clé renommée → nouvelle clé. Ex. : "resources/data": "resources/donnee".
+var ANCIENNES_CLES = { "custom_assets/1_promo_marker": "icons_extensions/promo" };
 // Jusqu'en décembre 2026, les projets enregistraient chaque élément par son numéro dans la liste de l'époque.
 // Cette liste figée (numéro → clé) permet de rouvrir ces projets. NE JAMAIS LA MODIFIER, ne rien y ajouter.
 var ANCIENS_NUMEROS = [
