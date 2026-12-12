@@ -494,8 +494,15 @@
    ],
    [
     "resources",
+    "a#image:resources/wild_standard.sb-icon",
+    "Ressource standard",
+    "",
+    ""
+   ],
+   [
+    "resources",
     "a#sbowner-res_special.sb-icon.sb-text-owner",
-    "Ressources spéciales 11 éléments ▼",
+    "Ressources spéciales 26 éléments ▼",
     "Ressources spéciales",
     ""
    ],
@@ -587,6 +594,111 @@
     "sbfolder-res_special",
     "a#image:resources/diplomatie.sb-icon",
     "Diplomatie",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/activist.sb-icon",
+    "Activiste",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/agenda.sb-icon",
+    "Agenda",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/camp.sb-icon",
+    "Camp",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/clone.sb-icon",
+    "Clone",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/director.sb-icon",
+    "Directeur",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/journalism.sb-icon",
+    "Journalisme",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/seed.sb-icon",
+    "Graine",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/specialized_robot.sb-icon",
+    "Robot spécialisé",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/supply_chain.sb-icon",
+    "Chaîne d’approvisionnement",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/tool.sb-icon",
+    "Outil",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/venusian_habitat.sb-icon",
+    "Habitat vénusien",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/ware.sb-icon",
+    "Article",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/one.sb-icon",
+    "Un",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/policy.sb-icon",
+    "Politique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/handicap.sb-icon",
+    "Handicap",
     "",
     ""
    ],
@@ -706,6 +818,34 @@
     "misc",
     "a#image:misc/generation.sb-icon",
     "Génération",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/shield.sb-icon",
+    "Bouclier",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/first_player.sb-icon",
+    "Premier joueur",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/checkmark.sb-icon",
+    "Coche",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:misc/circle_checkmark.sb-icon",
+    "Coche cerclée",
     "",
     ""
    ],
@@ -1676,6 +1816,153 @@
     ""
    ],
    [
+    "icons_extensions",
+    "a#sbowner-ext_officielles.sb-icon.sb-text-owner",
+    "Icônes officielles18 éléments ▼",
+    "Icônes officielles",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "div#sbfolder-ext_officielles.sb-folder",
+    "Icônes officiellesAgendas (officielle)Arès (officielle)PDG (officielle)Colonies ",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "div.sb-folder-title",
+    "Icônes officielles",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_agendas.sb-icon",
+    "Agendas (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_ares.sb-icon",
+    "Arès (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_ceo.sb-icon",
+    "PDG (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_colonies.sb-icon",
+    "Colonies (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_community.sb-icon",
+    "Communauté (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_corporateEra.sb-icon",
+    "Ère des corporations (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_deltaProject.sb-icon",
+    "Delta Project (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_escapeVelocity.sb-icon",
+    "Vitesse de libération (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_extras.sb-icon",
+    "Extras (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_pathfinders.sb-icon",
+    "Pathfinders (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_prelude.sb-icon",
+    "Prélude (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_prelude2.sb-icon",
+    "Prélude 2 (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_promo.sb-icon",
+    "Promo (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_starwars.sb-icon",
+    "Star Wars (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_themoon.sb-icon",
+    "La Lune (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_turmoil.sb-icon",
+    "Turmoil (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_underworld.sb-icon",
+    "Underworld (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_officielles",
+    "a#image:icons_extensions/off_venus.sb-icon",
+    "Vénus (officielle)",
+    "",
+    ""
+   ],
+   [
     "",
     "button.sb-sec-btn",
     "MODÈLES ▼",
@@ -1977,8 +2264,9 @@
    "Astéroïde",
    "Chasseur",
    "Joker",
+   "Ressource standard",
    "Ressources spéciales",
-   "11 éléments ▼",
+   "26 éléments ▼",
    "DIVERS",
    "▼",
    "Action",
@@ -1996,6 +2284,10 @@
    "Récompense",
    "Projets standards",
    "Génération",
+   "Bouclier",
+   "Premier joueur",
+   "Coche",
+   "Coche cerclée",
    "Boîte effet",
    "TUILES",
    "▼",

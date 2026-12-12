@@ -306,6 +306,17 @@ var GEN_PER = " pour chaque génération jouée, y compris celle-ci";
 // « un badge Microbes », « un badge Animaux ».
 var REQ_TAG = { microbe: "Microbes", animal: "Animaux" };
 function reqTagName(s) { return REQ_TAG[s] || tagName(s); }
+// Session 8, point 253 (validé par Julien) : prérequis de NT par rapport aux autres joueurs. Encadré jaune = minimum,
+// rouge = maximum. Vocabulaire officiel (Turmoil, politique des Rouges) : « le joueur avec le plus faible NT ».
+var TR_REFS = [["", "un nombre"], ["top", "le plus fort NT"], ["bottom", "le plus faible NT"], ["gapTop", "écart avec le plus fort NT"], ["gapBottom", "écart avec le plus faible NT"], ["each", "écart avec chaque autre joueur"]];
+function trRefSentence(r, n, isMax) {
+  var N = n + " NT";
+  if (r === "top") return isMax ? "Nécessite de ne pas avoir le plus fort NT" : "Nécessite d’avoir le plus fort NT";
+  if (r === "bottom") return isMax ? "Nécessite d’avoir le plus faible NT" : "Nécessite de ne pas avoir le plus faible NT";
+  if (r === "gapTop") return isMax ? "Nécessite au plus " + N + " de moins que le joueur au plus fort NT" : "Nécessite " + N + " de plus que le joueur au plus fort NT";
+  if (r === "gapBottom") return isMax ? "Nécessite au plus " + N + " de plus que le joueur au plus faible NT" : "Nécessite au moins " + N + " de plus que le joueur au plus faible NT";
+  return isMax ? "Nécessite " + N + " de moins que chaque autre joueur" : "Nécessite " + N + " de plus que chaque autre joueur";
+}
 function reqSentence() {
   var box = reqBoxLayer(); if (!box) return "";
   var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], own = [], extra = [];
@@ -362,6 +373,10 @@ function reqSentence() {
       else own.push(tl);
       return;
     }
+    // Session 8, point 255 : cartes en main (« Nécessite 10 cartes en main », « … ou moins »).
+    if (s === "card" && !red) { extra.push("Nécessite " + n + (n > 1 ? " cartes" : " carte") + " en main" + (isMax ? " ou moins" : "")); return; }
+    // Session 8, point 253 : NT comparé aux autres joueurs.
+    if (s === "TR" && l._sm && l._sm.trRef) { extra.push(trRefSentence(l._sm.trRef, n, isMax)); return; }
     // NT (point 109) : « Votre NT doit être de N ou moins ».
     if (s === "TR") { if (isMax) extra.push("Nécessite un NT de " + n + " ou moins"); else need.push("un NT d’au moins " + n); return; }
     // Types de ressources différentes (Diversity Support, point 37)

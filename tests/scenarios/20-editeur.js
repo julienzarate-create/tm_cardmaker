@@ -256,6 +256,46 @@ const S = [
     T.deselectionner();
     TMErgo.setTagMode('top');
     return T.etat();
+  } },
+  { nom: 'ressource-standard-et-cartes-en-main', page: async () => {
+    // Session 8, points 250 et 255 : « Ressource standard » (rond à 6 couleurs sur le coin), dans le corps et dans une
+    // boîte de production ; prérequis « Nécessite 10 cartes en main ».
+    await T.demarrer('green_normal');
+    const q = T.clic('requisites/min_medium'), c = T.centre(q);
+    const k = T.deposer('resources/card', c.x, c.y); for (let i = 0; i < 9; i++) TMErgo.changeN(k, 1);
+    T.deselectionner();
+    const w = T.clic('resources/wild_standard'); TMErgo.changeN(w, 1);
+    T.deselectionner(); T.clic('resources/wild');
+    T.deselectionner();
+    const b = T.deposerBoite('production', 413, 900);
+    T.dansBoite(b, 'resources/wild_standard', false);
+    T.deselectionner();
+    T.habiller(15, 'Comptoir', 'Tout se négocie');
+    return T.etat();
+  } },
+  { nom: 'nt-compare-aux-autres-joueurs', page: async () => {
+    // Session 8, points 253 et 254 : NT dans un encadré de prérequis maximum, « écart avec le plus fort NT », 5.
+    await T.demarrer('green_normal');
+    const q = T.clic('requisites/max_big'), c = T.centre(q);
+    const n = T.deposer('resources/TR', c.x, c.y); for (let i = 0; i < 4; i++) TMErgo.changeN(n, 1);
+    TMErgo.setSm(n, 'trRef', 'gapTop');
+    T.deselectionner();
+    T.clic('resources/plant');
+    T.deselectionner();
+    T.habiller(8, 'Rattrapage', 'Personne ne reste derrière');
+    return T.etat();
+  } },
+  { nom: 'nt-le-plus-faible-et-chaque-autre-joueur', page: async () => {
+    // Session 8, point 253 : « le plus fort NT » (encadré minimum), puis « chaque autre joueur » dans le texte.
+    await T.demarrer('green_normal');
+    const q = T.clic('requisites/min_medium'), c = T.centre(q);
+    const n = T.deposer('resources/TR', c.x, c.y);
+    TMErgo.setSm(n, 'trRef', 'top');
+    const t1 = T.textes();
+    TMErgo.setSm(n, 'trRef', 'each'); TMErgo.changeN(n, 1); TMErgo.changeN(n, 1);
+    T.deselectionner();
+    T.habiller(10, 'Domination', 'Loin devant');
+    return { textePlusFort: t1, fin: T.etat() };
   } }
 ];
 
