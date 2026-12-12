@@ -343,6 +343,9 @@ function isAutoable(t2, kind) {
   var known = kind === "description" ? knownTexts("description").concat(DESC_PLACEHOLDERS) : knownTexts("effect_action").concat(EFFECT_PLACEHOLDERS);
   return known.indexOf(t2.data) >= 0;
 }
+// Point 216 : un texte écrit automatiquement d'après les icônes est entre parenthèses (règle officielle).
+// Les textes tapés à la main ne sont jamais touchés ; le texte d'ambiance n'en a jamais.
+E.paren = function (txt) { txt = String(txt || "").trim(); if (!txt || /^\(.*\)$/.test(txt)) return txt; return "(" + txt + ")"; };
 function setAuto(t2, txt) { if (!txt || t2.data === txt) return false; t2.data = txt; t2._autoText = txt; return true; }
 // Textes d'effet / d'action : un par rangée (les deux actions « OU » partagent un seul texte).
 function effectTexts() {
@@ -358,7 +361,7 @@ E.refreshTexts = function (force) {
   if (E.quiet || !vertical() || (magnetOff() && !force)) return false;
   var changed = false, r = roles(), d = r.description ? L(r.description) : null;
   if (d && (force || isAutoable(d, "description"))) {
-    var full = E.generateDescription(); SHORT = true; var sh = E.generateDescription(); SHORT = false;
+    var full = E.paren(E.generateDescription()); SHORT = true; var sh = E.paren(E.generateDescription()); SHORT = false;
     var was = d._autoFull;
     d._autoShort = sh !== full ? sh : undefined;
     if (full && (was !== full || d.data !== d._autoText)) { d.data = full; d._autoText = full; d._autoFull = full; changed = true; E.autoDescription(r.description, true); }
@@ -380,9 +383,9 @@ E.refreshTexts = function (force) {
   });
   groups.forEach(function (g, i) {
     var t2 = texts[i]; if (!t2 || !g.txt) return;
-    if (force || isAutoable(t2, "effect")) { if (setAuto(t2, g.txt + ".")) { changed = true; if (t2.width > 700) { t2.width = 640; t2.x = 413; } } }
+    if (force || isAutoable(t2, "effect")) { if (setAuto(t2, E.paren(g.txt + "."))) { changed = true; if (t2.width > 700) { t2.width = TEXT_W; t2.x = 413; } } }
   });
-  // Texte d'action / d'effet toujours en 28, icônes et texte réduits ensemble seulement si la place manque (point 10).
+  // Texte d'action / d'effet toujours en 27, icônes et texte réduits ensemble seulement si la place manque (point 10).
   if (changed && rows.length && !E._inTopLayout) { E._inTopLayout = true; try { E.layoutTopRows(); } finally { E._inTopLayout = false; } }
   return changed;
 };
@@ -399,10 +402,12 @@ function prodPanel(id, box) {
   }
   b("▤ En hauteur", "Baisse et hausse sur deux lignes (standard officiel)", box._lay !== "h", function () { box._lay = "v"; });
   b("▭ En longueur", "Tout sur une seule ligne, pour laisser de la place au texte", box._lay === "h", function () { box._lay = "h"; });
+  // Session 6, point 212 : une ligne de plus dans la boîte (la prochaine ressource cliquée y va).
+  b("+ ligne", "Ajoute une ligne en bas de la boîte : la prochaine ressource cliquée s’y place", box._nextLn !== undefined, function () { E.newLine(box); });
   if (box._manual) b("✨ Réajuster automatiquement", "Revenir à la forme automatique de la boîte", false, function () { box._manual = false; });
   var tip = document.createElement("div");
   tip.style.cssText = "flex-basis:100%;font-size:11px;color:var(--muted);";
-  tip.textContent = "Glisse une ressource en haut de la boîte pour une baisse, en bas pour une hausse. Un badge à droite = « par badge ».";
+  tip.textContent = "Glisse une ressource en haut de la boîte pour une baisse, en bas pour une hausse. Un badge à droite = « par badge ». Au-delà de deux lignes, lâche-la sur la barre « Nouvelle ligne » au-dessus ou au-dessous de la boîte.";
   div.appendChild(tip);
   domParams.insertBefore(div, domParams.firstChild);
 }

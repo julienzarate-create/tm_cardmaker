@@ -98,7 +98,8 @@ function reqReduction(q) {
   if (k === 'tag_min') {
     var n = finite(q.amount) || 1, share = TAG_SHARE[q.tag] || 0.05, cards = n / share;
     var rate = Math.min(TAGREQ.cap[0], TAGREQ.base[0] + TAGREQ.perCard[0] * cards);
-    return { rate: rate, detail: plural(n, 'badge') + ' ' + (TAG_FR[q.tag] || '') + ' : environ ' + Math.round(cards) + ' cartes à jouer pour les avoir' + (rate >= TAGREQ.cap[0] ? ' (décote maximum)' : '') };
+    // Session 6, point 196 : on montre la part des cartes qui portent ce badge (en %), pas le nombre de cartes à jouer.
+    return { rate: rate, detail: plural(n, 'badge') + ' ' + (TAG_FR[q.tag] || '') + ' : environ ' + Math.round(share * 100) + ' % des cartes ont ce badge (1 sur ' + Math.max(1, Math.round(1 / share)) + ')' + (rate >= TAGREQ.cap[0] ? ' (décote maximum)' : '') };
   }
   return { rate: REQ[k][0], detail: 'réduction fixe' };
 }
@@ -131,6 +132,10 @@ function reqAlert(q) {
   }
   L = REQ_LIMITS.min[q.kind];
   return L && a > L[0] ? 'Prérequis hors des cartes officielles : ' + (q.kind === 'temperature_min' && a > 0 ? '+' : '') + a + ' ' + L[2] + ' demandés, le maximum officiel est ' + (q.kind === 'temperature_min' ? '+' : '') + L[0] + ' ' + L[2] + ' (' + L[1] + ').' + HARD : null;
+}
+function bigTierLabel(rate) {
+  var k = ['b30', 'b20', 'b10'].filter(function (t) { return BIG[t] && BIG[t][0] === rate; })[0];
+  return k ? String(BIG[k][1]).replace(/^coût /, 'coût imprimé ') : '';
 }
 function bigDiscount(cost) { return cost < 10 ? 0 : cost < 20 ? BIG.b10[0] : cost < 30 ? BIG.b20[0] : BIG.b30[0]; }
 var KIND_FR = { automated: 'carte verte (automatique)', event: 'carte rouge (événement)', active: 'carte bleue (action ou effet)', prelude: 'Prélude', corporation: 'corporation' };
@@ -868,7 +873,8 @@ function panelHtml(r, c, opt) {
   // Réductions (point 148 : % et M€).
   var reds = [];
   if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.rate, c.redReq, c.req.detail]);
-  if (c.redBig) reds.push(['Grosse carte', c.big, c.redBig, '']);
+  // Session 6, point 197 : petite ligne grise avec la fourchette de coût du palier appliqué.
+  if (c.redBig) reds.push(['Grosse carte', c.big, c.redBig, bigTierLabel(c.big)]);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
     reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + Math.round(x[1] * 100) + ' % → −' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });

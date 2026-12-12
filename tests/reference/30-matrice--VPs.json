@@ -19,7 +19,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -72,7 +72,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -164,7 +164,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -210,7 +210,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -303,7 +303,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -352,7 +352,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -575,7 +575,7 @@
      "x": 231,
      "y": 133
     },
-    "description": "Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -616,7 +616,7 @@
      "x": 235,
      "y": 133
     },
-    "description": "Nécessite au moins 1 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins 1 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -778,7 +778,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -825,7 +825,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -905,7 +905,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -946,7 +946,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1033,7 +1033,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1076,7 +1076,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -1442,7 +1442,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1495,7 +1495,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1587,7 +1587,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1633,7 +1633,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1726,7 +1726,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1775,7 +1775,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -1998,7 +1998,7 @@
      "x": 231,
      "y": 133
     },
-    "description": "Nécessite d’avoir 2 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir 2 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2039,7 +2039,7 @@
      "x": 235,
      "y": 133
     },
-    "description": "Nécessite au moins 2 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins 2 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2201,7 +2201,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2248,7 +2248,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2328,7 +2328,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2369,7 +2369,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 2 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 2 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2456,7 +2456,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2499,7 +2499,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -2865,7 +2865,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2918,7 +2918,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3010,7 +3010,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3056,7 +3056,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3149,7 +3149,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3198,7 +3198,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -3421,7 +3421,7 @@
      "x": 231,
      "y": 133
     },
-    "description": "Nécessite d’avoir 3 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir 3 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3462,7 +3462,7 @@
      "x": 235,
      "y": 133
     },
-    "description": "Nécessite au moins 3 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins 3 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3624,7 +3624,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3677,7 +3677,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3769,7 +3769,7 @@
      "x": 533,
      "y": 833
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3815,7 +3815,7 @@
      "x": 533,
      "y": 833
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3908,7 +3908,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3957,7 +3957,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -4180,7 +4180,7 @@
      "x": 231,
      "y": 133
     },
-    "description": "Nécessite d’avoir 4 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir 4 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4221,7 +4221,7 @@
      "x": 235,
      "y": 133
     },
-    "description": "Nécessite au moins 4 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins 4 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4383,7 +4383,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4436,7 +4436,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4528,7 +4528,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4574,7 +4574,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4667,7 +4667,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4716,7 +4716,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -4939,7 +4939,7 @@
      "x": 231,
      "y": 133
     },
-    "description": "Nécessite d’avoir 5 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir 5 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4980,7 +4980,7 @@
      "x": 235,
      "y": 133
     },
-    "description": "Nécessite au moins 5 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins 5 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5141,7 +5141,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5187,7 +5187,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5265,7 +5265,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5305,7 +5305,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5386,7 +5386,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5428,7 +5428,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -5623,7 +5623,7 @@
      "x": 231,
      "y": 133
     },
-    "description": "Nécessite d’avoir -1 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir -1 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5664,7 +5664,7 @@
      "x": 235,
      "y": 133
     },
-    "description": "Nécessite au moins -1 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins -1 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5806,7 +5806,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5854,7 +5854,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5936,7 +5936,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5978,7 +5978,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. 1 PV par plante en votre possession.",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6067,7 +6067,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6111,7 +6111,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],
@@ -6318,7 +6318,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.",
+    "description": "(Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6363,7 +6363,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "Nécessite au moins 2 PV FIXES sur vos cartes jouées.",
+    "description": "(Nécessite au moins 2 PV FIXES sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6509,7 +6509,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6555,7 +6555,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6633,7 +6633,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6673,7 +6673,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6754,7 +6754,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6796,7 +6796,7 @@
      "type": "block",
      "width": 223,
      "x": 412,
-     "y": 179
+     "y": 181
     },
     "description": "",
     "effets": [],

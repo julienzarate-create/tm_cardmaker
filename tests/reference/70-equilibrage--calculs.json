@@ -598,7 +598,7 @@
      "price": 14,
      "redReq": 2.051985401459854,
      "req": {
-      "detail": "2 badges Science : environ 15 cartes à jouer pour les avoir",
+      "detail": "2 badges Science : environ 14 % des cartes ont ce badge (1 sur 7)",
       "rate": 0.2678832116788321
      },
      "reqCost": {
@@ -1969,7 +1969,7 @@
      "redBig": 2.825109489051095,
      "redReq": 19.74890510948905,
      "req": {
-      "detail": "5 badges Science : environ 36 cartes à jouer pour les avoir",
+      "detail": "5 badges Science : environ 14 % des cartes ont ce badge (1 sur 7)",
       "rate": 0.5197080291970803
      },
      "reqCost": {

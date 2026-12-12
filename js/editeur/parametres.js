@@ -572,8 +572,17 @@ function addTextBox(th) {
     var newDivId = "dragdropdiv" + (ddcount - 1);
     var newDiv = document.getElementById(newDivId);
     if (newDiv) { var ins = newDiv.querySelector(".inside"); if (ins) ins.onclick.call(ins); }
+    if (th === undefined) focusContentField();
   }
   return newLayer;
+}
+// Session 6, point 202 : après un bouton qui ajoute un texte, le curseur est déjà dans le champ « Contenu » (texte
+// sélectionné : on tape directement par-dessus le texte d'exemple).
+function focusContentField() {
+  setTimeout(function () {
+    var ta = document.getElementById("inputdata");
+    if (ta && ta.offsetParent !== null) { ta.focus(); try { ta.select(); } catch (e) {} }
+  }, 0);
 }
 
 type2FuncList.production = addProduction;

@@ -42,25 +42,21 @@ function openGen() {
     : 'Aucune carte ouverte : le générateur part de zéro. Pour bloquer des éléments, commence une carte dans l’éditeur puis rouvre le générateur.';
   $('gen-overlay').classList.remove('hidden');
 }
-function closeGen() { if (st.abort) st.abort.abort(); $('gen-overlay').classList.add('hidden'); }
+function closeGen() { if (st.abort) st.abort.abort(); if (mic.r) micStop(); $('gen-overlay').classList.add('hidden'); }
 
 // ---------- Demande à Claude ----------
-var LEVELS = ['simple', 'moyenne', 'complexe'];
+// Session 6, point 188 : une seule version à la fois (plus de simple / moyenne / complexe).
 var LEVEL_FR = { simple: 'Simple', moyenne: 'Moyenne', complexe: 'Complexe' };
 function buildSchema() {
   var imp = window.TMImport.buildSchema(), bal = window.TMBalance.buildSchema();
-  var one = { type: 'object', additionalProperties: false, required: ['fiche', 'balance'], properties: { fiche: imp, balance: bal } };
-  var props = {}; LEVELS.forEach(function (l) { props[l] = one; });
-  return { type: 'object', additionalProperties: false, required: LEVELS.slice(), properties: props };
+  return { type: 'object', additionalProperties: false, required: ['fiche', 'balance'], properties: { fiche: imp, balance: bal } };
 }
 function buildSystemPrompt() {
   return [
     'Tu es un créateur de cartes fan-made pour Terraforming Mars, très bon en équilibrage. Tu INVENTES une carte nouvelle, originale, jouable et amusante, qui respecte les règles et le vocabulaire officiel français du jeu.',
-    'Tu proposes TROIS versions de la carte demandée : "simple", "moyenne" et "complexe". Chaque version a deux parties : "fiche" (le contenu de la carte, au format décrit dans la PARTIE A) et "balance" (son analyse d’équilibrage, au format décrit dans la PARTIE B).',
-    '- simple : 1 ou 2 effets clairs, faciles à lire (mais pas une carte banale ni une copie d’une carte officielle).',
-    '- moyenne : 3 ou 4 éléments qui se combinent (par ex. production + ressource + condition, ou un effet lié à un badge).',
-    '- complexe : une vraie mécanique (action ou effet permanent, conversion, choix entre deux options, ressources sur la carte, PV par ressource, interaction avec d’autres badges ou joueurs), riche mais toujours jouable et lisible.',
-    '- Les trois versions gardent la même idée et respectent toutes les contraintes et les éléments bloqués ; seule la complexité des effets change.',
+    'Tu proposes UNE carte, en deux parties : "fiche" (le contenu de la carte, au format décrit dans la PARTIE A) et "balance" (son analyse d’équilibrage, au format décrit dans la PARTIE B).',
+    '- La description libre de l’auteur fait foi : elle peut tout fixer (type, coût, prérequis, badges, effets, PV, idée de titre, texte d’ambiance, illustration). Suis-la à la lettre ; complète seulement ce qu’elle laisse libre.',
+    '- La carte est construite ensuite avec les icônes de l’éditeur : le champ "body" (PARTIE A) doit contenir TOUTES les icônes de la carte, dans l’ordre de lecture, avec leurs nombres. Deux cartes piochées = "number" "2" puis l’icône carte (pas deux icônes). Un badge dessiné dans le coin d’une icône (carte piochée avec badge Construction, flotteur Jovien…) = champ "marker" de cette icône, jamais une icône de plus. Une production = items avec production = true. La description est réécrite d’après ces icônes avec les tournures officielles.',
     '',
     'RÈGLES DE CRÉATION',
     '- La carte doit être originale : pas une copie d’une carte officielle, ni d’une carte déjà générée (liste fournie).',
@@ -68,7 +64,7 @@ function buildSystemPrompt() {
     '- Les effets utilisent uniquement les icônes du site (liste de la PARTIE A) pour que la carte puisse être construite.',
     '- Comme il n’y a pas d’image : dans "fiche", language = "fr", title.source = title.fr = ton titre, title.coherent = true, title.short = ton titre, title.reason = "", title.shortFlavor = texte d’ambiance ;',
     '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
-    '- "artPrompt" : un prompt Midjourney en anglais, détaillé, pour l’illustration (style science-fiction réaliste de Terraforming Mars).',
+    '- "artPrompt" : un prompt en anglais pour l’illustration (point 193) : UNE scène précise qui montre l’effet principal de la carte et colle au titre, plan large, sujet principal au centre (environ 70 % de l’image), bords occupés seulement par le décor, fond plein (paysage martien, ciel, intérieur de station…), jamais de texte ni de logo, style science-fiction réaliste de Terraforming Mars.',
     '- Mets un coût cohérent avec le barème (le site le recalculera de toute façon) et le même coût dans fiche.cost et balance.cost (null pour un Prélude).',
     '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, description). Si on te donne une carte en cours avec des éléments déjà posés, ces éléments sont BLOQUÉS : garde-les tels quels (type de carte, coût imprimé s’il n’est pas la valeur par défaut, titre, badges, prérequis, textes, icônes) et construis la carte autour. Les textes par défaut du site (ex. « NOM DE LA CARTE », « Description de carte… », « Texte d’ambiance ! ») ne sont pas bloqués : remplace-les.',
     '',
@@ -105,7 +101,7 @@ function currentCardForGen() {
 }
 function constraintsText() {
   var t = $('gen-type').value, t1 = $('gen-tag1').value, t2 = $('gen-tag2').value, mx = $('gen-maxcost').value, ex = $('gen-exp').value, th = ($('gen-theme').value || '').trim();
-  var lines = ['Invente une nouvelle carte, en 3 versions (simple, moyenne, complexe).'];
+  var lines = ['Invente une nouvelle carte.'];
   if (th) lines.push('Description de la carte voulue (à suivre de près) : ' + th);
   if (useCurrent()) lines.push(currentCardForGen());
   lines.push('Contraintes :');
@@ -129,7 +125,7 @@ function userContent(useSchema) {
   return content;
 }
 function callClaude(key, model, signal) {
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 32000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema, content: userContent });
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 16000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema, content: userContent });
 }
 
 // ---------- Coût fixé par le barème ----------
@@ -161,7 +157,7 @@ function generate() {
   lsSet(sh.lsKey, key);
   var model = $('gen-model').value; lsSet(sh.lsModel, model);
   st.busy = true; $('gen-go').disabled = true; $('gen-cancel').style.display = '';
-  status('Claude invente 3 versions… (environ 40 à 90 secondes)');
+  status('Claude invente la carte… (environ 20 à 60 secondes)');
   st.abort = new AbortController();
   var signal = st.abort.signal;
   callClaude(key, model, signal).then(function (r) {
@@ -173,16 +169,14 @@ function generate() {
     try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
     var gid = Date.now() + '-' + Math.floor(Math.random() * 1e4);
     var prompt = ($('gen-theme').value || '').trim(), fromCur = useCurrent();
-    var items = LEVELS.map(function (l) {
-      var it = makeItem(out && out[l]); it.group = gid; it.level = l; it.prompt = prompt; it.fromCurrent = fromCur; return it;
-    });
-    var item = items[items.length - 1];
-    var h = hist(); for (var k = items.length - 1; k >= 0; k--) h.unshift(items[k]);
+    var one = makeItem(out); one.group = gid; one.prompt = prompt; one.fromCurrent = fromCur;
+    var items = [one];
+    var h = hist(); h.unshift(one);
     while (h.length > MAX_HIST) { var i = -1; for (var j = h.length - 1; j >= 0; j--) if (!h[j].kept) { i = j; break; } if (i < 0) break; h.splice(i, 1); }
     saveHist(h); renderList();
     var mx = $('gen-maxcost').value;
     var over = mx !== '' && items.some(function (it) { return it.fiche.cost !== null && it.fiche.cost > Number(mx); });
-    status('3 versions générées (' + sh.fmtUsd(cost) + ').' + (over ? ' ⚠️ Un coût calculé dépasse ton coût maximum.' : ''));
+    status('Carte générée (' + sh.fmtUsd(cost) + '). Clique sur « Créer cette carte » pour la construire dans l’éditeur.' + (over ? ' ⚠️ Le coût calculé dépasse ton coût maximum.' : ''));
   }).catch(function (e) {
     if (e && e.name === 'AbortError') { status('Génération annulée.'); return; }
     var m = (e && e.message) || String(e);
@@ -242,7 +236,7 @@ function renderList() {
     }
     last = g; out.push(cardHtml(c));
   });
-  $('gen-list').innerHTML = list.length ? out.join('') : '<p class="eq-muted">' + (only ? 'Aucune carte gardée pour l’instant.' : 'Aucune carte générée pour l’instant. Clique sur « Générer 3 versions ».') + '</p>';
+  $('gen-list').innerHTML = list.length ? out.join('') : '<p class="eq-muted">' + (only ? 'Aucune carte gardée pour l’instant.' : 'Aucune carte générée pour l’instant. Clique sur « Générer une carte ».') + '</p>';
 }
 function onListClick(ev) {
   var btn = ev.target.closest('[data-act]'); if (!btn) return;
@@ -255,10 +249,9 @@ function onListClick(ev) {
     var txt = h[i].fiche.artPrompt || '';
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { status('Prompt Midjourney copié.'); }, function () { window.prompt('Copie le prompt :', txt); });
   } else if (act === 'create') {
-    // On passe par l'écran de relecture de l'import : tu vérifies, puis « Créer la carte ».
+    // Session 6, point 192 : plus d'écran intermédiaire, la carte se construit directement dans l'éditeur.
     closeGen();
-    // La carte en cours est remplacée par la version choisie (l'import demande confirmation).
-    window.TMImport.renderReview(JSON.parse(JSON.stringify(h[i].fiche)));
+    window.TMGenBuild.create(JSON.parse(JSON.stringify(h[i].fiche)));
   }
 }
 
@@ -277,6 +270,40 @@ function init() {
   };
   $('gen-key').onchange = function () { var sh = S(); if (sh) lsSet(sh.lsKey, (this.value || '').trim() || null); };
   $('gen-list').addEventListener('click', onListClick);
+  // Point 194 : « Générer aussi l'illustration », coché par défaut, retenu.
+  var ic = $('gen-img');
+  if (ic) { ic.checked = window.TMGenBuild ? TMGenBuild.wantImage() : true; ic.onchange = function () { lsSet(window.TMGenBuild ? TMGenBuild.LS_IMG : 'tm_gen_image', this.checked ? '1' : '0'); }; }
+  var mb = $('gen-mic');
+  if (mb) { if (window.SpeechRecognition || window.webkitSpeechRecognition) mb.onclick = function (ev) { ev.preventDefault(); dictate(mb); }; else mb.style.display = 'none'; }
+}
+// ---------- Dictée de la description (point 189) : même fonctionnement que les autres micros ----------
+// Le micro reste ouvert jusqu'au second clic, ou jusqu'à 5 secondes de silence ; relancé tout seul si le navigateur le coupe.
+var mic = { r: null, stop: false, t: null };
+function micStop(msg) {
+  mic.stop = true; clearTimeout(mic.t);
+  var r = mic.r; mic.r = null; if (r) { try { r.stop(); } catch (e) {} }
+  var b = $('gen-mic'); if (b) b.classList.remove('on');
+  if (msg) status(msg);
+}
+function dictate(btn) {
+  var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (mic.r) { micStop('Description notée.'); return; }
+  mic.stop = false; btn.classList.add('on');
+  status('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter ; arrêt tout seul après 5 secondes de silence)');
+  function arm() { clearTimeout(mic.t); mic.t = setTimeout(function () { micStop('Arrêt après 5 secondes de silence : description notée.'); }, 5000); }
+  function start() {
+    var r = new R(); r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; mic.r = r;
+    r.onresult = function (e) {
+      arm();
+      var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
+      t = t.trim(); if (!t) return;
+      var ta = $('gen-theme'); ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + t;
+    };
+    r.onerror = function (e) { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { micStop(); status('Micro refusé : autorise-le dans le navigateur.', true); } };
+    r.onend = function () { if (mic.stop || mic.r !== r) return; try { start(); } catch (e2) { micStop('Dictée interrompue.'); } };
+    try { r.start(); } catch (e) { micStop(); status('Impossible d’ouvrir le micro.', true); }
+  }
+  arm(); start();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 

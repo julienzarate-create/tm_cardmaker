@@ -4,7 +4,7 @@
   "calques": [
    {
     "calque": {
-     "_bodyF": 0.75,
+     "_bodyF": 0.9,
      "_ergoVP": false,
      "color": "#ffffff",
      "height": 1126,
@@ -117,12 +117,12 @@
    },
    {
     "calque": {
-     "_autoFull": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
-     "_autoText": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+     "_autoFull": "(Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.)",
+     "_autoText": "(Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.)",
      "color": "#000000",
-     "data": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+     "data": "(Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.)",
      "font": "Pagella",
-     "height": 28,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -132,9 +132,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 510,
-     "x": 413,
-     "y": 916
+     "width": 664,
+     "x": 414,
+     "y": 918
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -162,7 +162,7 @@
      "color": "#000000",
      "data": "La vraie capitale de Mars",
      "font": "Pagella",
-     "height": 22,
+     "height": 26,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -172,7 +172,7 @@
      "style": "italic",
      "type": "text",
      "weight": "bold",
-     "width": 600,
+     "width": 664,
      "x": 413,
      "y": 1037
     },
@@ -181,35 +181,36 @@
    },
    {
     "calque": {
-     "_H": 69,
-     "_ah": 178,
-     "_aw": 226,
+     "_H": 70,
+     "_ah": 181,
+     "_aw": 229,
      "_deco": [
       {
-       "cy": 46.90999999999997,
+       "cy": 47.799999999999955,
        "k": "sgn",
        "s": "-",
-       "w": 27.6,
-       "x": 20.680000000000007
+       "w": 28,
+       "x": 20.900000000000006
       },
       {
-       "cy": 131.08999999999992,
+       "cy": 133.19999999999993,
        "k": "sgn",
        "s": "+",
-       "w": 27.6,
-       "x": 59.18000000000001
+       "w": 28,
+       "x": 59.900000000000006
       }
      ],
+     "_nLines": 2,
      "_nNeg": 1,
-     "_px": 191,
+     "_px": 187,
      "_py": 703,
      "_sid": "pbmxj3ei2v931e",
-     "_splitRel": 89,
-     "height": 178,
+     "_splitRel": 90,
+     "height": 181,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 226,
-     "x": 191,
+     "width": 229,
+     "x": 187,
      "y": 703
     },
     "id": "dragdropdiv9",
@@ -223,8 +224,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "power",
-     "_rx": 59,
-     "_ry": 12,
+     "_rx": 60,
+     "_ry": 13,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "n": 2,
@@ -234,15 +235,15 @@
       "row": "neg"
      },
      "element": "resources/power",
-     "height": 69,
+     "height": 70,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 146,
-     "x": 250,
-     "y": 715
+     "width": 148,
+     "x": 247,
+     "y": 716
     },
     "id": "dragdropdiv10",
     "nom": "Énergie"
@@ -254,8 +255,8 @@
      "_auto": false,
      "_inReq": false,
      "_miscReqSrc": "megacredit",
-     "_rx": 98,
-     "_ry": 97,
+     "_rx": 99,
+     "_ry": 98,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "n": 5,
@@ -265,15 +266,15 @@
       "row": "pos"
      },
      "element": "misc/megacredit",
-     "height": 69,
+     "height": 70,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 289,
-     "y": 800
+     "width": 70,
+     "x": 286,
+     "y": 801
     },
     "id": "dragdropdiv11",
     "nom": "M€"
@@ -283,10 +284,10 @@
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
      "_auto": true,
-     "_ax": 283,
+     "_ax": 280,
      "_ay": 679,
-     "_defH": 123,
-     "_defW": 166,
+     "_defH": 105,
+     "_defW": 141,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -295,16 +296,16 @@
       "o": 1797000000042005,
       "row": "pos"
      },
-     "_sw": 260,
+     "_sw": 268,
      "element": "resources/TR",
-     "height": 92,
+     "height": 95,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 260,
-     "x": 283,
+     "width": 268,
+     "x": 280,
      "y": 679
     },
     "id": "dragdropdiv12",
@@ -501,7 +502,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "26",
-   "description": "Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.",
+   "description": "(Augmentez votre NT de 2. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5.)",
    "effects": [],
    "flavor": "La vraie capitale de Mars",
    "flavorId": "dragdropdiv8",

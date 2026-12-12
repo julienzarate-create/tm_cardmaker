@@ -1,0 +1,242 @@
+(function () {
+'use strict';
+// ---------- Générateur : la carte se construit avec les outils de l'éditeur (session 6, points 190 à 194) ----------
+// Plus d'écran de relecture de l'import : « Créer cette carte » part d'un modèle vierge (comme « Nouvelle carte »), puis
+// pose chaque élément comme le ferait un clic dans la barre de gauche : compteurs ◀ n ▶, badge en coin, boîte de production,
+// encadré de prérequis, rangées d'action / d'effet. La description s'écrit ensuite toute seule d'après les icônes.
+var E = function () { return window.TMErgo; };
+var DESC_PH = 'Description de carte (effet immédiat éventuel).';
+var LS_IMG = 'tm_gen_image';
+
+function exists(id) { return !!(id && aLayers[id]); }
+// Clic sur un élément de la barre de gauche (sel = calque sélectionné avant le clic, zone = zone active).
+function add(key, sel, zone) {
+  var i = Catalogue.numero(key); if (i < 0) return null;
+  deselectAll(); if (sel && exists(sel)) selectId(sel);
+  E().zone = zone || null;
+  var before = ddcount;
+  addBlock(i);
+  E().zone = null;
+  // Le calque créé par ce clic (un texte de prérequis ou une astérisque peut être créé juste après lui).
+  for (var n = before; n < ddcount; n++) { var id = 'dragdropdiv' + n; if (exists(id) && aLayers[id].type === 'block' && aLayers[id].iNum === i) return id; }
+  return null;
+}
+function prodId() { for (var n = ddcount - 1; n >= 0; n--) { var id = 'dragdropdiv' + n; if (exists(id) && aLayers[id].type === 'production') return id; } return null; }
+function setN(id, n) { if (exists(id) && n > 1) E().changeN(id, n - (aLayers[id]._sm && aLayers[id]._sm.n || 1)); }
+function decorate(id, t) {
+  if (!exists(id)) return;
+  var l = aLayers[id];
+  if (t.x) E().setSm(id, 'x', t.x);
+  else setN(id, t.n);
+  if (t.obg && l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].otherbg && !l.obg) E().toggleSm(id, 'obg');
+  if (t.marker && exists(id)) E().setSubs(id, [t.marker]);
+  if (t.yob && exists(id) && typeof supportsYellowOutline === 'function') { /* option du calque, gardée telle quelle */ }
+}
+// Une ligne d'icônes de la fiche -> suite de jetons : icône (avec son nombre, son signe, son badge en coin) ou symbole.
+// Deux icônes identiques à la suite deviennent une seule icône avec le compteur 2 (comme dans l'éditeur).
+function tokens(items) {
+  var out = [], num = null, sign = '';
+  (items || []).forEach(function (it) {
+    if (it.type === 'number') {
+      var v = String(it.value || '').trim();
+      if (/^[+-]?\d+$/.test(v)) { num = Math.abs(parseInt(v, 10)); if (v.charAt(0) === '-') sign = '-'; }
+      else if (/x/i.test(v)) num = 'X';
+      return;
+    }
+    if (it.type === 'symbol') {
+      if (it.value === '-' || it.value === '+') { sign = it.value; return; }
+      out.push({ k: 'sym', v: it.value, prod: !!it.production }); num = null; sign = ''; return;
+    }
+    if (it.type !== 'icon' || !it.icon) return;
+    if (it.icon === 'misc/red_cross') return;
+    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', prod: !!it.production };
+    var v2 = String(it.value || '').trim();
+    if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') t.sign = '-'; }
+    else if (/x/i.test(v2)) t.x = 'X';
+    if (num === 'X') t.x = 'X'; else if (num) t.n = num;
+    var p = out[out.length - 1];
+    if (num === null && !v2 && p && p.k === 'icon' && p.key === t.key && p.prod === t.prod && p.obg === t.obg && p.marker === t.marker && p.sign === t.sign && !p.x && !p.explicit) p.n++;
+    else { if (num !== null || v2) t.explicit = true; out.push(t); }
+    num = null; sign = '';
+  });
+  return out;
+}
+// Ligne du corps de carte.
+function buildBodyRow(items, report) {
+  var box = null, lastProd = null, lastIcon = null;
+  tokens(items).forEach(function (t) {
+    if (t.prod) {
+      if (!exists(box)) {
+        deselectAll(); E().zone = null; addProduction(); box = prodId(); lastProd = box;
+      }
+      if (t.k === 'sym') {
+        if (t.v === '/') { add('misc/bar', lastProd || box); }
+        else if (t.v === 'OR') { var o = add('misc/or', lastProd || box); if (o) lastProd = o; }
+        return;
+      }
+      var id = add(t.key, lastProd || box);
+      if (!id) { report.push('Icône ' + t.key + ' non créée'); return; }
+      var l = aLayers[id];
+      if (l._sm && l._sm.g && t.sign === '-') { l._sm.row = 'neg'; l._sm.psg = '-'; }
+      decorate(id, t);
+      var bx = boxOf(aLayers[id] || {}); if (bx) arrangeProd(bx);
+      lastProd = exists(id) ? id : lastProd;
+      return;
+    }
+    box = null; lastProd = null;
+    if (t.k === 'sym') {
+      if (t.v === 'OR') add('misc/or', lastIcon);
+      else if (t.v === '*') add('misc/asterisc', lastIcon);
+      else if (t.v === '/') add('misc/bar', null);
+      return;
+    }
+    var id2 = add(t.key, null);
+    if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
+    if (t.sign === '-') E().toggleSm(id2, 'neg');
+    decorate(id2, t);
+    lastIcon = exists(id2) ? id2 : lastIcon;
+  });
+}
+// Rangée d'action / d'effet d'une carte bleue : chaque élément va du bon côté de la flèche (ou des deux-points).
+function buildTopRow(items, anchor, report) {
+  var k = -1;
+  items.forEach(function (it, i) { if (k < 0 && it.type === 'symbol' && (it.value === 'arrow' || it.value === ':' || it.value === '=')) k = i; });
+  var sides = k < 0 ? [['R', items]] : [['L', items.slice(0, k)], ['R', items.slice(k + 1)]];
+  sides.forEach(function (sd) {
+    var zone = { k: 'row', a: uidOf(anchor), s: sd[0] }, box = null, lastProd = null, last = null;
+    tokens(sd[1]).forEach(function (t) {
+      if (t.prod) {
+        if (!exists(box)) { deselectAll(); E().zone = zone; addProduction(); E().zone = null; box = prodId(); lastProd = box; }
+        if (t.k === 'sym') { if (t.v === '/') add('misc/bar', lastProd || box); return; }
+        var id = add(t.key, lastProd || box);
+        if (!id) { report.push('Icône ' + t.key + ' non créée'); return; }
+        if (aLayers[id]._sm && aLayers[id]._sm.g && t.sign === '-') { aLayers[id]._sm.row = 'neg'; aLayers[id]._sm.psg = '-'; }
+        decorate(id, t); var bx = boxOf(aLayers[id] || {}); if (bx) arrangeProd(bx);
+        lastProd = exists(id) ? id : lastProd; return;
+      }
+      box = null; lastProd = null;
+      if (t.k === 'sym') {
+        if (t.v === 'OR') add('misc/or', last);
+        else if (t.v === '*') add('misc/asterisc', last);
+        else if (t.v === '/') add('misc/bar', last);
+        return;
+      }
+      var id2 = add(t.key, last && sd[0] === 'L' ? last : null, last && sd[0] === 'L' ? null : zone);
+      if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
+      if (t.sign === '-') E().toggleSm(id2, 'neg');
+      decorate(id2, t);
+      last = exists(id2) ? id2 : last;
+    });
+  });
+  E().layoutTopRows();
+}
+function rowKind(row) {
+  var s = (row.items || []).filter(function (it) { return it.type === 'symbol'; }).map(function (it) { return it.value; });
+  return s.indexOf(':') >= 0 || s.indexOf('=') >= 0 ? 'e' : 'a';
+}
+function anchors() {
+  var bt = BLUE_TOP[E().templateName()]; if (!bt) return [];
+  return ids().map(L).filter(function (l) { return l && l.type === 'block' && cat(l) === 'misc' && (src(l) === 'arrow' || src(l) === 'colon' || src(l) === 'equals') && l.y >= bt[0] - 30 && l.y <= bt[1] + 30; })
+    .sort(function (a, b) { return a.y - b.y; });
+}
+function buildReq(req, report) {
+  if (!req || !req.icons || !req.icons.length) return;
+  add(req.mode === 'max' ? 'requisites/max_big' : 'requisites/min_medium', null);
+  var val = parseInt(String(req.valueText || '').replace(/[^\d-]/g, ''), 10), placed = {};
+  req.icons.slice(0, 3).forEach(function (key) {
+    if (placed[key]) { setN(placed[key], (aLayers[placed[key]]._sm.n || 1) + 1); return; }
+    var id = add(key, null, { k: 'req' });
+    if (!id) { report.push('Prérequis ' + key + ' non créé'); return; }
+    placed[key] = id;
+    var l = aLayers[id];
+    if (!isNaN(val)) {
+      if (cat(l) === 'globalparameters') { ensureSm(l); l._sm.v = val; }
+      else if (smKind(l) === 'icon' && val > 1) setN(id, val);
+    }
+  });
+  arrangeReq();
+}
+function buildVP(vp, report) {
+  if (!vp) return;
+  var Q = function (key) { var i = Catalogue.numero(key); if (i < 0) return; E().quiet = true; try { addBlock(i); } finally { E().quiet = false; } };
+  if (vp.kind === 'fixed' || vp.kind === 'negative') {
+    var v = Math.abs(Number(vp.value) || 1);
+    if (v > 5) { report.push('PV : ' + v + ' ramené à 5'); v = 5; }
+    Q('VPs/blank'); Q('VPs/' + v); if (vp.kind === 'negative' || Number(vp.value) < 0) Q('VPs/VPnegative');
+    handleVPChange(true);
+  } else if (vp.kind === 'per_resource' && vp.resource) {
+    Q('VPs/blank'); Q('VPs/' + (Number(vp.value) === 2 ? 2 : 1) + '_for'); handleVPChange(true);
+    var id = add(vp.resource, null, { k: 'vp' });
+    if (id && vp.per > 1) setN(id, vp.per);
+  }
+}
+function presetFor(f, tpl) {
+  var p = { tpl: tpl };
+  if (!BLUE_TOP[tpl]) return p;
+  var top = (f.body || []).filter(function (r) { return r.zone === 'effect'; });
+  var kinds = top.map(rowKind);
+  if (!kinds.length && f.effectAction && f.effectAction.kind === 'effect') kinds = ['e'];
+  if (kinds.length === 1 && kinds[0] === 'e') p.colon = true;
+  if (kinds.length >= 2) p.dual = kinds[0] === 'e' && kinds[1] === 'e' ? 'ee' : (kinds[0] === 'a' && kinds[1] === 'a') ? 'aa' : 'ae';
+  return p;
+}
+function build(f) {
+  var report = [], tpl = TMImport.templateKey(f), Er = E();
+  Er.startPreset(presetFor(f, tpl));
+  var r = Er.roles();
+  var title = (f.title && (f.title.short || f.title.fr)) || '';
+  if (title && r.title) Er.applyTitle(title);
+  if (r.cost && f.cost !== null && f.cost !== undefined && f.cost !== '') aLayers[r.cost].data = String(f.cost);
+  if (r.flavor && aLayers[r.flavor]) {
+    var fl = (f.flavor && f.flavor.fr) || '';
+    if (fl) aLayers[r.flavor].data = fl.replace(/\s*\.\s*$/, '');
+  }
+  // Badges en haut à droite.
+  (f.tags || []).slice(0, 3).forEach(function (tg) { if (!add('tags/' + tg, null, vertical() ? { k: 'tags' } : null)) report.push('Badge ' + tg + ' non créé'); });
+  if (vertical()) {
+    buildReq(f.requirement, report);
+    var top = (f.body || []).filter(function (row) { return row.zone === 'effect'; }), an = anchors();
+    // Ordre des rangées : les actions d'abord, comme les modèles « Action + effet ».
+    if (top.length >= 2 && rowKind(top[0]) === 'e' && rowKind(top[1]) === 'a') top = [top[1], top[0]];
+    top.forEach(function (row, i) { if (an[i]) buildTopRow(row.items || [], an[i], report); else report.push('Rangée d’effet en trop ignorée'); });
+    (f.body || []).filter(function (row) { return row.zone !== 'effect'; }).forEach(function (row) { buildBodyRow(row.items || [], report); });
+    buildVP(f.vp, report);
+  }
+  // Description et textes d'action / d'effet : écrits automatiquement d'après les icônes (point 190).
+  r = Er.roles();
+  if (r.description && aLayers[r.description]) { var d = aLayers[r.description]; d.data = DESC_PH; d._autoText = DESC_PH; delete d._autoFull; }
+  try { Er.refreshTexts(true); } catch (e) { console.warn(e); }
+  r = Er.roles();
+  var dl = r.description ? aLayers[r.description] : null, claudeDesc = (f.description && f.description.fr) || '';
+  if (dl && dl.data === DESC_PH) {
+    if (claudeDesc) { dl.data = claudeDesc.replace(/(\d) (?=\S)/g, '$1 '); delete dl._autoText; } else removeLayer(r.description);
+  }
+  Er._silentHarmo = true;
+  try { Er.harmonize(); } catch (e) { console.warn(e); } finally { Er._silentHarmo = false; }
+  refreshNames(); drawProject();
+  undoHistory = []; undoIndex = -1; saveToHistory();
+  if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
+  // Point 192 : le titre est prêt à être retouché.
+  r = Er.roles();
+  if (r.title && exists(r.title)) { deselectAll(); selectId(r.title); if (typeof focusContentField === 'function') focusContentField(); }
+  return report;
+}
+function wantImage() { var v = lsGet(LS_IMG); return v === null || v === undefined || v === '' ? true : v === '1'; }
+function create(fiche) {
+  var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
+  if (hasProject && !confirm('La carte en cours sera remplacée par la carte générée. Continuer ?')) return Promise.resolve(null);
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
+    : Promise.resolve();
+  return fontsReady.then(function () {
+    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
+    var report;
+    try { report = build(fiche); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
+    if (report.length && typeof toast === 'function') toast('Carte générée. ' + report.join(' · '));
+    // Point 194 : une illustration générée et posée tout de suite (case cochée par défaut).
+    if (wantImage() && window.TMAssist && TMAssist.hasImageKey && TMAssist.hasImageKey()) { try { TMAssist.autoImage(); } catch (e) { console.warn(e); } }
+    return report;
+  });
+}
+window.TMGenBuild = { create: create, build: build, tokens: tokens, wantImage: wantImage, LS_IMG: LS_IMG };
+})();

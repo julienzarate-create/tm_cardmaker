@@ -341,7 +341,7 @@ function wrapReqButtons() {
     try {
       var id = th.parentNode.parentNode.parentNode.parentNode.id, l = L(id);
       if (l && (l.role === "req" || (cat(l) === "requisites" && th.id !== "inputwidth"))) { arrangeReq(); drawProject(); }
-      // Description ou texte d'action tapé à la main : il reste en 28 et se replace (points 9 et 10).
+      // Description ou texte d'action tapé à la main : il reste en 27 et se replace (points 9 et 10).
       if (l && l.type === "text" && th.id === "inputdata" && vertical()) {
         var rr = roles(), isDesc = id === rr.description, isTop = (l.role === "effect" || l.role === "effect2") && BLUE_TOP[E.templateName()];
         if (isDesc || isTop) {

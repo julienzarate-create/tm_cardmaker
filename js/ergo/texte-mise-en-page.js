@@ -1,10 +1,7 @@
 "use strict";
 // ---------- Description : réglage automatique (point 15) ----------
-function balanceCentered(d) {
-  var n = countLines(d), w = d.width;
-  while (w > 200) { d.width = w - 8; if (countLines(d) > n) break; w -= 8; }
-  d.width = w;
-}
+// Point 205 : le cadre garde toute la largeur disponible (plus de rétrécissement pour équilibrer les lignes).
+function balanceCentered(d) { return d; }
 // Place la description centrée entre x0 et x1, haut du texte en « top ». Renvoie le bas du texte.
 function putDesc(d, x0, x1, top) {
   delete d._flow;
@@ -38,7 +35,7 @@ function ensureDef(l) {
   delete l._natW; delete l._natH;
 }
 function sizeIcon(l, f) {
-  if (l.type === "production") { if (!l._manual) { var nh = Math.round(92 * (l._uf || 1) * f); if (l._H !== nh) { l._H = nh; arrangeProd(l); } } return; }
+  if (l.type === "production") { if (!l._manual) { var nh = Math.round(BODY_H * (l._uf || 1) * f); if (l._H !== nh) { l._H = nh; arrangeProd(l); } } return; }
   ensureDef(l);
   if (l._gW && l._gH) { l.height = l._gH; l.width = l._sm ? smartWidth(l) : l._gW; return; }   // redimensionnée en groupe : reste ainsi jusqu'à « Harmoniser » (point 100)
   var ow = l.width, oh = l.height, cx = l.x + ow / 2, cy = l.y + oh / 2;
@@ -72,7 +69,8 @@ function hmIndex() { var b = aLayers.dragdropdiv0; return b && b._hmode >= 1 && 
 function hm() { return HMODES[hmIndex()]; }
 E.hmCount = HM_N;
 E.hmIndex = hmIndex;
-var DESC_H = 28;   // RÈGLE CAPITALE (Julien) : la description est toujours en 28, réduite seulement si rien d'autre ne marche (point 9).
+var DESC_H = 27;   // RÈGLE CAPITALE (Julien) : description, action et effet toujours en 27 (taille officielle mesurée sur la carte imprimée, session 6, point 199), réduits seulement si rien d'autre ne marche (point 9).
+var FLAVOR_H = 26; // Texte d'ambiance : 26 (session 6, point 199).
 // ---------- Texte qui contourne les icônes (session 2, points 57 et 58) ----------
 // Chaque ligne a sa propre largeur : la plus grande plage libre de sa hauteur (entre les icônes, la boîte de
 // production, la pastille PV…), et le texte est centré dans cette plage.
@@ -99,7 +97,7 @@ function spansAt(x0, x1, y0, y1, obs) {
 // Met le texte d en lignes dans le rectangle R en évitant les rectangles obs. Renvoie { lines, bottom, fits, rest }.
 function flowIn(d, R, obs, top, minSpan) {
   setFont(d);
-  var h = Number(d.height) || 28, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
+  var h = Number(d.height) || DESC_H, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
   var paras = String(d.data == null ? "" : d.data).split("\n").map(function (p0) { return p0.split(" ").filter(function (w) { return w !== ""; }); });
   var pi = 0, words = paras[0] || [], guard = 0;
   while (pi < paras.length && guard++ < 400) {
@@ -148,7 +146,7 @@ function flowDesc(d, z, exceptId) {
 }
 // Encadré réglé à la main = limite stricte (point 58) : le texte coule dedans autour des icônes qui le touchent ;
 // s'il ne tient pas, l'interligne baisse (4 -> 0) puis la police (28 -> 22). Toujours rien : contour rouge.
-var FRAME_STEPS = [[28, 4], [28, 3], [28, 2], [28, 1], [28, 0], [27, 0], [26, 0], [25, 0], [24, 0], [23, 0], [22, 0]];
+var FRAME_STEPS = [[27, 4], [27, 3], [27, 2], [27, 1], [27, 0], [26, 0], [25, 0], [24, 0], [23, 0], [22, 0]];
 function fitFrame(d, id, R) {
   if (!d || !d._frame) return false;
   id = id || idOf(d);
@@ -189,21 +187,21 @@ E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(lay
 // puis icônes jusqu'à 75 % ; puis interligne 4 -> 0 ; puis texte jusqu'à 22 avec les icônes jusqu'à 60 %.
 // Le texte qui contourne les icônes (point 57) est essayé avant de réduire le texte ou l'interligne.
 function descSteps(M, full, short) {
-  var t0 = short || full, st = [{ f: 1, ls: 4, h: 28, t: full }];
-  if (short) st.push({ f: 1, ls: 4, h: 28, t: short });
-  if (M.compact) return [{ f: 0.75, ls: 0, h: 28, t: full }, { f: 0.75, ls: 0, h: 28, t: t0, flow: 1 }, { f: 0.7, ls: 0, h: 26, t: t0, flow: 1 }, { f: 0.65, ls: 0, h: 24, t: t0, flow: 1 }, { f: 0.6, ls: 0, h: 22, t: t0, flow: 1 }];
+  var t0 = short || full, st = [{ f: 1, ls: 4, h: DESC_H, t: full }];
+  if (short) st.push({ f: 1, ls: 4, h: DESC_H, t: short });
+  if (M.compact) return [{ f: 0.75, ls: 0, h: DESC_H, t: full }, { f: 0.75, ls: 0, h: DESC_H, t: t0, flow: 1 }, { f: 0.7, ls: 0, h: 26, t: t0, flow: 1 }, { f: 0.65, ls: 0, h: 24, t: t0, flow: 1 }, { f: 0.6, ls: 0, h: 22, t: t0, flow: 1 }];
   if (M.big) {
-    st.push({ f: 1, ls: 4, h: 28, t: t0, flow: 1 }); st.push({ f: 1, ls: 2, h: 28, t: t0, flow: 1 }); st.push({ f: 1, ls: 0, h: 28, t: t0, flow: 1 });
-    [27, 26, 25, 24, 23, 22].forEach(function (h) { st.push({ f: 1, ls: 0, h: h, t: t0, flow: 1 }); });
+    st.push({ f: 1, ls: 4, h: DESC_H, t: t0, flow: 1 }); st.push({ f: 1, ls: 2, h: DESC_H, t: t0, flow: 1 }); st.push({ f: 1, ls: 0, h: DESC_H, t: t0, flow: 1 });
+    [26, 25, 24, 23, 22].forEach(function (h) { st.push({ f: 1, ls: 0, h: h, t: t0, flow: 1 }); });
     return st;
   }
   var fs = M.textFirst ? [0.9, 0.8, 0.7, 0.6, 0.5, 0.45] : [0.9, 0.8, 0.75];
-  fs.forEach(function (f) { st.push({ f: f, ls: 4, h: 28, t: t0 }); });
+  fs.forEach(function (f) { st.push({ f: f, ls: 4, h: DESC_H, t: t0 }); });
   var fl = fs[fs.length - 1];
-  st.push({ f: fl, ls: 4, h: 28, t: t0, flow: 1 });
-  st.push({ f: fl, ls: 2, h: 28, t: t0, flow: 1 });
-  st.push({ f: fl, ls: 0, h: 28, t: t0, flow: 1 });
-  [[0.72, 27], [0.7, 26], [0.67, 25], [0.65, 24], [0.62, 23], [0.6, 22]].forEach(function (p) { st.push({ f: Math.min(fl, p[0]), ls: 0, h: p[1], t: t0, flow: 1 }); });
+  st.push({ f: fl, ls: 4, h: DESC_H, t: t0, flow: 1 });
+  st.push({ f: fl, ls: 2, h: DESC_H, t: t0, flow: 1 });
+  st.push({ f: fl, ls: 0, h: DESC_H, t: t0, flow: 1 });
+  [[0.72, 26], [0.7, 25], [0.67, 24], [0.65, 23], [0.62, 22]].forEach(function (p) { st.push({ f: Math.min(fl, p[0]), ls: 0, h: p[1], t: t0, flow: 1 }); });
   return st;
 }
 E.autoDescription = function (id, silent) {
@@ -302,7 +300,7 @@ E.autoDescription = function (id, silent) {
   var placed = false, steps = descSteps(M, full, short);
   for (var k = 0; k < steps.length && !placed; k++) {
     var st = steps[k];
-    if (st.f < 1 && st.h === 28 && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;
+    if (st.f < 1 && st.h === DESC_H && st.ls === 4 && !st.flow && !icons.length && !pboxes.length) continue;
     setTxt(st.t); delete d._flow;
     applyBodyF(st.f); relayoutAuto(); followAsterisks(); d.height = st.h; d.lineSpace = st.ls;
     placed = tryAll(!!st.flow) && layoutViable(id);
@@ -312,7 +310,7 @@ E.autoDescription = function (id, silent) {
     var RESCUE = [[0.55, 22], [0.5, 22], [0.45, 22], [0.4, 21], [0.38, 20], [0.35, 19], [0.32, 18], [0.3, 17], [0.27, 16], [0.24, 15], [0.2, 14], [0.17, 13], [0.14, 12]];
     var last = steps[steps.length - 1] || { f: 1 };
     for (var q = 0; q < RESCUE.length && !placed; q++) {
-      if (RESCUE[q][0] >= last.f && RESCUE[q][1] >= (last.h || 28)) continue;
+      if (RESCUE[q][0] >= last.f && RESCUE[q][1] >= (last.h || DESC_H)) continue;
       setTxt(short || full); delete d._flow;
       applyBodyF(Math.min(last.f, RESCUE[q][0])); relayoutAuto(); followAsterisks(); d.height = RESCUE[q][1]; d.lineSpace = 0;
       placed = tryAll(true) && layoutViable(id);
@@ -345,7 +343,7 @@ function layoutViable(descId) {
   if (ok && d && String(d.data || "").trim()) {
     var fl = E.flowLines(d);
     if (fl) {
-      setFont(d); var hh = Number(d.height) || 28;
+      setFont(d); var hh = Number(d.height) || DESC_H;
       fl.forEach(function (ln) { var w = _mctx.measureText(ln.t).width; if (ln.cx - w / 2 < z.left - 24 || ln.cx + w / 2 > z.right + 24 || ln.by + hh * 0.22 > z.bottom + 4) ok = false; });
     } else {
       var tb = E.textBounds(d);
@@ -362,7 +360,7 @@ function descOverlaps() {
   if (fl) {
     // Texte qui contourne : on vérifie ligne par ligne.
     setFont(d);
-    var hh = Number(d.height) || 28, hit2 = false, vp2 = vpBox(), obs2 = obstacleIds([r.description]).map(function (i) { return rectOf(L(i)); });
+    var hh = Number(d.height) || DESC_H, hit2 = false, vp2 = vpBox(), obs2 = obstacleIds([r.description]).map(function (i) { return rectOf(L(i)); });
     fl.forEach(function (ln) {
       var w = _mctx.measureText(ln.t).width, lr = { x: ln.cx - w / 2, y: ln.by - hh * 0.75, w: w, h: hh * 0.97 };
       obs2.forEach(function (o) { if (inter(lr, o, 4)) hit2 = true; });
@@ -379,7 +377,7 @@ function descOverlaps() {
 function bodySizesOff() {
   var f = bodyF();
   return bodyIconIds().some(function (id) {
-    var l = L(id); if (l.type === "production") return !l._manual && l._H !== Math.round(92 * (l._uf || 1) * f);
+    var l = L(id); if (l.type === "production") return !l._manual && l._H !== Math.round(BODY_H * (l._uf || 1) * f);
     if (!l._defH) return f < 1;
     return Math.abs(l.height - Math.round(l._defH * f)) > 1;
   });
@@ -400,8 +398,8 @@ E.flavorInfo = function () {
   var fl = L(r.flavor), v = vpLayer(), w;
   if (fl._frame && E.frameRect(fl)) w = E.frameRect(fl).w;
   else if (v && vertical()) w = v.x + Math.round(v.width * 0.12) - 100;
-  else w = vertical() ? 600 : Number(fl.width) || 600;
-  return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + (Number(fl.height) || 22) + "px " + (fl.font || "Pagella") };
+  else w = vertical() ? TEXT_W : Number(fl.width) || TEXT_W;
+  return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + (Number(fl.height) || FLAVOR_H) + "px " + (fl.font || "Pagella") };
 };
 E.layoutFlavor = function () {
   var r = roles(); if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
@@ -409,14 +407,14 @@ E.layoutFlavor = function () {
   if (v) {
     // À la hauteur du texte d'ambiance, le bord visible de la pastille est à ~12 % de sa largeur.
     var rightEdge = v.x + Math.round(v.width * 0.12), best = null;
-    [100, 90].forEach(function (left) {
+    [SIDE_L].forEach(function (left) {
       fl.width = rightEdge - left; var n = countLines(fl);
       if (!best || n < best.n) best = { n: n, left: left };
     });
     fl.width = rightEdge - best.left; fl.x = Math.round((best.left + rightEdge) / 2);
     if (ln) ln.x = Math.round(fl.x - ln.len / 2);
   } else {
-    fl.width = 600; fl.x = 413;
+    fl.width = TEXT_W; fl.x = 413;
     if (ln) ln.x = 254;
   }
   fl.justify = "center";

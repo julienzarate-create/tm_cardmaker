@@ -25,9 +25,11 @@ l'ordre de ce tableau.
 | `interface/reglages-tutoriel.js` | fenêtre ⚙ Paramètres, tutoriel |
 | `interface/recherche.js` | champ de recherche au-dessus de la barre de gauche |
 | `interface/copier-zoom-comparer.js` | copier / coller un calque, zoom, comparaison avec une image |
+| `interface/fenetres.js` | fermeture commune de toutes les fenêtres : croix ✕, clic sur le fond, touche Échap |
 | `import.js` | 📷 import d'une carte (lecture par Claude, traduction, reconstruction) |
 | `equilibrage.js` | ⚖️ barème et calcul d'équilibrage |
 | `generateur.js` | 🎲 générateur de cartes |
+| `generateur-construction.js` | 🎲 construit la carte générée avec les outils de l’éditeur (compteurs, boîtes, prérequis) |
 | `ergo/base.js` | ergonomie : zones des modèles, rôles des calques |
 | `ergo/texte-mise-en-page.js` | mise en page de la description et du texte d'ambiance |
 | `ergo/corps-pv-prerequis.js` | icônes du corps, pastille de PV, encadré de prérequis |

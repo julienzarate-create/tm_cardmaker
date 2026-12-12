@@ -585,6 +585,8 @@ function actionCost(left) {
     }
     var s0 = src(l), q = qtyL(l, nOf(l));
     if (s0 === "card" && !l.obg) { discard.push(nOf(l) > 1 ? nOf(l) + " cartes" : "une carte"); return; }   // point 124
+    // Session 6, point 214 : une tuile du côté coût d'une flèche = « Retirez 1 tuile Océan ».
+    if (cat(l) === "tiles") { var tn = TILE_FR[s0] || "spéciale", k0 = nOf(l); remove.push(k0 > 1 ? k0 + " tuiles " + tn : "1 tuile " + tn); return; }
     if (CARD_RES[s0]) {
       var r = astRule(l);
       remove.push(q + (r && r.m === "where" ? " de " + r.rule : l.obg ? " de n’importe quelle carte" : " de cette carte"));
@@ -806,6 +808,14 @@ function perPhrase(per) {
   if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
   if (src(per[0]) === "generation") return GEN_PER;
   var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
+  // Session 6, point 211 : après le « / », une carte, une NT ou une autre ressource.
+  if (cat(t0) !== "tiles") {
+    if (per.length > 1 && per.every(function (t3) { return src(t3) === s0; })) k = per.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
+    if (s0 === "card") return k > 1 ? " par groupe de " + k + " cartes dans votre main" : " pour chaque carte dans votre main";
+    if (s0 === "TR") return k > 1 ? " par groupe de " + k + " niveaux de NT que vous avez" : " pour chaque niveau de NT que vous avez";
+    var nm = RES_FR[s0] || [s0, s0 + "s"];
+    return k > 1 ? " par groupe de " + k + " " + nm[1] + " que vous avez" : " pour chaque " + nm[0] + " que vous avez";
+  }
   // Tuiles identiques posées à la suite après le « / » (session 4, point 115) : un groupe (« par groupe de 3 tuiles Océan »).
   if (per.length > 1 && per.every(function (t3) { return src(t3) === s0; })) k = per.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
   // Les Océans n'appartiennent à personne : ils se comptent toujours « en jeu ».
@@ -816,8 +826,25 @@ function perPhrase(per) {
   if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "en votre possession") : " pour chaque tuile " + (red ? "en jeu" : "en votre possession");
   var one = s0 === "city_or_special" ? "TUILE SPÉCIALE OU CITÉ" : TILE_FR[s0] ? "tuile " + TILE_FR[s0] : (s0 === "colony" || s0 === "colony_tile") ? "colonie" : "tuile spéciale";
   var many = tilePlural(t0);
-  var owner = red ? "en jeu" : "en votre possession";
+  // Point 211 : « pour chaque tuile X en jeu » (une colonie reste « en votre possession », sauf fond rouge).
+  var owner = red || one !== "colonie" ? "en jeu" : "en votre possession";
   return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
+}
+// Session 6, point 213 : deux productions « par … » de la même ressource et du même propriétaire se disent en une phrase :
+// « Augmentez votre production de M€ de 1 pour chaque badge Espace et de 1 pour chaque badge Microbe en votre possession. »
+var PER_RX = /^(Augmentez|Diminuez) (votre production .+?) de (\d+|X) ((?:pour chaque|par groupe de) .+?) (en votre possession|en jeu|que vous avez|dans votre main)$/;
+function mergePerSentences(text) {
+  var ss = text.replace(/\.$/, "").split(/\. (?=[A-ZÉÈÀ(«])/), out = [];
+  ss.forEach(function (s0) {
+    var m = PER_RX.exec(s0), prev = out.length ? out[out.length - 1] : null;
+    if (m && prev && prev.m && prev.m[1] === m[1] && prev.m[2] === m[2] && prev.m[5] === m[5]) {
+      prev.extra.push("de " + m[3] + " " + m[4]);
+      prev.txt = prev.m[1] + " " + prev.m[2] + " " + prev.extra.join(" et ") + " " + prev.m[5];
+      return;
+    }
+    out.push({ txt: s0, m: m, extra: m ? ["de " + m[3] + " " + m[4]] : [] });
+  });
+  return out.map(function (o) { return o.txt; }).join(". ") + ".";
 }
 E.generateDescription = function () {
   var rows = topRows(), parts = reqSentence() || [];
@@ -825,5 +852,5 @@ E.generateDescription = function () {
   var vs = vpSentence(); if (vs) parts.push(vs);
   // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
   if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);
-  return parts.length ? parts.join(". ") + "." : "";
+  return parts.length ? mergePerSentences(parts.join(". ") + ".") : "";
 };

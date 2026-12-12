@@ -60,7 +60,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -96,16 +96,16 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 733,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 733
     },
     "description": "",
@@ -133,19 +133,19 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 411,
-     "_ay": 698,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_ax": 414,
+     "_ay": 695,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 411,
-     "y": 698
+     "width": 99,
+     "x": 414,
+     "y": 695
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -176,19 +176,19 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 371,
-     "_ay": 723,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_ax": 378,
+     "_ay": 716,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 371,
-     "y": 723
+     "width": 99,
+     "x": 378,
+     "y": 716
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -224,16 +224,16 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -308,7 +308,7 @@
      "type": "block",
      "width": 83,
      "x": 403,
-     "y": 271
+     "y": 273
     },
     "description": "",
     "effets": [],
@@ -345,16 +345,16 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -414,16 +414,16 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -617,16 +617,16 @@
     "calque": {
      "_appliedPreset": "Arrow",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 116,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 99,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 116,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -665,7 +665,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -709,7 +709,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -744,14 +744,14 @@
     "calque": {
      "_appliedPreset": "Asterisk",
      "_auto": true,
-     "_ax": 387,
+     "_ax": 388,
      "_ay": 733,
      "height": 52,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 52,
-     "x": 387,
+     "x": 388,
      "y": 733
     },
     "description": "",
@@ -790,10 +790,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 44,
-     "x": 435,
+     "x": 429,
      "y": 666
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -835,10 +835,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 44,
-     "x": 395,
+     "x": 394,
      "y": 666
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -874,14 +874,14 @@
     "calque": {
      "_appliedPreset": "Asterisk",
      "_auto": true,
-     "_ax": 387,
+     "_ax": 388,
      "_ay": 679,
      "height": 52,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 52,
-     "x": 387,
+     "x": 388,
      "y": 679
     },
     "description": "",
@@ -918,7 +918,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -965,7 +965,7 @@
      "type": "block",
      "width": 44,
      "x": 403,
-     "y": 243
+     "y": 244
     },
     "description": "",
     "effets": [],
@@ -1002,14 +1002,14 @@
     "calque": {
      "_appliedPreset": "Asterisk",
      "_auto": true,
-     "_ax": 387,
+     "_ax": 388,
      "_ay": 679,
      "height": 52,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 52,
-     "x": 387,
+     "x": 388,
      "y": 679
     },
     "description": "",
@@ -1069,14 +1069,14 @@
     "calque": {
      "_appliedPreset": "Asterisk",
      "_auto": true,
-     "_ax": 387,
+     "_ax": 388,
      "_ay": 679,
      "height": 52,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 52,
-     "x": 387,
+     "x": 388,
      "y": 679
     },
     "description": "",
@@ -1284,14 +1284,14 @@
     "calque": {
      "_appliedPreset": "Asterisk",
      "_auto": true,
-     "_ax": 387,
+     "_ax": 388,
      "_ay": 679,
      "height": 52,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 52,
-     "x": 387,
+     "x": 388,
      "y": 679
     },
     "description": "",
@@ -1330,7 +1330,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1374,7 +1374,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1409,19 +1409,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 318,
+     "_ax": 333,
      "_ay": 733,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 318,
+     "width": 162,
+     "x": 333,
      "y": 733
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1452,19 +1452,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 374,
-     "_ay": 702,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_ax": 382,
+     "_ay": 699,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 374,
-     "y": 702
+     "width": 162,
+     "x": 382,
+     "y": 699
     },
-    "description": "Gagnez 1 acier. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Gagnez 1 acier. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1500,19 +1500,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 334,
-     "_ay": 727,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_ax": 347,
+     "_ay": 720,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 334,
-     "y": 727
+     "width": 162,
+     "x": 347,
+     "y": 720
     },
-    "description": "Placez une tuile Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1553,19 +1553,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 318,
+     "_ax": 333,
      "_ay": 679,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 318,
+     "width": 162,
+     "x": 333,
      "y": 679
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1605,7 +1605,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1645,7 +1645,7 @@
      "type": "block",
      "width": 190,
      "x": 429,
-     "y": 270
+     "y": 271
     },
     "description": "",
     "effets": [],
@@ -1682,19 +1682,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 318,
+     "_ax": 333,
      "_ay": 679,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 318,
+     "width": 162,
+     "x": 333,
      "y": 679
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1757,19 +1757,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 318,
+     "_ax": 333,
      "_ay": 679,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 318,
+     "width": 162,
+     "x": 333,
      "y": 679
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1807,7 +1807,7 @@
      "x": 558,
      "y": 923
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1914,7 +1914,7 @@
      "x": 317,
      "y": 763
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1952,7 +1952,7 @@
      "x": 317,
      "y": 700
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1983,19 +1983,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 318,
+     "_ax": 333,
      "_ay": 679,
-     "_defH": 46,
-     "_defW": 190,
-     "height": 46,
+     "_defH": 39,
+     "_defW": 162,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 318,
+     "width": 162,
+     "x": 333,
      "y": 679
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2036,11 +2036,11 @@
      "type": "block",
      "width": 15,
      "x": 310,
-     "y": 267
+     "y": 265
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2087,7 +2087,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2122,17 +2122,17 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 405,
+     "_ax": 407,
      "_ay": 733,
-     "_defH": 69,
-     "_defW": 17,
+     "_defH": 59,
+     "_defW": 14,
      "_uid": "umxj3eifwtuw8m",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 405,
+     "width": 14,
+     "x": 407,
      "y": 733
     },
     "description": "",
@@ -2160,20 +2160,20 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 455,
-     "_ay": 691,
-     "_defH": 69,
-     "_defW": 17,
+     "_ax": 450,
+     "_ay": 689,
+     "_defH": 59,
+     "_defW": 14,
      "_uid": "umxj3eiifdpgnd",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 455,
-     "y": 691
+     "width": 14,
+     "x": 450,
+     "y": 689
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2204,21 +2204,21 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 420,
-     "_ay": 716,
-     "_defH": 69,
-     "_defW": 17,
-     "_sw": 17,
+     "_ax": 421,
+     "_ay": 710,
+     "_defH": 59,
+     "_defW": 14,
+     "_sw": 14,
      "_uid": "umxj3eiitl30el",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 420,
-     "y": 716
+     "width": 14,
+     "x": 421,
+     "y": 710
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2254,17 +2254,17 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 405,
+     "_ax": 407,
      "_ay": 679,
-     "_defH": 69,
-     "_defW": 17,
+     "_defH": 59,
+     "_defW": 14,
      "_uid": "umxj3eif49bmcr",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 405,
+     "width": 14,
+     "x": 407,
      "y": 679
     },
     "description": "",
@@ -2300,11 +2300,11 @@
      "type": "block",
      "width": 15,
      "x": 343,
-     "y": 263
+     "y": 264
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2347,7 +2347,7 @@
      "type": "block",
      "width": 15,
      "x": 466,
-     "y": 263
+     "y": 264
     },
     "description": "",
     "effets": [],
@@ -2384,17 +2384,17 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 405,
+     "_ax": 407,
      "_ay": 679,
-     "_defH": 69,
-     "_defW": 17,
+     "_defH": 59,
+     "_defW": 14,
      "_uid": "umxj3eifbxyaa8",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 405,
+     "width": 14,
+     "x": 407,
      "y": 679
     },
     "description": "",
@@ -2454,17 +2454,17 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 405,
+     "_ax": 407,
      "_ay": 679,
-     "_defH": 69,
-     "_defW": 17,
+     "_defH": 59,
+     "_defW": 14,
      "_uid": "umxj3eifp5l9e4",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 405,
+     "width": 14,
+     "x": 407,
      "y": 679
     },
     "description": "",
@@ -2641,17 +2641,17 @@
     "calque": {
      "_appliedPreset": "Slash",
      "_auto": true,
-     "_ax": 405,
+     "_ax": 407,
      "_ay": 679,
-     "_defH": 69,
-     "_defW": 17,
+     "_defH": 59,
+     "_defW": 14,
      "_uid": "umxj3eifitkny6",
-     "height": 69,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 405,
+     "width": 14,
+     "x": 407,
      "y": 679
     },
     "description": "",
@@ -2683,7 +2683,7 @@
      "_ar": 0.8092909535452323,
      "_auto": false,
      "_miscReqSrc": "chairman",
-     "_rowA": "umxj3eimbpvbuf",
+     "_rowA": "umxj3eilxpvbuf",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2691,20 +2691,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eimbpvbuf",
+      "k": "umxj3eilxpvbuf",
       "s": "L"
      },
-     "height": 58,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 47,
-     "x": 320,
-     "y": 255
+     "width": 65,
+     "x": 285,
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 chairman pour piocher une carte."
+     "(Action : Dépensez 1 chairman pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2741,7 +2741,7 @@
      "_ar": 0.8092909535452323,
      "_auto": false,
      "_miscReqSrc": "chairman",
-     "_rowA": "umxj3eimwzneun",
+     "_rowA": "umxj3eimizneun",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2749,7 +2749,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eimwzneun",
+      "k": "umxj3eimizneun",
       "s": "R"
      },
      "height": 80,
@@ -2762,7 +2762,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2804,10 +2804,10 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 345,
+     "_ax": 357,
      "_ay": 733,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
@@ -2816,15 +2816,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 80,
-     "height": 99,
+     "_sw": 68,
+     "height": 84,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 136,
-     "x": 345,
+     "width": 115,
+     "x": 357,
      "y": 733
     },
     "description": "",
@@ -2859,25 +2859,25 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 431,
+     "_ax": 429,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 77,
-     "x": 431,
+     "width": 68,
+     "x": 429,
      "y": 679
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2914,26 +2914,26 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 389,
-     "_ay": 701,
-     "_defH": 99,
-     "_defW": 77,
+     "_ax": 394,
+     "_ay": 698,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 80,
-     "height": 99,
+     "_sw": 68,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 389,
-     "y": 701
+     "width": 68,
+     "x": 394,
+     "y": 698
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2975,22 +2975,22 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 679
     },
     "description": "",
@@ -3026,7 +3026,7 @@
      "_ar": 0.8092909535452323,
      "_auto": false,
      "_miscReqSrc": "chairman",
-     "_rowA": "umxj3einhg6vo2",
+     "_rowA": "umxj3ein3g6vo2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3034,20 +3034,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3einhg6vo2",
+      "k": "umxj3ein3g6vo2",
       "s": "L"
      },
-     "height": 58,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 47,
-     "x": 345,
-     "y": 255
+     "width": 65,
+     "x": 318,
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous gagnez 1 chairman, gagnez 1 M€."
+     "(Effet : Lorsque vous gagnez 1 chairman, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3084,7 +3084,7 @@
      "_ar": 0.8092909535452323,
      "_auto": false,
      "_miscReqSrc": "chairman",
-     "_rowA": "umxj3eio23iwur",
+     "_rowA": "umxj3eino3iwur",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3092,7 +3092,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eio23iwur",
+      "k": "umxj3eino3iwur",
       "s": "R"
      },
      "height": 80,
@@ -3101,7 +3101,7 @@
      "type": "block",
      "width": 65,
      "x": 441,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [],
@@ -3145,22 +3145,22 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 679
     },
     "description": "",
@@ -3234,10 +3234,10 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 345,
+     "_ax": 357,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
@@ -3246,12 +3246,12 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 136,
-     "x": 345,
+     "width": 115,
+     "x": 357,
      "y": 679
     },
     "description": "",
@@ -3303,7 +3303,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par chairman en votre possession.",
+    "description": "(1 PV par chairman en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3353,7 +3353,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Vous devez être Président.",
+    "description": "(Vous devez être Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3394,7 +3394,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Vous devez être Président.",
+    "description": "(Vous devez être Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3419,27 +3419,24 @@
     "calque": {
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
-     "_auto": false,
-     "_inReq": false,
+     "_defH": 99,
+     "_defW": 77,
      "_miscReqSrc": "chairman",
-     "_rx": 28,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eik6p2j3",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "",
       "row": "pos"
      },
-     "height": 92,
+     "_sw": 80,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 74,
-     "x": 376,
-     "y": 720
+     "width": 80,
+     "x": 372,
+     "y": 736
     },
-    "description": "Augmentez votre production de chairman de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3447,7 +3444,7 @@
       [
        "other",
        0,
-       "production chairman"
+       "1 chairman"
       ]
      ],
      "erreur": null,
@@ -3470,27 +3467,23 @@
     "calque": {
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
-     "_auto": false,
-     "_inReq": false,
      "_miscReqSrc": "chairman",
-     "_rx": 79,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eikrplxg",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "-",
-      "row": "neg"
+      "neg": true,
+      "pos": false,
+      "row": "pos"
      },
-     "height": 92,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 74,
-     "x": 401,
-     "y": 720
+     "width": 136,
+     "x": 344,
+     "y": 673
     },
-    "description": "Diminuez votre production de chairman de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3498,7 +3491,7 @@
       [
        "other",
        0,
-       "production chairman"
+       "− 1 chairman"
       ]
      ],
      "erreur": null,
@@ -3597,7 +3590,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3632,16 +3625,16 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_auto": true,
-     "_ax": 408,
+     "_ax": 410,
      "_ay": 733,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
-     "x": 408,
+     "width": 9,
+     "x": 410,
      "y": 733
     },
     "description": "",
@@ -3669,19 +3662,19 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_auto": true,
-     "_ax": 464,
-     "_ay": 698,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_ax": 459,
+     "_ay": 695,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
-     "x": 464,
-     "y": 698
+     "width": 9,
+     "x": 459,
+     "y": 695
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3713,18 +3706,18 @@
      "_appliedPreset": "Colon",
      "_auto": true,
      "_ax": 423,
-     "_ay": 723,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_ay": 716,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
+     "width": 9,
      "x": 423,
-     "y": 723
+     "y": 716
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3760,16 +3753,16 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_auto": true,
-     "_ax": 408,
+     "_ax": 410,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
-     "x": 408,
+     "width": 9,
+     "x": 410,
      "y": 679
     },
     "description": "",
@@ -3844,7 +3837,7 @@
      "type": "block",
      "width": 8,
      "x": 440,
-     "y": 271
+     "y": 273
     },
     "description": "",
     "effets": [],
@@ -3881,16 +3874,16 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_auto": true,
-     "_ax": 408,
+     "_ax": 410,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
-     "x": 408,
+     "width": 9,
+     "x": 410,
      "y": 679
     },
     "description": "",
@@ -3950,16 +3943,16 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_auto": true,
-     "_ax": 408,
+     "_ax": 410,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
-     "x": 408,
+     "width": 9,
+     "x": 410,
      "y": 679
     },
     "description": "",
@@ -4153,16 +4146,16 @@
     "calque": {
      "_appliedPreset": "Colon",
      "_auto": true,
-     "_ax": 408,
+     "_ax": 410,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 11,
-     "height": 55,
+     "_defH": 47,
+     "_defW": 9,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 11,
-     "x": 408,
+     "width": 9,
+     "x": 410,
      "y": 679
     },
     "description": "",
@@ -4201,7 +4194,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4245,7 +4238,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4319,7 +4312,7 @@
      "x": 285,
      "y": 519
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4357,7 +4350,7 @@
      "x": 285,
      "y": 519
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4434,7 +4427,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4474,7 +4467,7 @@
      "type": "block",
      "width": 257,
      "x": 395,
-     "y": 249
+     "y": 250
     },
     "description": "",
     "effets": [],
@@ -4809,7 +4802,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "delegate",
-     "_rowA": "umxj3eiv29sl7f",
+     "_rowA": "umxj3eiua9sl7f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4817,20 +4810,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eiv29sl7f",
+      "k": "umxj3eiua9sl7f",
       "s": "L"
      },
-     "height": 58,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 45,
-     "x": 321,
-     "y": 265
+     "width": 62,
+     "x": 286,
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 delegate pour piocher une carte."
+     "(Action : Dépensez 1 delegate pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4869,7 +4862,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "delegate",
-     "_rowA": "umxj3eivn0oqf1",
+     "_rowA": "umxj3eiuv0oqf1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4877,7 +4870,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eivn0oqf1",
+      "k": "umxj3eiuv0oqf1",
       "s": "R"
      },
      "height": 54,
@@ -4890,7 +4883,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€ pour placer 1 délégué dans n’importe quel parti."
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans n’importe quel parti.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4926,10 +4919,10 @@
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 347,
+     "_ax": 358,
      "_ay": 733,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
@@ -4938,18 +4931,18 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
-     "x": 347,
+     "width": 112,
+     "x": 358,
      "y": 733
     },
-    "description": "Placez 1 délégué dans n’importe quel parti.",
+    "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4985,24 +4978,24 @@
      "_auto": true,
      "_ax": 431,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 76,
+     "width": 65,
      "x": 431,
      "y": 679
     },
-    "description": "Gagnez 1 acier. Placez 1 délégué dans n’importe quel parti.",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5039,26 +5032,26 @@
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 391,
-     "_ay": 701,
-     "_defH": 99,
-     "_defW": 77,
+     "_ax": 395,
+     "_ay": 698,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 76,
-     "x": 391,
-     "y": 701
+     "width": 65,
+     "x": 395,
+     "y": 698
     },
-    "description": "Placez une tuile Cité et 1 délégué dans n’importe quel parti. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité et 1 délégué dans n’importe quel parti. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5100,26 +5093,26 @@
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 375,
+     "_ax": 382,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 77,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 76,
-     "x": 375,
+     "width": 65,
+     "x": 382,
      "y": 679
     },
-    "description": "Placez 1 délégué dans n’importe quel parti.",
+    "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5152,7 +5145,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "delegate",
-     "_rowA": "umxj3eiw8a091y",
+     "_rowA": "umxj3eivga091y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5160,20 +5153,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eiw8a091y",
+      "k": "umxj3eivga091y",
       "s": "L"
      },
-     "height": 58,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 45,
-     "x": 346,
-     "y": 265
+     "width": 62,
+     "x": 319,
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous gagnez 1 delegate, gagnez 1 M€."
+     "(Effet : Lorsque vous gagnez 1 delegate, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5210,7 +5203,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "delegate",
-     "_rowA": "umxj3eiwtc0tmk",
+     "_rowA": "umxj3eiw1c0tmk",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5218,7 +5211,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eiwtc0tmk",
+      "k": "umxj3eiw1c0tmk",
       "s": "R"
      },
      "height": 54,
@@ -5231,7 +5224,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans n’importe quel parti."
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans n’importe quel parti.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5267,26 +5260,26 @@
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 287,
+     "_ax": 307,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 253,
-     "height": 99,
+     "_sw": 215,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 253,
-     "x": 287,
+     "width": 215,
+     "x": 307,
      "y": 679
     },
-    "description": "Placez 3 délégués dans n’importe quel parti.",
+    "description": "(Placez 3 délégués dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5357,10 +5350,10 @@
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 347,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
@@ -5369,16 +5362,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
-     "x": 347,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
-    "description": "Placez 1 délégué dans n’importe quel parti.",
+    "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5427,7 +5420,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par delegate en votre possession.",
+    "description": "(1 PV par delegate en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5477,7 +5470,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus un délégué.",
+    "description": "(Nécessite d’avoir au plus un délégué.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5518,7 +5511,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 délégués.",
+    "description": "(Nécessite 2 délégués.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5543,35 +5536,32 @@
     "calque": {
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
-     "_auto": false,
-     "_inReq": false,
+     "_defH": 99,
+     "_defW": 77,
      "_miscReqSrc": "delegate",
-     "_rx": 28,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eitbe0od",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "",
       "row": "pos"
      },
-     "height": 92,
+     "_sw": 76,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 71,
-     "x": 377,
-     "y": 720
+     "width": 76,
+     "x": 374,
+     "y": 736
     },
-    "description": "Augmentez votre production de delegate de 1.",
+    "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
      "elements": [
       [
-       "other",
-       0,
-       "production delegate"
+       "delegate",
+       1,
+       "1 delegate"
       ]
      ],
      "erreur": null,
@@ -5583,7 +5573,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 11,
@@ -5594,35 +5584,34 @@
     "calque": {
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
-     "_auto": false,
-     "_inReq": false,
+     "_defH": 99,
+     "_defW": 77,
      "_miscReqSrc": "delegate",
-     "_rx": 79,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eitw7rmx",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "-",
-      "row": "neg"
+      "neg": true,
+      "pos": false,
+      "row": "pos"
      },
-     "height": 92,
+     "_sw": 76,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 71,
-     "x": 402,
-     "y": 720
+     "width": 132,
+     "x": 346,
+     "y": 673
     },
-    "description": "Diminuez votre production de delegate de 1.",
+    "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
      "elements": [
       [
-       "other",
-       0,
-       "production delegate"
+       "delegate",
+       -1,
+       "− 1 delegate"
       ]
      ],
      "erreur": null,
@@ -5634,7 +5623,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": -4,
      "zeros": []
     },
     "nbCalques": 11,
@@ -5646,10 +5635,10 @@
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 351,
+     "_ax": 361,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
@@ -5657,16 +5646,16 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 125,
-     "height": 99,
+     "_sw": 106,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 125,
-     "x": 351,
+     "width": 106,
+     "x": 361,
      "y": 679
     },
-    "description": "Placez X délégués dans n’importe quel parti.",
+    "description": "(Placez X délégués dans n’importe quel parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5708,7 +5697,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5752,7 +5741,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5826,7 +5815,7 @@
      "x": 240,
      "y": 545
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5864,7 +5853,7 @@
      "x": 240,
      "y": 545
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5941,7 +5930,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5981,7 +5970,7 @@
      "type": "block",
      "width": 346,
      "x": 351,
-     "y": 275
+     "y": 276
     },
     "description": "",
     "effets": [],
@@ -6313,7 +6302,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejqrbdkmh",
+     "_uid": "umxj3ejp7bdkmh",
      "height": 22,
      "name": "",
      "params": "allimages allpreset",
@@ -6367,7 +6356,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6403,16 +6392,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 390,
+     "_ax": 395,
      "_ay": 733,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 390,
+     "width": 39,
+     "x": 395,
      "y": 733
     },
     "description": "",
@@ -6440,19 +6429,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 446,
-     "_ay": 710,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_ax": 444,
+     "_ay": 705,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 446,
-     "y": 710
+     "width": 39,
+     "x": 444,
+     "y": 705
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6483,19 +6472,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 406,
-     "_ay": 735,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_ax": 408,
+     "_ay": 727,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 406,
-     "y": 735
+     "width": 39,
+     "x": 408,
+     "y": 727
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6531,16 +6520,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 390,
+     "_ax": 395,
      "_ay": 679,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 390,
+     "width": 39,
+     "x": 395,
      "y": 679
     },
     "description": "",
@@ -6567,7 +6556,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejrj9i9mm",
+     "_uid": "umxj3ejpz9i9mm",
      "height": 22,
      "name": "",
      "params": "allimages allpreset",
@@ -6617,7 +6606,7 @@
      "type": "block",
      "width": 33,
      "x": 428,
-     "y": 282
+     "y": 283
     },
     "description": "",
     "effets": [],
@@ -6655,16 +6644,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 390,
+     "_ax": 395,
      "_ay": 679,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 390,
+     "width": 39,
+     "x": 395,
      "y": 679
     },
     "description": "",
@@ -6724,16 +6713,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 390,
+     "_ax": 395,
      "_ay": 679,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 390,
+     "width": 39,
+     "x": 395,
      "y": 679
     },
     "description": "",
@@ -6927,16 +6916,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 390,
+     "_ax": 395,
      "_ay": 679,
-     "_defH": 30,
-     "_defW": 46,
-     "height": 30,
+     "_defH": 26,
+     "_defW": 39,
+     "height": 26,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 46,
-     "x": 390,
+     "width": 39,
+     "x": 395,
      "y": 679
     },
     "description": "",
@@ -6967,7 +6956,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ek91oobrr",
+     "_rowA": "umxj3ek73oobrr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6976,20 +6965,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek91oobrr",
+      "k": "umxj3ek73oobrr",
       "s": "L"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 182,
-     "x": 253,
-     "y": 255
+     "width": 176,
+     "x": 259,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 generation pour piocher une carte."
+     "(Action : Dépensez 1 generation pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7025,7 +7014,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ek9m1sei1",
+     "_rowA": "umxj3ek7o1sei1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7034,7 +7023,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek9m1sei1",
+      "k": "umxj3ek7o1sei1",
       "s": "R"
      },
      "height": 80,
@@ -7047,7 +7036,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7083,10 +7072,10 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 303,
+     "_ax": 320,
      "_ay": 733,
-     "_defH": 70,
-     "_defW": 210,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
@@ -7095,14 +7084,14 @@
       "row": "pos",
       "v": 0
      },
-     "height": 70,
+     "height": 60,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 303,
+     "width": 188,
+     "x": 320,
      "y": 733
     },
     "description": "",
@@ -7131,25 +7120,25 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 364,
-     "_ay": 690,
-     "_defH": 70,
-     "_defW": 210,
+     "_ax": 369,
+     "_ay": 688,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos",
       "v": 0
      },
-     "height": 70,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 210,
-     "x": 364,
-     "y": 690
+     "width": 188,
+     "x": 369,
+     "y": 688
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7181,26 +7170,26 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 319,
-     "_ay": 715,
-     "_defH": 70,
-     "_defW": 210,
+     "_ax": 334,
+     "_ay": 710,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos",
       "v": 0
      },
-     "_sw": 220,
-     "height": 70,
+     "_sw": 188,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 319,
-     "y": 715
+     "width": 188,
+     "x": 334,
+     "y": 710
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7237,22 +7226,22 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 308,
+     "_ax": 320,
      "_ay": 679,
-     "_defH": 70,
-     "_defW": 210,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos",
       "v": 0
      },
-     "height": 70,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 210,
-     "x": 308,
+     "width": 188,
+     "x": 320,
      "y": 679
     },
     "description": "",
@@ -7281,7 +7270,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3eka7c7ogz",
+     "_rowA": "umxj3ek89c7ogz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7290,20 +7279,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eka7c7ogz",
+      "k": "umxj3ek89c7ogz",
       "s": "L"
      },
-     "height": 58,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 182,
-     "x": 277,
-     "y": 265
+     "width": 251,
+     "x": 225,
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Effet : Au début de chaque génération, gagnez 1 M€."
+     "(Effet : Au début de chaque génération, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7339,7 +7328,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ekasgjix0",
+     "_rowA": "umxj3ek8ugjix0",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7348,7 +7337,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekasgjix0",
+      "k": "umxj3ek8ugjix0",
       "s": "R"
      },
      "height": 80,
@@ -7357,7 +7346,7 @@
      "type": "block",
      "width": 251,
      "x": 348,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [],
@@ -7395,22 +7384,22 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 288,
+     "_ax": 307,
      "_ay": 679,
-     "_defH": 70,
-     "_defW": 210,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos",
       "v": 2
      },
-     "height": 70,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 250,
-     "x": 288,
+     "width": 214,
+     "x": 307,
      "y": 679
     },
     "description": "",
@@ -7478,10 +7467,10 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 303,
+     "_ax": 320,
      "_ay": 679,
-     "_defH": 70,
-     "_defW": 210,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
@@ -7490,12 +7479,12 @@
       "row": "pos",
       "v": 0
      },
-     "height": 70,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 303,
+     "width": 188,
+     "x": 320,
      "y": 679
     },
     "description": "",
@@ -7541,7 +7530,7 @@
      "x": 658,
      "y": 933
     },
-    "description": "1 PV par generation en votre possession.",
+    "description": "(1 PV par generation en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7591,7 +7580,7 @@
      "x": 205,
      "y": 92
     },
-    "description": "Nécessite que la partie soit à la génération 1 ou moins.",
+    "description": "(Nécessite que la partie soit à la génération 1 ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7632,7 +7621,7 @@
      "x": 205,
      "y": 92
     },
-    "description": "Nécessite que la partie soit à la génération 2 ou plus.",
+    "description": "(Nécessite que la partie soit à la génération 2 ou plus.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7659,10 +7648,10 @@
      "_ar": 3,
      "_auto": false,
      "_inReq": false,
-     "_rx": 77,
-     "_ry": 26,
+     "_rx": 66,
+     "_ry": 22,
      "_sm": {
-      "g": "pbmxj3ek7ab47s",
+      "g": "pbmxj3ek5cb47s",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7670,15 +7659,15 @@
       "row": "pos",
       "v": 0
      },
-     "height": 74,
+     "height": 62,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 232,
-     "x": 321,
-     "y": 729
+     "width": 195,
+     "x": 336,
+     "y": 725
     },
-    "description": "Augmentez votre production pour chaque génération jouée, y compris celle-ci.",
+    "description": "(Augmentez votre production pour chaque génération jouée, y compris celle-ci.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7705,10 +7694,10 @@
      "_ar": 3,
      "_auto": false,
      "_inReq": false,
-     "_rx": 129,
-     "_ry": 26,
+     "_rx": 109,
+     "_ry": 22,
      "_sm": {
-      "g": "pbmxj3ek7vkazk",
+      "g": "pbmxj3ek5xkazk",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7716,15 +7705,15 @@
       "row": "neg",
       "v": 0
      },
-     "height": 74,
+     "height": 62,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 232,
-     "x": 348,
-     "y": 729
+     "width": 195,
+     "x": 357,
+     "y": 725
     },
-    "description": "Diminuez votre production pour chaque génération jouée, y compris celle-ci.",
+    "description": "(Diminuez votre production pour chaque génération jouée, y compris celle-ci.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7750,22 +7739,22 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": true,
-     "_ax": 303,
+     "_ax": 320,
      "_ay": 679,
-     "_defH": 70,
-     "_defW": 210,
+     "_defH": 60,
+     "_defW": 179,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos",
       "v": 0
      },
-     "height": 70,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 303,
+     "width": 188,
+     "x": 320,
      "y": 679
     },
     "description": "",
@@ -7805,7 +7794,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7850,7 +7839,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7885,17 +7874,17 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 733,
-     "_defH": 123,
-     "_defW": 117,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 733
     },
     "description": "",
@@ -7929,20 +7918,20 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 411,
+     "_ax": 414,
      "_ay": 679,
-     "_defH": 123,
-     "_defW": 117,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 411,
+     "width": 99,
+     "x": 414,
      "y": 679
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7978,20 +7967,20 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 370,
-     "_ay": 689,
-     "_defH": 123,
-     "_defW": 117,
+     "_ax": 378,
+     "_ay": 687,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 370,
-     "y": 689
+     "width": 99,
+     "x": 378,
+     "y": 687
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8032,17 +8021,17 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 123,
-     "_defW": 117,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -8086,7 +8075,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8127,7 +8116,7 @@
      "type": "block",
      "width": 117,
      "x": 465,
-     "y": 232
+     "y": 233
     },
     "description": "",
     "effets": [],
@@ -8164,17 +8153,17 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 123,
-     "_defW": 117,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -8241,17 +8230,17 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 123,
-     "_defW": 117,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -8473,17 +8462,17 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 355,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 123,
-     "_defW": 117,
+     "_defH": 105,
+     "_defW": 99,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 355,
+     "width": 99,
+     "x": 365,
      "y": 679
     },
     "description": "",
@@ -8532,19 +8521,19 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 74,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 74,
-     "x": 288,
-     "y": 257
+     "width": 80,
+     "x": 277,
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€ pour piocher une carte."
+     "(Action : Dépensez 1 M€ pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8604,7 +8593,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€ pour gagner 1 M€."
+     "(Action : Dépensez 1 M€ pour gagner 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8642,10 +8631,10 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 341,
+     "_ax": 353,
      "_ay": 733,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
@@ -8654,18 +8643,18 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 122,
+     "height": 78,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 341,
+     "width": 122,
+     "x": 353,
      "y": 733
     },
-    "description": "Retirez jusqu’à 1 M€ à n’importe quel joueur.",
+    "description": "(Retirez jusqu’à 1 M€ à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8699,28 +8688,28 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 423,
+     "_ax": 424,
      "_ay": 679,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 92,
-     "height": 92,
+     "_sw": 78,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 423,
+     "width": 78,
+     "x": 424,
      "y": 679
     },
-    "description": "Gagnez 1 acier et 1 M€.",
+    "description": "(Gagnez 1 acier et 1 M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8757,28 +8746,28 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 383,
-     "_ay": 704,
-     "_defH": 92,
-     "_defW": 92,
+     "_ax": 389,
+     "_ay": 701,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 92,
-     "height": 92,
+     "_sw": 78,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 383,
-     "y": 704
+     "width": 78,
+     "x": 389,
+     "y": 701
     },
-    "description": "Placez une tuile Cité. Gagnez 1 M€ et 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 M€ et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8820,28 +8809,28 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 367,
+     "_ax": 375,
      "_ay": 679,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 92,
-     "height": 92,
+     "_sw": 78,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 367,
+     "width": 78,
+     "x": 375,
      "y": 679
     },
-    "description": "Gagnez 1 M€.",
+    "description": "(Gagnez 1 M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8893,11 +8882,11 @@
      "type": "block",
      "width": 80,
      "x": 310,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous gagnez 1 M€, gagnez 1 M€."
+     "(Effet : Lorsque vous gagnez 1 M€, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8945,19 +8934,19 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 58,
-     "x": 428,
+     "width": 56,
+     "x": 427,
      "y": 255
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous jouez un badge Science, gagnez 1 M€."
+     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8993,28 +8982,28 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 367,
+     "_ax": 375,
      "_ay": 679,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 92,
-     "height": 92,
+     "_sw": 78,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 367,
+     "width": 78,
+     "x": 375,
      "y": 679
     },
-    "description": "Gagnez 3 M€.",
+    "description": "(Gagnez 3 M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9087,10 +9076,10 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 341,
+     "_ax": 353,
      "_ay": 679,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
@@ -9099,18 +9088,18 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 122,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 341,
+     "width": 122,
+     "x": 353,
      "y": 679
     },
-    "description": "Perdez 1 M€.",
+    "description": "(Perdez 1 M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9161,7 +9150,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par M€ en votre possession.",
+    "description": "(1 PV par M€ en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9280,8 +9269,8 @@
      "_auto": false,
      "_inReq": false,
      "_miscReqSrc": "megacredit",
-     "_rx": 28,
-     "_ry": 17,
+     "_rx": 24,
+     "_ry": 14,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -9289,17 +9278,17 @@
       "psg": "",
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 367,
-     "y": 720
+     "width": 78,
+     "x": 374,
+     "y": 717
     },
-    "description": "Augmentez votre production de M€ de 1.",
+    "description": "(Augmentez votre production de M€ de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9333,8 +9322,8 @@
      "_auto": false,
      "_inReq": false,
      "_miscReqSrc": "megacredit",
-     "_rx": 79,
-     "_ry": 17,
+     "_rx": 67,
+     "_ry": 14,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -9342,17 +9331,17 @@
       "psg": "-",
       "row": "neg"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 392,
-     "y": 720
+     "width": 78,
+     "x": 396,
+     "y": 717
     },
-    "description": "Diminuez votre production de M€ de 1.",
+    "description": "(Diminuez votre production de M€ de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9384,10 +9373,10 @@
      "_appliedPreset": "MC",
      "_ar": 1,
      "_auto": true,
-     "_ax": 367,
+     "_ax": 375,
      "_ay": 679,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
@@ -9395,18 +9384,18 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 92,
-     "height": 92,
+     "_sw": 78,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 367,
+     "width": 78,
+     "x": 375,
      "y": 679
     },
-    "description": "Gagnez X M€.",
+    "description": "(Gagnez X M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9448,7 +9437,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9492,7 +9481,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9527,19 +9516,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 298,
+     "_ax": 316,
      "_ay": 733,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 298,
+     "width": 196,
+     "x": 316,
      "y": 733
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9570,19 +9559,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 354,
+     "_ax": 365,
      "_ay": 679,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 354,
+     "width": 196,
+     "x": 365,
      "y": 679
     },
-    "description": "Gagnez 1 acier. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Gagnez 1 acier. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9618,19 +9607,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 314,
-     "_ay": 704,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_ax": 330,
+     "_ay": 700,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 314,
-     "y": 704
+     "width": 196,
+     "x": 330,
+     "y": 700
     },
-    "description": "Placez une tuile Cité. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9671,19 +9660,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 298,
+     "_ax": 316,
      "_ay": 679,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 298,
+     "width": 196,
+     "x": 316,
      "y": 679
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9723,7 +9712,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9763,7 +9752,7 @@
      "type": "block",
      "width": 230,
      "x": 409,
-     "y": 247
+     "y": 248
     },
     "description": "",
     "effets": [],
@@ -9800,19 +9789,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 298,
+     "_ax": 316,
      "_ay": 679,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 298,
+     "width": 196,
+     "x": 316,
      "y": 679
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9875,19 +9864,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 298,
+     "_ax": 316,
      "_ay": 679,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 298,
+     "width": 196,
+     "x": 316,
      "y": 679
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9925,7 +9914,7 @@
      "x": 538,
      "y": 899
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10032,7 +10021,7 @@
      "x": 297,
      "y": 739
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10070,7 +10059,7 @@
      "x": 297,
      "y": 676
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10101,19 +10090,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 298,
+     "_ax": 316,
      "_ay": 679,
-     "_defH": 93,
-     "_defW": 230,
-     "height": 93,
+     "_defH": 79,
+     "_defW": 196,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 298,
+     "width": 196,
+     "x": 316,
      "y": 679
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10147,7 +10136,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejuujwezi",
+     "_rowA": "umxj3ejtajwezi",
      "_top": true,
      "height": 36,
      "name": "",
@@ -10155,11 +10144,11 @@
      "type": "block",
      "width": 58,
      "x": 288,
-     "y": 279
+     "y": 277
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10195,7 +10184,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejvflq7la",
+     "_rowA": "umxj3ejtvlq7la",
      "_top": true,
      "height": 36,
      "name": "",
@@ -10207,7 +10196,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10242,17 +10231,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 381,
      "_ay": 733,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejth9697y",
+     "_uid": "umxj3ejrx9697y",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 380,
+     "x": 381,
      "y": 733
     },
     "description": "",
@@ -10280,20 +10269,20 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 436,
-     "_ay": 705,
+     "_ax": 430,
+     "_ay": 698,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejwsxp1p2",
+     "_uid": "umxj3ejv8xp1p2",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 436,
-     "y": 705
+     "x": 430,
+     "y": 698
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10324,21 +10313,21 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 396,
-     "_ay": 730,
+     "_ax": 395,
+     "_ay": 719,
      "_defH": 41,
      "_defW": 66,
      "_sw": 66,
-     "_uid": "umxj3ejx68h3lc",
+     "_uid": "umxj3ejvm8h3lc",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 396,
-     "y": 730
+     "x": 395,
+     "y": 719
     },
-    "description": "Placez une tuile Cité ou gagnez 1 plante.",
+    "description": "(Placez une tuile Cité ou gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10371,17 +10360,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 381,
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejsp0g3wz",
+     "_uid": "umxj3ejr50g3wz",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 380,
+     "x": 381,
      "y": 679
     },
     "description": "",
@@ -10410,7 +10399,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejvm8chp5",
+     "_rowA": "umxj3eju28chp5",
      "_top": true,
      "height": 36,
      "name": "",
@@ -10418,11 +10407,11 @@
      "type": "block",
      "width": 58,
      "x": 321,
-     "y": 275
+     "y": 276
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10458,7 +10447,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejw7do9g8",
+     "_rowA": "umxj3ejundo9g8",
      "_top": true,
      "height": 36,
      "name": "",
@@ -10466,7 +10455,7 @@
      "type": "block",
      "width": 58,
      "x": 444,
-     "y": 275
+     "y": 276
     },
     "description": "",
     "effets": [],
@@ -10503,17 +10492,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 381,
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejswnbs5s",
+     "_uid": "umxj3ejrcnbs5s",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 380,
+     "x": 381,
      "y": 679
     },
     "description": "",
@@ -10573,17 +10562,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 381,
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejtah2tt9",
+     "_uid": "umxj3ejrqh2tt9",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 380,
+     "x": 381,
      "y": 679
     },
     "description": "",
@@ -10610,7 +10599,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejwef257l",
+     "_uid": "umxj3ejuuf257l",
      "height": 38,
      "name": "",
      "params": "allimages allpreset",
@@ -10716,22 +10705,22 @@
      "_ar": 1.608433734939759,
      "_auto": false,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 42,
+     "_rx": 24,
+     "_ry": 36,
      "_sm": {
-      "g": "pbmxj3ejtold5q",
+      "g": "pbmxj3ejs4ld5q",
       "n": 1,
       "neg": false,
       "psg": "",
       "row": "pos"
      },
-     "height": 41,
+     "height": 35,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 66,
-     "x": 380,
-     "y": 745
+     "width": 56,
+     "x": 385,
+     "y": 739
     },
     "description": "",
     "effets": [],
@@ -10760,22 +10749,22 @@
      "_ar": 1.608433734939759,
      "_auto": false,
      "_inReq": false,
-     "_rx": 28,
-     "_ry": 42,
+     "_rx": 24,
+     "_ry": 36,
      "_sm": {
-      "g": "pbmxj3eju9p859",
+      "g": "pbmxj3ejspp859",
       "n": 1,
       "neg": false,
       "psg": "-",
       "row": "neg"
      },
-     "height": 41,
+     "height": 35,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 66,
-     "x": 380,
-     "y": 745
+     "width": 56,
+     "x": 385,
+     "y": 739
     },
     "description": "",
     "effets": [],
@@ -10802,17 +10791,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 381,
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejt3d77vt",
+     "_uid": "umxj3ejrjd77vt",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 380,
+     "x": 381,
      "y": 679
     },
     "description": "",
@@ -10844,7 +10833,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej3tza1hl",
+     "_rowA": "umxj3ej2nza1hl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10852,20 +10841,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej3tza1hl",
+      "k": "umxj3ej2nza1hl",
       "s": "L"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 45,
-     "x": 321,
+     "width": 43,
+     "x": 325,
      "y": 255
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 party_leader pour piocher une carte."
+     "(Action : Dépensez 1 party_leader pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10902,7 +10891,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej4e3pgan",
+     "_rowA": "umxj3ej383pgan",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10910,7 +10899,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej4e3pgan",
+      "k": "umxj3ej383pgan",
       "s": "R"
      },
      "height": 80,
@@ -10923,7 +10912,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10965,10 +10954,10 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 347,
+     "_ax": 358,
      "_ay": 733,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
@@ -10977,15 +10966,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
-     "x": 347,
+     "width": 112,
+     "x": 358,
      "y": 733
     },
     "description": "",
@@ -11022,23 +11011,23 @@
      "_auto": true,
      "_ax": 431,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 77,
+     "width": 65,
      "x": 431,
      "y": 679
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11075,26 +11064,26 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 391,
-     "_ay": 701,
-     "_defH": 99,
-     "_defW": 77,
+     "_ax": 395,
+     "_ay": 698,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 65,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 76,
-     "x": 391,
-     "y": 701
+     "width": 65,
+     "x": 395,
+     "y": 698
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11136,22 +11125,22 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 375,
+     "_ax": 382,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 76,
-     "x": 375,
+     "width": 65,
+     "x": 382,
      "y": 679
     },
     "description": "",
@@ -11187,7 +11176,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej4zx6a54",
+     "_rowA": "umxj3ej3tx6a54",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11195,20 +11184,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej4zx6a54",
+      "k": "umxj3ej3tx6a54",
       "s": "L"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 45,
-     "x": 346,
+     "width": 43,
+     "x": 349,
      "y": 255
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous gagnez 1 party_leader, gagnez 1 M€."
+     "(Effet : Lorsque vous gagnez 1 party_leader, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11245,7 +11234,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej5kt08dj",
+     "_rowA": "umxj3ej4et08dj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11253,7 +11242,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej5kt08dj",
+      "k": "umxj3ej4et08dj",
       "s": "R"
      },
      "height": 80,
@@ -11262,7 +11251,7 @@
      "type": "block",
      "width": 62,
      "x": 442,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [],
@@ -11306,22 +11295,22 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 287,
+     "_ax": 307,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 253,
-     "x": 287,
+     "width": 215,
+     "x": 307,
      "y": 679
     },
     "description": "",
@@ -11395,10 +11384,10 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 347,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
@@ -11407,12 +11396,12 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
-     "x": 347,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -11464,7 +11453,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par party_leader en votre possession.",
+    "description": "(1 PV par party_leader en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11514,7 +11503,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "Nécessite d’avoir au plus un chef de parti.",
+    "description": "(Nécessite d’avoir au plus un chef de parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11555,7 +11544,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "Nécessite 2 chefs de parti.",
+    "description": "(Nécessite 2 chefs de parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11580,27 +11569,24 @@
     "calque": {
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
-     "_auto": false,
-     "_inReq": false,
+     "_defH": 99,
+     "_defW": 77,
      "_miscReqSrc": "party_leader",
-     "_rx": 28,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ej22bbd9",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "",
       "row": "pos"
      },
-     "height": 92,
+     "_sw": 76,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 71,
-     "x": 377,
-     "y": 720
+     "width": 76,
+     "x": 374,
+     "y": 736
     },
-    "description": "Augmentez votre production de party_leader de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11608,7 +11594,7 @@
       [
        "other",
        0,
-       "production party_leader"
+       "1 party_leader"
       ]
      ],
      "erreur": null,
@@ -11631,27 +11617,23 @@
     "calque": {
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
-     "_auto": false,
-     "_inReq": false,
      "_miscReqSrc": "party_leader",
-     "_rx": 79,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ej2n4nnd",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "-",
-      "row": "neg"
+      "neg": true,
+      "pos": false,
+      "row": "pos"
      },
-     "height": 92,
+     "height": 99,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 71,
-     "x": 402,
-     "y": 720
+     "width": 132,
+     "x": 346,
+     "y": 673
     },
-    "description": "Diminuez votre production de party_leader de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11659,7 +11641,7 @@
       [
        "other",
        0,
-       "production party_leader"
+       "− 1 party_leader"
       ]
      ],
      "erreur": null,
@@ -11683,10 +11665,10 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 351,
+     "_ax": 361,
      "_ay": 679,
-     "_defH": 99,
-     "_defW": 77,
+     "_defH": 84,
+     "_defW": 65,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
@@ -11694,12 +11676,12 @@
       "row": "pos",
       "x": "X"
      },
-     "height": 99,
+     "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 125,
-     "x": 351,
+     "width": 106,
+     "x": 361,
      "y": 679
     },
     "description": "",
@@ -11736,7 +11718,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejf3tes27",
+     "_rowA": "umxj3ejdjtes27",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11744,20 +11726,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejf3tes27",
+      "k": "umxj3ejdjtes27",
       "s": "L"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 60,
-     "x": 314,
-     "y": 255
+     "width": 58,
+     "x": 318,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 plus_minus pour piocher une carte."
+     "(Action : Dépensez 1 plus_minus pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11793,7 +11775,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejfop3j4l",
+     "_rowA": "umxj3eje4p3j4l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11801,7 +11783,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejfop3j4l",
+      "k": "umxj3eje4p3j4l",
       "s": "R"
      },
      "height": 80,
@@ -11814,7 +11796,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11850,10 +11832,10 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 385,
+     "_ax": 390,
      "_ay": 733,
-     "_defH": 55,
-     "_defW": 44,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 1,
@@ -11861,14 +11843,14 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 55,
+     "height": 47,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 385,
+     "width": 49,
+     "x": 390,
      "y": 733
     },
     "description": "",
@@ -11897,24 +11879,24 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 447,
-     "_ay": 698,
-     "_defH": 55,
-     "_defW": 44,
+     "_ax": 439,
+     "_ay": 695,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 55,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 447,
-     "y": 698
+     "width": 49,
+     "x": 439,
+     "y": 695
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11946,25 +11928,25 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 400,
-     "_ay": 723,
-     "_defH": 55,
-     "_defW": 44,
+     "_ax": 403,
+     "_ay": 716,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 57,
-     "height": 55,
+     "_sw": 49,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 400,
-     "y": 723
+     "width": 49,
+     "x": 403,
+     "y": 716
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12001,21 +11983,21 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 391,
+     "_ax": 390,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 44,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 55,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 391,
+     "width": 49,
+     "x": 390,
      "y": 679
     },
     "description": "",
@@ -12044,7 +12026,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejg9u7ymp",
+     "_rowA": "umxj3ejepu7ymp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12052,20 +12034,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejg9u7ymp",
+      "k": "umxj3ejepu7ymp",
       "s": "L"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 60,
-     "x": 338,
-     "y": 255
+     "width": 58,
+     "x": 341,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "Effet : Lorsque vous gagnez 1 plus_minus, gagnez 1 M€."
+     "(Effet : Lorsque vous gagnez 1 plus_minus, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12101,7 +12083,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejguegiy2",
+     "_rowA": "umxj3ejfaegiy2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12109,7 +12091,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejguegiy2",
+      "k": "umxj3ejfaegiy2",
       "s": "R"
      },
      "height": 54,
@@ -12122,7 +12104,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Vous pouvez ajuster les prérequis globaux des cartes que vous jouez de +1/-1."
+     "(Effet : Vous pouvez ajuster les prérequis globaux des cartes que vous jouez de +1/-1.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12158,21 +12140,21 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 378,
+     "_ax": 384,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 44,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "height": 55,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 71,
-     "x": 378,
+     "width": 60,
+     "x": 384,
      "y": 679
     },
     "description": "",
@@ -12239,10 +12221,10 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 385,
+     "_ax": 390,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 44,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 1,
@@ -12250,12 +12232,12 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 55,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 385,
+     "width": 49,
+     "x": 390,
      "y": 679
     },
     "description": "",
@@ -12300,7 +12282,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "1 PV par plus_minus en votre possession.",
+    "description": "(1 PV par plus_minus en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12410,36 +12392,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.8,
-     "_auto": false,
-     "_inReq": false,
-     "_rx": 28,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejdcozsh",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "",
       "row": "pos"
      },
-     "height": 92,
+     "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 95,
-     "x": 365,
-     "y": 720
+     "width": 44,
+     "x": 390,
+     "y": 758
     },
-    "description": "Augmentez votre production de plus_minus de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production plus_minus"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12460,36 +12430,26 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.8,
-     "_auto": false,
-     "_inReq": false,
-     "_rx": 79,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejdxvqua",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "-",
-      "row": "neg"
+      "neg": true,
+      "pos": false,
+      "row": "pos"
      },
-     "height": 92,
+     "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 95,
-     "x": 390,
-     "y": 720
+     "width": 57,
+     "x": 384,
+     "y": 695
     },
-    "description": "Diminuez votre production de plus_minus de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production plus_minus"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12511,22 +12471,22 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": true,
-     "_ax": 385,
+     "_ax": 390,
      "_ay": 679,
-     "_defH": 55,
-     "_defW": 44,
+     "_defH": 47,
+     "_defW": 37,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos",
       "x": "X"
      },
-     "height": 55,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 385,
+     "width": 49,
+     "x": 390,
      "y": 679
     },
     "description": "",
@@ -12565,7 +12525,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12609,7 +12569,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12644,16 +12604,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 733,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 733
     },
     "description": "",
@@ -12682,18 +12642,18 @@
      "_appliedPreset": null,
      "_auto": true,
      "_ax": 429,
-     "_ay": 685,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_ay": 684,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
+     "width": 68,
      "x": 429,
-     "y": 685
+     "y": 684
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12724,19 +12684,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 389,
-     "_ay": 710,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_ax": 394,
+     "_ay": 706,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 389,
-     "y": 710
+     "width": 68,
+     "x": 394,
+     "y": 706
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12772,16 +12732,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 679
     },
     "description": "",
@@ -12818,7 +12778,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12858,7 +12818,7 @@
      "type": "block",
      "width": 80,
      "x": 484,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [],
@@ -12895,16 +12855,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 679
     },
     "description": "",
@@ -12964,16 +12924,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 679
     },
     "description": "",
@@ -13167,16 +13127,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 373,
+     "_ax": 380,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 80,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 68,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 373,
+     "width": 68,
+     "x": 380,
      "y": 679
     },
     "description": "",
@@ -13207,7 +13167,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek2tya3z3",
+     "_rowA": "umxj3ek0vya3z3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13215,20 +13175,20 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek2tya3z3",
+      "k": "umxj3ek0vya3z3",
       "s": "L"
      },
-     "height": 58,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 124,
-     "x": 282,
+     "width": 120,
+     "x": 287,
      "y": 255
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 standard_projects pour piocher une carte."
+     "(Action : Dépensez 1 standard_projects pour piocher une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13264,7 +13224,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek3ez9z4f",
+     "_rowA": "umxj3ek1gz9z4f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13272,7 +13232,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek3ez9z4f",
+      "k": "umxj3ek1gz9z4f",
       "s": "R"
      },
      "height": 80,
@@ -13285,7 +13245,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13321,10 +13281,10 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 302,
+     "_ax": 320,
      "_ay": 733,
-     "_defH": 82,
-     "_defW": 176,
+     "_defH": 70,
+     "_defW": 150,
      "_sm": {
       "g": "",
       "n": 1,
@@ -13332,15 +13292,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 176,
-     "height": 82,
+     "height": 70,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 222,
-     "x": 302,
+     "width": 189,
+     "x": 320,
      "y": 733
     },
     "description": "",
@@ -13369,24 +13328,24 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 381,
-     "_ay": 684,
-     "_defH": 82,
-     "_defW": 176,
+     "_ax": 388,
+     "_ay": 683,
+     "_defH": 70,
+     "_defW": 150,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 82,
+     "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 176,
-     "x": 381,
-     "y": 684
+     "width": 150,
+     "x": 388,
+     "y": 683
     },
-    "description": "Gagnez 1 acier.",
+    "description": "(Gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13418,25 +13377,25 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 341,
-     "_ay": 709,
-     "_defH": 82,
-     "_defW": 176,
+     "_ax": 353,
+     "_ay": 705,
+     "_defH": 70,
+     "_defW": 150,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 176,
-     "height": 82,
+     "_sw": 150,
+     "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 176,
-     "x": 341,
-     "y": 709
+     "width": 150,
+     "x": 353,
+     "y": 705
     },
-    "description": "Placez une tuile Cité. Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13473,21 +13432,21 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 325,
+     "_ax": 339,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 176,
+     "_defH": 70,
+     "_defW": 150,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 82,
+     "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 176,
-     "x": 325,
+     "width": 150,
+     "x": 339,
      "y": 679
     },
     "description": "",
@@ -13516,7 +13475,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek3zph2n8",
+     "_rowA": "umxj3ek21ph2n8",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13524,7 +13483,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek3zph2n8",
+      "k": "umxj3ek21ph2n8",
       "s": "L"
      },
      "height": 54,
@@ -13537,7 +13496,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Après avoir payé le coût d’un projet standard, gagnez 1 M€."
+     "(Effet : Après avoir payé le coût d’un projet standard, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13573,7 +13532,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek4ktdnmq",
+     "_rowA": "umxj3ek2mtdnmq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13581,7 +13540,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek4ktdnmq",
+      "k": "umxj3ek2mtdnmq",
       "s": "R"
      },
      "height": 80,
@@ -13590,7 +13549,7 @@
      "type": "block",
      "width": 172,
      "x": 387,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [],
@@ -13628,21 +13587,21 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 325,
+     "_ax": 339,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 176,
+     "_defH": 70,
+     "_defW": 150,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "height": 82,
+     "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 176,
-     "x": 325,
+     "width": 150,
+     "x": 339,
      "y": 679
     },
     "description": "",
@@ -13709,10 +13668,10 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 302,
+     "_ax": 320,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 176,
+     "_defH": 70,
+     "_defW": 150,
      "_sm": {
       "g": "",
       "n": 1,
@@ -13720,12 +13679,12 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 82,
+     "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 222,
-     "x": 302,
+     "width": 189,
+     "x": 320,
      "y": 679
     },
     "description": "",
@@ -13770,7 +13729,7 @@
      "x": 658,
      "y": 927
     },
-    "description": "1 PV par standard_projects en votre possession.",
+    "description": "(1 PV par standard_projects en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13880,36 +13839,27 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
-     "_auto": false,
-     "_inReq": false,
-     "_rx": 28,
-     "_ry": 17,
+     "_defH": 82,
+     "_defW": 176,
      "_sm": {
-      "g": "pbmxj3ek12jh7f",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "",
       "row": "pos"
      },
-     "height": 92,
+     "_sw": 176,
+     "height": 82,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 197,
-     "x": 314,
-     "y": 720
+     "width": 176,
+     "x": 324,
+     "y": 745
     },
-    "description": "Augmentez votre production de standard_projects de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production standard_projects"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -13930,36 +13880,26 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
-     "_auto": false,
-     "_inReq": false,
-     "_rx": 79,
-     "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ek1ni2v4",
+      "g": "",
       "n": 1,
-      "neg": false,
-      "psg": "-",
-      "row": "neg"
+      "neg": true,
+      "pos": false,
+      "row": "pos"
      },
-     "height": 92,
+     "height": 82,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 197,
-     "x": 339,
-     "y": 720
+     "width": 222,
+     "x": 301,
+     "y": 682
     },
-    "description": "Diminuez votre production de standard_projects de 1.",
+    "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "other",
-       0,
-       "production standard_projects"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -14014,7 +13954,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Piochez une carte."
+     "(Action : Piochez une carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14058,7 +13998,7 @@
     },
     "description": "",
     "effets": [
-     "Action : Dépensez 1 M€."
+     "(Action : Dépensez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14093,19 +14033,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 373,
      "_ay": 733,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 365,
+     "width": 82,
+     "x": 373,
      "y": 733
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14136,19 +14076,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 421,
-     "_ay": 685,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_ax": 422,
+     "_ay": 684,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 421,
-     "y": 685
+     "width": 82,
+     "x": 422,
+     "y": 684
     },
-    "description": "Gagnez 1 acier. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Gagnez 1 acier. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14184,19 +14124,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 381,
-     "_ay": 710,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_ax": 387,
+     "_ay": 706,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 381,
-     "y": 710
+     "width": 82,
+     "x": 387,
+     "y": 706
     },
-    "description": "Placez une tuile Cité. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Gagnez 1 plante.",
+    "description": "(Placez une tuile Cité. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14237,19 +14177,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 373,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 365,
+     "width": 82,
+     "x": 373,
      "y": 679
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14289,7 +14229,7 @@
     },
     "description": "",
     "effets": [
-     "Effet : Gagnez 1 M€."
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14329,7 +14269,7 @@
      "type": "block",
      "width": 96,
      "x": 476,
-     "y": 253
+     "y": 254
     },
     "description": "",
     "effets": [],
@@ -14366,19 +14306,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 373,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 365,
+     "width": 82,
+     "x": 373,
      "y": 679
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14441,19 +14381,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 373,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 365,
+     "width": 82,
+     "x": 373,
      "y": 679
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14491,7 +14431,7 @@
      "x": 605,
      "y": 906
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14598,7 +14538,7 @@
      "x": 364,
      "y": 746
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14636,7 +14576,7 @@
      "x": 364,
      "y": 683
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14667,19 +14607,19 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 373,
      "_ay": 679,
-     "_defH": 80,
-     "_defW": 96,
-     "height": 80,
+     "_defH": 68,
+     "_defW": 82,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 365,
+     "width": 82,
+     "x": 373,
      "y": 679
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

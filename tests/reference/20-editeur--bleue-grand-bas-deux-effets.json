@@ -117,12 +117,12 @@
    },
    {
     "calque": {
-     "_autoFull": "Augmentez votre production de plantes de 1.",
-     "_autoText": "Augmentez votre production de plantes de 1.",
+     "_autoFull": "(Augmentez votre production de plantes de 1.)",
+     "_autoText": "(Augmentez votre production de plantes de 1.)",
      "color": "#000000",
-     "data": "Augmentez votre production de plantes de 1.",
+     "data": "(Augmentez votre production de plantes de 1.)",
      "font": "Pagella",
-     "height": 28,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -132,18 +132,18 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 566,
-     "x": 413,
-     "y": 985
+     "width": 664,
+     "x": 414,
+     "y": 965
     },
     "id": "dragdropdiv6",
     "nom": "Description"
    },
    {
     "calque": {
-     "_autoText": "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.",
+     "_autoText": "(Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.)",
      "color": "#000000",
-     "data": "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.",
+     "data": "(Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.)",
      "font": "Pagella",
      "height": 24,
      "justify": "center",
@@ -155,7 +155,7 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 640,
+     "width": 664,
      "x": 413,
      "y": 360
     },
@@ -185,7 +185,7 @@
      "color": "#000000",
      "data": "La ville reverdit",
      "font": "Pagella",
-     "height": 22,
+     "height": 26,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -195,7 +195,7 @@
      "style": "italic",
      "type": "text",
      "weight": "bold",
-     "width": 600,
+     "width": 664,
      "x": 413,
      "y": 1037
     },
@@ -240,7 +240,7 @@
      "color": "#000000",
      "data": "Effet : … (texte de l’effet)",
      "font": "Pagella",
-     "height": 22,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte d’effet (2ᵉ)",
@@ -249,7 +249,7 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 640,
+     "width": 664,
      "x": 413,
      "y": 488
     },
@@ -327,8 +327,8 @@
     "calque": {
      "_appliedPreset": "Small Tag",
      "_ar": 1,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_sm": {
       "g": "",
       "n": 1,
@@ -337,15 +337,15 @@
      },
      "_tagSrc": true,
      "element": "tags/plant",
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 290,
-     "y": 378
+     "width": 78,
+     "x": 297,
+     "y": 385
     },
     "id": "dragdropdiv16",
     "nom": "Plante"
@@ -378,20 +378,21 @@
    },
    {
     "calque": {
-     "_H": 92,
-     "_ah": 125,
-     "_aw": 147,
+     "_H": 78,
+     "_ah": 106,
+     "_aw": 125,
      "_deco": [],
+     "_nLines": 1,
      "_nNeg": 0,
-     "_px": 339,
+     "_px": 350,
      "_py": 825,
      "_sid": "pbmxj3ei3u367k",
      "_splitRel": null,
-     "height": 125,
+     "height": 106,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 147,
-     "x": 339,
+     "width": 125,
+     "x": 350,
      "y": 825
     },
     "id": "dragdropdiv18",
@@ -405,8 +406,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "plant",
-     "_rx": 28,
-     "_ry": 17,
+     "_rx": 24,
+     "_ry": 14,
      "_sm": {
       "g": "pbmxj3ei3u367k",
       "n": 1,
@@ -416,15 +417,15 @@
       "row": "pos"
      },
      "element": "resources/plant",
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 367,
-     "y": 842
+     "width": 78,
+     "x": 374,
+     "y": 839
     },
     "id": "dragdropdiv19",
     "nom": "Plante"
@@ -533,9 +534,9 @@
   "modele": "blue_big_bottom",
   "textes": {
    "cost": "13",
-   "description": "Augmentez votre production de plantes de 1.",
+   "description": "(Augmentez votre production de plantes de 1.)",
    "effects": [
-    "Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€."
+    "(Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.)"
    ],
    "flavor": "La ville reverdit",
    "flavorId": "dragdropdiv10",

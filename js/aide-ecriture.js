@@ -112,11 +112,10 @@ function renderBalance(inp) {
   var P = prep(inp), r = P.r, c, h = '';
   try { c = calc(r); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Calcul impossible : ' + esc(e.message || e) + '</div>'; return; }
   bal.input = inp; bal.calc = c; bal.r = r;
-  var kindFr = (TB().kindFr || {})[r.kind] || r.kind;
   var nothing = !r.items.length && !r.tags.length && !r.engine && !r.scaling;
   // Point 154 : un seul bouton Claude, en haut de l'onglet (avec le prix d'un clic, point 162).
   h += deepHtml();
-  h += '<div class="as-muted" style="margin:3px 0 6px">' + esc(kindFr) + ' · calcul local instantané avec le barème, sans frais.</div>';
+  // Session 6, point 186 : plus de ligne « carte rouge · calcul local… » (interface allégée).
   // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
   var price = r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>' : '';
   if (nothing) {
@@ -294,7 +293,7 @@ function situation(ct) {
   return { k: 'empty', txt: 'Carte vide : pose d’abord des icônes ou écris un titre.' };
 }
 // Place réelle du texte d'ambiance (plus étroite avec un rond de PV : session 3, point 93).
-function flavorBox() { var f = null; try { f = E.flavorInfo(); } catch (e) {} return f || { width: 600, font: 'italic bold 22px Pagella' }; }
+function flavorBox() { var f = null; try { f = E.flavorInfo(); } catch (e) {} return f || { width: 600, font: 'italic bold 26px Pagella' }; }
 function flavorLines(t) {
   var fb = flavorBox(), c = document.createElement('canvas').getContext('2d'); c.font = fb.font;
   var words = String(t).split(/\s+/), n = 1, line = '';
@@ -647,15 +646,19 @@ function pickStyles() {
   lsSet(LS_RECENT, JSON.stringify(recent.concat(out.slice(1)).slice(-9)));
   return out;
 }
+var IMG_LAST_N = 4;
 function imagesHtml() {
   var key = lsGet(LS_OAI), p = priceOne();
   var h = '<div class="as-sec">Illustrations</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += hintHtml('i');
-  h += '<button class="as-btn" id="as-img-new"' + (IMG.busy ? ' disabled' : '') + '>' + (IMG.busy ? '⏳ Dessin en cours…' : IMG.items.length ? '💡 Autres idées' : '🎨 Proposer 4 illustrations') + (IMG.busy ? '' : coutImg(4, true)) + '</button>';
-  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles' + coutImg(4, false) + '</button>';
-  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p * 4)) + ' pour 4 images (' + esc(fmtUsd(p)) + ' l’une) + quelques centimes de Claude pour les idées.</div>';
+  // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
+  if (IMG.busy) h += '<button class="as-btn" disabled>⏳ Dessin en cours…</button>';
+  else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-one">' + (IMG.items.length ? '💡 1 autre idée' : '🎨 Proposer 1 illustration') + coutImg(1, true) + '</button>' +
+    '<button class="as-btn" id="as-img-new">' + (IMG.items.length ? '💡 4 autres idées' : '🎨 Proposer 4 illustrations') + coutImg(4, true) + '</button></div>';
+  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
+  if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + esc(it.err || '⏳') + '</div>') +
@@ -676,8 +679,9 @@ function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
 function wireImages(box) {
-  var n = $('as-img-new'); if (n) n.onclick = function () { images(true); };
-  var s = $('as-img-styles'); if (s) s.onclick = function () { images(false); };
+  var n = $('as-img-new'); if (n) n.onclick = function () { images(true, 4); };
+  var n1 = $('as-img-one'); if (n1) n1.onclick = function () { images(true, 1); };
+  var s = $('as-img-styles'); if (s) s.onclick = function () { images(false, IMG_LAST_N); };
   box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
   box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec); else wst('Image introuvable.', true); }); }; });
   box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
@@ -690,21 +694,24 @@ function artSize() {
   var r = (w[2] - w[0]) / (w[3] - w[1]);
   return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024';
 }
-function images(newIdeas) {
+function images(newIdeas, n, autoUse) {
   var key = lsGet(LS_OAI);
-  if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return; }
+  if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
   var ct = E.cardTexts();
-  if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes ou écris un titre : l’image part de la carte.', true); return; }
+  if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes ou écris un titre : l’image part de la carte.', true); return Promise.resolve(false); }
+  n = n === 1 ? 1 : 4; IMG_LAST_N = n;
   IMG.busy = true;
   if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
-  var styles = pickStyles();
+  // La première est toujours dans le style « Charte officielle » ; avec 4 images, 3 autres styles tirés au hasard.
+  var styles = pickStyles().slice(0, n);
   var step = newIdeas || !IMG.ideas ? ideas(ct, styles) : Promise.resolve(IMG.ideas);
   IMG.items = styles.map(function (s) { return { style: s, fr: '', url: null, err: '' }; });
-  renderWritingKeep(); wst(newIdeas || !IMG.ideas ? 'Claude imagine 4 idées d’images…' : 'Dessin de 4 nouveaux styles…');
-  step.then(function (ids) {
+  var mot = n === 1 ? 'une idée d’image' : n + ' idées d’images';
+  renderWritingKeep(); wst(newIdeas || !IMG.ideas ? 'Claude imagine ' + mot + '…' : 'Dessin de ' + n + ' nouveaux styles…');
+  return step.then(function (ids) {
     IMG.ideas = ids; IMG.styles = styles;
     IMG.items.forEach(function (it, i) { it.fr = (ids[i] || ids[0]).fr; it.prompt = (ids[i] || ids[0]).prompt; });
-    renderWritingKeep(); wst('OpenAI dessine les 4 images (20 à 60 secondes)…');
+    renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it, i) {
       var idea = ids[i] || ids[0];
       var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES;
@@ -712,11 +719,15 @@ function images(newIdeas) {
     }));
   }).then(function () {
     IMG.busy = false; renderWritingKeep();
-    var bad = IMG.items.filter(function (x) { return !x.url; });
-    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 images prêtes : clique sur celle que tu veux.', !!bad.length);
+    var bad = IMG.items.filter(function (x) { return !x.url; }), ok = IMG.items.filter(function (x) { return x.url; });
+    // Générateur (point 194) : la première image réussie est posée tout de suite sur la carte.
+    if (autoUse && ok.length) { useImage(ok[0]); wst('Illustration posée sur la carte (Ctrl+Z pour l’enlever).'); return true; }
+    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : (n === 1 ? 'Image prête : clique dessus pour la mettre sur la carte.' : n + ' images prêtes : clique sur celle que tu veux.'), !!bad.length);
+    return !bad.length;
   }).catch(function (e) {
     IMG.busy = false; IMG.items = IMG.items.filter(function (x) { return x.url; }); renderWritingKeep();
     wst((e && e.message) || String(e), true);
+    return false;
   });
 }
 // Session 3, points 95-96 : marge de recadrage autour du sujet, et fond toujours rempli.
@@ -726,9 +737,12 @@ var ART_RULES = 'Card illustration, one clear central subject readable at small 
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), ' +
   'never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.';
 function ideas(ct, styles) {
-  var txt = 'Imagine 4 illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
-    'Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
-    'Les 4 idées montrent 4 scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ' +
+  var nb = styles.length;
+  var txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte, à partir du titre, du texte d’ambiance et des effets. Elle doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
+      'Elle sera dessinée dans ce style : ' + STYLES[styles[0]][0] + '. '
+    : 'Imagine ' + nb + ' illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
+      'Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
+      'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ') +
     'Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
     '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
@@ -736,7 +750,7 @@ function ideas(ct, styles) {
     // (l'idée de l'auteur pour les illustrations est ajoutée par ask() quand la case est remplie)
     var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
     if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
-    return l.slice(0, 4);
+    return l.slice(0, nb);
   });
 }
 function drawOne(key, prompt) {
@@ -970,5 +984,5 @@ function renderDepenses() {
 }
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-window.TMAssist = { resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+window.TMAssist = { autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

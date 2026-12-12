@@ -111,7 +111,7 @@
       "color": "#000000",
       "data": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
       "font": "Pagella",
-      "height": 18,
+      "height": 17,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -121,9 +121,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 314,
-      "x": 549,
-      "y": 756
+      "width": 382,
+      "x": 555,
+      "y": 755
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -133,7 +133,7 @@
       "color": "#000000",
       "data": "Une production organique de carburants",
       "font": "Pagella",
-      "height": 22,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -174,7 +174,7 @@
       "params": "allimages allpreset",
       "type": "production",
       "width": 127,
-      "x": 90,
+      "x": 82,
       "y": 742
      },
      "id": "dragdropdiv8",
@@ -193,7 +193,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 46,
-      "x": 104,
+      "x": 96,
       "y": 751
      },
      "id": "dragdropdiv9",
@@ -212,7 +212,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 46,
-      "x": 157,
+      "x": 149,
       "y": 751
      },
      "id": "dragdropdiv10",
@@ -231,7 +231,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 46,
-      "x": 238,
+      "x": 230,
       "y": 751
      },
      "id": "dragdropdiv11",
@@ -250,7 +250,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 46,
-      "x": 304,
+      "x": 296,
       "y": 751
      },
      "id": "dragdropdiv12",
@@ -417,6 +417,12 @@
    "Rouge, petit bas",
    "Prélude",
    "Corporation",
+   "Verte, très grand texte",
+   "Verte, très grande image",
+   "Rouge, très grand texte",
+   "Rouge, très grande image",
+   "Bleue, grande zone d’actions",
+   "Bleue, très grande image",
    "Coût",
    "à vérifier",
    "Titre",

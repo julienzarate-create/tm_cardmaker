@@ -135,6 +135,9 @@ function applyDefaultPreset(layer, putUnder, srcName) {
         blue_big_top:    {x:75, y:207, w:676, h:590},
         red_normal:      {x:75, y:207, w:676, h:420},
         red_small_bottom:{x:75, y:207, w:676, h:450},
+        green_xl_art:{x:75, y:207, w:676, h:510}, green_xl_text:{x:75, y:207, w:676, h:250},
+        red_xl_art:{x:75, y:207, w:676, h:510}, red_xl_text:{x:75, y:207, w:676, h:330},
+        blue_xl_top:{x:75, y:207, w:676, h:700}, blue_xl_art:{x:75, y:207, w:676, h:610},
         prelude:         {x:75, y:207, w:976, h:250},
         corporation:     {x:75, y:207, w:976, h:250}
       };

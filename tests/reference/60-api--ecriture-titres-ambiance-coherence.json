@@ -58,8 +58,9 @@
    "ILLUSTRATIONS",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "🎤",
+   "🎨 Proposer 1 illustration ≈ 0,040 $",
    "🎨 Proposer 4 illustrations ≈ 0,10 $",
-   "Environ 0.080 $ pour 4 images (0.020 $ l’une) + quelques centimes de Claude pour les idées.",
+   "Environ 0.020 $ par image + quelques centimes de Claude pour les idées.",
    "Fait (0.081 $).",
    "Historique (10)",
    "Claude : 1 appel(s), 0.081 $ au total (import, équilibrage et écriture)."
@@ -157,8 +158,9 @@
    "ILLUSTRATIONS",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "🎤",
+   "🎨 Proposer 1 illustration ≈ 0,040 $",
    "🎨 Proposer 4 illustrations ≈ 0,10 $",
-   "Environ 0.080 $ pour 4 images (0.020 $ l’une) + quelques centimes de Claude pour les idées.",
+   "Environ 0.020 $ par image + quelques centimes de Claude pour les idées.",
    "Fait (0.081 $).",
    "Historique (20)",
    "Claude : 3 appel(s), 0.24 $ au total (import, équilibrage et écriture)."
@@ -177,7 +179,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : Gagnez 1 plante.\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : (vide)\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n1. Métier futuriste (Personnages et métiers)\n2. Roman de SF classique (Littérature et BD)\n3. Cri de ralliement (Expressions et répliques)\n4. Titre façon film noir (Ton et style)\n5. Nom de vaisseau culte (Cinéma et séries de SF)\n6. Vrai rover ou sonde (Vraie science et conquête spatiale)\n7. Record battu (Opérations et événements)\n8. Corporation au nom qui claque (Entreprises et pouvoir)\n9. Quartier d'une cité martienne (Lieux)\n10. Œuvre d'art (Objets et machines)\nPour chacun, \"idea\" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…) ; \"angle\" = l’angle suivi.\nPour chacun, \"links\" = les éléments de la fiche que le titre relie dans son histoire (quelques mots séparés par des virgules, ex. « forêt, chasseurs, prérequis Science ») ; \"missing\" = les éléments IMPORTANTS de la fiche que le titre n’évoque pas (vide s’il n’en manque aucun).",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : (vide)\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n1. Métier futuriste (Personnages et métiers)\n2. Roman de SF classique (Littérature et BD)\n3. Cri de ralliement (Expressions et répliques)\n4. Titre façon film noir (Ton et style)\n5. Nom de vaisseau culte (Cinéma et séries de SF)\n6. Vrai rover ou sonde (Vraie science et conquête spatiale)\n7. Record battu (Opérations et événements)\n8. Corporation au nom qui claque (Entreprises et pouvoir)\n9. Quartier d'une cité martienne (Lieux)\n10. Œuvre d'art (Objets et machines)\nPour chacun, \"idea\" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…) ; \"angle\" = l’angle suivi.\nPour chacun, \"links\" = les éléments de la fiche que le titre relie dans son histoire (quelques mots séparés par des virgules, ex. « forêt, chasseurs, prérequis Science ») ; \"missing\" = les éléments IMPORTANTS de la fiche que le titre n’évoque pas (vide s’il n’en manque aucun).",
          "type": "text"
         }
        ],
@@ -257,7 +259,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : Gagnez 1 plante.\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 60 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\n\"angle\" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).\n\"effectIdeas\" : laisse la liste vide.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 56 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\n\"angle\" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).\n\"effectIdeas\" : laisse la liste vide.",
          "type": "text"
         }
        ],
@@ -341,7 +343,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : Gagnez 1 plante.\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : Texte d’ambiance numéro 2\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nVérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ? \"ok\" = vrai si tout est cohérent. \"comment\" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : Texte d’ambiance numéro 2\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nVérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ? \"ok\" = vrai si tout est cohérent. \"comment\" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.",
          "type": "text"
         }
        ],
@@ -392,7 +394,7 @@
   ],
   "textes": {
    "cost": "10",
-   "description": "Gagnez 1 plante.",
+   "description": "(Gagnez 1 plante.)",
    "effects": [],
    "flavor": "Texte d’ambiance numéro 2",
    "flavorId": "dragdropdiv8",

@@ -110,15 +110,30 @@ module.exports = [
     await attendreFin(page, '#eq-result');
     return { requetes, statut1, resultat: await texte(page, '#eq-result'), statut: await texte(page, '#eq-status') };
   } },
-  { nom: 'generateur-trois-versions', noeud: async (page) => {
-    const v = (titre, cout) => ({ fiche: Object.assign({}, FICHE, { cost: cout, title: Object.assign({}, FICHE.title, { fr: titre, source: titre }) }), balance: Object.assign({}, BILAN, { name: titre, cost: cout }) });
-    const requetes = await fausseApi(page, [claude({ simple: v('Comète simple', 15), moyenne: v('Comète moyenne', 21), complexe: v('Comète complexe', 30) })]);
-    await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMGenerator.open(); document.getElementById('gen-theme').value = 'une comète de glace'; });
+  { nom: 'generateur-une-carte-puis-creation', image: true, noeud: async (page) => {
+    // Session 6, points 188 à 194 : une seule version ; « Créer cette carte » la construit directement dans l'éditeur,
+    // avec les compteurs (2 cartes + badge Construction en coin, 2 aciers) et la description écrite d'après les icônes.
+    const ico = (icon, extra) => Object.assign({ type: 'icon', icon: icon, value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, extra || {});
+    const num = v => ({ type: 'number', value: v });
+    const fiche = Object.assign({}, FICHE, { cardType: 'green', cost: 12, tags: ['building'], title: Object.assign({}, FICHE.title, { fr: 'Chantier naval', source: 'Chantier naval', short: 'Chantier naval' }),
+      description: { source: '', fr: 'Piochez 2 cartes Construction et gagnez 2 aciers.' }, flavor: { source: '', fr: 'On recrute.' },
+      requirement: { mode: 'min', icons: ['globalparameters/oxygen'], valueText: '5%' },
+      body: [{ zone: 'body', items: [num('2'), ico('resources/card', { marker: 'building' }), num('2'), ico('resources/steel')] },
+        { zone: 'body', items: [ico('misc/megacredit', { value: '1', production: true }), { type: 'symbol', value: '/', production: true }, ico('resources/card', { production: true })] }] });
+    const requetes = await fausseApi(page, [claude({ fiche: fiche, balance: Object.assign({}, BILAN, { name: 'Chantier naval', cost: 12, kind: 'automated' }) })]);
+    await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMGenerator.open(); document.getElementById('gen-theme').value = 'un chantier naval'; });
     await page.click('#gen-go');
-    await page.waitForFunction(() => /versions générées/.test(document.getElementById('gen-status').textContent), null, { timeout: 8000 });
+    await page.waitForFunction(() => /Carte générée/.test(document.getElementById('gen-status').textContent), null, { timeout: 8000 });
     const liste = await texte(page, '#gen-list'), statut = await texte(page, '#gen-status');
-    const hist = await page.evaluate(() => JSON.parse(localStorage.getItem('tm_gen_history')).map(h => ({ niveau: h.level, titre: h.fiche.title.fr, cout: h.fiche.cost, verdict: h.verdict, resume: h.headline, demande: h.prompt, depuisCarte: h.fromCurrent })));
-    return { requetes, liste, statut, historique: hist, contraintes: await page.evaluate(() => TMGenerator.constraintsText()) };
+    const hist = await page.evaluate(() => JSON.parse(localStorage.getItem('tm_gen_history')).map(h => ({ titre: h.fiche.title.fr, cout: h.fiche.cost, verdict: h.verdict, demande: h.prompt })));
+    const contraintes = await page.evaluate(() => TMGenerator.constraintsText().replace(/Graine de variété : \d+/, 'Graine de variété : (hasard)'));
+    page.once('dialog', d => d.accept());
+    await page.click('#gen-list [data-act="create"]');
+    await page.waitForFunction(() => document.getElementById('gen-overlay').classList.contains('hidden') && Object.keys(aLayers).length > 5, null, { timeout: 8000 });
+    await page.waitForTimeout(400);
+    const fenetreImport = await page.evaluate(() => !document.getElementById('imp-overlay').classList.contains('hidden'));
+    const focus = await page.evaluate(() => document.activeElement && document.activeElement.id);
+    return { nbRequetes: requetes.length, liste, statut, historique: hist, contraintes, fenetreImportOuverte: fenetreImport, champActif: focus, carte: await page.evaluate(() => T.etat()) };
   } },
   { nom: 'generateur-depuis-la-carte-en-cours', noeud: async (page) => {
     const requetes = await fausseApi(page, [erreur(429, 'credit')]);

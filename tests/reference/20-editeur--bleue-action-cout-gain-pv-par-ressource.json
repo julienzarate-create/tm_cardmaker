@@ -117,12 +117,12 @@
    },
    {
     "calque": {
-     "_autoFull": "Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.",
-     "_autoText": "Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.",
+     "_autoFull": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
+     "_autoText": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "color": "#000000",
-     "data": "Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.",
+     "data": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "font": "Pagella",
-     "height": 28,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -132,9 +132,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 301,
-     "x": 364,
-     "y": 863
+     "width": 448,
+     "x": 306,
+     "y": 962
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -144,13 +144,13 @@
      "_appliedPreset": "Arrow",
      "_uid": "umxj3ei32931ez",
      "element": "misc/arrow",
-     "height": 35,
+     "height": 33,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 73,
-     "x": 377,
+     "width": 71,
+     "x": 378,
      "y": 266
     },
     "id": "dragdropdiv7",
@@ -158,11 +158,11 @@
    },
    {
     "calque": {
-     "_autoText": "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.",
+     "_autoText": "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)",
      "color": "#000000",
-     "data": "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.",
+     "data": "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 26,
      "justify": "center",
      "lineSpace": 0,
      "locked": false,
@@ -172,9 +172,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 640,
+     "width": 664,
      "x": 413,
-     "y": 339
+     "y": 336
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -191,7 +191,7 @@
      "params": "allangle alllen allpreset color",
      "type": "line",
      "width": 2,
-     "x": 169,
+     "x": 160,
      "y": 1012
     },
     "id": "dragdropdiv9",
@@ -202,7 +202,7 @@
      "color": "#000000",
      "data": "Petites mais costaudes",
      "font": "Pagella",
-     "height": 22,
+     "height": 26,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -212,8 +212,8 @@
      "style": "italic",
      "type": "text",
      "weight": "bold",
-     "width": 469,
-     "x": 335,
+     "width": 487,
+     "x": 326,
      "y": 1037
     },
     "id": "dragdropdiv10",
@@ -305,14 +305,14 @@
       "s": "L"
      },
      "element": "misc/megacredit",
-     "height": 58,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 58,
-     "x": 306,
+     "width": 56,
+     "x": 310,
      "y": 255
     },
     "id": "dragdropdiv13",
@@ -338,14 +338,14 @@
       "s": "R"
      },
      "element": "resources/microbe",
-     "height": 58,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 58,
-     "x": 463,
+     "width": 56,
+     "x": 461,
      "y": 255
     },
     "id": "dragdropdiv14",
@@ -382,10 +382,10 @@
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
      "_auto": true,
-     "_ax": 90,
+     "_ax": 270,
      "_ay": 824,
-     "_defH": 122,
-     "_defW": 88,
+     "_defH": 104,
+     "_defW": 75,
      "_hidePresetMenu": true,
      "_resSrc": "card",
      "_sm": {
@@ -394,16 +394,16 @@
       "o": 1797000000042005,
       "row": "pos"
      },
-     "_sw": 85,
+     "_sw": 75,
      "element": "resources/card",
-     "height": 122,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 85,
-     "x": 90,
+     "width": 73,
+     "x": 270,
      "y": 824
     },
     "id": "dragdropdiv17",
@@ -521,9 +521,9 @@
   "modele": "blue_normal",
   "textes": {
    "cost": "9",
-   "description": "Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.",
+   "description": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
    "effects": [
-    "Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte."
+    "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)"
    ],
    "flavor": "Petites mais costaudes",
    "flavorId": "dragdropdiv10",

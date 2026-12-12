@@ -117,12 +117,12 @@
    },
    {
     "calque": {
-     "_autoFull": "Gagnez 2 titanes.",
-     "_autoText": "Gagnez 2 titanes.",
+     "_autoFull": "(Gagnez 2 titanes.)",
+     "_autoText": "(Gagnez 2 titanes.)",
      "color": "#000000",
-     "data": "Gagnez 2 titanes.",
+     "data": "(Gagnez 2 titanes.)",
      "font": "Pagella",
-     "height": 28,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -132,18 +132,18 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 214,
-     "x": 413,
-     "y": 950
+     "width": 664,
+     "x": 414,
+     "y": 936
     },
     "id": "dragdropdiv6",
     "nom": "Description"
    },
    {
     "calque": {
-     "_autoText": "Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.",
+     "_autoText": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
      "color": "#000000",
-     "data": "Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.",
+     "data": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
      "font": "Pagella",
      "height": 26,
      "justify": "center",
@@ -155,9 +155,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 640,
+     "width": 664,
      "x": 413,
-     "y": 338
+     "y": 336
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -185,7 +185,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 22,
+     "height": 26,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -195,7 +195,7 @@
      "style": "italic",
      "type": "text",
      "weight": "bold",
-     "width": 600,
+     "width": 664,
      "x": 413,
      "y": 1037
     },
@@ -214,7 +214,7 @@
      "type": "block",
      "width": 7,
      "x": 393,
-     "y": 268
+     "y": 266
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -224,8 +224,8 @@
      "_appliedPreset": "Small Tag",
      "_ar": 1,
      "_auto": false,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_rowA": "umxj3ei32931ez",
      "_sm": {
       "g": "",
@@ -248,7 +248,7 @@
      "type": "block",
      "width": 52,
      "x": 329,
-     "y": 259
+     "y": 257
     },
     "id": "dragdropdiv12",
     "nom": "Espace"
@@ -282,7 +282,7 @@
      "type": "block",
      "width": 87,
      "x": 412,
-     "y": 257
+     "y": 255
     },
     "id": "dragdropdiv13",
     "nom": "M€"
@@ -344,10 +344,10 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 316,
+     "_ax": 332,
      "_ay": 824,
-     "_defH": 92,
-     "_defW": 92,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
      "_resSrc": "titanium",
      "_sm": {
@@ -356,16 +356,16 @@
       "o": 1797000000042005,
       "row": "pos"
      },
-     "_sw": 195,
+     "_sw": 165,
      "element": "resources/titanium",
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 195,
-     "x": 316,
+     "width": 165,
+     "x": 332,
      "y": 824
     },
     "id": "dragdropdiv16",
@@ -488,9 +488,9 @@
   "modele": "blue_normal",
   "textes": {
    "cost": "11",
-   "description": "Gagnez 2 titanes.",
+   "description": "(Gagnez 2 titanes.)",
    "effects": [
-    "Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins."
+    "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)"
    ],
    "flavor": "",
    "flavorId": "dragdropdiv10",

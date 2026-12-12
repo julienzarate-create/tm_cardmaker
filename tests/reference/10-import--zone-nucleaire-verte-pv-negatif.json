@@ -131,7 +131,7 @@
       "color": "#000000",
       "data": "Placez cette tuile et augmentez la température de 2.",
       "font": "Pagella",
-      "height": 28,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -141,9 +141,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 384,
+      "width": 408,
       "x": 314,
-      "y": 820
+      "y": 819
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -160,8 +160,8 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 169,
-      "y": 986
+      "x": 160,
+      "y": 982
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -171,7 +171,7 @@
       "color": "#000000",
       "data": "Faire sauter les vieilles armes nucléaires de la Terre réchauffe efficacement Mars",
       "font": "Pagella",
-      "height": 22,
+      "height": 26,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -181,9 +181,9 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 469,
-      "x": 335,
-      "y": 1011
+      "width": 487,
+      "x": 326,
+      "y": 1007
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -494,6 +494,12 @@
    "Rouge, petit bas",
    "Prélude",
    "Corporation",
+   "Verte, très grand texte",
+   "Verte, très grande image",
+   "Rouge, très grand texte",
+   "Rouge, très grande image",
+   "Bleue, grande zone d’actions",
+   "Bleue, très grande image",
    "Coût",
    "Titre",
    "Nuclear Zone",

@@ -38,7 +38,7 @@ function drawProject() {
             ctx.drawImage(_bimg, 0, 0, _lc, _bimg.naturalHeight, layer.x, layer.y, _lw, layer.height);
             ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
             ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
-          } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart(ctx, layer, _bimg))) {
+          } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart && TMErgo.drawSmart(ctx, layer, _bimg))) {
             ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
           }
         }

@@ -154,6 +154,9 @@ var I18N = {
       green_big_bottom: "🟢 Verte Grand bas", blue_normal: "🔵 Bleue Standard",
       blue_big_bottom: "🔵 Bleue Grand bas", blue_big_top: "🔵 Bleue Grand haut",
       red_normal: "🔴 Rouge Standard", red_small_bottom: "🔴 Rouge Petit bas",
+      green_xl_text: "🟢 Verte Très grand texte", green_xl_art: "🟢 Verte Très grande image",
+      blue_xl_top: "🔵 Bleue Grande zone d’actions", blue_xl_art: "🔵 Bleue Très grande image",
+      red_xl_text: "🔴 Rouge Très grand texte", red_xl_art: "🔴 Rouge Très grande image",
       prelude: "💜 Prélude", corporation: "🏢 Corporation"
     },
     // Textes par défaut des calques (dans les templates)
