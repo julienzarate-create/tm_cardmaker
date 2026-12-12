@@ -268,7 +268,7 @@ E.balanceInput = function () {
       else if (c === "tiles" && s === "ocean") { q.kind = "ocean_min"; q.amount = n; }
       else if (c === "tiles" && (s === "city" || s === "off-world_city")) { q.kind = ic.obg ? "cities_all_min" : "cities_own_min"; q.amount = n; }
       else if (c === "tiles" && (s === "colony" || s === "colony_tile")) { q.kind = ic.obg ? "colonies_all_min" : "colonies_own_min"; q.amount = n; }
-      else if (s === "TR") { q.kind = "tr_min"; q.amount = n; }
+      else if (s === "TR") { q.kind = ic._sm && ic._sm.trRef ? "other_min" : "tr_min"; q.amount = n; }   // session 8, point 253 : NT comparé aux autres joueurs
       else if (s === "diverse") { q.kind = "types_min"; q.amount = n; }
       else if (c === "tags") { q.kind = "tag_min"; q.amount = n; q.tag = s === "multitag" ? "wild" : s; }
       else if (c === "parties" || s === "chairman") q.kind = "party";

@@ -126,7 +126,8 @@ var SUB_FOLDER_TITLES = {
   colonies:      { fr: "Colonies" },
   cubes:         { fr: "Cubes" },
   res_special:   { fr: "Ressources spéciales" },
-  tags_special:  { fr: "Badges spéciaux" }
+  tags_special:  { fr: "Badges spéciaux" },
+  ext_officielles: { fr: "Icônes officielles" }   // session 8, point 249
 };
 // Session 7, points 237, 242 et 243 : sous-dossiers ouverts par un BOUTON TEXTE (et non par l'icône d'un de leurs éléments).
 // clé du sous-dossier -> rubrique de la barre de gauche où le bouton apparaît.

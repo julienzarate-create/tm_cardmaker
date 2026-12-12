@@ -295,7 +295,8 @@ function arrangeReq() {
   if (txt && txt.data) { setFont(txt); tw = _mctx.measureText(txt.data).width; }
   // La case prend exactement la longueur de son contenu (elle s'allonge et se raccourcit).
   // Bouts de l'image (dessinés sans déformation) : 70 px à gauche, 26 px de bord à droite, à l'échelle de la hauteur.
-  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3, gap = (tw && icons.length) ? 6 : 0;
+  // Session 8, point 254 : le bout jaune (ou rouge) de la case dépasse nettement à droite de la dernière icône (+ 12 % de la hauteur).
+  var sc = box.height / 263, padL = Math.round(70 * sc) + 6, padR = Math.round(26 * sc) + 3 + Math.round(box.height * 0.12), gap = (tw && icons.length) ? 6 : 0;
   var genOnly = !tw && icons.length === 1 && src(icons[0]) === "generation";
   if (!tw && !icons.length) box.width = src(box) === "max_big" ? 200 : 147;   // case vide : taille d'origine
   else if (genOnly) box.width = Math.round(box.height * 2.9);   // « Gen N » : une seule longueur, entre l'ancien minimum et l'ancien maximum

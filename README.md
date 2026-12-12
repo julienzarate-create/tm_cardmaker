@@ -72,3 +72,14 @@ A couple other things to highlight:
 - You can save your project using the 'File' -> 'Save as Project'. This saves your project as an image. This is especially important if you used any local (non-web) image files. This image can also be shared with others who might want to translate or modify your card.
 - You can later load one of these project images using 'File' -> 'Clear & Load Project'
 
+
+## Crédits des images (session 8)
+
+Certaines images viennent du jeu en ligne libre Terraforming Mars (https://github.com/terraforming-mars/terraforming-mars),
+publié sous licence GPL v3, comme ce site :
+- `resources/` : activist, agenda, camp, clone, director, journalism, seed, specialized_robot, supply_chain, tool,
+  venusian_habitat, ware, one, policy, handicap ;
+- `icons_extensions/off_*.png` : les 18 icônes d'extension officielles ;
+- `misc/checkmark.png`.
+`misc/shield.png` (redessiné d'après leur bouclier), `misc/circle_checkmark.png`, `misc/first_player.png` (« 1er ») et
+`resources/wild_standard.png` (leur « ? » avec un rond à 6 couleurs) ont été redessinés pour ce site.

@@ -39,7 +39,8 @@ function drawProject() {
             ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
             ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
           } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart && TMErgo.drawSmart(ctx, layer, _bimg))) {
-            ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
+            if (_bsrc === "wild_standard") drawWildStandard(ctx, _bimg, layer.x, layer.y, layer.width, layer.height);
+            else ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
           }
           if (layer.barre) drawBarre(ctx, layer);
         }
@@ -281,4 +282,12 @@ function drawEffect(ctx, layer) {
   for (var s2 = 0; s2 < stops2.length; s2++) grd.addColorStop(stops2[s2], sc2[s2 % 2]);
   ctx.fillStyle = grd;
   ctx.fillRect(xpos+border, ypos+border, width-2*border, height-2*border);
+}
+
+// Session 8, point 250 : « Ressource standard ». Le calque = le carré « ? » ; le rond à 6 couleurs, centré sur le coin
+// haut droit (rayon 35 % de la largeur), dépasse en haut et à droite comme le symbole officiel. L'image fait 447 px
+// (331 du carré + 116 du rond qui dépasse).
+var WILD_STD_K = 116 / 331;
+function drawWildStandard(ctx, img, x, y, w, h) {
+  ctx.drawImage(img, x, y - h * WILD_STD_K, w * (1 + WILD_STD_K), h * (1 + WILD_STD_K));
 }

@@ -17463,11 +17463,11 @@
      "type": "block",
      "width": 74,
      "x": 271,
-     "y": 277
+     "y": 276
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 ressource standard pour piocher 1 carte.)"
+     "(Action : Dépensez 1 ressource de votre choix pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,

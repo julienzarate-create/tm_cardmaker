@@ -138,6 +138,8 @@ function adjOn(a, b, top) {
 function subList(l) { var sm = l._sm || {}, a = [sm.sub, sm.sub2].filter(Boolean); if (a.length > 1 && a[1] === "event") a.reverse(); return a; }
 function subParts(l, x, iw, h) {
   var sm = l._sm || {}, out = [], isT = cat(l) === "tiles";
+  // Session 8, point 250 : le rond de la « Ressource standard » dépasse à droite ; la rangée lui garde sa place.
+  if (src(l) === "wild_standard") out.push({ k: "pad", x: x + iw, w: iw * WILD_STD_K * 0.9 });
   if (sm.cost && src(l) === "card") {
     var cs = iw * 0.52, cx0 = x - cs * 0.22;
     if (sm.costLe) { var lw = cs * 0.42; out.push({ k: "le", x: cx0 - lw - cs * 0.06, w: lw, y: -cs * 0.18, h: cs }); }
@@ -226,6 +228,19 @@ function smParts(l, h) {
   if (neg || pos) { parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: h * SIGN_F }); x += h * (SIGN_F + SIGN_GAP); }
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
+  // Session 8, point 253 : NT comparé aux autres joueurs, dans l'encadré de prérequis :
+  // [écart « +N » / « −N »] NT [pictogramme : joueur et flèche ▲ (plus fort) / ▼ (plus faible), ou deux joueurs (chaque autre)].
+  if (l._inReq && src(l) === "TR" && sm.trRef) {
+    var rb0 = reqBoxLayer(), mx0 = !!(rb0 && src(rb0) === "max_big"), r0 = sm.trRef;
+    if (r0 !== "top" && r0 !== "bottom") {
+      var lab0 = (r0 === "gapBottom" || !mx0 ? "+" : "−") + Math.max(1, sm.n | 0), ds0 = h * 0.5, dw0 = protoW(lab0, ds0);
+      parts.push({ k: "txt", s: lab0, x: x, w: dw0, size: ds0 }); x += dw0 + gap * 0.7;
+    }
+    parts.push({ k: "img", x: x, w: iw }); x += iw + gap * 0.5;
+    var pw0 = h * (r0 === "each" ? 0.9 : 0.72);
+    parts.push({ k: "trref", s: r0 === "gapTop" ? "top" : r0 === "gapBottom" ? "bottom" : r0, x: x, w: pw0 }); x += pw0;
+    return { w: x, parts: parts };
+  }
   // Valeur X (2X, X+2…) sur n'importe quelle icône : « X » puis une seule icône, comme un chiffre (session 2, point 44).
   if (sm.x && !l._inReq && k === "icon") {
     var xs0 = (src(l) === "card" ? h * 0.8 : h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
@@ -244,8 +259,8 @@ function smParts(l, h) {
     // Après un « / » : badges / ressources identiques superposés, chacun décalé des 2/3 de sa largeur (Solar Probe, points 28 et 48).
     var step = sm.ov && n > 1 && !l.obg ? -iw / 3 : gap;
     // Session 6, point 187 : avec un badge en coin, les icônes s'écartent juste assez pour que le badge ne morde pas la voisine.
-    if (n > 1 && step > 0 && (subList(l).length || sm.cost)) {
-      var ovh = 0; subParts(l, 0, iw, h).forEach(function (p0) { if (p0.k === "sub" || p0.k === "subslash") ovh = Math.max(ovh, p0.x + p0.w - iw); });
+    if (n > 1 && step > 0 && (subList(l).length || sm.cost || src(l) === "wild_standard")) {
+      var ovh = 0; subParts(l, 0, iw, h).forEach(function (p0) { if (p0.k === "sub" || p0.k === "subslash" || p0.k === "pad") ovh = Math.max(ovh, p0.x + p0.w - iw); });
       if (ovh > 0) step = Math.max(step, ovh + gap * 0.5);
     }
     for (var i = 0; i < n; i++) { if (i) x += step; parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw; }
@@ -256,14 +271,14 @@ function smParts(l, h) {
     if (ip) { var xf = h * 0.55, xw1 = protoW("X", xf); parts.push({ k: "txt", s: "X", x: ip.x + (ip.w - xw1) / 2, w: xw1, size: xf }); }
   }
   // Le symbole officiel dépasse à droite de l'icône : la rangée lui garde sa place.
-  var mr = x; parts.forEach(function (p) { if (p.k === "sub") mr = Math.max(mr, p.x + p.w); });
+  var mr = x; parts.forEach(function (p) { if (p.k === "sub" || p.k === "pad") mr = Math.max(mr, p.x + p.w); });
   return { w: mr, parts: parts };
 }
 function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
 function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
   var sm = l._sm;
-  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
+  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
 // Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
@@ -296,6 +311,31 @@ function drawSub(ctx, sub, x, y, w) {
   }
   ctx.restore();
 }
+// Session 8, point 253 : pictogramme du NT comparé aux autres joueurs (silhouette noire ; flèche ▲ / ▼ ; deux silhouettes).
+function drawTrRef(ctx, kind, x, y, w, h) {
+  function person(px, py, ph) {
+    var hr = ph * 0.19;
+    ctx.beginPath(); ctx.arc(px, py + hr, hr, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(px - ph * 0.3, py + ph); ctx.quadraticCurveTo(px - ph * 0.3, py + ph * 0.42, px, py + ph * 0.42);
+    ctx.quadraticCurveTo(px + ph * 0.3, py + ph * 0.42, px + ph * 0.3, py + ph); ctx.closePath(); ctx.fill();
+  }
+  ctx.save(); ctx.fillStyle = "#000000";
+  var ph = h * 0.62, py = y + (h - ph) / 2;
+  if (kind === "each") {
+    ctx.globalAlpha = 0.55; person(x + w * 0.62, py - h * 0.04, ph * 0.92); ctx.globalAlpha = 1;
+    ctx.fillStyle = "#ffffff"; person(x + w * 0.36, py + h * 0.02, ph); ctx.fillStyle = "#000000"; person(x + w * 0.36, py + h * 0.06, ph * 0.9);
+  } else {
+    person(x + w * 0.32, py, ph);
+    var ax = x + w * 0.78, aw = w * 0.2, ah = h * 0.3, up = kind === "top";
+    var ay = up ? y + h * 0.22 : y + h * 0.78;
+    ctx.beginPath();
+    if (up) { ctx.moveTo(ax, ay); ctx.lineTo(ax + aw, ay + ah); ctx.lineTo(ax - aw, ay + ah); }
+    else { ctx.moveTo(ax, ay); ctx.lineTo(ax + aw, ay - ah); ctx.lineTo(ax - aw, ay - ah); }
+    ctx.closePath(); ctx.fill();
+    ctx.fillRect(ax - aw * 0.32, up ? ay + ah * 0.9 : ay - ah * 1.9, aw * 0.64, ah);
+  }
+  ctx.restore();
+}
 // Contour du chiffre des PV (orange puis jaune, comme le « 1 » de la pastille) ; le remplissage noir vient après.
 function vpDigitOutline(ctx, txt, x, y, fs) {
   ctx.save(); ctx.lineJoin = "round";
@@ -311,9 +351,12 @@ E.drawSmart = function (ctx, l, img) {
     var x = l.x + p.x * s, w = p.w * s;
     ctx.save();
     if (p.k === "gen") { drawGenPill(ctx, x, y0, w, hh, p.s); ctx.restore(); return; }
+    if (p.k === "pad") { ctx.restore(); return; }
+    if (p.k === "trref") { drawTrRef(ctx, p.s, x, y0, w, hh); ctx.restore(); return; }
     if (p.k === "img") {
       if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
-      ctx.drawImage(img, x, y0, w, hh);
+      if (src(l) === "wild_standard") drawWildStandard(ctx, img, x, y0, w, hh);
+      else ctx.drawImage(img, x, y0, w, hh);
     } else if (p.k === "res") {
       var ri = smImg("resources", p.src); if (ri) ctx.drawImage(ri, x, y0 + p.y * s, w, p.h * s);
     } else if (p.k === "sgn") {
@@ -1039,7 +1082,8 @@ E.updateStepper = function () {
     }
     var k = isBox ? "box" : canSmart(l) ? smKind(l) : "plain";
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
-    if (canSmart(l) && k !== "one") {
+    var trFixed = !!(l._inReq && l._sm && (l._sm.trRef === "top" || l._sm.trRef === "bottom"));   // point 253 : pas de nombre
+    if (canSmart(l) && k !== "one" && !trFixed) {
       btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
       var lab = document.createElement("span"); lab.className = "sm-n";
       lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
@@ -1048,6 +1092,8 @@ E.updateStepper = function () {
       // Valeurs en lettres du M€ (point 32)
       if ((k === "mc" || k === "icon") && l._sm && l._sm.x && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
     }
+    // Session 8, point 253 : NT de l'encadré de prérequis comparé aux autres joueurs.
+    if (l._inReq && src(l) === "TR") sel(TR_REFS.map(function (o) { return [o[0], "Comparer à : " + o[1]]; }), (l._sm && l._sm.trRef) || "", "NT comparé à un nombre ou aux autres joueurs", function (v) { E.setSm(id, "trRef", v); });
     var inBoxOrReq = !!(boxOf(l) || l._inReq);
     // Signes « − » et « + » : l'un ou l'autre (point 22), aussi devant une boîte de production (point 40 m).
     var inBx = !!boxOf(l) && !perItem(l) && k !== "gen";

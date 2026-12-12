@@ -1,0 +1,18 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fin": {},
+  "textePlusFort": {
+   "cost": "10",
+   "description": "(Nécessite d’avoir le plus fort NT.)",
+   "effects": [],
+   "flavor": "",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [],
+   "template": "green_normal",
+   "title": "",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}
