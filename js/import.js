@@ -476,7 +476,7 @@ function lexiconWarnings(text) {
 }
 var TEMPLATE_LABELS = {
   green_normal: 'Verte', green_big_bottom: 'Verte, grand bas', green_small_bottom: 'Verte, petit bas',
-  blue_normal: 'Bleue', blue_big_bottom: 'Bleue, grand bas', blue_big_top: 'Bleue, grand haut',
+  blue_normal: 'Bleue', blue_big_bottom: 'Bleue, grand bas', blue_big_top: 'Bleue, grand haut', blue_mid_top: 'Bleue, haut moyen',
   red_normal: 'Rouge', red_small_bottom: 'Rouge, petit bas', prelude: 'Prélude', corporation: 'Corporation',
   green_xl_text: 'Verte, très grand texte', green_xl_art: 'Verte, très grande image', red_xl_text: 'Rouge, très grand texte', red_xl_art: 'Rouge, très grande image',
   blue_xl_top: 'Bleue, grande zone d’actions', blue_xl_art: 'Bleue, très grande image'
@@ -702,7 +702,7 @@ function fitTitle(layer) {
 // ---------- Icônes du corps de carte ----------
 // Haut de la zone grise sous le bandeau FAN MADE, mesuré sur les images des modèles (coordonnées de la carte).
 var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
-  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, blue_mid_top: 798, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
 var BODY_MAX_W = 640;
 function textWidth(str, h) {
   var c = document.createElement('canvas').getContext('2d');
@@ -949,7 +949,7 @@ function solveBodyLayout(e, roles, report) {
 // Fenêtre transparente de chaque modèle (mesurée sur les images des modèles, coordonnées de la carte).
 var ART_WINDOW = {
   green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
-  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
+  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825], blue_mid_top: [77, 448, 748, 790],
   red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
   // Session 6, points 206 et 207 : les 6 modèles « extrêmes » (mêmes pixels que les modèles d'origine, zones déplacées).
   green_xl_art: [79, 233, 748, 712], green_xl_text: [79, 233, 748, 482], red_xl_art: [79, 237, 750, 738], red_xl_text: [79, 237, 750, 559],

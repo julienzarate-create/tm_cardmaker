@@ -19,7 +19,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -200,7 +200,7 @@
     "calque": {
      "_appliedPreset": "Positif",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
+     "_vpSrc": "1_for",
      "height": 223,
      "locked": true,
      "name": "",
@@ -778,7 +778,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1442,7 +1442,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1623,7 +1623,7 @@
     "calque": {
      "_appliedPreset": "Positif",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
+     "_vpSrc": "2_for",
      "height": 223,
      "locked": true,
      "name": "",
@@ -1633,7 +1633,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
+    "description": "(Placez une tuile Cité. 2 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1641,8 +1641,8 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par plante en votre possession",
-      "perUnit": 5,
+      "label": "2 PV par plante en votre possession",
+      "perUnit": 10,
       "unit": "plantes",
       "why": "estimation par défaut"
      },
@@ -1662,7 +1662,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 27.900000000000002,
+     "valeur": 40.48,
      "zeros": []
     },
     "nbCalques": 12,
@@ -2201,7 +2201,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2865,7 +2865,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3624,7 +3624,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4383,7 +4383,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5141,7 +5141,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5806,7 +5806,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6509,7 +6509,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,

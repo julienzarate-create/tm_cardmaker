@@ -152,7 +152,7 @@ var I18N = {
     tpl_list: {
       green_normal: "🟢 Verte Standard", green_small_bottom: "🟢 Verte Petit bas",
       green_big_bottom: "🟢 Verte Grand bas", blue_normal: "🔵 Bleue Standard",
-      blue_big_bottom: "🔵 Bleue Grand bas", blue_big_top: "🔵 Bleue Grand haut",
+      blue_big_bottom: "🔵 Bleue Grand bas", blue_mid_top: "🔵 Bleue Haut moyen", blue_big_top: "🔵 Bleue Grand haut",
       red_normal: "🔴 Rouge Standard", red_small_bottom: "🔴 Rouge Petit bas",
       green_xl_text: "🟢 Verte Très grand texte", green_xl_art: "🟢 Verte Très grande image",
       blue_xl_top: "🔵 Bleue Grande zone d’actions", blue_xl_art: "🔵 Bleue Très grande image",

@@ -248,6 +248,7 @@
      "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv9",
        "key": "plants",
@@ -333,6 +334,7 @@
    "TITRES",
    "🎤",
    "✨ Proposer 10 titres ≈ 0,030 $",
+   "⚡ Proposer 1 titre ≈ 0,012 $",
    "TEXTES D’AMBIANCE",
    "🎤",
    "Longueur max :",
@@ -341,6 +343,7 @@
    "3 lignes",
    "Mélange",
    "✨ Proposer 10 textes ≈ 0,020 $",
+   "⚡ Proposer 1 texte d’ambiance ≈ 0,008 $",
    "COHÉRENCE",
    "🔍 Vérifier titre, texte et effets ≈ 0,020 $",
    "ILLUSTRATIONS",
@@ -363,7 +366,7 @@
    "Idée 4",
    "🎨 Variantes de cette idée ≈ 0,16 $",
    "Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).",
-   "🖼️ Toutes mes images (1)",
+   "🖼️ Toutes mes images (4)",
    "4 images prêtes : clique sur celle que tu veux.",
    "Claude : 1 appel(s), 0.081 $ au total (import, équilibrage et écriture)."
   ],

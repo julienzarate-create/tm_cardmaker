@@ -333,6 +333,7 @@
      "_ah": 110,
      "_aw": 110,
      "_deco": [],
+     "_geo": [],
      "_nLines": 0,
      "_nNeg": 0,
      "_px": 545,
@@ -714,6 +715,7 @@
       "_ah": 110,
       "_aw": 110,
       "_deco": [],
+      "_geo": [],
       "_nLines": 0,
       "_nNeg": 0,
       "_px": 545,
@@ -777,6 +779,7 @@
      "headline": "Valeur 23 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart +10 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv9",
        "key": "steel",
@@ -792,6 +795,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 1",
        "id": "dragdropdiv15",
        "key": "heat",
@@ -807,6 +811,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 3",
        "id": "dragdropdiv10",
        "key": "titanium",
@@ -822,6 +827,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 16",
        "id": "dragdropdiv11",
        "key": "city",
@@ -837,6 +843,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv13",
        "key": "plants",

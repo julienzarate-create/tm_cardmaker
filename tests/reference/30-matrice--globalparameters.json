@@ -21,17 +21,17 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 277,
-     "y": 254
+     "width": 123,
+     "x": 247,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 oxygen pour piocher une carte.)"
+     "(Action : Diminuez l’oxygène de 1 pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -82,13 +82,13 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 56,
+     "width": 123,
      "x": 461,
-     "y": 267
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -368,13 +368,13 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 56,
-     "x": 342,
-     "y": 267
+     "width": 123,
+     "x": 289,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -427,13 +427,13 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 54,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 255
+     "width": 123,
+     "x": 412,
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -905,17 +905,17 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 338,
-     "y": 255
+     "width": 37,
+     "x": 290,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 temperature pour piocher une carte.)"
+     "(Action : Diminuez la température de 1 pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -966,13 +966,13 @@
       "k": "umxj3eicezt1nn",
       "s": "R"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 481,
-     "y": 255
+     "width": 37,
+     "x": 504,
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1252,13 +1252,13 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 17,
-     "x": 362,
-     "y": 255
+     "width": 37,
+     "x": 332,
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1311,13 +1311,13 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 54,
+     "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 16,
-     "x": 445,
-     "y": 255
+     "width": 37,
+     "x": 455,
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1789,17 +1789,17 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 80,
+     "height": 107,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 143,
-     "x": 246,
-     "y": 254
+     "width": 191,
+     "x": 213,
+     "y": 275
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 venus pour piocher une carte.)"
+     "(Action : Diminuez Vénus de 1 pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1850,13 +1850,13 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 80,
+     "height": 107,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 143,
-     "x": 451,
-     "y": 254
+     "width": 191,
+     "x": 427,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -2136,13 +2136,13 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 80,
+     "height": 107,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 143,
-     "x": 279,
-     "y": 254
+     "width": 191,
+     "x": 255,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -2195,13 +2195,13 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 56,
+     "height": 107,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 100,
-     "x": 405,
-     "y": 255
+     "width": 191,
+     "x": 378,
+     "y": 259
     },
     "description": "",
     "effets": [

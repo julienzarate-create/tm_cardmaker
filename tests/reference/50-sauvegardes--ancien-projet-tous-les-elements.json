@@ -545,7 +545,7 @@
       "y": 299
      },
      "id": "dragdropdiv31",
-     "nom": "Unitaires"
+     "nom": "Unité"
     },
     {
      "calque": {
@@ -621,7 +621,7 @@
       "y": 299
      },
      "id": "dragdropdiv35",
-     "nom": "Fighter"
+     "nom": "Chasseur"
     },
     {
      "calque": {
@@ -2901,6 +2901,7 @@
      "headline": "Valeur 150 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart +137 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "2 × 5",
        "id": "dragdropdiv159",
        "key": "vp",
@@ -2916,10 +2917,11 @@
        "vp": true
       },
       {
+       "adj": null,
        "detail": "1 × 65",
        "id": "dragdropdiv121",
        "key": "corp_card",
-       "label": "1 card_corp",
+       "label": "1 carte Corporation",
        "manual": false,
        "mk": null,
        "nm": null,
@@ -2931,10 +2933,11 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 23",
        "id": "dragdropdiv122",
        "key": "prelude_card",
-       "label": "1 card_prelude",
+       "label": "1 carte Prélude",
        "manual": false,
        "mk": null,
        "nm": null,
@@ -2946,6 +2949,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 8",
        "id": "dragdropdiv124",
        "key": "milestone",
@@ -2961,6 +2965,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv127",
        "key": "special_tile",
@@ -2976,6 +2981,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv128",
        "key": "special_tile",
@@ -2991,6 +2997,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv129",
        "key": "special_tile",
@@ -3006,6 +3013,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv130",
        "key": "special_tile",
@@ -3021,6 +3029,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv131",
        "key": "special_tile",
@@ -3036,6 +3045,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv132",
        "key": "special_tile",
@@ -3051,6 +3061,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv133",
        "key": "special_tile",
@@ -3066,6 +3077,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv134",
        "key": "special_tile",
@@ -3081,6 +3093,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv135",
        "key": "special_tile",
@@ -3096,6 +3109,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv136",
        "key": "special_tile",
@@ -3111,6 +3125,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv137",
        "key": "special_tile",
@@ -3126,6 +3141,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv138",
        "key": "special_tile",
@@ -3141,6 +3157,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv139",
        "key": "special_tile",
@@ -3156,6 +3173,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv140",
        "key": "special_tile",
@@ -3171,6 +3189,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv141",
        "key": "special_tile",
@@ -3186,6 +3205,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv142",
        "key": "special_tile",
@@ -3201,6 +3221,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv143",
        "key": "special_tile",
@@ -3216,6 +3237,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv144",
        "key": "special_tile",
@@ -3231,6 +3253,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 13",
        "id": "dragdropdiv145",
        "key": "colony",
@@ -3246,6 +3269,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 1",
        "id": "dragdropdiv147",
        "key": "card_swap",
@@ -3261,6 +3285,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv148",
        "key": "disease",
@@ -3276,6 +3301,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv149",
        "key": "graphene",
@@ -3291,6 +3317,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 1,5",
        "id": "dragdropdiv150",
        "key": "energy",
@@ -3306,6 +3333,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "non compté",
        "id": "dragdropdiv151",
        "key": "other",
@@ -3321,6 +3349,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 5",
        "id": "dragdropdiv152",
        "key": "hydroelectric",
@@ -3336,6 +3365,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv153",
        "key": "special_tile",
@@ -3403,13 +3433,13 @@
        {
         "id": "dragdropdiv121",
         "key": "corp_card",
-        "label": "1 card_corp",
+        "label": "1 carte Corporation",
         "qty": 1
        },
        {
         "id": "dragdropdiv122",
         "key": "prelude_card",
-        "label": "1 card_prelude",
+        "label": "1 carte Prélude",
         "qty": 1
        },
        {
@@ -3593,7 +3623,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "10",
-    "description": "Gagnez 1 card_corp et 1 card_prelude. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une TUILE SPÉCIALE OU CITÉ ou construisez une Cathédrale dans une Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Placez une tuile.",
+    "description": "Piochez 1 carte Corporation. Piochez 1 carte Prélude. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une TUILE SPÉCIALE OU CITÉ ou construisez une Cathédrale dans une Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Placez une tuile.",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",

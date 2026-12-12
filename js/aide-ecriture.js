@@ -86,14 +86,14 @@ function setTab(t) {
 // ============================================================
 // ⚖️ Équilibrage en direct
 // ============================================================
-var lastSig = '', bal = { uses: null, count: null, input: null, calc: null };
+var lastSig = '', bal = { uses: null, count: null, adj: {}, input: null, calc: null };
 function tick() {
   if (tab !== 'bal' || !E || !E.balanceInput || !TB()) return;
   if (document.hidden || bal.dragging) return;
   var inp;
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
   var bg = TB().bgState ? JSON.stringify(TB().bgState()) : '';
-  var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
+  var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + JSON.stringify(bal.adj) + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
   if (sig === lastSig) return;
   lastSig = sig;
   renderBalance(inp);
@@ -105,7 +105,7 @@ function prep(inp) {
   TB().applyManual(r);
   return { r: r, zeros: zeros };
 }
-function calc(r) { return TB().compute(r, bal.uses, bal.count); }
+function calc(r) { return TB().compute(r, bal.uses, bal.count, bal.adj); }
 // Distance à l'équilibre (0 = équilibre parfait), pour comparer les micro-ajustements.
 function gap(r, c) { return c.ecart == null ? 99 : Math.abs(c.ecart); }
 function renderBalance(inp) {
@@ -139,6 +139,9 @@ function renderBalance(inp) {
     b.onclick = function () {
       var k = b.getAttribute('data-eqs'), d = Number(b.getAttribute('data-d'));
       if (k === 'uses') bal.uses = Math.max(1, (bal.uses != null ? bal.uses : bal.calc.uses) + d);
+      else if (k === 'uses-reset') bal.uses = null;
+      else if (k === 'adj') { var ak = b.getAttribute('data-mk'), al = (bal.calc.lines || []).filter(function (x) { return x.adj && x.adj.k === ak; })[0]; bal.adj[ak] = Math.max(0, (bal.adj[ak] != null ? bal.adj[ak] : al ? al.adj.count : 0) + d); }
+      else if (k === 'adj-reset') delete bal.adj[b.getAttribute('data-mk')];
       else if (k === 'count') bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
       else if (k === 'count-reset') bal.count = null;
       else if (k === 'x') E.balX = Math.max(0, (E.balX || 0) + d);
@@ -319,19 +322,22 @@ function renderWriting() {
   // Titres
   h += '<div class="as-sec">Titres</div>';
   h += hintHtml('t');
-  h += '<button class="as-btn" id="as-gen-t"' + (busy.t ? ' disabled' : '') + '>' + (busy.t ? '⏳ Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + (busy.t ? '' : cout('titres')) + '</button>';
+  // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + (busy.t ? '' : cout('titres')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : '⚡ Proposer 1 titre') + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
   h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : '') +
     (x.links ? '<br><span class="as-muted">🔗 relie : ' + esc(x.links) + '</span>' : '') + (x.missing ? '<br><span class="as-warn">⚠ n’évoque pas : ' + esc(x.missing) + '</span>' : ''); });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
-  h += '<button class="as-btn" id="as-gen-f"' + (busy.f ? ' disabled' : '') + '>' + (busy.f ? '⏳ Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>';
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '⚡ Proposer 1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
   h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
-    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? '⏳ Vérification…' : '🔍 Vérifier titre, texte et effets' + cout('verification')) + '</button>';
+    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : '🔍 Vérifier titre, texte et effets' + cout('verification')) + '</button>';
     if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
   }
   // Illustrations
@@ -356,6 +362,8 @@ function wire(box, hs) {
   box.querySelectorAll('.as-keys').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); openKeys(); }; });
   var gt = $('as-gen-t'); if (gt) gt.onclick = function () { generate('t'); };
   var gf = $('as-gen-f'); if (gf) gf.onclick = function () { generate('f'); };
+  var gt1 = $('as-gen-t1'); if (gt1) gt1.onclick = function () { generate('t', null, true); };
+  var gf1 = $('as-gen-f1'); if (gf1) gf1.onclick = function () { generate('f', null, true); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
   box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { W.hint[inp.getAttribute('data-hint')] = inp.value; saveW(); }; });
   box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
@@ -518,7 +526,7 @@ function variantRule(kind, base) {
     '(autre construction, autre référence, autre point de vue, autre ton, autre longueur' + (kind === 't' ? ', jeu de mots, titre en un seul mot' : ', texte très court et percutant') + '…), ' +
     'nommé dans "angle" (2 à 5 mots). Jamais deux fois le même mot fort d’une variante à l’autre, et le mot principal de l’original revient dans 2 variantes au plus.';
 }
-function ask(kind, ct, extra, around) {
+function ask(kind, ct, extra, around, one) {
   var b = cardBrief(ct, kind) + '\n\n';
   if (W.hint && W.hint[kind] && W.hint[kind].trim()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + W.hint[kind].trim() + ' »\n\n';
   if (kind === 't' && around) {
@@ -526,7 +534,9 @@ function ask(kind, ct, extra, around) {
     var seenV = W.titles.map(function (x) { return x.t; }); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
   } else if (kind === 't') {
     var ang = extra || [];
-    b += 'Propose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
+    if (one) b += 'Propose exactement 1 titre, selon cet angle :\n' + ang.slice(0, 1).map(function (a) { return a[1] + ' (' + a[0] + ')'; }).join('') +
+      '\n"idea" = 4 à 10 mots en français qui disent ce que le titre évoque ; "angle" = l’angle suivi.' + LINKS_RULE;
+    else b += 'Propose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
       '\nPour chacun, "idea" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…) ; "angle" = l’angle suivi.' + LINKS_RULE;
     if (W.lockT.length) b += '\nTitres que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockT.join(' ; ');
     var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
@@ -534,7 +544,8 @@ function ask(kind, ct, extra, around) {
   } else if (kind === 'f') {
     var cpl = charsPerLine();
     if (around) b += variantRule('f', around) + '\n';
-    if (W.flen === 'mix') b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ ' + cpl + ' caractères) ; mélange les tons.';
+    if (one) b += 'Propose exactement 1 texte d’ambiance qui tient sur ' + (W.flen === 'mix' ? '1 à 3 lignes' : W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM') + ', soit au plus ' + Math.floor(cpl * (W.flen === 'mix' ? 3 : Number(W.flen)) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères).';
+    else if (W.flen === 'mix') b += 'Propose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ ' + cpl + ' caractères) ; mélange les tons.';
     else b += 'Propose exactement 10 textes d’ambiance qui tiennent chacun sur ' + W.flen + ' ligne' + (W.flen === '1' ? '' : 's') + ' AU MAXIMUM, soit au plus ' + Math.floor(cpl * Number(W.flen) * 0.95) + ' caractères (une ligne ≈ ' + cpl + ' caractères). ' +
       'C’est un maximum, pas une longueur à remplir : varie les longueurs, et ose parfois des textes très courts et percutants (1 à 3 mots). Mélange les tons.';
     if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
@@ -570,13 +581,26 @@ function isOfficialName(t) {
   if (!OFFICIAL) { OFFICIAL = {}; (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { if (c && c.n) OFFICIAL[String(c.n).toLowerCase()] = 1; if (c && c.f) OFFICIAL[String(c.f).toLowerCase()] = 1; }); }
   return !!OFFICIAL[String(t).toLowerCase()];
 }
-function generate(kind, around) {
+function generate(kind, around, one) {
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
-  busy[kind] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : around ? 'Claude écrit 10 variantes…' : 'Claude écrit 10 propositions…');
+  var bk = one ? kind + '1' : kind;
+  busy[bk] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : around ? 'Claude écrit 10 variantes…' : one ? 'Claude écrit 1 proposition…' : 'Claude écrit 10 propositions…');
   var angles = kind === 't' && !around ? pickAngles() : null;
-  callClaude(kind, ask(kind, ct, angles, around)).then(function (o) {
-    busy[kind] = 0;
+  callClaude(kind, ask(kind, ct, angles, around, one)).then(function (o) {
+    busy[bk] = 0;
+    // Point 220 : une seule proposition = posée tout de suite sur la carte et ajoutée en tête de la liste.
+    if (one && (kind === 't' || kind === 'f')) {
+      var x1 = kind === 't' ? (o.j.titles || [])[0] : (o.j.flavors || [])[0];
+      var t1 = x1 ? String(kind === 't' ? x1.title || '' : x1.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '') : '';
+      if (!t1 || (kind === 't' && isOfficialName(t1))) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
+      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || ''), links: String(x1.links || ''), missing: String(x1.missing || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); hist('t', [t1]); }
+      else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); hist('f', [t1]); }
+      var ok1 = kind === 't' ? E.applyTitle(t1) : E.applyFlavor(t1);
+      saveW(); renderWriting();
+      wst((ok1 ? 'Mis sur la carte' : 'Proposé (calque introuvable)') + ' (' + S().fmtUsd(o.cost) + ').', !ok1);
+      return;
+    }
     if (kind === 't') {
       // Point 180 : la proposition de départ reste en tête (gardée), les variantes suivent.
       if (around && W.lockT.indexOf(around.t) < 0) W.lockT.push(around.t);
@@ -597,7 +621,7 @@ function generate(kind, around) {
     saveW(); renderWriting();
     wst('Fait (' + S().fmtUsd(o.cost) + ').');
   }).catch(function (e) {
-    busy[kind] = 0; renderWritingKeep();
+    busy[bk] = 0; renderWritingKeep();
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic.';
     wst(m, true);
@@ -654,14 +678,14 @@ function imagesHtml() {
   else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += hintHtml('i');
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
-  if (IMG.busy) h += '<button class="as-btn" disabled>⏳ Dessin en cours…</button>';
+  if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
   else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-one">' + (IMG.items.length ? '💡 1 autre idée' : '🎨 Proposer 1 illustration') + coutImg(1, true) + '</button>' +
     '<button class="as-btn" id="as-img-new">' + (IMG.items.length ? '💡 4 autres idées' : '🎨 Proposer 4 illustrations') + coutImg(4, true) + '</button></div>';
   if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
-      return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + esc(it.err || '⏳') + '</div>') +
+      return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
         (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
@@ -675,6 +699,9 @@ function imagesHtml() {
   return h;
 }
 // Point 162 : petit prix estimé à côté de chaque bouton payant.
+var SPIN = '<span class="as-spin"></span>';
+// Prix d'un seul titre / texte : environ 40 % d'une série de 10 (la consigne et la fiche de la carte restent envoyées).
+function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 : null; }
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
@@ -860,7 +887,9 @@ function galLoad() {
     q.onsuccess = function (e) {
       var c = e.target.result;
       if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, prompt: v.prompt, style: v.style, t: v.t }); c.continue(); return; }
-      GAL.list = out.sort(function (a, b) { return b.t - a.t; });
+      // Une image ajoutée pendant la lecture (galAdd) est gardée : la lecture ne l'écrase pas.
+      var have = {}; out.forEach(function (x) { have[x.id] = 1; });
+      GAL.list = GAL.list.filter(function (x) { return !have[x.id]; }).concat(out).sort(function (a, b) { return b.t - a.t; });
       if (tab === 'wri') renderWritingKeep();
     };
   }).catch(function () {});
@@ -888,6 +917,7 @@ function galAdd(it) {
       GAL.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, prompt: rec.prompt, style: rec.style, t: rec.t });
       while (GAL.list.length > GAL_MAX) os.delete(GAL.list.pop().id);
       tx.oncomplete = function () { if (tab === 'wri') renderWritingKeep(); };
+      setTimeout(function () { if (tab === 'wri') renderWritingKeep(); }, 0);
     });
   }).catch(function () {});
 }

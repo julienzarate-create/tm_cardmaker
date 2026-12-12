@@ -87,6 +87,17 @@
    "spéciale": [
     "tiles/special = Spéciale",
     "tiles/city_or_special = Cité ou spéciale",
+    "resources/power_heat = Énergie ou chaleur",
+    "resources/data = Data",
+    "resources/radiation = Radiation",
+    "resources/ore = Minerai",
+    "resources/disease = Maladie",
+    "resources/graphene = Graphène",
+    "resources/hydroelectric = Hydroélectrique",
+    "resources/cathedral = Cathédrale",
+    "resources/diverse = Types différents",
+    "resources/sauvegarde = Sauvegarde",
+    "resources/diplomatie = Diplomatie",
     "tiles/special_antenna = Antenne",
     "tiles/sp_bio_fertilizer = Usine de bio-engrais",
     "tiles/sp_capital = Capitale",
@@ -103,9 +114,7 @@
     "tiles/sp_ocean_sanctuary = Sanctuaire océanique",
     "tiles/sp_oceanic_city = Cité océanique",
     "tiles/sp_solar_farm = Ferme solaire",
-    "tiles/sp_restricted_area = Zone interdite",
-    "tiles/sp_erosion = Érosion",
-    "tiles/sp_dust_storm = Tempête"
+    "tiles/sp_restricted_area = Zone interdite"
    ],
    "steel": [
     "resources/steel = Acier"
@@ -124,7 +133,8 @@
     "parties/scientists = Scientifiques",
     "parties/spome = Spome",
     "parties/transhumanists = Transhumanistes",
-    "parties/unity = Unitaires",
+    "parties/unity = Unité",
+    "misc/chairman = Président",
     "misc/delegate = Délégué",
     "misc/influence = Influence",
     "misc/party_leader = Chef de parti"

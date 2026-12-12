@@ -346,7 +346,7 @@ function topTileH(l, H) {
 }
 E.layoutTopRows = function () {
   var bt = BLUE_TOP[E.templateName()]; if (!bt || magnetOff()) return;
-  var rows = topRows(); if (!rows.length) return;
+  var rows = topRows(); if (!rows.length) { E._topNeed = 0; E._topStep = 0; return; }
   var txts = topTextFor(rows), dual = rows.length > 1, baseH = dual ? 66 : 80;
   // Session 2, point 70 : les 10 versions d'« Harmoniser » changent aussi les rangées du haut des cartes bleues.
   var MV = hm(), STEPS = MV.big ? TOP_STEPS_BIG : TOP_STEPS;
@@ -363,7 +363,9 @@ E.layoutTopRows = function () {
         else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
         else if (isBarG(l)) { l.height = Math.round(H * 0.75); l.width = Math.max(4, Math.round(l.height * 17 / 69)); }
         else if (cat(l) === "tiles") { ensureSm(l); l.height = topTileH(l, H); l.width = smartWidth(l); }
-        else { ensureSm(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : 1)); l.width = smartWidth(l); }
+        // Session 7, point 222 : chaque icône garde ses proportions officielles par rapport à une ressource
+        // (carte et NT 1,33 ×, oxygène et température 1,53 ×, Vénus 1,33 ×, parti 1,47 ×…), comme dans le corps de la carte.
+        else { ensureSm(l); var o0 = cat(l) === "tags" ? null : officialSize0(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : o0 ? o0.h / 92 : 1)); l.width = smartWidth(l); }
       });
       // Session 2, points 69 et 71 : flèche, deux-points et « = » suivent la taille des icônes de la rangée
       // (tailles officielles 116×55, 11×55 et 46×30 pour une icône de 92).
@@ -415,9 +417,16 @@ E.layoutTopRows = function () {
     var aw2 = rows[0].a.width / 2;
     if (MV.align === "left") axis = Math.round(Math.min(axis, SIDE_L - 20 + maxL + aw2));
     else if (MV.align === "right") axis = Math.round(Math.max(axis, SIDE_R + 20 - maxR - aw2));
-    var allFit = true;
+    var allFit = true, need0 = 0;
+    // Session 7, points 229-233 : plusieurs rangées (effet + action…) posées automatiquement : elles s'empilent dans la
+    // zone du haut, l'espace libre réparti entre elles (au lieu de rester sur les anciennes positions du modèle).
+    var stack = dual && rows.every(function (rw) { return !rw.a._man; }) && txts.every(function (t) { return !t || !t._frame; }) && !orText();
+    var pass = function (pad) {
+    allFit = true; need0 = 0;
+    var cursor = bt[0] + 4 + pad;
     P.forEach(function (q, i) {
       var rw = q.rw, a = rw.a, cy0 = a.y + a.height / 2;
+      if (stack) { cy0 = cursor + q.hMax / 2; a.y = Math.round(cy0 - a.height / 2); }
       if (!a._man) a.x = Math.round(axis - a.width / 2);
       var x = a.x - q.agap;
       for (var j = q.left.length - 1; j >= 0; j--) {
@@ -442,10 +451,10 @@ E.layoutTopRows = function () {
       var lineGap = q.hMax * 1.12, rowBottom = cy0 + q.hMax / 2;
       if (q.r2.length) { var h2 = 0; q.r2.forEach(function (l) { h2 = Math.max(h2, l.height); }); putLine(q.r2, rx, cy0 + lineGap); rowBottom = cy0 + lineGap + h2 / 2; }
       rw._bottom = rowBottom;
-      var t2 = txts[i];
-      if (!t2) return;
+      var t2 = txts[i], rowTop0 = cy0 - q.hMax / 2;
+      if (!t2) { need0 += rowBottom - rowTop0 + (i ? 12 : 0); cursor = rowBottom + 12 + pad; return; }
       if (t2._frame) { fitFrame(t2); return; }   // encadré réglé à la main : limite stricte, le texte coule dedans (point 58)
-      var next = rows[i + 1], limit = next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
+      var next = rows[i + 1], limit = stack ? bt[1] - 4 : next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
       t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = TEXT_W; delete t2._flow;
       var top = rowBottom + 6;
@@ -464,9 +473,27 @@ E.layoutTopRows = function () {
           }
         }
       }
+      need0 += b.y + b.h - Math.min(rowTop0, a.y) + (i ? 12 : 0);
+      cursor = b.y + b.h + 12 + pad;
       if (b.y + b.h > limit) allFit = false;
     });
+    var endY = cursor - 12 - pad;
+    if (stack && endY > bt[1] - 4) allFit = false;
+    return endY;
+    };
+    var endY0 = pass(0);
+    if (stack && allFit && bt[1] - 4 - endY0 > 8) pass(Math.floor((bt[1] - 4 - endY0) / (rows.length + 1)));
+    // Session 7, points 229 et 233 : hauteur dont la zone du haut a besoin avec les icônes à leur taille officielle.
+    if (k === 0) E._topNeed = tooWide ? null : Math.round(need0 + 8);
+    E._topStep = k;
     followAsterisks();
     if (allFit || k === STEPS.length - 1) break;
+  }
+  // Session 7, point 229 : dès la pose, si les icônes devaient rapetisser, on passe au modèle bleu qui les garde à leur taille
+  // (sauf si le modèle a été choisi à la main dans la liste « Modèle »).
+  if (E._topStep > 0 && E._topNeed && E._topNeed > bt[1] - bt[0] && !E._autoTplBusy && !MV.big && !MV.compact && E.autoTemplate && !(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._tplManual)) {
+    E._autoTplBusy = true;
+    try { if (E.autoTemplate(true)) { E.layoutTopRows(); if (typeof relayoutAuto === "function") relayoutAuto(); } } catch (e) { console.warn(e); }
+    E._autoTplBusy = false;
   }
 };

@@ -225,6 +225,7 @@ function applyTemplateLocks(templateName, keepUser) {
     // Bleues : Card description + flèche Action + texte effet/action
     blue_normal:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_bottom:   function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
+    blue_mid_top:      function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_top:      function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_xl_top:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_xl_art:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },

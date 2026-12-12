@@ -23,19 +23,19 @@
       "k": "umxj3eo8jfmc5w",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 106,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -88,15 +88,15 @@
       "k": "umxj3eo944g0f3",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 106,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -394,15 +394,15 @@
       "k": "umxj3eo9p3sftc",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 106,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -457,15 +457,15 @@
       "k": "umxj3eoaau9yyy",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 417,
-     "y": 256
+     "width": 106,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -742,7 +742,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -753,7 +753,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -990,19 +990,19 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 106,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile Cité pour piocher une carte.)"
+     "(Action : Retirez 1 tuile Cité pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1055,15 +1055,15 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 106,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -1361,15 +1361,15 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 106,
+     "x": 297,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -1424,15 +1424,15 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 74,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 64,
-     "x": 417,
-     "y": 259
+     "width": 106,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -1709,7 +1709,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder 1 tuile Cité au maximum.)",
+    "description": "(Nécessite 1 tuile Cité ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1720,7 +1720,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 tuile Cité au maximum",
+      "label": "Nécessite 1 tuile Cité ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -1957,19 +1957,19 @@
       "k": "umxj3eo2b85xqo",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 106,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2022,15 +2022,15 @@
       "k": "umxj3eo2w8ahum",
       "s": "R"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 48,
-     "x": 438,
-     "y": 268
+     "width": 106,
+     "x": 469,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -2328,15 +2328,15 @@
       "k": "umxj3eo3h3ah14",
       "s": "L"
      },
-     "height": 56,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 48,
-     "x": 361,
-     "y": 259
+     "width": 106,
+     "x": 297,
+     "y": 284
     },
     "description": "",
     "effets": [
@@ -2391,15 +2391,15 @@
       "k": "umxj3eo42tcl8z",
       "s": "R"
      },
-     "height": 62,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 417,
-     "y": 255
+     "width": 106,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -2676,7 +2676,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder 1 TUILE SPÉCIALE OU CITÉ au maximum.)",
+    "description": "(Nécessite 1 TUILE SPÉCIALE OU CITÉ ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2687,7 +2687,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 TUILE SPÉCIALE OU CITÉ au maximum",
+      "label": "Nécessite 1 TUILE SPÉCIALE OU CITÉ ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -2924,19 +2924,19 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 73,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 305,
-     "y": 258
+     "width": 120,
+     "x": 248,
+     "y": 276
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2989,15 +2989,15 @@
       "k": "umxj3eicezt1nn",
       "s": "R"
      },
-     "height": 78,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 90,
-     "x": 449,
-     "y": 255
+     "width": 120,
+     "x": 462,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -3295,15 +3295,15 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 78,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 90,
-     "x": 322,
-     "y": 255
+     "width": 120,
+     "x": 290,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -3358,15 +3358,15 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 65,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 75,
+     "width": 120,
      "x": 413,
-     "y": 264
+     "y": 262
     },
     "description": "",
     "effets": [
@@ -3643,7 +3643,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder 1 colonie au maximum.)",
+    "description": "(Nécessite 1 colonie ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3654,7 +3654,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Vous devez posséder 1 colonie au maximum",
+      "label": "Nécessite 1 colonie ou moins",
       "param": "colony",
       "tag": null
      },
@@ -3892,17 +3892,17 @@
       "k": "umxj3enpvr8xig",
       "s": "L"
      },
-     "height": 51,
+     "height": 73,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 102,
-     "x": 296,
-     "y": 269
+     "width": 146,
+     "x": 235,
+     "y": 292
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3955,13 +3955,13 @@
       "k": "umxj3enqgg18m3",
       "s": "R"
      },
-     "height": 51,
+     "height": 73,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 102,
-     "x": 438,
-     "y": 257
+     "width": 146,
+     "x": 449,
+     "y": 278
     },
     "description": "",
     "effets": [
@@ -4314,13 +4314,13 @@
       "k": "umxj3enrm8ko4i",
       "s": "R"
      },
-     "height": 51,
+     "height": 73,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 102,
-     "x": 404,
-     "y": 257
+     "width": 146,
+     "x": 400,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -4587,7 +4587,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4598,7 +4598,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -4827,17 +4827,17 @@
       "k": "umxj3enjnogvvz",
       "s": "L"
      },
-     "height": 51,
+     "height": 73,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 102,
-     "x": 296,
-     "y": 269
+     "width": 146,
+     "x": 235,
+     "y": 292
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5249,13 +5249,13 @@
       "k": "umxj3enlekqlob",
       "s": "R"
      },
-     "height": 51,
+     "height": 73,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 102,
-     "x": 404,
-     "y": 257
+     "width": 146,
+     "x": 400,
+     "y": 278
     },
     "description": "",
     "effets": [
@@ -5522,7 +5522,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder 1 colonie au maximum.)",
+    "description": "(Nécessite 1 colonie ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5533,7 +5533,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Vous devez posséder 1 colonie au maximum",
+      "label": "Nécessite 1 colonie ou moins",
       "param": "colony",
       "tag": null
      },
@@ -5763,19 +5763,19 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 106,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5826,15 +5826,15 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 106,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -6138,15 +6138,15 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 106,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -6201,15 +6201,15 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 417,
-     "y": 256
+     "width": 106,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -6740,19 +6740,19 @@
       "k": "umxj3eivuufjtc",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 82,
-     "x": 310,
-     "y": 256
+     "width": 127,
+     "x": 245,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile Forêt pour piocher une carte.)"
+     "(Action : Retirez 1 tuile Forêt pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6805,15 +6805,15 @@
       "k": "umxj3eiwfoigwv",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 82,
-     "x": 442,
-     "y": 256
+     "width": 127,
+     "x": 459,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -7111,15 +7111,15 @@
       "k": "umxj3eix0dpgnd",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 82,
-     "x": 332,
-     "y": 256
+     "width": 127,
+     "x": 287,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -7174,15 +7174,15 @@
       "k": "umxj3eixll30el",
       "s": "R"
      },
-     "height": 74,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 76,
-     "x": 411,
-     "y": 259
+     "width": 127,
+     "x": 410,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -7459,7 +7459,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder 1 tuile Forêt au maximum.)",
+    "description": "(Nécessite 1 tuile Forêt ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7470,7 +7470,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 tuile Forêt au maximum",
+      "label": "Nécessite 1 tuile Forêt ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -7707,19 +7707,19 @@
       "k": "umxj3eip8tkny6",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile Forêt pour piocher une carte.)"
+     "(Action : Retirez 1 tuile Forêt pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7772,15 +7772,15 @@
       "k": "umxj3eipt5l9e4",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -8102,15 +8102,15 @@
       "k": "umxj3eiqetuw8m",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -8165,15 +8165,15 @@
       "k": "umxj3eiqzgt4q5",
       "s": "R"
      },
-     "height": 74,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 64,
-     "x": 417,
-     "y": 259
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -8460,7 +8460,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder 1 tuile Forêt au maximum.)",
+    "description": "(Nécessite 1 tuile Forêt ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8471,7 +8471,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 tuile Forêt au maximum",
+      "label": "Nécessite 1 tuile Forêt ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -8715,19 +8715,19 @@
       "k": "umxj3ejqyza1hl",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 106,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8778,15 +8778,15 @@
       "k": "umxj3ejrj3pgan",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 106,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -9060,15 +9060,15 @@
       "k": "umxj3ejs4x6a54",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 106,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -9123,15 +9123,15 @@
       "k": "umxj3ejspt08dj",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 417,
-     "y": 256
+     "width": 106,
+     "x": 420,
+     "y": 267
     },
     "description": "",
     "effets": [],
@@ -9392,7 +9392,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9403,7 +9403,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -9634,17 +9634,17 @@
       "k": "umxj3ejx6b1fqr",
       "s": "L"
      },
-     "height": 81,
+     "height": 179,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 331,
-     "y": 257
+     "width": 178,
+     "x": 219,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9695,13 +9695,13 @@
       "k": "umxj3ejxr49p2y",
       "s": "R"
      },
-     "height": 81,
+     "height": 179,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 422,
-     "y": 257
+     "width": 178,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -9969,13 +9969,13 @@
       "k": "umxj3ejycibysq",
       "s": "L"
      },
-     "height": 81,
+     "height": 179,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 345,
-     "y": 257
+     "width": 178,
+     "x": 261,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10030,13 +10030,13 @@
       "k": "umxj3ejyx4848b",
       "s": "R"
      },
-     "height": 81,
+     "height": 179,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 400,
-     "y": 257
+     "width": 178,
+     "x": 384,
+     "y": 274
     },
     "description": "",
     "effets": [],
@@ -10287,7 +10287,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10298,7 +10298,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -10521,17 +10521,17 @@
       "k": "umxj3enw38nuwa",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 318,
-     "y": 267
+     "width": 81,
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10584,13 +10584,13 @@
       "k": "umxj3enwo5lviv",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 461,
-     "y": 255
+     "width": 81,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10943,13 +10943,13 @@
       "k": "umxj3enxu501ay",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 57,
-     "x": 427,
-     "y": 255
+     "width": 81,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -11216,7 +11216,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11227,7 +11227,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -11456,19 +11456,19 @@
       "k": "umxj3ej22pvbuf",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 106,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile Océan pour piocher une carte.)"
+     "(Action : Retirez 1 tuile Océan pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11521,15 +11521,15 @@
       "k": "umxj3ej2nzneun",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 106,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -11827,15 +11827,15 @@
       "k": "umxj3ej38g6vo2",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 106,
+     "x": 297,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -11890,15 +11890,15 @@
       "k": "umxj3ej3t3iwur",
       "s": "R"
      },
-     "height": 62,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 417,
-     "y": 255
+     "width": 106,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -12175,7 +12175,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Nécessite une tuile Océan ou moins.)",
+    "description": "(Nécessite 1 tuile Océan ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12186,7 +12186,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Nécessite une tuile Océan ou moins",
+      "label": "Nécessite 1 tuile Océan ou moins",
       "param": "ocean",
       "tag": null
      },
@@ -12424,19 +12424,19 @@
       "k": "umxj3ek3ep4dp4",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12489,15 +12489,15 @@
       "k": "umxj3ek3zhnx5t",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -12795,15 +12795,15 @@
       "k": "umxj3ek4k7jqk6",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -12858,15 +12858,15 @@
       "k": "umxj3ek5586kxn",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -13143,7 +13143,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13154,7 +13154,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -13391,19 +13391,19 @@
       "k": "umxj3ek9mtes27",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13456,15 +13456,15 @@
       "k": "umxj3eka7p3j4l",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -13762,15 +13762,15 @@
       "k": "umxj3ekasu7ymp",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -13825,15 +13825,15 @@
       "k": "umxj3ekbdegiy2",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -14110,7 +14110,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14121,7 +14121,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -14358,19 +14358,19 @@
       "k": "umxj3ekfujfliq",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14423,15 +14423,15 @@
       "k": "umxj3ekgfngkf4",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -14729,15 +14729,15 @@
       "k": "umxj3ekh0zk7re",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -14792,15 +14792,15 @@
       "k": "umxj3ekhlfc1pp",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -15077,7 +15077,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15088,7 +15088,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -15325,19 +15325,19 @@
       "k": "umxj3elgeawzpi",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15390,15 +15390,15 @@
       "k": "umxj3elgzn80ub",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -15696,15 +15696,15 @@
       "k": "umxj3elhko1nza",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -15759,15 +15759,15 @@
       "k": "umxj3eli5gu8f6",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -16044,7 +16044,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16055,7 +16055,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -16292,19 +16292,19 @@
       "k": "umxj3endf825b3",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16357,15 +16357,15 @@
       "k": "umxj3ene0sacnm",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -16663,15 +16663,15 @@
       "k": "umxj3enelvasqe",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -16726,15 +16726,15 @@
       "k": "umxj3enf6vg8yu",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -17011,7 +17011,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17022,7 +17022,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -17259,19 +17259,19 @@
       "k": "umxj3ekn162kl9",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17324,15 +17324,15 @@
       "k": "umxj3eknmdx0z5",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -17638,15 +17638,15 @@
       "k": "umxj3eko7a6zol",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -17701,15 +17701,15 @@
       "k": "umxj3ekoshmw9i",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -17990,7 +17990,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18001,7 +18001,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -18240,19 +18240,19 @@
       "k": "umxj3en7757r46",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18305,15 +18305,15 @@
       "k": "umxj3en7s5iy46",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -18611,15 +18611,15 @@
       "k": "umxj3en8dte43p",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -18674,15 +18674,15 @@
       "k": "umxj3en8yyu6gk",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -18959,7 +18959,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18970,7 +18970,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -19207,19 +19207,19 @@
       "k": "umxj3ekumd77vt",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -19272,15 +19272,15 @@
       "k": "umxj3ekv7h2tt9",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -19586,15 +19586,15 @@
       "k": "umxj3ekvs9697y",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -19649,15 +19649,15 @@
       "k": "umxj3ekwdld5qs",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -19938,7 +19938,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19949,7 +19949,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -20188,19 +20188,19 @@
       "k": "umxj3el27y74ix",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -20253,15 +20253,15 @@
       "k": "umxj3el2skkha1",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -20567,15 +20567,15 @@
       "k": "umxj3el3dxaltp",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -20630,15 +20630,15 @@
       "k": "umxj3el3y0wv4p",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -20919,7 +20919,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20930,7 +20930,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -21169,19 +21169,19 @@
       "k": "umxj3elnlql8no",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -21234,15 +21234,15 @@
       "k": "umxj3elo6jbuqh",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -21548,15 +21548,15 @@
       "k": "umxj3elorzvgfu",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -21611,15 +21611,15 @@
       "k": "umxj3elpczdplu",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -21900,7 +21900,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21911,7 +21911,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -22150,19 +22150,19 @@
       "k": "umxj3elv6g4p5y",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -22215,15 +22215,15 @@
       "k": "umxj3elvrcp165",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -22529,15 +22529,15 @@
       "k": "umxj3elwckpkw3",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -22592,15 +22592,15 @@
       "k": "umxj3elwxkjso7",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -22881,7 +22881,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22892,7 +22892,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -23131,19 +23131,19 @@
       "k": "umxj3el9soobrr",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -23196,15 +23196,15 @@
       "k": "umxj3elad1sei1",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -23510,15 +23510,15 @@
       "k": "umxj3elayc7ogz",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -23573,15 +23573,15 @@
       "k": "umxj3elbjgjix0",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -23862,7 +23862,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23873,7 +23873,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -24112,19 +24112,19 @@
       "k": "umxj3em1s524dj",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -24177,15 +24177,15 @@
       "k": "umxj3em2d3vvhr",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -24483,15 +24483,15 @@
       "k": "umxj3em2y98aqf",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -24546,15 +24546,15 @@
       "k": "umxj3em3ja624t",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -24831,7 +24831,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24842,7 +24842,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -25079,19 +25079,19 @@
       "k": "umxj3em8za2ly0",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -25144,15 +25144,15 @@
       "k": "umxj3em9kwyhsj",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -25458,15 +25458,15 @@
       "k": "umxj3ema5vr9ku",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -25521,15 +25521,15 @@
       "k": "umxj3emaqjzf8l",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -25810,7 +25810,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25821,7 +25821,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -26060,19 +26060,19 @@
       "k": "umxj3emgks0rep",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -26125,15 +26125,15 @@
       "k": "umxj3emh5n6r3p",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -26439,15 +26439,15 @@
       "k": "umxj3emhqts6ju",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -26502,15 +26502,15 @@
       "k": "umxj3emibahziu",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -26791,7 +26791,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26802,7 +26802,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -27041,19 +27041,19 @@
       "k": "umxj3emo5ykupz",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -27106,15 +27106,15 @@
       "k": "umxj3emoqsmw3n",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -27420,15 +27420,15 @@
       "k": "umxj3empbvppkb",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -27483,15 +27483,15 @@
       "k": "umxj3empw5tvub",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -27772,7 +27772,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27783,7 +27783,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -28022,19 +28022,19 @@
       "k": "umxj3en0zo548m",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -28087,15 +28087,15 @@
       "k": "umxj3en1klsbps",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -28393,15 +28393,15 @@
       "k": "umxj3en2549s5y",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -28456,15 +28456,15 @@
       "k": "umxj3en2qhzmli",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -28741,7 +28741,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28752,7 +28752,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -28989,19 +28989,19 @@
       "k": "umxj3emurfqvoq",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -29054,15 +29054,15 @@
       "k": "umxj3emvc1vztc",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -29360,15 +29360,15 @@
       "k": "umxj3emvxtt6kf",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -29423,15 +29423,15 @@
       "k": "umxj3emwi86w6z",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -29708,7 +29708,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29719,7 +29719,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -29956,19 +29956,19 @@
       "k": "umxj3ej8a4kld3",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -30021,15 +30021,15 @@
       "k": "umxj3ej8vrobhs",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -30327,15 +30327,15 @@
       "k": "umxj3ej9gldgme",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -30390,15 +30390,15 @@
       "k": "umxj3eja1syth1",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -30675,7 +30675,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30686,7 +30686,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -30923,19 +30923,19 @@
       "k": "umxj3ejkq6xqjn",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 317,
-     "y": 256
+     "width": 107,
+     "x": 255,
+     "y": 267
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -30988,15 +30988,15 @@
       "k": "umxj3ejlbvd7f5",
       "s": "R"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 449,
-     "y": 256
+     "width": 107,
+     "x": 469,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -31294,15 +31294,15 @@
       "k": "umxj3ejlwkyoux",
       "s": "L"
      },
-     "height": 80,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 69,
-     "x": 339,
-     "y": 256
+     "width": 107,
+     "x": 297,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -31357,15 +31357,15 @@
       "k": "umxj3ejmhc4c6x",
       "s": "R"
      },
-     "height": 77,
+     "height": 123,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 417,
-     "y": 258
+     "width": 107,
+     "x": 420,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -31642,7 +31642,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31653,7 +31653,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -31890,19 +31890,19 @@
       "k": "umxj3ejei9sl7f",
       "s": "L"
      },
-     "height": 73,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 84,
-     "x": 305,
-     "y": 258
+     "width": 120,
+     "x": 248,
+     "y": 276
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher une carte.)"
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -31955,15 +31955,15 @@
       "k": "umxj3ejf30oqf1",
       "s": "R"
      },
-     "height": 70,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 81,
-     "x": 446,
-     "y": 260
+     "width": 120,
+     "x": 462,
+     "y": 262
     },
     "description": "",
     "effets": [
@@ -32261,15 +32261,15 @@
       "k": "umxj3ejfoa091y",
       "s": "L"
      },
-     "height": 78,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 90,
-     "x": 322,
-     "y": 255
+     "width": 120,
+     "x": 290,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -32324,15 +32324,15 @@
       "k": "umxj3ejg9c0tmk",
       "s": "R"
      },
-     "height": 63,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 73,
+     "width": 120,
      "x": 413,
-     "y": 255
+     "y": 262
     },
     "description": "",
     "effets": [
@@ -32609,7 +32609,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Vous devez posséder cette tuile au maximum.)",
+    "description": "(Nécessite 1 tuile spéciale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32620,7 +32620,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder cette tuile au maximum",
+      "label": "Nécessite 1 tuile spéciale ou moins",
       "tag": null
      },
      "valeur": 0,

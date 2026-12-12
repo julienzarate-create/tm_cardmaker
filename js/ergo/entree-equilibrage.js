@@ -139,7 +139,13 @@ E.balanceInput = function () {
   if (vpL) {
     if (vpI) {
       var k0 = nOf(vpI), per0 = vpForValue() / Math.max(1, k0);
-      if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
+      if (vpI.type === "production") {
+        // Session 7, point 246 : « 1 PV par production de plantes » : curseur = nombre de productions en fin de partie.
+        var vm = members(vpI).map(L)[0], kk = vm ? nOf(vm) : 1;
+        if (vm) r.vpPer = { per: [vm], perUnit: vpForValue() / kk * B_VAL("vp"), label: vpSentence(),
+          unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + (PROD_OF[src(vm)] || src(vm)),
+          count: Math.max(1, Math.round(4 / kk * 2) / 2), why: "estimation : 4 productions en fin de partie" + (kk > 1 ? ", par groupe de " + kk : "") };
+      } else if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
       else r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence() };
     } else {
       var vv = fixedVPValue();
@@ -204,10 +210,10 @@ E.balanceInput = function () {
     r.items = r.items.concat(runIts[best]);
   } else if (runIts.length) r.items = r.items.concat(runIts[0]);
   // Gains « par … » : le premier devient la mise à l'échelle du barème, les autres sont comptés avec leur estimation.
-  if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit });
+  if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit, unitName: r.vpPer.unitName, count: r.vpPer.count, why: r.vpPer.why });
   scal.forEach(function (sc, i) {
-    var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = perCountDefault(sc.per);
-    if (!r.scaling) r.scaling = { label: sc.label, unit: perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf), why: perCountInfo(sc.per).why };
+    var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = sc.count !== undefined ? sc.count : perCountDefault(sc.per);
+    if (!r.scaling) r.scaling = { label: sc.label, unit: sc.unitName || perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf), why: sc.why || perCountInfo(sc.per).why };
     else r.items.push({ key: "other", qty: 1, label: sc.label, estimate: pu * cnt, id: idOf(sc.per[0]) });
     if (sc.items.some(function (it) { return it.key === "other"; })) r.items.push({ key: "other", qty: 0, label: sc.label + " (élément hors barème)" });
   });

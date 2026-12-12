@@ -22,7 +22,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -202,7 +202,7 @@
      "x": 180,
      "y": 92
     },
-    "description": "(Vous devez posséder 1 plante au maximum. Placez une tuile Cité.)",
+    "description": "(Nécessite 1 plante ou moins. Placez une tuile Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -219,7 +219,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 plante au maximum",
+      "label": "Nécessite 1 plante ou moins",
       "tag": null
      },
      "valeur": 12.8,
@@ -732,7 +732,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1438,7 +1438,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Piochez une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,

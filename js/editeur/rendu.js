@@ -41,6 +41,7 @@ function drawProject() {
           } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart && TMErgo.drawSmart(ctx, layer, _bimg))) {
             ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
           }
+          if (layer.barre) drawBarre(ctx, layer);
         }
         break;
 

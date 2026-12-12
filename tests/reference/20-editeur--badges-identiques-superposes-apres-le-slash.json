@@ -375,6 +375,7 @@
     "headline": "Valeur 5 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -8 M€.",
     "lines": [
      {
+      "adj": null,
       "detail": "1 × 2,38",
       "id": "dragdropdiv14",
       "key": "plants",

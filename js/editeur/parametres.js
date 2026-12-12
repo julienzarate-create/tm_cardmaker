@@ -266,6 +266,21 @@ function applyVPMode(layerId, isNegative) {
   saveToHistory();
 }
 
+// ---------- Barré (session 7, point 240) ----------
+// Une croix noire sur n'importe quelle icône posée (NT barré de Préservationnisme), option du calque comme « Contour jaune ».
+function supportsBarre(layer) {
+  if (!layer || layer.type !== "block" || !blockList[layer.iNum]) return false;
+  var b = blockList[layer.iNum];
+  return !b.hidden && b.putUnder !== "templates" && b.putUnder !== "requisites";
+}
+function drawBarre(ctx, layer) {
+  var w = Number(layer.width) || 0, h = Number(layer.height) || 0; if (!(w > 0 && h > 0)) return;
+  var m = Math.min(w, h), lw = Math.max(3, m * 0.09), x = layer.x, y = layer.y;
+  ctx.save();
+  ctx.strokeStyle = "#000"; ctx.lineWidth = lw; ctx.lineCap = "butt";
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.moveTo(x + w, y); ctx.lineTo(x, y + h); ctx.stroke();
+  ctx.restore();
+}
 // ---------- Contour jaune (tuiles et ressources) ----------
 // Même principe que « Fond autres » : une case à cocher sur le calque, rien à dessiner à la main.
 // Tuile = hexagone jaune décollé de la tuile ; ressource / M€ = cadre jaune collé au carré.
@@ -560,7 +575,11 @@ function addTextBox(th) {
     lineSpace:4, justify:"center", params:"allimages color alltext allpreset"
   };
   if (typeof th === "string" || typeof th === "number") { layer.data = th; }
-  else { layer.data = t("default_replace"); }
+  else {
+    layer.data = t("default_replace");
+    // Session 7, point 235 : la « Zone de texte libre » s'écrit comme les textes des cartes (taille 27).
+    layer.font = "Pagella"; layer.height = 27;
+  }
   var c = document.getElementById("cmcanvas");
   layer.x = Math.round(c.width / 2);
   layer.y = Math.round(c.height / 2);

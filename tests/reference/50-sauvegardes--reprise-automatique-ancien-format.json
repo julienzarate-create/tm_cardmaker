@@ -129,10 +129,10 @@
     },
     {
      "calque": {
-      "_autoFull": "(Placez une tuile Océan. Piochez une carte. Gagnez 1 M€.)",
-      "_autoText": "(Placez une tuile Océan. Piochez une carte. Gagnez 1 M€.)",
+      "_autoFull": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
+      "_autoText": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "color": "#000000",
-      "data": "(Placez une tuile Océan. Piochez une carte. Gagnez 1 M€.)",
+      "data": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",

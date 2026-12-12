@@ -291,6 +291,7 @@
      "headline": "Valeur 4 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -9 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv11",
        "key": "steel",
@@ -306,6 +307,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv9",
        "key": "steel",

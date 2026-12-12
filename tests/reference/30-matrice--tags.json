@@ -10,7 +10,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ei5lks5mq",
+     "_rowA": "umxj3ejplyetg4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19,22 +19,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ei5lks5mq",
+      "k": "umxj3ejplyetg4",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 321,
-     "y": 257
+     "width": 74,
+     "x": 271,
+     "y": 277
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 animal de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 animal de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -72,7 +72,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ei6680fhp",
+     "_rowA": "umxj3ejq66xqjn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -81,7 +81,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ei6680fhp",
+      "k": "umxj3ejq66xqjn",
       "s": "R"
      },
      "height": 74,
@@ -329,7 +329,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ei6rdiusv",
+     "_rowA": "umxj3ejqrvd7f5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -338,18 +338,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ei6rdiusv",
+      "k": "umxj3ejqrvd7f5",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -391,7 +391,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ei7c0x9di",
+     "_rowA": "umxj3ejrckyoux",
      "_sm": {
       "g": "",
       "n": 1,
@@ -400,7 +400,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ei7c0x9di",
+      "k": "umxj3ejrckyoux",
       "s": "R"
      },
      "height": 74,
@@ -642,7 +642,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Animaux au maximum.)",
+    "description": "(Nécessite 1 badge Animaux ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -653,7 +653,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Animaux au maximum",
+      "label": "Nécessite 1 badge Animaux ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -715,7 +715,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ei3u931e",
+      "g": "pbmxj3ejnuc0tm",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -772,7 +772,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ei4f367k",
+      "g": "pbmxj3ejofvs70",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -874,7 +874,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eibtvggnh",
+     "_rowA": "umxj3ei5lks5mq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -883,7 +883,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eibtvggnh",
+      "k": "umxj3ei5lks5mq",
       "s": "L"
      },
      "height": 74,
@@ -893,12 +893,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 building pour piocher une carte.)"
+     "(Action : Dépensez 1 building pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -936,7 +936,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eicezt1nn",
+     "_rowA": "umxj3ei6680fhp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -945,7 +945,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eicezt1nn",
+      "k": "umxj3ei6680fhp",
       "s": "R"
      },
      "height": 74,
@@ -1193,7 +1193,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiczupr0y",
+     "_rowA": "umxj3ei6rdiusv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1202,18 +1202,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiczupr0y",
+      "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 50,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 50,
-     "x": 346,
-     "y": 258
+     "width": 74,
+     "x": 313,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -1255,7 +1255,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eidkhzkx0",
+     "_rowA": "umxj3ei7c0x9di",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1264,7 +1264,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eidkhzkx0",
+      "k": "umxj3ei7c0x9di",
       "s": "R"
      },
      "height": 74,
@@ -1515,7 +1515,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Construction au maximum.)",
+    "description": "(Nécessite 1 badge Construction ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1526,7 +1526,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Construction au maximum",
+      "label": "Nécessite 1 badge Construction ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -1588,7 +1588,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eia2g3oc",
+      "g": "pbmxj3ei3u931e",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -1645,7 +1645,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eian49iv",
+      "g": "pbmxj3ei4f367k",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -1747,7 +1747,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eii1lh0w6",
+     "_rowA": "umxj3ejvt4nndw",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1756,7 +1756,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eii1lh0w6",
+      "k": "umxj3ejvt4nndw",
       "s": "L"
      },
      "height": 74,
@@ -1766,12 +1766,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 city pour piocher une carte.)"
+     "(Action : Dépensez 1 city pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1809,7 +1809,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiim39m1e",
+     "_rowA": "umxj3ejweza1hl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1818,7 +1818,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiim39m1e",
+      "k": "umxj3ejweza1hl",
       "s": "R"
      },
      "height": 74,
@@ -2066,7 +2066,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eij751pmm",
+     "_rowA": "umxj3ejwz3pgan",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2075,18 +2075,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eij751pmm",
+      "k": "umxj3ejwz3pgan",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 269
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -2128,7 +2128,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eijsy7bbg",
+     "_rowA": "umxj3ejxkx6a54",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2137,7 +2137,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eijsy7bbg",
+      "k": "umxj3ejxkx6a54",
       "s": "R"
      },
      "height": 74,
@@ -2388,7 +2388,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Cité au maximum.)",
+    "description": "(Nécessite 1 badge Cité ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2399,7 +2399,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Cité au maximum",
+      "label": "Nécessite 1 badge Cité ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -2461,7 +2461,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eigan417",
+      "g": "pbmxj3eju2c4c6",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -2518,7 +2518,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eigvv0g3",
+      "g": "pbmxj3ejunbbd9",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -2620,7 +2620,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eio9jtgin",
+     "_rowA": "umxj3eiuh5l9e4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2629,7 +2629,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eio9jtgin",
+      "k": "umxj3eiuh5l9e4",
       "s": "L"
      },
      "height": 74,
@@ -2639,12 +2639,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 earth pour piocher une carte.)"
+     "(Action : Dépensez 1 earth pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2682,7 +2682,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiou6hy6h",
+     "_rowA": "umxj3eiv2tuw8m",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2691,7 +2691,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiou6hy6h",
+      "k": "umxj3eiv2tuw8m",
       "s": "R"
      },
      "height": 74,
@@ -2939,7 +2939,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eipfjswsd",
+     "_rowA": "umxj3eivngt4q5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2948,18 +2948,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eipfjswsd",
+      "k": "umxj3eivngt4q5",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 269
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -3001,7 +3001,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiq09bmcr",
+     "_rowA": "umxj3eiw826o8v",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3010,7 +3010,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiq09bmcr",
+      "k": "umxj3eiw826o8v",
       "s": "R"
      },
      "height": 74,
@@ -3261,7 +3261,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Terre au maximum.)",
+    "description": "(Nécessite 1 badge Terre ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3272,7 +3272,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Terre au maximum",
+      "label": "Nécessite 1 badge Terre ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -3334,7 +3334,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eimixa82",
+      "g": "pbmxj3eisqxyaa",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -3391,7 +3391,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ein3w0r2",
+      "g": "pbmxj3eitbtkny",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -3493,7 +3493,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiuh5l9e4",
+     "_rowA": "umxj3ej0ptvmmj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3502,7 +3502,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiuh5l9e4",
+      "k": "umxj3ej0ptvmmj",
       "s": "L"
      },
      "height": 74,
@@ -3512,12 +3512,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 event pour piocher une carte.)"
+     "(Action : Dépensez 1 event pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3555,7 +3555,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiv2tuw8m",
+     "_rowA": "umxj3ej1aufjtc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3564,7 +3564,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiv2tuw8m",
+      "k": "umxj3ej1aufjtc",
       "s": "R"
      },
      "height": 74,
@@ -3812,7 +3812,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eivngt4q5",
+     "_rowA": "umxj3ej1voigwv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3821,18 +3821,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eivngt4q5",
+      "k": "umxj3ej1voigwv",
       "s": "L"
      },
-     "height": 50,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 50,
-     "x": 346,
-     "y": 256
+     "width": 74,
+     "x": 313,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -3874,7 +3874,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiw826o8v",
+     "_rowA": "umxj3ej2gdpgnd",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3883,7 +3883,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiw826o8v",
+      "k": "umxj3ej2gdpgnd",
       "s": "R"
      },
      "height": 74,
@@ -4207,7 +4207,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eisqxyaa",
+      "g": "pbmxj3eiyy0t3o",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4264,7 +4264,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eitbtkny",
+      "g": "pbmxj3eizjjcbq",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4366,7 +4366,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej0ptvmmj",
+     "_rowA": "umxj3ekehvqua5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4375,7 +4375,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej0ptvmmj",
+      "k": "umxj3ekehvqua5",
       "s": "L"
      },
      "height": 74,
@@ -4385,12 +4385,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 galactic pour piocher une carte.)"
+     "(Action : Dépensez 1 galactic pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4428,7 +4428,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej1aufjtc",
+     "_rowA": "umxj3ekf2tes27",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4437,7 +4437,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej1aufjtc",
+      "k": "umxj3ekf2tes27",
       "s": "R"
      },
      "height": 74,
@@ -4685,7 +4685,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej1voigwv",
+     "_rowA": "umxj3ekfnp3j4l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4694,18 +4694,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej1voigwv",
+      "k": "umxj3ekfnp3j4l",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -4747,7 +4747,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej2gdpgnd",
+     "_rowA": "umxj3ekg8u7ymp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4756,7 +4756,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej2gdpgnd",
+      "k": "umxj3ekg8u7ymp",
       "s": "R"
      },
      "height": 74,
@@ -5007,7 +5007,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Galactique au maximum.)",
+    "description": "(Nécessite 1 badge Galactique ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5018,7 +5018,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Galactique au maximum",
+      "label": "Nécessite 1 badge Galactique ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -5080,7 +5080,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eiyy0t3o",
+      "g": "pbmxj3ekcq86kx",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -5137,7 +5137,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eizjjcbq",
+      "g": "pbmxj3ekdbozsh",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -5239,7 +5239,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej6xplxgp",
+     "_rowA": "umxj3ekkp4jo75",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5248,22 +5248,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej6xplxgp",
+      "k": "umxj3ekkp4jo75",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 321,
-     "y": 257
+     "width": 75,
+     "x": 271,
+     "y": 277
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 infrastructure pour piocher une carte.)"
+     "(Action : Dépensez 1 infrastructure pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5301,7 +5301,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej7ipvbuf",
+     "_rowA": "umxj3eklajfliq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5310,7 +5310,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej7ipvbuf",
+      "k": "umxj3eklajfliq",
       "s": "R"
      },
      "height": 74,
@@ -5558,7 +5558,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej83zneun",
+     "_rowA": "umxj3eklvngkf4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5567,18 +5567,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej83zneun",
+      "k": "umxj3eklvngkf4",
       "s": "L"
      },
-     "height": 50,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 50,
-     "x": 346,
-     "y": 258
+     "width": 75,
+     "x": 313,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -5620,7 +5620,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej8og6vo2",
+     "_rowA": "umxj3ekmgzk7re",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5629,7 +5629,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej8og6vo2",
+      "k": "umxj3ekmgzk7re",
       "s": "R"
      },
      "height": 74,
@@ -5880,7 +5880,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Infrastructure au maximum.)",
+    "description": "(Nécessite 1 badge Infrastructure ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5891,7 +5891,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Infrastructure au maximum",
+      "label": "Nécessite 1 badge Infrastructure ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -5953,7 +5953,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ej56l30e",
+      "g": "pbmxj3ekiyegiy",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6010,7 +6010,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ej5rp2j3",
+      "g": "pbmxj3ekjj5ihp",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6112,7 +6112,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejd5g3swa",
+     "_rowA": "umxj3ej6xplxgp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6121,7 +6121,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejd5g3swa",
+      "k": "umxj3ej6xplxgp",
       "s": "L"
      },
      "height": 74,
@@ -6131,12 +6131,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 jovian pour piocher une carte.)"
+     "(Action : Dépensez 1 jovian pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6174,7 +6174,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejdq4kld3",
+     "_rowA": "umxj3ej7ipvbuf",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6183,7 +6183,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejdq4kld3",
+      "k": "umxj3ej7ipvbuf",
       "s": "R"
      },
      "height": 74,
@@ -6431,7 +6431,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejebrobhs",
+     "_rowA": "umxj3ej83zneun",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6440,18 +6440,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejebrobhs",
+      "k": "umxj3ej83zneun",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -6493,7 +6493,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejewldgme",
+     "_rowA": "umxj3ej8og6vo2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6502,7 +6502,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejewldgme",
+      "k": "umxj3ej8og6vo2",
       "s": "R"
      },
      "height": 74,
@@ -6753,7 +6753,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Jovien au maximum.)",
+    "description": "(Nécessite 1 badge Jovien ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6764,7 +6764,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Jovien au maximum",
+      "label": "Nécessite 1 badge Jovien ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -6826,7 +6826,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejbe3iwu",
+      "g": "pbmxj3ej56l30e",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6883,7 +6883,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejbz6wb0",
+      "g": "pbmxj3ej5rp2j3",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6985,7 +6985,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejjd7rmx7",
+     "_rowA": "umxj3ekqxfhmex",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6994,7 +6994,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejjd7rmx7",
+      "k": "umxj3ekqxfhmex",
       "s": "L"
      },
      "height": 74,
@@ -7004,12 +7004,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 mars pour piocher une carte.)"
+     "(Action : Dépensez 1 mars pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7047,7 +7047,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejjy9sl7f",
+     "_rowA": "umxj3ekri1n0p2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7056,7 +7056,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejjy9sl7f",
+      "k": "umxj3ekri1n0p2",
       "s": "R"
      },
      "height": 74,
@@ -7304,7 +7304,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejkj0oqf1",
+     "_rowA": "umxj3eks32s4ae",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7313,18 +7313,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejkj0oqf1",
+      "k": "umxj3eks32s4ae",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 269
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -7366,7 +7366,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejl4a091y",
+     "_rowA": "umxj3eksotq50r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7375,7 +7375,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejl4a091y",
+      "k": "umxj3eksotq50r",
       "s": "R"
      },
      "height": 74,
@@ -7626,7 +7626,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Mars au maximum.)",
+    "description": "(Nécessite 1 badge Mars ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7637,7 +7637,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Mars au maximum",
+      "label": "Nécessite 1 badge Mars ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -7699,7 +7699,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejhmsyth",
+      "g": "pbmxj3ekp6fc1p",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7756,7 +7756,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eji7e0od",
+      "g": "pbmxj3ekprqw5r",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7858,7 +7858,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elm18h3lc",
+     "_rowA": "umxj3el3d742ar",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7867,7 +7867,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elm18h3lc",
+      "k": "umxj3el3d742ar",
       "s": "L"
      },
      "height": 74,
@@ -7877,12 +7877,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 mercury pour piocher une carte.)"
+     "(Action : Dépensez 1 mercury pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7920,7 +7920,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elmmx5e4x",
+     "_rowA": "umxj3el3ybdkmh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7929,7 +7929,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elmmx5e4x",
+      "k": "umxj3el3ybdkmh",
       "s": "R"
      },
      "height": 74,
@@ -8177,7 +8177,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eln7y74ix",
+     "_rowA": "umxj3el4jj2x9r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8186,18 +8186,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eln7y74ix",
+      "k": "umxj3el4jj2x9r",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -8239,7 +8239,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elnskkha1",
+     "_rowA": "umxj3el549i9mm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8248,7 +8248,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elnskkha1",
+      "k": "umxj3el549i9mm",
       "s": "R"
      },
      "height": 74,
@@ -8499,7 +8499,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Mercure au maximum.)",
+    "description": "(Nécessite 1 badge Mercure ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8510,7 +8510,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Mercure au maximum",
+      "label": "Nécessite 1 badge Mercure ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -8572,7 +8572,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3elkaf257",
+      "g": "pbmxj3el1mu9vw",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -8629,7 +8629,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3elkvxp1p",
+      "g": "pbmxj3el27ww8r",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -8731,7 +8731,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejplyetg4",
+     "_rowA": "umxj3ejjd7rmx7",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8740,22 +8740,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejplyetg4",
+      "k": "umxj3ejjd7rmx7",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 321,
-     "y": 257
+     "width": 74,
+     "x": 271,
+     "y": 277
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 microbe de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 microbe de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8793,7 +8793,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejq66xqjn",
+     "_rowA": "umxj3ejjy9sl7f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8802,7 +8802,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejq66xqjn",
+      "k": "umxj3ejjy9sl7f",
       "s": "R"
      },
      "height": 74,
@@ -9050,7 +9050,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejqrvd7f5",
+     "_rowA": "umxj3ejkj0oqf1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9059,18 +9059,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejqrvd7f5",
+      "k": "umxj3ejkj0oqf1",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -9112,7 +9112,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejrckyoux",
+     "_rowA": "umxj3ejl4a091y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9121,7 +9121,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejrckyoux",
+      "k": "umxj3ejl4a091y",
       "s": "R"
      },
      "height": 74,
@@ -9363,7 +9363,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Microbes au maximum.)",
+    "description": "(Nécessite 1 badge Microbes ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9374,7 +9374,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Microbes au maximum",
+      "label": "Nécessite 1 badge Microbes ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -9436,7 +9436,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejnuc0tm",
+      "g": "pbmxj3ejhmsyth",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9493,7 +9493,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejofvs70",
+      "g": "pbmxj3eji7e0od",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9595,7 +9595,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejvt4nndw",
+     "_rowA": "umxj3ekx562kl9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9604,7 +9604,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejvt4nndw",
+      "k": "umxj3ekx562kl9",
       "s": "L"
      },
      "height": 74,
@@ -9614,12 +9614,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 moon pour piocher une carte.)"
+     "(Action : Dépensez 1 moon pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9657,7 +9657,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejweza1hl",
+     "_rowA": "umxj3ekxqdx0z5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9666,7 +9666,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejweza1hl",
+      "k": "umxj3ekxqdx0z5",
       "s": "R"
      },
      "height": 74,
@@ -9914,7 +9914,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejwz3pgan",
+     "_rowA": "umxj3ekyba6zol",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9923,18 +9923,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejwz3pgan",
+      "k": "umxj3ekyba6zol",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 269
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -9976,7 +9976,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejxkx6a54",
+     "_rowA": "umxj3ekywhmw9i",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9985,7 +9985,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejxkx6a54",
+      "k": "umxj3ekywhmw9i",
       "s": "R"
      },
      "height": 74,
@@ -10236,7 +10236,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Lune au maximum.)",
+    "description": "(Nécessite 1 badge Lune ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10247,7 +10247,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Lune au maximum",
+      "label": "Nécessite 1 badge Lune ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -10309,7 +10309,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3eju2c4c6",
+      "g": "pbmxj3ekvez8fo",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10366,7 +10366,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ejunbbd9",
+      "g": "pbmxj3ekvzssew",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10468,7 +10468,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elftjwezi",
+     "_rowA": "umxj3elm18h3lc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10477,7 +10477,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elftjwezi",
+      "k": "umxj3elm18h3lc",
       "s": "L"
      },
      "height": 74,
@@ -10487,12 +10487,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 multitag pour piocher une carte.)"
+     "(Action : Dépensez 1 multitag pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10530,7 +10530,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elgelq7la",
+     "_rowA": "umxj3elmmx5e4x",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10539,7 +10539,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elgelq7la",
+      "k": "umxj3elmmx5e4x",
       "s": "R"
      },
      "height": 74,
@@ -10787,7 +10787,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elgz8chp5",
+     "_rowA": "umxj3eln7y74ix",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10796,18 +10796,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elgz8chp5",
+      "k": "umxj3eln7y74ix",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -10849,7 +10849,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elhkdo9g8",
+     "_rowA": "umxj3elnskkha1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10858,7 +10858,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elhkdo9g8",
+      "k": "umxj3elnskkha1",
       "s": "R"
      },
      "height": 74,
@@ -11109,7 +11109,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge différent au maximum.)",
+    "description": "(Nécessite 1 badge différent ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11120,7 +11120,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge différent au maximum",
+      "label": "Nécessite 1 badge différent ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -11182,7 +11182,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ele2ld5q",
+      "g": "pbmxj3elkaf257",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -11239,7 +11239,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3elenp859",
+      "g": "pbmxj3elkvxp1p",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -11341,7 +11341,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek21pk8kl",
+     "_rowA": "umxj3elftjwezi",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11350,7 +11350,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek21pk8kl",
+      "k": "umxj3elftjwezi",
       "s": "L"
      },
      "height": 74,
@@ -11360,12 +11360,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 planetary pour piocher une carte.)"
+     "(Action : Dépensez 1 planetary pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11403,7 +11403,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek2mb1fqr",
+     "_rowA": "umxj3elgelq7la",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11412,7 +11412,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek2mb1fqr",
+      "k": "umxj3elgelq7la",
       "s": "R"
      },
      "height": 74,
@@ -11459,7 +11459,7 @@
    },
    "adversaire": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -11505,7 +11505,7 @@
    },
    "apresRessource": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -11555,7 +11555,7 @@
    },
    "apresTuile": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -11610,7 +11610,7 @@
    },
    "corps": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -11660,7 +11660,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek3749p2y",
+     "_rowA": "umxj3elgz8chp5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11669,22 +11669,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek3749p2y",
+      "k": "umxj3elgz8chp5",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Planétaire, gagnez 1 M€.)"
+     "(Effet : Lorsque vous jouez un badge Planète, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11722,7 +11722,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek3sibysq",
+     "_rowA": "umxj3elhkdo9g8",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11731,7 +11731,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek3sibysq",
+      "k": "umxj3elhkdo9g8",
       "s": "R"
      },
      "height": 74,
@@ -11776,7 +11776,7 @@
    },
    "fois3": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -11861,7 +11861,7 @@
    },
    "negatif": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -11930,7 +11930,7 @@
      "x": 658,
      "y": 912
     },
-    "description": "(1 PV par badge Planétaire en votre possession.)",
+    "description": "(1 PV par badge Planète en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11938,9 +11938,9 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par badge Planétaire en votre possession",
+      "label": "1 PV par badge Planète en votre possession",
       "perUnit": 5,
-      "unit": "badges Planétaire",
+      "unit": "badges Planète",
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -11982,7 +11982,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Planétaire au maximum.)",
+    "description": "(Nécessite 1 badge Planète ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11993,7 +11993,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Planétaire au maximum",
+      "label": "Nécessite 1 badge Planète ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -12025,7 +12025,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite 2 badges Planétaire.)",
+    "description": "(Nécessite 2 badges Planète.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12036,7 +12036,7 @@
      "prerequis": {
       "amount": 2,
       "kind": "tag_min",
-      "label": "Nécessite 2 badges Planétaire",
+      "label": "Nécessite 2 badges Planète",
       "tag": "planetary"
      },
      "valeur": 0,
@@ -12055,7 +12055,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ek0at08d",
+      "g": "pbmxj3ele2ld5q",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -12073,7 +12073,7 @@
      "x": 398,
      "y": 720
     },
-    "description": "(Augmentez votre production pour chaque badge Planétaire en votre possession.)",
+    "description": "(Augmentez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12081,9 +12081,9 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque badge Planétaire en votre possession",
+      "label": "production pour chaque badge Planète en votre possession",
       "perUnit": 0,
-      "unit": "badges Planétaire",
+      "unit": "badges Planète",
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -12112,7 +12112,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ek0vfl40",
+      "g": "pbmxj3elenp859",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -12130,7 +12130,7 @@
      "x": 419,
      "y": 720
     },
-    "description": "(Diminuez votre production pour chaque badge Planétaire en votre possession.)",
+    "description": "(Diminuez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12138,9 +12138,9 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque badge Planétaire en votre possession",
+      "label": "production pour chaque badge Planète en votre possession",
       "perUnit": 0,
-      "unit": "badges Planétaire",
+      "unit": "badges Planète",
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -12161,7 +12161,7 @@
    },
    "x": {
     "badges": [
-     "Planétaire"
+     "Planète"
     ],
     "calque": {
      "_appliedPreset": "First Tag",
@@ -12214,7 +12214,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek89lqwnv",
+     "_rowA": "umxj3ejd5g3swa",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12223,7 +12223,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek89lqwnv",
+      "k": "umxj3ejd5g3swa",
       "s": "L"
      },
      "height": 74,
@@ -12233,12 +12233,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 plante pour piocher une carte.)"
+     "(Action : Dépensez 1 plante pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12276,7 +12276,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek8up4dp4",
+     "_rowA": "umxj3ejdq4kld3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12285,7 +12285,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek8up4dp4",
+      "k": "umxj3ejdq4kld3",
       "s": "R"
      },
      "height": 74,
@@ -12533,7 +12533,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek9fhnx5t",
+     "_rowA": "umxj3ejebrobhs",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12542,18 +12542,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek9fhnx5t",
+      "k": "umxj3ejebrobhs",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -12595,7 +12595,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eka07jqk6",
+     "_rowA": "umxj3ejewldgme",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12604,7 +12604,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eka07jqk6",
+      "k": "umxj3ejewldgme",
       "s": "R"
      },
      "height": 74,
@@ -12855,7 +12855,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Plante au maximum.)",
+    "description": "(Nécessite 1 badge Plante ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12866,7 +12866,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Plante au maximum",
+      "label": "Nécessite 1 badge Plante ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -12928,7 +12928,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ek6i4848",
+      "g": "pbmxj3ejbe3iwu",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -12985,7 +12985,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ek738rm4",
+      "g": "pbmxj3ejbz6wb0",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13087,7 +13087,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekehvqua5",
+     "_rowA": "umxj3eio9jtgin",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13096,7 +13096,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekehvqua5",
+      "k": "umxj3eio9jtgin",
       "s": "L"
      },
      "height": 74,
@@ -13106,12 +13106,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 énergie pour piocher une carte.)"
+     "(Action : Dépensez 1 énergie pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13149,7 +13149,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekf2tes27",
+     "_rowA": "umxj3eiou6hy6h",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13158,7 +13158,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekf2tes27",
+      "k": "umxj3eiou6hy6h",
       "s": "R"
      },
      "height": 74,
@@ -13406,7 +13406,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekfnp3j4l",
+     "_rowA": "umxj3eipfjswsd",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13415,18 +13415,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekfnp3j4l",
+      "k": "umxj3eipfjswsd",
       "s": "L"
      },
-     "height": 50,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 50,
-     "x": 346,
-     "y": 268
+     "width": 74,
+     "x": 313,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -13468,7 +13468,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekg8u7ymp",
+     "_rowA": "umxj3eiq09bmcr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13477,7 +13477,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekg8u7ymp",
+      "k": "umxj3eiq09bmcr",
       "s": "R"
      },
      "height": 74,
@@ -13728,7 +13728,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Énergie au maximum.)",
+    "description": "(Nécessite 1 badge Énergie ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13739,7 +13739,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Énergie au maximum",
+      "label": "Nécessite 1 badge Énergie ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -13801,7 +13801,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekcq86kx",
+      "g": "pbmxj3eimixa82",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13858,7 +13858,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekdbozsh",
+      "g": "pbmxj3ein3w0r2",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13960,7 +13960,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekkp4jo75",
+     "_rowA": "umxj3el9lnbs5s",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13969,22 +13969,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekkp4jo75",
+      "k": "umxj3el9lnbs5s",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 321,
-     "y": 269
+     "width": 74,
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 radioactive pour piocher une carte.)"
+     "(Action : Dépensez 1 radioactive pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14022,7 +14022,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eklajfliq",
+     "_rowA": "umxj3ela6d77vt",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14031,7 +14031,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eklajfliq",
+      "k": "umxj3ela6d77vt",
       "s": "R"
      },
      "height": 74,
@@ -14279,7 +14279,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eklvngkf4",
+     "_rowA": "umxj3elarh2tt9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14288,18 +14288,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eklvngkf4",
+      "k": "umxj3elarh2tt9",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -14341,7 +14341,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekmgzk7re",
+     "_rowA": "umxj3elbc9697y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14350,7 +14350,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekmgzk7re",
+      "k": "umxj3elbc9697y",
       "s": "R"
      },
      "height": 74,
@@ -14601,7 +14601,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Radioactif au maximum.)",
+    "description": "(Nécessite 1 badge Radioactif ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14612,7 +14612,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Radioactif au maximum",
+      "label": "Nécessite 1 badge Radioactif ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -14674,7 +14674,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekiyegiy",
+      "g": "pbmxj3el7uejem",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -14731,7 +14731,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekjj5ihp",
+      "g": "pbmxj3el8f0g3w",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -14833,7 +14833,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekqxfhmex",
+     "_rowA": "umxj3eii1lh0w6",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14842,22 +14842,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekqxfhmex",
+      "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 50,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 50,
-     "x": 323,
-     "y": 257
+     "width": 74,
+     "x": 271,
+     "y": 276
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 ressource Science de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 ressource Science de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14895,7 +14895,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekri1n0p2",
+     "_rowA": "umxj3eiim39m1e",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14904,7 +14904,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekri1n0p2",
+      "k": "umxj3eiim39m1e",
       "s": "R"
      },
      "height": 74,
@@ -15152,7 +15152,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eks32s4ae",
+     "_rowA": "umxj3eij751pmm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15161,18 +15161,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eks32s4ae",
+      "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -15214,7 +15214,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eksotq50r",
+     "_rowA": "umxj3eijsy7bbg",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15223,7 +15223,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eksotq50r",
+      "k": "umxj3eijsy7bbg",
       "s": "R"
      },
      "height": 74,
@@ -15465,7 +15465,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Science au maximum.)",
+    "description": "(Nécessite 1 badge Science ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15476,7 +15476,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Science au maximum",
+      "label": "Nécessite 1 badge Science ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -15538,7 +15538,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekp6fc1p",
+      "g": "pbmxj3eigan417",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -15595,7 +15595,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekprqw5r",
+      "g": "pbmxj3eigvv0g3",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -15697,7 +15697,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekx562kl9",
+     "_rowA": "umxj3eibtvggnh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15706,7 +15706,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekx562kl9",
+      "k": "umxj3eibtvggnh",
       "s": "L"
      },
      "height": 74,
@@ -15716,12 +15716,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 space pour piocher une carte.)"
+     "(Action : Dépensez 1 space pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15759,7 +15759,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekxqdx0z5",
+     "_rowA": "umxj3eicezt1nn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15768,7 +15768,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekxqdx0z5",
+      "k": "umxj3eicezt1nn",
       "s": "R"
      },
      "height": 74,
@@ -16016,7 +16016,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekyba6zol",
+     "_rowA": "umxj3eiczupr0y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16025,18 +16025,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekyba6zol",
+      "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -16078,7 +16078,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekywhmw9i",
+     "_rowA": "umxj3eidkhzkx0",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16087,7 +16087,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekywhmw9i",
+      "k": "umxj3eidkhzkx0",
       "s": "R"
      },
      "height": 74,
@@ -16338,7 +16338,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Espace au maximum.)",
+    "description": "(Nécessite 1 badge Espace ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16349,7 +16349,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Espace au maximum",
+      "label": "Nécessite 1 badge Espace ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -16411,7 +16411,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekvez8fo",
+      "g": "pbmxj3eia2g3oc",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16468,7 +16468,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3ekvzssew",
+      "g": "pbmxj3eian49iv",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16570,7 +16570,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el3d742ar",
+     "_rowA": "umxj3ek21pk8kl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16579,7 +16579,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el3d742ar",
+      "k": "umxj3ek21pk8kl",
       "s": "L"
      },
      "height": 74,
@@ -16589,12 +16589,12 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 74,
-     "x": 280,
-     "y": 257
+     "x": 271,
+     "y": 291
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 venus pour piocher une carte.)"
+     "(Action : Dépensez 1 venus pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16632,7 +16632,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el3ybdkmh",
+     "_rowA": "umxj3ek2mb1fqr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16641,7 +16641,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el3ybdkmh",
+      "k": "umxj3ek2mb1fqr",
       "s": "R"
      },
      "height": 74,
@@ -16889,7 +16889,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el4jj2x9r",
+     "_rowA": "umxj3ek3749p2y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16898,18 +16898,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el4jj2x9r",
+      "k": "umxj3ek3749p2y",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 257
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -16951,7 +16951,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el549i9mm",
+     "_rowA": "umxj3ek3sibysq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16960,7 +16960,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el549i9mm",
+      "k": "umxj3ek3sibysq",
       "s": "R"
      },
      "height": 74,
@@ -17211,7 +17211,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Vénus au maximum.)",
+    "description": "(Nécessite 1 badge Vénus ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17222,7 +17222,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Vénus au maximum",
+      "label": "Nécessite 1 badge Vénus ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -17284,7 +17284,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3el1mu9vw",
+      "g": "pbmxj3ek0at08d",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -17341,7 +17341,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3el27ww8r",
+      "g": "pbmxj3ek0vfl40",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -17443,7 +17443,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el9lnbs5s",
+     "_rowA": "umxj3ek89lqwnv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17452,22 +17452,22 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el9lnbs5s",
+      "k": "umxj3ek89lqwnv",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 321,
-     "y": 257
+     "width": 74,
+     "x": 271,
+     "y": 277
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 ressource standard pour piocher une carte.)"
+     "(Action : Dépensez 1 ressource standard pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17505,7 +17505,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ela6d77vt",
+     "_rowA": "umxj3ek8up4dp4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17514,7 +17514,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ela6d77vt",
+      "k": "umxj3ek8up4dp4",
       "s": "R"
      },
      "height": 74,
@@ -17762,7 +17762,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elarh2tt9",
+     "_rowA": "umxj3ek9fhnx5t",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17771,18 +17771,18 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elarh2tt9",
+      "k": "umxj3ek9fhnx5t",
       "s": "L"
      },
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 344,
-     "y": 269
+     "width": 74,
+     "x": 313,
+     "y": 277
     },
     "description": "",
     "effets": [
@@ -17824,7 +17824,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elbc9697y",
+     "_rowA": "umxj3eka07jqk6",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17833,7 +17833,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elbc9697y",
+      "k": "umxj3eka07jqk6",
       "s": "R"
      },
      "height": 74,
@@ -18084,7 +18084,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 badge Joker au maximum.)",
+    "description": "(Nécessite 1 badge Joker ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18095,7 +18095,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 badge Joker au maximum",
+      "label": "Nécessite 1 badge Joker ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -18157,7 +18157,7 @@
      "_rx": 66,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3el7uejem",
+      "g": "pbmxj3ek6i4848",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -18214,7 +18214,7 @@
      "_rx": 109,
      "_ry": 17,
      "_sm": {
-      "g": "pbmxj3el8f0g3w",
+      "g": "pbmxj3ek738rm4",
       "n": 1,
       "neg": false,
       "ov": true,

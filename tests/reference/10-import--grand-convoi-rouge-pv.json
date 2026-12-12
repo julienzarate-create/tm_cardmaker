@@ -484,6 +484,7 @@
      "headline": "Valeur 34 M€ · prix réel 39 M€ (36 imprimés + 3 d’achat) · écart -5 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "2 × 5",
        "id": "dragdropdiv22",
        "key": "vp",
@@ -499,6 +500,7 @@
        "vp": true
       },
       {
+       "adj": null,
        "detail": "1 × 14",
        "id": "dragdropdiv12",
        "key": "ocean",
@@ -514,6 +516,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv13",
        "key": "card",
@@ -529,6 +532,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv14",
        "key": "card",
@@ -544,6 +548,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv16",
        "key": "plants",
@@ -559,6 +564,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 5",
        "id": "dragdropdiv19",
        "key": "animal",
@@ -700,6 +706,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

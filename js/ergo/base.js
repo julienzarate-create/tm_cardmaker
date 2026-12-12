@@ -21,11 +21,11 @@ function explicitly(fn) { return function () { E._explicit++; try { return fn.ap
 // ---------- Géométrie des modèles (coordonnées de la carte) ----------
 // Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).
 var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
-  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, blue_mid_top: 798, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
 // Fenêtre transparente de l'illustration [x0, y0, x1, y1].
 var ART = {
   green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
-  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825],
+  blue_normal: [77, 380, 748, 774], blue_big_bottom: [77, 380, 748, 728], blue_big_top: [77, 518, 748, 825], blue_mid_top: [77, 448, 748, 790],
   red_normal: [79, 237, 750, 650], red_small_bottom: [79, 237, 750, 681],
   // Session 6, points 206 et 207 : les 6 modèles « extrêmes » (mêmes pixels que les modèles d'origine, zones déplacées).
   green_xl_art: [79, 233, 748, 712], green_xl_text: [79, 233, 748, 482], red_xl_art: [79, 237, 750, 738], red_xl_text: [79, 237, 750, 559],
@@ -33,7 +33,7 @@ var ART = {
   prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
 };
 // Zone grise du haut des cartes bleues (action / effet), entre le bandeau de titre et l'illustration.
-var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_big_top: [250, 510], blue_xl_top: [250, 600], blue_xl_art: [250, 372] };
+var BLUE_TOP = { blue_normal: [250, 372], blue_big_bottom: [250, 372], blue_mid_top: [250, 440], blue_big_top: [250, 510], blue_xl_top: [250, 600], blue_xl_art: [250, 372] };
 var SIDE_L = 82, SIDE_R = 746;          // bords utiles de la zone de texte (point 205 : toute la zone grise)
 // Session 6, points 200 et 217 : taille imprimée mesurée sur une carte officielle (Station de péage) :
 // une ressource du corps fait 78 px (0,85 × l'ancienne taille 92), une carte 1/3 plus haute, une boîte de production 78.
@@ -316,6 +316,7 @@ function obstacleIds(exclude) {
     var l = L(id);
     if (!l || skip[id] || l.type === "base" || isImage(l) || isGradient(l) || l.type === "line" || l._inVP) return false;
     if (isAst(l) && l._ast && astTarget(l) && astTarget(l)._inVP) return false;
+    if (l._vpOne) return false;   // icône d'une boîte de production posée dans la pastille PV (point 246)
     var c = cat(l);
     if (c === "templates" || c === "requisites" || c === "icons_extensions" || c === "VPs") return false;
     var rc = rectOf(l); if (!rc || rc.w <= 0) return false;

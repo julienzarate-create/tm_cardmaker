@@ -17,19 +17,18 @@
    },
    {
     "calque": {
-     "_appliedPreset": "Vertical Card",
-     "element": "templates/blue_big_top",
+     "element": "templates/blue_xl_top",
      "height": 1126,
      "locked": true,
-     "name": "Cadre : Bleue Grand haut",
-     "params": "allimages allpreset",
+     "name": "Cadre : Bleue Grande zone d’actions",
+     "params": "allimages",
      "type": "block",
      "width": 826,
      "x": 0,
      "y": 0
     },
-    "id": "dragdropdiv1",
-    "nom": "Cadre : Bleue Grand haut"
+    "id": "dragdropdiv17",
+    "nom": "Cadre : Bleue Grande zone d’actions"
    },
    {
     "calque": {
@@ -110,7 +109,7 @@
      "weight": "normal",
      "width": 150,
      "x": 413,
-     "y": 849
+     "y": 939
     },
     "id": "dragdropdiv5",
     "nom": "Fan made"
@@ -132,7 +131,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 943
+     "y": 984
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -142,14 +141,14 @@
      "_appliedPreset": "Arrow",
      "_uid": "umxj3ei32931ez",
      "element": "misc/arrow",
-     "height": 26,
+     "height": 39,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 55,
-     "x": 362,
-     "y": 278
+     "width": 83,
+     "x": 335,
+     "y": 291
     },
     "id": "dragdropdiv7",
     "nom": "Action"
@@ -160,9 +159,9 @@
      "color": "#000000",
      "data": "(Action : Dépensez 1 titane pour ajouter 2 flotteurs sur cette carte.)",
      "font": "Pagella",
-     "height": 25,
+     "height": 27,
      "justify": "center",
-     "lineSpace": 0,
+     "lineSpace": 4,
      "locked": false,
      "name": "Texte d’effet",
      "params": "allimages color alltext allpreset",
@@ -172,7 +171,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 338
+     "y": 369
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -222,27 +221,27 @@
      "_appliedPreset": "Colon",
      "_uid": "umxj3ei3n367k8",
      "element": "misc/colon",
-     "height": 26,
+     "height": 39,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 5,
-     "x": 387,
-     "y": 414
+     "width": 8,
+     "x": 372,
+     "y": 455
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
    },
    {
     "calque": {
-     "_autoText": "(Effet : Lorsque vous jouez un badge Jovien, ajoutez 1 flotteur sur cette carte.)",
+     "_autoText": "(Effet : Lorsque vous jouez un badge Jovien, y compris celui-ci, ajoutez 1 flotteur sur cette carte.)",
      "color": "#000000",
-     "data": "(Effet : Lorsque vous jouez un badge Jovien, ajoutez 1 flotteur sur cette carte.)",
+     "data": "(Effet : Lorsque vous jouez un badge Jovien, y compris celui-ci, ajoutez 1 flotteur sur cette carte.)",
      "font": "Pagella",
-     "height": 25,
+     "height": 27,
      "justify": "center",
-     "lineSpace": 0,
+     "lineSpace": 4,
      "name": "Texte d’effet (2ᵉ)",
      "params": "allimages color alltext allpreset",
      "role": "effect2",
@@ -251,7 +250,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 474
+     "y": 533
     },
     "id": "dragdropdiv12",
     "nom": "Texte d’effet (2ᵉ)"
@@ -276,15 +275,15 @@
       "s": "L"
      },
      "element": "resources/titanium",
-     "height": 44,
+     "height": 66,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 44,
-     "x": 308,
-     "y": 269
+     "width": 66,
+     "x": 254,
+     "y": 277
     },
     "id": "dragdropdiv13",
     "nom": "Titane"
@@ -309,15 +308,15 @@
       "s": "R"
      },
      "element": "resources/floater",
-     "height": 44,
+     "height": 66,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 93,
-     "x": 427,
-     "y": 269
+     "width": 140,
+     "x": 433,
+     "y": 277
     },
     "id": "dragdropdiv14",
     "nom": "Flotteur"
@@ -343,15 +342,15 @@
       "s": "L"
      },
      "element": "tags/jovian",
-     "height": 40,
+     "height": 61,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 40,
-     "x": 337,
-     "y": 407
+     "width": 61,
+     "x": 296,
+     "y": 444
     },
     "id": "dragdropdiv15",
     "nom": "Jovien"
@@ -376,15 +375,15 @@
       "s": "R"
      },
      "element": "resources/floater",
-     "height": 44,
+     "height": 66,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 44,
-     "x": 402,
-     "y": 405
+     "width": 66,
+     "x": 395,
+     "y": 441
     },
     "id": "dragdropdiv16",
     "nom": "Flotteur"
@@ -412,7 +411,7 @@
      "x": 642,
      "y": 67
     },
-    "id": "dragdropdiv17",
+    "id": "dragdropdiv18",
     "nom": "Jovien"
    }
   ],
@@ -456,6 +455,7 @@
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesDef": 4,
     "usesRange": false,
     "usesTest": false,
     "value": 32,
@@ -502,13 +502,13 @@
    "erreur": null,
    "zeros": []
   },
-  "modele": "blue_big_top",
+  "modele": "blue_xl_top",
   "textes": {
    "cost": "21",
    "description": "",
    "effects": [
     "(Action : Dépensez 1 titane pour ajouter 2 flotteurs sur cette carte.)",
-    "(Effet : Lorsque vous jouez un badge Jovien, ajoutez 1 flotteur sur cette carte.)"
+    "(Effet : Lorsque vous jouez un badge Jovien, y compris celui-ci, ajoutez 1 flotteur sur cette carte.)"
    ],
    "flavor": "",
    "flavorId": "dragdropdiv10",
@@ -516,7 +516,7 @@
    "tags": [
     "Jovien"
    ],
-   "template": "blue_big_top",
+   "template": "blue_xl_top",
    "title": "DIRIGEABLES JOVIENS",
    "titleId": "dragdropdiv4"
   }

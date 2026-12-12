@@ -77,6 +77,7 @@ var ALL_TEMPLATES = [
   {name:"green_xl_art",      get label(){ return t('tpl_list').green_xl_art; },       horiz:false},
   {name:"blue_normal",       get label(){ return t('tpl_list').blue_normal; },        horiz:false},
   {name:"blue_big_bottom",   get label(){ return t('tpl_list').blue_big_bottom; },    horiz:false},
+  {name:"blue_mid_top",      get label(){ return t('tpl_list').blue_mid_top; },       horiz:false},
   {name:"blue_big_top",      get label(){ return t('tpl_list').blue_big_top; },       horiz:false},
   {name:"blue_xl_top",       get label(){ return t('tpl_list').blue_xl_top; },        horiz:false},
   {name:"blue_xl_art",       get label(){ return t('tpl_list').blue_xl_art; },        horiz:false},

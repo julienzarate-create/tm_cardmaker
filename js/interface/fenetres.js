@@ -5,7 +5,9 @@
   'use strict';
   function visibles() {
     return Array.prototype.filter.call(document.querySelectorAll('.overlay, #settings-overlay'), function (o) {
-      return !o.classList.contains('hidden') && o.offsetParent !== null;
+      // Session 7, point 218 : les fenêtres sont en position fixe, leur offsetParent vaut toujours null :
+      // on teste donc si elles occupent réellement l'écran.
+      return !o.classList.contains('hidden') && o.getClientRects().length > 0;
     });
   }
   function fermer(o) {

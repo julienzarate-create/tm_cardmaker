@@ -432,6 +432,7 @@
      "headline": "Valeur 13 M€ · prix réel 29 M€ (26 imprimés + 3 d’achat) · écart -16 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 1,5",
        "id": "dragdropdiv13",
        "key": "energy",
@@ -447,6 +448,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 1,5",
        "id": "dragdropdiv14",
        "key": "energy",
@@ -462,6 +464,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "5 × 1",
        "id": "dragdropdiv16",
        "key": "megacredits",
@@ -477,6 +480,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv18",
        "key": "special_tile",
@@ -608,6 +612,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

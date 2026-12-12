@@ -322,8 +322,8 @@
      "calque": {
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
-      "_vpSrc": "1",
-      "element": "VPs/1",
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
       "height": 223,
       "locked": true,
       "name": "",
@@ -334,7 +334,7 @@
       "y": 836
      },
      "id": "dragdropdiv15",
-     "nom": "1 PV"
+     "nom": "1 PV/"
     },
     {
      "calque": {
@@ -680,6 +680,7 @@
      "headline": "Avec 3 utilisations : valeur 28 M€ · prix réel 12 M€ · écart +16 M€. Rentable au bout de 0 utilisation.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 16",
        "id": "dragdropdiv22",
        "key": "city",
@@ -695,6 +696,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "-1 × 7",
        "id": "dragdropdiv20",
        "key": "prod_energy",
@@ -710,6 +712,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "2 × 10",
        "id": "dragdropdiv21",
        "key": "prod_plants",
@@ -766,6 +769,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 3,
+     "usesDef": 3,
      "usesRange": true,
      "usesTest": false,
      "value": 27.75,
@@ -1179,8 +1183,8 @@
      "calque": {
       "_appliedPreset": "Positif",
       "_hidePresetMenu": true,
-      "_vpSrc": "1",
-      "element": "VPs/1",
+      "_vpSrc": "1_for",
+      "element": "VPs/1_for",
       "height": 223,
       "locked": true,
       "name": "",
@@ -1537,6 +1541,7 @@
      "headline": "Avec 3 utilisations : valeur 28 M€ · prix réel 12 M€ · écart +16 M€. Rentable au bout de 0 utilisation.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 16",
        "id": "dragdropdiv22",
        "key": "city",
@@ -1552,6 +1557,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "-1 × 7",
        "id": "dragdropdiv20",
        "key": "prod_energy",
@@ -1567,6 +1573,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "2 × 10",
        "id": "dragdropdiv21",
        "key": "prod_plants",
@@ -1623,6 +1630,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 3,
+     "usesDef": 3,
      "usesRange": true,
      "usesTest": false,
      "value": 27.75,

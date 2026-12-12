@@ -17,19 +17,18 @@
    },
    {
     "calque": {
-     "_appliedPreset": "Vertical Card",
-     "element": "templates/blue_normal",
+     "element": "templates/blue_mid_top",
      "height": 1126,
      "locked": true,
-     "name": "Cadre : Carte Bleue",
-     "params": "allimages allpreset",
+     "name": "Cadre : Bleue Haut moyen",
+     "params": "allimages",
      "type": "block",
      "width": 826,
      "x": 0,
      "y": 0
     },
-    "id": "dragdropdiv1",
-    "nom": "Cadre : Carte Bleue"
+    "id": "dragdropdiv15",
+    "nom": "Cadre : Bleue Haut moyen"
    },
    {
     "calque": {
@@ -110,17 +109,17 @@
      "weight": "normal",
      "width": 150,
      "x": 413,
-     "y": 798
+     "y": 814
     },
     "id": "dragdropdiv5",
     "nom": "Fan made"
    },
    {
     "calque": {
-     "_autoFull": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
-     "_autoText": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
+     "_autoFull": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
+     "_autoText": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "color": "#000000",
-     "data": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
+     "data": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -132,9 +131,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 448,
-     "x": 306,
-     "y": 962
+     "width": 353,
+     "x": 354,
+     "y": 868
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -144,14 +143,14 @@
      "_appliedPreset": "Arrow",
      "_uid": "umxj3ei32931ez",
      "element": "misc/arrow",
-     "height": 33,
+     "height": 48,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 71,
-     "x": 378,
-     "y": 266
+     "width": 101,
+     "x": 363,
+     "y": 290
     },
     "id": "dragdropdiv7",
     "nom": "Action"
@@ -162,9 +161,9 @@
      "color": "#000000",
      "data": "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
-     "lineSpace": 0,
+     "lineSpace": 4,
      "locked": false,
      "name": "Texte d’effet",
      "params": "allimages color alltext allpreset",
@@ -174,7 +173,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 336
+     "y": 380
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -255,25 +254,25 @@
      "_vpx": 542,
      "_vpy": 836,
      "element": "resources/microbe",
-     "height": 54,
+     "height": 42,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
+     "width": 79,
      "x": 658,
-     "y": 918
+     "y": 924
     },
-    "id": "dragdropdiv15",
+    "id": "dragdropdiv16",
     "nom": "Microbe"
    },
    {
     "calque": {
      "_appliedPreset": "Positif",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "element": "VPs/1",
+     "_vpSrc": "1_for",
+     "element": "VPs/1_for",
      "height": 223,
      "locked": true,
      "name": "",
@@ -305,15 +304,15 @@
       "s": "L"
      },
      "element": "misc/megacredit",
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 310,
-     "y": 255
+     "width": 80,
+     "x": 265,
+     "y": 274
     },
     "id": "dragdropdiv13",
     "nom": "M€"
@@ -338,15 +337,15 @@
       "s": "R"
      },
      "element": "resources/microbe",
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "id": "dragdropdiv14",
     "nom": "Microbe"
@@ -374,7 +373,7 @@
      "x": 642,
      "y": 67
     },
-    "id": "dragdropdiv16",
+    "id": "dragdropdiv17",
     "nom": "Microbe"
    },
    {
@@ -382,8 +381,8 @@
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
      "_auto": true,
-     "_ax": 270,
-     "_ay": 824,
+     "_ax": 82,
+     "_ay": 840,
      "_defH": 104,
      "_defW": 75,
      "_hidePresetMenu": true,
@@ -394,7 +393,7 @@
       "o": 1797000000042005,
       "row": "pos"
      },
-     "_sw": 75,
+     "_sw": 73,
      "element": "resources/card",
      "height": 104,
      "name": "",
@@ -403,10 +402,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 73,
-     "x": 270,
-     "y": 824
+     "x": 82,
+     "y": 840
     },
-    "id": "dragdropdiv17",
+    "id": "dragdropdiv18",
     "nom": "Carte"
    }
   ],
@@ -423,8 +422,9 @@
     "headline": "Avec 4 utilisations : valeur 5 M€ · prix réel 12 M€ · écart -7 M€. Rentable au bout de 18 utilisations.",
     "lines": [
      {
+      "adj": null,
       "detail": "1 × 2",
-      "id": "dragdropdiv17",
+      "id": "dragdropdiv18",
       "key": "card",
       "label": "1 carte",
       "manual": false,
@@ -465,6 +465,7 @@
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesDef": 4,
     "usesRange": true,
     "usesTest": false,
     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
@@ -496,7 +497,7 @@
      },
      "items": [
       {
-       "id": "dragdropdiv17",
+       "id": "dragdropdiv18",
        "key": "card",
        "label": "1 carte",
        "qty": 1
@@ -518,10 +519,10 @@
    "erreur": null,
    "zeros": []
   },
-  "modele": "blue_normal",
+  "modele": "blue_mid_top",
   "textes": {
    "cost": "9",
-   "description": "(Piochez une carte. 1 PV par groupe de 2 microbes sur cette carte.)",
+   "description": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
    "effects": [
     "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)"
    ],
@@ -531,7 +532,7 @@
    "tags": [
     "Microbe"
    ],
-   "template": "blue_normal",
+   "template": "blue_mid_top",
    "title": "FOURMIS",
    "titleId": "dragdropdiv4"
   }

@@ -31,6 +31,12 @@
     "Hauteur",
     "95",
     ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
+    ""
    ]
   ],
   "badge": [
@@ -80,6 +86,12 @@
     "inputobgSize",
     "Épaisseur",
     "6",
+    ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
     ""
    ]
   ],
@@ -357,6 +369,12 @@
     "Hauteur",
     "38",
     ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
+    ""
    ]
   ],
   "ligne": [
@@ -457,6 +475,12 @@
     "Épaisseur",
     "5",
     ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
+    ""
    ]
   ],
   "parametre": [
@@ -488,6 +512,12 @@
     "inputheight",
     "Hauteur",
     "84",
+    ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
     ""
    ]
   ],
@@ -597,6 +627,12 @@
     "Hauteur",
     "223",
     ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
+    ""
    ]
   ],
   "ressource": [
@@ -653,6 +689,12 @@
     "Épaisseur",
     "5",
     ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
+    ""
    ]
   ],
   "texteLibre": [
@@ -689,7 +731,7 @@
    [
     "inputheight",
     "Hauteur",
-    "21",
+    "27",
     ""
    ],
    [
@@ -707,7 +749,7 @@
    [
     "inputfont",
     "Police",
-    "Prototype",
+    "Pagella",
     "Prototype | Palatino | Times New Roman"
    ],
    [
@@ -868,6 +910,12 @@
     "inputyobSize",
     "Épaisseur",
     "5",
+    ""
+   ],
+   [
+    "inputbarre",
+    "Barré",
+    false,
     ""
    ]
   ]

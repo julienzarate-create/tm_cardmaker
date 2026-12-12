@@ -217,7 +217,8 @@ E.afterDrop = function (id, layer, x, y) {
     // Lâchée en haut de la boîte : ligne du haut ; en bas : ligne du bas (le signe se règle avec − / +, point 113).
     if (!layer.width) layer.width = 60; if (!layer.height) layer.height = 60;
     var nlD = newLineAt(pb, y), tD = nlD ? newLineTarget(pb, nlD) : null;
-    if (tD) joinProd(id, pb, tD.row, undefined, tD.ln);
+    if (prodLineDrop(id, pb, x, y, undefined)) { /* session 7, point 223 : ligne visée */ }
+    else if (tD) joinProd(id, pb, tD.row, undefined, tD.ln);
     else if (prodAccepts(pb, rowAt(pb, y), layer)) joinProd(id, pb, rowAt(pb, y));
   } else if (canReq(layer) && inReqDrop(reqBoxLayer(), x, y)) {
     putInReq(id);
@@ -277,7 +278,12 @@ E.afterMove = function (id) {
     sid(l);
     if (rb && inBox(rb, cx, cy)) { if (!l._inReq) { l._inReq = true; l._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); } arrangeReq(); }
     else if (l._inReq) { l._inReq = false; arrangeProd(l); followBox(l); arrangeReq(); }
-    E.refreshTexts(); return;
+    else if (!(typeof resizeHandle !== "undefined" && resizeHandle)) {
+      // Session 7, point 246 : boîte glissée dans la pastille PV (ou sortie de la pastille).
+      if (inVPCircle(cx, cy)) { if (!l._inVP) setBoxInVP(id); else arrangeProd(l); }
+      else if (l._inVP) leaveVPBox(l);
+    }
+    E.refreshTexts(); fixDescription(); return;
   }
   if (cat(l) === "misc" && src(l) === "bar" && prodBoxAt(cx, cy)) { var bb = prodBoxAt(cx, cy); slashInto(bb, rowAt(bb, cy), id); E.refreshTexts(); return; }
   if (l._ast) { followAsterisks(); E.refreshTexts(); return; }   // l'astérisque ne se détache pas de son icône (point 9)
@@ -293,7 +299,8 @@ E.afterMove = function (id) {
     if (zoneDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
   }
   var nlM = pb && !(typeof resizeHandle !== "undefined" && resizeHandle) ? newLineAt(pb, cy) : null;
-  if (pb && nlM && !isOrL(l) && !perItem(l)) { var tM = newLineTarget(pb, nlM); joinProd(id, pb, tM.row, prodSign(l), tM.ln); if (pb._inReq) arrangeReq(); }
+  if (pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && prodLineDrop(id, pb, cx, cy, boxOf(l) === pb ? undefined : prodSign(l))) { /* point 223 */ }
+  else if (pb && nlM && !isOrL(l) && !perItem(l)) { var tM = newLineTarget(pb, nlM); joinProd(id, pb, tM.row, prodSign(l), tM.ln); if (pb._inReq) arrangeReq(); }
   else if (pb && !prodAccepts(pb, rowAt(pb, cy), l) && boxOf(l) !== pb) { if (boxOf(l)) leaveProd(l); }
   else if (pb && boxOf(l) === pb) {
     var row = rowAt(pb, cy);
@@ -326,7 +333,7 @@ E.afterDelete = function () {
   if (magnetOff()) return;
   handleVPChange();
   // Pastille PV supprimée : ses icônes redeviennent des icônes du texte.
-  if (!vpLayer()) vpIcons().forEach(function (l) { delete l._inVP; l.height = 92; l.width = smartWidth(l); l._auto = true; l._ax = l.x; l._ay = l.y; });
+  if (!vpLayer()) vpIcons().forEach(function (l) { if (l.type === "production") { leaveVPBox(l); return; } delete l._inVP; l.height = 92; l.width = smartWidth(l); l._auto = true; l._ax = l.x; l._ay = l.y; });
   relayoutAuto();
   if (reqTextLayer() && !reqBoxLayer()) { /* case supprimée : on garde le texte, l'utilisateur décide */ }
   else arrangeReq();
@@ -445,7 +452,7 @@ E.afterSwap = function (oldTpl, newTpl) {
   ids().forEach(function (id) {
     var l = L(id);
     if (isGradient(l)) fitGradient(l);
-    else if (isImage(l) && ow && nw && Math.abs(l.x - ow[0]) < 40 && Math.abs(l.y - ow[1]) < 40 && Math.abs(l.width - (ow[2] - ow[0])) < 60) fitImageToArt(l, nw);
+    else if (nw && isArtImage(l, ow)) fitImageToArt(l, nw);
   });
   orderGradients();
   if (r.description) E.autoDescription(r.description, true);
@@ -492,6 +499,39 @@ E.addReadyText = function (kind) {
   if (id) { deselectAll(); selectId(id); }
   drawProject(); saveToHistory();
   if (id) focusContentField();
+};
+
+// ---------- Session 7, point 234 : « Écrire les textes » ----------
+// Crée tous les textes automatiques qui manquent (description, texte de chaque action / effet) sans toucher aux autres.
+E.writeAllTexts = function () {
+  if (!Object.keys(aLayers).length) return;
+  var r = roles(), made = 0;
+  if (!r.description) {
+    var d = addTextBox(t("default_description"));
+    d.font = "Pagella"; d.style = "normal"; d.weight = "normal"; d.height = DESC_H; d.lineSpace = 4; d.color = "#000000"; d.role = "description";
+    setName(idOf(d), ROLE_NAMES.description); made++;
+  }
+  var bt = BLUE_TOP[E.templateName()];
+  if (bt) {
+    var rows = topRows(), or = orText(), heads = [];
+    rows.forEach(function (rw, i) {
+      var lead = rw.left.length && isOrL(rw.left[0]);
+      if (i > 0 && rw.kind === "action" && rows[i - 1].kind === "action" && (lead || (or && or.y > rows[i - 1].a.y && or.y < rw.a.y + rw.a.height))) return;
+      heads.push(rw);
+    });
+    var have = effectTexts().length;
+    heads.slice(have).forEach(function (rw) {
+      var l = addTextBox(t("default_effect_action"));
+      l.font = "Pagella"; l.style = "normal"; l.weight = "normal"; l.height = DESC_H; l.lineSpace = 4; l.color = "#000000"; l.justify = "center"; l.role = "effect";
+      setName(idOf(l), ROLE_NAMES.effect);
+      l.x = 413; l.width = TEXT_W; l.y = Math.round(rw.a.y + rw.a.height + 38); made++;
+    });
+    if (made) E.layoutTopRows();
+  }
+  E.refreshTexts();
+  r = roles(); if (made && r.description) E.autoDescription(r.description, true);
+  deselectAll(); drawProject(); saveToHistory();
+  toast(made ? (made > 1 ? made + " textes ajoutés et écrits." : "Texte ajouté et écrit.") : "Tous les textes sont déjà sur la carte.");
 };
 
 // ---------- Presets de cartes sur l'accueil (point 1) ----------

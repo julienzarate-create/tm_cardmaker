@@ -400,6 +400,7 @@
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesDef": 4,
     "usesRange": true,
     "usesTest": false,
     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",

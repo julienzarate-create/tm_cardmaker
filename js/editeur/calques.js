@@ -132,6 +132,7 @@ function applyDefaultPreset(layer, putUnder, srcName) {
         green_small_bottom:{x:75, y:207, w:676, h:450},
         blue_normal:     {x:75, y:207, w:676, h:540},
         blue_big_bottom: {x:75, y:207, w:676, h:490},
+        blue_mid_top:    {x:75, y:207, w:676, h:556},
         blue_big_top:    {x:75, y:207, w:676, h:590},
         red_normal:      {x:75, y:207, w:676, h:420},
         red_small_bottom:{x:75, y:207, w:676, h:450},
@@ -415,6 +416,7 @@ function selectLayer() {
   var thisLayerParams = thisLayer.params;
   if (clickedNode.id !== "dragdropdiv0") thisLayerParams += " allall";
   if (supportsYellowOutline(thisLayer)) thisLayerParams += " yellowob";
+  if (supportsBarre(thisLayer)) thisLayerParams += " barreopt";
 
   // Afficher/masquer les sections de params
   for (var pch = 0; pch < domParams.children.length; pch++) {
