@@ -46,7 +46,10 @@ function autoPer(l) { var c = cat(l); return c === "tags" || c === "tiles" || sr
 function perItem(l) { return !!l && !isOrL(l) && !isBoardRes(l); }
 function rowKey(m) { return m._sm && m._sm.row === "neg" ? "neg" : "pos"; }
 function hasSlash(box, row) { return box._slash === row || members(box).map(L).some(function (m) { return perItem(m) && rowKey(m) === row; }); }
-function prodAccepts(box, row, l) { return !l || isOrL(l) || isBoardRes(l) || autoPer(l) || hasSlash(box, row); }
+function prodAccepts(box, row, l) {
+  // Session 7, point 246 : boîte de production dans la pastille PV = UNE seule ressource (« 1 / 2 [plante] »).
+  if (box && box._inVP && l) { var ms = members(box).map(L).filter(function (m) { return m && m !== l; }); return isBoardRes(l) && ms.every(function (m) { return cat(m) === cat(l) && src(m) === src(l); }); }
+  return !l || isOrL(l) || isBoardRes(l) || autoPer(l) || hasSlash(box, row); }
 function natRatio(l) {
   var s = src(l);
   // Session 6, point 215 : seulement les PARAMÈTRES globaux (le badge Vénus, rond, porte le même nom « venus »).
@@ -95,6 +98,7 @@ function ensureSm(l) {
 function smCount(l) {
   var sm = l._sm; if (!sm) return 1;
   var k = smKind(l);
+  if (l._vpOne && sm.g) return 1;   // point 246 : dans la pastille PV, le nombre est écrit hors de la boîte
   if (k === "one" || k === "vp" || k === "gen" || (k === "gp" && l._inReq) || (sm.x && !l._inReq)) return 1;
   return Math.max(1, sm.n | 0);
 }
@@ -384,6 +388,69 @@ function newLineTarget(box, where) {
   return { row: "pos", ln: lnRange(box, "pos").max + 1 };
 }
 E.newLine = function (box) { if (!box) return; box._nextLn = lnRange(box, "pos").max + 1; };
+// ---------- Session 7, point 223 : dépôt ligne par ligne dans la boîte de production ----------
+// Sur une ligne : l'icône rejoint CETTE ligne, à gauche ou à droite de l'icône la plus proche (selon la souris).
+// Entre deux lignes, au-dessus ou au-dessous de la boîte : une nouvelle ligne à cet endroit.
+function prodLineTarget(box, x, y, skip) {
+  var g = (box && box._geo) || [];
+  if (box && box._lay === "h") return null;
+  var lines = g.map(function (q) { return { q: q, items: q.items.map(L).filter(function (m) { return m && m !== skip; }) }; }).filter(function (o) { return o.items.length || o.q.per; });
+  if (!lines.length) return null;
+  var ry = y - box.y, H = lines[0].q.h, half = H * 0.5;
+  function slot(o) {
+    // Position dans la ligne : avant l'icône dont le centre est à droite de la souris.
+    var before = null, after = null;
+    o.items.forEach(function (m) { var c = m.x + m.width / 2; if (c > x && (!before || c < before.x + before.width / 2)) before = m; if (c <= x && (!after || c > after.x + after.width / 2)) after = m; });
+    var bx = before ? before.x - H * 0.08 : after ? after.x + after.width + H * 0.08 : box.x + box.width / 2;
+    return { kind: "line", row: o.q.row, ln: o.q.ln, per: o.q.per, before: before, after: after, bx: bx, cy: box.y + o.q.cy, h: o.q.h };
+  }
+  for (var i = 0; i < lines.length; i++) { var o = lines[i]; if (Math.abs(ry - o.q.cy) <= half) return slot(o); }
+  var first = lines[0], last = lines[lines.length - 1];
+  if (ry < first.q.cy) return { kind: "new", row: first.q.per ? first.q.row : first.q.row, ln: (first.q.ln || 0) - 1, y: box.y + first.q.cy - half - 3 };
+  if (ry > last.q.cy) {
+    var lr = last.q.per ? "pos" : last.q.row;
+    return { kind: "new", row: lr, ln: lnRange(box, lr).max + 1, y: box.y + last.q.cy + half + 3 };
+  }
+  for (var j = 0; j < lines.length - 1; j++) {
+    var a = lines[j], b = lines[j + 1];
+    if (ry > a.q.cy && ry < b.q.cy) {
+      var yy = box.y + (a.q.cy + b.q.cy) / 2;
+      if (a.q.row !== b.q.row || b.q.per) return { kind: "new", row: b.q.per ? a.q.row : b.q.row, ln: b.q.per ? (a.q.ln || 0) + 1 : (b.q.ln || 0) - 1, y: yy };
+      return { kind: "new", row: b.q.row, ln: b.q.ln, shift: true, y: yy };
+    }
+  }
+  return null;
+}
+// Applique un dépôt « ligne » : renvoie vrai si c'est fait.
+function prodLineDrop(id, box, x, y, sign) {
+  var l = L(id); if (!l || isOrL(l) || perItem(l)) return false;
+  var t = prodLineTarget(box, x, y, l); if (!t || t.per) return false;
+  if (!prodAccepts(box, t.row, l) && boxOf(l) !== box) return false;
+  if (t.kind === "new" && t.shift) members(box).map(L).forEach(function (m) { if (m !== l && rowKey(m) === t.row && (m._sm.ln || 0) >= t.ln) m._sm.ln = (m._sm.ln || 0) + 1; });
+  var inBoxAlready = boxOf(l) === box;
+  if (inBoxAlready) { l._sm.row = t.row; l._sm.ln = t.ln; }
+  else joinProd(id, box, t.row, sign, t.ln);
+  l = L(id); if (!l || !l._sm) { arrangeProd(box); return true; }   // fusionnée avec une icône identique de la ligne
+  l._sm.lnMan = true;
+  if (t.kind === "line") {
+    var oa = t.after ? (t.after._sm.o || 0) : null, ob = t.before ? (t.before._sm.o || 0) : null;
+    l._sm.o = oa != null && ob != null ? (oa + ob) / 2 : ob != null ? ob - 1 : oa != null ? oa + 1 : l._sm.o;
+  }
+  arrangeProd(box); if (box._inReq) arrangeReq();
+  return true;
+}
+E.prodLineDrop = prodLineDrop;
+// « Harmoniser » (point 223 C) : les lignes que l'on n'a pas rangées soi-même se regroupent sur une seule ligne quand
+// elles tiennent (3 icônes au plus par ligne, comme sur les cartes officielles).
+function mergeProdLines(box) {
+  ["neg", "pos"].forEach(function (row) {
+    var mem = members(box).map(L).filter(function (m) { return rowKey(m) === row && !perItem(m) && !isOrL(m); });
+    if (mem.length < 2 || mem.length > 3 || mem.some(function (m) { return m._sm.lnMan; })) return;
+    if (members(box).map(L).some(function (m) { return isOrL(m); })) return;
+    mem.forEach(function (m) { delete m._sm.ln; });
+  });
+}
+E.mergeProdLines = mergeProdLines;
 function prodBoxAt(x, y) {
   var list = ids(), hit = null;
   for (var i = list.length - 1; i >= 0 && !hit; i--) {
@@ -404,6 +471,11 @@ function arrangeProd(box) {
   var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
   var neg = mem.filter(function (l) { return l._sm.row === "neg"; }), pos = mem.filter(function (l) { return l._sm.row !== "neg"; });
   var rb = reqBoxLayer(), inReq = !!(box._inReq && rb);
+  // Session 7, point 246 : boîte posée dans la pastille PV (« 1 / N [production] ») : petite, une icône, N écrit à gauche.
+  var vpc = box._inVP ? vpCircle() : null;
+  if (box._inVP && !vpc) { delete box._inVP; delete box._H; mem.forEach(function (l) { delete l._vpOne; }); }
+  mem.forEach(function (l) { if (vpc) l._vpOne = true; else delete l._vpOne; });
+  if (vpc) { box._H = Math.max(12, Math.round(vpc.width * 0.24)); delete box._manual; }
   // Fond rouge « autre joueur » : la boîte grandit pour garder sa marge marron autour du cadre rouge.
   var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
   function build(H) {
@@ -427,9 +499,9 @@ function arrangeProd(box) {
       }
       // Point 212 : une ligne par numéro de ligne (_sm.ln), sans maximum.
       var lns = []; fixed.forEach(function (l) { var k = l._sm && l._sm.ln || 0; if (lns.indexOf(k) < 0) lns.push(k); }); lns.sort(function (x, y) { return x - y; });
-      lns.forEach(function (k) { var a = []; fixed.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; }).forEach(function (l) { put(a, l, cat(l) === "tiles" ? 1.05 : 1); }); out.push(a); });
+      lns.forEach(function (k) { var a = []; a._row = rowKey; a._ln = k; fixed.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; }).forEach(function (l) { put(a, l, cat(l) === "tiles" ? 1.05 : 1); }); out.push(a); });
       if (slash) {
-        var b2 = [];
+        var b2 = []; b2._row = rowKey; b2._per = true;
         if (!per.length && tg.length && prodSign(tg[0])) b2.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
         per.forEach(function (l) { put(b2, l, 1); });
         b2.push({ k: "slash", w: H * 0.38 });
@@ -444,11 +516,19 @@ function arrangeProd(box) {
     } else lines = nL.concat(pL);
     box._nNeg = box._lay === "h" ? 0 : nL.length;
     box._nLines = box._lay === "h" ? 1 : nL.length + pL.length;   // lignes de baisse (en haut), pour savoir où tombe une icône lâchée
-    lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w }; });
+    lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per }; });
     var W = 0; lines.forEach(function (ln) { W = Math.max(W, ln.w); });
     return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * (H * 0.22 + 2 * obgPad) : 0, H: H };
   }
   var H = prodH(box), lay = build(H);
+  var vpN = 1, vpDs = 0, vpDw = 0, vpGap = 0, vpRoom = 0;
+  if (vpc) {
+    var m0 = mem.filter(function (l) { return !isOrL(l); })[0]; vpN = m0 ? Math.max(1, m0._sm.n | 0) : 1;
+    vpRoom = vpc.width * 0.41;   // de la fin du « 1/ » au bord intérieur du rond
+    var vpNeed = function (h, W) { vpDs = h * 0.9; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) : 0; vpGap = vpN > 1 ? h * 0.14 : 0; return vpDw + vpGap + W + 2 * (h * 0.3 + obgPad); };
+    var need = vpNeed(H, lay.W);
+    if (need > vpRoom) { H = Math.max(10, Math.floor(H * vpRoom / need)); lay = build(H); vpNeed(H, lay.W); }
+  }
   if (inReq) {
     box.height = Math.round(rb.height * 0.85);
     var avail = box.height - 2 * H * 0.12;
@@ -466,10 +546,18 @@ function arrangeProd(box) {
     box.width = Math.round(lay.W + 2 * padX);
     if (!inReq) { box.height = Math.round(lay.Hc + 2 * padY); box.x = Math.round(cx - box.width / 2); }
   }
+  if (vpc && !lay.lines.length) { box.width = box.height = Math.round(vpRoom * 0.75); }
+  if (vpc) {
+    var tot = vpDw + vpGap + box.width, x0 = vpc.x + vpc.width * 0.5 + Math.max(0, vpRoom - tot) * 0.35;
+    box.x = Math.round(x0 + vpDw + vpGap); box.y = Math.round(vpc.y + vpc.height * 0.49 - box.height / 2);
+    box._vpx = vpc.x; box._vpy = vpc.y; box._auto = false;
+  }
   box._aw = box.width; box._ah = box.height;
-  var top = box.y + (box.height - lay.Hc) / 2, deco = [];
+  var top = box.y + (box.height - lay.Hc) / 2, deco = [], geo = [];
   lay.lines.forEach(function (ln, i) {
     var cy = top + i * (lay.H * 1.22 + 2 * obgPad) + lay.H / 2, x = box.x + (box.width - ln.w) / 2;
+    // Session 7, point 223 : géométrie de chaque ligne, pour déposer une icône sur une ligne précise (à gauche / à droite d'une icône).
+    if (box._lay !== "h") geo.push({ row: ln.row || "pos", ln: ln.ln || 0, per: ln.per, cy: cy - box.y, h: lay.H, items: ln.els.filter(function (e) { return e.k === "item"; }).map(function (e) { return idOf(e.l); }) });
     ln.els.forEach(function (e, j) {
       if (j) x += lay.H * 0.16;
       if (e.k === "item") {
@@ -480,7 +568,8 @@ function arrangeProd(box) {
       x += e.w;
     });
   });
-  box._deco = deco; box._px = box.x; box._py = box.y;
+  if (vpc && vpN > 1) deco.push({ k: "txt", s: String(vpN), x: -(vpDw + vpGap), cy: box.height / 2, size: vpDs });
+  box._deco = deco; box._px = box.x; box._py = box.y; box._geo = geo;
   // Limite baisse / hausse : entre la dernière ligne de baisse et la première de hausse.
   // Session 2, point 72 : une seule sorte de ligne (que des baisses ou que des hausses) -> zones Baisse / Hausse moitié-moitié ;
   // les deux sortes -> la limite passe entre les lignes.
@@ -530,6 +619,7 @@ function adoptInto(box, except) {
 // sign : signe de l'icône qui arrive (session 4, point 113) ; sans signe donné, une nouvelle icône n'en a pas.
 function joinProd(id, box, row, sign, ln) {
   var l = L(id); if (!l || !box) return;
+  if (box._inVP && boxOf(l) !== box && !prodAccepts(box, row, l)) return;
   var old = boxOf(l);   // avant l'adoption : l'icône qu'on dépose n'est pas une ancienne icône de la boîte
   sid(box); adoptInto(box, l);
   if (isOrL(l)) { if (!l._sm) l._sm = { n: 1, o: nextO() }; } else ensureSm(l);
@@ -627,7 +717,8 @@ E.afterDropBox = function (id, box, x, y) {
   if (E.quiet || !box) return;
   sid(box);
   var rb = reqBoxLayer();
-  if (rb && inBox(rb, x, y)) { box._inReq = true; box._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); arrangeProd(box); arrangeReq(); }
+  if (inVPCircle(x, y) && !(rb && inBox(rb, x, y)) && setBoxInVP(id)) { /* session 7, point 246 */ }
+  else if (rb && inBox(rb, x, y)) { box._inReq = true; box._auto = false; moveAbove(id, idOf(rb)); ensureReqText(); arrangeProd(box); arrangeReq(); }
   else { box.width = 110; box.height = 110; box.x = Math.round(x - 55); box.y = Math.round(y - 55); arrangeProd(box); }
   E.refreshTexts(); fixDescription();
 };
@@ -667,6 +758,26 @@ function drawHover(ctx) {
   }
   if (!pt) return;
   var b = prodBoxAt(pt.x, pt.y); if (!b) return;
+  // Session 7, point 223 : la ligne visée s'éclaire (barre verticale = place de l'icône) ; entre deux lignes, « Nouvelle ligne ici ».
+  var dragL = typeof layerToDrag !== "undefined" && layerToDrag && $("cmcanvas").classList.contains("dragging") ? layerToDrag : null;
+  var tl = !(dragL && (isOrL(dragL) || perItem(dragL))) ? prodLineTarget(b, pt.x, pt.y, dragL) : null;
+  if (tl && !tl.per) {
+    ctx.save(); ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
+    ctx.font = "bold 13px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (tl.kind === "line") {
+      var lh = tl.h * 1.1;
+      ctx.fillStyle = "rgba(40,170,60,0.30)"; ctx.fillRect(b.x, tl.cy - lh / 2, b.width, lh);
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tl.bx, tl.cy - lh / 2); ctx.lineTo(tl.bx, tl.cy + lh / 2); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.fillText("Ajouter sur cette ligne", b.x + b.width / 2, tl.cy - lh / 2 - 10);
+    } else {
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.setLineDash([8, 5]);
+      ctx.beginPath(); ctx.moveTo(b.x - 10, tl.y); ctx.lineTo(b.x + b.width + 10, tl.y); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.fillText("Nouvelle ligne ici", b.x + b.width / 2, tl.y + (tl.y < b.y + b.height / 2 ? -11 : 11));
+    }
+    ctx.restore();
+    return;
+  }
+  if (tl && tl.per) return;
   var nl = newLineAt(b, pt.y);
   if (nl) {
     var yb = nl === "below" ? b.y + b.height + 4 : b.y - NEWLINE_BAND + 4;
@@ -685,7 +796,7 @@ function drawHover(ctx) {
   ctx.font = "bold " + fs + "px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
   ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
   // Session 4, point 113 : la ligne ne décide plus du signe (boutons − / + de chaque icône).
-  ctx.fillText("Ligne du haut", b.x + b.width / 2, b.y - mg + (half + mg) / 2); ctx.fillText("Ligne du bas", b.x + b.width / 2, b.y + half + (rest + mg) / 2);
+  ctx.fillText(b._geo && b._geo.length ? "Ajouter ici" : "Déposer dans la boîte", b.x + b.width / 2, b.y + b.height / 2);
   ctx.restore();
 }
 

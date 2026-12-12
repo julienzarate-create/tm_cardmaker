@@ -330,6 +330,7 @@
      "headline": "Valeur 14 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart +1 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "-2 × 5",
        "id": "dragdropdiv13",
        "key": "vp",
@@ -345,6 +346,7 @@
        "vp": true
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv10",
        "key": "special_tile",
@@ -360,6 +362,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 10",
        "id": "dragdropdiv11",
        "key": "temperature",
@@ -375,6 +378,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 10",
        "id": "dragdropdiv12",
        "key": "temperature",
@@ -490,6 +494,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

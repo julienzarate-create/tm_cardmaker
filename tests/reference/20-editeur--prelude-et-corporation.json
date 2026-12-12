@@ -237,6 +237,18 @@
       "_ah": 106,
       "_aw": 125,
       "_deco": [],
+      "_geo": [
+       {
+        "cy": 53,
+        "h": 78,
+        "items": [
+         "dragdropdiv13"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "pos"
+       }
+      ],
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 238,
@@ -627,6 +639,18 @@
       "_ah": 106,
       "_aw": 125,
       "_deco": [],
+      "_geo": [
+       {
+        "cy": 53,
+        "h": 78,
+        "items": [
+         "dragdropdiv10"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "pos"
+       }
+      ],
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 238,

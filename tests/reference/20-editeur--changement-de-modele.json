@@ -257,6 +257,18 @@
        "_ah": 48,
        "_aw": 56,
        "_deco": [],
+       "_geo": [
+        {
+         "cy": 24,
+         "h": 35,
+         "items": [
+          "dragdropdiv12"
+         ],
+         "ln": 0,
+         "per": false,
+         "row": "pos"
+        }
+       ],
        "_nLines": 1,
        "_nNeg": 0,
        "_px": 316,
@@ -657,6 +669,18 @@
        "_ah": 65,
        "_aw": 77,
        "_deco": [],
+       "_geo": [
+        {
+         "cy": 32.5,
+         "h": 48,
+         "items": [
+          "dragdropdiv12"
+         ],
+         "ln": 0,
+         "per": false,
+         "row": "pos"
+        }
+       ],
        "_nLines": 1,
        "_nNeg": 0,
        "_px": 265,
@@ -1057,6 +1081,18 @@
        "_ah": 106,
        "_aw": 125,
        "_deco": [],
+       "_geo": [
+        {
+         "cy": 53,
+         "h": 78,
+         "items": [
+          "dragdropdiv12"
+         ],
+         "ln": 0,
+         "per": false,
+         "row": "pos"
+        }
+       ],
        "_nLines": 1,
        "_nNeg": 0,
        "_px": 241,
@@ -1457,6 +1493,18 @@
        "_ah": 106,
        "_aw": 125,
        "_deco": [],
+       "_geo": [
+        {
+         "cy": 53,
+         "h": 78,
+         "items": [
+          "dragdropdiv12"
+         ],
+         "ln": 0,
+         "per": false,
+         "row": "pos"
+        }
+       ],
        "_nLines": 1,
        "_nNeg": 0,
        "_px": 282,
@@ -1857,6 +1905,18 @@
        "_ah": 106,
        "_aw": 125,
        "_deco": [],
+       "_geo": [
+        {
+         "cy": 53,
+         "h": 78,
+         "items": [
+          "dragdropdiv12"
+         ],
+         "ln": 0,
+         "per": false,
+         "row": "pos"
+        }
+       ],
        "_nLines": 1,
        "_nNeg": 0,
        "_px": 241,
@@ -2258,6 +2318,18 @@
       "_ah": 106,
       "_aw": 125,
       "_deco": [],
+      "_geo": [
+       {
+        "cy": 53,
+        "h": 78,
+        "items": [
+         "dragdropdiv12"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "pos"
+       }
+      ],
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 282,
@@ -2402,6 +2474,7 @@
      "headline": "Valeur 14 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart -3 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 5",
        "id": "dragdropdiv9",
        "key": "vp",
@@ -2417,6 +2490,7 @@
        "vp": true
       },
       {
+       "adj": null,
        "detail": "1 × 6",
        "id": "dragdropdiv12",
        "key": "prod_heat",
@@ -2432,6 +2506,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv13",
        "key": "plants",

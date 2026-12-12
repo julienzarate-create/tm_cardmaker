@@ -65,11 +65,11 @@ function applyLang() {
 
   // Items texte & outils
   var toolItems = document.querySelectorAll('#so .sb-item');
-  var toolKeys = ['tool_textbox','tool_production','tool_effect','tool_line','tool_webimg','tool_localimg','tool_webfont'];
-  toolItems.forEach(function(item, i) {
-    if (toolKeys[i] && !item.id) item.textContent = t(toolKeys[i]);
-    else if (item.id === 'sb-prod-btn') item.textContent = t('tool_production');
-    else if (item.id === 'sb-effect-btn') item.textContent = t('tool_effect');
+  // Session 7, point 236 : « Boîte production » (déjà dans Ressources), « Boîte effet » (dans Divers) et « Police web »
+  // (dans ⚙️ Paramètres) ne sont plus ici.
+  var toolKeys = ['tool_textbox','tool_line','tool_webimg','tool_localimg'];
+  Array.prototype.filter.call(toolItems, function(item) { return !item.id; }).forEach(function(item, i) {
+    if (toolKeys[i]) item.textContent = t(toolKeys[i]);
   });
 
   // Panneau calques

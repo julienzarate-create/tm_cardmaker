@@ -265,6 +265,7 @@
      "headline": "Valeur : 9 M€ · valeur visée : 23 M€ · écart : -14 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 1,5",
        "id": "dragdropdiv9",
        "key": "energy",
@@ -280,6 +281,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv10",
        "key": "plants",
@@ -295,6 +297,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv11",
        "key": "plants",
@@ -310,6 +313,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv12",
        "key": "plants",
@@ -413,6 +417,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

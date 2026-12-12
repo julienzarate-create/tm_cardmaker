@@ -419,6 +419,7 @@
      "headline": "Valeur : 65 M€ · valeur visée : 60 M€ · écart : +5 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv12",
        "key": "plants",
@@ -434,6 +435,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv13",
        "key": "plants",
@@ -449,6 +451,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv15",
        "key": "plants",
@@ -464,6 +467,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "36 × 1",
        "id": "dragdropdiv16",
        "key": "megacredits",
@@ -479,6 +483,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv19",
        "key": "plants",
@@ -494,6 +499,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 19",
        "id": "dragdropdiv22",
        "key": "greenery",
@@ -612,6 +618,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

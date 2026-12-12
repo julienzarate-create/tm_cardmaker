@@ -653,3 +653,9 @@ input[type=number] { width: auto; }
 .gen-theme-row { display: flex; gap: 6px; align-items: flex-start; }
 .gen-theme-row textarea { flex: 1; }
 .gen-imgopt { font-size: 12px; display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
+/* Session 7, points 237, 242, 243 : bouton texte qui ouvre un sous-dossier (Ressources spéciales, Colonies, Turmoil…). */
+.sb-icon.sb-text-owner { justify-content: center; min-height: 58px; background: rgba(232,98,26,0.10); }
+.sb-icon.sb-text-owner b { font-size: 10px; color: #fff; text-align: center; line-height: 1.2; white-space: normal; }
+.sb-icon.sb-text-owner .sb-text-owner-n { font-size: 8px; color: var(--muted); }
+/* Session 7, point 232 : pendant un glisser depuis la barre de gauche, les barres flottantes ne captent pas la souris. */
+body.sb-dragging #sm-stepper, body.sb-dragging #ast-menu, body.sb-dragging #ergo-toast { pointer-events: none; }

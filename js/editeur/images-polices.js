@@ -213,7 +213,22 @@ function loadSpecifiedFont() {
   var url = document.getElementById("fonturl2load").value;
   closeOverlay("fontoverlay");
   loadFont(url);
+  // Session 7, point 236 : police gardée pour les prochaines fois (⚙️ Paramètres > Polices).
+  var saved = savedFonts(); if (url && saved.indexOf(url) < 0) { saved.push(url); lsSet("tm_polices", JSON.stringify(saved)); }
+  showSavedFonts();
 }
+function savedFonts() { try { var v = JSON.parse(lsGet("tm_polices") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function fontNameOf(url) { var m = /family=([^:&"]+)/.exec(url); return m ? decodeURIComponent(m[1]).replace(/\+/g, " ") : url; }
+function showSavedFonts() {
+  var row = document.getElementById("fonts-saved-row"), lst = document.getElementById("fonts-saved-list"); if (!row || !lst) return;
+  var f = savedFonts(); row.style.display = f.length ? "" : "none";
+  lst.textContent = "Polices gardées : " + f.map(fontNameOf).join(", ");
+}
+function forgetSavedFonts() { lsSet("tm_polices", "[]"); showSavedFonts(); }
+window.addEventListener("load", function () {
+  savedFonts().forEach(function (u) { if (!fontList[fontNameOf(u)]) { try { loadFont(u); } catch (e) {} } });
+  showSavedFonts();
+});
 
 function loadFont(url) {
   if (!url.startsWith("http")) {

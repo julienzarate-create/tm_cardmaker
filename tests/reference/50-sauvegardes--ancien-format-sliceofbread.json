@@ -1403,6 +1403,7 @@
      "headline": "Valeur -25 M€ (pas de coût imprimé lu).",
      "lines": [
       {
+       "adj": null,
        "detail": "-5 × 5",
        "id": "dragdropdiv61",
        "key": "vp",

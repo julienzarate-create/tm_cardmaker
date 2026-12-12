@@ -85,7 +85,7 @@ function orderBody(list) {
 var TPL_FAM = {
   green: ["green_xl_art", "green_small_bottom", "green_normal", "green_big_bottom", "green_xl_text"],
   red: ["red_xl_art", "red_small_bottom", "red_normal", "red_xl_text"],
-  blue: ["blue_xl_art", "blue_normal", "blue_big_bottom"]
+  blue: ["blue_xl_art", "blue_normal", "blue_big_bottom", "blue_mid_top", "blue_big_top", "blue_xl_top"]
 };
 function realDescription() {
   var r = roles(), d = r.description ? L(r.description) : null; if (!d) return null;
@@ -103,16 +103,35 @@ function neededBodyH() {
   }
   return ih + (ih && dh ? 14 : 0) + dh + 34;
 }
-E.autoTemplate = function () {
+// Session 7, point 233 : carte bleue = la plus petite zone du haut qui garde les icônes à leur taille officielle (avec le texte),
+// ET une zone du bas qui tient ses icônes et la description ; parmi ceux-là, la plus grande illustration.
+// Les icônes ne rapetissent que si aucun modèle ne convient : on prend alors celui qui manque le moins de place.
+// upOnly (pose d'une icône) : on ne passe qu'à un modèle avec une zone du haut plus grande, jamais plus petite.
+
+function bluePick(upOnly) {
+  var cur = E.templateName(), curBT = BLUE_TOP[cur];
+  var needTop = E._topNeed != null ? E._topNeed : (curBT ? curBT[1] - curBT[0] : 122);
+  var needBody = (bodyIconIds().length || realDescription()) ? neededBodyH() : 0;
+  var best = null, bestDef = 1e9;
+  TPL_FAM.blue.forEach(function (t) {
+    if (!megaTemplates[t] || !BLUE_TOP[t]) return;
+    var top = BLUE_TOP[t][1] - BLUE_TOP[t][0];
+    if (upOnly && curBT && top < curBT[1] - curBT[0]) return;
+    var def = Math.max(0, needTop - top) + Math.max(0, needBody - (1000 - (BODY_TOP[t] + 42)));
+    if (def < bestDef - 0.5) { best = t; bestDef = def; }
+  });
+  // Changement automatique pendant la pose (points 229-233) : seulement vers un modèle où TOUT tient à taille officielle ;
+  // sinon le modèle choisi reste, et les icônes rétrécissent (dernier recours).
+  if (upOnly && bestDef > 0.5) return null;
+  return best;
+}
+E.autoTemplate = function (upOnly) {
   var b = aLayers.dragdropdiv0, tpl = E.templateName();
   if (!vertical() || (b && b._tplManual) || typeof swapTemplate !== "function") return false;
   var fam = tpl.split("_")[0], list = TPL_FAM[fam]; if (!list) return false;
   var pick = null;
-  if (fam === "blue") {
-    var nRows = topRows().length, bottom = bodyIconIds().length || realDescription();
-    if (!bottom) pick = "blue_xl_top";
-    else if (nRows >= 2) pick = "blue_big_top";
-  }
+  if (fam === "blue") pick = bluePick(upOnly);
+  if (!pick && upOnly) return false;
   if (!pick) {
     var need = neededBodyH(), lim = 1000;
     for (var i = 0; i < list.length && !pick; i++) if (lim - (BODY_TOP[list[i]] + 42) >= need) pick = list[i];
@@ -147,7 +166,7 @@ E.harmonize = function (delta) {
   if (whole) orderBody(bodyIconIds());
   body.forEach(function (id) {
     var l = L(id);
-    if (l.type === "production") { l._manual = false; l._uf = delta ? Math.max(0.5, Math.min(1.4, (l._uf || 1) * f)) : 1; l._H = Math.round(BODY_H * l._uf); arrangeProd(l); }
+    if (l.type === "production") { if (whole && !delta) mergeProdLines(l); l._manual = false; l._uf = delta ? Math.max(0.5, Math.min(1.4, (l._uf || 1) * f)) : 1; l._H = Math.round(BODY_H * l._uf); arrangeProd(l); }
     else {
       var n = delta ? natSize(l) : (officialSize(l) || natSize(l)); if (delta) { n = { w: Math.round(n.w * f), h: Math.round(n.h * f) }; }
       l._defW = n.w; l._defH = n.h; delete l._natW; delete l._natH;
@@ -357,7 +376,7 @@ function initSections() {
 function sortResources() {
   var host = $("resources"); if (!host) return;
   var kids = Array.prototype.slice.call(host.children), owners = [], prod = $("sb-prod-res");
-  kids.forEach(function (k) { if (k.classList.contains("sb-icon") && k !== prod) owners.push(k); });
+  kids.forEach(function (k) { if (k.classList.contains("sb-icon") && k !== prod && /^image\d+$/.test(k.id)) owners.push(k); });
   function rank(el) { return Number(el.id.slice(5)); }
   owners.sort(function (a, b) { return rank(a) - rank(b); });
   if (prod) host.appendChild(prod);
@@ -366,6 +385,9 @@ function sortResources() {
     var b = blockList[Number(o.id.slice(5))], f = b && b.folderOwner ? $("sbfolder-" + b.folderOwner) : null;
     if (f && f.parentNode === host) host.appendChild(f);
   });
+  // Session 7, point 242 : le bouton texte « Ressources spéciales » et son dossier restent à la fin.
+  var to = $("sbowner-res_special"), tf = $("sbfolder-res_special");
+  if (to && to.parentNode === host) { host.appendChild(to); if (tf && tf.parentNode === host) host.appendChild(tf); }
 }
 function setupResources() {
   var host = $("resources"); if (!host || $("sb-prod-res")) return;

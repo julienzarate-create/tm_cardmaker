@@ -219,7 +219,9 @@ var megaTemplates = {
 // (ou la zone d'actions) a grandi ou rétréci de d pixels. Les calques posés entre « de » et la ligne du texte
 // d'ambiance descendent (ou montent) de d.
 [["green_xl_art", "green_small_bottom", 60, 300], ["green_xl_text", "green_big_bottom", -67, 300], ["red_xl_art", "red_small_bottom", 57, 300],
- ["red_xl_text", "red_normal", -91, 300], ["blue_xl_top", "blue_big_top", 90, 280], ["blue_xl_art", "blue_normal", 68, 440]].forEach(function (m) {
+ ["red_xl_text", "red_normal", -91, 300], ["blue_xl_top", "blue_big_top", 90, 280], ["blue_xl_art", "blue_normal", 68, 440],
+ // Session 7, point 230 : bleue « Haut moyen » (zone d'actions de 190 px, entre la normale et « Grand haut »).
+ ["blue_mid_top", "blue_normal", 16, 600]].forEach(function (m) {
   var base = megaTemplates[m[1]];
   megaTemplates[m[0]] = { layers: base.layers.map(function (l) {
     var c = JSON.parse(JSON.stringify(l));

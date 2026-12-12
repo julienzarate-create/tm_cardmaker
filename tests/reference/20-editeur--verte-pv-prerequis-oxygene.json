@@ -378,6 +378,7 @@
     "headline": "Valeur 24 M€ · prix réel 15 M€ (12 imprimés + 3 d’achat) · écart +9 M€.",
     "lines": [
      {
+      "adj": null,
       "detail": "1 × 5",
       "id": "dragdropdiv9",
       "key": "vp",
@@ -393,6 +394,7 @@
       "vp": true
      },
      {
+      "adj": null,
       "detail": "4 × 2,38",
       "id": "dragdropdiv14",
       "key": "plants",
@@ -408,6 +410,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "1 × 19",
       "id": "dragdropdiv15",
       "key": "greenery",

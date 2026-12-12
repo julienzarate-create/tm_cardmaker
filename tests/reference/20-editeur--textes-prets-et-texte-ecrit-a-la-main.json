@@ -332,8 +332,8 @@
     "calque": {
      "color": "#000000",
      "data": "Remplacez ce texte !",
-     "font": "Prototype",
-     "height": 21,
+     "font": "Pagella",
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "params": "allimages color alltext allpreset",
@@ -374,6 +374,7 @@
     "headline": "Valeur 4 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -9 M€.",
     "lines": [
      {
+      "adj": null,
       "detail": "1 × 2,38",
       "id": "dragdropdiv11",
       "key": "plants",
@@ -389,6 +390,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "1 × 2",
       "id": "dragdropdiv12",
       "key": "steel",

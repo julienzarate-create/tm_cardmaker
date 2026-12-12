@@ -1,0 +1,431 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   {
+    "calque": {
+     "_bodyF": 1,
+     "_ergoVP": true,
+     "color": "#ffffff",
+     "height": 1126,
+     "params": "color",
+     "type": "base",
+     "width": 826
+    },
+    "id": "dragdropdiv0",
+    "nom": "Base"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Vertical Card",
+     "element": "templates/green_normal",
+     "height": 1126,
+     "locked": true,
+     "name": "Cadre : Carte Verte",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 826,
+     "x": 0,
+     "y": 0
+    },
+    "id": "dragdropdiv1",
+    "nom": "Cadre : Carte Verte"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "No Req",
+     "_hidePresetMenu": true,
+     "element": "requisites/normal",
+     "height": 60,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 21,
+     "x": 180,
+     "y": 92
+    },
+    "id": "dragdropdiv3",
+    "nom": "Sans prérequis"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "12",
+     "font": "Prototype",
+     "height": 66,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Coût",
+     "params": "allimages color alltext allpreset",
+     "role": "cost",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 100,
+     "x": 118,
+     "y": 147
+    },
+    "id": "dragdropdiv2",
+    "nom": "Coût"
+   },
+   {
+    "calque": {
+     "_titleH": 46,
+     "color": "#000000",
+     "data": "SERRES PARTAGÉES",
+     "font": "Prototype",
+     "height": 46,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Titre",
+     "params": "allimages color alltext allpreset",
+     "role": "title",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 665,
+     "x": 413,
+     "y": 214
+    },
+    "id": "dragdropdiv4",
+    "nom": "Titre"
+   },
+   {
+    "calque": {
+     "color": "#24770d",
+     "data": "FAN MADE",
+     "font": "Prototype",
+     "height": 24,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Fan made",
+     "params": "allimages color alltext allpreset",
+     "role": "fanmade",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 150,
+     "x": 413,
+     "y": 612
+    },
+    "id": "dragdropdiv5",
+    "nom": "Fan made"
+   },
+   {
+    "calque": {
+     "_autoFull": "(1 PV par groupe de 2 productions de plantes que vous avez.)",
+     "_autoText": "(1 PV par groupe de 2 productions de plantes que vous avez.)",
+     "color": "#000000",
+     "data": "(1 PV par groupe de 2 productions de plantes que vous avez.)",
+     "font": "Pagella",
+     "height": 27,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": false,
+     "name": "Description",
+     "params": "allimages color alltext allpreset",
+     "role": "description",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 448,
+     "x": 306,
+     "y": 831
+    },
+    "id": "dragdropdiv6",
+    "nom": "Description"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Flavor 1 ligne + PV",
+     "angle": 0,
+     "color": "#000000",
+     "len": 333,
+     "locked": true,
+     "name": "Ligne d’ambiance",
+     "opacity": 1,
+     "params": "allangle alllen allpreset color",
+     "type": "line",
+     "width": 2,
+     "x": 160,
+     "y": 1012
+    },
+    "id": "dragdropdiv7",
+    "nom": "Ligne d’ambiance"
+   },
+   {
+    "calque": {
+     "color": "#000000",
+     "data": "Chaque pousse compte",
+     "font": "Pagella",
+     "height": 26,
+     "justify": "center",
+     "lineSpace": 4,
+     "locked": true,
+     "name": "Texte d’ambiance",
+     "params": "allimages color alltext allpreset",
+     "role": "flavor",
+     "style": "italic",
+     "type": "text",
+     "weight": "bold",
+     "width": 487,
+     "x": 326,
+     "y": 1037
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Standard",
+     "_hidePresetMenu": true,
+     "element": "VPs/blank",
+     "height": 223,
+     "locked": true,
+     "name": "",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv9",
+    "nom": "Fond PV"
+   },
+   {
+    "calque": {
+     "_H": 54,
+     "_ah": 54,
+     "_auto": false,
+     "_aw": 64,
+     "_deco": [
+      {
+       "cy": 27,
+       "k": "txt",
+       "s": "2",
+       "size": 36,
+       "x": -26.012002563476564
+      }
+     ],
+     "_geo": [
+      {
+       "cy": 27,
+       "h": 40,
+       "items": [
+        "dragdropdiv12"
+       ],
+       "ln": 0,
+       "per": false,
+       "row": "neg"
+      }
+     ],
+     "_inVP": true,
+     "_nLines": 1,
+     "_nNeg": 1,
+     "_px": 680,
+     "_py": 918,
+     "_sid": "pbmxj3ei2v931e",
+     "_splitRel": null,
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 54,
+     "params": "allimages allpreset",
+     "type": "production",
+     "width": 64,
+     "x": 680,
+     "y": 918
+    },
+    "id": "dragdropdiv11",
+    "nom": "Production"
+   },
+   {
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_resSrc": "plant",
+     "_rx": 12,
+     "_ry": 7,
+     "_sm": {
+      "g": "pbmxj3ei2v931e",
+      "n": 2,
+      "neg": false,
+      "o": 1797000000021002,
+      "psg": "",
+      "row": "neg"
+     },
+     "_vpOne": true,
+     "element": "resources/plant",
+     "height": 40,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 40,
+     "x": 692,
+     "y": 925
+    },
+    "id": "dragdropdiv12",
+    "nom": "Plante"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "Positif",
+     "_hidePresetMenu": true,
+     "_vpSrc": "1_for",
+     "element": "VPs/1_for",
+     "height": 223,
+     "locked": true,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 223,
+     "x": 542,
+     "y": 836
+    },
+    "id": "dragdropdiv10",
+    "nom": "1 PV"
+   },
+   {
+    "calque": {
+     "_appliedPreset": "First Tag",
+     "_ar": 1,
+     "_auto": false,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "o": 1797000000028003,
+      "row": "pos"
+     },
+     "_tagSrc": true,
+     "element": "tags/plant",
+     "height": 110,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tag_otherbg allpreset",
+     "type": "block",
+     "width": 110,
+     "x": 642,
+     "y": 67
+    },
+    "id": "dragdropdiv13",
+    "nom": "Plante"
+   }
+  ],
+  "equilibrage": {
+   "calcul": {
+    "adjusted": 6,
+    "big": 0,
+    "breakEven": 6,
+    "cost": 3,
+    "count": 2,
+    "delta": 9,
+    "ecart": -9,
+    "exact": 3,
+    "gain": 6,
+    "gained": 6,
+    "headline": "Valeur 6 M€ · prix réel 15 M€ (12 imprimés + 3 d’achat) · écart -9 M€.",
+    "lines": [
+     {
+      "detail": "",
+      "label": "Badge Plante",
+      "v": 1
+     },
+     {
+      "detail": "2,5 × 2 groupes de 2 productions de plantes",
+      "label": "1 PV par groupe de 2 productions de plantes que vous avez",
+      "scaling": true,
+      "v": 5
+     }
+    ],
+    "loss": 0,
+    "mode": "project",
+    "net": -9,
+    "paid": 15,
+    "price": 15,
+    "redBig": 0,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": {
+     "count": 2,
+     "ids": [
+      "dragdropdiv12"
+     ],
+     "label": "1 PV par groupe de 2 productions de plantes que vous avez",
+     "perUnit": 2.5,
+     "unit": "groupes de 2 productions de plantes",
+     "why": "estimation : 4 productions en fin de partie, par groupe de 2"
+    },
+    "uncounted": [],
+    "unknown": [],
+    "uses": 0,
+    "value": 6,
+    "verdict": [
+     "bad",
+     "Trop chère"
+    ],
+    "vp": 0
+   },
+   "entree": {
+    "notes": [],
+    "r": {
+     "cost": 12,
+     "costId": "dragdropdiv2",
+     "engine": null,
+     "items": [],
+     "kind": "automated",
+     "requirement": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "scaling": {
+      "count": 2,
+      "ids": [
+       "dragdropdiv12"
+      ],
+      "label": "1 PV par groupe de 2 productions de plantes que vous avez",
+      "perUnit": 2.5,
+      "unit": "groupes de 2 productions de plantes",
+      "why": "estimation : 4 productions en fin de partie, par groupe de 2"
+     },
+     "tags": [
+      "plant"
+     ]
+    }
+   },
+   "erreur": null,
+   "zeros": []
+  },
+  "modele": "green_normal",
+  "textes": {
+   "cost": "12",
+   "description": "(1 PV par groupe de 2 productions de plantes que vous avez.)",
+   "effects": [],
+   "flavor": "Chaque pousse compte",
+   "flavorId": "dragdropdiv8",
+   "kind": "automated",
+   "tags": [
+    "Plante"
+   ],
+   "template": "green_normal",
+   "title": "SERRES PARTAGÉES",
+   "titleId": "dragdropdiv4"
+  }
+ }
+}

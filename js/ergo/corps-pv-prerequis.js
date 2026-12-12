@@ -126,6 +126,7 @@ function vpCircle() { return vpLayer(); }
 function inVPCircle(x, y) { var v = vpCircle(); return !!(v && x >= v.x + v.width * 0.12 && x <= v.x + v.width * 0.9 && y >= v.y + v.height * 0.12 && y <= v.y + v.height * 0.9); }
 function fitVP(l) {
   var v = vpCircle(); if (!v || !l) return;
+  if (l.type === "production") { arrangeProd(l); return; }
   ensureSm(l);
   var hf = src(l) === "card" ? 0.36 : cat(l) === "tiles" ? 0.34 : 0.3;
   l.height = Math.round(v.height * hf); l.width = smartWidth(l);
@@ -134,14 +135,42 @@ function fitVP(l) {
   l.x = Math.round(v.x + v.width * 0.52); l.y = Math.round(v.y + v.height * 0.49 - l.height / 2);
   l._auto = false; l._inVP = true; l._vpx = v.x; l._vpy = v.y;
 }
+// Session 7, point 245 : une icône posée dans une pastille « 1 » ou « 2 » sans « / » : la pastille devient « 1/ » ou « 2/ »
+// (sinon le chiffre de l'icône se dessine sur le grand chiffre de la pastille).
+function ensureVPFor() {
+  ids().map(L).forEach(function (l) {
+    if (!l || cat(l) !== "VPs" || l._inReq || (src(l) !== "1" && src(l) !== "2")) return;
+    var i = idxOf("VPs", src(l) + "_for"); if (i < 0) return;
+    l.iNum = i; l._vpSrc = src(l);
+    if (!blockList[i].obj && typeof fetchBlock === "function") fetchBlock(i);
+  });
+}
 function setInVP(id) {
   var l = L(id); if (!l || !canSmart(l) || l._inReq || (l._sm && l._sm.g)) return false;
+  ensureVPFor();
   l._inVP = true; l._auto = false; fitVP(l);
   // L'icône passe au-dessus de la pastille.
   var v = vpCircle(); if (v) moveAbove(id, idOf(v));
   return true;
 }
-function vpIcons() { return ids().map(L).filter(function (l) { return l && l._inVP && canSmart(l); }); }
+// Session 7, point 246 : une boîte de production avec UNE ressource peut aller dans la pastille (« 1 PV par production de plantes »).
+function setBoxInVP(id) {
+  var b = L(id), v = vpCircle(); if (!b || b.type !== "production" || !v || b._inReq) return false;
+  var ms = members(b).map(L).filter(Boolean);
+  if (ms.length > 1 || (ms[0] && (isOrL(ms[0]) || perItem(ms[0]) || !isBoardRes(ms[0])))) return false;
+  ensureVPFor();
+  b._inVP = true; b._auto = false;
+  moveAbove(id, idOf(v)); if (ms[0]) moveAbove(idOf(ms[0]), id);
+  arrangeProd(b);
+  return true;
+}
+function leaveVPBox(b) {
+  if (!b || !b._inVP) return;
+  delete b._inVP; delete b._H; delete b._vpx; delete b._vpy;
+  members(b).map(L).forEach(function (m) { if (m) delete m._vpOne; });
+  arrangeProd(b);
+}
+function vpIcons() { return ids().map(L).filter(function (l) { return l && l._inVP && (canSmart(l) || l.type === "production"); }); }
 function vpForValue() {
   var out = 1;
   ids().map(L).forEach(function (l) { if (cat(l) === "VPs" && /^(\d)_for$/.test(src(l))) out = Number(src(l).charAt(0)); });
@@ -149,6 +178,11 @@ function vpForValue() {
 }
 function vpSentence() {
   var l = vpIcons()[0]; if (!l) return "";
+  if (l.type === "production") {
+    var m = members(l).map(L)[0]; if (!m) return "";
+    var nm = nOf(m), of = PROD_OF[src(m)] || ("de " + (RES_FR[src(m)] ? RES_FR[src(m)][1] : src(m)));
+    return vpForValue() + " PV " + (nm > 1 ? "par groupe de " + nm + " productions " : "par production ") + of + " que vous avez";
+  }
   var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg, ph = "";
   var own = red ? "en jeu" : "en votre possession";
   if (s === "cathedral") ph = "par Cité avec une Cathédrale dedans";
@@ -359,8 +393,20 @@ function fitGradient(l) {
   var w = artWin(); if (!w || !l) return;
   l.x = w[0] - 4; l.y = w[1] - 26; l.width = w[2] - w[0] + 8; l.height = w[3] + 8 - l.y; l.lockedRatio = false;
 }
+// Session 7, point 219 : l'illustration (image qui remplit la fenêtre du modèle) est toujours juste au-dessus de la Base,
+// derrière le cadre, même après un changement de modèle (le nouveau cadre était posé dessous et l'image passait devant).
+function isArtImage(l, win) {
+  if (!isImage(l)) return false;
+  if (l.filename === "illustration générée" || l.filename === "illustration importée") return true;
+  win = win || artWin(); if (!win) return false;
+  return Math.abs(l.x - win[0]) < 40 && Math.abs(l.y - win[1]) < 40 && Math.abs(l.width - (win[2] - win[0])) < 60;
+}
 function orderGradients() {
   var list = $("layerlist"), r = roles(), frame = r.frame ? $(r.frame) : null; if (!frame) return;
+  ids().forEach(function (id) {
+    if (!isArtImage(L(id))) return;
+    var div = $(id); if (div && div.nextSibling !== frame) list.insertBefore(div, frame);
+  });
   ids().forEach(function (id) {
     if (!isGradient(L(id))) return;
     var div = $(id);
@@ -370,9 +416,10 @@ function orderGradients() {
 function fitImageToArt(l, win) {
   var img = userImageList[l.iNum]; if (!img || !win) return;
   var iw = img.width || l.swidth, ih = img.height || l.sheight;
-  var ww = win[2] - win[0], wh = win[3] - win[1], r2 = Math.max(ww / iw, wh / ih);
+  // Session 7, point 219 : 3 px de débord de chaque côté (cachés par le cadre), comme l'image générée.
+  var B = 3, ww = win[2] - win[0] + 2 * B, wh = win[3] - win[1] + 2 * B, r2 = Math.max(ww / iw, wh / ih);
   var sw = ww / r2, sh = wh / r2;
-  l.x = win[0]; l.y = win[1]; l.width = ww; l.height = wh;
+  l.x = win[0] - B; l.y = win[1] - B; l.width = ww; l.height = wh;
   l.sx = Math.round((iw - sw) / 2); l.sy = Math.round((ih - sh) / 2); l.swidth = Math.round(sw); l.sheight = Math.round(sh);
 }
 E.afterAddImage = function (id) {

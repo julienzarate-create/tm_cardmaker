@@ -466,6 +466,7 @@
      "headline": "Avec 4 utilisations : valeur 42 M€ · prix réel 21 M€ · écart +21 M€. Rentable au bout de 1 utilisation.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 5",
        "id": "dragdropdiv21",
        "key": "vp",
@@ -481,6 +482,7 @@
        "vp": true
       },
       {
+       "adj": null,
        "detail": "1 × 3,5",
        "id": "dragdropdiv17",
        "key": "floater",
@@ -496,6 +498,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 3,5",
        "id": "dragdropdiv19",
        "key": "floater",
@@ -538,6 +541,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 4,
+     "usesDef": 4,
      "usesRange": true,
      "usesTest": false,
      "value": 42,
@@ -629,6 +633,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

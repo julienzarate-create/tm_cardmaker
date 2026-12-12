@@ -106,3 +106,7 @@
 .as-spin { display: inline-block; width: 11px; height: 11px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: as-spin 0.8s linear infinite; vertical-align: -1px; margin-right: 5px; }
 @keyframes as-spin { to { transform: rotate(360deg); } }
 .as-deep-row { display: flex; gap: 4px; } .as-deep-row .as-btn { flex: 1; }
+/* Session 7, points 220 et 221 : deux boutons côte à côte, grande roue d'attente */
+.as-row2 { display: flex; gap: 6px; }
+.as-row2 .as-btn { flex: 1; }
+.as-spin.big { width: 28px; height: 28px; border-width: 3px; margin: 0 0 6px 0; border-color: rgba(232,98,26,0.25); border-top-color: #e8621a; }

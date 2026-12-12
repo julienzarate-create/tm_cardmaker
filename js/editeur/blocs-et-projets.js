@@ -122,10 +122,37 @@ var SUB_FOLDER_TITLES = {
   special_tiles: { fr: "Tuiles spéciales" },
   mars_spaces:   { fr: "Cases de Mars" },
   card_types:    { fr: "Types de cartes" },
-  turmoil:       { fr: "Turmoil (partis, délégués…)" },
+  turmoil:       { fr: "Turmoil" },
   colonies:      { fr: "Colonies" },
-  cubes:         { fr: "Cubes" }
+  cubes:         { fr: "Cubes" },
+  res_special:   { fr: "Ressources spéciales" },
+  tags_special:  { fr: "Badges spéciaux" }
 };
+// Session 7, points 237, 242 et 243 : sous-dossiers ouverts par un BOUTON TEXTE (et non par l'icône d'un de leurs éléments).
+// clé du sous-dossier -> rubrique de la barre de gauche où le bouton apparaît.
+var TEXT_FOLDER_OWNERS = DOSSIERS_TEXTE;
+function _ensureTextFolderOwner(key) {
+  var id = "sbowner-" + key, own = document.getElementById(id);
+  if (own) return own;
+  var host = document.getElementById(TEXT_FOLDER_OWNERS[key]); if (!host) return null;
+  own = document.createElement("a");
+  own.href = "#"; own.id = id; own.className = "sb-icon sb-text-owner"; own.draggable = false;
+  own.title = _subFolderTitle(key);
+  var lbl = document.createElement("b"); lbl.innerText = _subFolderTitle(key);
+  var cnt = document.createElement("span"); cnt.className = "sb-text-owner-n";
+  own.appendChild(lbl); own.appendChild(cnt);
+  host.appendChild(own);
+  var grid = _getSubFolder(key, TEXT_FOLDER_OWNERS[key]), box = grid.parentNode;
+  host.insertBefore(box, own.nextSibling);
+  own.addEventListener("click", function (e) {
+    e.preventDefault();
+    var open = !box.classList.contains("open");
+    box.classList.toggle("open", open);
+    own.classList.toggle("folder-open", open);
+    _updateSubFolderCount(key);
+  });
+  return own;
+}
 function _subFolderTitle(key) {
   var t2 = SUB_FOLDER_TITLES[key]; if (!t2) return key;
   return t2.fr;
@@ -173,6 +200,11 @@ function _attachSubFolder(ownerIcon, key, putUnder) {
   _updateSubFolderCount(key);
 }
 function _updateSubFolderCount(key) {
+  var own = document.getElementById("sbowner-" + key), boxT = document.getElementById("sbfolder-" + key);
+  if (own && boxT) {
+    var nT = boxT.getElementsByClassName("sb-folder-grid")[0].children.length;
+    own.getElementsByClassName("sb-text-owner-n")[0].innerText = boxT.classList.contains("open") ? "▲" : (nT ? nT + " éléments ▼" : "");
+  }
   var btn = document.getElementById("sbsub-" + key);
   var box = document.getElementById("sbfolder-" + key);
   if (!btn || !box || box.classList.contains("open")) return;
@@ -229,6 +261,7 @@ function _registerBlockInMenu(idx) {
   if (bl.noMenu) icon.style.display = "none";
   if (bl.folder) {
     // Rangé dans un sous-dossier : n'encombre pas la section principale.
+    if (TEXT_FOLDER_OWNERS[bl.folder]) _ensureTextFolderOwner(bl.folder);
     var fgrid = _getSubFolder(bl.folder, bl.menuSection || bl.putUnder);
     fgrid.appendChild(icon);
     _updateSubFolderCount(bl.folder);

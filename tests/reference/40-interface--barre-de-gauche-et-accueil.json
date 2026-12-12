@@ -172,13 +172,6 @@
    ],
    [
     "tags",
-    "a#image:tags/animal.sb-icon",
-    "Animal",
-    "",
-    ""
-   ],
-   [
-    "tags",
     "a#image:tags/building.sb-icon",
     "Construction",
     "",
@@ -186,8 +179,22 @@
    ],
    [
     "tags",
-    "a#image:tags/city.sb-icon",
-    "Cité",
+    "a#image:tags/space.sb-icon",
+    "Espace",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/science.sb-icon",
+    "Science",
+    "",
+    ""
+   ],
+   [
+    "tags",
+    "a#image:tags/power.sb-icon",
+    "Énergie",
     "",
     ""
    ],
@@ -207,50 +214,8 @@
    ],
    [
     "tags",
-    "a#image:tags/galactic.sb-icon",
-    "Galactique",
-    "",
-    ""
-   ],
-   [
-    "tags",
-    "a#image:tags/infrastructure.sb-icon",
-    "Infrastructure",
-    "",
-    ""
-   ],
-   [
-    "tags",
     "a#image:tags/jovian.sb-icon",
     "Jovien",
-    "",
-    ""
-   ],
-   [
-    "tags",
-    "a#image:tags/mars.sb-icon",
-    "Mars",
-    "",
-    ""
-   ],
-   [
-    "tags",
-    "a#image:tags/microbe.sb-icon",
-    "Microbe",
-    "",
-    ""
-   ],
-   [
-    "tags",
-    "a#image:tags/moon.sb-icon",
-    "Lune",
-    "",
-    ""
-   ],
-   [
-    "tags",
-    "a#image:tags/planetary.sb-icon",
-    "Planète",
     "",
     ""
    ],
@@ -263,29 +228,22 @@
    ],
    [
     "tags",
-    "a#image:tags/power.sb-icon",
-    "Énergie",
+    "a#image:tags/microbe.sb-icon",
+    "Microbe",
     "",
     ""
    ],
    [
     "tags",
-    "a#image:tags/radioactive.sb-icon",
-    "Radioactif",
+    "a#image:tags/animal.sb-icon",
+    "Animal",
     "",
     ""
    ],
    [
     "tags",
-    "a#image:tags/science.sb-icon",
-    "Science",
-    "",
-    ""
-   ],
-   [
-    "tags",
-    "a#image:tags/space.sb-icon",
-    "Espace",
+    "a#image:tags/city.sb-icon",
+    "Cité",
     "",
     ""
    ],
@@ -305,15 +263,78 @@
    ],
    [
     "tags",
-    "a#image:tags/multitag.sb-icon",
-    "Badge différent",
-    "",
+    "a#sbowner-tags_special.sb-icon.sb-text-owner",
+    "Badges spéciaux 8 éléments ▼",
+    "Badges spéciaux",
     ""
    ],
    [
     "tags",
+    "div#sbfolder-tags_special.sb-folder",
+    "Badges spéciauxGalactiqueInfrastructureMarsLuneMercureRadioactifPlanèteBadge dif",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-tags_special",
+    "div.sb-folder-title",
+    "Badges spéciaux",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/galactic.sb-icon",
+    "Galactique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/infrastructure.sb-icon",
+    "Infrastructure",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/mars.sb-icon",
+    "Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/moon.sb-icon",
+    "Lune",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
     "a#image:tags/mercury.sb-icon",
     "Mercure",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/radioactive.sb-icon",
+    "Radioactif",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/planetary.sb-icon",
+    "Planète",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-tags_special",
+    "a#image:tags/multitag.sb-icon",
+    "Badge différent",
     "",
     ""
    ],
@@ -370,13 +391,6 @@
     "resources",
     "a#image:resources/heat.sb-icon",
     "Chaleur",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/power_heat.sb-icon",
-    "Énergie ou chaleur",
     "",
     ""
    ],
@@ -467,56 +481,7 @@
    [
     "resources",
     "a#image:resources/fighter.sb-icon",
-    "Fighter",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/data.sb-icon",
-    "Data",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/radiation.sb-icon",
-    "Radiation",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/ore.sb-icon",
-    "Minerai",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/disease.sb-icon",
-    "Maladie",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/graphene.sb-icon",
-    "Graphène",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/hydroelectric.sb-icon",
-    "Hydroélectrique",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "a#image:resources/cathedral.sb-icon",
-    "Cathédrale",
+    "Chasseur",
     "",
     ""
    ],
@@ -529,8 +494,99 @@
    ],
    [
     "resources",
+    "a#sbowner-res_special.sb-icon.sb-text-owner",
+    "Ressources spéciales 11 éléments ▼",
+    "Ressources spéciales",
+    ""
+   ],
+   [
+    "resources",
+    "div#sbfolder-res_special.sb-folder",
+    "Ressources spécialesÉnergie ou chaleurDataRadiationMineraiMaladieGraphèneHydroél",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-res_special",
+    "div.sb-folder-title",
+    "Ressources spéciales",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/power_heat.sb-icon",
+    "Énergie ou chaleur",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/data.sb-icon",
+    "Data",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/radiation.sb-icon",
+    "Radiation",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/ore.sb-icon",
+    "Minerai",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/disease.sb-icon",
+    "Maladie",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/graphene.sb-icon",
+    "Graphène",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/hydroelectric.sb-icon",
+    "Hydroélectrique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/cathedral.sb-icon",
+    "Cathédrale",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
     "a#image:resources/diverse.sb-icon",
     "Types différents",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/sauvegarde.sb-icon",
+    "Sauvegarde",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/diplomatie.sb-icon",
+    "Diplomatie",
     "",
     ""
    ],
@@ -627,6 +683,13 @@
    ],
    [
     "misc",
+    "a#image:misc/steal.sb-icon",
+    "Volez",
+    "",
+    ""
+   ],
+   [
+    "misc",
     "a#image:misc/award.sb-icon",
     "Récompense",
     "",
@@ -644,6 +707,13 @@
     "a#image:misc/generation.sb-icon",
     "Génération",
     "",
+    ""
+   ],
+   [
+    "misc",
+    "a#sb-effect-btn.sb-icon",
+    "Boîte effet",
+    "Boîte effet : fond gris dégradé des cartes à effet",
     ""
    ],
    [
@@ -970,22 +1040,15 @@
    ],
    [
     "extensions",
-    "a#image:tiles/colony.sb-icon",
-    "Colonie +4",
-    "",
-    ""
-   ],
-   [
-    "extensions",
-    "span#sbsub-colonies.sb-sub-btn",
-    "+4",
+    "a#sbowner-colonies.sb-icon.sb-text-owner",
+    "Colonies 5 éléments ▼",
     "Colonies",
     ""
    ],
    [
     "extensions",
     "div#sbfolder-colonies.sb-folder",
-    "ColoniesCommerceTuile colonieColonie +1Flotte marchande",
+    "ColoniesColonieCommerceTuile colonieColonie +1Flotte marchande",
     "",
     "caché"
    ],
@@ -993,6 +1056,13 @@
     "sbfolder-colonies",
     "div.sb-folder-title",
     "Colonies",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-colonies",
+    "a#image:tiles/colony.sb-icon",
+    "Colonie",
     "",
     ""
    ],
@@ -1026,29 +1096,22 @@
    ],
    [
     "extensions",
-    "a#image:misc/chairman.sb-icon",
-    "Président +15",
-    "",
-    ""
-   ],
-   [
-    "extensions",
-    "span#sbsub-turmoil.sb-sub-btn",
-    "+15",
-    "Turmoil (partis, délégués…)",
+    "a#sbowner-turmoil.sb-icon.sb-text-owner",
+    "Turmoil 16 éléments ▼",
+    "Turmoil",
     ""
    ],
    [
     "extensions",
     "div#sbfolder-turmoil.sb-folder",
-    "Turmoil (partis, délégués…)BureaucratesCentristesÉmancipateursVertsKelvinistesPr",
+    "TurmoilBureaucratesCentristesÉmancipateursVertsKelvinistesPriorité MarsPopuliste",
     "",
     "caché"
    ],
    [
     "sbfolder-turmoil",
     "div.sb-folder-title",
-    "Turmoil (partis, délégués…)",
+    "Turmoil",
     "",
     ""
    ],
@@ -1132,7 +1195,14 @@
    [
     "sbfolder-turmoil",
     "a#image:parties/unity.sb-icon",
-    "Unitaires",
+    "Unité",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-turmoil",
+    "a#image:misc/chairman.sb-icon",
+    "Président",
     "",
     ""
    ],
@@ -1271,22 +1341,15 @@
    ],
    [
     "so",
+    "a#sb-write-texts.sb-item",
+    "✍️ Écrire les textes",
+    "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent",
+    ""
+   ],
+   [
+    "so",
     "a.sb-item",
     "🔤 Zone de texte",
-    "",
-    ""
-   ],
-   [
-    "so",
-    "a#sb-prod-btn.sb-item",
-    "⬛ Boîte production",
-    "",
-    ""
-   ],
-   [
-    "so",
-    "a#sb-effect-btn.sb-item",
-    "✦ Boîte effet",
     "",
     ""
    ],
@@ -1308,13 +1371,6 @@
     "so",
     "a.sb-item",
     "📁 Image locale",
-    "",
-    ""
-   ],
-   [
-    "so",
-    "a.sb-item",
-    "🔡 Police web",
     "",
     ""
    ],
@@ -1678,6 +1734,13 @@
    [
     "stpl",
     "a.sb-item",
+    "🔵 Bleue Haut moyen",
+    "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item",
     "🔵 Bleue Grand haut",
     "",
     ""
@@ -1770,6 +1833,13 @@
     "templates",
     "a#image:templates/blue_big_bottom.sb-icon",
     "Bleue Grand bas",
+    "",
+    ""
+   ],
+   [
+    "templates",
+    "a#image:templates/blue_mid_top.sb-icon",
+    "Bleue Haut moyen",
     "",
     ""
    ],
@@ -1873,27 +1943,21 @@
    "En haut",
    "Dans le texte",
    "Prérequis",
-   "Animal",
    "Construction",
-   "Cité",
+   "Espace",
+   "Science",
+   "Énergie",
    "Terre",
    "Événement",
-   "Galactique",
-   "Infrastructure",
    "Jovien",
-   "Mars",
-   "Microbe",
-   "Lune",
-   "Planète",
    "Plante",
-   "Énergie",
-   "Radioactif",
-   "Science",
-   "Espace",
+   "Microbe",
+   "Animal",
+   "Cité",
    "Vénus",
    "Joker",
-   "Badge différent",
-   "Mercure",
+   "Badges spéciaux",
+   "8 éléments ▼",
    "RESSOURCES",
    "▼",
    "Production",
@@ -1903,7 +1967,6 @@
    "Plante",
    "Énergie",
    "Chaleur",
-   "Énergie ou chaleur",
    "NT",
    "Carte",
    "+2",
@@ -1912,16 +1975,10 @@
    "Flotteur",
    "Science",
    "Astéroïde",
-   "Fighter",
-   "Data",
-   "Radiation",
-   "Minerai",
-   "Maladie",
-   "Graphène",
-   "Hydroélectrique",
-   "Cathédrale",
+   "Chasseur",
    "Joker",
-   "Types différents",
+   "Ressources spéciales",
+   "11 éléments ▼",
    "DIVERS",
    "▼",
    "Action",
@@ -1935,9 +1992,11 @@
    "Échange",
    "Égal",
    "OU",
+   "Volez",
    "Récompense",
    "Projets standards",
    "Génération",
+   "Boîte effet",
    "TUILES",
    "▼",
    "Un clic place la tuile :",
@@ -1963,10 +2022,10 @@
    "Vénus",
    "EXTENSIONS",
    "▼",
-   "Colonie",
-   "+4",
-   "Président",
-   "+15",
+   "Colonies",
+   "5 éléments ▼",
+   "Turmoil",
+   "16 éléments ▼",
    "POINTS DE VICTOIRE",
    "▼",
    "1 PV/",
@@ -1986,13 +2045,11 @@
    "⚡ Texte d’effet",
    "💬 Texte d’ambiance",
    "🎯 Texte de prérequis",
+   "✍️ Écrire les textes",
    "🔤 Zone de texte",
-   "⬛ Boîte production",
-   "✦ Boîte effet",
    "— Ligne",
    "🌐 Image web",
    "📁 Image locale",
-   "🔡 Police web",
    "ASSETS PERSO",
    "▼",
    "ICÔNES EXTENSIONS",
@@ -2051,6 +2108,7 @@
    "Épaisseur",
    "Contour jaune",
    "Épaisseur",
+   "Barré",
    "Mode groupe",
    "⚖️ Équilibrage",
    "✍️ Écriture",

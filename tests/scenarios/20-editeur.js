@@ -100,13 +100,24 @@ const S = [
     T.habiller(15, 'Usine double');
     return T.etat();
   } },
+  // Session 7, points 245-246 : pastille « 1 » qui devient « 1/ », et production dans la pastille (« 1 / 2 [plante] »).
+  { nom: 'verte-pv-par-production', page: async () => {
+    await T.demarrer('green_normal', { vp: true });
+    const v = T.ids().map(function (i) { return aLayers[i]; }).filter(function (l) { return l.type === 'block' && blockList[l.iNum].putUnder === 'VPs' && blockList[l.iNum].src !== 'blank'; })[0];
+    const b = T.deposerBoite('production', Math.round(v.x + v.width * 0.65), Math.round(v.y + v.height / 2));
+    const bb = aLayers[b];
+    const p = T.deposer('resources/plant', Math.round(bb.x + bb.width / 2), Math.round(bb.y + bb.height / 2)); TMErgo.changeN(p, 1);
+    T.deselectionner(); T.clic('tags/plant');
+    T.habiller(12, 'Serres partagées', 'Chaque pousse compte');
+    return T.etat();
+  } },
   { nom: 'bleue-grand-bas-deux-effets', page: async () => {
     await T.demarrer('blue_big_bottom', { dual: 'ee' });
     const dp = T.ids().filter(function (i) { const l = aLayers[i]; return l.type === 'block' && blockList[l.iNum].src === 'colon'; }).map(function (i) { return aLayers[i]; }).sort(function (x, y) { return x.y - y.y; });
     T.gaucheDe(dp[0], 'tiles/city'); const m = T.droiteDe(dp[0], 'misc/megacredit'); TMErgo.changeN(m, 1);
     T.gaucheDe(dp[1], 'tags/plant'); T.droiteDe(dp[1], 'resources/plant');
-    T.deselectionner(); const b = T.deposerBoite('production', 413, 880); T.dansBoite(b, 'resources/plant');
-    T.habiller(13, 'Jardins urbains', 'La ville reverdit');
+    T.deselectionner(); const b = T.deposerBoite('production', 413, 960); T.dansBoite(b, 'resources/plant');
+    T.habiller(13, 'Jardins urbains', 'La ville reverdit'); T.deselectionner(); TMErgo.harmonize(); await T.pause(50);
     return T.etat();
   } },
   { nom: 'rouge-adversaire-harmoniser-versions', page: async () => {

@@ -306,7 +306,7 @@ function openBalance() {
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
   if (st.busy) showStep('busy');
-  else if (st.result) { st.calc = compute(st.result, st.uses, st.count); renderResult(st.result, st.calc); showStep('result'); }
+  else if (st.result) { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); showStep('result'); }
   else showStep('pick');
   $('eq-overlay').classList.remove('hidden');
 }
@@ -395,7 +395,7 @@ function analyze(src) {
     try { res = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
     res = sanitize(res);
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
-    st.result = res; st.applied = {}; st.uses = null; st.count = null; st.calc = compute(res);
+    st.result = res; st.applied = {}; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
     saveHistory(res, preview);
     renderResult(res, st.calc);
@@ -453,7 +453,7 @@ function renderHistory() {
     b.onclick = function () {
       var e = readHistory()[+b.getAttribute('data-hist')]; if (!e) return;
       var res = sanitize(e.r);
-      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.uses = null; st.count = null; st.calc = compute(res);
+      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
       renderResult(res, st.calc); showStep('result'); status('Analyse du ' + new Date(e.t).toLocaleString('fr-FR') + ' rouverte.');
     };
   });
@@ -530,10 +530,14 @@ function sanitize(r) {
 
 // ---------- Calcul (une seule valeur, arrondie à la fin) ----------
 // usesOverride : nombre d'utilisations choisi avec le curseur ; countOverride : compte choisi pour une production « par … ».
-function compute(r, usesOverride, countOverride) {
+// Session 7, point 231 : effets dont la valeur dépend d'un nombre qu'on peut régler (curseur sous la ligne).
+// [compte par défaut (= valeur du barème), ce qu'on compte, M€ par unité comptée et par cran de l'effet]
+var ADJ = { discount_all: [7.5, 'cartes concernées', 1], discount_space: [3.5, 'cartes Espace concernées', 1], discount_venus: [2.5, 'cartes Vénus concernées', 1],
+  discount_earth: [1, 'cartes Terre concernées', 1], sp_bonus: [4 / 3, 'projets standards payés', 3], titanium_value: [5, 'titanes dépensés', 1], steel_value: [5, 'aciers dépensés', 1] };
+function compute(r, usesOverride, countOverride, adjOverride) {
   var lines = [], unknown = [], uncounted = [], gain = 0, loss = 0, vpNet = 0;
   function add(l) { lines.push(l); if (l.v >= 0) gain += l.v; else loss -= l.v; if (l.vp) vpNet += l.v; }
-  r.items.forEach(function (it) {
+  r.items.forEach(function (it, idx) {
     var v, detail;
     var unk = false, unc = false;
     if (it.key === 'other') {
@@ -542,11 +546,16 @@ function compute(r, usesOverride, countOverride) {
       if (it.manual) detail = 'valeur à toi';
       else if (finite(it.estimate) === null) { unc = true; uncounted.push(it.label || 'élément inconnu'); detail = 'non compté'; }
       else { unk = true; unknown.push(it.label || 'élément inconnu'); detail = 'estimation de Claude'; }
+    } else if (ADJ[it.key]) {
+      var aj = ADJ[it.key], ak = 'adj:' + it.key + ':' + idx, an = adjOverride && finite(adjOverride[ak]) !== null ? adjOverride[ak] : aj[0];
+      v = it.qty * aj[2] * an;
+      detail = fr(it.qty * aj[2]) + ' M€ × ' + fr(an) + ' ' + aj[1];
+      var adj = { k: ak, count: an, def: aj[0], unit: aj[1] };
     } else {
       v = it.qty * B[it.key][0];
       detail = fr(it.qty) + ' × ' + fr(B[it.key][0]);
     }
-    add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual,
+    add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
       vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null });
   });
   r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '' }); });
@@ -598,15 +607,16 @@ function compute(r, usesOverride, countOverride) {
     var g = eng.gain;
     c.gain1 = g;
     uses = finite(usesOverride) !== null ? usesOverride : tMid;
-    c.uses = uses; c.usesTest = uses !== tMid;
+    c.uses = uses; c.usesTest = uses !== tMid; c.usesDef = tMid;
     // La décote du prérequis ne touche que la partie immédiate hors PV, jamais l'action (sinon elle compte deux fois).
     var red = (val - vpNet) * rq.rate, valNow = val - red;
     c.redReq = red;
     function valueAt(u) { return valNow + g * Math.max(0, u); }
     c.valueAt = valueAt;
-    c.value = valueAt(tMid); c.valueRaw = val + g * tMid; c.gainUses = g * tMid;
+    // Session 7, point 231 : valeur, écart, jauge et verdict suivent le nombre d'utilisations choisi (4 par défaut, « ↺ 4 »).
+    c.value = valueAt(uses); c.valueRaw = val + g * uses; c.gainUses = g * uses;
     c.cost = Math.max(0, Math.round(c.value - 3));
-    if (withReq) c.reqCost = { value0: val + g * tMid, vp: vpNet, rate: rq.rate, eur: red, value1: c.value, cost: c.cost, extra: 'décote sur la partie immédiate seulement, action comptée ' + tMid + ' fois' };
+    if (withReq) c.reqCost = { value0: val + g * uses, vp: vpNet, rate: rq.rate, eur: red, value1: c.value, cost: c.cost, extra: 'décote sur la partie immédiate seulement, action comptée ' + uses + ' fois' };
     c.gainNeeded = Math.max(0, ((printed !== null ? printed + 3 : 0) - valNow) / tMid);
     if (printed !== null) {
       var price = printed + 3;
@@ -614,11 +624,10 @@ function compute(r, usesOverride, countOverride) {
       c.x = Math.max(0, Math.ceil(Math.max(0, price - valNow) / g));
       c.ecart = Math.round(c.value - price);
       c.verdict = ecartVerdict(c.ecart);
-      c.headline = 'Avec ' + plural(tMid, 'utilisation') + ' : valeur ' + Math.round(c.value) + ' M€ · prix réel ' + price + ' M€ · écart ' + fmtSigned(c.ecart) + ' M€. Rentable au bout de ' + plural(c.x, 'utilisation') + '.';
+      c.headline = 'Avec ' + plural(uses, 'utilisation') + ' : valeur ' + Math.round(c.value) + ' M€ · prix réel ' + price + ' M€ · écart ' + fmtSigned(c.ecart) + ' M€. Rentable au bout de ' + plural(c.x, 'utilisation') + '.';
       c.bilanAt = function (u) { return valueAt(u) - price; };
       c.net = c.bilanAt(uses);
       c.gained = gain + g * uses;
-      if (c.usesTest) { c.testValue = valueAt(uses); c.testEcart = Math.round(c.testValue - price); }
       if (uses < c.x) c.usesWarn = 'Avec ' + plural(uses, 'utilisation') + ', la carte n’est jamais rentable.';
       var cat = function (n) { return n < 0 ? 0 : n <= price * 0.5 ? 1 : 2; };
       c.netMinus = c.bilanAt(uses - 2); c.netPlus = c.bilanAt(uses + 2);
@@ -722,7 +731,7 @@ function applyCost(newCost) {
   if (typeof drawProject === 'function') drawProject();
   if (typeof saveToHistory === 'function') saveToHistory();
   st.result.cost = Math.round(newCost);
-  st.calc = compute(st.result, st.uses, st.count);
+  st.calc = compute(st.result, st.uses, st.count, st.adj);
   renderResult(st.result, st.calc, true);
   status('Coût changé en ' + Math.round(newCost) + ' sur la carte (Ctrl+Z pour annuler).');
 }
@@ -790,6 +799,7 @@ function displayLines(lines) {
     return { label: mergedLabel(e.g, q), v: v, detail: fr(Math.abs(q)) + ' × ' + fr(f.unit), key: f.key };
   });
 }
+function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 function stepHtml(lab, kind, val, d, extra) {
   return '<div class="eqp-step">' + lab + ' <button type="button" data-eqs="' + kind + '" data-d="-' + d + '" title="Moins">◀</button><b>' + esc(fr(val)) + '</b>' +
     '<button type="button" data-eqs="' + kind + '" data-d="' + d + '" title="Plus">▶</button>' + (extra || '') + '</div>';
@@ -813,7 +823,7 @@ function panelHtml(r, c, opt) {
     var val = c.mode === 'prelude' ? c.value : c.total;
     top.push(['Valeur', eur(val)], ['Valeur visée', eur(c.target)], ['Écart', sgn0(c.ecart) + ' M€']);
   } else if (r.cost != null && c.price !== undefined) {
-    top.push(['Valeur de la carte' + (c.mode === 'engine' ? ' (' + plural(c.target[1], 'utilisation') + ')' : ''), eur(c.value)],
+    top.push(['Valeur de la carte' + (c.mode === 'engine' ? ' (' + plural(c.uses, 'utilisation') + ')' : ''), eur(c.value)],
       ['Prix réel <span class="eqp-note">(' + r.cost + ' imprimés + 3 d’achat)</span>', eur(c.price)], ['Écart', sgn0(c.ecart) + ' M€']);
   } else if (c.mode === 'project' && c.adjusted !== undefined) top.push(['Valeur de la carte', eur(c.adjusted)]);
   if (top.length) h.push('<div class="eqp-top">' + top.map(function (t, i) { return '<div' + (i === 2 ? ' class="eqp-ecart"' : '') + '><span>' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join('') + '</div>');
@@ -842,6 +852,9 @@ function panelHtml(r, c, opt) {
       s += stepHtml('Ma valeur :', 'man', mv, 1, ' M€' + (l.manual ? ' <button type="button" data-man-del="' + esc(l.mk) + '" title="Retirer ma valeur">✕</button> <span class="eqp-why">✎ valeur à toi, gardée pour les prochaines cartes</span>' : '')).replace(/data-eqs="man"/g, 'data-eqs="man" data-mk="' + esc(l.mk) + '"');
     }
     if (opt.x != null && /\(X = /.test(l.label)) s += stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X : règle-la selon la carte.</span>');
+    // Session 7, point 231 : réductions de coût, valeur du titane / de l'acier, bonus des projets standards.
+    if (l.adj) s += stepHtml(esc(cap1(l.adj.unit)) + ' :', 'adj', l.adj.count, l.adj.def % 1 ? 0.5 : 1, (Math.abs(l.adj.count - l.adj.def) > 1e-9 ? ' <button type="button" data-eqs="adj-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.adj.def)) + '</button>' : '') +
+      ' <span class="eqp-why">Barème : ' + esc(fr(l.adj.def)) + '</span>').replace(/data-eqs="adj(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.adj.k) + '"'; });
     return s;
   }
   // Ce que rapporte la carte.
@@ -851,12 +864,13 @@ function panelHtml(r, c, opt) {
   var lineX = false;
   pos.forEach(function (l) { h.push(lineHtml2(l, 'p') + under(l)); tg += l.v; if (/\(X = /.test(l.label)) lineX = true; });
   if (r.engine && (c.mode === 'engine' || c.mode === 'corporation') && r.engine.gain > 0) {
-    var ev = c.mode === 'engine' ? c.gainUses : c.engineValue, nu = c.mode === 'engine' ? c.target[1] : c.uses;
-    h.push(lineHtml2({ label: (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev, detail: fr(r.engine.gain) + ' M€ × ' + plural(nu, 'utilisation') + (c.mode === 'engine' ? ' (cible du barème)' : '') }, 'p'));
+    var ev = c.mode === 'engine' ? c.gainUses : c.engineValue, nu = c.uses;
+    var uw = r.engine.kind === 'effect' ? 'déclenchement' : 'utilisation';
+    h.push(lineHtml2({ label: (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev, detail: fr(r.engine.gain) + ' M€ × ' + plural(nu, uw) + (c.mode === 'engine' && !c.usesTest ? ' (cible du barème)' : '') }, 'p'));
     if (c.mode === 'engine') {
-      // Point 169 : le curseur sert seulement à tester un autre nombre d'utilisations ; le verdict reste à la cible.
-      h.push(stepHtml('Tester avec :', 'uses', c.uses, 1, ' utilisations <span class="eqp-why">' + (opt.live ? '' : 'Claude estime ' + plural(r.engine.uses, 'utilisation') + '. ') + 'Le verdict reste calculé avec ' + c.target[1] + '.</span>'));
-      if (c.usesTest && c.testValue !== undefined) h.push('<div class="eqp-d">Test avec ' + plural(c.uses, 'utilisation') + ' : valeur ' + eur(c.testValue) + ', écart ' + sgn0(c.testEcart) + ' M€.</div>');
+      // Session 7, point 231 : le curseur change la valeur, l'écart, la jauge et le verdict ; « ↺ » revient à la cible du barème.
+      h.push(stepHtml(cap1(uw) + 's :', 'uses', c.uses, 1, (c.usesTest ? ' <button type="button" data-eqs="uses-reset" title="Revenir à la cible du barème">↺ ' + c.usesDef + '</button>' : '') +
+        ' <span class="eqp-why">' + (opt.live ? 'Cible du barème : ' + c.usesDef : 'Claude estime ' + plural(r.engine.uses, uw)) + '</span>'));
     } else h.push(stepHtml('Utilisations :', 'uses', c.uses, 1, ' <span class="eqp-why">Conseillé : ' + (opt.live ? TARGET.uses[0] + ' (cible du barème)' : r.engine.uses + ' (estimation de Claude)') + '</span>'));
     tg += ev;
   }
@@ -915,7 +929,7 @@ function propAction(p, r) {
     if (nc === null || nc === undefined || nc === r.cost || !E.applyCost) return null;
     return { lab: 'coût ' + Math.round(nc) + ' M€', run: function () {
       if (!E.applyCost(nc)) return false;
-      st.result.cost = Math.round(nc); st.calc = compute(st.result, st.uses, st.count); return true; } };
+      st.result.cost = Math.round(nc); st.calc = compute(st.result, st.uses, st.count, st.adj); return true; } };
   }
   var id = a.target && E.findKeyLayer ? E.findKeyLayer(a.target) : null;
   if (!id) return null;
@@ -944,7 +958,7 @@ function simHtml(o) {
 }
 function updateLive() {
   if (!st.result) return;
-  st.calc = compute(st.result, st.uses, st.count);
+  st.calc = compute(st.result, st.uses, st.count, st.adj);
   renderResult(st.result, st.calc, true);
 }
 function renderResult(r, c, keepScroll) {
@@ -1003,6 +1017,9 @@ function renderResult(r, c, keepScroll) {
       if (k === 'uses') st.uses = Math.max(0, Math.min(30, (st.calc.uses || 0) + d));
       else if (k === 'count') st.count = Math.max(0, Math.min(40, Math.round(((st.calc.count || 0) + d) * 2) / 2));
       else if (k === 'count-reset') st.count = null;
+      else if (k === 'uses-reset') st.uses = null;
+      else if (k === 'adj') { st.adj = st.adj || {}; var ak = b.getAttribute('data-mk'), al = (st.calc.lines || []).filter(function (x) { return x.adj && x.adj.k === ak; })[0]; st.adj[ak] = Math.max(0, (st.adj[ak] != null ? st.adj[ak] : al ? al.adj.count : 0) + d); }
+      else if (k === 'adj-reset') { if (st.adj) delete st.adj[b.getAttribute('data-mk')]; }
       else return;
       updateLive();
     };
@@ -1064,7 +1081,7 @@ function tagReqTableHtml() {
 }
 function baremeChanged() {
   loadBareme(); renderBareme();
-  if (st.result && $('eq-step-result').style.display !== 'none') { st.calc = compute(st.result, st.uses, st.count); renderResult(st.result, st.calc); }
+  if (st.result && $('eq-step-result').style.display !== 'none') { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); }
 }
 
 // Analyse de la carte en cours (fenêtre ouverte ou non : elle continue en arrière-plan si on la ferme).
@@ -1114,5 +1131,5 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
   startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
-  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.uses = null; st.count = null; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
+  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

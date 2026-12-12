@@ -79,25 +79,38 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
       _sbDragType = null;
     }
   }, false);
+  // Session 7, point 232 : la barre ◀ n ▶ de l'icône sélectionnée flotte au-dessus de la carte. La survoler pendant un
+  // glisser déclenchait « dragleave » : l'élément glissé était oublié et le dépôt suivant ignoré (l'icône revenait à gauche).
+  // On ne l'oublie plus qu'à la fin du glisser, et les barres flottantes laissent passer la souris pendant ce temps.
   canvas.addEventListener("dragleave", function() {
     if (window.TMErgo && TMErgo.hover) { TMErgo.hover = null; drawProject(); }
-    _sbDragIdx = null;
-    _sbDragType = null;
   }, false);
+  document.addEventListener("dragstart", function() { document.body.classList.add("sb-dragging"); }, true);
+  document.addEventListener("dragend", function() {
+    document.body.classList.remove("sb-dragging");
+    _sbDragIdx = null; _sbDragType = null;
+    if (window.TMErgo && TMErgo.hover) { TMErgo.hover = null; drawProject(); }
+  }, true);
 
-  // Drag depuis les boutons production et effect
-  document.getElementById("sb-prod-btn").addEventListener("click", function(e) { e.preventDefault(); addProduction(); });
-  document.getElementById("sb-prod-btn").addEventListener("dragstart", function(e) {
-    e.dataTransfer.setData("text/plain", "production");
-    e.dataTransfer.effectAllowed = "copy";
-    _sbDragType = "production";
-  });
-  document.getElementById("sb-effect-btn").addEventListener("click", function(e) { e.preventDefault(); addEffectBox(); });
-  document.getElementById("sb-effect-btn").addEventListener("dragstart", function(e) {
-    e.dataTransfer.setData("text/plain", "effect");
-    e.dataTransfer.effectAllowed = "copy";
-    _sbDragType = "effect";
-  });
+  // Session 7, point 236 : la « Boîte effet » est une vignette dans Divers (aperçu dessiné comme sur la carte).
+  var host = document.getElementById("misc");
+  if (host && !document.getElementById("sb-effect-btn")) {
+    var a = document.createElement("a"); a.href = "#"; a.id = "sb-effect-btn"; a.className = "sb-icon"; a.draggable = true;
+    a.title = "Boîte effet : fond gris dégradé des cartes à effet";
+    var cv = document.createElement("canvas"); cv.width = 76; cv.height = 76; cv.style.cssText = "width:38px;height:38px;border-radius:3px;";
+    drawEffect(cv.getContext("2d"), { x: 4, y: 16, width: 68, height: 44 });
+    var lbl = document.createElement("span"); lbl.innerText = "Boîte effet";
+    a.appendChild(cv); a.appendChild(lbl);
+    a.addEventListener("click", function(e) { e.preventDefault(); addEffectBox(); });
+    a.addEventListener("dragstart", function(e) {
+      e.dataTransfer.setData("text/plain", "effect");
+      e.dataTransfer.effectAllowed = "copy";
+      _sbDragType = "effect";
+    });
+    // À la fin de Divers, une fois les icônes du catalogue rangées.
+    host.appendChild(a);
+    window.addEventListener("load", function () { setTimeout(function () { host.appendChild(a); }, 50); });
+  }
 })();
 
 function getMousePos(event) {

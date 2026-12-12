@@ -148,10 +148,10 @@
     },
     {
      "calque": {
-      "_autoFull": "(Vous devez posséder 2 badges Science au maximum. Gagnez 1 chaleur.)",
-      "_autoText": "(Vous devez posséder 2 badges Science au maximum. Gagnez 1 chaleur.)",
+      "_autoFull": "(Nécessite 2 badges Science ou moins. Gagnez 1 chaleur.)",
+      "_autoText": "(Nécessite 2 badges Science ou moins. Gagnez 1 chaleur.)",
       "color": "#000000",
-      "data": "(Vous devez posséder 2 badges Science au maximum. Gagnez 1 chaleur.)",
+      "data": "(Nécessite 2 badges Science ou moins. Gagnez 1 chaleur.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -306,6 +306,7 @@
      "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 1",
        "id": "dragdropdiv12",
        "key": "heat",
@@ -376,7 +377,7 @@
       "requirement": {
        "amount": null,
        "kind": "max",
-       "label": "Vous devez posséder 2 badges Science au maximum",
+       "label": "Nécessite 2 badges Science ou moins",
        "tag": null
       },
       "scaling": null,
@@ -391,7 +392,7 @@
    "modele": "green_small_bottom",
    "textes": {
     "cost": "10",
-    "description": "(Vous devez posséder 2 badges Science au maximum. Gagnez 1 chaleur.)",
+    "description": "(Nécessite 2 badges Science ou moins. Gagnez 1 chaleur.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",
@@ -710,6 +711,7 @@
      "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 1",
        "id": "dragdropdiv12",
        "key": "heat",

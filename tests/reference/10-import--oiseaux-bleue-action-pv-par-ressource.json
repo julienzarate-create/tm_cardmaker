@@ -454,6 +454,7 @@
      "headline": "Avec 3 utilisations : valeur 24 M€ · prix réel 13 M€ · écart +11 M€. Rentable au bout de 1 utilisation.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv15",
        "key": "plants",
@@ -469,6 +470,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2,38",
        "id": "dragdropdiv16",
        "key": "plants",
@@ -484,6 +486,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 5",
        "id": "dragdropdiv22",
        "key": "animal",
@@ -535,6 +538,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 3,
+     "usesDef": 3,
      "usesRange": true,
      "usesTest": false,
      "value": 23.830357142857142,
@@ -625,6 +629,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

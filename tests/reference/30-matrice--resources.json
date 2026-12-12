@@ -10,7 +10,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
-     "_rowA": "umxj3ej6jplxgp",
+     "_rowA": "umxj3ej0btvmmj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18,22 +18,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej6jplxgp",
+      "k": "umxj3ej0btvmmj",
       "s": "L"
      },
-     "height": 80,
+     "height": 107,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 108,
-     "x": 263,
-     "y": 254
+     "width": 145,
+     "x": 236,
+     "y": 275
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 NT pour piocher une carte.)"
+     "(Action : Dépensez 1 NT pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -73,7 +73,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
-     "_rowA": "umxj3ej74pvbuf",
+     "_rowA": "umxj3ej0wufjtc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -81,18 +81,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej74pvbuf",
+      "k": "umxj3ej0wufjtc",
       "s": "R"
      },
-     "height": 56,
+     "height": 107,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 76,
-     "x": 451,
-     "y": 267
+     "width": 145,
+     "x": 450,
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -369,7 +369,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
-     "_rowA": "umxj3ej7pzneun",
+     "_rowA": "umxj3ej1hoigwv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -377,18 +377,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej7pzneun",
+      "k": "umxj3ej1hoigwv",
       "s": "L"
      },
-     "height": 80,
+     "height": 107,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 108,
-     "x": 296,
-     "y": 254
+     "width": 145,
+     "x": 278,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -430,7 +430,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
-     "_rowA": "umxj3ej8ag6vo2",
+     "_rowA": "umxj3ej22dpgnd",
      "_sm": {
       "g": "",
       "n": 1,
@@ -438,18 +438,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej8ag6vo2",
+      "k": "umxj3ej22dpgnd",
       "s": "R"
      },
-     "height": 56,
+     "height": 107,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 76,
-     "x": 417,
-     "y": 255
+     "width": 145,
+     "x": 401,
+     "y": 259
     },
     "description": "",
     "effets": [
@@ -720,7 +720,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Votre NT doit être de 1 ou moins.)",
+    "description": "(Nécessite un NT de 1 ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -731,7 +731,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Votre NT doit être de 1 ou moins",
+      "label": "Nécessite un NT de 1 ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -953,7 +953,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "animal",
-     "_rowA": "umxj3ejie9sl7f",
+     "_rowA": "umxj3ejc64kld3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -961,22 +961,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejie9sl7f",
+      "k": "umxj3ejc64kld3",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 animal de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 animal de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1016,7 +1016,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "animal",
-     "_rowA": "umxj3ejiz0oqf1",
+     "_rowA": "umxj3ejcrrobhs",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1024,18 +1024,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejiz0oqf1",
+      "k": "umxj3ejcrrobhs",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -1312,7 +1312,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "animal",
-     "_rowA": "umxj3ejjka091y",
+     "_rowA": "umxj3ejdcldgme",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1320,7 +1320,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejjka091y",
+      "k": "umxj3ejdcldgme",
       "s": "L"
      },
      "height": 80,
@@ -1373,7 +1373,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "animal",
-     "_rowA": "umxj3ejk5c0tmk",
+     "_rowA": "umxj3ejdxsyth1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1381,18 +1381,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejk5c0tmk",
+      "k": "umxj3ejdxsyth1",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -1648,7 +1648,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 animal au maximum.)",
+    "description": "(Nécessite 1 animal ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1659,7 +1659,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 animal au maximum",
+      "label": "Nécessite 1 animal ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -1881,7 +1881,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "asteroid",
-     "_rowA": "umxj3ek5qp4dp4",
+     "_rowA": "umxj3ejzib1fqr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1889,22 +1889,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek5qp4dp4",
+      "k": "umxj3ejzib1fqr",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 57,
-     "x": 318,
-     "y": 255
+     "width": 82,
+     "x": 267,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 astéroïde de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 astéroïde de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1944,7 +1944,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "asteroid",
-     "_rowA": "umxj3ek6bhnx5t",
+     "_rowA": "umxj3ek0349p2y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1952,18 +1952,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek6bhnx5t",
+      "k": "umxj3ek0349p2y",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 57,
-     "x": 461,
-     "y": 255
+     "width": 82,
+     "x": 481,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -2240,7 +2240,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "asteroid",
-     "_rowA": "umxj3ek6w7jqk6",
+     "_rowA": "umxj3ek0oibysq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2248,7 +2248,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek6w7jqk6",
+      "k": "umxj3ek0oibysq",
       "s": "L"
      },
      "height": 80,
@@ -2301,7 +2301,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "asteroid",
-     "_rowA": "umxj3ek7h86kxn",
+     "_rowA": "umxj3ek194848b",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2309,18 +2309,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek7h86kxn",
+      "k": "umxj3ek194848b",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 57,
-     "x": 427,
-     "y": 255
+     "width": 82,
+     "x": 432,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -2576,7 +2576,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 astéroïde au maximum.)",
+    "description": "(Nécessite 1 astéroïde ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2587,7 +2587,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 astéroïde au maximum",
+      "label": "Nécessite 1 astéroïde ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -2809,7 +2809,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card",
-     "_rowA": "umxj3ejck4kld3",
+     "_rowA": "umxj3ej6cpvbuf",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2817,22 +2817,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejck4kld3",
+      "k": "umxj3ej6cpvbuf",
       "s": "L"
      },
-     "height": 80,
+     "height": 106,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 289,
-     "y": 254
+     "width": 74,
+     "x": 271,
+     "y": 275
     },
     "description": "",
     "effets": [
-     "(Action : Défaussez une carte pour piocher une carte.)"
+     "(Action : Défaussez une carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2872,7 +2872,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card",
-     "_rowA": "umxj3ejd5robhs",
+     "_rowA": "umxj3ej6xzneun",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2880,22 +2880,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejd5robhs",
+      "k": "umxj3ej6xzneun",
       "s": "R"
      },
-     "height": 80,
+     "height": 106,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 494,
-     "y": 254
+     "width": 74,
+     "x": 485,
+     "y": 275
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour piocher une carte.)"
+     "(Action : Dépensez 1 M€ pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2946,7 +2946,7 @@
       "row": "pos"
      },
      "_sw": 131,
-     "_uid": "umxj3ejb03iwur",
+     "_uid": "umxj3ej4sl30el",
      "height": 104,
      "name": "",
      "obg": true,
@@ -3013,7 +3013,7 @@
      "x": 427,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Piochez une carte.)",
+    "description": "(Gagnez 1 acier. Piochez 1 carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3072,7 +3072,7 @@
      "x": 391,
      "y": 688
     },
-    "description": "(Placez une tuile Cité. Piochez une carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Piochez 1 carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3136,7 +3136,7 @@
      "x": 378,
      "y": 679
     },
-    "description": "(Piochez une carte.)",
+    "description": "(Piochez 1 carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3170,7 +3170,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card",
-     "_rowA": "umxj3ejdqldgme",
+     "_rowA": "umxj3ej7ig6vo2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3178,18 +3178,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejdqldgme",
+      "k": "umxj3ej7ig6vo2",
       "s": "L"
      },
-     "height": 80,
+     "height": 106,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 322,
-     "y": 254
+     "width": 74,
+     "x": 313,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -3231,7 +3231,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card",
-     "_rowA": "umxj3ejebsyth1",
+     "_rowA": "umxj3ej833iwur",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3239,22 +3239,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejebsyth1",
+      "k": "umxj3ej833iwur",
       "s": "R"
      },
-     "height": 56,
+     "height": 106,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 39,
+     "width": 74,
      "x": 436,
-     "y": 255
+     "y": 261
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, piochez une carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3360,7 +3360,7 @@
      "x": 413,
      "y": 643
     },
-    "description": "Piochez une carte.",
+    "description": "Piochez 1 carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3521,7 +3521,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 carte au maximum.)",
+    "description": "(Nécessite 1 carte ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3532,7 +3532,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 carte au maximum",
+      "label": "Nécessite 1 carte ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -3610,7 +3610,7 @@
      "x": 370,
      "y": 725
     },
-    "description": "(Piochez une carte.)",
+    "description": "(Piochez 1 carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3754,7 +3754,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_corp",
-     "_rowA": "umxj3elxwrl6no",
+     "_rowA": "umxj3em9kuefgc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3762,22 +3762,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elxwrl6no",
+      "k": "umxj3em9kuefgc",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 76,
-     "x": 309,
-     "y": 267
+     "width": 109,
+     "x": 254,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 card_corp pour piocher une carte.)"
+     "(Action : Dépensez 1 carte Corporation pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3790,7 +3790,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 card_corp → 1 carte",
+      "label": "action : 1 carte Corporation → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -3817,7 +3817,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_corp",
-     "_rowA": "umxj3elyhz0549",
+     "_rowA": "umxj3ema5qbxdl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3825,7 +3825,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elyhz0549",
+      "k": "umxj3ema5qbxdl",
       "s": "R"
      },
      "height": 80,
@@ -3836,11 +3836,11 @@
      "type": "block",
      "width": 109,
      "x": 468,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour gagner 1 card_corp.)"
+     "(Action : Dépensez 1 M€ pour piocher 1 carte Corporation.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3853,7 +3853,7 @@
        "corp_card"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 card_corp",
+      "label": "action : 1 M€ → 1 carte Corporation",
       "reasoning": "",
       "uses": 4
      },
@@ -3900,7 +3900,7 @@
      "x": 339,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 card_corp à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 carte Corporation à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3908,7 +3908,7 @@
       [
        "zero",
        0,
-       "− 1 card_corp (adversaire : 0, barème)"
+       "− 1 carte Corporation (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -3922,7 +3922,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 card_corp (adversaire : 0, barème)"
+      "− 1 carte Corporation (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -3956,7 +3956,7 @@
      "x": 410,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et 1 card_corp.)",
+    "description": "(Gagnez 1 acier. Piochez 1 carte Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3969,7 +3969,7 @@
       [
        "corp_card",
        1,
-       "1 card_corp"
+       "1 carte Corporation"
       ]
      ],
      "erreur": null,
@@ -4015,7 +4015,7 @@
      "x": 375,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 card_corp et 1 plante.)",
+    "description": "(Placez une tuile Cité. Piochez 1 carte Corporation. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4028,7 +4028,7 @@
       [
        "corp_card",
        1,
-       "1 card_corp"
+       "1 carte Corporation"
       ],
       [
        "plants",
@@ -4079,7 +4079,7 @@
      "x": 361,
      "y": 679
     },
-    "description": "(Gagnez 1 card_corp.)",
+    "description": "(Piochez 1 carte Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4087,7 +4087,7 @@
       [
        "corp_card",
        1,
-       "1 card_corp"
+       "1 carte Corporation"
       ]
      ],
      "erreur": null,
@@ -4113,7 +4113,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_corp",
-     "_rowA": "umxj3elz21dm52",
+     "_rowA": "umxj3emaqwjq4e",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4121,22 +4121,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elz21dm52",
+      "k": "umxj3emaqwjq4e",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 76,
-     "x": 332,
-     "y": 267
+     "width": 109,
+     "x": 296,
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 card_corp, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 carte Corporation, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4174,7 +4174,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_corp",
-     "_rowA": "umxj3elznkq2tm",
+     "_rowA": "umxj3embbql8no",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4182,22 +4182,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elznkq2tm",
+      "k": "umxj3embbql8no",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 74,
-     "x": 416,
-     "y": 255
+     "width": 109,
+     "x": 419,
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 card_corp.)"
+     "(Effet : Lorsque vous jouez un badge Science, piochez 1 carte Corporation.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4210,7 +4210,7 @@
        "corp_card"
       ],
       "kind": "effect",
-      "label": "effet : 1 card_corp",
+      "label": "effet : 1 carte Corporation",
       "reasoning": "",
       "uses": 4
      },
@@ -4255,7 +4255,7 @@
      "x": 245,
      "y": 679
     },
-    "description": "(Gagnez 3 card_corp.)",
+    "description": "(Piochez 3 cartes Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4263,7 +4263,7 @@
       [
        "corp_card",
        3,
-       "3 card_corp"
+       "3 cartes Corporation"
       ]
      ],
      "erreur": null,
@@ -4353,7 +4353,7 @@
      "x": 339,
      "y": 679
     },
-    "description": "(Perdez 1 card_corp.)",
+    "description": "(Perdez 1 carte Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4361,7 +4361,7 @@
       [
        "corp_card",
        -1,
-       "− 1 card_corp"
+       "− 1 carte Corporation"
       ]
      ],
      "erreur": null,
@@ -4405,7 +4405,7 @@
      "x": 658,
      "y": 916
     },
-    "description": "(1 PV par card_corp en votre possession.)",
+    "description": "(1 PV par carte Corporation en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4413,9 +4413,9 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par card_corp en votre possession",
+      "label": "1 PV par carte Corporation en votre possession",
       "perUnit": 5,
-      "unit": "card_corp",
+      "unit": "cartes Corporation",
       "why": "estimation par défaut"
      },
      "elements": [],
@@ -4458,7 +4458,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 card_corp au maximum.)",
+    "description": "(Nécessite 1 carte Corporation ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4469,7 +4469,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 card_corp au maximum",
+      "label": "Nécessite 1 carte Corporation ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -4502,7 +4502,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 card_corp.)",
+    "description": "(Nécessite que vous possédiez 2 cartes Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4513,7 +4513,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 card_corp",
+      "label": "Nécessite que vous possédiez 2 cartes Corporation",
       "tag": null
      },
      "valeur": 0,
@@ -4547,7 +4547,7 @@
      "x": 349,
      "y": 740
     },
-    "description": "(Gagnez 1 card_corp.)",
+    "description": "(Piochez 1 carte Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4555,7 +4555,7 @@
       [
        "corp_card",
        1,
-       "1 card_corp"
+       "1 carte Corporation"
       ]
      ],
      "erreur": null,
@@ -4600,7 +4600,7 @@
      "x": 324,
      "y": 677
     },
-    "description": "(Perdez 1 card_corp.)",
+    "description": "(Perdez 1 carte Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4608,7 +4608,7 @@
       [
        "corp_card",
        -1,
-       "− 1 card_corp"
+       "− 1 carte Corporation"
       ]
      ],
      "erreur": null,
@@ -4655,7 +4655,7 @@
      "x": 342,
      "y": 679
     },
-    "description": "(Gagnez X card_corp.)",
+    "description": "(Piochez X cartes Corporation.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4663,7 +4663,7 @@
       [
        "corp_card",
        3,
-       "X card_corp (X = 3)"
+       "X cartes Corporation (X = 3)"
       ]
      ],
      "erreur": null,
@@ -4691,7 +4691,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_prelude",
-     "_rowA": "umxj3em3qo1nza",
+     "_rowA": "umxj3emfezdplu",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4699,22 +4699,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3em3qo1nza",
+      "k": "umxj3emfezdplu",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 77,
-     "x": 308,
-     "y": 255
+     "width": 110,
+     "x": 253,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 card_prelude pour piocher une carte.)"
+     "(Action : Dépensez 1 carte Prélude pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4727,7 +4727,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 card_prelude → 1 carte",
+      "label": "action : 1 carte Prélude → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -4754,7 +4754,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_prelude",
-     "_rowA": "umxj3em4bgu8f6",
+     "_rowA": "umxj3emfzmctn5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4762,7 +4762,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3em4bgu8f6",
+      "k": "umxj3emfzmctn5",
       "s": "R"
      },
      "height": 80,
@@ -4777,7 +4777,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour gagner 1 card_prelude.)"
+     "(Action : Dépensez 1 M€ pour piocher 1 carte Prélude.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4790,7 +4790,7 @@
        "prelude_card"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 card_prelude",
+      "label": "action : 1 M€ → 1 carte Prélude",
       "reasoning": "",
       "uses": 4
      },
@@ -4837,7 +4837,7 @@
      "x": 339,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 card_prelude à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 carte Prélude à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4845,7 +4845,7 @@
       [
        "zero",
        0,
-       "− 1 card_prelude (adversaire : 0, barème)"
+       "− 1 carte Prélude (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -4859,7 +4859,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 card_prelude (adversaire : 0, barème)"
+      "− 1 carte Prélude (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -4893,7 +4893,7 @@
      "x": 410,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et 1 card_prelude.)",
+    "description": "(Gagnez 1 acier. Piochez 1 carte Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4906,7 +4906,7 @@
       [
        "prelude_card",
        1,
-       "1 card_prelude"
+       "1 carte Prélude"
       ]
      ],
      "erreur": null,
@@ -4952,7 +4952,7 @@
      "x": 374,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 card_prelude et 1 plante.)",
+    "description": "(Placez une tuile Cité. Piochez 1 carte Prélude. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4965,7 +4965,7 @@
       [
        "prelude_card",
        1,
-       "1 card_prelude"
+       "1 carte Prélude"
       ],
       [
        "plants",
@@ -5016,7 +5016,7 @@
      "x": 361,
      "y": 679
     },
-    "description": "(Gagnez 1 card_prelude.)",
+    "description": "(Piochez 1 carte Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5024,7 +5024,7 @@
       [
        "prelude_card",
        1,
-       "1 card_prelude"
+       "1 carte Prélude"
       ]
      ],
      "erreur": null,
@@ -5050,7 +5050,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_prelude",
-     "_rowA": "umxj3em4w9677f",
+     "_rowA": "umxj3emgks9631",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5058,22 +5058,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3em4w9677f",
+      "k": "umxj3emgks9631",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 77,
-     "x": 332,
-     "y": 255
+     "width": 110,
+     "x": 295,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 card_prelude, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 carte Prélude, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5111,7 +5111,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "card_prelude",
-     "_rowA": "umxj3em5hpykbl",
+     "_rowA": "umxj3emh51yqjz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5119,22 +5119,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3em5hpykbl",
+      "k": "umxj3emh51yqjz",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 74,
-     "x": 416,
-     "y": 255
+     "width": 110,
+     "x": 418,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 card_prelude.)"
+     "(Effet : Lorsque vous jouez un badge Science, piochez 1 carte Prélude.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5147,7 +5147,7 @@
        "prelude_card"
       ],
       "kind": "effect",
-      "label": "effet : 1 card_prelude",
+      "label": "effet : 1 carte Prélude",
       "reasoning": "",
       "uses": 4
      },
@@ -5192,7 +5192,7 @@
      "x": 244,
      "y": 679
     },
-    "description": "(Gagnez 3 card_prelude.)",
+    "description": "(Piochez 3 cartes Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5200,7 +5200,7 @@
       [
        "prelude_card",
        3,
-       "3 card_prelude"
+       "3 cartes Prélude"
       ]
      ],
      "erreur": null,
@@ -5290,7 +5290,7 @@
      "x": 339,
      "y": 679
     },
-    "description": "(Perdez 1 card_prelude.)",
+    "description": "(Perdez 1 carte Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5298,7 +5298,7 @@
       [
        "prelude_card",
        -1,
-       "− 1 card_prelude"
+       "− 1 carte Prélude"
       ]
      ],
      "erreur": null,
@@ -5342,7 +5342,7 @@
      "x": 658,
      "y": 916
     },
-    "description": "(1 PV par card_prelude en votre possession.)",
+    "description": "(1 PV par carte Prélude en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5350,9 +5350,9 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par card_prelude en votre possession",
+      "label": "1 PV par carte Prélude en votre possession",
       "perUnit": 5,
-      "unit": "card_prelude",
+      "unit": "cartes Prélude",
       "why": "estimation par défaut"
      },
      "elements": [],
@@ -5395,7 +5395,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 card_prelude au maximum.)",
+    "description": "(Nécessite 1 carte Prélude ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5406,7 +5406,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 card_prelude au maximum",
+      "label": "Nécessite 1 carte Prélude ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -5439,7 +5439,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 card_prelude.)",
+    "description": "(Nécessite que vous possédiez 2 cartes Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5450,7 +5450,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 card_prelude",
+      "label": "Nécessite que vous possédiez 2 cartes Prélude",
       "tag": null
      },
      "valeur": 0,
@@ -5484,7 +5484,7 @@
      "x": 349,
      "y": 740
     },
-    "description": "(Gagnez 1 card_prelude.)",
+    "description": "(Piochez 1 carte Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5492,7 +5492,7 @@
       [
        "prelude_card",
        1,
-       "1 card_prelude"
+       "1 carte Prélude"
       ]
      ],
      "erreur": null,
@@ -5537,7 +5537,7 @@
      "x": 324,
      "y": 677
     },
-    "description": "(Perdez 1 card_prelude.)",
+    "description": "(Perdez 1 carte Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5545,7 +5545,7 @@
       [
        "prelude_card",
        -1,
-       "− 1 card_prelude"
+       "− 1 carte Prélude"
       ]
      ],
      "erreur": null,
@@ -5592,7 +5592,7 @@
      "x": 341,
      "y": 679
     },
-    "description": "(Gagnez X card_prelude.)",
+    "description": "(Piochez X cartes Prélude.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5600,7 +5600,7 @@
       [
        "prelude_card",
        3,
-       "X card_prelude (X = 3)"
+       "X cartes Prélude (X = 3)"
       ]
      ],
      "erreur": null,
@@ -5628,7 +5628,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "cathedral",
-     "_rowA": "umxj3elgex5e4x",
+     "_rowA": "umxj3elm8jh7fb",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5636,22 +5636,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elgex5e4x",
+      "k": "umxj3elm8jh7fb",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 267
+     "width": 80,
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 Cathédrale pour piocher une carte.)"
+     "(Action : Dépensez 1 Cathédrale pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5691,7 +5691,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "cathedral",
-     "_rowA": "umxj3elgzy74ix",
+     "_rowA": "umxj3elmti2v4k",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5699,18 +5699,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elgzy74ix",
+      "k": "umxj3elmti2v4k",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -5987,7 +5987,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "cathedral",
-     "_rowA": "umxj3elhkkkha1",
+     "_rowA": "umxj3elneya3z3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5995,18 +5995,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elhkkkha1",
+      "k": "umxj3elneya3z3",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 342,
-     "y": 267
+     "width": 80,
+     "x": 310,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -6048,7 +6048,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "cathedral",
-     "_rowA": "umxj3eli5xaltp",
+     "_rowA": "umxj3elnzz9z4f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6056,18 +6056,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eli5xaltp",
+      "k": "umxj3elnzz9z4f",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -6332,7 +6332,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 Cathédrale au maximum.)",
+    "description": "(Nécessite 1 Cathédrale ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6343,7 +6343,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 Cathédrale au maximum",
+      "label": "Nécessite 1 Cathédrale ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -6565,7 +6565,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "data",
-     "_rowA": "umxj3ekhejfliq",
+     "_rowA": "umxj3ekn81n0p2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6573,22 +6573,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekhejfliq",
+      "k": "umxj3ekn81n0p2",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 donnée de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 donnée de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6628,7 +6628,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "data",
-     "_rowA": "umxj3ekhzngkf4",
+     "_rowA": "umxj3eknt2s4ae",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6636,18 +6636,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekhzngkf4",
+      "k": "umxj3eknt2s4ae",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -6924,7 +6924,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "data",
-     "_rowA": "umxj3ekikzk7re",
+     "_rowA": "umxj3ekoetq50r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6932,7 +6932,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekikzk7re",
+      "k": "umxj3ekoetq50r",
       "s": "L"
      },
      "height": 80,
@@ -6985,7 +6985,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "data",
-     "_rowA": "umxj3ekj5fc1pp",
+     "_rowA": "umxj3ekozz8fol",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6993,18 +6993,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekj5fc1pp",
+      "k": "umxj3ekozz8fol",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -7260,7 +7260,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 donnée au maximum.)",
+    "description": "(Nécessite 1 donnée ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7271,7 +7271,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 donnée au maximum",
+      "label": "Nécessite 1 donnée ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -7484,6 +7484,944 @@
     "prerequisTexte": null
    }
   },
+  "resources/diplomatie": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_rowA": "umxj3em3qo1nza",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3em3qo1nza",
+      "s": "L"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 268,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Retirez 1 ressource Diplomatie de cette carte pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 ressource Diplomatie → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_rowA": "umxj3em4bgu8f6",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3em4bgu8f6",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 482,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource Diplomatie sur cette carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 ressource Diplomatie",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 353,
+     "_ay": 733,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 122,
+     "height": 78,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 122,
+     "x": 353,
+     "y": 733
+    },
+    "description": "(Retirez jusqu’à 1 ressource Diplomatie à n’importe quel joueur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 ressource Diplomatie (adversaire : 0, barème)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 ressource Diplomatie (adversaire : 0, barème)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 424,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 78,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 424,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource Diplomatie sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 389,
+     "_ay": 701,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 78,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 389,
+     "y": 701
+    },
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource Diplomatie sur cette carte. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 ressource Diplomatie"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 375,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 78,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 375,
+     "y": 679
+    },
+    "description": "(Ajoutez 1 ressource Diplomatie sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_rowA": "umxj3em4w9677f",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3em4w9677f",
+      "s": "L"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 310,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous gagnez 1 ressource Diplomatie, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 4,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_rowA": "umxj3em5hpykbl",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3em5hpykbl",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 433,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource Diplomatie sur cette carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : 1 ressource Diplomatie",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 288,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 253,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 253,
+     "x": 288,
+     "y": 679
+    },
+    "description": "(Ajoutez 3 ressources Diplomatie sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 ressources Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 80,
+     "y": 300
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 353,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 122,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 122,
+     "x": 353,
+     "y": 679
+    },
+    "description": "(Retirez 1 ressource Diplomatie de cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 67,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 67,
+     "x": 658,
+     "y": 912
+    },
+    "description": "(1 PV par ressource Diplomatie sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 58,
+     "x": 265,
+     "y": 93
+    },
+    "description": "(Nécessite 1 ressource Diplomatie ou moins.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite 1 ressource Diplomatie ou moins",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 123,
+     "x": 202,
+     "y": 93
+    },
+    "description": "(Nécessite que vous possédiez 2 ressources Diplomatie.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous possédiez 2 ressources Diplomatie",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 92,
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 366,
+     "y": 740
+    },
+    "description": "(Ajoutez 1 ressource Diplomatie sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 144,
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 144,
+     "x": 340,
+     "y": 677
+    },
+    "description": "(Retirez 1 ressource Diplomatie de cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 ressource Diplomatie"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 356,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "diplomatie",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "_sw": 116,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 356,
+     "y": 679
+    },
+    "description": "(Ajoutez X ressources Diplomatie sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X ressources Diplomatie (X = 3)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
   "resources/disease": {
    "actionCout": {
     "badges": [],
@@ -7493,7 +8431,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "disease",
-     "_rowA": "umxj3ekywbdkmh",
+     "_rowA": "umxj3el4qd77vt",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7501,22 +8439,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekywbdkmh",
+      "k": "umxj3el4qd77vt",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 maladie de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 maladie de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7556,7 +8494,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "disease",
-     "_rowA": "umxj3ekzhj2x9r",
+     "_rowA": "umxj3el5bh2tt9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7564,18 +8502,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekzhj2x9r",
+      "k": "umxj3el5bh2tt9",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -7852,7 +8790,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "disease",
-     "_rowA": "umxj3el029i9mm",
+     "_rowA": "umxj3el5w9697y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7860,7 +8798,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el029i9mm",
+      "k": "umxj3el5w9697y",
       "s": "L"
      },
      "height": 80,
@@ -7913,7 +8851,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "disease",
-     "_rowA": "umxj3el0nejemg",
+     "_rowA": "umxj3el6hld5qs",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7921,18 +8859,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el0nejemg",
+      "k": "umxj3el6hld5qs",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -8188,7 +9126,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 maladie au maximum.)",
+    "description": "(Nécessite 1 maladie ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8199,7 +9137,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 maladie au maximum",
+      "label": "Nécessite 1 maladie ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -8432,19 +9370,19 @@
       "k": "umxj3els2b47sk",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 321,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 type de ressource différente pour piocher une carte.)"
+     "(Action : Dépensez 1 type de ressource différente pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8493,15 +9431,15 @@
       "k": "umxj3elsnkazka",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -8795,15 +9733,15 @@
       "k": "umxj3elt8oobrr",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 344,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -8856,15 +9794,15 @@
       "k": "umxj3eltt1sei1",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 256
+     "width": 80,
+     "x": 433,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -9135,7 +10073,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez au plus 1 types de ressources différentes.)",
+    "description": "(Nécessite 1 type de ressource ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9146,7 +10084,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que vous possédiez au plus 1 types de ressources différentes",
+      "label": "Nécessite 1 type de ressource ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -9368,7 +10306,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
-     "_rowA": "umxj3ekbktes27",
+     "_rowA": "umxj3ek5cp4dp4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9376,22 +10314,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekbktes27",
+      "k": "umxj3ek5cp4dp4",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 321,
-     "y": 255
+     "width": 75,
+     "x": 271,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 chasseur de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 chasseur de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9431,7 +10369,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
-     "_rowA": "umxj3ekc5p3j4l",
+     "_rowA": "umxj3ek5xhnx5t",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9439,18 +10377,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekc5p3j4l",
+      "k": "umxj3ek5xhnx5t",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 463,
-     "y": 255
+     "width": 75,
+     "x": 485,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -9727,7 +10665,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
-     "_rowA": "umxj3ekcqu7ymp",
+     "_rowA": "umxj3ek6i7jqk6",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9735,7 +10673,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekcqu7ymp",
+      "k": "umxj3ek6i7jqk6",
       "s": "L"
      },
      "height": 80,
@@ -9788,7 +10726,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
-     "_rowA": "umxj3ekdbegiy2",
+     "_rowA": "umxj3ek7386kxn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9796,18 +10734,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekdbegiy2",
+      "k": "umxj3ek7386kxn",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 429,
-     "y": 255
+     "width": 75,
+     "x": 436,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10063,7 +11001,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 chasseur au maximum.)",
+    "description": "(Nécessite 1 chasseur ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10074,7 +11012,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 chasseur au maximum",
+      "label": "Nécessite 1 chasseur ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -10296,7 +11234,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "floater",
-     "_rowA": "umxj3eju2za1hl",
+     "_rowA": "umxj3ejnu6xqjn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10304,22 +11242,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eju2za1hl",
+      "k": "umxj3ejnu6xqjn",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 flotteur de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 flotteur de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10359,7 +11297,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "floater",
-     "_rowA": "umxj3ejun3pgan",
+     "_rowA": "umxj3ejofvd7f5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10367,18 +11305,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejun3pgan",
+      "k": "umxj3ejofvd7f5",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10655,7 +11593,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "floater",
-     "_rowA": "umxj3ejv8x6a54",
+     "_rowA": "umxj3ejp0kyoux",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10663,7 +11601,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejv8x6a54",
+      "k": "umxj3ejp0kyoux",
       "s": "L"
      },
      "height": 80,
@@ -10716,7 +11654,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "floater",
-     "_rowA": "umxj3ejvtt08dj",
+     "_rowA": "umxj3ejplc4c6x",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10724,18 +11662,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejvtt08dj",
+      "k": "umxj3ejplc4c6x",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10991,7 +11929,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 flotteur au maximum.)",
+    "description": "(Nécessite 1 flotteur ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11002,7 +11940,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 flotteur au maximum",
+      "label": "Nécessite 1 flotteur ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -11224,7 +12162,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "graphene",
-     "_rowA": "umxj3el4qd77vt",
+     "_rowA": "umxj3elaklq7la",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11232,22 +12170,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el4qd77vt",
+      "k": "umxj3elaklq7la",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 graphène de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 graphène de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11287,7 +12225,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "graphene",
-     "_rowA": "umxj3el5bh2tt9",
+     "_rowA": "umxj3elb58chp5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11295,18 +12233,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el5bh2tt9",
+      "k": "umxj3elb58chp5",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -11583,7 +12521,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "graphene",
-     "_rowA": "umxj3el5w9697y",
+     "_rowA": "umxj3elbqdo9g8",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11591,7 +12529,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el5w9697y",
+      "k": "umxj3elbqdo9g8",
       "s": "L"
      },
      "height": 80,
@@ -11644,7 +12582,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "graphene",
-     "_rowA": "umxj3el6hld5qs",
+     "_rowA": "umxj3elcbf257l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11652,18 +12590,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3el6hld5qs",
+      "k": "umxj3elcbf257l",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -11919,7 +12857,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 graphène au maximum.)",
+    "description": "(Nécessite 1 graphène ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11930,7 +12868,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 graphène au maximum",
+      "label": "Nécessite 1 graphène ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -12170,12 +13108,12 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 277,
-     "y": 254
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 chaleur pour piocher une carte.)"
+     "(Action : Dépensez 1 chaleur pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12583,15 +13521,15 @@
       "k": "umxj3eiw826o8v",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -12856,7 +13794,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 chaleur au maximum.)",
+    "description": "(Nécessite 1 chaleur ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12867,7 +13805,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 chaleur au maximum",
+      "label": "Nécessite 1 chaleur ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -13093,7 +14031,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "hydroelectric",
-     "_rowA": "umxj3elaklq7la",
+     "_rowA": "umxj3elgex5e4x",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13101,22 +14039,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elaklq7la",
+      "k": "umxj3elgex5e4x",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 321,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 ressource hydroélectrique de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 ressource hydroélectrique de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13156,7 +14094,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "hydroelectric",
-     "_rowA": "umxj3elb58chp5",
+     "_rowA": "umxj3elgzy74ix",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13164,18 +14102,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elb58chp5",
+      "k": "umxj3elgzy74ix",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 459,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -13452,7 +14390,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "hydroelectric",
-     "_rowA": "umxj3elbqdo9g8",
+     "_rowA": "umxj3elhkkkha1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13460,18 +14398,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elbqdo9g8",
+      "k": "umxj3elhkkkha1",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 344,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -13513,7 +14451,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "hydroelectric",
-     "_rowA": "umxj3elcbf257l",
+     "_rowA": "umxj3eli5xaltp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13521,18 +14459,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elcbf257l",
+      "k": "umxj3eli5xaltp",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -13788,7 +14726,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 ressource hydroélectrique au maximum.)",
+    "description": "(Nécessite 1 ressource hydroélectrique ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13799,7 +14737,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 ressource hydroélectrique au maximum",
+      "label": "Nécessite 1 ressource hydroélectrique ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -14021,7 +14959,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "microbe",
-     "_rowA": "umxj3ejo86xqjn",
+     "_rowA": "umxj3eji09sl7f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14029,22 +14967,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejo86xqjn",
+      "k": "umxj3eji09sl7f",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 microbe de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 microbe de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14084,7 +15022,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "microbe",
-     "_rowA": "umxj3ejotvd7f5",
+     "_rowA": "umxj3ejil0oqf1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14092,18 +15030,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejotvd7f5",
+      "k": "umxj3ejil0oqf1",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -14380,7 +15318,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "microbe",
-     "_rowA": "umxj3ejpekyoux",
+     "_rowA": "umxj3ejj6a091y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14388,7 +15326,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejpekyoux",
+      "k": "umxj3ejj6a091y",
       "s": "L"
      },
      "height": 80,
@@ -14441,7 +15379,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "microbe",
-     "_rowA": "umxj3ejpzc4c6x",
+     "_rowA": "umxj3ejjrc0tmk",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14449,18 +15387,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejpzc4c6x",
+      "k": "umxj3ejjrc0tmk",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -14716,7 +15654,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 microbe au maximum.)",
+    "description": "(Nécessite 1 microbe ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14727,7 +15665,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 microbe au maximum",
+      "label": "Nécessite 1 microbe ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -14949,7 +15887,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "ore",
-     "_rowA": "umxj3ekt2dx0z5",
+     "_rowA": "umxj3ekywbdkmh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14957,22 +15895,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekt2dx0z5",
+      "k": "umxj3ekywbdkmh",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 55,
-     "x": 319,
-     "y": 255
+     "width": 79,
+     "x": 269,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 minerai de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 minerai de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15012,7 +15950,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "ore",
-     "_rowA": "umxj3ektna6zol",
+     "_rowA": "umxj3ekzhj2x9r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15020,18 +15958,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ektna6zol",
+      "k": "umxj3ekzhj2x9r",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 55,
-     "x": 462,
-     "y": 255
+     "width": 79,
+     "x": 483,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -15308,7 +16246,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "ore",
-     "_rowA": "umxj3eku8hmw9i",
+     "_rowA": "umxj3el029i9mm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15316,7 +16254,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eku8hmw9i",
+      "k": "umxj3el029i9mm",
       "s": "L"
      },
      "height": 80,
@@ -15369,7 +16307,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "ore",
-     "_rowA": "umxj3ekutu9vwm",
+     "_rowA": "umxj3el0nejemg",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15377,18 +16315,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekutu9vwm",
+      "k": "umxj3el0nejemg",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 55,
-     "x": 428,
-     "y": 255
+     "width": 79,
+     "x": 434,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -15644,7 +16582,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 minerai au maximum.)",
+    "description": "(Nécessite 1 minerai ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15655,7 +16593,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 minerai au maximum",
+      "label": "Nécessite 1 minerai ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -15895,12 +16833,12 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 277,
-     "y": 254
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 plante pour piocher une carte.)"
+     "(Action : Dépensez 1 plante pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16308,15 +17246,15 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -16581,7 +17519,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 plante au maximum.)",
+    "description": "(Nécessite 1 plante ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16592,7 +17530,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 plante au maximum",
+      "label": "Nécessite 1 plante ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -16836,12 +17774,12 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 277,
-     "y": 254
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 énergie pour piocher une carte.)"
+     "(Action : Dépensez 1 énergie pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17247,15 +18185,15 @@
       "k": "umxj3eiq09bmcr",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -17520,7 +18458,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 énergie au maximum.)",
+    "description": "(Nécessite 1 énergie ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17531,7 +18469,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 énergie au maximum",
+      "label": "Nécessite 1 énergie ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -17757,7 +18695,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "power_heat",
-     "_rowA": "umxj3ej0ptvmmj",
+     "_rowA": "umxj3ekhejfliq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17765,22 +18703,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej0ptvmmj",
+      "k": "umxj3ekhejfliq",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 énergie ou chaleur pour piocher une carte.)"
+     "(Action : Dépensez 1 énergie ou chaleur pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17818,7 +18756,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "power_heat",
-     "_rowA": "umxj3ej1aufjtc",
+     "_rowA": "umxj3ekhzngkf4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17826,18 +18764,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej1aufjtc",
+      "k": "umxj3ekhzngkf4",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -18114,7 +19052,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "power_heat",
-     "_rowA": "umxj3ej1voigwv",
+     "_rowA": "umxj3ekikzk7re",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18122,18 +19060,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej1voigwv",
+      "k": "umxj3ekikzk7re",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 342,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -18175,7 +19113,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "power_heat",
-     "_rowA": "umxj3ej2gdpgnd",
+     "_rowA": "umxj3ekj5fc1pp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18183,18 +19121,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej2gdpgnd",
+      "k": "umxj3ekj5fc1pp",
       "s": "R"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 426,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -18459,7 +19397,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 énergie ou chaleur au maximum.)",
+    "description": "(Nécessite 1 énergie ou chaleur ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18470,7 +19408,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 énergie ou chaleur au maximum",
+      "label": "Nécessite 1 énergie ou chaleur ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -18535,7 +19473,7 @@
      "_rx": 24,
      "_ry": 14,
      "_sm": {
-      "g": "pbmxj3eiyy0t3o",
+      "g": "pbmxj3ekfn5ihp",
       "n": 1,
       "neg": false,
       "psg": "",
@@ -18589,7 +19527,7 @@
      "_rx": 67,
      "_ry": 14,
      "_sm": {
-      "g": "pbmxj3eizjjcbq",
+      "g": "pbmxj3ekg84jo7",
       "n": 1,
       "neg": false,
       "psg": "-",
@@ -18696,7 +19634,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "radiation",
-     "_rowA": "umxj3ekn81n0p2",
+     "_rowA": "umxj3ekt2dx0z5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18704,22 +19642,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekn81n0p2",
+      "k": "umxj3ekt2dx0z5",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 radiation de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 radiation de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18759,7 +19697,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "radiation",
-     "_rowA": "umxj3eknt2s4ae",
+     "_rowA": "umxj3ektna6zol",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18767,18 +19705,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3eknt2s4ae",
+      "k": "umxj3ektna6zol",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -19055,7 +19993,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "radiation",
-     "_rowA": "umxj3ekoetq50r",
+     "_rowA": "umxj3eku8hmw9i",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19063,7 +20001,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekoetq50r",
+      "k": "umxj3eku8hmw9i",
       "s": "L"
      },
      "height": 80,
@@ -19116,7 +20054,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "radiation",
-     "_rowA": "umxj3ekozz8fol",
+     "_rowA": "umxj3ekutu9vwm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19124,18 +20062,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ekozz8fol",
+      "k": "umxj3ekutu9vwm",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -19391,7 +20329,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 radiation au maximum.)",
+    "description": "(Nécessite 1 radiation ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19402,7 +20340,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 radiation au maximum",
+      "label": "Nécessite 1 radiation ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -19615,6 +20553,944 @@
     "prerequisTexte": null
    }
   },
+  "resources/sauvegarde": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_rowA": "umxj3elxwrl6no",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3elxwrl6no",
+      "s": "L"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 268,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Retirez 1 ressource de Sauvegarde de cette carte pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 ressource de Sauvegarde → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_rowA": "umxj3elyhz0549",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3elyhz0549",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 482,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource de Sauvegarde sur cette carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 ressource de Sauvegarde",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 353,
+     "_ay": 733,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 122,
+     "height": 78,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 122,
+     "x": 353,
+     "y": 733
+    },
+    "description": "(Retirez jusqu’à 1 ressource de Sauvegarde à n’importe quel joueur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 ressource de Sauvegarde (adversaire : 0, barème)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 ressource de Sauvegarde (adversaire : 0, barème)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 424,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 78,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 424,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource de Sauvegarde sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 389,
+     "_ay": 701,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 78,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 389,
+     "y": 701
+    },
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource de Sauvegarde sur cette carte. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 ressource de Sauvegarde"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 375,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 78,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 375,
+     "y": 679
+    },
+    "description": "(Ajoutez 1 ressource de Sauvegarde sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_rowA": "umxj3elz21dm52",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3elz21dm52",
+      "s": "L"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 310,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous gagnez 1 ressource de Sauvegarde, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 4,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_rowA": "umxj3elznkq2tm",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3elznkq2tm",
+      "s": "R"
+     },
+     "height": 80,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 80,
+     "x": 433,
+     "y": 273
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource de Sauvegarde sur cette carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : 1 ressource de Sauvegarde",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 288,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 253,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 253,
+     "x": 288,
+     "y": 679
+    },
+    "description": "(Ajoutez 3 ressources de Sauvegarde sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "3 ressources de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 80,
+     "y": 300
+    },
+    "description": "",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 353,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 122,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 122,
+     "x": 353,
+     "y": 679
+    },
+    "description": "(Retirez 1 ressource de Sauvegarde de cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 67,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 67,
+     "x": 658,
+     "y": 912
+    },
+    "description": "(1 PV par ressource de Sauvegarde sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 58,
+     "x": 265,
+     "y": 93
+    },
+    "description": "(Nécessite 1 ressource de Sauvegarde ou moins.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite 1 ressource de Sauvegarde ou moins",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 58,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 123,
+     "x": 202,
+     "y": 93
+    },
+    "description": "(Nécessite que vous possédiez 2 ressources de Sauvegarde.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que vous possédiez 2 ressources de Sauvegarde",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 92,
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 92,
+     "x": 366,
+     "y": 740
+    },
+    "description": "(Ajoutez 1 ressource de Sauvegarde sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_defH": 92,
+     "_defW": 92,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 144,
+     "height": 92,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 144,
+     "x": 340,
+     "y": 677
+    },
+    "description": "(Retirez 1 ressource de Sauvegarde de cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "− 1 ressource de Sauvegarde"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 1,
+     "_auto": true,
+     "_ax": 356,
+     "_ay": 679,
+     "_defH": 78,
+     "_defW": 78,
+     "_hidePresetMenu": true,
+     "_resSrc": "sauvegarde",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "_sw": 116,
+     "height": 78,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages res_otherbg allpreset",
+     "type": "block",
+     "width": 116,
+     "x": 356,
+     "y": 679
+    },
+    "description": "(Ajoutez X ressources de Sauvegarde sur cette carte.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "X ressources de Sauvegarde (X = 3)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
   "resources/science": {
    "actionCout": {
     "badges": [],
@@ -19624,7 +21500,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "science",
-     "_rowA": "umxj3ejzwb1fqr",
+     "_rowA": "umxj3ejtoza1hl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19632,22 +21508,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejzwb1fqr",
+      "k": "umxj3ejtoza1hl",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 321,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 ressource Science de cette carte pour piocher une carte.)"
+     "(Action : Retirez 1 ressource Science de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -19687,7 +21563,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "science",
-     "_rowA": "umxj3ek0h49p2y",
+     "_rowA": "umxj3eju93pgan",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19695,18 +21571,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek0h49p2y",
+      "k": "umxj3eju93pgan",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -19983,7 +21859,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "science",
-     "_rowA": "umxj3ek12ibysq",
+     "_rowA": "umxj3ejuux6a54",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19991,18 +21867,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek12ibysq",
+      "k": "umxj3ejuux6a54",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 342,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -20044,7 +21920,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "science",
-     "_rowA": "umxj3ek1n4848b",
+     "_rowA": "umxj3ejvft08dj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20052,18 +21928,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek1n4848b",
+      "k": "umxj3ejvft08dj",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -20319,7 +22195,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 ressource Science au maximum.)",
+    "description": "(Nécessite 1 ressource Science ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20330,7 +22206,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 ressource Science au maximum",
+      "label": "Nécessite 1 ressource Science ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -20570,12 +22446,12 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 277,
-     "y": 254
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 acier pour piocher une carte.)"
+     "(Action : Dépensez 1 acier pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -20922,15 +22798,15 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 344,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -20983,15 +22859,15 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -21256,7 +23132,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 acier au maximum.)",
+    "description": "(Nécessite 1 acier ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21267,7 +23143,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 acier au maximum",
+      "label": "Nécessite 1 acier ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -21511,12 +23387,12 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 277,
-     "y": 254
+     "x": 268,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 titane pour piocher une carte.)"
+     "(Action : Dépensez 1 titane pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -21863,15 +23739,15 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 54,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
-     "x": 344,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -21924,15 +23800,15 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -22197,7 +24073,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 titane au maximum.)",
+    "description": "(Nécessite 1 titane ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22208,7 +24084,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 titane au maximum",
+      "label": "Nécessite 1 titane ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -22434,7 +24310,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "wild",
-     "_rowA": "umxj3elm8jh7fb",
+     "_rowA": "umxj3ekb6tes27",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22442,22 +24318,22 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elm8jh7fb",
+      "k": "umxj3ekb6tes27",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 319,
-     "y": 255
+     "width": 80,
+     "x": 268,
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 ressource standard pour piocher une carte.)"
+     "(Action : Dépensez 1 ressource standard pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -22497,7 +24373,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "wild",
-     "_rowA": "umxj3elmti2v4k",
+     "_rowA": "umxj3ekbrp3j4l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22505,18 +24381,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elmti2v4k",
+      "k": "umxj3ekbrp3j4l",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 461,
-     "y": 255
+     "width": 80,
+     "x": 482,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -22793,7 +24669,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "wild",
-     "_rowA": "umxj3elneya3z3",
+     "_rowA": "umxj3ekccu7ymp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22801,18 +24677,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elneya3z3",
+      "k": "umxj3ekccu7ymp",
       "s": "L"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 342,
-     "y": 255
+     "width": 80,
+     "x": 310,
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -22854,7 +24730,7 @@
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "wild",
-     "_rowA": "umxj3elnzz9z4f",
+     "_rowA": "umxj3ekcxegiy2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22862,18 +24738,18 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3elnzz9z4f",
+      "k": "umxj3ekcxegiy2",
       "s": "R"
      },
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 56,
-     "x": 427,
-     "y": 255
+     "width": 80,
+     "x": 433,
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -23138,7 +25014,7 @@
      "x": 265,
      "y": 93
     },
-    "description": "(Vous devez posséder 1 ressource standard au maximum.)",
+    "description": "(Nécessite 1 ressource standard ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23149,7 +25025,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez posséder 1 ressource standard au maximum",
+      "label": "Nécessite 1 ressource standard ou moins",
       "tag": null
      },
      "valeur": 0,

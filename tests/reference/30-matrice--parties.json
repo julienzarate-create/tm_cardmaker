@@ -20,17 +20,17 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 56,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 78,
-     "x": 308,
-     "y": 267
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 bureacrats pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -78,13 +78,13 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -337,17 +337,17 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 56,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 78,
-     "x": 331,
-     "y": 267
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 bureacrats, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -395,13 +395,13 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -824,17 +824,17 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 centrists pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -882,13 +882,13 @@
       "k": "umxj3eicezt1nn",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -1141,17 +1141,17 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 centrists, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1199,13 +1199,13 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -1628,17 +1628,17 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 empower pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1686,13 +1686,13 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -1945,17 +1945,17 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 empower, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2003,13 +2003,13 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -2245,7 +2245,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Le parti Empower doit être au pouvoir.)",
+    "description": "(Le parti Émancipateurs doit être au pouvoir.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2256,7 +2256,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Empower doit être au pouvoir",
+      "label": "Le parti Émancipateurs doit être au pouvoir",
       "tag": null
      },
      "valeur": 0,
@@ -2286,7 +2286,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Empower doit être au pouvoir.)",
+    "description": "(Le parti Émancipateurs doit être au pouvoir.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2297,7 +2297,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Empower doit être au pouvoir",
+      "label": "Le parti Émancipateurs doit être au pouvoir",
       "tag": null
      },
      "valeur": 0,
@@ -2432,17 +2432,17 @@
       "k": "umxj3eio9jtgin",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 greens pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2490,13 +2490,13 @@
       "k": "umxj3eiou6hy6h",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -2749,17 +2749,17 @@
       "k": "umxj3eipfjswsd",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 greens, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2807,13 +2807,13 @@
       "k": "umxj3eiq09bmcr",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -3236,17 +3236,17 @@
       "k": "umxj3eiuh5l9e4",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 kelvinists pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3294,13 +3294,13 @@
       "k": "umxj3eiv2tuw8m",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -3553,17 +3553,17 @@
       "k": "umxj3eivngt4q5",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 kelvinists, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3611,13 +3611,13 @@
       "k": "umxj3eiw826o8v",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -4040,17 +4040,17 @@
       "k": "umxj3ej0ptvmmj",
       "s": "L"
      },
-     "height": 56,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 78,
-     "x": 308,
-     "y": 267
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 mars_first pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4098,13 +4098,13 @@
       "k": "umxj3ej1aufjtc",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -4357,17 +4357,17 @@
       "k": "umxj3ej1voigwv",
       "s": "L"
      },
-     "height": 56,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 78,
-     "x": 331,
-     "y": 267
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 mars_first, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4415,13 +4415,13 @@
       "k": "umxj3ej2gdpgnd",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -4657,7 +4657,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Le parti Mars d’abord doit être au pouvoir.)",
+    "description": "(Le parti Priorité Mars doit être au pouvoir.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4668,7 +4668,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Mars d’abord doit être au pouvoir",
+      "label": "Le parti Priorité Mars doit être au pouvoir",
       "tag": null
      },
      "valeur": 0,
@@ -4698,7 +4698,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Mars d’abord doit être au pouvoir.)",
+    "description": "(Le parti Priorité Mars doit être au pouvoir.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4709,7 +4709,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Mars d’abord doit être au pouvoir",
+      "label": "Le parti Priorité Mars doit être au pouvoir",
       "tag": null
      },
      "valeur": 0,
@@ -4844,17 +4844,17 @@
       "k": "umxj3ej6xplxgp",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 populists pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4902,13 +4902,13 @@
       "k": "umxj3ej7ipvbuf",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -5161,17 +5161,17 @@
       "k": "umxj3ej83zneun",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 populists, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5219,13 +5219,13 @@
       "k": "umxj3ej8og6vo2",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -5648,17 +5648,17 @@
       "k": "umxj3ejd5g3swa",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 reds pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5706,13 +5706,13 @@
       "k": "umxj3ejdq4kld3",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -5965,17 +5965,17 @@
       "k": "umxj3ejebrobhs",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 reds, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6023,13 +6023,13 @@
       "k": "umxj3ejewldgme",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -6452,17 +6452,17 @@
       "k": "umxj3ejjd7rmx7",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 scientists pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6510,13 +6510,13 @@
       "k": "umxj3ejjy9sl7f",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -6769,17 +6769,17 @@
       "k": "umxj3ejkj0oqf1",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 scientists, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6827,13 +6827,13 @@
       "k": "umxj3ejl4a091y",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -7256,17 +7256,17 @@
       "k": "umxj3ejplyetg4",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 spome pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7314,13 +7314,13 @@
       "k": "umxj3ejq66xqjn",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -7573,17 +7573,17 @@
       "k": "umxj3ejqrvd7f5",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 spome, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7631,13 +7631,13 @@
       "k": "umxj3ejrckyoux",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -8060,17 +8060,17 @@
       "k": "umxj3ejvt4nndw",
       "s": "L"
      },
-     "height": 56,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 78,
-     "x": 308,
-     "y": 255
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 transhumanists pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8118,13 +8118,13 @@
       "k": "umxj3ejweza1hl",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -8377,17 +8377,17 @@
       "k": "umxj3ejwz3pgan",
       "s": "L"
      },
-     "height": 56,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 78,
-     "x": 331,
-     "y": 255
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 transhumanists, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8435,13 +8435,13 @@
       "k": "umxj3ejxkx6a54",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],
@@ -8864,17 +8864,17 @@
       "k": "umxj3ek21pk8kl",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 262,
-     "y": 254
+     "width": 162,
+     "x": 227,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 unity pour piocher une carte.)"
+     "(Action : Piochez 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8922,13 +8922,13 @@
       "k": "umxj3ek2mb1fqr",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 467,
-     "y": 254
+     "width": 162,
+     "x": 441,
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -9181,17 +9181,17 @@
       "k": "umxj3ek3749p2y",
       "s": "L"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 295,
-     "y": 254
+     "width": 162,
+     "x": 269,
+     "y": 270
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 unity, gagnez 1 M€.)"
+     "(Effet : Gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9239,13 +9239,13 @@
       "k": "umxj3ek3sibysq",
       "s": "R"
      },
-     "height": 80,
+     "height": 117,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 418,
-     "y": 254
+     "width": 162,
+     "x": 392,
+     "y": 270
     },
     "description": "",
     "effets": [],

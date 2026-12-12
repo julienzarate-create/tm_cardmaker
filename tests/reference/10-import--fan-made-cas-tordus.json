@@ -558,6 +558,7 @@
      "headline": "Valeur 32 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +15 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 5",
        "id": "dragdropdiv26",
        "key": "vp",
@@ -573,6 +574,7 @@
        "vp": true
       },
       {
+       "adj": null,
        "detail": "1 × 4",
        "id": "dragdropdiv11",
        "key": "special_tile",
@@ -588,6 +590,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv12",
        "key": "steel",
@@ -603,6 +606,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 14",
        "id": "dragdropdiv13",
        "key": "ocean",
@@ -618,6 +622,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "6 × 1",
        "id": "dragdropdiv16",
        "key": "megacredits",
@@ -633,6 +638,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 2",
        "id": "dragdropdiv18",
        "key": "card",
@@ -648,6 +654,7 @@
        "vp": false
       },
       {
+       "adj": null,
        "detail": "1 × 3,33",
        "id": "dragdropdiv21",
        "key": "microbe",
@@ -797,6 +804,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

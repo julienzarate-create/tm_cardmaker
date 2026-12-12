@@ -424,6 +424,7 @@
      "headline": "Valeur 4 M€ · prix réel 12 M€ (9 imprimés + 3 d’achat) · écart -8 M€.",
      "lines": [
       {
+       "adj": null,
        "detail": "1 × 3,33",
        "id": "dragdropdiv20",
        "key": "microbe",
@@ -544,6 +545,7 @@
    "Bleue",
    "Bleue, grand bas",
    "Bleue, grand haut",
+   "Bleue, haut moyen",
    "Rouge",
    "Rouge, petit bas",
    "Prélude",

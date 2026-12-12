@@ -17,19 +17,18 @@
    },
    {
     "calque": {
-     "_appliedPreset": "Vertical Card",
-     "element": "templates/blue_normal",
+     "element": "templates/blue_mid_top",
      "height": 1126,
      "locked": true,
-     "name": "Cadre : Carte Bleue",
-     "params": "allimages allpreset",
+     "name": "Cadre : Bleue Haut moyen",
+     "params": "allimages",
      "type": "block",
      "width": 826,
      "x": 0,
      "y": 0
     },
-    "id": "dragdropdiv1",
-    "nom": "Cadre : Carte Bleue"
+    "id": "dragdropdiv14",
+    "nom": "Cadre : Bleue Haut moyen"
    },
    {
     "calque": {
@@ -110,7 +109,7 @@
      "weight": "normal",
      "width": 150,
      "x": 413,
-     "y": 798
+     "y": 814
     },
     "id": "dragdropdiv5",
     "nom": "Fan made"
@@ -134,7 +133,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 936
+     "y": 952
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -145,9 +144,9 @@
      "color": "#000000",
      "data": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
-     "lineSpace": 0,
+     "lineSpace": 4,
      "locked": false,
      "name": "Texte d’effet",
      "params": "allimages color alltext allpreset",
@@ -157,7 +156,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 336
+     "y": 379
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -207,14 +206,14 @@
      "_appliedPreset": "Colon",
      "_uid": "umxj3ei32931ez",
      "element": "misc/colon",
-     "height": 33,
+     "height": 48,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 7,
-     "x": 393,
-     "y": 266
+     "width": 10,
+     "x": 383,
+     "y": 289
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -240,15 +239,15 @@
       "s": "L"
      },
      "element": "tags/space",
-     "height": 52,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 52,
-     "x": 329,
-     "y": 257
+     "width": 74,
+     "x": 291,
+     "y": 276
     },
     "id": "dragdropdiv12",
     "nom": "Espace"
@@ -274,15 +273,15 @@
       "s": "R"
      },
      "element": "misc/megacredit",
-     "height": 56,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 87,
-     "x": 412,
-     "y": 255
+     "width": 125,
+     "x": 411,
+     "y": 273
     },
     "id": "dragdropdiv13",
     "nom": "M€"
@@ -310,7 +309,7 @@
      "x": 642,
      "y": 67
     },
-    "id": "dragdropdiv14",
+    "id": "dragdropdiv15",
     "nom": "Espace"
    },
    {
@@ -336,7 +335,7 @@
      "x": 531,
      "y": 67
     },
-    "id": "dragdropdiv15",
+    "id": "dragdropdiv16",
     "nom": "Science"
    },
    {
@@ -345,7 +344,7 @@
      "_ar": 1,
      "_auto": true,
      "_ax": 332,
-     "_ay": 824,
+     "_ay": 840,
      "_defH": 78,
      "_defW": 78,
      "_hidePresetMenu": true,
@@ -366,9 +365,9 @@
      "type": "block",
      "width": 165,
      "x": 332,
-     "y": 824
+     "y": 840
     },
-    "id": "dragdropdiv16",
+    "id": "dragdropdiv17",
     "nom": "Titane"
    }
   ],
@@ -385,8 +384,9 @@
     "headline": "Avec 4 utilisations : valeur 20 M€ · prix réel 14 M€ · écart +6 M€. Rentable au bout de 1 utilisation.",
     "lines": [
      {
+      "adj": null,
       "detail": "2 × 3",
-      "id": "dragdropdiv16",
+      "id": "dragdropdiv17",
       "key": "titanium",
       "label": "2 titanes",
       "manual": false,
@@ -432,6 +432,7 @@
     "uncounted": [],
     "unknown": [],
     "uses": 4,
+    "usesDef": 4,
     "usesRange": true,
     "usesTest": false,
     "value": 20,
@@ -462,7 +463,7 @@
      },
      "items": [
       {
-       "id": "dragdropdiv16",
+       "id": "dragdropdiv17",
        "key": "titanium",
        "label": "2 titanes",
        "qty": 2
@@ -485,7 +486,7 @@
    "erreur": null,
    "zeros": []
   },
-  "modele": "blue_normal",
+  "modele": "blue_mid_top",
   "textes": {
    "cost": "11",
    "description": "(Gagnez 2 titanes.)",
@@ -499,7 +500,7 @@
     "Espace",
     "Science"
    ],
-   "template": "blue_normal",
+   "template": "blue_mid_top",
    "title": "CHANTIER ORBITAL",
    "titleId": "dragdropdiv4"
   }

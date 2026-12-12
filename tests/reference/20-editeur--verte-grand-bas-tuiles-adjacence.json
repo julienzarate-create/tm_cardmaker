@@ -433,6 +433,7 @@
     "headline": "Valeur 52 M€ · prix réel 21 M€ (18 imprimés + 3 d’achat) · écart +31 M€.",
     "lines": [
      {
+      "adj": null,
       "detail": "1 × 16",
       "id": "dragdropdiv9",
       "key": "city",
@@ -448,6 +449,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "1 × 4",
       "id": "dragdropdiv11",
       "key": "special_tile",
@@ -463,6 +465,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "1 × 2",
       "id": "dragdropdiv13",
       "key": "steel",
@@ -478,6 +481,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "2 × 14",
       "id": "dragdropdiv14",
       "key": "ocean",
@@ -493,6 +497,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "1 × 19",
       "id": "dragdropdiv15",
       "key": "greenery",
@@ -508,6 +513,7 @@
       "vp": false
      },
      {
+      "adj": null,
       "detail": "-1 × 10",
       "id": "dragdropdiv15",
       "key": "oxygen",

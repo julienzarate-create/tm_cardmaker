@@ -21,7 +21,7 @@ function lister(dossier) {
 // Lit js/catalogue.js hors du navigateur.
 function chargerCatalogue() {
   const code = fs.readFileSync(path.join(version.RACINE, 'js/catalogue.js'), 'utf8');
-  return new Function('LANG', code + '\nreturn { CATALOGUE: CATALOGUE, Catalogue: Catalogue, ANCIENS_NUMEROS: ANCIENS_NUMEROS, ANCIENNES_CLES: ANCIENNES_CLES };')('fr');
+  return new Function('LANG', code + '\nreturn { CATALOGUE: CATALOGUE, Catalogue: Catalogue, ANCIENS_NUMEROS: ANCIENS_NUMEROS, ANCIENNES_CLES: ANCIENNES_CLES, DOSSIERS_TEXTE: DOSSIERS_TEXTE };')('fr');
 }
 
 module.exports = [
@@ -29,7 +29,7 @@ module.exports = [
   { nom: 'catalogue-des-elements', noeud: async () => {
     const c = chargerCatalogue(), cles = c.CATALOGUE.map(f => f.putUnder + '/' + f.src);
     const fonds = new Set(c.CATALOGUE.filter(f => f.hidden).map(f => f.text));
-    const dossiers = new Set(c.CATALOGUE.filter(f => f.folderOwner).map(f => f.folderOwner));
+    const dossiers = new Set(c.CATALOGUE.filter(f => f.folderOwner).map(f => f.folderOwner).concat(Object.keys(c.DOSSIERS_TEXTE)));
     return {
       nombreDeFiches: cles.length,
       clesEnDouble: cles.filter((k, i) => cles.indexOf(k) !== i),

@@ -21,7 +21,7 @@ function saveHist(h) {
     if (i < 0) break; h.splice(i, 1);
   }
 }
-function status(msg, isErr) { var el = $('gen-status'); el.textContent = msg || ''; el.style.color = isErr ? '#ff8a7a' : ''; }
+function status(msg, isErr, spin) { var el = $('gen-status'); el.textContent = msg || ''; el.style.color = isErr ? '#ff8a7a' : ''; if (spin) el.insertAdjacentHTML('afterbegin', '<span class="as-spin"></span>'); }
 function renderStats() {
   var sh = S(), el = $('gen-stats'); if (!sh || !el) return;
   var s = sh.getStats();
@@ -157,7 +157,7 @@ function generate() {
   lsSet(sh.lsKey, key);
   var model = $('gen-model').value; lsSet(sh.lsModel, model);
   st.busy = true; $('gen-go').disabled = true; $('gen-cancel').style.display = '';
-  status('Claude invente la carte… (environ 20 à 60 secondes)');
+  status('Claude invente la carte… (environ 20 à 60 secondes)', false, true);
   st.abort = new AbortController();
   var signal = st.abort.signal;
   callClaude(key, model, signal).then(function (r) {
