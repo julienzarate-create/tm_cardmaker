@@ -536,6 +536,8 @@ var ADJ = { discount_all: [7.5, 'cartes concernées', 1], discount_space: [3.5, 
   discount_earth: [1, 'cartes Terre concernées', 1], sp_bonus: [4 / 3, 'projets standards payés', 3], titanium_value: [5, 'titanes dépensés', 1], steel_value: [5, 'aciers dépensés', 1] };
 function compute(r, usesOverride, countOverride, adjOverride) {
   var lines = [], unknown = [], uncounted = [], gain = 0, loss = 0, vpNet = 0;
+  // Point 6 (13 décembre) : valeur d'un PV réglable pour tester (5 par défaut, pas de 0,5, jamais gardée d'une carte à l'autre).
+  var vpU = adjOverride && finite(adjOverride.vp) !== null ? adjOverride.vp : B.vp[0];
   function add(l) { lines.push(l); if (l.v >= 0) gain += l.v; else loss -= l.v; if (l.vp) vpNet += l.v; }
   r.items.forEach(function (it, idx) {
     var v, detail;
@@ -552,22 +554,24 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       detail = fr(it.qty * aj[2]) + ' M€ × ' + fr(an) + ' ' + aj[1];
       var adj = { k: ak, count: an, def: aj[0], unit: aj[1] };
     } else {
-      v = it.qty * B[it.key][0];
-      detail = fr(it.qty) + ' × ' + fr(B[it.key][0]);
+      var unitV = it.key === 'vp' ? vpU : B[it.key][0];
+      v = it.qty * unitV;
+      detail = fr(it.qty) + ' × ' + fr(unitV);
     }
     add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
-      vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null });
+      vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null });
   });
   r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '' }); });
   var sc = r.scaling, count = 0;
   if (sc) {
     count = finite(countOverride) !== null ? countOverride : sc.count;
-    add({ label: sc.label || ('par ' + sc.unit), v: sc.perUnit * count, detail: fr(sc.perUnit) + ' × ' + fr(count) + ' ' + sc.unit, scaling: true });
+    var pu = sc.vp ? sc.perUnit * vpU / B.vp[0] : sc.perUnit;
+    add({ label: sc.label || ('par ' + sc.unit), v: pu * count, detail: fr(pu) + ' × ' + fr(count) + ' ' + sc.unit, scaling: true, vp: !!sc.vp });
   }
   var val = gain - loss;
   var rq = reqReduction(r.requirement);
   var c = { lines: lines, unknown: unknown, uncounted: uncounted, value: val, gain: gain, loss: loss, vp: vpNet, req: rq, reqLabel: (REQ[r.requirement.kind] || REQ.none)[1],
-    mode: 'project', count: count, scaling: sc };
+    mode: 'project', count: count, scaling: sc, vpUnit: vpU, vpDef: B.vp[0] };
   var printed = r.cost;
   c.paid = printed !== null ? printed + 3 + loss : null;
   var eng = r.engine && r.engine.gain > 0 ? r.engine : null;
@@ -699,7 +703,7 @@ function features(r) {
 var KIND_CODE = { automated: 'P', event: 'E', active: 'A', prelude: 'R', corporation: 'C' };
 // Session 4, point 136 : on ne compare qu'avec les extensions officielles en boîte (pas Underworld, Pathfinders, la Lune, Ares).
 var OFFICIAL_SETS = { 'Base': 1, 'Prélude': 1, 'Prélude 2': 1, 'Vénus': 1, 'Colonies': 1, 'Turmoil': 1, 'Promo': 1 };
-function similar(r) {
+function similar(r, nMax) {
   var db = (window.TM_OFFICIAL_CARDS || []).filter(function (c) { return OFFICIAL_SETS[c.m]; });
   var f = features(r), fk = Object.keys(f), code = KIND_CODE[r.kind];
   if (!fk.length) return [];
@@ -711,7 +715,7 @@ function similar(r) {
     if (c.k === code) score += 0.1;
     if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
     return { c: c, s: score, inter: inter };
-  }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
+  }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, nMax || 3);
 }
 
 // ---------- Appliquer un nouveau coût ----------
@@ -839,11 +843,18 @@ function panelHtml(r, c, opt) {
   if (ra) h.push('<div class="eqp-banner eqp-alert">⚠️ ' + esc(ra) + '</div>');
   if (opt.ask) h.push(opt.ask);
   var L = displayLines(c.lines), pos = L.filter(function (l) { return l.v > 0 || (l.v === 0 && !(l.qty < 0)); }), neg = L.filter(function (l) { return l.v < 0 || (l.v === 0 && l.qty < 0); });
+  var vpShown = false;
   function under(l) {
     var s = '';
+    // Point 6 (13 décembre) : sous la ligne des PV, la valeur d'un PV se règle (± 0,5) pour tester ; elle revient à 5 sur une autre carte.
+    if (!vpShown && (l.key === 'vp' || (l.scaling && l.vp)) && c.vpUnit !== undefined) {
+      vpShown = true;
+      s += stepHtml('Valeur d’un PV :', 'vpv', c.vpUnit, 0.5, ' M€' + (Math.abs(c.vpUnit - c.vpDef) > 1e-9 ? ' <button type="button" data-eqs="vpv-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(c.vpDef)) + '</button>' : '')) +
+        '<div class="eqp-d">Les cartes officielles donnent en général 4 à 5 M€ par PV (médiane 4,5 sur les cartes sans prérequis).</div>';
+    }
     if (l.scaling && r.scaling) {
       var rec = r.scaling.count, why = r.scaling.why || (opt.live ? '' : 'estimation de Claude');
-      s += stepHtml(esc(r.scaling.unit || 'unités') + ' comptés :', 'count', c.count, 0.5,
+      s += stepHtml('Nombre de ' + esc(r.scaling.unit || 'unités') + ' :', 'count', c.count, 0.5,
         ' <span class="eqp-why">Conseillé : ' + esc(fr(rec)) + (why ? ' (' + esc(why) + ')' : '') + (c.count !== rec ? ' <button type="button" data-eqs="count-reset">↺ conseillé</button>' : '') + '</span>');
       if (c.breakEven !== undefined) s += '<div class="eqp-d">' + (c.breakEven === null ? 'Jamais rentable, même avec 40 ' + esc(r.scaling.unit) + '.' : 'Rentable à partir de ' + c.breakEven + ' ' + esc(r.scaling.unit) + '.') + '</div>';
     }
@@ -1020,6 +1031,8 @@ function renderResult(r, c, keepScroll) {
       else if (k === 'uses-reset') st.uses = null;
       else if (k === 'adj') { st.adj = st.adj || {}; var ak = b.getAttribute('data-mk'), al = (st.calc.lines || []).filter(function (x) { return x.adj && x.adj.k === ak; })[0]; st.adj[ak] = Math.max(0, (st.adj[ak] != null ? st.adj[ak] : al ? al.adj.count : 0) + d); }
       else if (k === 'adj-reset') { if (st.adj) delete st.adj[b.getAttribute('data-mk')]; }
+      else if (k === 'vpv') { st.adj = st.adj || {}; st.adj.vp = Math.max(0, Math.min(20, (st.adj.vp != null ? st.adj.vp : st.calc.vpUnit) + d)); }
+      else if (k === 'vpv-reset') { if (st.adj) delete st.adj.vp; }
       else return;
       updateLive();
     };

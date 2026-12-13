@@ -160,6 +160,7 @@
     },
     {
      "calque": {
+      "_align": "center",
       "color": "#000000",
       "data": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
       "font": "Pagella",
@@ -456,7 +457,9 @@
       "ok",
       "Équilibre parfait"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

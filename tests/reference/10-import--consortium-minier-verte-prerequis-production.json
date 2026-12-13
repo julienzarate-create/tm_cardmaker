@@ -166,7 +166,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 831
+      "y": 845
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -256,23 +256,23 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 118,
+      "_ah": 132,
       "_auto": true,
-      "_aw": 283,
-      "_ax": 273,
+      "_aw": 267,
+      "_ax": 281,
       "_ay": 679,
       "_deco": [
        {
-        "cy": 59,
+        "cy": 66,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
-        "x": 29.41999999999996
+        "x": 21.600000000000023
        }
       ],
       "_geo": [
        {
-        "cy": 59,
+        "cy": 66,
         "h": 78,
         "items": [
          "dragdropdiv14",
@@ -285,15 +285,15 @@
       ],
       "_nLines": 1,
       "_nNeg": 1,
-      "_px": 273,
+      "_px": 281,
       "_py": 679,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
-      "height": 118,
+      "height": 132,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 283,
-      "x": 273,
+      "width": 267,
+      "x": 281,
       "y": 679
      },
      "id": "dragdropdiv13",
@@ -307,8 +307,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "titanium",
-      "_rx": 79,
-      "_ry": 20,
+      "_rx": 71,
+      "_ry": 27,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 1,
@@ -326,7 +326,7 @@
       "type": "block",
       "width": 78,
       "x": 352,
-      "y": 699
+      "y": 706
      },
      "id": "dragdropdiv14",
      "nom": "Titane"
@@ -339,8 +339,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "titanium",
-      "_rx": 176,
-      "_ry": 20,
+      "_rx": 168,
+      "_ry": 27,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "ln": 0,
@@ -359,7 +359,7 @@
       "type": "block",
       "width": 78,
       "x": 449,
-      "y": 699
+      "y": 706
      },
      "id": "dragdropdiv15",
      "nom": "Titane"
@@ -483,7 +483,9 @@
       "bad",
       "Trop chère"
      ],
-     "vp": 5
+     "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

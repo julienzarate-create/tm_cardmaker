@@ -277,23 +277,23 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 106,
+      "_ah": 120,
       "_auto": true,
-      "_aw": 346,
-      "_ax": 179,
-      "_ay": 637,
+      "_aw": 330,
+      "_ax": 187,
+      "_ay": 630,
       "_deco": [
        {
-        "cy": 53,
+        "cy": 60,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
-        "x": 23.41999999999996
+        "x": 15.600000000000023
        }
       ],
       "_geo": [
        {
-        "cy": 53,
+        "cy": 60,
         "h": 78,
         "items": [
          "dragdropdiv15",
@@ -306,16 +306,16 @@
       ],
       "_nLines": 1,
       "_nNeg": 1,
-      "_px": 179,
-      "_py": 637,
+      "_px": 187,
+      "_py": 630,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
-      "height": 106,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 346,
-      "x": 179,
-      "y": 637
+      "width": 330,
+      "x": 187,
+      "y": 630
      },
      "id": "dragdropdiv14",
      "nom": "Production"
@@ -328,8 +328,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "power",
-      "_rx": 67,
-      "_ry": 14,
+      "_rx": 59,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 2,
@@ -359,8 +359,8 @@
       "_auto": false,
       "_inReq": false,
       "_miscReqSrc": "megacredit",
-      "_rx": 245,
-      "_ry": 14,
+      "_rx": 237,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "ln": 0,
@@ -389,7 +389,7 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.8665254237288136,
       "_auto": true,
-      "_ax": 545,
+      "_ax": 537,
       "_ay": 629,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
@@ -412,7 +412,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 545,
+      "x": 537,
       "y": 629
      },
      "id": "dragdropdiv18",
@@ -521,7 +521,9 @@
       "bad",
       "Trop chère"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

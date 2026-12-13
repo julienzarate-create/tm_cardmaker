@@ -101,6 +101,26 @@ const S = [
     return T.etat();
   } },
   // Session 7, points 245-246 : pastille « 1 » qui devient « 1/ », et production dans la pastille (« 1 / 2 [plante] »).
+  // Points 2, 7 et 10 (13 décembre) : alignement de la description, production par cité (compteur conseillé 2,5),
+  // case « Auto » du prix (le coût suit le prix conseillé, se décoche quand on change le coût à la main).
+  { nom: 'alignement-production-par-cite-prix-auto', image: true, page: async () => {
+    await T.demarrer('green_normal');
+    const b = T.deposerBoite('production', 300, 760); const e = T.dansBoite(b, 'resources/power'); T.deselectionner();
+    T.dansBoite(b, 'tiles/city'); T.deselectionner(); T.clic('tags/power');
+    T.habiller(15, 'Économies d’énergie', 'Chaque ville compte');
+    const d = TMErgo.roles().description, avant = aLayers[d].justify;
+    TMErgo.setAlign(d, 'right'); drawProject();
+    const droite = { justify: aLayers[d].justify, x: aLayers[d].x };
+    const r = TMErgo.balanceInput().r;
+    const cout = () => T.ids().map(i => aLayers[i]).filter(l => l.type === 'text' && /^\s*\d+\s*$/.test(String(l.data))).map(l => l.data)[0];
+    aLayers.dragdropdiv0._autoCost = true; saveToHistory();
+    const auto1 = cout();
+    TMErgo.changeN(e, 1); saveToHistory();
+    const auto2 = cout();
+    TMErgo.applyCost(30);
+    const manuel = { cout: cout(), auto: !!aLayers.dragdropdiv0._autoCost };
+    return { avant, droite, echelle: r.scaling && { unit: r.scaling.unit, count: r.scaling.count, why: r.scaling.why }, auto1, auto2, manuel, etat: T.etat() };
+  } },
   { nom: 'verte-pv-par-production', page: async () => {
     await T.demarrer('green_normal', { vp: true });
     const v = T.ids().map(function (i) { return aLayers[i]; }).filter(function (l) { return l.type === 'block' && blockList[l.iNum].putUnder === 'VPs' && blockList[l.iNum].src !== 'blank'; })[0];

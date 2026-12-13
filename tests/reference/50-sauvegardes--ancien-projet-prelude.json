@@ -292,7 +292,9 @@
       "bad",
       "Prélude faible"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

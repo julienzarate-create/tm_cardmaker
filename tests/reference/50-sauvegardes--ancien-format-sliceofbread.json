@@ -1434,7 +1434,9 @@
      "unknown": [],
      "uses": 0,
      "value": -25,
-     "vp": -25
+     "vp": -25,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

@@ -23,6 +23,12 @@ async function fausseApi(page, reponses) {
     const rq = route.request(), h = rq.headers(), garde = {};
     ['content-type', 'x-api-key', 'anthropic-version', 'anthropic-dangerous-direct-browser-access', 'authorization'].forEach(k => { if (h[k] !== undefined) garde[k] = h[k]; });
     let corps = rq.postData(); try { corps = alleger(JSON.parse(corps)); } catch (e) {}
+    // Formulaire multipart (retouche d'image, Atelier d'images) : champs texte gardés, fichiers remplacés par leur nom.
+    if (/^multipart\//.test(h['content-type'] || '')) {
+      const brut = (rq.postDataBuffer() || Buffer.alloc(0)).toString('latin1'), champs = {};
+      brut.replace(/name="([^"]+)"(; filename="([^"]*)")?\r\n(?:Content-Type: [^\r]*\r\n)?\r\n([\s\S]*?)\r\n--/g, (m, nom, f, fichier, val) => { champs[nom] = f ? '(fichier ' + fichier + ')' : Buffer.from(val, 'latin1').toString('utf8'); return m; });
+      corps = champs; garde['content-type'] = 'multipart/form-data';
+    }
     requetes.push({ methode: rq.method(), adresse: rq.url(), entetes: garde, corps: corps });
     const r = reponses[Math.min(n++, reponses.length - 1)];
     await route.fulfill({ status: r.status || 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(r.body) });
@@ -183,6 +189,32 @@ module.exports = [
     const panneau = await texte(page, '#as-wri');
     await page.click('[data-use="1"]'); await page.waitForTimeout(600);
     return { requetes, panneau, etat: await page.evaluate(() => T.etat()) };
+  } },
+  // Point 15 (13 décembre) : Atelier d'images : « Surprends-moi » sur le message, génération, retouches cumulables, historique.
+  { nom: 'atelier-images', image: true, noeud: async (page) => {
+    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 450; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#b5371f'; x.fillRect(0, 0, 450, 300); x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(225, 150, 70, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
+    const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Message ' + i, prompt: 'A scene suggesting the effect, number ' + i })) };
+    const requetes = await fausseApi(page, [claude(idees), { body: { data: [{ b64_json: png }] } }]);
+    await page.evaluate(async () => {
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
+      await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre');
+      TMAssist.setTab('wri');
+    });
+    await page.click('#as-atelier'); await visible(page, '#atl-overlay .modal');
+    await page.click('[data-sur="msg"]'); await page.waitForFunction(() => TMAtelier.state.msg >= 0, null, { timeout: 8000 });
+    await page.click('[data-ch="plan"][data-v="medium"]'); await page.click('[data-ch="light"][data-v="dusk"]');
+    const gauche = await texte(page, '#atl-left');
+    await page.click('#atl-gen1'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    await page.click('[data-ret="marge"]'); await page.click('[data-ret="clair"]');
+    const opposeeBloquee = await page.evaluate(() => document.querySelector('[data-ret="sombre"]').disabled);
+    await page.fill('#atl-free', 'ajoute un rover au loin');
+    const bouton = await texte(page, '#atl-apply');
+    await page.click('#atl-apply'); await page.waitForFunction(() => /Retouche prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    await page.waitForTimeout(300);
+    const apres = { historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), cases: await page.evaluate(() => document.querySelectorAll('[data-ret]:checked').length) };
+    await page.click('#atl-use'); await page.waitForTimeout(600);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    return { requetes, gauche, opposeeBloquee, bouton, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
   { nom: 'ecriture-sans-cle-et-parametres-cles', noeud: async (page) => {
     const requetes = await fausseApi(page, [erreur(500, 'x')]);

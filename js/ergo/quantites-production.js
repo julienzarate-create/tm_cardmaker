@@ -113,6 +113,9 @@ function smImg(putUnder, s) {
 var MC_X = ["X", "2X", "X+2", "?", "-X"];
 // Signes « − » / « + » : dessinés comme les images officielles (barre de 1/6 de leur largeur), 40 % d'une ressource (point 42).
 var SIGN_F = 0.4, SIGN_GAP = 0.16;
+// Points 1 et 8 (13 décembre) : boîte serrée autour des icônes (marge 20 % d'une icône sur les côtés, 27 % en haut et
+// en bas) ; une tuile hexagonale y fait la hauteur de la boîte, soit 1,54 × une ressource (cartes officielles).
+var PROD_PADX = 0.2, PROD_PADY = 0.27, PROD_TILE_F = 1 + 2 * PROD_PADY;
 function drawSign(ctx, s, x, cy, w) {
   var t = Math.max(2, w / 6);
   ctx.save(); ctx.fillStyle = "#000000";
@@ -251,7 +254,8 @@ function smParts(l, h) {
     // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
     var ds = l._inReq ? h * 0.5 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
-    // Session 7, point 246 : dans la pastille PV, le N de « 1/N » a le style du « 1 » (contour jaune), un peu plus petit.
+    // Session 7, point 246 : dans la pastille PV, le N de « 1/N », un peu plus petit que le « 1 ».
+    // Point 3 (13 décembre) : chiffre noir simple, sans contour jaune (comme le coût en M€).
     if (l._inVP) { ds = (src(l) === "card" ? h * 0.8 : h) * 1.15; dw = protoW(String(n), ds) + ds * 0.16; parts.push({ k: "txt", s: String(n), x: x + ds * 0.08, w: dw, size: ds, vpd: true }); x += dw + gap * 0.5; }
     else { parts.push({ k: "txt", s: String(n), x: x, w: dw, size: ds }); x += dw + gap * 0.7; }
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
@@ -337,12 +341,6 @@ function drawTrRef(ctx, kind, x, y, w, h) {
   ctx.restore();
 }
 // Contour du chiffre des PV (orange puis jaune, comme le « 1 » de la pastille) ; le remplissage noir vient après.
-function vpDigitOutline(ctx, txt, x, y, fs) {
-  ctx.save(); ctx.lineJoin = "round";
-  ctx.strokeStyle = "#e8771c"; ctx.lineWidth = Math.max(2, fs * 0.17); ctx.strokeText(txt, x, y);
-  ctx.strokeStyle = "#ffe23a"; ctx.lineWidth = Math.max(1, fs * 0.09); ctx.strokeText(txt, x, y);
-  ctx.restore();
-}
 E.drawSmart = function (ctx, l, img) {
   if (!needsSmartDraw(l)) return false;
   var h = Number(l.height) || 1, P = smParts(l, h), s = P.w > 0 ? (Number(l.width) || P.w) / P.w : 1;
@@ -365,7 +363,7 @@ E.drawSmart = function (ctx, l, img) {
       drawSub(ctx, p.sub, x, y0 + p.y * s, w);
     } else if (p.k === "subslash") {   // « ou » entre deux symboles : petit « / » fin
       var bsl = smImg("misc", "bar"), sh0 = p.h * s * 0.8, sy0 = y0 + p.y * s + p.h * s * 0.1;
-      if (bsl) { var sw0 = sh0 * bsl.naturalWidth / bsl.naturalHeight * 0.65; ctx.drawImage(bsl, x + (w - sw0) / 2, sy0, sw0, sh0); }
+      if (bsl) { var sw0 = sh0 * SLASH_AR; ctx.drawImage(bsl, x + (w - sw0) / 2, sy0, sw0, sh0); }
     } else if (p.k === "le") {   // « ≤ » du coût « ou moins » (point 52)
       // Dessiné (chevron + barre) comme sur l'aperçu validé : la police Prototype n'a pas ce signe.
       var sh = p.h * s * 0.5, x1 = x + w, xm = x1 - sh * 0.75, ym = y0 + p.y * s + p.h * s / 2;
@@ -384,7 +382,6 @@ E.drawSmart = function (ctx, l, img) {
       ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
       ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
       ctx.textAlign = p.k === "in" ? "center" : "left";
-      if (p.vpd) { vpDigitOutline(ctx, p.s, x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06, fs); }
       ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06);
     }
     ctx.restore();
@@ -528,7 +525,7 @@ function arrangeProd(box) {
   var vpc = box._inVP ? vpCircle() : null;
   if (box._inVP && !vpc) { delete box._inVP; delete box._H; mem.forEach(function (l) { delete l._vpOne; }); }
   mem.forEach(function (l) { if (vpc) l._vpOne = true; else delete l._vpOne; });
-  if (vpc) { box._H = Math.max(12, Math.round(vpc.width * 0.24)); delete box._manual; }
+  if (vpc) { box._H = Math.max(12, Math.round(vpc.width * 0.25)); delete box._manual; }
   // Fond rouge « autre joueur » : la boîte grandit pour garder sa marge marron autour du cadre rouge.
   var obgPad = 0; mem.forEach(function (l) { if (l.obg) obgPad = Math.max(obgPad, Number(l.obgSize) || 6); });
   function build(H) {
@@ -552,13 +549,13 @@ function arrangeProd(box) {
       }
       // Point 212 : une ligne par numéro de ligne (_sm.ln), sans maximum.
       var lns = []; fixed.forEach(function (l) { var k = l._sm && l._sm.ln || 0; if (lns.indexOf(k) < 0) lns.push(k); }); lns.sort(function (x, y) { return x - y; });
-      lns.forEach(function (k) { var a = []; a._row = rowKey; a._ln = k; fixed.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; }).forEach(function (l) { put(a, l, cat(l) === "tiles" ? 1.05 : 1); }); out.push(a); });
+      lns.forEach(function (k) { var a = []; a._row = rowKey; a._ln = k; fixed.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; }).forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_F : 1); }); out.push(a); });
       if (slash) {
         var b2 = []; b2._row = rowKey; b2._per = true;
         if (!per.length && tg.length && prodSign(tg[0])) b2.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
         per.forEach(function (l) { put(b2, l, 1); });
-        b2.push({ k: "slash", w: H * 0.38 });
-        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? 1.0 : 0.92)); });
+        b2.push({ k: "slash", w: H * SLASH_AR });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_F : 0.92)); });
         out.push(b2);
       }
       return out;
@@ -569,16 +566,25 @@ function arrangeProd(box) {
     } else lines = nL.concat(pL);
     box._nNeg = box._lay === "h" ? 0 : nL.length;
     box._nLines = box._lay === "h" ? 1 : nL.length + pL.length;   // lignes de baisse (en haut), pour savoir où tombe une icône lâchée
-    lines = lines.map(function (els) { var w = 0; els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); }); return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per }; });
-    var W = 0; lines.forEach(function (ln) { W = Math.max(W, ln.w); });
-    return { lines: lines, W: W, Hc: lines.length ? lines.length * H + (lines.length - 1) * (H * 0.22 + 2 * obgPad) : 0, H: H };
+    // Point 1 (13 décembre) : comme sur les cartes officielles, les lignes sont alignées à gauche et les signes − / +
+    // forment une colonne : une ligne sans signe en tête commence à la hauteur de la 1re icône des lignes signées.
+    lines = lines.map(function (els) {
+      var w = 0, ov = 0;
+      els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); if (e.k === "item") ov = Math.max(ov, (e.l.height - H) / 2); });
+      return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per, lead: !!(els[0] && els[0].k === "sign"), ov: Math.max(0, ov) };
+    });
+    var col = lines.some(function (ln) { return ln.lead; }) ? H * SIGN_F + H * 0.16 : 0;
+    var W = 0; lines.forEach(function (ln) { ln.ind = ln.lead ? 0 : col; W = Math.max(W, ln.w + ln.ind); });
+    // Point 8 : une tuile (1,55 × une ressource) déborde dans la marge de la boîte ; entre deux lignes, on lui laisse la place.
+    var y = 0; lines.forEach(function (ln, i) { if (i) y += H * 0.22 + 2 * obgPad + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H); ln.cy = y + H / 2; y += H; });
+    return { lines: lines, W: W, Hc: lines.length ? y : 0, H: H };
   }
   var H = prodH(box), lay = build(H);
   var vpN = 1, vpDs = 0, vpDw = 0, vpGap = 0, vpRoom = 0;
   if (vpc) {
     var m0 = mem.filter(function (l) { return !isOrL(l); })[0]; vpN = m0 ? Math.max(1, m0._sm.n | 0) : 1;
-    vpRoom = vpc.width * 0.41;   // de la fin du « 1/ » au bord intérieur du rond
-    var vpNeed = function (h, W) { vpDs = h * 1.4; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) + vpDs * 0.16 : 0; vpGap = vpN > 1 ? h * 0.1 : 0; return vpDw + vpGap + W + 2 * (h * 0.3 + obgPad); };
+    vpRoom = vpc.width * 0.46;   // de la fin du « 1/ » au bord intérieur du rond (point 5 : plus près du « / »)
+    var vpNeed = function (h, W) { vpDs = h * 1.4; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) + vpDs * 0.16 : 0; vpGap = vpN > 1 ? h * 0.1 : 0; return vpDw + vpGap + W + 2 * (h * PROD_PADX + obgPad); };
     var need = vpNeed(H, lay.W);
     if (need > vpRoom) { H = Math.max(10, Math.floor(H * vpRoom / need)); lay = build(H); vpNeed(H, lay.W); }
   }
@@ -587,10 +593,10 @@ function arrangeProd(box) {
     var avail = box.height - 2 * H * 0.12;
     if (lay.Hc > avail && lay.lines.length) lay = build(Math.max(10, Math.floor(H * avail / lay.Hc)));
   }
-  var padX = lay.H * 0.3 + obgPad, padY = lay.H * 0.18 + obgPad;
+  var padX = lay.H * PROD_PADX + obgPad, padY = lay.H * PROD_PADY + obgPad;
   if (box._manual && !inReq && lay.lines.length) {
     var f = Math.min(1, (box.width - 2 * padX) / Math.max(1, lay.W), (box.height - 2 * padY) / Math.max(1, lay.Hc));
-    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * 0.3 + obgPad; padY = lay.H * 0.18 + obgPad; }
+    if (f < 1) { lay = build(Math.max(12, Math.floor(lay.H * f))); padX = lay.H * PROD_PADX + obgPad; padY = lay.H * PROD_PADY + obgPad; }
   } else if (!lay.lines.length) {
     if (!box._manual && !inReq) { var c0 = box.x + box.width / 2; box.width = 110; box.height = 110; box.x = Math.round(c0 - 55); }
     if (inReq) box.width = box.height;
@@ -601,14 +607,14 @@ function arrangeProd(box) {
   }
   if (vpc && !lay.lines.length) { box.width = box.height = Math.round(vpRoom * 0.75); }
   if (vpc) {
-    var tot = vpDw + vpGap + box.width, x0 = vpc.x + vpc.width * 0.5 + Math.max(0, vpRoom - tot) * 0.35;
+    var tot = vpDw + vpGap + box.width, x0 = vpc.x + vpc.width * 0.46 + Math.max(0, vpRoom - tot) * 0.3;
     box.x = Math.round(x0 + vpDw + vpGap); box.y = Math.round(vpc.y + vpc.height * 0.49 - box.height / 2);
     box._vpx = vpc.x; box._vpy = vpc.y; box._auto = false;
   }
   box._aw = box.width; box._ah = box.height;
   var top = box.y + (box.height - lay.Hc) / 2, deco = [], geo = [];
   lay.lines.forEach(function (ln, i) {
-    var cy = top + i * (lay.H * 1.22 + 2 * obgPad) + lay.H / 2, x = box.x + (box.width - ln.w) / 2;
+    var cy = top + ln.cy, x = box.x + padX + ln.ind;
     // Session 7, point 223 : géométrie de chaque ligne, pour déposer une icône sur une ligne précise (à gauche / à droite d'une icône).
     if (box._lay !== "h") geo.push({ row: ln.row || "pos", ln: ln.ln || 0, per: ln.per, cy: cy - box.y, h: lay.H, items: ln.els.filter(function (e) { return e.k === "item"; }).map(function (e) { return idOf(e.l); }) });
     ln.els.forEach(function (e, j) {
@@ -626,7 +632,7 @@ function arrangeProd(box) {
   // Limite baisse / hausse : entre la dernière ligne de baisse et la première de hausse.
   // Session 2, point 72 : une seule sorte de ligne (que des baisses ou que des hausses) -> zones Baisse / Hausse moitié-moitié ;
   // les deux sortes -> la limite passe entre les lignes.
-  box._splitRel = box._nNeg && lay.lines.length > box._nNeg ? Math.round(top - box.y + box._nNeg * (lay.H * 1.22 + 2 * obgPad) - lay.H * 0.11 - obgPad)
+  box._splitRel = box._nNeg && lay.lines.length > box._nNeg ? Math.round(top - box.y + (lay.lines[box._nNeg - 1].cy + lay.lines[box._nNeg].cy) / 2)
     : null;
   if (box._auto && !inReq) { box._ax = box.x; box._ay = box.y; }
   followAsterisks();
@@ -644,12 +650,11 @@ E.drawProdDeco = function (ctx, box) {
     else if (d.k === "txt") {
       ctx.save(); ctx.font = "normal normal " + Math.round(d.size) + "px Prototype"; ctx.fillStyle = "#000000";
       ctx.textAlign = "left"; ctx.textBaseline = "middle";
-      if (d.vpd) vpDigitOutline(ctx, d.s, x, cy + d.size * 0.06, d.size);
       ctx.fillText(d.s, x, cy + d.size * 0.06); ctx.restore();
     } else if (d.k === "slash") {
       var bi = idxOf("misc", "bar"), b = bi >= 0 ? blockList[bi] : null;
       if (b && b.obj && b.obj.complete && b.obj.naturalWidth) {
-        var hh = d.h * 0.75, ww = hh * b.obj.naturalWidth / b.obj.naturalHeight * 0.65;   // « / » fin, 75 % des icônes (point 16)
+        var hh = d.h, ww = hh * SLASH_AR;   // point 8 (13 décembre) : le seul « / » du site, hauteur d'une icône
         ctx.drawImage(b.obj, x + (d.w - ww) / 2, cy - hh / 2, ww, hh);
       } else {
         if (b && !b.obj && typeof fetchBlock === "function") fetchBlock(bi);

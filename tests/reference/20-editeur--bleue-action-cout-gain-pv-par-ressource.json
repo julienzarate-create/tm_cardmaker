@@ -122,7 +122,7 @@
      "data": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "font": "Pagella",
      "height": 27,
-     "justify": "center",
+     "justify": "left",
      "lineSpace": 4,
      "locked": false,
      "name": "Description",
@@ -132,7 +132,7 @@
      "type": "text",
      "weight": "normal",
      "width": 353,
-     "x": 354,
+     "x": 177,
      "y": 868
     },
     "id": "dragdropdiv6",
@@ -254,15 +254,15 @@
      "_vpx": 542,
      "_vpy": 836,
      "element": "resources/microbe",
-     "height": 42,
+     "height": 51,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 79,
-     "x": 658,
-     "y": 924
+     "width": 97,
+     "x": 647,
+     "y": 920
     },
     "id": "dragdropdiv16",
     "nom": "Microbe"
@@ -477,6 +477,8 @@
      "Trop chère"
     ],
     "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
     "x": 18
    },
    "entree": {

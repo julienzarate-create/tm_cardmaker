@@ -123,7 +123,7 @@
       "data": "Augmentez votre production d’énergie de 1. Augmentez la température de 1.",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -132,9 +132,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 833
+      "width": 477,
+      "x": 269,
+      "y": 730
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -220,15 +220,15 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 106,
+      "_ah": 120,
       "_auto": true,
-      "_aw": 125,
-      "_ax": 324,
-      "_ay": 686,
+      "_aw": 109,
+      "_ax": 82,
+      "_ay": 679,
       "_deco": [],
       "_geo": [
        {
-        "cy": 53,
+        "cy": 60,
         "h": 78,
         "items": [
          "dragdropdiv12"
@@ -240,16 +240,16 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 324,
-      "_py": 686,
+      "_px": 82,
+      "_py": 679,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
-      "height": 106,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 125,
-      "x": 324,
-      "y": 686
+      "width": 109,
+      "x": 82,
+      "y": 679
      },
      "id": "dragdropdiv11",
      "nom": "Production"
@@ -262,8 +262,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "power",
-      "_rx": 24,
-      "_ry": 14,
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei32931e",
        "n": 1,
@@ -280,7 +280,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 348,
+      "x": 98,
       "y": 700
      },
      "id": "dragdropdiv12",
@@ -291,7 +291,7 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 469,
+      "_ax": 211,
       "_ay": 679,
       "_defH": 120,
       "_defW": 36,
@@ -310,7 +310,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 36,
-      "x": 469,
+      "x": 211,
       "y": 679
      },
      "id": "dragdropdiv13",
@@ -394,7 +394,9 @@
       "warn",
       "Un peu forte"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

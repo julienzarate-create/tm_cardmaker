@@ -134,7 +134,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 843
+     "y": 857
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -182,27 +182,27 @@
    {
     "calque": {
      "_H": 78,
-     "_ah": 106,
-     "_aw": 390,
+     "_ah": 120,
+     "_aw": 374,
      "_deco": [
       {
-       "cy": 53,
+       "cy": 60,
        "k": "sgn",
        "s": "+",
        "w": 31.200000000000003,
-       "x": 23.579999999999984
+       "x": 15.599999999999994
       },
       {
-       "cy": 53,
+       "cy": 60,
        "k": "sgn",
        "s": "-",
        "w": 31.200000000000003,
-       "x": 157.73999999999995
+       "x": 149.76
       }
      ],
      "_geo": [
       {
-       "cy": 53,
+       "cy": 60,
        "h": 78,
        "items": [
         "dragdropdiv11",
@@ -215,15 +215,15 @@
      ],
      "_nLines": 1,
      "_nNeg": 1,
-     "_px": 107,
+     "_px": 114,
      "_py": 703,
      "_sid": "pbmxj3ei2v931e",
      "_splitRel": null,
-     "height": 106,
+     "height": 120,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 390,
-     "x": 107,
+     "width": 374,
+     "x": 114,
      "y": 703
     },
     "id": "dragdropdiv9",
@@ -237,8 +237,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "power",
-     "_rx": 201,
-     "_ry": 14,
+     "_rx": 193,
+     "_ry": 21,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "n": 2,
@@ -255,8 +255,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 165,
-     "x": 308,
-     "y": 717
+     "x": 307,
+     "y": 724
     },
     "id": "dragdropdiv10",
     "nom": "Énergie"
@@ -268,8 +268,8 @@
      "_auto": false,
      "_inReq": false,
      "_miscReqSrc": "megacredit",
-     "_rx": 67,
-     "_ry": 14,
+     "_rx": 59,
+     "_ry": 21,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "ln": 0,
@@ -288,8 +288,8 @@
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 174,
-     "y": 717
+     "x": 173,
+     "y": 724
     },
     "id": "dragdropdiv11",
     "nom": "M€"
@@ -472,7 +472,9 @@
      "ok",
      "Équilibrée"
     ],
-    "vp": 0
+    "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5
    },
    "entree": {
     "notes": [],

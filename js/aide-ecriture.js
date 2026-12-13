@@ -37,6 +37,8 @@ css.textContent = [
   '.as-btn.alt { background: var(--panel); border-color: var(--border); }',
   '.as-sug { display: block; width: 100%; text-align: left; } .as-sug small { color: var(--muted); }',
   '.as-step { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; } .as-step button { width: 22px; padding: 1px 0; }',
+  '.as-sims { margin: 2px 0 4px; } .as-sim { padding: 2px 0; font-size: 12px; } .as-sim a { color: var(--gold); text-decoration: none; } .as-sim a:hover { text-decoration: underline; }',
+  '.as-auto { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font-size: 11.5px; color: var(--muted); cursor: pointer; } .as-auto input { margin: 0; }',
   '.as-prop { display: flex; gap: 5px; align-items: flex-start; padding: 4px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); }',
   '.as-prop .t { flex: 1; cursor: pointer; } .as-prop .t:hover { color: var(--gold); }',
   '.as-hint { display: flex; gap: 4px; margin: 2px 0 6px; } .as-hint .as-in { flex: 1; min-width: 0; font-size: 12px; }',
@@ -45,7 +47,7 @@ css.textContent = [
   '.as-angle { color: var(--gold); font-weight: 600; }',
   '.as-restyle { font-size: 10.5px; padding: 2px 5px; margin-top: 3px; }',
   '.as-prop .as-var { flex: 0 0 auto; padding: 1px 5px; margin: 0; font-size: 12px; }',
-  '.as-gal { position: relative; } .as-gal .del { position: absolute; top: 4px; right: 4px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 11px; padding: 0 5px; }',
+  '.as-gal { position: relative; } .as-gal .del { position: absolute; top: 4px; right: 4px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 11px; padding: 0 5px; } .as-gal .del.ref { right: 30px; }',
   '.as-prop .lk { cursor: pointer; background: none; border: none; font-size: 13px; padding: 0 2px; opacity: 0.45; } .as-prop .lk.on { opacity: 1; }',
   '.as-title { font-family: Prototype, sans-serif; font-size: 14px; letter-spacing: 0.02em; }',
   '.as-flav { font-family: Pagella, serif; font-style: italic; font-weight: bold; }',
@@ -88,7 +90,11 @@ function setTab(t) {
 // ============================================================
 var lastSig = '', bal = { uses: null, count: null, adj: {}, input: null, calc: null };
 function tick() {
-  if (tab !== 'bal' || !E || !E.balanceInput || !TB()) return;
+  if (!E || !E.balanceInput || !TB()) return;
+  // Point 6 (13 décembre) : la valeur d'un PV revient à 5 quand on change de carte (nouvelle carte, projet ouvert…).
+  var base = window.aLayers && aLayers.dragdropdiv0;
+  if (base && bal.base !== base && !(bal.base && bal.cid && base._cid === bal.cid)) { bal.base = base; bal.cid = base._cid; delete bal.adj.vp; bal.count = null; }
+  if (tab !== 'bal') return;
   if (document.hidden || bal.dragging) return;
   var inp;
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
@@ -117,7 +123,10 @@ function renderBalance(inp) {
   h += deepHtml();
   // Session 6, point 186 : plus de ligne « carte rouge · calcul local… » (interface allégée).
   // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
-  var price = r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button></div>' : '';
+  // Point 10 (13 décembre) : case « Auto » : le coût imprimé suit le prix conseillé à chaque changement de la carte.
+  var b0 = window.aLayers && aLayers.dragdropdiv0, autoOn = !!(b0 && b0._autoCost), canAuto = c.mode === 'project' || c.mode === 'engine';
+  var price = r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button>' +
+    (canAuto ? '<label class="as-auto" title="Cochée : le coût de la carte suit le prix conseillé à chaque ajout d’élément (équilibre parfait). Elle se décoche si tu changes le coût à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label>' : '') + '</div>' : '';
   if (nothing) {
     h += '<div class="eqp-v none">Carte vide</div>' + price;
     h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
@@ -131,6 +140,7 @@ function renderBalance(inp) {
     bal.sugs = sg;
     if (P.zeros.length) h += '<div class="as-muted">Compté 0 (règle du barème : nuire à un adversaire ne vaut rien) : ' + esc(P.zeros.join(', ')) + '</div>';
     (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
+    h += simsHtml(r);
   }
   var box = $('as-bal');
   box.innerHTML = h;
@@ -145,7 +155,11 @@ function renderBalance(inp) {
       else if (k === 'count') bal.count = Math.max(0, (bal.count != null ? bal.count : bal.calc.count) + d);
       else if (k === 'count-reset') bal.count = null;
       else if (k === 'x') E.balX = Math.max(0, (E.balX || 0) + d);
+      else if (k === 'vpv') bal.adj.vp = Math.max(0, Math.min(20, (bal.adj.vp != null ? bal.adj.vp : bal.calc.vpUnit) + d));
+      else if (k === 'vpv-reset') delete bal.adj.vp;
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
+      // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…).
+      if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
       lastSig = ''; tick();
     };
   });
@@ -153,8 +167,47 @@ function renderBalance(inp) {
   box.querySelectorAll('[data-cost]').forEach(function (b) {
     b.onclick = function () { var cur = bal.input && bal.input.r.cost != null ? bal.input.r.cost : 0; E.applyCost(Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
   });
+  var ac = $('as-autocost');
+  if (ac) ac.onchange = function () {
+    var b1 = aLayers.dragdropdiv0; if (!b1) return;
+    b1._autoCost = ac.checked; delete b1._autoLast;
+    if (ac.checked) autoCost();
+    drawProject(); saveToHistory(); lastSig = ''; tick();
+  };
   wireDeep();
   wireGauge(r, c);
+}
+// Point 11 (13 décembre) : en bas de l'onglet, les cartes officielles (boîtes officielles seulement) qui ressemblent le
+// plus à la carte en cours : nom, prix, extension, et un lien qui ouvre la carte. Calcul local, sans frais.
+function simsHtml(r) {
+  var list = []; try { list = TB().similar(r, 5) || []; } catch (e) { list = []; }
+  var h = '<div class="as-sec">Cartes officielles proches</div>';
+  if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
+  h += '<div class="as-sims">' + list.map(function (o) {
+    var cc = o.c, url = 'https://ssimeonoff.github.io/cards-list' + (cc.u ? '#' + encodeURIComponent(cc.u) : '');
+    var price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
+    return '<div class="as-sim"><a href="' + url + '" target="_blank" rel="noopener" title="Ouvrir la carte (nouvel onglet)">' + esc(cc.f || cc.n) + '</a> <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + '</span></div>';
+  }).join('') + '</div>';
+  return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
+}
+// Point 10 (13 décembre) : « Auto » : le coût imprimé prend le prix conseillé par le barème (écart 0). Appelé à chaque
+// enregistrement de l'historique (donc après chaque ajout, retrait ou réglage), avant la photo de l'état : Ctrl+Z reste
+// cohérent. Un coût changé à la main (boutons −/+, jauge, texte du coût) décoche la case.
+function autoCost() {
+  var b = window.aLayers && aLayers.dragdropdiv0; if (!b || !b._autoCost || !E || !E.balanceInput || !TB()) return false;
+  if (autoCost.busy) return false;
+  autoCost.busy = true;
+  try {
+    var inp = E.balanceInput(), r0 = inp.r; if (!r0.costId || !aLayers[r0.costId]) return false;
+    if (b._autoLast != null && r0.cost !== b._autoLast) { b._autoCost = false; delete b._autoLast; return false; }   // coût tapé à la main
+    var P = prep(inp), c = calc(P.r);
+    if (!(c.mode === 'project' || c.mode === 'engine') || c.cost == null || !isFinite(c.cost)) return false;
+    var n = Math.max(0, Math.min(99, Math.round(c.cost)));
+    b._autoLast = n;
+    if (r0.cost === n) return false;
+    aLayers[r0.costId].data = String(n);
+    return true;
+  } catch (e) { return false; } finally { autoCost.busy = false; }
 }
 // Session 5, point 166 : l'analyse de Claude tourne en arrière-plan, sans fenêtre ; on continue à modifier la carte.
 // Quand elle est prête, le bouton devient « Voir l'analyse » (point 165 : rouvrir ne repaie pas).
@@ -681,12 +734,14 @@ function imagesHtml() {
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
   else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-one">' + (IMG.items.length ? '💡 1 autre idée' : '🎨 Proposer 1 illustration') + coutImg(1, true) + '</button>' +
     '<button class="as-btn" id="as-img-new">' + (IMG.items.length ? '💡 4 autres idées' : '🎨 Proposer 4 illustrations') + coutImg(4, true) + '</button></div>';
+  h += '<button class="as-btn alt" id="as-atelier" title="Grande fenêtre : assistant en étapes, retouches cumulables, historique">🖼️ Atelier d’images</button>';
   if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
+        (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="Ouvrir cette image dans l’Atelier d’images : retouches, historique, aperçu du cadre">✏️ Peaufiner</button>' : '') +
         (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
@@ -694,6 +749,7 @@ function imagesHtml() {
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>🖼️ Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
+      '<button class="del ref" data-gal-ref="' + esc(it.id) + '" title="Peaufiner dans l’Atelier d’images">✏️</button>' +
       '<b>' + esc((STYLES[it.style] || ['?'])[0]) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') + '</div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
@@ -713,6 +769,9 @@ function wireImages(box) {
   box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec); else wst('Image introuvable.', true); }); }; });
   box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
   var gb = $('as-gal-box'); if (gb) gb.ontoggle = function () { GAL.open = gb.open; };
+  box.querySelectorAll('[data-refine]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(IMG.items[Number(b.getAttribute('data-refine'))]); }; });
+  box.querySelectorAll('[data-gal-ref]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-ref')).then(function (rec) { if (rec && window.TMAtelier) TMAtelier.open(rec); else if (!rec) wst('Image introuvable.', true); }); }; });
+  var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
   box.querySelectorAll('[data-restyle]').forEach(function (b) { b.onclick = function () { restyle(IMG.items[Number(b.getAttribute('data-restyle'))]); }; });
 }
 function artSize() {
@@ -757,20 +816,32 @@ function images(newIdeas, n, autoUse) {
     return false;
   });
 }
-// Session 3, points 95-96 : marge de recadrage autour du sujet, et fond toujours rempli.
-var ART_RULES = 'Card illustration, one clear central subject readable at small size, meaning obvious at a glance. ' +
-  'Wide shot with generous margins: keep the main subject and every key element (faces, heads, hands, key objects) well inside the central 70% of the image, ' +
-  'nothing important near the edges; the outer edges contain only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
+// Session 3, points 95-96 ; points 12 et 14 (13 décembre) : marge de 15 à 20 % sur chaque bord (Julien cadre ensuite),
+// image iconique qui suggère l'effet de la carte par la scène, sans texte ni chiffre, icônes du jeu rares et discrètes.
+var ART_RULES = 'Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, ' +
+  'through realistic objects, places and actions (not through symbols). ' +
+  'Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); ' +
+  'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), ' +
-  'never a plain white, empty or transparent background. No text, no letters, no numbers, no logo, no card frame, no border.';
+  'never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. ' +
+  'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol.';
+// Point 14 : consigne commune des idées d'images (Claude).
+function iconicRule(nb) {
+  return 'Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) ' +
+    'et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). ' +
+    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit, pas de détails inutiles. Jamais de texte ni de chiffre dans l’image. ' +
+    (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
+      : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
+    'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ';
+}
 function ideas(ct, styles) {
   var nb = styles.length;
-  var txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte, à partir du titre, du texte d’ambiance et des effets. Elle doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
+  var txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte, à partir du titre, du texte d’ambiance et des effets. Elle doit être ICONIQUE (règles ci-dessous). ' +
       'Elle sera dessinée dans ce style : ' + STYLES[styles[0]][0] + '. '
     : 'Imagine ' + nb + ' illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
-      'Chacune doit être ICONOGRAPHIQUE : on comprend le sens de la carte d’un coup d’œil (un sujet principal clair, pas de détails inutiles). ' +
+      'Chacune doit être ICONIQUE (règles ci-dessous). ' +
       'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ') +
-    'Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
+    iconicRule(nb) +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
     '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
   return callClaude('i', ask('i', ct, txt)).then(function (o) {
@@ -829,7 +900,7 @@ function restyle(src) {
     'Garde la MÊME IDÉE (le même sujet, le même sens), mais imagine 4 images RADICALEMENT différentes entre elles et de l’originale : ' +
     'autre point de vue, autre cadrage, autre moment de l’histoire, autres éléments mis en avant, autre composition. Jamais la même scène redessinée. ' +
     'Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (k) { return STYLES[k][0]; }).join(', ') + '. ' +
-    'Cadrage : plan assez large, sujet principal au centre avec de la marge tout autour, décor qui remplit toute l’image. ' +
+    iconicRule(4) +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
     '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
   callClaude('i', ask('i', ct, txt)).then(function (o) {
@@ -858,7 +929,7 @@ function useImage(it) {
     // L'illustration générée précédente est remplacée (pas empilée).
     Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée') E.removeLayer(id); });
     var tpl = E.templateName();
-    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée');
+    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'contain');
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
@@ -1014,5 +1085,8 @@ function renderDepenses() {
 }
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-window.TMAssist = { autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+// Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
+var IMG_API = { STYLES: STYLES, ART_RULES: ART_RULES, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+  priceOne: priceOne, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN };
+window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

@@ -142,7 +142,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
+      "data": "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
       "font": "Pagella",
       "height": 27,
       "justify": "left",
@@ -348,7 +348,9 @@
       "bad",
       "Corporation trop faible"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],
@@ -374,7 +376,7 @@
    "modele": "corporation",
    "textes": {
     "cost": "",
-    "description": "Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
+    "description": "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
     "effects": [],
     "flavor": "",
     "flavorId": null,

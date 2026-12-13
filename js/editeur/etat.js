@@ -41,6 +41,8 @@ var undoIndex   = -1;
 var MAX_HISTORY = 50;
 
 function saveToHistory() {
+  // Point 10 (13 décembre) : coût automatique (case « Auto » de l'onglet Équilibrage) mis à jour avant la photo de l'état.
+  if (window.TMAssist && TMAssist.autoCost) { try { if (TMAssist.autoCost() && typeof drawProject === "function") drawProject(); } catch (e) {} }
   if (undoIndex < undoHistory.length - 1) {
     undoHistory = undoHistory.slice(0, undoIndex + 1);
   }

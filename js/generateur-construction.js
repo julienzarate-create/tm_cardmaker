@@ -234,7 +234,8 @@ function build(f, opts) {
     var dI = r.description ? aLayers[r.description] : null, txt = (f.description && f.description.fr) || '';
     var eff = (f.effectAction && f.effectAction.fr) || '', texts = effectTextLayers();
     // Pas de zone de texte d'effet sur ce modèle (corporation…) : l'effet passe en tête de la description.
-    if (eff && !texts.length) { txt = eff + (txt ? '\n' + txt : ''); eff = ''; }
+    // Point 4 (13 décembre) : un texte d'action ou d'effet est TOUJOURS entre parenthèses, comme sur les cartes officielles.
+    if (eff && !texts.length) { txt = Er.paren(eff) + (txt ? '\n' + txt : ''); eff = ''; }
     if (dI) {
       // Point 12 : taille officielle du site (27), même si la place manque (Julien corrige ensuite).
       if (txt) { dI.data = txt.replace(/(\d) (?=\S)/g, '$1\u00a0'); dI.height = DESC_H; delete dI._autoText; delete dI._autoFull; delete dI._autoShort; }
@@ -246,7 +247,7 @@ function build(f, opts) {
       if (parts.length > texts.length) parts = [parts.slice(0, parts.length - texts.length + 1).join(' ')].concat(parts.slice(parts.length - texts.length + 1));
       texts.forEach(function (t2, i) {
         var p = parts[i] || '';
-        if (p) { t2.data = p.replace(/(\d) (?=\S)/g, '$1\u00a0'); t2.height = DESC_H; delete t2._autoText; }
+        if (p) { t2.data = Er.paren(p.trim()).replace(/(\d) (?=\S)/g, '$1\u00a0'); t2.height = DESC_H; delete t2._autoText; }
         else if (i > 0 || !eff) removeLayer(idOfLayer(t2));
       });
     }

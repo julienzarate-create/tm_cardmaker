@@ -1,0 +1,493 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "cases": 0,
+   "historique": [
+    "Message 2",
+    "Message 2 (retouchée : plus de marge autour, plus clair, ajoute un rover au loin)"
+   ]
+  },
+  "bouton": [
+   "Appliquer (3 retouches) ≈ 0.020 $"
+  ],
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_bodyF": 1,
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_artIdea": "Message 2 (retouchée : plus de marge autour, plus clair, ajoute un rover au loin)",
+      "_artPrompt": "A scene suggesting the effect, number 2. Composition: a single main subject, medium shot, main subject centered. Mood: warm dusk light with long shadows, dominant rusty red and orange Martian palette, moderate level of detail. Changes: zoom out: more empty background around the subject on every edge; brighter overall lighting; ajoute un rover au loin. Art style: photorealistic, like a real photograph taken on Mars or in a near-future space industry setting, natural light, rusty orange Martian palette, simple framing, cinematic realism. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol.",
+      "alpha": 100,
+      "filename": "illustration générée",
+      "height": 371,
+      "iNum": 0,
+      "params": "allimages clipimages",
+      "sheight": 300,
+      "swidth": 450,
+      "sx": 0,
+      "sy": 0,
+      "type": "userFile",
+      "width": 557,
+      "x": 135,
+      "y": 230
+     },
+     "id": "dragdropdiv10",
+     "nom": "Local:illustration générée"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "10",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv2",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "SERRE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Gagnez 1 plante.)",
+      "_autoText": "(Gagnez 1 plante.)",
+      "color": "#000000",
+      "data": "(Gagnez 1 plante.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 564,
+      "x": 182,
+      "y": 724
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 26,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 679,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 78,
+      "element": "resources/plant",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 82,
+      "y": 679
+     },
+     "id": "dragdropdiv9",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 2.375,
+     "big": 0,
+     "cost": 0,
+     "count": 0,
+     "delta": 10,
+     "ecart": -11,
+     "exact": -0.625,
+     "gain": 2.375,
+     "gained": 2.375,
+     "headline": "Valeur 2 M€ · prix réel 13 M€ (10 imprimés + 3 d’achat) · écart -11 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 2,38",
+       "id": "dragdropdiv9",
+       "key": "plants",
+       "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -10.625,
+     "paid": 13,
+     "price": 13,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 2.375,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 10,
+      "costId": "dragdropdiv2",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "10",
+    "description": "(Gagnez 1 plante.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [],
+    "template": "green_normal",
+    "title": "SERRE",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "fermee": true,
+  "gauche": [
+   "✨ Tout choisir pour moi",
+   "1. Le message à faire passer",
+   "🎲 Surprends-moi",
+   "Message 1",
+   "Message 2",
+   "Message 3",
+   "Message 4",
+   "💡 Autres messages ≈ 0.081 $",
+   "2. Sujet et cadrage",
+   "🎲 Surprends-moi",
+   "Sujet :Un seul sujetDeux sujets",
+   "Plan :Plan largePlan moyenGros plan",
+   "Position :À gaucheAu centreÀ droite",
+   "3. Ambiance",
+   "🎲 Surprends-moi",
+   "Lumière :JourAubeCrépusculeNuitTempête de poussière",
+   "Couleurs :Rouge martienBleu froidVert vivantDoré",
+   "Détail :ÉpuréNormalRiche",
+   "4. Style",
+   "🎲 Surprends-moi",
+   "Charte officielle",
+   "Space opera peint",
+   "SF rétro années 70",
+   "Cyberpunk néons",
+   "Concept art industriel",
+   "Peinture à l’huile épique",
+   "Peinture stylisée chaude",
+   "Fantasy sombre gravée",
+   "Onirique surréaliste",
+   "Aquarelle naturaliste",
+   "Livre jeunesse",
+   "Cartoon humoristique",
+   "Manga / anime",
+   "Animation 3D",
+   "BD ligne claire",
+   "Icône flat design",
+   "Affiche rétro 50s",
+   "Pixel art",
+   "Blueprint",
+   "Gravure scientifique",
+   "Consigne : Message 2 · un seul sujet, plan moyen, au centre · crépuscule, rouge martien, normal · style Charte officielle · marge de 15 à 20 % sur chaque bord",
+   "🎨 Générer 1 image ≈ 0.020 $",
+   "🎨 Générer 4 variantes ≈ 0.080 $"
+  ],
+  "opposeeBloquee": true,
+  "requetes": [
+   {
+    "adresse": "https://api.anthropic.com/v1/messages",
+    "corps": {
+     "max_tokens": 4000,
+     "messages": [
+      {
+       "content": [
+        {
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : aucun\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : SERRE\nTexte d’ambiance actuel : (vide)\n\nPropose 4 façons TRÈS différentes de suggérer l’effet de cette carte en image : 4 « messages » à faire passer, chacun avec une scène différente. Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit, pas de détails inutiles. Jamais de texte ni de chiffre dans l’image. Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des 4 idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. \"fr\" = le message en 6 à 12 mots en français. \"prompt\" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS cadrage, ambiance ni style (ils sont choisis à part), sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.",
+         "type": "text"
+        }
+       ],
+       "role": "user"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "output_config": {
+      "effort": "low",
+      "format": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "ideas": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "fr": {
+             "type": "string"
+            },
+            "prompt": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "fr",
+            "prompt"
+           ],
+           "type": "object"
+          },
+          "type": "array"
+         }
+        },
+        "required": [
+         "ideas"
+        ],
+        "type": "object"
+       },
+       "type": "json_schema"
+      }
+     },
+     "system": [
+      {
+       "cache_control": {
+        "type": "ephemeral"
+       },
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration) et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "type": "text"
+      }
+     ]
+    },
+    "entetes": {
+     "anthropic-dangerous-direct-browser-access": "true",
+     "anthropic-version": "2026-10-21",
+     "content-type": "application/json",
+     "x-api-key": "cle-de-test-claude"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "prompt": "A scene suggesting the effect, number 2. Composition: a single main subject, medium shot, main subject centered. Mood: warm dusk light with long shadows, dominant rusty red and orange Martian palette, moderate level of detail. Art style: photorealistic, like a real photograph taken on Mars or in a near-future space industry setting, natural light, rusty orange Martian palette, simple framing, cinematic realism. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol.",
+     "quality": "medium",
+     "size": "1536x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/edits",
+    "corps": {
+     "image": "(fichier image.png)",
+     "model": "gpt-image-2.6-flare",
+     "n": "1",
+     "prompt": "Edit this card illustration. Keep the same subject, composition, art style and overall look, and apply only these changes: zoom out: more empty background around the subject on every edge; brighter overall lighting; ajoute un rover au loin. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol.",
+     "quality": "medium",
+     "size": "1536x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "multipart/form-data"
+    },
+    "methode": "POST"
+   }
+  ]
+ }
+}

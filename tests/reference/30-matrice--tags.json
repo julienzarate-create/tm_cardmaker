@@ -589,15 +589,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Animal en votre possession.)",
     "effets": [],
@@ -712,8 +712,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ejnuc0tm",
       "n": 1,
@@ -730,8 +730,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
@@ -744,6 +744,7 @@
       "label": "production pour chaque badge Animal en votre possession",
       "perUnit": 0,
       "unit": "badges Animal",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -769,8 +770,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ejofvs70",
       "n": 1,
@@ -787,8 +788,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Animal en votre possession.)",
     "effets": [],
@@ -801,6 +802,7 @@
       "label": "production pour chaque badge Animal en votre possession",
       "perUnit": 0,
       "unit": "badges Animal",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -1453,15 +1455,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Construction en votre possession.)",
     "effets": [],
@@ -1474,6 +1476,7 @@
       "label": "1 PV par badge Construction en votre possession",
       "perUnit": 5,
       "unit": "badges Construction",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -1585,8 +1588,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -1603,8 +1606,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
@@ -1617,6 +1620,7 @@
       "label": "production pour chaque badge Construction en votre possession",
       "perUnit": 0,
       "unit": "badges Construction",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -1642,8 +1646,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -1660,8 +1664,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Construction en votre possession.)",
     "effets": [],
@@ -1674,6 +1678,7 @@
       "label": "production pour chaque badge Construction en votre possession",
       "perUnit": 0,
       "unit": "badges Construction",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -2326,15 +2331,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Cité en votre possession.)",
     "effets": [],
@@ -2347,6 +2352,7 @@
       "label": "1 PV par badge Cité en votre possession",
       "perUnit": 5,
       "unit": "badges Cité",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -2458,8 +2464,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eju2c4c6",
       "n": 1,
@@ -2476,8 +2482,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
@@ -2490,6 +2496,7 @@
       "label": "production pour chaque badge Cité en votre possession",
       "perUnit": 0,
       "unit": "badges Cité",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -2515,8 +2522,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ejunbbd9",
       "n": 1,
@@ -2533,8 +2540,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Cité en votre possession.)",
     "effets": [],
@@ -2547,6 +2554,7 @@
       "label": "production pour chaque badge Cité en votre possession",
       "perUnit": 0,
       "unit": "badges Cité",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -3199,15 +3207,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Terre en votre possession.)",
     "effets": [],
@@ -3220,6 +3228,7 @@
       "label": "1 PV par badge Terre en votre possession",
       "perUnit": 5,
       "unit": "badges Terre",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -3331,8 +3340,8 @@
      "_ar": 1.002202643171806,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eisqxyaa",
       "n": 1,
@@ -3349,8 +3358,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
@@ -3363,6 +3372,7 @@
       "label": "production pour chaque badge Terre en votre possession",
       "perUnit": 0,
       "unit": "badges Terre",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -3388,8 +3398,8 @@
      "_ar": 1.002202643171806,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eitbtkny",
       "n": 1,
@@ -3406,8 +3416,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Terre en votre possession.)",
     "effets": [],
@@ -3420,6 +3430,7 @@
       "label": "production pour chaque badge Terre en votre possession",
       "perUnit": 0,
       "unit": "badges Terre",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -4072,15 +4083,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Événement en votre possession.)",
     "effets": [],
@@ -4093,6 +4104,7 @@
       "label": "1 PV par badge Événement en votre possession",
       "perUnit": 5,
       "unit": "badges Événement",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -4204,8 +4216,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eiyy0t3o",
       "n": 1,
@@ -4222,8 +4234,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
@@ -4236,6 +4248,7 @@
       "label": "production pour chaque badge Événement en votre possession",
       "perUnit": 0,
       "unit": "badges Événement",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -4261,8 +4274,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eizjjcbq",
       "n": 1,
@@ -4279,8 +4292,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Événement en votre possession.)",
     "effets": [],
@@ -4293,6 +4306,7 @@
       "label": "production pour chaque badge Événement en votre possession",
       "perUnit": 0,
       "unit": "badges Événement",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -4945,15 +4959,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Galactique en votre possession.)",
     "effets": [],
@@ -4966,6 +4980,7 @@
       "label": "1 PV par badge Galactique en votre possession",
       "perUnit": 5,
       "unit": "badges Galactique",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -5077,8 +5092,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekcq86kx",
       "n": 1,
@@ -5095,8 +5110,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
@@ -5109,6 +5124,7 @@
       "label": "production pour chaque badge Galactique en votre possession",
       "perUnit": 0,
       "unit": "badges Galactique",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -5134,8 +5150,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekdbozsh",
       "n": 1,
@@ -5152,8 +5168,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Galactique en votre possession.)",
     "effets": [],
@@ -5166,6 +5182,7 @@
       "label": "production pour chaque badge Galactique en votre possession",
       "perUnit": 0,
       "unit": "badges Galactique",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -5818,15 +5835,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 81,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Infrastructure en votre possession.)",
     "effets": [],
@@ -5839,6 +5856,7 @@
       "label": "1 PV par badge Infrastructure en votre possession",
       "perUnit": 5,
       "unit": "badges Infrastructure",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -5950,8 +5968,8 @@
      "_ar": 1.0067567567567568,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekiyegiy",
       "n": 1,
@@ -5968,8 +5986,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
@@ -5982,6 +6000,7 @@
       "label": "production pour chaque badge Infrastructure en votre possession",
       "perUnit": 0,
       "unit": "badges Infrastructure",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -6007,8 +6026,8 @@
      "_ar": 1.0067567567567568,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekjj5ihp",
       "n": 1,
@@ -6025,8 +6044,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Infrastructure en votre possession.)",
     "effets": [],
@@ -6039,6 +6058,7 @@
       "label": "production pour chaque badge Infrastructure en votre possession",
       "perUnit": 0,
       "unit": "badges Infrastructure",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -6691,15 +6711,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Jovien en votre possession.)",
     "effets": [],
@@ -6712,6 +6732,7 @@
       "label": "1 PV par badge Jovien en votre possession",
       "perUnit": 5,
       "unit": "badges Jovien",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -6823,8 +6844,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ej56l30e",
       "n": 1,
@@ -6841,8 +6862,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
@@ -6855,6 +6876,7 @@
       "label": "production pour chaque badge Jovien en votre possession",
       "perUnit": 0,
       "unit": "badges Jovien",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -6880,8 +6902,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ej5rp2j3",
       "n": 1,
@@ -6898,8 +6920,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Jovien en votre possession.)",
     "effets": [],
@@ -6912,6 +6934,7 @@
       "label": "production pour chaque badge Jovien en votre possession",
       "perUnit": 0,
       "unit": "badges Jovien",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -7564,15 +7587,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Mars en votre possession.)",
     "effets": [],
@@ -7585,6 +7608,7 @@
       "label": "1 PV par badge Mars en votre possession",
       "perUnit": 5,
       "unit": "badges Mars",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -7696,8 +7720,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekp6fc1p",
       "n": 1,
@@ -7714,8 +7738,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
@@ -7728,6 +7752,7 @@
       "label": "production pour chaque badge Mars en votre possession",
       "perUnit": 0,
       "unit": "badges Mars",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -7753,8 +7778,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekprqw5r",
       "n": 1,
@@ -7771,8 +7796,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Mars en votre possession.)",
     "effets": [],
@@ -7785,6 +7810,7 @@
       "label": "production pour chaque badge Mars en votre possession",
       "perUnit": 0,
       "unit": "badges Mars",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -8437,15 +8463,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Mercure en votre possession.)",
     "effets": [],
@@ -8458,6 +8484,7 @@
       "label": "1 PV par badge Mercure en votre possession",
       "perUnit": 5,
       "unit": "badges Mercure",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -8569,8 +8596,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3el1mu9vw",
       "n": 1,
@@ -8587,8 +8614,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
@@ -8601,6 +8628,7 @@
       "label": "production pour chaque badge Mercure en votre possession",
       "perUnit": 0,
       "unit": "badges Mercure",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -8626,8 +8654,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3el27ww8r",
       "n": 1,
@@ -8644,8 +8672,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Mercure en votre possession.)",
     "effets": [],
@@ -8658,6 +8686,7 @@
       "label": "production pour chaque badge Mercure en votre possession",
       "perUnit": 0,
       "unit": "badges Mercure",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -9310,15 +9339,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Microbe en votre possession.)",
     "effets": [],
@@ -9433,8 +9462,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ejhmsyth",
       "n": 1,
@@ -9451,8 +9480,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
@@ -9465,6 +9494,7 @@
       "label": "production pour chaque badge Microbe en votre possession",
       "perUnit": 0,
       "unit": "badges Microbe",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -9490,8 +9520,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eji7e0od",
       "n": 1,
@@ -9508,8 +9538,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Microbe en votre possession.)",
     "effets": [],
@@ -9522,6 +9552,7 @@
       "label": "production pour chaque badge Microbe en votre possession",
       "perUnit": 0,
       "unit": "badges Microbe",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -10174,15 +10205,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Lune en votre possession.)",
     "effets": [],
@@ -10195,6 +10226,7 @@
       "label": "1 PV par badge Lune en votre possession",
       "perUnit": 5,
       "unit": "badges Lune",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -10306,8 +10338,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekvez8fo",
       "n": 1,
@@ -10324,8 +10356,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
@@ -10338,6 +10370,7 @@
       "label": "production pour chaque badge Lune en votre possession",
       "perUnit": 0,
       "unit": "badges Lune",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -10363,8 +10396,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ekvzssew",
       "n": 1,
@@ -10381,8 +10414,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Lune en votre possession.)",
     "effets": [],
@@ -10395,6 +10428,7 @@
       "label": "production pour chaque badge Lune en votre possession",
       "perUnit": 0,
       "unit": "badges Lune",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -11047,15 +11081,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge différent en votre possession.)",
     "effets": [],
@@ -11068,6 +11102,7 @@
       "label": "1 PV par badge différent en votre possession",
       "perUnit": 5,
       "unit": "badges différent",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -11179,8 +11214,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3elkaf257",
       "n": 1,
@@ -11197,8 +11232,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
@@ -11211,6 +11246,7 @@
       "label": "production pour chaque badge différent que vous avez en jeu",
       "perUnit": 0,
       "unit": "badges différent",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -11236,8 +11272,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3elkvxp1p",
       "n": 1,
@@ -11254,8 +11290,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge différent que vous avez en jeu.)",
     "effets": [],
@@ -11268,6 +11304,7 @@
       "label": "production pour chaque badge différent que vous avez en jeu",
       "perUnit": 0,
       "unit": "badges différent",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -11920,15 +11957,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Planète en votre possession.)",
     "effets": [],
@@ -11941,6 +11978,7 @@
       "label": "1 PV par badge Planète en votre possession",
       "perUnit": 5,
       "unit": "badges Planète",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -12052,8 +12090,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ele2ld5q",
       "n": 1,
@@ -12070,8 +12108,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
@@ -12084,6 +12122,7 @@
       "label": "production pour chaque badge Planète en votre possession",
       "perUnit": 0,
       "unit": "badges Planète",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -12109,8 +12148,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3elenp859",
       "n": 1,
@@ -12127,8 +12166,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Planète en votre possession.)",
     "effets": [],
@@ -12141,6 +12180,7 @@
       "label": "production pour chaque badge Planète en votre possession",
       "perUnit": 0,
       "unit": "badges Planète",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -12793,15 +12833,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Plante en votre possession.)",
     "effets": [],
@@ -12814,6 +12854,7 @@
       "label": "1 PV par badge Plante en votre possession",
       "perUnit": 5,
       "unit": "badges Plante",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -12925,8 +12966,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ejbe3iwu",
       "n": 1,
@@ -12943,8 +12984,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
@@ -12957,6 +12998,7 @@
       "label": "production pour chaque badge Plante en votre possession",
       "perUnit": 0,
       "unit": "badges Plante",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -12982,8 +13024,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ejbz6wb0",
       "n": 1,
@@ -13000,8 +13042,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Plante en votre possession.)",
     "effets": [],
@@ -13014,6 +13056,7 @@
       "label": "production pour chaque badge Plante en votre possession",
       "perUnit": 0,
       "unit": "badges Plante",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -13666,15 +13709,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Énergie en votre possession.)",
     "effets": [],
@@ -13687,6 +13730,7 @@
       "label": "1 PV par badge Énergie en votre possession",
       "perUnit": 5,
       "unit": "badges Énergie",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -13798,8 +13842,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eimixa82",
       "n": 1,
@@ -13816,8 +13860,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
@@ -13830,6 +13874,7 @@
       "label": "production pour chaque badge Énergie en votre possession",
       "perUnit": 0,
       "unit": "badges Énergie",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -13855,8 +13900,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ein3w0r2",
       "n": 1,
@@ -13873,8 +13918,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Énergie en votre possession.)",
     "effets": [],
@@ -13887,6 +13932,7 @@
       "label": "production pour chaque badge Énergie en votre possession",
       "perUnit": 0,
       "unit": "badges Énergie",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -14539,15 +14585,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Radioactif en votre possession.)",
     "effets": [],
@@ -14560,6 +14606,7 @@
       "label": "1 PV par badge Radioactif en votre possession",
       "perUnit": 5,
       "unit": "badges Radioactif",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -14671,8 +14718,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3el7uejem",
       "n": 1,
@@ -14689,8 +14736,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
@@ -14703,6 +14750,7 @@
       "label": "production pour chaque badge Radioactif en votre possession",
       "perUnit": 0,
       "unit": "badges Radioactif",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -14728,8 +14776,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3el8f0g3w",
       "n": 1,
@@ -14746,8 +14794,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Radioactif en votre possession.)",
     "effets": [],
@@ -14760,6 +14808,7 @@
       "label": "production pour chaque badge Radioactif en votre possession",
       "perUnit": 0,
       "unit": "badges Radioactif",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -15412,15 +15461,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Science en votre possession.)",
     "effets": [],
@@ -15535,8 +15584,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eigan417",
       "n": 1,
@@ -15553,8 +15602,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
@@ -15567,6 +15616,7 @@
       "label": "production pour chaque badge Science en votre possession",
       "perUnit": 0,
       "unit": "badges Science",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -15592,8 +15642,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
       "n": 1,
@@ -15610,8 +15660,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Science en votre possession.)",
     "effets": [],
@@ -15624,6 +15674,7 @@
       "label": "production pour chaque badge Science en votre possession",
       "perUnit": 0,
       "unit": "badges Science",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -16276,15 +16327,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Espace en votre possession.)",
     "effets": [],
@@ -16297,6 +16348,7 @@
       "label": "1 PV par badge Espace en votre possession",
       "perUnit": 5,
       "unit": "badges Espace",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -16408,8 +16460,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eia2g3oc",
       "n": 1,
@@ -16426,8 +16478,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
@@ -16440,6 +16492,7 @@
       "label": "production pour chaque badge Espace en votre possession",
       "perUnit": 0,
       "unit": "badges Espace",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -16465,8 +16518,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3eian49iv",
       "n": 1,
@@ -16483,8 +16536,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Espace en votre possession.)",
     "effets": [],
@@ -16497,6 +16550,7 @@
       "label": "production pour chaque badge Espace en votre possession",
       "perUnit": 0,
       "unit": "badges Espace",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -17149,15 +17203,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Vénus en votre possession.)",
     "effets": [],
@@ -17170,6 +17224,7 @@
       "label": "1 PV par badge Vénus en votre possession",
       "perUnit": 5,
       "unit": "badges Vénus",
+      "vp": true,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -17281,8 +17336,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ek0at08d",
       "n": 1,
@@ -17299,8 +17354,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
@@ -17313,6 +17368,7 @@
       "label": "production pour chaque badge Vénus en votre possession",
       "perUnit": 0,
       "unit": "badges Vénus",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -17338,8 +17394,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ek0vfl40",
       "n": 1,
@@ -17356,8 +17412,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Vénus en votre possession.)",
     "effets": [],
@@ -17370,6 +17426,7 @@
       "label": "production pour chaque badge Vénus en votre possession",
       "perUnit": 0,
       "unit": "badges Vénus",
+      "vp": false,
       "why": "mesuré sur les cartes officielles"
      },
      "elements": [],
@@ -18022,15 +18079,15 @@
      "_tagSrc": true,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 67,
+     "height": 80,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 67,
-     "x": 658,
-     "y": 912
+     "width": 80,
+     "x": 647,
+     "y": 905
     },
     "description": "(1 PV par badge Joker en votre possession.)",
     "effets": [],
@@ -18043,6 +18100,7 @@
       "label": "1 PV par badge Joker en votre possession",
       "perUnit": 5,
       "unit": "badges Joker",
+      "vp": true,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -18154,8 +18212,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 66,
-     "_ry": 17,
+     "_rx": 57,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ek6i4848",
       "n": 1,
@@ -18172,8 +18230,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 398,
-     "y": 720
+     "x": 397,
+     "y": 727
     },
     "description": "(Augmentez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],
@@ -18186,6 +18244,7 @@
       "label": "production pour chaque badge Joker en votre possession",
       "perUnit": 0,
       "unit": "badges Joker",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],
@@ -18211,8 +18270,8 @@
      "_ar": 1,
      "_auto": false,
      "_inReq": false,
-     "_rx": 109,
-     "_ry": 17,
+     "_rx": 101,
+     "_ry": 24,
      "_sm": {
       "g": "pbmxj3ek738rm4",
       "n": 1,
@@ -18229,8 +18288,8 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 72,
-     "x": 419,
-     "y": 720
+     "x": 420,
+     "y": 727
     },
     "description": "(Diminuez votre production pour chaque badge Joker en votre possession.)",
     "effets": [],
@@ -18243,6 +18302,7 @@
       "label": "production pour chaque badge Joker en votre possession",
       "perUnit": 0,
       "unit": "badges Joker",
+      "vp": false,
       "why": "badge non mesuré : 3 par défaut"
      },
      "elements": [],

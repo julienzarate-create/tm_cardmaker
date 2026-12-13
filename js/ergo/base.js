@@ -38,6 +38,9 @@ var SIDE_L = 82, SIDE_R = 746;          // bords utiles de la zone de texte (poi
 // Session 6, points 200 et 217 : taille imprimée mesurée sur une carte officielle (Station de péage) :
 // une ressource du corps fait 78 px (0,85 × l'ancienne taille 92), une carte 1/3 plus haute, une boîte de production 78.
 var ICON_K = 0.85, BODY_H = 78;
+// Point 8 (13 décembre) : UN seul « / » partout (boîte de production, corps, rangées du haut) : hauteur d'une icône,
+// trait de 8 % de cette hauteur (misc/bar.png redessiné). Largeur = hauteur × SLASH_AR.
+var SLASH_AR = 121 / 327;
 var TEXT_W = 664;                       // largeur pleine d'un cadre de texte centré en x 413
 var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
 var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
@@ -125,6 +128,7 @@ E.textHasHandles = function (layer) {
   return g === "description" || g === "effect" || g === "effect2" || g === "flavor" || layer.font === "Pagella";
 };
 E.setFrame = function (layer, f) {
+  if (E.clampFrame) f = E.clampFrame(layer, f);
   var g = layer.role || guessRole(layer);
   if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit
   layer.width = f.w;

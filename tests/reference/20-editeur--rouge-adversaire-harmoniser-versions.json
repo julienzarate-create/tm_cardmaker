@@ -486,7 +486,9 @@
       "warn",
       "Un peu forte"
      ],
-     "vp": 5
+     "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

@@ -167,7 +167,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 819
+      "y": 833
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -259,8 +259,8 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_auto": true,
-      "_ax": 100,
-      "_ay": 680,
+      "_ax": 108,
+      "_ay": 687,
       "_defH": 104,
       "_defW": 75,
       "_hidePresetMenu": true,
@@ -281,8 +281,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 195,
-      "x": 100,
-      "y": 680
+      "x": 108,
+      "y": 687
      },
      "id": "dragdropdiv13",
      "nom": "Carte"
@@ -292,8 +292,8 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 315,
-      "_ay": 693,
+      "_ax": 323,
+      "_ay": 700,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -313,8 +313,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 315,
-      "y": 693
+      "x": 323,
+      "y": 700
      },
      "id": "dragdropdiv14",
      "nom": "Acier"
@@ -322,23 +322,23 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 106,
+      "_ah": 120,
       "_auto": true,
-      "_aw": 229,
-      "_ax": 500,
+      "_aw": 213,
+      "_ax": 508,
       "_ay": 679,
       "_deco": [
        {
-        "cy": 53,
+        "cy": 60,
         "h": 78,
         "k": "slash",
-        "w": 29.64,
-        "x": 113.68000000000006
+        "w": 28.862385321100916,
+        "x": 106.08000000000004
        }
       ],
       "_geo": [
        {
-        "cy": 53,
+        "cy": 60,
         "h": 78,
         "items": [
          "dragdropdiv16",
@@ -351,16 +351,16 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 500,
+      "_px": 508,
       "_py": 679,
       "_sid": "pbmxj3ei4fdius",
       "_slash": "pos",
       "_splitRel": null,
-      "height": 106,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 229,
-      "x": 500,
+      "width": 213,
+      "x": 508,
       "y": 679
      },
      "id": "dragdropdiv15",
@@ -373,8 +373,8 @@
       "_auto": false,
       "_inReq": false,
       "_miscReqSrc": "megacredit",
-      "_rx": 23,
-      "_ry": 14,
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei4fdius",
        "n": 1,
@@ -391,8 +391,8 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 523,
-      "y": 693
+      "x": 524,
+      "y": 700
      },
      "id": "dragdropdiv16",
      "nom": "M€"
@@ -405,8 +405,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "card",
-      "_rx": 156,
-      "_ry": 17,
+      "_rx": 147,
+      "_ry": 24,
       "_sm": {
        "g": "pbmxj3ei4fdius",
        "n": 1,
@@ -424,8 +424,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 50,
-      "x": 656,
-      "y": 696
+      "x": 655,
+      "y": 703
      },
      "id": "dragdropdiv18",
      "nom": "Carte"
@@ -433,16 +433,17 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 12.321428571428571,
-     "big": 0,
-     "cost": 9,
-     "count": 0,
-     "delta": 12,
-     "ecart": -12,
-     "exact": 9.321428571428571,
-     "gain": 15,
-     "gained": 12.321428571428571,
-     "headline": "Valeur 12 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart -12 M€.",
+     "adjusted": 19.50892857142857,
+     "big": 0.05,
+     "breakEven": 5,
+     "cost": 17,
+     "count": 3,
+     "delta": 4,
+     "ecart": -4,
+     "exact": 16.50892857142857,
+     "gain": 25,
+     "gained": 19.50892857142857,
+     "headline": "Valeur 20 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart -4 M€.",
      "lines": [
       {
        "adj": null,
@@ -477,58 +478,61 @@
        "vp": false
       },
       {
-       "adj": null,
-       "detail": "1 × 5",
-       "id": "dragdropdiv16",
-       "key": "prod_megacredits",
-       "label": "production de M€ de 1",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 5,
-       "unknown": false,
-       "v": 5,
-       "vp": false
-      },
-      {
        "detail": "",
        "label": "Badge Construction",
        "v": 1
+      },
+      {
+       "detail": "5 × 3 cartes",
+       "label": "production pour chaque carte dans votre main",
+       "scaling": true,
+       "v": 15,
+       "vp": false
       }
      ],
      "loss": 0,
      "mode": "project",
-     "net": -11.678571428571429,
+     "net": -4.491071428571431,
      "paid": 24,
      "price": 24,
-     "redBig": 0,
-     "redReq": 2.678571428571429,
+     "redBig": 1.0267857142857142,
+     "redReq": 4.464285714285714,
      "req": {
       "detail": "5 % d’oxygène : avancement 35,71 % (piste de 0 à 14) × coefficient 50 %",
       "rate": 0.17857142857142858
      },
      "reqCost": {
-      "big": 0,
-      "cost": 9,
-      "eur": 2.678571428571429,
+      "big": 1.0267857142857142,
+      "cost": 17,
+      "eur": 4.464285714285714,
       "rate": 0.17857142857142858,
-      "value0": 15,
-      "value1": 12.321428571428571,
+      "value0": 25,
+      "value1": 20.535714285714285,
       "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
-     "scaling": null,
+     "scaling": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv18"
+      ],
+      "label": "production pour chaque carte dans votre main",
+      "perUnit": 5,
+      "unit": "cartes",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 12.321428571428571,
+     "value": 19.50892857142857,
      "verdict": [
       "bad",
       "Trop chère"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],
@@ -548,12 +552,6 @@
         "key": "steel",
         "label": "2 aciers",
         "qty": 2
-       },
-       {
-        "id": "dragdropdiv16",
-        "key": "prod_megacredits",
-        "label": "production de M€ de 1",
-        "qty": 1
        }
       ],
       "kind": "automated",
@@ -563,7 +561,17 @@
        "label": "Nécessite au moins 5% d’oxygène",
        "tag": null
       },
-      "scaling": null,
+      "scaling": {
+       "count": 3,
+       "ids": [
+        "dragdropdiv18"
+       ],
+       "label": "production pour chaque carte dans votre main",
+       "perUnit": 5,
+       "unit": "cartes",
+       "vp": false,
+       "why": "estimation par défaut"
+      },
       "tags": [
        "building"
       ]

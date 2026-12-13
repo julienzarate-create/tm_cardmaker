@@ -41,10 +41,11 @@ l'ordre de ce tableau.
 | `ergo/asterisque-modes.js` | astérisque, modes de clic, rangée du haut des cartes bleues |
 | `ergo/harmoniser-barre-laterale.js` | bouton Harmoniser, rubriques de la barre de gauche |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
+| `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ✏️ Peaufiner ») : assistant en étapes, retouches cumulables, historique ; utilise `TMAssist.img` |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
-`05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js` et
-`aide-ecriture.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`.
+`05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
+`aide-ecriture.js` et `atelier-images.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 

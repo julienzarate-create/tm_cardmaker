@@ -412,6 +412,8 @@
      "Trop chère"
     ],
     "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
     "x": 36
    },
    "entree": {

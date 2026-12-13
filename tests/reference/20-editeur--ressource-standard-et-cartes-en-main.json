@@ -166,17 +166,17 @@
        },
        {
         "by": 841,
-        "cx": 213,
+        "cx": 215,
         "t": "votre production"
        },
        {
         "by": 872,
-        "cx": 213,
+        "cx": 215,
         "t": "d’une ressource"
        },
        {
         "by": 903,
-        "cx": 213,
+        "cx": 215,
         "t": "standard de 1.)"
        }
       ],
@@ -333,12 +333,12 @@
    {
     "calque": {
      "_H": 59,
-     "_ah": 80,
-     "_aw": 113,
+     "_ah": 91,
+     "_aw": 102,
      "_deco": [],
      "_geo": [
       {
-       "cy": 40,
+       "cy": 45.5,
        "h": 59,
        "items": [
         "dragdropdiv15"
@@ -350,15 +350,15 @@
      ],
      "_nLines": 1,
      "_nNeg": 0,
-     "_px": 359,
+     "_px": 364,
      "_py": 843,
      "_sid": "pbmxj3ei3g931e",
      "_splitRel": null,
-     "height": 80,
+     "height": 91,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 113,
-     "x": 359,
+     "width": 102,
+     "x": 364,
      "y": 843
     },
     "id": "dragdropdiv14",
@@ -372,8 +372,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "wild_standard",
-     "_rx": 18,
-     "_ry": 11,
+     "_rx": 12,
+     "_ry": 16,
      "_sm": {
       "g": "pbmxj3ei3g931e",
       "n": 1,
@@ -390,8 +390,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 377,
-     "y": 854
+     "x": 376,
+     "y": 859
     },
     "id": "dragdropdiv15",
     "nom": "Ressource standard"
@@ -491,7 +491,9 @@
      "bad",
      "Trop chère"
     ],
-    "vp": 0
+    "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5
    },
    "entree": {
     "notes": [],

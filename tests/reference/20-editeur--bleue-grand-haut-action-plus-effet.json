@@ -466,6 +466,8 @@
      "Trop forte"
     ],
     "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
     "x": 3
    },
    "entree": {

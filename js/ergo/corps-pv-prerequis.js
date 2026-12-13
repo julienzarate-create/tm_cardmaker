@@ -128,11 +128,12 @@ function fitVP(l) {
   var v = vpCircle(); if (!v || !l) return;
   if (l.type === "production") { arrangeProd(l); return; }
   ensureSm(l);
-  var hf = src(l) === "card" ? 0.36 : cat(l) === "tiles" ? 0.34 : 0.3;
+  // Point 5 (13 décembre) : « 1/N + icône » : le N et l'icône se rapprochent du « / » et l'icône grandit (toute ressource).
+  var hf = src(l) === "card" ? 0.42 : cat(l) === "tiles" ? 0.4 : 0.36;
   l.height = Math.round(v.height * hf); l.width = smartWidth(l);
-  var room = v.width * 0.36;   // de la fin du « 1/ » au bord intérieur du rond
+  var room = v.width * 0.43;   // de la fin du « 1/ » au bord intérieur du rond
   if (l.width > room) { l.height = Math.max(12, Math.round(l.height * room / l.width)); l.width = smartWidth(l); }
-  l.x = Math.round(v.x + v.width * 0.52); l.y = Math.round(v.y + v.height * 0.49 - l.height / 2);
+  l.x = Math.round(v.x + v.width * 0.47); l.y = Math.round(v.y + v.height * 0.49 - l.height / 2);
   l._auto = false; l._inVP = true; l._vpx = v.x; l._vpy = v.y;
 }
 // Session 7, point 245 : une icône posée dans une pastille « 1 » ou « 2 » sans « / » : la pastille devient « 1/ » ou « 2/ »

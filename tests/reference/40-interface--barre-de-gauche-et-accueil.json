@@ -2410,6 +2410,7 @@
    "−",
    "10 M€",
    "+",
+   "Auto",
    "Trop forte",
    "Équilibre parfait",
    "Trop chère",
@@ -2428,7 +2429,14 @@
    "2 M€",
    "MICRO-AJUSTEMENTS",
    "Mettre le prix à 0 M€",
-   "→ Équilibrée"
+   "→ Équilibrée",
+   "CARTES OFFICIELLES PROCHES",
+   "Robots pollinisateurs 9 M€ Promo",
+   "Serres 6 M€ Base",
+   "Algues 10 M€ Base",
+   "Buissons 10 M€ Base",
+   "Herbe 11 M€ Base",
+   "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
   ]
  }
 }

@@ -405,7 +405,9 @@
       "ok",
       "Équilibrée"
      ],
-     "vp": -10
+     "vp": -10,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

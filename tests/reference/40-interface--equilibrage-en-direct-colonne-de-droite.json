@@ -8,6 +8,7 @@
    "−",
    "20 M€",
    "+",
+   "Auto",
    "Trop forte",
    "Équilibre parfait",
    "Trop chère",
@@ -32,7 +33,14 @@
    "5 % → −1",
    "coût imprimé de 10 à 19 M€",
    "Valeur de la carte",
-   "23 M€"
+   "23 M€",
+   "CARTES OFFICIELLES PROCHES",
+   "Remorquage de Comète 23 M€ Base",
+   "Photosynthèse Artificielle 12 M€ Base",
+   "Main d'Œuvre Robotique 9 M€ Base",
+   "Astra Mechanica 7 M€ Promo",
+   "Lac Marineris 18 M€ Base",
+   "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
   ],
   "bleueAction": [
    "⚖️ Analyse par Claude≈ 0,12 $",
@@ -41,6 +49,7 @@
    "−",
    "12 M€",
    "+",
+   "Auto",
    "Trop forte",
    "Équilibre parfait",
    "Trop chère",
@@ -68,7 +77,14 @@
    "Avec 4 utilisations, la carte n’est jamais rentable.",
    "MICRO-AJUSTEMENTS",
    "Mettre le prix à 1 M€",
-   "→ Équilibre parfait"
+   "→ Équilibre parfait",
+   "CARTES OFFICIELLES PROCHES",
+   "Guilde des inventeurs 9 M€ Base",
+   "Centre de Développement 11 M€ Base",
+   "Nomades de Mars 13 M€ Promo",
+   "Mission Saint Joseph de Cupertino 7 M€ Promo",
+   "Réseau Professionnel 4 M€ Base",
+   "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
   ],
   "carteVide": [
    "⚖️ Analyse par Claude≈ 0,12 $",
@@ -77,6 +93,7 @@
    "−",
    "10 M€",
    "+",
+   "Auto",
    "Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais."
   ],
   "cout": "20",
@@ -101,6 +118,7 @@
    "🎤",
    "🎨 Proposer 1 illustration ≈ 0,040 $",
    "🎨 Proposer 4 illustrations ≈ 0,10 $",
+   "🖼️ Atelier d’images",
    "Environ 0.020 $ par image + quelques centimes de Claude pour les idées."
   ],
   "prelude": [
@@ -115,6 +133,7 @@
    "−",
    "8 M€",
    "+",
+   "Auto",
    "Trop forte",
    "Équilibre parfait",
    "Trop chère",
@@ -142,7 +161,14 @@
    "23 M€",
    "MICRO-AJUSTEMENTS",
    "Mettre le prix à 20 M€",
-   "→ Équilibre parfait"
+   "→ Équilibre parfait",
+   "CARTES OFFICIELLES PROCHES",
+   "Astra Mechanica 7 M€ Promo",
+   "Main d'Œuvre Robotique 9 M€ Base",
+   "Photosynthèse Artificielle 12 M€ Base",
+   "Réservoir Souterrain 11 M€ Base",
+   "Conception Spéciale 4 M€ Base",
+   "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
   ]
  }
 }
