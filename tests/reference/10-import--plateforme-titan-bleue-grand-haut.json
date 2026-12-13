@@ -165,14 +165,14 @@
       "_appliedPreset": "Arrow",
       "_uid": "umxj3ei32931ez",
       "element": "misc/arrow",
-      "height": 39,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 83,
-      "x": 386,
-      "y": 296
+      "width": 98,
+      "x": 379,
+      "y": 288
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -194,7 +194,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 500
+      "y": 510
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -244,14 +244,14 @@
       "_appliedPreset": "Arrow",
       "_uid": "umxj3ei3g367k8",
       "element": "misc/arrow",
-      "height": 39,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 83,
-      "x": 386,
-      "y": 412
+      "width": 98,
+      "x": 379,
+      "y": 408
      },
      "id": "dragdropdiv11",
      "nom": "Action"
@@ -265,14 +265,14 @@
       "_rowA": "umxj3ei3g367k8",
       "_top": true,
       "element": "misc/or",
-      "height": 30,
+      "height": 35,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 48,
-      "x": 245,
-      "y": 416
+      "width": 56,
+      "x": 214,
+      "y": 414
      },
      "id": "dragdropdiv12",
      "nom": "OU"
@@ -317,15 +317,15 @@
        "s": "R"
       },
       "element": "resources/floater",
-      "height": 66,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 79,
-      "x": 484,
-      "y": 282
+      "width": 94,
+      "x": 494,
+      "y": 272
      },
      "id": "dragdropdiv14",
      "nom": "Flotteur"
@@ -350,15 +350,15 @@
        "s": "L"
       },
       "element": "resources/floater",
-      "height": 66,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 66,
-      "x": 305,
-      "y": 398
+      "width": 78,
+      "x": 284,
+      "y": 392
      },
      "id": "dragdropdiv15",
      "nom": "Flotteur"
@@ -385,15 +385,15 @@
        "s": "R"
       },
       "element": "tiles/trade",
-      "height": 86,
+      "height": 102,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_colony_otherbg allpreset",
       "type": "block",
-      "width": 99,
-      "x": 484,
-      "y": 388
+      "width": 118,
+      "x": 494,
+      "y": 380
      },
      "id": "dragdropdiv16",
      "nom": "Commerce"

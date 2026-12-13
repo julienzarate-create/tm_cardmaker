@@ -156,7 +156,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 360
+     "y": 366
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -207,14 +207,14 @@
      "_rowF": 1,
      "_uid": "umxj3ei32931ez",
      "element": "misc/colon",
-     "height": 28,
+     "height": 33,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 6,
-     "x": 418,
-     "y": 286
+     "width": 7,
+     "x": 420,
+     "y": 280
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -225,14 +225,14 @@
      "_rowF": 1,
      "_uid": "umxj3ei3n367k8",
      "element": "misc/colon",
-     "height": 28,
+     "height": 33,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 6,
-     "x": 418,
-     "y": 399
+     "width": 7,
+     "x": 420,
+     "y": 397
     },
     "id": "dragdropdiv12",
     "nom": "Deux-points"
@@ -254,7 +254,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 461
+     "y": 468
     },
     "id": "dragdropdiv13",
     "nom": "Texte d’effet (2ᵉ)"
@@ -281,15 +281,15 @@
       "s": "L"
      },
      "element": "tiles/city",
-     "height": 71,
+     "height": 85,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 61,
-     "x": 347,
-     "y": 264
+     "width": 74,
+     "x": 334,
+     "y": 254
     },
     "id": "dragdropdiv14",
     "nom": "Cité"
@@ -313,15 +313,15 @@
       "s": "R"
      },
      "element": "misc/megacredit",
-     "height": 46,
+     "height": 55,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 46,
-     "x": 434,
-     "y": 277
+     "width": 55,
+     "x": 439,
+     "y": 269
     },
     "id": "dragdropdiv16",
     "nom": "M€"
@@ -347,15 +347,15 @@
       "s": "L"
      },
      "element": "tags/plant",
-     "height": 42,
+     "height": 55,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 42,
-     "x": 366,
-     "y": 392
+     "width": 55,
+     "x": 353,
+     "y": 386
     },
     "id": "dragdropdiv19",
     "nom": "Plante"
@@ -380,15 +380,15 @@
       "s": "R"
      },
      "element": "resources/plant",
-     "height": 46,
+     "height": 55,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 46,
-     "x": 434,
-     "y": 390
+     "width": 55,
+     "x": 439,
+     "y": 386
     },
     "id": "dragdropdiv20",
     "nom": "Plante"

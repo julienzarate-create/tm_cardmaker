@@ -231,9 +231,89 @@ function vpSentence() {
   } else if (CARD_RES[s]) { var f = RES_FR[s] || [s, s]; ph = (n > 1 ? "par groupe de " + n + " " + f[1] : "par " + f[0]) + " sur cette carte"; }
   else { var f2 = RES_FR[s] || [s, s]; ph = n > 1 ? "par groupe de " + n + " " + f2[1] + " " + own : "par " + f2[0] + " " + own; }
   var r = astRule(l); if (r && r.rule && (r.m || "after") === "after") ph += " " + r.rule;
-  return vpForValue() + " PV " + ph;
+  return vpLead() + ph;
 }
+// Points 43 et 50 (après PR 43) : la phrase suit le signe de la pastille. « − 1 / donnée » =
+// « Vous perdez 1 point de victoire par donnée sur cette carte. » (avant, le signe était perdu : « 1 PV par donnée… »).
+function vpNegative() { return !!vpSignLayer(); }
+function vpLead() {
+  var n = vpForValue();
+  return vpNegative() ? "Vous perdez " + n + (n > 1 ? " points" : " point") + " de victoire " : n + " PV ";
+}
+// Valeur signée d'un « N PV par … » (point 49 : un PV négatif compte comme une perte dans l'équilibrage).
+function vpForSigned() { return vpNegative() ? -vpForValue() : vpForValue(); }
 E.vpSentence = function () { return vpSentence(); };
+
+// ---------- Points 44 à 48 (après PR 43) : boutons de la rubrique « Points de victoire » ----------
+// Une seule pastille : un nouveau choix remplace l'ancien. Le signe « − » est une bascule. Une valeur fixe remplace tout
+// le contenu « par X » (chiffre, « / », icône). Une valeur cliquée sur une carte sans pastille pose aussi le fond.
+function vpCircleLayers() { return ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs" && !l._inReq; }); }
+function dropVPIcons() {
+  vpIcons().forEach(function (l) {
+    if (l.type === "production") members(l).forEach(function (m) { removeLayer(m); });
+    astsOf(l).forEach(function (a) { removeLayer(idOf(a)); });
+    removeLayer(idOf(l));
+  });
+}
+// Appelé par addBlock AVANT de poser un élément de la rubrique PV. Renvoie "off" quand le clic a retiré l'élément (bascule).
+E.vpBeforeAdd = function (s, loading) {
+  var ex = vpCircleLayers();
+  if (loading) {   // ouverture d'un projet : comme avant, un seul élément par groupe (chiffre, fond, signe), rien d'autre
+    var grp = function (x) { return VP_VALUES.indexOf(x) >= 0 ? "v" : x; };
+    var all = ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs"; });
+    var old0 = all.filter(function (l) { return grp(src(l)) === grp(s); }).pop();
+    if (old0 && (grp(s) === "v" || s === "blank" || s === "VPnegative" || s === "n_for")) removeLayer(idOf(old0));
+    return null;
+  }
+  if (s === "VPnegative") {
+    var sg = ex.filter(function (l) { return src(l) === "VPnegative"; });
+    if (sg.length) { sg.forEach(function (l) { removeLayer(idOf(l)); }); E.vpChanged(); return "off"; }
+    return null;
+  }
+  if (VP_VALUES.indexOf(s) >= 0) {
+    var per = /_for$/.test(s);
+    ex.forEach(function (l) {
+      if (VP_VALUES.indexOf(src(l)) < 0 && src(l) !== "n_for") return;
+      if (!per && (/_for$/.test(src(l)) || l._vpSrc && /_for$/.test(l._vpSrc))) dropVPIcons();
+      removeLayer(idOf(l));
+    });
+    if (!per) dropVPIcons();   // valeur fixe : plus rien « par X » dans le rond (point 47)
+    if (!ex.some(function (l) { return src(l) === "blank"; }) && vertical()) {   // point 45 : le fond arrive avec la valeur
+      var q = E.quiet; E.quiet = true;
+      try { addBlock(idxOf("VPs", "blank")); } finally { E.quiet = q; }
+    }
+    return null;
+  }
+  if (s === "blank") ex.forEach(function (l) { if (src(l) === "blank") removeLayer(idOf(l)); });
+  return null;
+};
+// Le fond reste SOUS le chiffre, le signe et l'icône (point 45 : un fond posé après la valeur la cachait).
+function vpOrder() {
+  var b = vpCircleLayers().filter(function (l) { return src(l) === "blank"; })[0]; if (!b) return;
+  var list = ids(), bi = list.indexOf(idOf(b));
+  vpCircleLayers().concat(vpIcons()).forEach(function (l) {
+    if (l === b) return;
+    if (list.indexOf(idOf(l)) < bi) {
+      moveAbove(idOf(l), idOf(b));
+      if (l.type === "production") members(l).forEach(function (m) { moveAbove(m, idOf(l)); });
+      list = ids(); bi = list.indexOf(idOf(b));
+    }
+  });
+}
+E.vpOrder = vpOrder;
+E.vpChanged = function () {
+  vpOrder(); vpIcons().forEach(fitVP);
+  handleVPChange(true); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+};
+// Point 48 : « Supprimer le point de victoire » : le fond, le chiffre, le « / », le signe et l'icône partent ;
+// le texte d'ambiance et sa ligne reprennent leur place sans pastille.
+E.removeVP = function () {
+  var ex = vpCircleLayers(); if (!ex.length && !vpIcons().length) { toast("Cette carte n’a pas de point de victoire."); return; }
+  dropVPIcons(); ex.forEach(function (l) { removeLayer(idOf(l)); });
+  selectedLayerId = null; groupSelection = [];
+  E.vpChanged(); refreshNames();
+  toast("Point de victoire supprimé.");
+};
 
 // ---------- Badges (points 9 et 22) ----------
 var tagMode = "top";

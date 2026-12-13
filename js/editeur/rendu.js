@@ -2,6 +2,15 @@
 // ============================================================
 // RENDU CANVAS
 // ============================================================
+// Point 56 (après PR 43) : badge de taille VERT à la cible (texte en 27 px, icône à 100 %), puis orange, puis rouge
+// à mesure qu'on s'en éloigne. d = écart rapporté à l'écart « rouge » (0 = cible, 1 ou plus = rouge).
+function gaugeColor(d) {
+  d = Math.max(0, Math.min(1, d || 0));
+  var stops = [[0, [26, 143, 60]], [0.5, [232, 101, 26]], [1, [208, 16, 16]]], a = stops[0], b = stops[1];
+  if (d > 0.5) { a = stops[1]; b = stops[2]; }
+  var t = (d - a[0]) / (b[0] - a[0]), c = a[1].map(function (v, k) { return Math.round(v + (b[1][k] - v) * t); });
+  return "rgb(" + c.join(",") + ")";
+}
 function drawProject() {
   if (reloading) return;
   if (window.TMErgo && TMErgo.sync) TMErgo.sync();
@@ -144,7 +153,7 @@ function drawProject() {
       if (selLayer.type === "text" && selLayer._frame && Number(selLayer.height) < 28) {
         var _lab = selLayer.height + " px" + (Number(selLayer.lineSpace) ? "" : " · interligne 0");
         ctx.font = "bold 18px Roboto, sans-serif"; var _lw = ctx.measureText(_lab).width + 12;
-        ctx.fillStyle = selLayer._overflow ? "#e00000" : "#E8651A"; ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
+        ctx.fillStyle = selLayer._overflow ? "#e00000" : gaugeColor(Math.abs(Number(selLayer.height) - 27) / 7); ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
         ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_lab, sx + sw + 4 - _lw + 6, sy - 18);
       }
       // Point 26 (13 décembre) : taille d'une icône par rapport à sa taille native (vert = 100 %).
@@ -152,7 +161,7 @@ function drawProject() {
       if (_pct !== null && _pct !== undefined) {
         var _pl = _pct + " %" + (Math.abs(_pct - 100) <= 2 ? " (native)" : _pct < 100 ? " (réduite)" : " (agrandie)");
         ctx.setLineDash([]); ctx.font = "bold 16px Roboto, sans-serif"; var _pw = ctx.measureText(_pl).width + 12;
-        ctx.fillStyle = Math.abs(_pct - 100) <= 2 ? "#1a8f3c" : "#E8651A"; ctx.fillRect(sx + sw + 4 - _pw, sy - 28, _pw, 22);
+        ctx.fillStyle = gaugeColor(Math.abs(_pct - 100) <= 2 ? 0 : Math.abs(_pct - 100) / 40); ctx.fillRect(sx + sw + 4 - _pw, sy - 28, _pw, 22);
         ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_pl, sx + sw + 4 - _pw + 6, sy - 17);
       }
       ctx.restore();

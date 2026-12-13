@@ -506,6 +506,7 @@ E.afterStart = function (name) {
 };
 E.afterImport = function () {
   var base = aLayers.dragdropdiv0; if (base) base._ergoVP = !!vpLayer();
+  vpOrder();
   refreshNames(); deselectAll(); drawProject();
 };
 
@@ -521,6 +522,7 @@ E.afterSwap = function (oldTpl, newTpl) {
   ids().forEach(function (id) {
     var l = L(id);
     if (!l || keep[id] || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || l._inReq || l.role === "req") return;
+    if (l._inVP || l._vpOne || (boxOf(l) && boxOf(l)._inVP)) return;   // point 41 (après PR 43) : le contenu du rond PV reste dedans
     var c = cat(l);
     if (c === "templates" || c === "VPs" || c === "icons_extensions" || c === "requisites") return;
     var rc = rectOf(l); if (!rc) return;
@@ -555,6 +557,7 @@ E.afterSwap = function (oldTpl, newTpl) {
     else if (nw && isArtImage(l, ow)) fitImageToArt(l, nw);
   });
   orderGradients();
+  vpIcons().forEach(fitVP);
   if (r.description) E.autoDescription(r.description, true);
   E.layoutFlavor();
   refreshNames();

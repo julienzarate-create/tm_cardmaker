@@ -159,7 +159,12 @@ E.harmonize = function (delta) {
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
   // icônes à leur taille officielle dans les zones du haut et du bas les plus petites possibles (illustration la plus grande).
-  if (whole && !delta) { if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tplManual; try { if (E.autoTemplate()) r = roles(); } catch (e) { console.warn(e); } }
+  if (whole && !delta) {
+    if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tplManual;
+    // Après PR 43 (icônes natives) : la place dont la zone du haut a besoin est mesurée à jour avant de choisir le modèle.
+    try { if (BLUE_TOP[E.templateName()]) { topRows().forEach(function (rw) { rw.a._rowF = 1; delete rw.a._man; rw.left.concat(rw.right).forEach(function (l) { delete l._man; }); }); E._autoTplBusy = true; E.layoutTopRows(); E._autoTplBusy = false; } } catch (e) { E._autoTplBusy = false; console.warn(e); }
+    try { if (E.autoTemplate()) r = roles(); } catch (e) { console.warn(e); }
+  }
   // Point 217 : seul « Harmoniser » reprend les tailles réglées à la main (toute la carte, ou la sélection).
   ids().forEach(function (id) { var l = L(id); if (l && (whole || sel.indexOf(id) >= 0)) { delete l._gW; delete l._gH; } });
   if (aLayers.dragdropdiv0 && whole) delete aLayers.dragdropdiv0._tileStd;
@@ -200,6 +205,8 @@ E.harmonize = function (delta) {
     for (var q0 = 0; q0 < fs0.length; q0++) { applyBodyF(fs0[q0]); relayoutAuto(); followAsterisks(); if (layoutViable(null)) break; }
   }
   unifyTiles(r);
+  // Point 41 (après PR 43) : le contenu du rond PV (icône, boîte) est replacé dans le rond.
+  if (whole) vpIcons().forEach(fitVP);
   // Textes d'action / d'effet dans un cadre réglé à la main : le cadre se recentre sous sa rangée (point 8).
   if (whole) effectTexts().forEach(function (t2) { if (t2._frame) centerFrameAt(t2, 413, null); });
   // Session 6, point 199 : le texte d'ambiance revient à sa taille officielle (26).
@@ -210,29 +217,15 @@ E.harmonize = function (delta) {
   var shrunk = whole && !delta && ((E._topStep || 0) > 0 || bodyF() < 0.99 || (r.description && L(r.description) && L(r.description).height < DESC_H));
   if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." + (shrunk ? " Pas assez de place même avec le plus grand modèle : texte et icônes un peu réduits." : "") : "Sélection harmonisée."));
 };
-// ◀ N/5 ▶ : quelques mises en page différentes ; une version identique à celle affichée est sautée (points 56 et 185).
-function layoutSig() {
-  var out = [];
-  ids().forEach(function (id) {
-    var l = L(id); if (!l || l.type === "base" || isFrame(l) || isImage(l)) return;
-    if (l.type === "text") { var fl = E.flowLines(l); out.push([id, l.x, l.y, l.height, l.lineSpace, l.width, fl ? fl.map(function (x) { return x.t + x.cx; }).join("/") : ""].join(",")); }
-    else out.push([id, Math.round(l.x), Math.round(l.y), Math.round(l.width), Math.round(l.height)].join(","));
-  });
-  return out.join(";");
-}
+// ◀ N/4 ▶ : quelques mises en page différentes, dans un ordre régulier (points 56, 185 ; point 39 après PR 43).
 E.harmoVersion = function (dir) {
   var b = aLayers.dragdropdiv0; if (!b || !vertical()) return;
-  var before = layoutSig(), start = hmIndex(), m = start;
+  // Point 39 (après PR 43) : ordre régulier 1, 2, 3, 4 dans les deux sens, retour au début après la dernière
+  // (plus de version sautée quand elle donne la même carte : l'ordre restait irrégulier).
+  var m = ((hmIndex() - 1 + dir + HM_N) % HM_N) + 1;
   E._silentHarmo = true;
-  try {
-    // On avance d'un cran ; si la version donne exactement la même carte que celle affichée, on passe à la suivante (point 185).
-    for (var tries = 0; tries < HM_N - 1; tries++) {
-      m = ((m - 1 + dir + HM_N) % HM_N) + 1;
-      b._hmode = m; groupSelection = []; selectedLayerId = null;
-      E.harmonize(0);
-      if (layoutSig() !== before) break;
-    }
-  } finally { E._silentHarmo = false; }
+  try { b._hmode = m; groupSelection = []; selectedLayerId = null; E.harmonize(0); }
+  finally { E._silentHarmo = false; }
   updateHarmoLabel();
   toast("Version " + hmIndex() + "/" + HM_N + " : " + hm().n);
 };
@@ -314,9 +307,11 @@ function buildHarmoBar() {
   bar.addEventListener("mousedown", function (e) { e.stopPropagation(); });
   function b(txt, title, fn) { var x = document.createElement("button"); x.type = "button"; x.textContent = txt; x.title = title; x.onclick = function (e) { e.stopPropagation(); fn(); }; bar.appendChild(x); return x; }
   b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); });
+  // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
+  b("✍️ Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
   b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); });
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
-  b("▶", "Version suivante de la mise en page (équilibrée, grandes icônes, icônes à gauche, une seule ligne, compacte)", function () { E.harmoVersion(1); });
+  b("▶", "Version suivante de la mise en page (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); });
   // Session 5, point 178 : quand une illustration est sélectionnée, − et + la zooment (5 % par clic, en continu si on
   // garde le bouton appuyé) ; sinon ils règlent la taille des icônes comme avant.
   function hold(txt, dir) {

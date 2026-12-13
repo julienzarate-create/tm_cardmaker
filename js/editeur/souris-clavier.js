@@ -355,6 +355,7 @@ function dragEnd(event) {
   layerToDragId = null;
   resizeHandle = null;
   resizeStartFrame = null;
+  if (window.TMErgo && TMErgo.endLinkDrag) TMErgo.endLinkDrag();
   document.getElementById("cmcanvas").classList.remove("dragging");
   // La barre d'options (◀ ▶, fond rouge) et le menu de l'astérisque réapparaissent dès qu'on relâche (session 2, point 4).
   if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.followAsterisks(); TMErgo.updateStepper(); drawProject(); } catch (e) {} }
@@ -459,6 +460,8 @@ function drag(event) {
     } else {
       layerToDrag.x = newX;
       layerToDrag.y = newY;
+      // Points 52 à 54 (après PR 43) : un « / », une flèche ou des deux-points emmènent leurs éléments.
+      if (!resizeHandle && window.TMErgo && TMErgo.dragLinked) TMErgo.dragLinked(layerToDragId, dx, dy);
     }
   }
 
@@ -709,7 +712,7 @@ elem.addEventListener("dblclick", function(event) {
         // Mettre le focus sur le champ "Contenu" dans le panneau de droite
         setTimeout(function() {
           var ta = document.getElementById("inputdata");
-          if (ta) { ta.focus(); ta.select(); }
+          if (ta) { focusInLayerPanel(ta); ta.select(); }
         }, 50);
       }
       return;

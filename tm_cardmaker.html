@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=d6142e285b">
-<link rel="stylesheet" href="css/import.css?v=d6142e285b">
-<link rel="stylesheet" href="css/equilibrage.css?v=d6142e285b">
-<link rel="stylesheet" href="css/generateur.css?v=d6142e285b">
+<link rel="stylesheet" href="css/site.css?v=89672b0d55">
+<link rel="stylesheet" href="css/import.css?v=89672b0d55">
+<link rel="stylesheet" href="css/equilibrage.css?v=89672b0d55">
+<link rel="stylesheet" href="css/generateur.css?v=89672b0d55">
 </head>
 
 <body>
@@ -316,7 +316,9 @@
       </div>
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'sv')">Points de victoire <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sv"><div class="sb-icon-grid" id="VPs"></div></div>
+        <div class="sb-content open" id="sv"><div class="sb-icon-grid" id="VPs"></div>
+          <div class="sb-ready-grid"><a href="#" class="sb-ready" id="vp-remove" onclick="TMErgo.removeVP();return false;" title="Retire le fond, le chiffre, le « / », le signe et l’icône du rond de PV ; le texte d’ambiance et sa ligne reprennent leur place.">🗑️ Supprimer le point de victoire</a></div>
+        </div>
       </div>
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'so')">Texte &amp; outils <span class="arr">▼</span></button>
@@ -328,7 +330,6 @@
             <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('flavor');return false;">💬 Texte d’ambiance</a>
             <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte de prérequis</a>
           </div>
-          <a id="sb-write-texts" onclick="TMErgo.writeAllTexts();return false;" href="#" class="sb-item" draggable="false" title="Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent">✍️ Écrire les textes</a>
           <a onclick="addTextBox()" href="#" class="sb-item" draggable="false">🔤 Zone de texte libre</a>
           <a onclick="addLine()" href="#" class="sb-item" draggable="false">— Ligne</a>
           <a onclick="openOverlay('overlay')" href="#" class="sb-item" draggable="false">🌐 Image web</a>
@@ -483,32 +484,32 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=d6142e285b"></script>
+<script src="js/ajustement-images.js?v=89672b0d55"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=d6142e285b"></script>
+<script src="js/traductions.js?v=89672b0d55"></script>
 
-<script src="js/outils.js?v=d6142e285b"></script>
-<script src="js/journal.js?v=d6142e285b"></script>
-<script src="js/catalogue.js?v=d6142e285b"></script>
-<script src="js/editeur/etat.js?v=d6142e285b"></script>
-<script src="js/editeur/donnees.js?v=d6142e285b"></script>
-<script src="js/editeur/calques.js?v=d6142e285b"></script>
-<script src="js/editeur/rendu.js?v=d6142e285b"></script>
-<script src="js/editeur/blocs-et-projets.js?v=d6142e285b"></script>
-<script src="js/editeur/parametres.js?v=d6142e285b"></script>
-<script src="js/editeur/images-polices.js?v=d6142e285b"></script>
-<script src="js/editeur/souris-clavier.js?v=d6142e285b"></script>
-<script src="js/editeur/modeles.js?v=d6142e285b"></script>
-<script src="js/editeur/divers.js?v=d6142e285b"></script>
-<script src="js/editeur/demarrage.js?v=d6142e285b"></script>
+<script src="js/outils.js?v=89672b0d55"></script>
+<script src="js/journal.js?v=89672b0d55"></script>
+<script src="js/catalogue.js?v=89672b0d55"></script>
+<script src="js/editeur/etat.js?v=89672b0d55"></script>
+<script src="js/editeur/donnees.js?v=89672b0d55"></script>
+<script src="js/editeur/calques.js?v=89672b0d55"></script>
+<script src="js/editeur/rendu.js?v=89672b0d55"></script>
+<script src="js/editeur/blocs-et-projets.js?v=89672b0d55"></script>
+<script src="js/editeur/parametres.js?v=89672b0d55"></script>
+<script src="js/editeur/images-polices.js?v=89672b0d55"></script>
+<script src="js/editeur/souris-clavier.js?v=89672b0d55"></script>
+<script src="js/editeur/modeles.js?v=89672b0d55"></script>
+<script src="js/editeur/divers.js?v=89672b0d55"></script>
+<script src="js/editeur/demarrage.js?v=89672b0d55"></script>
 
-<script src="js/interface/langue.js?v=d6142e285b"></script>
-<script src="js/interface/reglages-tutoriel.js?v=d6142e285b"></script>
-<script src="js/interface/recherche.js?v=d6142e285b"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=d6142e285b"></script>
+<script src="js/interface/langue.js?v=89672b0d55"></script>
+<script src="js/interface/reglages-tutoriel.js?v=89672b0d55"></script>
+<script src="js/interface/recherche.js?v=89672b0d55"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=89672b0d55"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -551,7 +552,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=d6142e285b"></script>
+<script src="js/import.js?v=89672b0d55"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -593,8 +594,8 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=d6142e285b"></script>
-<script src="js/equilibrage.js?v=d6142e285b"></script>
+<script src="equilibrage/cartes_officielles.js?v=89672b0d55"></script>
+<script src="js/equilibrage.js?v=89672b0d55"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -643,21 +644,21 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=d6142e285b"></script>
-<script src="js/generateur-construction.js?v=d6142e285b"></script>
-<script src="js/interface/fenetres.js?v=d6142e285b"></script>
+<script src="js/generateur.js?v=89672b0d55"></script>
+<script src="js/generateur-construction.js?v=89672b0d55"></script>
+<script src="js/interface/fenetres.js?v=89672b0d55"></script>
 
-<script src="js/ergo/base.js?v=d6142e285b"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=d6142e285b"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=d6142e285b"></script>
-<script src="js/ergo/pose-et-presets.js?v=d6142e285b"></script>
-<script src="js/ergo/quantites-production.js?v=d6142e285b"></script>
-<script src="js/ergo/description-auto.js?v=d6142e285b"></script>
-<script src="js/ergo/entree-equilibrage.js?v=d6142e285b"></script>
-<script src="js/ergo/asterisque-modes.js?v=d6142e285b"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=d6142e285b"></script>
+<script src="js/ergo/base.js?v=89672b0d55"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=89672b0d55"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=89672b0d55"></script>
+<script src="js/ergo/pose-et-presets.js?v=89672b0d55"></script>
+<script src="js/ergo/quantites-production.js?v=89672b0d55"></script>
+<script src="js/ergo/description-auto.js?v=89672b0d55"></script>
+<script src="js/ergo/entree-equilibrage.js?v=89672b0d55"></script>
+<script src="js/ergo/asterisque-modes.js?v=89672b0d55"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=89672b0d55"></script>
 
-<script src="js/aide-ecriture.js?v=d6142e285b"></script>
-<script src="js/atelier-images.js?v=d6142e285b"></script>
+<script src="js/aide-ecriture.js?v=89672b0d55"></script>
+<script src="js/atelier-images.js?v=89672b0d55"></script>
 </body>
 </html>
