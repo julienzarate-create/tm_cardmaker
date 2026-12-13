@@ -166,17 +166,17 @@
        },
        {
         "by": 841,
-        "cx": 215,
+        "cx": 218,
         "t": "votre production"
        },
        {
         "by": 872,
-        "cx": 215,
+        "cx": 218,
         "t": "d’une ressource"
        },
        {
         "by": 903,
-        "cx": 215,
+        "cx": 218,
         "t": "standard de 1.)"
        }
       ],
@@ -271,7 +271,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 295,
+     "_ax": 301,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -283,7 +283,7 @@
       "o": 1797000000014002,
       "row": "pos"
      },
-     "_sw": 159,
+     "_sw": 148,
      "element": "resources/wild_standard",
      "height": 59,
      "name": "",
@@ -291,8 +291,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 159,
-     "x": 295,
+     "width": 148,
+     "x": 301,
      "y": 679
     },
     "id": "dragdropdiv12",
@@ -303,7 +303,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 474,
+     "_ax": 469,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -324,7 +324,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 59,
-     "x": 474,
+     "x": 469,
      "y": 679
     },
     "id": "dragdropdiv13",
@@ -334,7 +334,7 @@
     "calque": {
      "_H": 59,
      "_ah": 91,
-     "_aw": 102,
+     "_aw": 96,
      "_deco": [],
      "_geo": [
       {
@@ -345,20 +345,21 @@
        ],
        "ln": 0,
        "per": false,
+       "pl": false,
        "row": "pos"
       }
      ],
      "_nLines": 1,
      "_nNeg": 0,
-     "_px": 364,
+     "_px": 370,
      "_py": 843,
      "_sid": "pbmxj3ei3g931e",
      "_splitRel": null,
      "height": 91,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 102,
-     "x": 364,
+     "width": 96,
+     "x": 370,
      "y": 843
     },
     "id": "dragdropdiv14",
@@ -389,8 +390,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 376,
+     "width": 72,
+     "x": 382,
      "y": 859
     },
     "id": "dragdropdiv15",

@@ -92,7 +92,7 @@ E.afterAddBlock = function (id, layer, b) {
   if (canSmart(layer) && vertical() && !E.dropping && vpWaits && !(prevSel && (prevSel._inReq || (prevSel._sm && prevSel._sm.g))) && clickMode(b.putUnder) !== "req" && !(zn && zn.k === "req")) {
     if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
   }
-  if (canSmart(layer) && prevSel && vertical() && !E.dropping && !prevSel._inReq && (prevSel._inVP || (cat(prevSel) === "VPs" && (prevSel === vpLayer() || VP_GLYPH[src(prevSel)] || src(prevSel) === "VPnegative")))) {
+  if (canSmart(layer) && prevSel && vertical() && !E.dropping && !prevSel._inReq && (prevSel._inVP || (cat(prevSel) === "VPs" && (prevSel === vpLayer() || /_for$/.test(src(prevSel)))))) {
     if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
   }
   // Prérequis : clic sur une icône juste après avoir choisi un prérequis (ou une de ses icônes), ou mode « Prérequis » du panneau.
@@ -361,6 +361,10 @@ function settleIcon(id) {
   if (topRowOf(l) || (cat(l) === "misc" && /^(arrow|colon|equals|or)$/.test(src(l)))) return false;   // rangées d'action / d'effet : rangées à part
   if (cat(l) === "tags" && l.y < 200) return false;   // badges du coin
   var z = iconZone(), r0 = rectOf(l); if (!r0) return false;
+  var cy = r0.y + r0.h / 2;
+  if (cy < z.y0 || cy > z.y1) return false;
+  // Rangée d'action / d'effet (flèche ou deux-points à la même hauteur) : gérée par la mise en page des rangées.
+  if (ids().some(function (aid) { var a = L(aid); if (!a || a.type !== "block" || cat(a) !== "misc" || !/^(arrow|colon)$/.test(src(a))) return false; var ay = a.y + a.height / 2; return ay >= r0.y - 10 && ay <= r0.y + r0.h + 10; })) return false;   // bandeau des prérequis / zone PV et ambiance : placement libre
   var pre = l.type === "production" ? preW(l) : 0;
   var obs = iconObstacles(l).map(rectOf).filter(Boolean);
   function ok(x, y) {

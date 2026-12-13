@@ -390,18 +390,19 @@
        "o": 1797000000049005,
        "row": "pos"
       },
+      "_vpSig": "1_for",
       "_vpx": 542,
       "_vpy": 836,
       "element": "resources/microbe",
-      "height": 51,
+      "height": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 97,
-      "x": 647,
-      "y": 920
+      "width": 112,
+      "x": 634,
+      "y": 916
      },
      "id": "dragdropdiv20",
      "nom": "Microbe"

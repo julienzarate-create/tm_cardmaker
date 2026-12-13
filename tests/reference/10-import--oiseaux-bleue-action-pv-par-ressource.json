@@ -399,6 +399,7 @@
         ],
         "ln": 0,
         "per": false,
+        "pl": false,
         "row": "neg"
        }
       ],
@@ -516,18 +517,19 @@
        "o": 1797000000077008,
        "row": "pos"
       },
+      "_vpSig": "1_for",
       "_vpx": 542,
       "_vpy": 836,
       "element": "resources/animal",
-      "height": 80,
+      "height": 69,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 80,
-      "x": 647,
-      "y": 905
+      "width": 69,
+      "x": 655,
+      "y": 911
      },
      "id": "dragdropdiv21",
      "nom": "Animal"
