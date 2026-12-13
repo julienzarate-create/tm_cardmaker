@@ -655,17 +655,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 71,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 910
+     "width": 93,
+     "x": 643,
+     "y": 911
     },
     "description": "(1 PV par NT en votre possession.)",
     "effets": [],
@@ -790,6 +791,8 @@
     "calque": {
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
+     "_ax": 329,
+     "_ay": 820,
      "_defH": 123,
      "_defW": 166,
      "_hidePresetMenu": true,
@@ -808,7 +811,7 @@
      "type": "block",
      "width": 166,
      "x": 329,
-     "y": 724
+     "y": 820
     },
     "description": "(Augmentez votre NT de 1.)",
     "effets": [],
@@ -841,6 +844,8 @@
     "calque": {
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
+     "_ax": 329,
+     "_ay": 573,
      "_defH": 123,
      "_defW": 166,
      "_hidePresetMenu": true,
@@ -852,16 +857,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 235,
-     "height": 123,
+     "_sw": 105,
+     "height": 55,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 235,
-     "x": 295,
-     "y": 661
+     "width": 105,
+     "x": 373,
+     "y": 615
     },
     "description": "(Diminuez votre NT de 1.)",
     "effets": [],
@@ -1603,17 +1608,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par activiste sur cette carte.)",
     "effets": [],
@@ -1728,6 +1734,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -1746,7 +1754,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 activiste sur cette carte.)",
     "effets": [],
@@ -1779,6 +1787,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -1790,16 +1800,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 activiste de cette carte.)",
     "effets": [],
@@ -2541,17 +2551,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par agenda sur cette carte.)",
     "effets": [],
@@ -2666,6 +2677,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -2684,7 +2697,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 agenda sur cette carte.)",
     "effets": [],
@@ -2717,6 +2730,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -2728,16 +2743,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 agenda de cette carte.)",
     "effets": [],
@@ -3469,17 +3484,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par animal sur cette carte.)",
     "effets": [],
@@ -3594,6 +3610,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -3612,7 +3630,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 animal sur cette carte.)",
     "effets": [],
@@ -3645,6 +3663,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -3656,16 +3676,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 animal de cette carte.)",
     "effets": [],
@@ -4397,17 +4417,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 82,
-     "x": 647,
-     "y": 905
+     "width": 71,
+     "x": 654,
+     "y": 911
     },
     "description": "(1 PV par astéroïde sur cette carte.)",
     "effets": [],
@@ -4522,8 +4543,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.0222222222222221,
+     "_ax": 365,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 94,
      "_hidePresetMenu": true,
      "_resSrc": "asteroid",
      "_sm": {
@@ -4540,7 +4563,7 @@
      "type": "block",
      "width": 94,
      "x": 365,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 astéroïde sur cette carte.)",
     "effets": [],
@@ -4573,8 +4596,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.0222222222222221,
+     "_ax": 365,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 94,
      "_hidePresetMenu": true,
      "_resSrc": "asteroid",
      "_sm": {
@@ -4584,16 +4609,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 146,
-     "height": 92,
+     "_sw": 117,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 146,
-     "x": 339,
-     "y": 677
+     "width": 117,
+     "x": 358,
+     "y": 618
     },
     "description": "(Retirez 1 astéroïde de cette carte.)",
     "effets": [],
@@ -5335,17 +5360,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource de camp sur cette carte.)",
     "effets": [],
@@ -5460,6 +5486,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -5478,7 +5506,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource de camp sur cette carte.)",
     "effets": [],
@@ -5511,6 +5539,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -5522,16 +5552,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource de camp de cette carte.)",
     "effets": [],
@@ -6271,6 +6301,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 94,
@@ -6280,7 +6311,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 66,
-     "x": 647,
+     "x": 657,
      "y": 898
     },
     "description": "(1 PV par carte en votre possession.)",
@@ -6406,8 +6437,10 @@
     "calque": {
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
+     "_ax": 389,
+     "_ay": 819,
      "_defH": 122,
-     "_defW": 88,
+     "_defW": 85,
      "_hidePresetMenu": true,
      "_resSrc": "card",
      "_sm": {
@@ -6423,8 +6456,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 85,
-     "x": 370,
-     "y": 725
+     "x": 389,
+     "y": 819
     },
     "description": "(Piochez 1 carte.)",
     "effets": [],
@@ -6457,8 +6490,10 @@
     "calque": {
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
+     "_ax": 370,
+     "_ay": 574,
      "_defH": 122,
-     "_defW": 88,
+     "_defW": 85,
      "_hidePresetMenu": true,
      "_resSrc": "card",
      "_sm": {
@@ -6468,16 +6503,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 154,
-     "height": 122,
+     "_sw": 77,
+     "height": 61,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 154,
-     "x": 336,
-     "y": 662
+     "width": 77,
+     "x": 383,
+     "y": 616
     },
     "description": "(Défaussez une carte.)",
     "effets": [],
@@ -7209,17 +7244,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 70,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 910
+     "width": 94,
+     "x": 643,
+     "y": 911
     },
     "description": "(1 PV par carte Corporation en votre possession.)",
     "effets": [],
@@ -7344,8 +7380,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3645833333333333,
+     "_ax": 349,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 125,
+     "_defW": 126,
      "_hidePresetMenu": true,
      "_resSrc": "card_corp",
      "_sm": {
@@ -7362,7 +7400,7 @@
      "type": "block",
      "width": 126,
      "x": 349,
-     "y": 740
+     "y": 820
     },
     "description": "(Piochez 1 carte Corporation.)",
     "effets": [],
@@ -7395,8 +7433,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3645833333333333,
+     "_ax": 349,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 125,
+     "_defW": 126,
      "_hidePresetMenu": true,
      "_resSrc": "card_corp",
      "_sm": {
@@ -7406,16 +7446,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 177,
-     "height": 92,
+     "_sw": 142,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 177,
-     "x": 324,
-     "y": 677
+     "width": 142,
+     "x": 345,
+     "y": 618
     },
     "description": "(Perdez 1 carte Corporation.)",
     "effets": [],
@@ -8147,17 +8187,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 70,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 910
+     "width": 95,
+     "x": 642,
+     "y": 911
     },
     "description": "(1 PV par carte Prélude en votre possession.)",
     "effets": [],
@@ -8282,8 +8323,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.375,
+     "_ax": 349,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 126,
+     "_defW": 127,
      "_hidePresetMenu": true,
      "_resSrc": "card_prelude",
      "_sm": {
@@ -8300,7 +8343,7 @@
      "type": "block",
      "width": 127,
      "x": 349,
-     "y": 740
+     "y": 820
     },
     "description": "(Piochez 1 carte Prélude.)",
     "effets": [],
@@ -8333,8 +8376,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.375,
+     "_ax": 349,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 126,
+     "_defW": 127,
      "_hidePresetMenu": true,
      "_resSrc": "card_prelude",
      "_sm": {
@@ -8344,16 +8389,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 178,
-     "height": 92,
+     "_sw": 143,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 178,
-     "x": 324,
-     "y": 677
+     "width": 143,
+     "x": 345,
+     "y": 618
     },
     "description": "(Perdez 1 carte Prélude.)",
     "effets": [],
@@ -9085,17 +9130,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par Cité avec une Cathédrale dedans.)",
     "effets": [],
@@ -9220,6 +9266,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -9238,7 +9286,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Construisez une Cathédrale dans une Cité.)",
     "effets": [],
@@ -9271,6 +9319,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -9282,16 +9332,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Perdez 1 Cathédrale.)",
     "effets": [],
@@ -10033,17 +10083,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par clone sur cette carte.)",
     "effets": [],
@@ -10158,6 +10209,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -10176,7 +10229,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 clone sur cette carte.)",
     "effets": [],
@@ -10209,6 +10262,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -10220,16 +10275,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 clone de cette carte.)",
     "effets": [],
@@ -10961,17 +11016,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par donnée sur cette carte.)",
     "effets": [],
@@ -11086,6 +11142,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -11104,7 +11162,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 donnée sur cette carte.)",
     "effets": [],
@@ -11137,6 +11195,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -11148,16 +11208,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 donnée de cette carte.)",
     "effets": [],
@@ -11899,17 +11959,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource Diplomatie sur cette carte.)",
     "effets": [],
@@ -12024,6 +12085,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -12042,7 +12105,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource Diplomatie sur cette carte.)",
     "effets": [],
@@ -12075,6 +12138,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -12086,16 +12151,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource Diplomatie de cette carte.)",
     "effets": [],
@@ -12837,17 +12902,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource directeur sur cette carte.)",
     "effets": [],
@@ -12962,6 +13028,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -12980,7 +13048,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource directeur sur cette carte.)",
     "effets": [],
@@ -13013,6 +13081,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -13024,16 +13094,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource directeur de cette carte.)",
     "effets": [],
@@ -13765,17 +13835,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par maladie sur cette carte.)",
     "effets": [],
@@ -13890,6 +13961,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9969788519637462,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -13908,7 +13981,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 maladie sur cette carte.)",
     "effets": [],
@@ -13941,6 +14014,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9969788519637462,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -13952,16 +14027,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 143,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 143,
-     "x": 341,
-     "y": 677
+     "width": 115,
+     "x": 357,
+     "y": 618
     },
     "description": "(Retirez 1 maladie de cette carte.)",
     "effets": [],
@@ -14703,17 +14778,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par type de ressource différente en votre possession.)",
     "effets": [],
@@ -14838,6 +14914,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -14856,7 +14934,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Gagnez 1 type de ressource différente.)",
     "effets": [],
@@ -14889,6 +14967,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -14900,16 +14980,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Perdez 1 type de ressource différente.)",
     "effets": [],
@@ -15641,17 +15721,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 75,
-     "x": 647,
-     "y": 905
+     "width": 65,
+     "x": 657,
+     "y": 911
     },
     "description": "(1 PV par chasseur sur cette carte.)",
     "effets": [],
@@ -15766,8 +15847,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.93646408839779,
+     "_ax": 369,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 86,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
      "_sm": {
@@ -15784,7 +15867,7 @@
      "type": "block",
      "width": 86,
      "x": 369,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 chasseur sur cette carte.)",
     "effets": [],
@@ -15817,8 +15900,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.93646408839779,
+     "_ax": 369,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 86,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
      "_sm": {
@@ -15828,16 +15913,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 138,
-     "height": 92,
+     "_sw": 111,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 138,
-     "x": 343,
-     "y": 677
+     "width": 111,
+     "x": 360,
+     "y": 618
     },
     "description": "(Retirez 1 chasseur de cette carte.)",
     "effets": [],
@@ -16569,17 +16654,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par flotteur sur cette carte.)",
     "effets": [],
@@ -16694,6 +16780,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -16712,7 +16800,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 flotteur sur cette carte.)",
     "effets": [],
@@ -16745,6 +16833,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -16756,16 +16846,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 flotteur de cette carte.)",
     "effets": [],
@@ -17497,17 +17587,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par graphène sur cette carte.)",
     "effets": [],
@@ -17622,6 +17713,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -17640,7 +17733,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 graphène sur cette carte.)",
     "effets": [],
@@ -17673,6 +17766,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -17684,16 +17779,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 graphène de cette carte.)",
     "effets": [],
@@ -18435,17 +18530,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 94,
-     "x": 647,
-     "y": 905
+     "width": 81,
+     "x": 649,
+     "y": 911
     },
     "description": "(1 PV par handicap en votre possession.)",
     "effets": [],
@@ -18570,6 +18666,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.1695906432748537,
+     "_ax": 358,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 108,
      "_hidePresetMenu": true,
@@ -18588,7 +18686,7 @@
      "type": "block",
      "width": 108,
      "x": 358,
-     "y": 740
+     "y": 820
     },
     "description": "(Gagnez 1 handicap.)",
     "effets": [],
@@ -18621,6 +18719,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.1695906432748537,
+     "_ax": 358,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 108,
      "_hidePresetMenu": true,
@@ -18632,16 +18732,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 92,
+     "_sw": 128,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 159,
-     "x": 333,
-     "y": 677
+     "width": 128,
+     "x": 352,
+     "y": 618
     },
     "description": "(Perdez 1 handicap.)",
     "effets": [],
@@ -19373,17 +19473,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par chaleur en votre possession.)",
     "effets": [],
@@ -20315,17 +20416,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource hydroélectrique sur cette carte.)",
     "effets": [],
@@ -20440,6 +20542,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -20458,7 +20562,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource hydroélectrique sur cette carte.)",
     "effets": [],
@@ -20491,6 +20595,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -20502,16 +20608,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource hydroélectrique de cette carte.)",
     "effets": [],
@@ -21253,17 +21359,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par journalisme sur cette carte.)",
     "effets": [],
@@ -21378,6 +21485,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -21396,7 +21505,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 journalisme sur cette carte.)",
     "effets": [],
@@ -21429,6 +21538,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -21440,16 +21551,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 journalisme de cette carte.)",
     "effets": [],
@@ -22181,17 +22292,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par microbe sur cette carte.)",
     "effets": [],
@@ -22306,8 +22418,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9939577039274925,
+     "_ax": 367,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 91,
      "_hidePresetMenu": true,
      "_resSrc": "microbe",
      "_sm": {
@@ -22324,7 +22438,7 @@
      "type": "block",
      "width": 91,
      "x": 367,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 microbe sur cette carte.)",
     "effets": [],
@@ -22357,8 +22471,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9939577039274925,
+     "_ax": 367,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 91,
      "_hidePresetMenu": true,
      "_resSrc": "microbe",
      "_sm": {
@@ -22368,16 +22484,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 143,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 143,
-     "x": 341,
-     "y": 677
+     "width": 115,
+     "x": 357,
+     "y": 618
     },
     "description": "(Retirez 1 microbe de cette carte.)",
     "effets": [],
@@ -23119,17 +23235,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource « 1 » en votre possession.)",
     "effets": [],
@@ -23254,6 +23371,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -23272,7 +23391,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Gagnez 1 ressource « 1 ».)",
     "effets": [],
@@ -23305,6 +23424,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -23316,16 +23437,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Perdez 1 ressource « 1 ».)",
     "effets": [],
@@ -24057,17 +24178,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 79,
-     "x": 647,
-     "y": 905
+     "width": 68,
+     "x": 656,
+     "y": 911
     },
     "description": "(1 PV par minerai sur cette carte.)",
     "effets": [],
@@ -24182,8 +24304,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9878048780487805,
+     "_ax": 367,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 91,
      "_hidePresetMenu": true,
      "_resSrc": "ore",
      "_sm": {
@@ -24200,7 +24324,7 @@
      "type": "block",
      "width": 91,
      "x": 367,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 minerai sur cette carte.)",
     "effets": [],
@@ -24233,8 +24357,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9878048780487805,
+     "_ax": 367,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 91,
      "_hidePresetMenu": true,
      "_resSrc": "ore",
      "_sm": {
@@ -24244,16 +24370,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 142,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 342,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 minerai de cette carte.)",
     "effets": [],
@@ -24985,17 +25111,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par plante en votre possession.)",
     "effets": [],
@@ -25937,17 +26064,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 65,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 913
+     "width": 101,
+     "x": 639,
+     "y": 911
     },
     "description": "(1 PV par politique en votre possession.)",
     "effets": [],
@@ -26072,6 +26200,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.4705882352941178,
+     "_ax": 344,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 135,
      "_hidePresetMenu": true,
@@ -26090,7 +26220,7 @@
      "type": "block",
      "width": 135,
      "x": 344,
-     "y": 740
+     "y": 820
     },
     "description": "(Gagnez 1 politique.)",
     "effets": [],
@@ -26123,6 +26253,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.4705882352941178,
+     "_ax": 344,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 135,
      "_hidePresetMenu": true,
@@ -26134,16 +26266,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 92,
+     "_sw": 150,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 187,
-     "x": 318,
-     "y": 677
+     "width": 150,
+     "x": 341,
+     "y": 618
     },
     "description": "(Perdez 1 politique.)",
     "effets": [],
@@ -26873,17 +27005,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par énergie en votre possession.)",
     "effets": [],
@@ -27813,17 +27946,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par énergie ou chaleur en votre possession.)",
     "effets": [],
@@ -28755,17 +28889,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par radiation sur cette carte.)",
     "effets": [],
@@ -28880,6 +29015,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -28898,7 +29035,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 radiation sur cette carte.)",
     "effets": [],
@@ -28931,6 +29068,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -28942,16 +29081,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 radiation de cette carte.)",
     "effets": [],
@@ -29693,17 +29832,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource de Sauvegarde sur cette carte.)",
     "effets": [],
@@ -29818,6 +29958,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -29836,7 +29978,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource de Sauvegarde sur cette carte.)",
     "effets": [],
@@ -29869,6 +30011,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -29880,16 +30024,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource de Sauvegarde de cette carte.)",
     "effets": [],
@@ -30621,17 +30765,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource Science sur cette carte.)",
     "effets": [],
@@ -30746,6 +30891,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -30764,7 +30911,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource Science sur cette carte.)",
     "effets": [],
@@ -30797,6 +30944,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -30808,16 +30957,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource Science de cette carte.)",
     "effets": [],
@@ -31559,17 +31708,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 81,
-     "x": 647,
-     "y": 905
+     "width": 70,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par graine sur cette carte.)",
     "effets": [],
@@ -31684,8 +31834,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.0153374233128833,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 93,
      "_hidePresetMenu": true,
      "_resSrc": "seed",
      "_sm": {
@@ -31702,7 +31854,7 @@
      "type": "block",
      "width": 93,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 graine sur cette carte.)",
     "effets": [],
@@ -31735,8 +31887,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.0153374233128833,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 93,
      "_hidePresetMenu": true,
      "_resSrc": "seed",
      "_sm": {
@@ -31746,16 +31900,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 145,
-     "height": 92,
+     "_sw": 117,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 145,
-     "x": 340,
-     "y": 677
+     "width": 117,
+     "x": 356,
+     "y": 618
     },
     "description": "(Retirez 1 graine de cette carte.)",
     "effets": [],
@@ -32497,17 +32651,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par robot spécialisé sur cette carte.)",
     "effets": [],
@@ -32622,8 +32777,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 93,
      "_hidePresetMenu": true,
      "_resSrc": "specialized_robot",
      "_sm": {
@@ -32640,7 +32797,7 @@
      "type": "block",
      "width": 93,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 robot spécialisé sur cette carte.)",
     "effets": [],
@@ -32673,8 +32830,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 93,
      "_hidePresetMenu": true,
      "_resSrc": "specialized_robot",
      "_sm": {
@@ -32684,16 +32843,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 116,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 341,
-     "y": 677
+     "width": 116,
+     "x": 356,
+     "y": 618
     },
     "description": "(Retirez 1 robot spécialisé de cette carte.)",
     "effets": [],
@@ -33425,17 +33584,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par acier en votre possession.)",
     "effets": [],
@@ -34377,17 +34537,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource chaîne d’approvisionnement sur cette carte.)",
     "effets": [],
@@ -34502,6 +34663,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -34520,7 +34683,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 ressource chaîne d’approvisionnement sur cette carte.)",
     "effets": [],
@@ -34553,6 +34716,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -34564,16 +34729,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 ressource chaîne d’approvisionnement de cette carte.)",
     "effets": [],
@@ -35305,17 +35470,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par titane en votre possession.)",
     "effets": [],
@@ -36257,17 +36423,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par outil sur cette carte.)",
     "effets": [],
@@ -36382,6 +36549,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -36400,7 +36569,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 outil sur cette carte.)",
     "effets": [],
@@ -36433,6 +36602,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -36444,16 +36615,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 outil de cette carte.)",
     "effets": [],
@@ -37195,17 +37366,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par habitat vénusien sur cette carte.)",
     "effets": [],
@@ -37320,8 +37492,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 93,
      "_hidePresetMenu": true,
      "_resSrc": "venusian_habitat",
      "_sm": {
@@ -37338,7 +37512,7 @@
      "type": "block",
      "width": 93,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 habitat vénusien sur cette carte.)",
     "effets": [],
@@ -37371,8 +37545,10 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
-     "_defW": 92,
+     "_defW": 93,
      "_hidePresetMenu": true,
      "_resSrc": "venusian_habitat",
      "_sm": {
@@ -37382,16 +37558,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 116,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 341,
-     "y": 677
+     "width": 116,
+     "x": 356,
+     "y": 618
     },
     "description": "(Retirez 1 habitat vénusien de cette carte.)",
     "effets": [],
@@ -38133,17 +38309,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par article sur cette carte.)",
     "effets": [],
@@ -38258,6 +38435,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -38276,7 +38455,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Ajoutez 1 article sur cette carte.)",
     "effets": [],
@@ -38309,6 +38488,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -38320,16 +38501,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Retirez 1 article de cette carte.)",
     "effets": [],
@@ -39061,17 +39242,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par ressource de votre choix en votre possession.)",
     "effets": [],
@@ -39196,6 +39378,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 820,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -39214,7 +39398,7 @@
      "type": "block",
      "width": 92,
      "x": 366,
-     "y": 740
+     "y": 820
     },
     "description": "(Gagnez 1 ressource de votre choix.)",
     "effets": [],
@@ -39247,6 +39431,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_ax": 366,
+     "_ay": 605,
      "_defH": 92,
      "_defW": 92,
      "_hidePresetMenu": true,
@@ -39258,16 +39444,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 144,
-     "height": 92,
+     "_sw": 115,
+     "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 144,
-     "x": 340,
-     "y": 677
+     "width": 115,
+     "x": 359,
+     "y": 618
     },
     "description": "(Perdez 1 ressource de votre choix.)",
     "effets": [],
@@ -39377,8 +39563,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 105,
-     "x": 256,
+     "width": 98,
+     "x": 259,
      "y": 274
     },
     "description": "",
@@ -39440,8 +39626,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 105,
-     "x": 470,
+     "width": 98,
+     "x": 473,
      "y": 274
     },
     "description": "",
@@ -39495,14 +39681,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 146,
+     "_sw": 139,
      "height": 78,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 146,
+     "width": 139,
      "x": 88,
      "y": 733
     },
@@ -39551,14 +39737,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 103,
+     "_sw": 96,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 103,
+     "width": 96,
      "x": 180,
      "y": 679
     },
@@ -39610,14 +39796,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 103,
+     "_sw": 96,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 103,
+     "width": 96,
      "x": 207,
      "y": 701
     },
@@ -39674,14 +39860,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 103,
+     "_sw": 96,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 103,
+     "width": 96,
      "x": 82,
      "y": 679
     },
@@ -39736,8 +39922,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 105,
-     "x": 298,
+     "width": 98,
+     "x": 301,
      "y": 273
     },
     "description": "",
@@ -39797,8 +39983,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 105,
-     "x": 421,
+     "width": 98,
+     "x": 424,
      "y": 274
     },
     "description": "",
@@ -39850,14 +40036,14 @@
       "n": 3,
       "row": "pos"
      },
-     "_sw": 317,
+     "_sw": 296,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 317,
+     "width": 296,
      "x": 82,
      "y": 679
     },
@@ -39948,14 +40134,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 146,
+     "_sw": 139,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 146,
+     "width": 139,
      "x": 82,
      "y": 679
     },
@@ -39999,17 +40185,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 73,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 85,
      "x": 647,
-     "y": 909
+     "y": 911
     },
     "description": "(1 PV par ressource standard en votre possession.)",
     "effets": [],
@@ -40061,7 +40248,7 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 76,
+     "width": 71,
      "x": 265,
      "y": 93
     },
@@ -40105,7 +40292,7 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 156,
+     "width": 146,
      "x": 202,
      "y": 93
     },
@@ -40153,8 +40340,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 103,
-     "x": 361,
+     "width": 96,
+     "x": 365,
      "y": 724
     },
     "description": "(Augmentez votre production d’une ressource standard de 1.)",
@@ -40207,8 +40394,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 103,
-     "x": 382,
+     "width": 96,
+     "x": 386,
      "y": 724
     },
     "description": "(Diminuez votre production d’une ressource standard de 1.)",
@@ -40255,14 +40442,14 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 141,
+     "_sw": 134,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 141,
+     "width": 134,
      "x": 82,
      "y": 679
     },

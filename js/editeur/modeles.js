@@ -254,8 +254,8 @@ function applyTemplateLocks(templateName, keepUser) {
 }
 function _isCardDescription(lyr) {
   return lyr.type === "text" && lyr.data && (
-    lyr.data.indexOf("Card description") === 0 ||
-    lyr.data.indexOf("Description de carte") === 0
+    lyr.data.replace(/^\(/, "").indexOf("Card description") === 0 ||
+    lyr.data.replace(/^\(/, "").indexOf("Description de carte") === 0
   );
 }
 function _isBlock(lyr, cle) { return lyr.type === "block" && lyr.iNum === Catalogue.numero(cle); }

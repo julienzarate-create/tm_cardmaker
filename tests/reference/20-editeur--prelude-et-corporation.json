@@ -141,7 +141,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+      "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
       "font": "Pagella",
       "height": 27,
       "justify": "left",
@@ -246,6 +246,7 @@
         ],
         "ln": 0,
         "per": false,
+        "pl": false,
         "row": "pos"
        }
       ],
@@ -341,8 +342,8 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 88,
-      "x": 594,
+      "width": 85,
+      "x": 596,
       "y": 517
      },
      "id": "dragdropdiv15",
@@ -434,7 +435,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 387438,
+   "png": 387914,
    "textes": {
     "cost": "",
     "description": "",
@@ -545,7 +546,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+      "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
       "font": "Pagella",
       "height": 27,
       "justify": "left",
@@ -650,6 +651,7 @@
         ],
         "ln": 0,
         "per": false,
+        "pl": false,
         "row": "pos"
        }
       ],
@@ -729,7 +731,7 @@
     {
      "calque": {
       "_appliedPreset": "Card",
-      "_ar": 0.7213114754098361,
+      "_ar": 0.698744769874477,
       "_hidePresetMenu": true,
       "_resSrc": "card",
       "_sm": {
@@ -745,8 +747,8 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 88,
-      "x": 594,
+      "width": 85,
+      "x": 596,
       "y": 517
      },
      "id": "dragdropdiv12",
@@ -833,7 +835,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 554150,
+   "png": 554570,
    "textes": {
     "cost": "",
     "description": "",

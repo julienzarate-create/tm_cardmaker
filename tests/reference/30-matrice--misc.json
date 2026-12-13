@@ -1910,13 +1910,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 317,
+     "_ay": 819,
      "height": 46,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 190,
      "x": 317,
-     "y": 763
+     "y": 819
     },
     "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
@@ -1948,13 +1950,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 307,
+     "_ay": 649,
      "height": 46,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 190,
-     "x": 317,
-     "y": 700
+     "x": 307,
+     "y": 649
     },
     "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
     "effets": [],
@@ -3299,15 +3303,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 65,
-     "x": 647,
-     "y": 905
+     "width": 56,
+     "x": 662,
+     "y": 911
     },
     "description": "(1 PV par chairman en votre possession.)",
     "effets": [],
@@ -3426,8 +3431,10 @@
     "calque": {
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
+     "_ax": 372,
+     "_ay": 820,
      "_defH": 99,
-     "_defW": 77,
+     "_defW": 80,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
@@ -3441,7 +3448,7 @@
      "type": "block",
      "width": 80,
      "x": 372,
-     "y": 736
+     "y": 820
     },
     "description": "",
     "effets": [],
@@ -3474,6 +3481,8 @@
     "calque": {
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
+     "_ax": 372,
+     "_ay": 597,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
@@ -3488,7 +3497,7 @@
      "type": "block",
      "width": 136,
      "x": 344,
-     "y": 673
+     "y": 597
     },
     "description": "",
     "effets": [],
@@ -4131,13 +4140,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 377,
+     "_ay": 822,
      "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 70,
      "x": 377,
-     "y": 758
+     "y": 822
     },
     "description": "",
     "effets": [],
@@ -4169,13 +4180,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 377,
+     "_ay": 639,
      "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 70,
      "x": 377,
-     "y": 695
+     "y": 639
     },
     "description": "",
     "effets": [],
@@ -4838,13 +4851,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 380,
+     "_ay": 822,
      "height": 64,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 64,
      "x": 380,
-     "y": 754
+     "y": 822
     },
     "description": "",
     "effets": [],
@@ -4876,13 +4891,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 380,
+     "_ay": 631,
      "height": 64,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 64,
      "x": 380,
-     "y": 691
+     "y": 631
     },
     "description": "",
     "effets": [],
@@ -6122,13 +6139,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Tag Holder 0",
+     "_ax": 299,
+     "_ay": 819,
      "height": 89,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 257,
-     "x": 283,
-     "y": 741
+     "x": 299,
+     "y": 819
     },
     "description": "",
     "effets": [],
@@ -6154,13 +6173,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Tag Holder 0",
+     "_ax": 283,
+     "_ay": 606,
      "height": 89,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 257,
      "x": 283,
-     "y": 678
+     "y": 606
     },
     "description": "",
     "effets": [],
@@ -6831,15 +6852,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 62,
-     "x": 647,
-     "y": 905
+     "width": 53,
+     "x": 663,
+     "y": 911
     },
     "description": "(1 PV par délégué en votre possession.)",
     "effets": [],
@@ -6958,8 +6980,10 @@
     "calque": {
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
+     "_ax": 374,
+     "_ay": 820,
      "_defH": 99,
-     "_defW": 77,
+     "_defW": 76,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
@@ -6973,7 +6997,7 @@
      "type": "block",
      "width": 76,
      "x": 374,
-     "y": 736
+     "y": 820
     },
     "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
@@ -7006,8 +7030,10 @@
     "calque": {
      "_appliedPreset": "Delegate",
      "_ar": 0.7718309859154929,
+     "_ax": 374,
+     "_ay": 597,
      "_defH": 99,
-     "_defW": 77,
+     "_defW": 76,
      "_miscReqSrc": "delegate",
      "_sm": {
       "g": "",
@@ -7016,14 +7042,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 76,
-     "height": 99,
+     "_sw": 95,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
-     "x": 346,
-     "y": 673
+     "width": 95,
+     "x": 367,
+     "y": 615
     },
     "description": "(Placez 1 délégué dans n’importe quel parti.)",
     "effets": [],
@@ -7524,12 +7550,14 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Effect (bg)",
+     "_ax": 450,
+     "_ay": 928,
      "height": 36,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 346,
-     "x": 480,
+     "x": 450,
      "y": 928
     },
     "description": "",
@@ -7626,13 +7654,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Effect (bg)",
+     "_ax": 249,
+     "_ay": 819,
      "height": 36,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 346,
-     "x": 239,
-     "y": 768
+     "x": 249,
+     "y": 819
     },
     "description": "",
     "effets": [],
@@ -7658,13 +7688,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Effect (bg)",
+     "_ax": 239,
+     "_ay": 661,
      "height": 36,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 346,
      "x": 239,
-     "y": 705
+     "y": 661
     },
     "description": "",
     "effets": [],
@@ -8966,13 +8998,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 367,
+     "_ay": 820,
      "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 90,
      "x": 367,
-     "y": 756
+     "y": 820
     },
     "description": "",
     "effets": [],
@@ -9004,13 +9038,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 367,
+     "_ay": 637,
      "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 90,
      "x": 367,
-     "y": 693
+     "y": 637
     },
     "description": "",
     "effets": [],
@@ -9654,15 +9690,16 @@
       "row": "pos",
       "v": 0
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 31,
+     "height": 35,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 100,
-     "x": 647,
-     "y": 930
+     "width": 112,
+     "x": 634,
+     "y": 928
     },
     "description": "(1 PV par generation en votre possession.)",
     "effets": [],
@@ -10428,6 +10465,8 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ax": 594,
+     "_ay": 881,
      "_miscReqSrc": "influence",
      "height": 123,
      "name": "",
@@ -10435,7 +10474,7 @@
      "type": "block",
      "width": 117,
      "x": 594,
-     "y": 884
+     "y": 881
     },
     "description": "",
     "effets": [],
@@ -10538,6 +10577,8 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ax": 353,
+     "_ay": 820,
      "_miscReqSrc": "influence",
      "height": 123,
      "name": "",
@@ -10545,7 +10586,7 @@
      "type": "block",
      "width": 117,
      "x": 353,
-     "y": 724
+     "y": 820
     },
     "description": "",
     "effets": [],
@@ -10577,6 +10618,8 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ax": 353,
+     "_ay": 573,
      "_miscReqSrc": "influence",
      "height": 123,
      "name": "",
@@ -10584,7 +10627,7 @@
      "type": "block",
      "width": 117,
      "x": 353,
-     "y": 661
+     "y": 573
     },
     "description": "",
     "effets": [],
@@ -11293,17 +11336,18 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par M€ en votre possession.)",
     "effets": [],
@@ -12169,13 +12213,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 297,
+     "_ay": 819,
      "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 230,
      "x": 297,
-     "y": 739
+     "y": 819
     },
     "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
@@ -12207,13 +12253,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 297,
+     "_ay": 604,
      "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 230,
      "x": 297,
-     "y": 676
+     "y": 604
     },
     "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
     "effets": [],
@@ -13123,7 +13171,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 112,
+     "_sw": 65,
      "height": 84,
      "name": "",
      "obg": true,
@@ -13601,15 +13649,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 62,
-     "x": 647,
-     "y": 905
+     "width": 53,
+     "x": 663,
+     "y": 911
     },
     "description": "(1 PV par party_leader en votre possession.)",
     "effets": [],
@@ -13728,8 +13777,10 @@
     "calque": {
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
+     "_ax": 374,
+     "_ay": 820,
      "_defH": 99,
-     "_defW": 77,
+     "_defW": 76,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
@@ -13743,7 +13794,7 @@
      "type": "block",
      "width": 76,
      "x": 374,
-     "y": 736
+     "y": 820
     },
     "description": "",
     "effets": [],
@@ -13776,6 +13827,8 @@
     "calque": {
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
+     "_ax": 374,
+     "_ay": 597,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
@@ -13790,7 +13843,7 @@
      "type": "block",
      "width": 132,
      "x": 346,
-     "y": 673
+     "y": 597
     },
     "description": "",
     "effets": [],
@@ -14432,15 +14485,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 83,
-     "x": 647,
-     "y": 905
+     "width": 71,
+     "x": 654,
+     "y": 911
     },
     "description": "(1 PV par plus_minus en votre possession.)",
     "effets": [],
@@ -14486,8 +14540,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 257,
+     "width": 57,
+     "x": 251,
      "y": 94
     },
     "description": "",
@@ -14553,18 +14607,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.8,
+     "_ax": 384,
+     "_ay": 822,
+     "_defH": 55,
+     "_defW": 57,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
+     "_sw": 57,
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 390,
-     "y": 758
+     "width": 57,
+     "x": 384,
+     "y": 822
     },
     "description": "",
     "effets": [],
@@ -14591,6 +14650,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.8,
+     "_ax": 384,
+     "_ay": 639,
      "_sm": {
       "g": "",
       "n": 1,
@@ -14604,7 +14665,7 @@
      "type": "block",
      "width": 57,
      "x": 384,
-     "y": 695
+     "y": 639
     },
     "description": "",
     "effets": [],
@@ -15223,13 +15284,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 372,
+     "_ay": 822,
      "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 80,
      "x": 372,
-     "y": 746
+     "y": 822
     },
     "description": "",
     "effets": [],
@@ -15255,13 +15318,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 372,
+     "_ay": 615,
      "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 80,
      "x": 372,
-     "y": 683
+     "y": 615
     },
     "description": "",
     "effets": [],
@@ -15912,13 +15977,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 380,
+     "_ay": 819,
      "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 64,
      "x": 380,
-     "y": 751
+     "y": 819
     },
     "description": "",
     "effets": [],
@@ -15950,13 +16017,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 380,
+     "_ay": 624,
      "height": 70,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 64,
      "x": 380,
-     "y": 688
+     "y": 624
     },
     "description": "",
     "effets": [],
@@ -16588,15 +16657,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 45,
+     "height": 52,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 97,
-     "x": 647,
-     "y": 923
+     "width": 112,
+     "x": 634,
+     "y": 919
     },
     "description": "(1 PV par standard_projects en votre possession.)",
     "effets": [],
@@ -16709,6 +16779,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
+     "_ax": 324,
+     "_ay": 821,
      "_defH": 82,
      "_defW": 176,
      "_sm": {
@@ -16716,14 +16788,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 176,
-     "height": 82,
+     "_sw": 159,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 176,
-     "x": 324,
-     "y": 745
+     "width": 159,
+     "x": 333,
+     "y": 825
     },
     "description": "",
     "effets": [],
@@ -16750,6 +16822,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
+     "_ax": 324,
+     "_ay": 614,
      "_sm": {
       "g": "",
       "n": 1,
@@ -16763,7 +16837,7 @@
      "type": "block",
      "width": 222,
      "x": 301,
-     "y": 682
+     "y": 614
     },
     "description": "",
     "effets": [],
@@ -17428,13 +17502,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 336,
+     "_ay": 822,
      "height": 40,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 152,
      "x": 336,
-     "y": 766
+     "y": 822
     },
     "description": "",
     "effets": [],
@@ -17466,13 +17542,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 327,
+     "_ay": 656,
      "height": 40,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 152,
-     "x": 336,
-     "y": 703
+     "x": 327,
+     "y": 656
     },
     "description": "",
     "effets": [],
@@ -18135,13 +18213,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 364,
+     "_ay": 822,
      "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 96,
      "x": 364,
-     "y": 746
+     "y": 822
     },
     "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],
@@ -18173,13 +18253,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
+     "_ax": 364,
+     "_ay": 615,
      "height": 80,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 96,
      "x": 364,
-     "y": 683
+     "y": 615
     },
     "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
     "effets": [],

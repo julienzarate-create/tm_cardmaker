@@ -213,18 +213,25 @@ function getResizeHandle(layer, mx, my) {
   // No Requirement : pas de redimensionnement
   if (layer.type === "block" && blockList[layer.iNum] && blockList[layer.iNum].src === "normal") return null;
   var r = getLayerDisplayRect(layer);
-  var hs = HANDLE_SIZE;
-  var corners = {
-    nw: {x:r.sx,           y:r.sy},
-    ne: {x:r.sx+r.sw-hs,   y:r.sy},
-    sw: {x:r.sx,           y:r.sy+r.sh-hs},
-    se: {x:r.sx+r.sw-hs,   y:r.sy+r.sh-hs}
-  };
+  // Point 24 (13 décembre) : la poignée se saisit dans une zone bien plus grande que le carré dessiné
+  // (centre du carré dessiné ± HANDLE_GRAB), le coin le plus proche l'emporte.
+  var hc = HANDLE_SIZE / 2 - 4;
+  var corners = { nw: [r.sx + hc, r.sy + hc], ne: [r.sx + r.sw - hc, r.sy + hc], sw: [r.sx + hc, r.sy + r.sh - hc], se: [r.sx + r.sw - hc, r.sy + r.sh - hc] };
+  var g = Math.min(HANDLE_GRAB, Math.max(HANDLE_SIZE, Math.min(r.sw, r.sh) / 3)), best = null, bd = 1e9;
   for (var h in corners) {
-    var c = corners[h];
-    if (mx >= c.x && mx <= c.x+hs && my >= c.y && my <= c.y+hs) return h;
+    var dx = Math.abs(mx - corners[h][0]), dy = Math.abs(my - corners[h][1]);
+    if (dx <= g && dy <= g && dx + dy < bd) { bd = dx + dy; best = h; }
   }
-  return null;
+  return best;
+}
+var HANDLE_GRAB = 18;   // demi-côté de la zone de prise d'une poignée, en pixels de la carte
+// Point 24 : poignée survolée (sans bouton enfoncé) = elle s'éclaire, pour montrer qu'un clic la saisira.
+var hoverHandle = null;
+function updateHoverHandle(event) {
+  if (layerToDrag !== null || event.buttons) return;
+  var sel = selectedLayerId ? aLayers[selectedLayerId] : null, h = null;
+  if (sel && !sel.locked) { var p = getMousePos(event); h = getResizeHandle(sel, p.x, p.y); }
+  if (h !== hoverHandle) { hoverHandle = h; drawProject(); }
 }
 
 function dragStart(event) {
@@ -336,7 +343,10 @@ function dragStart(event) {
 function dragEnd(event) {
   if (endGroupResize()) return;
   if (window.TMErgo && TMErgo.endLasso()) return;
-  if (layerToDrag !== null && window.TMErgo) { TMErgo.afterMove(layerToDragId); drawProject(); }
+  // Point 27 (13 décembre) : un groupe (lasso) déplacé reste tel quel au lâcher : rien ne se réarrange ni ne rapetisse.
+  var gMove = layerToDrag !== null && !resizeHandle && document.getElementById("groupmode").checked && groupSelection.length > 1 && groupSelection.indexOf(layerToDragId) !== -1;
+  if (gMove && window.TMErgo && TMErgo.afterGroupMove) { TMErgo.afterGroupMove(groupSelection.slice()); drawProject(); }
+  else if (layerToDrag !== null && window.TMErgo) { TMErgo.afterMove(layerToDragId); drawProject(); }
   if (layerToDrag !== null) {
     autoSaveImmediately();
     saveToHistory();
@@ -465,6 +475,8 @@ var elem = document.getElementById("cmcanvas");
 elem.addEventListener("mousedown", dragStart, false);
 document.addEventListener("mouseup",  dragEnd,  false);
 elem.addEventListener("mousemove", drag,      false);
+elem.addEventListener("mousemove", updateHoverHandle, false);
+elem.addEventListener("mouseleave", function () { if (hoverHandle) { hoverHandle = null; drawProject(); } }, false);
 // Session 5, point 178 : un glisser (déplacement, poignée de taille, lasso) continue quand la souris sort de la carte
 // (au-dessus des colonnes de côté) ; il s'arrête seulement quand on relâche le bouton.
 document.addEventListener("mousemove", function (event) {

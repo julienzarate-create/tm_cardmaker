@@ -201,46 +201,49 @@
    {
     "calque": {
      "_H": 56,
-     "_ah": 62,
+     "_ah": 68,
      "_auto": false,
-     "_aw": 56,
+     "_aw": 62,
      "_deco": [
       {
-       "cy": 31,
+       "cy": 34,
        "k": "txt",
        "s": "2",
-       "size": 56,
+       "size": 61.599999999999994,
        "vpd": true,
-       "x": -40.23199890136719
+       "x": -44.48202221679688
       }
      ],
      "_geo": [
       {
-       "cy": 31,
-       "h": 40,
+       "cy": 34,
+       "h": 44,
        "items": [
         "dragdropdiv12"
        ],
        "ln": 0,
        "per": false,
+       "pl": false,
        "row": "neg"
       }
      ],
      "_inVP": true,
      "_nLines": 1,
      "_nNeg": 1,
-     "_px": 690,
-     "_py": 914,
+     "_px": 683,
+     "_py": 911,
      "_sid": "pbmxj3ei2v931e",
      "_splitRel": null,
+     "_vpDw": 49.410022216796875,
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 62,
+     "height": 68,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 56,
-     "x": 690,
-     "y": 914
+     "width": 62,
+     "x": 683,
+     "y": 911
     },
     "id": "dragdropdiv11",
     "nom": "Production"
@@ -253,8 +256,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "plant",
-     "_rx": 8,
-     "_ry": 11,
+     "_rx": 9,
+     "_ry": 12,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "n": 2,
@@ -265,15 +268,15 @@
      },
      "_vpOne": true,
      "element": "resources/plant",
-     "height": 40,
+     "height": 44,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 40,
-     "x": 698,
-     "y": 925
+     "width": 44,
+     "x": 692,
+     "y": 923
     },
     "id": "dragdropdiv12",
     "nom": "Plante"

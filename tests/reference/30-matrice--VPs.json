@@ -6681,7 +6681,7 @@
      "x": 542,
      "y": 836
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. 1 PV par plante en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6690,11 +6690,6 @@
        "city",
        1,
        "1 tuile Cité"
-      ],
-      [
-       "plants",
-       1,
-       "1 plante"
       ]
      ],
      "erreur": null,
@@ -6706,7 +6701,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 17.45625,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 12,

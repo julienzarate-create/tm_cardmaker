@@ -192,12 +192,14 @@ E.balanceInput = function () {
   list.forEach(function (l) {
     if (l.type !== "production") return;
     ["pos", "neg"].forEach(function (row) {
-      var tg = members(l).map(L).filter(function (m) { return perItem(m) && (m._sm.row === "neg" ? "neg" : "pos") === row; });
-      if (!tg.length) return;
-      var per = perSet(l, row);
-      scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
-        per: tg, label: "production" + perPhrase(tg) });
-      l._balSkip = (l._balSkip || []).concat(per.map(idOf));
+      // Points 19-20 (13 décembre) : une rangée peut porter plusieurs lignes « par badge ».
+      perGroups(l, row).groups.forEach(function (g) {
+        var tg = g.tg, per = g.per;
+        if (!tg.length) return;
+        scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
+          per: tg, label: "production" + perPhrase(tg) });
+        l._balSkip = (l._balSkip || []).concat(per.map(idOf));
+      });
     });
   });
   // « OU » : on garde l'option qui vaut le plus.
@@ -414,18 +416,28 @@ function prodPanel(id, box) {
   div.id = "ergo-auto-btns";
   div.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
   function b(txt, title, on, fn) {
-    var bt = document.createElement("button"); bt.className = "btn " + (on ? "btn-p" : "btn-g"); bt.style.flex = "1"; bt.innerText = txt; bt.title = title;
+    // Point 30 (13 décembre) : boutons sur une ligne lisible (le texte ne se coupe plus lettre par lettre).
+    var bt = document.createElement("button"); bt.className = "btn " + (on ? "btn-p" : "btn-g"); bt.style.flex = "1 1 auto"; bt.style.whiteSpace = "nowrap"; bt.innerText = txt; bt.title = title;
     bt.onclick = function (ev) { ev.stopPropagation(); sid(box); fn(); arrangeProd(box); if (box._inReq) arrangeReq(); E.refreshTexts(); fixDescription(); drawProject(); saveToHistory(); prodPanelRefresh(id, box); };
     div.appendChild(bt);
   }
   b("▤ En hauteur", "Baisse et hausse sur deux lignes (standard officiel)", box._lay !== "h", function () { box._lay = "v"; });
   b("▭ En longueur", "Tout sur une seule ligne, pour laisser de la place au texte", box._lay === "h", function () { box._lay = "h"; });
   // Session 6, point 212 : une ligne de plus dans la boîte (la prochaine ressource cliquée y va).
-  b("+ ligne", "Ajoute une ligne en bas de la boîte : la prochaine ressource cliquée s’y place", box._nextLn !== undefined, function () { E.newLine(box); });
+  // Point 30 (13 décembre) : libellé lisible, on l'annule en recliquant, et il dit qu'il attend un clic.
+  var armed = box._nextLn !== undefined;
+  b(armed ? "✕ Annuler la nouvelle ligne" : "＋ Ajouter une ligne", armed ? "Annuler : la prochaine ressource ne créera pas de nouvelle ligne" : "Ajoute une ligne en bas de la boîte : la prochaine ressource cliquée dans le panneau de gauche s’y place", armed, function () { if (box._nextLn !== undefined) delete box._nextLn; else E.newLine(box); });
+  if (armed) {
+    var wait = document.createElement("div");
+    wait.className = "prod-wait";
+    wait.style.cssText = "flex-basis:100%;font-size:12px;font-weight:600;color:#fff;background:rgba(40,170,60,0.35);border:1px dashed #fff;border-radius:6px;padding:5px 8px;";
+    wait.textContent = "En attente : clique sur une ressource dans le panneau de gauche, elle ira sur la nouvelle ligne.";
+    div.appendChild(wait);
+  }
   if (box._manual) b("✨ Réajuster automatiquement", "Revenir à la forme automatique de la boîte", false, function () { box._manual = false; });
   var tip = document.createElement("div");
   tip.style.cssText = "flex-basis:100%;font-size:11px;color:var(--muted);";
-  tip.textContent = "Glisse une ressource en haut de la boîte pour une baisse, en bas pour une hausse. Un badge à droite = « par badge ». Au-delà de deux lignes, lâche-la sur la barre « Nouvelle ligne » au-dessus ou au-dessous de la boîte.";
+  tip.textContent = "Un élément lâché à droite d’un autre va sur la même ligne ; lâché au-dessus ou au-dessous, il va sur une nouvelle ligne. Un badge (ou une tuile) à droite d’une ressource = « par badge ». Le « / » cliqué avec une ressource sélectionnée se place juste après elle.";
   div.appendChild(tip);
   domParams.insertBefore(div, domParams.firstChild);
 }

@@ -675,6 +675,7 @@
       "row": "pos"
      },
      "_tileSrc": "any_tile",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -684,7 +685,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile en votre possession.)",
@@ -820,7 +821,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eo6szag1",
       "n": 1,
@@ -830,15 +831,15 @@
       "row": "pos"
      },
      "_tileSrc": "any_tile",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile en votre possession.)",
     "effets": [],
@@ -881,7 +882,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eo7dedv0",
       "n": 1,
@@ -891,15 +892,15 @@
       "row": "neg"
      },
      "_tileSrc": "any_tile",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile en votre possession.)",
     "effets": [],
@@ -1663,6 +1664,7 @@
       "row": "pos"
      },
      "_tileSrc": "city",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -1672,7 +1674,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile Cité en votre possession.)",
@@ -1808,7 +1810,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ei3u931e",
       "n": 1,
@@ -1818,15 +1820,15 @@
       "row": "pos"
      },
      "_tileSrc": "city",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile Cité en jeu.)",
     "effets": [],
@@ -1869,7 +1871,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ei4f367k",
       "n": 1,
@@ -1879,15 +1881,15 @@
       "row": "neg"
      },
      "_tileSrc": "city",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile Cité en jeu.)",
     "effets": [],
@@ -2651,6 +2653,7 @@
       "row": "pos"
      },
      "_tileSrc": "city_or_special",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -2660,7 +2663,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -2796,7 +2799,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eo0kskgg",
       "n": 1,
@@ -2806,15 +2809,15 @@
       "row": "pos"
      },
      "_tileSrc": "city_or_special",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque TUILE SPÉCIALE OU CITÉ en jeu.)",
     "effets": [],
@@ -2857,7 +2860,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eo15ony8",
       "n": 1,
@@ -2867,15 +2870,15 @@
       "row": "neg"
      },
      "_tileSrc": "city_or_special",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque TUILE SPÉCIALE OU CITÉ en jeu.)",
     "effets": [],
@@ -3639,17 +3642,18 @@
       "row": "pos"
      },
      "_tileSrc": "colony",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 84,
+     "height": 89,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 97,
-     "x": 647,
-     "y": 903
+     "width": 102,
+     "x": 639,
+     "y": 901
     },
     "description": "(1 PV par colonie en votre possession.)",
     "effets": [],
@@ -3785,7 +3789,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eia2g3oc",
       "n": 1,
@@ -3795,15 +3799,15 @@
       "row": "pos"
      },
      "_tileSrc": "colony",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 138,
-     "x": 364,
-     "y": 703
+     "width": 104,
+     "x": 381,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque colonie en votre possession.)",
     "effets": [],
@@ -3846,7 +3850,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eian49iv",
       "n": 1,
@@ -3856,15 +3860,15 @@
       "row": "neg"
      },
      "_tileSrc": "colony",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 138,
-     "x": 387,
-     "y": 703
+     "width": 104,
+     "x": 404,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque colonie en votre possession.)",
     "effets": [],
@@ -4608,15 +4612,16 @@
       "row": "pos"
      },
      "_tileSrc": "colony_plus1",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 48,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 921
+     "width": 112,
+     "x": 634,
+     "y": 917
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
     "effets": [],
@@ -4747,7 +4752,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eno4w2gd",
       "n": 1,
@@ -4757,13 +4762,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_plus1",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 240,
-     "x": 313,
-     "y": 703
+     "width": 180,
+     "x": 343,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -4806,7 +4811,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enoprfgf",
       "n": 1,
@@ -4816,13 +4821,13 @@
       "row": "neg"
      },
      "_tileSrc": "colony_plus1",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 240,
-     "x": 336,
-     "y": 703
+     "width": 180,
+     "x": 366,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -5564,15 +5569,16 @@
       "row": "pos"
      },
      "_tileSrc": "colony_tile",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 48,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 921
+     "width": 112,
+     "x": 634,
+     "y": 917
     },
     "description": "(1 PV par colonie en votre possession.)",
     "effets": [],
@@ -5704,7 +5710,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enhwuvax",
       "n": 1,
@@ -5714,13 +5720,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_tile",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 240,
-     "x": 313,
-     "y": 703
+     "width": 180,
+     "x": 343,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque colonie en votre possession.)",
     "effets": [],
@@ -5763,7 +5769,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enih3ag5",
       "n": 1,
@@ -5773,13 +5779,13 @@
       "row": "neg"
      },
      "_tileSrc": "colony_tile",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 240,
-     "x": 336,
-     "y": 703
+     "width": 180,
+     "x": 366,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque colonie en votre possession.)",
     "effets": [],
@@ -6551,6 +6557,7 @@
       "row": "pos"
      },
      "_tileSrc": "empty",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -6560,7 +6567,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile en votre possession.)",
@@ -6696,7 +6703,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eigan417",
       "n": 1,
@@ -6706,15 +6713,15 @@
       "row": "pos"
      },
      "_tileSrc": "empty",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.)",
     "effets": [],
@@ -6757,7 +6764,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eigvv0g3",
       "n": 1,
@@ -6767,15 +6774,15 @@
       "row": "neg"
      },
      "_tileSrc": "empty",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque ZONE VIDE ADJACENTE À VOS TUILES.)",
     "effets": [],
@@ -7539,6 +7546,7 @@
       "row": "pos"
      },
      "_tileSrc": "greenery",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -7548,7 +7556,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 92,
-     "x": 647,
+     "x": 644,
      "y": 901
     },
     "description": "(1 PV par tuile Forêt en votre possession.)",
@@ -7684,7 +7692,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eiu3jcbq",
       "n": 1,
@@ -7694,15 +7702,15 @@
       "row": "pos"
      },
      "_tileSrc": "greenery",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 124,
-     "x": 371,
-     "y": 703
+     "width": 93,
+     "x": 386,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile Forêt en jeu.)",
     "effets": [],
@@ -7745,7 +7753,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eiuotvmm",
       "n": 1,
@@ -7755,15 +7763,15 @@
       "row": "neg"
      },
      "_tileSrc": "greenery",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 124,
-     "x": 394,
-     "y": 703
+     "width": 93,
+     "x": 409,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile Forêt en jeu.)",
     "effets": [],
@@ -8561,6 +8569,7 @@
       "row": "pos"
      },
      "_tileSrc": "greenery_no_O2",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -8570,7 +8579,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile Forêt en votre possession.)",
@@ -8706,7 +8715,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3einh9bmc",
       "n": 1,
@@ -8716,15 +8725,15 @@
       "row": "pos"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile Forêt en jeu.)",
     "effets": [],
@@ -8767,7 +8776,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eio2xyaa",
       "n": 1,
@@ -8777,15 +8786,15 @@
       "row": "neg"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile Forêt en jeu.)",
     "effets": [],
@@ -9514,6 +9523,7 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -9523,7 +9533,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -9659,7 +9669,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejp7bbd9",
       "n": 1,
@@ -9669,15 +9679,15 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -9720,7 +9730,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejps4nnd",
       "n": 1,
@@ -9730,15 +9740,15 @@
       "row": "neg"
      },
      "_tileSrc": "mars_space",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -10434,6 +10444,7 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space_group3",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -10441,7 +10452,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 88,
-     "x": 647,
+     "x": 646,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -10573,7 +10584,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejvffl40",
       "n": 1,
@@ -10583,13 +10594,13 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 119,
-     "x": 373,
-     "y": 703
+     "width": 89,
+     "x": 388,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -10632,7 +10643,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejw0pk8k",
       "n": 1,
@@ -10642,13 +10653,13 @@
       "row": "neg"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 119,
-     "x": 396,
-     "y": 703
+     "width": 89,
+     "x": 411,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -11384,6 +11395,7 @@
       "row": "pos"
      },
      "_tileSrc": "merchant_fleet",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -11391,7 +11403,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 90,
-     "x": 647,
+     "x": 645,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -11523,7 +11535,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enuchzke",
       "n": 1,
@@ -11533,13 +11545,13 @@
       "row": "pos"
      },
      "_tileSrc": "merchant_fleet",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 122,
-     "x": 372,
-     "y": 703
+     "width": 91,
+     "x": 387,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -11582,7 +11594,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enuxlfxc",
       "n": 1,
@@ -11592,13 +11604,13 @@
       "row": "neg"
      },
      "_tileSrc": "merchant_fleet",
-     "height": 120,
+     "height": 90,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 122,
-     "x": 395,
-     "y": 703
+     "width": 91,
+     "x": 410,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -12360,6 +12372,7 @@
       "row": "pos"
      },
      "_tileSrc": "ocean",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -12369,7 +12382,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile Océan en votre possession.)",
@@ -12506,7 +12519,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ej0bp2j3",
       "n": 1,
@@ -12516,15 +12529,15 @@
       "row": "pos"
      },
      "_tileSrc": "ocean",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile Océan en jeu.)",
     "effets": [],
@@ -12567,7 +12580,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ej0wplxg",
       "n": 1,
@@ -12577,15 +12590,15 @@
       "row": "neg"
      },
      "_tileSrc": "ocean",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile Océan en jeu.)",
     "effets": [],
@@ -13349,6 +13362,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_bio_fertilizer",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -13358,7 +13372,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -13494,7 +13508,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ek1n8rm4",
       "n": 1,
@@ -13504,15 +13518,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -13555,7 +13569,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ek28lqwn",
       "n": 1,
@@ -13565,15 +13579,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -14337,6 +14351,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_capital",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -14346,7 +14361,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -14482,7 +14497,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ek7vozsh",
       "n": 1,
@@ -14492,15 +14507,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_capital",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -14543,7 +14558,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ek8gvqua",
       "n": 1,
@@ -14553,15 +14568,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_capital",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -15325,6 +15340,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_commercial_district",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -15334,7 +15350,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -15470,7 +15486,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eke35ihp",
       "n": 1,
@@ -15480,15 +15496,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -15531,7 +15547,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ekeo4jo7",
       "n": 1,
@@ -15541,15 +15557,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -16313,6 +16329,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_crater",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -16322,7 +16339,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -16458,7 +16475,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elen1dm5",
       "n": 1,
@@ -16468,15 +16485,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_crater",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -16519,7 +16536,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elf8kq2t",
       "n": 1,
@@ -16529,15 +16546,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_crater",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -17301,6 +17318,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_dust_storm",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -17310,7 +17328,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -17446,7 +17464,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enborm4t",
       "n": 1,
@@ -17456,15 +17474,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -17507,7 +17525,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3enc94a1v",
       "n": 1,
@@ -17517,15 +17535,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -18301,6 +18319,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ecological_zone",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -18310,7 +18329,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -18446,7 +18465,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eklaz8fo",
       "n": 1,
@@ -18456,15 +18475,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -18507,7 +18526,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eklvssew",
       "n": 1,
@@ -18517,15 +18536,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -19291,6 +19310,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_erosion",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -19300,7 +19320,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -19436,7 +19456,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3en5gkkqm",
       "n": 1,
@@ -19446,15 +19466,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_erosion",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -19497,7 +19517,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3en61xfu3",
       "n": 1,
@@ -19507,15 +19527,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_erosion",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -20291,6 +20311,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_industrial_center",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -20300,7 +20321,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -20436,7 +20457,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eksv0g3w",
       "n": 1,
@@ -20446,15 +20467,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -20497,7 +20518,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ektgnbs5",
       "n": 1,
@@ -20507,15 +20528,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -21293,6 +21314,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_lava_flows",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -21302,7 +21324,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -21438,7 +21460,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3el0g8h3l",
       "n": 1,
@@ -21448,15 +21470,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -21499,7 +21521,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3el11x5e4",
       "n": 1,
@@ -21509,15 +21531,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -22295,6 +22317,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mining_area",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -22304,7 +22327,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -22440,7 +22463,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elluqbxd",
       "n": 1,
@@ -22450,15 +22473,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -22501,7 +22524,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elmfwjq4",
       "n": 1,
@@ -22511,15 +22534,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -23297,6 +23320,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mohole_area",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -23306,7 +23330,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -23442,7 +23466,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3eltf0v6w",
       "n": 1,
@@ -23452,15 +23476,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -23503,7 +23527,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3elu0xuvj",
       "n": 1,
@@ -23513,15 +23537,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -24299,6 +24323,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_natural_preserve",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -24308,7 +24333,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -24444,7 +24469,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3el81b47s",
       "n": 1,
@@ -24454,15 +24479,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -24505,7 +24530,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3el8mkazk",
       "n": 1,
@@ -24515,15 +24540,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -25289,6 +25314,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_nuclear_zone",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -25298,7 +25324,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -25434,7 +25460,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3em01l83j",
       "n": 1,
@@ -25444,15 +25470,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -25495,7 +25521,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3em0m2i52",
       "n": 1,
@@ -25505,15 +25531,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -26289,6 +26315,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_farm",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -26298,7 +26325,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -26434,7 +26461,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3em78d0cd",
       "n": 1,
@@ -26444,15 +26471,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -26495,7 +26522,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3em7tp7qw",
       "n": 1,
@@ -26505,15 +26532,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -27291,6 +27318,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_sanctuary",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -27300,7 +27328,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -27436,7 +27464,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emetcbq6",
       "n": 1,
@@ -27446,15 +27474,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -27497,7 +27525,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emfefvyp",
       "n": 1,
@@ -27507,15 +27535,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -28293,6 +28321,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_oceanic_city",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -28302,7 +28331,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -28438,7 +28467,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emme9u80",
       "n": 1,
@@ -28448,15 +28477,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -28499,7 +28528,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emmzswei",
       "n": 1,
@@ -28509,15 +28538,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -29283,6 +29312,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_restricted_area",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -29292,7 +29322,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -29428,7 +29458,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emz8dwzd",
       "n": 1,
@@ -29438,15 +29468,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -29489,7 +29519,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emztz249",
       "n": 1,
@@ -29499,15 +29529,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -30271,6 +30301,7 @@
       "row": "pos"
      },
      "_tileSrc": "sp_solar_farm",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -30280,7 +30311,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -30416,7 +30447,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emt0p44i",
       "n": 1,
@@ -30426,15 +30457,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -30477,7 +30508,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3emtl0b06",
       "n": 1,
@@ -30487,15 +30518,15 @@
       "row": "neg"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -31259,6 +31290,7 @@
       "row": "pos"
      },
      "_tileSrc": "special",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -31268,7 +31300,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -31404,7 +31436,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ej6j6wb0",
       "n": 1,
@@ -31414,15 +31446,15 @@
       "row": "pos"
      },
      "_tileSrc": "special",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -31465,7 +31497,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ej74g3sw",
       "n": 1,
@@ -31475,15 +31507,15 @@
       "row": "neg"
      },
      "_tileSrc": "special",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -32247,6 +32279,7 @@
       "row": "pos"
      },
      "_tileSrc": "special_antenna",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
      "height": 89,
@@ -32256,7 +32289,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 647,
+     "x": 651,
      "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
@@ -32392,7 +32425,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejizvs70",
       "n": 1,
@@ -32402,15 +32435,15 @@
       "row": "pos"
      },
      "_tileSrc": "special_antenna",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 381,
-     "y": 703
+     "width": 78,
+     "x": 394,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -32453,7 +32486,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejjkyetg",
       "n": 1,
@@ -32463,15 +32496,15 @@
       "row": "neg"
      },
      "_tileSrc": "special_antenna",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 404,
-     "y": 703
+     "width": 78,
+     "x": 417,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -33235,17 +33268,18 @@
       "row": "pos"
      },
      "_tileSrc": "trade",
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 83,
+     "height": 89,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 647,
-     "y": 904
+     "width": 103,
+     "x": 638,
+     "y": 901
     },
     "description": "(1 PV par tuile spéciale en votre possession.)",
     "effets": [],
@@ -33380,7 +33414,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 57,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejcre0od",
       "n": 1,
@@ -33390,15 +33424,15 @@
       "row": "pos"
      },
      "_tileSrc": "trade",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 139,
-     "x": 363,
-     "y": 703
+     "width": 104,
+     "x": 381,
+     "y": 718
     },
     "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],
@@ -33441,7 +33475,7 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_rx": 101,
-     "_ry": 0,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ejdc7rmx",
       "n": 1,
@@ -33451,15 +33485,15 @@
       "row": "neg"
      },
      "_tileSrc": "trade",
-     "height": 120,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 139,
-     "x": 386,
-     "y": 703
+     "width": 104,
+     "x": 404,
+     "y": 718
     },
     "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
     "effets": [],

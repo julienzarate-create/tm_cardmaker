@@ -250,9 +250,11 @@ function prodSentenceOf(box, mem) {
   // Une rangée -> { fixed : « votre production de M€ de 1 », per : « votre production d'acier de 1 pour chaque badge… » }
   function part(list, own, row) {
     var main = list.filter(function (l) { return !perItem(l); }), tg = list.filter(perItem);
-    var per = tg.length ? perSet(box, row, main) : [];
+    // Points 19-20 (13 décembre) : plusieurs lignes « par badge » dans une rangée (2 M€ / Cité ; 1 acier / Animal).
+    var groups = tg.length ? perGroups(box, row, main.filter(function (l) { return !isOrL(l); })).groups.filter(function (g) { return g.tg.some(function (m) { return list.indexOf(m) >= 0; }); }) : [];
+    var per = []; groups.forEach(function (g) { per = per.concat(g.per); });
     var fixed = main.filter(function (l) { return per.indexOf(l) < 0; });
-    return { fixed: grouped(fixed, own, false), per: tg.length ? (grouped(per, own, true) || "votre production") + perOf(tg) : "" };
+    return { fixed: grouped(fixed, own, false), per: joinFr(groups.map(function (g) { return (grouped(g.per, own, true) || "votre production") + perOf(g.tg.filter(function (m) { return list.indexOf(m) >= 0; })); })) };
   }
   // Session 7, point 224 : productions de même valeur regroupées, comme les cartes officielles :
   // « vos productions de plantes et d’énergie de 1 chacune », « vos productions de M€, d’acier et de titane de 1 ».

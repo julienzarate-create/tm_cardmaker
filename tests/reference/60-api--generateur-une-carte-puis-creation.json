@@ -345,7 +345,8 @@
          "dragdropdiv18"
         ],
         "ln": 0,
-        "per": true,
+        "per": false,
+        "pl": true,
         "row": "pos"
        }
       ],
@@ -354,7 +355,6 @@
       "_px": 508,
       "_py": 679,
       "_sid": "pbmxj3ei4fdius",
-      "_slash": "pos",
       "_splitRel": null,
       "height": 120,
       "params": "allimages allpreset",
@@ -377,6 +377,8 @@
       "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei4fdius",
+       "ln": 0,
+       "lnMan": true,
        "n": 1,
        "neg": false,
        "o": 1797000000077006,
@@ -409,10 +411,12 @@
       "_ry": 24,
       "_sm": {
        "g": "pbmxj3ei4fdius",
+       "ln": 0,
        "n": 1,
        "neg": false,
        "o": 1797000000091008,
        "ov": true,
+       "pl": 0,
        "psg": "",
        "row": "pos"
       },

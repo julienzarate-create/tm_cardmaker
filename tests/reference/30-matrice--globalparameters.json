@@ -633,15 +633,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 647,
-     "y": 905
+     "width": 69,
+     "x": 655,
+     "y": 911
     },
     "description": "(1 PV par oxygen en votre possession.)",
     "effets": [],
@@ -767,6 +768,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
+     "_ax": 341,
+     "_ay": 819,
      "_defH": 141,
      "_defW": 141,
      "_gpSrc": "oxygen",
@@ -783,7 +786,7 @@
      "type": "block",
      "width": 141,
      "x": 341,
-     "y": 715
+     "y": 819
     },
     "description": "(Augmentez l’oxygène de 1.)",
     "effets": [],
@@ -816,6 +819,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
+     "_ax": 341,
+     "_ay": 556,
      "_defH": 141,
      "_defW": 141,
      "_gpSrc": "oxygen",
@@ -827,14 +832,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 220,
-     "height": 141,
+     "_sw": 87,
+     "height": 56,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 302,
-     "y": 652
+     "width": 87,
+     "x": 386,
+     "y": 616
     },
     "description": "(Diminuez l’oxygène de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
     "effets": [],
@@ -1518,15 +1523,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 80,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 24,
-     "x": 647,
-     "y": 905
+     "width": 21,
+     "x": 679,
+     "y": 911
     },
     "description": "(1 PV par temperature en votre possession.)",
     "effets": [],
@@ -1652,6 +1658,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Temp)",
      "_ar": 0.2979890310786106,
+     "_ax": 473,
+     "_ay": 731,
      "_defH": 141,
      "_defW": 42,
      "_gpSrc": "temperature",
@@ -1667,8 +1675,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 42,
-     "x": 391,
-     "y": 715
+     "x": 473,
+     "y": 731
     },
     "description": "(Augmentez la température de 1.)",
     "effets": [],
@@ -1701,6 +1709,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Temp)",
      "_ar": 0.2979890310786106,
+     "_ax": 473,
+     "_ay": 668,
      "_defH": 141,
      "_defW": 42,
      "_gpSrc": "temperature",
@@ -1718,8 +1728,8 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 121,
-     "x": 352,
-     "y": 652
+     "x": 434,
+     "y": 668
     },
     "description": "(Diminuez la température de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
     "effets": [],
@@ -2403,15 +2413,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 54,
+     "height": 62,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 97,
-     "x": 647,
-     "y": 918
+     "width": 111,
+     "x": 634,
+     "y": 914
     },
     "description": "(1 PV par venus en votre possession.)",
     "effets": [],
@@ -2537,6 +2548,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
+     "_ax": 302,
+     "_ay": 820,
      "_defH": 123,
      "_defW": 220,
      "_gpSrc": "venus",
@@ -2553,7 +2566,7 @@
      "type": "block",
      "width": 220,
      "x": 302,
-     "y": 724
+     "y": 820
     },
     "description": "(Augmentez Vénus de 1.)",
     "effets": [],
@@ -2586,6 +2599,8 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
+     "_ax": 302,
+     "_ay": 573,
      "_defH": 123,
      "_defW": 220,
      "_gpSrc": "venus",
@@ -2597,14 +2612,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 289,
-     "height": 123,
+     "_sw": 129,
+     "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 289,
-     "x": 268,
-     "y": 661
+     "width": 129,
+     "x": 361,
+     "y": 615
     },
     "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
     "effets": [],

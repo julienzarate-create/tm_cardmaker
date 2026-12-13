@@ -152,7 +152,7 @@
    [
     "st",
     "button.tag-mode-btn.on",
-    "En haut",
+    "Zone badge",
     "",
     ""
    ],
@@ -2227,7 +2227,7 @@
    "BADGES",
    "▼",
    "Un clic place le badge :",
-   "En haut",
+   "Zone badge",
    "Dans le texte",
    "Prérequis",
    "Construction",

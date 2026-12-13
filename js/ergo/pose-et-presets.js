@@ -81,12 +81,18 @@ E.afterAddBlock = function (id, layer, b) {
   // « / » cliqué juste après une boîte de production (ou une de ses icônes) : il va dans la boîte (point 5).
   if (b.putUnder === "misc" && b.src === "bar" && vertical() && !E.dropping) {
     var sbox = prevSel ? (prevSel.type === "production" ? prevSel : boxOf(prevSel)) : null;
+    if (sbox && prevSel !== sbox && prevSel._sm && !perItem(prevSel) && !isOrL(prevSel) && boxOf(prevSel) === sbox && sbox._lay !== "h") { slashAfter(sbox, prevSel, id); E.refreshTexts(); fixDescription(); return; }   // point 31
     if (sbox) { slashInto(sbox, prevSel._sm && prevSel._sm.row === "neg" ? "neg" : "pos", id); return; }
   }
   // Astérisque : il se colle à l'icône qu'on vient de poser (point 16).
   if (b.putUnder === "misc" && b.src === "asterisc" && vertical()) { if (!E.dropping) attachAsterisk(id, prevSel); return; }
   // Pastille PV sélectionnée : l'icône cliquée va dans le rond (« 1 PV par … », point 49).
-  if (canSmart(layer) && prevSel && vertical() && !E.dropping && !prevSel._inReq && (prevSel._inVP || (cat(prevSel) === "VPs" && prevSel === vpLayer()))) {
+  // Point 37 (13 décembre) : pastille « N PV / » encore vide : l'élément cliqué ensuite va dans le rond, après le « / ».
+  var vpv = typeof vpValueLayer === "function" ? vpValueLayer() : null, vpWaits = !!(vpv && /_for$/.test(src(vpv)) && !vpIcons().length);
+  if (canSmart(layer) && vertical() && !E.dropping && vpWaits && !(prevSel && (prevSel._inReq || (prevSel._sm && prevSel._sm.g))) && clickMode(b.putUnder) !== "req" && !(zn && zn.k === "req")) {
+    if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
+  }
+  if (canSmart(layer) && prevSel && vertical() && !E.dropping && !prevSel._inReq && (prevSel._inVP || (cat(prevSel) === "VPs" && (prevSel === vpLayer() || /_for$/.test(src(prevSel)))))) {
     if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
   }
   // Prérequis : clic sur une icône juste après avoir choisi un prérequis (ou une de ses icônes), ou mode « Prérequis » du panneau.
@@ -199,6 +205,9 @@ function clearReq() {
 }
 E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
+  // Point 22 (13 décembre) : une icône déposée n'importe où (zone d'image comprise) garde les proportions de son image :
+  // les 6 bords d'une tuile hexagonale restent égaux (avant, sur la zone d'image, la tuile restait carrée, donc écrasée).
+  if (layer.type === "block" && canSmart(layer) && layer.height) { ensureSm(layer); var cx0 = layer.x + layer.width / 2; layer.width = smartWidth(layer); layer.x = Math.round(cx0 - layer.width / 2); }
   if (magnetOff()) { E.hover = null; if (layer.type === "block" && canSmart(layer)) { ensureSm(layer); layer._auto = false; } return; }   // aimant coupé : l'icône reste où on la lâche
   var c = cat(layer);
   E.hover = null;
@@ -247,6 +256,7 @@ E.afterDrop = function (id, layer, x, y) {
       E.refreshTexts(); E.layoutTopRows(); fixDescription(); return;
     }
   }
+  if (L(id) && !boxOf(L(id)) && !L(id)._inReq) settleIcon(id);   // point 28
   E.refreshTexts();
   fixDescription();
 };
@@ -282,6 +292,7 @@ E.afterMove = function (id) {
       // Session 7, point 246 : boîte glissée dans la pastille PV (ou sortie de la pastille).
       if (inVPCircle(cx, cy)) { if (!l._inVP) setBoxInVP(id); else arrangeProd(l); }
       else if (l._inVP) leaveVPBox(l);
+      else settleIcon(id);   // point 28
     }
     E.refreshTexts(); fixDescription(); return;
   }
@@ -313,6 +324,7 @@ E.afterMove = function (id) {
   else if (cat(l) === "tags" && inTagZone(cx, cy)) { var k = freeTagSlot(id); if (k >= 0) putTagInSlot(l, k); }
   else if (l._inReq) { l._inReq = false; arrangeReq(); }
   if (cat(l) === "VPs") { E.layoutFlavor(); }
+  if (!(typeof resizeHandle !== "undefined" && resizeHandle) && !boxOf(l) && !l._inReq) settleIcon(id);   // point 28
   E.refreshTexts();
   // Rangée d'action / d'effet : l'icône déplacée (ou la flèche) se recale, la rangée reste centrée (point 11).
   if (BLUE_TOP[E.templateName()] && (topRowOf(l) || (cat(l) === "misc" && (src(l) === "arrow" || src(l) === "colon" || src(l) === "equals" || src(l) === "or")))) {
@@ -321,6 +333,77 @@ E.afterMove = function (id) {
     E.layoutTopRows();
   }
   followAsterisks();
+};
+// ---------- Point 28 (13 décembre) : règles de base des icônes, aimant actif ----------
+// Une icône ne recouvre jamais une autre icône et ne sort jamais de la zone permise (bords de la carte, bandeau du titre,
+// ligne du texte d'ambiance). Lâchée au mauvais endroit, elle glisse vers la place libre la plus proche.
+// Elle peut recouvrir un texte (on déplace ensuite le texte, qui s'adapte). Aimant coupé : aucune règle.
+var ICON_ZONE_TOP = 232, ICON_GAP = 6;
+function iconZone() {
+  var r = roles(), ln = r.line ? L(r.line) : null;
+  return { x0: SIDE_L - 30, x1: SIDE_R + 50, y0: ICON_ZONE_TOP, y1: (ln ? ln.y : LINE_Y) - 8 };
+}
+function settleable(l) {
+  if (!l || (l.type !== "block" && l.type !== "production") || l.locked || l._inReq || l._inVP || l._vpOne || isAst(l)) return false;
+  if (l.type === "block" && (l._sm && l._sm.g)) return false;
+  var c = cat(l);
+  if (l.type === "block" && (c === "templates" || c === "requisites" || c === "icons_extensions" || c === "VPs" || isGradient(l) || isImage(l))) return false;
+  if (l.role === "cost" || l.role === "fanmade") return false;
+  return true;
+}
+function iconObstacles(l) {
+  var mine = astsOf(l);
+  return ids().map(L).filter(function (o) { return o && o !== l && settleable(o) && mine.indexOf(o) < 0 && !(c0(o) === "tags" && o.y < 200); });
+  function c0(o) { return o.type === "block" ? cat(o) : ""; }
+}
+function settleIcon(id) {
+  var l = L(id); if (!settleable(l) || magnetOff()) return false;
+  if (topRowOf(l) || (cat(l) === "misc" && /^(arrow|colon|equals|or)$/.test(src(l)))) return false;   // rangées d'action / d'effet : rangées à part
+  if (cat(l) === "tags" && l.y < 200) return false;   // badges du coin
+  var z = iconZone(), r0 = rectOf(l); if (!r0) return false;
+  var cy = r0.y + r0.h / 2;
+  if (cy < z.y0 || cy > z.y1) return false;
+  // Rangée d'action / d'effet (flèche ou deux-points à la même hauteur) : gérée par la mise en page des rangées.
+  if (ids().some(function (aid) { var a = L(aid); if (!a || a.type !== "block" || cat(a) !== "misc" || !/^(arrow|colon)$/.test(src(a))) return false; var ay = a.y + a.height / 2; return ay >= r0.y - 10 && ay <= r0.y + r0.h + 10; })) return false;   // bandeau des prérequis / zone PV et ambiance : placement libre
+  var pre = l.type === "production" ? preW(l) : 0;
+  var obs = iconObstacles(l).map(rectOf).filter(Boolean);
+  function ok(x, y) {
+    if (x - pre < z.x0 || x + r0.w > z.x1 || y < z.y0 || y + r0.h > z.y1) return false;
+    var rr = { x: x - pre, y: y, w: r0.w + pre, h: r0.h };
+    for (var i = 0; i < obs.length; i++) if (inter(rr, obs[i], ICON_GAP)) return false;
+    return true;
+  }
+  if (ok(r0.x, r0.y)) return false;
+  var best = null, bd = 1e12;
+  for (var rad = 4; rad <= 420 && !best; rad += 4) {
+    for (var a = 0; a < 32; a++) {
+      var t = a / 32 * Math.PI * 2, x = Math.round(r0.x + Math.cos(t) * rad), y = Math.round(r0.y + Math.sin(t) * rad);
+      x = Math.max(z.x0 + pre, Math.min(z.x1 - r0.w, x)); y = Math.max(z.y0, Math.min(z.y1 - r0.h, y));
+      if (!ok(x, y)) continue;
+      var d = (x - r0.x) * (x - r0.x) + (y - r0.y) * (y - r0.y);
+      if (d < bd) { bd = d; best = { x: x, y: y }; }
+    }
+  }
+  if (!best) return false;
+  var dx = best.x - r0.x, dy = best.y - r0.y;
+  l.x = Math.round(l.x + dx); l.y = Math.round(l.y + dy); l._ax = l.x; l._ay = l.y;
+  if (l.type === "production") followBox(l);
+  followAsterisks();
+  return true;
+}
+E.settleIcon = settleIcon;
+// Point 27 (13 décembre) : déplacement d'un groupe (lasso) : chaque élément garde sa place et sa taille relatives,
+// comme un déplacement à la main (_man) ; les boîtes de production emmènent leurs icônes.
+E.afterGroupMove = function (list) {
+  if (E.quiet) return;
+  E.hover = null;
+  list.forEach(function (id) {
+    var l = L(id); if (!l) return;
+    if (l.type === "block" || l.type === "production") { l._auto = false; l._man = true; l._ax = l.x; l._ay = l.y; }
+    if (l.type === "production") followBox(l);
+  });
+  followAsterisks();
+  E.refreshTexts();
 };
 E.afterDelete = function () {
   if (E.quiet) return;
@@ -365,10 +448,26 @@ E.onSelect = function (id, layer) {
   if (!layer || layer.type !== "text" || !vertical()) return;
   var role = guessRole(layer), r = roles();
   if (id === r.description) role = "description";
-  if (role !== "description" && role !== "flavor" && role !== "req") return;
   var div = document.createElement("div");
   div.id = "ergo-auto-btns";
   div.style.cssText = "display:flex;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
+  // Point 23 (13 décembre) : alignement en trois boutons, juste à côté du réglage auto (avant : menu déroulant en bas du panneau).
+  function alignBtns() {
+    var grp = document.createElement("div"); grp.className = "align-btns"; grp.style.cssText = "display:flex;gap:4px;";
+    [["left", "⯇", "Aligner à gauche"], ["center", "≡", "Centrer"], ["right", "⯈", "Aligner à droite"]].forEach(function (a) {
+      var x = document.createElement("button"); x.type = "button";
+      x.className = "btn " + ((layer.justify || "center") === a[0] ? "btn-p" : "btn-g"); x.dataset.align = a[0];
+      x.innerText = a[1]; x.title = a[2]; x.style.cssText = "min-width:34px;padding:4px 8px;font-size:15px;";
+      x.onclick = function (ev) {
+        ev.stopPropagation();
+        var sel = $("inputjustify"); if (sel) { sel.value = a[0]; updateValue(sel); } else { layer.justify = a[0]; drawProject(); saveToHistory(); }
+        Array.prototype.forEach.call(grp.children, function (c) { c.className = "btn " + (c.dataset.align === (layer.justify || "center") ? "btn-p" : "btn-g"); });
+      };
+      grp.appendChild(x);
+    });
+    return grp;
+  }
+  if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); domParams.insertBefore(div, domParams.firstChild); return; }
   var b = document.createElement("button");
   b.className = "btn btn-p"; b.style.flex = "1";
   b.innerText = "✨ Réglage auto";
@@ -393,6 +492,7 @@ E.onSelect = function (id, layer) {
     drawProject(); saveToHistory();
   };
   div.appendChild(b);
+  div.appendChild(alignBtns());
   domParams.insertBefore(div, domParams.firstChild);
 };
 E.afterStart = function (name) {
