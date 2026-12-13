@@ -570,6 +570,7 @@ function selectLayer() {
   }
 
   if (window.TMErgo) TMErgo.onSelect(clickedNode.id, thisLayer);
+  if (window.TMImport && TMImport.onSelect) TMImport.onSelect(clickedNode.id, thisLayer);
   focusKeyInput(thisLayer);
   drawProject(); // redessiner pour afficher le contour de sélection
 }

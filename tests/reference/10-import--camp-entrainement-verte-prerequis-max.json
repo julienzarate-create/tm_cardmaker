@@ -1,24 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "champ4": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-cost": "8",
-   "imp-desc": "L’oxygène doit être de 5 % ou moins.",
-   "imp-flavor": "Se préparer à coloniser les lunes de Jupiter",
-   "imp-req-on": true,
-   "imp-req-val": "max 5%",
-   "imp-title": "Camp d'Entraînement",
-   "imp-tpl": "green_small_bottom",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -49,6 +37,8 @@
      "calque": {
       "_appliedPreset": "Max",
       "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
       "element": "requisites/max_big",
       "height": 60,
       "locked": true,
@@ -57,12 +47,40 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 200,
+      "width": 222,
       "x": 180,
       "y": 92
      },
      "id": "dragdropdiv11",
      "nom": "Prérequis maximum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.9978991596638656,
+      "_auto": false,
+      "_gpSrc": "oxygen",
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos",
+       "v": 5
+      },
+      "element": "globalparameters/oxygen",
+      "height": 66,
+      "name": "",
+      "obg": false,
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 66,
+      "x": 320,
+      "y": 89
+     },
+     "id": "dragdropdiv12",
+     "nom": "Oxygène"
     },
     {
      "calque": {
@@ -88,6 +106,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "CAMP D'ENTRAÎNEMENT",
       "font": "Prototype",
@@ -133,7 +152,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "L’oxygène doit être de 5% ou moins.",
+      "data": "L’oxygène doit être de 5 % ou moins.",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -145,16 +164,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 408,
-      "x": 314,
-      "y": 770
+      "width": 448,
+      "x": 306,
+      "y": 872
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 1 ligne + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -195,6 +214,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/building",
       "height": 110,
@@ -213,6 +233,7 @@
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/jovian",
       "height": 110,
@@ -230,50 +251,26 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Prérequis (Oxygen)",
-      "_ar": 0.9978991596638656,
-      "_gpSrc": "oxygen",
-      "_hidePresetMenu": true,
-      "_inReq": true,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000007001,
-       "row": "pos",
-       "v": 4
-      },
-      "element": "globalparameters/oxygen",
-      "height": 58,
-      "name": "",
-      "obg": false,
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 58,
-      "x": 317,
-      "y": 93
-     },
-     "id": "dragdropdiv12",
-     "nom": "Oxygène"
-    },
-    {
-     "calque": {
       "_appliedPreset": "Prérequis",
+      "_autoText": "max 5%",
       "color": "#000000",
-      "data": "max 5%",
+      "data": "max 5%",
       "font": "Prototype",
       "height": 30,
       "justify": "center",
       "lineSpace": 4,
+      "name": "Texte du prérequis",
       "params": "allimages color alltext allpreset",
+      "role": "req",
       "style": "normal",
       "type": "text",
       "weight": "normal",
       "width": 116,
-      "x": 259,
+      "x": 258,
       "y": 133
      },
      "id": "dragdropdiv13",
-     "nom": "Texte:max 5%"
+     "nom": "Texte du prérequis"
     },
     {
      "calque": {
@@ -401,9 +398,9 @@
       ],
       "kind": "automated",
       "requirement": {
-       "amount": 4,
+       "amount": 5,
        "kind": "max",
-       "label": "Le niveau d’oxygène doit être de 4% ou moins",
+       "label": "Le niveau d’oxygène doit être de 5% ou moins",
        "param": "oxygen",
        "tag": null
       },
@@ -420,7 +417,7 @@
    "modele": "green_small_bottom",
    "textes": {
     "cost": "8",
-    "description": "L’oxygène doit être de 5% ou moins.",
+    "description": "L’oxygène doit être de 5 % ou moins.",
     "effects": [],
     "flavor": "Se préparer à coloniser les lunes de Jupiter",
     "flavorId": "dragdropdiv8",
@@ -434,44 +431,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Colonizer Training Camp",
-   "✓ taille native",
-   "Badges",
-   "badge Jovien badge Construction",
-   "Prérequis",
-   "Maximum : oxygène Valeur affichée :",
-   "Points de victoire",
-   "2 PV",
-   "Description",
-   "Oxygen must be 5% or less.",
-   "Texte d’ambiance",
-   "Preparing for settlement of the moons of Jupiter.",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Camp d'Entraînement"
   ]
  }
 }

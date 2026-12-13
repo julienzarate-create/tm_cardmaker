@@ -1,18 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "",
-   "imp-desc": "Vous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
-   "imp-effect": "Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.",
-   "imp-flavor": "",
-   "imp-title": "Ecoline",
-   "imp-tpl": "corporation"
-  },
+  "bandeau": "Carte importée. Boîte de production à refaire à la main sur ce modèle",
   "etat": {
    "calques": [
     {
@@ -156,7 +145,7 @@
       "data": "Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -165,8 +154,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 616,
-      "x": 418,
+      "width": 550,
+      "x": 110,
       "y": 560
      },
      "id": "dragdropdiv8",
@@ -175,6 +164,13 @@
     {
      "calque": {
       "_appliedPreset": "First (Corp)",
+      "_ar": 1,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
       "_tagSrc": true,
       "element": "tags/plant",
       "height": 110,
@@ -192,329 +188,145 @@
     },
     {
      "calque": {
-      "height": 103,
-      "params": "allimages allpreset",
-      "type": "production",
-      "width": 210,
-      "x": 194,
-      "y": 734
-     },
-     "id": "dragdropdiv11",
-     "nom": "Production"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
       "element": "resources/plant",
-      "height": 76,
+      "height": 92,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 216,
-      "y": 748
+      "width": 195,
+      "x": 29,
+      "y": 300
+     },
+     "id": "dragdropdiv11",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "o": 1797000000028003,
+       "row": "pos"
+      },
+      "element": "resources/plant",
+      "height": 92,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 298,
+      "x": 77,
+      "y": 300
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 76,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 76,
-      "x": 304,
-      "y": 748
-     },
-     "id": "dragdropdiv13",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "3",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 34,
-      "x": 426,
-      "y": 803
-     },
-     "id": "dragdropdiv14",
-     "nom": "Texte:3"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 76,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 76,
-      "x": 446,
-      "y": 748
-     },
-     "id": "dragdropdiv15",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "MC",
+      "_ar": 1,
       "_miscReqSrc": "megacredit",
+      "_sm": {
+       "g": "",
+       "n": 36,
+       "o": 1797000000035004,
+       "row": "pos"
+      },
       "element": "misc/megacredit",
-      "height": 76,
+      "height": 92,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 556,
-      "y": 748
+      "width": 92,
+      "x": 699,
+      "y": 300
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv13",
      "nom": "M€"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "36",
-      "font": "Prototype",
-      "height": 38,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 76,
-      "x": 594,
-      "y": 800
-     },
-     "id": "dragdropdiv17",
-     "nom": "Texte:36"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "7",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 31,
-      "x": 277,
-      "y": 912
-     },
-     "id": "dragdropdiv18",
-     "nom": "Texte:7"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 7,
+       "o": 1797000000042005,
+       "row": "pos"
+      },
       "element": "resources/plant",
-      "height": 76,
+      "height": 92,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 295,
-      "y": 857
+      "width": 134,
+      "x": 259,
+      "y": 300
      },
-     "id": "dragdropdiv19",
+     "id": "dragdropdiv14",
      "nom": "Plante"
     },
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
-      "element": "misc/arrow",
-      "height": 46,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 96,
-      "x": 380,
-      "y": 872
-     },
-     "id": "dragdropdiv20",
-     "nom": "Action"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "arrow",
-      "font": "Prototype",
-      "height": 31,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 96,
-      "x": 428,
-      "y": 906
-     },
-     "id": "dragdropdiv21",
-     "nom": "Texte:arrow"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_ar": 1.0292887029288702,
       "_bodyHeight": 142,
       "_bodyWidth": 169,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000049006,
+       "row": "pos"
+      },
       "_tileSrc": "greenery",
       "element": "tiles/greenery",
-      "height": 87,
+      "height": 142,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 485,
-      "y": 851
+      "width": 146,
+      "x": 92,
+      "y": 300
      },
-     "id": "dragdropdiv22",
+     "id": "dragdropdiv15",
      "nom": "Forêt"
     }
    ],
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": 5,
-     "effectNeeded": -4.5,
+     "ecart": -60,
+     "effectNeeded": 60,
      "engineValue": 0,
-     "gain": 64.5,
-     "headline": "Valeur : 65 M€ · valeur visée : 60 M€ · écart : +5 M€.",
-     "lines": [
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv12",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv13",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv15",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "36 × 1",
-       "id": "dragdropdiv16",
-       "key": "megacredits",
-       "label": "36 M€",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 36,
-       "uncounted": false,
-       "unit": 1,
-       "unknown": false,
-       "v": 36,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv19",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 19",
-       "id": "dragdropdiv22",
-       "key": "greenery",
-       "label": "1 tuile Forêt",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 19,
-       "unknown": false,
-       "v": 19,
-       "vp": false
-      }
-     ],
+     "gain": 0,
+     "headline": "Valeur : 0 M€ · valeur visée : 60 M€ · écart : -60 M€.",
+     "lines": [],
      "loss": 0,
      "mode": "corporation",
      "paid": null,
@@ -525,16 +337,16 @@
      "reqLabel": "aucun",
      "scaling": null,
      "start": 0,
-     "startAdvice": 0,
+     "startAdvice": 60,
      "target": 60,
-     "total": 64.5,
+     "total": 0,
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 64.5,
+     "value": 0,
      "verdict": [
-      "ok",
-      "Corporation équilibrée"
+      "bad",
+      "Corporation trop faible"
      ],
      "vp": 0
     },
@@ -544,44 +356,7 @@
       "cost": null,
       "costId": null,
       "engine": null,
-      "items": [
-       {
-        "id": "dragdropdiv12",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv13",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv15",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv16",
-        "key": "megacredits",
-        "label": "36 M€",
-        "qty": 36
-       },
-       {
-        "id": "dragdropdiv19",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv22",
-        "key": "greenery",
-        "label": "1 tuile Forêt",
-        "qty": 1
-       }
-      ],
+      "items": [],
       "kind": "corporation",
       "requirement": {
        "amount": null,
@@ -610,46 +385,8 @@
     "titleId": null
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "à vérifier",
-   "Titre",
-   "Ecoline",
-   "✓ taille native",
-   "Badges",
-   "badge Plante",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [plante (production)] [plante (production)] 3 [plante] [36 M€]",
-   "Zone d’effet : 7 [plante] → [tuile Forêt]",
-   "Effet",
-   "Effect: You may always pay 7 plants, instead of 8, to place 1 greenery.",
-   "Description",
-   "You start with 2 plant production, 3 plants, and 36 M€.",
-   "Texte d’ambiance",
-   "—",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Ecoline"
   ]
  }
 }

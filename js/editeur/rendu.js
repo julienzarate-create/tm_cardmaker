@@ -197,6 +197,8 @@ function drawProject() {
     drawGroupBox(ctx);
   }
   if (window.TMErgo && !window.TM_CLEAN) TMErgo.drawLasso(ctx);
+  // Refonte de l'import (point 8) : icônes inconnues entourées d'un cadre rouge clignotant (jamais dans l'export).
+  if (window.TMImport && TMImport.drawMarks && !window.TM_CLEAN) { try { TMImport.drawMarks(ctx); } catch (e) {} }
 }
 
 // Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).

@@ -1,7 +1,11 @@
 // ============================================================
 // IMPORT DE CARTE (reconnaissance par Claude + traduction FR officielle)
-// L'image importée sert uniquement à la lecture : la carte est recréée
-// de zéro avec les modèles et préréglages du site.
+// Refonte du 13 décembre 2026 (validée par Julien) : Claude fait seulement l'INVENTAIRE de la carte (éléments et
+// positions) ; le site part d'une carte vierge du même modèle et ajoute chaque élément exactement comme un clic dans
+// le panneau de gauche (js/generateur-construction.js), puis le recale à sa place d'origine. Carte la plus FIDÈLE
+// possible : titre et textes traduits fidèlement (repris tels quels si la carte est en français), pas d'écran de
+// relecture, pas d'« Harmoniser » automatique. Les icônes inconnues sont découpées, posées à leur place et ciblées
+// sur la carte ; le journal (js/journal.js) note tout pour la mise à jour du site.
 // Corpus de noms et d'exemples FR : projet open source terraforming-mars
 // (github.com/terraforming-mars/terraforming-mars, licence GPL-3.0).
 // ============================================================
@@ -61,13 +65,13 @@ var NAME_INDEX = {};
 Object.keys(DATA.names).forEach(function (k) { NAME_INDEX[norm(k)] = DATA.names[k]; });
 function fmtUsd(v) { return v < 0.1 ? v.toFixed(3) + ' $' : v.toFixed(2) + ' $'; }
 
-// ---------- Schéma de la fiche de contenu ----------
+// ---------- Schéma de la fiche de contenu (commun avec le générateur) ----------
 function nullable(s) { return { anyOf: [s, { type: 'null' }] }; }
 function textPair() {
   return { type: 'object', additionalProperties: false, required: ['source', 'fr'],
     properties: { source: { type: 'string' }, fr: { type: 'string' } } };
 }
-function buildSchema() {
+function baseSchema() {
   return {
     type: 'object', additionalProperties: false,
     required: ['cardFound', 'language', 'cardType', 'layout', 'cost', 'title', 'tags', 'requirement', 'vp',
@@ -133,7 +137,7 @@ function buildSchema() {
 }
 
 // ---------- Consigne (stable, mise en cache) ----------
-function buildSystemPrompt() {
+function basePromptLines() {
   var cat = BODY_ICONS.map(function (id) { return '- ' + id + (FR_NAMES[id] ? ' : ' + FR_NAMES[id] : ''); }).join('\n');
   var ex = DATA.examples.map(function (e) { return 'EN: ' + e[0] + '\nFR: ' + e[1]; }).join('\n\n');
   return [
@@ -183,7 +187,7 @@ function buildSystemPrompt() {
     '',
     'OFFICIAL EXAMPLES (English card text -> official French):',
     ex
-  ].join('\n');
+  ];
 }
 
 // ---------- Statistiques de coût ----------
@@ -211,8 +215,66 @@ function renderStats() {
 // ---------- État ----------
 var st = { img: null, quad: null, sendCanvas: null, fiche: null, usage: null, cost: 0, abort: null, drag: -1, view: null };
 
+// ---------- Fiche de l'import : inventaire + positions (refonte du 13 décembre 2026) ----------
+// Le générateur (js/generateur.js) garde la fiche de base (baseSchema / basePromptLines) ; l'import y ajoute les
+// positions (champs box), le cadre de la carte dans l'image (cardBox) et les icônes inconnues (unknowns), et demande
+// des textes fidèles (pas de titre court, pas de texte d'ambiance raccourci).
+var UNKNOWN_ZONES = ['tags', 'requirement', 'effect', 'body', 'vp', 'other'];
+var ZONE_FR = { tags: 'badges en haut à droite', requirement: 'encadré de prérequis', effect: 'zone d’action / d’effet', body: 'zone de description',
+  vp: 'pastille PV', other: 'ailleurs sur la carte' };
+function boxSchema() {
+  return { type: 'object', additionalProperties: false, required: ['left', 'top', 'right', 'bottom'],
+    properties: { left: { type: 'integer' }, top: { type: 'integer' }, right: { type: 'integer' }, bottom: { type: 'integer' } } };
+}
+function buildSchema(opts) {
+  var s = baseSchema();
+  if (!(opts && opts.import)) return s;
+  var P = s.properties;
+  P.title = { type: 'object', additionalProperties: false, required: ['source', 'fr'], properties: { source: { type: 'string' }, fr: { type: 'string' } } };
+  P.description = { type: 'object', additionalProperties: false, required: ['source', 'fr', 'box'],
+    properties: { source: { type: 'string' }, fr: { type: 'string' }, box: nullable(boxSchema()) } };
+  var item = P.body.items.properties.items.items;
+  item.required = item.required.concat(['box']); item.properties.box = nullable(boxSchema());
+  P.cardBox = boxSchema();
+  P.unknowns = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['what', 'zone', 'box'],
+    properties: { what: { type: 'string' }, zone: { type: 'string', enum: UNKNOWN_ZONES }, box: boxSchema() } } };
+  s.required = s.required.concat(['cardBox', 'unknowns']);
+  return s;
+}
+var IMPORT_INTRO = 'You read ONE Terraforming Mars card from an image (a photo or a digital card, official or fan-made) and return an INVENTORY of everything on it as JSON matching the schema. A web app then rebuilds the same card with its own elements and puts each element where it is on the original card, so the result must be as FAITHFUL as possible to the original: same type, same cost, same tags, same requirement, same icons in the same order and rows, same texts. Positions go only in the box fields; never describe sizes, fonts or colours.';
+var IMPORT_TITLE = '- title: source = title as printed; fr = the official French title if this is an official card you know, else a FAITHFUL French translation of the printed title, same meaning (never a shorter, invented or "better" title). If the card is already in French, fr = the printed title. Do NOT uppercase, the app does it.';
+var IMPORT_DESC = '- description: translate FAITHFULLY and completely (every rule, every number, same order); never shorten, summarise or add anything. If the card is in French, copy the printed text (only fix vocabulary to the lexicon below).';
+var IMPORT_FLAVOR = '- flavor: the italic lore text. fr = a FAITHFUL French translation, same meaning, same tone and about the same length; never shorten or rephrase it to fit (if the card is in French, copy it as printed). Fix only obvious typos. Like on the printed cards, the flavor text never ends with a final period (keep ! ? or … if present).';
+var IMPORT_IGNORED = '- ignored: everything visible that is NOT an icon and that you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE"), each with a short reason in French. Unknown ICONS go in unknowns, not here.';
+var IMPORT_POSITIONS = [
+  'POSITIONS (box fields): a rectangle {left, top, right, bottom} in thousandths of the IMAGE width and height (0 = left/top edge of the image, 1000 = right/bottom edge), tight around what it describes.',
+  '- cardBox: the rectangle of the card in the image. When the image is a digital card file (the whole image is the card, even with a white margin around the coloured frame), use {0, 0, 1000, 1000}. On a photo, the edge of the card.',
+  '- body items: box = the drawn item itself (the icon, the number, the symbol). null only if you really cannot locate it.',
+  '- description.box: the whole block of rules text (null if there is none).',
+  'UNKNOWN ICONS (unknowns): every icon, symbol or tile drawn on the card (tags, requirement box, action/effect zone, icon rows, VP circle) that has NO matching id in the closed list below. what = a short French description of what is drawn (e.g. "bouclier rouge avec un éclair blanc"), zone = where it is, box = its rectangle. Never force an icon onto a wrong id: an unknown icon goes ONLY in unknowns, not in body, tags or requirement. If an icon clearly matches a listed id, use the id instead. Do not list logos, the card number or decorations of the frame.'
+];
+function buildSystemPrompt(opts) {
+  var lines = basePromptLines();
+  if (!(opts && opts.import)) return lines.join('\n');
+  var out = [];
+  lines.forEach(function (l) {
+    if (/^You read ONE Terraforming Mars card/.test(l)) { out.push(IMPORT_INTRO); return; }
+    if (/^- title: source = /.test(l)) { out.push(IMPORT_TITLE); return; }
+    if (/^- title\.coherent|^  short = |^  reason = /.test(l)) return;
+    if (/^- description: keep the French concise/.test(l)) { out.push(IMPORT_DESC); return; }
+    if (/^- flavor: /.test(l)) { out.push(IMPORT_FLAVOR); return; }
+    if (/^- ignored: /.test(l)) { out.push(IMPORT_IGNORED); return; }
+    if (/^CLOSED ICON LIST/.test(l)) { IMPORT_POSITIONS.forEach(function (x) { out.push(x); }); out.push(''); }
+    out.push(l);
+  });
+  return out.join('\n');
+}
+
+// ---------- État ----------
+var st = { img: null, quad: null, sendCanvas: null, fiche: null, cost: 0, abort: null, drag: -1, view: null, replacing: false, importId: null, timer: null };
+
 function showStep(name) {
-  ['pick', 'crop', 'busy', 'review'].forEach(function (n) {
+  ['pick', 'crop', 'busy'].forEach(function (n) {
     var el = $('imp-step-' + n); if (el) el.style.display = (n === name) ? '' : 'none';
   });
 }
@@ -270,7 +332,7 @@ function scaledCanvas(im, maxSide) {
   return c;
 }
 
-// ---------- Recadrage 4 coins ----------
+// ---------- Recadrage 4 coins (photo prise de biais) ----------
 function drawCrop() {
   var cv = $('imp-crop'), im = st.img;
   var maxW = Math.min(620, window.innerWidth * 0.8), maxH = Math.min(520, window.innerHeight * 0.55);
@@ -343,12 +405,14 @@ function extractJson(text) {
   if (a < 0 || b <= a) throw new Error('réponse sans JSON');
   return JSON.parse(text.slice(a, b + 1));
 }
+function importPrompt() { return buildSystemPrompt({ import: true }); }
+function importSchema() { return buildSchema({ import: true }); }
 function callClaude(key, model, imageB64, signal) {
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 16000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema,
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 16000, effort: 'medium', signal: signal, system: importPrompt, schema: importSchema,
     content: function (useSchema) { return [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imageB64 } },
-      { type: 'text', text: useSchema ? 'Lis cette carte et renvoie sa fiche de contenu.'
-        : 'Lis cette carte et renvoie sa fiche de contenu, uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema()) }
+      { type: 'text', text: useSchema ? 'Lis cette carte et renvoie son inventaire.'
+        : 'Lis cette carte et renvoie son inventaire, uniquement en JSON conforme à ce schéma : ' + JSON.stringify(importSchema()) }
     ]; } });
 }
 function apiErrorMessage(res, data) {
@@ -378,11 +442,10 @@ function analyze() {
     var text = (data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var fiche;
     try { fiche = extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (data.stop_reason || 'inconnue') + '). Réessaie.'); }
-    st.fiche = sanitize(fiche);
+    st.fiche = sanitize(fiche, { import: true });
     if (!st.fiche.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée sur l’image.');
-    renderReview();
-    showStep('review');
-    status('Analyse terminée (' + fmtUsd(cost) + '). Relis et corrige avant de créer la carte.');
+    status('Analyse terminée (' + fmtUsd(cost) + '). Création de la carte…');
+    return createCard(st.fiche);
   }).catch(function (e) {
     st.abort = null;
     if (e && e.name === 'AbortError') { status('Analyse annulée.'); showStep('pick'); return; }
@@ -392,9 +455,18 @@ function analyze() {
   });
 }
 
-// Garde-fous : toute valeur inattendue est ramenée à une valeur sûre.
-function sanitize(f) {
+// ---------- Garde-fous : toute valeur inattendue est ramenée à une valeur sûre ----------
+function normBox(b) {
+  if (!b || typeof b !== 'object') return null;
+  var l = +b.left, t = +b.top, r = +b.right, bt = +b.bottom;
+  if (![l, t, r, bt].every(Number.isFinite)) return null;
+  function c(v) { return Math.max(0, Math.min(1000, Math.round(v))); }
+  l = c(l); t = c(t); r = c(r); bt = c(bt);
+  return (r - l >= 3 && bt - t >= 3) ? { left: l, top: t, right: r, bottom: bt } : null;
+}
+function sanitize(f, opts) {
   f = f && typeof f === 'object' ? f : {};
+  var imp = !!(opts && opts.import);
   function pair(p) { p = p && typeof p === 'object' ? p : {}; return { source: String(p.source || ''), fr: String(p.fr || '') }; }
   var out = {
     cardFound: f.cardFound !== false,
@@ -404,6 +476,8 @@ function sanitize(f) {
     cost: Number.isFinite(f.cost) ? Math.round(f.cost) : null,
     title: (function (p) {
       var o = pair(p), g = function (k) { return String((p && p[k]) || '').trim(); };
+      // Import : le titre est toujours la traduction fidèle (Julien, 13/12/2026), jamais un titre court proposé.
+      if (imp) { o.short = ''; o.reason = ''; o.shortFlavor = ''; o.coherent = true; return o; }
       o.short = g('short'); o.reason = g('reason'); o.shortFlavor = g('shortFlavor').replace(/\s*\.\s*$/, '');
       o.coherent = !(p && p.coherent === false); return o;
     })(f.title),
@@ -411,16 +485,19 @@ function sanitize(f) {
     description: pair(f.description), flavor: pair(f.flavor),
     artPrompt: String(f.artPrompt || ''),
     artBox: (function (b) {
-      if (!b || typeof b !== 'object') return null;
-      var l = +b.left, t = +b.top, r = +b.right, bt = +b.bottom;
-      if (![l, t, r, bt].every(Number.isFinite)) return null;
-      l = Math.max(0, Math.min(1000, l)); r = Math.max(0, Math.min(1000, r)); t = Math.max(0, Math.min(1000, t)); bt = Math.max(0, Math.min(1000, bt));
-      return (r - l >= 80 && bt - t >= 60) ? { left: l, top: t, right: r, bottom: bt } : null;
+      var n = normBox(b);
+      return n && n.right - n.left >= 80 && n.bottom - n.top >= 60 ? n : null;
     })(f.artBox),
-    ignored: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
+    cardBox: normBox(f.cardBox) || { left: 0, top: 0, right: 1000, bottom: 1000 },
+    ignored: [], unknowns: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
   };
+  out.description.box = normBox(f.description && f.description.box);
   (Array.isArray(f.ignored) ? f.ignored : []).forEach(function (i) {
     if (i && (i.what || i.why)) out.ignored.push({ what: String(i.what || ''), why: String(i.why || '') });
+  });
+  (Array.isArray(f.unknowns) ? f.unknowns : []).forEach(function (u) {
+    var b = normBox(u && u.box); if (!b) return;
+    out.unknowns.push({ what: String(u.what || 'icône inconnue').trim() || 'icône inconnue', zone: UNKNOWN_ZONES.indexOf(u.zone) >= 0 ? u.zone : 'other', box: b });
   });
   (Array.isArray(f.tags) ? f.tags : []).forEach(function (t) {
     if (TAGS.indexOf(t) >= 0) out.tags.push(t); else out.ignored.push({ what: 'badge ' + t, why: 'absent du catalogue du site' });
@@ -448,12 +525,19 @@ function sanitize(f) {
     row.items.forEach(function (it) {
       if (!it || typeof it !== 'object') return;
       var type = ['icon', 'symbol', 'number'].indexOf(it.type) >= 0 ? it.type : null;
-      var value = String(it.value == null ? '' : it.value).trim();
-      if (type === 'icon' && BODY_ICONS.indexOf(it.icon) < 0) { out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' }); return; }
+      var value = String(it.value == null ? '' : it.value).trim(), box = normBox(it.box);
+      if (type === 'icon' && BODY_ICONS.indexOf(it.icon) < 0) {
+        // Icône hors catalogue glissée dans une rangée : elle devient une icône inconnue (découpée et ciblée) si on sait où elle est.
+        if (box) out.unknowns.push({ what: 'icône ' + (it.icon || 'inconnue'), zone: row.zone === 'effect' ? 'effect' : 'body', box: box });
+        else out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' });
+        return;
+      }
       if (type === 'symbol' && SYMBOLS.indexOf(value.toUpperCase() === 'OR' ? 'OR' : value) < 0) { out.ignored.push({ what: 'symbole ' + value, why: 'non géré' }); return; }
       if (!type || (type === 'number' && !value)) return;
-      items.push({ type: type, icon: type === 'icon' ? it.icon : '', value: type === 'symbol' && value.toUpperCase() === 'OR' ? 'OR' : value,
-        otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true, yellowOutline: it.yellowOutline === true });
+      var o = { type: type, icon: type === 'icon' ? it.icon : '', value: type === 'symbol' && value.toUpperCase() === 'OR' ? 'OR' : value,
+        otherPlayer: it.otherPlayer === true, marker: TAGS.indexOf(it.marker) >= 0 ? it.marker : '', production: it.production === true, yellowOutline: it.yellowOutline === true };
+      if (box) o.box = box;
+      items.push(o);
     });
     if (items.length) out.body.push({ zone: row.zone === 'effect' ? 'effect' : 'body', items: items });
   });
@@ -463,24 +547,6 @@ function sanitize(f) {
   return out;
 }
 
-// ---------- Écran de relecture ----------
-var FORBIDDEN = [
-  [/\bverdure\b/i, 'Forêt'], [/\bindicateur/i, 'badge'], [/\bsymbole/i, 'badge'], [/\bbâtiment/i, 'Construction'],
-  [/\bspatial\b/i, 'Espace'], [/\bcrans?\b/i, '(à supprimer)'], [/\bsteps?\b/i, '(à supprimer)'],
-  [/\bMC\b/, 'M€'], [/\bVP\b/, 'PV'], [/\bTR\b/, 'NT']
-];
-function lexiconWarnings(text) {
-  var w = [];
-  FORBIDDEN.forEach(function (p) { var m = String(text || '').match(p[0]); if (m) w.push('« ' + m[0] + ' » → ' + p[1]); });
-  return w;
-}
-var TEMPLATE_LABELS = {
-  green_normal: 'Verte', green_big_bottom: 'Verte, grand bas', green_small_bottom: 'Verte, petit bas',
-  blue_normal: 'Bleue', blue_big_bottom: 'Bleue, grand bas', blue_big_top: 'Bleue, grand haut', blue_mid_top: 'Bleue, haut moyen',
-  red_normal: 'Rouge', red_small_bottom: 'Rouge, petit bas', prelude: 'Prélude', corporation: 'Corporation',
-  green_xl_text: 'Verte, très grand texte', green_xl_art: 'Verte, très grande image', red_xl_text: 'Rouge, très grand texte', red_xl_art: 'Rouge, très grande image',
-  blue_xl_top: 'Bleue, grande zone d’actions', blue_xl_art: 'Bleue, très grande image'
-};
 function templateKey(f) {
   if (f.cardType === 'prelude' || f.cardType === 'corporation') return f.cardType;
   var allowed = { green: ['normal', 'big_bottom', 'small_bottom'], blue: ['normal', 'big_bottom', 'big_top'], red: ['normal', 'small_bottom'] };
@@ -494,457 +560,47 @@ function titleWidth(txt) {
   c.font = 'normal normal 46px Prototype';
   return c.measureText(String(txt || '').toLocaleUpperCase('fr-FR')).width;
 }
-function titleFits(txt) { return titleWidth(txt) <= 600; }
 function titleFitLabel(txt) {
   if (!txt) return '';
   var w = titleWidth(txt);
-  return w <= 600 ? '\u2713 taille native' : '\u26a0 police réduite à ' + Math.max(24, Math.floor(46 * 600 / w)) + ' px';
-}
-function iconLabel(id) { return id === 'misc/megacredit' ? 'M\u20ac' : (FR_NAMES[id] || id); }
-function bodyItemLabel(it) {
-  if (it.type === 'symbol') return it.value === 'OR' ? 'OU' : it.value === 'arrow' ? '\u2192' : it.value;
-  if (it.type === 'number') return it.value;
-  var extra = [];
-  if (it.otherPlayer) extra.push('n\u2019importe quel joueur');
-  if (it.yellowOutline) extra.push('contour jaune');
-  if (it.marker) extra.push('badge ' + iconLabel('tags/' + it.marker).replace(/^badge /, ''));
-  if (it.production) extra.push('production');
-  return '[' + (it.value ? it.value + ' ' : '') + iconLabel(it.icon).replace(/ \(.*\)$/, '') + (extra.length ? ' (' + extra.join(', ') + ')' : '') + ']';
-}
-// Nombre de lignes du texte d'ambiance sur la carte, avec la même règle que la construction
-// (largeur du modèle, ou zone avant la pastille PV avec bord gauche à 100 puis 90).
-function flavorLineCount(text, tplKey, hasVP) {
-  var tpl = megaTemplates[tplKey]; if (!tpl || !text) return 0;
-  var defs = knownTexts('flavor'), src = null;
-  tpl.layers.forEach(function (l) { if (!src && l.type === 'text' && defs.indexOf(l.data) >= 0) src = l; });
-  if (!src) return 0;
-  var fl = { data: text, font: src.font, style: src.style, weight: src.weight, height: src.height, width: src.width };
-  var vpP = (blockDefaults.VPs || [])[0];
-  if (hasVP && vpP && src.justify === 'center') {
-    var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
-    if (src.x + src.width / 2 > rightEdge) {
-      var best = 99;
-      [82].forEach(function (left) { fl.width = rightEdge - left; best = Math.min(best, countLines(fl)); });
-      return best;
-    }
-  }
-  return countLines(fl);
-}
-function updateFlavorInfo() {
-  var el = $('imp-flavor-lines'), ta = $('imp-flavor'), tpl = $('imp-tpl');
-  if (!el || !ta || !tpl) return;
-  var vpOn = $('imp-vp-on') && $('imp-vp-on').checked && vpDrawn(st.fiche && st.fiche.vp);
-  var n = flavorLineCount(ta.value.trim(), tpl.value, vpOn);
-  el.textContent = n ? 'Sur la carte : ' + n + ' ligne' + (n > 1 ? 's' : '') + (n > 2 ? ' \u2014 raccourcis un peu pour passer sur 2 lignes' : '') : '';
-  el.style.color = n > 2 ? '#ffb86b' : '';
-}
-function textRow(id, label, pair, unsure) {
-  var warn = lexiconWarnings(pair.fr);
-  return '<div class="imp-row' + (unsure ? ' imp-unsure' : '') + '"><div class="imp-lab">' + esc(label) + (unsure ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>' +
-    '<div class="imp-cols"><div class="imp-src">' + esc(pair.source || '—') + '</div>' +
-    '<div><textarea id="' + id + '" rows="3">' + esc(pair.fr) + '</textarea>' +
-    '<div class="imp-warn" id="' + id + '-warn">' + esc(warn.join(' · ')) + '</div></div></div></div>';
-}
-function renderReview() {
-  var f = st.fiche, u = f.uncertain, key = templateKey(f), h = [];
-  h.push('<div class="imp-row"><div class="imp-lab">Modèle</div><select id="imp-tpl">' +
-    Object.keys(TEMPLATE_LABELS).filter(function (k) { return megaTemplates[k]; }).map(function (k) {
-      return '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>' + esc(TEMPLATE_LABELS[k]) + '</option>';
-    }).join('') + '</select>' + (u.indexOf('cardType') >= 0 ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>');
-  h.push('<div class="imp-row"><div class="imp-lab">Coût</div><input id="imp-cost" type="number" value="' + (f.cost == null ? '' : f.cost) + '">' +
-    (u.indexOf('cost') >= 0 || f.cost == null ? ' <span class="imp-flag">à vérifier</span>' : '') + '</div>');
-  var shortT = (!f.title.official && f.title.short && f.title.short.toLowerCase() !== f.title.fr.toLowerCase()) ? f.title.short : '';
-  var pickShort = shortT && (!f.title.coherent || (!titleFits(f.title.fr) && titleFits(shortT)));
-  h.push('<div class="imp-row"><div class="imp-lab">Titre' + (f.title.official ? ' <span class="imp-ok">nom officiel VF</span>' : '') + '</div>' +
-    '<div class="imp-cols"><div class="imp-src">' + esc(f.title.source) + '</div><div>' +
-    (shortT ? '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(f.title.fr) + '"' + (pickShort ? '' : ' checked') + '> Traduction fidèle : <b>' + esc(f.title.fr) + '</b> <span class="imp-small">' + esc(titleFitLabel(f.title.fr)) + '</span></label><br>' +
-      '<label class="imp-chip"><input type="radio" name="imp-tchoice" value="' + esc(shortT) + '"' + (pickShort ? ' checked' : '') + '> Titre proposé : <b>' + esc(shortT) + '</b> <span class="imp-small">' + esc(titleFitLabel(shortT)) + '</span></label>' +
-      (f.title.reason ? '<div class="imp-small imp-reason">' + (f.title.coherent ? '' : '\u26A0 Le titre d\u2019origine n\u2019explique pas tous les effets. ') + 'Idée : ' + esc(f.title.reason) + '</div>' : '') : '') +
-    '<input id="imp-title" value="' + esc(pickShort ? shortT : f.title.fr) + '"><div class="imp-small" id="imp-title-fit">' + esc(titleFitLabel(pickShort ? shortT : f.title.fr)) + '</div></div></div></div>');
-  h.push('<div class="imp-row"><div class="imp-lab">Badges</div><div>' + (f.tags.length ? f.tags.map(function (t, i) {
-    return '<label class="imp-chip"><input type="checkbox" data-tag="' + esc(t) + '" checked> ' + esc(iconLabel('tags/' + t)) + (i >= 3 ? ' (au-delà de 3, ignoré)' : '') + '</label>';
-  }).join('') : '<span class="imp-muted">aucun</span>') + '</div></div>');
-  if (f.requirement) {
-    var r = f.requirement;
-    h.push('<div class="imp-row"><div class="imp-lab">Prérequis</div><div><label class="imp-chip"><input type="checkbox" id="imp-req-on" checked> ' +
-      (r.mode === 'max' ? 'Maximum' : 'Minimum') + ' : ' + esc(r.icons.map(iconLabel).join(', ') || r.source) + '</label>' +
-      ' Valeur affichée : <input id="imp-req-val" value="' + esc(r.valueText) + '" style="width:120px"></div></div>');
-  }
-  if (f.vp) {
-    var vpTxt = f.vp.kind === 'fixed' ? f.vp.value + ' PV' : f.vp.kind === 'per_resource' ? f.vp.value + ' PV par groupe de ' + f.vp.per + ' ' + iconLabel(f.vp.resource) :
-      f.vp.kind === 'negative' ? '-' + f.vp.value + ' PV' : 'PV particuliers (ignorés)';
-    h.push('<div class="imp-row"><div class="imp-lab">Points de victoire</div><label class="imp-chip"><input type="checkbox" id="imp-vp-on" checked> ' + esc(vpTxt) + '</label></div>');
-  }
-  if (f.body.length) {
-    h.push('<div class="imp-row"><div class="imp-lab">Icônes de la carte</div><label class="imp-chip"><input type="checkbox" id="imp-body-on" checked> Recréer les icônes avec les blocs du site</label>' +
-      '<ul class="imp-ign">' + f.body.map(function (row) {
-        return '<li>' + (row.zone === 'effect' ? 'Zone d\u2019effet : ' : 'Corps : ') + esc(row.items.map(bodyItemLabel).join('  ')) + '</li>';
-      }).join('') + '</ul></div>');
-  }
-  if (f.effectAction) h.push(textRow('imp-effect', f.effectAction.kind === 'action' ? 'Action' : 'Effet', f.effectAction, u.indexOf('effectAction') >= 0));
-  h.push(textRow('imp-desc', 'Description', f.description, u.indexOf('description') >= 0));
-  var altFl = shortT && f.title.shortFlavor && f.title.shortFlavor !== f.flavor.fr ? f.title.shortFlavor : '';
-  var flPair = altFl && pickShort ? { source: f.flavor.source, fr: altFl } : f.flavor;
-  h.push(textRow('imp-flavor', 'Texte d’ambiance', flPair, u.indexOf('flavor') >= 0));
-  if (altFl) st.flavorChoices = { faithful: f.flavor.fr, proposed: altFl };
-  if (f.artBox && st.sendCanvas) {
-    h.push('<div class="imp-row"><div class="imp-lab">Illustration</div><label class="imp-chip"><input type="checkbox" id="imp-art-on" checked> Reprendre l\u2019illustration de la carte d\u2019origine</label>' +
-      '<div><canvas id="imp-art-prev" style="max-width:260px;max-height:180px;border-radius:4px;margin-top:4px"></canvas></div></div>');
-  }
-  h.push('<div class="imp-row"><div class="imp-lab">Prompt d’illustration (Midjourney)</div><textarea id="imp-art" rows="3">' + esc(f.artPrompt) + '</textarea>' +
-    '<button class="btn btn-g" type="button" id="imp-copy">Copier le prompt</button> <span class="imp-muted">La zone d’illustration reste vide : glisses-y l’image générée.</span></div>');
-  h.push('<div class="imp-row"><div class="imp-lab">Éléments ignorés</div>' + (f.ignored.length ? '<ul class="imp-ign">' + f.ignored.map(function (i) {
-    return '<li>' + esc(i.what) + (i.why ? ' — ' + esc(i.why) : '') + '</li>';
-  }).join('') + '</ul>' : '<span class="imp-muted">aucun</span>') + '</div>');
-  $('imp-review-body').innerHTML = h.join('');
-  ['imp-effect', 'imp-desc', 'imp-flavor'].forEach(function (id) {
-    var ta = $(id); if (!ta) return;
-    ta.addEventListener('input', function () { $(id + '-warn').textContent = lexiconWarnings(ta.value).join(' · '); });
-  });
-  if (altFl) {
-    var ta0 = $('imp-flavor'), box = document.createElement('div');
-    box.innerHTML = '<label class="imp-chip"><input type="radio" name="imp-fchoice" value="faithful"' + (pickShort ? '' : ' checked') + '> Traduction fidèle : <b>' + esc(f.flavor.fr) + '</b></label><br>' +
-      '<label class="imp-chip"><input type="radio" name="imp-fchoice" value="proposed"' + (pickShort ? ' checked' : '') + '> Assorti au titre proposé : <b>' + esc(altFl) + '</b></label>';
-    ta0.parentNode.insertBefore(box, ta0);
-  }
-  var fw = $('imp-flavor-warn');
-  if (fw) { var info = document.createElement('div'); info.id = 'imp-flavor-lines'; info.className = 'imp-small'; fw.parentNode.appendChild(info); }
-  ['imp-flavor', 'imp-tpl', 'imp-vp-on'].forEach(function (id) {
-    var el = $(id); if (el) el.addEventListener(id === 'imp-flavor' ? 'input' : 'change', updateFlavorInfo);
-  });
-  if (document.fonts && document.fonts.load) document.fonts.load('italic bold 26px Pagella').then(updateFlavorInfo, updateFlavorInfo); else updateFlavorInfo();
-  document.querySelectorAll('input[name=imp-tchoice]').forEach(function (r) {
-    r.addEventListener('change', function () {
-      $('imp-title').value = r.value; $('imp-title-fit').textContent = titleFitLabel(r.value);
-      // Le texte d'ambiance suit le choix du titre (reste modifiable séparément).
-      var fr = document.querySelector('input[name=imp-fchoice][value=' + (r.value === shortT ? 'proposed' : 'faithful') + ']');
-      if (fr && !fr.checked) { fr.checked = true; fr.dispatchEvent(new Event('change')); }
-    });
-  });
-  document.querySelectorAll('input[name=imp-fchoice]').forEach(function (r) {
-    r.addEventListener('change', function () {
-      var ta = $('imp-flavor'); ta.value = st.flavorChoices[r.value];
-      ta.dispatchEvent(new Event('input'));
-    });
-  });
-  $('imp-title').addEventListener('input', function () { $('imp-title-fit').textContent = titleFitLabel($('imp-title').value); });
-  var prev = $('imp-art-prev');
-  if (prev) { var ac = cropArt(f.artBox); if (ac) { prev.width = ac.width; prev.height = ac.height; prev.getContext('2d').drawImage(ac, 0, 0); } }
-  $('imp-copy').onclick = function () {
-    var v = $('imp-art').value;
-    if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { status('Prompt copié.'); }, function () { $('imp-art').select(); });
-    else $('imp-art').select();
-  };
+  return w <= 600 ? '✓ taille native' : '⚠ police réduite à ' + Math.max(24, Math.floor(46 * 600 / w)) + ' px';
 }
 
-// ---------- Construction de la carte (préréglages du site uniquement) ----------
-function lastLayerId() { return 'dragdropdiv' + (ddcount - 1); }
-function removeLayerById(id) {
-  var div = $(id); if (!div) return;
-  if (typeof domParams !== 'undefined' && domParams.parentNode === div) div.removeChild(domParams);
-  delete aLayers[id]; div.parentNode.removeChild(div);
+// ---------- Géométrie : positions de la carte d'origine -> coordonnées de la carte du site ----------
+function cardSize(tplKey) { return (tplKey === 'prelude' || tplKey === 'corporation') ? { w: 1126, h: 826 } : { w: 826, h: 1126 }; }
+// Le rectangle de la carte lu par Claude (cardBox) correspond à toute la carte du site (marge blanche comprise) :
+// les cartes fan-made faites avec ces modèles tombent pile dessus, à 3 px près.
+function cardEdge(size) { return { x0: 0, y0: 0, x1: size.w, y1: size.h }; }
+function mapX(v, cb, e) { return e.x0 + (v - cb.left) / Math.max(1, cb.right - cb.left) * (e.x1 - e.x0); }
+function mapY(v, cb, e) { return e.y0 + (v - cb.top) / Math.max(1, cb.bottom - cb.top) * (e.y1 - e.y0); }
+function toCard(b, f, size) {
+  var cb = f.cardBox || { left: 0, top: 0, right: 1000, bottom: 1000 }, e = cardEdge(size);
+  return { x0: mapX(b.left, cb, e), y0: mapY(b.top, cb, e), x1: mapX(b.right, cb, e), y1: mapY(b.bottom, cb, e) };
 }
-function textPreset(label) {
-  var list = blockDefaults.text || [];
-  for (var i = 0; i < list.length; i++) if (list[i].label === label) return list[i];
-  return null;
-}
-function findRoles() {
-  var roles = {}, kids = $('layerlist').children;
-  var defs = { title: knownTexts('card_name'), description: knownTexts('description'), flavor: knownTexts('flavor'), effect: knownTexts('effect_action') };
-  for (var i = 0; i < kids.length; i++) {
-    var id = kids[i].id, l = aLayers[id];
-    if (!l) continue;
-    if (l.type === 'line') { roles.line = id; continue; }
-    if (l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].putUnder === 'misc' && blockList[l.iNum].src === 'arrow') { roles.arrow = id; continue; }
-    if (l.type !== 'text') continue;
-    if (l.data === '10' && !roles.cost) { roles.cost = id; continue; }
-    Object.keys(defs).forEach(function (k) { if (!roles[k] && defs[k].indexOf(l.data) >= 0) roles[k] = id; });
+function union(a, b) { return !a ? b : { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }; }
+function layerRect(l) {
+  if (l.type === 'text') {
+    var tb = window.TMErgo && TMErgo.textBounds ? TMErgo.textBounds(l) : null;
+    if (tb) return { x0: tb.x, y0: tb.y, x1: tb.x + tb.w, y1: tb.y + tb.h };
+    return { x0: l.x - l.width / 2, y0: l.y - l.height * 0.75, x1: l.x + l.width / 2, y1: l.y + l.height * 0.25 };
   }
-  return roles;
+  if (l.type === 'line') return { x0: l.x, y0: l.y - 2, x1: l.x + (l.len || 0), y1: l.y + 2 };
+  var x = Number(l.x) || 0, y = Number(l.y) || 0;
+  return { x0: x, y0: y, x1: x + (Number(l.width) || 0), y1: y + (Number(l.height) || 0) };
 }
-// Réduit la taille du texte pour qu'il tienne sur une ligne dans sa largeur (jamais de retour à la ligne).
-function fitOneLine(layer) {
-  try {
-    var ctx = document.createElement('canvas').getContext('2d');
-    ctx.font = layer.height + 'px ' + layer.font;
-    var w = ctx.measureText(layer.data).width;
-    if (w > layer.width) layer.height = Math.max(18, Math.floor(layer.height * layer.width / w));
-    ctx.font = layer.height + 'px ' + layer.font;
-    layer.width = Math.max(layer.width, Math.ceil(ctx.measureText(layer.data).width) + 4);
-  } catch (e) {}
+// Découpe un rectangle (millièmes de l'image envoyée à Claude), avec une marge autour.
+function cropBox(b, pad) {
+  var src = st.sendCanvas; if (!b || !src) return null;
+  var p = pad || 0, w0 = b.right - b.left, h0 = b.bottom - b.top;
+  var nb = { left: Math.max(0, b.left - w0 * p), top: Math.max(0, b.top - h0 * p), right: Math.min(1000, b.right + w0 * p), bottom: Math.min(1000, b.bottom + h0 * p) };
+  var x0 = Math.round(nb.left / 1000 * src.width), y0 = Math.round(nb.top / 1000 * src.height);
+  var w = Math.round(nb.right / 1000 * src.width) - x0, h = Math.round(nb.bottom / 1000 * src.height) - y0;
+  if (w < 4 || h < 4) return null;
+  var c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(src, x0, y0, w, h, 0, 0, w, h);
+  return { canvas: c, box: nb };
 }
-// Compte les lignes comme drawProject (retour à la ligne par mots selon la largeur).
-function countLines(layer) {
-  var ctx = document.createElement('canvas').getContext('2d');
-  ctx.font = (layer.style || 'normal') + ' ' + (layer.weight || 'normal') + ' ' + layer.height + 'px ' + layer.font;
-  var cnt = 0;
-  String(layer.data).split('\n').forEach(function (line) {
-    var spl = line.split(' ');
-    while (spl.length) {
-      var o = spl.shift();
-      while (spl.length && ctx.measureText(o + ' ' + spl[0]).width < layer.width) o += ' ' + spl.shift();
-      cnt++;
-    }
-  });
-  return cnt;
-}
-function fitTitle(layer) {
-  try {
-    var ctx = document.createElement('canvas').getContext('2d');
-    ctx.font = layer.height + 'px ' + layer.font;
-    var w = ctx.measureText(layer.data).width;
-    // 600 px : largeur utile du bandeau de titre des modèles verticaux (la largeur du calque, 665, sert au retour à la ligne).
-    var maxW = Math.min(layer.width, layer.width > 700 ? layer.width : 600);
-    if (w > maxW) layer.height = Math.max(24, Math.floor(layer.height * maxW / w));
-  } catch (e) {}
-}
-// ---------- Icônes du corps de carte ----------
-// Haut de la zone grise sous le bandeau FAN MADE, mesuré sur les images des modèles (coordonnées de la carte).
-var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
-  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, blue_mid_top: 798, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
-var BODY_MAX_W = 640;
-function textWidth(str, h) {
-  var c = document.createElement('canvas').getContext('2d');
-  c.font = 'normal normal ' + h + 'px Prototype';
-  return c.measureText(str).width;
-}
-// Taille d'un élément pour une hauteur de ligne H (proportions des préréglages du site).
-function itemBox(it, H) {
-  if (it.type !== 'icon') {
-    var v = it.value;
-    if (v === '/') return { w: H * 35 / 93, h: H, src: 'misc/bar' };
-    if (v === '*') return { w: H * 0.5, h: H * 0.5, src: 'misc/asterisc' };
-    if (v === 'arrow') return { w: H * 0.6 * 116 / 55, h: H * 0.6, src: 'misc/arrow' };
-    var th = Math.round(H * (it.type === 'number' ? 0.6 : 0.55)), txt = v === 'OR' ? 'OU' : v;
-    return { w: textWidth(txt, th), h: th * 0.737, text: txt, th: th };
-  }
-  var id = it.icon, cat = id.split('/')[0], src = id.split('/')[1];
-  if (id === 'resources/card') return { w: H * 1.1 * 88 / 122, h: H * 1.1 };
-  if (id === 'resources/card_corp' || id === 'resources/card_prelude') return { w: H * 1.36, h: H };
-  if (id === 'tiles/mars_space_group3') return { w: H * 1.6 * 230 / 206, h: H * 1.6 };
-  if (id === 'misc/milestone') return { w: H * 1.1 * 230 / 93, h: H * 1.1 };
-  if (id === 'tiles/colony_tile') return { w: H * 1.5, h: H * 0.75 };
-  if (id === 'misc/swap_arrows') return { w: H * 0.9 * 1.2, h: H * 0.9 };
-  if (id === 'misc/plus_minus') return { w: H * 0.6 * 44 / 55, h: H * 0.6 };
-  if (id === 'resources/TR') return { w: H * 151 / 112, h: H };
-  if (cat === 'tiles') return { w: H * 1.15 * 0.87, h: H * 1.15 };
-  if (src === 'temperature') return { w: H * 1.1 * 35 / 118, h: H * 1.1 };
-  if (src === 'venus') return { w: H * 0.8 * 125 / 71, h: H * 0.8 };
-  if (cat === 'tags') return { w: H * 0.95, h: H * 0.95 };
-  return { w: H, h: H };
-}
-// Seuls les PV fixes et par ressource sont dessinés (pastille) ; les autres ne prennent pas de place.
-function vpDrawn(vp) { return !!(vp && (vp.kind === 'fixed' || vp.kind === 'per_resource' || vp.kind === 'negative')); }
-function itemGap(a, b) {
-  // Effets distincts côte à côte bien espacés (Julien) ; dans une même case de production, plus serrés.
-  if (a.type === 'icon' && b.type === 'icon') return a.production && b.production ? 0.16 : 0.45;
-  // Signes isolés (-, +, OU, =) bien aérés comme sur les cartes ; nombre collé à son icône.
-  if (a.type === 'number' && b.type === 'icon') return 0.08;
-  var sym = (a.type === 'symbol' ? a : b);
-  return ['-', '+', 'OR', '='].indexOf(sym.value) >= 0 ? 0.35 : 0.12;
-}
-function rowWidth(items, H) {
-  var w = 0;
-  items.forEach(function (it, i) {
-    if (isCrossOver(items, i)) return;
-    w += itemBox(it, H).w;
-    if (i) w += H * itemGap(items[i - 1], it);
-    if (it.production && (i === 0 || !items[i - 1].production)) w += H * 0.3;
-    if (it.production && (i === items.length - 1 || !items[i + 1].production)) w += H * 0.3;
-  });
-  return w;
-}
-// Crée les calques d'une ligne, centrée verticalement sur cy, à partir de x0. Renvoie le bas de la ligne.
-var bodyLayerIds = [];
-function isCrossOver(items, i) { return i > 0 && items[i].icon === 'misc/red_cross' && items[i - 1].type !== 'symbol'; }
-function buildRow(items, x0, cy, H, report, track) {
-  var x = x0, bottom = cy + H / 2, prodBox = null, start = ddcount, prevX = x0, prevB = null;
-  items.forEach(function (it, i) {
-    if (isCrossOver(items, i) && prevB) {
-      // Croix rouge : posée PAR-DESSUS l'icône précédente (elle la barre), sans prendre de place dans la ligne.
-      var ci = blockIndex('misc/red_cross');
-      if (ci >= 0) {
-        var cs = Math.max(prevB.w, prevB.h) * 1.05, c = addBlock(ci);
-        c.width = Math.round(cs); c.height = Math.round(cs);
-        c.x = Math.round(prevX + prevB.w / 2 - cs / 2); c.y = Math.round(cy - cs / 2);
-        c._appliedPreset = 'Corps de carte';
-      }
-      return;
-    }
-    if (i) x += H * itemGap(items[i - 1], it);
-    if (it.production && (i === 0 || !items[i - 1].production)) {
-      // Boîte de production du site, dimensionnée sur le groupe d'éléments qu'elle contient.
-      var j = i, gw = 0;
-      while (j < items.length && items[j].production) { gw += itemBox(items[j], H).w + (j > i ? H * itemGap(items[j - 1], items[j]) : 0); j++; }
-      prodBox = addProduction();
-      var pad = H * 0.3;
-      prodBox.x = Math.round(x); prodBox.width = Math.round(gw + 2 * pad);
-      prodBox.height = Math.round(H + 2 * pad * 0.6); prodBox.y = Math.round(cy - prodBox.height / 2);
-      bottom = Math.max(bottom, prodBox.y + prodBox.height);
-      x += pad;
-    }
-    var b = itemBox(it, H);
-    try {
-      if (b.text !== undefined) {
-        var t = addTextBox(b.text);
-        t.font = 'Prototype'; t.color = '#000000'; t.justify = 'center'; t.style = 'normal'; t.weight = 'normal';
-        t.height = b.th; t.width = Math.ceil(b.w) + 6; t.x = Math.round(x + b.w / 2); t.y = Math.round(cy + 0.368 * b.th);
-      } else {
-        var src = b.src || it.icon, idx = blockIndex(src);
-        if (idx < 0) throw new Error('bloc ' + src + ' introuvable');
-        var l = addBlock(idx);
-        l.width = Math.round(b.w); l.height = Math.round(b.h); l.x = Math.round(x); l.y = Math.round(cy - b.h / 2);
-        l._appliedPreset = 'Corps de carte';
-        if (it.otherPlayer && blockList[idx].otherbg) { l.obg = true; l.obgSize = 6; }
-        if (it.yellowOutline && supportsYellowOutline(l)) { l.yob = true; l.yobSize = defaultYobSize(l); }
-        if (it.value) {
-          // Nombre imprimé sur l'icône (ex. « -4 » dans le carré M€).
-          var nh = Math.round(H * 0.5), nt = addTextBox(it.value);
-          nt.font = 'Prototype'; nt.color = '#000000'; nt.justify = 'center';
-          while (nh > 16 && textWidth(it.value, nh) > b.w * 0.82) nh--;
-          nt.height = nh; nt.width = Math.round(b.w); nt.x = Math.round(x + b.w / 2); nt.y = Math.round(cy + 0.368 * nh);
-        }
-        if (it.marker) {
-          var mi = blockIndex('tags/' + it.marker);
-          if (mi >= 0) {
-            var m = addBlock(mi), ms = Math.round(H * 0.5);
-            m.width = ms; m.height = ms; m.x = Math.round(x + b.w - ms * 0.55); m.y = Math.round(cy - b.h / 2 - ms * 0.3);
-            m._appliedPreset = 'Corps de carte';
-          }
-        }
-      }
-    } catch (err) { report.push('Icône ' + bodyItemLabel(it) + ' : non créée (' + (err.message || err) + ')'); }
-    prevX = x; prevB = b;
-    x += b.w;
-    if (it.production && (i === items.length - 1 || !items[i + 1].production)) { x += H * 0.3; prodBox = null; }
-  });
-  if (track) for (var n = start; n < ddcount; n++) if (aLayers['dragdropdiv' + n]) bodyLayerIds.push('dragdropdiv' + n);
-  return bottom;
-}
-// Construit toutes les lignes d'icônes. Renvoie le bas de la zone du corps (ou null).
-function buildBody(rows, tplKey, roles, report) {
-  var bodyRows = [], bottom = null, arrow = roles.arrow ? aLayers[roles.arrow] : null;
-  rows.forEach(function (row) {
-    if (row.zone === 'effect' && arrow) {
-      // Zone d'effet d'une carte bleue : de part et d'autre de la flèche du modèle.
-      var k = -1;
-      row.items.forEach(function (it, i) { if (k < 0 && it.type === 'symbol' && it.value === 'arrow') k = i; });
-      var H = 80, cy = arrow.y + arrow.height / 2, room = 330;
-      if (k < 0) {
-        // Pas de flèche sur la carte d'origine (ex. « X : Y ») : la flèche du modèle est retirée, la ligne est centrée.
-        while (H > 40 && rowWidth(row.items, H) > BODY_MAX_W) H -= 4;
-        removeLayerById(roles.arrow); roles.arrow = null; arrow = null;
-        buildRow(row.items, 413 - rowWidth(row.items, H) / 2, cy, H, report);
-        return;
-      }
-      var left = row.items.slice(0, k), right = row.items.slice(k + 1);
-      while (H > 40 && (rowWidth(left, H) > room || rowWidth(right, H) > room)) H -= 4;
-      if (left.length) buildRow(left, arrow.x - 18 - rowWidth(left, H), cy, H, report);
-      if (right.length) buildRow(right, arrow.x + arrow.width + 18, cy, H, report);
-    } else bodyRows.push(row);
-  });
-  bodyLayerIds = [];
-  if (!bodyRows.length) return null;
-  var top = (BODY_TOP[tplKey] || 700) + 34;
-  var H = bodyRows.length > 1 ? 76 : 92;
-  bodyRows.forEach(function (row) { while (H > 44 && rowWidth(row.items, H) > BODY_MAX_W) H -= 4; });
-  var y = top;
-  bodyRows.forEach(function (row) {
-    var w = rowWidth(row.items, H), hasProd = row.items.some(function (it) { return it.production; });
-    var rowH = H * (hasProd ? 1.36 : 1.15);
-    // Icônes plus hautes que la ligne (groupe de cases, jalon…) : la ligne s'agrandit pour ne rien chevaucher.
-    row.items.forEach(function (it) { if (it.type === 'icon') rowH = Math.max(rowH, itemBox(it, H).h); });
-    bottom = buildRow(row.items, 413 - w / 2, y + rowH / 2, H, report, bodyRows.length === 1);
-    y += rowH + 14;
-  });
-  return Math.max(bottom, y - 14);
-}
-// Bornes approximatives des calques d'icônes du corps (texte : x = centre, y = ligne de base).
-function bodyBounds() {
-  var b = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
-  bodyLayerIds.forEach(function (id) {
-    var L = aLayers[id]; if (!L) return;
-    var lx = L.type === 'text' ? L.x - L.width / 2 : L.x, rx = L.type === 'text' ? L.x + L.width / 2 : L.x + L.width;
-    var ty = L.type === 'text' ? L.y - L.height * 0.75 : L.y, by = L.type === 'text' ? L.y : L.y + L.height;
-    if (L.type === 'block' && L.obg) { var o = L.obgSize || 6; lx -= o; rx += o; ty -= o; by += o; }
-    if (L.type === 'block' && L.yob) { var yo = yellowOutlineReach(L); lx -= yo; rx += yo; ty -= yo; by += yo; }
-    b.minX = Math.min(b.minX, lx); b.maxX = Math.max(b.maxX, rx); b.minY = Math.min(b.minY, ty); b.maxY = Math.max(b.maxY, by);
-  });
-  b.w = b.maxX - b.minX; b.h = b.maxY - b.minY;
-  return b;
-}
-// Met les icônes à l'échelle f et place leur coin haut-gauche en (x, y).
-function placeBody(B, f, x, y) {
-  bodyLayerIds.forEach(function (id) {
-    var L = aLayers[id]; if (!L) return;
-    L.x = Math.round(x + (L.x - B.minX) * f); L.y = Math.round(y + (L.y - B.minY) * f);
-    L.width = Math.round(L.width * f); L.height = Math.round(L.height * f);
-    if (L.obgSize) L.obgSize = Math.max(3, Math.round(L.obgSize * f));
-  });
-}
-// Essaie plusieurs dispositions (icônes au-dessus, puis icônes à gauche de la description), en réduisant
-// seulement les icônes ; les textes gardent leur taille d'origine. Prend la première sans superposition.
-// Description centrée : lignes équilibrées (même nombre de lignes, largeur réduite) pour ne pas laisser
-// un mot seul sur la dernière ligne. Le centre ne bouge pas.
-// Point 205 : plus de rétrécissement, le cadre garde toute la largeur de la zone grise.
-function balanceCentered(d) { return d; }
-function solveBodyLayout(e, roles, report) {
-  var d = roles.description ? aLayers[roles.description] : null;
-  var fl = roles.flavor ? aLayers[roles.flavor] : null, ln = roles.line ? aLayers[roles.line] : null;
-  var B = bodyBounds();
-  // Le haut de la zone grise est dégagé sur les côtés, mais l'onglet FAN MADE descend au centre (x 290 à 540).
-  var bt = BODY_TOP[e.template] || 700, topSide = bt + 12, topCenter = bt + 42;
-  function topFor(x0, x1) { return (x1 > 290 && x0 < 540) ? topCenter : topSide; }
-  var lim = ln ? ln.y - 12 : fl ? fl.y - fl.height - 10 : 1040;
-  var vpP = (blockDefaults.VPs || [])[0], hasVP = !!(vpDrawn(e.vp) && vpP);
-  var vpLeft = hasVP ? vpP.x - 12 : 726, vpTop = hasVP ? vpP.y + 15 : 2000;
-  var leftX = 82, rightX = 746;
-  // La description est centrée (x = centre) : on raisonne ici avec son bord gauche.
-  var dx0 = d ? (d.justify === 'center' ? d.x - d.width / 2 : d.x) : 100, dw0 = d ? d.width : 550;
-  function descBox(x, w, top) {
-    if (!d) return { top: top, bottom: top, lines: 0 };
-    d.width = w;
-    var n = countLines(d), lh = d.height + (d.lineSpace || 0);
-    return { top: top, bottom: top + d.height * 0.75 + (n - 1) * lh + d.height * 0.25, lines: n };
-  }
-  var h0 = d ? d.height : 0, best = null, fit = [];
-  // Les textes gardent leur taille d'origine ; en tout dernier recours seulement, la description rétrécit
-  // (jamais de superposition de texte ou d'icônes).
-  for (var shrink = 0; shrink <= 10 && !fit.length; shrink++) {
-  if (d) d.height = h0 - shrink;
-  var cands = [];
-  [1, 0.9, 0.8, 0.7, 0.6, 0.5].forEach(function (f) {
-    var rw = B.w * f, rh = B.h * f;
-    // A) icônes en haut (centrées, ou décalées à gauche si elles touchent la pastille PV), description dessous
-    var ax = 413 - rw / 2, ay = topFor(ax, ax + rw);
-    if (ay + rh > vpTop && ax + rw > vpLeft) { ax = Math.max(leftX, vpLeft - rw); ay = topFor(ax, ax + rw); }
-    var dwA = Math.min(dw0, (hasVP ? vpLeft : rightX) - dx0);
-    var da = descBox(dx0, dwA, ay + rh + 14);
-    var overA = Math.max(0, da.bottom - lim) + Math.max(0, ay + rh - lim) + (ax + rw > rightX ? 100 : 0);
-    cands.push({ mode: 'A', f: f, x: ax, y: ay, dx: dx0, dw: dwA, dtop: da.top, over: overA });
-    // B) icônes à gauche, description à droite (en haut de la zone), icônes centrées sur le texte
-    var bx = leftX, dxB = Math.round(leftX + rw + 22), dwB = (hasVP ? vpLeft : rightX) - dxB;
-    if (dwB >= 200) {
-      var db = descBox(dxB, dwB, topFor(dxB, dxB + dwB));
-      var by = Math.max(topFor(bx, bx + rw), (db.top + db.bottom) / 2 - rh / 2);
-      var overB = Math.max(0, db.bottom - lim) + Math.max(0, by + rh - lim);
-      cands.push({ mode: 'B', f: f, x: bx, y: by, dx: dxB, dw: dwB, dtop: db.top, over: overB });
-    }
-  });
-  // Préférence : icônes au-dessus tant qu'elles restent grandes, sinon à gauche de la description, puis le reste.
-  var order = function (c) {
-    var r = c.mode === 'A' && c.f >= 0.8 ? 0 : c.mode === 'B' && c.f >= 0.6 ? 1 : c.mode === 'A' && c.f >= 0.6 ? 2 : 3;
-    return r + (1 - c.f);
-  };
-  fit = cands.filter(function (c) { return c.over <= 0; }).sort(function (a, b) { return order(a) - order(b); });
-  best = fit[0] || cands.slice().sort(function (a, b) { return a.over - b.over; })[0];
-  }
-  placeBody(B, best.f, best.x, best.y);
-  if (d) { d.width = best.dw; d.x = Math.round(d.justify === 'center' ? best.dx + best.dw / 2 : best.dx); d.y = Math.round(best.dtop + d.height * 0.75); balanceCentered(d); }
-  if (d && d.height < h0 && fit.length) report.push('Description réduite de ' + (h0 - d.height) + ' px pour que tout tienne sans superposition');
-  if (!fit.length) report.push('Pas assez de place pour les icônes, la description et le texte d\u2019ambiance : raccourcis la description');
-}
+
 // ---------- Illustration reprise de la carte d'origine ----------
 // Fenêtre transparente de chaque modèle (mesurée sur les images des modèles, coordonnées de la carte).
 var ART_WINDOW = {
@@ -956,8 +612,7 @@ var ART_WINDOW = {
   blue_xl_top: [77, 608, 748, 915], blue_xl_art: [77, 380, 748, 842],
   prelude: [96, 240, 1036, 484], corporation: [92, 104, 1036, 736]
 };
-// Découpe la zone d'illustration (en millièmes) dans l'image envoyée à Claude, avec une petite marge
-// intérieure pour ne pas reprendre le cadre.
+// Découpe la zone d'illustration (en millièmes), avec une petite marge intérieure pour ne pas reprendre le cadre.
 function cropArt(box) {
   var src = st.sendCanvas; if (!box || !src) return null;
   var W = src.width, H = src.height, inset = 0.012;
@@ -970,20 +625,14 @@ function cropArt(box) {
   c.getContext('2d').drawImage(src, Math.round(x0), Math.round(y0), w, h, 0, 0, w, h);
   return c;
 }
-// Ajoute l'image comme calque « fichier local » juste au-dessus de la Base, sous le modèle (comme le site
-// le fait pour une image importée), en remplissant la fenêtre d'illustration sans la déformer.
-function placeArt(canvas, tplKey, name) {
-  var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
-  // Session 5, point 177 : l'image déborde de 3 px de chaque côté (cachés par le cadre) : plus de colonne blanche au bord.
-  var BLEED = 3;
-  var wx = win[0] - BLEED, wy = win[1] - BLEED, ww = win[2] - win[0] + 2 * BLEED, wh = win[3] - win[1] + 2 * BLEED;
-  var r = Math.max(ww / canvas.width, wh / canvas.height);
-  var sw = ww / r, sh = wh / r;
+// Calque « fichier local » comme ceux que crée l'éditeur pour une image glissée. top = au-dessus de tout (icône
+// inconnue, référence), sinon juste au-dessus de la Base, sous le modèle (illustration).
+function addImageLayer(canvas, name, geo, top) {
   var layer = {
     type: 'userFile', iNum: userImageList.length,
-    x: wx, y: wy, width: ww, height: wh, alpha: 100,
-    sx: Math.round((canvas.width - sw) / 2), sy: Math.round((canvas.height - sh) / 2), swidth: Math.round(sw), sheight: Math.round(sh),
-    params: 'allimages clipimages', filename: name || 'illustration importée'
+    x: Math.round(geo.x), y: Math.round(geo.y), width: Math.max(4, Math.round(geo.w)), height: Math.max(4, Math.round(geo.h)), alpha: 100,
+    sx: geo.sx || 0, sy: geo.sy || 0, swidth: geo.sw || canvas.width, sheight: geo.sh || canvas.height,
+    params: 'allimages clipimages', filename: name
   };
   userImageList.push(canvas);
   var list = $('layerlist'), base = $('dragdropdiv0');
@@ -995,276 +644,263 @@ function placeArt(canvas, tplKey, name) {
   var inside = document.createElement('div');
   inside.classList.add('inside');
   inside.appendChild(createLayerThumb(layer));
-  inside.appendChild(createTextbox(t('layer_local') + layer.filename));
+  inside.appendChild(createTextbox(top ? name : t('layer_local') + name));
   inside.onclick = selectLayer;
   inside.appendChild(createLockIcon(layer));
   inside.appendChild(deleteButton());
   div.appendChild(inside);
   aLayers[div.id] = layer;
   ddcount++;
-  if (base && base.nextSibling) list.insertBefore(div, base.nextSibling); else list.appendChild(div);
+  if (top) list.appendChild(div);
+  else if (base && base.nextSibling) list.insertBefore(div, base.nextSibling); else list.appendChild(div);
   if (typeof sortable === 'function') sortable(list, function () {});
   return div.id;
 }
-function collectEdits() {
-  var f = st.fiche;
-  var g = function (id) { var el = $(id); return el ? el.value.trim() : ''; };
-  var tags = [];
-  document.querySelectorAll('#imp-review-body [data-tag]').forEach(function (cb) { if (cb.checked) tags.push(cb.getAttribute('data-tag')); });
-  return {
-    template: g('imp-tpl'), cost: g('imp-cost'), title: g('imp-title'), tags: tags,
-    req: f.requirement && $('imp-req-on') && $('imp-req-on').checked ? { mode: f.requirement.mode, icons: f.requirement.icons, valueText: g('imp-req-val') } : null,
-    vp: f.vp && $('imp-vp-on') && $('imp-vp-on').checked ? f.vp : null,
-    art: f.artBox && $('imp-art-on') && $('imp-art-on').checked ? cropArt(f.artBox) : null,
-    effect: frFix(f.effectAction ? g('imp-effect') : ''), description: frFix(g('imp-desc')), flavor: g('imp-flavor'),
-    body: f.body.length && $('imp-body-on') && $('imp-body-on').checked ? f.body : []
-  };
+// Remplit la fenêtre d'illustration du modèle sans déformer l'image.
+function placeArt(canvas, tplKey, name) {
+  var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
+  // Session 5, point 177 : l'image déborde de 3 px de chaque côté (cachés par le cadre) : plus de colonne blanche au bord.
+  var BLEED = 3;
+  var wx = win[0] - BLEED, wy = win[1] - BLEED, ww = win[2] - win[0] + 2 * BLEED, wh = win[3] - win[1] + 2 * BLEED;
+  var r = Math.max(ww / canvas.width, wh / canvas.height);
+  var sw = ww / r, sh = wh / r;
+  return addImageLayer(canvas, name || 'illustration importée', { x: wx, y: wy, w: ww, h: wh,
+    sx: Math.round((canvas.width - sw) / 2), sy: Math.round((canvas.height - sh) / 2), sw: Math.round(sw), sh: Math.round(sh) }, false);
 }
-function buildCard(e) {
-  // L'import fait sa propre mise en page : les placements automatiques de l'éditeur restent en retrait.
-  if (window.TMErgo) TMErgo.quiet = true;
-  try { return buildCardInner(e); } finally { if (window.TMErgo) { TMErgo.quiet = false; TMErgo.afterImport(); } }
-}
-function buildCardInner(e) {
-  var report = [];
-  function step(name, fn) { try { fn(); } catch (err) { console.warn('Import :', name, err); report.push(name + ' : non créé (' + (err && err.message || err) + ')'); } }
-  startTemplate(e.template);
-  e.artPlaced = false;
-  var horizontal = e.template === 'prelude' || e.template === 'corporation';
-  var roles = findRoles();
 
-  step('Coût', function () {
-    if (!roles.cost) { if (e.cost) report.push('Coût : ce modèle n’a pas de zone de coût'); return; }
-    if (e.cost !== '') aLayers[roles.cost].data = String(e.cost);
-  });
-  step('Titre', function () {
-    if (!roles.title || !e.title) return;
-    var l = aLayers[roles.title]; l.data = e.title.toLocaleUpperCase('fr-FR'); fitTitle(l);
-  });
-  step('Effet / action', function () {
-    if (roles.effect) {
-      if (e.effect) {
-        var ef = aLayers[roles.effect];
-        ef.data = e.effect.replace(/(\d) (?=\S)/g, '$1\u00a0'); ef.width = Math.min(ef.width, 664);
-        // Même police et même taille que la description du modèle.
-        var dl = roles.description ? aLayers[roles.description] : null;
-        if (dl) { ef.font = dl.font; ef.height = dl.height; ef.style = dl.style; ef.weight = dl.weight; ef.lineSpace = dl.lineSpace; }
-      }
-      else { removeLayerById(roles.effect); if (roles.arrow) removeLayerById(roles.arrow); }
-    } else if (e.effect) {
-      e.description = e.effect + (e.description ? '\n' + e.description : '');
-    }
-  });
-  // Les badges sont lus de gauche à droite ; le préréglage « First Tag » est le plus à droite.
-  e.tags.slice(0, 3).reverse().concat(e.tags.slice(3)).forEach(function (tag, i) {
-    step('Badge ' + tag, function () {
-      if (i >= 3) { report.push('Badge ' + tag + ' : au-delà de 3 badges, ignoré'); return; }
-      var idx = blockIndex('tags/' + tag); if (idx < 0) throw new Error('absent du catalogue');
-      var l = addBlock(idx);
-      if (horizontal) {
-        var suffix = e.template === 'prelude' ? ' (Prel)' : ' (Corp)';
-        var label = ['First', 'Second', 'Third'][i] + suffix;
-        var p = (blockDefaults.tags || []).filter(function (x) { return x.label === label; })[0];
-        if (p) { l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; }
-        else report.push('Badge ' + tag + ' : pas de préréglage ' + label + ', placé par défaut');
-      }
+// ---------- Construction : comme des clics, puis chaque rangée à sa place d'origine ----------
+// Chaque rangée d'icônes est déplacée d'un bloc (tailles officielles du site gardées) pour que son centre tombe sur
+// le centre de la rangée de la carte d'origine. Les icônes recalées deviennent « posées à la main » (comme après un
+// glisser) : « Harmoniser » les reprendra si Julien le lance.
+function placeRows(rows, f) {
+  var size = cardSize(templateKey(f)), moved = 0;
+  rows.forEach(function (r) {
+    var o = null;
+    (r.row.items || []).forEach(function (it) { if (it.box) o = union(o, toCard(it.box, f, size)); });
+    if (!o) return;
+    var idsR = [];
+    for (var n = r.a; n < r.b; n++) if (aLayers['dragdropdiv' + n]) idsR.push('dragdropdiv' + n);
+    if (!idsR.length) return;
+    var bb = null;
+    idsR.forEach(function (id) { bb = union(bb, layerRect(aLayers[id])); });
+    var dx = (o.x0 + o.x1) / 2 - (bb.x0 + bb.x1) / 2, dy = (o.y0 + o.y1) / 2 - (bb.y0 + bb.y1) / 2;
+    // Jamais hors de la carte.
+    var m = 24;
+    if (bb.x0 + dx < m) dx = m - bb.x0; if (bb.x1 + dx > size.w - m) dx = size.w - m - bb.x1;
+    if (bb.y0 + dy < m) dy = m - bb.y0; if (bb.y1 + dy > size.h - m) dy = size.h - m - bb.y1;
+    idsR.forEach(function (id) {
+      var l = aLayers[id];
+      l.x = Math.round(l.x + dx); l.y = Math.round(l.y + dy); l._auto = false;
     });
+    moved++;
   });
-  var bodyBottom = null;
-  if (e.body && e.body.length) step('Icônes', function () { bodyBottom = buildBody(e.body, e.template, roles, report); });
-  step('Description', function () {
-    if (!roles.description) return;
-    if (!e.description) { removeLayerById(roles.description); return; }
-    var d = aLayers[roles.description];
-    // Un nombre ne se sépare jamais de son unité en fin de ligne (« 6 M€ », « 2 titanes »...).
-    d.data = e.description.replace(/(\d) (?=\S)/g, '$1\u00a0');
-    // Avec des PV, la description s'arrête avant la pastille (préréglage PV « Standard »).
-    var vpPreset = (blockDefaults.VPs || [])[0];
-    if (vpDrawn(e.vp) && vpPreset && d.justify === 'left' && d.x < vpPreset.x) d.width = Math.min(d.width, vpPreset.x - d.x - 24);
-    // Description centrée (Julien), dans toute la zone libre : jusqu'au bord de la carte, ou jusqu'à la pastille PV
-    // sans la toucher (session 4, point 107).
-    if (d.justify === 'left') {
-      var right = vpDrawn(e.vp) && vpPreset ? Math.min(726, vpPreset.x - 24) : 726;
-      d.width = Math.max(d.width, right - d.x);
-      d.justify = 'center'; d.x = Math.round(d.x + d.width / 2);
-      balanceCentered(d);
-    }
+  return moved;
+}
+// La description reprend la largeur et le haut de son bloc d'origine (taille de texte officielle du site, centrée).
+function placeDescription(f) {
+  var b = f.description && f.description.box; if (!b || !window.TMErgo) return false;
+  var r = TMErgo.roles(), d = r.description ? aLayers[r.description] : null; if (!d) return false;
+  var size = cardSize(templateKey(f)), c = toCard(b, f, size);
+  var x0 = Math.max(60, c.x0), x1 = Math.min(size.w - 60, c.x1);
+  if (x1 - x0 < 200) { var mid = (x0 + x1) / 2; x0 = mid - 100; x1 = mid + 100; }
+  delete d._flow;
+  d.justify = 'center'; d.width = Math.round(x1 - x0); d.x = Math.round((x0 + x1) / 2);
+  d.y = Math.round(c.y0 + d.height * 0.75);
+  var tb = TMErgo.textBounds ? TMErgo.textBounds(d) : null;
+  if (tb) d.y = Math.round(d.y + (c.y0 - tb.y));
+  return true;
+}
+// Icônes inconnues : le morceau découpé est posé à sa place, au-dessus de tout, et ciblé (cadre rouge clignotant).
+function placeUnknowns(f) {
+  var size = cardSize(templateKey(f)), out = [];
+  (f.unknowns || []).forEach(function (u, k) {
+    var cr = cropBox(u.box, 0.06); if (!cr) return;
+    var c = toCard(cr.box, f, size);
+    var id = addImageLayer(cr.canvas, '❓ Icône inconnue : ' + u.what, { x: c.x0, y: c.y0, w: c.x1 - c.x0, h: c.y1 - c.y0 }, true);
+    aLayers[id]._inconnu = { quoi: u.what, zone: u.zone, n: k + 1, imp: st.importId };
+    out.push({ id: id, u: u, canvas: cr.canvas, n: k + 1 });
   });
-  step('Texte d’ambiance', function () {
-    if (!roles.flavor) return;
-    if (!e.flavor) { removeLayerById(roles.flavor); if (roles.line) removeLayerById(roles.line); return; }
-    var fl = aLayers[roles.flavor], ln = roles.line ? aLayers[roles.line] : null;
-    // Comme sur les cartes imprimées, pas de point final au texte d'ambiance (on garde ! ? et …).
-    fl.data = e.flavor.replace(/\s*\.\s*$/, '').replace(/\.\.$/, '\u2026');
-    // Avec des PV, le texte d'ambiance (et sa ligne) se décale à gauche pour finir avant la pastille.
-    var vpP = (blockDefaults.VPs || [])[0];
-    if (vpDrawn(e.vp) && vpP && fl.justify === 'center') {
-      // À la hauteur du texte d'ambiance, le bord gauche visible de la pastille est à environ 12 % de sa largeur.
-      var rightEdge = vpP.x + Math.round(vpP.width * 0.12);
-      if (fl.x + fl.width / 2 > rightEdge) {
-        // Toujours le moins de lignes possible, sans jamais toucher à la police native :
-        // on essaie un bord gauche un peu plus à gauche (100 puis 90), en gardant le plus à droite à égalité.
-        var best = null;
-        [82].forEach(function (left) {
-          fl.width = rightEdge - left;
-          var n = countLines(fl);
-          if (!best || n < best.n) best = { n: n, left: left };
-        });
-        fl.width = rightEdge - best.left; fl.x = Math.round((best.left + rightEdge) / 2);
-        if (ln) ln.x = Math.round(fl.x - ln.len / 2);
-      }
-    }
-    // Sur 2 lignes ou plus, le texte remonte (la dernière ligne reste à sa place d'origine), la ligne aussi.
-    // Les tailles de texte restent toujours celles du modèle (choix de Julien) : en cas de chevauchement, un message le signale.
-    var d = roles.description ? aLayers[roles.description] : null;
-    var baseY = fl.y, baseLineY = ln ? ln.y : 0, dH = d ? d.height : 0, fH = fl.height;
-    for (var shrink = 0; shrink <= 0; shrink++) {
-      if (d) d.height = dH - shrink;
-      var shift = (countLines(fl) - 1) * (fl.height + (fl.lineSpace || 0));
-      fl.y = baseY - shift; if (ln) ln.y = baseLineY - shift;
-      if (!d) break;
-      var dBottom = d.y + (countLines(d) - 1) * (d.height + (d.lineSpace || 0)) + 8;
-      var top = ln ? ln.y - 4 : fl.y - fl.height;
-      if (dBottom <= top) break;
-      if (shrink === 0 && bodyBottom === null) report.push('Description et texte d\u2019ambiance se chevauchent : raccourcis l\u2019un des deux');
-    }
-  });
-  if (e.req) step('Prérequis', function () {
-    if (horizontal) { report.push('Prérequis : pas de zone prérequis sur ce modèle'); return; }
-    var boxIdx = blockIndex(e.req.mode === 'max' ? 'requisites/max_big' : 'requisites/min_medium');
-    var box = boxIdx >= 0 ? addBlock(boxIdx) : null;
-    var firstX = null, placed = [];
-    e.req.icons.slice(0, 3).forEach(function (icon) {
-      var idx = blockIndex(icon); if (idx < 0) { report.push('Prérequis : icône ' + icon + ' inconnue'); return; }
-      var l = addBlock(idx), id = lastLayerId(), cat = icon.split('/')[0];
-      if (cat === 'globalparameters' || cat === 'tiles') applyGPMode(id, true); else applyBodyReqMode(id, true);
-      placed.push(l);
-    });
-    // Géométrie mesurée sur requisites/min_medium.png et max_big.png : le cadre noir va de 7,6 % à 91,3 %
-    // de la hauteur (centre à 49,4 %) et le bord droit du cadre est à 3,5 % de la largeur.
-    var boxCy = box ? box.y + box.height * 0.494 : null;
-    if (placed.length && box) {
-      // Icônes rondes : le cercle englobe la case et ne déborde que de quelques pixels.
-      // Icônes non rondes (température, Vénus) : hauteur intérieure de la case.
-      placed.forEach(function (l, k) {
-        var src = e.req.icons[k] || '', round = !/temperature|venus/.test(src);
-        var h = Math.round(box.height * (round ? 0.97 : 0.8)), ratio = (l.width && l.height) ? l.width / l.height : 1;
-        l.height = h; l.width = Math.round(h * ratio);
-        l.y = Math.round(boxCy - h / 2);
-      });
-      var total = placed.reduce(function (s2, l) { return s2 + l.width; }, 0) + 2 * (placed.length - 1);
-      var x = box.x + box.width * 0.965 + 2 - total;
-      placed.forEach(function (l) { l.x = Math.round(x); x += l.width + 2; });
-    }
-    if (placed.length) firstX = placed[0].x;
-    if (e.req.icons.length > 3) report.push('Prérequis : plus de 3 icônes, les suivantes sont ignorées');
-    if (e.req.valueText) {
-      var p = textPreset('Prérequis'), t = addTextBox(e.req.valueText.replace(/ /g, '\u00a0'));
-      ['x', 'y', 'height', 'color', 'font', 'style', 'weight', 'justify'].forEach(function (k) { if (p && p[k] !== undefined) t[k] = p[k]; });
-      t.width = (p && p.width) || 120;
-      // La valeur se place entre le bord gauche de la case et la première icône quand elle existe.
-      if (firstX !== null && p) { var left = p.left || 200; t.x = Math.round((left + firstX) / 2); t.width = Math.max(40, firstX - left - 4); }
-      fitOneLine(t);
-      // Centrage vertical : dans la police Prototype, la hauteur des chiffres vaut 0,737 × la taille.
-      if (boxCy !== null) t.y = Math.round(boxCy + 0.368 * t.height);
-      t._appliedPreset = 'Prérequis';
-    }
-  });
-  if (e.vp) step('Points de victoire', function () {
-    var bg = blockIndex('VPs/blank');
-    if (bg >= 0 && vpDrawn(e.vp)) addBlock(bg);
-    if (e.vp.kind === 'fixed') {
-      var v = Math.max(1, Math.min(5, e.vp.value)), idx = blockIndex('VPs/' + v);
-      if (idx < 0) throw new Error('valeur non gérée');
-      if (e.vp.value > 5) report.push('PV : ' + e.vp.value + ' ramené à 5 (pas d’image au-delà)');
-      addBlock(idx);
-    } else if (e.vp.kind === 'per_resource') {
-      var num = e.vp.value === 2 ? 2 : 1;
-      var vl = addBlock(blockIndex('VPs/' + num + '_for'));
-      if (e.vp.value > 2) report.push('PV : numérateur ' + e.vp.value + ' non géré, ' + num + ' utilisé');
-      // Proportions relevées sur une carte de référence fournie par Julien (Ceres Mining Operations) :
-      // gros « 1/ », petit dénominateur (≈ 0,3 × la hauteur du « 1 ») collé à la barre, icône ronde
-      // (≈ 0,64 × la hauteur du « 1 ») ; dénominateur et icône légèrement sous le centre du « 1 ».
-      // Le groupe entier est centré dans la pastille.
-      // Zone dessinée de VPs/1_for.png et 2_for.png (fractions de la taille) mesurée sur les images.
-      var GLYPH = { 1: [0.192, 0.484], 2: [0.131, 0.55] }, gy0 = 0.309, gy1 = 0.667;
-      var S = vl.width || 223, x0 = vl.x, y0 = vl.y, cy = y0 + S * (gy0 + gy1) / 2;
-      var g = GLYPH[num], fracW = S * (g[1] - g[0]);
-      var txt = null, txtW = 0, sz = Math.round(S * 0.22), iconCy = cy + S * 0.03;
-      if (e.vp.per > 1) {
-        txt = addTextBox(String(e.vp.per));
-        txt.font = 'Prototype'; txt.color = '#000000'; txt.justify = 'center';
-        // Le chiffre a exactement la hauteur de l'icône (chiffres Prototype = 0,737 × la taille).
-        txt.height = Math.round(sz / 0.737); txt.width = Math.round(S * 0.3);
-        var mctx = document.createElement('canvas').getContext('2d');
-        mctx.font = 'normal normal ' + txt.height + 'px Prototype';
-        txtW = mctx.measureText(txt.data).width;
-      }
-      var ri = e.vp.resource ? blockIndex(e.vp.resource) : -1;
-      var gapTxt = S * 0.01, gapIcon = S * 0.043;
-      var total = fracW + (txt ? gapTxt + txtW : 0) + (ri >= 0 ? gapIcon + sz : 0);
-      var startX = x0 + S / 2 - total / 2;
-      vl.x = Math.round(startX - S * g[0]);
-      var cur = startX + fracW;
-      if (txt) {
-        cur += gapTxt;
-        txt.x = Math.round(cur + txtW / 2);
-        // Bas du chiffre = bas de l'icône (ligne de base sans jambage pour les chiffres).
-        txt.y = Math.round(iconCy + sz / 2);
-        cur += txtW;
-      }
-      if (ri >= 0) {
-        var rl = addBlock(ri);
-        rl.width = sz; rl.height = sz; rl.x = Math.round(cur + gapIcon); rl.y = Math.round(iconCy - sz / 2); rl._appliedPreset = 'PV';
-      }
-    } else if (e.vp.kind === 'negative') {
-      // Comme sur le site : signe « - » (VPs/VPnegative) + chiffre avec le préréglage « Négatif ».
-      var neg = blockIndex('VPs/VPnegative');
-      if (neg >= 0) addBlock(neg);
-      var nv = Math.max(1, Math.min(5, Math.abs(e.vp.value) || 1)), nIdx = blockIndex('VPs/' + nv);
-      if (nIdx < 0) throw new Error('valeur non gérée');
-      if (Math.abs(e.vp.value) > 5) report.push('PV : -' + Math.abs(e.vp.value) + ' ramené à -5 (pas d’image au-delà)');
-      addBlock(nIdx); applyVPMode(lastLayerId(), true);
-    } else {
-      report.push('PV : ce type de points de victoire n’est pas encore géré');
-    }
-  });
-  // Icônes du corps + description : on cherche une disposition sans aucune superposition.
-  if (bodyBottom !== null && bodyLayerIds.length) step('Disposition', function () { solveBodyLayout(e, roles, report); });
-  // L'effet garde toujours la même taille que la description (même si celle-ci a été un peu réduite).
-  if (roles.effect && aLayers[roles.effect] && roles.description && aLayers[roles.description]) {
-    aLayers[roles.effect].height = aLayers[roles.description].height;
+  return out;
+}
+// Point 10 : la carte d'origine en calque « Référence » (mode comparaison du site), masquée et verrouillée.
+function addReference(f) {
+  var src = st.sendCanvas; if (!src) return null;
+  var size = cardSize(templateKey(f));
+  var c = document.createElement('canvas'); c.width = size.w; c.height = size.h;
+  // Toute l'image, placée pour que le bord de la carte d'origine tombe sur le bord de la carte du site.
+  var full = toCard({ left: 0, top: 0, right: 1000, bottom: 1000 }, f, size);
+  try { var g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, size.w, size.h); g.drawImage(src, 0, 0, src.width, src.height, full.x0, full.y0, full.x1 - full.x0, full.y1 - full.y0); } catch (e) { return null; }
+  var id = addImageLayer(c, 'Référence : carte d’origine', { x: 0, y: 0, w: size.w, h: size.h }, true);
+  var l = aLayers[id]; l.alpha = 0; l.locked = true; l._isReference = true; l.name = 'Référence';
+  return id;
+}
+function referenceId() { for (var k in aLayers) if (aLayers[k] && aLayers[k]._isReference) return k; return null; }
+function toggleReference() {
+  var id = referenceId(); if (!id) return false;
+  var l = aLayers[id]; l.alpha = Number(l.alpha) > 0 ? 0 : 50;
+  drawProject(); refreshPanel();
+  if (window.TMJournal) TMJournal.action('carte d’origine', l.alpha > 0 ? 'affichée' : 'masquée');
+  return l.alpha > 0;
+}
+function smallJpeg(canvas, maxSide, q) {
+  try { var c = scaledCanvas(canvas, maxSide); return c.toDataURL('image/jpeg', q || 0.7); } catch (e) { return ''; }
+}
+function smallPng(canvas, maxSide) {
+  try { var c = scaledCanvas(canvas, maxSide); return c.toDataURL('image/png'); } catch (e) { return ''; }
+}
+
+function createCard(f) {
+  var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
+  if (hasProject && !confirm('La carte en cours sera remplacée par la carte importée. Continuer ?')) {
+    showStep('pick'); status('Import annulé : ta carte en cours est gardée.');
+    return Promise.resolve(null);
   }
-  // L'illustration est ajoutée en dernier (sous le modèle) pour ne pas décaler les calques insérés
-  // à une position fixe (ex. la case de prérequis, placée en 3e position).
-  if (e.art) { try { e.artPlaced = placeArt(e.art, e.template); } catch (err) { report.push('Illustration : non reprise (' + (err.message || err) + ')'); } }
-  if (typeof selectedLayerId !== 'undefined') selectedLayerId = null;
-  drawProject();
-  saveToHistory();
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (x) { return document.fonts.load(x).catch(function () {}); }))
+    : Promise.resolve();
+  return fontsReady.then(function () { return finishCreate(f); });
+}
+function finishCreate(f) {
+  var report = [], unknown = [];
+  st.importId = 'imp-' + Date.now();
+  function run() {
+    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
+    var rows = [];
+    report = TMGenBuild.build(f, { import: true, onRow: function (row, a, b) { rows.push({ row: row, a: a, b: b }); } }) || [];
+    placeRows(rows, f);
+    placeDescription(f);
+    if (f.artBox) {
+      var art = cropArt(f.artBox);
+      if (art) placeArt(art, templateKey(f), 'illustration de la carte d’origine');
+      else report.push('Illustration : non reprise');
+    }
+    unknown = placeUnknowns(f);
+    addReference(f);
+    if (window.TMErgo) { TMErgo.deselectAll(); TMErgo.refreshNames(); }
+    if (typeof selectedLayerId !== 'undefined') selectedLayerId = null;
+    drawProject();
+    undoHistory = []; undoIndex = -1; saveToHistory();
+    if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
+  }
+  try { if (window.TMJournal) TMJournal.silence(run); else run(); }
+  catch (err) { console.error(err); report.push('Erreur inattendue : ' + (err && err.message || err)); }
+  if (f.vp && f.vp.kind === 'other') report.push('PV : ce type de points de victoire n’est pas encore géré');
+  if (window.TMJournal) {
+    TMJournal.note('import', { id: st.importId, titre: f.title.fr || f.title.source, titreOrigine: f.title.source, modele: templateKey(f), langue: f.language,
+      rapport: report.slice(), ignores: f.ignored.map(function (i) { return i.what; }), carte: unknown.length && st.sendCanvas ? smallJpeg(st.sendCanvas, 700, 0.72) : undefined });
+    unknown.forEach(function (x) { TMJournal.note('inconnue', { importId: st.importId, n: x.n, quoi: x.u.what, zone: ZONE_FR[x.u.zone] || x.u.zone, img: smallPng(x.canvas, 160) }); });
+  }
+  st.report = report;
+  closeImport();
+  refreshPanel(true);
+  startMarks();
+  try { findEcarts(); renderEcarts(); } catch (err) { console.warn('Écarts de texte :', err); }
   return report;
 }
 
-function onCreate() {
-  var e = collectEdits();
-  if (!megaTemplates[e.template]) { status('Modèle inconnu.', true); return; }
-  var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
-  if (hasProject && !confirm('La carte en cours sera remplacée par la carte importée. Continuer ?')) return;
-  var fontsReady = (document.fonts && document.fonts.load)
-    ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
-    : Promise.resolve();
-  fontsReady.then(function () { finishCreate(e); });
+// ---------- Icônes inconnues : cible sur la carte, validation, remplacement par un clic ----------
+function pendingUnknowns() { var out = []; for (var k in aLayers) { var l = aLayers[k]; if (l && l._inconnu && !l._inconnu.ok) out.push(k); } return out; }
+function drawMarks(ctx) {
+  var p = pendingUnknowns(); if (!p.length) return;
+  var on = Math.floor(Date.now() / 500) % 2 === 0;
+  ctx.save();
+  p.forEach(function (id) {
+    var l = aLayers[id], m = 5;
+    ctx.lineWidth = 5; ctx.strokeStyle = on ? 'rgba(230,30,30,0.95)' : 'rgba(230,30,30,0.35)';
+    ctx.setLineDash([]);
+    ctx.strokeRect(l.x - m, l.y - m, l.width + 2 * m, l.height + 2 * m);
+  });
+  ctx.restore();
 }
-function finishCreate(e) {
-  var report;
-  try { report = buildCard(e); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
-  closeImport();
-  var ign = st.fiche ? st.fiche.ignored.length : 0;
-  var lines = ['Carte importée.'];
-  if (ign) lines.push(ign + ' élément(s) de l’image ignoré(s).');
-  if (report.length) lines.push(report.join(' · '));
-  if (!e.artPlaced) lines.push('Pense à ajouter l’illustration générée avec le prompt.');
-  showBanner(lines.join(' '));
-  try { findEcarts(); renderEcarts(); } catch (err) { console.warn('Écarts de texte :', err); }
+function startMarks() {
+  if (st.timer) return;
+  st.timer = setInterval(function () {
+    if (!pendingUnknowns().length) { clearInterval(st.timer); st.timer = null; drawProject(); return; }
+    if (!window.TM_CLEAN) drawProject();
+  }, 500);
+}
+function confirmUnknown(id) {
+  var l = aLayers[id]; if (!l || !l._inconnu) return;
+  l._inconnu.ok = true;
+  l.filename = 'Icône à ajouter : ' + l._inconnu.quoi;
+  var tb = $(id) && $(id).querySelector('.inside'); if (tb && window.TMErgo) TMErgo.refreshNames();
+  renameLayerDiv(id, '🆕 Icône à ajouter : ' + l._inconnu.quoi);
+  if (window.TMJournal) TMJournal.note('confirmee', { importId: l._inconnu.imp, n: l._inconnu.n, quoi: l._inconnu.quoi });
+  drawProject(); saveToHistory(); refreshPanel();
+  var box = $('imp-unknown-box'); if (box) box.remove();
+}
+function renameLayerDiv(id, name) {
+  var div = $(id); if (!div) return;
+  var nodes = div.querySelectorAll('.inside span, .inside div');
+  for (var i = 0; i < nodes.length; i++) {
+    if (!nodes[i].classList.contains('layer-thumb') && !nodes[i].querySelector('*') && /Icône/.test(nodes[i].textContent || '')) { nodes[i].textContent = name; return; }
+  }
+}
+// Clic sur un élément du panneau de gauche pendant qu'une icône inconnue est sélectionnée : l'élément la remplace,
+// à la même place et à la même hauteur, et le journal note la correction.
+function interceptAdd(iNum) {
+  if (st.replacing || typeof selectedLayerId === 'undefined' || !selectedLayerId) return null;
+  var uid = selectedLayerId, u = aLayers[uid];
+  if (!u || !u._inconnu || !blockList[iNum]) return null;
+  st.replacing = true;
+  try {
+    if (window.TMErgo) TMErgo.deselectAll();
+    selectedLayerId = null;
+    var before = ddcount, nid = null, l;
+    if (u._inconnu.zone === 'tags' && blockList[iNum].putUnder === 'tags' && window.TMErgo) { TMErgo.zone = { k: 'tags' }; try { l = addBlock(iNum); } finally { TMErgo.zone = null; } }
+    else l = addBlock(iNum);
+    for (var n = before; n < ddcount; n++) if (aLayers['dragdropdiv' + n] === l) nid = 'dragdropdiv' + n;
+    var b = blockList[iNum];
+    // Un badge à la place d'une icône inconnue du coin des badges : il prend la case de badge du site (comme un clic).
+    var tagSlot = u._inconnu.zone === 'tags' && b.putUnder === 'tags';
+    if (l && !tagSlot) {
+      var ratio = (l.width && l.height) ? l.width / l.height : 1, h = Math.round(u.height * 0.88);
+      l.height = h; l.width = Math.round(h * ratio);
+      l.x = Math.round(u.x + (u.width - l.width) / 2); l.y = Math.round(u.y + (u.height - l.height) / 2); l._auto = false;
+    }
+    if (window.TMJournal) TMJournal.note('correction', { importId: u._inconnu.imp, n: u._inconnu.n, quoi: u._inconnu.quoi, devient: b.text || b.src, cle: b.putUnder + '/' + b.src });
+    removeLayerById(uid);
+    drawProject(); saveToHistory(); refreshPanel();
+    if (nid && window.TMErgo) TMErgo.selectId(nid);
+    return l || null;
+  } finally { st.replacing = false; }
+}
+function removeLayerById(id) {
+  var div = $(id); if (!div) return;
+  if (typeof domParams !== 'undefined' && domParams.parentNode === div) div.removeChild(domParams);
+  delete aLayers[id]; div.parentNode.removeChild(div);
+}
+// Calque sélectionné : une icône inconnue affiche son encadré (ce que Claude a vu + « ✓ Elle est vraiment inconnue »).
+function onSelect(id, layer) {
+  var old = $('imp-unknown-box'); if (old) old.remove();
+  if (!layer || !layer._inconnu || typeof domParams === 'undefined') return;
+  var div = document.createElement('div');
+  div.id = 'imp-unknown-box';
+  var info = layer._inconnu;
+  div.innerHTML = '<div class="iu-title">' + (info.ok ? '🆕 Icône à ajouter au site' : '❓ Icône inconnue') + '</div>' +
+    '<div class="iu-what">Claude a vu : <b>' + esc(info.quoi) + '</b> (' + esc(ZONE_FR[info.zone] || info.zone) + ')</div>' +
+    (info.ok ? '<div class="iu-help">Elle est notée dans le journal pour être ajoutée au site.</div>'
+      : '<div class="iu-help">Elle existe déjà sur le site ? Clique sur le bon élément dans le panneau de gauche : il la remplacera ici.</div>' +
+        '<button type="button" class="btn btn-p" id="imp-unknown-ok">✓ Elle est vraiment inconnue</button>');
+  domParams.insertBefore(div, domParams.firstChild);
+  var ok = $('imp-unknown-ok'); if (ok) ok.onclick = function (ev) { ev.stopPropagation(); confirmUnknown(id); };
+}
+
+// ---------- Bandeau après l'import ----------
+function refreshPanel(show) {
+  var b = $('imp-banner'); if (!b) return;
+  if (!show && b.style.display === 'none') return;
+  var p = pendingUnknowns(), ref = referenceId(), refOn = ref && Number(aLayers[ref].alpha) > 0;
+  var h = ['<b>Carte importée' + (st.cost ? ' (' + esc(fmtUsd(st.cost)) + ')' : '') + '.</b>'];
+  if (p.length) h.push('<span class="ib-warn">❓ ' + p.length + ' icône' + (p.length > 1 ? 's inconnues entourées' : ' inconnue entourée') +
+    ' en rouge : clique dessus, puis sur le bon élément du panneau de gauche, ou valide-la avec « ✓ Elle est vraiment inconnue ».</span>');
+  if (st.report && st.report.length) h.push('<span class="ib-rep">' + esc(st.report.join(' · ')) + '</span>');
+  b.querySelector('span').innerHTML = h.join(' ');
+  var tg = $('imp-ref-toggle');
+  if (!tg) { tg = document.createElement('button'); tg.id = 'imp-ref-toggle'; tg.type = 'button'; tg.className = 'btn btn-g'; tg.onclick = function () { toggleReference(); }; b.insertBefore(tg, b.querySelector('button')); }
+  tg.style.display = ref ? '' : 'none';
+  tg.textContent = refOn ? '🙈 Masquer l’original' : '👁 Afficher l’original';
+  b.style.display = 'flex';
 }
 
 // ---------- Écarts de texte (session 4, point 106) ----------
@@ -1272,8 +908,8 @@ function finishCreate(e) {
 // avec les tournures officielles, phrase par phrase, et propose chaque écart : Appliquer / Ignorer / Tout appliquer.
 // Seulement pour une carte importée, jamais pour un texte tapé à la main.
 var ecarts = [];
-function plainFr(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9%+-]+/g, ' ').trim(); }
-function sentencesOf(t) { return String(t || '').replace(/\u00a0/g, ' ').trim().replace(/^\(([\s\S]*)\)$/, '$1').split(/\n+|(?<=\.)\s+/).map(function (x) { return x.trim().replace(/\.$/, ''); }).filter(Boolean); }
+function plainFr(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9%+-]+/g, ' ').trim(); }
+function sentencesOf(t) { return String(t || '').replace(/ /g, ' ').trim().replace(/^\(([\s\S]*)\)$/, '$1').split(/\n+|(?<=\.)\s+/).map(function (x) { return x.trim().replace(/\.$/, ''); }).filter(Boolean); }
 function findEcarts() {
   ecarts = [];
   var r = window.TMErgo && TMErgo.roles ? TMErgo.roles() : {}, d = r.description ? aLayers[r.description] : null;
@@ -1293,8 +929,8 @@ function findEcarts() {
 }
 function applyEcart(k) {
   var x = ecarts[k], r = TMErgo.roles(), d = r.description ? aLayers[r.description] : null; if (!x || !d) return;
-  var t = d.data.replace(/\u00a0/g, ' '), at = t.indexOf(x.from);
-  if (at >= 0) d.data = (t.slice(0, at) + x.to + t.slice(at + x.from.length)).replace(/(\d) (?=\S)/g, '$1\u00a0');
+  var t = d.data.replace(/ /g, ' '), at = t.indexOf(x.from);
+  if (at >= 0) d.data = (t.slice(0, at) + x.to + t.slice(at + x.from.length)).replace(/(\d) (?=\S)/g, '$1 ');
   ecarts.splice(k, 1);
 }
 function renderEcarts() {
@@ -1319,11 +955,6 @@ function renderEcarts() {
     renderEcarts();
   };
 }
-function showBanner(text) {
-  var b = $('imp-banner');
-  b.querySelector('span').textContent = text;
-  b.style.display = 'flex';
-}
 
 // ---------- Câblage ----------
 function init() {
@@ -1332,7 +963,7 @@ function init() {
   document.querySelectorAll('.imp-open').forEach(function (b) {
     b.addEventListener('click', function (ev) { ev.preventDefault(); openImport(); });
     // Session 4, point 130 : une image glissée depuis l'explorateur sur le bouton ouvre l'import avec cette image.
-    b.addEventListener('dragover', function (ev) { var t = ev.dataTransfer && ev.dataTransfer.types; if (!t || Array.prototype.indexOf.call(t, 'Files') < 0) return; ev.preventDefault(); b.classList.add('eq-dropping'); });
+    b.addEventListener('dragover', function (ev) { var tp = ev.dataTransfer && ev.dataTransfer.types; if (!tp || Array.prototype.indexOf.call(tp, 'Files') < 0) return; ev.preventDefault(); b.classList.add('eq-dropping'); });
     b.addEventListener('dragleave', function () { b.classList.remove('eq-dropping'); });
     b.addEventListener('drop', function (ev) {
       var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; if (!f) return;
@@ -1366,16 +997,18 @@ function init() {
   $('imp-crop-go').onclick = function () { st.sendCanvas = warpQuad(); analyze(); };
   $('imp-cancel').onclick = function () { if (st.abort) st.abort.abort(); };
   $('imp-back').onclick = function () { showStep('pick'); status(''); };
-  $('imp-create').onclick = onCreate;
   $('imp-close').onclick = closeImport;
-  $('imp-banner').querySelector('button').onclick = function () { $('imp-banner').style.display = 'none'; };
+  $('imp-banner').querySelector('button:last-child').onclick = function () { $('imp-banner').style.display = 'none'; };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-// Exposé pour les tests
-window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, buildCard: buildCard, templateKey: templateKey, placeArt: placeArt, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt,
-  buildSchema: buildSchema, renderReview: function (f) { st.fiche = sanitize(f); renderReview(); showStep('review'); $('imp-overlay').classList.remove('hidden'); },
-  collectEdits: collectEdits, onCreate: onCreate,
+// Exposé pour l'éditeur et les tests
+window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, templateKey: templateKey,
+  placeArt: placeArt, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt, buildSchema: buildSchema,
+  // Crée la carte à partir d'une fiche (comme après l'analyse). image : canevas de la carte d'origine (facultatif).
+  creer: function (f, image) { if (image) st.sendCanvas = image; st.cost = 0; st.fiche = sanitize(f, { import: true }); return createCard(st.fiche); },
+  interceptAdd: interceptAdd, onSelect: onSelect, drawMarks: drawMarks, toggleReference: toggleReference, confirmUnknown: confirmUnknown,
+  pendingUnknowns: pendingUnknowns,
   // Partagé avec le bouton « Équilibrage de la carte » (même clé, même modèle, même compteur de coût).
   shared: { models: MODELS, lsKey: LS_KEY, lsModel: LS_MODEL,
     usageCost: usageCost, addStats: addStats, getStats: getStats, fmtUsd: fmtUsd, apiErrorMessage: apiErrorMessage, extractJson: extractJson } };

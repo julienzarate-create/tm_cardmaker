@@ -1,25 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. PV : ce type de points de victoire n’est pas encore géré Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "champ4": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "26",
-   "imp-desc": "Requiert 4 tuiles Océan. Placez cette tuile. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5. 1 PV supplémentaire pour chaque tuile Océan adjacente à cette tuile Cité.",
-   "imp-flavor": "Idéalement située et dotée de toutes les installations, voici la vraie capitale de Mars",
-   "imp-req-on": true,
-   "imp-req-val": "4",
-   "imp-title": "Capitale",
-   "imp-tpl": "green_big_bottom",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée. Icône resources/power non créée · PV : ce type de points de victoire n’est pas encore géré",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": false,
       "color": "#ffffff",
       "height": 1126,
@@ -50,6 +37,8 @@
      "calque": {
       "_appliedPreset": "Min",
       "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
       "element": "requisites/min_medium",
       "height": 60,
       "locked": true,
@@ -58,12 +47,42 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 147,
+      "width": 121,
       "x": 180,
       "y": 92
      },
-     "id": "dragdropdiv19",
+     "id": "dragdropdiv11",
      "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.865424430641822,
+      "_auto": false,
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 4,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 66,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 83,
+      "x": 202,
+      "y": 89
+     },
+     "id": "dragdropdiv12",
+     "nom": "Océan"
     },
     {
      "calque": {
@@ -89,6 +108,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "CAPITALE",
       "font": "Prototype",
@@ -146,16 +166,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 616,
-      "x": 418,
-      "y": 788
+      "width": 664,
+      "x": 414,
+      "y": 784
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 2 lignes",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -196,6 +216,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/building",
       "height": 110,
@@ -214,6 +235,7 @@
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/city",
       "height": 110,
@@ -231,252 +253,215 @@
     },
     {
      "calque": {
-      "height": 125,
+      "_appliedPreset": "Prérequis",
+      "_autoText": "",
+      "color": "#000000",
+      "data": "",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 87,
+      "x": 244,
+      "y": 133
+     },
+     "id": "dragdropdiv13",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
+      "_H": 78,
+      "_ah": 106,
+      "_auto": true,
+      "_aw": 346,
+      "_ax": 179,
+      "_ay": 637,
+      "_deco": [
+       {
+        "cy": 53,
+        "k": "sgn",
+        "s": "-",
+        "w": 31.200000000000003,
+        "x": 23.41999999999996
+       }
+      ],
+      "_geo": [
+       {
+        "cy": 53,
+        "h": 78,
+        "items": [
+         "dragdropdiv15",
+         "dragdropdiv17"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "neg"
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 1,
+      "_px": 179,
+      "_py": 637,
+      "_sid": "pbmxj3ei3g931e",
+      "_splitRel": null,
+      "height": 106,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 489,
-      "x": 102,
-      "y": 629
+      "width": 346,
+      "x": 179,
+      "y": 637
      },
-     "id": "dragdropdiv11",
+     "id": "dragdropdiv14",
      "nom": "Production"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "-",
-      "font": "Prototype",
-      "height": 51,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 24,
-      "x": 138,
-      "y": 710
-     },
-     "id": "dragdropdiv12",
-     "nom": "Texte:-"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "power",
+      "_rx": 67,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "n": 2,
+       "neg": false,
+       "o": 1797000000042004,
+       "psg": "-",
+       "row": "neg"
+      },
       "element": "resources/power",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 180,
-      "y": 646
-     },
-     "id": "dragdropdiv13",
-     "nom": "Énergie"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "power",
-      "element": "resources/power",
-      "height": 92,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 92,
-      "x": 286,
-      "y": 646
-     },
-     "id": "dragdropdiv14",
-     "nom": "Énergie"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "+",
-      "font": "Prototype",
-      "height": 51,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 35,
-      "x": 425,
-      "y": 710
+      "width": 165,
+      "x": 246,
+      "y": 651
      },
      "id": "dragdropdiv15",
-     "nom": "Texte:+"
+     "nom": "Énergie"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_inReq": false,
       "_miscReqSrc": "megacredit",
+      "_rx": 245,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "ln": 0,
+       "n": 5,
+       "neg": false,
+       "o": 1797000000063007,
+       "psg": "-",
+       "row": "neg"
+      },
       "element": "misc/megacredit",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 471,
-      "y": 646
+      "width": 78,
+      "x": 424,
+      "y": 651
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv17",
      "nom": "M€"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "5",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 92,
-      "x": 517,
-      "y": 708
-     },
-     "id": "dragdropdiv17",
-     "nom": "Texte:5"
-    },
-    {
-     "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 0.8665254237288136,
+      "_auto": true,
+      "_ax": 545,
+      "_ay": 629,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
+      "_defH": 121,
+      "_defW": 121,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000070008,
+       "row": "pos"
+      },
+      "_sw": 121,
       "_tileSrc": "sp_capital",
       "element": "tiles/sp_capital",
-      "height": 106,
+      "height": 121,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 632,
-      "y": 639
+      "width": 105,
+      "x": 545,
+      "y": 629
      },
      "id": "dragdropdiv18",
      "nom": "Capitale"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "_bodyHeight": 142,
-      "_bodyWidth": 142,
-      "_hidePresetMenu": true,
-      "_inReq": true,
-      "_tileSrc": "ocean",
-      "element": "tiles/ocean",
-      "height": 58,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tiles_otherbg allpreset",
-      "type": "block",
-      "width": 58,
-      "x": 266,
-      "y": 93
-     },
-     "id": "dragdropdiv20",
-     "nom": "Océan"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "color": "#000000",
-      "data": "4",
-      "font": "Prototype",
-      "height": 30,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 62,
-      "x": 233,
-      "y": 133
-     },
-     "id": "dragdropdiv21",
-     "nom": "Texte:4"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 12.755555555555555,
+     "adjusted": -21.266666666666666,
      "big": 0,
-     "cost": 10,
+     "cost": 0,
      "count": 0,
-     "delta": 16,
-     "ecart": -16,
-     "exact": 9.755555555555555,
-     "gain": 14,
-     "gained": 12.755555555555556,
-     "headline": "Valeur 13 M€ · prix réel 29 M€ (26 imprimés + 3 d’achat) · écart -16 M€.",
+     "delta": 26,
+     "ecart": -50,
+     "exact": -24.266666666666666,
+     "gain": 6,
+     "gained": 17.733333333333334,
+     "headline": "Valeur -21 M€ · prix réel 29 M€ (26 imprimés + 3 d’achat) · écart -50 M€.",
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 1,5",
-       "id": "dragdropdiv13",
-       "key": "energy",
-       "label": "1 énergie",
+       "detail": "-2 × 7",
+       "id": "dragdropdiv15",
+       "key": "prod_energy",
+       "label": "baisse de production d’énergie de 2",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": -2,
        "uncounted": false,
-       "unit": 1.5,
+       "unit": 7,
        "unknown": false,
-       "v": 1.5,
+       "v": -14,
        "vp": false
       },
       {
        "adj": null,
-       "detail": "1 × 1,5",
-       "id": "dragdropdiv14",
-       "key": "energy",
-       "label": "1 énergie",
+       "detail": "-5 × 5",
+       "id": "dragdropdiv17",
+       "key": "prod_megacredits",
+       "label": "baisse de production de M€ de 5",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": -5,
        "uncounted": false,
-       "unit": 1.5,
+       "unit": 5,
        "unknown": false,
-       "v": 1.5,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "5 × 1",
-       "id": "dragdropdiv16",
-       "key": "megacredits",
-       "label": "5 M€",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 5,
-       "uncounted": false,
-       "unit": 1,
-       "unknown": false,
-       "v": 5,
+       "v": -25,
        "vp": false
       },
       {
@@ -506,24 +491,24 @@
        "v": 1
       }
      ],
-     "loss": 0,
+     "loss": 39,
      "mode": "project",
-     "net": -16.244444444444444,
-     "paid": 29,
+     "net": -50.266666666666666,
+     "paid": 68,
      "price": 29,
      "redBig": 0,
-     "redReq": 1.2444444444444445,
+     "redReq": -11.733333333333334,
      "req": {
-      "detail": "1 océan(s) : avancement 11,11 % (piste de 0 à 9) × coefficient 80 %",
-      "rate": 0.08888888888888889
+      "detail": "4 océan(s) : avancement 44,44 % (piste de 0 à 9) × coefficient 80 %",
+      "rate": 0.35555555555555557
      },
      "reqCost": {
       "big": 0,
-      "cost": 10,
-      "eur": 1.2444444444444445,
-      "rate": 0.08888888888888889,
-      "value0": 14,
-      "value1": 12.755555555555556,
+      "cost": 0,
+      "eur": -11.733333333333334,
+      "rate": 0.35555555555555557,
+      "value0": -33,
+      "value1": -21.266666666666666,
       "vp": 0
      },
      "reqLabel": "océans minimum : coefficient",
@@ -531,7 +516,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 12.755555555555555,
+     "value": -21.266666666666666,
      "verdict": [
       "bad",
       "Trop chère"
@@ -546,22 +531,16 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv13",
-        "key": "energy",
-        "label": "1 énergie",
-        "qty": 1
+        "id": "dragdropdiv15",
+        "key": "prod_energy",
+        "label": "baisse de production d’énergie de 2",
+        "qty": -2
        },
        {
-        "id": "dragdropdiv14",
-        "key": "energy",
-        "label": "1 énergie",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv16",
-        "key": "megacredits",
-        "label": "5 M€",
-        "qty": 5
+        "id": "dragdropdiv17",
+        "key": "prod_megacredits",
+        "label": "baisse de production de M€ de 5",
+        "qty": -5
        },
        {
         "id": "dragdropdiv18",
@@ -572,9 +551,9 @@
       ],
       "kind": "automated",
       "requirement": {
-       "amount": 1,
+       "amount": 4,
        "kind": "ocean_min",
-       "label": "Nécessite une tuile Océan",
+       "label": "Nécessite 4 tuiles Océan",
        "tag": null
       },
       "scaling": null,
@@ -604,47 +583,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre",
-   "Capital",
-   "✓ taille native",
-   "Badges",
-   "badge Cité badge Construction",
-   "Prérequis",
-   "Minimum : tuile Océan Valeur affichée :",
-   "Points de victoire",
-   "PV particuliers (ignorés)",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : - [énergie (production)] [énergie (production)] + [5 M€ (production)] [tuile spéciale blanche : ville sous un dôme]",
-   "Description",
-   "Requires 4 ocean tiles. Place this tile. Decrease your energy production 2 steps and increase your M€ production 5 steps. 1 additional VP for each ocean tile adjacent to this city tile.",
-   "Texte d’ambiance",
-   "With its ideal placement and all its facilities, this is the true capital of Mars.",
-   "Sur la carte : 2 lignes",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Capitale"
   ]
  }
 }

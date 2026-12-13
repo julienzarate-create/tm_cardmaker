@@ -26,7 +26,8 @@ l'ordre de ce tableau.
 | `interface/recherche.js` | champ de recherche au-dessus de la barre de gauche |
 | `interface/copier-zoom-comparer.js` | copier / coller un calque, zoom, comparaison avec une image |
 | `interface/fenetres.js` | fermeture commune de toutes les fenêtres : croix ✕, clic sur le fond, touche Échap |
-| `import.js` | 📷 import d'une carte (lecture par Claude, traduction, reconstruction) |
+| `import.js` | 📷 import d'une carte : Claude fait l'inventaire (avec positions), la carte est construite comme des clics du panneau de gauche, éléments placés à leur position d'origine, icônes inconnues ciblées, original en calque « Référence » |
+| `journal.js` | 📓 journal : icônes inconnues, corrections et actions dans l'éditeur, téléchargeable (⚙ Paramètres) |
 | `equilibrage.js` | ⚖️ barème et calcul d'équilibrage |
 | `generateur.js` | 🎲 générateur de cartes |
 | `generateur-construction.js` | 🎲 construit la carte générée avec les outils de l’éditeur (compteurs, boîtes, prérequis) |

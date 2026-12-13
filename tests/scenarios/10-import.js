@@ -1,6 +1,8 @@
-// Import d'une carte : on donne au site la « fiche » que Claude renverrait après lecture d'une image
-// (aucun appel réseau), on passe par l'écran de relecture, puis « Créer la carte ».
-// Les cartes sont des cartes officielles (ou des cas tordus) choisies pour couvrir tous les modèles.
+// Import d'une carte : on donne au site la « fiche » que Claude renverrait après lecture d'une image (aucun appel réseau),
+// et la carte est créée tout de suite, comme des clics dans le panneau de gauche (refonte du 13/12/2026 : plus d'écran de
+// relecture, titre fidèle, pas d'Harmoniser). Les cartes sont des cartes officielles (ou des cas tordus) choisies pour
+// couvrir tous les modèles. « positions-inconnue-reference » vérifie le recalage aux positions d'origine, l'icône
+// inconnue découpée et ciblée, son remplacement par un clic, le calque Référence et le journal.
 'use strict';
 
 function I(icon, o) { return Object.assign({ type: 'icon', icon: icon, value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, o || {}); }
@@ -130,17 +132,53 @@ const FICHES = {
     ignored: [{ what: 'logo violet', why: 'logo d’extension' }], uncertain: ['flavor'] })
 };
 
+// Comète (tests/fichiers/carte-a-importer.jpg, 826 × 1126) avec les positions lues sur l'image, en millièmes.
+function B(l, t, r, b) { return { left: l, top: t, right: r, bottom: b }; }
+const FICHE_POSITIONS = fiche({ cardType: 'red', cost: 21, title: { source: 'Comet', fr: 'Comète' }, tags: ['event'],
+  description: { source: 'Raise temperature 1 step and place an ocean tile. Remove up to 3 plants from any player.', fr: 'Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.', box: B(212, 700, 805, 782) },
+  flavor: { source: 'Prepare to be catered!', fr: 'Préparez-vous à être servis !' },
+  artBox: B(94, 210, 910, 577), cardBox: B(0, 0, 1000, 1000),
+  body: [{ zone: 'body', items: [I('globalparameters/temperature', { box: B(418, 646, 450, 717) }), I('tiles/ocean', { box: B(487, 646, 581, 717) })] },
+    { zone: 'body', items: [S('-'), N(3), I('resources/plant', { otherPlayer: true, box: B(493, 737, 602, 810) })] }],
+  unknowns: [{ what: 'badge noir avec une étoile jaune', zone: 'tags', box: B(642, 60, 775, 157) }] });
+
+async function chargerImage(url) {
+  const im = new Image(); im.src = url; await new Promise(function (r) { im.onload = r; });
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0);
+  return c;
+}
+
 module.exports = Object.keys(FICHES).map(function (nom) {
   return { nom: nom, image: true, args: FICHES[nom], page: async (f) => {
-    TMImport.renderReview(f);
-    await T.pause(100);
-    const relecture = document.getElementById('imp-review-body').innerText.replace(/\n{2,}/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);
-    const champs = {}; document.querySelectorAll('#imp-review-body input, #imp-review-body textarea, #imp-review-body select').forEach(function (el, i) {
-      champs[el.id || ('champ' + i)] = el.type === 'checkbox' ? el.checked : el.value; });
-    TMImport.onCreate();
+    TMJournal.clear(true);
+    await TMImport.creer(f);
     await T.pause(400);
     const bandeau = document.querySelector('#imp-banner span').textContent;
     const etat = await T.etat();
-    return { relecture: relecture, champs: champs, bandeau: bandeau, etat: etat };
+    return { bandeau: bandeau, etat: etat, journal: TMJournal.entries().map(function (e) { return e.type + (e.quoi ? ' : ' + e.quoi : '') + (e.titre ? ' : ' + e.titre : ''); }) };
   } };
-});
+}).concat([
+  { nom: 'positions-inconnue-reference', image: true, args: [FICHE_POSITIONS, chargerImage.toString()], page: async (a) => {
+    const f = a[0], charger = new Function('return ' + a[1])();
+    TMJournal.clear(true);
+    const image = await charger('tests/fichiers/carte-a-importer.jpg');
+    await TMImport.creer(f, image);
+    await T.pause(400);
+    const apres = { bandeau: document.querySelector('#imp-banner span').textContent, aCibler: TMImport.pendingUnknowns().length,
+      calques: T.calques().map(function (l) { const c = l.calque || {}; return l.nom + ' | ' + Math.round(c.x) + ',' + Math.round(c.y) + ' ' + Math.round(c.width) + '×' + Math.round(c.height) + (c.alpha !== undefined ? ' alpha ' + c.alpha : '') + (c.locked ? ' verrouillé' : ''); }) };
+    // L'icône inconnue sélectionnée : son encadré, puis un clic sur « Espace » la remplace.
+    const u = TMImport.pendingUnknowns()[0];
+    T.selectionner(u);
+    const encadre = (document.getElementById('imp-unknown-box') || {}).innerText || null;
+    T.clic('tags/space');
+    await T.pause(100);
+    const remplacee = { aCibler: TMImport.pendingUnknowns().length, bandeau: document.querySelector('#imp-banner span').textContent, badges: T.calques().filter(function (l) { return l.calque && /^tags\//.test(l.calque.element || ''); }).map(function (l) { return l.calque.element + ' ' + l.calque.x + ',' + l.calque.y; }) };
+    const ref = TMImport.toggleReference();
+    const html = TMJournal.buildHtml();
+    TMImport.toggleReference();
+    const etat = await T.etat();
+    return { apres: apres, encadre: encadre, remplacee: remplacee, referenceAffichee: ref,
+      journal: TMJournal.entries().map(function (e) { return [e.type, e.quoi || e.titre || '', e.devient || '', e.cle || '', e.img ? 'image' : '', e.carte ? 'carte' : ''].filter(Boolean).join(' | '); }),
+      journalHtml: { titre: /Journal du créateur de cartes/.test(html), donnees: /id="donnees-journal"/.test(html), decision: /existait déjà : Espace/.test(html) }, etat: etat };
+  } }
+]);

@@ -116,7 +116,8 @@ function buildTopRow(items, anchor, report) {
       }
       box = null; lastProd = null;
       if (t.k === 'sym') {
-        if (t.v === 'OR') add('misc/or', last);
+        // « OU » en tête de rangée : le modèle « Deux actions » le dessine déjà (sinon il tomberait dans le corps de carte).
+        if (t.v === 'OR') { if (last) add('misc/or', last); }
         else if (t.v === '*') add('misc/asterisc', last);
         else if (t.v === '/') add('misc/bar', last);
         return;
@@ -180,36 +181,86 @@ function presetFor(f, tpl) {
   if (kinds.length >= 2) p.dual = kinds[0] === 'e' && kinds[1] === 'e' ? 'ee' : (kinds[0] === 'a' && kinds[1] === 'a') ? 'aa' : 'ae';
   return p;
 }
-function build(f) {
+// opts.import (refonte de l'import, 13/12/2026) : même construction que des clics, mais carte FIDÈLE à l'originale :
+// titre traduit fidèlement (jamais le titre court), description et textes d'effet tels qu'imprimés (pas de texte
+// automatique), pas d'« Harmoniser » (Julien le lance lui-même). opts.onRow(rangée, premier n°, dernier n°) : calques
+// créés pour chaque rangée du corps, pour les recaler ensuite à leur position d'origine.
+function build(f, opts) {
+  opts = opts || {};
+  var imp = !!opts.import;
   var report = [], tpl = TMImport.templateKey(f), Er = E();
   Er.startPreset(presetFor(f, tpl));
   var r = Er.roles();
-  var title = (f.title && (f.title.short || f.title.fr)) || '';
+  var title = imp ? ((f.title && f.title.fr) || '') : ((f.title && (f.title.short || f.title.fr)) || '');
   if (title && r.title) Er.applyTitle(title);
   if (r.cost && f.cost !== null && f.cost !== undefined && f.cost !== '') aLayers[r.cost].data = String(f.cost);
   if (r.flavor && aLayers[r.flavor]) {
     var fl = (f.flavor && f.flavor.fr) || '';
     if (fl) aLayers[r.flavor].data = fl.replace(/\s*\.\s*$/, '');
+    else if (imp) { removeLayer(r.flavor); if (r.line && exists(r.line)) removeLayer(r.line); }
   }
   // Badges en haut à droite.
-  (f.tags || []).slice(0, 3).forEach(function (tg) { if (!add('tags/' + tg, null, vertical() ? { k: 'tags' } : null)) report.push('Badge ' + tg + ' non créé'); });
+  // Import : badges lus de gauche à droite, mais le premier clic prend la case la plus à droite : on clique de droite à gauche.
+  var tagList = (f.tags || []).slice(0, 3); if (imp) tagList.reverse();
+  tagList.forEach(function (tg) { if (!add('tags/' + tg, null, vertical() ? { k: 'tags' } : null)) report.push('Badge ' + tg + ' non créé'); });
+  if ((f.tags || []).length > 3) report.push('Plus de 3 badges : les suivants sont ignorés');
+  function bodyRow(row) {
+    var s = ddcount;
+    buildBodyRow(row.items || [], report);
+    if (opts.onRow) opts.onRow(row, s, ddcount);
+  }
   if (vertical()) {
     buildReq(f.requirement, report);
     var top = (f.body || []).filter(function (row) { return row.zone === 'effect'; }), an = anchors();
     // Ordre des rangées : les actions d'abord, comme les modèles « Action + effet ».
     if (top.length >= 2 && rowKind(top[0]) === 'e' && rowKind(top[1]) === 'a') top = [top[1], top[0]];
     top.forEach(function (row, i) { if (an[i]) buildTopRow(row.items || [], an[i], report); else report.push('Rangée d’effet en trop ignorée'); });
-    (f.body || []).filter(function (row) { return row.zone !== 'effect'; }).forEach(function (row) { buildBodyRow(row.items || [], report); });
+    (f.body || []).filter(function (row) { return row.zone !== 'effect'; }).forEach(bodyRow);
     buildVP(f.vp, report);
+  } else if (imp) {
+    // Prélude, corporation : pas de rangée d'action ni d'encadré de prérequis, les icônes sont posées puis recalées.
+    // La boîte de production ne se remplit pas toute seule sur ces modèles : les icônes sont posées sans boîte.
+    var hadProd = false;
+    (f.body || []).forEach(function (row) {
+      bodyRow({ zone: row.zone, items: (row.items || []).map(function (it) { if (it.production) hadProd = true; return Object.assign({}, it, { production: false }); }) });
+    });
+    if (hadProd) report.push('Boîte de production à refaire à la main sur ce modèle');
+  }
+  r = Er.roles();
+  if (imp) {
+    // Textes de la carte d'origine, tels quels (traduits si la carte est en anglais).
+    try { Er.refreshTexts(true); } catch (e) { console.warn(e); }
+    r = Er.roles();
+    var dI = r.description ? aLayers[r.description] : null, txt = (f.description && f.description.fr) || '';
+    var eff = (f.effectAction && f.effectAction.fr) || '', texts = effectTextLayers();
+    // Pas de zone de texte d'effet sur ce modèle (corporation…) : l'effet passe en tête de la description.
+    if (eff && !texts.length) { txt = eff + (txt ? '\n' + txt : ''); eff = ''; }
+    if (dI) {
+      // Point 12 : taille officielle du site (27), même si la place manque (Julien corrige ensuite).
+      if (txt) { dI.data = txt.replace(/(\d) (?=\S)/g, '$1\u00a0'); dI.height = DESC_H; delete dI._autoText; delete dI._autoFull; delete dI._autoShort; }
+      else removeLayer(r.description);
+    }
+    if (texts.length) {
+      // Deux rangées (Action + Effet…) : le texte se coupe au deuxième « Action : » / « Effet : ».
+      var parts = texts.length > 1 ? eff.split(/\s+(?=(?:Action|Effet) : )/) : [eff];
+      if (parts.length > texts.length) parts = [parts.slice(0, parts.length - texts.length + 1).join(' ')].concat(parts.slice(parts.length - texts.length + 1));
+      texts.forEach(function (t2, i) {
+        var p = parts[i] || '';
+        if (p) { t2.data = p.replace(/(\d) (?=\S)/g, '$1\u00a0'); t2.height = DESC_H; delete t2._autoText; }
+        else if (i > 0 || !eff) removeLayer(idOfLayer(t2));
+      });
+    }
+    try { Er.layoutFlavor(); } catch (e) { console.warn(e); }
+    refreshNames(); drawProject();
+    return report;
   }
   // Description et textes d'action / d'effet : écrits automatiquement d'après les icônes (point 190).
-  r = Er.roles();
   if (r.description && aLayers[r.description]) { var d = aLayers[r.description]; d.data = DESC_PH; d._autoText = DESC_PH; delete d._autoFull; }
   try { Er.refreshTexts(true); } catch (e) { console.warn(e); }
   r = Er.roles();
   var dl = r.description ? aLayers[r.description] : null, claudeDesc = (f.description && f.description.fr) || '';
   if (dl && dl.data === DESC_PH) {
-    if (claudeDesc) { dl.data = claudeDesc.replace(/(\d) (?=\S)/g, '$1 '); delete dl._autoText; } else removeLayer(r.description);
+    if (claudeDesc) { dl.data = claudeDesc.replace(/(\d) (?=\S)/g, '$1 '); delete dl._autoText; } else removeLayer(r.description);
   }
   Er._silentHarmo = true;
   try { Er.harmonize(); } catch (e) { console.warn(e); } finally { Er._silentHarmo = false; }
@@ -221,6 +272,13 @@ function build(f) {
   if (r.title && exists(r.title)) { deselectAll(); selectId(r.title); if (typeof focusContentField === 'function') focusContentField(); }
   return report;
 }
+// Textes d'action / d'effet de la zone du haut d'une carte bleue, de haut en bas.
+function effectTextLayers() {
+  var out = [];
+  ids().forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'text' && (l.role === 'effect' || l.role === 'effect2')) out.push(l); });
+  return out.sort(function (a, b) { return a.y - b.y; });
+}
+function idOfLayer(l) { for (var k in aLayers) if (aLayers[k] === l) return k; return null; }
 function wantImage() { var v = lsGet(LS_IMG); return v === null || v === undefined || v === '' ? true : v === '1'; }
 function create(fiche) {
   var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
@@ -231,7 +289,7 @@ function create(fiche) {
   return fontsReady.then(function () {
     if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
     var report;
-    try { report = build(fiche); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
+    try { report = window.TMJournal ? TMJournal.silence(function () { return build(fiche); }) : build(fiche); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
     if (report.length && typeof toast === 'function') toast('Carte générée. ' + report.join(' · '));
     // Point 194 : une illustration générée et posée tout de suite (case cochée par défaut).
     if (wantImage() && window.TMAssist && TMAssist.hasImageKey && TMAssist.hasImageKey()) { try { TMAssist.autoImage(); } catch (e) { console.warn(e); } }

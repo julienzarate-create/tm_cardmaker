@@ -332,6 +332,8 @@ function addBlock(th) {
   var layer = {type:"block", name:"", iNum:0, x:0, y:0, width:0, height:0, params:"allimages"};
   var myIndex = (typeof th === "string" || typeof th === "number") ? th : this.id.slice(5);
   layer.iNum = Number(myIndex);
+  // Refonte de l'import (point 8) : une icône inconnue sélectionnée est remplacée par l'élément cliqué.
+  if (!reloading && window.TMImport && TMImport.interceptAdd) { var _remplace = TMImport.interceptAdd(layer.iNum); if (_remplace) return _remplace; }
   var thisBlock = blockList[layer.iNum];
 
   if (thisBlock.otherbg) {

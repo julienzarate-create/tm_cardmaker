@@ -1,22 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "10",
-   "imp-desc": "Placez cette tuile et augmentez la température de 2.",
-   "imp-flavor": "Faire sauter les vieilles armes nucléaires de la Terre réchauffe efficacement Mars",
-   "imp-title": "Zone Nucléaire",
-   "imp-tpl": "green_normal",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -84,6 +74,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "ZONE NUCLÉAIRE",
       "font": "Prototype",
@@ -141,16 +132,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 408,
-      "x": 314,
-      "y": 819
+      "width": 664,
+      "x": 414,
+      "y": 834
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 2 lignes + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -191,6 +182,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/earth",
       "height": 110,
@@ -209,19 +201,32 @@
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 0.8665254237288136,
+      "_auto": true,
+      "_ax": 309,
+      "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
+      "_defH": 121,
+      "_defW": 121,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "_sw": 105,
       "_tileSrc": "sp_nuclear_zone",
       "element": "tiles/sp_nuclear_zone",
-      "height": 106,
+      "height": 121,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 296,
+      "width": 105,
+      "x": 309,
       "y": 679
      },
      "id": "dragdropdiv10",
@@ -229,36 +234,32 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "Corps de carte (Temp)",
+      "_ar": 0.2979890310786106,
+      "_auto": true,
+      "_ax": 434,
+      "_ay": 680,
+      "_defH": 120,
+      "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_sw": 86,
       "element": "globalparameters/temperature",
-      "height": 101,
+      "height": 120,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 30,
-      "x": 429,
-      "y": 681
+      "width": 86,
+      "x": 434,
+      "y": 680
      },
      "id": "dragdropdiv11",
-     "nom": "Température"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_gpSrc": "temperature",
-      "_hidePresetMenu": true,
-      "element": "globalparameters/temperature",
-      "height": 101,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 30,
-      "x": 500,
-      "y": 681
-     },
-     "id": "dragdropdiv12",
      "nom": "Température"
     },
     {
@@ -277,8 +278,26 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv12",
      "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "2",
+      "element": "VPs/2",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv13",
+     "nom": "2 PV"
     },
     {
      "calque": {
@@ -296,24 +315,6 @@
      },
      "id": "dragdropdiv14",
      "nom": "-PV"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Négatif",
-      "_hidePresetMenu": true,
-      "_vpSrc": "2",
-      "element": "VPs/2",
-      "height": 223,
-      "locked": true,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 223,
-      "x": 562,
-      "y": 836
-     },
-     "id": "dragdropdiv15",
-     "nom": "2 PV"
     }
    ],
    "equilibrage": {
@@ -332,7 +333,7 @@
       {
        "adj": null,
        "detail": "-2 × 5",
-       "id": "dragdropdiv13",
+       "id": "dragdropdiv12",
        "key": "vp",
        "label": "-2 PV",
        "manual": false,
@@ -363,34 +364,18 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "2 × 10",
        "id": "dragdropdiv11",
        "key": "temperature",
-       "label": "1 cran de température",
+       "label": "2 crans de température",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 2,
        "uncounted": false,
        "unit": 10,
        "unknown": false,
-       "v": 10,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 10",
-       "id": "dragdropdiv12",
-       "key": "temperature",
-       "label": "1 cran de température",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 10,
-       "unknown": false,
-       "v": 10,
+       "v": 20,
        "vp": false
       },
       {
@@ -430,7 +415,7 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv13",
+        "id": "dragdropdiv12",
         "key": "vp",
         "label": "-2 PV",
         "qty": -2
@@ -444,14 +429,8 @@
        {
         "id": "dragdropdiv11",
         "key": "temperature",
-        "label": "1 cran de température",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv12",
-        "key": "temperature",
-        "label": "1 cran de température",
-        "qty": 1
+        "label": "2 crans de température",
+        "qty": 2
        }
       ],
       "kind": "automated",
@@ -486,45 +465,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre",
-   "Nuclear Zone",
-   "✓ taille native",
-   "Badges",
-   "badge Terre",
-   "Points de victoire",
-   "-2 PV",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [tuile spéciale rouge : symbole radioactif] [température] [température]",
-   "Description",
-   "Place this tile and raise temperature 2 steps.",
-   "Texte d’ambiance",
-   "Detonating obsolete nuclear weapons from Earth is an efficient method for raising the temperature.",
-   "Sur la carte : 2 lignes",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Zone Nucléaire"
   ]
  }
 }
