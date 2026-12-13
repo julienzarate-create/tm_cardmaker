@@ -47,6 +47,12 @@ function drawProject() {
             ctx.drawImage(_bimg, 0, 0, _lc, _bimg.naturalHeight, layer.x, layer.y, _lw, layer.height);
             ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
             ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
+          } else if (_bsrc === "corp_tag_holder" && _bimg.naturalWidth && layer.width > _bimg.naturalWidth * layer.height / _bimg.naturalHeight + 1) {
+            // Lot B, point 62 : support des badges d'une corporation : le bout arrondi garde sa forme, le reste s'allonge
+            // (1, 2 ou 3 badges) ; la partie droite passe sous le bord du cadre.
+            var _hs = layer.height / _bimg.naturalHeight, _hc = 34, _hl = Math.min(_hc * _hs, layer.width / 2);
+            ctx.drawImage(_bimg, 0, 0, _hc, _bimg.naturalHeight, layer.x, layer.y, _hl, layer.height);
+            ctx.drawImage(_bimg, _hc, 0, _bimg.naturalWidth - _hc, _bimg.naturalHeight, layer.x + _hl, layer.y, Math.max(0, layer.width - _hl), layer.height);
           } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart && TMErgo.drawSmart(ctx, layer, _bimg))) {
             // Points 35, 36, 38 (13 décembre) : chiffre et signe « − » de la pastille PV placés pour centrer l'ensemble.
             var _vr = window.TMErgo && TMErgo.vpDrawRect ? TMErgo.vpDrawRect(layer) : null;
@@ -318,6 +324,22 @@ function drawEffect(ctx, layer) {
   for (var s2 = 0; s2 < stops2.length; s2++) grd.addColorStop(stops2[s2], sc2[s2 % 2]);
   ctx.fillStyle = grd;
   ctx.fillRect(xpos+border, ypos+border, width-2*border, height-2*border);
+  if (layer.titre) drawEffectTitle(ctx, layer);
+}
+// Lot B, point 62 : bandeau bleu et titre (« E F F E T » ou « A C T I O N », en français) dessinés par le cadre lui-même :
+// déplacer ou agrandir le cadre emmène son titre.
+var EFFECT_HEAD_H = 36, EFFECT_HEAD_PAD = 9;
+function drawEffectTitle(ctx, layer) {
+  var i = Catalogue.numero("misc/effect"), b = blockList[i];
+  var x = Number(layer.x), y = Number(layer.y), w = Number(layer.width);
+  var hw = Math.max(40, w - 30), hx = x + (w - hw) / 2, hy = y + EFFECT_HEAD_PAD;
+  if (b && !b.obj) fetchBlock(i);
+  if (b && b.obj && b.obj.complete && b.obj.naturalWidth) ctx.drawImage(b.obj, hx, hy, hw, EFFECT_HEAD_H);
+  ctx.save();
+  ctx.textAlign = "center"; ctx.fillStyle = "#000000";
+  ctx.font = "normal normal 22px Prototype";
+  ctx.fillText(String(layer.titre).toUpperCase().split("").join(" "), x + w / 2, hy + 26);
+  ctx.restore();
 }
 
 // Session 8, point 250 : « Ressource standard ». Le calque = le carré « ? » ; le rond à 6 couleurs, centré sur le coin

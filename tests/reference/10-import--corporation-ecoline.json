@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Boîte de production à refaire à la main sur ce modèle",
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
@@ -18,16 +18,38 @@
     },
     {
      "calque": {
+      "_hzBg": true,
+      "alpha": 10,
+      "filename": "custom_assets/corporation/fond-1.jpg",
+      "height": 646,
+      "iNum": 1,
+      "locked": false,
+      "params": "allimages clipimages",
+      "sheight": 1024,
+      "swidth": 1515,
+      "sx": 10,
+      "sy": 0,
+      "type": "webFile",
+      "width": 956,
+      "x": 86,
+      "y": 96
+     },
+     "id": "dragdropdiv18",
+     "nom": "Fond de la corporation"
+    },
+    {
+     "calque": {
       "_appliedPreset": "Tag Holder 0",
       "element": "misc/corp_tag_holder",
       "height": 89,
       "locked": false,
+      "lockedRatio": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 257,
-      "x": 937,
-      "y": 90
+      "width": 232,
+      "x": 898,
+      "y": 103
      },
      "id": "dragdropdiv1",
      "nom": "Support badge"
@@ -50,52 +72,19 @@
     },
     {
      "calque": {
+      "_uid": "umxj3ei32931ez",
       "height": 300,
       "locked": false,
+      "name": "Cadre EFFET",
       "params": "allimages allpreset",
+      "titre": "EFFET",
       "type": "effect",
-      "width": 400,
-      "x": 600,
-      "y": 300
+      "width": 430,
+      "x": 596,
+      "y": 236
      },
      "id": "dragdropdiv3",
-     "nom": "Boîte effet"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Effect (bg)",
-      "element": "misc/effect",
-      "height": 36,
-      "locked": false,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 346,
-      "x": 631,
-      "y": 307
-     },
-     "id": "dragdropdiv4",
-     "nom": "Effet (fond)"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "E F F E C T",
-      "font": "Prototype",
-      "height": 22,
-      "justify": "center",
-      "lineSpace": 4,
-      "locked": false,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 1126,
-      "x": 800,
-      "y": 333
-     },
-     "id": "dragdropdiv5",
-     "nom": "Texte:E F F E C T"
+     "nom": "Cadre EFFET"
     },
     {
      "calque": {
@@ -116,7 +105,7 @@
       "x": 198,
       "y": 736
      },
-     "id": "dragdropdiv6",
+     "id": "dragdropdiv4",
      "nom": "Fan made"
     },
     {
@@ -136,16 +125,16 @@
       "x": 563,
       "y": 109
      },
-     "id": "dragdropdiv7",
+     "id": "dragdropdiv5",
      "nom": "Texte:C O R P O R A T I O N"
     },
     {
      "calque": {
       "color": "#000000",
-      "data": "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
+      "data": "Vous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
       "font": "Pagella",
       "height": 27,
-      "justify": "left",
+      "justify": "center",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -154,23 +143,38 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 550,
-      "x": 110,
-      "y": 560
+      "width": 466,
+      "x": 337,
+      "y": 572
      },
-     "id": "dragdropdiv8",
+     "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "First (Corp)",
-      "_ar": 1,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000014001,
-       "row": "pos"
-      },
+      "_hzP": "umxj3ei32931ez",
+      "color": "#000000",
+      "data": "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 402,
+      "x": 811,
+      "y": 449
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
       "_tagSrc": true,
       "element": "tags/plant",
       "height": 110,
@@ -183,31 +187,74 @@
       "x": 937,
       "y": 90
      },
-     "id": "dragdropdiv10",
+     "id": "dragdropdiv9",
      "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_ah": 120,
+      "_auto": false,
+      "_aw": 196,
+      "_deco": [],
+      "_geo": [
+       {
+        "cy": 60,
+        "h": 78,
+        "items": [
+         "dragdropdiv11"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "pos"
+       }
+      ],
+      "_hz": "body",
+      "_hzo": 10,
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 107,
+      "_py": 332,
+      "_sid": "pbmxj3ei39367k",
+      "_splitRel": null,
+      "height": 120,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 196,
+      "x": 107,
+      "y": 332
+     },
+     "id": "dragdropdiv10",
+     "nom": "Production"
     },
     {
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "plant",
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
-       "g": "",
+       "g": "pbmxj3ei39367k",
        "n": 2,
-       "o": 1797000000021002,
+       "neg": false,
+       "o": 1797000000035002,
+       "psg": "",
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 195,
-      "x": 29,
-      "y": 300
+      "width": 165,
+      "x": 123,
+      "y": 353
      },
      "id": "dragdropdiv11",
      "nom": "Plante"
@@ -216,24 +263,29 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
+      "_hz": "body",
+      "_hzo": 20,
       "_resSrc": "plant",
       "_sm": {
        "g": "",
        "n": 3,
-       "o": 1797000000028003,
+       "o": 1797000000042003,
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 298,
-      "x": 77,
-      "y": 300
+      "width": 253,
+      "x": 315,
+      "y": 353
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
@@ -242,111 +294,214 @@
      "calque": {
       "_appliedPreset": "MC",
       "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
+      "_hz": "body",
+      "_hzo": 30,
       "_miscReqSrc": "megacredit",
       "_sm": {
        "g": "",
        "n": 36,
-       "o": 1797000000035004,
+       "o": 1797000000049004,
        "row": "pos"
       },
       "element": "misc/megacredit",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 699,
-      "y": 300
+      "width": 78,
+      "x": 298,
+      "y": 462
      },
      "id": "dragdropdiv13",
      "nom": "M€"
     },
     {
      "calque": {
+      "_appliedPreset": "Arrow",
+      "_auto": false,
+      "_defH": 47,
+      "_defW": 99,
+      "_hz": "umxj3ei32931ez",
+      "_hzo": 10,
+      "_uid": "umxj3ei48ks5mq",
+      "element": "misc/arrow",
+      "height": 47,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 99,
+      "x": 756,
+      "y": 333
+     },
+     "id": "dragdropdiv14",
+     "nom": "Action"
+    },
+    {
+     "calque": {
       "_appliedPreset": null,
       "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
+      "_hz": "umxj3ei32931ez",
+      "_hzRow": {
+       "a": "umxj3ei48ks5mq",
+       "s": "L"
+      },
+      "_hzo": 20,
       "_resSrc": "plant",
       "_sm": {
        "g": "",
        "n": 7,
-       "o": 1797000000042005,
+       "o": 1797000000063005,
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 134,
-      "x": 259,
-      "y": 300
+      "width": 114,
+      "x": 632,
+      "y": 318
      },
-     "id": "dragdropdiv14",
+     "id": "dragdropdiv15",
      "nom": "Plante"
     },
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 1.0292887029288702,
+      "_auto": false,
       "_bodyHeight": 142,
       "_bodyWidth": 169,
+      "_defH": 121,
+      "_defW": 144,
       "_hidePresetMenu": true,
+      "_hz": "umxj3ei32931ez",
+      "_hzRow": {
+       "a": "umxj3ei48ks5mq",
+       "s": "R"
+      },
+      "_hzo": 30,
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000049006,
+       "o": 1797000000070006,
        "row": "pos"
       },
       "_tileSrc": "greenery",
       "element": "tiles/greenery",
-      "height": 142,
+      "height": 121,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 146,
-      "x": 92,
-      "y": 300
+      "width": 125,
+      "x": 865,
+      "y": 296
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv16",
      "nom": "Forêt"
+    },
+    {
+     "calque": {
+      "_hzLogo": true,
+      "alpha": 100,
+      "filename": "custom_assets/corporation/logo-1.png",
+      "height": 192,
+      "iNum": 0,
+      "params": "allimages clipimages",
+      "sheight": 829,
+      "swidth": 1000,
+      "sx": 0,
+      "sy": 0,
+      "type": "webFile",
+      "width": 232,
+      "x": 219,
+      "y": 126
+     },
+     "id": "dragdropdiv17",
+     "nom": "Logo"
     }
    ],
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -60,
-     "effectNeeded": 60,
-     "engineValue": 0,
-     "gain": 0,
-     "headline": "Valeur : 0 M€ · valeur visée : 60 M€ · écart : -60 M€.",
-     "lines": [],
+     "ecart": 18,
+     "effectNeeded": 0.875,
+     "engineValue": 19.04,
+     "gain": 28.125,
+     "headline": "Valeur : 83 M€ · valeur visée : 65 M€ · écart : +18 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "2 × 10",
+       "id": "dragdropdiv11",
+       "key": "prod_plants",
+       "label": "production de plantes de 2",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
+       "unknown": false,
+       "v": 20,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "3 × 2,38",
+       "id": "dragdropdiv12",
+       "key": "plants",
+       "label": "3 plantes",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 7.125,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Plante",
+       "v": 1
+      }
+     ],
      "loss": 0,
      "mode": "corporation",
-     "paid": null,
+     "paid": 39,
      "req": {
       "detail": "",
       "rate": 0
      },
      "reqLabel": "aucun",
      "scaling": null,
-     "start": 0,
-     "startAdvice": 60,
-     "target": 60,
-     "total": 0,
+     "start": 36,
+     "startAdvice": 18,
+     "target": 65,
+     "total": 83.16499999999999,
      "uncounted": [],
      "unknown": [],
-     "uses": 0,
-     "value": 0,
+     "uses": 8,
+     "usesToTarget": 1,
+     "value": 28.125,
      "verdict": [
       "bad",
-      "Corporation trop faible"
+      "Corporation trop forte"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -355,10 +510,33 @@
     "entree": {
      "notes": [],
      "r": {
-      "cost": null,
+      "cost": 36,
       "costId": null,
-      "engine": null,
-      "items": [],
+      "engine": {
+       "confident": true,
+       "gain": 2.38,
+       "keys": [
+        "greenery"
+       ],
+       "kind": "action",
+       "label": "action : 7 plantes → 1 tuile Forêt",
+       "reasoning": "",
+       "uses": 8
+      },
+      "items": [
+       {
+        "id": "dragdropdiv11",
+        "key": "prod_plants",
+        "label": "production de plantes de 2",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "plants",
+        "label": "3 plantes",
+        "qty": 3
+       }
+      ],
       "kind": "corporation",
       "requirement": {
        "amount": null,
@@ -367,7 +545,9 @@
        "tag": null
       },
       "scaling": null,
-      "tags": []
+      "tags": [
+       "plant"
+      ]
      }
     },
     "erreur": null,
@@ -376,12 +556,16 @@
    "modele": "corporation",
    "textes": {
     "cost": "",
-    "description": "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)\nVous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
-    "effects": [],
+    "description": "Vous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
+    "effects": [
+     "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)"
+    ],
     "flavor": "",
     "flavorId": null,
     "kind": "corporation",
-    "tags": [],
+    "tags": [
+     "Plante"
+    ],
     "template": "corporation",
     "title": "",
     "titleId": null

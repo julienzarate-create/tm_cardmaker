@@ -560,30 +560,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "any_tile",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "any_tile",
+       1,
+       "1 tuile any tile"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -593,7 +604,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -1549,30 +1560,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "city",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une tuile Cité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -1582,7 +1604,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 16,
      "zeros": []
     },
     "nbCalques": 8,
@@ -2538,30 +2560,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "city_or_special",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une TUILE SPÉCIALE OU CITÉ.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile city or special"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2571,7 +2604,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -3527,30 +3560,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 1.1512345679012346,
+     "_auto": false,
      "_bodyHeight": 120,
      "_bodyWidth": 142,
+     "_defH": 102,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "colony",
-     "height": 120,
+     "height": 102,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 117,
+     "x": 505,
+     "y": 537
     },
-    "description": "",
+    "description": "Placez une colonie.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "colony",
+       1,
+       "1 colonie"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3560,7 +3604,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 13,
      "zeros": []
     },
     "nbCalques": 8,
@@ -4501,28 +4545,39 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
+     "_auto": false,
      "_bodyHeight": 84,
      "_bodyWidth": 168,
+     "_defH": 71,
+     "_defW": 143,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "colony_plus1",
-     "height": 84,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 168,
-     "x": 80,
-     "y": 300
+     "width": 142,
+     "x": 492,
+     "y": 553
     },
-    "description": "",
+    "description": "Progressez TOUTES les tuiles Colonie de 1.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "colony_track",
+       1,
+       "1 tuile colony plus1"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4532,7 +4587,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 2.75,
      "zeros": []
     },
     "nbCalques": 8,
@@ -5458,28 +5513,39 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 2,
+     "_auto": false,
      "_bodyHeight": 84,
      "_bodyWidth": 168,
+     "_defH": 71,
+     "_defW": 143,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "colony_tile",
-     "height": 84,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 168,
-     "x": 80,
-     "y": 300
+     "width": 142,
+     "x": 492,
+     "y": 553
     },
-    "description": "",
+    "description": "Placez une colonie.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "colony",
+       1,
+       "1 colonie"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5489,7 +5555,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 13,
      "zeros": []
     },
     "nbCalques": 8,
@@ -6442,30 +6508,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "empty",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 tuile empty"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7431,30 +7508,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0292887029288702,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 169,
+     "_defH": 121,
+     "_defW": 144,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "greenery",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 169,
-     "x": 80,
-     "y": 300
+     "width": 125,
+     "x": 501,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une tuile Forêt.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "greenery",
+       1,
+       "1 tuile Forêt"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7464,7 +7552,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 16.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -8452,30 +8540,46 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8661087866108786,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une tuile Forêt.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "greenery",
+       1,
+       "1 tuile Forêt"
+      ],
+      [
+       "oxygen",
+       -1,
+       "sans augmenter l’oxygène"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8485,7 +8589,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 9,
      "zeros": []
     },
     "nbCalques": 8,
@@ -9416,24 +9520,29 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "mars_space",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
     "description": "",
     "effets": [],
@@ -10341,22 +10450,27 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.9929078014184397,
+     "_auto": false,
      "_bodyHeight": 206,
      "_bodyWidth": 230,
+     "_defH": 175,
+     "_defW": 196,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 206,
+     "height": 140,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 80,
-     "y": 300
+     "width": 139,
+     "x": 494,
+     "y": 520
     },
     "description": "",
     "effets": [],
@@ -11284,28 +11398,39 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 1.0147058823529411,
+     "_auto": false,
      "_bodyHeight": 92,
      "_bodyWidth": 93,
+     "_defH": 78,
+     "_defW": 79,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "merchant_fleet",
-     "height": 92,
+     "height": 78,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 93,
-     "x": 80,
-     "y": 300
+     "width": 79,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 flotte de commerce.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "trade_fleet",
+       1,
+       "1 tuile merchant fleet"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11315,7 +11440,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -12257,30 +12382,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.865424430641822,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "ocean",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez une tuile Océan.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "ocean",
+       1,
+       "1 tuile Océan"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -12290,7 +12426,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 11.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -13247,30 +13383,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile bio fertilizer"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -13280,7 +13427,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -14236,30 +14383,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_capital",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile capital"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -14269,7 +14427,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -15225,30 +15383,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile commercial district"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -15258,7 +15427,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -16214,30 +16383,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_crater",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile crater"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -16247,7 +16427,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -17203,30 +17383,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile dust storm"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -17236,7 +17427,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -18202,30 +18393,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile ecological zone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -18235,7 +18437,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -19195,30 +19397,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_erosion",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile erosion"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -19228,7 +19441,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -20194,30 +20407,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile industrial center"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -20227,7 +20451,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -21197,30 +21421,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile lava flows"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -21230,7 +21465,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -22200,30 +22435,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile mining area"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -22233,7 +22479,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -23203,30 +23449,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile mohole area"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -23236,7 +23493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -24206,30 +24463,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile natural preserve"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -24239,7 +24507,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -25199,30 +25467,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile nuclear zone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -25232,7 +25511,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -26198,30 +26477,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile ocean farm"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -26231,7 +26521,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -27201,30 +27491,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile ocean sanctuary"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -27234,7 +27535,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -28204,30 +28505,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile oceanic city"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -28237,7 +28549,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -29197,30 +29509,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile restricted area"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -29230,7 +29553,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -30186,30 +30509,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile solar farm"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -30219,7 +30553,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -31175,30 +31509,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "special",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile special"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -31208,7 +31553,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -32164,30 +32509,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8665254237288136,
+     "_auto": false,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "special_antenna",
-     "height": 142,
+     "height": 121,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 105,
+     "x": 511,
+     "y": 528
     },
-    "description": "",
+    "description": "Placez cette tuile.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile special antenna"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -32197,7 +32553,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -33153,30 +33509,41 @@
     "calque": {
      "_appliedPreset": "Corps de carte",
      "_ar": 1.154320987654321,
+     "_auto": false,
      "_bodyHeight": 120,
      "_bodyWidth": 142,
+     "_defH": 102,
+     "_defW": 121,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
      "_tileSrc": "trade",
-     "height": 120,
+     "height": 102,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 80,
-     "y": 300
+     "width": 118,
+     "x": 504,
+     "y": 537
     },
-    "description": "",
+    "description": "Commercez avec une colonie.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "free_trade",
+       1,
+       "1 commerce"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -33186,7 +33553,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 7,
      "zeros": []
     },
     "nbCalques": 8,

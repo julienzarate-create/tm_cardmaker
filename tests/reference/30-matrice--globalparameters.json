@@ -524,22 +524,27 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
+     "_auto": false,
+     "_defH": 120,
+     "_defW": 120,
      "_gpSrc": "oxygen",
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 141,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 141,
-     "x": 413,
-     "y": 643
+     "width": 120,
+     "x": 503,
+     "y": 527
     },
-    "description": "Augmentez l’oxygène de 1.",
+    "description": "(Augmentez l’oxygène de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -559,7 +564,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 7.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -1414,22 +1419,27 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Temp)",
      "_ar": 0.2979890310786106,
+     "_auto": false,
+     "_defH": 120,
+     "_defW": 36,
      "_gpSrc": "temperature",
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 141,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 42,
-     "x": 413,
-     "y": 643
+     "width": 36,
+     "x": 545,
+     "y": 527
     },
-    "description": "Augmentez la température de 1.",
+    "description": "(Augmentez la température de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1449,7 +1459,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 7.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -2304,22 +2314,27 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
+     "_auto": false,
+     "_defH": 105,
+     "_defW": 187,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 123,
+     "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 413,
-     "y": 643
+     "width": 188,
+     "x": 469,
+     "y": 535
     },
-    "description": "Augmentez Vénus de 1.",
+    "description": "(Augmentez Vénus de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2339,7 +2354,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 7.5,
      "zeros": []
     },
     "nbCalques": 8,

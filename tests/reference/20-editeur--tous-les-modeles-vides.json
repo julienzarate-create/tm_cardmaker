@@ -2128,12 +2128,13 @@
      "element": "misc/corp_tag_holder",
      "height": 89,
      "locked": false,
+     "lockedRatio": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 257,
-     "x": 937,
-     "y": 90
+     "width": 161,
+     "x": 969,
+     "y": 103
     },
     "id": "dragdropdiv1",
     "nom": "Support badge"
@@ -2156,52 +2157,19 @@
    },
    {
     "calque": {
+     "_uid": "umxj3ei2v931ez",
      "height": 300,
      "locked": false,
+     "name": "Cadre EFFET",
      "params": "allimages allpreset",
+     "titre": "EFFET",
      "type": "effect",
-     "width": 400,
-     "x": 600,
-     "y": 300
+     "width": 430,
+     "x": 596,
+     "y": 236
     },
     "id": "dragdropdiv3",
-    "nom": "Boîte effet"
-   },
-   {
-    "calque": {
-     "_appliedPreset": "Effect (bg)",
-     "element": "misc/effect",
-     "height": 36,
-     "locked": false,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 346,
-     "x": 631,
-     "y": 307
-    },
-    "id": "dragdropdiv4",
-    "nom": "Effet (fond)"
-   },
-   {
-    "calque": {
-     "color": "#000000",
-     "data": "E F F E C T",
-     "font": "Prototype",
-     "height": 22,
-     "justify": "center",
-     "lineSpace": 4,
-     "locked": false,
-     "params": "allimages color alltext allpreset",
-     "style": "normal",
-     "type": "text",
-     "weight": "normal",
-     "width": 1126,
-     "x": 800,
-     "y": 333
-    },
-    "id": "dragdropdiv5",
-    "nom": "Texte:E F F E C T"
+    "nom": "Cadre EFFET"
    },
    {
     "calque": {
@@ -2222,7 +2190,7 @@
      "x": 198,
      "y": 736
     },
-    "id": "dragdropdiv6",
+    "id": "dragdropdiv4",
     "nom": "Fan made"
    },
    {
@@ -2242,16 +2210,17 @@
      "x": 563,
      "y": 109
     },
-    "id": "dragdropdiv7",
+    "id": "dragdropdiv5",
     "nom": "Texte:C O R P O R A T I O N"
    },
    {
     "calque": {
+     "_autoText": "(Vous commencez avec … M€.)",
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Vous commencez avec … M€.)",
      "font": "Pagella",
      "height": 27,
-     "justify": "left",
+     "justify": "center",
      "lineSpace": 4,
      "locked": false,
      "name": "Description",
@@ -2260,11 +2229,11 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 550,
-     "x": 110,
-     "y": 560
+     "width": 466,
+     "x": 337,
+     "y": 352
     },
-    "id": "dragdropdiv8",
+    "id": "dragdropdiv6",
     "nom": "Description"
    },
    {
@@ -2286,8 +2255,51 @@
      "x": 563,
      "y": 723
     },
-    "id": "dragdropdiv9",
+    "id": "dragdropdiv7",
     "nom": "Texte d’ambiance"
+   },
+   {
+    "calque": {
+     "_autoText": "(Texte de l’effet.)",
+     "_hzP": "umxj3ei2v931ez",
+     "color": "#000000",
+     "data": "(Texte de l’effet.)",
+     "font": "Pagella",
+     "height": 27,
+     "justify": "center",
+     "lineSpace": 4,
+     "name": "Texte du cadre EFFET",
+     "params": "allimages color alltext allpreset",
+     "role": "effect",
+     "style": "normal",
+     "type": "text",
+     "weight": "normal",
+     "width": 402,
+     "x": 811,
+     "y": 415
+    },
+    "id": "dragdropdiv8",
+    "nom": "Texte du cadre EFFET"
+   },
+   {
+    "calque": {
+     "_hzLogo": true,
+     "alpha": 100,
+     "filename": "custom_assets/corporation/logo-1.png",
+     "height": 192,
+     "iNum": 0,
+     "params": "allimages clipimages",
+     "sheight": 829,
+     "swidth": 1000,
+     "sx": 0,
+     "sy": 0,
+     "type": "webFile",
+     "width": 232,
+     "x": 219,
+     "y": 126
+    },
+    "id": "dragdropdiv9",
+    "nom": "Logo"
    }
   ],
   "green_big_bottom": [
@@ -3047,6 +3059,27 @@
    },
    {
     "calque": {
+     "_hzBg": true,
+     "alpha": 10,
+     "filename": "custom_assets/corporation/fond-1.jpg",
+     "height": 646,
+     "iNum": 1,
+     "locked": false,
+     "params": "allimages clipimages",
+     "sheight": 1024,
+     "swidth": 1515,
+     "sx": 10,
+     "sy": 0,
+     "type": "webFile",
+     "width": 956,
+     "x": 86,
+     "y": 96
+    },
+    "id": "dragdropdiv9",
+    "nom": "Fond de la corporation"
+   },
+   {
+    "calque": {
      "_appliedPreset": "Vertical Card",
      "element": "templates/green_xl_art",
      "height": 1126,
@@ -3478,11 +3511,12 @@
    },
    {
     "calque": {
+     "_autoText": "(Effet immédiat du Prélude.)",
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Effet immédiat du Prélude.)",
      "font": "Pagella",
      "height": 27,
-     "justify": "left",
+     "justify": "center",
      "lineSpace": 4,
      "locked": false,
      "name": "Description",
@@ -3491,9 +3525,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 550,
-     "x": 110,
-     "y": 560
+     "width": 902,
+     "x": 563,
+     "y": 614
     },
     "id": "dragdropdiv5",
     "nom": "Description"

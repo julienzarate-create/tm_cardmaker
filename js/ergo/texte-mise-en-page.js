@@ -252,7 +252,8 @@ function descSteps(M, full, short) {
 E.autoDescription = function (id, silent) {
   if (magnetOff()) return false;
   var r = roles(); id = id || r.description;
-  var d = L(id); if (!d || !vertical()) return false;
+  var d = L(id); if (!d) return false;
+  if (!vertical()) { if (hzFam() && !magnetOff()) { hzLayoutAll(); return true; } return false; }
   var z = bodyZone(), vp = z.vp, h0 = DESC_H, M = hm();
   // Texte automatique : version complète, et version courte sans les précisions facultatives (point 18).
   var auto = d._autoText !== undefined && d.data === d._autoText, full = auto && d._autoFull ? d._autoFull : d.data;
@@ -435,6 +436,7 @@ function bodySizesOff() {
 }
 function fixDescription() {
   if (magnetOff()) return;
+  if (!vertical()) { if (hzFam() && !E.quiet) hzLayoutAll(); return; }
   if (vertical() && !E.quiet && (bodySizesOff() || bodyF() < 1)) {
     if (roles().description) { E.autoDescription(null, true); return; }
     applyBodyF(1); relayoutAuto(); return;

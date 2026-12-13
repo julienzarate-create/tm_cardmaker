@@ -21,7 +21,9 @@ function explicitly(fn) { return function () { E._explicit++; try { return fn.ap
 // ---------- Géométrie des modèles (coordonnées de la carte) ----------
 // Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).
 var BODY_TOP = { green_normal: 637, green_big_bottom: 587, green_small_bottom: 690, red_normal: 691,
-  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, blue_mid_top: 798, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850 };
+  red_small_bottom: 723, blue_normal: 782, blue_big_bottom: 735, blue_big_top: 832, blue_mid_top: 798, green_xl_art: 750, green_xl_text: 520, red_xl_art: 780, red_xl_text: 600, blue_xl_top: 922, blue_xl_art: 850,
+  // Lot B, point 60 : cartes horizontales (zone du bas d'un Prélude, zone de départ d'une corporation sous le bandeau).
+  prelude: 492, corporation: 230 };
 // Fenêtre transparente de l'illustration [x0, y0, x1, y1].
 var ART = {
   green_normal: [79, 233, 748, 598], green_big_bottom: [79, 233, 748, 549], green_small_bottom: [79, 233, 748, 652],
@@ -257,7 +259,7 @@ E.endLasso = function () {
   var r = { x: Math.min(lasso.x0, lasso.x1), y: Math.min(lasso.y0, lasso.y1), w: Math.abs(lasso.x1 - lasso.x0), h: Math.abs(lasso.y1 - lasso.y0) };
   lasso = null;
   // Simple clic dans le vide : la zone cliquée devient la « zone active » (session 4, point 102).
-  if (r.w <= 6 && r.h <= 6) E.zone = zoneAtPoint(r.x, r.y);
+  if (r.w <= 6 && r.h <= 6) { E.zone = zoneAtPoint(r.x, r.y); if (E.hzZoneAt) E.hzZoneAt(r.x, r.y); }
   if (r.w > 6 || r.h > 6) {
     // Comme sur le bureau de Windows : tout ce qui touche le cadre est sélectionné.
     // Ni la Base, ni le cadre de la carte, ni l'illustration, ni les calques verrouillés.

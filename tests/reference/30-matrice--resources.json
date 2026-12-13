@@ -542,24 +542,29 @@
     "calque": {
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
+     "_auto": false,
+     "_defH": 105,
+     "_defW": 141,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "TR",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 123,
+     "height": 105,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 166,
-     "x": 413,
-     "y": 643
+     "width": 142,
+     "x": 492,
+     "y": 535
     },
-    "description": "Augmentez votre NT de 1.",
+    "description": "(Augmentez votre NT de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -579,7 +584,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 7.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -1501,28 +1506,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "activist",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 activiste sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 activiste"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2444,28 +2460,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "agenda",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 agenda sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 agenda"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3377,28 +3404,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "animal",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 animal sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "animal",
+       1,
+       "1 animal"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3408,7 +3446,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -4310,28 +4348,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.0222222222222221,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "asteroid",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 80,
+     "x": 523,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 astéroïde sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "asteroid",
+       1,
+       "1 astéroïde"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4341,7 +4390,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 8,
@@ -5253,28 +5302,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "batiment",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 ressource bâtiment.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource bâtiment"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -6206,28 +6266,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "camp",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource de camp sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource de camp"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -7141,24 +7212,29 @@
     "calque": {
      "_appliedPreset": "Card",
      "_ar": 0.698744769874477,
+     "_auto": false,
+     "_defH": 104,
+     "_defW": 75,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "card",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 122,
+     "height": 104,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 88,
-     "x": 413,
-     "y": 643
+     "width": 73,
+     "x": 527,
+     "y": 536
     },
-    "description": "Piochez 1 carte.",
+    "description": "(Piochez 1 carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8090,28 +8166,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3645833333333333,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 106,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "card_corp",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 125,
-     "x": 80,
-     "y": 300
+     "width": 106,
+     "x": 510,
+     "y": 549
     },
-    "description": "",
+    "description": "Piochez 1 carte Corporation.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "corp_card",
+       1,
+       "1 carte Corporation"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -8121,7 +8208,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 65,
      "zeros": []
     },
     "nbCalques": 8,
@@ -9033,28 +9120,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.375,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 107,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "card_prelude",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 126,
-     "x": 80,
-     "y": 300
+     "width": 107,
+     "x": 510,
+     "y": 549
     },
-    "description": "",
+    "description": "Piochez 1 carte Prélude.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "prelude_card",
+       1,
+       "1 carte Prélude"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -9064,7 +9162,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 23,
      "zeros": []
     },
     "nbCalques": 8,
@@ -9976,28 +10074,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "cathedral",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Construisez une Cathédrale dans une Cité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "cathedral",
+       1,
+       "1 Cathédrale"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -10007,7 +10116,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -10929,28 +11038,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "clone",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 clone sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 clone"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11862,28 +11982,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "data",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 donnée sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "data",
+       1,
+       "1 donnée"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11893,7 +12024,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -12805,28 +12936,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "diplomatie",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource Diplomatie sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource Diplomatie"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -13748,28 +13890,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "director",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource directeur sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource directeur"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -14681,28 +14834,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9969788519637462,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "disease",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 maladie sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "disease",
+       1,
+       "1 maladie"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -14712,7 +14876,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -15624,28 +15788,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "diverse",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 type de ressource différente.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 type de ressource différente"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -16567,28 +16742,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.93646408839779,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "fighter",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 73,
+     "x": 527,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 chasseur sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "fighter",
+       1,
+       "1 chasseur"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -16598,7 +16784,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -17500,28 +17686,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "floater",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 flotteur sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "floater",
+       1,
+       "1 flotteur"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -17531,7 +17728,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -18433,28 +18630,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "graphene",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 graphène sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "graphene",
+       1,
+       "1 graphène"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -18464,7 +18672,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -19376,28 +19584,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.1695906432748537,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 92,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "handicap",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 108,
-     "x": 80,
-     "y": 300
+     "width": 91,
+     "x": 518,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 handicap.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 handicap"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -20319,28 +20538,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "heat",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 chaleur.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "heat",
+       1,
+       "1 chaleur"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -20350,7 +20580,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -21262,28 +21492,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "hydroelectric",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource hydroélectrique sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "hydroelectric",
+       1,
+       "1 ressource hydroélectrique"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -21293,7 +21534,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -22205,28 +22446,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "journalism",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 journalisme sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 journalisme"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -23138,28 +23390,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9939577039274925,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "microbe",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 microbe sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "microbe",
+       1,
+       "1 microbe"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -23169,7 +23432,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.33,
      "zeros": []
     },
     "nbCalques": 8,
@@ -24081,28 +24344,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "one",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 ressource « 1 ».",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource « 1 »"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -25024,28 +25298,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 0.9878048780487805,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "ore",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 77,
+     "x": 525,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 minerai sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "ore",
+       1,
+       "1 minerai"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -25055,7 +25340,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -25957,28 +26242,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "plant",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 plante.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -25988,7 +26284,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 2.375,
      "zeros": []
     },
     "nbCalques": 8,
@@ -26910,28 +27206,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.4705882352941178,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 115,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "policy",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 135,
-     "x": 80,
-     "y": 300
+     "width": 115,
+     "x": 506,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 politique.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 politique"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -27851,28 +28158,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "power",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 énergie.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "energy",
+       1,
+       "1 énergie"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -27882,7 +28200,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -28792,28 +29110,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "power_heat",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 énergie ou chaleur.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "energy",
+       1,
+       "1 énergie ou chaleur"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -28823,7 +29152,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -29735,28 +30064,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "radiation",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 radiation sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "radiation",
+       1,
+       "1 radiation"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -29766,7 +30106,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -30678,28 +31018,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "sauvegarde",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource de Sauvegarde sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource de Sauvegarde"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -31611,28 +31962,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "science",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource Science sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "res_science",
+       1,
+       "1 ressource Science"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -31642,7 +32004,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 8,
@@ -32554,28 +32916,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.0153374233128833,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "seed",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 79,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 graine sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 graine"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -33497,28 +33870,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "specialized_robot",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 robot spécialisé sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 robot spécialisé"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -34430,28 +34814,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "steel",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 acier.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -34461,7 +34856,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 8,
@@ -35383,28 +35778,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "supply_chain",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 ressource chaîne d’approvisionnement sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 ressource chaîne d’approvisionnement"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -36316,28 +36722,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "titanium",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 titane.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "titanium",
+       1,
+       "1 titane"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -36347,7 +36764,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -37269,28 +37686,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "tool",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 outil sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 outil"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -38212,28 +38640,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.006079027355623,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "venusian_habitat",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 habitat vénusien sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 habitat vénusien"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -39155,28 +39594,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "ware",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Ajoutez 1 article sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "1 article"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -40088,28 +40538,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "wild",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 78,
+     "x": 524,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 ressource de votre choix.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "wild_res",
+       1,
+       "1 ressource de votre choix"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -40119,7 +40580,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,
@@ -41031,28 +41492,39 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1,
+     "_auto": false,
+     "_defH": 78,
+     "_defW": 78,
      "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
      "_resSrc": "wild_standard",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 80,
-     "y": 300
+     "width": 96,
+     "x": 515,
+     "y": 549
     },
-    "description": "",
+    "description": "Gagnez 1 ressource standard.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "wild_res",
+       1,
+       "1 ressource standard"
+      ]
+     ],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -41062,7 +41534,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3,
      "zeros": []
     },
     "nbCalques": 8,

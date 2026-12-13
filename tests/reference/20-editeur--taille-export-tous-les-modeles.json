@@ -26,7 +26,15 @@
    "canevas": "826 x 1126"
   },
   "corporation": {
+   "calques": 9,
+   "canevas": "1126 x 826"
+  },
+  "corporation_action": {
    "calques": 10,
+   "canevas": "1126 x 826"
+  },
+  "corporation_double": {
+   "calques": 12,
    "canevas": "1126 x 826"
   },
   "green_big_bottom": {
@@ -42,7 +50,7 @@
    "canevas": "826 x 1126"
   },
   "green_xl_art": {
-   "calques": 9,
+   "calques": 11,
    "canevas": "826 x 1126"
   },
   "green_xl_text": {
@@ -51,6 +59,18 @@
   },
   "prelude": {
    "calques": 7,
+   "canevas": "1126 x 826"
+  },
+  "prelude_action": {
+   "calques": 9,
+   "canevas": "1126 x 826"
+  },
+  "prelude_double": {
+   "calques": 11,
+   "canevas": "1126 x 826"
+  },
+  "prelude_effet": {
+   "calques": 11,
    "canevas": "1126 x 826"
   },
   "red_normal": {

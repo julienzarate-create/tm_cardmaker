@@ -199,7 +199,9 @@ function webImageReloaded(th) {
   var iNum = userImageList.length;
   userImageList.push(th);
   for (var l in aLayers) {
-    if (aLayers[l].type === "webFile" && aLayers[l].filename === th.src && aLayers[l].iNum === -1) {
+    // Lot B : les images du site (fond et logo d'une corporation) sont gardées avec leur chemin relatif.
+    var _fn = aLayers[l].filename; try { _fn = new URL(_fn, location.href).href; } catch (e) {}
+    if (aLayers[l].type === "webFile" && (aLayers[l].filename === th.src || _fn === th.src) && aLayers[l].iNum === -1) {
       aLayers[l].iNum = iNum;
     }
   }

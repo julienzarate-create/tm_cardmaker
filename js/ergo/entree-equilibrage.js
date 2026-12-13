@@ -257,6 +257,8 @@ E.balanceInput = function () {
     if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; keys = keys.concat(ba.keys); lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }
     effs.forEach(function (e) { gain += e.g; keys = keys.concat(e.keys); lbl.push("effet : " + e.label); });
     var T = 4; try { T = window.TMBalance.bareme().TARGET.uses[0]; } catch (e) {}
+    // Lot B : l'effet ou l'action d'une corporation (ou d'un Prélude) sert dès la 1re génération : 8 utilisations conseillées.
+    if (!vertical()) T = HZ_USES;
     r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "", keys: keys.filter(function (k) { return k && k !== "other"; }) };
     if (r.engine.gain <= 0) notes.push("Action / effet : gain par utilisation nul ou négatif d’après le barème.");
   }
@@ -286,6 +288,12 @@ E.balanceInput = function () {
       else if (c === "parties" || s === "chairman") q.kind = "party";
       else q.kind = "other_min";
     }
+  }
+  // Lot B, point 60 : corporation : les M€ de la zone de départ sont les « M€ de départ » (ligne à part dans le détail).
+  if (r.kind === "corporation" && r.cost == null) {
+    var st = 0;
+    r.items = r.items.filter(function (it) { if (it.key === "megacredits" && it.qty > 0) { st += it.qty; return false; } return true; });
+    if (st) r.cost = st;
   }
   return { r: r, notes: notes };
 };
@@ -375,6 +383,7 @@ var TOP_PLACED = {
   add: function (l) { try { Object.defineProperty(l, "__topPlaced", { value: true, enumerable: false, configurable: true }); } catch (e) {} }
 };
 function effectTexts() {
+  if (!vertical()) return hzPanelTexts();
   var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
   return ids().map(L).filter(function (l) {
     if (!l || l.type !== "text") return false;
@@ -387,6 +396,7 @@ function effectTexts() {
 }
 function orText() { return ids().map(L).filter(function (l) { return l && l.type === "text" && l.role === "or"; })[0] || null; }
 E.refreshTexts = function (force) {
+  if (!E.quiet && !vertical() && hzFam()) return hzRefresh(force);   // lot B : Prélude et corporation
   if (E.quiet || !vertical() || (magnetOff() && !force)) return false;
   var changed = false, r = roles(), d = r.description ? L(r.description) : null;
   if (d && (force || isAutoable(d, "description"))) {

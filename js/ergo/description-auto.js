@@ -395,6 +395,7 @@ function reqSentence() {
 }
 // Rangées d'effet / d'action d'une carte bleue (flèche rouge ou deux-points), de haut en bas.
 function topRows() {
+  if (!vertical()) return hzRows();   // lot B : cadres EFFET / ACTION des Préludes et des corporations
   var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
   var anchors = ids().map(L).filter(function (l) {
     if (cat(l) !== "misc" || (src(l) !== "arrow" && src(l) !== "colon" && src(l) !== "equals")) return false;
@@ -544,6 +545,7 @@ function linkMembers(lk) {
 var _linkDrag = null;
 E.dragLinked = function (id, dx, dy) {
   if (!dx && !dy) return;
+  if (!vertical() && E.hzDragPanel(id, dx, dy)) return;
   var lk = L(id); if (!lk || magnetOff()) return;
   if (!_linkDrag || _linkDrag.id !== id) _linkDrag = { id: id, ms: linkMembers(lk) };
   _linkDrag.ms.forEach(function (m) {
@@ -552,7 +554,7 @@ E.dragLinked = function (id, dx, dy) {
     if (m.type === "production") followBox(m);
   });
 };
-E.endLinkDrag = function () { _linkDrag = null; };
+E.endLinkDrag = function () { _linkDrag = null; if (E.hzEndDrag) E.hzEndDrag(); };
 E.drawZones = function (ctx) {
   if (!vertical() || typeof aLayers === "undefined") return;
   var drag = typeof layerToDrag !== "undefined" && layerToDrag && $("cmcanvas") && $("cmcanvas").classList.contains("dragging") ? layerToDrag : null;
@@ -825,8 +827,9 @@ function rowText(rw) {
   if (ntBar) trig = trig ? trig + ", si vous n’avez pas augmenté votre NT" : "Si vous n’avez pas augmenté votre NT";
   return "Effet : " + (trig ? trig + ", " + res : cap(res));
 }
-function bodyClauses(rows) {
+function bodyClauses(rows, skip0) {
   var bt = bodyTop(), list = ids().map(L).filter(function (l) {
+    if (skip0 && skip0.indexOf(l) >= 0) return false;
     if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isMiscAct(l)) || (l._sm && l._sm.g) || l._inReq || l._inVP || inTopRow(l, rows)) return false;
     if (l.type === "production" && l._inReq) return false;
     var r = rectOf(l); if (!r || r.y < 200) return false;
@@ -955,7 +958,12 @@ function mergePerSentences(text) {
 }
 E.generateDescription = function () {
   var rows = topRows(), parts = reqSentence() || [];
-  parts = parts.concat(bodyClauses(rows));
+  // Lot B, point 60 : corporation : « Vous commencez avec 42 M€ et une production d’énergie de 1 », puis le reste.
+  if (!vertical() && hzFam() === "corporation") {
+    var sp = hzStartPhrase(hzItemsOf("body"));
+    if (sp.have.length) parts.push("Vous commencez avec " + joinEt(sp.have));
+    parts = parts.concat(bodyClauses(rows, sp.used));
+  } else parts = parts.concat(bodyClauses(rows));
   var vs = vpSentence(); if (vs) parts.push(vs);
   // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
   if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);

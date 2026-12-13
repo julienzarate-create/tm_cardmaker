@@ -339,7 +339,8 @@ function putTagInSlot(l, k) {
   var p = blockDefaults.tags[k];
   l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; l._auto = false;
 }
-function inTagZone(x, y) { return vertical() && y < 195 && x > 390; }
+// Lot B : sur un Prélude ou une corporation, les badges sont en haut à droite, au-dessus du titre.
+function inTagZone(x, y) { return vertical() ? y < 195 && x > 390 : y < 215 && x > 640; }
 
 // ---------- Prérequis : icônes et texte rangés dans la case (point 22 et textes prêts) ----------
 function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; }
@@ -543,6 +544,7 @@ function fitImageToArt(l, win) {
 }
 E.afterAddImage = function (id) {
   var l = L(id); if (!l) return;
+  if (!vertical() && E.hzAfterAddImage && E.hzAfterAddImage(id)) { orderGradients(); return; }
   var img = userImageList[l.iNum];
   // Une grande image = l'illustration : elle remplit la fenêtre du modèle sans être déformée.
   if (img && (img.width >= 400 || img.height >= 400)) fitImageToArt(l, artWin());

@@ -67,7 +67,12 @@ var TAG_SHARE = { building: 0.23, space: 0.212, science: 0.137, earth: 0.104, po
 var BIG_DEFAULT = { b10: [0.05, 'coût de 10 à 19 M€'], b20: [0.10, 'coût de 20 à 29 M€'], b30: [0.12, 'coût de 30 M€ et plus'] };
 // Point 169 : rentabilité des cartes à action officielles (12 sans prérequis : 2 à 6 utilisations, médiane 4 ; 5 avec prérequis : médiane 3).
 var USES_LO = 2, USES_HI = 6;
-var TARGET_DEFAULT = { uses: [4, 'carte à action : rentable au bout de… utilisations'], usesReq: [3, 'carte à action avec prérequis : rentable au bout de… utilisations'], prelude: [23, 'Prélude : valeur visée (M€)'], corporation: [60, 'corporation : valeur visée (M€)'] };
+// Lot B, point 60 (Julien, 13 décembre 2026) : Préludes. Fourchette 18 à 28 M€ (mesurée sur les 45 Préludes officiels avec
+// un PV à 2,5 M€), valeur visée 23 (médiane). Sur un Prélude, un PV vaut 2,5 M€ ; un NT ou un cran de paramètre global aussi
+// contient un PV (10 = revenu 5 + PV 5) : il vaut donc 7,5 M€.
+var PRELUDE_MIN = 18, PRELUDE_MAX = 28, PRELUDE_VP = 2.5;
+var PRELUDE_TR_KEYS = { tr: 1, temperature: 1, oxygen: 1, venus: 1, ocean: 1, greenery: 1 };
+var TARGET_DEFAULT = { uses: [4, 'carte à action : rentable au bout de… utilisations'], usesReq: [3, 'carte à action avec prérequis : rentable au bout de… utilisations'], prelude: [23, 'Prélude : valeur visée (M€)'], corporation: [65, 'corporation : valeur visée (M€), tout compris'] };
 var B, TAG_V, REQ, BIG, TARGET, TAGREQ;
 function cloneTable(t) { var o = {}; Object.keys(t).forEach(function (k) { o[k] = t[k].slice(); }); return o; }
 function loadBareme() {
@@ -235,8 +240,8 @@ function buildSystemPrompt() {
     '  Réduction des grosses cartes : ' + pct(BIG.b10[0]) + ' de 10 à 19 M€, ' + pct(BIG.b20[0]) + ' de 20 à 29 M€, ' + pct(BIG.b30[0]) + ' à 30 M€ et plus.',
     '  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : ' + pct(REQ.temperature_min[0]) + ' × avancement entre -30 °C et +8 °C ; océans : ' + pct(REQ.ocean_min[0]) + ' × avancement de 0 à 9). Badges : ' + pct(TAGREQ.base[0]) + ' + ' + pct(TAGREQ.perCard[0]) + ' par carte à jouer pour les avoir (nombre demandé ÷ part des cartes qui portent ce badge), au plus ' + pct(TAGREQ.cap[0]) + '. Maximum : ' + pct(REQ.max[0]) + '.',
     '- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Cible : ' + tMid + ' utilisations sans prérequis, ' + fr(TARGET.usesReq[0]) + ' avec un prérequis (la décote du prérequis ne touche que la partie immédiate hors PV, jamais l’action). Les cartes officielles sont rentables entre 2 et 6 utilisations. Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.',
-    '- Prélude : valeur totale visée ' + fr(TARGET.prelude[0]) + ' M€.',
-    '- Corporation : M€ de départ + ressources + productions + effet (gain × utilisations) ≈ ' + fr(TARGET.corporation[0]) + ' M€.',
+    '- Prélude : valeur totale visée ' + fr(TARGET.prelude[0]) + ' M€ (Préludes officiels entre ' + PRELUDE_MIN + ' et ' + PRELUDE_MAX + ' M€ ; en dehors, le Prélude est beaucoup trop faible ou trop fort). Sur un Prélude, 1 PV vaut ' + fr(PRELUDE_VP) + ' M€, y compris la part PV d’un NT ou d’un cran de paramètre global (NT ou cran : ' + fr(B.tr[0] - B.vp[0] + PRELUDE_VP) + ' M€). Effet ou action d’un Prélude : gain × ' + 8 + ' utilisations.',
+    '- Corporation : tout compris (M€ de départ, ressources, productions, badges, effet ou action = gain × ' + 8 + ' utilisations) ≈ ' + fr(TARGET.corporation[0]) + ' M€.',
     '',
     '"explanation" : 2 ou 3 phrases de résumé en français simple : la carte est-elle forte ou faible, et pourquoi.',
     '',
@@ -555,8 +560,12 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       var adj = { k: ak, count: an, def: aj[0], unit: aj[1] };
     } else {
       var unitV = it.key === 'vp' ? vpU : B[it.key][0];
+      // Lot B, point 60 (Julien, 13 décembre) : sur un Prélude (1re génération), un PV vaut 2,5 M€ au lieu de 5 :
+      // PV imprimés et part PV des NT / crans de paramètres (NT ou cran = 10 − 5 + 2,5 = 7,5 M€).
+      var preNote = '';
+      if (r.kind === 'prelude' && (it.key === 'vp' || PRELUDE_TR_KEYS[it.key])) { unitV -= B.vp[0] - PRELUDE_VP; preNote = ' (PV à ' + fr(PRELUDE_VP) + ' M€ sur un Prélude)'; }
       v = it.qty * unitV;
-      detail = fr(it.qty) + ' × ' + fr(unitV);
+      detail = fr(it.qty) + ' × ' + fr(unitV) + preNote;
     }
     add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
       vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null });
@@ -579,9 +588,16 @@ function compute(r, usesOverride, countOverride, adjOverride) {
   c.uses = uses;
   if (r.kind === 'prelude') {
     c.mode = 'prelude';
-    var tp = TARGET.prelude[0];
-    c.target = tp; c.ecart = Math.round(val - tp);
-    c.verdict = c.ecart === 0 ? ['ok', 'Équilibre parfait'] : val < tp - 5 ? ['bad', 'Prélude faible'] : val > tp + 7 ? ['bad', 'Prélude trop fort'] : val < tp - 2 ? ['warn', 'Prélude un peu faible'] : val > tp + 5 ? ['warn', 'Prélude un peu fort'] : ['ok', 'Prélude équilibré'];
+    // Lot B, point 61 : Prélude avec cadre EFFET / ACTION : l'effet compte (gain × utilisations, joué dès la 1re génération).
+    c.engineValue = eng ? eng.gain * uses : 0;
+    val += c.engineValue; c.value = val;
+    var tp = TARGET.prelude[0], vr = Math.round(val);
+    c.target = tp; c.ecart = Math.round(val - tp); c.range = [PRELUDE_MIN, PRELUDE_MAX];
+    // Lot B, point 60 (Julien) : fourchette 18 à 28 M€ mesurée sur les 45 Préludes officiels (8 sur 10 dedans), médiane 23.
+    c.verdict = c.ecart === 0 ? ['ok', 'Équilibre parfait'] : vr < PRELUDE_MIN ? ['bad', 'Prélude beaucoup trop faible'] : vr > PRELUDE_MAX ? ['bad', 'Prélude beaucoup trop fort']
+      : vr < tp - 2 ? ['warn', 'Prélude un peu faible'] : vr > tp + 2 ? ['warn', 'Prélude un peu fort'] : ['ok', 'Prélude équilibré'];
+    if (vr < PRELUDE_MIN) c.rangeAlert = 'Hors fourchette : ' + (PRELUDE_MIN - vr) + ' M€ sous le minimum de ' + PRELUDE_MIN + ' M€ (aucun Prélude officiel courant ne vaut si peu).';
+    else if (vr > PRELUDE_MAX) c.rangeAlert = 'Hors fourchette : ' + (vr - PRELUDE_MAX) + ' M€ au-dessus du maximum de ' + PRELUDE_MAX + ' M€ (aucun Prélude officiel courant ne vaut autant).';
     c.headline = 'Valeur : ' + Math.round(val) + ' M€ · valeur visée : ' + fr(tp) + ' M€ · écart : ' + fmtSigned(c.ecart) + ' M€.';
     return c;
   }
@@ -839,6 +855,8 @@ function panelHtml(r, c, opt) {
   // Point 142 : bandeau des éléments non comptés.
   if (c.uncounted && c.uncounted.length) h.push('<div class="eqp-banner">⚠️ ' + plural(c.uncounted.length, 'élément') + ' non compté' + (c.uncounted.length > 1 ? 's' : '') + ' dans ce total : ' + esc(c.uncounted.join(', ')) +
     (opt.live ? '. Règle « Ma valeur » sous la ligne, ou clique sur « Analyse par Claude ».' : '. Claude ne leur a pas donné de valeur.') + '</div>');
+  if (c.rangeAlert) h.push('<div class="eqp-banner eqp-alert eqp-range">⚠️ ' + esc(c.rangeAlert) + '</div>');
+  if (c.mode === 'prelude' && c.range) h.push('<div class="eqp-note">Fourchette des Préludes officiels : ' + c.range[0] + ' à ' + c.range[1] + ' M€, équilibre parfait à ' + n0(c.target) + ' M€. Sur un Prélude, un PV vaut ' + fr(PRELUDE_VP) + ' M€ (NT ou cran : ' + fr(10 - B.vp[0] + PRELUDE_VP) + ' M€).</div>');
   var ra = reqAlert(r.requirement);
   if (ra) h.push('<div class="eqp-banner eqp-alert">⚠️ ' + esc(ra) + '</div>');
   if (opt.ask) h.push(opt.ask);
@@ -874,16 +892,19 @@ function panelHtml(r, c, opt) {
   if (c.mode === 'corporation') { h.push(lineHtml2({ label: 'M€ de départ', v: c.start }, 'p')); tg += c.start; }
   var lineX = false;
   pos.forEach(function (l) { h.push(lineHtml2(l, 'p') + under(l)); tg += l.v; if (/\(X = /.test(l.label)) lineX = true; });
-  if (r.engine && (c.mode === 'engine' || c.mode === 'corporation') && r.engine.gain > 0) {
+  // Lot B, point 60 : corporation : détail « départ » puis « effet / action » (cible 65 M€ tout compris).
+  if (c.mode === 'corporation') h.push('<div class="eqp-tot eqp-sub"><span>Sous-total départ (M€, ressources, productions, badges)</span><span>' + n0(tg) + '</span></div>');
+  if (r.engine && (c.mode === 'engine' || c.mode === 'corporation' || c.mode === 'prelude') && r.engine.gain > 0) {
     var ev = c.mode === 'engine' ? c.gainUses : c.engineValue, nu = c.uses;
     var uw = r.engine.kind === 'effect' ? 'déclenchement' : 'utilisation';
-    h.push(lineHtml2({ label: (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev, detail: fr(r.engine.gain) + ' M€ × ' + plural(nu, uw) + (c.mode === 'engine' && !c.usesTest ? ' (cible du barème)' : '') }, 'p'));
+    h.push(lineHtml2({ label: /^(effet|action) :/i.test(r.engine.label || '') ? cap1(r.engine.label) : (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev, detail: fr(r.engine.gain) + ' M€ × ' + plural(nu, uw) + (c.mode === 'engine' && !c.usesTest ? ' (cible du barème)' : '') }, 'p'));
     if (c.mode === 'engine') {
       // Session 7, point 231 : le curseur change la valeur, l'écart, la jauge et le verdict ; « ↺ » revient à la cible du barème.
       h.push(stepHtml(cap1(uw) + 's :', 'uses', c.uses, 1, (c.usesTest ? ' <button type="button" data-eqs="uses-reset" title="Revenir à la cible du barème">↺ ' + c.usesDef + '</button>' : '') +
         ' <span class="eqp-why">' + (opt.live ? 'Cible du barème : ' + c.usesDef : 'Claude estime ' + plural(r.engine.uses, uw)) + '</span>'));
-    } else h.push(stepHtml('Utilisations :', 'uses', c.uses, 1, ' <span class="eqp-why">Conseillé : ' + (opt.live ? TARGET.uses[0] + ' (cible du barème)' : r.engine.uses + ' (estimation de Claude)') + '</span>'));
+    } else h.push(stepHtml('Utilisations :', 'uses', c.uses, 1, ' <span class="eqp-why">Conseillé : ' + (opt.live ? (c.mode === 'prelude' || c.mode === 'corporation' ? '8 (toute la partie)' : TARGET.uses[0] + ' (cible du barème)') : r.engine.uses + ' (estimation de Claude)') + '</span>'));
     tg += ev;
+    if (c.mode === 'corporation') h.push('<div class="eqp-tot eqp-sub"><span>Sous-total ' + (r.engine.kind === 'effect' ? 'effet' : 'action') + '</span><span>' + n0(ev) + '</span></div>');
   }
   if (!pos.length && !(r.engine && r.engine.gain > 0) && c.mode !== 'corporation') h.push('<div class="eqp-note">Rien pour l’instant.</div>');
   h.push('<div class="eqp-tot"><span>Total</span><span>' + n0(tg) + '</span></div>');

@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Boîte de production à refaire à la main sur ce modèle",
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
@@ -102,8 +102,8 @@
       "color": "#000000",
       "data": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
       "font": "Pagella",
-      "height": 27,
-      "justify": "left",
+      "height": 25,
+      "justify": "center",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -112,9 +112,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 550,
-      "x": 110,
-      "y": 560
+      "width": 902,
+      "x": 563,
+      "y": 679
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -143,14 +143,7 @@
     },
     {
      "calque": {
-      "_appliedPreset": "First (Prel)",
-      "_ar": 1,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000014001,
-       "row": "pos"
-      },
+      "_appliedPreset": "First Tag",
       "_tagSrc": true,
       "element": "tags/microbe",
       "height": 110,
@@ -168,67 +161,207 @@
     },
     {
      "calque": {
+      "_ah": 120,
+      "_auto": false,
+      "_aw": 200,
+      "_deco": [],
+      "_geo": [
+       {
+        "cy": 60,
+        "h": 78,
+        "items": [
+         "dragdropdiv9",
+         "dragdropdiv10"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "pos"
+       }
+      ],
+      "_hz": "body",
+      "_hzo": 10,
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 392,
+      "_py": 528,
+      "_sid": "pbmxj3ei32931e",
+      "_splitRel": null,
+      "height": 120,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 200,
+      "x": 392,
+      "y": 528
+     },
+     "id": "dragdropdiv8",
+     "nom": "Production"
+    },
+    {
+     "calque": {
       "_appliedPreset": null,
       "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "power",
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
-       "g": "",
+       "g": "pbmxj3ei32931e",
        "n": 1,
-       "o": 1797000000021002,
+       "neg": false,
+       "o": 1797000000028002,
+       "psg": "",
        "row": "pos"
       },
       "element": "resources/power",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 80,
-      "y": 300
+      "width": 78,
+      "x": 408,
+      "y": 549
      },
-     "id": "dragdropdiv8",
+     "id": "dragdropdiv9",
      "nom": "Énergie"
     },
     {
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "plant",
+      "_rx": 106,
+      "_ry": 21,
       "_sm": {
-       "g": "",
-       "n": 3,
-       "o": 1797000000028003,
+       "g": "pbmxj3ei32931e",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000042004,
+       "psg": "",
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 298,
-      "x": 77,
-      "y": 300
+      "width": 78,
+      "x": 498,
+      "y": 549
      },
-     "id": "dragdropdiv9",
+     "id": "dragdropdiv10",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_hz": "body",
+      "_hzo": 20,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000049005,
+       "row": "pos"
+      },
+      "element": "resources/plant",
+      "height": 62,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 131,
+      "x": 604,
+      "y": 557
+     },
+     "id": "dragdropdiv11",
      "nom": "Plante"
     }
    ],
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -23,
-     "gain": 0,
-     "headline": "Valeur : 0 M€ · valeur visée : 23 M€ · écart : -23 M€.",
-     "lines": [],
+     "ecart": 0,
+     "engineValue": 0,
+     "gain": 22.75,
+     "headline": "Valeur : 23 M€ · valeur visée : 23 M€ · écart : 0 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 7",
+       "id": "dragdropdiv9",
+       "key": "prod_energy",
+       "label": "production d’énergie de 1",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 7,
+       "unknown": false,
+       "v": 7,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "1 × 10",
+       "id": "dragdropdiv10",
+       "key": "prod_plants",
+       "label": "production de plantes de 1",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 10,
+       "unknown": false,
+       "v": 10,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "2 × 2,38",
+       "id": "dragdropdiv11",
+       "key": "plants",
+       "label": "2 plantes",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 4.75,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Microbe",
+       "v": 1
+      }
+     ],
      "loss": 0,
      "mode": "prelude",
      "paid": null,
+     "range": [
+      18,
+      28
+     ],
      "req": {
       "detail": "",
       "rate": 0
@@ -239,10 +372,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 0,
+     "value": 22.75,
      "verdict": [
-      "bad",
-      "Prélude faible"
+      "ok",
+      "Équilibre parfait"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -254,7 +387,26 @@
       "cost": null,
       "costId": null,
       "engine": null,
-      "items": [],
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "prod_energy",
+        "label": "production d’énergie de 1",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv10",
+        "key": "prod_plants",
+        "label": "production de plantes de 1",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv11",
+        "key": "plants",
+        "label": "2 plantes",
+        "qty": 2
+       }
+      ],
       "kind": "prelude",
       "requirement": {
        "amount": null,
@@ -263,7 +415,9 @@
        "tag": null
       },
       "scaling": null,
-      "tags": []
+      "tags": [
+       "microbe"
+      ]
      }
     },
     "erreur": null,
@@ -277,7 +431,9 @@
     "flavor": "Une production organique de carburants",
     "flavorId": "dragdropdiv6",
     "kind": "prelude",
-    "tags": [],
+    "tags": [
+     "Microbe"
+    ],
     "template": "prelude",
     "title": "BIOCARBURANTS",
     "titleId": "dragdropdiv2"

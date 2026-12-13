@@ -131,6 +131,50 @@ function buildTopRow(items, anchor, report) {
   });
   E().layoutTopRows();
 }
+// Rangée d'un cadre EFFET / ACTION (Prélude, corporation) : la flèche ou les deux-points d'abord, puis chaque élément de son côté.
+function buildPanelRow(items, panel, report) {
+  var zu = uidOf(panel), k = -1;
+  items.forEach(function (it, i) { if (k < 0 && it.type === 'symbol' && (it.value === 'arrow' || it.value === ':' || it.value === '=')) k = i; });
+  E().hzZone = zu;
+  try {
+    var anc = null;
+    if (k >= 0) {
+      var sym = items[k].value, ak = sym === 'arrow' ? 'misc/arrow' : sym === '=' ? 'misc/equals' : 'misc/colon';
+      deselectAll(); selectId(idOfLayer(panel));
+      var before = ddcount; addBlock(Catalogue.numero(ak));
+      for (var n = before; n < ddcount; n++) { var id0 = 'dragdropdiv' + n; if (exists(id0) && aLayers[id0].type === 'block') { anc = id0; break; } }
+    }
+    var sides = k < 0 ? [['R', items]] : [['L', items.slice(0, k)], ['R', items.slice(k + 1)]];
+    sides.forEach(function (sd) {
+      var box = null, lastProd = null;
+      tokens(sd[1]).forEach(function (t) {
+        var made = [];
+        var b0 = ddcount;
+        if (t.prod) {
+          if (!exists(box)) { deselectAll(); addProduction(); box = prodId(); lastProd = box; made.push(box); }
+          if (t.k === 'sym') { if (t.v === '/') add('misc/bar', lastProd || box); return; }
+          var id = add(t.key, lastProd || box);
+          if (!id) { report.push('Icône ' + t.key + ' non créée'); return; }
+          if (aLayers[id]._sm && aLayers[id]._sm.g && t.sign === '-') { aLayers[id]._sm.row = 'neg'; aLayers[id]._sm.psg = '-'; }
+          decorate(id, t); var bx = boxOf(aLayers[id] || {}); if (bx) arrangeProd(bx);
+          lastProd = exists(id) ? id : lastProd;
+        } else {
+          box = null; lastProd = null;
+          if (t.k === 'sym') { if (t.v === '/') add('misc/bar', null); else if (t.v === '*') add('misc/asterisc', null); return; }
+          var id2 = add(t.key, null);
+          if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
+          if (t.sign === '-') E().toggleSm(id2, 'neg');
+          decorate(id2, t); made.push(id2);
+        }
+        // Côté de la flèche : chaque nouvel élément de la zone (pas les icônes rangées dans une boîte).
+        if (anc) for (var n2 = b0; n2 < ddcount; n2++) {
+          var l2 = aLayers['dragdropdiv' + n2];
+          if (l2 && l2._hz === zu && !boxOf(l2)) l2._hzRow = { a: uidOf(aLayers[anc]), s: sd[0] };
+        }
+      });
+    });
+  } finally { E().hzZone = null; }
+}
 function rowKind(row) {
   var s = (row.items || []).filter(function (it) { return it.type === 'symbol'; }).map(function (it) { return it.value; });
   return s.indexOf(':') >= 0 || s.indexOf('=') >= 0 ? 'e' : 'a';
@@ -217,14 +261,28 @@ function build(f, opts) {
     top.forEach(function (row, i) { if (an[i]) buildTopRow(row.items || [], an[i], report); else report.push('Rangée d’effet en trop ignorée'); });
     (f.body || []).filter(function (row) { return row.zone !== 'effect'; }).forEach(bodyRow);
     buildVP(f.vp, report);
-  } else if (imp) {
-    // Prélude, corporation : pas de rangée d'action ni d'encadré de prérequis, les icônes sont posées puis recalées.
-    // La boîte de production ne se remplit pas toute seule sur ces modèles : les icônes sont posées sans boîte.
-    var hadProd = false;
-    (f.body || []).forEach(function (row) {
-      bodyRow({ zone: row.zone, items: (row.items || []).map(function (it) { if (it.production) hadProd = true; return Object.assign({}, it, { production: false }); }) });
+  } else {
+    // Prélude, corporation (lot B) : rangées du corps dans la zone d'effet immédiat (boîte de production comprise),
+    // rangées « effect » dans les cadres EFFET / ACTION (ajoutés au besoin), rangées construites autour de la flèche ou des deux-points.
+    var effRows = (f.body || []).filter(function (row) { return row.zone === 'effect'; });
+    if (effRows.length && typeof hzPanels === 'function') {
+      var ek = f.effectAction && f.effectAction.kind;
+      var kinds = effRows.map(function (row) { return effRows.length === 1 && (ek === 'effect' || ek === 'action') ? ek.charAt(0) : rowKind(row); }), fam = E().templateName();
+      if (!hzPanels().length || (fam === 'prelude' && effRows.length > hzPanels().length)) {
+        var hasA = kinds.indexOf('a') >= 0, hasE = kinds.indexOf('e') >= 0;
+        E().hzSetVariant(fam + (hasA && hasE ? '_double' : hasA ? '_action' : fam === 'prelude' ? '_effet' : ''));
+      }
+      if (fam === 'corporation' && hzPanels().length === 1 && effRows.length === 1) hzPanels()[0].titre = kinds[0] === 'a' ? 'ACTION' : 'EFFET';
+    }
+    var pans = typeof hzPanels === 'function' ? hzPanels() : [];
+    (f.body || []).filter(function (row) { return row.zone !== 'effect'; }).forEach(function (row) {
+      E().hzZone = 'body'; try { bodyRow(row); } finally { E().hzZone = null; }
     });
-    if (hadProd) report.push('Boîte de production à refaire à la main sur ce modèle');
+    effRows.forEach(function (row, i) {
+      var p = pans[Math.min(i, pans.length - 1)];
+      if (!p) { E().hzZone = 'body'; try { bodyRow(row); } finally { E().hzZone = null; } return; }
+      buildPanelRow(row.items || [], p, report);
+    });
   }
   r = Er.roles();
   if (imp) {
@@ -252,6 +310,8 @@ function build(f, opts) {
       });
     }
     try { Er.layoutFlavor(); } catch (e) { console.warn(e); }
+    // Prélude, corporation : les zones se rangent avec les textes définitifs (le texte peut prendre 2 lignes).
+    if (!vertical() && E().hzLayoutAll) { try { E().hzLayoutAll(); } catch (e) { console.warn(e); } }
     refreshNames(); drawProject();
     return report;
   }
