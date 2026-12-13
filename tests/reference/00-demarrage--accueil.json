@@ -56,9 +56,19 @@
    "petit texte",
    "Autres",
    "Prélude",
-   "horizontale",
+   "simple",
+   "Prélude",
+   "cadre EFFET",
+   "Prélude",
+   "cadre ACTION",
+   "Prélude",
+   "EFFET + ACTION",
    "Corporation",
-   "horizontale"
+   "cadre EFFET",
+   "Corporation",
+   "cadre ACTION",
+   "Corporation",
+   "EFFET + ACTION"
   ]
  }
 }

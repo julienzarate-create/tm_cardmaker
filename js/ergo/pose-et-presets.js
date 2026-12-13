@@ -70,6 +70,8 @@ E.afterAddBlock = function (id, layer, b) {
   if (magnetOff() && vertical() && magnetPlace(id, layer, b)) return;
   var prevSel = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null;
   // Zone active (point 102) : seulement quand rien n'est sélectionné (un élément sélectionné garde la main).
+  // Lot B : Prélude et corporation : zones (bas / départ, cadres EFFET / ACTION) rangées automatiquement.
+  if (!vertical() && hzFam() && E.hzAfterAdd(id, layer, b, prevSel)) return;
   var zn = !prevSel && !E.dropping && vertical() ? E.zone : null;
   if (zn && zn.k === "row" && BLUE_TOP[E.templateName()] && !(b.putUnder === "misc" && (b.src === "arrow" || b.src === "colon" || b.src === "asterisc")) && zoneRowPlace(id, layer, zn)) return;
   if (zn && zn.k === "vp" && canSmart(layer) && vpLayer()) { if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; } }
@@ -205,6 +207,7 @@ function clearReq() {
 }
 E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
+  if (!vertical() && hzFam() && E.hzAfterDrop(id, layer, x, y)) return;
   // Point 22 (13 décembre) : une icône déposée n'importe où (zone d'image comprise) garde les proportions de son image :
   // les 6 bords d'une tuile hexagonale restent égaux (avant, sur la zone d'image, la tuile restait carrée, donc écrasée).
   if (layer.type === "block" && canSmart(layer) && layer.height) { ensureSm(layer); var cx0 = layer.x + layer.width / 2; layer.width = smartWidth(layer); layer.x = Math.round(cx0 - layer.width / 2); }
@@ -274,6 +277,7 @@ E.iconAt = function (x, y) {
 E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = astTarget(a); return t ? idOf(t) : null; };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
+  if (!vertical() && hzFam() && E.hzAfterMove(id)) return;
   if (magnetOff()) { E.hover = null; if (l._auto) l._auto = false; followAsterisks(); return; }
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
   if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
@@ -414,6 +418,7 @@ E.afterDelete = function () {
   ids().forEach(function (id) { var l = L(id); if (l && l._sm && l._sm.g && !sids[l._sm.g]) removeLayer(id); });
   Object.keys(sids).forEach(function (k) { arrangeProd(sids[k]); });
   if (magnetOff()) return;
+  if (!vertical() && hzFam()) { E.hzAfterDelete(); return; }
   handleVPChange();
   // Pastille PV supprimée : ses icônes redeviennent des icônes du texte.
   if (!vpLayer()) vpIcons().forEach(function (l) { if (l.type === "production") { leaveVPBox(l); return; } delete l._inVP; l.height = 92; l.width = smartWidth(l); l._auto = true; l._ax = l.x; l._ay = l.y; });
@@ -445,6 +450,8 @@ E.afterPreset = function (id, dName, preset) {
 E.onSelect = function (id, layer) {
   var old = $("ergo-auto-btns"); if (old) old.remove();
   if (layer && layer.type === "production") { prodPanel(id, layer); return; }
+  if (layer && E.hzPanelButtons && E.hzPanelButtons(id, layer)) return;   // lot B : cadre EFFET / ACTION
+  if (layer && E.hzAlphaSlider && E.hzAlphaSlider(id, layer)) return;     // lot B : opacité d'une image (fond à 10 %)
   if (!layer || layer.type !== "text" || !vertical()) return;
   var role = guessRole(layer), r = roles();
   if (id === r.description) role = "description";
@@ -501,6 +508,7 @@ E.afterStart = function (name) {
   ["description", "flavor", "effect", "title", "cost", "fanmade"].forEach(function (k) { if (r[k]) L(r[k]).role = k; });
   refreshNames();
   if (!E.quiet && r.description && vertical()) E.autoDescription(r.description, true);
+  if (!vertical() && E.hzAfterStart) E.hzAfterStart(name);
   deselectAll();
   drawProject();
 };
@@ -614,6 +622,8 @@ E.writeAllTexts = function () {
     d.font = "Pagella"; d.style = "normal"; d.weight = "normal"; d.height = DESC_H; d.lineSpace = 4; d.color = "#000000"; d.role = "description";
     setName(idOf(d), ROLE_NAMES.description); made++;
   }
+  // Lot B : Prélude et corporation : description et textes des cadres EFFET / ACTION.
+  if (!vertical() && hzFam()) { E._explicit++; try { hzRefresh(true); } finally { E._explicit--; } drawProject(); saveToHistory(); toast("Textes écrits dans leurs zones."); return; }
   var bt = BLUE_TOP[E.templateName()];
   if (bt) {
     var rows = topRows(), or = orText(), heads = [];
@@ -657,8 +667,14 @@ var PRESETS = [
     { tpl: "red_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
     { tpl: "red_small_bottom", name: "Grande image", sub: "petit texte" } ] },
   { group: "Autres", items: [
-    { tpl: "prelude", name: "Prélude", sub: "horizontale", horiz: true },
-    { tpl: "corporation", name: "Corporation", sub: "horizontale", horiz: true } ] }
+    // Lot B, points 61 et 62 : 4 Préludes et 3 corporations.
+    { tpl: "prelude", name: "Prélude", sub: "simple", horiz: true },
+    { tpl: "prelude_effet", name: "Prélude", sub: "cadre EFFET", horiz: true },
+    { tpl: "prelude_action", name: "Prélude", sub: "cadre ACTION", horiz: true },
+    { tpl: "prelude_double", name: "Prélude", sub: "EFFET + ACTION", horiz: true },
+    { tpl: "corporation", name: "Corporation", sub: "cadre EFFET", horiz: true },
+    { tpl: "corporation_action", name: "Corporation", sub: "cadre ACTION", horiz: true },
+    { tpl: "corporation_double", name: "Corporation", sub: "EFFET + ACTION", horiz: true } ] }
 ];
 E.startPreset = function (p) {
   startTemplate(p.tpl);
@@ -733,7 +749,11 @@ function dualTop(kind, r) {
 }
 function drawThumb(cv, p) {
   var ctx = cv.getContext("2d"), W = cv.width, H = cv.height, s = W / (p.horiz ? 1126 : 826);
-  var parts = [["templates/" + p.tpl + ".png", 0, 0, p.horiz ? 1126 : 826, p.horiz ? 826 : 1126]];
+  var fam = p.horiz ? (/^corporation/.test(p.tpl) ? "corporation" : "prelude") : p.tpl;
+  var parts = [["templates/" + fam + ".png", 0, 0, p.horiz ? 1126 : 826, p.horiz ? 826 : 1126]];
+  // Lot B : vignettes des Préludes et des corporations : cadres EFFET / ACTION et logo par défaut.
+  var hzN = typeof HZ_DEFAULTS !== "undefined" ? HZ_DEFAULTS[p.tpl] : 0;
+  if (hzN) parts.push(["custom_assets/corporation/logo-" + hzN + ".png", 170, 126, 330, 192]);
   if (p.vp) { parts.push(["VPs/blank.png", 542, 836, 223, 223]); parts.push(["VPs/1.png", 542, 836, 223, 223]); }
   if (p.dual) {
     var A = ["misc/arrow.png", 355, 0, 116, 55], C = ["misc/colon.png", 408, 0, 11, 55];
@@ -748,6 +768,11 @@ function drawThumb(cv, p) {
       if (!imgs[i].complete || !imgs[i].naturalWidth) return;
       // Ligne + texte d'ambiance (gris) pour montrer le décalage avec PV.
       ctx.drawImage(imgs[i], pt[1] * s, pt[2] * s, pt[3] * s, pt[4] * s);
+    });
+    if (p.horiz && typeof HZ_PANELS !== "undefined") (HZ_PANELS[p.tpl] || []).forEach(function (q) {
+      ctx.fillStyle = "#555"; ctx.fillRect(q.x * s, q.y * s, q.width * s, q.height * s);
+      ctx.fillStyle = "#ccc"; ctx.fillRect((q.x + 5) * s, (q.y + 5) * s, (q.width - 10) * s, (q.height - 10) * s);
+      ctx.fillStyle = "#3a8fd8"; ctx.fillRect((q.x + 15) * s, (q.y + 9) * s, (q.width - 30) * s, 36 * s);
     });
     if (!p.horiz) {
       ctx.fillStyle = "#555"; var fx = p.vp ? 334 : 413;

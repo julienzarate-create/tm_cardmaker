@@ -86,7 +86,12 @@ var ALL_TEMPLATES = [
   {name:"red_xl_text",       get label(){ return t('tpl_list').red_xl_text; },        horiz:false},
   {name:"red_xl_art",        get label(){ return t('tpl_list').red_xl_art; },         horiz:false},
   {name:"prelude",           get label(){ return t('tpl_list').prelude; },            horiz:true},
-  {name:"corporation",       get label(){ return t('tpl_list').corporation; },        horiz:true}
+  {name:"prelude_effet",     get label(){ return t('tpl_list').prelude_effet; },      horiz:true},
+  {name:"prelude_action",    get label(){ return t('tpl_list').prelude_action; },     horiz:true},
+  {name:"prelude_double",    get label(){ return t('tpl_list').prelude_double; },     horiz:true},
+  {name:"corporation",       get label(){ return t('tpl_list').corporation; },        horiz:true},
+  {name:"corporation_action",get label(){ return t('tpl_list').corporation_action; }, horiz:true},
+  {name:"corporation_double",get label(){ return t('tpl_list').corporation_double; }, horiz:true}
 ];
 
 function updateTemplateList() {
@@ -97,13 +102,23 @@ function updateTemplateList() {
 
   // Point 21 : masquer la section entière pour les cartes horizontales
   var stplSection = stpl.closest ? stpl.closest('.sb-sec') : stpl.parentNode;
-  if (stplSection) stplSection.style.display = isHoriz ? 'none' : '';
+  // Lot B, point 61 : cartes horizontales : la liste montre les variantes de la même famille (Prélude ou Corporation).
+  var fam = isHoriz && window.TMErgo ? (/^corporation/.test(TMErgo.templateName()) ? "corporation" : "prelude") : null;
+  if (stplSection) stplSection.style.display = '';
 
   stpl.innerHTML = "";
-  if (isHoriz) return; // pas de liste à construire pour horiz
   for (var i = 0; i < ALL_TEMPLATES.length; i++) {
     var tpl = ALL_TEMPLATES[i];
     if (tpl.horiz !== isHoriz) continue;
+    if (fam) {
+      if (tpl.name.indexOf(fam) !== 0) continue;
+      var ah = document.createElement("a");
+      ah.href = "#"; ah.className = "sb-item" + (TMErgo.hzVariant && TMErgo.hzVariant() === tpl.name ? " on" : "");
+      ah.textContent = tpl.label;
+      (function(tname){ ah.onclick = function(){ TMErgo.hzSetVariant(tname); return false; }; })(tpl.name);
+      stpl.appendChild(ah);
+      continue;
+    }
     var a = document.createElement("a");
     a.href = "#";
     a.className = "sb-item";

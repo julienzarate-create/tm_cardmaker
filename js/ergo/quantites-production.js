@@ -834,6 +834,7 @@ E.afterAddProduction = function (id, box) {
   if (E.quiet) return;
   sid(box);
   if (E.dropping) return;
+  if (!vertical() && hzFam() && E.hzAfterAddProduction(id, box)) return;
   box.width = 110; box.height = 110;
   // Session 4, point 102 : encadré de prérequis cliqué (ou une de ses icônes sélectionnée) -> la boîte va dans l'encadré ;
   // zone active à gauche / à droite d'une flèche -> la boîte va dans la rangée.

@@ -467,7 +467,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 2.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -1892,7 +1892,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -3317,7 +3317,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 15,
+     "valeur": 7.5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -4077,7 +4077,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 10,
      "zeros": []
     },
     "nbCalques": 8,
@@ -4837,7 +4837,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 25,
+     "valeur": 12.5,
      "zeros": []
     },
     "nbCalques": 8,

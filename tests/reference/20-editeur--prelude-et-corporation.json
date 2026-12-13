@@ -21,12 +21,13 @@
       "element": "misc/corp_tag_holder",
       "height": 89,
       "locked": false,
+      "lockedRatio": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 257,
-      "x": 937,
-      "y": 90
+      "width": 336,
+      "x": 794,
+      "y": 103
      },
      "id": "dragdropdiv1",
      "nom": "Support badge"
@@ -49,52 +50,19 @@
     },
     {
      "calque": {
+      "_uid": "umxj3ei41367k8",
       "height": 300,
       "locked": false,
+      "name": "Cadre EFFET",
       "params": "allimages allpreset",
+      "titre": "EFFET",
       "type": "effect",
-      "width": 400,
-      "x": 600,
-      "y": 300
+      "width": 430,
+      "x": 596,
+      "y": 236
      },
      "id": "dragdropdiv3",
-     "nom": "Boîte effet"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Effect (bg)",
-      "element": "misc/effect",
-      "height": 36,
-      "locked": false,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 346,
-      "x": 631,
-      "y": 307
-     },
-     "id": "dragdropdiv4",
-     "nom": "Effet (fond)"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "E F F E C T",
-      "font": "Prototype",
-      "height": 22,
-      "justify": "center",
-      "lineSpace": 4,
-      "locked": false,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 1126,
-      "x": 800,
-      "y": 333
-     },
-     "id": "dragdropdiv5",
-     "nom": "Texte:E F F E C T"
+     "nom": "Cadre EFFET"
     },
     {
      "calque": {
@@ -115,7 +83,7 @@
       "x": 198,
       "y": 736
      },
-     "id": "dragdropdiv6",
+     "id": "dragdropdiv4",
      "nom": "Fan made"
     },
     {
@@ -135,16 +103,18 @@
       "x": 563,
       "y": 109
      },
-     "id": "dragdropdiv7",
+     "id": "dragdropdiv5",
      "nom": "Texte:C O R P O R A T I O N"
     },
     {
      "calque": {
+      "_autoFull": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "_autoText": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "color": "#000000",
-      "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+      "data": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "font": "Pagella",
       "height": 27,
-      "justify": "left",
+      "justify": "center",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -153,11 +123,11 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 550,
-      "x": 110,
-      "y": 560
+      "width": 466,
+      "x": 337,
+      "y": 452
      },
-     "id": "dragdropdiv8",
+     "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
@@ -179,19 +149,35 @@
       "x": 563,
       "y": 723
      },
-     "id": "dragdropdiv9",
+     "id": "dragdropdiv7",
      "nom": "Texte d’ambiance"
     },
     {
      "calque": {
-      "_appliedPreset": "First (Corp)",
-      "_ar": 1.002202643171806,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000056007,
-       "row": "pos"
-      },
+      "_autoText": "(Texte de l’effet.)",
+      "_hzP": "umxj3ei41367k8",
+      "color": "#000000",
+      "data": "(Texte de l’effet.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du cadre EFFET",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 402,
+      "x": 811,
+      "y": 415
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte du cadre EFFET"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
       "_tagSrc": true,
       "element": "tags/earth",
       "height": 110,
@@ -204,19 +190,12 @@
       "x": 937,
       "y": 90
      },
-     "id": "dragdropdiv10",
+     "id": "dragdropdiv9",
      "nom": "Terre"
     },
     {
      "calque": {
-      "_appliedPreset": "Second (Corp)",
-      "_ar": 1,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000063008,
-       "row": "pos"
-      },
+      "_appliedPreset": "Second Tag",
       "_tagSrc": true,
       "element": "tags/science",
       "height": 110,
@@ -229,12 +208,13 @@
       "x": 822,
       "y": 90
      },
-     "id": "dragdropdiv11",
+     "id": "dragdropdiv10",
      "nom": "Science"
     },
     {
      "calque": {
       "_ah": 120,
+      "_auto": false,
       "_aw": 109,
       "_deco": [],
       "_geo": [
@@ -242,7 +222,7 @@
         "cy": 60,
         "h": 78,
         "items": [
-         "dragdropdiv13"
+         "dragdropdiv12"
         ],
         "ln": 0,
         "per": false,
@@ -250,20 +230,21 @@
         "row": "pos"
        }
       ],
+      "_hzo": 10,
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 246,
-      "_py": 502,
-      "_sid": "pbmxj3ei4m367k",
+      "_px": 238,
+      "_py": 300,
+      "_sid": "pbmxj3ei48ks5m",
       "_splitRel": null,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
-      "x": 246,
-      "y": 502
+      "x": 238,
+      "y": 300
      },
-     "id": "dragdropdiv12",
+     "id": "dragdropdiv11",
      "nom": "Production"
     },
     {
@@ -277,10 +258,10 @@
       "_rx": 16,
       "_ry": 21,
       "_sm": {
-       "g": "pbmxj3ei4m367k",
+       "g": "pbmxj3ei48ks5m",
        "n": 1,
        "neg": false,
-       "o": 1797000000084010,
+       "o": 1797000000070007,
        "psg": "",
        "row": "pos"
       },
@@ -292,35 +273,40 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 262,
-      "y": 523
+      "x": 254,
+      "y": 321
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv12",
      "nom": "Acier"
     },
     {
      "calque": {
       "_appliedPreset": "MC",
       "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
+      "_hz": "body",
+      "_hzo": 20,
       "_miscReqSrc": "megacredit",
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000091011,
+       "o": 1797000000077008,
        "row": "pos"
       },
       "element": "misc/megacredit",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 471,
-      "y": 532
+      "width": 78,
+      "x": 359,
+      "y": 321
      },
-     "id": "dragdropdiv14",
+     "id": "dragdropdiv13",
      "nom": "M€"
     },
     {
@@ -328,11 +314,12 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_hidePresetMenu": true,
+      "_hzFree": true,
       "_resSrc": "card",
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000098012,
+       "o": 1797000000084009,
        "row": "pos"
       },
       "element": "resources/card",
@@ -342,11 +329,11 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 85,
-      "x": 596,
+      "width": 88,
+      "x": 594,
       "y": 517
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv14",
      "nom": "Carte"
     },
     {
@@ -358,10 +345,10 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 257,
-      "x": 799,
+      "x": 445,
       "y": 300
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv15",
      "nom": "Support badge"
     },
     {
@@ -373,39 +360,82 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 346,
-      "x": 80,
-      "y": 400
+      "x": 710,
+      "y": 300
      },
-     "id": "dragdropdiv17",
+     "id": "dragdropdiv16",
      "nom": "Effet (fond)"
     }
    ],
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -60,
-     "effectNeeded": 60,
+     "ecart": -48,
+     "effectNeeded": 48,
      "engineValue": 0,
-     "gain": 0,
-     "headline": "Valeur : 0 M€ · valeur visée : 60 M€ · écart : -60 M€.",
-     "lines": [],
+     "gain": 16,
+     "headline": "Valeur : 17 M€ · valeur visée : 65 M€ · écart : -48 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 8",
+       "id": "dragdropdiv12",
+       "key": "prod_steel",
+       "label": "production d’acier de 1",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 8,
+       "unknown": false,
+       "v": 8,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "1 × 2",
+       "id": "dragdropdiv14",
+       "key": "card",
+       "label": "1 carte",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2,
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Terre",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Science",
+       "v": 5
+      }
+     ],
      "loss": 0,
      "mode": "corporation",
-     "paid": null,
+     "paid": 4,
      "req": {
       "detail": "",
       "rate": 0
      },
      "reqLabel": "aucun",
      "scaling": null,
-     "start": 0,
-     "startAdvice": 60,
-     "target": 60,
-     "total": 0,
+     "start": 1,
+     "startAdvice": 49,
+     "target": 65,
+     "total": 17,
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 0,
+     "value": 16,
      "verdict": [
       "bad",
       "Corporation trop faible"
@@ -417,10 +447,23 @@
     "entree": {
      "notes": [],
      "r": {
-      "cost": null,
+      "cost": 1,
       "costId": null,
       "engine": null,
-      "items": [],
+      "items": [
+       {
+        "id": "dragdropdiv12",
+        "key": "prod_steel",
+        "label": "production d’acier de 1",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv14",
+        "key": "card",
+        "label": "1 carte",
+        "qty": 1
+       }
+      ],
       "kind": "corporation",
       "requirement": {
        "amount": null,
@@ -429,21 +472,27 @@
        "tag": null
       },
       "scaling": null,
-      "tags": []
+      "tags": [
+       "earth",
+       "science"
+      ]
      }
     },
     "erreur": null,
     "zeros": []
    },
-   "png": 387914,
+   "png": 947478,
    "textes": {
     "cost": "",
-    "description": "",
+    "description": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
     "effects": [],
     "flavor": "",
-    "flavorId": "dragdropdiv9",
+    "flavorId": "dragdropdiv7",
     "kind": "corporation",
-    "tags": [],
+    "tags": [
+     "Terre",
+     "Science"
+    ],
     "template": "corporation",
     "title": "",
     "titleId": null
@@ -462,6 +511,22 @@
      },
      "id": "dragdropdiv0",
      "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Tag Holder 0",
+      "element": "misc/corp_tag_holder",
+      "height": 89,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 336,
+      "x": 794,
+      "y": 80
+     },
+     "id": "dragdropdiv13",
+     "nom": "Support badge"
     },
     {
      "calque": {
@@ -545,11 +610,13 @@
     },
     {
      "calque": {
+      "_autoFull": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
+      "_autoText": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
       "color": "#000000",
-      "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+      "data": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
       "font": "Pagella",
-      "height": 27,
-      "justify": "left",
+      "height": 20,
+      "justify": "center",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -558,9 +625,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 550,
-      "x": 110,
-      "y": 560
+      "width": 902,
+      "x": 563,
+      "y": 762
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -589,14 +656,7 @@
     },
     {
      "calque": {
-      "_appliedPreset": "First (Prel)",
-      "_ar": 1,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000007001,
-       "row": "pos"
-      },
+      "_appliedPreset": "First Tag",
       "_tagSrc": true,
       "element": "tags/earth",
       "height": 110,
@@ -614,14 +674,7 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Second (Prel)",
-      "_ar": 1,
-      "_sm": {
-       "g": "",
-       "n": 1,
-       "o": 1797000000014002,
-       "row": "pos"
-      },
+      "_appliedPreset": "Second Tag",
       "_tagSrc": true,
       "element": "tags/science",
       "height": 110,
@@ -639,12 +692,24 @@
     },
     {
      "calque": {
-      "_ah": 120,
+      "_ah": 215,
+      "_auto": false,
       "_aw": 109,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
+        "cy": 59.91999999999996,
+        "h": 78,
+        "items": [
+         "dragdropdiv11"
+        ],
+        "ln": 0,
+        "per": false,
+        "pl": false,
+        "row": "neg"
+       },
+       {
+        "cy": 155.07999999999993,
         "h": 78,
         "items": [
          "dragdropdiv10"
@@ -655,18 +720,19 @@
         "row": "pos"
        }
       ],
-      "_nLines": 1,
-      "_nNeg": 0,
-      "_px": 246,
-      "_py": 502,
-      "_sid": "pbmxj3ei39931e",
-      "_splitRel": null,
-      "height": 120,
+      "_hzo": 20,
+      "_nLines": 2,
+      "_nNeg": 1,
+      "_px": 536,
+      "_py": 520,
+      "_sid": "pbmxj3ei2v931e",
+      "_splitRel": 107,
+      "height": 215,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
-      "x": 246,
-      "y": 502
+      "x": 536,
+      "y": 520
      },
      "id": "dragdropdiv9",
      "nom": "Production"
@@ -680,12 +746,12 @@
       "_inReq": false,
       "_resSrc": "steel",
       "_rx": 16,
-      "_ry": 21,
+      "_ry": 116,
       "_sm": {
-       "g": "pbmxj3ei39931e",
+       "g": "pbmxj3ei2v931e",
        "n": 1,
        "neg": false,
-       "o": 1797000000035004,
+       "o": 1797000000021002,
        "psg": "",
        "row": "pos"
       },
@@ -697,8 +763,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 262,
-      "y": 523
+      "x": 552,
+      "y": 636
      },
      "id": "dragdropdiv10",
      "nom": "Acier"
@@ -707,23 +773,29 @@
      "calque": {
       "_appliedPreset": "MC",
       "_ar": 1,
+      "_auto": false,
+      "_inReq": false,
       "_miscReqSrc": "megacredit",
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
-       "g": "",
+       "g": "pbmxj3ei2v931e",
        "n": 1,
-       "o": 1797000000042005,
-       "row": "pos"
+       "neg": false,
+       "o": 1797000000035004,
+       "psg": "",
+       "row": "neg"
       },
       "element": "misc/megacredit",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 471,
-      "y": 532
+      "width": 78,
+      "x": 552,
+      "y": 541
      },
      "id": "dragdropdiv11",
      "nom": "M€"
@@ -732,42 +804,32 @@
      "calque": {
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
+      "_auto": false,
+      "_defH": 104,
+      "_defW": 75,
       "_hidePresetMenu": true,
+      "_hz": "body",
+      "_hzo": 10,
       "_resSrc": "card",
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000049006,
+       "o": 1797000000042005,
        "row": "pos"
       },
       "element": "resources/card",
-      "height": 122,
+      "height": 62,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 85,
-      "x": 596,
-      "y": 517
+      "width": 43,
+      "x": 481,
+      "y": 597
      },
      "id": "dragdropdiv12",
      "nom": "Carte"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Tag Holder 0",
-      "element": "misc/corp_tag_holder",
-      "height": 89,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 257,
-      "x": 180,
-      "y": 300
-     },
-     "id": "dragdropdiv13",
-     "nom": "Support badge"
     },
     {
      "calque": {
@@ -788,13 +850,77 @@
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -23,
-     "gain": 0,
-     "headline": "Valeur : 0 M€ · valeur visée : 23 M€ · écart : -23 M€.",
-     "lines": [],
+     "ecart": -2,
+     "engineValue": 0,
+     "gain": 21,
+     "headline": "Valeur : 21 M€ · valeur visée : 23 M€ · écart : -2 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 2",
+       "id": "dragdropdiv12",
+       "key": "card",
+       "label": "1 carte",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2,
+       "unknown": false,
+       "v": 2,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "1 × 8",
+       "id": "dragdropdiv10",
+       "key": "prod_steel",
+       "label": "production d’acier de 1",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 8,
+       "unknown": false,
+       "v": 8,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "1 × 5",
+       "id": "dragdropdiv11",
+       "key": "prod_megacredits",
+       "label": "production de M€ de 1",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
+       "unknown": false,
+       "v": 5,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Terre",
+       "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Science",
+       "v": 5
+      }
+     ],
      "loss": 0,
      "mode": "prelude",
      "paid": null,
+     "range": [
+      18,
+      28
+     ],
      "req": {
       "detail": "",
       "rate": 0
@@ -805,10 +931,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 0,
+     "value": 21,
      "verdict": [
-      "bad",
-      "Prélude faible"
+      "ok",
+      "Prélude équilibré"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -820,7 +946,26 @@
       "cost": null,
       "costId": null,
       "engine": null,
-      "items": [],
+      "items": [
+       {
+        "id": "dragdropdiv12",
+        "key": "card",
+        "label": "1 carte",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv10",
+        "key": "prod_steel",
+        "label": "production d’acier de 1",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv11",
+        "key": "prod_megacredits",
+        "label": "production de M€ de 1",
+        "qty": 1
+       }
+      ],
       "kind": "prelude",
       "requirement": {
        "amount": null,
@@ -829,21 +974,27 @@
        "tag": null
       },
       "scaling": null,
-      "tags": []
+      "tags": [
+       "earth",
+       "science"
+      ]
      }
     },
     "erreur": null,
     "zeros": []
    },
-   "png": 554570,
+   "png": 502906,
    "textes": {
     "cost": "",
-    "description": "",
+    "description": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv6",
     "kind": "prelude",
-    "tags": [],
+    "tags": [
+     "Terre",
+     "Science"
+    ],
     "template": "prelude",
     "title": "",
     "titleId": "dragdropdiv2"

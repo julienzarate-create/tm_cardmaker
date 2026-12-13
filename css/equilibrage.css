@@ -110,3 +110,6 @@
 .as-row2 { display: flex; gap: 6px; }
 .as-row2 .as-btn { flex: 1; }
 .as-spin.big { width: 28px; height: 28px; border-width: 3px; margin: 0 0 6px 0; border-color: rgba(232,98,26,0.25); border-top-color: #e8621a; }
+/* Lot B, point 60 : sous-totaux d'une corporation (départ / effet) et grosse alerte hors fourchette d'un Prélude. */
+.eqp-tot.eqp-sub { font-weight: 600; opacity: .85; border-top-style: dashed; margin-bottom: 4px; }
+.eqp-banner.eqp-range { font-size: 14px; font-weight: 700; padding: 10px 12px; border-width: 2px; }

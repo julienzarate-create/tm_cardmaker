@@ -663,6 +663,12 @@ function addImageLayer(canvas, name, geo, top) {
 // ensuite lui-même, une petite bande vide est possible) ; par défaut, l'image remplit la fenêtre (imports).
 function placeArt(canvas, tplKey, name, fit) {
   var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
+  // Lot B, point 62 : sur une corporation, l'image devient le fond de toute la carte, à 10 % d'opacité.
+  if (/^corporation/.test(tplKey) && window.TMErgo && TMErgo.hzFitBg) {
+    var bid = addImageLayer(canvas, name || 'illustration importée', { x: win[0], y: win[1], w: win[2] - win[0], h: win[3] - win[1], sx: 0, sy: 0, sw: canvas.width, sh: canvas.height }, false);
+    if (bid && aLayers[bid]) TMErgo.hzFitBg(aLayers[bid]);
+    return bid;
+  }
   // Session 5, point 177 : l'image déborde de 3 px de chaque côté (cachés par le cadre) : plus de colonne blanche au bord.
   var BLEED = 3;
   var wx = win[0] - BLEED, wy = win[1] - BLEED, ww = win[2] - win[0] + 2 * BLEED, wh = win[3] - win[1] + 2 * BLEED;
@@ -1029,7 +1035,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 // Exposé pour l'éditeur et les tests
 window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, templateKey: templateKey,
-  placeArt: placeArt, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt, buildSchema: buildSchema,
+  placeArt: placeArt, addImageLayer: addImageLayer, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt, buildSchema: buildSchema,
   // Crée la carte à partir d'une fiche (comme après l'analyse). image : canevas de la carte d'origine (facultatif).
   creer: function (f, image) { if (image) st.sendCanvas = image; st.cost = 0; st.fiche = sanitize(f, { import: true }); return createCard(st.fiche); },
   interceptAdd: interceptAdd, onSelect: onSelect, drawMarks: drawMarks, toggleReference: toggleReference, confirmUnknown: confirmUnknown,

@@ -393,6 +393,9 @@ function renderWriting() {
     h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : '🔍 Vérifier titre, texte et effets' + cout('verification')) + '</button>';
     if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
   }
+  // Lot B, point 62 : Prélude et corporation : un texte par zone, et le Créateur de logo.
+  h += zonesHtml();
+  h += logoHtml();
   // Illustrations
   h += imagesHtml();
   h += '<div class="as-status" id="as-wst"></div>';
@@ -761,7 +764,81 @@ function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 :
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
+// ---------- Lot B, point 62 : textes par zone d'une carte horizontale ----------
+function zonesHtml() {
+  var zs = E.hzTextZones ? E.hzTextZones() : []; if (!zs.length) return '';
+  var h = '<div class="as-sec">Textes par zone</div><div class="as-muted">Écris directement dans une zone : le texte reste dans sa zone et la carte se range. « ↺ Auto » remet le texte écrit d’après les icônes.</div>';
+  zs.forEach(function (z) {
+    h += '<div class="as-zone"><b>' + esc(z.label) + '</b>' + (z.auto ? ' <span class="as-chip">auto</span>' : '') +
+      '<textarea class="as-zone-t" data-zone="' + esc(z.id) + '" rows="3">' + esc(z.text) + '</textarea>' +
+      (z.k !== 'flavor' && !z.auto ? '<button class="as-btn alt" data-zone-auto="' + esc(z.id) + '" title="Remettre le texte écrit d’après les icônes de la zone">↺ Auto</button>' : '') + '</div>';
+  });
+  return h;
+}
+function wireZones(box) {
+  box.querySelectorAll('[data-zone]').forEach(function (ta) {
+    ta.onchange = function () { if (E.hzSetZoneText) E.hzSetZoneText(ta.getAttribute('data-zone'), ta.value); renderWritingKeep(); };
+    ta.addEventListener('keydown', function (e) { e.stopPropagation(); });
+  });
+  box.querySelectorAll('[data-zone-auto]').forEach(function (b) { b.onclick = function () { if (E.hzSetZoneText) E.hzSetZoneText(b.getAttribute('data-zone-auto'), null, true); renderWritingKeep(); }; });
+}
+// ---------- Lot B, point 62 : Créateur de logo (corporations) ----------
+// Logo plat et entièrement opaque (pas de transparence), dessiné par OpenAI, posé à la place du logo de la carte.
+var LOGO = { items: [], busy: false, name: '', withName: true };
+function logoHtml() {
+  if (!/^corporation/.test(E.templateName() || '')) return '';
+  var key = lsGet(LS_OAI);
+  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo plat, entièrement opaque (sans transparence), posé à la place du logo de la carte. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler).</div>';
+  if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  h += '<input id="as-logo-name" class="as-input" style="width:100%;box-sizing:border-box;margin:4px 0;" placeholder="Nom de la corporation (sinon : le titre de la carte)" value="' + esc(LOGO.name) + '">';
+  h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
+  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>🏷️ Créer 2 logos' + coutImg(2, false) + '</button>';
+  if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
+    return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+function logoPrompt(name, withName, ct, k) {
+  var act = [ct.description].concat(ct.effects || []).filter(Boolean).join(' ').slice(0, 300);
+  return 'Flat vector emblem logo for a fictional corporation of a science-fiction Mars colonisation board game' +
+    (withName && name ? ', with the company name "' + name + '" written clearly and correctly spelled in bold capital letters as part of the logo' : ', with no text and no letters') + '. ' +
+    (act ? 'The company activity (in French): ' + act + '. ' : '') +
+    'Flat design, bold simple shapes, a few solid colours, crisp edges, readable at small size. ' +
+    'Fully opaque image: the emblem sits on a plain solid background colour that fills the whole image (no transparency, no checkerboard, no white margins). ' +
+    'Centred, no mockup, no photo, no 3D render.' + (k ? ' Variation ' + (k + 1) + ': a clearly different emblem shape and colour scheme.' : '');
+}
+function createLogos() {
+  var key = lsGet(LS_OAI); if (!key || LOGO.busy) return;
+  var ct = E.cardTexts(), nm = LOGO.name || ct.title || '';
+  LOGO.busy = true; LOGO.items = [{ url: null, err: '' }, { url: null, err: '' }];
+  renderWritingKeep(); wst('OpenAI dessine 2 logos (20 à 60 secondes)…');
+  Promise.all(LOGO.items.map(function (it, k) {
+    return drawOne(key, logoPrompt(nm, LOGO.withName, ct, k), '1024x1024').then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+  })).then(function () {
+    LOGO.busy = false; renderWritingKeep();
+    var bad = LOGO.items.filter(function (x) { return !x.url; });
+    wst(bad.length ? bad.length + ' logo(s) en échec : ' + bad[0].err : '2 logos prêts : clique sur celui que tu veux mettre sur la carte.', !!bad.length);
+  });
+}
+function useLogo(it) {
+  if (!it || !it.url) return;
+  var im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = function () {
+    var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    c.getContext('2d').drawImage(im, 0, 0);
+    if (E.hzPutLogo && E.hzPutLogo(c)) wst('Logo mis sur la carte.'); else wst('Le logo ne se pose que sur une corporation.', true);
+  };
+  im.onerror = function () { wst('Image illisible.', true); };
+  im.src = it.url;
+}
+function wireLogo(box) {
+  var nm = $('as-logo-name'); if (nm) { nm.oninput = function () { LOGO.name = nm.value; }; nm.addEventListener('keydown', function (e) { e.stopPropagation(); }); }
+  var tx = $('as-logo-txt'); if (tx) tx.onchange = function () { LOGO.withName = tx.checked; };
+  var go = $('as-logo-go'); if (go) go.onclick = createLogos;
+  box.querySelectorAll('[data-logo]').forEach(function (im) { im.onclick = function () { useLogo(LOGO.items[Number(im.getAttribute('data-logo'))]); }; });
+}
 function wireImages(box) {
+  wireZones(box); wireLogo(box);
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true, 4); };
   var n1 = $('as-img-one'); if (n1) n1.onclick = function () { images(true, 1); };
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false, IMG_LAST_N); };
@@ -851,10 +928,10 @@ function ideas(ct, styles) {
     return l.slice(0, nb);
   });
 }
-function drawOne(key, prompt) {
+function drawOne(key, prompt, size) {
   var model = oaiModel(), q = oaiQuality();
   function go(withQ) {
-    var body = { model: model, prompt: prompt, n: 1, size: artSize() };
+    var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
     if (withQ) body.quality = q;
     return fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { res: res, d: d }; }); });

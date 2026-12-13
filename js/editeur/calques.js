@@ -142,7 +142,7 @@ function applyDefaultPreset(layer, putUnder, srcName) {
         prelude:         {x:75, y:207, w:976, h:250},
         corporation:     {x:75, y:207, w:976, h:250}
       };
-      var gp = gradPresets[currentTemplateName] || gradPresets["green_normal"];
+      var gp = gradPresets[currentTemplateName] || (isHorizTpl(currentTemplateName) ? gradPresets.prelude : gradPresets["green_normal"]);
       caX = gp.x; caY = gp.y; caW = gp.w; caH = gp.h;
     } else {
       caW = caBl.caW; caH = caBl.caH;
@@ -207,7 +207,7 @@ function startTemplate(name) {
   var tplData = megaTemplates[name];
   if (tplData && tplData.layers && tplData.layers[0]) WRAP_CARD_W = tplData.layers[0].width || 826;
   // Détecter si horizontale pour ajuster la Base
-  var isHorizontal = (name === "prelude" || name === "corporation");
+  var isHorizontal = isHorizTpl(name);
   var baseW = isHorizontal ? 1126 : 826;
   var baseH = isHorizontal ? 826 : 1126;
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:baseH, width:baseW, params:"color"});

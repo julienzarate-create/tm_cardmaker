@@ -157,7 +157,9 @@ var I18N = {
       green_xl_text: "🟢 Verte Très grand texte", green_xl_art: "🟢 Verte Très grande image",
       blue_xl_top: "🔵 Bleue Grande zone d’actions", blue_xl_art: "🔵 Bleue Très grande image",
       red_xl_text: "🔴 Rouge Très grand texte", red_xl_art: "🔴 Rouge Très grande image",
-      prelude: "💜 Prélude", corporation: "🏢 Corporation"
+      prelude: "💜 Prélude simple", prelude_effet: "💜 Prélude avec cadre EFFET", prelude_action: "💜 Prélude avec cadre ACTION",
+      prelude_double: "💜 Prélude EFFET + ACTION", corporation: "🏢 Corporation avec EFFET", corporation_action: "🏢 Corporation avec ACTION",
+      corporation_double: "🏢 Corporation EFFET + ACTION"
     },
     // Textes par défaut des calques (dans les templates)
     default_card_name: "NOM DE LA CARTE",
@@ -193,10 +195,13 @@ var DEFAULT_CARD_TEXTS = {
     "Description de carte\nPlusieurs lignes\net elles peuvent être beaucoup, beaucoup plus longues\n'Interligne' contrôle l'espacement entre les lignes",
     "Card description. Multiple lines and they can be much, much, much longer 'V space' controls the spacing between lines",
     "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
-    "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)"
+    "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+    // Lot B : textes d'attente des Préludes et des corporations encore vides.
+    "(Effet immédiat du Prélude.)",
+    "(Vous commencez avec … M€.)"
   ],
   flavor:      ["Flavor text!", "Texte d'ambiance !"],
-  effect_action: ["Effect or Action text!", "Texte d'effet ou d'action !"],
+  effect_action: ["Effect or Action text!", "Texte d'effet ou d'action !", "(Texte de l’effet.)", "(Texte de l’action.)"],
   replace:     ["Replace this text!", "Remplacez ce texte !"]
 };
 

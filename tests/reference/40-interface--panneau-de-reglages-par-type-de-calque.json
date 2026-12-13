@@ -44,7 +44,7 @@
     "presets",
     "",
     "defselect0",
-    "Sélectionner… | First Tag | Second Tag | Third Tag | Small Tag | Prérequis | First (Prel) | Second (Prel) | Third (Prel) | First (Corp) | Second (Corp) | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | First Tag | Second Tag | Third Tag | Small Tag | Prérequis | First (Prel) | Second (Prel) | Third (Prel) | First (Corp) | Second (Corp) | Third (Corp) | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -108,7 +108,7 @@
     "presets",
     "",
     "defselect0",
-    "Sélectionner… | Vertical Card | Horizontal Card | Flavor 1 ligne + PV | Flavor 2 lignes + PV | Chairman | Colon | Delegate | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | Vertical Card | Horizontal Card | Flavor 1 ligne + PV | Flavor 2 lignes + PV | Chairman | Colon | Delegate | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -146,7 +146,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | 1x height | 2x height | 1x width | 1.5x width | 2x width | 2.5x width | 3x width | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | 1x height | 2x height | 1x width | 1.5x width | 2x width | 2.5x width | 3x width | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -184,7 +184,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -264,7 +264,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -382,7 +382,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | 1x height | 2x height | 1x width | 1.5x width | 2x width | 2.5x width | 3x width | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | 1x height | 2x height | 1x width | 1.5x width | 2x width | 2.5x width | 3x width | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -420,7 +420,7 @@
     "presets",
     "",
     "defselect0",
-    "Sélectionner… | MC | Arrow | Asterisk | Slash | Chairman | Colon | Delegate | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | MC | Arrow | Asterisk | Slash | Chairman | Colon | Delegate | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -564,7 +564,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | 1x height | 2x height | 1x width | 1.5x width | 2x width | 2.5x width | 3x width | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | 1x height | 2x height | 1x width | 1.5x width | 2x width | 2.5x width | 3x width | Effect (bg) | Influence | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -702,7 +702,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",
@@ -782,7 +782,7 @@
     "presets",
     "",
     "",
-    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2"
+    "Sélectionner… | Card Cost | Card Name | Prérequis | Description | Flavor Text | FAN MADE | PRELUDE | CORPORATION | EFFECT | Party Leader | Tag Holder 0 | Tag Holder 1 | Tag Holder 2 | Tag Holder 3"
    ],
    [
     "inputx",

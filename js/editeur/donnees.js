@@ -20,7 +20,8 @@ var blockDefaults = {
     {label:"Second (Prel)",x:822, y:67, width:110, height:110},
     {label:"Third (Prel)", x:708, y:67, width:110, height:110},
     {label:"First (Corp)", x:937, y:90, width:110, height:110},
-    {label:"Second (Corp)",x:822, y:90, width:110, height:110}
+    {label:"Second (Corp)",x:822, y:90, width:110, height:110},
+    {label:"Third (Corp)", x:708, y:90, width:110, height:110}
   ],
   templates: [
     {label:"Vertical Card",   x:0, y:0, width:826,  height:1126},
@@ -78,7 +79,8 @@ var blockDefaults = {
     {label:"Party Leader",x:413, y:643, width:77,  height:99},
     {label:"Tag Holder 0",x:969, y:103, width:257, height:89},
     {label:"Tag Holder 1",x:898, y:103, width:257, height:89},
-    {label:"Tag Holder 2",x:794, y:103, width:257, height:89}
+    {label:"Tag Holder 2",x:794, y:103, width:257, height:89},
+    {label:"Tag Holder 3",x:678, y:103, width:452, height:89}
   ],
   parties: [{label:"Party", x:413, y:643, width:187, height:135}],
   production: [
@@ -202,19 +204,42 @@ var megaTemplates = {
     {type:"text",  data:t("default_description"), x:110, y:560, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_flavor"), x:563, y:723, width:600, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"}
   ]},
+  // Lot B, point 62 : le cadre EFFET (ou ACTION) est UN calque « Boîte effet » qui dessine lui-même son bandeau bleu
+  // et son titre en français ; on le déplace et on le redimensionne d'un bloc, son contenu suit.
   corporation: { layers: [
     {type:"base",   color:"#ffffff", height:826, width:1126, params:"color"},
-    {type:"block", iNum:N("misc/corp_tag_holder"), x:937, y:90,  width:257,    height:89,  params:"allimages allpreset", locked:false, _appliedPreset:"Tag Holder 0"},
+    {type:"block", iNum:N("misc/corp_tag_holder"), x:969, y:103,  width:161,    height:89,  params:"allimages allpreset", locked:false, _appliedPreset:"Tag Holder 0"},
     {type:"block", iNum:N("templates/corporation"), x:0,   y:0,   width:1126,   height:826, params:"allimages"},
-    {type:"effect", x:600, y:300, width:400, height:300, params:"allimages allpreset"},
-    {type:"block", iNum:N("misc/effect"), x:631, y:307, width:346,    height:36,  params:"allimages allpreset", locked:false, _appliedPreset:"Effect (bg)"},
-    {type:"text",   data:"E F F E C T",             x:800, y:333, width:1126, height:22, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset", locked:false},
+    {type:"effect", titre:"EFFET", x:596, y:236, width:430, height:300, params:"allimages allpreset"},
     {type:"text",   data:"FAN MADE",                x:198, y:736, width:150,  height:24, color:"#c3c3c3", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",   data:"C O R P O R A T I O N",  x:563, y:109, width:826,  height:24, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",   data:t("default_description"), x:110, y:560, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"text",   data:t("default_flavor"), x:563, y:723, width:600, height:26, color:"#000000", font:"Pagella", style:"italic", weight:"bold", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"}
   ]}
 };
+// Lot B, points 61 et 62 : variantes des cartes horizontales = même cadre (templates/prelude ou templates/corporation),
+// avec 0, 1 ou 2 cadres « Boîte effet » (EFFET / ACTION). La variante se lit sur la carte (cadres présents).
+var HZ_PANELS = {
+  prelude: [], prelude_effet: [{ titre: "EFFET", x: 586, y: 246, width: 440, height: 220 }],
+  prelude_action: [{ titre: "ACTION", x: 586, y: 246, width: 440, height: 220 }],
+  prelude_double: [{ titre: "EFFET", x: 470, y: 246, width: 274, height: 220 }, { titre: "ACTION", x: 752, y: 246, width: 274, height: 220 }],
+  corporation: [{ titre: "EFFET", x: 596, y: 236, width: 430, height: 300 }],
+  corporation_action: [{ titre: "ACTION", x: 596, y: 236, width: 430, height: 300 }],
+  corporation_double: [{ titre: "EFFET", x: 596, y: 196, width: 430, height: 240 }, { titre: "ACTION", x: 596, y: 446, width: 430, height: 240 }]
+};
+function isHorizTpl(name) { return /^(prelude|corporation)/.test(String(name || "")); }
+Object.keys(HZ_PANELS).forEach(function (v) {
+  if (megaTemplates[v]) return;
+  var fam = /^prelude/.test(v) ? "prelude" : "corporation";
+  var out = [];
+  megaTemplates[fam].layers.forEach(function (l) {
+    if (l.type === "effect") return;
+    out.push(JSON.parse(JSON.stringify(l)));
+    if (l.type === "block" && l.iNum === N("templates/" + fam)) HZ_PANELS[v].forEach(function (p) { out.push({ type: "effect", titre: p.titre, x: p.x, y: p.y, width: p.width, height: p.height, params: "allimages allpreset" }); });
+  });
+  megaTemplates[v] = { layers: out };
+});
+
 // Session 6, points 206 et 207 : 6 modèles « extrêmes », copies d'un modèle d'origine dont la zone d'illustration
 // (ou la zone d'actions) a grandi ou rétréci de d pixels. Les calques posés entre « de » et la ligne du texte
 // d'ambiance descendent (ou montent) de d.

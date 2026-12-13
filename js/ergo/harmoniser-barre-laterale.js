@@ -155,7 +155,7 @@ E.autoTemplate = function (upOnly) {
   return true;
 };
 E.harmonize = function (delta) {
-  if (!vertical()) { toast("L’harmonisation automatique marche sur les cartes verticales."); return; }
+  if (!vertical()) { if (hzFam()) E.hzHarmonize(); else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
   // icônes à leur taille officielle dans les zones du haut et du bas les plus petites possibles (illustration la plus grande).
@@ -309,9 +309,9 @@ function buildHarmoBar() {
   b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); });
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
   b("✍️ Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
-  b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); });
+  b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); }).id = "harmo-prev";
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
-  b("▶", "Version suivante de la mise en page (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); });
+  b("▶", "Version suivante de la mise en page (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";
   // Session 5, point 178 : quand une illustration est sélectionnée, − et + la zooment (5 % par clic, en continu si on
   // garde le bouton appuyé) ; sinon ils règlent la taille des icônes comme avant.
   function hold(txt, dir) {
@@ -343,7 +343,9 @@ function updateSidebarForTemplate() {
   updateHarmoLabel();
   var i = idxOf("misc", "corp_tag_holder"), el = i >= 0 ? $("image" + i) : null;
   if (el) el.style.display = vertical() ? "none" : "";
-  var hb = $("harmo-bar"); if (hb) hb.style.display = vertical() && Object.keys(aLayers).length > 1 ? "flex" : "none";
+  var hb = $("harmo-bar"); if (hb) hb.style.display = (vertical() || hzFam()) && Object.keys(aLayers).length > 1 ? "flex" : "none";
+  // Lot B : les versions de mise en page ne concernent que les cartes verticales.
+  ["harmo-prev", "harmo-ver", "harmo-next"].forEach(function (k) { var x = $(k); if (x) x.style.display = vertical() ? "" : "none"; });
 }
 E.updateSidebarForTemplate = updateSidebarForTemplate;
 

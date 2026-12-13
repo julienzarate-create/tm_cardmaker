@@ -179,7 +179,7 @@ function swapTemplate(name) {
   }
 
   // === Mettre à jour la Base pour les dimensions du nouveau format ===
-  var isHoriz = (name === "prelude" || name === "corporation");
+  var isHoriz = isHorizTpl(name);
   var baseLayer = aLayers["dragdropdiv0"];
   if (baseLayer) {
     baseLayer.width  = isHoriz ? 1126 : 826;
@@ -221,7 +221,8 @@ function applyTemplateLocks(templateName, keepUser) {
     green_xl_art: function(lyr) { return _isCardDescription(lyr); }, green_xl_text: function(lyr) { return _isCardDescription(lyr); },
     red_xl_art: function(lyr) { return _isCardDescription(lyr); }, red_xl_text: function(lyr) { return _isCardDescription(lyr); },
     // Prélude : seul Card description déverrouillé
-    prelude:           function(lyr) { return _isCardDescription(lyr); },
+    // Lot B, point 61 : les cadres EFFET / ACTION des Préludes se déplacent et se redimensionnent.
+    prelude:           function(lyr) { return _isCardDescription(lyr) || lyr.type === "effect"; },
     // Bleues : Card description + flèche Action + texte effet/action
     blue_normal:       function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
     blue_big_bottom:   function(lyr) { return _isCardDescription(lyr) || _isActionArrow(lyr) || _isEffectActionText(lyr); },
@@ -232,7 +233,7 @@ function applyTemplateLocks(templateName, keepUser) {
     // Corporation : Card description + Support badge + Boîte d'effets + Effet fond + E F F E C T
     corporation:       function(lyr) { return _isCardDescription(lyr) || _isBlock(lyr, "misc/corp_tag_holder") || lyr.type === "effect" || _isBlock(lyr, "misc/effect") || _isEffectText(lyr); },
   };
-  var rule = unlockRules[templateName] || function() { return false; };
+  var rule = unlockRules[templateName] || (isHorizTpl(templateName) && unlockRules[/^prelude/.test(templateName) ? "prelude" : "corporation"]) || function() { return false; };
   var layerDivs = document.getElementsByClassName("divRec");
   for (var i = 0; i < layerDivs.length; i++) {
     var lid = layerDivs[i].id;

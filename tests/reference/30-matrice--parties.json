@@ -483,19 +483,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -1293,19 +1298,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -2103,19 +2113,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -2913,19 +2928,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -3723,19 +3743,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -4533,19 +4558,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -5343,19 +5373,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -6153,19 +6188,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -6963,19 +7003,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -7773,19 +7818,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -8583,19 +8633,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],
@@ -9393,19 +9448,24 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
+     "_auto": false,
+     "_defH": 115,
+     "_defW": 159,
+     "_hz": "body",
+     "_hzo": 10,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 135,
+     "height": 115,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 80,
-     "y": 300
+     "width": 160,
+     "x": 483,
+     "y": 531
     },
     "description": "",
     "effets": [],

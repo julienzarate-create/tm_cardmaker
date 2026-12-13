@@ -10,7 +10,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejplyetg4",
+     "_rowA": "umxj3ejnuyetg4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19,7 +19,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejplyetg4",
+      "k": "umxj3ejnuyetg4",
       "s": "L"
      },
      "height": 78,
@@ -72,7 +72,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejq66xqjn",
+     "_rowA": "umxj3ejof6xqjn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -81,7 +81,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejq66xqjn",
+      "k": "umxj3ejof6xqjn",
       "s": "R"
      },
      "height": 78,
@@ -329,7 +329,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejqrvd7f5",
+     "_rowA": "umxj3ejp0vd7f5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -338,7 +338,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejqrvd7f5",
+      "k": "umxj3ejp0vd7f5",
       "s": "L"
      },
      "height": 78,
@@ -391,7 +391,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejrckyoux",
+     "_rowA": "umxj3ejplkyoux",
      "_sm": {
       "g": "",
       "n": 1,
@@ -400,7 +400,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejrckyoux",
+      "k": "umxj3ejplkyoux",
       "s": "R"
      },
      "height": 78,
@@ -488,15 +488,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Animal"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -522,7 +518,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -716,7 +712,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ejnuc0tm",
+      "g": "pbmxj3ejm3c0tm",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -774,7 +770,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ejofvs70",
+      "g": "pbmxj3ejmovs70",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -1355,15 +1351,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Construction"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -1389,7 +1381,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -1754,7 +1746,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejvt4nndw",
+     "_rowA": "umxj3ejtv4nndw",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1763,7 +1755,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejvt4nndw",
+      "k": "umxj3ejtv4nndw",
       "s": "L"
      },
      "height": 78,
@@ -1816,7 +1808,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejweza1hl",
+     "_rowA": "umxj3ejugza1hl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -1825,7 +1817,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejweza1hl",
+      "k": "umxj3ejugza1hl",
       "s": "R"
      },
      "height": 78,
@@ -2073,7 +2065,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejwz3pgan",
+     "_rowA": "umxj3ejv13pgan",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2082,7 +2074,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejwz3pgan",
+      "k": "umxj3ejv13pgan",
       "s": "L"
      },
      "height": 78,
@@ -2135,7 +2127,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejxkx6a54",
+     "_rowA": "umxj3ejvmx6a54",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2144,7 +2136,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejxkx6a54",
+      "k": "umxj3ejvmx6a54",
       "s": "R"
      },
      "height": 78,
@@ -2232,15 +2224,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Cité"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -2266,7 +2254,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -2470,7 +2458,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eju2c4c6",
+      "g": "pbmxj3ejs4c4c6",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -2528,7 +2516,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ejunbbd9",
+      "g": "pbmxj3ejspbbd9",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -2631,7 +2619,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiuh5l9e4",
+     "_rowA": "umxj3eitp5l9e4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2640,7 +2628,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiuh5l9e4",
+      "k": "umxj3eitp5l9e4",
       "s": "L"
      },
      "height": 78,
@@ -2693,7 +2681,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiv2tuw8m",
+     "_rowA": "umxj3eiuatuw8m",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2702,7 +2690,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiv2tuw8m",
+      "k": "umxj3eiuatuw8m",
       "s": "R"
      },
      "height": 78,
@@ -2950,7 +2938,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eivngt4q5",
+     "_rowA": "umxj3eiuvgt4q5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2959,7 +2947,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eivngt4q5",
+      "k": "umxj3eiuvgt4q5",
       "s": "L"
      },
      "height": 78,
@@ -3012,7 +3000,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiw826o8v",
+     "_rowA": "umxj3eivg26o8v",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3021,7 +3009,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiw826o8v",
+      "k": "umxj3eivg26o8v",
       "s": "R"
      },
      "height": 78,
@@ -3109,15 +3097,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Terre"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1.002202643171806,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -3143,7 +3127,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -3347,7 +3331,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eisqxyaa",
+      "g": "pbmxj3eiryxyaa",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -3405,7 +3389,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eitbtkny",
+      "g": "pbmxj3eisjtkny",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -3508,7 +3492,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej0ptvmmj",
+     "_rowA": "umxj3eizqtvmmj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3517,7 +3501,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej0ptvmmj",
+      "k": "umxj3eizqtvmmj",
       "s": "L"
      },
      "height": 78,
@@ -3570,7 +3554,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej1aufjtc",
+     "_rowA": "umxj3ej0bufjtc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3579,7 +3563,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej1aufjtc",
+      "k": "umxj3ej0bufjtc",
       "s": "R"
      },
      "height": 78,
@@ -3827,7 +3811,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej1voigwv",
+     "_rowA": "umxj3ej0woigwv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3836,7 +3820,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej1voigwv",
+      "k": "umxj3ej0woigwv",
       "s": "L"
      },
      "height": 78,
@@ -3889,7 +3873,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej2gdpgnd",
+     "_rowA": "umxj3ej1hdpgnd",
      "_sm": {
       "g": "",
       "n": 1,
@@ -3898,7 +3882,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej2gdpgnd",
+      "k": "umxj3ej1hdpgnd",
       "s": "R"
      },
      "height": 78,
@@ -3986,15 +3970,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Événement"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -4224,7 +4204,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eiyy0t3o",
+      "g": "pbmxj3eixz0t3o",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4282,7 +4262,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eizjjcbq",
+      "g": "pbmxj3eiykjcbq",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4385,7 +4365,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekehvqua5",
+     "_rowA": "umxj3ekbyvqua5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4394,7 +4374,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekehvqua5",
+      "k": "umxj3ekbyvqua5",
       "s": "L"
      },
      "height": 78,
@@ -4447,7 +4427,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekf2tes27",
+     "_rowA": "umxj3ekcjtes27",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4456,7 +4436,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekf2tes27",
+      "k": "umxj3ekcjtes27",
       "s": "R"
      },
      "height": 78,
@@ -4704,7 +4684,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekfnp3j4l",
+     "_rowA": "umxj3ekd4p3j4l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4713,7 +4693,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekfnp3j4l",
+      "k": "umxj3ekd4p3j4l",
       "s": "L"
      },
      "height": 78,
@@ -4766,7 +4746,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekg8u7ymp",
+     "_rowA": "umxj3ekdpu7ymp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4775,7 +4755,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekg8u7ymp",
+      "k": "umxj3ekdpu7ymp",
       "s": "R"
      },
      "height": 78,
@@ -4863,15 +4843,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Galactique"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -4897,7 +4873,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -5101,7 +5077,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekcq86kx",
+      "g": "pbmxj3eka786kx",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -5159,7 +5135,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekdbozsh",
+      "g": "pbmxj3ekasozsh",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -5262,7 +5238,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekkp4jo75",
+     "_rowA": "umxj3ekhz4jo75",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5271,7 +5247,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekkp4jo75",
+      "k": "umxj3ekhz4jo75",
       "s": "L"
      },
      "height": 78,
@@ -5324,7 +5300,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eklajfliq",
+     "_rowA": "umxj3ekikjfliq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5333,7 +5309,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eklajfliq",
+      "k": "umxj3ekikjfliq",
       "s": "R"
      },
      "height": 78,
@@ -5581,7 +5557,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eklvngkf4",
+     "_rowA": "umxj3ekj5ngkf4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5590,7 +5566,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eklvngkf4",
+      "k": "umxj3ekj5ngkf4",
       "s": "L"
      },
      "height": 78,
@@ -5643,7 +5619,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekmgzk7re",
+     "_rowA": "umxj3ekjqzk7re",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5652,7 +5628,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekmgzk7re",
+      "k": "umxj3ekjqzk7re",
       "s": "R"
      },
      "height": 78,
@@ -5740,15 +5716,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Infrastructure"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1.0067567567567568,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -5774,7 +5746,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -5978,7 +5950,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekiyegiy",
+      "g": "pbmxj3ekg8egiy",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6036,7 +6008,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekjj5ihp",
+      "g": "pbmxj3ekgt5ihp",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6139,7 +6111,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej6xplxgp",
+     "_rowA": "umxj3ej5rplxgp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6148,7 +6120,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej6xplxgp",
+      "k": "umxj3ej5rplxgp",
       "s": "L"
      },
      "height": 78,
@@ -6201,7 +6173,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej7ipvbuf",
+     "_rowA": "umxj3ej6cpvbuf",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6210,7 +6182,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej7ipvbuf",
+      "k": "umxj3ej6cpvbuf",
       "s": "R"
      },
      "height": 78,
@@ -6458,7 +6430,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej83zneun",
+     "_rowA": "umxj3ej6xzneun",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6467,7 +6439,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej83zneun",
+      "k": "umxj3ej6xzneun",
       "s": "L"
      },
      "height": 78,
@@ -6520,7 +6492,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ej8og6vo2",
+     "_rowA": "umxj3ej7ig6vo2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -6529,7 +6501,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ej8og6vo2",
+      "k": "umxj3ej7ig6vo2",
       "s": "R"
      },
      "height": 78,
@@ -6617,15 +6589,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Jovien"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -6651,7 +6619,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 8,
@@ -6855,7 +6823,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ej56l30e",
+      "g": "pbmxj3ej40l30e",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -6913,7 +6881,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ej5rp2j3",
+      "g": "pbmxj3ej4lp2j3",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7016,7 +6984,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekqxfhmex",
+     "_rowA": "umxj3eko0fhmex",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7025,7 +6993,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekqxfhmex",
+      "k": "umxj3eko0fhmex",
       "s": "L"
      },
      "height": 78,
@@ -7078,7 +7046,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekri1n0p2",
+     "_rowA": "umxj3ekol1n0p2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7087,7 +7055,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekri1n0p2",
+      "k": "umxj3ekol1n0p2",
       "s": "R"
      },
      "height": 78,
@@ -7335,7 +7303,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eks32s4ae",
+     "_rowA": "umxj3ekp62s4ae",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7344,7 +7312,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eks32s4ae",
+      "k": "umxj3ekp62s4ae",
       "s": "L"
      },
      "height": 78,
@@ -7397,7 +7365,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eksotq50r",
+     "_rowA": "umxj3ekprtq50r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7406,7 +7374,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eksotq50r",
+      "k": "umxj3ekprtq50r",
       "s": "R"
      },
      "height": 78,
@@ -7494,15 +7462,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Mars"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -7528,7 +7492,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -7732,7 +7696,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekp6fc1p",
+      "g": "pbmxj3ekm9fc1p",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7790,7 +7754,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekprqw5r",
+      "g": "pbmxj3ekmuqw5r",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -7893,7 +7857,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el3d742ar",
+     "_rowA": "umxj3el02742ar",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7902,7 +7866,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el3d742ar",
+      "k": "umxj3el02742ar",
       "s": "L"
      },
      "height": 78,
@@ -7955,7 +7919,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el3ybdkmh",
+     "_rowA": "umxj3el0nbdkmh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -7964,7 +7928,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el3ybdkmh",
+      "k": "umxj3el0nbdkmh",
       "s": "R"
      },
      "height": 78,
@@ -8212,7 +8176,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el4jj2x9r",
+     "_rowA": "umxj3el18j2x9r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8221,7 +8185,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el4jj2x9r",
+      "k": "umxj3el18j2x9r",
       "s": "L"
      },
      "height": 78,
@@ -8274,7 +8238,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el549i9mm",
+     "_rowA": "umxj3el1t9i9mm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8283,7 +8247,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el549i9mm",
+      "k": "umxj3el1t9i9mm",
       "s": "R"
      },
      "height": 78,
@@ -8371,15 +8335,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Mercure"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -8405,7 +8365,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -8609,7 +8569,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3el1mu9vw",
+      "g": "pbmxj3ekybu9vw",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -8667,7 +8627,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3el27ww8r",
+      "g": "pbmxj3ekywww8r",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -8770,7 +8730,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejjd7rmx7",
+     "_rowA": "umxj3ejht7rmx7",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8779,7 +8739,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejjd7rmx7",
+      "k": "umxj3ejht7rmx7",
       "s": "L"
      },
      "height": 78,
@@ -8832,7 +8792,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejjy9sl7f",
+     "_rowA": "umxj3ejie9sl7f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -8841,7 +8801,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejjy9sl7f",
+      "k": "umxj3ejie9sl7f",
       "s": "R"
      },
      "height": 78,
@@ -9089,7 +9049,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejkj0oqf1",
+     "_rowA": "umxj3ejiz0oqf1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9098,7 +9058,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejkj0oqf1",
+      "k": "umxj3ejiz0oqf1",
       "s": "L"
      },
      "height": 78,
@@ -9151,7 +9111,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejl4a091y",
+     "_rowA": "umxj3ejjka091y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9160,7 +9120,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejl4a091y",
+      "k": "umxj3ejjka091y",
       "s": "R"
      },
      "height": 78,
@@ -9248,15 +9208,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Microbe"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -9282,7 +9238,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -9476,7 +9432,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ejhmsyth",
+      "g": "pbmxj3ejg2syth",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9534,7 +9490,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eji7e0od",
+      "g": "pbmxj3ejgne0od",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9637,7 +9593,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekx562kl9",
+     "_rowA": "umxj3eku162kl9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9646,7 +9602,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekx562kl9",
+      "k": "umxj3eku162kl9",
       "s": "L"
      },
      "height": 78,
@@ -9699,7 +9655,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekxqdx0z5",
+     "_rowA": "umxj3ekumdx0z5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9708,7 +9664,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekxqdx0z5",
+      "k": "umxj3ekumdx0z5",
       "s": "R"
      },
      "height": 78,
@@ -9956,7 +9912,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekyba6zol",
+     "_rowA": "umxj3ekv7a6zol",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9965,7 +9921,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekyba6zol",
+      "k": "umxj3ekv7a6zol",
       "s": "L"
      },
      "height": 78,
@@ -10018,7 +9974,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ekywhmw9i",
+     "_rowA": "umxj3ekvshmw9i",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10027,7 +9983,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ekywhmw9i",
+      "k": "umxj3ekvshmw9i",
       "s": "R"
      },
      "height": 78,
@@ -10115,15 +10071,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Lune"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -10149,7 +10101,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -10353,7 +10305,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekvez8fo",
+      "g": "pbmxj3eksaz8fo",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10411,7 +10363,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ekvzssew",
+      "g": "pbmxj3eksvssew",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10514,7 +10466,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elm18h3lc",
+     "_rowA": "umxj3eli58h3lc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10523,7 +10475,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elm18h3lc",
+      "k": "umxj3eli58h3lc",
       "s": "L"
      },
      "height": 78,
@@ -10576,7 +10528,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elmmx5e4x",
+     "_rowA": "umxj3eliqx5e4x",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10585,7 +10537,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elmmx5e4x",
+      "k": "umxj3eliqx5e4x",
       "s": "R"
      },
      "height": 78,
@@ -10833,7 +10785,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eln7y74ix",
+     "_rowA": "umxj3eljby74ix",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10842,7 +10794,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eln7y74ix",
+      "k": "umxj3eljby74ix",
       "s": "L"
      },
      "height": 78,
@@ -10895,7 +10847,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elnskkha1",
+     "_rowA": "umxj3eljwkkha1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10904,7 +10856,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elnskkha1",
+      "k": "umxj3eljwkkha1",
       "s": "R"
      },
      "height": 78,
@@ -10992,15 +10944,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "différent"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -11026,7 +10974,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 7,
      "zeros": []
     },
     "nbCalques": 8,
@@ -11230,7 +11178,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3elkaf257",
+      "g": "pbmxj3elgef257",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -11288,7 +11236,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3elkvxp1p",
+      "g": "pbmxj3elgzxp1p",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -11391,7 +11339,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elftjwezi",
+     "_rowA": "umxj3elc4jwezi",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11400,7 +11348,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elftjwezi",
+      "k": "umxj3elc4jwezi",
       "s": "L"
      },
      "height": 78,
@@ -11453,7 +11401,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elgelq7la",
+     "_rowA": "umxj3elcplq7la",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11462,7 +11410,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elgelq7la",
+      "k": "umxj3elcplq7la",
       "s": "R"
      },
      "height": 78,
@@ -11710,7 +11658,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elgz8chp5",
+     "_rowA": "umxj3elda8chp5",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11719,7 +11667,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elgz8chp5",
+      "k": "umxj3elda8chp5",
       "s": "L"
      },
      "height": 78,
@@ -11772,7 +11720,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elhkdo9g8",
+     "_rowA": "umxj3eldvdo9g8",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11781,7 +11729,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elhkdo9g8",
+      "k": "umxj3eldvdo9g8",
       "s": "R"
      },
      "height": 78,
@@ -11869,15 +11817,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Planète"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -11903,7 +11847,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -12107,7 +12051,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ele2ld5q",
+      "g": "pbmxj3eladld5q",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -12165,7 +12109,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3elenp859",
+      "g": "pbmxj3elayp859",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -12268,7 +12212,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejd5g3swa",
+     "_rowA": "umxj3ejbsg3swa",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12277,7 +12221,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejd5g3swa",
+      "k": "umxj3ejbsg3swa",
       "s": "L"
      },
      "height": 78,
@@ -12330,7 +12274,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejdq4kld3",
+     "_rowA": "umxj3ejcd4kld3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12339,7 +12283,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejdq4kld3",
+      "k": "umxj3ejcd4kld3",
       "s": "R"
      },
      "height": 78,
@@ -12587,7 +12531,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejebrobhs",
+     "_rowA": "umxj3ejcyrobhs",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12596,7 +12540,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejebrobhs",
+      "k": "umxj3ejcyrobhs",
       "s": "L"
      },
      "height": 78,
@@ -12649,7 +12593,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ejewldgme",
+     "_rowA": "umxj3ejdjldgme",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12658,7 +12602,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ejewldgme",
+      "k": "umxj3ejdjldgme",
       "s": "R"
      },
      "height": 78,
@@ -12746,15 +12690,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Plante"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -12780,7 +12720,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -12984,7 +12924,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ejbe3iwu",
+      "g": "pbmxj3eja13iwu",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13042,7 +12982,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ejbz6wb0",
+      "g": "pbmxj3ejam6wb0",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13145,7 +13085,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eio9jtgin",
+     "_rowA": "umxj3einojtgin",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13154,7 +13094,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eio9jtgin",
+      "k": "umxj3einojtgin",
       "s": "L"
      },
      "height": 78,
@@ -13207,7 +13147,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiou6hy6h",
+     "_rowA": "umxj3eio96hy6h",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13216,7 +13156,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiou6hy6h",
+      "k": "umxj3eio96hy6h",
       "s": "R"
      },
      "height": 78,
@@ -13464,7 +13404,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eipfjswsd",
+     "_rowA": "umxj3eioujswsd",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13473,7 +13413,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eipfjswsd",
+      "k": "umxj3eioujswsd",
       "s": "L"
      },
      "height": 78,
@@ -13526,7 +13466,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiq09bmcr",
+     "_rowA": "umxj3eipf9bmcr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13535,7 +13475,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiq09bmcr",
+      "k": "umxj3eipf9bmcr",
       "s": "R"
      },
      "height": 78,
@@ -13623,15 +13563,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Énergie"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -13657,7 +13593,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -13861,7 +13797,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eimixa82",
+      "g": "pbmxj3eilxxa82",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13919,7 +13855,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ein3w0r2",
+      "g": "pbmxj3eimiw0r2",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -14022,7 +13958,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3el9lnbs5s",
+     "_rowA": "umxj3el63nbs5s",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14031,7 +13967,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3el9lnbs5s",
+      "k": "umxj3el63nbs5s",
       "s": "L"
      },
      "height": 78,
@@ -14084,7 +14020,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ela6d77vt",
+     "_rowA": "umxj3el6od77vt",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14093,7 +14029,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ela6d77vt",
+      "k": "umxj3el6od77vt",
       "s": "R"
      },
      "height": 78,
@@ -14341,7 +14277,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elarh2tt9",
+     "_rowA": "umxj3el79h2tt9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14350,7 +14286,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elarh2tt9",
+      "k": "umxj3el79h2tt9",
       "s": "L"
      },
      "height": 78,
@@ -14403,7 +14339,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3elbc9697y",
+     "_rowA": "umxj3el7u9697y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14412,7 +14348,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3elbc9697y",
+      "k": "umxj3el7u9697y",
       "s": "R"
      },
      "height": 78,
@@ -14500,15 +14436,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Radioactif"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -14534,7 +14466,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -14738,7 +14670,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3el7uejem",
+      "g": "pbmxj3el4cejem",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -14796,7 +14728,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3el8f0g3w",
+      "g": "pbmxj3el4x0g3w",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -14899,7 +14831,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eii1lh0w6",
+     "_rowA": "umxj3eihnlh0w6",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14908,7 +14840,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eii1lh0w6",
+      "k": "umxj3eihnlh0w6",
       "s": "L"
      },
      "height": 78,
@@ -14961,7 +14893,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiim39m1e",
+     "_rowA": "umxj3eii839m1e",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14970,7 +14902,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiim39m1e",
+      "k": "umxj3eii839m1e",
       "s": "R"
      },
      "height": 78,
@@ -15218,7 +15150,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eij751pmm",
+     "_rowA": "umxj3eiit51pmm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15227,7 +15159,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eij751pmm",
+      "k": "umxj3eiit51pmm",
       "s": "L"
      },
      "height": 78,
@@ -15280,7 +15212,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eijsy7bbg",
+     "_rowA": "umxj3eijey7bbg",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15289,7 +15221,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eijsy7bbg",
+      "k": "umxj3eijey7bbg",
       "s": "R"
      },
      "height": 78,
@@ -15377,15 +15309,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Science"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -15411,7 +15339,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 5,
      "zeros": []
     },
     "nbCalques": 8,
@@ -15605,7 +15533,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eigan417",
+      "g": "pbmxj3eifwn417",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -15663,7 +15591,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eigvv0g3",
+      "g": "pbmxj3eighv0g3",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -15766,7 +15694,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eibtvggnh",
+     "_rowA": "umxj3eibmvggnh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15775,7 +15703,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eibtvggnh",
+      "k": "umxj3eibmvggnh",
       "s": "L"
      },
      "height": 78,
@@ -15828,7 +15756,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eicezt1nn",
+     "_rowA": "umxj3eic7zt1nn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15837,7 +15765,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eicezt1nn",
+      "k": "umxj3eic7zt1nn",
       "s": "R"
      },
      "height": 78,
@@ -16085,7 +16013,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eiczupr0y",
+     "_rowA": "umxj3eicsupr0y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16094,7 +16022,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eiczupr0y",
+      "k": "umxj3eicsupr0y",
       "s": "L"
      },
      "height": 78,
@@ -16147,7 +16075,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eidkhzkx0",
+     "_rowA": "umxj3eiddhzkx0",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16156,7 +16084,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eidkhzkx0",
+      "k": "umxj3eiddhzkx0",
       "s": "R"
      },
      "height": 78,
@@ -16244,15 +16172,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Espace"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -16278,7 +16202,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -16482,7 +16406,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eia2g3oc",
+      "g": "pbmxj3ei9vg3oc",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16540,7 +16464,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3eian49iv",
+      "g": "pbmxj3eiag49iv",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16643,7 +16567,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek21pk8kl",
+     "_rowA": "umxj3ejzwpk8kl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16652,7 +16576,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek21pk8kl",
+      "k": "umxj3ejzwpk8kl",
       "s": "L"
      },
      "height": 78,
@@ -16705,7 +16629,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek2mb1fqr",
+     "_rowA": "umxj3ek0hb1fqr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16714,7 +16638,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek2mb1fqr",
+      "k": "umxj3ek0hb1fqr",
       "s": "R"
      },
      "height": 78,
@@ -16962,7 +16886,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek3749p2y",
+     "_rowA": "umxj3ek1249p2y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16971,7 +16895,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek3749p2y",
+      "k": "umxj3ek1249p2y",
       "s": "L"
      },
      "height": 78,
@@ -17024,7 +16948,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek3sibysq",
+     "_rowA": "umxj3ek1nibysq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17033,7 +16957,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek3sibysq",
+      "k": "umxj3ek1nibysq",
       "s": "R"
      },
      "height": 78,
@@ -17121,15 +17045,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Vénus"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -17155,7 +17075,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 8,
@@ -17359,7 +17279,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ek0at08d",
+      "g": "pbmxj3ejy5t08d",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -17417,7 +17337,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ek0vfl40",
+      "g": "pbmxj3ejyqfl40",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -17520,7 +17440,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek89lqwnv",
+     "_rowA": "umxj3ek5xlqwnv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17529,7 +17449,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek89lqwnv",
+      "k": "umxj3ek5xlqwnv",
       "s": "L"
      },
      "height": 78,
@@ -17582,7 +17502,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek8up4dp4",
+     "_rowA": "umxj3ek6ip4dp4",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17591,7 +17511,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek8up4dp4",
+      "k": "umxj3ek6ip4dp4",
       "s": "R"
      },
      "height": 78,
@@ -17839,7 +17759,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3ek9fhnx5t",
+     "_rowA": "umxj3ek73hnx5t",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17848,7 +17768,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3ek9fhnx5t",
+      "k": "umxj3ek73hnx5t",
       "s": "L"
      },
      "height": 78,
@@ -17901,7 +17821,7 @@
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
-     "_rowA": "umxj3eka07jqk6",
+     "_rowA": "umxj3ek7o7jqk6",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17910,7 +17830,7 @@
      "_tagSrc": true,
      "_top": true,
      "_zone": {
-      "k": "umxj3eka07jqk6",
+      "k": "umxj3ek7o7jqk6",
       "s": "R"
      },
      "height": 78,
@@ -17998,15 +17918,11 @@
     "prerequisTexte": null
    },
    "horizontale": {
-    "badges": [],
+    "badges": [
+     "Joker"
+    ],
     "calque": {
-     "_appliedPreset": "First (Prel)",
-     "_ar": 1,
-     "_sm": {
-      "g": "",
-      "n": 1,
-      "row": "pos"
-     },
+     "_appliedPreset": "First Tag",
      "_tagSrc": true,
      "height": 110,
      "name": "",
@@ -18032,7 +17948,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 7,
      "zeros": []
     },
     "nbCalques": 8,
@@ -18236,7 +18152,7 @@
      "_rx": 57,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ek6i4848",
+      "g": "pbmxj3ek464848",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -18294,7 +18210,7 @@
      "_rx": 101,
      "_ry": 24,
      "_sm": {
-      "g": "pbmxj3ek738rm4",
+      "g": "pbmxj3ek4r8rm4",
       "n": 1,
       "neg": false,
       "ov": true,

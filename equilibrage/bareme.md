@@ -179,13 +179,20 @@ Verdict : écart de 1 M€ ou moins = équilibrée ; 2 à 3 = un peu chère ou u
 
 ## 5. Préludes
 
-Valeur totale visée : **23 M€**. Équilibré de 21 à 28, un peu faible ou fort au-delà, faible sous 18, trop fort au-dessus de 30.
+Valeur totale visée : **23 M€** (médiane des Préludes officiels). Décisions de Julien, 13 décembre 2026 (lot B, point 60) :
+
+- **Sur un Prélude, 1 PV vaut 2,5 M€** (le PV d'un tout début de partie vaut peu). Cela vaut pour les PV imprimés et pour la part PV d'un NT ou d'un cran de paramètre global (température, oxygène, Vénus, océan, forêt) : un NT ou un cran vaut 10 − 5 + 2,5 = **7,5 M€**.
+- **Fourchette : 18 à 28 M€** (mesurée sur 45 Préludes officiels avec le PV à 2,5 : 10 % sous 17,5, médiane 23, 10 % au-dessus de 28).
+- Verdict : moins de 18 = « Prélude beaucoup trop faible » (grosse alerte rouge) ; 18 à 20 = un peu faible ; 21 à 25 = équilibré ; 23 pile = « Équilibre parfait » ; 26 à 28 = un peu fort ; plus de 28 = « Prélude beaucoup trop fort » (grosse alerte rouge).
+- Effet ou action d'un Prélude (cadres EFFET / ACTION) : gain par utilisation × 8 utilisations (toute la partie), curseur pour tester.
+- Pas de réduction de prérequis (aucun Prélude officiel n'en a).
 
 ## 6. Corporations
 
-Valeur totale visée : **60 M€** = M€ de départ + ressources + productions + badges + effet (gain × utilisations, avec le curseur).
-Équilibrée de 55 à 65.
-Le site affiche la valeur que l'effet doit avoir pour atteindre 60 M€, et le nombre d'utilisations pour y arriver.
+Valeur totale visée : **65 M€, tout compris** (Merger : prélude 23 + 42 payés) = M€ de départ + ressources + productions + badges + effet ou action (gain × 8 utilisations, curseur pour tester).
+Le détail s'affiche en deux sous-totaux : « départ » puis « effet / action ».
+Équilibrée de 60 à 70 ; un peu forte ou faible jusqu'à ±10 ; trop forte ou trop faible au-delà.
+Le site affiche la valeur que l'effet doit avoir pour atteindre 65 M€, et le nombre d'utilisations pour y arriver.
 
 ## Sources
 
