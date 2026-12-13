@@ -361,7 +361,7 @@ E.layoutTopRows = function () {
         if (l.type === "production") { if (l._H !== H) { l._H = H; arrangeProd(l); } }
         else if (l._gW && l._gH) { l.height = l._gH; l.width = l._sm ? smartWidth(l) : l._gW; }   // taille réglée à la main (point 217)
         else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
-        else if (isBarG(l)) { l.height = Math.round(H * 0.75); l.width = Math.max(4, Math.round(l.height * 17 / 69)); }
+        else if (isBarG(l)) { l.height = Math.round(H); l.width = Math.max(4, Math.round(l.height * SLASH_AR)); }
         else if (cat(l) === "tiles") { ensureSm(l); l.height = topTileH(l, H); l.width = smartWidth(l); }
         // Session 7, point 222 : chaque icône garde ses proportions officielles par rapport à une ressource
         // (carte et NT 1,33 ×, oxygène et température 1,53 ×, Vénus 1,33 ×, parti 1,47 ×…), comme dans le corps de la carte.
@@ -456,7 +456,7 @@ E.layoutTopRows = function () {
       if (t2._frame) { fitFrame(t2); return; }   // encadré réglé à la main : limite stricte, le texte coule dedans (point 58)
       var next = rows[i + 1], limit = stack ? bt[1] - 4 : next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
-      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = "center"; t2.x = 413; t2.width = TEXT_W; delete t2._flow;
+      t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = alignFor(t2, false); t2.width = TEXT_W; t2.x = t2.justify === "left" ? 413 - TEXT_W / 2 : t2.justify === "right" ? 413 + TEXT_W / 2 : 413; delete t2._flow;
       var top = rowBottom + 6;
       t2.y = Math.round(top + t2.height * 0.75);
       var b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2);

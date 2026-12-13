@@ -108,8 +108,16 @@ function itemsValue(list) { return list.reduce(function (s, it) { return s + (it
 // Toujours cette valeur, même avec un prérequis de badges (le prérequis baisse seulement le prix).
 var TAG_COUNT = { earth: 2.5, space: 2.5, microbe: 2.5, power: 3, venus: 3.5, building: 5, plant: 1.5, jovian: 2.5 };
 var TAG_COUNT_OTHER = 3;
-function perCountInfo(per) {
+// Point 7 (13 décembre, validé par Julien) : nombre conseillé pour « par tuile », mesuré sur les cartes officielles
+// (Économies d'énergie, Zeppelins : 2,4 cités ; Serres, gain immédiat : 3,5 ; Quantum Communications… : 2 colonies) ;
+// océan et forêt (aucune carte officielle) : 2,5 et 3. Réglable par pas de 0,5 avec « ↺ conseillé ».
+var TILE_COUNT = { city: [2.5, 3.5], colony: [2, 2], colony_tile: [2, 2], ocean: [2.5, 2.5], greenery: [3, 3], greenery_no_O2: [3, 3] };
+function perCountInfo(per, instant) {
   var p0 = per[0], k = Math.max(1, nOf(p0)), red = per.some(function (l) { return l.obg; });
+  if (cat(p0) === "tiles" && TILE_COUNT[src(p0)]) {
+    var tc = TILE_COUNT[src(p0)][instant ? 1 : 0];
+    return { n: Math.max(0.5, Math.round(tc / k * 2) / 2), why: (src(p0) === "ocean" || /^greenery/.test(src(p0)) ? "valeur choisie (aucune carte officielle)" : "mesuré sur les cartes officielles") + (instant && src(p0) === "city" ? ", gain immédiat" : "") + (k > 1 ? ", par groupe de " + k : "") };
+  }
   if (cat(p0) === "tags") {
     var t = src(p0), base = TAG_COUNT[t] !== undefined ? TAG_COUNT[t] : TAG_COUNT_OTHER, why = TAG_COUNT[t] !== undefined ? "mesuré sur les cartes officielles" : "badge non mesuré : 3 par défaut";
     // Badges de tous les joueurs : le double (Jovien : déjà mesuré tous joueurs, Galilean Waystation).
@@ -119,7 +127,7 @@ function perCountInfo(per) {
   }
   return { n: Math.max(1, Math.round((red ? 6 : 3) / k)), why: "estimation par défaut" };
 }
-function perCountDefault(per) { return perCountInfo(per).n; }
+function perCountDefault(per, instant) { return perCountInfo(per, instant).n; }
 function perLabel(per) { return perPhrase(per); }
 E.balanceInput = function () {
   _balB = null;
@@ -175,19 +183,20 @@ E.balanceInput = function () {
     // Toutes les icônes avant le « / » comptent (3 plantes séparées = 3 plantes par badge, point 87).
     var its = []; left.forEach(function (l) { its = its.concat(balItems(l, ctx)); });
     var lab = mergeSame(left).map(function (e) { return e.n > 1 && RES_FR[src(e.l)] ? qty(e.n, src(e.l)) : balItems(e.l, ctx).map(function (it) { return it.label; }).join(", "); }).join(", ");
-    scal.push({ items: its, per: per, label: lab + perLabel(per) });
+    scal.push({ items: its, per: per, label: lab + perLabel(per), instant: !its.some(function (it) { return /^prod_/.test(it.key); }) });
     skip = skip.concat(per, left);
   });
   list = list.filter(function (l) { return skip.indexOf(l) < 0; });
   // Production « par badge » dans une boîte (Advanced Power Grid…).
+  // Point 7 (13 décembre) : tout ce qui suit le « / » compte (badge, tuile Cité / Océan / Forêt, colonie…), pas seulement les badges.
   list.forEach(function (l) {
     if (l.type !== "production") return;
     ["pos", "neg"].forEach(function (row) {
-      var tg = members(l).map(L).filter(function (m) { return cat(m) === "tags" && (m._sm.row === "neg" ? "neg" : "pos") === row; });
+      var tg = members(l).map(L).filter(function (m) { return perItem(m) && (m._sm.row === "neg" ? "neg" : "pos") === row; });
       if (!tg.length) return;
       var per = perSet(l, row);
       scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
-        per: tg, label: "production" + tagPerPhrase(tg) });
+        per: tg, label: "production" + perPhrase(tg) });
       l._balSkip = (l._balSkip || []).concat(per.map(idOf));
     });
   });
@@ -212,8 +221,9 @@ E.balanceInput = function () {
   // Gains « par … » : le premier devient la mise à l'échelle du barème, les autres sont comptés avec leur estimation.
   if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit, unitName: r.vpPer.unitName, count: r.vpPer.count, why: r.vpPer.why });
   scal.forEach(function (sc, i) {
-    var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = sc.count !== undefined ? sc.count : perCountDefault(sc.per);
-    if (!r.scaling) r.scaling = { label: sc.label, unit: sc.unitName || perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf), why: sc.why || perCountInfo(sc.per).why };
+    var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = sc.count !== undefined ? sc.count : perCountDefault(sc.per, sc.instant);
+    if (!r.scaling) r.scaling = { label: sc.label, unit: sc.unitName || perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf), why: sc.why || perCountInfo(sc.per, sc.instant).why,
+      vp: sc.items.length === 1 && sc.items[0].key === "vp" };
     else r.items.push({ key: "other", qty: 1, label: sc.label, estimate: pu * cnt, id: idOf(sc.per[0]) });
     if (sc.items.some(function (it) { return it.key === "other"; })) r.items.push({ key: "other", qty: 0, label: sc.label + " (élément hors barème)" });
   });
@@ -277,9 +287,10 @@ E.balanceInput = function () {
   }
   return { r: r, notes: notes };
 };
+var TILE_UNIT = { city: "cités", colony: "colonies", colony_tile: "colonies", ocean: "océans", greenery: "forêts", greenery_no_O2: "forêts" };
 function perUnitName(per) {
   var p = per[0], c = cat(p), k = nOf(p);
-  var w = c === "tags" ? "badges " + tagName(src(p)) : c === "tiles" ? "tuiles" : c === "VPs" ? "" : (RES_FR[src(p)] || [src(p), src(p)])[1];
+  var w = c === "tags" ? "badges " + tagName(src(p)) : c === "tiles" ? (TILE_UNIT[src(p)] || "tuiles") : c === "VPs" ? "" : (RES_FR[src(p)] || [src(p), src(p)])[1];
   return (k > 1 ? "groupes de " + k + " " : "") + w;
 }
 // Petits outils pour le panneau d'aide (lot 7).
@@ -310,6 +321,7 @@ E.replaceForBalance = function (id, key) {
 E.vpLayerId = function () { var v = vpLayer(); return v ? idOf(v) : null; };
 E.applyCost = function (n) {
   var ro = roles(); if (!ro.cost) return false;
+  var b0 = aLayers.dragdropdiv0; if (b0 && b0._autoCost) { b0._autoCost = false; delete b0._autoLast; }   // coût choisi à la main : « Auto » se décoche (point 10)
   L(ro.cost).data = String(Math.max(0, Math.round(n)));
   drawProject(); saveToHistory(); return true;
 };

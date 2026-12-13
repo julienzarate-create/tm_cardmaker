@@ -11,14 +11,14 @@
        "content": [
         {
          "source": {
-          "data": "(image 103140 car., sha256 a70a0b8a6aea91e1)",
+          "data": "(image 103288 car., sha256 3acc542ac5e45c40)",
           "media_type": "image/jpeg",
           "type": "base64"
          },
          "type": "image"
         },
         {
-         "text": "Invente une nouvelle carte.\nCARTE EN COURS (éléments BLOQUÉS) :\nModèle de carte choisi : green_normal\nCarte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/green_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60 [case de prérequis vide par défaut : NON bloquée]\n- Texte « 10 » à x=118, y=147 (taille 66) [10 est le coût par défaut du site : NON bloqué]\n- Texte « SERRE » à x=413, y=214 (taille 46)\n- Texte « FAN MADE » à x=413, y=612 (taille 24) [texte par défaut du site : NON bloqué, à remplacer]\n- Texte « (Gagnez 1 plante.) » à x=414, y=791 (taille 27)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 26) [texte par défaut du site : NON bloqué, à remplacer]\n- Icône resources/plant à x=375, y=679, 78×78, quantité 1\n- Icône tags/plant à x=642, y=67, 110×110, quantité 1\nContraintes :\n- Type : celui de la carte en cours\n- Badges : au choix\n- Extension : au choix (toutes les extensions sont permises)\nGraine de variété : 252345",
+         "text": "Invente une nouvelle carte.\nCARTE EN COURS (éléments BLOQUÉS) :\nModèle de carte choisi : green_normal\nCarte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/green_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60 [case de prérequis vide par défaut : NON bloquée]\n- Texte « 10 » à x=118, y=147 (taille 66) [10 est le coût par défaut du site : NON bloqué]\n- Texte « SERRE » à x=413, y=214 (taille 46)\n- Texte « FAN MADE » à x=413, y=612 (taille 24) [texte par défaut du site : NON bloqué, à remplacer]\n- Texte « (Gagnez 1 plante.) » à x=182, y=724 (taille 27)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 26) [texte par défaut du site : NON bloqué, à remplacer]\n- Icône resources/plant à x=82, y=679, 78×78, quantité 1\n- Icône tags/plant à x=642, y=67, 110×110, quantité 1\nContraintes :\n- Type : celui de la carte en cours\n- Badges : au choix\n- Extension : au choix (toutes les extensions sont permises)\nGraine de variété : 252345",
          "type": "text"
         }
        ],

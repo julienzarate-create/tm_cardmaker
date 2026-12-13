@@ -222,7 +222,7 @@
       "_appliedPreset": "TR",
       "_ar": 1.351010101010101,
       "_auto": true,
-      "_ax": 100,
+      "_ax": 112,
       "_ay": 771,
       "_defH": 105,
       "_defW": 141,
@@ -243,7 +243,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 237,
-      "x": 100,
+      "x": 112,
       "y": 771
      },
      "id": "dragdropdiv11",
@@ -254,7 +254,7 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 357,
+      "_ax": 369,
       "_ay": 765,
       "_defH": 120,
       "_defW": 36,
@@ -273,7 +273,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 357,
+      "x": 369,
       "y": 765
      },
      "id": "dragdropdiv12",
@@ -283,7 +283,7 @@
      "calque": {
       "_appliedPreset": null,
       "_auto": true,
-      "_ax": 406,
+      "_ax": 418,
       "_ay": 797,
       "_defH": 41,
       "_defW": 66,
@@ -295,7 +295,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 53,
-      "x": 406,
+      "x": 418,
       "y": 797
      },
      "id": "dragdropdiv15",
@@ -304,15 +304,15 @@
     {
      "calque": {
       "_H": 62,
-      "_ah": 84,
+      "_ah": 95,
       "_auto": true,
-      "_aw": 99,
-      "_ax": 479,
-      "_ay": 771,
+      "_aw": 87,
+      "_ax": 491,
+      "_ay": 766,
       "_deco": [],
       "_geo": [
        {
-        "cy": 42,
+        "cy": 47.5,
         "h": 62,
         "items": [
          "dragdropdiv14"
@@ -324,16 +324,16 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 479,
-      "_py": 771,
+      "_px": 491,
+      "_py": 766,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
-      "height": 84,
+      "height": 95,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 99,
-      "x": 479,
-      "y": 771
+      "width": 87,
+      "x": 491,
+      "y": 766
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -346,8 +346,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 19,
-      "_ry": 11,
+      "_rx": 12,
+      "_ry": 17,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 1,
@@ -364,8 +364,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 62,
-      "x": 498,
-      "y": 782
+      "x": 503,
+      "y": 783
      },
      "id": "dragdropdiv14",
      "nom": "Plante"
@@ -399,15 +399,15 @@
     {
      "calque": {
       "_H": 62,
-      "_ah": 84,
+      "_ah": 95,
       "_auto": true,
-      "_aw": 131,
+      "_aw": 119,
       "_ax": 598,
-      "_ay": 771,
+      "_ay": 766,
       "_deco": [],
       "_geo": [
        {
-        "cy": 42,
+        "cy": 47.5,
         "h": 62,
         "items": [
          "dragdropdiv18"
@@ -420,15 +420,15 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 598,
-      "_py": 771,
+      "_py": 766,
       "_sid": "pbmxj3ei4fks5m",
       "_splitRel": null,
-      "height": 84,
+      "height": 95,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 131,
+      "width": 119,
       "x": 598,
-      "y": 771
+      "y": 766
      },
      "id": "dragdropdiv17",
      "nom": "Production"
@@ -441,8 +441,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 19,
-      "_ry": 11,
+      "_rx": 12,
+      "_ry": 17,
       "_sm": {
        "g": "pbmxj3ei4fks5m",
        "n": 4,
@@ -459,8 +459,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 94,
-      "x": 617,
-      "y": 782
+      "x": 610,
+      "y": 783
      },
      "id": "dragdropdiv18",
      "nom": "Plante"
@@ -548,7 +548,9 @@
       "bad",
       "Trop forte"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [

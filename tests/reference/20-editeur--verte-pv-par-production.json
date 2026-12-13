@@ -200,24 +200,24 @@
    },
    {
     "calque": {
-     "_H": 54,
-     "_ah": 45,
+     "_H": 56,
+     "_ah": 62,
      "_auto": false,
-     "_aw": 53,
+     "_aw": 56,
      "_deco": [
       {
-       "cy": 22.5,
+       "cy": 31,
        "k": "txt",
        "s": "2",
-       "size": 46.199999999999996,
+       "size": 56,
        "vpd": true,
-       "x": -33.07800073242187
+       "x": -40.23199890136719
       }
      ],
      "_geo": [
       {
-       "cy": 22.5,
-       "h": 33,
+       "cy": 31,
+       "h": 40,
        "items": [
         "dragdropdiv12"
        ],
@@ -229,18 +229,18 @@
      "_inVP": true,
      "_nLines": 1,
      "_nNeg": 1,
-     "_px": 691,
-     "_py": 923,
+     "_px": 690,
+     "_py": 914,
      "_sid": "pbmxj3ei2v931e",
      "_splitRel": null,
      "_vpx": 542,
      "_vpy": 836,
-     "height": 45,
+     "height": 62,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 53,
-     "x": 691,
-     "y": 923
+     "width": 56,
+     "x": 690,
+     "y": 914
     },
     "id": "dragdropdiv11",
     "nom": "Production"
@@ -253,8 +253,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "plant",
-     "_rx": 10,
-     "_ry": 6,
+     "_rx": 8,
+     "_ry": 11,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "n": 2,
@@ -265,15 +265,15 @@
      },
      "_vpOne": true,
      "element": "resources/plant",
-     "height": 33,
+     "height": 40,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 33,
-     "x": 701,
-     "y": 929
+     "width": 40,
+     "x": 698,
+     "y": 925
     },
     "id": "dragdropdiv12",
     "nom": "Plante"
@@ -346,7 +346,8 @@
       "detail": "2,5 × 2 groupes de 2 productions de plantes",
       "label": "1 PV par groupe de 2 productions de plantes que vous avez",
       "scaling": true,
-      "v": 5
+      "v": 5,
+      "vp": true
      }
     ],
     "loss": 0,
@@ -369,6 +370,7 @@
      "label": "1 PV par groupe de 2 productions de plantes que vous avez",
      "perUnit": 2.5,
      "unit": "groupes de 2 productions de plantes",
+     "vp": true,
      "why": "estimation : 4 productions en fin de partie, par groupe de 2"
     },
     "uncounted": [],
@@ -379,7 +381,9 @@
      "bad",
      "Trop chère"
     ],
-    "vp": 0
+    "vp": 5,
+    "vpDef": 5,
+    "vpUnit": 5
    },
    "entree": {
     "notes": [],
@@ -403,6 +407,7 @@
       "label": "1 PV par groupe de 2 productions de plantes que vous avez",
       "perUnit": 2.5,
       "unit": "groupes de 2 productions de plantes",
+      "vp": true,
       "why": "estimation : 4 productions en fin de partie, par groupe de 2"
      },
      "tags": [

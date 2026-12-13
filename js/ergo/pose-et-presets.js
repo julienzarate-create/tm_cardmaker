@@ -663,7 +663,8 @@ E.renderHome = function () {
     var cards = document.createElement("div"); cards.className = "tpl-group-cards";
     g.items.forEach(function (p) {
       var card = document.createElement("div"); card.className = "tpl-card";
-      card.onclick = function () { E.startPreset(p); };
+      // Point 10 (13 décembre) : une carte partie de zéro a le coût automatique (case « Auto » cochée) ; une carte importée non.
+      card.onclick = function () { E.startPreset(p); var b0 = aLayers.dragdropdiv0; if (b0) { b0._autoCost = true; undoHistory = []; undoIndex = -1; saveToHistory(); drawProject(); } };
       var th = document.createElement("div"); th.className = "tpl-thumb" + (p.horiz ? " horiz" : "");
       var cv = document.createElement("canvas"); cv.width = p.horiz ? 170 : 124; cv.height = p.horiz ? 124 : 170;
       th.appendChild(cv); drawThumb(cv, p);

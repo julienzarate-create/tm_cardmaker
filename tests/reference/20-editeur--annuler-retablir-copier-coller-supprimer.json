@@ -154,7 +154,7 @@
       "data": "(Gagnez 2 aciers.)",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -163,9 +163,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 811
+      "width": 271,
+      "x": 475,
+      "y": 734
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -247,7 +247,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": false,
-      "_ax": 326,
+      "_ax": 82,
       "_ay": 679,
       "_defH": 78,
       "_defW": 78,
@@ -270,7 +270,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 346,
+      "x": 102,
       "y": 699
      },
      "id": "dragdropdiv11",
@@ -344,7 +344,9 @@
       "bad",
       "Trop chère"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

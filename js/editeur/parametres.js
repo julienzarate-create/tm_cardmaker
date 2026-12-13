@@ -64,6 +64,8 @@ function updateValue(th) {
     }
   } else {
     if (th.id === "inputfont") aLayers[layerName].filename = fontList[th.value];
+    // Point 2 (13 décembre) : alignement de la description / du texte d'action, gardé par la mise en page automatique.
+    if (th.id === "inputjustify" && window.TMErgo && TMErgo.setAlign && TMErgo.setAlign(layerName, th.value)) { drawProject(); debounceSaveHistory(); return; }
     aLayers[layerName][fieldName] = th.value;
   }
   drawProject();

@@ -122,7 +122,7 @@
      "data": "(Augmentez votre production de plantes de 1.)",
      "font": "Pagella",
      "height": 27,
-     "justify": "center",
+     "justify": "left",
      "lineSpace": 4,
      "locked": false,
      "name": "Description",
@@ -131,9 +131,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 517,
-     "x": 488,
-     "y": 919
+     "width": 533,
+     "x": 213,
+     "y": 926
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -396,15 +396,15 @@
    {
     "calque": {
      "_H": 78,
-     "_ah": 106,
+     "_ah": 120,
      "_auto": true,
-     "_aw": 125,
+     "_aw": 109,
      "_ax": 82,
      "_ay": 874,
      "_deco": [],
      "_geo": [
       {
-       "cy": 53,
+       "cy": 60,
        "h": 78,
        "items": [
         "dragdropdiv22"
@@ -423,10 +423,10 @@
      "_sid": "pbmxj3ei41ks5m",
      "_splitRel": null,
      "_uf": 1,
-     "height": 106,
+     "height": 120,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 125,
+     "width": 109,
      "x": 82,
      "y": 874
     },
@@ -441,8 +441,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "plant",
-     "_rx": 24,
-     "_ry": 14,
+     "_rx": 16,
+     "_ry": 21,
      "_sm": {
       "g": "pbmxj3ei41ks5m",
       "n": 1,
@@ -459,8 +459,8 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 106,
-     "y": 888
+     "x": 98,
+     "y": 895
     },
     "id": "dragdropdiv22",
     "nom": "Plante"
@@ -528,6 +528,8 @@
      "Trop forte"
     ],
     "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
     "x": 2
    },
    "entree": {

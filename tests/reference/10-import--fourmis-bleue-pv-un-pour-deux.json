@@ -190,7 +190,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.",
+      "data": "(Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -393,15 +393,15 @@
       "_vpx": 542,
       "_vpy": 836,
       "element": "resources/microbe",
-      "height": 42,
+      "height": 51,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 79,
-      "x": 658,
-      "y": 924
+      "width": 97,
+      "x": 647,
+      "y": 920
      },
      "id": "dragdropdiv20",
      "nom": "Microbe"
@@ -474,7 +474,9 @@
       "bad",
       "Trop chère"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [
@@ -516,7 +518,7 @@
     "cost": "9",
     "description": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
     "effects": [
-     "Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte."
+     "(Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.)"
     ],
     "flavor": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
     "flavorId": "dragdropdiv10",

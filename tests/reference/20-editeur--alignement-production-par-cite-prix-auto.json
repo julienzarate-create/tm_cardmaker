@@ -1,0 +1,22 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "auto1": "15",
+  "auto2": "29",
+  "avant": "center",
+  "droite": {
+   "justify": "right",
+   "x": 746
+  },
+  "echelle": {
+   "count": 2.5,
+   "unit": "cités",
+   "why": "mesuré sur les cartes officielles"
+  },
+  "etat": {},
+  "manuel": {
+   "auto": false,
+   "cout": "30"
+  }
+ }
+}

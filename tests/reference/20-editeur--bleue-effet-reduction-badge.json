@@ -122,7 +122,7 @@
      "data": "(Gagnez 2 titanes.)",
      "font": "Pagella",
      "height": 27,
-     "justify": "center",
+     "justify": "left",
      "lineSpace": 4,
      "locked": false,
      "name": "Description",
@@ -131,9 +131,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 664,
-     "x": 414,
-     "y": 952
+     "width": 477,
+     "x": 269,
+     "y": 885
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -343,7 +343,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 332,
+     "_ax": 82,
      "_ay": 840,
      "_defH": 78,
      "_defW": 78,
@@ -364,7 +364,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 165,
-     "x": 332,
+     "x": 82,
      "y": 840
     },
     "id": "dragdropdiv17",
@@ -443,6 +443,8 @@
      "Trop forte"
     ],
     "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
     "x": 1
    },
    "entree": {

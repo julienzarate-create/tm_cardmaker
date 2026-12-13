@@ -126,7 +126,7 @@
      "data": "Texte écrit à la main, qui ne doit plus être remplacé.",
      "font": "Pagella",
      "height": 27,
-     "justify": "center",
+     "justify": "left",
      "lineSpace": 4,
      "locked": false,
      "name": "Description",
@@ -135,9 +135,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 664,
-     "x": 414,
-     "y": 936
+     "width": 466,
+     "x": 280,
+     "y": 854
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -225,7 +225,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 326,
+     "_ax": 82,
      "_ay": 824,
      "_defH": 78,
      "_defW": 78,
@@ -246,7 +246,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 326,
+     "x": 82,
      "y": 824
     },
     "id": "dragdropdiv11",
@@ -257,7 +257,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 424,
+     "_ax": 180,
      "_ay": 824,
      "_defH": 78,
      "_defW": 78,
@@ -278,7 +278,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 424,
+     "x": 180,
      "y": 824
     },
     "id": "dragdropdiv12",
@@ -427,7 +427,9 @@
      "bad",
      "Trop chère"
     ],
-    "vp": 0
+    "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5
    },
    "entree": {
     "notes": [

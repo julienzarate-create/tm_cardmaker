@@ -3,9 +3,14 @@
 // Point 205 : le cadre garde toute la largeur disponible (plus de rétrécissement pour équilibrer les lignes).
 function balanceCentered(d) { return d; }
 // Place la description centrée entre x0 et x1, haut du texte en « top ». Renvoie le bas du texte.
-function putDesc(d, x0, x1, top) {
+// Point 2 (13 décembre) : alignement gauche / centré / droite choisi dans le panneau (d._align) ou lu à l'import.
+// Sans choix : texte centré sous les icônes, et aligné à gauche quand il est à côté des icônes (cartes officielles).
+function alignFor(d, side) { return d._align === "left" || d._align === "right" || d._align === "center" ? d._align : side ? "left" : "center"; }
+function putDesc(d, x0, x1, top, side) {
   delete d._flow;
-  d.justify = "center"; d.width = Math.max(120, Math.round(x1 - x0)); d.x = Math.round((x0 + x1) / 2);
+  var al = alignFor(d, side);
+  d.justify = al; d.width = Math.max(120, Math.round(x1 - x0));
+  d.x = Math.round(al === "left" ? x0 : al === "right" ? x0 + d.width : (x0 + x1) / 2);
   balanceCentered(d);
   d.y = Math.round(top + d.height * 0.75);
   var b = E.textBounds(d);
@@ -95,8 +100,9 @@ function spansAt(x0, x1, y0, y1, obs) {
   return sp;
 }
 // Met le texte d en lignes dans le rectangle R en évitant les rectangles obs. Renvoie { lines, bottom, fits, rest }.
-function flowIn(d, R, obs, top, minSpan) {
+function flowIn(d, R, obs, top, minSpan, side) {
   setFont(d);
+  var al = alignFor(d, side);
   var h = Number(d.height) || DESC_H, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
   var paras = String(d.data == null ? "" : d.data).split("\n").map(function (p0) { return p0.split(" ").filter(function (w) { return w !== ""; }); });
   var pi = 0, words = paras[0] || [], guard = 0;
@@ -113,15 +119,17 @@ function flowIn(d, R, obs, top, minSpan) {
       else break;
     }
     if (!line.length) { y += Math.max(6, Math.round(lh / 3)); continue; }
-    out.push({ t: line.join(" "), cx: Math.round((best[0] + best[1]) / 2), by: Math.round(y + asc) });
+    var lt = line.join(" "), lw = _mctx.measureText(lt).width;
+    out.push({ t: lt, cx: Math.round(al === "left" ? best[0] + 2 + lw / 2 : al === "right" ? best[1] - 2 - lw / 2 : (best[0] + best[1]) / 2), by: Math.round(y + asc) });
     y += lh;
   }
   var rest = words.length || pi < paras.length - 1;
   var bottom = out.length ? out[out.length - 1].by + h * 0.22 : y;
   return { lines: out, bottom: bottom, fits: !rest && bottom <= R.y + R.h + 0.5, top: out.length ? out[0].by - asc : y };
 }
-function applyFlow(d, res, cx, w) {
-  d.justify = "center"; d.x = Math.round(cx); d.width = Math.round(w);
+function applyFlow(d, res, cx, w, side) {
+  var al = alignFor(d, side);
+  d.justify = al; d.width = Math.round(w); d.x = Math.round(al === "left" ? cx - w / 2 : al === "right" ? cx + w / 2 : cx);
   d.y = res.lines.length ? res.lines[0].by : d.y;
   d._flow = { key: flowKey(d), x0: d.x, y0: d.y, lines: res.lines };
 }
@@ -163,7 +171,7 @@ function fitFrame(d, id, R) {
     obs.push({ x: r.x - 12, y: r.y - 12, w: r.w + 24, h: r.h + 24 });
   });
   var vp = vpBox(); if (vp && (g === "description")) obs.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
-  var done = null;
+  var done = null, wasOver = !!d._overflow;
   for (var k = 0; k < FRAME_STEPS.length && !done; k++) {
     d.height = FRAME_STEPS[k][0]; d.lineSpace = FRAME_STEPS[k][1];
     var res = flowIn(d, R, obs, R.y);
@@ -179,9 +187,46 @@ function fitFrame(d, id, R) {
   applyFlow(d, done, R.x + R.w / 2, R.w);
   var tb = E.textBounds(d);
   d._frame = { h: R.h, dy: Math.round(R.y - tb.y) };
+  if (d._overflow && !wasOver && !E.quiet && !E._silentHarmo && typeof toast === "function") toast("Le texte ne tient pas dans son cadre, même serré et réduit : raccourcis la phrase ou agrandis le cadre.");
   return !d._overflow;
 }
-E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(layer)); if (g === "description" || g === "effect" || g === "effect2") { delete layer._flow; fitFrame(layer, null, R); } };
+// Point 2 (13 décembre) : le menu « Alignement » du panneau fonctionne sur la description et les textes d'action / d'effet :
+// le choix est gardé (_align) et la mise en page automatique le respecte ; le cadre du texte ne bouge pas.
+E.setAlign = function (id, v) {
+  var l = L(id); if (!l || l.type !== "text") return false;
+  var g = l.role || guessRole(l);
+  if (g !== "description" && g !== "effect" && g !== "effect2") return false;
+  var f = E.frameRect(l);
+  l._align = v; l.justify = v;
+  l.x = Math.round(v === "left" ? f.x : v === "right" ? f.x + f.w : f.x + f.w / 2);
+  delete l._flow;
+  if (l._frame) fitFrame(l, id);
+  else if (g === "description") E.autoDescription(id, true);
+  else { try { E.layoutTopRows(); } catch (e) {} }
+  return true;
+};
+// Point 13 (13 décembre) : un cadre de texte réglé à la main reste dans SA zone grise : jamais sur le bandeau du titre,
+// l'onglet FAN MADE ou l'illustration, jamais sur le texte d'ambiance et sa ligne, jamais hors de la carte.
+// Cartes bleues : la zone du haut (action / effet) et celle du bas (description) ont chacune leur limite.
+E.frameLimits = function (layer) {
+  if (!layer || !vertical()) return null;
+  var g = layer.role || guessRole(layer);
+  if (g === "effect" || g === "effect2") { var bt = BLUE_TOP[E.templateName()]; if (!bt) return null; return { x0: SIDE_L, x1: SIDE_R, y0: 230, y1: bt[1] + 20, tab: null }; }
+  if (g !== "description") return null;
+  var z = bodyZone();
+  return { x0: SIDE_L, x1: SIDE_R, y0: z.top, y1: z.bottom, tab: z.topCenter };
+};
+E.clampFrame = function (layer, f) {
+  var lim = E.frameLimits(layer); if (!lim || !f) return f;
+  var x0 = Math.max(lim.x0, f.x), x1 = Math.min(lim.x1, f.x + f.w);
+  var top = lim.y0;
+  if (lim.tab && x1 > TAB_L && x0 < TAB_R) top = lim.tab;   // l'onglet FAN MADE descend au centre
+  var y0 = Math.max(top, f.y), y1 = Math.min(lim.y1, f.y + f.h);
+  if (x1 - x0 < 60) { if (f.x < lim.x0) x1 = x0 + 60; else x0 = x1 - 60; }
+  if (y1 - y0 < 30) { if (f.y < top) y1 = y0 + 30; else y0 = y1 - 30; }
+  return { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0), asc: f.asc };
+};
+E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(layer)); if (g === "description" || g === "effect" || g === "effect2") { delete layer._flow; fitFrame(layer, null, R ? E.clampFrame(layer, R) : R); } };
 
 // Session 2, point 55 : ordre validé. Tailles officielles, texte en 28 et interligne 4, tout centré ;
 // puis icônes jusqu'à 75 % ; puis interligne 4 -> 0 ; puis texte jusqu'à 22 avec les icônes jusqu'à 60 %.
@@ -246,17 +291,17 @@ E.autoDescription = function (id, silent) {
       if (!obs) return false;
       var x0 = obs.x1 + 22, x1 = rightFor(2000);
       if (x1 - x0 < 200) return false;
-      putDesc(d, x0, x1, topFor(z, x0, x1));
+      putDesc(d, x0, x1, topFor(z, x0, x1), true);
       var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
-      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
-      return bottom <= z.bottom;
+      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
+      return bottom <= z.bottom && (!B.short || shortOK(obs));
     };
     var C = function () {   // à gauche des icônes
       if (!obs) return false;
       var x0 = z.left, x1 = obs.x - 22;
       if (x1 - x0 < 200) return false;
-      putDesc(d, x0, x1, topFor(z, x0, x1)); var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
-      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
+      putDesc(d, x0, x1, topFor(z, x0, x1), true); var tb = E.textBounds(d), cy = obs.y + obs.h / 2;
+      var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
       return bottom <= z.bottom;
     };
     var A2 = function () {   // icônes rangées à gauche, texte à droite (cartes officielles quand la place manque)
@@ -268,10 +313,10 @@ E.autoDescription = function (id, silent) {
       followAsterisks();
       var o2 = unionRect(obsIds), x0 = o2.x1 + 22, x1 = rightFor(2000);
       if (x1 - x0 >= 200) {
-        putDesc(d, x0, x1, topFor(z, x0, x1));
+        putDesc(d, x0, x1, topFor(z, x0, x1), true);
         var tb = E.textBounds(d), cy = o2.y + o2.h / 2;
-        var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)));
-        if (bottom <= z.bottom) return true;
+        var bottom = putDesc(d, x0, x1, Math.max(topFor(z, x0, x1), Math.min(cy - tb.h / 2, z.bottom - tb.h)), true);
+        if (bottom <= z.bottom && (!A2.short || shortOK(o2))) return true;
       }
       relayoutAuto(); obsIds.forEach(function (i) { if (L(i).type === "production") followBox(L(i)); }); followAsterisks();
       return false;
@@ -291,7 +336,13 @@ E.autoDescription = function (id, silent) {
       return ok;
     };
     var FLOW = function () { return flowDesc(d, z, id); };
-    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : [A, A2, B, C, D];
+    // Point 9 (13 décembre) : deux mises en page, comme les cartes officielles. Texte court : à droite des icônes
+    // (Carbonatation) ; texte long : dessous, sur toute la largeur (Vers). « Court » = il tient à côté des icônes
+    // sans dépasser leur hauteur (ou 3 lignes).
+    function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
+    var S2 = function () { A2.short = true; try { return A2(); } finally { A2.short = false; } };
+    var SB = function () { B.short = true; try { return B(); } finally { B.short = false; } };
+    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : M.single || M.compact || M.big ? [A, A2, B, C, D] : [S2, SB, A, A2, B, C, D];
     if (allowFlow && cands.indexOf(FLOW) < 0) cands.push(FLOW);
     if (!allowFlow) cands = cands.filter(function (c0) { return c0 !== FLOW; });
     for (var i = 0; i < cands.length; i++) { if (M.above && cands[i] !== TOP) relayoutAuto(); if (cands[i]()) return true; }

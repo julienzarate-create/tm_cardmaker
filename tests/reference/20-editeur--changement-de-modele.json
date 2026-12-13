@@ -6,7 +6,7 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 0.45,
+       "_bodyF": 0.4,
        "_ergoVP": true,
        "color": "#ffffff",
        "height": 1126,
@@ -152,12 +152,12 @@
      },
      {
       "calque": {
-       "_autoFull": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
-       "_autoText": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "_autoFull": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
+       "_autoText": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "color": "#000000",
-       "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
-       "height": 22,
+       "height": 21,
        "justify": "center",
        "lineSpace": 0,
        "locked": false,
@@ -169,7 +169,7 @@
        "weight": "normal",
        "width": 448,
        "x": 306,
-       "y": 968
+       "y": 966
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -253,14 +253,14 @@
      },
      {
       "calque": {
-       "_H": 35,
+       "_H": 31,
        "_ah": 48,
-       "_aw": 56,
+       "_aw": 43,
        "_deco": [],
        "_geo": [
         {
          "cy": 24,
-         "h": 35,
+         "h": 31,
          "items": [
           "dragdropdiv12"
          ],
@@ -271,16 +271,16 @@
        ],
        "_nLines": 1,
        "_nNeg": 0,
-       "_px": 316,
-       "_py": 890,
+       "_px": 332,
+       "_py": 888,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
        "height": 48,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 56,
-       "x": 316,
-       "y": 890
+       "width": 43,
+       "x": 332,
+       "y": 888
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -293,8 +293,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 11,
-       "_ry": 7,
+       "_rx": 6,
+       "_ry": 9,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -304,14 +304,14 @@
         "row": "pos"
        },
        "element": "resources/heat",
-       "height": 35,
+       "height": 31,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 35,
-       "x": 327,
+       "width": 31,
+       "x": 338,
        "y": 897
       },
       "id": "dragdropdiv12",
@@ -322,7 +322,7 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 289,
+       "_ax": 291,
        "_ay": 874,
        "_defH": 78,
        "_defW": 78,
@@ -334,16 +334,16 @@
         "o": 1797000000028003,
         "row": "pos"
        },
-       "_sw": 35,
+       "_sw": 31,
        "element": "resources/plant",
-       "height": 35,
+       "height": 31,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 35,
-       "x": 289,
+       "width": 31,
+       "x": 291,
        "y": 874
       },
       "id": "dragdropdiv13",
@@ -401,7 +401,7 @@
     ],
     "textes": {
      "cost": "14",
-     "description": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+     "description": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
      "effects": [],
      "flavor": "Il y fait bon",
      "flavorId": "dragdropdiv8",
@@ -564,10 +564,10 @@
      },
      {
       "calque": {
-       "_autoFull": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
-       "_autoText": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "_autoFull": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
+       "_autoText": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "color": "#000000",
-       "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
        "height": 22,
        "justify": "center",
@@ -581,7 +581,7 @@
        "weight": "normal",
        "width": 448,
        "x": 306,
-       "y": 943
+       "y": 951
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -666,12 +666,12 @@
      {
       "calque": {
        "_H": 48,
-       "_ah": 65,
-       "_aw": 77,
+       "_ah": 74,
+       "_aw": 67,
        "_deco": [],
        "_geo": [
         {
-         "cy": 32.5,
+         "cy": 37,
          "h": 48,
          "items": [
           "dragdropdiv12"
@@ -683,16 +683,16 @@
        ],
        "_nLines": 1,
        "_nNeg": 0,
-       "_px": 265,
-       "_py": 848,
+       "_px": 275,
+       "_py": 847,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 65,
+       "height": 74,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 77,
-       "x": 265,
-       "y": 848
+       "width": 67,
+       "x": 275,
+       "y": 847
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -705,8 +705,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 15,
-       "_ry": 9,
+       "_rx": 10,
+       "_ry": 13,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -723,8 +723,8 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 48,
-       "x": 280,
-       "y": 857
+       "x": 285,
+       "y": 860
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -813,7 +813,7 @@
     ],
     "textes": {
      "cost": "14",
-     "description": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+     "description": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
      "effects": [],
      "flavor": "Il y fait bon",
      "flavorId": "dragdropdiv8",
@@ -976,10 +976,10 @@
      },
      {
       "calque": {
-       "_autoFull": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
-       "_autoText": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "_autoFull": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
+       "_autoText": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "color": "#000000",
-       "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
        "height": 27,
        "justify": "center",
@@ -993,7 +993,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 793
+       "y": 806
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1078,12 +1078,12 @@
      {
       "calque": {
        "_H": 78,
-       "_ah": 106,
-       "_aw": 125,
+       "_ah": 120,
+       "_aw": 109,
        "_deco": [],
        "_geo": [
         {
-         "cy": 53,
+         "cy": 60,
          "h": 78,
          "items": [
           "dragdropdiv12"
@@ -1095,16 +1095,16 @@
        ],
        "_nLines": 1,
        "_nNeg": 0,
-       "_px": 241,
-       "_py": 653,
+       "_px": 255,
+       "_py": 652,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 106,
+       "height": 120,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 125,
-       "x": 241,
-       "y": 653
+       "width": 109,
+       "x": 255,
+       "y": 652
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -1117,8 +1117,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 24,
-       "_ry": 14,
+       "_rx": 16,
+       "_ry": 21,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -1135,8 +1135,8 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 78,
-       "x": 265,
-       "y": 667
+       "x": 271,
+       "y": 673
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -1225,7 +1225,7 @@
     ],
     "textes": {
      "cost": "14",
-     "description": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+     "description": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
      "effects": [],
      "flavor": "Il y fait bon",
      "flavorId": "dragdropdiv8",
@@ -1388,10 +1388,10 @@
      },
      {
       "calque": {
-       "_autoFull": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
-       "_autoText": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "_autoFull": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
+       "_autoText": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "color": "#000000",
-       "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
        "height": 27,
        "justify": "center",
@@ -1405,7 +1405,7 @@
        "weight": "normal",
        "width": 448,
        "x": 306,
-       "y": 889
+       "y": 901
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1490,12 +1490,12 @@
      {
       "calque": {
        "_H": 78,
-       "_ah": 106,
-       "_aw": 125,
+       "_ah": 120,
+       "_aw": 109,
        "_deco": [],
        "_geo": [
         {
-         "cy": 53,
+         "cy": 60,
          "h": 78,
          "items": [
           "dragdropdiv12"
@@ -1507,16 +1507,16 @@
        ],
        "_nLines": 1,
        "_nNeg": 0,
-       "_px": 282,
-       "_py": 749,
+       "_px": 299,
+       "_py": 747,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 106,
+       "height": 120,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 125,
-       "x": 282,
-       "y": 749
+       "width": 109,
+       "x": 299,
+       "y": 747
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -1529,8 +1529,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 24,
-       "_ry": 14,
+       "_rx": 16,
+       "_ry": 21,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -1547,8 +1547,8 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 78,
-       "x": 306,
-       "y": 763
+       "x": 315,
+       "y": 768
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -1637,7 +1637,7 @@
     ],
     "textes": {
      "cost": "14",
-     "description": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+     "description": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
      "effects": [],
      "flavor": "Il y fait bon",
      "flavorId": "dragdropdiv8",
@@ -1654,7 +1654,7 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 1,
+       "_bodyF": 0.9,
        "_ergoVP": true,
        "color": "#ffffff",
        "height": 1126,
@@ -1800,10 +1800,10 @@
      },
      {
       "calque": {
-       "_autoFull": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
-       "_autoText": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "_autoFull": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
+       "_autoText": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "color": "#000000",
-       "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+       "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
        "height": 27,
        "justify": "center",
@@ -1817,7 +1817,7 @@
        "weight": "normal",
        "width": 448,
        "x": 306,
-       "y": 929
+       "y": 930
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1901,14 +1901,14 @@
      },
      {
       "calque": {
-       "_H": 78,
-       "_ah": 106,
-       "_aw": 125,
+       "_H": 70,
+       "_ah": 108,
+       "_aw": 98,
        "_deco": [],
        "_geo": [
         {
-         "cy": 53,
-         "h": 78,
+         "cy": 54,
+         "h": 70,
          "items": [
           "dragdropdiv12"
          ],
@@ -1919,16 +1919,16 @@
        ],
        "_nLines": 1,
        "_nNeg": 0,
-       "_px": 241,
-       "_py": 789,
+       "_px": 260,
+       "_py": 788,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 106,
+       "height": 108,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 125,
-       "x": 241,
-       "y": 789
+       "width": 98,
+       "x": 260,
+       "y": 788
       },
       "id": "dragdropdiv11",
       "nom": "Production"
@@ -1941,8 +1941,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 24,
-       "_ry": 14,
+       "_rx": 14,
+       "_ry": 19,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -1952,15 +1952,15 @@
         "row": "pos"
        },
        "element": "resources/heat",
-       "height": 78,
+       "height": 70,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 78,
-       "x": 265,
-       "y": 803
+       "width": 70,
+       "x": 274,
+       "y": 807
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -1970,7 +1970,7 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 375,
+       "_ax": 379,
        "_ay": 765,
        "_defH": 78,
        "_defW": 78,
@@ -1982,16 +1982,16 @@
         "o": 1797000000028003,
         "row": "pos"
        },
-       "_sw": 78,
+       "_sw": 70,
        "element": "resources/plant",
-       "height": 78,
+       "height": 70,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 78,
-       "x": 375,
+       "width": 70,
+       "x": 379,
        "y": 765
       },
       "id": "dragdropdiv13",
@@ -2049,7 +2049,7 @@
     ],
     "textes": {
      "cost": "14",
-     "description": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+     "description": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
      "effects": [],
      "flavor": "Il y fait bon",
      "flavorId": "dragdropdiv8",
@@ -2213,10 +2213,10 @@
     },
     {
      "calque": {
-      "_autoFull": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
-      "_autoText": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+      "_autoFull": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
+      "_autoText": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
       "color": "#000000",
-      "data": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+      "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -2230,7 +2230,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 835
+      "y": 847
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -2315,12 +2315,12 @@
     {
      "calque": {
       "_H": 78,
-      "_ah": 106,
-      "_aw": 125,
+      "_ah": 120,
+      "_aw": 109,
       "_deco": [],
       "_geo": [
        {
-        "cy": 53,
+        "cy": 60,
         "h": 78,
         "items": [
          "dragdropdiv12"
@@ -2332,16 +2332,16 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 282,
-      "_py": 695,
+      "_px": 299,
+      "_py": 693,
       "_sid": "pbmxj3ei2v931e",
       "_splitRel": null,
-      "height": 106,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 125,
-      "x": 282,
-      "y": 695
+      "width": 109,
+      "x": 299,
+      "y": 693
      },
      "id": "dragdropdiv11",
      "nom": "Production"
@@ -2354,8 +2354,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "heat",
-      "_rx": 24,
-      "_ry": 14,
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei2v931e",
        "n": 1,
@@ -2372,8 +2372,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 306,
-      "y": 709
+      "x": 315,
+      "y": 714
      },
      "id": "dragdropdiv12",
      "nom": "Chaleur"
@@ -2557,7 +2557,9 @@
       "warn",
       "Un peu chère"
      ],
-     "vp": 5
+     "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],
@@ -2604,7 +2606,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "14",
-    "description": "(Nécessite une tuile Océan. Augmentez votre production de chaleur de 1. Gagnez 1 plante.)",
+    "description": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
     "effects": [],
     "flavor": "Il y fait bon",
     "flavorId": "dragdropdiv8",

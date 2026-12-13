@@ -118,10 +118,32 @@
     },
     {
      "calque": {
+      "_flow": {
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|22|0|Pagella|normal|normal|360",
+       "lines": [
+        {
+         "by": 981,
+         "cx": 347,
+         "t": "Ajoutez 2 flotteurs sur N’IMPORTE"
+        },
+        {
+         "by": 1003,
+         "cx": 347,
+         "t": "QUELLE CARTE JOVIENNE."
+        }
+       ],
+       "x0": 350,
+       "y0": 981
+      },
+      "_frame": {
+       "dy": 0,
+       "h": 36
+      },
+      "_overflow": true,
       "color": "#000000",
       "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
       "font": "Pagella",
-      "height": 27,
+      "height": 22,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -133,7 +155,7 @@
       "weight": "normal",
       "width": 360,
       "x": 350,
-      "y": 982
+      "y": 981
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -158,7 +180,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.",
+      "data": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -530,6 +552,8 @@
       "Trop forte"
      ],
      "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5,
      "x": 2
     },
     "entree": {
@@ -585,7 +609,7 @@
     "cost": "18",
     "description": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
     "effects": [
-     "Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement."
+     "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)"
     ],
     "flavor": "La porte du système jovien",
     "flavorId": "dragdropdiv10",

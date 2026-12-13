@@ -154,7 +154,7 @@
       "data": "(Nécessite 2 badges Science ou moins. Gagnez 1 chaleur.)",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -163,9 +163,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 844
+      "width": 564,
+      "x": 182,
+      "y": 763
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -238,7 +238,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 375,
+      "_ax": 82,
       "_ay": 732,
       "_defH": 78,
       "_defW": 78,
@@ -259,7 +259,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 375,
+      "x": 82,
       "y": 732
      },
      "id": "dragdropdiv12",
@@ -357,7 +357,9 @@
       "bad",
       "Trop chère"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],
@@ -559,7 +561,7 @@
       "data": "(La température doit être de -14°C ou moins. Gagnez 1 chaleur.)",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -568,9 +570,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 844
+      "width": 564,
+      "x": 182,
+      "y": 762
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -643,7 +645,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 375,
+      "_ax": 82,
       "_ay": 732,
       "_defH": 78,
       "_defW": 78,
@@ -664,7 +666,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 375,
+      "x": 82,
       "y": 732
      },
      "id": "dragdropdiv12",
@@ -762,7 +764,9 @@
       "bad",
       "Trop chère"
      ],
-     "vp": 0
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
     },
     "entree": {
      "notes": [],

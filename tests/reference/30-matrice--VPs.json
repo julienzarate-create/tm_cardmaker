@@ -221,6 +221,7 @@
       "label": "1 PV par plante en votre possession",
       "perUnit": 5,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -957,6 +958,7 @@
       "label": "1 PV par plante en votre possession",
       "perUnit": 5,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -1644,6 +1646,7 @@
       "label": "2 PV par plante en votre possession",
       "perUnit": 10,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -2380,6 +2383,7 @@
       "label": "2 PV par plante en votre possession",
       "perUnit": 10,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -3067,6 +3071,7 @@
       "label": "1 PV par plante en votre possession",
       "perUnit": 5,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -3826,6 +3831,7 @@
       "label": "1 PV par plante en votre possession",
       "perUnit": 5,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -4585,6 +4591,7 @@
       "label": "1 PV par plante en votre possession",
       "perUnit": 5,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [
@@ -5989,6 +5996,7 @@
       "label": "1 PV par plante en votre possession",
       "perUnit": 5,
       "unit": "plantes",
+      "vp": true,
       "why": "estimation par défaut"
      },
      "elements": [

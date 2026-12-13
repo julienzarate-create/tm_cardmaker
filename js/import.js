@@ -231,8 +231,8 @@ function buildSchema(opts) {
   if (!(opts && opts.import)) return s;
   var P = s.properties;
   P.title = { type: 'object', additionalProperties: false, required: ['source', 'fr'], properties: { source: { type: 'string' }, fr: { type: 'string' } } };
-  P.description = { type: 'object', additionalProperties: false, required: ['source', 'fr', 'box'],
-    properties: { source: { type: 'string' }, fr: { type: 'string' }, box: nullable(boxSchema()) } };
+  P.description = { type: 'object', additionalProperties: false, required: ['source', 'fr', 'box', 'align'],
+    properties: { source: { type: 'string' }, fr: { type: 'string' }, box: nullable(boxSchema()), align: { type: 'string', enum: ['left', 'center', 'right'] } } };
   var item = P.body.items.properties.items.items;
   item.required = item.required.concat(['box']); item.properties.box = nullable(boxSchema());
   P.cardBox = boxSchema();
@@ -251,6 +251,7 @@ var IMPORT_POSITIONS = [
   '- cardBox: the rectangle of the card in the image. When the image is a digital card file (the whole image is the card, even with a white margin around the coloured frame), use {0, 0, 1000, 1000}. On a photo, the edge of the card.',
   '- body items: box = the drawn item itself (the icon, the number, the symbol). null only if you really cannot locate it.',
   '- description.box: the whole block of rules text (null if there is none).',
+  '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
   'UNKNOWN ICONS (unknowns): every icon, symbol or tile drawn on the card (tags, requirement box, action/effect zone, icon rows, VP circle) that has NO matching id in the closed list below. what = a short French description of what is drawn (e.g. "bouclier rouge avec un éclair blanc"), zone = where it is, box = its rectangle. Never force an icon onto a wrong id: an unknown icon goes ONLY in unknowns, not in body, tags or requirement. If an icon clearly matches a listed id, use the id instead. Do not list logos, the card number or decorations of the frame.'
 ];
 function buildSystemPrompt(opts) {
@@ -492,6 +493,7 @@ function sanitize(f, opts) {
     ignored: [], unknowns: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
   };
   out.description.box = normBox(f.description && f.description.box);
+  out.description.align = f.description && /^(left|center|right)$/.test(f.description.align) ? f.description.align : 'center';
   (Array.isArray(f.ignored) ? f.ignored : []).forEach(function (i) {
     if (i && (i.what || i.why)) out.ignored.push({ what: String(i.what || ''), why: String(i.why || '') });
   });
@@ -657,11 +659,18 @@ function addImageLayer(canvas, name, geo, top) {
   return div.id;
 }
 // Remplit la fenêtre d'illustration du modèle sans déformer l'image.
-function placeArt(canvas, tplKey, name) {
+// Point 12 (13 décembre) : fit = 'contain' montre l'image ENTIÈRE dans la fenêtre (images générées : Julien cadre
+// ensuite lui-même, une petite bande vide est possible) ; par défaut, l'image remplit la fenêtre (imports).
+function placeArt(canvas, tplKey, name, fit) {
   var win = ART_WINDOW[tplKey]; if (!win || !canvas) return false;
   // Session 5, point 177 : l'image déborde de 3 px de chaque côté (cachés par le cadre) : plus de colonne blanche au bord.
   var BLEED = 3;
   var wx = win[0] - BLEED, wy = win[1] - BLEED, ww = win[2] - win[0] + 2 * BLEED, wh = win[3] - win[1] + 2 * BLEED;
+  if (fit === 'contain') {
+    var k = Math.min(ww / canvas.width, wh / canvas.height), dw = Math.round(canvas.width * k), dh = Math.round(canvas.height * k);
+    return addImageLayer(canvas, name || 'illustration importée', { x: Math.round(wx + (ww - dw) / 2), y: Math.round(wy + (wh - dh) / 2), w: dw, h: dh,
+      sx: 0, sy: 0, sw: canvas.width, sh: canvas.height }, false);
+  }
   var r = Math.max(ww / canvas.width, wh / canvas.height);
   var sw = ww / r, sh = wh / r;
   return addImageLayer(canvas, name || 'illustration importée', { x: wx, y: wy, w: ww, h: wh,
@@ -704,10 +713,25 @@ function placeDescription(f) {
   var x0 = Math.max(60, c.x0), x1 = Math.min(size.w - 60, c.x1);
   if (x1 - x0 < 200) { var mid = (x0 + x1) / 2; x0 = mid - 100; x1 = mid + 100; }
   delete d._flow;
-  d.justify = 'center'; d.width = Math.round(x1 - x0); d.x = Math.round((x0 + x1) / 2);
+  // Point 2 (13 décembre) : l'alignement de la carte d'origine est repris (et gardé par la mise en page automatique).
+  var al = f.description.align === 'left' || f.description.align === 'right' ? f.description.align : 'center';
+  d._align = al; d.justify = al; d.width = Math.round(x1 - x0);
+  d.x = Math.round(al === 'left' ? x0 : al === 'right' ? x1 : (x0 + x1) / 2);
   d.y = Math.round(c.y0 + d.height * 0.75);
   var tb = TMErgo.textBounds ? TMErgo.textBounds(d) : null;
   if (tb) d.y = Math.round(d.y + (c.y0 - tb.y));
+  return true;
+}
+// Point 13 (13 décembre) : si la description sort de la zone grise (touche le texte d'ambiance ou sa ligne, sort de
+// la carte), elle devient un cadre limité à la zone : le site réduit l'interligne, puis la taille, pour qu'elle tienne.
+function fitDescription() {
+  if (!window.TMErgo || !TMErgo.frameLimits) return false;
+  var r = TMErgo.roles(), d = r.description ? aLayers[r.description] : null; if (!d) return false;
+  var lim = TMErgo.frameLimits(d), tb = TMErgo.textBounds(d), fr = TMErgo.frameRect(d);
+  if (!lim || !tb || (tb.y + tb.h <= lim.y1 && tb.y >= lim.y0 && fr.x >= lim.x0 - 1 && fr.x + fr.w <= lim.x1 + 1)) return false;
+  var fy = Math.max(lim.y0, Math.min(tb.y, lim.y1 - tb.h));
+  TMErgo.setFrame(d, { x: fr.x, y: fy, w: fr.w, h: lim.y1 - fy });
+  TMErgo.fitFrame(d);
   return true;
 }
 // Icônes inconnues : le morceau découpé est posé à sa place, au-dessus de tout, et ciblé (cadre rouge clignotant).
@@ -769,6 +793,7 @@ function finishCreate(f) {
     report = TMGenBuild.build(f, { import: true, onRow: function (row, a, b) { rows.push({ row: row, a: a, b: b }); } }) || [];
     placeRows(rows, f);
     placeDescription(f);
+    fitDescription();
     if (f.artBox) {
       var art = cropArt(f.artBox);
       if (art) placeArt(art, templateKey(f), 'illustration de la carte d’origine');

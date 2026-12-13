@@ -16,7 +16,7 @@ function officialSize0(l) {
   if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return { w: 220, h: 123 }; return { w: 141, h: 141 }; }
   if (c === "parties") return { w: 187, h: 135 };
   if (c === "misc") {
-    var m = { megacredit: [92, 92], arrow: [116, 55], bar: [17, 69], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [117, 123], party_leader: [77, 99] }[s];
+    var m = { megacredit: [92, 92], arrow: [116, 55], bar: [34, 92], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [117, 123], party_leader: [77, 99] }[s];
     if (m) return { w: m[0], h: m[1] };
   }
   return null;

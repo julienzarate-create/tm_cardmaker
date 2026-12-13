@@ -126,7 +126,7 @@
       "data": "(Gagnez 1 plante.)",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -135,9 +135,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 791
+      "width": 348,
+      "x": 182,
+      "y": 724
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -224,7 +224,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 375,
+      "_ax": 82,
       "_ay": 679,
       "_defH": 78,
       "_defW": 78,
@@ -245,7 +245,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 375,
+      "x": 82,
       "y": 679
      },
      "id": "dragdropdiv11",
@@ -402,7 +402,7 @@
       "data": "(Gagnez 1 plante.)",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -411,9 +411,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 791
+      "width": 348,
+      "x": 182,
+      "y": 724
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -500,7 +500,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 375,
+      "_ax": 82,
       "_ay": 679,
       "_defH": 78,
       "_defW": 78,
@@ -521,7 +521,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 375,
+      "x": 82,
       "y": 679
      },
      "id": "dragdropdiv11",
