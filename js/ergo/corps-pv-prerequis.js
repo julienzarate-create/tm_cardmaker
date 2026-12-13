@@ -124,17 +124,54 @@ function placeInBody(id) {
 // une icône du texte, et la description finit par la phrase officielle (« 1 PV par maladie sur cette carte »).
 function vpCircle() { return vpLayer(); }
 function inVPCircle(x, y) { var v = vpCircle(); return !!(v && x >= v.x + v.width * 0.12 && x <= v.x + v.width * 0.9 && y >= v.y + v.height * 0.12 && y <= v.y + v.height * 0.9); }
+// ---------- Points 29, 35, 36, 38 (13 décembre) : mise en place du contenu de la pastille PV ----------
+// Les images de PV (926 × 926) ont leur chiffre à une place fixe. On calcule où dessiner chaque morceau
+// (signe « − », chiffre ou « N/ », icône) pour que l'ensemble soit CENTRÉ dans le rond, sans que rien ne se touche.
+// Tailles des chiffres inchangées (Julien) : seules les positions bougent. Unités : 1/926 de la largeur du rond.
+var VP_GLYPH = { "1": [382, 523, 457], "2": [292, 631, 449], "3": [292, 652, 457], "4": [267, 661, 457], "5": [284, 661, 457], "1_for": [178, 447, 451], "2_for": [121, 508, 451] };
+var VP_MINUS = [150, 354, 487], VP_USE = 760, VP_GAP_SIGN = 40, VP_GAP_ICON = 30;
+function vpValueLayer() { var out = null; ids().map(L).forEach(function (l) { if (l && cat(l) === "VPs" && !l._inReq && VP_GLYPH[src(l)]) out = l; }); return out; }
+// Ce qui décide de la place de l'icône (chiffre, « / », signe) : quand ça change, l'icône se recale.
+function vpSig() { var a = vpValueLayer(), b = vpSignLayer(); return (a ? src(a) : "") + (b ? "-" : ""); }
+function vpSignLayer() { var out = null; ids().map(L).forEach(function (l) { if (l && cat(l) === "VPs" && !l._inReq && src(l) === "VPnegative") out = l; }); return out; }
+// iconW : largeur (px) de ce qui suit le « / » (icône ou boîte), ou 0.
+function vpLayout(iconW) {
+  var v = vpCircle(), val = vpValueLayer(); if (!v || !val) return null;
+  var u = v.width / 926, g = VP_GLYPH[src(val)], per = /_for$/.test(src(val)), sg = !!vpSignLayer();
+  var ss = per ? 0.5 : 1, sw = (VP_MINUS[1] - VP_MINUS[0]) * ss;
+  var signPart = sg ? sw + (per ? 18 : VP_GAP_SIGN) : 0, glyphW = g[1] - g[0];
+  var iw = per ? Math.max(0, iconW || 0) / u : 0, room = per ? VP_USE - signPart - glyphW - VP_GAP_ICON : 0;
+  var total = signPart + glyphW + (per && iw ? VP_GAP_ICON + Math.min(iw, room) : 0);
+  var start = 463 - total / 2;
+  return { u: u, v: v, per: per, room: room * u, start: start, sign: sg ? { x: start, s: ss, cy: g[2] } : null,
+    valDx: (start + signPart - g[0]) * u, iconX: v.x + (start + signPart + glyphW + VP_GAP_ICON) * u };
+}
+// Rectangle où dessiner l'image d'un calque de PV de la pastille (chiffre ou signe « − ») ; null = à sa place.
+E.vpDrawRect = function (layer) {
+  if (!layer || layer._inReq || cat(layer) !== "VPs" || !vertical()) return null;
+  var s0 = src(layer); if (!VP_GLYPH[s0] && s0 !== "VPnegative") return null;
+  var icon = vpIcons()[0], lay = vpLayout(icon ? (icon.type === "production" ? icon.width + (icon._vpDw || 0) : icon.width) : 0); if (!lay) return null;
+  var v = lay.v, u = lay.u;
+  if (s0 === "VPnegative") {
+    if (!lay.sign) return null;
+    var s = lay.sign.s, w = v.width * s, h = v.height * s;
+    return { x: v.x + lay.sign.x * u - VP_MINUS[0] * u * s, y: v.y + lay.sign.cy * u - VP_MINUS[2] * u * s, w: w, h: h };
+  }
+  return { x: layer.x + lay.valDx + (v.x - layer.x) + (layer.width - v.width) / 2, y: layer.y, w: layer.width, h: layer.height };
+};
 function fitVP(l) {
   var v = vpCircle(); if (!v || !l) return;
   if (l.type === "production") { arrangeProd(l); return; }
   ensureSm(l);
-  // Point 5 (13 décembre) : « 1/N + icône » : le N et l'icône se rapprochent du « / » et l'icône grandit (toute ressource).
-  var hf = src(l) === "card" ? 0.42 : cat(l) === "tiles" ? 0.4 : 0.36;
+  // Point 29 (13 décembre) : badge un peu plus grand, ressource carrée plus petite (elle touchait le « / »),
+  // tuile avec un vrai espace après le « / ». Point 5 : toute ressource.
+  var hf = src(l) === "card" ? 0.42 : cat(l) === "tiles" ? 0.4 : cat(l) === "tags" ? 0.4 : 0.31;
   l.height = Math.round(v.height * hf); l.width = smartWidth(l);
-  var room = v.width * 0.43;   // de la fin du « 1/ » au bord intérieur du rond
+  var lay0 = vpLayout(l.width), room = lay0 ? lay0.room : v.width * 0.43;
   if (l.width > room) { l.height = Math.max(12, Math.round(l.height * room / l.width)); l.width = smartWidth(l); }
-  l.x = Math.round(v.x + v.width * 0.47); l.y = Math.round(v.y + v.height * 0.49 - l.height / 2);
-  l._auto = false; l._inVP = true; l._vpx = v.x; l._vpy = v.y;
+  var lay = vpLayout(l.width);
+  l.x = Math.round(lay ? lay.iconX : v.x + v.width * 0.47); l.y = Math.round(v.y + v.height * 0.49 - l.height / 2);
+  l._auto = false; l._inVP = true; l._vpx = v.x; l._vpy = v.y; l._vpSig = vpSig();
 }
 // Session 7, point 245 : une icône posée dans une pastille « 1 » ou « 2 » sans « / » : la pastille devient « 1/ » ou « 2/ »
 // (sinon le chiffre de l'icône se dessine sur le grand chiffre de la pastille).

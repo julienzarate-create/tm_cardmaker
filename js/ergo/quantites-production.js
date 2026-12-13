@@ -45,7 +45,7 @@ function isBoardRes(l) { var c = cat(l); return !!l && (c === "resources" || c =
 function autoPer(l) { var c = cat(l); return c === "tags" || c === "tiles" || src(l) === "generation"; }   // ouvre le « / » tout seul
 function perItem(l) { return !!l && !isOrL(l) && !isBoardRes(l); }
 function rowKey(m) { return m._sm && m._sm.row === "neg" ? "neg" : "pos"; }
-function hasSlash(box, row) { return box._slash === row || members(box).map(L).some(function (m) { return perItem(m) && rowKey(m) === row; }); }
+function hasSlash(box, row) { return box._slash === row || !!(box._slashLn && box._slashLn.row === row) || members(box).map(L).some(function (m) { return perItem(m) && rowKey(m) === row; }); }
 function prodAccepts(box, row, l) {
   // Session 7, point 246 : boîte de production dans la pastille PV = UNE seule ressource (« 1 / 2 [plante] »).
   if (box && box._inVP && l) { var ms = members(box).map(L).filter(function (m) { return m && m !== l; }); return isBoardRes(l) && ms.every(function (m) { return cat(m) === cat(l) && src(m) === src(l); }); }
@@ -116,6 +116,9 @@ var SIGN_F = 0.4, SIGN_GAP = 0.16;
 // Points 1 et 8 (13 décembre) : boîte serrée autour des icônes (marge 20 % d'une icône sur les côtés, 27 % en haut et
 // en bas) ; une tuile hexagonale y fait la hauteur de la boîte, soit 1,54 × une ressource (cartes officielles).
 var PROD_PADX = 0.2, PROD_PADY = 0.27, PROD_TILE_F = 1 + 2 * PROD_PADY;
+// Point 16 (13 décembre) : une tuile hexagonale dans la boîte ne touche plus le cadre : 1,15 × une ressource,
+// il reste une marge marron en haut et en bas (photo de Julien).
+var PROD_TILE_IN = 1.15;
 function drawSign(ctx, s, x, cy, w) {
   var t = Math.max(2, w / 6);
   ctx.save(); ctx.fillStyle = "#000000";
@@ -452,7 +455,7 @@ function prodLineTarget(box, x, y, skip) {
     var before = null, after = null;
     o.items.forEach(function (m) { var c = m.x + m.width / 2; if (c > x && (!before || c < before.x + before.width / 2)) before = m; if (c <= x && (!after || c > after.x + after.width / 2)) after = m; });
     var bx = before ? before.x - H * 0.08 : after ? after.x + after.width + H * 0.08 : box.x + box.width / 2;
-    return { kind: "line", row: o.q.row, ln: o.q.ln, per: o.q.per, before: before, after: after, bx: bx, cy: box.y + o.q.cy, h: o.q.h };
+    return { kind: "line", row: o.q.row, ln: o.q.ln, per: o.q.per, pl: o.q.pl, items: o.items, before: before, after: after, bx: bx, cy: box.y + o.q.cy, h: o.q.h };
   }
   for (var i = 0; i < lines.length; i++) { var o = lines[i]; if (Math.abs(ry - o.q.cy) <= half) return slot(o); }
   var first = lines[0], last = lines[lines.length - 1];
@@ -473,8 +476,20 @@ function prodLineTarget(box, x, y, skip) {
 }
 // Applique un dépôt « ligne » : renvoie vrai si c'est fait.
 function prodLineDrop(id, box, x, y, sign) {
-  var l = L(id); if (!l || isOrL(l) || perItem(l)) return false;
+  var l = L(id); if (!l || isOrL(l)) return false;
   var t = prodLineTarget(box, x, y, l); if (!t || t.per) return false;
+  // Point 32 (13 décembre) : n'importe quel élément lâché à droite d'un autre va sur CETTE ligne, à droite.
+  // Un badge (ou une tuile, une carte…) posé sur une ligne de ressources fait « ressources / badge » sur cette ligne.
+  if (perItem(l)) {
+    if (t.kind !== "line") return false;
+    var hasRes = (t.items || []).some(function (m) { return !perItem(m) && !isOrL(m); });
+    if (!hasRes) return false;
+    if (boxOf(l) === box) { l._sm.row = t.row; l._sm.ln = t.ln; l._sm.pl = t.ln; l._sm.psg = ""; }
+    else joinProd(id, box, t.row, "", t.ln, t.ln);
+    l = L(id); if (l && l._sm) { l._sm.lnMan = true; l._sm.o = nextO(); }
+    arrangeProd(box); if (box._inReq) arrangeReq();
+    return true;
+  }
   if (!prodAccepts(box, t.row, l) && boxOf(l) !== box) return false;
   if (t.kind === "new" && t.shift) members(box).map(L).forEach(function (m) { if (m !== l && rowKey(m) === t.row && (m._sm.ln || 0) >= t.ln) m._sm.ln = (m._sm.ln || 0) + 1; });
   var inBoxAlready = boxOf(l) === box;
@@ -535,32 +550,44 @@ function arrangeProd(box) {
     // Session 4, point 113 : chaque icône porte son signe ; un signe n'est dessiné qu'au changement de signe dans la ligne.
     // Point 116 : un « OU » peut se poser dans la boîte (Lunar Exports : 2 plantes OU 5 M€ dans une seule boîte).
     function rowLines(list, rowKey) {
-      var main = list.filter(function (l) { return !perItem(l); }), tg = list.filter(perItem);
-      var slash = tg.length || box._slash === rowKey, per = [];
-      if (slash) {
-        per = perSet(box, rowKey, main.filter(function (l) { return !isOrL(l); }));
-      }
-      var fixed = main.filter(function (l) { return per.indexOf(l) < 0; }), out = [];
+      // Points 19-20, 31, 32 (13 décembre) : une ligne par numéro de ligne (_sm.ln) ; une ligne qui porte des badges
+      // (_sm.pl) s'écrit « ressources / badges » ; l'ancienne ligne « par badge » unique reste la dernière.
+      var pg = perGroups(box, rowKey, list.filter(function (l) { return !perItem(l) && !isOrL(l); }));
+      var ors = list.filter(isOrL), out = [];
       function put(a, l, hf) {
         if (isOrL(l)) { a._sg = ""; a.push(item(l, 0.45)); return; }
         var sg = prodSign(l);
         if (sg && sg !== a._sg) a.push({ k: "sign", s: sg, w: H * SIGN_F });
         a._sg = sg; a.push(item(l, hf));
       }
+      function tail(a, per, tg) {
+        if (!per.length && tg.length && prodSign(tg[0])) a.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
+        a.push({ k: "slash", w: H * SLASH_AR });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; a.push(item(l, src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_IN : 0.92)); });
+      }
+      var fixedAll = pg.fixed.concat(ors).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+      var lineGroups = pg.groups.filter(function (g) { return g.ln !== null; }), leg = pg.groups.filter(function (g) { return g.ln === null; })[0];
       // Point 212 : une ligne par numéro de ligne (_sm.ln), sans maximum.
-      var lns = []; fixed.forEach(function (l) { var k = l._sm && l._sm.ln || 0; if (lns.indexOf(k) < 0) lns.push(k); }); lns.sort(function (x, y) { return x - y; });
-      lns.forEach(function (k) { var a = []; a._row = rowKey; a._ln = k; fixed.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; }).forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_F : 1); }); out.push(a); });
-      if (slash) {
+      var lns = []; fixedAll.forEach(function (l) { var k = l._sm && l._sm.ln || 0; if (lns.indexOf(k) < 0) lns.push(k); });
+      lineGroups.forEach(function (g) { if (lns.indexOf(g.ln) < 0) lns.push(g.ln); });
+      lns.sort(function (x, y) { return x - y; });
+      lns.forEach(function (k) {
+        var a = []; a._row = rowKey; a._ln = k;
+        var g = lineGroups.filter(function (q) { return q.ln === k; })[0];
+        var its = g ? g.per : fixedAll.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; });
+        its.forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_IN : 1); });
+        if (g) { a._pl = true; tail(a, g.per, g.tg); }
+        out.push(a);
+      });
+      if (leg) {
         var b2 = []; b2._row = rowKey; b2._per = true;
-        if (!per.length && tg.length && prodSign(tg[0])) b2.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
-        per.forEach(function (l) { put(b2, l, 1); });
-        b2.push({ k: "slash", w: H * SLASH_AR });
-        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; b2.push(item(l, src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_F : 0.92)); });
+        leg.per.forEach(function (l) { put(b2, l, 1); });
+        tail(b2, leg.per, leg.tg);
         out.push(b2);
       }
       return out;
     }
-    var nL = neg.length || box._slash === "neg" ? rowLines(neg, "neg") : [], pL = pos.length || box._slash === "pos" ? rowLines(pos, "pos") : [], lines = [];
+    var nL = neg.length || hasSlash(box, "neg") ? rowLines(neg, "neg") : [], pL = pos.length || hasSlash(box, "pos") ? rowLines(pos, "pos") : [], lines = [];
     if (box._lay === "h" && (nL.length + pL.length) > 1) {
       var one = []; nL.concat(pL).forEach(function (els, i) { if (i) one.push({ k: "gap", w: H * 0.15 }); one = one.concat(els); }); lines = [one];
     } else lines = nL.concat(pL);
@@ -571,7 +598,7 @@ function arrangeProd(box) {
     lines = lines.map(function (els) {
       var w = 0, ov = 0;
       els.forEach(function (e, i) { w += e.w + (i ? H * 0.16 : 0); if (e.k === "item") ov = Math.max(ov, (e.l.height - H) / 2); });
-      return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per, lead: !!(els[0] && els[0].k === "sign"), ov: Math.max(0, ov) };
+      return { els: els, w: w, row: els._row, ln: els._ln, per: !!els._per, pl: !!els._pl, lead: !!(els[0] && els[0].k === "sign"), ov: Math.max(0, ov) };
     });
     var col = lines.some(function (ln) { return ln.lead; }) ? H * SIGN_F + H * 0.16 : 0;
     var W = 0; lines.forEach(function (ln) { ln.ind = ln.lead ? 0 : col; W = Math.max(W, ln.w + ln.ind); });
@@ -584,6 +611,7 @@ function arrangeProd(box) {
   if (vpc) {
     var m0 = mem.filter(function (l) { return !isOrL(l); })[0]; vpN = m0 ? Math.max(1, m0._sm.n | 0) : 1;
     vpRoom = vpc.width * 0.46;   // de la fin du « 1/ » au bord intérieur du rond (point 5 : plus près du « / »)
+    var lr0 = typeof vpLayout === "function" ? vpLayout(0) : null; if (lr0 && lr0.room > 0) vpRoom = lr0.room;   // points 35-38 : place réelle
     var vpNeed = function (h, W) { vpDs = h * 1.4; vpDw = vpN > 1 ? protoW(String(vpN), vpDs) + vpDs * 0.16 : 0; vpGap = vpN > 1 ? h * 0.1 : 0; return vpDw + vpGap + W + 2 * (h * PROD_PADX + obgPad); };
     var need = vpNeed(H, lay.W);
     if (need > vpRoom) { H = Math.max(10, Math.floor(H * vpRoom / need)); lay = build(H); vpNeed(H, lay.W); }
@@ -608,15 +636,17 @@ function arrangeProd(box) {
   if (vpc && !lay.lines.length) { box.width = box.height = Math.round(vpRoom * 0.75); }
   if (vpc) {
     var tot = vpDw + vpGap + box.width, x0 = vpc.x + vpc.width * 0.46 + Math.max(0, vpRoom - tot) * 0.3;
+    box._vpDw = vpDw + vpGap;
+    var lr1 = typeof vpLayout === "function" ? vpLayout(tot) : null; if (lr1) x0 = lr1.iconX;   // points 35-38 : ensemble centré
     box.x = Math.round(x0 + vpDw + vpGap); box.y = Math.round(vpc.y + vpc.height * 0.49 - box.height / 2);
-    box._vpx = vpc.x; box._vpy = vpc.y; box._auto = false;
+    box._vpx = vpc.x; box._vpy = vpc.y; box._auto = false; box._vpSig = vpSig();
   }
   box._aw = box.width; box._ah = box.height;
   var top = box.y + (box.height - lay.Hc) / 2, deco = [], geo = [];
   lay.lines.forEach(function (ln, i) {
     var cy = top + ln.cy, x = box.x + padX + ln.ind;
     // Session 7, point 223 : géométrie de chaque ligne, pour déposer une icône sur une ligne précise (à gauche / à droite d'une icône).
-    if (box._lay !== "h") geo.push({ row: ln.row || "pos", ln: ln.ln || 0, per: ln.per, cy: cy - box.y, h: lay.H, items: ln.els.filter(function (e) { return e.k === "item"; }).map(function (e) { return idOf(e.l); }) });
+    if (box._lay !== "h") geo.push({ row: ln.row || "pos", ln: ln.ln || 0, per: ln.per, pl: ln.pl, cy: cy - box.y, h: lay.H, items: ln.els.filter(function (e) { return e.k === "item"; }).map(function (e) { return idOf(e.l); }) });
     ln.els.forEach(function (e, j) {
       if (j) x += lay.H * 0.16;
       if (e.k === "item") {
@@ -677,7 +707,7 @@ function adoptInto(box, except) {
   });
 }
 // sign : signe de l'icône qui arrive (session 4, point 113) ; sans signe donné, une nouvelle icône n'en a pas.
-function joinProd(id, box, row, sign, ln) {
+function joinProd(id, box, row, sign, ln, pl) {
   var l = L(id); if (!l || !box) return;
   if (box._inVP && boxOf(l) !== box && !prodAccepts(box, row, l)) return;
   var old = boxOf(l);   // avant l'adoption : l'icône qu'on dépose n'est pas une ancienne icône de la boîte
@@ -688,8 +718,11 @@ function joinProd(id, box, row, sign, ln) {
     else if (!old) l._sm.psg = l._sm.neg ? "-" : l._sm.pos ? "+" : "";
   }
   if (isOrL(l) || perItem(l)) l._sm.psg = "";
+  // Points 19-20, 31 (13 décembre) : un badge qui suit un « / » posé après une ressource rejoint la ligne de ce « / ».
+  if (pl === undefined && perItem(l) && box._slashLn && box._slashLn.row === row) { pl = box._slashLn.ln; ln = pl; }
+  if (perItem(l)) { if (pl !== undefined) { l._sm.pl = pl; delete box._slashLn; } else delete l._sm.pl; }
   var same = isOrL(l) ? null : members(box).map(L).filter(function (m) {
-    return m !== l && !isOrL(m) && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg && prodSign(m) === l._sm.psg && (m._sm.ln || 0) === (ln !== undefined ? ln : (box._nextLn !== undefined ? box._nextLn : (l._sm.ln || 0)));
+    return m !== l && !isOrL(m) && cat(m) === cat(l) && src(m) === src(l) && (m._sm.row === "neg" ? "neg" : "pos") === row && !!m.obg === !!l.obg && prodSign(m) === l._sm.psg && m._sm.pl === l._sm.pl && (m._sm.ln || 0) === (ln !== undefined ? ln : (box._nextLn !== undefined ? box._nextLn : (l._sm.ln || 0)));
   })[0];
   if (same) { same._sm.n = (same._sm.n || 1) + (l._sm.n || 1); removeLayer(id); }
   else {
@@ -711,6 +744,26 @@ function perSet(box, row, mainList) {
   if (!per.length && main.length) per = [main[main.length - 1]];
   return per;
 }
+// Points 19-20, 31, 32 (13 décembre) : plusieurs lignes « par badge » dans une même rangée (Julien : titane ;
+// 2 M€ / Cité ; 1 acier / Animal). Un badge (ou une tuile) posé SUR une ligne porte le numéro de cette ligne (_sm.pl) :
+// les ressources de cette ligne comptent « par » ce badge. Les badges sans _sm.pl gardent l'ancienne ligne « par badge »
+// unique (anciens projets, import, générateur), dessinée en dernier.
+// Renvoie { fixed: [ressources fixes], groups: [{ ln, per: [ressources], tg: [badges] }] } pour une rangée.
+function perGroups(box, row, mainList) {
+  var mem = members(box).map(L).filter(function (m) { return m && m._sm && rowKey(m) === row; });
+  var main = (mainList || mem.filter(function (m) { return !perItem(m) && !isOrL(m); })).slice().sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  var tg = mem.filter(perItem).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
+  var newTg = tg.filter(function (m) { return m._sm.pl !== undefined; }), legTg = tg.filter(function (m) { return m._sm.pl === undefined; });
+  var pls = []; newTg.forEach(function (m) { if (pls.indexOf(m._sm.pl) < 0) pls.push(m._sm.pl); });
+  if (box._slashLn && box._slashLn.row === row && pls.indexOf(box._slashLn.ln) < 0) pls.push(box._slashLn.ln);
+  pls.sort(function (a, b) { return a - b; });
+  var onPl = function (m) { return pls.indexOf(m._sm.ln || 0) >= 0; };
+  var rest = main.filter(function (m) { return !onPl(m); }), groups = [];
+  pls.forEach(function (k) { groups.push({ ln: k, per: main.filter(function (m) { return (m._sm.ln || 0) === k; }), tg: newTg.filter(function (m) { return m._sm.pl === k; }) }); });
+  var leg = [];
+  if (legTg.length || box._slash === row) { leg = perSet(box, row, rest); groups.push({ ln: null, per: leg, tg: legTg }); }
+  return { fixed: rest.filter(function (m) { return leg.indexOf(m) < 0; }), groups: groups };
+}
 // « / » dans une boîte : les badges ajoutés ensuite se placent derrière, sur la ligne « par badge » (points 5 et 6).
 function slashInto(box, row, slashId) {
   sid(box); adoptInto(box);
@@ -720,6 +773,24 @@ function slashInto(box, row, slashId) {
   // La boîte reste « active » : le badge cliqué ensuite rejoint la boîte, derrière le « / ».
   if (!selectedLayerId || !L(selectedLayerId)) selectId(idOf(box));
 }
+// Point 31 (13 décembre) : « / » cliqué avec une ressource de la boîte sélectionnée : il se place juste après ELLE,
+// sur sa ligne. Les autres ressources de cette ligne passent sur la ligne suivante. Le badge cliqué ensuite va derrière le « / ».
+function slashAfter(box, res, slashId) {
+  sid(box); adoptInto(box);
+  if (slashId) removeLayer(slashId);
+  var row = rowKey(res), k = res._sm.ln || 0;
+  var others = members(box).map(L).filter(function (m) { return m !== res && rowKey(m) === row && !perItem(m) && !isOrL(m) && (m._sm.ln || 0) === k; });
+  if (others.length) {
+    members(box).map(L).forEach(function (m) { if (rowKey(m) === row && (m._sm.ln || 0) > k) { m._sm.ln = (m._sm.ln || 0) + 1; if (m._sm.pl !== undefined) m._sm.pl += 1; } });
+    others.forEach(function (m) { m._sm.ln = k + 1; m._sm.lnMan = true; });
+  }
+  res._sm.ln = k; res._sm.lnMan = true;
+  // Une ligne qui porte déjà ses badges : le « / » y est déjà, rien à ajouter.
+  if (!members(box).map(L).some(function (m) { return perItem(m) && rowKey(m) === row && m._sm.pl === k; })) box._slashLn = { row: row, ln: k };
+  arrangeProd(box); if (box._inReq) arrangeReq();
+  selectId(idOf(res));
+}
+E.slashAfter = slashAfter;
 // Badge déplacé dans la boîte : il compte pour la ressource juste à sa gauche (M€ / Microbe ou acier / Microbe…).
 // Une ressource déplacée sur la ligne du « / » passe « par badge », remontée sur la ligne fixe, elle redevient fixe.
 function perFromDrop(box, l, r) {
@@ -752,7 +823,7 @@ function perFromDrop(box, l, r) {
 }
 function leaveProd(l) {
   var box = boxOf(l); if (!box) return;
-  l._sm.g = ""; l._sm.row = "pos";
+  l._sm.g = ""; l._sm.row = "pos"; delete l._sm.pl;
   arrangeProd(box); if (box._inReq) arrangeReq();
 }
 // Où tombe une icône lâchée dans la boîte : au-dessus de la limite = baisse, en dessous = hausse.
@@ -798,7 +869,7 @@ E.sync = function () {
   if (rb && rb._px !== undefined && (rb.x !== rb._px || rb.y !== rb._py)) arrangeReq();
   var v0 = vpCircle();
   var vpI0 = vpIcons(); if (vpI0.length) ensureVPFor();   // ancien projet : pastille « 1 » + icône -> « 1/ » (point 245)
-  vpI0.forEach(function (l) { if (v0 && (l._vpx !== v0.x || l._vpy !== v0.y)) fitVP(l); });
+  vpI0.forEach(function (l) { if (v0 && (l._vpx !== v0.x || l._vpy !== v0.y || (l._vpSig !== undefined && l._vpSig !== vpSig()))) fitVP(l); });
   // Un dessin peut arriver avant que asterisque-modes.js soit chargé (image chargée très tôt à la reprise).
   if (typeof followAsterisks === "function") followAsterisks();
 };
@@ -808,7 +879,7 @@ E.hover = null;
 E.dragHover = function (x, y, idx) {
   var b = idx !== null && idx !== undefined ? blockList[idx] : null;
   var ok = b && (SM_CATS[b.putUnder] || (b.putUnder === "misc" && SM_MISC[b.src]));
-  var nh = ok ? { x: x, y: y } : null;
+  var nh = ok ? { x: x, y: y, per: !(b.putUnder === "resources" || b.putUnder === "misc") || !(typeof PROD_OF !== "undefined" && PROD_OF[b.src]) } : null;
   if (JSON.stringify(nh) === JSON.stringify(E.hover)) return;
   E.hover = nh; drawProject();
 };
@@ -821,7 +892,9 @@ function drawHover(ctx) {
   var b = prodBoxAt(pt.x, pt.y); if (!b) return;
   // Session 7, point 223 : la ligne visée s'éclaire (barre verticale = place de l'icône) ; entre deux lignes, « Nouvelle ligne ici ».
   var dragL = typeof layerToDrag !== "undefined" && layerToDrag && $("cmcanvas").classList.contains("dragging") ? layerToDrag : null;
-  var tl = !(dragL && (isOrL(dragL) || perItem(dragL))) ? prodLineTarget(b, pt.x, pt.y, dragL) : null;
+  var tl = !(dragL && isOrL(dragL)) ? prodLineTarget(b, pt.x, pt.y, dragL) : null;
+  // Point 32 : un badge ne peut viser qu'une ligne de ressources (il fait « ressources / badge ») ; ailleurs, comportement habituel.
+  if (tl && ((dragL && perItem(dragL)) || (!dragL && pt.per)) && (tl.kind !== "line" || !(tl.items || []).some(function (m) { return !perItem(m) && !isOrL(m); }))) tl = null;
   if (tl && !tl.per) {
     ctx.save(); ctx.shadowColor = "#000"; ctx.shadowBlur = 4;
     ctx.font = "bold 13px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";

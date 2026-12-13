@@ -21,6 +21,18 @@ function officialSize0(l) {
   }
   return null;
 }
+// Point 26 (13 décembre) : taille d'une icône par rapport à sa taille native (officielle), en %, affichée à la sélection.
+E.nativePct = function (l) {
+  if (!l || !vertical() || l._inVP || l._inReq) return null;
+  if (l.type === "production") {
+    var m = members(l).map(L).filter(function (x) { return x && !perItem(x) && !isOrL(x) && cat(x) !== "tiles"; })[0];
+    return m ? Math.round(m.height / BODY_H * 100) : null;
+  }
+  if (l.type !== "block" || (l._sm && l._sm.g) || isAst(l) || cat(l) === "VPs" || cat(l) === "requisites") return null;
+  if (cat(l) === "tags" && !bodyIconIds().some(function (id) { return L(id) === l; }) && !topRowOf(l)) return null;   // badges du coin
+  var o = officialSize(l); if (!o || !o.h) return null;
+  return Math.round(l.height / o.h * 100);
+};
 function natSize(l) {
   if (l._defW && l._defH) return { w: l._defW, h: l._defH };
   if (l._natW && l._natH) return { w: l._natW, h: l._natH };
@@ -145,7 +157,9 @@ E.autoTemplate = function (upOnly) {
 E.harmonize = function (delta) {
   if (!vertical()) { toast("L’harmonisation automatique marche sur les cartes verticales."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
-  if (whole && !delta) { try { if (E.autoTemplate()) r = roles(); } catch (e) { console.warn(e); } }
+  // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
+  // icônes à leur taille officielle dans les zones du haut et du bas les plus petites possibles (illustration la plus grande).
+  if (whole && !delta) { if (aLayers.dragdropdiv0) delete aLayers.dragdropdiv0._tplManual; try { if (E.autoTemplate()) r = roles(); } catch (e) { console.warn(e); } }
   // Point 217 : seul « Harmoniser » reprend les tailles réglées à la main (toute la carte, ou la sélection).
   ids().forEach(function (id) { var l = L(id); if (l && (whole || sel.indexOf(id) >= 0)) { delete l._gW; delete l._gH; } });
   if (aLayers.dragdropdiv0 && whole) delete aLayers.dragdropdiv0._tileStd;
@@ -192,7 +206,9 @@ E.harmonize = function (delta) {
   if (whole && r.flavor && L(r.flavor) && !L(r.flavor)._frame) L(r.flavor).height = FLAVOR_H;
   arrangeReq(); E.layoutFlavor();
   drawProject(); saveToHistory(); updateHarmoLabel();
-  if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." : "Sélection harmonisée."));
+  // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
+  var shrunk = whole && !delta && ((E._topStep || 0) > 0 || bodyF() < 0.99 || (r.description && L(r.description) && L(r.description).height < DESC_H));
+  if (!E._silentHarmo) toast(delta ? (delta > 0 ? "Icônes agrandies." : "Icônes réduites.") : (whole ? "Toute la carte a été harmonisée (version " + hmIndex() + "/" + HM_N + " : " + hm().n + ")." + (shrunk ? " Pas assez de place même avec le plus grand modèle : texte et icônes un peu réduits." : "") : "Sélection harmonisée."));
 };
 // ◀ N/5 ▶ : quelques mises en page différentes ; une version identique à celle affichée est sautée (points 56 et 185).
 function layoutSig() {

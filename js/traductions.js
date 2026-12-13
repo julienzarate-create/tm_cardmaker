@@ -161,7 +161,8 @@ var I18N = {
     },
     // Textes par défaut des calques (dans les templates)
     default_card_name: "NOM DE LA CARTE",
-    default_description: "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+    // Point 34 (13 décembre) : le texte d'exemple est entre parenthèses, comme les textes d'effet.
+    default_description: "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
     default_flavor: "Texte d'ambiance !",
     default_effect_action: "Texte d'effet ou d'action !",
     default_replace: "Remplacez ce texte !",
@@ -190,7 +191,9 @@ var DEFAULT_CARD_TEXTS = {
   description: [
     "Card description\nMultiple lines\nand they can be much, much, much longer\n'V space' controls the spacing between lines",
     "Description de carte\nPlusieurs lignes\net elles peuvent être beaucoup, beaucoup plus longues\n'Interligne' contrôle l'espacement entre les lignes",
-    "Card description. Multiple lines and they can be much, much, much longer 'V space' controls the spacing between lines"
+    "Card description. Multiple lines and they can be much, much, much longer 'V space' controls the spacing between lines",
+    "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
+    "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)"
   ],
   flavor:      ["Flavor text!", "Texte d'ambiance !"],
   effect_action: ["Effect or Action text!", "Texte d'effet ou d'action !"],

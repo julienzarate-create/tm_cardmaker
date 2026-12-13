@@ -39,7 +39,10 @@ function drawProject() {
             ctx.drawImage(_bimg, _lc, 0, _bimg.naturalWidth - _lc - _rc, _bimg.naturalHeight, layer.x + _lw, layer.y, Math.max(0, layer.width - _lw - _rw), layer.height);
             ctx.drawImage(_bimg, _bimg.naturalWidth - _rc, 0, _rc, _bimg.naturalHeight, layer.x + layer.width - _rw, layer.y, _rw, layer.height);
           } else if (!(window.TMErgo && layer._sm && TMErgo.drawSmart && TMErgo.drawSmart(ctx, layer, _bimg))) {
+            // Points 35, 36, 38 (13 décembre) : chiffre et signe « − » de la pastille PV placés pour centrer l'ensemble.
+            var _vr = window.TMErgo && TMErgo.vpDrawRect ? TMErgo.vpDrawRect(layer) : null;
             if (_bsrc === "wild_standard") drawWildStandard(ctx, _bimg, layer.x, layer.y, layer.width, layer.height);
+            else if (_vr) ctx.drawImage(_bimg, _vr.x, _vr.y, _vr.w, _vr.h);
             else ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
           }
           if (layer.barre) drawBarre(ctx, layer);
@@ -144,6 +147,14 @@ function drawProject() {
         ctx.fillStyle = selLayer._overflow ? "#e00000" : "#E8651A"; ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
         ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_lab, sx + sw + 4 - _lw + 6, sy - 18);
       }
+      // Point 26 (13 décembre) : taille d'une icône par rapport à sa taille native (vert = 100 %).
+      var _pct = selLayer.type !== "text" && window.TMErgo && TMErgo.nativePct ? TMErgo.nativePct(selLayer) : null;
+      if (_pct !== null && _pct !== undefined) {
+        var _pl = _pct + " %" + (Math.abs(_pct - 100) <= 2 ? " (native)" : _pct < 100 ? " (réduite)" : " (agrandie)");
+        ctx.setLineDash([]); ctx.font = "bold 16px Roboto, sans-serif"; var _pw = ctx.measureText(_pl).width + 12;
+        ctx.fillStyle = Math.abs(_pct - 100) <= 2 ? "#1a8f3c" : "#E8651A"; ctx.fillRect(sx + sw + 4 - _pw, sy - 28, _pw, 22);
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_pl, sx + sw + 4 - _pw + 6, sy - 17);
+      }
       ctx.restore();
 
       // Dessiner les poignées de redimensionnement aux 4 coins (blocs, et encadrés de texte : session 2, point 1)
@@ -156,6 +167,16 @@ function drawProject() {
         ctx.lineWidth = 1.5;
         for (var hxi = 0; hxi < 2; hxi++) {
           for (var hyi = 0; hyi < 2; hyi++) {
+            // Point 24 (13 décembre) : la poignée survolée grossit et passe en jaune vif (un clic la saisira).
+            var _hn = (hyi ? "s" : "n") + (hxi ? "e" : "w");
+            if (typeof hoverHandle !== "undefined" && hoverHandle === _hn) {
+              var _g = HANDLE_SIZE + 10;
+              ctx.save(); ctx.fillStyle = "#FFD400"; ctx.strokeStyle = "#000"; ctx.lineWidth = 2; ctx.shadowColor = "#FFD400"; ctx.shadowBlur = 10;
+              ctx.fillRect(hx[hxi] + HANDLE_SIZE / 2 - _g / 2, hy[hyi] + HANDLE_SIZE / 2 - _g / 2, _g, _g);
+              ctx.strokeRect(hx[hxi] + HANDLE_SIZE / 2 - _g / 2, hy[hyi] + HANDLE_SIZE / 2 - _g / 2, _g, _g);
+              ctx.restore();
+              continue;
+            }
             ctx.fillRect(hx[hxi], hy[hyi], HANDLE_SIZE, HANDLE_SIZE);
             ctx.strokeRect(hx[hxi], hy[hyi], HANDLE_SIZE, HANDLE_SIZE);
           }
@@ -219,6 +240,10 @@ function drawOtherBg(ctx, layer, bx, by, bw, bh) {
         // Offset spécifique pour colony/trade (forme triangulaire) : décaler 3px vers le haut
         var bgOffsetY = 0;
         if (tileSrc === "colony" || tileSrc === "trade") bgOffsetY = -3;
+        // Point 21 (13 décembre) : Forêt (avec O₂) et cité hors Mars : l'image porte un rond à droite, l'hexagone
+        // n'en occupe que la partie gauche (414 px) ; le fond rouge suit l'hexagone, comme le contour jaune.
+        var bObj = blockList[layer.iNum] && blockList[layer.iNum].obj, natW = bObj && bObj.naturalWidth ? bObj.naturalWidth : 0;
+        if ((tileSrc === "greenery" || tileSrc === "off-world_city") && natW > 450) bw = bw * 414 / natW;
         ctx.drawImage(bgImg, bx-brdr, by-brdr+bgOffsetY, bw+2*brdr, bh+2*brdr);
       }
     }
@@ -287,9 +312,10 @@ function drawEffect(ctx, layer) {
 }
 
 // Session 8, point 250 : « Ressource standard ». Le calque = le carré « ? » ; le rond à 6 couleurs, centré sur le coin
-// haut droit (rayon 35 % de la largeur), dépasse en haut et à droite comme le symbole officiel. L'image fait 447 px
-// (331 du carré + 116 du rond qui dépasse).
-var WILD_STD_K = 116 / 331;
+// haut droit (rayon 25 % de la largeur : point 33 du 13 décembre, même taille que les badges Jovien / Vénus en coin),
+// dépasse en haut et à droite. L’image fait 414 px
+// (331 du carré + 83 du rond qui dépasse).
+var WILD_STD_K = 83 / 331;
 function drawWildStandard(ctx, img, x, y, w, h) {
   ctx.drawImage(img, x, y - h * WILD_STD_K, w * (1 + WILD_STD_K), h * (1 + WILD_STD_K));
 }
