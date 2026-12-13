@@ -1,24 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "13",
-   "imp-desc": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
-   "imp-flavor": "Votre emprise sur le marché du titane se resserre",
-   "imp-req-on": true,
-   "imp-req-val": "",
-   "imp-title": "Consortium Minier",
-   "imp-tpl": "green_normal",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -49,6 +37,8 @@
      "calque": {
       "_appliedPreset": "Min",
       "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
       "element": "requisites/min_medium",
       "height": 60,
       "locked": true,
@@ -57,12 +47,40 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 147,
+      "width": 96,
       "x": 180,
       "y": 92
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv10",
      "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_resSrc": "titanium",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "element": "resources/titanium",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 58,
+      "x": 202,
+      "y": 93
+     },
+     "id": "dragdropdiv11",
+     "nom": "Titane"
     },
     {
      "calque": {
@@ -88,6 +106,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "CONSORTIUM MINIER",
       "font": "Prototype",
@@ -145,16 +164,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 408,
-      "x": 314,
-      "y": 838
+      "width": 448,
+      "x": 306,
+      "y": 831
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 2 lignes + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -195,6 +214,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/jovian",
       "height": 110,
@@ -212,112 +232,136 @@
     },
     {
      "calque": {
-      "height": 125,
+      "_appliedPreset": "Prérequis",
+      "_autoText": "",
+      "color": "#000000",
+      "data": "",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 62,
+      "x": 231,
+      "y": 133
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
+      "_H": 78,
+      "_ah": 118,
+      "_auto": true,
+      "_aw": 283,
+      "_ax": 273,
+      "_ay": 679,
+      "_deco": [
+       {
+        "cy": 59,
+        "k": "sgn",
+        "s": "-",
+        "w": 31.200000000000003,
+        "x": 29.41999999999996
+       }
+      ],
+      "_geo": [
+       {
+        "cy": 59,
+        "h": 78,
+        "items": [
+         "dragdropdiv14",
+         "dragdropdiv15"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "neg"
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 1,
+      "_px": 273,
+      "_py": 679,
+      "_sid": "pbmxj3ei3g931e",
+      "_splitRel": null,
+      "height": 118,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 382,
-      "x": 222,
+      "width": 283,
+      "x": 273,
       "y": 679
      },
-     "id": "dragdropdiv10",
+     "id": "dragdropdiv13",
      "nom": "Production"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "-",
-      "font": "Prototype",
-      "height": 51,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 24,
-      "x": 259,
-      "y": 760
-     },
-     "id": "dragdropdiv11",
-     "nom": "Texte:-"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "titanium",
+      "_rx": 79,
+      "_ry": 20,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000042004,
+       "psg": "-",
+       "row": "neg"
+      },
       "element": "resources/titanium",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 300,
-      "y": 696
-     },
-     "id": "dragdropdiv12",
-     "nom": "Titane"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "+",
-      "font": "Prototype",
-      "height": 51,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 35,
-      "x": 438,
-      "y": 760
-     },
-     "id": "dragdropdiv13",
-     "nom": "Texte:+"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "titanium",
-      "element": "resources/titanium",
-      "height": 92,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 92,
-      "x": 484,
-      "y": 696
+      "width": 78,
+      "x": 352,
+      "y": 699
      },
      "id": "dragdropdiv14",
      "nom": "Titane"
     },
     {
      "calque": {
-      "_appliedPreset": "Prérequis",
-      "_bodyHeight": 92,
-      "_bodyWidth": 92,
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
-      "_inReq": true,
+      "_inReq": false,
       "_resSrc": "titanium",
+      "_rx": 176,
+      "_ry": 20,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "ln": 0,
+       "n": 1,
+       "neg": false,
+       "o": 1797000000056006,
+       "psg": "-",
+       "row": "neg"
+      },
       "element": "resources/titanium",
-      "height": 58,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 58,
-      "x": 266,
-      "y": 93
+      "width": 78,
+      "x": 449,
+      "y": 699
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv15",
      "nom": "Titane"
     },
     {
@@ -336,7 +380,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv17",
+     "id": "dragdropdiv16",
      "nom": "Fond PV"
     },
     {
@@ -354,27 +398,27 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv18",
+     "id": "dragdropdiv17",
      "nom": "1 PV"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 11.4,
+     "adjusted": -1.4000000000000004,
      "big": 0,
-     "cost": 8,
+     "cost": 0,
      "count": 0,
-     "delta": 5,
-     "ecart": -5,
-     "exact": 8.4,
-     "gain": 13,
-     "gained": 11.4,
-     "headline": "Valeur 11 M€ · prix réel 16 M€ (13 imprimés + 3 d’achat) · écart -5 M€.",
+     "delta": 13,
+     "ecart": -17,
+     "exact": -4.4,
+     "gain": 7,
+     "gained": 8.6,
+     "headline": "Valeur -1 M€ · prix réel 16 M€ (13 imprimés + 3 d’achat) · écart -17 M€.",
      "lines": [
       {
        "adj": null,
        "detail": "1 × 5",
-       "id": "dragdropdiv17",
+       "id": "dragdropdiv16",
        "key": "vp",
        "label": "1 PV",
        "manual": false,
@@ -389,34 +433,18 @@
       },
       {
        "adj": null,
-       "detail": "1 × 3",
-       "id": "dragdropdiv12",
-       "key": "titanium",
-       "label": "1 titane",
+       "detail": "-1 × 10",
+       "id": "dragdropdiv15",
+       "key": "prod_titanium",
+       "label": "baisse de production de titane de 1",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": -1,
        "uncounted": false,
-       "unit": 3,
+       "unit": 10,
        "unknown": false,
-       "v": 3,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 3",
-       "id": "dragdropdiv14",
-       "key": "titanium",
-       "label": "1 titane",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 3,
-       "unknown": false,
-       "v": 3,
+       "v": -10,
        "vp": false
       },
       {
@@ -425,24 +453,24 @@
        "v": 2
       }
      ],
-     "loss": 0,
+     "loss": 10,
      "mode": "project",
-     "net": -4.6,
-     "paid": 16,
+     "net": -17.4,
+     "paid": 26,
      "price": 16,
      "redBig": 0,
-     "redReq": 1.6,
+     "redReq": -1.6,
      "req": {
       "detail": "réduction fixe",
       "rate": 0.2
      },
      "reqCost": {
       "big": 0,
-      "cost": 8,
-      "eur": 1.6,
+      "cost": 0,
+      "eur": -1.6,
       "rate": 0.2,
-      "value0": 13,
-      "value1": 11.4,
+      "value0": -3,
+      "value1": -1.4,
       "vp": 5
      },
      "reqLabel": "autre prérequis minimum (fixe)",
@@ -450,7 +478,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 11.4,
+     "value": -1.4000000000000004,
      "verdict": [
       "bad",
       "Trop chère"
@@ -465,22 +493,22 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv17",
+        "id": "dragdropdiv16",
         "key": "vp",
         "label": "1 PV",
         "qty": 1
        },
        {
-        "id": "dragdropdiv12",
-        "key": "titanium",
-        "label": "1 titane",
-        "qty": 1
+        "id": "dragdropdiv14",
+        "key": "zero",
+        "label": "production de titane d’un adversaire (0, barème)",
+        "qty": 0
        },
        {
-        "id": "dragdropdiv14",
-        "key": "titanium",
-        "label": "1 titane",
-        "qty": 1
+        "id": "dragdropdiv15",
+        "key": "prod_titanium",
+        "label": "baisse de production de titane de 1",
+        "qty": -1
        }
       ],
       "kind": "automated",
@@ -497,7 +525,9 @@
      }
     },
     "erreur": null,
-    "zeros": []
+    "zeros": [
+     "production de titane d’un adversaire (0, barème)"
+    ]
    },
    "modele": "green_normal",
    "textes": {
@@ -515,47 +545,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Asteroid Mining Consortium",
-   "✓ taille native",
-   "Badges",
-   "badge Jovien",
-   "Prérequis",
-   "Minimum : titane (étoile, fond noir) Valeur affichée :",
-   "Points de victoire",
-   "1 PV",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : - [titane (n’importe quel joueur, production)] + [titane (production)]",
-   "Description",
-   "Requires that you have titanium production. Decrease any titanium production 1 step and increase your own 1 step.",
-   "Texte d’ambiance",
-   "Your hold on the titanium market tightens.",
-   "Sur la carte : 2 lignes",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Consortium Minier"
   ]
  }
 }

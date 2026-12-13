@@ -1,17 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pas assez de place pour les icônes, la description et le texte d’ambiance : raccourcis la description Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "",
-   "imp-desc": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
-   "imp-flavor": "Une production organique de carburants",
-   "imp-title": "Biocarburants",
-   "imp-tpl": "prelude"
-  },
+  "bandeau": "Carte importée. Boîte de production à refaire à la main sur ce modèle",
   "etat": {
    "calques": [
     {
@@ -44,6 +34,7 @@
     },
     {
      "calque": {
+      "_titleH": 48,
       "color": "#000000",
       "data": "BIOCARBURANTS",
       "font": "Prototype",
@@ -111,8 +102,8 @@
       "color": "#000000",
       "data": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
       "font": "Pagella",
-      "height": 17,
-      "justify": "center",
+      "height": 27,
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -121,9 +112,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 382,
-      "x": 555,
-      "y": 755
+      "width": 550,
+      "x": 110,
+      "y": 560
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -153,6 +144,13 @@
     {
      "calque": {
       "_appliedPreset": "First (Prel)",
+      "_ar": 1,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
       "_tagSrc": true,
       "element": "tags/microbe",
       "height": 110,
@@ -170,165 +168,64 @@
     },
     {
      "calque": {
-      "height": 63,
-      "params": "allimages allpreset",
-      "type": "production",
-      "width": 127,
-      "x": 82,
-      "y": 742
-     },
-     "id": "dragdropdiv8",
-     "nom": "Production"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
       "_hidePresetMenu": true,
       "_resSrc": "power",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
       "element": "resources/power",
-      "height": 46,
+      "height": 92,
       "name": "",
       "obg": false,
-      "obgSize": 3,
+      "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 46,
-      "x": 96,
-      "y": 751
+      "width": 92,
+      "x": 80,
+      "y": 300
      },
-     "id": "dragdropdiv9",
+     "id": "dragdropdiv8",
      "nom": "Énergie"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "o": 1797000000028003,
+       "row": "pos"
+      },
       "element": "resources/plant",
-      "height": 46,
+      "height": 92,
       "name": "",
       "obg": false,
-      "obgSize": 3,
+      "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 46,
-      "x": 149,
-      "y": 751
+      "width": 298,
+      "x": 77,
+      "y": 300
      },
-     "id": "dragdropdiv10",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 46,
-      "name": "",
-      "obg": false,
-      "obgSize": 3,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 46,
-      "x": 230,
-      "y": 751
-     },
-     "id": "dragdropdiv11",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 46,
-      "name": "",
-      "obg": false,
-      "obgSize": 3,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 46,
-      "x": 296,
-      "y": 751
-     },
-     "id": "dragdropdiv12",
+     "id": "dragdropdiv9",
      "nom": "Plante"
     }
    ],
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -14,
-     "gain": 8.625,
-     "headline": "Valeur : 9 M€ · valeur visée : 23 M€ · écart : -14 M€.",
-     "lines": [
-      {
-       "adj": null,
-       "detail": "1 × 1,5",
-       "id": "dragdropdiv9",
-       "key": "energy",
-       "label": "1 énergie",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 1.5,
-       "unknown": false,
-       "v": 1.5,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv10",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv11",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv12",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      }
-     ],
+     "ecart": -23,
+     "gain": 0,
+     "headline": "Valeur : 0 M€ · valeur visée : 23 M€ · écart : -23 M€.",
+     "lines": [],
      "loss": 0,
      "mode": "prelude",
      "paid": null,
@@ -342,7 +239,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 8.625,
+     "value": 0,
      "verdict": [
       "bad",
       "Prélude faible"
@@ -355,32 +252,7 @@
       "cost": null,
       "costId": null,
       "engine": null,
-      "items": [
-       {
-        "id": "dragdropdiv9",
-        "key": "energy",
-        "label": "1 énergie",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv10",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv11",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv12",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       }
-      ],
+      "items": [],
       "kind": "prelude",
       "requirement": {
        "amount": null,
@@ -409,44 +281,8 @@
     "titleId": "dragdropdiv2"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "à vérifier",
-   "Titre",
-   "Biofuels",
-   "✓ taille native",
-   "Badges",
-   "badge Microbe",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [énergie (production)] [plante (production)] [plante] [plante]",
-   "Description",
-   "Increase your energy and plant production 1 step. Gain 2 plants.",
-   "Texte d’ambiance",
-   "Organic production of fuels.",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Biocarburants"
   ]
  }
 }

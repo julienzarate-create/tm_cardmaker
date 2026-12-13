@@ -59,11 +59,12 @@ module.exports = [
     const requetes = await fausseApi(page, [claude(FICHE)]);
     await ouvrirImport(page);
     await page.setInputFiles('#imp-file', CARTE_TEST);
-    await attendreFin(page, '#imp-review-body');
-    const relecture = await texte(page, '#imp-review-body'), statut = await texte(page, '#imp-status'), stats = await texte(page, '#imp-stats');
-    await page.click('#imp-create');
-    await page.waitForTimeout(600);
-    return { requetes, relecture, statut, stats, bandeau: await texte(page, '#imp-banner span'), memoire: await memoire(page, ['tm_import']), etat: await page.evaluate(() => T.etat()) };
+    // Refonte du 13/12/2026 : plus d'écran de relecture, la carte est créée dès la fin de l'analyse.
+    await page.waitForFunction(() => document.getElementById('imp-banner').style.display === 'flex', null, { timeout: 8000 });
+    await page.waitForTimeout(450);
+    const statut = await texte(page, '#imp-status'), stats = await texte(page, '#imp-stats');
+    return { requetes, statut, stats, bandeau: await page.evaluate(() => document.querySelector('#imp-banner span').textContent), fenetreFermee: await page.evaluate(() => document.getElementById('imp-overlay').classList.contains('hidden')),
+      memoire: await memoire(page, ['tm_import']), etat: await page.evaluate(() => T.etat()) };
   } },
   { nom: 'import-recadrage-puis-repli-sans-schema', noeud: async (page) => {
     const requetes = await fausseApi(page, [erreur(400, 'output_config.format: json_schema is not supported'), claude('Voici la fiche : ' + JSON.stringify(FICHE) + ' Fin.')]);
@@ -72,8 +73,9 @@ module.exports = [
     await visible(page, '#imp-crop-go');
     const statutRecadrage = await texte(page, '#imp-status');
     await page.click('#imp-crop-go');
-    await attendreFin(page, '#imp-review-body');
-    return { requetes, statutRecadrage, statut: await texte(page, '#imp-status'), champs: await page.evaluate(() => ({ titre: document.getElementById('imp-title').value, cout: document.getElementById('imp-cost').value, modele: document.getElementById('imp-tpl').value })) };
+    await page.waitForFunction(() => document.getElementById('imp-banner').style.display === 'flex', null, { timeout: 8000 });
+    await page.waitForTimeout(300);
+    return { requetes, statutRecadrage, statut: await texte(page, '#imp-status'), textes: await page.evaluate(() => T.textes()), modele: await page.evaluate(() => currentTemplateName) };
   } },
   { nom: 'import-erreurs', noeud: async (page) => {
     const cas = [erreur(401, 'invalid x-api-key'), erreur(403, 'forbidden'), erreur(429, 'rate limit'), erreur(529, 'overloaded'), erreur(500, 'boom'),

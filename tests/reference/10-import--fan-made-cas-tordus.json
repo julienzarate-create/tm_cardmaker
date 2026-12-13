@@ -1,29 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. 3 élément(s) de l’image ignoré(s). Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ12": "faithful",
-   "champ13": "proposed",
-   "champ2": "Impact de sabotage dirigé",
-   "champ3": "Comète déviée",
-   "champ5": true,
-   "champ6": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "14",
-   "imp-desc": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.",
-   "imp-flavor": "Un accident ? Personne ne pourra le prouver",
-   "imp-req-on": true,
-   "imp-req-val": "2",
-   "imp-title": "Comète déviée",
-   "imp-tpl": "green_normal",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 0.7,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -54,6 +37,8 @@
      "calque": {
       "_appliedPreset": "Min",
       "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
       "element": "requisites/min_medium",
       "height": 60,
       "locked": true,
@@ -62,12 +47,39 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 147,
+      "width": 226,
       "x": 180,
       "y": 92
      },
-     "id": "dragdropdiv22",
+     "id": "dragdropdiv11",
      "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 1,
+      "_auto": false,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/science",
+      "height": 58,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 188,
+      "x": 202,
+      "y": 93
+     },
+     "id": "dragdropdiv12",
+     "nom": "Science"
     },
     {
      "calque": {
@@ -93,10 +105,11 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
-      "data": "COMÈTE DÉVIÉE",
+      "data": "IMPACT DE SABOTAGE DIRIGÉ",
       "font": "Prototype",
-      "height": 46,
+      "height": 44,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -142,7 +155,7 @@
       "font": "Pagella",
       "height": 27,
       "justify": "center",
-      "lineSpace": 4,
+      "lineSpace": 0,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -150,16 +163,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 408,
-      "x": 314,
-      "y": 770
+      "width": 448,
+      "x": 306,
+      "y": 803
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 1 ligne + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -170,7 +183,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 982
+      "y": 1012
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -178,7 +191,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "Un accident ? Personne ne pourra le prouver",
+      "data": "Personne ne pourra jamais le prouver",
       "font": "Pagella",
       "height": 26,
       "justify": "center",
@@ -192,7 +205,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1007
+      "y": 1037
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"
@@ -200,6 +213,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/science",
       "height": 110,
@@ -218,6 +232,7 @@
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/space",
       "height": 110,
@@ -235,276 +250,224 @@
     },
     {
      "calque": {
+      "_appliedPreset": "Prérequis",
+      "_autoText": "",
+      "color": "#000000",
+      "data": "",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 192,
+      "x": 296,
+      "y": 133
+     },
+     "id": "dragdropdiv13",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 0.8665254237288136,
+      "_auto": true,
+      "_ax": 147,
+      "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
+      "_defH": 121,
+      "_defW": 121,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000028003,
+       "row": "pos"
+      },
+      "_sw": 74,
       "_tileSrc": "special_antenna",
       "element": "tiles/special_antenna",
-      "height": 87,
+      "height": 85,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 265,
-      "y": 671,
-      "yob": true,
-      "yobSize": 5
+      "width": 74,
+      "x": 147,
+      "y": 679
      },
-     "id": "dragdropdiv11",
+     "id": "dragdropdiv14",
      "nom": "Antenne"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 241,
+      "_ay": 694,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "steel",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000035004,
+       "row": "pos"
+      },
+      "_sw": 55,
       "element": "resources/steel",
-      "height": 76,
+      "height": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 375,
-      "y": 677
+      "width": 55,
+      "x": 241,
+      "y": 694
      },
-     "id": "dragdropdiv12",
+     "id": "dragdropdiv15",
      "nom": "Acier"
     },
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 0.865424430641822,
+      "_auto": true,
+      "_ax": 322,
+      "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
+      "_defH": 121,
+      "_defW": 121,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000042005,
+       "row": "pos"
+      },
+      "_sw": 74,
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 87,
+      "height": 85,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 485,
-      "y": 671
+      "width": 74,
+      "x": 322,
+      "y": 679
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv16",
      "nom": "Océan"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
-      "element": "misc/red_cross",
-      "height": 92,
-      "name": "",
-      "params": "allimages allpreset",
-      "type": "block",
-      "width": 92,
-      "x": 477,
-      "y": 669
-     },
-     "id": "dragdropdiv14",
-     "nom": "Croix rouge"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "-",
-      "font": "Prototype",
-      "height": 42,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 21,
-      "x": 255,
-      "y": 832
-     },
-     "id": "dragdropdiv15",
-     "nom": "Texte:-"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 428,
+      "_ay": 694,
+      "_defH": 78,
+      "_defW": 78,
       "_miscReqSrc": "megacredit",
+      "_sm": {
+       "g": "",
+       "n": 6,
+       "neg": true,
+       "o": 1797000000049006,
+       "pos": false,
+       "row": "pos"
+      },
+      "_sw": 86,
       "element": "misc/megacredit",
-      "height": 76,
+      "height": 55,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 289,
-      "y": 778
+      "width": 86,
+      "x": 428,
+      "y": 694
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv17",
      "nom": "M€"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "6",
-      "font": "Prototype",
-      "height": 38,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 76,
-      "x": 327,
-      "y": 830
-     },
-     "id": "dragdropdiv17",
-     "nom": "Texte:6"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_auto": true,
+      "_ax": 540,
+      "_ay": 685,
+      "_defH": 104,
+      "_defW": 75,
       "_hidePresetMenu": true,
       "_resSrc": "card",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000056007,
+       "row": "pos",
+       "sub": "space"
+      },
+      "_sw": 66,
       "element": "resources/card",
-      "height": 84,
+      "height": 73,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 60,
-      "x": 399,
-      "y": 774
+      "width": 66,
+      "x": 540,
+      "y": 685
      },
      "id": "dragdropdiv18",
      "nom": "Carte"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/space",
-      "height": 38,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 38,
-      "x": 439,
-      "y": 763
-     },
-     "id": "dragdropdiv19",
-     "nom": "Espace"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "X",
-      "font": "Prototype",
-      "height": 42,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 31,
-      "x": 481,
-      "y": 832
-     },
-     "id": "dragdropdiv20",
-     "nom": "Texte:X"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 0.9939577039274925,
+      "_auto": true,
+      "_ax": 626,
+      "_ay": 694,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "microbe",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000063008,
+       "row": "pos"
+      },
+      "_sw": 55,
       "element": "resources/microbe",
-      "height": 76,
+      "height": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 502,
-      "y": 778,
-      "yob": true,
-      "yobSize": 5
+      "width": 55,
+      "x": 626,
+      "y": 694
      },
-     "id": "dragdropdiv21",
+     "id": "dragdropdiv19",
      "nom": "Microbe"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "_bodyHeight": 82,
-      "_bodyWidth": 82,
-      "_inReq": true,
-      "_tagSrc": true,
-      "element": "tags/science",
-      "height": 58,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 58,
-      "x": 206,
-      "y": 93
-     },
-     "id": "dragdropdiv23",
-     "nom": "Science"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "_bodyHeight": 82,
-      "_bodyWidth": 82,
-      "_inReq": true,
-      "_tagSrc": true,
-      "element": "tags/science",
-      "height": 58,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 58,
-      "x": 266,
-      "y": 93
-     },
-     "id": "dragdropdiv24",
-     "nom": "Science"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "color": "#000000",
-      "data": "2",
-      "font": "Prototype",
-      "height": 30,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 40,
-      "x": 203,
-      "y": 133
-     },
-     "id": "dragdropdiv25",
-     "nom": "Texte:2"
     },
     {
      "calque": {
@@ -522,7 +485,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv26",
+     "id": "dragdropdiv20",
      "nom": "Fond PV"
     },
     {
@@ -540,27 +503,27 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv27",
+     "id": "dragdropdiv21",
      "nom": "1 PV"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 31.917113868613136,
+     "adjusted": 23.068274452554746,
      "big": 0.1,
-     "cost": 29,
+     "cost": 20,
      "count": 0,
-     "delta": -15,
-     "ecart": 15,
-     "exact": 28.917113868613136,
-     "gain": 42.33,
-     "gained": 31.917113868613143,
-     "headline": "Valeur 32 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +15 M€.",
+     "delta": -6,
+     "ecart": 6,
+     "exact": 20.068274452554746,
+     "gain": 36.83,
+     "gained": 23.068274452554743,
+     "headline": "Valeur 23 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart +6 M€.",
      "lines": [
       {
        "adj": null,
        "detail": "1 × 5",
-       "id": "dragdropdiv26",
+       "id": "dragdropdiv20",
        "key": "vp",
        "label": "1 PV",
        "manual": false,
@@ -576,7 +539,7 @@
       {
        "adj": null,
        "detail": "1 × 4",
-       "id": "dragdropdiv11",
+       "id": "dragdropdiv14",
        "key": "special_tile",
        "label": "1 tuile special antenna",
        "manual": false,
@@ -592,7 +555,7 @@
       {
        "adj": null,
        "detail": "1 × 2",
-       "id": "dragdropdiv12",
+       "id": "dragdropdiv15",
        "key": "steel",
        "label": "1 acier",
        "manual": false,
@@ -608,7 +571,7 @@
       {
        "adj": null,
        "detail": "1 × 14",
-       "id": "dragdropdiv13",
+       "id": "dragdropdiv16",
        "key": "ocean",
        "label": "1 tuile Océan",
        "manual": false,
@@ -623,40 +586,24 @@
       },
       {
        "adj": null,
-       "detail": "6 × 1",
-       "id": "dragdropdiv16",
-       "key": "megacredits",
-       "label": "6 M€",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 6,
-       "uncounted": false,
-       "unit": 1,
-       "unknown": false,
-       "v": 6,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2",
+       "detail": "1 × 2,5",
        "id": "dragdropdiv18",
-       "key": "card",
-       "label": "1 carte",
+       "key": "card_targeted",
+       "label": "1 carte avec un badge Espace",
        "manual": false,
        "mk": null,
        "nm": null,
        "qty": 1,
        "uncounted": false,
-       "unit": 2,
+       "unit": 2.5,
        "unknown": false,
-       "v": 2,
+       "v": 2.5,
        "vp": false
       },
       {
        "adj": null,
        "detail": "1 × 3,33",
-       "id": "dragdropdiv21",
+       "id": "dragdropdiv19",
        "key": "microbe",
        "label": "1 microbe",
        "manual": false,
@@ -682,22 +629,22 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": 14.917113868613143,
+     "net": 6.068274452554743,
      "paid": 17,
      "price": 17,
-     "redBig": 3.5463459854014596,
-     "redReq": 6.8665401459854,
+     "redBig": 2.5631416058394163,
+     "redReq": 11.198583941605838,
      "req": {
-      "detail": "1 badge Science : environ 14 % des cartes ont ce badge (1 sur 7)",
-      "rate": 0.18394160583941604
+      "detail": "3 badges Science : environ 14 % des cartes ont ce badge (1 sur 7)",
+      "rate": 0.3518248175182481
      },
      "reqCost": {
-      "big": 3.5463459854014596,
-      "cost": 29,
-      "eur": 6.8665401459854,
-      "rate": 0.18394160583941604,
-      "value0": 42.33,
-      "value1": 35.4634598540146,
+      "big": 2.5631416058394163,
+      "cost": 20,
+      "eur": 11.198583941605838,
+      "rate": 0.3518248175182481,
+      "value0": 36.83,
+      "value1": 25.63141605839416,
       "vp": 5
      },
      "reqLabel": "badges minimum",
@@ -705,7 +652,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 31.917113868613136,
+     "value": 23.068274452554746,
      "verdict": [
       "bad",
       "Trop forte"
@@ -720,43 +667,43 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv26",
+        "id": "dragdropdiv20",
         "key": "vp",
         "label": "1 PV",
         "qty": 1
        },
        {
-        "id": "dragdropdiv11",
+        "id": "dragdropdiv14",
         "key": "special_tile",
         "label": "1 tuile special antenna",
         "qty": 1
        },
        {
-        "id": "dragdropdiv12",
+        "id": "dragdropdiv15",
         "key": "steel",
         "label": "1 acier",
         "qty": 1
        },
        {
-        "id": "dragdropdiv13",
+        "id": "dragdropdiv16",
         "key": "ocean",
         "label": "1 tuile Océan",
         "qty": 1
        },
        {
-        "id": "dragdropdiv16",
-        "key": "megacredits",
-        "label": "6 M€",
-        "qty": 6
+        "id": "dragdropdiv17",
+        "key": "zero",
+        "label": "− 6 M€ (adversaire : 0, barème)",
+        "qty": 0
        },
        {
         "id": "dragdropdiv18",
-        "key": "card",
-        "label": "1 carte",
+        "key": "card_targeted",
+        "label": "1 carte avec un badge Espace",
         "qty": 1
        },
        {
-        "id": "dragdropdiv21",
+        "id": "dragdropdiv19",
         "key": "microbe",
         "label": "1 microbe",
         "qty": 1
@@ -764,9 +711,9 @@
       ],
       "kind": "automated",
       "requirement": {
-       "amount": 1,
+       "amount": 3,
        "kind": "tag_min",
-       "label": "Nécessite un badge Science et un badge Science",
+       "label": "Nécessite 3 badges Science",
        "tag": "science"
       },
       "scaling": null,
@@ -777,14 +724,16 @@
      }
     },
     "erreur": null,
-    "zeros": []
+    "zeros": [
+     "− 6 M€ (adversaire : 0, barème)"
+    ]
    },
    "modele": "green_normal",
    "textes": {
     "cost": "14",
     "description": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.",
     "effects": [],
-    "flavor": "Un accident ? Personne ne pourra le prouver",
+    "flavor": "Personne ne pourra jamais le prouver",
     "flavorId": "dragdropdiv8",
     "kind": "automated",
     "tags": [
@@ -792,59 +741,12 @@
      "Espace"
     ],
     "template": "green_normal",
-    "title": "COMÈTE DÉVIÉE",
+    "title": "IMPACT DE SABOTAGE DIRIGÉ",
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre",
-   "Directed Sabotage Impact",
-   "Traduction fidèle : Impact de sabotage dirigé ⚠ police réduite à 44 px",
-   "Titre proposé : Comète déviée ✓ taille native",
-   "⚠ Le titre d’origine n’explique pas tous les effets. Idée : La glace de la comète crée l’océan, l’impact réchauffe Mars, et la cible y perd des M€.",
-   "✓ taille native",
-   "Badges",
-   "badge Espace (étoile noire et jaune) badge Science (atome)",
-   "Prérequis",
-   "Minimum : badge Science (atome), badge Science (atome) Valeur affichée :",
-   "Points de victoire",
-   "1 PV",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [tuile spéciale brune avec une antenne/tour émettrice (contour jaune)] [acier] [tuile Océan (n’importe quel joueur)] [grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée]",
-   "Corps : - [6 M€ (n’importe quel joueur)] [carte (badge Espace (étoile noire et jaune))] X [ressource microbe (contour jaune)]",
-   "Description",
-   "Place a special tile. Remove up to 6 M€ from any player.",
-   "Texte d’ambiance à vérifier",
-   "Nobody will ever prove it.",
-   "Traduction fidèle : Personne ne pourra jamais le prouver.",
-   "Assorti au titre proposé : Un accident ? Personne ne pourra le prouver",
-   "Sur la carte : 2 lignes",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "logo violet — logo d’extension",
-   "badge inconnu — absent du catalogue du site",
-   "icône resources/inexistant — absente du catalogue du site"
+  "journal": [
+   "import : Impact de sabotage dirigé"
   ]
  }
 }

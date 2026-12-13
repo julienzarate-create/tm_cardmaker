@@ -1,21 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "20",
-   "imp-desc": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.",
-   "imp-flavor": "Un champ magnétique protège les organismes des radiations cosmiques",
-   "imp-title": "Générateurs de Champ Magnétique",
-   "imp-tpl": "green_normal"
-  },
+  "bandeau": "Carte importée. Icône resources/plant non créée",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": false,
       "color": "#ffffff",
       "height": 1126,
@@ -83,6 +74,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "GÉNÉRATEURS DE CHAMP MAGNÉTIQUE",
       "font": "Prototype",
@@ -140,16 +132,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 616,
-      "x": 418,
-      "y": 822
+      "width": 664,
+      "x": 414,
+      "y": 938
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 2 lignes",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -190,6 +182,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/building",
       "height": 110,
@@ -207,11 +200,45 @@
     },
     {
      "calque": {
-      "height": 109,
+      "_H": 78,
+      "_ah": 106,
+      "_auto": true,
+      "_aw": 387,
+      "_ax": 221,
+      "_ay": 679,
+      "_deco": [
+       {
+        "cy": 53,
+        "k": "sgn",
+        "s": "-",
+        "w": 31.200000000000003,
+        "x": 23.420000000000016
+       }
+      ],
+      "_geo": [
+       {
+        "cy": 53,
+        "h": 78,
+        "items": [
+         "dragdropdiv11",
+         "dragdropdiv12"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "neg"
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 1,
+      "_px": 221,
+      "_py": 679,
+      "_sid": "pbmxj3ei32931e",
+      "_splitRel": null,
+      "height": 106,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 461,
-      "x": 106,
+      "width": 387,
+      "x": 221,
       "y": 679
      },
      "id": "dragdropdiv10",
@@ -219,232 +246,161 @@
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "-",
-      "font": "Prototype",
-      "height": 44,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 22,
-      "x": 138,
-      "y": 750
-     },
-     "id": "dragdropdiv11",
-     "nom": "Texte:-"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "4",
-      "font": "Prototype",
-      "height": 48,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 36,
-      "x": 188,
-      "y": 751
-     },
-     "id": "dragdropdiv12",
-     "nom": "Texte:4"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "power",
+      "_rx": 67,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei32931e",
+       "n": 4,
+       "neg": false,
+       "o": 1797000000028002,
+       "psg": "-",
+       "row": "neg"
+      },
       "element": "resources/power",
-      "height": 80,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 80,
-      "x": 210,
+      "width": 119,
+      "x": 288,
       "y": 693
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv11",
      "nom": "Énergie"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "+",
-      "font": "Prototype",
-      "height": 44,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 31,
-      "x": 330,
-      "y": 750
-     },
-     "id": "dragdropdiv14",
-     "nom": "Texte:+"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "plant",
+      "_rx": 199,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei32931e",
+       "ln": 0,
+       "n": 2,
+       "neg": false,
+       "o": 1797000000042004,
+       "psg": "-",
+       "row": "neg"
+      },
       "element": "resources/plant",
-      "height": 80,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 80,
-      "x": 370,
+      "width": 165,
+      "x": 420,
       "y": 693
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv12",
      "nom": "Plante"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 80,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 80,
-      "x": 463,
-      "y": 693
-     },
-     "id": "dragdropdiv16",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "3",
-      "font": "Prototype",
-      "height": 48,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 35,
-      "x": 591,
-      "y": 751
-     },
-     "id": "dragdropdiv17",
-     "nom": "Texte:3"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "TR",
+      "_ar": 1.351010101010101,
+      "_auto": true,
+      "_ax": 189,
+      "_ay": 799,
+      "_defH": 105,
+      "_defW": 141,
       "_hidePresetMenu": true,
       "_resSrc": "TR",
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "o": 1797000000056006,
+       "row": "pos"
+      },
+      "_sw": 451,
       "element": "resources/TR",
-      "height": 80,
+      "height": 105,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 108,
-      "x": 612,
-      "y": 693
+      "width": 451,
+      "x": 189,
+      "y": 799
      },
-     "id": "dragdropdiv18",
+     "id": "dragdropdiv14",
      "nom": "NT"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 16.3875,
-     "big": 0.05,
-     "cost": 13,
+     "adjusted": -17,
+     "big": 0,
+     "cost": 0,
      "count": 0,
-     "delta": 7,
-     "ecart": -7,
-     "exact": 13.3875,
-     "gain": 17.25,
-     "gained": 16.3875,
-     "headline": "Valeur 16 M€ · prix réel 23 M€ (20 imprimés + 3 d’achat) · écart -7 M€.",
+     "delta": 20,
+     "ecart": -40,
+     "exact": -20,
+     "gain": 31,
+     "gained": 31,
+     "headline": "Valeur -17 M€ · prix réel 23 M€ (20 imprimés + 3 d’achat) · écart -40 M€.",
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 1,5",
-       "id": "dragdropdiv13",
-       "key": "energy",
-       "label": "1 énergie",
+       "detail": "-4 × 7",
+       "id": "dragdropdiv11",
+       "key": "prod_energy",
+       "label": "baisse de production d’énergie de 4",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": -4,
        "uncounted": false,
-       "unit": 1.5,
+       "unit": 7,
        "unknown": false,
-       "v": 1.5,
+       "v": -28,
        "vp": false
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv15",
-       "key": "plants",
-       "label": "1 plante",
+       "detail": "-2 × 10",
+       "id": "dragdropdiv12",
+       "key": "prod_plants",
+       "label": "baisse de production de plantes de 2",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv16",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 10",
-       "id": "dragdropdiv18",
-       "key": "tr",
-       "label": "1 NT",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
+       "qty": -2,
        "uncounted": false,
        "unit": 10,
        "unknown": false,
-       "v": 10,
+       "v": -20,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "3 × 10",
+       "id": "dragdropdiv14",
+       "key": "tr",
+       "label": "3 NT",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 3,
+       "uncounted": false,
+       "unit": 10,
+       "unknown": false,
+       "v": 30,
        "vp": false
       },
       {
@@ -453,12 +409,12 @@
        "v": 1
       }
      ],
-     "loss": 0,
+     "loss": 48,
      "mode": "project",
-     "net": -6.612500000000001,
-     "paid": 23,
+     "net": -40,
+     "paid": 71,
      "price": 23,
-     "redBig": 0.8625,
+     "redBig": 0,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -469,7 +425,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 16.3875,
+     "value": -17,
      "verdict": [
       "bad",
       "Trop chère"
@@ -484,28 +440,22 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv13",
-        "key": "energy",
-        "label": "1 énergie",
-        "qty": 1
+        "id": "dragdropdiv11",
+        "key": "prod_energy",
+        "label": "baisse de production d’énergie de 4",
+        "qty": -4
        },
        {
-        "id": "dragdropdiv15",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
+        "id": "dragdropdiv12",
+        "key": "prod_plants",
+        "label": "baisse de production de plantes de 2",
+        "qty": -2
        },
        {
-        "id": "dragdropdiv16",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv18",
+        "id": "dragdropdiv14",
         "key": "tr",
-        "label": "1 NT",
-        "qty": 1
+        "label": "3 NT",
+        "qty": 3
        }
       ],
       "kind": "automated",
@@ -540,43 +490,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre",
-   "Magnetic Field Generators",
-   "⚠ police réduite à 33 px",
-   "Badges",
-   "badge Construction",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : - 4 [énergie (production)] + [plante (production)] [plante (production)] 3 [NT]",
-   "Description",
-   "Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps.",
-   "Texte d’ambiance",
-   "By generating a magnetic field, you can protect organisms from cosmic radiation.",
-   "Sur la carte : 2 lignes",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Générateurs de Champ Magnétique"
   ]
  }
 }

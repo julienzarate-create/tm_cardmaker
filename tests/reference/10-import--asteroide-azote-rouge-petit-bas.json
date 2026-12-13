@@ -1,22 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "champ4": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "31",
-   "imp-desc": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
-   "imp-flavor": "L’azote épaissit l’atmosphère et sert d’engrais",
-   "imp-title": "Astéroïde Riche en Azote",
-   "imp-tpl": "red_small_bottom"
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 0.8,
       "_ergoVP": false,
       "color": "#ffffff",
       "height": 1126,
@@ -84,6 +74,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "ASTÉROÏDE RICHE EN AZOTE",
       "font": "Prototype",
@@ -141,9 +132,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 626,
-      "x": 413,
-      "y": 859
+      "width": 664,
+      "x": 414,
+      "y": 895
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -191,6 +182,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/event",
       "height": 110,
@@ -209,6 +201,7 @@
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/space",
       "height": 110,
@@ -226,252 +219,272 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "TR",
+      "_ar": 1.351010101010101,
+      "_auto": true,
+      "_ax": 100,
+      "_ay": 771,
+      "_defH": 105,
+      "_defW": 141,
       "_hidePresetMenu": true,
       "_resSrc": "TR",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "_sw": 237,
       "element": "resources/TR",
-      "height": 44,
+      "height": 84,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 59,
-      "x": 115,
-      "y": 773
+      "width": 237,
+      "x": 100,
+      "y": 771
      },
      "id": "dragdropdiv11",
      "nom": "NT"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "TR",
-      "element": "resources/TR",
-      "height": 44,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 59,
-      "x": 194,
-      "y": 773
-     },
-     "id": "dragdropdiv12",
-     "nom": "NT"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "Corps de carte (Temp)",
+      "_ar": 0.2979890310786106,
+      "_auto": true,
+      "_ax": 357,
+      "_ay": 765,
+      "_defH": 120,
+      "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_sw": 29,
       "element": "globalparameters/temperature",
-      "height": 48,
+      "height": 96,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 14,
-      "x": 273,
-      "y": 771
+      "width": 29,
+      "x": 357,
+      "y": 765
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv12",
      "nom": "Température"
     },
     {
      "calque": {
-      "height": 60,
-      "params": "allimages allpreset",
-      "type": "production",
-      "width": 70,
-      "x": 307,
-      "y": 765
-     },
-     "id": "dragdropdiv14",
-     "nom": "Production"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 44,
+      "_appliedPreset": null,
+      "_auto": true,
+      "_ax": 406,
+      "_ay": 797,
+      "_defH": 41,
+      "_defW": 66,
+      "_sw": 53,
+      "_uid": "umxj3ei41367k8",
+      "element": "misc/or",
+      "height": 33,
       "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
+      "params": "allimages allpreset",
       "type": "block",
-      "width": 44,
-      "x": 320,
-      "y": 773
+      "width": 53,
+      "x": 406,
+      "y": 797
      },
      "id": "dragdropdiv15",
-     "nom": "Plante"
+     "nom": "OU"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "OU",
-      "font": "Prototype",
-      "height": 24,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 38,
-      "x": 409,
-      "y": 804
-     },
-     "id": "dragdropdiv16",
-     "nom": "Texte:OU"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/plant",
-      "height": 42,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 42,
-      "x": 440,
-      "y": 774
-     },
-     "id": "dragdropdiv17",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/plant",
-      "height": 42,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 42,
-      "x": 502,
-      "y": 774
-     },
-     "id": "dragdropdiv18",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/plant",
-      "height": 42,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 42,
-      "x": 564,
-      "y": 774
-     },
-     "id": "dragdropdiv19",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": ":",
-      "font": "Prototype",
-      "height": 24,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 12,
-      "x": 613,
-      "y": 804
-     },
-     "id": "dragdropdiv20",
-     "nom": "Texte::"
-    },
-    {
-     "calque": {
-      "height": 60,
+      "_H": 62,
+      "_ah": 84,
+      "_auto": true,
+      "_aw": 99,
+      "_ax": 479,
+      "_ay": 771,
+      "_deco": [],
+      "_geo": [
+       {
+        "cy": 42,
+        "h": 62,
+        "items": [
+         "dragdropdiv14"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "pos"
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 479,
+      "_py": 771,
+      "_sid": "pbmxj3ei3g931e",
+      "_splitRel": null,
+      "height": 84,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 90,
-      "x": 621,
-      "y": 765
+      "width": 99,
+      "x": 479,
+      "y": 771
      },
-     "id": "dragdropdiv21",
+     "id": "dragdropdiv13",
      "nom": "Production"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "4",
-      "font": "Prototype",
-      "height": 26,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 23,
-      "x": 642,
-      "y": 804
-     },
-     "id": "dragdropdiv22",
-     "nom": "Texte:4"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "plant",
+      "_rx": 19,
+      "_ry": 11,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "n": 1,
+       "neg": false,
+       "o": 1797000000042004,
+       "psg": "",
+       "row": "pos"
+      },
       "element": "resources/plant",
-      "height": 44,
+      "height": 62,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 44,
-      "x": 654,
-      "y": 773
+      "width": 62,
+      "x": 498,
+      "y": 782
      },
-     "id": "dragdropdiv23",
+     "id": "dragdropdiv14",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Third Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "o": 1797000000056005,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 356,
+      "x": 297,
+      "y": 67
+     },
+     "id": "dragdropdiv16",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_H": 62,
+      "_ah": 84,
+      "_auto": true,
+      "_aw": 131,
+      "_ax": 598,
+      "_ay": 771,
+      "_deco": [],
+      "_geo": [
+       {
+        "cy": 42,
+        "h": 62,
+        "items": [
+         "dragdropdiv18"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "pos"
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 598,
+      "_py": 771,
+      "_sid": "pbmxj3ei4fks5m",
+      "_splitRel": null,
+      "height": 84,
+      "params": "allimages allpreset",
+      "type": "production",
+      "width": 131,
+      "x": 598,
+      "y": 771
+     },
+     "id": "dragdropdiv17",
+     "nom": "Production"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_inReq": false,
+      "_resSrc": "plant",
+      "_rx": 19,
+      "_ry": 11,
+      "_sm": {
+       "g": "pbmxj3ei4fks5m",
+       "n": 4,
+       "neg": false,
+       "o": 1797000000077007,
+       "psg": "",
+       "row": "pos"
+      },
+      "element": "resources/plant",
+      "height": 62,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 94,
+      "x": 617,
+      "y": 782
+     },
+     "id": "dragdropdiv18",
      "nom": "Plante"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 32.175000000000004,
-     "big": 0.1,
-     "cost": 29,
+     "adjusted": 45.76,
+     "big": 0.12,
+     "cost": 43,
      "count": 0,
-     "delta": 2,
-     "ecart": -2,
-     "exact": 29.175000000000004,
-     "gain": 35.75,
-     "gained": 32.175,
-     "headline": "Valeur 32 M€ · prix réel 34 M€ (31 imprimés + 3 d’achat) · écart -2 M€.",
+     "delta": -12,
+     "ecart": 12,
+     "exact": 42.76,
+     "gain": 52,
+     "gained": 45.76,
+     "headline": "Valeur 46 M€ · prix réel 34 M€ (31 imprimés + 3 d’achat) · écart +12 M€.",
      "lines": [
       {
        "adj": null,
        "detail": "1 × 10",
-       "id": "dragdropdiv11",
-       "key": "tr",
-       "label": "1 NT",
+       "id": "dragdropdiv14",
+       "key": "prod_plants",
+       "label": "production de plantes de 1",
        "manual": false,
        "mk": null,
        "nm": null,
@@ -484,66 +497,18 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
-       "id": "dragdropdiv12",
-       "key": "tr",
-       "label": "1 NT",
+       "detail": "4 × 10",
+       "id": "dragdropdiv18",
+       "key": "prod_plants",
+       "label": "production de plantes de 4",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 4,
        "uncounted": false,
        "unit": 10,
        "unknown": false,
-       "v": 10,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 10",
-       "id": "dragdropdiv13",
-       "key": "temperature",
-       "label": "1 cran de température",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 10,
-       "unknown": false,
-       "v": 10,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv15",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv23",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
+       "v": 40,
        "vp": false
       },
       {
@@ -555,14 +520,19 @@
        "detail": "",
        "label": "Badge Espace",
        "v": 1
+      },
+      {
+       "detail": "",
+       "label": "Badge Plante",
+       "v": 1
       }
      ],
      "loss": 0,
      "mode": "project",
-     "net": -1.8250000000000028,
+     "net": 11.759999999999998,
      "paid": 34,
      "price": 34,
-     "redBig": 3.575,
+     "redBig": 6.24,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -573,49 +543,33 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 32.175000000000004,
+     "value": 45.76,
      "verdict": [
-      "warn",
-      "Un peu chère"
+      "bad",
+      "Trop forte"
      ],
      "vp": 0
     },
     "entree": {
-     "notes": [],
+     "notes": [
+      "Choix « OU » : l’option la plus forte est comptée."
+     ],
      "r": {
       "cost": 31,
       "costId": "dragdropdiv2",
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv11",
-        "key": "tr",
-        "label": "1 NT",
+        "id": "dragdropdiv14",
+        "key": "prod_plants",
+        "label": "production de plantes de 1",
         "qty": 1
        },
        {
-        "id": "dragdropdiv12",
-        "key": "tr",
-        "label": "1 NT",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv13",
-        "key": "temperature",
-        "label": "1 cran de température",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv15",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv23",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
+        "id": "dragdropdiv18",
+        "key": "prod_plants",
+        "label": "production de plantes de 4",
+        "qty": 4
        }
       ],
       "kind": "event",
@@ -628,7 +582,8 @@
       "scaling": null,
       "tags": [
        "event",
-       "space"
+       "space",
+       "plant"
       ]
      }
     },
@@ -645,50 +600,16 @@
     "kind": "event",
     "tags": [
      "Événement",
-     "Espace"
+     "Espace",
+     "Plante"
     ],
     "template": "red_small_bottom",
     "title": "ASTÉROÏDE RICHE EN AZOTE",
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Nitrogen-Rich Asteroid",
-   "⚠ police réduite à 45 px",
-   "Badges",
-   "badge Espace (étoile noire et jaune) badge Événement",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [NT] [NT] [température] [plante (production)] OU [badge Plante] [badge Plante] [badge Plante] : 4 [plante (production)]",
-   "Description",
-   "Raise your terraforming rating 2 steps and temperature 1 step. Increase your plant production 1 step, or 4 steps if you have 3 plant tags.",
-   "Texte d’ambiance",
-   "Adding nitrogen to Mars will both thicken the atmosphere and act as fertilizer.",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Astéroïde Riche en Azote"
   ]
  }
 }

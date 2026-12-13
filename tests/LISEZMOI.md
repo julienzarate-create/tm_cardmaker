@@ -31,7 +31,7 @@ Un test qui échoue sans raison voulue = un bug à corriger dans le code, pas un
 |---|---|
 | `05-code` | le code lui-même : noms déclarés deux fois ou inconnus, fichiers oubliés, tampon de version, catalogue des éléments complet (images, noms, anciens projets) |
 | `00-demarrage` | le site s'ouvre sans erreur, l'accueil propose les modèles |
-| `10-import` | 16 cartes importées (fiches officielles : verte, bleue, rouge, prélude, corporation, prérequis, PV…) via l'écran de relecture |
+| `10-import` | 16 cartes importées (fiches officielles : verte, bleue, rouge, prélude, corporation, prérequis, PV…) créées directement (construction comme des clics), + positions d'origine, icône inconnue remplacée, calque Référence et journal |
 | `20-editeur` | 18 cartes créées dans l'éditeur : clics, glisser-déposer, ◀ n ▶, Harmoniser, changement de modèle, aimant, annuler… |
 | `30-matrice` | **chaque élément de la barre de gauche** essayé dans 18 situations (corps, ×3, X, négatif, adversaire, production, prérequis, action, effet, pastille PV…) : description, textes d'effet et équilibrage |
 | `40-interface` | barre de gauche et écran d’accueil, recherche d'un élément, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |

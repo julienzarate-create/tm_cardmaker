@@ -1,24 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "17",
-   "imp-desc": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
-   "imp-flavor": "Le varech est une ressource précieuse",
-   "imp-req-on": true,
-   "imp-req-val": "6",
-   "imp-title": "Culture du Varech",
-   "imp-tpl": "green_normal",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -49,6 +37,8 @@
      "calque": {
       "_appliedPreset": "Min",
       "_hidePresetMenu": true,
+      "_px": 180,
+      "_py": 92,
       "element": "requisites/min_medium",
       "height": 60,
       "locked": true,
@@ -57,12 +47,42 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 147,
+      "width": 120,
       "x": 180,
       "y": 92
      },
-     "id": "dragdropdiv17",
+     "id": "dragdropdiv10",
      "nom": "Prérequis minimum"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Prérequis",
+      "_ar": 0.865424430641822,
+      "_auto": false,
+      "_bodyHeight": 142,
+      "_bodyWidth": 142,
+      "_hidePresetMenu": true,
+      "_inReq": true,
+      "_sm": {
+       "g": "",
+       "n": 6,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_tileSrc": "ocean",
+      "element": "tiles/ocean",
+      "height": 66,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tiles_otherbg allpreset",
+      "type": "block",
+      "width": 82,
+      "x": 202,
+      "y": 89
+     },
+     "id": "dragdropdiv11",
+     "nom": "Océan"
     },
     {
      "calque": {
@@ -88,6 +108,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "CULTURE DU VARECH",
       "font": "Prototype",
@@ -145,16 +166,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 408,
-      "x": 314,
-      "y": 838
+      "width": 448,
+      "x": 306,
+      "y": 819
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 1 ligne + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -195,6 +216,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/plant",
       "height": 110,
@@ -212,170 +234,160 @@
     },
     {
      "calque": {
-      "height": 125,
+      "_appliedPreset": "Prérequis",
+      "_autoText": "",
+      "color": "#000000",
+      "data": "",
+      "font": "Prototype",
+      "height": 30,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du prérequis",
+      "params": "allimages color alltext allpreset",
+      "role": "req",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 86,
+      "x": 243,
+      "y": 133
+     },
+     "id": "dragdropdiv12",
+     "nom": "Texte du prérequis"
+    },
+    {
+     "calque": {
+      "_H": 78,
+      "_ah": 106,
+      "_auto": true,
+      "_aw": 390,
+      "_ax": 127,
+      "_ay": 679,
+      "_deco": [],
+      "_geo": [
+       {
+        "cy": 53,
+        "h": 78,
+        "items": [
+         "dragdropdiv14",
+         "dragdropdiv15"
+        ],
+        "ln": 0,
+        "per": false,
+        "row": "pos"
+       }
+      ],
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 127,
+      "_py": 679,
+      "_sid": "pbmxj3ei3g931e",
+      "_splitRel": null,
+      "height": 106,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 291,
-      "x": 134,
+      "width": 390,
+      "x": 127,
       "y": 679
      },
-     "id": "dragdropdiv10",
+     "id": "dragdropdiv13",
      "nom": "Production"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_inReq": false,
       "_miscReqSrc": "megacredit",
+      "_rx": 23,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "n": 2,
+       "neg": false,
+       "o": 1797000000042004,
+       "psg": "",
+       "row": "pos"
+      },
       "element": "misc/megacredit",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 162,
-      "y": 696
+      "width": 78,
+      "x": 150,
+      "y": 693
      },
-     "id": "dragdropdiv11",
+     "id": "dragdropdiv14",
      "nom": "M€"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "2",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 92,
-      "x": 208,
-      "y": 758
-     },
-     "id": "dragdropdiv12",
-     "nom": "Texte:2"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "3",
-      "font": "Prototype",
-      "height": 55,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 40,
-      "x": 281,
-      "y": 762
-     },
-     "id": "dragdropdiv13",
-     "nom": "Texte:3"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
+      "_inReq": false,
       "_resSrc": "plant",
+      "_rx": 114,
+      "_ry": 14,
+      "_sm": {
+       "g": "pbmxj3ei3g931e",
+       "ln": 0,
+       "n": 3,
+       "neg": false,
+       "o": 1797000000056006,
+       "psg": "",
+       "row": "pos"
+      },
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 305,
-      "y": 696
-     },
-     "id": "dragdropdiv14",
-     "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "plant",
-      "element": "resources/plant",
-      "height": 92,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 92,
-      "x": 466,
-      "y": 696
+      "width": 253,
+      "x": 241,
+      "y": 693
      },
      "id": "dragdropdiv15",
      "nom": "Plante"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 537,
+      "_ay": 693,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000063007,
+       "row": "pos"
+      },
+      "_sw": 165,
       "element": "resources/plant",
-      "height": 92,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 92,
-      "x": 600,
-      "y": 696
+      "width": 165,
+      "x": 537,
+      "y": 693
      },
      "id": "dragdropdiv16",
      "nom": "Plante"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "_bodyHeight": 142,
-      "_bodyWidth": 142,
-      "_hidePresetMenu": true,
-      "_inReq": true,
-      "_tileSrc": "ocean",
-      "element": "tiles/ocean",
-      "height": 58,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tiles_otherbg allpreset",
-      "type": "block",
-      "width": 58,
-      "x": 266,
-      "y": 93
-     },
-     "id": "dragdropdiv18",
-     "nom": "Océan"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Prérequis",
-      "color": "#000000",
-      "data": "6",
-      "font": "Prototype",
-      "height": 30,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 62,
-      "x": 233,
-      "y": 133
-     },
-     "id": "dragdropdiv19",
-     "nom": "Texte:6"
     },
     {
      "calque": {
@@ -393,7 +405,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv20",
+     "id": "dragdropdiv17",
      "nom": "Fond PV"
     },
     {
@@ -411,27 +423,27 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv21",
+     "id": "dragdropdiv18",
      "nom": "1 PV"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 13.513749999999998,
-     "big": 0.05,
-     "cost": 11,
+     "adjusted": 23.715000000000003,
+     "big": 0.1,
+     "cost": 21,
      "count": 0,
-     "delta": 6,
-     "ecart": -6,
-     "exact": 10.513749999999998,
-     "gain": 15.125,
-     "gained": 13.51375,
-     "headline": "Valeur 14 M€ · prix réel 20 M€ (17 imprimés + 3 d’achat) · écart -6 M€.",
+     "delta": -4,
+     "ecart": 4,
+     "exact": 20.715000000000003,
+     "gain": 50.75,
+     "gained": 23.715,
+     "headline": "Valeur 24 M€ · prix réel 20 M€ (17 imprimés + 3 d’achat) · écart +4 M€.",
      "lines": [
       {
        "adj": null,
        "detail": "1 × 5",
-       "id": "dragdropdiv20",
+       "id": "dragdropdiv17",
        "key": "vp",
        "label": "1 PV",
        "manual": false,
@@ -446,66 +458,50 @@
       },
       {
        "adj": null,
-       "detail": "2 × 1",
-       "id": "dragdropdiv11",
-       "key": "megacredits",
-       "label": "2 M€",
+       "detail": "2 × 5",
+       "id": "dragdropdiv14",
+       "key": "prod_megacredits",
+       "label": "production de M€ de 2",
        "manual": false,
        "mk": null,
        "nm": null,
        "qty": 2,
        "uncounted": false,
-       "unit": 1,
+       "unit": 5,
        "unknown": false,
-       "v": 2,
+       "v": 10,
        "vp": false
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv14",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
+       "detail": "3 × 10",
        "id": "dragdropdiv15",
-       "key": "plants",
-       "label": "1 plante",
+       "key": "prod_plants",
+       "label": "production de plantes de 3",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 3,
        "uncounted": false,
-       "unit": 2.375,
+       "unit": 10,
        "unknown": false,
-       "v": 2.375,
+       "v": 30,
        "vp": false
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
+       "detail": "2 × 2,38",
        "id": "dragdropdiv16",
        "key": "plants",
-       "label": "1 plante",
+       "label": "2 plantes",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 2,
        "uncounted": false,
        "unit": 2.375,
        "unknown": false,
-       "v": 2.375,
+       "v": 4.75,
        "vp": false
       },
       {
@@ -516,22 +512,22 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": -6.48625,
+     "net": 3.715,
      "paid": 20,
      "price": 20,
-     "redBig": 0.71125,
-     "redReq": 0.9,
+     "redBig": 2.6350000000000002,
+     "redReq": 24.4,
      "req": {
-      "detail": "1 océan(s) : avancement 11,11 % (piste de 0 à 9) × coefficient 80 %",
-      "rate": 0.08888888888888889
+      "detail": "6 océan(s) : avancement 66,67 % (piste de 0 à 9) × coefficient 80 %",
+      "rate": 0.5333333333333333
      },
      "reqCost": {
-      "big": 0.71125,
-      "cost": 11,
-      "eur": 0.9,
-      "rate": 0.08888888888888889,
-      "value0": 15.125,
-      "value1": 14.225,
+      "big": 2.6350000000000002,
+      "cost": 21,
+      "eur": 24.4,
+      "rate": 0.5333333333333333,
+      "value0": 50.75,
+      "value1": 26.35,
       "vp": 5
      },
      "reqLabel": "océans minimum : coefficient",
@@ -539,10 +535,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 13.513749999999998,
+     "value": 23.715000000000003,
      "verdict": [
       "bad",
-      "Trop chère"
+      "Trop forte"
      ],
      "vp": 5
     },
@@ -554,41 +550,35 @@
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv20",
+        "id": "dragdropdiv17",
         "key": "vp",
         "label": "1 PV",
         "qty": 1
        },
        {
-        "id": "dragdropdiv11",
-        "key": "megacredits",
-        "label": "2 M€",
+        "id": "dragdropdiv14",
+        "key": "prod_megacredits",
+        "label": "production de M€ de 2",
         "qty": 2
        },
        {
-        "id": "dragdropdiv14",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
         "id": "dragdropdiv15",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
+        "key": "prod_plants",
+        "label": "production de plantes de 3",
+        "qty": 3
        },
        {
         "id": "dragdropdiv16",
         "key": "plants",
-        "label": "1 plante",
-        "qty": 1
+        "label": "2 plantes",
+        "qty": 2
        }
       ],
       "kind": "automated",
       "requirement": {
-       "amount": 1,
+       "amount": 6,
        "kind": "ocean_min",
-       "label": "Nécessite une tuile Océan",
+       "label": "Nécessite 6 tuiles Océan",
        "tag": null
       },
       "scaling": null,
@@ -616,47 +606,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Kelp Farming",
-   "✓ taille native",
-   "Badges",
-   "badge Plante",
-   "Prérequis",
-   "Minimum : tuile Océan Valeur affichée :",
-   "Points de victoire",
-   "1 PV",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [2 M€ (production)] 3 [plante (production)] [plante] [plante]",
-   "Description",
-   "Requires 6 ocean tiles. Increase your M€ production 2 steps and your plant production 3 steps. Gain 2 plants.",
-   "Texte d’ambiance",
-   "Seaweed is a valuable resource.",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Culture du Varech"
   ]
  }
 }

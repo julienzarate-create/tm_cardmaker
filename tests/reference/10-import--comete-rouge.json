@@ -1,22 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "champ4": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "21",
-   "imp-desc": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
-   "imp-flavor": "Préparez-vous à être servis !",
-   "imp-title": "Comète",
-   "imp-tpl": "red_normal"
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 1,
       "_ergoVP": false,
       "color": "#ffffff",
       "height": 1126,
@@ -84,6 +74,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "COMÈTE",
       "font": "Prototype",
@@ -141,9 +132,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 626,
-      "x": 413,
-      "y": 810
+      "width": 664,
+      "x": 414,
+      "y": 888
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -191,6 +182,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/event",
       "height": 110,
@@ -209,6 +201,7 @@
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/space",
       "height": 110,
@@ -226,17 +219,30 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "Corps de carte (Temp)",
+      "_ar": 0.2979890310786106,
+      "_auto": true,
+      "_ax": 158,
+      "_ay": 734,
+      "_defH": 120,
+      "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "_sw": 36,
       "element": "globalparameters/temperature",
-      "height": 84,
+      "height": 120,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 25,
-      "x": 345,
-      "y": 727
+      "width": 36,
+      "x": 158,
+      "y": 734
      },
      "id": "dragdropdiv11",
      "nom": "Température"
@@ -244,94 +250,84 @@
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 0.865424430641822,
+      "_auto": true,
+      "_ax": 214,
+      "_ay": 733,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
+      "_defH": 121,
+      "_defW": 121,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_sw": 105,
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 87,
+      "height": 121,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 404,
-      "y": 725
+      "width": 105,
+      "x": 214,
+      "y": 733
      },
      "id": "dragdropdiv12",
      "nom": "Océan"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "-",
-      "font": "Prototype",
-      "height": 42,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 21,
-      "x": 345,
-      "y": 886
-     },
-     "id": "dragdropdiv13",
-     "nom": "Texte:-"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "3",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 34,
-      "x": 393,
-      "y": 887
-     },
-     "id": "dragdropdiv14",
-     "nom": "Texte:3"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 345,
+      "_ay": 755,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 3,
+       "neg": true,
+       "o": 1797000000028003,
+       "pos": false,
+       "row": "pos"
+      },
+      "_sw": 320,
       "element": "resources/plant",
-      "height": 76,
+      "height": 78,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 413,
-      "y": 832
+      "width": 320,
+      "x": 345,
+      "y": 755
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv13",
      "nom": "Plante"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 24.6375,
-     "big": 0.1,
-     "cost": 22,
+     "adjusted": 23.75,
+     "big": 0.05,
+     "cost": 21,
      "count": 0,
-     "delta": -1,
-     "ecart": 1,
-     "exact": 21.6375,
-     "gain": 27.375,
-     "gained": 24.6375,
-     "headline": "Valeur 25 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart +1 M€.",
+     "delta": 0,
+     "ecart": 0,
+     "exact": 20.75,
+     "gain": 25,
+     "gained": 23.75,
+     "headline": "Valeur 24 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart 0 M€.",
      "lines": [
       {
        "adj": null,
@@ -366,22 +362,6 @@
        "vp": false
       },
       {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv15",
-       "key": "plants",
-       "label": "1 plante",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2.375,
-       "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
        "detail": "",
        "label": "Badge Événement",
        "v": 0
@@ -394,10 +374,10 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": 0.6374999999999993,
+     "net": -0.25,
      "paid": 24,
      "price": 24,
-     "redBig": 2.7375000000000003,
+     "redBig": 1.25,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -408,10 +388,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 24.6375,
+     "value": 23.75,
      "verdict": [
       "ok",
-      "Équilibrée"
+      "Équilibre parfait"
      ],
      "vp": 0
     },
@@ -435,10 +415,10 @@
         "qty": 1
        },
        {
-        "id": "dragdropdiv15",
-        "key": "plants",
-        "label": "1 plante",
-        "qty": 1
+        "id": "dragdropdiv13",
+        "key": "zero",
+        "label": "− 3 plantes (adversaire : 0, barème)",
+        "qty": 0
        }
       ],
       "kind": "event",
@@ -456,7 +436,9 @@
      }
     },
     "erreur": null,
-    "zeros": []
+    "zeros": [
+     "− 3 plantes (adversaire : 0, barème)"
+    ]
    },
    "modele": "red_normal",
    "textes": {
@@ -475,44 +457,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Comet",
-   "✓ taille native",
-   "Badges",
-   "badge Espace (étoile noire et jaune) badge Événement",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [température] [tuile Océan]",
-   "Corps : - 3 [plante (n’importe quel joueur)]",
-   "Description",
-   "Raise temperature 1 step and place an ocean tile. Remove up to 3 plants from any player.",
-   "Texte d’ambiance",
-   "Prepare to be catered!",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Comète"
   ]
  }
 }

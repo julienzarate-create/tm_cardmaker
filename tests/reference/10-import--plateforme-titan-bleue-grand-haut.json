@@ -1,23 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "18",
-   "imp-desc": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
-   "imp-effect": "Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.",
-   "imp-flavor": "La porte du système jovien",
-   "imp-title": "Quai flottant de Titan",
-   "imp-tpl": "blue_big_top",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 0.35,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -30,19 +19,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/blue_big_top",
+      "element": "templates/blue_xl_top",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Bleue Grand haut",
-      "params": "allimages allpreset",
+      "name": "Cadre : Bleue Grande zone d’actions",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Bleue Grand haut"
+     "id": "dragdropdiv17",
+     "nom": "Cadre : Bleue Grande zone d’actions"
     },
     {
      "calque": {
@@ -85,6 +73,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "QUAI FLOTTANT DE TITAN",
       "font": "Prototype",
@@ -122,7 +111,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 849
+      "y": 939
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -134,7 +123,7 @@
       "font": "Pagella",
       "height": 27,
       "justify": "center",
-      "lineSpace": 4,
+      "lineSpace": 0,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -142,9 +131,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 229,
-      "x": 416,
-      "y": 894
+      "width": 360,
+      "x": 350,
+      "y": 982
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -152,15 +141,16 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "_uid": "umxj3ei32931ez",
       "element": "misc/arrow",
-      "height": 55,
+      "height": 39,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 116,
-      "x": 355,
-      "y": 265
+      "width": 83,
+      "x": 386,
+      "y": 296
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -182,14 +172,14 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 360
+      "y": 500
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 1 ligne + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -229,7 +219,46 @@
     },
     {
      "calque": {
+      "_appliedPreset": "Arrow",
+      "_uid": "umxj3ei3g367k8",
+      "element": "misc/arrow",
+      "height": 39,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 83,
+      "x": 386,
+      "y": 412
+     },
+     "id": "dragdropdiv11",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1.608433734939759,
+      "_auto": false,
+      "_lead": true,
+      "_rowA": "umxj3ei3g367k8",
+      "_top": true,
+      "element": "misc/or",
+      "height": 30,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 48,
+      "x": 245,
+      "y": 416
+     },
+     "id": "dragdropdiv12",
+     "nom": "OU"
+    },
+    {
+     "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/jovian",
       "height": 110,
@@ -242,80 +271,72 @@
       "x": 642,
       "y": 67
      },
-     "id": "dragdropdiv11",
-     "nom": "Jovien"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "floater",
-      "element": "resources/floater",
-      "height": 80,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 80,
-      "x": 489,
-      "y": 253
-     },
-     "id": "dragdropdiv12",
-     "nom": "Flotteur"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/jovian",
-      "height": 40,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 40,
-      "x": 547,
-      "y": 241
-     },
      "id": "dragdropdiv13",
      "nom": "Jovien"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "OU",
-      "font": "Prototype",
-      "height": 44,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 65,
-      "x": 200,
-      "y": 309
-     },
-     "id": "dragdropdiv14",
-     "nom": "Texte:OU"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
       "_hidePresetMenu": true,
       "_resSrc": "floater",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021001,
+       "row": "pos",
+       "sub": "jovian"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
       "element": "resources/floater",
-      "height": 80,
+      "height": 66,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 80,
-      "x": 257,
-      "y": 253
+      "width": 79,
+      "x": 484,
+      "y": 282
+     },
+     "id": "dragdropdiv14",
+     "nom": "Flotteur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "floater",
+      "_rowA": "umxj3ei3g367k8",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000035002,
+       "row": "pos"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei3g367k8",
+       "s": "L"
+      },
+      "element": "resources/floater",
+      "height": 66,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 66,
+      "x": 305,
+      "y": 398
      },
      "id": "dragdropdiv15",
      "nom": "Flotteur"
@@ -323,97 +344,70 @@
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 1.154320987654321,
+      "_auto": false,
       "_bodyHeight": 120,
       "_bodyWidth": 142,
       "_hidePresetMenu": true,
+      "_rowA": "umxj3ei3g367k8",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000042003,
+       "row": "pos"
+      },
       "_tileSrc": "trade",
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei3g367k8",
+       "s": "R"
+      },
       "element": "tiles/trade",
-      "height": 92,
+      "height": 86,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_colony_otherbg allpreset",
       "type": "block",
-      "width": 80,
-      "x": 489,
-      "y": 247
+      "width": 99,
+      "x": 484,
+      "y": 388
      },
      "id": "dragdropdiv16",
      "nom": "Commerce"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 964,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "floater",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000049004,
+       "row": "pos",
+       "sub": "jovian"
+      },
+      "_sw": 66,
       "element": "resources/floater",
-      "height": 74,
+      "height": 27,
       "name": "",
       "obg": false,
-      "obgSize": 5,
+      "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 74,
+      "width": 66,
       "x": 82,
-      "y": 903
-     },
-     "id": "dragdropdiv17",
-     "nom": "Flotteur"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/jovian",
-      "height": 37,
-      "name": "",
-      "obg": false,
-      "obgSize": 5,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 37,
-      "x": 136,
-      "y": 892
+      "y": 964
      },
      "id": "dragdropdiv18",
-     "nom": "Jovien"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "floater",
-      "element": "resources/floater",
-      "height": 74,
-      "name": "",
-      "obg": false,
-      "obgSize": 5,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 74,
-      "x": 189,
-      "y": 903
-     },
-     "id": "dragdropdiv19",
      "nom": "Flotteur"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_tagSrc": true,
-      "element": "tags/jovian",
-      "height": 37,
-      "name": "",
-      "obg": false,
-      "obgSize": 5,
-      "params": "allimages tag_otherbg allpreset",
-      "type": "block",
-      "width": 37,
-      "x": 242,
-      "y": 892
-     },
-     "id": "dragdropdiv20",
-     "nom": "Jovien"
     },
     {
      "calque": {
@@ -431,7 +425,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv21",
+     "id": "dragdropdiv19",
      "nom": "Fond PV"
     },
     {
@@ -449,26 +443,26 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv22",
+     "id": "dragdropdiv20",
      "nom": "1 PV"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "cost": 39,
+     "cost": 25,
      "count": 0,
-     "ecart": 21,
+     "ecart": 7,
      "gain": 14,
-     "gain1": 7,
+     "gain1": 3.5,
      "gainNeeded": 1.75,
-     "gainUses": 28,
-     "gained": 42,
-     "headline": "Avec 4 utilisations : valeur 42 M€ · prix réel 21 M€ · écart +21 M€. Rentable au bout de 1 utilisation.",
+     "gainUses": 14,
+     "gained": 28,
+     "headline": "Avec 4 utilisations : valeur 28 M€ · prix réel 21 M€ · écart +7 M€. Rentable au bout de 2 utilisations.",
      "lines": [
       {
        "adj": null,
        "detail": "1 × 5",
-       "id": "dragdropdiv21",
+       "id": "dragdropdiv19",
        "key": "vp",
        "label": "1 PV",
        "manual": false,
@@ -483,34 +477,18 @@
       },
       {
        "adj": null,
-       "detail": "1 × 3,5",
-       "id": "dragdropdiv17",
+       "detail": "2 × 3,5",
+       "id": "dragdropdiv18",
        "key": "floater",
-       "label": "1 flotteur",
+       "label": "2 flotteurs",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 2,
        "uncounted": false,
        "unit": 3.5,
        "unknown": false,
-       "v": 3.5,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 3,5",
-       "id": "dragdropdiv19",
-       "key": "floater",
-       "label": "1 flotteur",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 3.5,
-       "unknown": false,
-       "v": 3.5,
+       "v": 7,
        "vp": false
       },
       {
@@ -521,9 +499,9 @@
      ],
      "loss": 0,
      "mode": "engine",
-     "net": 21,
-     "netMinus": 7,
-     "netPlus": 35,
+     "net": 7,
+     "netMinus": 0,
+     "netPlus": 14,
      "paid": 21,
      "price": 21,
      "redReq": 0,
@@ -542,53 +520,48 @@
      "unknown": [],
      "uses": 4,
      "usesDef": 4,
-     "usesRange": true,
+     "usesRange": false,
      "usesTest": false,
-     "value": 42,
-     "valueRaw": 42,
+     "value": 28,
+     "valueRaw": 28,
      "variance": false,
      "verdict": [
       "bad",
       "Trop forte"
      ],
      "vp": 5,
-     "x": 1
+     "x": 2
     },
     "entree": {
-     "notes": [],
+     "notes": [
+      "Plusieurs actions : la meilleure est comptée."
+     ],
      "r": {
       "cost": 18,
       "costId": "dragdropdiv2",
       "engine": {
        "confident": true,
-       "gain": 7,
+       "gain": 3.5,
        "keys": [
-        "floater",
-        "free_trade"
+        "floater"
        ],
        "kind": "action",
-       "label": "action : 1 flotteur → 1 flotteur, 1 commerce",
+       "label": "action : 1 flotteur",
        "reasoning": "",
        "uses": 4
       },
       "items": [
        {
-        "id": "dragdropdiv21",
+        "id": "dragdropdiv19",
         "key": "vp",
         "label": "1 PV",
         "qty": 1
        },
        {
-        "id": "dragdropdiv17",
+        "id": "dragdropdiv18",
         "key": "floater",
-        "label": "1 flotteur",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv19",
-        "key": "floater",
-        "label": "1 flotteur",
-        "qty": 1
+        "label": "2 flotteurs",
+        "qty": 2
        }
       ],
       "kind": "active",
@@ -607,7 +580,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "blue_big_top",
+   "modele": "blue_xl_top",
    "textes": {
     "cost": "18",
     "description": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
@@ -620,54 +593,13 @@
     "tags": [
      "Jovien"
     ],
-    "template": "blue_big_top",
+    "template": "blue_xl_top",
     "title": "QUAI FLOTTANT DE TITAN",
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Titan Floating Launch-pad",
-   "✓ taille native",
-   "Badges",
-   "badge Jovien",
-   "Points de victoire",
-   "1 PV",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Zone d’effet : → [ressource flotteur (badge Jovien)]",
-   "Zone d’effet : OU [ressource flotteur] → [commerce]",
-   "Corps : [ressource flotteur (badge Jovien)] [ressource flotteur (badge Jovien)]",
-   "Action",
-   "Action: Add 1 floater to ANY JOVIAN CARD or spend 1 floater here to trade for free.",
-   "Description",
-   "Add two floaters to ANY JOVIAN CARD.",
-   "Texte d’ambiance",
-   "The gateway to the Jovian system.",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Quai flottant de Titan"
   ]
  }
 }

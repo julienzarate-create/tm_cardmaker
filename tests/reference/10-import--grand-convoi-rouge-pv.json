@@ -1,24 +1,12 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée. Pense à ajouter l’illustration générée avec le prompt.",
-  "champs": {
-   "champ3": true,
-   "champ4": true,
-   "champ5": true,
-   "imp-art": "painted science-fiction illustration",
-   "imp-body-on": true,
-   "imp-cost": "36",
-   "imp-desc": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
-   "imp-flavor": "Une énorme livraison venue de la Terre",
-   "imp-title": "Grand Convoi",
-   "imp-tpl": "red_normal",
-   "imp-vp-on": true
-  },
+  "bandeau": "Carte importée.",
   "etat": {
    "calques": [
     {
      "calque": {
+      "_bodyF": 0.9,
       "_ergoVP": true,
       "color": "#ffffff",
       "height": 1126,
@@ -86,6 +74,7 @@
     },
     {
      "calque": {
+      "_titleH": 46,
       "color": "#000000",
       "data": "GRAND CONVOI",
       "font": "Prototype",
@@ -143,16 +132,16 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 418,
-      "x": 309,
-      "y": 810
+      "width": 448,
+      "x": 306,
+      "y": 876
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne",
+      "_appliedPreset": "Flavor 1 ligne + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -193,6 +182,7 @@
     {
      "calque": {
       "_appliedPreset": "First Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/event",
       "height": 110,
@@ -211,6 +201,7 @@
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/space",
       "height": 110,
@@ -229,6 +220,7 @@
     {
      "calque": {
       "_appliedPreset": "Third Tag",
+      "_auto": false,
       "_tagSrc": true,
       "element": "tags/earth",
       "height": 110,
@@ -247,190 +239,177 @@
     {
      "calque": {
       "_appliedPreset": "Corps de carte",
+      "_ar": 0.865424430641822,
+      "_auto": true,
+      "_ax": 103,
+      "_ay": 733,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
+      "_defH": 121,
+      "_defW": 121,
       "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "_sw": 94,
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 87,
+      "height": 109,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 280,
-      "y": 725
+      "width": 94,
+      "x": 103,
+      "y": 733
      },
      "id": "dragdropdiv12",
      "nom": "Océan"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "Card",
+      "_ar": 0.698744769874477,
+      "_auto": true,
+      "_ax": 217,
+      "_ay": 741,
+      "_defH": 104,
+      "_defW": 75,
       "_hidePresetMenu": true,
       "_resSrc": "card",
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000021002,
+       "row": "pos"
+      },
+      "_sw": 143,
       "element": "resources/card",
-      "height": 84,
+      "height": 94,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 60,
-      "x": 391,
-      "y": 727
+      "width": 143,
+      "x": 217,
+      "y": 741
      },
      "id": "dragdropdiv13",
      "nom": "Carte"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
-      "_hidePresetMenu": true,
-      "_resSrc": "card",
-      "element": "resources/card",
-      "height": 84,
-      "name": "",
-      "obg": false,
-      "obgSize": 6,
-      "params": "allimages res_otherbg allpreset",
-      "type": "block",
-      "width": 60,
-      "x": 485,
-      "y": 727
-     },
-     "id": "dragdropdiv14",
-     "nom": "Carte"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "5",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 35,
-      "x": 239,
-      "y": 887
-     },
-     "id": "dragdropdiv15",
-     "nom": "Texte:5"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 380,
+      "_ay": 753,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 5,
+       "o": 1797000000028003,
+       "row": "pos"
+      },
+      "_sw": 107,
       "element": "resources/plant",
-      "height": 76,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 259,
-      "y": 832
+      "width": 107,
+      "x": 380,
+      "y": 753
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv14",
      "nom": "Plante"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "OU",
-      "font": "Prototype",
-      "height": 42,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 62,
-      "x": 390,
-      "y": 886
+      "_appliedPreset": null,
+      "_auto": true,
+      "_ax": 507,
+      "_ay": 769,
+      "_defH": 41,
+      "_defW": 66,
+      "_sw": 59,
+      "_uid": "umxj3ei3n931ez",
+      "element": "misc/or",
+      "height": 37,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 59,
+      "x": 507,
+      "y": 769
      },
-     "id": "dragdropdiv17",
-     "nom": "Texte:OU"
+     "id": "dragdropdiv15",
+     "nom": "OU"
     },
     {
      "calque": {
-      "color": "#000000",
-      "data": "4",
-      "font": "Prototype",
-      "height": 46,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 35,
-      "x": 458,
-      "y": 887
-     },
-     "id": "dragdropdiv18",
-     "nom": "Texte:4"
-    },
-    {
-     "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 586,
+      "_ay": 753,
+      "_defH": 78,
+      "_defW": 78,
       "_hidePresetMenu": true,
       "_resSrc": "animal",
+      "_sm": {
+       "g": "",
+       "n": 4,
+       "o": 1797000000042004,
+       "row": "pos"
+      },
+      "_sw": 106,
+      "_uid": "umxj3ei41367k8",
       "element": "resources/animal",
-      "height": 76,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 76,
-      "x": 479,
-      "y": 832
+      "width": 106,
+      "x": 586,
+      "y": 753
      },
-     "id": "dragdropdiv19",
+     "id": "dragdropdiv16",
      "nom": "Animal"
     },
     {
      "calque": {
-      "_appliedPreset": "Corps de carte",
+      "_appliedPreset": "Asterisk",
+      "_ast": {
+       "m": "after",
+       "rule": "",
+       "t": "umxj3ei41367k8"
+      },
+      "_auto": false,
       "element": "misc/asterisc",
-      "height": 38,
+      "height": 44,
+      "lockedRatio": true,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 38,
-      "x": 564,
-      "y": 851
+      "width": 44,
+      "x": 685,
+      "y": 740
      },
-     "id": "dragdropdiv20",
+     "id": "dragdropdiv17",
      "nom": "Astérisque"
-    },
-    {
-     "calque": {
-      "color": "#000000",
-      "data": "*",
-      "font": "Prototype",
-      "height": 38,
-      "justify": "center",
-      "lineSpace": 4,
-      "params": "allimages color alltext allpreset",
-      "style": "normal",
-      "type": "text",
-      "weight": "normal",
-      "width": 38,
-      "x": 583,
-      "y": 884
-     },
-     "id": "dragdropdiv21",
-     "nom": "Texte:*"
     },
     {
      "calque": {
@@ -448,7 +427,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv22",
+     "id": "dragdropdiv18",
      "nom": "Fond PV"
     },
     {
@@ -466,27 +445,27 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv23",
+     "id": "dragdropdiv19",
      "nom": "2 PV"
     }
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 33.6375,
-     "big": 0.1,
-     "cost": 31,
+     "adjusted": 36.85,
+     "big": 0.12,
+     "cost": 34,
      "count": 0,
-     "delta": 5,
-     "ecart": -5,
-     "exact": 30.637500000000003,
-     "gain": 37.375,
-     "gained": 33.6375,
-     "headline": "Valeur 34 M€ · prix réel 39 M€ (36 imprimés + 3 d’achat) · écart -5 M€.",
+     "delta": 2,
+     "ecart": -2,
+     "exact": 33.85,
+     "gain": 41.875,
+     "gained": 36.85,
+     "headline": "Valeur 37 M€ · prix réel 39 M€ (36 imprimés + 3 d’achat) · écart -2 M€.",
      "lines": [
       {
        "adj": null,
        "detail": "2 × 5",
-       "id": "dragdropdiv22",
+       "id": "dragdropdiv18",
        "key": "vp",
        "label": "2 PV",
        "manual": false,
@@ -517,66 +496,34 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2",
+       "detail": "2 × 2",
        "id": "dragdropdiv13",
        "key": "card",
-       "label": "1 carte",
+       "label": "2 cartes",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 2,
        "uncounted": false,
        "unit": 2,
        "unknown": false,
-       "v": 2,
+       "v": 4,
        "vp": false
       },
       {
        "adj": null,
-       "detail": "1 × 2",
+       "detail": "5 × 2,38",
        "id": "dragdropdiv14",
-       "key": "card",
-       "label": "1 carte",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2,
-       "unknown": false,
-       "v": 2,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 2,38",
-       "id": "dragdropdiv16",
        "key": "plants",
-       "label": "1 plante",
+       "label": "5 plantes",
        "manual": false,
        "mk": null,
        "nm": null,
-       "qty": 1,
+       "qty": 5,
        "uncounted": false,
        "unit": 2.375,
        "unknown": false,
-       "v": 2.375,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 5",
-       "id": "dragdropdiv19",
-       "key": "animal",
-       "label": "1 animal",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 5,
-       "unknown": false,
-       "v": 5,
+       "v": 11.875,
        "vp": false
       },
       {
@@ -597,10 +544,10 @@
      ],
      "loss": 0,
      "mode": "project",
-     "net": -5.362499999999997,
+     "net": -2.1499999999999986,
      "paid": 39,
      "price": 39,
-     "redBig": 3.7375000000000003,
+     "redBig": 5.0249999999999995,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -611,22 +558,24 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 33.6375,
+     "value": 36.85,
      "verdict": [
-      "bad",
-      "Trop chère"
+      "warn",
+      "Un peu chère"
      ],
      "vp": 10
     },
     "entree": {
-     "notes": [],
+     "notes": [
+      "Choix « OU » : l’option la plus forte est comptée."
+     ],
      "r": {
       "cost": 36,
       "costId": "dragdropdiv2",
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv22",
+        "id": "dragdropdiv18",
         "key": "vp",
         "label": "2 PV",
         "qty": 2
@@ -640,26 +589,14 @@
        {
         "id": "dragdropdiv13",
         "key": "card",
-        "label": "1 carte",
-        "qty": 1
+        "label": "2 cartes",
+        "qty": 2
        },
        {
         "id": "dragdropdiv14",
-        "key": "card",
-        "label": "1 carte",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv16",
         "key": "plants",
-        "label": "1 plante",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv19",
-        "key": "animal",
-        "label": "1 animal",
-        "qty": 1
+        "label": "5 plantes",
+        "qty": 5
        }
       ],
       "kind": "event",
@@ -698,46 +635,8 @@
     "titleId": "dragdropdiv4"
    }
   },
-  "relecture": [
-   "Modèle",
-   "Verte",
-   "Verte, grand bas",
-   "Verte, petit bas",
-   "Bleue",
-   "Bleue, grand bas",
-   "Bleue, grand haut",
-   "Bleue, haut moyen",
-   "Rouge",
-   "Rouge, petit bas",
-   "Prélude",
-   "Corporation",
-   "Verte, très grand texte",
-   "Verte, très grande image",
-   "Rouge, très grand texte",
-   "Rouge, très grande image",
-   "Bleue, grande zone d’actions",
-   "Bleue, très grande image",
-   "Coût",
-   "Titre nom officiel VF",
-   "Large Convoy",
-   "✓ taille native",
-   "Badges",
-   "badge Terre badge Espace (étoile noire et jaune) badge Événement",
-   "Points de victoire",
-   "2 PV",
-   "Icônes de la carte",
-   "Recréer les icônes avec les blocs du site",
-   "Corps : [tuile Océan] [carte] [carte]",
-   "Corps : 5 [plante] OU 4 [ressource animal] *",
-   "Description",
-   "Place an ocean tile and draw 2 cards. Gain 5 plants, or add 4 animals to ANOTHER card.",
-   "Texte d’ambiance",
-   "Huge delivery from Earth.",
-   "Sur la carte : 1 ligne",
-   "Prompt d’illustration (Midjourney)",
-   "Copier le prompt La zone d’illustration reste vide : glisses-y l’image générée.",
-   "Éléments ignorés",
-   "aucun"
+  "journal": [
+   "import : Grand Convoi"
   ]
  }
 }

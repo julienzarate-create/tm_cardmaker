@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=4e7337953e">
-<link rel="stylesheet" href="css/import.css?v=4e7337953e">
-<link rel="stylesheet" href="css/equilibrage.css?v=4e7337953e">
-<link rel="stylesheet" href="css/generateur.css?v=4e7337953e">
+<link rel="stylesheet" href="css/site.css?v=3b47c01c1c">
+<link rel="stylesheet" href="css/import.css?v=3b47c01c1c">
+<link rel="stylesheet" href="css/equilibrage.css?v=3b47c01c1c">
+<link rel="stylesheet" href="css/generateur.css?v=3b47c01c1c">
 </head>
 
 <body>
@@ -483,31 +483,32 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=4e7337953e"></script>
+<script src="js/ajustement-images.js?v=3b47c01c1c"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=4e7337953e"></script>
+<script src="js/traductions.js?v=3b47c01c1c"></script>
 
-<script src="js/outils.js?v=4e7337953e"></script>
-<script src="js/catalogue.js?v=4e7337953e"></script>
-<script src="js/editeur/etat.js?v=4e7337953e"></script>
-<script src="js/editeur/donnees.js?v=4e7337953e"></script>
-<script src="js/editeur/calques.js?v=4e7337953e"></script>
-<script src="js/editeur/rendu.js?v=4e7337953e"></script>
-<script src="js/editeur/blocs-et-projets.js?v=4e7337953e"></script>
-<script src="js/editeur/parametres.js?v=4e7337953e"></script>
-<script src="js/editeur/images-polices.js?v=4e7337953e"></script>
-<script src="js/editeur/souris-clavier.js?v=4e7337953e"></script>
-<script src="js/editeur/modeles.js?v=4e7337953e"></script>
-<script src="js/editeur/divers.js?v=4e7337953e"></script>
-<script src="js/editeur/demarrage.js?v=4e7337953e"></script>
+<script src="js/outils.js?v=3b47c01c1c"></script>
+<script src="js/journal.js?v=3b47c01c1c"></script>
+<script src="js/catalogue.js?v=3b47c01c1c"></script>
+<script src="js/editeur/etat.js?v=3b47c01c1c"></script>
+<script src="js/editeur/donnees.js?v=3b47c01c1c"></script>
+<script src="js/editeur/calques.js?v=3b47c01c1c"></script>
+<script src="js/editeur/rendu.js?v=3b47c01c1c"></script>
+<script src="js/editeur/blocs-et-projets.js?v=3b47c01c1c"></script>
+<script src="js/editeur/parametres.js?v=3b47c01c1c"></script>
+<script src="js/editeur/images-polices.js?v=3b47c01c1c"></script>
+<script src="js/editeur/souris-clavier.js?v=3b47c01c1c"></script>
+<script src="js/editeur/modeles.js?v=3b47c01c1c"></script>
+<script src="js/editeur/divers.js?v=3b47c01c1c"></script>
+<script src="js/editeur/demarrage.js?v=3b47c01c1c"></script>
 
-<script src="js/interface/langue.js?v=4e7337953e"></script>
-<script src="js/interface/reglages-tutoriel.js?v=4e7337953e"></script>
-<script src="js/interface/recherche.js?v=4e7337953e"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=4e7337953e"></script>
+<script src="js/interface/langue.js?v=3b47c01c1c"></script>
+<script src="js/interface/reglages-tutoriel.js?v=3b47c01c1c"></script>
+<script src="js/interface/recherche.js?v=3b47c01c1c"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=3b47c01c1c"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -515,7 +516,7 @@
 <div class="overlay hidden" id="imp-overlay">
   <div class="modal">
     <h3>📷 Importer une carte existante</h3>
-    <p>L'image sert uniquement à la lecture. La carte est recréée de zéro avec les modèles du site, traduite en français officiel. Ce que l'outil ne reconnaît pas est simplement ignoré.</p>
+    <p>Claude fait l'inventaire de la carte, puis le site la recrée comme si tu cliquais sur chaque élément, à la même place que sur l'originale. Carte en anglais : traduite fidèlement en français officiel ; carte en français : textes repris tels quels. Les icônes inconnues sont entourées en rouge sur la carte.</p>
     <details id="imp-settings">
       <summary>Réglages de l'analyse (clé API, modèle, coût)</summary>
       <p class="imp-small" style="margin-top:8px">Clé API Anthropic (console.anthropic.com). Elle reste dans ce navigateur et n'est jamais enregistrée dans tes projets ni dans tes exports. L'image est envoyée à Anthropic pour l'analyse.</p>
@@ -545,19 +546,12 @@
       <div class="imp-muted" style="margin-bottom:12px"><span class="as-spin big"></span><br>Analyse en cours…</div>
       <button class="btn btn-g" type="button" id="imp-cancel">Annuler</button>
     </div>
-    <div id="imp-step-review" style="display:none">
-      <div class="imp-small">À gauche : le texte lu sur la carte. À droite : le texte français qui sera utilisé, modifiable.</div>
-      <div id="imp-review-body"></div>
-      <div class="mact" style="margin-top:10px">
-        <button class="btn btn-p" type="button" id="imp-create">Créer la carte</button>
-      </div>
-    </div>
     <div id="imp-status"></div>
     <div class="mact"><button class="btn btn-g" type="button" id="imp-close">Fermer</button></div>
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=4e7337953e"></script>
+<script src="js/import.js?v=3b47c01c1c"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -599,8 +593,8 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=4e7337953e"></script>
-<script src="js/equilibrage.js?v=4e7337953e"></script>
+<script src="equilibrage/cartes_officielles.js?v=3b47c01c1c"></script>
+<script src="js/equilibrage.js?v=3b47c01c1c"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -649,20 +643,20 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=4e7337953e"></script>
-<script src="js/generateur-construction.js?v=4e7337953e"></script>
-<script src="js/interface/fenetres.js?v=4e7337953e"></script>
+<script src="js/generateur.js?v=3b47c01c1c"></script>
+<script src="js/generateur-construction.js?v=3b47c01c1c"></script>
+<script src="js/interface/fenetres.js?v=3b47c01c1c"></script>
 
-<script src="js/ergo/base.js?v=4e7337953e"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=4e7337953e"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=4e7337953e"></script>
-<script src="js/ergo/pose-et-presets.js?v=4e7337953e"></script>
-<script src="js/ergo/quantites-production.js?v=4e7337953e"></script>
-<script src="js/ergo/description-auto.js?v=4e7337953e"></script>
-<script src="js/ergo/entree-equilibrage.js?v=4e7337953e"></script>
-<script src="js/ergo/asterisque-modes.js?v=4e7337953e"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=4e7337953e"></script>
+<script src="js/ergo/base.js?v=3b47c01c1c"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=3b47c01c1c"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=3b47c01c1c"></script>
+<script src="js/ergo/pose-et-presets.js?v=3b47c01c1c"></script>
+<script src="js/ergo/quantites-production.js?v=3b47c01c1c"></script>
+<script src="js/ergo/description-auto.js?v=3b47c01c1c"></script>
+<script src="js/ergo/entree-equilibrage.js?v=3b47c01c1c"></script>
+<script src="js/ergo/asterisque-modes.js?v=3b47c01c1c"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=3b47c01c1c"></script>
 
-<script src="js/aide-ecriture.js?v=4e7337953e"></script>
+<script src="js/aide-ecriture.js?v=3b47c01c1c"></script>
 </body>
 </html>
