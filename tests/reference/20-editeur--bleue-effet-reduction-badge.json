@@ -206,14 +206,14 @@
      "_appliedPreset": "Colon",
      "_uid": "umxj3ei32931ez",
      "element": "misc/colon",
-     "height": 48,
+     "height": 47,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 10,
-     "x": 383,
-     "y": 289
+     "width": 9,
+     "x": 387,
+     "y": 288
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -239,15 +239,15 @@
       "s": "L"
      },
      "element": "tags/space",
-     "height": 74,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 74,
-     "x": 291,
-     "y": 276
+     "width": 78,
+     "x": 292,
+     "y": 273
     },
     "id": "dragdropdiv12",
     "nom": "Espace"
@@ -273,14 +273,14 @@
       "s": "R"
      },
      "element": "misc/megacredit",
-     "height": 80,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 125,
-     "x": 411,
+     "width": 122,
+     "x": 413,
      "y": 273
     },
     "id": "dragdropdiv13",

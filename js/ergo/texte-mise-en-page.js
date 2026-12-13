@@ -65,10 +65,11 @@ E.applyBodyF = applyBodyF;
 // (« Icônes à gauche, grandes », « Une seule ligne, texte prioritaire », « Aéré »).
 var HMODES = [null,
   { n: "Équilibré" },
-  { n: "Grandes icônes", big: 1 },
+  { n: "Icônes prioritaires", big: 1 },
   { n: "Icônes à gauche, texte à droite", align: "left", col: 0.42 },
-  { n: "Une seule ligne", single: 1 },
-  { n: "Compact", gapF: 0.6, compact: 1 }];
+  { n: "Une seule ligne", single: 1 }];
+// Point 40 (après PR 43) : la version « Compact » est retirée. Les icônes restent à leur taille native dans toutes les
+// versions ; elles ne rapetissent que s'il manque de la place (dernier recours, signalé par un message).
 var HM_N = HMODES.length - 1;
 function hmIndex() { var b = aLayers.dragdropdiv0; return b && b._hmode >= 1 && b._hmode <= HM_N ? b._hmode : 1; }
 function hm() { return HMODES[hmIndex()]; }
@@ -234,7 +235,6 @@ E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(lay
 function descSteps(M, full, short) {
   var t0 = short || full, st = [{ f: 1, ls: 4, h: DESC_H, t: full }];
   if (short) st.push({ f: 1, ls: 4, h: DESC_H, t: short });
-  if (M.compact) return [{ f: 0.75, ls: 0, h: DESC_H, t: full }, { f: 0.75, ls: 0, h: DESC_H, t: t0, flow: 1 }, { f: 0.7, ls: 0, h: 26, t: t0, flow: 1 }, { f: 0.65, ls: 0, h: 24, t: t0, flow: 1 }, { f: 0.6, ls: 0, h: 22, t: t0, flow: 1 }];
   if (M.big) {
     st.push({ f: 1, ls: 4, h: DESC_H, t: t0, flow: 1 }); st.push({ f: 1, ls: 2, h: DESC_H, t: t0, flow: 1 }); st.push({ f: 1, ls: 0, h: DESC_H, t: t0, flow: 1 });
     [26, 25, 24, 23, 22].forEach(function (h) { st.push({ f: 1, ls: 0, h: h, t: t0, flow: 1 }); });
@@ -342,7 +342,7 @@ E.autoDescription = function (id, silent) {
     function shortOK(o) { var tb = E.textBounds(d), lh = (Number(d.height) || DESC_H) + (Number(d.lineSpace) || 0); return tb.lines <= 3 && tb.h <= Math.max(o.h + lh * 0.5, lh * 2 + d.height); }
     var S2 = function () { A2.short = true; try { return A2(); } finally { A2.short = false; } };
     var SB = function () { B.short = true; try { return B(); } finally { B.short = false; } };
-    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : M.single || M.compact || M.big ? [A, A2, B, C, D] : [S2, SB, A, A2, B, C, D];
+    var cands = M.above ? [TOP, A, FLOW] : M.align === "left" ? [B, A, FLOW] : M.align === "right" ? [C, A, FLOW] : M.single || M.big ? [A, A2, B, C, D] : [S2, SB, A, A2, B, C, D];
     if (allowFlow && cands.indexOf(FLOW) < 0) cands.push(FLOW);
     if (!allowFlow) cands = cands.filter(function (c0) { return c0 !== FLOW; });
     for (var i = 0; i < cands.length; i++) { if (M.above && cands[i] !== TOP) relayoutAuto(); if (cands[i]()) return true; }
@@ -475,6 +475,7 @@ E.layoutFlavor = function () {
 };
 function handleVPChange(force) {
   var base = aLayers.dragdropdiv0; if (!base || !vertical()) return;
+  if (force) vpOrder();
   var has = !!vpLayer();
   if (!force && base._ergoVP === has) return;
   var first = base._ergoVP === undefined && !force;

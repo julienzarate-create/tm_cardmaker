@@ -21,13 +21,13 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 123,
+     "height": 110,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 123,
-     "x": 247,
-     "y": 287
+     "width": 110,
+     "x": 264,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -82,13 +82,13 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 123,
+     "height": 110,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 123,
-     "x": 461,
-     "y": 287
+     "width": 110,
+     "x": 456,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -368,13 +368,13 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 123,
+     "height": 110,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 123,
-     "x": 289,
-     "y": 287
+     "width": 110,
+     "x": 302,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -427,13 +427,13 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 123,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 123,
-     "x": 412,
-     "y": 286
+     "width": 120,
+     "x": 414,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -911,13 +911,13 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 123,
+     "height": 110,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 37,
-     "x": 290,
-     "y": 287
+     "width": 33,
+     "x": 303,
+     "y": 258
     },
     "description": "",
     "effets": [
@@ -972,13 +972,13 @@
       "k": "umxj3eicezt1nn",
       "s": "R"
      },
-     "height": 123,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 37,
-     "x": 504,
-     "y": 286
+     "width": 36,
+     "x": 500,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -1258,13 +1258,13 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 123,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 37,
-     "x": 332,
-     "y": 286
+     "width": 36,
+     "x": 335,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -1317,13 +1317,13 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 123,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 37,
-     "x": 455,
-     "y": 286
+     "width": 36,
+     "x": 456,
+     "y": 287
     },
     "description": "",
     "effets": [
@@ -1801,12 +1801,12 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 107,
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 191,
-     "x": 213,
+     "width": 186,
+     "x": 218,
      "y": 275
     },
     "description": "",
@@ -1862,12 +1862,12 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 107,
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 191,
-     "x": 427,
+     "width": 186,
+     "x": 425,
      "y": 275
     },
     "description": "",
@@ -2148,12 +2148,12 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 107,
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 191,
-     "x": 255,
+     "width": 186,
+     "x": 260,
      "y": 275
     },
     "description": "",
@@ -2207,13 +2207,13 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 107,
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 191,
-     "x": 378,
-     "y": 259
+     "width": 186,
+     "x": 381,
+     "y": 260
     },
     "description": "",
     "effets": [

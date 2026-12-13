@@ -502,7 +502,7 @@
    [
     "resources",
     "a#sbowner-res_special.sb-icon.sb-text-owner",
-    "Ressources spéciales 26 éléments ▼",
+    "Ressources spéciales 27 éléments ▼",
     "Ressources spéciales",
     ""
    ],
@@ -594,6 +594,13 @@
     "sbfolder-res_special",
     "a#image:resources/diplomatie.sb-icon",
     "Diplomatie",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-res_special",
+    "a#image:resources/batiment.sb-icon",
+    "Bâtiment",
     "",
     ""
    ],
@@ -1438,10 +1445,10 @@
     ""
    ],
    [
-    "VPs",
-    "a#image:VPs/n_for.sb-icon",
-    "/ PV",
-    "",
+    "sv",
+    "a#vp-remove.sb-ready",
+    "🗑️ Supprimer le point de victoire",
+    "Retire le fond, le chiffre, le « / », le signe et l’icône du rond de PV ; le texte d’ambiance et sa ligne reprennent leur place.",
     ""
    ],
    [
@@ -1477,13 +1484,6 @@
     "a.sb-ready",
     "🎯 Texte de prérequis",
     "",
-    ""
-   ],
-   [
-    "so",
-    "a#sb-write-texts.sb-item",
-    "✍️ Écrire les textes",
-    "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent",
     ""
    ],
    [
@@ -2266,7 +2266,7 @@
    "Joker",
    "Ressource standard",
    "Ressources spéciales",
-   "26 éléments ▼",
+   "27 éléments ▼",
    "DIVERS",
    "▼",
    "Action",
@@ -2329,7 +2329,7 @@
    "5 PV",
    "Fond PV",
    "-PV",
-   "/ PV",
+   "🗑️ Supprimer le point de victoire",
    "TEXTE & OUTILS",
    "▼",
    "TEXTES PRÊTS À L’EMPLOI (UN CLIC = AU BON ENDROIT)",
@@ -2337,7 +2337,6 @@
    "⚡ Texte d’effet",
    "💬 Texte d’ambiance",
    "🎯 Texte de prérequis",
-   "✍️ Écrire les textes",
    "🔤 Zone de texte",
    "— Ligne",
    "🌐 Image web",
@@ -2349,8 +2348,9 @@
    "MODÈLES",
    "▼",
    "✨ Harmoniser",
+   "✍️ Écrire les textes",
    "◀",
-   "1/5",
+   "1/4",
    "▶",
    "−",
    "+",

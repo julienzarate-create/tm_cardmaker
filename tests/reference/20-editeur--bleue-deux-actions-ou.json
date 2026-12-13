@@ -142,13 +142,13 @@
      "_appliedPreset": "Arrow",
      "_uid": "umxj3ei32931ez",
      "element": "misc/arrow",
-     "height": 48,
+     "height": 47,
      "locked": false,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 101,
-     "x": 363,
+     "width": 98,
+     "x": 364,
      "y": 266
     },
     "id": "dragdropdiv7",
@@ -270,15 +270,15 @@
       "s": "L"
      },
      "element": "resources/power",
-     "height": 80,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 265,
-     "y": 250
+     "width": 78,
+     "x": 269,
+     "y": 251
     },
     "id": "dragdropdiv13",
     "nom": "Énergie"
@@ -303,15 +303,15 @@
       "s": "R"
      },
      "element": "resources/steel",
-     "height": 80,
+     "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 80,
-     "x": 482,
-     "y": 250
+     "width": 78,
+     "x": 479,
+     "y": 251
     },
     "id": "dragdropdiv14",
     "nom": "Acier"

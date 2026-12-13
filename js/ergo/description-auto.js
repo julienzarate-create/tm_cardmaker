@@ -509,14 +509,50 @@ function zoneRects(skip) {
   bodyLinks(rows).forEach(function (lk) { var z = linkZone(lk, cands); mk(lk, isBarG(lk) ? "per" : "or", z.L, z.R); });
   return out;
 }
+// Points 52 à 54 (après PR 43) : UN SEUL cadre bleu par lien (« / », flèche, deux-points, « = », « OU »), autour du symbole et
+// de ses éléments. Une icône lâchée dans le cadre est liée ; le côté (avant / après le symbole) se déduit de l'endroit où
+// elle est lâchée. Les cases orange d'un « OU » d'action restent doubles (option 1 / option 2).
+function zoneFrame(z) {
+  if (z.kind === "subor") return null;
+  var x0 = Math.min(z.L.x, z.R.x), y0 = Math.min(z.L.y, z.R.y), x1 = Math.max(z.L.x + z.L.w, z.R.x + z.R.w), y1 = Math.max(z.L.y + z.L.h, z.R.y + z.R.h);
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
 function zoneAt(x, y, skip) {
   var hit = null;
   zoneRects(skip).forEach(function (z) {
     if (z.lk === skip) return;
+    var f = zoneFrame(z);
+    if (f) {
+      if (x < f.x || x > f.x + f.w || y < f.y || y > f.y + f.h) return;
+      var lr = rectOf(z.lk), sd0 = x < lr.x + lr.w / 2 ? "L" : "R";
+      hit = { lk: z.lk, s: sd0, rect: z[sd0], kind: z.kind, pk: z.pk, ps: z.ps, frame: f };
+      return;
+    }
     ["L", "R"].forEach(function (sd) { var q = z[sd]; if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) hit = { lk: z.lk, s: sd, rect: q, kind: z.kind, pk: z.pk, ps: z.ps }; });
   });
   return hit;
 }
+// Éléments liés à un lien (ses deux côtés) : ils suivent le symbole quand on le déplace (point 52).
+function linkMembers(lk) {
+  if (!lk || !vertical()) return [];
+  var rows = topRows(), rw = rows.filter(function (r0) { return r0.a === lk; })[0];
+  if (rw) return rw.left.concat(rw.right);
+  if (!(isBarG(lk) && !boxOf(lk)) && !isOrL(lk)) return [];
+  var cands = bodyCandidates(rows); if (cands.indexOf(lk) < 0) return [];
+  var z = linkZone(lk, cands); return z.L.concat(z.R);
+}
+var _linkDrag = null;
+E.dragLinked = function (id, dx, dy) {
+  if (!dx && !dy) return;
+  var lk = L(id); if (!lk || magnetOff()) return;
+  if (!_linkDrag || _linkDrag.id !== id) _linkDrag = { id: id, ms: linkMembers(lk) };
+  _linkDrag.ms.forEach(function (m) {
+    if (!L(idOf(m))) return;
+    m.x = Math.round(m.x + dx); m.y = Math.round(m.y + dy); m._auto = false;
+    if (m.type === "production") followBox(m);
+  });
+};
+E.endLinkDrag = function () { _linkDrag = null; };
 E.drawZones = function (ctx) {
   if (!vertical() || typeof aLayers === "undefined") return;
   var drag = typeof layerToDrag !== "undefined" && layerToDrag && $("cmcanvas") && $("cmcanvas").classList.contains("dragging") ? layerToDrag : null;
@@ -524,6 +560,14 @@ E.drawZones = function (ctx) {
   if (drag && zoneItem(drag)) { var dr = rectOf(drag); hc = { x: dr.x + dr.w / 2, y: dr.y + dr.h / 2 }; }
   ctx.save();
   zs.forEach(function (z) {
+    var f = zoneFrame(z);
+    if (f) {
+      var on0 = hc && z.lk !== drag && hc.x >= f.x && hc.x <= f.x + f.w && hc.y >= f.y && hc.y <= f.y + f.h;
+      if (on0) { ctx.fillStyle = "rgba(60,150,255,0.18)"; ctx.fillRect(f.x, f.y, f.w, f.h); }
+      ctx.strokeStyle = on0 ? "rgba(30,120,255,0.95)" : "rgba(60,140,255,0.55)"; ctx.lineWidth = on0 ? 3 : 2; ctx.setLineDash([7, 5]);
+      ctx.strokeRect(f.x, f.y, f.w, f.h);
+      return;
+    }
     ["L", "R"].forEach(function (sd) {
       var q = z[sd], on = hc && z.lk !== drag && hc.x >= q.x && hc.x <= q.x + q.w && hc.y >= q.y && hc.y <= q.y + q.h;
       var sub = z.kind === "subor";

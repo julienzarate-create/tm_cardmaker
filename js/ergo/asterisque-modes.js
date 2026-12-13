@@ -327,6 +327,11 @@ function topTextFor(rows) {
     var best = -1; rows.forEach(function (rw, i) { if (rw.a.y < t2.y) best = i; });
     if (best >= 0 && !map[best]) map[best] = t2;
   });
+  // « Deux actions » (rangée suivante ouverte par un « OU ») : un seul texte pour les deux rangées, il va sous la dernière.
+  for (var i = 0; i < rows.length - 1; i++) {
+    var nx = rows[i + 1], lead = nx.left.some(function (l) { return isOrL(l) && l._lead; });
+    if (lead && map[i] && !map[i + 1]) { map[i + 1] = map[i]; map[i] = null; }
+  }
   return map;
 }
 function hasPlus(l) { return !!(l && ((l._sm && l._sm.pos) || (l.type === "production" && l._sign === "+"))); }
@@ -347,10 +352,12 @@ function topTileH(l, H) {
 E.layoutTopRows = function () {
   var bt = BLUE_TOP[E.templateName()]; if (!bt || magnetOff()) return;
   var rows = topRows(); if (!rows.length) { E._topNeed = 0; E._topStep = 0; return; }
-  var txts = topTextFor(rows), dual = rows.length > 1, baseH = dual ? 66 : 80;
+  var txts = topTextFor(rows), dual = rows.length > 1, baseH = BODY_H;   // ressource = 78 = taille native (point 55 après PR 43)
   // Session 2, point 70 : les 10 versions d'« Harmoniser » changent aussi les rangées du haut des cartes bleues.
   var MV = hm(), STEPS = MV.big ? TOP_STEPS_BIG : TOP_STEPS;
-  var modeF = MV.big ? 1.12 : MV.compact ? 0.8 : MV.textFirst ? 0.86 : MV.above ? 0.92 : 1;
+  // Points 40 et 55 (après PR 43) : toutes les versions gardent les icônes à leur taille NATIVE (100 %, flèche comprise) ;
+  // seul le manque de place les fait rapetisser.
+  var modeF = 1;
   var uf = Math.min.apply(null, rows.map(function (rw) { return rw.a._rowF || 1; })) * modeF;
   function wOf(l) { return l.width + (l.obg ? 2 * (Number(l.obgSize) || 6) : 0) + astW(l) + preW(l); }
   function gapOf(a, b, gap) { return adjOn(a, b, true) ? 0 : (isBarG(a) || isBarG(b)) ? Math.round(gap * 0.45) : gap; }
@@ -365,7 +372,7 @@ E.layoutTopRows = function () {
         else if (cat(l) === "tiles") { ensureSm(l); l.height = topTileH(l, H); l.width = smartWidth(l); }
         // Session 7, point 222 : chaque icône garde ses proportions officielles par rapport à une ressource
         // (carte et NT 1,33 ×, oxygène et température 1,53 ×, Vénus 1,33 ×, parti 1,47 ×…), comme dans le corps de la carte.
-        else { ensureSm(l); var o0 = cat(l) === "tags" ? null : officialSize0(l); l.height = Math.round(H * (cat(l) === "tags" ? 0.92 : o0 ? o0.h / 92 : 1)); l.width = smartWidth(l); }
+        else { ensureSm(l); var o0 = cat(l) === "tags" ? null : officialSize0(l); l.height = Math.round(H * (cat(l) === "tags" ? TAG_SMALL / BODY_H : o0 ? o0.h / 92 : 1)); l.width = smartWidth(l); }   // badge = 78 comme dans le corps (point 55 après PR 43)
       });
       // Session 2, points 69 et 71 : flèche, deux-points et « = » suivent la taille des icônes de la rangée
       // (tailles officielles 116×55, 11×55 et 46×30 pour une icône de 92).
@@ -457,7 +464,8 @@ E.layoutTopRows = function () {
       var next = rows[i + 1], limit = stack ? bt[1] - 4 : next ? next.a.y + next.a.height / 2 - baseH * 0.55 : bt[1] - 4;
       if (orText() && next && orText().y > a.y && orText().y < next.a.y) limit = orText().y - 30;
       t2.height = STEPS[k][1]; t2.lineSpace = STEPS[k][2]; t2.justify = alignFor(t2, false); t2.width = TEXT_W; t2.x = t2.justify === "left" ? 413 - TEXT_W / 2 : t2.justify === "right" ? 413 + TEXT_W / 2 : 413; delete t2._flow;
-      var top = rowBottom + 6;
+      TOP_PLACED.add(t2);
+      var top = rowBottom + 8;   // point 55 (après PR 43) : un vrai espace entre les icônes et le texte d'action
       t2.y = Math.round(top + t2.height * 0.75);
       var b = E.textBounds(t2); t2.y = Math.round(t2.y + (top - b.y)); b = E.textBounds(t2);
       // Une seule rangée : le bloc [icônes + texte] est centré en hauteur dans la zone du haut, pour garder
@@ -484,14 +492,14 @@ E.layoutTopRows = function () {
     var endY0 = pass(0);
     if (stack && allFit && bt[1] - 4 - endY0 > 8) pass(Math.floor((bt[1] - 4 - endY0) / (rows.length + 1)));
     // Session 7, points 229 et 233 : hauteur dont la zone du haut a besoin avec les icônes à leur taille officielle.
-    if (k === 0) E._topNeed = tooWide ? null : Math.round(need0 + 8);
+    if (k === 0) E._topNeed = tooWide ? null : Math.round(need0 + 4);
     E._topStep = k;
     followAsterisks();
     if (allFit || k === STEPS.length - 1) break;
   }
   // Session 7, point 229 : dès la pose, si les icônes devaient rapetisser, on passe au modèle bleu qui les garde à leur taille
   // (sauf si le modèle a été choisi à la main dans la liste « Modèle »).
-  if (E._topStep > 0 && E._topNeed && E._topNeed > bt[1] - bt[0] && !E._autoTplBusy && !MV.big && !MV.compact && E.autoTemplate && !(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._tplManual)) {
+  if (E._topStep > 0 && E._topNeed && E._topNeed > bt[1] - bt[0] && !E._autoTplBusy && !MV.big && E.autoTemplate && !(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._tplManual)) {
     E._autoTplBusy = true;
     try { if (E.autoTemplate(true)) { E.layoutTopRows(); if (typeof relayoutAuto === "function") relayoutAuto(); } } catch (e) { console.warn(e); }
     E._autoTplBusy = false;

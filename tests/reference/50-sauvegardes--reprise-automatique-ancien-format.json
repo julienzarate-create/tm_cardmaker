@@ -155,14 +155,14 @@
      "calque": {
       "_appliedPreset": "Arrow",
       "element": "misc/arrow",
-      "height": 48,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 101,
-      "x": 363,
-      "y": 273
+      "width": 98,
+      "x": 364,
+      "y": 272
      },
      "id": "dragdropdiv7",
      "nom": "Action"

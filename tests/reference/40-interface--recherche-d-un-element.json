@@ -40,7 +40,8 @@
     "tiles/sp_oceanic_city = Cité océanique"
    ],
    "acier": [
-    "resources/steel = Acier"
+    "resources/steel = Acier",
+    "resources/batiment = Bâtiment"
    ],
    "badge sci": [
     "tags/science = Science"
@@ -75,7 +76,6 @@
    ],
    "pv": [
     "VPs/VPnegative = -PV",
-    "VPs/n_for = / PV",
     "VPs/1_for = 1 PV/",
     "VPs/1 = 1 PV",
     "VPs/2_for = 2 PV/",
@@ -99,6 +99,7 @@
     "resources/diverse = Types différents",
     "resources/sauvegarde = Sauvegarde",
     "resources/diplomatie = Diplomatie",
+    "resources/batiment = Bâtiment",
     "resources/activist = Activiste",
     "resources/agenda = Agenda",
     "resources/camp = Camp",
@@ -114,8 +115,7 @@
     "resources/one = Un",
     "resources/policy = Politique",
     "resources/handicap = Handicap",
-    "tiles/special_antenna = Antenne",
-    "tiles/sp_bio_fertilizer = Usine de bio-engrais"
+    "tiles/special_antenna = Antenne"
    ],
    "steel": [
     "resources/steel = Acier"

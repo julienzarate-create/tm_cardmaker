@@ -223,14 +223,14 @@
       "_appliedPreset": "Arrow",
       "_uid": "umxj3ei3g931ez",
       "element": "misc/arrow",
-      "height": 48,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 101,
-      "x": 323,
-      "y": 270
+      "width": 98,
+      "x": 325,
+      "y": 269
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -359,14 +359,14 @@
        "s": "R"
       },
       "element": "resources/animal",
-      "height": 80,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 80,
-      "x": 442,
+      "width": 78,
+      "x": 440,
       "y": 254
      },
      "id": "dragdropdiv15",

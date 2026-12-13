@@ -316,6 +316,29 @@ const S = [
     T.deselectionner();
     T.habiller(10, 'Domination', 'Loin devant');
     return { textePlusFort: t1, fin: T.etat() };
+  } },
+  // Points 43 à 48 (après PR 43) : boutons PV. Valeur sans fond = le fond arrive ; « − » est une bascule ; la phrase suit le
+  // signe ; une valeur fixe remplace le « par X » ; « Supprimer le point de victoire » remet le texte d'ambiance.
+  { nom: 'pv-boutons-signe-fixe-supprimer', page: async () => {
+    const pv = function () { return T.calques().filter(function (c) { return /^VPs\//.test(c.calque.element || '') || /resources\/data/.test(c.calque.element || ''); }).map(function (c) { return c.calque.element; }); };
+    const desc = function () { const d = T.role('description'); return d ? aLayers[d].data : null; };
+    await T.demarrer('green_normal');
+    T.clic('VPs/3'); const e1 = pv();
+    T.deselectionner(); T.clic('VPs/1_for'); T.clic('resources/data'); T.deselectionner(); T.clic('VPs/VPnegative');
+    const e2 = { pv: pv(), description: desc(), equilibrage: T.equilibrage() };
+    T.deselectionner(); T.clic('VPs/VPnegative'); const e3 = { pv: pv(), description: desc() };
+    T.deselectionner(); T.clic('VPs/2'); const e4 = { pv: pv(), description: desc() };
+    TMErgo.removeVP(); const e5 = await T.etat();
+    return { fondAuto: e1, negatif: e2, signeRetire: e3, valeurFixe: e4, supprime: e5 };
+  } },
+  // Point 39 (après PR 43) : versions d'Harmoniser dans l'ordre 1, 2, 3, 4 puis retour à 1 (et l'inverse).
+  { nom: 'harmoniser-versions-regulieres', page: async () => {
+    await T.demarrer('green_normal');
+    T.clic('resources/plant'); T.deselectionner(); T.clic('tiles/city');
+    TMErgo.harmonize(); const v = [TMErgo.hmIndex()];
+    for (let k = 0; k < 5; k++) { TMErgo.harmoVersion(1); v.push(TMErgo.hmIndex()); }
+    for (let k = 0; k < 5; k++) { TMErgo.harmoVersion(-1); v.push(TMErgo.hmIndex()); }
+    return { versions: v, nombre: TMErgo.hmCount };
   } }
 ];
 

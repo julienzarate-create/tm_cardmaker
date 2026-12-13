@@ -146,11 +146,11 @@ E.balanceInput = function () {
   var vpL = vpLayer(), vpI = vpIcons()[0], ctx = {};
   if (vpL) {
     if (vpI) {
-      var k0 = nOf(vpI), per0 = vpForValue() / Math.max(1, k0);
+      var k0 = nOf(vpI), per0 = vpForSigned() / Math.max(1, k0);   // point 49 (après PR 43) : « − » = perte
       if (vpI.type === "production") {
         // Session 7, point 246 : « 1 PV par production de plantes » : curseur = nombre de productions en fin de partie.
         var vm = members(vpI).map(L)[0], kk = vm ? nOf(vm) : 1;
-        if (vm) r.vpPer = { per: [vm], perUnit: vpForValue() / kk * B_VAL("vp"), label: vpSentence(),
+        if (vm) r.vpPer = { per: [vm], perUnit: vpForSigned() / kk * B_VAL("vp"), label: vpSentence(),
           unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + (PROD_OF[src(vm)] || src(vm)),
           count: Math.max(1, Math.round(4 / kk * 2) / 2), why: "estimation : 4 productions en fin de partie" + (kk > 1 ? ", par groupe de " + kk : "") };
       } else if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
@@ -368,12 +368,21 @@ function isAutoable(t2, kind) {
 E.paren = function (txt) { txt = String(txt || "").trim(); if (!txt || /^\(.*\)$/.test(txt)) return txt; return "(" + txt + ")"; };
 function setAuto(t2, txt) { if (!txt || t2.data === txt) return false; t2.data = txt; t2._autoText = txt; return true; }
 // Textes d'effet / d'action : un par rangée (les deux actions « OU » partagent un seul texte).
+// Textes déjà rangés sous une rangée d'action / d'effet (voir layoutTopRows).
+// Marque non enregistrée (propriété non énumérable : absente des sauvegardes).
+var TOP_PLACED = {
+  has: function (l) { return !!(l && l.__topPlaced); },
+  add: function (l) { try { Object.defineProperty(l, "__topPlaced", { value: true, enumerable: false, configurable: true }); } catch (e) {} }
+};
 function effectTexts() {
   var bt = BLUE_TOP[E.templateName()]; if (!bt) return [];
   return ids().map(L).filter(function (l) {
     if (!l || l.type !== "text") return false;
     var g = l.role || guessRole(l);
-    return (g === "effect" || g === "effect2") && l.y >= bt[0] - 20 && l.y <= bt[1] + 40;
+    // Un texte d'effet déjà nommé reste celui de sa rangée même s'il a débordé sous la zone du haut (modèle changé) :
+    // sinon il n'était plus jamais replacé (après PR 43, icônes natives).
+    var lim = TOP_PLACED.has(l) && BODY_TOP[E.templateName()] ? Math.max(bt[1], BODY_TOP[E.templateName()]) : bt[1];
+    return (g === "effect" || g === "effect2") && l.y >= bt[0] - 20 && l.y <= lim + 40;
   }).sort(function (a, b) { return a.y - b.y; });
 }
 function orText() { return ids().map(L).filter(function (l) { return l && l.type === "text" && l.role === "or"; })[0] || null; }

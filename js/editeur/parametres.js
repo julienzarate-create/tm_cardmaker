@@ -363,43 +363,11 @@ function addBlock(th) {
     layer._insertAtThird = true; // flag pour insertion en 3ème position
   }
 
-  // Point 15 : Logique VP
+  // Point 15 : Logique VP. Points 44 à 48 (après PR 43) : une seule pastille, le signe « − » est une bascule,
+  // une valeur fixe remplace le « par X », une valeur posée sans fond apporte le fond (voir TMErgo.vpBeforeAdd).
   if (thisBlock.putUnder === "VPs") {
-    var vpSrc = thisBlock.src;
-    var isVPValue = ["1_for","1","2_for","2","3","4","5"].indexOf(vpSrc) !== -1;
-    var isVPBg    = vpSrc === "blank";
-    var isVPSign  = vpSrc === "VPnegative" || vpSrc === "n_for";
-
-    var layerDivs3 = document.getElementsByClassName("divRec");
-    for (var vi = layerDivs3.length - 1; vi >= 0; vi--) {
-      var vl = aLayers[layerDivs3[vi].id];
-      if (!vl || vl.type !== "block" || !blockList[vl.iNum]) continue;
-      var existingSrc = blockList[vl.iNum].src;
-      var existIsValue = ["1_for","1","2_for","2","3","4","5"].indexOf(existingSrc) !== -1;
-      var existIsBg    = existingSrc === "blank";
-      var existIsSign  = existingSrc === "VPnegative" || existingSrc === "n_for";
-
-      // Groupe 1 exclusif : remplacer l'ancien VP valeur
-      if (isVPValue && existIsValue) {
-        if (domParams.parentNode === layerDivs3[vi]) layerDivs3[vi].removeChild(domParams);
-        delete aLayers[layerDivs3[vi].id];
-        layerDivs3[vi].parentNode.removeChild(layerDivs3[vi]);
-        break;
-      }
-      // Groupe 2 on/off : si même type bg, supprimer
-      if (isVPBg && existIsBg) {
-        if (domParams.parentNode === layerDivs3[vi]) layerDivs3[vi].removeChild(domParams);
-        delete aLayers[layerDivs3[vi].id];
-        layerDivs3[vi].parentNode.removeChild(layerDivs3[vi]);
-        break;
-      }
-      // Groupe 3 on/off : si même src exacte (-VP ou /VP), supprimer
-      if (isVPSign && existingSrc === vpSrc) {
-        if (domParams.parentNode === layerDivs3[vi]) layerDivs3[vi].removeChild(domParams);
-        delete aLayers[layerDivs3[vi].id];
-        layerDivs3[vi].parentNode.removeChild(layerDivs3[vi]);
-        break;
-      }
+    if (window.TMErgo && TMErgo.vpBeforeAdd) {
+      if (TMErgo.vpBeforeAdd(thisBlock.src, reloading) === "off") return null;
     }
     layer.locked = true;
   }
@@ -604,8 +572,16 @@ function addTextBox(th) {
 function focusContentField() {
   setTimeout(function () {
     var ta = document.getElementById("inputdata");
-    if (ta && ta.offsetParent !== null) { ta.focus(); try { ta.select(); } catch (e) {} }
+    if (ta && ta.offsetParent !== null) { focusInLayerPanel(ta); try { ta.select(); } catch (e) {} }
   }, 0);
+}
+// Point 57 (après PR 43) : la carte ne bouge JAMAIS. La colonne des calques défile seule : on y amène le champ sans
+// faire défiler la page (avant, le focus faisait descendre toute la zone de travail, carte comprise).
+function focusInLayerPanel(el) {
+  try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  var p = document.getElementById("layer-panel"); if (!p || !p.contains(el)) return;
+  var pr = p.getBoundingClientRect(), er = el.getBoundingClientRect();
+  if (er.top < pr.top + 40 || er.bottom > pr.bottom - 10) p.scrollTop += er.top - pr.top - Math.max(40, (pr.height - er.height) / 3);
 }
 
 type2FuncList.production = addProduction;

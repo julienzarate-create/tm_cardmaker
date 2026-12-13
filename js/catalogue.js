@@ -107,6 +107,7 @@ var CATALOGUE = [
   {putUnder:"resources", src:"diverse", fr:"Types différents", ia:"types de ressources différentes (point d’interrogation sur fond multicolore)", mot:["type de ressource différente", "types de ressources différentes"], fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"sauvegarde", fr:"Sauvegarde", ia:"ressource Sauvegarde (carré orange avec un symbole noir en forme de T à crochet)", mot:["ressource de Sauvegarde", "ressources de Sauvegarde"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"diplomatie", fr:"Diplomatie", ia:"ressource Diplomatie (carré violet avec une poignée de main)", mot:["ressource Diplomatie", "ressources Diplomatie"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"batiment", fr:"Bâtiment", ia:"ressource Bâtiment (carré brun façon acier, maison en forme de pentagone au centre)", mot:["ressource bâtiment", "ressources bâtiment"], fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},   // point 59 (après PR 43)
   // Session 8, point 247 : ressources du jeu en ligne officiel (github.com/terraforming-mars/terraforming-mars, GPL v3, comme ce site),
   // noms français de ce projet (src/locales/fr). « Préservation » = notre « Sauvegarde » (même ressource, Pristar) : pas de doublon.
   {putUnder:"resources", src:"activist", fr:"Activiste", ia:"ressource Activiste (carré orange, silhouettes avec pancartes)", mot:["activiste", "activistes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
@@ -230,7 +231,7 @@ var CATALOGUE = [
   {putUnder:"VPs", src:"5", fr:"5 PV"},
   {putUnder:"VPs", src:"blank", fr:"Fond PV", otherbg:"vp_otherbg"},
   {putUnder:"VPs", src:"VPnegative", fr:"-PV"},
-  {putUnder:"VPs", src:"n_for", fr:"/ PV"},
+  {putUnder:"VPs", src:"n_for", fr:"/ PV", hidden:true},   // point 46 (après PR 43) : retiré de la barre, lu dans les anciens projets
   {putUnder:"VPs", src:"vp_bg", text:"vp_otherbg", hidden:true},
 
   // ---------- BOÎTE DE PRODUCTION ----------
