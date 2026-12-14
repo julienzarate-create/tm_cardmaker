@@ -121,8 +121,7 @@
     "resources/steel = Acier"
    ],
    "turmoil": [
-    "icons_extensions/3T = Turmoil",
-    "icons_extensions/20_turmoil = Turmoil 2",
+    "icons_extensions/20_turmoil = Turmoil 1",
     "resources/policy = Politique",
     "parties/bureacrats = Bureaucrates",
     "parties/centrists = Centristes",

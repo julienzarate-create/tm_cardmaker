@@ -41,7 +41,7 @@ l'ordre de ce tableau.
 | `ergo/asterisque-modes.js` | astérisque, modes de clic, rangée du haut des cartes bleues |
 | `ergo/harmoniser-barre-laterale.js` | bouton Harmoniser, rubriques de la barre de gauche |
 | `ergo/horizontales.js` | Préludes et corporations (lot B) : zones (effet immédiat / départ, cadres EFFET et ACTION), rangement des icônes, textes automatiques par zone, badges et support, fond à 10 %, logo, variantes de modèle |
-| `ergo/extensions.js` | icônes d'extension : rangées en bas à gauche (3 au plus), bascule, variantes exclusives, icône automatique Vénus / Colonies / Turmoil |
+| `ergo/extensions.js` | icônes d'extension : rangées en colonne le long du bord gauche (3 au plus), bascule, variantes exclusives, icône automatique Vénus / Colonies / Turmoil |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
 | `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ✏️ Peaufiner ») : assistant en étapes, retouches cumulables, historique ; utilise `TMAssist.img` |
 

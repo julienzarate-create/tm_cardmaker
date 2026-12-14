@@ -249,6 +249,7 @@ function updateHoverHandle(event) {
 
 function dragStart(event) {
   if (event.ctrlKey) return;
+  window._dragMoved = null;   // points 100 et 102 : distingue un vrai glisser d'un simple clic
   var mouse = getMousePos(event);
 
   // Poignée du cadre de groupe (plusieurs éléments sélectionnés) : tout se redimensionne ensemble (session 3, point 100).
@@ -380,6 +381,7 @@ function drag(event) {
   if (groupResize) { applyGroupResize(getMousePos(event)); drawProject(); return; }
   if (window.TMErgo && TMErgo.moveLasso(event)) return;
   if (layerToDrag === null) return;
+  window._dragMoved = layerToDragId;
   var mouse = getMousePos(event);
 
   // Mode redimensionnement par poignée

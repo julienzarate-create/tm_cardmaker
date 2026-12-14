@@ -970,6 +970,25 @@ function artSize() {
   var r = (w[2] - w[0]) / (w[3] - w[1]);
   return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024';
 }
+// Point 111 (14 décembre) : l'image remplit EXACTEMENT la zone blanche de la carte. OpenAI ne dessine qu'en 3 formats
+// (carré, paysage 3:2, portrait 2:3) : on demande le plus proche, la consigne de cadrage donne le ratio exact de la zone,
+// puis l'image est recadrée au centre à ce ratio en arrivant sur la carte (useImage, mode « cover »).
+function artRatio() {
+  var t = E.templateName() || '';
+  if (/^corporation/.test(t)) return 956 / 646;   // fond de la corporation (sous le cadre)
+  var w = (window.TMImport && window.TMImport.artWindow || {})[t];
+  return w ? (w[2] - w[0]) / (w[3] - w[1]) : 1.5;
+}
+function artCompo() {
+  var r = artRatio(), sz = artSize().split('x'), r0 = Number(sz[0]) / Number(sz[1]);
+  var cut = r > r0 ? 'the top and bottom' : r < r0 ? 'the left and right sides' : '';
+  var keep = r > r0 ? Math.round(100 * r0 / r) + '% of the height' : r < r0 ? Math.round(100 * r / r0) + '% of the width' : '';
+  return 'Framing: the final card illustration has an aspect ratio of exactly ' + r.toFixed(2) + ':1 ' + (r > 2.5 ? '(a very wide panoramic band) ' : '') +
+    (cut ? 'and is cut from the CENTER of this image: only the central ' + keep + ' is kept, ' + cut + ' are cropped away. ' : '. ') +
+    'Group the whole main subject in the middle of that ' + r.toFixed(2) + ':1 area, small enough to fill only its central half, with plain background scenery all around it: ' +
+    'the image will often be zoomed in about 2x, so nothing important may be placed outside the central half. ';
+}
+function artRules() { return (ART_RULES + ' ' + artCompo()).trim(); }
 function images(newIdeas, n, autoUse) {
   var key = lsGet(LS_OAI);
   if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
@@ -990,7 +1009,7 @@ function images(newIdeas, n, autoUse) {
     renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it, i) {
       var idea = ids[i] || ids[0];
-      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES;
+      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + artRules();
       return drawOne(key, prompt).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
@@ -1103,7 +1122,7 @@ function restyle(src) {
     IMG.items.forEach(function (it, i) { var v = l[i] || l[0]; it.fr = v.fr; it.prompt = v.prompt; });
     renderWritingKeep(); wst('OpenAI dessine les 4 variantes (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it) {
-      return drawOne(key, it.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + ART_RULES).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+      return drawOne(key, it.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + artRules()).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
     IMG.busy = false; renderWritingKeep();
@@ -1123,7 +1142,8 @@ function useImage(it) {
     // L'illustration générée précédente est remplacée (pas empilée).
     Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée') E.removeLayer(id); });
     var tpl = E.templateName();
-    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'contain');
+    // Point 111 : l'image remplit toute la zone blanche (recadrée au centre au ratio exact de la zone).
+    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'cover');
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
@@ -1280,7 +1300,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, ART_RULES: ART_RULES, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN };
 window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

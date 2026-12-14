@@ -22,7 +22,7 @@
       "filename": "custom_assets/corporation/fond-1.jpg",
       "height": 646,
       "iNum": 0,
-      "locked": false,
+      "locked": true,
       "params": "allimages clipimages",
       "sheight": 1024,
       "swidth": 1515,
@@ -71,7 +71,7 @@
     },
     {
      "calque": {
-      "_uid": "umxj3ei41367k8",
+      "_uid": "umxj3ei4f367k8",
       "height": 300,
       "locked": false,
       "name": "Cadre EFFET",
@@ -187,7 +187,7 @@
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000056006,
+       "o": 1797000000070008,
        "row": "pos"
       },
       "element": "misc/megacredit",
@@ -207,7 +207,7 @@
     {
      "calque": {
       "_autoText": "(Texte de l’effet.)",
-      "_hzP": "umxj3ei41367k8",
+      "_hzP": "umxj3ei4f367k8",
       "color": "#000000",
       "data": "(Texte de l’effet.)",
       "font": "Pagella",
@@ -307,7 +307,7 @@
       "_nNeg": 0,
       "_px": 193,
       "_py": 332,
-      "_sid": "pbmxj3ei4fks5m",
+      "_sid": "pbmxj3ei4tks5m",
       "_splitRel": null,
       "height": 120,
       "params": "allimages allpreset",
@@ -330,10 +330,10 @@
       "_rx": 16,
       "_ry": 21,
       "_sm": {
-       "g": "pbmxj3ei4fks5m",
+       "g": "pbmxj3ei4tks5m",
        "n": 1,
        "neg": false,
-       "o": 1797000000077008,
+       "o": 1797000000091010,
        "psg": "",
        "row": "pos"
       },
@@ -364,7 +364,7 @@
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000084009,
+       "o": 1797000000098011,
        "row": "pos"
       },
       "element": "misc/megacredit",
@@ -391,7 +391,7 @@
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000091010,
+       "o": 1797000000105012,
        "row": "pos"
       },
       "element": "resources/card",
@@ -641,7 +641,7 @@
       "weight": "normal",
       "width": 826,
       "x": 563,
-      "y": 214
+      "y": 219
      },
      "id": "dragdropdiv2",
      "nom": "Titre"
@@ -690,12 +690,12 @@
     },
     {
      "calque": {
-      "_autoFull": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
-      "_autoText": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
+      "_autoFull": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
+      "_autoText": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
       "color": "#000000",
-      "data": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
+      "data": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
       "font": "Pagella",
-      "height": 20,
+      "height": 23,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -707,7 +707,7 @@
       "weight": "normal",
       "width": 902,
       "x": 563,
-      "y": 762
+      "y": 678
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -773,47 +773,45 @@
     },
     {
      "calque": {
-      "_ah": 215,
+      "_ah": 120,
       "_auto": false,
-      "_aw": 109,
-      "_deco": [],
+      "_aw": 304,
+      "_deco": [
+       {
+        "cy": 60,
+        "h": 78,
+        "k": "slash",
+        "w": 28.862385321100916,
+        "x": 196.56000000000006
+       }
+      ],
       "_geo": [
        {
-        "cy": 59.91999999999996,
+        "cy": 60,
         "h": 78,
         "items": [
-         "dragdropdiv11"
+         "dragdropdiv11",
+         "dragdropdiv10",
+         "dragdropdiv12"
         ],
         "ln": 0,
         "per": false,
-        "pl": false,
-        "row": "neg"
-       },
-       {
-        "cy": 155.07999999999993,
-        "h": 78,
-        "items": [
-         "dragdropdiv10"
-        ],
-        "ln": 0,
-        "per": false,
-        "pl": false,
+        "pl": true,
         "row": "pos"
        }
       ],
-      "_hzo": 20,
-      "_nLines": 2,
-      "_nNeg": 1,
-      "_px": 536,
-      "_py": 520,
+      "_nLines": 1,
+      "_nNeg": 0,
+      "_px": 411,
+      "_py": 529,
       "_sid": "pbmxj3ei2v931e",
-      "_splitRel": 107,
-      "height": 215,
+      "_splitRel": null,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 109,
-      "x": 536,
-      "y": 520
+      "width": 304,
+      "x": 411,
+      "y": 529
      },
      "id": "dragdropdiv9",
      "nom": "Production"
@@ -826,8 +824,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "steel",
-      "_rx": 16,
-      "_ry": 116,
+      "_rx": 106,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei2v931e",
        "n": 1,
@@ -844,8 +842,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 552,
-      "y": 636
+      "x": 517,
+      "y": 550
      },
      "id": "dragdropdiv10",
      "nom": "Acier"
@@ -861,11 +859,13 @@
       "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei2v931e",
+       "ln": 0,
+       "lnMan": true,
        "n": 1,
        "neg": false,
-       "o": 1797000000035004,
+       "o": 1797000000021001,
        "psg": "",
-       "row": "neg"
+       "row": "pos"
       },
       "element": "misc/megacredit",
       "height": 78,
@@ -875,8 +875,8 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 552,
-      "y": 541
+      "x": 427,
+      "y": 550
      },
      "id": "dragdropdiv11",
      "nom": "M€"
@@ -886,28 +886,33 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_auto": false,
-      "_defH": 104,
-      "_defW": 75,
       "_hidePresetMenu": true,
-      "_hz": "body",
-      "_hzo": 10,
+      "_inReq": false,
       "_resSrc": "card",
+      "_rx": 238,
+      "_ry": 24,
       "_sm": {
-       "g": "",
+       "g": "pbmxj3ei2v931e",
+       "ln": 0,
+       "lnMan": true,
        "n": 1,
-       "o": 1797000000042005,
+       "neg": false,
+       "o": 1797000000056007,
+       "ov": true,
+       "pl": 0,
+       "psg": "",
        "row": "pos"
       },
       "element": "resources/card",
-      "height": 62,
+      "height": 72,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 43,
-      "x": 481,
-      "y": 597
+      "width": 50,
+      "x": 649,
+      "y": 553
      },
      "id": "dragdropdiv12",
      "nom": "Carte"
@@ -930,60 +935,12 @@
    ],
    "equilibrage": {
     "calcul": {
-     "count": 0,
-     "ecart": -2,
+     "count": 3,
+     "ecart": 22,
      "engineValue": 0,
-     "gain": 21,
-     "headline": "Valeur : 21 M€ · valeur visée : 23 M€ · écart : -2 M€.",
+     "gain": 45,
+     "headline": "Valeur : 45 M€ · valeur visée : 23 M€ · écart : +22 M€.",
      "lines": [
-      {
-       "adj": null,
-       "detail": "1 × 2",
-       "id": "dragdropdiv12",
-       "key": "card",
-       "label": "1 carte",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 2,
-       "unknown": false,
-       "v": 2,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 8",
-       "id": "dragdropdiv10",
-       "key": "prod_steel",
-       "label": "production d’acier de 1",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 8,
-       "unknown": false,
-       "v": 8,
-       "vp": false
-      },
-      {
-       "adj": null,
-       "detail": "1 × 5",
-       "id": "dragdropdiv11",
-       "key": "prod_megacredits",
-       "label": "production de M€ de 1",
-       "manual": false,
-       "mk": null,
-       "nm": null,
-       "qty": 1,
-       "uncounted": false,
-       "unit": 5,
-       "unknown": false,
-       "v": 5,
-       "vp": false
-      },
       {
        "detail": "",
        "label": "Badge Terre",
@@ -993,6 +950,13 @@
        "detail": "",
        "label": "Badge Science",
        "v": 5
+      },
+      {
+       "detail": "13 × 3 cartes",
+       "label": "production pour chaque carte dans votre main",
+       "scaling": true,
+       "v": 39,
+       "vp": false
       }
      ],
      "loss": 0,
@@ -1002,20 +966,31 @@
       18,
       28
      ],
+     "rangeAlert": "Hors fourchette : 17 M€ au-dessus du maximum de 28 M€ (aucun Prélude officiel courant ne vaut autant).",
      "req": {
       "detail": "",
       "rate": 0
      },
      "reqLabel": "aucun",
-     "scaling": null,
+     "scaling": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv12"
+      ],
+      "label": "production pour chaque carte dans votre main",
+      "perUnit": 13,
+      "unit": "cartes",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
      "target": 23,
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 21,
+     "value": 45,
      "verdict": [
-      "ok",
-      "Prélude équilibré"
+      "bad",
+      "Prélude beaucoup trop fort"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -1030,26 +1005,7 @@
       "cost": null,
       "costId": null,
       "engine": null,
-      "items": [
-       {
-        "id": "dragdropdiv12",
-        "key": "card",
-        "label": "1 carte",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv10",
-        "key": "prod_steel",
-        "label": "production d’acier de 1",
-        "qty": 1
-       },
-       {
-        "id": "dragdropdiv11",
-        "key": "prod_megacredits",
-        "label": "production de M€ de 1",
-        "qty": 1
-       }
-      ],
+      "items": [],
       "kind": "prelude",
       "requirement": {
        "amount": null,
@@ -1057,7 +1013,17 @@
        "label": "",
        "tag": null
       },
-      "scaling": null,
+      "scaling": {
+       "count": 3,
+       "ids": [
+        "dragdropdiv12"
+       ],
+       "label": "production pour chaque carte dans votre main",
+       "perUnit": 13,
+       "unit": "cartes",
+       "vp": false,
+       "why": "estimation par défaut"
+      },
       "tags": [
        "earth",
        "science"
@@ -1067,10 +1033,10 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 503398,
+   "png": 509242,
    "textes": {
     "cost": "",
-    "description": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",
+    "description": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv6",

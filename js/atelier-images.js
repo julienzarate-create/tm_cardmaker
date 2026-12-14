@@ -213,7 +213,7 @@
   function consigne() {
     var a = A(), m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg].prompt : ST.own.trim();
     return m + '. Composition: ' + ['subject', 'plan', 'angle', 'scale', 'pos'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Mood: ' +
-      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Art style: ' + a.STYLES[ST.s.style][1] + '. ' + a.ART_RULES;
+      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Art style: ' + a.STYLES[ST.s.style][1] + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
   }
   function rendreCentre() {
     var M = $('atl-mid');
@@ -382,8 +382,8 @@
     if (ST.free.trim()) { en.push(ST.free.trim()); libs.push(ST.free.trim()); }
     if (!en.length) return Promise.resolve(false);
     var styleTxt = typeof base.style === 'number' && a.STYLES[base.style] ? a.STYLES[base.style][1] : '';
-    var cEdit = 'Edit this card illustration. Keep the same subject, composition, art style and overall look, and apply only these changes: ' + en.join('; ') + '. ' + a.ART_RULES;
-    var cRedo = (base.prompt ? base.prompt.replace(/\. Art style:[\s\S]*$/, '') : (base.fr || 'the same scene')) + '. Changes: ' + en.join('; ') + '.' + (styleTxt ? ' Art style: ' + styleTxt + '.' : '') + ' ' + a.ART_RULES;
+    var cEdit = 'Edit this card illustration. Keep the same subject, composition, art style and overall look, and apply only these changes: ' + en.join('; ') + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
+    var cRedo = (base.prompt ? base.prompt.replace(/\. Art style:[\s\S]*$/, '') : (base.fr || 'the same scene')) + '. Changes: ' + en.join('; ') + '.' + (styleTxt ? ' Art style: ' + styleTxt + '.' : '') + ' ' + (a.artRules ? a.artRules() : a.ART_RULES);
     occupe(true, 'OpenAI retouche l’image (20 à 60 secondes)…');
     return editer(key, base, cEdit).catch(function (e) {
       if (e && (e.status === 401 || e.status === 429)) throw e;

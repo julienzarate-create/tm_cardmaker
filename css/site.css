@@ -635,7 +635,10 @@ input[type=number] { width: auto; }
 /* Menu de l'astérisque (règles officielles) et barre « Harmoniser » (phase de test du 9 décembre) */
 #ast-menu { position: absolute; z-index: 30; display: none; }
 #ast-menu select { font: 12px Roboto, sans-serif; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--gold); background: #1c2233; color: #fff; width: auto; max-width: 240px; }
-#harmo-bar { position: absolute; top: 8px; right: 8px; z-index: 25; display: none; gap: 4px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 16px); }
+/* Point 109 (14 décembre) : la barre (Harmoniser, Ajuster, Aimant, curseur « Zoom ») est HORS de la zone zoomée :
+   elle reste au-dessus de la carte, à la même place et à la même taille, quel que soit le zoom. */
+#canvas-stage { position: relative; display: inline-block; flex-shrink: 0; padding-top: 44px; }
+#harmo-bar { position: absolute; top: 0; left: 12px; z-index: 25; display: none; gap: 4px; flex-wrap: wrap; justify-content: flex-start; max-width: calc(100% - 24px); min-width: 300px; }
 #harmo-bar button { white-space: nowrap; font: 600 12px Roboto, sans-serif; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--gold); background: #1c2233e6; color: #fff; cursor: pointer; }
 #harmo-bar button:hover { background: var(--mars); }
 

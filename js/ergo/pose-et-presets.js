@@ -480,7 +480,44 @@ E.onSelect = function (id, layer) {
     });
     return grp;
   }
-  if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); domParams.insertBefore(div, domParams.firstChild); return; }
+  // Point 106 (14 décembre) : « Tolérance d'évitement » (marge gardée autour des icônes et de la pastille PV).
+  function evitRow() {
+    var row = document.createElement("div"); row.className = "evit-row";
+    row.style.cssText = "display:flex;align-items:center;gap:6px;font:12px Roboto,sans-serif;color:var(--text,#ddd);";
+    var lab = document.createElement("span"); lab.textContent = "Tolérance d’évitement"; lab.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+    lab.title = "Marge gardée autour des icônes et de la pastille PV. − : le texte s’approche des icônes. + : il passe à la ligne plus tôt.";
+    var val = document.createElement("b"); val.style.cssText = "min-width:44px;text-align:center;white-space:nowrap;";
+    function cur() { return layer._evit !== undefined ? Number(layer._evit) : EVIT_DEF; }
+    function show() { val.textContent = cur() + " px"; }
+    function step(k) {
+      layer._evit = Math.max(EVIT_MIN, Math.min(EVIT_MAX, cur() + k * EVIT_STEP)); show();
+      delete layer._flow;
+      if (layer._frame) fitFrame(layer, id);
+      else if (role === "description") E.autoDescription(id, true);
+      else { try { E.layoutTopRows(); } catch (e) {} }
+      drawProject(); saveToHistory();
+    }
+    [["−", -1, "Moins de marge : le texte s’approche des icônes"], ["+", 1, "Plus de marge : retour à la ligne plus tôt"]].forEach(function (a, i) {
+      var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g evit-" + (a[1] < 0 ? "moins" : "plus");
+      bt.innerText = a[0]; bt.title = a[2]; bt.style.cssText = "min-width:30px;padding:3px 8px;font-size:15px;";
+      bt.onclick = function (ev) { ev.stopPropagation(); step(a[1]); };
+      if (i === 0) { row.appendChild(lab); row.appendChild(bt); row.appendChild(val); } else row.appendChild(bt);
+    });
+    show();
+    return row;
+  }
+  var withEvit = role === "description" || role === "effect" || role === "effect2";
+  // La ligne de tolérance va SOUS la rangée de boutons (même bloc, retiré d'un coup à la sélection suivante).
+  function put() {
+    if (withEvit) {
+      var outer = document.createElement("div"); outer.id = "ergo-auto-btns";
+      outer.style.cssText = "margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
+      div.id = ""; div.style.marginBottom = "8px"; div.style.paddingBottom = "0"; div.style.borderBottom = "none";
+      outer.appendChild(div); outer.appendChild(evitRow());
+      domParams.insertBefore(outer, domParams.firstChild);
+    } else domParams.insertBefore(div, domParams.firstChild);
+  }
+  if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); put(); return; }
   var b = document.createElement("button");
   b.className = "btn btn-p"; b.style.flex = "1";
   b.innerText = "✨ Réglage auto";
@@ -506,7 +543,7 @@ E.onSelect = function (id, layer) {
   };
   div.appendChild(b);
   div.appendChild(alignBtns());
-  domParams.insertBefore(div, domParams.firstChild);
+  put();
 };
 E.afterStart = function (name) {
   E._startSeq = (E._startSeq || 0) + 1;   // une nouvelle carte : les images par défaut encore en chargement de l'ancienne sont ignorées

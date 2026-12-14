@@ -2,16 +2,16 @@
 // ============================================================
 // ICÔNES D'EXTENSION (points 96 à 98, 14 décembre 2026)
 // ============================================================
-// - Les icônes se rangent en bas à gauche de la zone grise, comme les badges du haut mais vers la droite : première posée,
+// - Les icônes se rangent en colonne le long du bord gauche (point 112), de bas en haut : première posée,
 //   première place ; 3 au plus (la 4e remplace la plus ancienne) ; si on en retire une, les autres se décalent.
 // - Clic sur une icône déjà posée : elle est retirée (bascule). « Épique » est à part : centrée en bas, dans la carte.
-// - Variantes d'une même extension : une seule à la fois (Prélude 1 / 2, Vénus…, Turmoil 1 / 2, Colonies 1 / 2).
+// - Variantes d'une même extension : une seule à la fois (Prélude 1 / 2, Vénus…, Colonies 1 / 2).
 // - Icône automatique pour Vénus, Colonies et Turmoil quand un élément de cette extension est posé (flotteur seul : rien).
 
 var EXT_GROUP = { "2prelude": "prelude", "off_prelude2": "prelude", "5_Venus": "venus", "7_venus 2": "venus", "14_venus3": "venus", "18_violetvenus": "venus",
-  "3T": "turmoil", "20_turmoil": "turmoil", "16_colony": "colonies", "19_colony2": "colonies", "6_violette": "violet", "15_violet2": "violet", "9_moon": "moon", "off_themoon": "moon",
+  "20_turmoil": "turmoil", "16_colony": "colonies", "19_colony2": "colonies", "6_violette": "violet", "15_violet2": "violet", "9_moon": "moon", "off_themoon": "moon",
   "17_ares ": "ares", "off_ares": "ares" };
-var EXT_DEFAULT = { venus: "5_Venus", colonies: "16_colony", turmoil: "3T" };
+var EXT_DEFAULT = { venus: "5_Venus", colonies: "16_colony", turmoil: "20_turmoil" };   // point 114 : le T vert n'est pas Turmoil
 var EXT_MAX = 3, EXT_SIZE = 38, EXT_STEP = 44;
 var EXT_EPIC = "21_epic";
 
@@ -20,12 +20,14 @@ function extIcons() {
   return ids().map(L).filter(function (l) { return isExtL(l) && src(l) !== EXT_EPIC; })
     .sort(function (a, b) { return (a._extOrd || 0) - (b._extOrd || 0); });
 }
-// Emplacements : bas gauche de la zone grise (au-dessus de la ligne d'ambiance), alignés vers la droite.
+// Point 112 (14 décembre) : emplacements en COLONNE le long du bord gauche de la carte (à cheval sur le liseré),
+// la première icône en bas, les suivantes au-dessus.
 function extSlot(k) {
-  if (vertical()) return { x: 54 + k * EXT_STEP, y: 867 };
-  return { x: 100 + k * EXT_STEP, y: 676 };
+  if (vertical()) return { x: 54, y: 930 - k * EXT_STEP };
+  return { x: 72, y: 676 - k * EXT_STEP };
 }
-function extEpicPos() { return vertical() ? { x: 413 - 20, y: 1030 } : { x: 563 - 20, y: 748 }; }
+// Point 115 : « Épique » plus bas (sur le bord du bas), pour ne plus toucher le texte d'ambiance.
+function extEpicPos() { return vertical() ? { x: 413 - 20, y: 1046 } : { x: 563 - 20, y: 748 }; }
 function extLayout() {
   var k = 0;
   extIcons().forEach(function (l) {

@@ -323,8 +323,10 @@ function reqSentence() {
   var box = reqBoxLayer(); if (!box) return "";
   var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], own = [], extra = [];
   var most = isMax ? "au plus " : "au moins ";
+  // Point 108 (14 décembre) : le texte reprend la valeur AFFICHÉE dans l'encadré (0, X…), pas le 1 caché derrière.
+  function reqN(l) { var x = l && l._sm && l._sm.x; if (!x) return nOf(l); return x === "0" ? 0 : String(x).replace("-", "−"); }
   icons.forEach(function (l) {
-    var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg;
+    var c = cat(l), s = src(l), n = reqN(l), red = !!l.obg;
     if (c === "tags") {
       if (s === "event") {
         var ev = n + (n > 1 ? " cartes Événements" : " carte Événement");
@@ -332,7 +334,7 @@ function reqSentence() {
         else extra.push("Nécessite que vous ayez joué " + most + ev);   // point 24
         return;
       }
-      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n > 1 ? n + " badges " : "un badge ") + reqTagName(s);
+      var tg = s === "multitag" ? n + (n > 1 ? " badges différents" : " badge différent") : (n !== 1 ? n + " badges " : "un badge ") + reqTagName(s);
       if (red) inPlay.push(tg.replace(/^un badge/, "1 badge"));
       else if (isMax) extra.push("Nécessite " + tg.replace(/^un badge/, "1 badge") + " ou moins");   // session 7, point 228
       else need.push(tg);
@@ -342,7 +344,7 @@ function reqSentence() {
     if (c === "VPs") { extra.push(isMax ? "Nécessite d’avoir " + vpValue(l) + " PV FIXES ou moins sur vos cartes jouées" : "Nécessite au moins " + vpValue(l) + " PV FIXES sur vos cartes jouées"); return; }
     if (l.type === "production") {
       var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags" && !isOrL(x); })[0];
-      if (m) extra.push("Nécessite une production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + nOf(m) + (isMax ? " ou moins" : ""));   // point 105
+      if (m) extra.push("Nécessite une production " + (PROD_OF[src(m)] || "de " + src(m)) + " de " + reqN(m) + (isMax ? " ou moins" : ""));   // points 105 et 108
       return;
     }
     if (c === "globalparameters") {
@@ -358,17 +360,17 @@ function reqSentence() {
     if (s === "chairman") { extra.push("Vous devez être Président"); return; }
     // Session 7, point 228 : maximum d'une chose qui se compte = « Nécessite N X ou moins » (comme les Océans).
     if (isMax && (s === "party_leader" || s === "delegate")) { extra.push("Nécessite " + n + " " + (s === "delegate" ? (n > 1 ? "délégués" : "délégué") : (n > 1 ? "chefs de parti" : "chef de parti")) + " ou moins"); return; }
-    if (s === "party_leader") { need.push(n > 1 ? n + " chefs de parti" : "un chef de parti"); return; }
-    if (s === "delegate") { need.push(n > 1 ? n + " délégués" : "un délégué"); return; }
+    if (s === "party_leader") { need.push(n !== 1 ? n + " chefs de parti" : "un chef de parti"); return; }
+    if (s === "delegate") { need.push(n !== 1 ? n + " délégués" : "un délégué"); return; }
     if (c === "tiles") {
       // Océans : on les compte tous, sans propriétaire (« Nécessite 3 tuiles Océan », « … ou moins »).
-      if (s === "ocean") { extra.push(isMax ? "Nécessite " + n + (n > 1 ? " tuiles Océan" : " tuile Océan") + " ou moins" : "Nécessite " + (n > 1 ? n + " tuiles Océan" : "une tuile Océan")); return; }
+      if (s === "ocean") { extra.push(isMax ? "Nécessite " + n + (n > 1 ? " tuiles Océan" : " tuile Océan") + " ou moins" : "Nécessite " + (n !== 1 ? n + " tuiles Océan" : "une tuile Océan")); return; }
       var tl = null;
       if (red && (s === "city" || s === "off-world_city")) tl = n + (n > 1 ? " Cités" : " Cité");
-      else if (TILE_FR[s]) tl = red ? n + (n > 1 ? " tuiles " : " tuile ") + TILE_FR[s] : (n > 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
-      else if (s === "colony" || s === "colony_tile") tl = red ? n + (n > 1 ? " colonies" : " colonie") : (n > 1 ? n + " colonies" : "une colonie");
-      else if (s === "city_or_special") tl = n > 1 ? n + " TUILES SPÉCIALES OU CITÉS" : (red ? "1" : "une") + " TUILE SPÉCIALE OU CITÉ";
-      else if (s !== "empty") tl = red ? n + (n > 1 ? " tuiles spéciales" : " tuile spéciale") : (n > 1 ? n + " de ces tuiles" : "cette tuile");
+      else if (TILE_FR[s]) tl = red ? n + (n > 1 ? " tuiles " : " tuile ") + TILE_FR[s] : (n !== 1 ? n + " tuiles " + TILE_FR[s] : "une tuile " + TILE_FR[s]);
+      else if (s === "colony" || s === "colony_tile") tl = red ? n + (n > 1 ? " colonies" : " colonie") : (n !== 1 ? n + " colonies" : "une colonie");
+      else if (s === "city_or_special") tl = n !== 1 ? n + " TUILES SPÉCIALES OU CITÉS" : (red ? "1" : "une") + " TUILE SPÉCIALE OU CITÉ";
+      else if (s !== "empty") tl = red ? n + (n > 1 ? " tuiles spéciales" : " tuile spéciale") : (n !== 1 ? n + " de ces tuiles" : "cette tuile");
       if (!tl) return;
       if (red) inPlay.push(tl);
       else if (isMax) extra.push("Nécessite " + (/^cette tuile$| de ces tuiles$/.test(tl) ? n + (n > 1 ? " tuiles spéciales" : " tuile spéciale") : tl.replace(/^une /, "1 ")) + " ou moins");

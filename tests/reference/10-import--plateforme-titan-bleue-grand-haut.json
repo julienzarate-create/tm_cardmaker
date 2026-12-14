@@ -123,12 +123,12 @@
        "lines": [
         {
          "by": 981,
-         "cx": 347,
+         "cx": 350,
          "t": "Ajoutez 2 flotteurs sur N’IMPORTE"
         },
         {
          "by": 1003,
-         "cx": 347,
+         "cx": 350,
          "t": "QUELLE CARTE JOVIENNE."
         }
        ],
@@ -136,8 +136,8 @@
        "y0": 981
       },
       "_frame": {
-       "dy": 0,
-       "h": 44
+       "dy": -36,
+       "h": 80
       },
       "_overflow": false,
       "color": "#000000",
@@ -410,7 +410,7 @@
       "type": "block",
       "width": 38,
       "x": 54,
-      "y": 867
+      "y": 930
      },
      "id": "dragdropdiv18",
      "nom": "Colonie"

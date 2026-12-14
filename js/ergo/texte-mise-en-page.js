@@ -89,6 +89,12 @@ E.flowLines = function (d) {
 function spansAt(x0, x1, y0, y1, obs) {
   var sp = [[x0, x1]];
   obs.forEach(function (o) {
+    // Point 106 : pastille PV ronde : on suit son arrondi (corde du cercle à la hauteur de la ligne), plus la marge.
+    if (o.circ) {
+      var R0 = o.r + o.m; if (y0 >= o.cy + R0 || y1 <= o.cy - R0) return;
+      var yc = Math.max(y0, Math.min(y1, o.cy)), hw = Math.sqrt(Math.max(0, R0 * R0 - (yc - o.cy) * (yc - o.cy)));
+      o = { x: o.cx - hw, y: y0, w: 2000, h: y1 - y0 };
+    }
     if (o.y >= y1 || o.y + o.h <= y0) return;
     var ns = [];
     sp.forEach(function (s0) {
@@ -101,7 +107,16 @@ function spansAt(x0, x1, y0, y1, obs) {
   return sp;
 }
 // Met le texte d en lignes dans le rectangle R en évitant les rectangles obs. Renvoie { lines, bottom, fits, rest }.
-function flowIn(d, R, obs, top, minSpan, side) {
+// snap : une ligne bloquée reprend juste sous l'obstacle qui la gêne (au lieu d'avancer par tiers de ligne).
+function nextFree(y, y1, obs) {
+  var nb = Infinity;
+  obs.forEach(function (o) {
+    var t = o.circ ? o.cy - o.r - o.m : o.y, b = o.circ ? o.cy + o.r + o.m : o.y + o.h;
+    if (t < y1 && b > y && b < nb) nb = b;
+  });
+  return nb;
+}
+function flowIn(d, R, obs, top, minSpan, side, snap) {
   setFont(d);
   var al = alignFor(d, side);
   var h = Number(d.height) || DESC_H, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
@@ -112,7 +127,7 @@ function flowIn(d, R, obs, top, minSpan, side) {
     if (y + h > R.y + R.h + 0.5) break;
     var sp = spansAt(R.x, R.x + R.w, y, y + h * 1.02, obs), best = null;
     sp.forEach(function (s0) { if (!best || s0[1] - s0[0] > best[1] - best[0]) best = s0; });
-    if (!best || best[1] - best[0] < (minSpan || 110)) { y += Math.max(6, Math.round(lh / 3)); continue; }
+    if (!best || best[1] - best[0] < (minSpan || 110)) { var st0 = Math.max(6, Math.round(lh / 3)); y += snap ? Math.max(1, Math.min(st0, Math.ceil(nextFree(y, y + h * 1.02, obs) - y))) : st0; continue; }
     var line = [];
     while (words.length) {
       var tr = line.concat([words[0]]).join(" ");
@@ -134,16 +149,27 @@ function applyFlow(d, res, cx, w, side) {
   d.y = res.lines.length ? res.lines[0].by : d.y;
   d._flow = { key: flowKey(d), x0: d.x, y0: d.y, lines: res.lines };
 }
+// Point 106 (14 décembre) : « Tolérance d'évitement » réglable dans la fenêtre du calque (boutons − / +) : la marge
+// gardée autour des icônes et de la pastille PV. Plus petite = texte plus près ; plus grande = retour à la ligne plus tôt.
+var EVIT_DEF = 8, EVIT_MIN = -12, EVIT_MAX = 40, EVIT_STEP = 4;
+function evitOf(d) { return d && d._evit !== undefined && isFinite(Number(d._evit)) ? Number(d._evit) : null; }
+function vpCircleObs(m) {
+  var v = vpLayer(); if (!v) return null;
+  var w = Number(v.width) || 0, h = Number(v.height) || w;
+  return { circ: true, cx: v.x + w / 2, cy: v.y + h / 2, r: Math.min(w, h) * 0.47, m: m };
+}
 // Rectangles des icônes à éviter (marge d'environ un espace entre icônes).
-function flowObstacles(exceptId, m) {
+function flowObstacles(exceptId, m, ev) {
   m = m === undefined ? 16 : m;
   var out = obstacleIds([exceptId]).map(function (i) { var r = rectOf(L(i)); return { x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m }; });
-  var vp = vpBox(); if (vp) out.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
+  var vp = vpBox();
+  if (vp && ev !== null && ev !== undefined) { var co = vpCircleObs(ev); if (co) out.push(co); }
+  else if (vp) out.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
   return out;
 }
 // Description qui coule dans toute la zone grise, autour des icônes (point 57).
 function flowDesc(d, z, exceptId) {
-  var obs = flowObstacles(exceptId);
+  var ev = evitOf(d), obs = flowObstacles(exceptId, ev === null ? undefined : ev + 4, ev);
   // L'onglet FAN MADE descend au centre du haut de la zone.
   obs.push({ x: TAB_L, y: z.top - 60, w: TAB_R - TAB_L, h: z.topCenter - z.top + 60 });
   var R = { x: z.left, y: z.top, w: z.right - z.left, h: z.bottom - z.top };
@@ -161,7 +187,7 @@ function fitFrame(d, id, R) {
   id = id || idOf(d);
   R = R || E.frameRect(d);
   var g = d.role || guessRole(d);
-  var obs = [];
+  var obs = [], ev = evitOf(d), m = ev === null ? EVIT_DEF : ev;
   ids().forEach(function (oid) {
     if (oid === id) return;
     var l = L(oid); if (!l || l.type === "text" || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || isFrame(l)) return;
@@ -169,22 +195,41 @@ function fitFrame(d, id, R) {
     if (c === "VPs" && l !== vpLayer()) return;
     var r = rectOf(l); if (!r || !inter(r, R)) return;
     if (r.w > R.w * 1.5 && r.h > R.h * 1.5) return;   // grand fond derrière tout le cadre
-    obs.push({ x: r.x - 12, y: r.y - 12, w: r.w + 24, h: r.h + 24 });
+    obs.push({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m });
   });
-  var vp = vpBox(); if (vp && (g === "description")) obs.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
+  if (g === "description" && vpBox()) { var co = vpCircleObs(m); if (co) obs.push(co); }
+  // Point 107 (14 décembre) : on n'écrit que sur la zone grise. Le cadre pointillé peut dépasser (point 105 : son haut
+  // monte jusqu'au bas du dessin), mais le texte évite les bords de couleur, la bande et l'onglet FAN MADE, le petit
+  // rectangle de numérotation, le texte d'ambiance et sa ligne.
+  var flowR = R;
+  if (vertical() && (g === "description" || g === "effect" || g === "effect2")) {
+    var gx0 = Math.max(R.x, SIDE_L), gx1 = Math.min(R.x + R.w, SIDE_R);
+    flowR = { x: gx0, y: R.y, w: Math.max(40, gx1 - gx0), h: R.h };
+    if (g === "description") {
+      var bt = bodyTop(), rl = roles();
+      if (flowR.y < bt + 2) { flowR.h -= bt + 2 - flowR.y; flowR.y = bt + 2; }
+      obs.push({ x: TAB_L, y: bt - 60, w: TAB_R - TAB_L, h: 60 + 42 });          // onglet FAN MADE
+      obs.push({ x: NOTCH_X0, y: bt - 60, w: 400, h: 60 + NOTCH_H });            // petit rectangle de numérotation
+      var fl = rl.flavor ? L(rl.flavor) : null, ln = rl.line ? L(rl.line) : null;
+      var yb = Math.min(ln ? ln.y - 4 : 1e4, fl && String(fl.data || "").trim() ? E.textBounds(fl).y - 6 : 1e4);
+      if (flowR.y + flowR.h > yb) flowR.h = Math.max(30, yb - flowR.y);
+    }
+  }
   var done = null, wasOver = !!d._overflow;
+  // Pas de mot isolé dans un coin (à côté de l'onglet FAN MADE, par exemple) : une ligne demande un tiers de la largeur.
+  var minS = flowR !== R ? Math.max(110, Math.min(flowR.w * 0.34, 240)) : undefined;
   for (var k = 0; k < FRAME_STEPS.length && !done; k++) {
     d.height = FRAME_STEPS[k][0]; d.lineSpace = FRAME_STEPS[k][1];
-    var res = flowIn(d, R, obs, R.y);
+    var res = flowIn(d, flowR, obs, flowR.y, minS, undefined, true);
     if (res.fits) {
       // Centré en hauteur dans le cadre quand il reste de la place.
-      var pad = Math.floor((R.y + R.h - res.bottom) / 2);
-      if (pad > 2) { var r2 = flowIn(d, R, obs, R.y + pad); if (r2.fits) res = r2; }
+      var pad = Math.floor((flowR.y + flowR.h - res.bottom) / 2);
+      if (pad > 2) { var r2 = flowIn(d, flowR, obs, flowR.y + pad, minS, undefined, true); if (r2.fits) res = r2; }
       done = res;
     }
   }
   d._overflow = !done;
-  if (!done) { d.height = 22; d.lineSpace = 0; done = flowIn(d, { x: R.x, y: R.y, w: R.w, h: 4000 }, obs, R.y); }
+  if (!done) { d.height = 22; d.lineSpace = 0; done = flowIn(d, { x: flowR.x, y: flowR.y, w: flowR.w, h: 4000 }, obs, flowR.y, minS, undefined, true); }
   applyFlow(d, done, R.x + R.w / 2, R.w);
   var tb = E.textBounds(d);
   d._frame = { h: R.h, dy: Math.round(R.y - tb.y) };
@@ -217,8 +262,10 @@ E.frameLimits = function (layer) {
   if (g !== "description") return null;
   // Description : jusque sur le liseré vert (marge d'impression minimale), du bas du cadre central à la ligne d'ambiance,
   // en évitant le petit rectangle en haut à droite de la zone grise.
-  var z = bodyZone(), r = roles(), ln = r.line ? L(r.line) : null, bt0 = bodyTop();
-  return { x0: FRAME_L, x1: FRAME_R, y0: bt0 + 2, y1: ln ? ln.y - 4 : z.bottom, tab: z.topCenter, notch: { x0: NOTCH_X0, y1: bt0 + NOTCH_H } };
+  // Point 105 (14 décembre) : le HAUT du cadre monte jusqu'au bas du dessin (par-dessus la bande FAN MADE) ; le texte,
+  // lui, évite la bande, l'onglet et le petit rectangle (point 107, dans fitFrame).
+  var z = bodyZone(), r = roles(), ln = r.line ? L(r.line) : null, bt0 = bodyTop(), art = ART[E.templateName()];
+  return { x0: FRAME_L, x1: FRAME_R, y0: art ? art[3] : bt0 + 2, y1: ln ? ln.y - 4 : z.bottom, tab: null, notch: null };
 };
 var FRAME_L = 40, FRAME_R = 786, NOTCH_X0 = 684, NOTCH_H = 40;
 E.clampFrame = function (layer, f) {
