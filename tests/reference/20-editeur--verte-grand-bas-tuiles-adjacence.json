@@ -434,10 +434,16 @@
     "lines": [
      {
       "adj": null,
+      "ast": {
+       "def": 16,
+       "mod": false,
+       "uid": "dragdropdiv9",
+       "v": 16
+      },
       "detail": "1 × 16",
       "id": "dragdropdiv9",
       "key": "city",
-      "label": "1 tuile Cité",
+      "label": "1 tuile Cité *",
       "manual": false,
       "mk": null,
       "nm": null,
@@ -450,10 +456,16 @@
      },
      {
       "adj": null,
+      "ast": {
+       "def": 4,
+       "mod": false,
+       "uid": "dragdropdiv11",
+       "v": 4
+      },
       "detail": "1 × 4",
       "id": "dragdropdiv11",
       "key": "special_tile",
-      "label": "1 tuile mining area",
+      "label": "1 tuile mining area *",
       "manual": false,
       "mk": null,
       "nm": null,
@@ -498,10 +510,16 @@
      },
      {
       "adj": null,
+      "ast": {
+       "def": 19,
+       "mod": false,
+       "uid": "dragdropdiv15",
+       "v": 19
+      },
       "detail": "1 × 19",
       "id": "dragdropdiv15",
       "key": "greenery",
-      "label": "1 tuile Forêt",
+      "label": "1 tuile Forêt *",
       "manual": false,
       "mk": null,
       "nm": null,
@@ -562,15 +580,17 @@
      "engine": null,
      "items": [
       {
+       "ast": true,
        "id": "dragdropdiv9",
        "key": "city",
-       "label": "1 tuile Cité",
+       "label": "1 tuile Cité *",
        "qty": 1
       },
       {
+       "ast": true,
        "id": "dragdropdiv11",
        "key": "special_tile",
-       "label": "1 tuile mining area",
+       "label": "1 tuile mining area *",
        "qty": 1
       },
       {
@@ -586,9 +606,10 @@
        "qty": 2
       },
       {
+       "ast": true,
        "id": "dragdropdiv15",
        "key": "greenery",
-       "label": "1 tuile Forêt",
+       "label": "1 tuile Forêt *",
        "qty": 1
       },
       {

@@ -161,10 +161,18 @@ function guessRole(layer) {
   if (knownTexts("effect_action").indexOf(d) >= 0) return "effect";
   if (knownTexts("card_name").indexOf(d) >= 0) return "title";
   if (layer.font === "Prototype" && layer.height >= 55 && Math.abs(layer.x - 118) < 20 && layer.y < 200) return "cost";
-  if (layer.font === "Prototype" && layer.y > 180 && layer.y < 250 && layer.height >= 30 && Math.abs(layer.x - 413) < 30) return "title";
+  if (layer.font === "Prototype" && layer.y > 180 && layer.y < 250 && layer.height >= 30 && (Math.abs(layer.x - 413) < 30 || Math.abs(layer.x - 563) < 30)) return "title";
   if (layer.font === "Pagella" && layer.style === "italic" && layer.y > 950) return "flavor";
   return null;
 }
+// Point 146 : calque du titre (bandeau du nom) sur tous les modèles : projet (x 413), Prélude et corporation (x 563).
+E.isTitle = function (l) {
+  if (!l || l.type !== "text") return false;
+  if (l.role) return l.role === "title";
+  if (l.font !== "Prototype" || !(l.height >= 24) || l.y < 170 || l.y > 260) return false;
+  if (/^(F A N|FAN MADE|P R E L U D E|C O R P)/.test(String(l.data || ""))) return false;
+  return Math.abs(l.x - 413) < 30 || Math.abs(l.x - 563) < 30;
+};
 function roles() {
   var r = {};
   ids().forEach(function (id) {

@@ -35,6 +35,7 @@ function artDpi(l) {
   return Math.round(DPI_REF * Math.min(kx, ky));
 }
 E.artDpi = artDpi;
+function fr1(v) { return String(Math.round(v * 10) / 10).replace(".", ","); }
 function dpiNiveau(d) { return d >= DPI_OK ? { mot: "Bonne", c: "#1a8f3c" } : d >= DPI_LIMITE ? { mot: "Limite", c: "#e8651a" } : { mot: "Floue", c: "#d01010" }; }
 E.dpiNiveau = dpiNiveau;
 
@@ -56,7 +57,9 @@ E.drawArtInfo = function (ctx) {
     return;
   }
   var l = artLayer(), d = artDpi(l); if (d === null) return;
-  var n = dpiNiveau(d), lab = d + " dpi";
+  var n = dpiNiveau(d), lab = d + " dpi", agr = l._agr && l._agr.f > 1 ? l._agr.f : 0;
+  // Point 148 : image agrandie par IA : pastille violette « agrandie ×N », avec ses vrais dpi d'origine.
+  if (agr) { n = { mot: "Agrandie par IA ×" + fr1(agr) + " (vrais pixels : " + Math.round(d / agr) + " dpi)", c: "#7b3fd0" }; lab = d + " dpi · agrandie ×" + fr1(agr); }
   ctx.save();
   ctx.font = "bold 18px Roboto, sans-serif";
   var w = ctx.measureText(lab).width + 34, h = 26, x = win[0] + 10, y = win[1] + 10;

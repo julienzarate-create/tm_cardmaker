@@ -565,7 +565,7 @@ function compute(r, usesOverride, countOverride, adjOverride) {
   var vpU = adjOverride && finite(adjOverride.vp) !== null ? adjOverride.vp : B.vp[0];
   function add(l) { lines.push(l); if (l.v >= 0) gain += l.v; else loss -= l.v; if (l.vp) vpNet += l.v; }
   r.items.forEach(function (it, idx) {
-    var v, detail;
+    var v, detail, astL = null;
     var unk = false, unc = false;
     if (it.key === 'other') {
       v = finite(it.estimate) || 0;
@@ -580,15 +580,20 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       var adj = { k: ak, count: an, def: aj[0], unit: aj[1] };
     } else {
       var unitV = it.key === 'vp' ? vpU : B[it.key][0];
+      // Point 144 : tuile à astérisque dont la valeur a été réglée à la main.
+      var astMod = !!(it.ast && finite(it.astV) !== null && Math.abs(it.astV - unitV) > 1e-9);
+      if (it.ast && finite(it.astV) !== null) unitV = it.astV;
       // Lot B, point 60 (Julien, 13 décembre) : sur un Prélude (1re génération), un PV vaut 2,5 M€ au lieu de 5 :
       // PV imprimés et part PV des NT / crans de paramètres (NT ou cran = 10 − 5 + 2,5 = 7,5 M€).
       var preNote = '';
       if (r.kind === 'prelude' && (it.key === 'vp' || PRELUDE_TR_KEYS[it.key])) { unitV -= B.vp[0] - PRELUDE_VP; preNote = ' (PV à ' + fr(PRELUDE_VP) + ' M€ sur un Prélude)'; }
       v = it.qty * unitV;
-      detail = fr(it.qty) + ' × ' + fr(unitV) + preNote;
+      detail = fr(it.qty) + ' × ' + fr(unitV) + preNote + (astMod ? ' (modifiée, barème ' + fr(B[it.key][0]) + ')' : '');
+      astL = it.ast && it.id ? { uid: it.id, v: unitV, def: B[it.key][0], mod: astMod } : null;
     }
     add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
       vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null });
+    if (astL) lines[lines.length - 1].ast = astL;
   });
   r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '' }); });
   var sc = r.scaling, count = 0;
@@ -838,7 +843,7 @@ function displayLines(lines) {
   // Fusion des lignes identiques (même élément, même sens).
   var res = [], idx = {};
   out.forEach(function (l) {
-    var k = (!l.net && !l.scaling && !l.unknown && !l.uncounted && !l.manual && l.key && l.key !== 'other' && l.unit != null) ? l.key + '|' + (l.v < 0 ? '-' : '+')
+    var k = (!l.net && !l.scaling && !l.unknown && !l.uncounted && !l.manual && !l.ast && l.key && l.key !== 'other' && l.unit != null) ? l.key + '|' + (l.v < 0 ? '-' : '+')
       : (/^Badge /.test(l.label) ? 'badge|' + l.label : null);
     if (k && idx[k] !== undefined) { res[idx[k]].g.push(l); return; }
     if (k) idx[k] = res.length;
@@ -859,7 +864,7 @@ function stepHtml(lab, kind, val, d, extra) {
 }
 function lineHtml2(l, sign) {
   var cls = l.uncounted ? ' unc' : '', vv = l.uncounted ? 'non compté' : sgn0(l.v);
-  return '<div class="eqp-row' + cls + '"><span class="l">' + (l.uncounted ? '⚠️ ' : l.unknown ? '≈ ' : l.manual ? '✎ ' : '') + esc(l.label) + '</span><span class="n ' + (l.uncounted ? '' : sign) + '">' + vv + '</span></div>' +
+  return '<div class="eqp-row' + cls + '"><span class="l">' + (l.uncounted ? '⚠️ ' : l.unknown ? '≈ ' : l.manual || (l.ast && l.ast.mod) ? '✎ ' : '') + esc(l.label) + '</span><span class="n ' + (l.uncounted ? '' : sign) + '">' + vv + '</span></div>' +
     (l.detail && !l.uncounted && !/^1 × [\d,.]+$/.test(l.detail) ? '<div class="eqp-d">' + esc(l.detail) + '</div>' : '');
 }
 // opt : { live: true (onglet en direct), ask: html du bouton Claude, gauge: html de la jauge, x: valeur de X }
@@ -918,6 +923,9 @@ function panelHtml(r, c, opt) {
       var mv = l.manual ? l.v : 0;
       s += stepHtml('Ma valeur :', 'man', mv, 1, ' M€' + (l.manual ? ' <button type="button" data-man-del="' + esc(l.mk) + '" title="Retirer ma valeur">✕</button> <span class="eqp-why">✎ valeur à toi, gardée pour les prochaines cartes</span>' : '')).replace(/data-eqs="man"/g, 'data-eqs="man" data-mk="' + esc(l.mk) + '"');
     }
+    // Point 144 : valeur d'une tuile à astérisque, modifiable (départ = barème, ↺ pour y revenir, repère « modifiée »).
+    if (l.ast && opt.live) s += stepHtml('Valeur d’une tuile :', 'astv', l.ast.v, 1, ' M€' + (l.ast.mod ? ' <button type="button" data-eqs="astv-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.ast.def)) + '</button> <span class="eqp-why">✎ modifiée</span>'
+      : ' <span class="eqp-why">Barème : ' + esc(fr(l.ast.def)) + ' (tuile à astérisque : règle sa valeur selon sa contrainte)</span>')).replace(/data-eqs="astv(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.ast.uid) + '"'; });
     if (opt.x != null && /\(X = /.test(l.label)) s += stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X : règle-la selon la carte.</span>');
     // Session 7, point 231 : réductions de coût, valeur du titane / de l'acier, bonus des projets standards.
     if (l.adj) s += stepHtml(esc(cap1(l.adj.unit)) + ' :', 'adj', l.adj.count, l.adj.def % 1 ? 0.5 : 1, (Math.abs(l.adj.count - l.adj.def) > 1e-9 ? ' <button type="button" data-eqs="adj-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.adj.def)) + '</button>' : '') +
