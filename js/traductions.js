@@ -28,7 +28,7 @@ var I18N = {
     sec_parties: "Partis", sec_extensions: "Extensions", sec_resources: "Ressources", sec_tiles: "Tuiles",
     sec_tools: "Texte & outils", sec_requisites: "Prérequis",
     sec_global: "Paramètres globaux", sec_misc: "Divers", sec_templates: "Modèles",
-    file_save: "💾 Sauvegarder", file_open: "📂 Ouvrir projet", file_export: "📦 Exporter projet",
+    file_save: "🖼️ Export image", file_open: "📂 Ouvrir projet", file_export: "📦 Export RAW",
     tool_textbox: "🔤 Zone de texte", tool_production: "⬛ Boîte production",
     tool_effect: "✦ Boîte effet", tool_line: "— Ligne",
     tool_webimg: "🌐 Image web", tool_localimg: "📁 Image locale", tool_webfont: "🔡 Police web",
@@ -92,7 +92,7 @@ var I18N = {
     guide_3: "<strong>Déplacer</strong> les éléments en cliquant-glissant sur le canvas.",
     guide_4: "<strong>Redimensionner</strong> avec les carrés oranges aux coins de l'élément sélectionné.",
     guide_5: "<strong>Ordonner les calques</strong> par glisser-déposer dans le panneau de droite.",
-    guide_6: "<strong>Exporter</strong> via Fichier → Sauvegarder (PNG) ou Exporter projet.",
+    guide_6: "<strong>Exporter</strong> via Fichier → « Export image » (PNG 600 DPI) ou « Export RAW » (projet modifiable).",
     // Conditions d'utilisation
     tos_fryx_title: "Règles FryxGames",
     tos_fryx_text: "Les cartes créées avec cet outil sont du <strong>contenu fan-made non officiel</strong>. Selon Jacob Fryxelius (FryxGames) : marquez toutes vos cartes \"Fan Made\", n'utilisez pas d'illustrations sous droits d'auteur sans permission, et ne commercialisez pas le contenu fan-made sous quelque forme que ce soit.",

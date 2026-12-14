@@ -46,10 +46,12 @@ l'ordre de ce tableau.
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
 | `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, cadrage en direct (glisser, zoomer), « Remplir les zones vides », retouche par zone, variation, référence de style, remix, un seul bouton « Générer » (1, 2 ou 4 images), styles en vignettes cochables, « Améliorer la résolution » (IA d’agrandissement ESRGAN chargée à la demande depuis jsDelivr, avant / après), historique, logos gardés ; utilise `TMAssist.img` |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), qui dit s'il est d'accord avec l'« Avis Claude » quand il existe |
+| `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CardB07_Titre`), numéro suivant, option ⚙️ « Dossiers d’arrivée automatiques » (« Enregistrer les deux ») |
+| `relecture.js` | 🔎 « Relecture automatique » (barre d’Harmoniser) : règles locales sans IA (orthographe courante, vocabulaire officiel, point final, longueur du titre, formulation des effets), corrections proposées dans une petite fenêtre déplaçable |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js` et `avis-chatgpt.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `numerotation.js` et `relecture.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMNum`, `TMRelecture`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -64,6 +66,24 @@ Un élément est repéré par sa **clé** (`dossier/image`, par exemple `tiles/o
 cette clé : l'ordre des fiches peut changer librement, mais une clé ne se renomme pas (ou alors l'ancienne se déclare
 dans `ANCIENNES_CLES`). Les projets d'avant décembre 2026, qui notaient un numéro, sont convertis à l'ouverture grâce
 à la liste figée `ANCIENS_NUMEROS`.
+
+## Fichiers RAW ouvrables à vie (règle permanente, 14 décembre 2026)
+
+Un fichier RAW (« 📦 Export RAW ») enregistré par N'IMPORTE QUELLE version du site doit toujours se rouvrir.
+
+1. **Version du format** : chaque RAW (et la sauvegarde automatique) commence par `{ _jz:1, v:FORMAT_RAW, serie, num }`
+   (`editeur/blocs-et-projets.js`). `v` absent = fichier d'avant le 14 décembre 2026 (version 1). On augmente
+   `FORMAT_RAW` quand le contenu change, et la lecture sait toujours lire toutes les versions précédentes.
+2. **Ne jamais renommer ni supprimer une clé d'élément.** Un élément retiré se cache du menu (`hidden`) mais garde sa
+   fiche ; une clé renommée se déclare dans `ANCIENNES_CLES`. `ANCIENS_NUMEROS` ne change jamais.
+3. **Champs nouveaux toujours facultatifs** : un RAW qui ne les a pas s'ouvre avec la valeur par défaut.
+4. **Asset remplacé** = même nom de fichier et mêmes proportions (sinon les anciens RAW seraient déformés : nouveau nom).
+5. **Élément inconnu** (retiré, ou venu d'une version plus récente) : ignoré avec un message en français
+   (« 1 élément n’existe plus et a été ignoré »), jamais de blocage.
+6. **Un RAW témoin par lot** dans `tests/fichiers/projet-*.png`, jamais régénéré ; `tests/scenarios/50-sauvegardes.js`
+   les rouvre tous à chaque lancement des tests.
+
+Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 
 ## Après chaque modification d'un fichier `css/` ou `js/`
 

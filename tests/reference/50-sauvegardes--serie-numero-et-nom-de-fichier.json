@@ -1,0 +1,113 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresEnregistrement": [
+   "B01",
+   "B02",
+   "CardB02_SansTitre"
+  ],
+  "camel": [
+   "VapeurDeSousCroute",
+   "FourmiliereGeante",
+   "LOeuf2",
+   ""
+  ],
+  "casesParModele": [
+   [
+    "green_normal",
+    {
+     "h": 24,
+     "w": 46,
+     "x": 692,
+     "y": 649
+    }
+   ],
+   [
+    "blue_big_top",
+    {
+     "h": 24,
+     "w": 46,
+     "x": 692,
+     "y": 838
+    }
+   ],
+   [
+    "red_xl_art",
+    {
+     "h": 24,
+     "w": 46,
+     "x": 692,
+     "y": 785
+    }
+   ],
+   [
+    "prelude",
+    {
+     "h": 26,
+     "w": 52,
+     "x": 977,
+     "y": 500
+    }
+   ],
+   [
+    "corporation",
+    null
+   ]
+  ],
+  "compteurs": {
+   "prochain": {
+    "B": 3,
+    "Souscroute": 1
+   },
+   "serie": "B"
+  },
+  "exportImage": "CardB02_SansTitre.png",
+  "exportRaw": "CardB01_SansTitre.png",
+  "nomsLus": [
+   [
+    "CardB07_VapeurDeSousCroute.png",
+    {
+     "num": 7,
+     "serie": "B"
+    }
+   ],
+   [
+    "CardSouscroute001_Titre.png",
+    {
+     "num": 1,
+     "serie": "Souscroute"
+    }
+   ],
+   [
+    "Card012_X.png",
+    {
+     "num": 12,
+     "serie": ""
+    }
+   ],
+   [
+    "Vapeur.png",
+    null
+   ]
+  ],
+  "nouvelleCarteSansEnregistrer": "B01",
+  "numeroALaMain": [
+   "B07",
+   "CardB07_FourmiliereGeante"
+  ],
+  "reEnregistrerNeSautePas": "B03",
+  "retourSerieB": "B03",
+  "sansSerie": [
+   "",
+   "Card_SansTitre"
+  ],
+  "serieB": [
+   "B01",
+   "CardB01_VapeurDeSousCroute"
+  ],
+  "serieMot": [
+   "001",
+   "CardSouscroute001_FourmiliereGeante"
+  ]
+ }
+}

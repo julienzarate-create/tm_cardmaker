@@ -1,0 +1,12 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calques": [
+   "base ",
+   "block templates/green_normal",
+   "block resources/plant"
+  ],
+  "message": "2 éléments n’existent plus et ont été ignorés. Ce fichier vient d’une version plus récente du site : ce que cette version ne connaît pas a été ignoré.",
+  "numero": "B12"
+ }
+}

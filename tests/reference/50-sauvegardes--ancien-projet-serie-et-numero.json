@@ -1,0 +1,851 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_art": true,
+      "alpha": 100,
+      "filename": "photo-de-carte.jpg",
+      "height": 822,
+      "iNum": 1,
+      "params": "allimages clipimages",
+      "sheight": 1000,
+      "swidth": 1600,
+      "sx": -248,
+      "sy": 0,
+      "type": "embedded",
+      "width": 1400,
+      "x": -300,
+      "y": 150
+     },
+     "id": "dragdropdiv1",
+     "nom": "embed1"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "14",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv4",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "VAPEUR DE SOUS-CROÛTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv5",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv6",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Gagnez 1 plante.)",
+      "_autoText": "(Gagnez 1 plante.)",
+      "color": "#000000",
+      "data": "(Gagnez 1 plante.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 348,
+      "x": 182,
+      "y": 724
+     },
+     "id": "dragdropdiv7",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 160,
+      "y": 1012
+     },
+     "id": "dragdropdiv8",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Ça fume sous nos pieds",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 487,
+      "x": 326,
+      "y": 1037
+     },
+     "id": "dragdropdiv9",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv10",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv11",
+     "nom": "1 PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 679,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 78,
+      "element": "resources/plant",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 82,
+      "y": 679
+     },
+     "id": "dragdropdiv12",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014002,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 8.375,
+     "big": 0,
+     "cost": 5,
+     "count": 0,
+     "delta": 9,
+     "ecart": -9,
+     "exact": 5.375,
+     "gain": 8.375,
+     "gained": 8.375,
+     "headline": "Valeur 8 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart -9 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 5",
+       "id": "dragdropdiv10",
+       "key": "vp",
+       "label": "1 PV",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "adj": null,
+       "detail": "1 × 2,38",
+       "id": "dragdropdiv12",
+       "key": "plants",
+       "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Plante",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -8.625,
+     "paid": 17,
+     "price": 17,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 8.375,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 14,
+      "costId": "dragdropdiv4",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv10",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "plant"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "14",
+    "description": "(Gagnez 1 plante.)",
+    "effects": [],
+    "flavor": "Ça fume sous nos pieds",
+    "flavorId": "dragdropdiv9",
+    "kind": "automated",
+    "tags": [
+     "Plante"
+    ],
+    "template": "green_normal",
+    "title": "VAPEUR DE SOUS-CROÛTE",
+    "titleId": "dragdropdiv5"
+   }
+  },
+  "numero": {
+   "caseDuNumero": "B07",
+   "nomDeFichier": "CardB07_VapeurDeSousCroute"
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_art": true,
+      "alpha": 100,
+      "filename": "photo-de-carte.jpg",
+      "height": 822,
+      "iNum": 0,
+      "params": "allimages clipimages",
+      "sheight": 1000,
+      "swidth": 1600,
+      "sx": -248,
+      "sy": 0,
+      "type": "embedded",
+      "width": 1400,
+      "x": -300,
+      "y": 150
+     },
+     "id": "dragdropdiv1",
+     "nom": "embed0"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv3",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "14",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv4",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "VAPEUR DE SOUS-CROÛTE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv5",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv6",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Gagnez 1 plante.)",
+      "_autoText": "(Gagnez 1 plante.)",
+      "color": "#000000",
+      "data": "(Gagnez 1 plante.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "left",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 348,
+      "x": 182,
+      "y": 724
+     },
+     "id": "dragdropdiv7",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 160,
+      "y": 1012
+     },
+     "id": "dragdropdiv8",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Ça fume sous nos pieds",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 487,
+      "x": 326,
+      "y": 1037
+     },
+     "id": "dragdropdiv9",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv10",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv11",
+     "nom": "1 PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 82,
+      "_ay": 679,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 78,
+      "element": "resources/plant",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 82,
+      "y": 679
+     },
+     "id": "dragdropdiv12",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014002,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/plant",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plante"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 8.375,
+     "big": 0,
+     "cost": 5,
+     "count": 0,
+     "delta": 9,
+     "ecart": -9,
+     "exact": 5.375,
+     "gain": 8.375,
+     "gained": 8.375,
+     "headline": "Valeur 8 M€ · prix réel 17 M€ (14 imprimés + 3 d’achat) · écart -9 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 5",
+       "id": "dragdropdiv10",
+       "key": "vp",
+       "label": "1 PV",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "adj": null,
+       "detail": "1 × 2,38",
+       "id": "dragdropdiv12",
+       "key": "plants",
+       "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Plante",
+       "v": 1
+      }
+     ],
+     "loss": 0,
+     "mode": "project",
+     "net": -8.625,
+     "paid": 17,
+     "price": 17,
+     "redBig": 0,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 8.375,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 14,
+      "costId": "dragdropdiv4",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv10",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv12",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "plant"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "14",
+    "description": "(Gagnez 1 plante.)",
+    "effects": [],
+    "flavor": "Ça fume sous nos pieds",
+    "flavorId": "dragdropdiv9",
+    "kind": "automated",
+    "tags": [
+     "Plante"
+    ],
+    "template": "green_normal",
+    "title": "VAPEUR DE SOUS-CROÛTE",
+    "titleId": "dragdropdiv5"
+   }
+  }
+ }
+}

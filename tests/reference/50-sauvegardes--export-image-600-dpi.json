@@ -1,0 +1,24 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "blocApresEntete": "pHYs",
+  "canevasRemisATailleEcran": [
+   1126,
+   826
+  ],
+  "dpi": 600,
+  "ecran": [
+   826,
+   1126
+  ],
+  "image": [
+   1525,
+   2079
+  ],
+  "pixelsTresDifferents": "moins de 1 %",
+  "preludeHorizontale": [
+   2079,
+   1525
+  ]
+ }
+}

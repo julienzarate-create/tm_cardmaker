@@ -1,0 +1,320 @@
+// Point 156 (14 décembre) : série et numéro de la carte, nom des fichiers exportés, dossiers d'arrivée automatiques.
+//  - Deux champs « Série » et « Numéro » dans la rubrique Fichier de la barre de gauche, gardés avec la carte
+//    (dans la sauvegarde automatique et dans le fichier RAW, en tête : { _jz:1, v, serie, num }).
+//  - La petite case en haut à droite de la zone de texte grise affiche le numéro : série d'UNE lettre → « B07 »,
+//    série en MOT (ou vide) → « 001 ». Gris foncé #353535, police Prototype.
+//  - Nom des fichiers : Card + série + numéro + _ + titre en CamelCase sans accents (CardB07_VapeurDeSousCroute).
+//  - Numéro suivant proposé tout seul pour une nouvelle carte (+1), seulement si un fichier (RAW ou image) a été
+//    enregistré pour la carte en cours. Un RAW rouvert garde son numéro (ou le lit dans le nom du fichier) et ne
+//    touche pas au compteur.
+//  - Option ⚙️ « Dossiers d'arrivée automatiques » (désactivée par défaut, Chrome / Edge) : bouton « Enregistrer les deux ».
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function toast(m) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); }
+
+  // ---------- Compteurs (mémoire du navigateur) ----------
+  // { serie : dernière série choisie, prochain : { "B": 8, "Souscroute": 3 } = numéro proposé à la prochaine nouvelle carte }
+  var LS = 'tm_numerotation';
+  function lireCompteurs() {
+    var o = null; try { o = JSON.parse(lsGet(LS) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = {};
+    if (typeof o.serie !== 'string') o.serie = '';
+    if (!o.prochain || typeof o.prochain !== 'object') o.prochain = {};
+    return o;
+  }
+  function ecrireCompteurs(o) { lsSet(LS, JSON.stringify(o)); }
+
+  // ---------- Carte en cours ----------
+  // auto = numéro proposé tout seul (jamais enregistré, jamais tapé à la main, pas lu dans un fichier).
+  var carte = { serie: '', num: null, auto: false, enregistre: false };
+
+  function nettoieSerie(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20); }
+  function lettre(s) { return /^[A-Za-z]$/.test(s); }
+  function numTexte(serie, num) {
+    if (num === null || num === undefined || !isFinite(num)) return '';
+    var n = String(Math.max(0, Math.round(num)));
+    var w = lettre(serie) ? 2 : 3;
+    while (n.length < w) n = '0' + n;
+    return n;
+  }
+  // Texte de la petite case : « B07 » ou « 001 ».
+  function caseTexte() {
+    if (carte.num === null) return '';
+    return (lettre(carte.serie) ? carte.serie.toUpperCase() : '') + numTexte(carte.serie, carte.num);
+  }
+
+  // Titre → « VapeurDeSousCroute » (sans accents, espaces ni caractères interdits).
+  function camel(t) {
+    var mots = String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[œŒ]/g, 'oe').replace(/[æÆ]/g, 'ae')
+      .split(/[^A-Za-z0-9]+/).filter(Boolean);
+    return mots.map(function (m) {
+      if (m.length > 1 && m === m.toUpperCase()) m = m.toLowerCase();   // titre tapé en majuscules
+      return m.charAt(0).toUpperCase() + m.slice(1);
+    }).join('').slice(0, 80);
+  }
+  function titre() {
+    try { if (window.TMErgo && TMErgo.cardTexts) return TMErgo.cardTexts().title || ''; } catch (e) {}
+    return '';
+  }
+  function nomFichier() {
+    var s = carte.serie, base = 'Card';
+    if (lettre(s)) base += s.toUpperCase(); else base += s;
+    base += numTexte(s, carte.num);
+    return base + '_' + (camel(titre()) || 'SansTitre');
+  }
+
+  // ---------- Nouvelle carte / carte ouverte ----------
+  function nouvelleCarte() {
+    var c = lireCompteurs();
+    carte.serie = c.serie;
+    carte.enregistre = false;
+    // Numérotation active seulement quand une série a été choisie (ou un numéro tapé sans série et enregistré).
+    if (c.serie || c.prochain[''] !== undefined) { carte.num = c.prochain[c.serie] || 1; carte.auto = true; }
+    else { carte.num = null; carte.auto = false; }
+    majChamps();
+  }
+  // Numéro lu dans un nom de fichier : CardB07_Titre, CardSouscroute001_Titre, Card007_Titre.
+  function depuisNom(nom) {
+    var m = /^Card([A-Za-z]*?)(\d{1,4})(?:_|\.|$)/.exec(String(nom || '').replace(/^.*[\\\/]/, ''));
+    if (!m) return null;
+    return { serie: m[1], num: parseInt(m[2], 10) };
+  }
+  // Tête d'une sauvegarde ({_jz:1, v, serie, num}) ; nomFichier = nom du RAW ouvert (sinon reprise automatique).
+  function depuisSauvegarde(tete, nomFichierOuvert) {
+    tete = tete || {};
+    carte.enregistre = false; carte.auto = false;
+    if (typeof tete.num === 'number' && isFinite(tete.num)) { carte.serie = nettoieSerie(tete.serie); carte.num = tete.num; }
+    else {
+      var d = nomFichierOuvert ? depuisNom(nomFichierOuvert) : null;
+      if (d) { carte.serie = nettoieSerie(d.serie); carte.num = d.num; }
+      else if (nomFichierOuvert) { carte.serie = ''; carte.num = null; }
+      else if (tete.serie !== undefined) { carte.serie = nettoieSerie(tete.serie); carte.num = null; }
+    }
+    majChamps();
+  }
+  // Champs ajoutés à la tête de chaque sauvegarde (facultatifs : absents = pas de numéro).
+  function tete() {
+    var o = {};
+    if (carte.serie) o.serie = carte.serie;
+    if (carte.num !== null) o.num = carte.num;
+    return o;
+  }
+  // Un fichier (RAW ou image) a été enregistré pour la carte en cours : la carte suivante prendra le numéro d'après.
+  function enregistre() {
+    if (carte.num === null) return;
+    var c = lireCompteurs(), k = carte.serie;
+    // Une carte d'une autre série (RAW ancien rouvert) ne touche pas au compteur en cours.
+    if (k !== c.serie && !(c.prochain[k] !== undefined)) { carte.enregistre = true; carte.auto = false; return; }
+    c.prochain[k] = Math.max(c.prochain[k] || 1, carte.num + 1);
+    ecrireCompteurs(c);
+    carte.enregistre = true; carte.auto = false;
+  }
+
+  // ---------- Champs de la barre de gauche ----------
+  var verrou = true;
+  function majChamps() {
+    var s = $('num-serie'), n = $('num-numero'), v = $('num-verrou'), a = $('num-apercu');
+    if (s && document.activeElement !== s) s.value = carte.serie;
+    if (n && document.activeElement !== n) n.value = carte.num === null ? '' : String(carte.num);
+    if (n) n.readOnly = verrou;
+    if (v) { v.textContent = verrou ? '🔒' : '🔓'; v.title = verrou ? 'Numéro verrouillé (proposé tout seul). Clic : le modifier à la main.' : 'Numéro modifiable. Clic : le verrouiller.'; }
+    if (a) a.textContent = carte.num === null ? 'Fichier : ' + nomFichier() + '.png' : 'Case : ' + caseTexte() + ' · fichier : ' + nomFichier() + '.png';
+    majDossiers();
+  }
+  function redessiner() { try { drawProject(); } catch (e) {} majChamps(); }
+  function changeSerie(v) {
+    var s = nettoieSerie(v);
+    if (s === carte.serie) return;
+    var c = lireCompteurs();
+    carte.serie = s;
+    // Nouvelle série = 001 (ou B01) ; une série déjà utilisée reprend à son numéro suivant.
+    carte.num = c.prochain[s] || 1; carte.auto = true; carte.enregistre = false;
+    c.serie = s; if (c.prochain[s] === undefined) c.prochain[s] = carte.num;
+    ecrireCompteurs(c);
+    redessiner();
+  }
+  function changeNumero(v) {
+    var n = parseInt(String(v).replace(/\D/g, ''), 10);
+    carte.num = isFinite(n) ? n : null; carte.auto = false;
+    if (carte.num !== null) { var c = lireCompteurs(); if (c.prochain[carte.serie] === undefined) { c.prochain[carte.serie] = carte.num; ecrireCompteurs(c); } }
+    redessiner();
+  }
+  function construire() {
+    var sf = $('sf'); if (!sf || $('num-bloc')) return;
+    var d = document.createElement('div'); d.id = 'num-bloc';
+    d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B → case « B07 ») ou un mot (case « 001 »)">' +
+      '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
+      '<div class="num-apercu" id="num-apercu"></div>' +
+      '<div class="num-boutons"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « Ouvrir projet »)">📦 Export RAW</a>' +
+      '<a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">🖼️ Export image</a>' +
+      '<a href="#" class="sb-item" id="btn-export-deux" style="display:none" title="Écrit le RAW et l’image dans les deux dossiers choisis">💾 Enregistrer les deux</a>' +
+      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier des RAW et celui des images">📁 Choisir les dossiers d’arrivée</a></div>';
+    sf.insertBefore(d, sf.firstChild);
+    var s = $('num-serie'), n = $('num-numero');
+    s.addEventListener('change', function () { changeSerie(s.value); });
+    s.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') s.blur(); });
+    n.addEventListener('change', function () { changeNumero(n.value); });
+    n.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') n.blur(); });
+    $('num-verrou').onclick = function () { verrou = !verrou; majChamps(); if (!verrou) n.focus(); };
+    $('btn-export-raw').onclick = function (e) { e.preventDefault(); clickSaveProject(); };
+    $('btn-export-image').onclick = function (e) { e.preventDefault(); saveProjectCont(false); };
+    $('btn-export-deux').onclick = function (e) { e.preventDefault(); enregistrerLesDeux(); };
+    $('btn-dossiers').onclick = function (e) { e.preventDefault(); choisirDossiers(); };
+    majChamps();
+  }
+
+  // ---------- Case du numéro sur la carte ----------
+  // Haut de la petite case (coordonnées de la carte), mesuré sur les images des modèles : x 692 → 738, 24 de haut.
+  var CASE_Y = { green_normal: 649, green_small_bottom: 702, green_big_bottom: 599, green_xl_text: 532, green_xl_art: 763,
+    blue_normal: 787, blue_big_bottom: 740, blue_big_top: 838, blue_mid_top: 803, blue_xl_top: 928, blue_xl_art: 855,
+    red_normal: 695, red_small_bottom: 727, red_xl_text: 604, red_xl_art: 785 };
+  function caseRect(tpl) {
+    if (tpl === 'prelude') return { x: 977, y: 500, w: 52, h: 26 };
+    if (CASE_Y[tpl] !== undefined) return { x: 692, y: CASE_Y[tpl], w: 46, h: 24 };
+    return null;   // corporation : pas de case
+  }
+  function modele() {
+    try { if (window.TMErgo && TMErgo.templateName) return TMErgo.templateName(); } catch (e) {}
+    return typeof currentTemplateName !== 'undefined' ? currentTemplateName : '';
+  }
+  function dessiner(ctx) {
+    var t = caseTexte(); if (!t) return;
+    var r = caseRect(modele()); if (!r) return;
+    ctx.save();
+    var taille = 17, maxW = r.w - 8;
+    ctx.font = taille + 'px Prototype';
+    var w = ctx.measureText(t).width;
+    if (w > maxW) { taille = Math.max(9, Math.floor(taille * maxW / w)); ctx.font = taille + 'px Prototype'; }
+    ctx.fillStyle = '#353535'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, r.x + r.w / 2, r.y + r.h / 2 + 1);
+    ctx.restore();
+  }
+
+  // ---------- Dossiers d'arrivée automatiques (option, Chrome / Edge) ----------
+  var LS_OPT = 'tm_dossiers_auto', dossiers = { raw: null, image: null }, dossiersLus = false;
+  function optionActive() { return lsGet(LS_OPT) === '1'; }
+  function possible() { return typeof window.showDirectoryPicker === 'function'; }
+  function majDossiers() {
+    var on = optionActive(), b2 = $('btn-export-deux'), bd = $('btn-dossiers');
+    if (b2) b2.style.display = on ? '' : 'none';
+    if (bd) { bd.style.display = on ? '' : 'none'; bd.textContent = dossiers.raw && dossiers.image ? '📁 Dossiers : ' + dossiers.raw.name + ' / ' + dossiers.image.name : '📁 Choisir les dossiers d’arrivée'; }
+    var cb = $('cb-dossiers'); if (cb) cb.checked = on;
+  }
+  function base() {
+    return new Promise(function (ok, ko) {
+      if (!window.indexedDB) { ko(new Error('pas de base')); return; }
+      var r = indexedDB.open('tm_dossiers', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('h'); };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { ko(r.error); };
+    });
+  }
+  function garderDossiers() {
+    return base().then(function (db) { return new Promise(function (ok) { var tx = db.transaction('h', 'readwrite'); tx.objectStore('h').put(dossiers.raw, 'raw'); tx.objectStore('h').put(dossiers.image, 'image'); tx.oncomplete = function () { ok(); }; tx.onerror = function () { ok(); }; }); }).catch(function () {});
+  }
+  function lireDossiers() {
+    if (dossiersLus) return Promise.resolve();
+    return base().then(function (db) { return new Promise(function (ok) {
+      var tx = db.transaction('h', 'readonly'), st = tx.objectStore('h'), a = st.get('raw'), b = st.get('image');
+      tx.oncomplete = function () { dossiers.raw = a.result || null; dossiers.image = b.result || null; dossiersLus = true; ok(); };
+      tx.onerror = function () { dossiersLus = true; ok(); };
+    }); }).catch(function () { dossiersLus = true; });
+  }
+  function activerOption(on) {
+    if (on && !possible()) { lsSet(LS_OPT, null); majDossiers(); alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    lsSet(LS_OPT, on ? '1' : null);
+    if (on) lireDossiers().then(majDossiers);
+    majDossiers();
+  }
+  // Idée incluse : reprendre après le plus grand numéro de la série trouvé dans les dossiers.
+  function plusGrandNumero() {
+    var s = carte.serie, re = new RegExp('^Card' + (lettre(s) ? s.toUpperCase() : s) + '(\\d{1,4})_', lettre(s) ? 'i' : ''), max = 0;
+    var listes = [dossiers.raw, dossiers.image].filter(Boolean).map(function (d) {
+      return (async function () { try { for await (var k of d.keys()) { var m = re.exec(k); if (m) max = Math.max(max, parseInt(m[1], 10)); } } catch (e) {} })();
+    });
+    return Promise.all(listes).then(function () { return max; });
+  }
+  function apresScan(max) {
+    if (!max) return;
+    var c = lireCompteurs();
+    if ((c.prochain[carte.serie] || 1) <= max) { c.prochain[carte.serie] = max + 1; ecrireCompteurs(c); }
+    if (carte.auto && carte.num !== null && carte.num <= max) { carte.num = max + 1; redessiner(); toast('Numéro repris après le plus grand trouvé dans les dossiers : ' + caseTexte() + '.'); }
+  }
+  function choisirDossiers() {
+    if (!possible()) { alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    alert('Choisis d’abord le dossier des fichiers RAW, puis celui des images.');
+    window.showDirectoryPicker({ id: 'tm-raw', mode: 'readwrite' }).then(function (a) {
+      dossiers.raw = a;
+      return window.showDirectoryPicker({ id: 'tm-image', mode: 'readwrite' });
+    }).then(function (b) {
+      dossiers.image = b; dossiersLus = true;
+      garderDossiers(); majDossiers();
+      return plusGrandNumero().then(apresScan);
+    }).catch(function (e) { if (e && e.name !== 'AbortError') alert('Dossier impossible à utiliser : ' + (e.message || e)); majDossiers(); });
+  }
+  function permission(d) {
+    var o = { mode: 'readwrite' };
+    return d.queryPermission(o).then(function (p) { return p === 'granted' ? p : d.requestPermission(o); });
+  }
+  function existe(d, nom) { return d.getFileHandle(nom).then(function () { return true; }, function () { return false; }); }
+  function ecrire(d, nom, blob) {
+    return d.getFileHandle(nom, { create: true }).then(function (h) { return h.createWritable(); }).then(function (w) { return w.write(blob).then(function () { return w.close(); }); });
+  }
+  // Une seule boîte quand un fichier existe déjà : Remplacer / Garder les deux (_v2) / Annuler.
+  function demander(nom) {
+    return new Promise(function (ok) {
+      var o = document.createElement('div'); o.className = 'overlay'; o.id = 'num-conflit';
+      o.innerHTML = '<div class="modal" style="width:min(460px,94vw)"><h3>Fichier déjà présent</h3><p>« ' + String(nom).replace(/[<>&]/g, '') + ' » existe déjà dans un des dossiers.</p>' +
+        '<div class="mact"><button class="btn btn-p" type="button" data-r="remplacer">Remplacer</button><button class="btn btn-g" type="button" data-r="garder">Garder les deux (_v2)</button><button class="btn btn-g" type="button" data-r="annuler">Annuler</button></div></div>';
+      document.body.appendChild(o);
+      o.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { o.remove(); ok(b.getAttribute('data-r')); }; });
+    });
+  }
+  function enregistrerLesDeux() {
+    if (!possible()) { alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    lireDossiers().then(function () {
+      if (!dossiers.raw || !dossiers.image) { choisirDossiers(); return; }
+      var nom = nomFichier();
+      // Fichiers fabriqués tout de suite (la carte ne doit pas changer pendant les questions).
+      var raw = rawBlob(), img = imageBlob();
+      return permission(dossiers.raw).then(function (p1) { return permission(dossiers.image).then(function (p2) { return p1 === 'granted' && p2 === 'granted'; }); }).then(function (ok) {
+        if (!ok) { alert('Autorisation refusée : les fichiers n’ont pas été écrits.'); return; }
+        return Promise.all([existe(dossiers.raw, nom + '.png'), existe(dossiers.image, nom + '.png')]).then(function (ex) {
+          if (!ex[0] && !ex[1]) return nom;
+          return demander(nom + '.png').then(function (r) {
+            if (r === 'remplacer') return nom;
+            if (r !== 'garder') return null;
+            var k = 2;
+            function libre() { var n2 = nom + '_v' + k; return Promise.all([existe(dossiers.raw, n2 + '.png'), existe(dossiers.image, n2 + '.png')]).then(function (e2) { if (!e2[0] && !e2[1]) return n2; k++; return libre(); }); }
+            return libre();
+          });
+        }).then(function (final) {
+          if (!final) { toast('Enregistrement annulé.'); return; }
+          return Promise.all([ecrire(dossiers.raw, final + '.png', raw), ecrire(dossiers.image, final + '.png', img)]).then(function () {
+            enregistre(); majChamps();
+            toast('Enregistré : ' + final + '.png (RAW dans « ' + dossiers.raw.name + ' », image dans « ' + dossiers.image.name + ' »).');
+          });
+        });
+      });
+    }).catch(function (e) { alert('Enregistrement impossible : ' + ((e && e.message) || e)); });
+  }
+  function rawBlob() { return window.TMExport.rawBlob(); }
+  function imageBlob() { return window.TMExport.imageBlob(); }
+
+  function init() {
+    construire();
+    var cb = $('cb-dossiers'); if (cb) cb.onchange = function () { activerOption(cb.checked); };
+    if (optionActive()) lireDossiers().then(majDossiers);
+    // Le titre change : l'aperçu du nom de fichier suit (relu de temps en temps, sans calcul lourd).
+    setInterval(function () { var a = $('num-apercu'); if (a && a.offsetParent) majChamps(); }, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.TMNum = { nouvelleCarte: nouvelleCarte, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
+    nomFichier: nomFichier, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero,
+    etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
+    activerOption: activerOption, majChamps: majChamps };
+})();

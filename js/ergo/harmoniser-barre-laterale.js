@@ -322,6 +322,8 @@ function buildHarmoBar() {
   b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); });
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
   b("✍️ Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
+  // Point 158 : « Relecture automatique » (règles locales, sans IA) juste à côté d'« Harmoniser ».
+  b("🔎 Relecture automatique", "Relit tous les textes de la carte (orthographe, vocabulaire officiel, point final, longueur du titre, formulation des effets) et propose les corrections : tu choisis", function () { if (window.TMRelecture) TMRelecture.lancer(); }).id = "harmo-relecture";
   b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); }).id = "harmo-prev";
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
   b("▶", "Version suivante de la mise en page (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";

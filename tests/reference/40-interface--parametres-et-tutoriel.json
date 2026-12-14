@@ -30,7 +30,7 @@
    "5",
    "Ordonner les calques par glisser-déposer dans le panneau de droite.",
    "6",
-   "Exporter via Fichier → Sauvegarder (PNG) ou Exporter projet."
+   "Exporter via Fichier → « Export image » (PNG 600 DPI) ou « Export RAW » (projet modifiable)."
   ],
   "reglages-params": [
    "PARAMÈTRES",
@@ -66,6 +66,8 @@
    "TUTORIEL",
    "Réactiver le tutoriel au prochain lancement",
    "Réactiver",
+   "ENREGISTREMENT",
+   "Dossiers d’arrivée automatiques (Chrome ou Edge) : bouton « Enregistrer les deux » qui écrit le RAW et l’image dans deux dossiers choisis une fois",
    "POLICES",
    "Ajouter une police web (Google Fonts), gardée pour les prochaines fois",
    "🔡 Police web",

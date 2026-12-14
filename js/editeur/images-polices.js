@@ -94,7 +94,9 @@ function userImageLoaded() {
           var newLayers = JSON.parse(layerStr);
           // Détecter si c'est un fichier de notre fork (sentinelle _jz en tête)
           var _isNativeFork = (newLayers.length && newLayers[0]._jz);
-          if (_isNativeFork) newLayers.shift();
+          // Point 156 : série et numéro gardés tels quels (ou lus dans le nom du fichier pour un RAW plus ancien).
+          if (_isNativeFork) lireTete(newLayers.shift(), mostRecentFile && mostRecentFile.name);
+          else if (window.TMNum) TMNum.depuisSauvegarde({}, mostRecentFile && mostRecentFile.name);
           for (var jj = 0; jj < newLayers.length; jj++) {
             if (newLayers[0] && newLayers[0].type === "base" && aLayers["dragdropdiv0"]) {
               var base = aLayers["dragdropdiv0"];

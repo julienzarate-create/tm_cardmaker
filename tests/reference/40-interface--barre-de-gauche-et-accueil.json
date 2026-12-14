@@ -70,10 +70,31 @@
    ],
    [
     "sf",
-    "a.sb-item",
-    "💾 Sauvegarder",
-    "",
+    "a#btn-export-raw.sb-item",
+    "📦 Export RAW",
+    "Le projet modifiable (à rouvrir avec « Ouvrir projet »)",
     ""
+   ],
+   [
+    "sf",
+    "a#btn-export-image.sb-item",
+    "🖼️ Export image",
+    "L’image de la carte en 600 DPI, prête à imprimer",
+    ""
+   ],
+   [
+    "sf",
+    "a#btn-export-deux.sb-item",
+    "💾 Enregistrer les deux",
+    "Écrit le RAW et l’image dans les deux dossiers choisis",
+    "caché"
+   ],
+   [
+    "sf",
+    "a#btn-dossiers.sb-item",
+    "📁 Choisir les dossiers d’arrivée",
+    "Choisir le dossier des RAW et celui des images",
+    "caché"
    ],
    [
     "sf",
@@ -100,13 +121,6 @@
     "sf",
     "a.sb-item.gen-open",
     "🎲 Générateur de cartes",
-    "",
-    ""
-   ],
-   [
-    "sf",
-    "a.sb-item",
-    "📦 Exporter projet",
     "",
     ""
    ],
@@ -2297,6 +2311,7 @@
    "102%",
    "✨ Harmoniser",
    "✍️ Écrire les textes",
+   "🔎 Relecture automatique",
    "◀",
    "1/4",
    "▶",

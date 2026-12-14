@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "calqueRouvert": {
+   "height": 1500,
+   "sheight": 1000,
+   "swidth": 1600,
+   "sx": -333,
+   "sy": -58,
+   "width": 2000,
+   "x": -500,
+   "y": -200
+  },
+  "ecartMaxDuRendu": "identique (≤ 8)",
+  "imageAvant": [
+   1600,
+   1000
+  ],
+  "imageDansLeRaw": [
+   794,
+   902
+  ],
+  "rawPlusPetitQue2Mo": true
+ }
+}

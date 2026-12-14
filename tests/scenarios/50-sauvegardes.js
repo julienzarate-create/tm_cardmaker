@@ -60,6 +60,23 @@ const CONSTRUIRE = {
     await page.waitForFunction(() => Object.values(aLayers).some(l => l.type === 'userFile'), null, { timeout: 8000 });
     await page.evaluate(() => { T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); });
   },
+  // Lot des points 155 à 158 (14 décembre) : série et numéro (B07), titre, illustration plus grande que la carte
+  // (recadrée dans le RAW à la partie visible + 10 %), format version 2.
+  'serie-et-numero': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal', { vp: true });
+      T.clic('resources/plant'); T.deselectionner(); T.clic('tags/plant');
+      T.habiller(14, 'Vapeur de sous-croûte', 'Ça fume sous nos pieds');
+      TMNum.changeSerie('B'); TMNum.changeNumero(7);
+    });
+    await page.setInputFiles('#fileselection', PHOTO);   // illustration locale
+    await page.waitForFunction(() => Object.values(aLayers).some(l => l.type === 'userFile'), null, { timeout: 8000 });
+    await page.evaluate(() => {
+      const id = Object.keys(aLayers).filter(k => aLayers[k].type === 'userFile')[0], l = aLayers[id];
+      l.x = -300; l.y = 150; l.width = 1400; l.height = 822;   // dépasse largement à gauche et à droite
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
+  },
   'prelude': async page => {
     await page.evaluate(async () => {
       await T.demarrer('prelude');
@@ -83,7 +100,9 @@ const S = NOMS.map(n => ({ nom: 'ancien-projet-' + n, image: true, noeud: async 
   const rouvert = await etat(page);
   fs.unlinkSync(tmp);
   const pareil = JSON.stringify(ouvert) === JSON.stringify(rouvert);
-  return { ouvert: ouvert, allerRetour: pareil ? 'identique' : rouvert };
+  // Point 156 : série et numéro gardés (ou lus dans le nom du fichier) ; un ancien RAW sans numéro n'en reçoit pas.
+  const numero = await page.evaluate(() => ({ caseDuNumero: TMNum.caseTexte(), nomDeFichier: TMNum.nomFichier() }));
+  return { ouvert: ouvert, numero: numero, allerRetour: pareil ? 'identique' : rouvert };
 } }));
 
 S.push({ nom: 'reprise-automatique-apres-fermeture', image: true, noeud: async page => {
@@ -134,6 +153,90 @@ S.push({ nom: 'ancien-format-sliceofbread', image: true, page: async () => {
   resetProject(false); loadFrom(calques, false); hideStart();
   await T.pause(200);
   return { conversion: T.calques().filter(function (c) { return c.calque.type === 'block'; }).map(function (c) { return [c.nom, c.calque.element]; }), etat: await T.etat() };
+} });
+
+// Point 156b : un élément inconnu (retiré du site, ou venu d'une version plus récente) est ignoré avec un message en
+// français, jamais bloquant ; les autres calques s'ouvrent normalement.
+S.push({ nom: 'element-inconnu-ignore-avec-message', image: true, page: async () => {
+  const calques = [{ _jz: 1, v: 99, serie: 'B', num: 12 }, { type: 'base', color: '#ffffff', height: 1126, width: 826, params: 'color' },
+    { type: 'block', cle: 'templates/green_normal', x: 0, y: 0, width: 826, height: 1126, params: 'allimages allpreset' },
+    { type: 'block', cle: 'tags/element-qui-n-existe-plus', x: 300, y: 700, width: 60, height: 60, params: 'allimages' },
+    { type: 'block', cle: 'resources/plant', x: 380, y: 700, width: 60, height: 60, params: 'allimages' },
+    { type: 'hologramme', x: 10, y: 10 }];
+  resetProject(false); window.TM_DERNIER_MESSAGE = ''; loadFrom(calques, false); hideStart();
+  await T.pause(200);
+  return { message: window.TM_DERNIER_MESSAGE, calques: T.calques().map(c => c.calque.type + ' ' + (c.calque.element || '')), numero: TMNum.caseTexte() };
+} });
+
+// Point 156 : série, numéro, case de la carte, nom des fichiers, numéro suivant seulement après un enregistrement.
+S.push({ nom: 'serie-numero-et-nom-de-fichier', image: true, noeud: async page => {
+  await preparer(page);
+  const o = {};
+  const nomTelecharge = async fn => { const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.evaluate(fn)]); const n = dl.suggestedFilename(); await dl.path(); return n; };
+  o.sansSerie = await page.evaluate(async () => { await T.demarrer('green_normal'); return [TMNum.caseTexte(), TMNum.nomFichier()]; });
+  o.serieB = await page.evaluate(async () => { TMNum.changeSerie('B'); TMErgo.applyTitle('Vapeur de sous-croûte'); return [TMNum.caseTexte(), TMNum.nomFichier()]; });
+  o.nouvelleCarteSansEnregistrer = await page.evaluate(async () => { await T.demarrer('blue_normal'); return TMNum.caseTexte(); });
+  o.exportRaw = await nomTelecharge(() => clickSaveProject());
+  o.apresEnregistrement = await page.evaluate(async () => { const avant = TMNum.caseTexte(); await T.demarrer('red_normal'); return [avant, TMNum.caseTexte(), TMNum.nomFichier()]; });
+  o.exportImage = await nomTelecharge(() => saveProjectCont(false));
+  o.reEnregistrerNeSautePas = await page.evaluate(async () => { saveProjectCont(false); await T.demarrer('green_normal'); return TMNum.caseTexte(); });
+  o.serieMot = await page.evaluate(async () => { TMNum.changeSerie('Souscroute'); TMErgo.applyTitle('Fourmilière géante'); return [TMNum.caseTexte(), TMNum.nomFichier()]; });
+  o.retourSerieB = await page.evaluate(async () => { TMNum.changeSerie('B'); return TMNum.caseTexte(); });
+  o.numeroALaMain = await page.evaluate(async () => { TMNum.changeNumero('7'); return [TMNum.caseTexte(), TMNum.nomFichier()]; });
+  o.nomsLus = await page.evaluate(() => ['CardB07_VapeurDeSousCroute.png', 'CardSouscroute001_Titre.png', 'Card012_X.png', 'Vapeur.png'].map(n => [n, TMNum.depuisNom(n)]));
+  o.camel = await page.evaluate(() => ['Vapeur de sous-croûte', 'FOURMILIÈRE GÉANTE', 'L’œuf : « 2 » !', ''].map(TMNum.camel));
+  o.casesParModele = await page.evaluate(() => ['green_normal', 'blue_big_top', 'red_xl_art', 'prelude', 'corporation'].map(t => [t, TMNum.caseRect(t)]));
+  o.compteurs = await page.evaluate(() => TMNum.etat().compteurs);
+  await page.evaluate(async () => { await T.demarrer('green_normal', { vp: true }); TMNum.changeSerie('B'); TMNum.changeNumero('7'); T.clic('resources/plant'); TMErgo.applyTitle('Vapeur'); T.deselectionner(); drawProject(); });
+  return o;
+} });
+
+// Point 155 : « Export image » = la même carte en 600 DPI (2079 px de haut), résolution écrite dans le PNG.
+S.push({ nom: 'export-image-600-dpi', noeud: async page => {
+  await preparer(page);
+  return page.evaluate(async () => {
+    await T.demarrer('green_normal', { vp: true }); T.clic('resources/plant'); TMErgo.applyTitle('Haute résolution'); T.deselectionner(); drawProject();
+    const ecran = [cmcanvas.width, cmcanvas.height];
+    const b = await TMExport.imageBlob().arrayBuffer(), o = new Uint8Array(b), dv = new DataView(b);
+    const larg = dv.getUint32(16), haut = dv.getUint32(20), bloc = String.fromCharCode(o[37], o[38], o[39], o[40]);
+    const ppm = dv.getUint32(41), dpi = Math.round(ppm * 0.0254);
+    // L'image HD réduite à la taille de l'écran ressemble à l'image de l'écran (même dessin, mêmes cotes).
+    const im = await createImageBitmap(new Blob([b])), c = document.createElement('canvas'); c.width = ecran[0]; c.height = ecran[1];
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0, ecran[0], ecran[1]);
+    const a = x.getImageData(0, 0, ecran[0], ecran[1]).data;
+    window.TM_CLEAN = true; drawProject(); const e = cmcanvas.getContext('2d').getImageData(0, 0, ecran[0], ecran[1]).data; window.TM_CLEAN = false; drawProject();
+    let tres = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - e[i]) + Math.abs(a[i + 1] - e[i + 1]) + Math.abs(a[i + 2] - e[i + 2]) > 90) tres++;
+    const hz = await (async () => { await T.demarrer('prelude'); const b2 = await TMExport.imageBlob().arrayBuffer(), d2 = new DataView(b2); return [d2.getUint32(16), d2.getUint32(20)]; })();
+    return { ecran, image: [larg, haut], blocApresEntete: bloc, dpi, pixelsTresDifferents: tres < 0.01 * a.length / 4 ? 'moins de 1 %' : tres, preludeHorizontale: hz, canevasRemisATailleEcran: [cmcanvas.width, cmcanvas.height] };
+  });
+} });
+
+// Point 155b : RAW allégé. L'image plus grande que la carte n'y garde que la partie visible + 10 % ; le rendu ne change pas.
+S.push({ nom: 'raw-allege-image-recadree', noeud: async page => {
+  await preparer(page);
+  await page.evaluate(async () => { await T.demarrer('green_normal'); });
+  await page.setInputFiles('#fileselection', PHOTO);
+  await page.waitForFunction(() => Object.values(aLayers).some(l => l.type === 'userFile'), null, { timeout: 8000 });
+  const avant = await page.evaluate(() => {
+    const id = Object.keys(aLayers).filter(k => aLayers[k].type === 'userFile')[0], l = aLayers[id];
+    l.x = -500; l.y = -200; l.width = 2000; l.height = 1500; T.deselectionner(); window.TM_CLEAN = true; drawProject();
+    const px = Array.from(cmcanvas.getContext('2d').getImageData(0, 0, 826, 1126).data.filter((v, i) => i % 97 === 0)); window.TM_CLEAN = false; drawProject();
+    const img = userImageList[l.iNum];
+    return { px, image: [img.naturalWidth || img.width, img.naturalHeight || img.height] };
+  });
+  const tmp = path.join(require('os').tmpdir(), 'tm-test-allege-' + process.pid + '.png');
+  await sauvegarder(page, tmp);
+  const poids = fs.statSync(tmp).size;
+  await ouvrirProjet(page, tmp);
+  fs.unlinkSync(tmp);
+  const apres = await page.evaluate(() => {
+    const id = Object.keys(aLayers).filter(k => aLayers[k].type === 'embedded')[0], l = aLayers[id], img = userImageList[l.iNum];
+    window.TM_CLEAN = true; drawProject();
+    const px = Array.from(cmcanvas.getContext('2d').getImageData(0, 0, 826, 1126).data.filter((v, i) => i % 97 === 0)); window.TM_CLEAN = false; drawProject();
+    return { px, image: [img.width, img.height], calque: { x: l.x, y: l.y, width: l.width, height: l.height, sx: l.sx, sy: l.sy, swidth: l.swidth, sheight: l.sheight } };
+  });
+  let ecart = 0; for (let i = 0; i < avant.px.length; i++) ecart = Math.max(ecart, Math.abs(avant.px[i] - apres.px[i]));
+  return { imageAvant: avant.image, imageDansLeRaw: apres.image, calqueRouvert: apres.calque, rawPlusPetitQue2Mo: poids < 2e6, ecartMaxDuRendu: ecart <= 8 ? 'identique (≤ 8)' : ecart };
 } });
 
 if (process.env.TESTS_CREER_PROJETS) {
