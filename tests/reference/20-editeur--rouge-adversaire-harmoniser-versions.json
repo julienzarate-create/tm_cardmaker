@@ -121,7 +121,7 @@
       "_autoFull": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
       "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
       "_flow": {
-       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|27|4|Pagella|normal|normal|664",
+       "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|27|4|Pagella|normal|normal|664|0",
        "lines": [
         {
          "by": 753,
@@ -185,7 +185,7 @@
       "color": "#000000",
       "data": "Préparez-vous à être servis !",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -721,7 +721,7 @@
        "color": "#000000",
        "data": "Préparez-vous à être servis !",
        "font": "Pagella",
-       "height": 26,
+       "height": 27,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1049,7 +1049,7 @@
        "_autoFull": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "_autoText": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)",
        "_flow": {
-        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|27|2|Pagella|normal|normal|664",
+        "key": "(Augmentez la température de 1. Placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.)|27|2|Pagella|normal|normal|664|0",
         "lines": [
          {
           "by": 753,
@@ -1118,7 +1118,7 @@
        "color": "#000000",
        "data": "Préparez-vous à être servis !",
        "font": "Pagella",
-       "height": 26,
+       "height": 27,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1334,6 +1334,10 @@
       "calque": {
        "_bodyF": 1,
        "_ergoVP": true,
+       "_hOff": {
+        "dx": 8,
+        "dy": 2
+       },
        "_hmode": 3,
        "color": "#ffffff",
        "height": 1126,
@@ -1461,8 +1465,8 @@
        "type": "text",
        "weight": "normal",
        "width": 448,
-       "x": 306,
-       "y": 895
+       "x": 314,
+       "y": 897
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1490,7 +1494,7 @@
        "color": "#000000",
        "data": "Préparez-vous à être servis !",
        "font": "Pagella",
-       "height": 26,
+       "height": 27,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1549,8 +1553,8 @@
        "_appliedPreset": "Corps de carte (Temp)",
        "_ar": 0.2978723404255319,
        "_auto": true,
-       "_ax": 88,
-       "_ay": 643,
+       "_ax": 96,
+       "_ay": 645,
        "_defH": 120,
        "_defW": 36,
        "_gpSrc": "temperature",
@@ -1569,8 +1573,8 @@
        "params": "allimages allpreset",
        "type": "block",
        "width": 36,
-       "x": 88,
-       "y": 643
+       "x": 96,
+       "y": 645
       },
       "id": "dragdropdiv11",
       "nom": "Température"
@@ -1580,8 +1584,8 @@
        "_appliedPreset": "Corps de carte",
        "_ar": 0.865424430641822,
        "_auto": true,
-       "_ax": 144,
-       "_ay": 642,
+       "_ax": 152,
+       "_ay": 644,
        "_bodyHeight": 142,
        "_bodyWidth": 142,
        "_defH": 121,
@@ -1604,8 +1608,8 @@
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
        "width": 105,
-       "x": 144,
-       "y": 642
+       "x": 152,
+       "y": 644
       },
       "id": "dragdropdiv12",
       "nom": "Océan"
@@ -1615,8 +1619,8 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 94,
-       "_ay": 777,
+       "_ax": 102,
+       "_ay": 779,
        "_defH": 78,
        "_defW": 78,
        "_hidePresetMenu": true,
@@ -1639,8 +1643,8 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 320,
-       "x": 94,
-       "y": 777
+       "x": 102,
+       "y": 779
       },
       "id": "dragdropdiv13",
       "nom": "Plante"
@@ -1706,6 +1710,10 @@
       "calque": {
        "_bodyF": 1,
        "_ergoVP": true,
+       "_hOff": {
+        "dx": -23,
+        "dy": 51
+       },
        "_hmode": 4,
        "color": "#ffffff",
        "height": 1126,
@@ -1833,8 +1841,8 @@
        "type": "text",
        "weight": "normal",
        "width": 448,
-       "x": 306,
-       "y": 797
+       "x": 283,
+       "y": 848
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1862,7 +1870,7 @@
        "color": "#000000",
        "data": "Préparez-vous à être servis !",
        "font": "Pagella",
-       "height": 26,
+       "height": 27,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1921,8 +1929,8 @@
        "_appliedPreset": "Corps de carte (Temp)",
        "_ar": 0.2978723404255319,
        "_auto": true,
-       "_ax": 158,
-       "_ay": 643,
+       "_ax": 135,
+       "_ay": 694,
        "_defH": 120,
        "_defW": 36,
        "_gpSrc": "temperature",
@@ -1941,8 +1949,8 @@
        "params": "allimages allpreset",
        "type": "block",
        "width": 36,
-       "x": 158,
-       "y": 643
+       "x": 135,
+       "y": 694
       },
       "id": "dragdropdiv11",
       "nom": "Température"
@@ -1952,8 +1960,8 @@
        "_appliedPreset": "Corps de carte",
        "_ar": 0.865424430641822,
        "_auto": true,
-       "_ax": 214,
-       "_ay": 642,
+       "_ax": 191,
+       "_ay": 693,
        "_bodyHeight": 142,
        "_bodyWidth": 142,
        "_defH": 121,
@@ -1976,8 +1984,8 @@
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
        "width": 105,
-       "x": 214,
-       "y": 642
+       "x": 191,
+       "y": 693
       },
       "id": "dragdropdiv12",
       "nom": "Océan"
@@ -1987,8 +1995,8 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 345,
-       "_ay": 664,
+       "_ax": 322,
+       "_ay": 715,
        "_defH": 78,
        "_defW": 78,
        "_hidePresetMenu": true,
@@ -2011,8 +2019,8 @@
        "params": "allimages res_otherbg allpreset",
        "type": "block",
        "width": 320,
-       "x": 345,
-       "y": 664
+       "x": 322,
+       "y": 715
       },
       "id": "dragdropdiv13",
       "nom": "Plante"

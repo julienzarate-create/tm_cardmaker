@@ -166,14 +166,14 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 872
+      "y": 856
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
-      "_appliedPreset": "Flavor 1 ligne + PV",
+      "_appliedPreset": "Flavor 2 lignes + PV",
       "angle": 0,
       "color": "#000000",
       "len": 333,
@@ -184,7 +184,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 1012
+      "y": 981
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -194,7 +194,7 @@
       "color": "#000000",
       "data": "Se préparer à coloniser les lunes de Jupiter",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -206,7 +206,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1037
+      "y": 1006
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

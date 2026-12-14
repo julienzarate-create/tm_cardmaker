@@ -17,6 +17,27 @@
     },
     {
      "calque": {
+      "_hzBg": true,
+      "alpha": 30,
+      "filename": "custom_assets/corporation/fond-1.jpg",
+      "height": 646,
+      "iNum": 0,
+      "locked": false,
+      "params": "allimages clipimages",
+      "sheight": 1024,
+      "swidth": 1515,
+      "sx": 10,
+      "sy": 0,
+      "type": "webFile",
+      "width": 956,
+      "x": 86,
+      "y": 96
+     },
+     "id": "dragdropdiv10",
+     "nom": "Fond de la corporation"
+    },
+    {
+     "calque": {
       "_appliedPreset": "Tag Holder 0",
       "element": "misc/corp_tag_holder",
       "height": 89,
@@ -108,10 +129,10 @@
     },
     {
      "calque": {
-      "_autoFull": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
-      "_autoText": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "_autoFull": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "_autoText": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "color": "#000000",
-      "data": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "data": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -125,17 +146,18 @@
       "weight": "normal",
       "width": 466,
       "x": 337,
-      "y": 452
+      "y": 484
      },
      "id": "dragdropdiv6",
      "nom": "Description"
     },
     {
      "calque": {
+      "_hzH0": 27,
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -145,12 +167,42 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 600,
-      "x": 563,
+      "width": 760,
+      "x": 620,
       "y": 723
      },
      "id": "dragdropdiv7",
      "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
+      "_hz": "body",
+      "_hzo": 20,
+      "_miscReqSrc": "megacredit",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000056006,
+       "row": "pos"
+      },
+      "element": "misc/megacredit",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 314,
+      "y": 353
+     },
+     "id": "dragdropdiv8",
+     "nom": "M€"
     },
     {
      "calque": {
@@ -172,8 +224,28 @@
       "x": 811,
       "y": 415
      },
-     "id": "dragdropdiv8",
+     "id": "dragdropdiv9",
      "nom": "Texte du cadre EFFET"
+    },
+    {
+     "calque": {
+      "_hzLogo": true,
+      "alpha": 100,
+      "filename": "custom_assets/corporation/logo-1.png",
+      "height": 192,
+      "iNum": 1,
+      "params": "allimages clipimages",
+      "sheight": 829,
+      "swidth": 1000,
+      "sx": 0,
+      "sy": 0,
+      "type": "webFile",
+      "width": 232,
+      "x": 219,
+      "y": 126
+     },
+     "id": "dragdropdiv11",
+     "nom": "Logo"
     },
     {
      "calque": {
@@ -190,7 +262,7 @@
       "x": 937,
       "y": 90
      },
-     "id": "dragdropdiv9",
+     "id": "dragdropdiv12",
      "nom": "Terre"
     },
     {
@@ -208,7 +280,7 @@
       "x": 822,
       "y": 90
      },
-     "id": "dragdropdiv10",
+     "id": "dragdropdiv13",
      "nom": "Science"
     },
     {
@@ -222,7 +294,7 @@
         "cy": 60,
         "h": 78,
         "items": [
-         "dragdropdiv12"
+         "dragdropdiv15"
         ],
         "ln": 0,
         "per": false,
@@ -233,18 +305,18 @@
       "_hzo": 10,
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 238,
-      "_py": 300,
-      "_sid": "pbmxj3ei48ks5m",
+      "_px": 193,
+      "_py": 332,
+      "_sid": "pbmxj3ei4fks5m",
       "_splitRel": null,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
-      "x": 238,
-      "y": 300
+      "x": 193,
+      "y": 332
      },
-     "id": "dragdropdiv11",
+     "id": "dragdropdiv14",
      "nom": "Production"
     },
     {
@@ -258,10 +330,10 @@
       "_rx": 16,
       "_ry": 21,
       "_sm": {
-       "g": "pbmxj3ei48ks5m",
+       "g": "pbmxj3ei4fks5m",
        "n": 1,
        "neg": false,
-       "o": 1797000000070007,
+       "o": 1797000000077008,
        "psg": "",
        "row": "pos"
       },
@@ -273,10 +345,10 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 254,
-      "y": 321
+      "x": 209,
+      "y": 353
      },
-     "id": "dragdropdiv12",
+     "id": "dragdropdiv15",
      "nom": "Acier"
     },
     {
@@ -287,12 +359,12 @@
       "_defH": 78,
       "_defW": 78,
       "_hz": "body",
-      "_hzo": 20,
+      "_hzo": 30,
       "_miscReqSrc": "megacredit",
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000077008,
+       "o": 1797000000084009,
        "row": "pos"
       },
       "element": "misc/megacredit",
@@ -303,10 +375,10 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 359,
-      "y": 321
+      "x": 404,
+      "y": 353
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv16",
      "nom": "M€"
     },
     {
@@ -319,7 +391,7 @@
       "_sm": {
        "g": "",
        "n": 1,
-       "o": 1797000000084009,
+       "o": 1797000000091010,
        "row": "pos"
       },
       "element": "resources/card",
@@ -333,7 +405,7 @@
       "x": 594,
       "y": 517
      },
-     "id": "dragdropdiv14",
+     "id": "dragdropdiv17",
      "nom": "Carte"
     },
     {
@@ -345,10 +417,10 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 257,
-      "x": 445,
+      "x": 545,
       "y": 300
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv18",
      "nom": "Support badge"
     },
     {
@@ -360,26 +432,26 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 346,
-      "x": 710,
-      "y": 300
+      "x": 80,
+      "y": 400
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv19",
      "nom": "Effet (fond)"
     }
    ],
    "equilibrage": {
     "calcul": {
      "count": 0,
-     "ecart": -48,
-     "effectNeeded": 48,
+     "ecart": -47,
+     "effectNeeded": 47,
      "engineValue": 0,
      "gain": 16,
-     "headline": "Valeur : 17 M€ · valeur visée : 65 M€ · écart : -48 M€.",
+     "headline": "Valeur : 18 M€ · valeur visée : 65 M€ · écart : -47 M€.",
      "lines": [
       {
        "adj": null,
        "detail": "1 × 8",
-       "id": "dragdropdiv12",
+       "id": "dragdropdiv15",
        "key": "prod_steel",
        "label": "production d’acier de 1",
        "manual": false,
@@ -395,7 +467,7 @@
       {
        "adj": null,
        "detail": "1 × 2",
-       "id": "dragdropdiv14",
+       "id": "dragdropdiv17",
        "key": "card",
        "label": "1 carte",
        "manual": false,
@@ -421,24 +493,29 @@
      ],
      "loss": 0,
      "mode": "corporation",
-     "paid": 4,
+     "paid": 5,
+     "range": [
+      57,
+      74
+     ],
+     "rangeAlert": "Hors fourchette : 39 M€ sous le minimum de 57 M€ des corporations officielles.",
      "req": {
       "detail": "",
       "rate": 0
      },
      "reqLabel": "aucun",
      "scaling": null,
-     "start": 1,
+     "start": 2,
      "startAdvice": 49,
      "target": 65,
-     "total": 17,
+     "total": 18,
      "uncounted": [],
      "unknown": [],
      "uses": 0,
      "value": 16,
      "verdict": [
       "bad",
-      "Corporation trop faible"
+      "Corporation beaucoup trop faible"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -447,18 +524,21 @@
     "entree": {
      "notes": [],
      "r": {
-      "cost": 1,
+      "cardRes": [
+       "science"
+      ],
+      "cost": 2,
       "costId": null,
       "engine": null,
       "items": [
        {
-        "id": "dragdropdiv12",
+        "id": "dragdropdiv15",
         "key": "prod_steel",
         "label": "production d’acier de 1",
         "qty": 1
        },
        {
-        "id": "dragdropdiv14",
+        "id": "dragdropdiv17",
         "key": "card",
         "label": "1 carte",
         "qty": 1
@@ -481,10 +561,10 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 947478,
+   "png": 1185118,
    "textes": {
     "cost": "",
-    "description": "(Vous commencez avec 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+    "description": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv7",
@@ -634,10 +714,11 @@
     },
     {
      "calque": {
+      "_hzH0": 27,
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -647,7 +728,7 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 600,
+      "width": 900,
       "x": 563,
       "y": 723
      },
@@ -943,6 +1024,9 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "science"
+      ],
       "cost": null,
       "costId": null,
       "engine": null,
@@ -983,7 +1067,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 502906,
+   "png": 503398,
    "textes": {
     "cost": "",
     "description": "(Piochez 1 carte. Augmentez votre production de M€ de 1 et votre production d’acier de 1.)",

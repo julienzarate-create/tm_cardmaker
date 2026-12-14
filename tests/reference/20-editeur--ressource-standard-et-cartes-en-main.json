@@ -152,7 +152,7 @@
      "_autoFull": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)",
      "_autoText": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)",
      "_flow": {
-      "key": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)|27|4|Pagella|normal|normal|664",
+      "key": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)|27|4|Pagella|normal|normal|664|0",
       "lines": [
        {
         "by": 779,
@@ -226,7 +226,7 @@
      "color": "#000000",
      "data": "Tout se négocie",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,

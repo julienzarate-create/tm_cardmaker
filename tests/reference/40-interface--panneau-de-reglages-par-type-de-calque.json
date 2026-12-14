@@ -232,7 +232,7 @@
     "inputfont",
     "Police",
     "Prototype",
-    "Prototype | Palatino | Times New Roman"
+    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel)"
    ],
    [
     "inputstyle",
@@ -312,7 +312,7 @@
     "inputfont",
     "Police",
     "Pagella",
-    "Prototype | Palatino | Times New Roman"
+    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel)"
    ],
    [
     "inputstyle",
@@ -749,8 +749,8 @@
    [
     "inputfont",
     "Police",
-    "Pagella",
-    "Prototype | Palatino | Times New Roman"
+    "RobotoCondensed",
+    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel)"
    ],
    [
     "inputstyle",
@@ -761,7 +761,7 @@
    [
     "inputweight",
     "Graisse",
-    "normal",
+    "bold",
     "Normal | Gras"
    ],
    [
@@ -830,7 +830,7 @@
     "inputfont",
     "Police",
     "Prototype",
-    "Prototype | Palatino | Times New Roman"
+    "Prototype | Palatino | Times New Roman | Gras sans empattement (texte officiel)"
    ],
    [
     "inputstyle",

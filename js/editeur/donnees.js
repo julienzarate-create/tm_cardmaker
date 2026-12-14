@@ -110,7 +110,7 @@ var megaTemplates = {
     {type:"text",  data:"FAN MADE",    x:413, y:612,  width:150, height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:770, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   green_big_bottom: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -121,7 +121,7 @@ var megaTemplates = {
     {type:"text",  data:"FAN MADE",    x:413, y:562,  width:150, height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:770, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   green_small_bottom: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -132,7 +132,7 @@ var megaTemplates = {
     {type:"text",  data:"FAN MADE",    x:413, y:664,  width:150, height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:770, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   blue_normal: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -145,7 +145,7 @@ var megaTemplates = {
     {type:"block", iNum:N("misc/arrow"), x:355, y:265, width:116, height:55, params:"allimages allpreset"},
     {type:"text",  data:t("default_effect_action"), x:413, y:360, width:826, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"),      x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"),      x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   blue_big_bottom: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -158,7 +158,7 @@ var megaTemplates = {
     {type:"block", iNum:N("misc/arrow"), x:355, y:265, width:116, height:55, params:"allimages allpreset"},
     {type:"text",  data:t("default_effect_action"), x:413, y:360, width:826, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"),      x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"),      x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   blue_big_top: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -171,7 +171,7 @@ var megaTemplates = {
     {type:"block", iNum:N("misc/arrow"), x:355, y:265, width:116, height:55, params:"allimages allpreset"},
     {type:"text",  data:t("default_effect_action"), x:413, y:360, width:826, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"),      x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"),      x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   red_normal: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -182,7 +182,7 @@ var megaTemplates = {
     {type:"text",  data:"FAN MADE",    x:413, y:685,  width:150, height:24, color:"#c36a17", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:810, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   red_small_bottom: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
@@ -193,7 +193,7 @@ var megaTemplates = {
     {type:"text",  data:"FAN MADE",    x:413, y:718,  width:150, height:24, color:"#c36a17", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:810, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
-    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
+    {type:"text",  data:t("default_flavor"), x:413, y:1037, width:664, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true}
   ]},
   prelude: { layers: [
     {type:"base",  color:"#ffffff", height:826, width:1126, params:"color"},
@@ -202,7 +202,7 @@ var megaTemplates = {
     {type:"text",  data:"FAN MADE",    x:563, y:500, width:150, height:24, color:"#ce809f", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:"P R E L U D E", x:563, y:99, width:826, height:24, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:560, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
-    {type:"text",  data:t("default_flavor"), x:563, y:723, width:600, height:26, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"}
+    {type:"text",  data:t("default_flavor"), x:563, y:723, width:600, height:27, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"}
   ]},
   // Lot B, point 62 : le cadre EFFET (ou ACTION) est UN calque « Boîte effet » qui dessine lui-même son bandeau bleu
   // et son titre en français ; on le déplace et on le redimensionne d'un bloc, son contenu suit.
@@ -214,7 +214,7 @@ var megaTemplates = {
     {type:"text",   data:"FAN MADE",                x:198, y:736, width:150,  height:24, color:"#c3c3c3", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",   data:"C O R P O R A T I O N",  x:563, y:109, width:826,  height:24, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",   data:t("default_description"), x:110, y:560, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
-    {type:"text",   data:t("default_flavor"), x:563, y:723, width:600, height:26, color:"#000000", font:"Pagella", style:"italic", weight:"bold", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"}
+    {type:"text",   data:t("default_flavor"), x:563, y:723, width:600, height:27, color:"#000000", font:"Pagella", style:"italic", weight:"bold", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"}
   ]}
 };
 // Lot B, points 61 et 62 : variantes des cartes horizontales = même cadre (templates/prelude ou templates/corporation),

@@ -6,7 +6,7 @@
    "VPs/3"
   ],
   "negatif": {
-   "description": "(Vous perdez 1 point de victoire par donnée sur cette carte.)",
+   "description": "(Vous perdez 1 PV par donnée sur cette carte.)",
    "equilibrage": {
     "calcul": {
      "adjusted": 0,
@@ -48,6 +48,9 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "data"
+      ],
       "cost": 10,
       "costId": "dragdropdiv2",
       "engine": null,
@@ -60,7 +63,8 @@
        "tag": null
       },
       "scaling": null,
-      "tags": []
+      "tags": [],
+      "vpPerRes": true
      }
     },
     "erreur": null,
@@ -241,7 +245,7 @@
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

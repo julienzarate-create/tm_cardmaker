@@ -265,7 +265,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 56 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\n\"angle\" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).\n\"effectIdeas\" : laisse la liste vide.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 54 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\n\"angle\" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).\n\"effectIdeas\" : laisse la liste vide.",
          "type": "text"
         }
        ],

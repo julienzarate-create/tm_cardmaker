@@ -1,0 +1,463 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "droite": [
+   "Versions",
+   "↶ Version précédente",
+   "🔁 Plus de choix comme celle-ci ≈ 0.080 $",
+   "Discussion avec le graphiste",
+   "plus simple, « sans la fusée »",
+   "Voilà la version 2. La précédente reste dans l’historique (↶ Version précédente).",
+   "Plus simple",
+   "Plus détaillé",
+   "Couleurs plus froides",
+   "Couleurs plus chaudes",
+   "Plus de contraste",
+   "Nom plus gros",
+   "Nom plus petit",
+   "Plus arrondi",
+   "Plus anguleux",
+   "Traits plus épais",
+   "Traits plus fins",
+   "Sans cadre",
+   "Symbole plus grand",
+   "🎤",
+   "Envoyer au graphiste (0 demande) ≈ 0.020 $",
+   "Le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique."
+  ],
+  "etat": {
+   "calques": [
+    {
+     "calque": {
+      "_ergoVP": false,
+      "color": "#ffffff",
+      "height": 826,
+      "params": "color",
+      "type": "base",
+      "width": 1126
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_hzBg": true,
+      "alpha": 30,
+      "filename": "custom_assets/corporation/fond-1.jpg",
+      "height": 646,
+      "iNum": 0,
+      "locked": false,
+      "params": "allimages clipimages",
+      "sheight": 1024,
+      "swidth": 1515,
+      "sx": 10,
+      "sy": 0,
+      "type": "webFile",
+      "width": 956,
+      "x": 86,
+      "y": 96
+     },
+     "id": "dragdropdiv10",
+     "nom": "Fond de la corporation"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Tag Holder 0",
+      "element": "misc/corp_tag_holder",
+      "height": 89,
+      "locked": false,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 161,
+      "x": 969,
+      "y": 103
+     },
+     "id": "dragdropdiv1",
+     "nom": "Support badge"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/corporation",
+      "height": 826,
+      "locked": true,
+      "name": "Cadre : Corporation",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 1126,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv2",
+     "nom": "Cadre : Corporation"
+    },
+    {
+     "calque": {
+      "_uid": "umxj3ei2v9tgd3",
+      "height": 300,
+      "locked": false,
+      "name": "Cadre EFFET",
+      "params": "allimages allpreset",
+      "titre": "EFFET",
+      "type": "effect",
+      "width": 430,
+      "x": 596,
+      "y": 236
+     },
+     "id": "dragdropdiv3",
+     "nom": "Cadre EFFET"
+    },
+    {
+     "calque": {
+      "color": "#c3c3c3",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 198,
+      "y": 736
+     },
+     "id": "dragdropdiv4",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "C O R P O R A T I O N",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "params": "allimages color alltext allpreset",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 826,
+      "x": 563,
+      "y": 109
+     },
+     "id": "dragdropdiv5",
+     "nom": "Texte:C O R P O R A T I O N"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Vous commencez avec 1 M€.)",
+      "_autoText": "(Vous commencez avec 1 M€.)",
+      "color": "#000000",
+      "data": "(Vous commencez avec 1 M€.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 466,
+      "x": 337,
+      "y": 442
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_hzH0": 27,
+      "color": "#000000",
+      "data": "Texte d'ambiance !",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 760,
+      "x": 620,
+      "y": 723
+     },
+     "id": "dragdropdiv7",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_defH": 78,
+      "_defW": 78,
+      "_hz": "body",
+      "_hzo": 10,
+      "_miscReqSrc": "megacredit",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014001,
+       "row": "pos"
+      },
+      "element": "misc/megacredit",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 298,
+      "y": 332
+     },
+     "id": "dragdropdiv8",
+     "nom": "M€"
+    },
+    {
+     "calque": {
+      "_autoText": "(Texte de l’effet.)",
+      "_hzP": "umxj3ei2v9tgd3",
+      "color": "#000000",
+      "data": "(Texte de l’effet.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "name": "Texte du cadre EFFET",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 402,
+      "x": 811,
+      "y": 415
+     },
+     "id": "dragdropdiv9",
+     "nom": "Texte du cadre EFFET"
+    },
+    {
+     "calque": {
+      "_hzLogo": true,
+      "alpha": 100,
+      "filename": "logo généré",
+      "height": 192,
+      "iNum": 2,
+      "params": "allimages clipimages",
+      "sheight": 300,
+      "swidth": 300,
+      "sx": 0,
+      "sy": 0,
+      "type": "userFile",
+      "width": 192,
+      "x": 239,
+      "y": 126
+     },
+     "id": "dragdropdiv12",
+     "nom": "logo généré"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "count": 0,
+     "ecart": -64,
+     "effectNeeded": 64,
+     "engineValue": 0,
+     "gain": 0,
+     "headline": "Valeur : 1 M€ · valeur visée : 65 M€ · écart : -64 M€.",
+     "lines": [],
+     "loss": 0,
+     "mode": "corporation",
+     "paid": 4,
+     "range": [
+      57,
+      74
+     ],
+     "rangeAlert": "Hors fourchette : 56 M€ sous le minimum de 57 M€ des corporations officielles.",
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "start": 1,
+     "startAdvice": 65,
+     "target": 65,
+     "total": 1,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 0,
+     "verdict": [
+      "bad",
+      "Corporation beaucoup trop faible"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 1,
+      "costId": null,
+      "engine": null,
+      "items": [],
+      "kind": "corporation",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "corporation",
+   "textes": {
+    "cost": "",
+    "description": "(Vous commencez avec 1 M€.)",
+    "effects": [],
+    "flavor": "",
+    "flavorId": "dragdropdiv7",
+    "kind": "corporation",
+    "tags": [],
+    "template": "corporation",
+    "title": "",
+    "titleId": null
+   }
+  },
+  "gauche": [
+   "✨ Tout choisir pour moi",
+   "1. Le nom",
+   "Nom écrit dans le logo (aucun autre texte)",
+   "2. Univers du graphiste",
+   "🎲 Surprends-moi",
+   "Style :Emblème héraldiqueMinimaliste géométriqueRétro-futuristeIndustrielOrganiqueMonogramme typographiqueÉcusson de mission spatialeNéonRelief métalliqueScientifiqueArt décoConstructivistePlat moderneSceau gravéEspace négatifPictogramme",
+   "Forme :RondÉcussonHexagoneLosangeTriangleAnneau orbitalÉtoileSans cadre",
+   "Symbole :PlanèteFuséeDômePlanteEngrenageAtomeCristalGoutte d’eauSoleilSatelliteÉclairMontagneADNAstéroïdeAileFlamme",
+   "3. Couleurs et finition",
+   "🎲 Surprends-moi",
+   "Palette :Orange MarsBleu glacierVert biotechMonochromeNoir et orViolet néonRouge et blancTurquoise et corailAcier",
+   "Détail :ÉpuréNormalTrès détaillé",
+   "4. Le nom écrit",
+   "🎲 Surprends-moi",
+   "Police du nom :GéométriqueAvec empattementCondensée industrielleFuturisteGravée",
+   "Position du nom :DessousDessusÀ droiteEn arcIntégré",
+   "Consigne : Rétro-futuriste · triangle · fusée · acier · nom « Hélios Industries » · fond transparent",
+   "🎨 Générer 1 logo avec ces choix ≈ 0.020 $",
+   "🎲 4 univers différents ≈ 0.080 $"
+  ],
+  "panneau": [
+   "Effets seuls : commence par le titre, puis le texte d’ambiance, puis l’illustration.",
+   "Clé API Claude manquante : ⚙️ Paramètres → Clés API",
+   "TITRES",
+   "🎤",
+   "✨ Proposer 10 titres ≈ 0,030 $",
+   "⚡ Proposer 1 titre ≈ 0,012 $",
+   "TEXTES D’AMBIANCE",
+   "🎤",
+   "Longueur max :",
+   "1 ligne",
+   "2 lignes",
+   "3 lignes",
+   "Mélange",
+   "✨ Proposer 10 textes ≈ 0,020 $",
+   "⚡ Proposer 1 texte d’ambiance ≈ 0,008 $",
+   "CRÉATEUR DE LOGO",
+   "Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ✏️ Peaufiner = l’Atelier, pour le retravailler.",
+   "Nom écrit dans le logo",
+   "🏷️ 2 autres logos ≈ 0,040 $",
+   "Rétro-futuriste · triangle · fusée · acier",
+   "✏️ Peaufiner",
+   "Sceau gravé · rond · atome · bleu glacier",
+   "✏️ Peaufiner",
+   "ILLUSTRATIONS",
+   "Modèle et qualité des images : ⚙️ Paramètres → Clés API",
+   "🎤",
+   "🎨 Proposer 1 illustration ≈ 0,040 $",
+   "🎨 Proposer 4 illustrations ≈ 0,10 $",
+   "🖼️ Atelier d’images",
+   "Environ 0.020 $ par image + quelques centimes de Claude pour les idées.",
+   "2 logos prêts : clique sur celui que tu veux mettre sur la carte."
+  ],
+  "requetes": [
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "background": "transparent",
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "output_format": "png",
+     "prompt": "Highly polished professional logo for a fictional corporation of a science-fiction Mars colonisation board game, designed by a top branding agency. Style: retro-futurist 1960s space-age logo: streamlined curves, chrome accents, atomic-age optimism. Shape: triangular shape. Main symbol: a rocket. Colors: steel grey and electric blue. Detail: balanced level of detail. The ONLY text in the image is the company name \"Hélios Industries\", spelled exactly like this, in rounded futuristic lettering, the name placed above the symbol. No other words: no slogan, no tagline, no banner text, no sentence, no numbers. Inspiration only (NEVER write any of these words in the image): the company activity in the game is \"Vous commencez avec 1 M€.\". Transparent background: only the logo itself, isolated, no background color, no backdrop, no square, no card, no mockup, no shadow on a surface, no photo. Centred with a small empty margin.",
+     "quality": "medium",
+     "size": "1024x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "background": "transparent",
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "output_format": "png",
+     "prompt": "Highly polished professional logo for a fictional corporation of a science-fiction Mars colonisation board game, designed by a top branding agency. Style: engraved seal / official stamp look, fine guilloche linework like a banknote. Shape: circular badge. Main symbol: an atom. Colors: icy blues and white. Detail: rich, intricate, highly finished details. The ONLY text in the image is the company name \"Hélios Industries\", spelled exactly like this, in clean geometric sans-serif lettering, the name integrated inside the emblem. No other words: no slogan, no tagline, no banner text, no sentence, no numbers. Inspiration only (NEVER write any of these words in the image): the company activity in the game is \"Vous commencez avec 1 M€.\". Transparent background: only the logo itself, isolated, no background color, no backdrop, no square, no card, no mockup, no shadow on a surface, no photo. Centred with a small empty margin.",
+     "quality": "medium",
+     "size": "1024x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/edits",
+    "corps": {
+     "background": "transparent",
+     "image": "(fichier image.png)",
+     "model": "gpt-image-2.6-flare",
+     "n": "1",
+     "output_format": "png",
+     "prompt": "Edit this corporation logo like a professional graphic designer would after client feedback. Keep the same concept and overall style, and apply these requests (they may be written in French): simpler, fewer elements, bolder shapes; sans la fusée. Keep the company name \"Hélios Industries\" spelled exactly like this, and no other text. Transparent background, only the logo itself.",
+     "quality": "medium",
+     "size": "1024x1024"
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "multipart/form-data"
+    },
+    "methode": "POST"
+   }
+  ],
+  "retour": 0,
+  "transparence": {
+   "centre": 255,
+   "coin": 0
+  }
+ }
+}

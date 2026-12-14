@@ -13,7 +13,7 @@
 
 var HZ_LOGO = { x0: 110, y0: 126, x1: 560, y1: 318 };          // place du logo d'une corporation (haut gauche)
 var HZ_BG = { x0: 86, y0: 96, x1: 1042, y1: 742 };              // fond d'une corporation (sous le cadre)
-var HZ_BG_ALPHA = 10;                                           // point 62 : fond presque invisible par défaut
+var HZ_BG_ALPHA = 30;                                           // point 94 (14 décembre) : fond à 30 % par défaut
 var HZ_DEFAULTS = { corporation: 1, corporation_action: 2, corporation_double: 3 };
 var HZ_HOLDER_X = [969, 898, 794, 678];                         // support des badges : 0, 1, 2 ou 3 badges
 var HZ_GAP = 12, HZ_LINE_GAP = 10, HZ_TEXT_GAP = 12;
@@ -208,8 +208,28 @@ function hzMigrate() {
     ids().forEach(function (k) { var o = L(k); if (o && cat(o) === "misc" && src(o) === "effect" && o.y >= p.y - 20 && o.y <= p.y + 60 && o.x >= p.x - 40 && o.x <= p.x + p.width) removeLayer(k); });
   });
 }
+// Point 83 (14 décembre) : texte d'ambiance d'un Prélude ou d'une corporation : toute la largeur utile, la dernière ligne
+// reste en bas ; s'il y a plusieurs lignes, le bloc remonte, puis l'interligne, puis la taille diminuent pour tenir.
+var HZ_FL_BOTTOM = 723;
+function hzFlavorFit() {
+  if (vertical() || !hzFam() || magnetOff()) return false;
+  var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl || fl._frame) return false;
+  var corp = hzFam() === "corporation", top = corp ? 640 : 630;
+  fl.justify = "center"; fl.width = corp ? 760 : 900; fl.x = corp ? 620 : 563;
+  if (!fl._hzH0) fl._hzH0 = Math.max(18, Number(fl.height) || FLAVOR_H);
+  var h = fl._hzH0, ls = 4, n = 1;
+  for (var guard = 0; guard < 40; guard++) {
+    fl.height = h; fl.lineSpace = ls; n = countLines(fl);
+    if (HZ_FL_BOTTOM - (n - 1) * (h + ls) - h * 0.75 >= top) break;
+    if (ls > 0) ls--; else if (h > 18) h--; else break;
+  }
+  fl.y = Math.round(HZ_FL_BOTTOM - (n - 1) * (h + ls));
+  return true;
+}
+E.hzFlavorFit = hzFlavorFit;
 function hzLayoutAll() {
   if (magnetOff() || vertical() || !hzFam()) return;
+  hzFlavorFit();
   hzMigrate();
   hzEnsurePanelTexts();
   hzLayoutZone("body");
@@ -247,7 +267,7 @@ function hzSlots() {
 }
 function hzTopTags() {
   return ids().map(L).filter(function (l) { return l && cat(l) === "tags" && !l._inReq && !l._inVP && !l._hz && inTagZone(l.x + l.width / 2, l.y + l.height / 2); })
-    .sort(function (a, b) { return b.x - a.x; });
+    .sort(function (a, b) { return (b.x + b.width / 2) - (a.x + a.width / 2); });   // point 63 : ordre d'après le centre
 }
 // Les badges du coin se rangent de droite à gauche ; le support s'allonge avec eux (1, 2 ou 3 badges).
 function hzFitTags() {
@@ -261,11 +281,22 @@ function hzFitTags() {
   if (hd && fd && Array.prototype.indexOf.call(hd.parentNode.children, hd) > Array.prototype.indexOf.call(fd.parentNode.children, fd)) fd.parentNode.insertBefore(hd, fd);
 }
 E.hzFitTags = hzFitTags;
+// Point 63 : badge lâché dans le coin : il prend la place visée (gauche, droite ou entre deux badges), les autres se décalent.
+function hzTagTo(l, cx) {
+  delete l._hz; delete l._hzFree; l.width = 110; l.height = 110; l.x = Math.round(cx - 55); l.y = (hzSlots()[0] || { y: 90 }).y;
+  hzFitTags();
+}
 
-// ---------- Images par défaut d'une corporation (fond à 10 % et logo) ----------
-function hzAddImage(url, name, rect, mode, under, cb) {
-  var img = new Image();
+// ---------- Images par défaut d'une corporation (fond à 30 % et logo) ----------
+function hzAddImage(url, name, rect, mode, under, cb, next) {
+  var img = new Image(), seq = E._startSeq;
+  E.hzPending = (E.hzPending || 0) + 1;   // images par défaut en cours de chargement (les tests attendent qu'elles soient posées)
   img.onload = function () {
+    E.hzPending = Math.max(0, E.hzPending - 1);
+    if (seq !== E._startSeq) return;   // la carte a changé pendant le chargement : l'image n'est pas pour la nouvelle carte
+    try { addIt(); } finally { if (next) next(); }
+  };
+  function addIt() {
     var iw = img.naturalWidth, ih = img.naturalHeight, w = rect.x1 - rect.x0, h = rect.y1 - rect.y0;
     var layer = { type: "webFile", iNum: userImageList.length, alpha: 100, sx: 0, sy: 0, swidth: iw, sheight: ih, filename: url, params: "allimages clipimages" };
     if (mode === "cover") {
@@ -286,23 +317,44 @@ function hzAddImage(url, name, rect, mode, under, cb) {
     }
     if (cb) cb(layer);
     drawProject();
-  };
-  img.onerror = function () { console.warn("Image par défaut introuvable :", url); };
+  }
+  img.onerror = function () { E.hzPending = Math.max(0, E.hzPending - 1); console.warn("Image par défaut introuvable :", url); if (next && seq === E._startSeq) next(); };
   img.src = url;
+}
+// Point 90 : icône M€ de départ d'une corporation (zone de départ, M€ positifs) ; « Auto » règle son montant.
+function hzStartMC() {
+  return ids().map(L).filter(function (l) { return l && l.type === "block" && canSmart(l) && src(l) === "megacredit" && hzItem(l) && hzZoneOf(l) === "body" && !(l._sm && (l._sm.neg || l._sm.x)); })[0] || null;
+}
+E.corpStartId = function () { var l = hzStartMC(); return l ? idOf(l) : null; };
+E.setStartMC = function (n) {
+  var l = hzStartMC(); if (!l) return false;
+  ensureSm(l); n = Math.max(1, Math.min(199, Math.round(n)));
+  if ((l._sm.n || 1) === n) return false;
+  l._sm.n = n; reflow(l); hzRefresh(); return true;
+};
+function hzAddStartMC() {
+  var i = Catalogue.numero("misc/megacredit"); if (i < 0 || hzStartMC()) return;
+  deselectAll(); var z0 = E.hzZone; E.hzZone = "body";
+  try { addBlock(i); } finally { E.hzZone = z0; }
+  deselectAll();
 }
 function hzAddDefaults(name) {
   var n = HZ_DEFAULTS[name]; if (!n) return;
+  if (!E._noStartMC) hzAddStartMC();
   var tok = E._hzStartTok = (E._hzStartTok || 0) + 1;
+  // Le fond puis le logo, toujours dans cet ordre (état de la carte reproductible).
   hzAddImage("custom_assets/corporation/fond-" + n + ".jpg", "Fond de la corporation", HZ_BG, "cover", true, function (l) {
     if (tok !== E._hzStartTok) return;
     l.alpha = HZ_BG_ALPHA; l._hzBg = true; l.locked = false;
-  });
-  hzAddImage("custom_assets/corporation/logo-" + n + ".png", "Logo", HZ_LOGO, "contain", false, function (l) {
+  }, function () {
     if (tok !== E._hzStartTok) return;
-    l._hzLogo = true; hzLayoutAll(); try { saveToHistory(); } catch (e) {}
+    hzAddImage("custom_assets/corporation/logo-" + n + ".png", "Logo", HZ_LOGO, "contain", false, function (l) {
+      if (tok !== E._hzStartTok) return;
+      l._hzLogo = true; hzLayoutAll(); try { saveToHistory(); } catch (e) {}
+    });
   });
 }
-// Point 62 : toute nouvelle image de fond d'une corporation arrive à 10 % (on la voit en entier en réglant l'opacité).
+// Point 62 : toute nouvelle image de fond d'une corporation arrive à 30 % (on la voit en entier en réglant l'opacité).
 E.hzAfterAddImage = function (id) {
   var l = L(id); if (!l || hzFam() !== "corporation") return false;
   var img = userImageList[l.iNum]; if (!img || (img.width < 400 && img.height < 400)) return false;
@@ -382,7 +434,8 @@ E.hzAfterAdd = function (id, layer, b, prevSel) {
   if (magnetOff()) return false;
   // Badge : zone des badges (bouton « Zone badge ») ou dans le texte.
   if (c === "tags" && tagMode !== "body" && !(prevSel && (hzItem(prevSel) || isPanel(prevSel) || boxOf(prevSel)))) {
-    if (hzTopTags().length < hzSlots().length + 1) { layer.x = 1200; layer.y = 60; layer.width = 110; layer.height = 110; layer.x = (hzSlots()[0] || { x: 937 }).x; layer.y = (hzSlots()[0] || { y: 90 }).y; hzFitTags(); hzRefresh(); return true; }
+    // Point 67 : 3 badges au plus en haut à droite ; le 4e et les suivants vont dans le corps de la carte.
+    if (hzTopTags().length < hzSlots().length) { var nT = hzTopTags().filter(function (o) { return o !== layer; }).length, sl = hzSlots()[nT] || hzSlots()[0] || { x: 937, y: 90 }; layer.width = 110; layer.height = 110; layer.x = sl.x; layer.y = sl.y; hzFitTags(); hzRefresh(); return true; }
   }
   if (canSmart(layer)) ensureSm(layer);
   // Boîte de production (ou une de ses icônes) sélectionnée : la ressource va dedans.
@@ -425,7 +478,7 @@ E.hzAfterAddProduction = function (id, box) {
 // Élément lâché (depuis la barre de gauche ou déplacé sur la carte) : il rejoint la zone où il tombe, à sa place dans l'ordre.
 function hzSettle(l, x, y) {
   if (!hzItem(l) && !l._hzFree) return false;
-  if (l.type === "block" && cat(l) === "tags" && inTagZone(x, y)) { delete l._hz; hzFitTags(); return true; }
+  if (l.type === "block" && cat(l) === "tags" && inTagZone(x, y) && hzTopTags().filter(function (o) { return o !== l; }).length < hzSlots().length) { hzTagTo(l, x); return true; }
   var p = panelAt(x, y), br = hzBodyRect(), zid = null;
   if (p) zid = uidOf(p);
   else if (x >= br.x0 - 30 && x <= br.x1 + 30 && y >= br.y0 - 40 && y <= br.y1 + 30) zid = "body";
@@ -449,7 +502,7 @@ E.hzAfterDrop = function (id, layer, x, y) {
   if (layer.type === "block" && canSmart(layer)) ensureSm(layer);
   var pb = typeof dropBoxAt === "function" ? dropBoxAt(layer, x, y) : null;
   if (pb && prodAccepts(pb, rowAt(pb, y), layer)) { joinProd(id, pb, rowAt(pb, y)); hzRefresh(); return true; }
-  if (c === "tags" && inTagZone(x, y)) { layer.width = 110; layer.height = 110; hzFitTags(); hzRefresh(); return true; }
+  if (c === "tags" && inTagZone(x, y) && hzTopTags().filter(function (o) { return o !== layer; }).length < hzSlots().length) { hzTagTo(layer, x); hzRefresh(); return true; }
   if (c === "tags") { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
   if (!hzItem(layer)) return false;
   hzSettle(layer, x, y);
@@ -577,16 +630,18 @@ E.hzPanelButtons = function (id, layer) {
   domParams.insertBefore(div, domParams.firstChild);
   return true;
 };
-// Image sélectionnée : curseur d'opacité (le fond d'une corporation arrive à 10 %).
+// Image sélectionnée : curseur d'opacité (le fond d’une corporation arrive à 30 %).
 E.hzAlphaSlider = function (id, layer) {
   if (!isImage(layer)) return false;
   var div = document.createElement("div");
   div.id = "ergo-auto-btns";
-  div.style.cssText = "display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);font:12px Roboto,sans-serif;color:var(--text,#ddd);";
-  var lab = document.createElement("span"); lab.textContent = "Opacité";
-  var rg = document.createElement("input"); rg.type = "range"; rg.min = "0"; rg.max = "100"; rg.step = "1"; rg.id = "hz-alpha"; rg.style.flex = "1";
+  div.style.cssText = "display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);font:12px Roboto,sans-serif;color:var(--text,#ddd);";
+  // Point 85 : libellé, curseur et valeur sur une seule ligne (le libellé ne se replie plus lettre par lettre).
+  var lab = document.createElement("span"); lab.textContent = "Opacité"; lab.style.cssText = "flex:0 0 auto;white-space:nowrap;";
+  var rg = document.createElement("input"); rg.type = "range"; rg.min = "0"; rg.max = "100"; rg.step = "1"; rg.id = "hz-alpha"; rg.style.cssText = "flex:1 1 60px;min-width:60px;";
+  rg.draggable = false;
   var a0 = layer.alpha === undefined ? 100 : Number(layer.alpha); rg.value = String(a0);
-  var val = document.createElement("b"); val.textContent = a0 + " %";
+  var val = document.createElement("b"); val.textContent = a0 + " %"; val.style.cssText = "flex:0 0 auto;white-space:nowrap;min-width:42px;text-align:right;";
   rg.oninput = function (ev) {
     ev.stopPropagation(); layer.alpha = Number(rg.value); val.textContent = rg.value + " %";
     var inp = $("inputalpha"); if (inp) inp.value = rg.value;
@@ -594,9 +649,10 @@ E.hzAlphaSlider = function (id, layer) {
   };
   rg.onchange = function () { saveToHistory(); };
   rg.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+  rg.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
   div.appendChild(lab); div.appendChild(rg); div.appendChild(val);
   if (layer._hzBg) {
-    var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g"; bt.textContent = "10 %"; bt.title = "Opacité d’un fond de corporation par défaut";
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g"; bt.textContent = HZ_BG_ALPHA + " %"; bt.style.cssText = "flex:0 0 auto;white-space:nowrap;"; bt.title = "Opacité d’un fond de corporation par défaut";
     bt.onclick = function (ev) { ev.stopPropagation(); layer.alpha = HZ_BG_ALPHA; rg.value = String(HZ_BG_ALPHA); val.textContent = HZ_BG_ALPHA + " %"; drawProject(); saveToHistory(); };
     div.appendChild(bt);
   }

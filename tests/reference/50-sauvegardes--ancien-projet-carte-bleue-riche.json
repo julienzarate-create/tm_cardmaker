@@ -787,6 +787,11 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "microbe",
+       "animal",
+       "science"
+      ],
       "cost": 9,
       "costId": "dragdropdiv5",
       "engine": {
@@ -837,7 +842,8 @@
       "tags": [
        "microbe",
        "science"
-      ]
+      ],
+      "vpPerRes": true
      }
     },
     "erreur": null,
@@ -1650,6 +1656,11 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "microbe",
+       "animal",
+       "science"
+      ],
       "cost": 9,
       "costId": "dragdropdiv5",
       "engine": {
@@ -1700,7 +1711,8 @@
       "tags": [
        "microbe",
        "science"
-      ]
+      ],
+      "vpPerRes": true
      }
     },
     "erreur": null,

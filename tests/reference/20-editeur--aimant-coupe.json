@@ -162,7 +162,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -470,7 +470,7 @@
       "_autoFull": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
       "_autoText": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
       "_flow": {
-       "key": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)|27|4|Pagella|normal|normal|664",
+       "key": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)|27|4|Pagella|normal|normal|664|0",
        "lines": [
         {
          "by": 699,
@@ -539,7 +539,7 @@
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

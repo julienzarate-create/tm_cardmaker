@@ -67,6 +67,7 @@ function magnetPlace(id, layer, b) {
 }
 E.afterAddBlock = function (id, layer, b) {
   if (E.quiet || !b) return;
+  if (b.putUnder === "icons_extensions") { E.extAfterAdd(id, layer, b); return; }   // points 96 à 98
   if (magnetOff() && vertical() && magnetPlace(id, layer, b)) return;
   var prevSel = selectedLayerId && selectedLayerId !== id ? L(selectedLayerId) : null;
   // Zone active (point 102) : seulement quand rien n'est sélectionné (un élément sélectionné garde la main).
@@ -76,7 +77,8 @@ E.afterAddBlock = function (id, layer, b) {
   if (zn && zn.k === "row" && BLUE_TOP[E.templateName()] && !(b.putUnder === "misc" && (b.src === "arrow" || b.src === "colon" || b.src === "asterisc")) && zoneRowPlace(id, layer, zn)) return;
   if (zn && zn.k === "vp" && canSmart(layer) && vpLayer()) { if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; } }
   if (zn && zn.k === "tags" && b.putUnder === "tags") { var kz = freeTagSlot(id); if (kz >= 0) { putTagInSlot(layer, kz); fixDescription(); return; } }
-  if (zn && zn.k === "body" && b.putUnder === "tags" && tagMode !== "body") {
+  // Point 66 : avec « Zone badge » actif, un clic dans le corps (ou sur une carte neuve) ne détourne plus le badge vers le centre.
+  if (zn && zn.k === "body" && b.putUnder === "tags" && tagMode === "req") {
     layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._appliedPreset = "Small Tag"; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL;
     placeInBody(id); fixDescription(); E.refreshTexts(); return;
   }
@@ -155,7 +157,8 @@ E.afterAddBlock = function (id, layer, b) {
 };
 E.afterAddBlockCore = function (id, layer, b) {
   var c = b.putUnder;
-  if (b.caGradient) { fitGradient(layer); orderGradients(); return; }
+  // Point 95 : le dégradé perso se pose verrouillé (cadenas), calé sur la fenêtre de l'illustration.
+  if (b.caGradient) { fitGradient(layer); layer.locked = true; var gdv = $(id), glk = gdv ? gdv.querySelector(".layer-lock") : null; if (glk) { glk.innerText = "🔒"; glk.title = "Déverrouiller"; } orderGradients(); return; }
   if (c === "requisites" && vertical() && (b.src === "max_big" || b.src === "min_medium")) {
     arrangeReq(); return;
   }
@@ -207,6 +210,7 @@ function clearReq() {
 }
 E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
+  if (cat(layer) === "icons_extensions") return;   // points 96-98 : une icône d'extension lâchée reste là où on la lâche
   if (!vertical() && hzFam() && E.hzAfterDrop(id, layer, x, y)) return;
   // Point 22 (13 décembre) : une icône déposée n'importe où (zone d'image comprise) garde les proportions de son image :
   // les 6 bords d'une tuile hexagonale restent égaux (avant, sur la zone d'image, la tuile restait carrée, donc écrasée).
@@ -237,9 +241,8 @@ E.afterDrop = function (id, layer, x, y) {
     if (c === "VPs") handleVPChange(true);
     // L'icône déposée dans l'encadré est sélectionnée : sa barre ◀ ▶ apparaît tout de suite (point 14).
     if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) {} }, 0); }
-  } else if (c === "tags" && inTagZone(x, y)) {
-    var k = freeTagSlot(id); if (k < 0) k = 0;
-    putTagInSlot(layer, k);
+  } else if (c === "tags" && inTagZone(x, y) && dropTopTag(id, x)) {
+    /* point 63 : rangé à l'endroit du dépôt */
   } else {
     if (c === "tags") {
       // Badge déposé dans le texte : petite taille, là où on le lâche.
@@ -277,6 +280,8 @@ E.iconAt = function (x, y) {
 E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = astTarget(a); return t ? idOf(t) : null; };
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
+  if (E.extAfterMove(id)) return;
+  if (E.vpValueMoved(l)) return;   // point 70
   if (!vertical() && hzFam() && E.hzAfterMove(id)) return;
   if (magnetOff()) { E.hover = null; if (l._auto) l._auto = false; followAsterisks(); return; }
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
@@ -325,7 +330,7 @@ E.afterMove = function (id) {
   } else if (pb) { joinProd(id, pb, rowAt(pb, cy)); perFromDrop(pb, l, r); arrangeProd(pb); }
   else if (boxOf(l)) leaveProd(l);
   else if (canReq(l) && inReqDrop(rb, cx, cy)) putInReq(id);
-  else if (cat(l) === "tags" && inTagZone(cx, cy)) { var k = freeTagSlot(id); if (k >= 0) putTagInSlot(l, k); }
+  else if (cat(l) === "tags" && inTagZone(cx, cy)) dropTopTag(id, cx);
   else if (l._inReq) { l._inReq = false; arrangeReq(); }
   if (cat(l) === "VPs") { E.layoutFlavor(); }
   if (!(typeof resizeHandle !== "undefined" && resizeHandle) && !boxOf(l) && !l._inReq) settleIcon(id);   // point 28
@@ -412,6 +417,7 @@ E.afterGroupMove = function (list) {
 E.afterDelete = function () {
   if (E.quiet) return;
   E.zone = null;
+  extLayout();   // point 97 : les icônes d'extension restantes se décalent
   // Boîte supprimée : ses icônes partent avec elle. Icône supprimée : la boîte se recale.
   var sids = {};
   ids().forEach(function (id) { var b = L(id); if (b && b.type === "production" && b._sid) sids[b._sid] = b; });
@@ -503,6 +509,7 @@ E.onSelect = function (id, layer) {
   domParams.insertBefore(div, domParams.firstChild);
 };
 E.afterStart = function (name) {
+  E._startSeq = (E._startSeq || 0) + 1;   // une nouvelle carte : les images par défaut encore en chargement de l'ancienne sont ignorées
   var base = aLayers.dragdropdiv0; if (base) base._ergoVP = false;
   var r = roles();
   ["description", "flavor", "effect", "title", "cost", "fanmade"].forEach(function (k) { if (r[k]) L(r[k]).role = k; });
@@ -520,6 +527,8 @@ E.afterImport = function () {
 
 // ---------- Changement de modèle : tout se réorganise (point 16) ----------
 E.afterSwap = function (oldTpl, newTpl) {
+  // Point 95 : le dégradé perso suit toujours la nouvelle fenêtre (même aimant coupé ou carte horizontale).
+  fitAllGradients();
   if (magnetOff()) { refreshNames(); return; }
   if (!vertical() || !BODY_TOP[oldTpl] || !BODY_TOP[newTpl]) { refreshNames(); return; }
   var dy = BODY_TOP[newTpl] - BODY_TOP[oldTpl];

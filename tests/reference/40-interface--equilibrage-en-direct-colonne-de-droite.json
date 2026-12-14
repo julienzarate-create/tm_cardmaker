@@ -35,11 +35,11 @@
    "Valeur de la carte",
    "23 M€",
    "CARTES OFFICIELLES PROCHES",
+   "Complexe Physique 12 M€ Base",
    "Remorquage de Comète 23 M€ Base",
-   "Photosynthèse Artificielle 12 M€ Base",
-   "Main d'Œuvre Robotique 9 M€ Base",
-   "Astra Mechanica 7 M€ Promo",
+   "Colonie de Recherche 20 M€ Colonies",
    "Lac Marineris 18 M€ Base",
+   "Photosynthèse Artificielle 12 M€ Base",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
   ],
   "bleueAction": [
@@ -113,10 +113,6 @@
    "Mélange",
    "✨ Proposer 10 textes ≈ 0,020 $",
    "⚡ Proposer 1 texte d’ambiance ≈ 0,008 $",
-   "TEXTES PAR ZONE",
-   "Écris directement dans une zone : le texte reste dans sa zone et la carte se range. « ↺ Auto » remet le texte écrit d’après les icônes.",
-   "Effet immédiat du Prélude auto",
-   "Texte d’ambiance",
    "ILLUSTRATIONS",
    "Clé API OpenAI manquante : ⚙️ Paramètres → Clés API",
    "🎤",
@@ -191,11 +187,11 @@
    "Mettre le prix à 20 M€",
    "→ Équilibre parfait",
    "CARTES OFFICIELLES PROCHES",
+   "Complexe Physique 12 M€ Base",
    "Astra Mechanica 7 M€ Promo",
    "Main d'Œuvre Robotique 9 M€ Base",
    "Photosynthèse Artificielle 12 M€ Base",
-   "Réservoir Souterrain 11 M€ Base",
-   "Conception Spéciale 4 M€ Base",
+   "Traces de Vie 3 M€ Base",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
   ]
  }

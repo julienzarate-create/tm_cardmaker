@@ -77,6 +77,8 @@ var TMCost = {
     return '<span class="tm-cout" title="Estimation du coût de ce clic (ta clé API). Détail dans ⚙️ Paramètres → Dépenses d’API.">≈ ' + TMCost.format(u * (n || 1)) + '</span>';
   }
 };
+// Point 69 (14 décembre) : texte affiché en MAJUSCULES (É, È, À compris) sans toucher au texte saisi.
+function capsText(layer, s) { s = String(s == null ? "" : s); return layer && layer.caps ? s.toLocaleUpperCase("fr-FR") : s; }
 // Remplit les emplacements « ≈ prix » posés dans la page (boutons fixes du HTML).
 TMCost.majBoutons = function () {
   document.querySelectorAll('.tm-cout-slot[data-cout]').forEach(function (el) { el.innerHTML = TMCost.indice(el.getAttribute('data-cout')); });

@@ -13,7 +13,7 @@ var mostRecentFile = {};
 var userImageList  = [];
 var otherBgList    = {};
 var type2FuncList  = {};
-var fontList = { Prototype: "", Pagella: "", times: "" };
+var fontList = { Prototype: "", Pagella: "", times: "", RobotoCondensed: "" };
 var lastAutoSave = "";
 var extraRows = 0;
 var aCanvases = [];
@@ -42,6 +42,8 @@ var MAX_HISTORY = 50;
 
 function saveToHistory() {
   // Point 10 (13 décembre) : coût automatique (case « Auto » de l'onglet Équilibrage) mis à jour avant la photo de l'état.
+  // Point 98 (14 décembre) : icône d'extension automatique (Vénus, Colonies, Turmoil) ajoutée ou retirée avant la photo.
+  if (window.TMErgo && TMErgo.extAuto) { try { if (TMErgo.extAuto() && typeof drawProject === "function") drawProject(); } catch (e) {} }
   if (window.TMAssist && TMAssist.autoCost) { try { if (TMAssist.autoCost() && typeof drawProject === "function") drawProject(); } catch (e) {} }
   if (undoIndex < undoHistory.length - 1) {
     undoHistory = undoHistory.slice(0, undoIndex + 1);

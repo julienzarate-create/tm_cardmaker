@@ -119,7 +119,7 @@
     {
      "calque": {
       "_flow": {
-       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|22|0|Pagella|normal|normal|360",
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|22|0|Pagella|normal|normal|360|0",
        "lines": [
         {
          "by": 981,
@@ -137,9 +137,9 @@
       },
       "_frame": {
        "dy": 0,
-       "h": 36
+       "h": 44
       },
-      "_overflow": true,
+      "_overflow": false,
       "color": "#000000",
       "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
       "font": "Pagella",
@@ -222,7 +222,7 @@
       "color": "#000000",
       "data": "La porte du système jovien",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -400,6 +400,23 @@
     },
     {
      "calque": {
+      "_extAuto": true,
+      "_extOrd": 1,
+      "element": "icons_extensions/16_colony",
+      "height": 38,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 38,
+      "x": 54,
+      "y": 867
+     },
+     "id": "dragdropdiv18",
+     "nom": "Colonie"
+    },
+    {
+     "calque": {
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
@@ -428,7 +445,7 @@
       "x": 82,
       "y": 964
      },
-     "id": "dragdropdiv18",
+     "id": "dragdropdiv19",
      "nom": "Flotteur"
     },
     {
@@ -447,7 +464,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv19",
+     "id": "dragdropdiv20",
      "nom": "Fond PV"
     },
     {
@@ -465,7 +482,7 @@
       "x": 542,
       "y": 836
      },
-     "id": "dragdropdiv20",
+     "id": "dragdropdiv21",
      "nom": "1 PV"
     }
    ],
@@ -484,7 +501,7 @@
       {
        "adj": null,
        "detail": "1 × 5",
-       "id": "dragdropdiv19",
+       "id": "dragdropdiv20",
        "key": "vp",
        "label": "1 PV",
        "manual": false,
@@ -500,7 +517,7 @@
       {
        "adj": null,
        "detail": "2 × 3,5",
-       "id": "dragdropdiv18",
+       "id": "dragdropdiv19",
        "key": "floater",
        "label": "2 flotteurs",
        "manual": false,
@@ -561,6 +578,9 @@
       "Plusieurs actions : la meilleure est comptée."
      ],
      "r": {
+      "cardRes": [
+       "floater"
+      ],
       "cost": 18,
       "costId": "dragdropdiv2",
       "engine": {
@@ -576,13 +596,13 @@
       },
       "items": [
        {
-        "id": "dragdropdiv19",
+        "id": "dragdropdiv20",
         "key": "vp",
         "label": "1 PV",
         "qty": 1
        },
        {
-        "id": "dragdropdiv18",
+        "id": "dragdropdiv19",
         "key": "floater",
         "label": "2 flotteurs",
         "qty": 2

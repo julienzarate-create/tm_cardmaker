@@ -19,10 +19,10 @@
     {
      "calque": {
       "_hzBg": true,
-      "alpha": 10,
+      "alpha": 30,
       "filename": "custom_assets/corporation/fond-1.jpg",
       "height": 646,
-      "iNum": 1,
+      "iNum": 0,
       "locked": false,
       "params": "allimages clipimages",
       "sheight": 1024,
@@ -34,7 +34,7 @@
       "x": 86,
       "y": 96
      },
-     "id": "dragdropdiv18",
+     "id": "dragdropdiv17",
      "nom": "Fond de la corporation"
     },
     {
@@ -419,7 +419,7 @@
       "alpha": 100,
       "filename": "custom_assets/corporation/logo-1.png",
       "height": 192,
-      "iNum": 0,
+      "iNum": 1,
       "params": "allimages clipimages",
       "sheight": 829,
       "swidth": 1000,
@@ -430,14 +430,17 @@
       "x": 219,
       "y": 126
      },
-     "id": "dragdropdiv17",
+     "id": "dragdropdiv18",
      "nom": "Logo"
     }
    ],
    "equilibrage": {
     "calcul": {
+     "actUses": 8,
      "count": 0,
      "ecart": 18,
+     "effUses": 0,
+     "effUsesDef": 8,
      "effectNeeded": 0.875,
      "engineValue": 19.04,
      "gain": 28.125,
@@ -484,6 +487,11 @@
      "loss": 0,
      "mode": "corporation",
      "paid": 39,
+     "range": [
+      57,
+      74
+     ],
+     "rangeAlert": "Hors fourchette : 9 M€ au-dessus du maximum de 74 M€ des corporations officielles.",
      "req": {
       "detail": "",
       "rate": 0
@@ -501,7 +509,7 @@
      "value": 28.125,
      "verdict": [
       "bad",
-      "Corporation trop forte"
+      "Corporation beaucoup trop forte"
      ],
      "vp": 0,
      "vpDef": 5,
@@ -513,7 +521,11 @@
       "cost": 36,
       "costId": null,
       "engine": {
+       "act": 2.38,
        "confident": true,
+       "eff": 0,
+       "effTrig": null,
+       "effUses": 8,
        "gain": 2.38,
        "keys": [
         "greenery"

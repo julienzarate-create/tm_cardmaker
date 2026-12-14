@@ -59,6 +59,7 @@ css.textContent = [
   '.as-img { border: 1px solid var(--border); border-radius: 5px; padding: 3px; background: var(--panel); font-size: 10.5px; }',
   '.as-img img { width: 100%; display: block; border-radius: 3px; cursor: pointer; } .as-img .ph { height: 92px; display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; }',
   '.as-img b { color: var(--gold); }',
+  '.as-logo img, .atl-damier { background-color: #fff; background-image: linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%), linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }',
   '#assist-panel details summary { cursor: pointer; color: var(--muted); font-size: 11.5px; margin: 4px 0; }'
 ].join('\n');
 document.head.appendChild(css);
@@ -125,7 +126,10 @@ function renderBalance(inp) {
   // Session 3, point 86 : le prix se règle ici en direct (le verdict suit à chaque clic).
   // Point 10 (13 décembre) : case « Auto » : le coût imprimé suit le prix conseillé à chaque changement de la carte.
   var b0 = window.aLayers && aLayers.dragdropdiv0, autoOn = !!(b0 && b0._autoCost), canAuto = c.mode === 'project' || c.mode === 'engine';
-  var price = r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.cost != null ? r.cost : 0) + ' M€</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button>' +
+  if (r.kind === 'corporation' && E.corpStartId && E.corpStartId()) canAuto = true;
+  var price = r.kind === 'corporation' && E.corpStartId && E.corpStartId() ? '<div class="as-step as-price">M€ de départ : <button class="as-btn alt" data-start="-1" title="1 M€ de moins">−</button><b>' + (r.cost || 0) + ' M€</b><button class="as-btn alt" data-start="1" title="1 M€ de plus">+</button>' +
+    '<label class="as-auto" title="Cochée : les M€ de départ suivent l’équilibre (65 M€ au total) à chaque ajout d’élément. Elle se décoche si tu changes le montant à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label></div>'
+    : r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.costX ? 'X' : (r.cost != null ? r.cost : 0) + ' M€') + '</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button>' +
     (canAuto ? '<label class="as-auto" title="Cochée : le coût de la carte suit le prix conseillé à chaque ajout d’élément (équilibre parfait). Elle se décoche si tu changes le coût à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label>' : '') + '</div>' : '';
   if (nothing) {
     h += '<div class="eqp-v none">Carte vide</div>' + price;
@@ -157,6 +161,8 @@ function renderBalance(inp) {
       else if (k === 'x') E.balX = Math.max(0, (E.balX || 0) + d);
       else if (k === 'vpv') bal.adj.vp = Math.max(0, Math.min(20, (bal.adj.vp != null ? bal.adj.vp : bal.calc.vpUnit) + d));
       else if (k === 'vpv-reset') delete bal.adj.vp;
+      else if (k === 'eff') bal.adj.eff = Math.max(0, Math.min(40, (bal.adj.eff != null ? bal.adj.eff : bal.calc.effUses || 0) + d));   // point 92
+      else if (k === 'eff-reset') delete bal.adj.eff;
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
       // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…).
       if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
@@ -164,8 +170,15 @@ function renderBalance(inp) {
     };
   });
   box.querySelectorAll('[data-man-del]').forEach(function (b) { b.onclick = function () { TB().manualSet(b.getAttribute('data-man-del'), null); lastSig = ''; tick(); }; });
+  box.querySelectorAll('[data-start]').forEach(function (b) {
+    b.onclick = function () {
+      var b1 = aLayers.dragdropdiv0; if (b1) { b1._autoCost = false; delete b1._autoLast; }   // montant choisi à la main : « Auto » se décoche
+      var cur = bal.input && bal.input.r.cost || 0; if (E.setStartMC(cur + Number(b.getAttribute('data-start')))) { drawProject(); saveToHistory(); }
+      lastSig = ''; tick();
+    };
+  });
   box.querySelectorAll('[data-cost]').forEach(function (b) {
-    b.onclick = function () { var cur = bal.input && bal.input.r.cost != null ? bal.input.r.cost : 0; E.applyCost(Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
+    b.onclick = function () { var ri = bal.input && bal.input.r, cur = ri && ri.costX ? 'X' : ri && ri.cost != null ? ri.cost : 0; E.applyCost(E.costStep ? E.costStep(cur, Number(b.getAttribute('data-cost'))) : Math.min(99, Math.max(0, cur + Number(b.getAttribute('data-cost'))))); lastSig = ''; tick(); };
   });
   var ac = $('as-autocost');
   if (ac) ac.onchange = function () {
@@ -198,7 +211,16 @@ function autoCost() {
   if (autoCost.busy) return false;
   autoCost.busy = true;
   try {
-    var inp = E.balanceInput(), r0 = inp.r; if (!r0.costId || !aLayers[r0.costId]) return false;
+    var inp = E.balanceInput(), r0 = inp.r;
+    // Point 90 (14 décembre) : corporation : « Auto » règle les M€ de départ (icône M€ de la zone de départ) pour viser 65.
+    if (r0.kind === 'corporation') {
+      if (!E.corpStartId || !E.corpStartId()) return false;
+      if (b._autoLast != null && r0.cost !== b._autoLast) { b._autoCost = false; delete b._autoLast; return false; }   // montant changé à la main
+      var cc = calc(prep(inp).r), want = Math.max(1, Math.min(199, Math.round(cc.startAdvice)));
+      b._autoLast = want;
+      return E.setStartMC(want);
+    }
+    if (!r0.costId || !aLayers[r0.costId]) return false;
     if (b._autoLast != null && r0.cost !== b._autoLast) { b._autoCost = false; delete b._autoLast; return false; }   // coût tapé à la main
     var P = prep(inp), c = calc(P.r);
     if (!(c.mode === 'project' || c.mode === 'engine') || c.cost == null || !isFinite(c.cost)) return false;
@@ -393,8 +415,7 @@ function renderWriting() {
     h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : '🔍 Vérifier titre, texte et effets' + cout('verification')) + '</button>';
     if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
   }
-  // Lot B, point 62 : Prélude et corporation : un texte par zone, et le Créateur de logo.
-  h += zonesHtml();
+  // Lot B, point 62 : Créateur de logo (corporations). Point 88 : le bloc « Textes par zone » est supprimé (doublon de la carte).
   h += logoHtml();
   // Illustrations
   h += imagesHtml();
@@ -464,13 +485,15 @@ function stopDictation(msg) {
   if (r) { try { r.stop(); } catch (e) {} }
   var b = micBtn(); if (b) b.classList.remove('on');
   if (msg) wst(msg);
-  dic.k = null;
+  dic.k = null; dic.say = null;
 }
-function dictate(k, btn) {
+// Point 89 : le même micro sert aussi à l'Atelier d'images et à la discussion du logo (opts.onText reçoit le texte dicté).
+function dictate(k, btn, opts) {
+  opts = opts || {};
   var R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) { wst('La dictée n’est pas disponible dans ce navigateur (essaie Chrome ou Edge).', true); return; }
   if (recog) { var same = dic.k === k; stopDictation('Idée notée.'); if (same) return; }
-  dic.k = k; dic.stop = false;
+  dic.k = k; dic.stop = false; dic.say = opts.say || null;
   btn.classList.add('on'); wst('🎤 Je t’écoute… (reclique sur 🎤 pour arrêter ; arrêt tout seul après 5 secondes de silence)');
   function start() {
     var r = new R(); r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; recog = r;
@@ -478,6 +501,7 @@ function dictate(k, btn) {
       armSilence();   // on parle encore : le compte des 5 secondes repart de zéro
       var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
       t = t.trim(); if (!t) return;
+      if (opts.onText) { opts.onText(t); return; }
       W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
       var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) inp.value = W.hint[k];
     };
@@ -495,7 +519,7 @@ function dictate(k, btn) {
   start();
 }
 function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
-function wst(m, err) { var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
+function wst(m, err) { if (dic.say) { dic.say(m, err); return; } var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
 
 // ---------- Appels à Claude ----------
 // Session 5, point 174 : lexique des ressources (« Fighter » = chasseur SPATIAL, pas un chasseur qui chasse).
@@ -764,56 +788,109 @@ function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 :
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
-// ---------- Lot B, point 62 : textes par zone d'une carte horizontale ----------
-function zonesHtml() {
-  var zs = E.hzTextZones ? E.hzTextZones() : []; if (!zs.length) return '';
-  var h = '<div class="as-sec">Textes par zone</div><div class="as-muted">Écris directement dans une zone : le texte reste dans sa zone et la carte se range. « ↺ Auto » remet le texte écrit d’après les icônes.</div>';
-  zs.forEach(function (z) {
-    h += '<div class="as-zone"><b>' + esc(z.label) + '</b>' + (z.auto ? ' <span class="as-chip">auto</span>' : '') +
-      '<textarea class="as-zone-t" data-zone="' + esc(z.id) + '" rows="3">' + esc(z.text) + '</textarea>' +
-      (z.k !== 'flavor' && !z.auto ? '<button class="as-btn alt" data-zone-auto="' + esc(z.id) + '" title="Remettre le texte écrit d’après les icônes de la zone">↺ Auto</button>' : '') + '</div>';
-  });
-  return h;
-}
-function wireZones(box) {
-  box.querySelectorAll('[data-zone]').forEach(function (ta) {
-    ta.onchange = function () { if (E.hzSetZoneText) E.hzSetZoneText(ta.getAttribute('data-zone'), ta.value); renderWritingKeep(); };
-    ta.addEventListener('keydown', function (e) { e.stopPropagation(); });
-  });
-  box.querySelectorAll('[data-zone-auto]').forEach(function (b) { b.onclick = function () { if (E.hzSetZoneText) E.hzSetZoneText(b.getAttribute('data-zone-auto'), null, true); renderWritingKeep(); }; });
-}
 // ---------- Lot B, point 62 : Créateur de logo (corporations) ----------
-// Logo plat et entièrement opaque (pas de transparence), dessiné par OpenAI, posé à la place du logo de la carte.
+// Points 84, 86, 87 et 93 : logo très fini sur FOND TRANSPARENT (PNG transparent demandé à OpenAI ; détourage
+// automatique seulement en secours), seul texte possible = le nom de la corporation, et à chaque série des univers
+// de graphistes RADICALEMENT différents (style, forme, symbole, palette, police tirés sans répéter les précédents).
 var LOGO = { items: [], busy: false, name: '', withName: true };
+var LS_LOGO_USED = 'tm_logo_deja_vus';
+// [libellé, consigne en anglais, (vrai = seulement avec le nom écrit)]
+var LOGO_CAT = {
+  style: ['Style', [
+    ['Emblème héraldique', 'heraldic crest emblem reinvented for a space-age company: symmetric, noble, finely engraved details'],
+    ['Minimaliste géométrique', 'minimalist geometric mark built from a few perfect circles, lines and triangles, Swiss modernist precision'],
+    ['Rétro-futuriste', 'retro-futurist 1960s space-age logo: streamlined curves, chrome accents, atomic-age optimism'],
+    ['Industriel', 'heavy industrial logo: stencil and riveted-metal feel, bold blocky forms, engineering corporation'],
+    ['Organique', 'organic biotech logo: flowing natural curves, leaf, cell and water forms'],
+    ['Monogramme typographique', 'typographic monogram built from the initials of the company name, interlocking letters', true],
+    ['Écusson de mission spatiale', 'space mission patch insignia: embroidered patch look, circular border, stars and orbit lines'],
+    ['Néon', 'neon glow logo: luminous colored tubes, cyberpunk night vibe'],
+    ['Relief métallique', 'polished metallic 3D badge with bevels, reflections and a premium finish'],
+    ['Scientifique', 'scientific diagram logo: orbit paths, atom and molecule lines, precise thin strokes'],
+    ['Art déco', 'art deco logo: sunburst rays, elegant symmetry, thin gold lines'],
+    ['Constructiviste', 'constructivist poster emblem: bold diagonal dynamic shapes, strong flat colors'],
+    ['Plat moderne', 'modern flat vector logo: bold simple shapes, a few solid colors, crisp edges'],
+    ['Sceau gravé', 'engraved seal / official stamp look, fine guilloche linework like a banknote'],
+    ['Espace négatif', 'clever negative-space logo: a second hidden shape appears in the empty space'],
+    ['Pictogramme', 'bold pictogram logo: one strong iconic symbol, thick outlines, readable at tiny size']
+  ]],
+  shape: ['Forme', [
+    ['Rond', 'circular badge'], ['Écusson', 'shield shape'], ['Hexagone', 'hexagonal shape'], ['Losange', 'diamond shape'],
+    ['Triangle', 'triangular shape'], ['Anneau orbital', 'symbol surrounded by an orbital ring'], ['Étoile', 'star-shaped badge'], ['Sans cadre', 'free-standing symbol with no frame around it']
+  ]],
+  symbol: ['Symbole', [
+    ['Planète', 'a planet'], ['Fusée', 'a rocket'], ['Dôme', 'a habitat dome'], ['Plante', 'a sprouting plant'], ['Engrenage', 'a gear'],
+    ['Atome', 'an atom'], ['Cristal', 'a mineral crystal'], ['Goutte d’eau', 'a water drop'], ['Soleil', 'a sun'], ['Satellite', 'a satellite'],
+    ['Éclair', 'a lightning bolt'], ['Montagne', 'a mountain'], ['ADN', 'a DNA helix'], ['Astéroïde', 'an asteroid'], ['Aile', 'a stylised wing'], ['Flamme', 'a flame']
+  ]],
+  palette: ['Palette', [
+    ['Orange Mars', 'rusty Martian orange and deep red'], ['Bleu glacier', 'icy blues and white'], ['Vert biotech', 'fresh greens and teal'],
+    ['Monochrome', 'a single dark color (monochrome)'], ['Noir et or', 'high-contrast black and gold'], ['Violet néon', 'neon violet and magenta'],
+    ['Rouge et blanc', 'bold red and white'], ['Turquoise et corail', 'turquoise and coral'], ['Acier', 'steel grey and electric blue']
+  ]],
+  detail: ['Détail', [['Épuré', 'very clean, minimal details'], ['Normal', 'balanced level of detail'], ['Très détaillé', 'rich, intricate, highly finished details']]],
+  font: ['Police du nom', [['Géométrique', 'clean geometric sans-serif lettering'], ['Avec empattement', 'classic elegant serif lettering'], ['Condensée industrielle', 'condensed industrial lettering'], ['Futuriste', 'rounded futuristic lettering'], ['Gravée', 'engraved capital lettering']]],
+  namePos: ['Position du nom', [['Dessous', 'the name placed under the symbol'], ['Dessus', 'the name placed above the symbol'], ['À droite', 'the name placed to the right of the symbol'], ['En arc', 'the name curved in an arc around the symbol'], ['Intégré', 'the name integrated inside the emblem']]]
+};
+var LOGO_KEYS = ['style', 'shape', 'symbol', 'palette', 'detail', 'font', 'namePos'];
+// Tirage sans répéter ce qui a déjà été montré (mémorisé dans le navigateur) ; la liste repart à zéro quand tout a été vu.
+function logoDraw(n, withName, fixe) {
+  var used = jget(LS_LOGO_USED, {}), out = [];
+  for (var i = 0; i < n; i++) {
+    var p = {};
+    LOGO_KEYS.forEach(function (k) {
+      if (fixe && fixe[k] != null) { p[k] = fixe[k]; return; }
+      var all = LOGO_CAT[k][1].map(function (o, j) { return j; }).filter(function (j) { return withName || !LOGO_CAT[k][1][j][2]; });
+      var seen = used[k] || [], taken = out.map(function (q) { return q[k]; });
+      var pool = all.filter(function (j) { return seen.indexOf(j) < 0 && taken.indexOf(j) < 0; });
+      if (!pool.length) { seen = []; pool = all.filter(function (j) { return taken.indexOf(j) < 0; }); if (!pool.length) pool = all; }
+      p[k] = pool[Math.floor(Math.random() * pool.length)];
+      seen.push(p[k]); used[k] = seen;
+    });
+    out.push(p);
+  }
+  lsSet(LS_LOGO_USED, JSON.stringify(used));
+  return out;
+}
+function logoLib(p) { return [LOGO_CAT.style[1][p.style][0], LOGO_CAT.shape[1][p.shape][0].toLowerCase(), LOGO_CAT.symbol[1][p.symbol][0].toLowerCase(), LOGO_CAT.palette[1][p.palette][0].toLowerCase()].join(' · '); }
+// Point 86 : les effets ne servent QUE d'inspiration ; le seul texte possible est le nom.
+function logoInspiration(ct) {
+  var act = [ct.description].concat(ct.effects || []).filter(Boolean).join(' ').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260);
+  return act ? 'Inspiration only (NEVER write any of these words in the image): the company activity in the game is "' + act + '". ' : '';
+}
+function logoPrompt(name, withName, ct, p, extra) {
+  var c = LOGO_CAT;
+  return 'Highly polished professional logo for a fictional corporation of a science-fiction Mars colonisation board game, designed by a top branding agency. ' +
+    'Style: ' + c.style[1][p.style][1] + '. Shape: ' + c.shape[1][p.shape][1] + '. Main symbol: ' + c.symbol[1][p.symbol][1] + '. Colors: ' + c.palette[1][p.palette][1] + '. Detail: ' + c.detail[1][p.detail][1] + '. ' +
+    (withName && name ? 'The ONLY text in the image is the company name "' + name + '", spelled exactly like this, in ' + c.font[1][p.font][1] + ', ' + c.namePos[1][p.namePos][1] + '. No other words: no slogan, no tagline, no banner text, no sentence, no numbers. '
+      : 'Absolutely no text: no letters, no words, no numbers. ') +
+    logoInspiration(ct) + (extra ? extra + ' ' : '') +
+    'Transparent background: only the logo itself, isolated, no background color, no backdrop, no square, no card, no mockup, no shadow on a surface, no photo. Centred with a small empty margin.';
+}
 function logoHtml() {
   if (!/^corporation/.test(E.templateName() || '')) return '';
   var key = lsGet(LS_OAI);
-  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo plat, entièrement opaque (sans transparence), posé à la place du logo de la carte. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler).</div>';
+  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ✏️ Peaufiner = l’Atelier, pour le retravailler.</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += '<input id="as-logo-name" class="as-input" style="width:100%;box-sizing:border-box;margin:4px 0;" placeholder="Nom de la corporation (sinon : le titre de la carte)" value="' + esc(LOGO.name) + '">';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
-  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>🏷️ Créer 2 logos' + coutImg(2, false) + '</button>';
+  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>🏷️ ' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
-    return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') + '</div>';
+    return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
+      (it.p ? '<span class="as-muted">' + esc(logoLib(it.p)) + '</span>' : '') +
+      (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">✏️ Peaufiner</button>' : '') + '</div>';
   }).join('') + '</div>';
   return h;
 }
-function logoPrompt(name, withName, ct, k) {
-  var act = [ct.description].concat(ct.effects || []).filter(Boolean).join(' ').slice(0, 300);
-  return 'Flat vector emblem logo for a fictional corporation of a science-fiction Mars colonisation board game' +
-    (withName && name ? ', with the company name "' + name + '" written clearly and correctly spelled in bold capital letters as part of the logo' : ', with no text and no letters') + '. ' +
-    (act ? 'The company activity (in French): ' + act + '. ' : '') +
-    'Flat design, bold simple shapes, a few solid colours, crisp edges, readable at small size. ' +
-    'Fully opaque image: the emblem sits on a plain solid background colour that fills the whole image (no transparency, no checkerboard, no white margins). ' +
-    'Centred, no mockup, no photo, no 3D render.' + (k ? ' Variation ' + (k + 1) + ': a clearly different emblem shape and colour scheme.' : '');
-}
+function logoName() { var ct = E.cardTexts(); return LOGO.name || ct.title || ''; }
 function createLogos() {
   var key = lsGet(LS_OAI); if (!key || LOGO.busy) return;
-  var ct = E.cardTexts(), nm = LOGO.name || ct.title || '';
-  LOGO.busy = true; LOGO.items = [{ url: null, err: '' }, { url: null, err: '' }];
+  var ct = E.cardTexts(), nm = logoName(), picks = logoDraw(2, LOGO.withName && !!nm);
+  LOGO.busy = true; LOGO.items = picks.map(function (p) { return { url: null, err: '', p: p }; });
   renderWritingKeep(); wst('OpenAI dessine 2 logos (20 à 60 secondes)…');
-  Promise.all(LOGO.items.map(function (it, k) {
-    return drawOne(key, logoPrompt(nm, LOGO.withName, ct, k), '1024x1024').then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+  Promise.all(LOGO.items.map(function (it) {
+    it.prompt = logoPrompt(nm, LOGO.withName, ct, it.p); it.fr = logoLib(it.p); it.logo = true; it.withName = LOGO.withName; it.name = nm;
+    return drawOne(key, it.prompt, '1024x1024', { transparent: true }).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
   })).then(function () {
     LOGO.busy = false; renderWritingKeep();
     var bad = LOGO.items.filter(function (x) { return !x.url; });
@@ -836,9 +913,45 @@ function wireLogo(box) {
   var tx = $('as-logo-txt'); if (tx) tx.onchange = function () { LOGO.withName = tx.checked; };
   var go = $('as-logo-go'); if (go) go.onclick = createLogos;
   box.querySelectorAll('[data-logo]').forEach(function (im) { im.onclick = function () { useLogo(LOGO.items[Number(im.getAttribute('data-logo'))]); }; });
+  box.querySelectorAll('[data-logo-ref]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(LOGO.items[Number(b.getAttribute('data-logo-ref'))], 'logo'); }; });
+}
+// Point 84 (secours) : si le modèle a rendu un fond plein, on le retire en partant des bords (couleur du fond ± tolérance).
+function detourer(url) {
+  return new Promise(function (ok) {
+    var im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+        var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+        var d = x.getImageData(0, 0, w, h), a = d.data;
+        function px(i, j) { return (j * w + i) * 4; }
+        var corners = [px(0, 0), px(w - 1, 0), px(0, h - 1), px(w - 1, h - 1)];
+        if (corners.every(function (k) { return a[k + 3] < 20; })) { ok(url); return; }   // déjà transparent
+        var r = 0, g = 0, b = 0, n = 0;
+        for (var i = 0; i < w; i += 8) [px(i, 0), px(i, h - 1)].forEach(function (k) { r += a[k]; g += a[k + 1]; b += a[k + 2]; n++; });
+        for (var j = 0; j < h; j += 8) [px(0, j), px(w - 1, j)].forEach(function (k) { r += a[k]; g += a[k + 1]; b += a[k + 2]; n++; });
+        r /= n; g /= n; b /= n;
+        var T = 46, T2 = 80, seen = new Uint8Array(w * h), st = [];
+        function dist(k) { var dr = a[k] - r, dg = a[k + 1] - g, db = a[k + 2] - b; return Math.sqrt(dr * dr + dg * dg + db * db); }
+        function push(i, j) { var q = j * w + i; if (seen[q]) return; seen[q] = 1; if (dist(q * 4) < T) st.push(q); else seen[q] = 2; }
+        for (i = 0; i < w; i++) { push(i, 0); push(i, h - 1); }
+        for (j = 0; j < h; j++) { push(0, j); push(w - 1, j); }
+        while (st.length) {
+          var q = st.pop(), qi = q % w, qj = (q - qi) / w; a[q * 4 + 3] = 0;
+          if (qi > 0) push(qi - 1, qj); if (qi < w - 1) push(qi + 1, qj); if (qj > 0) push(qi, qj - 1); if (qj < h - 1) push(qi, qj + 1);
+        }
+        // Bord adouci : les pixels du contour proches de la couleur du fond deviennent semi-transparents.
+        for (q = 0; q < w * h; q++) if (seen[q] === 2) { var dd = dist(q * 4); if (dd < T2) a[q * 4 + 3] = Math.round(a[q * 4 + 3] * (dd - T) / (T2 - T)); }
+        x.putImageData(d, 0, 0);
+        ok(c.toDataURL('image/png'));
+      } catch (e) { ok(url); }
+    };
+    im.onerror = function () { ok(url); };
+    im.src = url;
+  });
 }
 function wireImages(box) {
-  wireZones(box); wireLogo(box);
+  wireLogo(box);
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true, 4); };
   var n1 = $('as-img-one'); if (n1) n1.onclick = function () { images(true, 1); };
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false, IMG_LAST_N); };
@@ -928,16 +1041,20 @@ function ideas(ct, styles) {
     return l.slice(0, nb);
   });
 }
-function drawOne(key, prompt, size) {
-  var model = oaiModel(), q = oaiQuality();
+// Point 84 : opts.transparent = PNG à fond transparent demandé à OpenAI (background « transparent ») ; si le modèle
+// refuse ce réglage, on redemande sans, puis le fond est retiré par détourage automatique (secours).
+function drawOne(key, prompt, size, opts) {
+  var model = oaiModel(), q = oaiQuality(), tr = !!(opts && opts.transparent);
   function go(withQ) {
     var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
     if (withQ) body.quality = q;
+    if (tr) { body.background = 'transparent'; body.output_format = 'png'; }
     return fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { res: res, d: d }; }); });
   }
   return go(true).then(function (r) {
     if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) return go(false);
+    if (!r.res.ok && r.res.status === 400 && tr && /background|output_format|transparen/i.test(JSON.stringify(r.d))) { tr = false; return go(true); }
     return r;
   }).then(function (r) {
     if (!r.res.ok) {
@@ -949,9 +1066,9 @@ function drawOne(key, prompt, size) {
     }
     var d0 = (r.d.data || [])[0] || {};
     if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne() || TMCost.DEFAUT.images);
-    if (d0.b64_json) return 'data:image/png;base64,' + d0.b64_json;
-    if (d0.url) return d0.url;
-    throw new Error('réponse sans image');
+    var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
+    if (!u) throw new Error('réponse sans image');
+    return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
@@ -1163,7 +1280,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { STYLES: STYLES, ART_RULES: ART_RULES, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, ART_RULES: ART_RULES, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN };
 window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

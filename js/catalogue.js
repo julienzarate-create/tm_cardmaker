@@ -32,7 +32,7 @@
 //
 // L'ordre des fiches est l'ordre des boutons dans chaque rubrique de la barre de gauche.
 // Sous-dossiers ouverts par un bouton texte (session 7, points 237, 242, 243) : clé du dossier -> rubrique de la barre de gauche.
-var DOSSIERS_TEXTE = { res_special: "resources", tags_special: "tags", colonies: "extensions", turmoil: "extensions", ext_officielles: "icons_extensions" };
+var DOSSIERS_TEXTE = { res_special: "resources", tags_special: "tags", colonies: "extensions", turmoil: "extensions", ext_autres: "icons_extensions" };
 var CATALOGUE = [
   // ---------- MODÈLES DE CARTE ----------
   {putUnder:"templates", src:"green_normal", fr:"Carte Verte"},
@@ -85,7 +85,7 @@ var CATALOGUE = [
   {putUnder:"resources", src:"power", fr:"Énergie", ia:"énergie (éclair violet)", mot:["énergie", "énergies"], prod:"d’énergie", fem:1, bareme:"energy", otherbg:"res_otherbg"},
   {putUnder:"resources", src:"heat", fr:"Chaleur", ia:"chaleur", mot:["chaleur", "chaleurs"], prod:"de chaleur", fem:1, bareme:"heat", otherbg:"res_otherbg"},
   {putUnder:"resources", src:"TR", fr:"NT", ia:"NT", mot:["NT", "NT"], bareme:"tr", otherbg:"res_otherbg"},
-  {putUnder:"resources", src:"card", fr:"Carte", ia:"carte", mot:["carte", "cartes"], fem:1, bareme:"card", otherbg:"res_otherbg", folderOwner:"card_types"},
+  {putUnder:"resources", src:"card", fr:"Carte", ia:"carte", mot:["carte", "cartes"], fem:1, bareme:"card", otherbg:"res_otherbg"},
   {putUnder:"resources", src:"animal", fr:"Animal", ia:"ressource animal (patte)", mot:["animal", "animaux"], surCarte:1, bareme:"animal", otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"microbe", fr:"Microbe", ia:"ressource microbe", mot:["microbe", "microbes"], surCarte:1, bareme:"microbe", otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"floater", fr:"Flotteur", ia:"ressource flotteur", mot:["flotteur", "flotteurs"], surCarte:1, bareme:"floater", otherbg:"res_otherbg", coin:1},
@@ -125,8 +125,6 @@ var CATALOGUE = [
   {putUnder:"resources", src:"one", fr:"Un", ia:"carré blanc avec un « 1 » noir", mot:["ressource « 1 »", "ressources « 1 »"], fem:1, otherbg:"res_otherbg", folder:"res_special"},
   {putUnder:"resources", src:"policy", fr:"Politique", ia:"plaque Politique (Turmoil : plaque grise biseautée)", mot:["politique", "politiques"], fem:1, otherbg:"res_otherbg", folder:"res_special", defW:135, defH:92},
   {putUnder:"resources", src:"handicap", fr:"Handicap", ia:"handicap (icône NT avec une pièce orange « 1 » devant)", mot:["handicap", "handicaps"], otherbg:"res_otherbg", folder:"res_special", defW:108, defH:92},
-  {putUnder:"resources", src:"card_corp", fr:"Carte Corporation", mot:["carte Corporation", "cartes Corporation"], fem:1, bareme:"corp_card", ia:"carte Corporation (mini-carte avec Mars et la Terre)", otherbg:"res_otherbg", folder:"card_types", defW:125, defH:92},
-  {putUnder:"resources", src:"card_prelude", fr:"Carte Prélude", mot:["carte Prélude", "cartes Prélude"], fem:1, bareme:"prelude_card", ia:"carte Prélude (mini-carte avec un dôme sur Mars)", otherbg:"res_otherbg", folder:"card_types", defW:126, defH:92},
   {putUnder:"resources", src:"other_player_background", text:"res_otherbg", hidden:true},
 
   // ---------- TUILES ----------
@@ -198,6 +196,9 @@ var CATALOGUE = [
   {putUnder:"misc", src:"influence", fr:"Influence", folder:"turmoil"},
   {putUnder:"misc", src:"party_leader", fr:"Chef de parti", req:1, qte:1, folder:"turmoil"},
   {putUnder:"misc", src:"corp_tag_holder", fr:"Support badge"},
+  // Point 77 (14 décembre) : cartes Corporation et Prélude rangées dans Divers (le sous-dossier « Carte » de Ressources disparaît).
+  {putUnder:"resources", src:"card_corp", fr:"Carte Corporation", mot:["carte Corporation", "cartes Corporation"], fem:1, bareme:"corp_card", ia:"carte Corporation (mini-carte avec Mars et la Terre)", otherbg:"res_otherbg", menuSection:"misc", defW:125, defH:92},
+  {putUnder:"resources", src:"card_prelude", fr:"Carte Prélude", mot:["carte Prélude", "cartes Prélude"], fem:1, bareme:"prelude_card", ia:"carte Prélude (mini-carte avec un dôme sur Mars)", otherbg:"res_otherbg", menuSection:"misc", defW:126, defH:92},
   {putUnder:"misc", src:"effect", fr:"Effet (fond)"},
   {putUnder:"misc", src:"plus_minus", fr:"Plus ou moins", ia:"symbole ± (plus ou moins), suivi de son chiffre", qte:1, defW:44, defH:55},
   {putUnder:"misc", src:"milestone", fr:"Objectif", bareme:"milestone", ia:"Objectif (médaille dorée sur une barre, avec « TM »)", defW:230, defH:93},
@@ -205,7 +206,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"swap_arrows", fr:"Échange", bareme:"card_swap", ia:"deux flèches rouges courbes d’échange", defW:96, defH:80},
   {putUnder:"misc", src:"equals", fr:"Égal", ia:"signe égal « = »", defW:46, defH:30},
   {putUnder:"misc", src:"or", fr:"OU", ia:"mot « OU » entre deux lignes ou deux icônes", defW:61, defH:38},
-  {putUnder:"misc", src:"steal", fr:"Volez", mot:["vol","vols"], ia:"mot « VOLEZ » en lettres noires avant un montant (voler des ressources à un autre joueur)", defW:152, defH:40},
+  {putUnder:"misc", src:"steal", fr:"Volez", mot:["vol","vols"], ia:"mot « VOLEZ » en lettres noires avant un montant (voler des ressources à un autre joueur)", defW:272, defH:72},   // point 78 : l’ancien rendu à 179 % devient la taille native (100 %)
   {putUnder:"misc", src:"award", fr:"Récompense", bareme:"award", ia:"plaque orange « RÉCOMPENSE » (financer une récompense)", defW:190, defH:46},
   {putUnder:"misc", src:"standard_projects", fr:"Projets standards", ia:"pastille orange arrondie « PROJETS STANDARDS » (déclencheur : après avoir payé un projet standard)", seul:1, defW:176, defH:82},
   {putUnder:"misc", src:"generation", fr:"Génération", ia:"pastille orange arrondie « Génération » ou « Gen N » (à chaque génération / à la génération N)", qte:1, req:1, defW:210, defH:70},
@@ -255,50 +256,44 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube Argent", caW:100, caH:100, folder:"cubes"},
 
   // ---------- ICÔNES D’EXTENSION ----------
+  // Point 97 (14 décembre) : toujours visibles = Base, Prélude, Colonies, Vénus, Turmoil (variantes côte à côte) ;
+  // tout le reste derrière le bouton « Autres extensions ». Les doublons « officiels » ont été retirés (ANCIENNES_CLES).
   {putUnder:"icons_extensions", src:"1A", text:"Base"},
   {putUnder:"icons_extensions", src:"2prelude", text:"Prélude"},
-  {putUnder:"icons_extensions", src:"3T", text:"Turmoil"},
-  {putUnder:"icons_extensions", src:"4N", text:"Némésis"},
-  {putUnder:"icons_extensions", src:"5_Venus", text:"Vénus"},
-  {putUnder:"icons_extensions", src:"6_violette", text:"Violette"},
-  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2"},
-  {putUnder:"icons_extensions", src:"8_corpera", text:"Corp Era"},
-  {putUnder:"icons_extensions", src:"9_moon", text:"Moon"},
-  {putUnder:"icons_extensions", src:"10_H", text:"Hydrogène"},
-  {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia"},
-  {putUnder:"icons_extensions", src:"12_O", text:"Oxygène"},
-  {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire"},
-  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3"},
-  {putUnder:"icons_extensions", src:"15_violet2", text:"Violet 2"},
+  {putUnder:"icons_extensions", src:"off_prelude2", text:"Prélude 2"},
   {putUnder:"icons_extensions", src:"16_colony", text:"Colonie"},
-  {putUnder:"icons_extensions", src:"17_ares ", text:"Arès"},
-  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus"},
   {putUnder:"icons_extensions", src:"19_colony2", text:"Colonie 2"},
+  {putUnder:"icons_extensions", src:"5_Venus", text:"Vénus"},
+  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2"},
+  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3"},
+  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus"},
+  {putUnder:"icons_extensions", src:"3T", text:"Turmoil"},
   {putUnder:"icons_extensions", src:"20_turmoil", text:"Turmoil 2"},
-  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1055, w:40}},
-  {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter"},
-  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}},
-  // Session 6, point 209 : ancien « Promo Marker » des assets perso (même taille, même place).
-  {putUnder:"icons_extensions", src:"promo", text:"Promo", extPos:{x:56, y:869, w:35}},
-  // Session 8, point 249 : les 18 icônes d’extension du jeu en ligne officiel, rangées dans le sous-dossier « Officielles ».
-  {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_ares", text:"Arès (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_ceo", text:"PDG (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_colonies", text:"Colonies (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_community", text:"Communauté (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_corporateEra", text:"Ère des corporations (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_deltaProject", text:"Delta Project (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_escapeVelocity", text:"Vitesse de libération (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_extras", text:"Extras (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_pathfinders", text:"Pathfinders (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_prelude", text:"Prélude (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_prelude2", text:"Prélude 2 (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_promo", text:"Promo (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_starwars", text:"Star Wars (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_themoon", text:"La Lune (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_turmoil", text:"Turmoil (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_underworld", text:"Underworld (officielle)", folder:"ext_officielles"},
-  {putUnder:"icons_extensions", src:"off_venus", text:"Vénus (officielle)", folder:"ext_officielles"}
+  {putUnder:"icons_extensions", src:"promo", text:"Promo", extPos:{x:56, y:869, w:35}, folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"4N", text:"Némésis", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"8_corpera", text:"Corp Era", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"9_moon", text:"Moon", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_themoon", text:"La Lune (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"17_ares ", text:"Arès", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_ares", text:"Arès (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"6_violette", text:"Violette", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"15_violet2", text:"Violet 2", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"10_H", text:"Hydrogène", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"12_O", text:"Oxygène", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1030, w:40}, folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}, folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_ceo", text:"PDG (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_community", text:"Communauté (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_deltaProject", text:"Delta Project (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_escapeVelocity", text:"Vitesse de libération (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_extras", text:"Extras (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_pathfinders", text:"Pathfinders (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_starwars", text:"Star Wars (officielle)", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"off_underworld", text:"Underworld (officielle)", folder:"ext_autres"}
 ];
 
 // ---------- Lecture du catalogue ----------
@@ -339,7 +334,10 @@ var Catalogue = (function () {
 
 // ---------- Compatibilité avec les anciens projets ----------
 // Clé renommée → nouvelle clé. Ex. : "resources/data": "resources/donnee".
-var ANCIENNES_CLES = { "custom_assets/1_promo_marker": "icons_extensions/promo" };
+var ANCIENNES_CLES = { "custom_assets/1_promo_marker": "icons_extensions/promo",
+  // Point 97 (14 décembre) : doublons « officiels » retirés, remplacés par l'icône équivalente.
+  "icons_extensions/off_promo": "icons_extensions/promo", "icons_extensions/off_turmoil": "icons_extensions/20_turmoil", "icons_extensions/off_venus": "icons_extensions/14_venus3",
+  "icons_extensions/off_prelude": "icons_extensions/2prelude", "icons_extensions/off_colonies": "icons_extensions/16_colony", "icons_extensions/off_corporateEra": "icons_extensions/8_corpera" };
 // Jusqu'en décembre 2026, les projets enregistraient chaque élément par son numéro dans la liste de l'époque.
 // Cette liste figée (numéro → clé) permet de rouvrir ces projets. NE JAMAIS LA MODIFIER, ne rien y ajouter.
 var ANCIENS_NUMEROS = [

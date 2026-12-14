@@ -184,7 +184,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 982
+      "y": 981
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -194,7 +194,7 @@
       "color": "#000000",
       "data": "Votre emprise sur le marché du titane se resserre",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -206,7 +206,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1007
+      "y": 1006
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

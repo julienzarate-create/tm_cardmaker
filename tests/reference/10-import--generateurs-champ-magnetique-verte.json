@@ -120,7 +120,7 @@
     {
      "calque": {
       "_flow": {
-       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|22|0|Pagella|normal|normal|664",
+       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|22|0|Pagella|normal|normal|664|0",
        "lines": [
         {
          "by": 953,
@@ -137,7 +137,7 @@
        "y0": 953
       },
       "_frame": {
-       "dy": -56,
+       "dy": -49,
        "h": 90
       },
       "_overflow": true,
@@ -174,7 +174,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 982
+      "y": 981
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -184,7 +184,7 @@
       "color": "#000000",
       "data": "Un champ magnétique protège les organismes des radiations cosmiques",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -196,7 +196,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1007
+      "y": 1006
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

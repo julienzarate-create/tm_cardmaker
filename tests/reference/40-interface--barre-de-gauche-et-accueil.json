@@ -414,42 +414,7 @@
    [
     "resources",
     "a#image:resources/card.sb-icon",
-    "Carte +2",
-    "",
-    ""
-   ],
-   [
-    "resources",
-    "span#sbsub-card_types.sb-sub-btn",
-    "+2",
-    "Types de cartes",
-    ""
-   ],
-   [
-    "resources",
-    "div#sbfolder-card_types.sb-folder",
-    "Types de cartesCarte CorporationCarte Prélude",
-    "",
-    "caché"
-   ],
-   [
-    "sbfolder-card_types",
-    "div.sb-folder-title",
-    "Types de cartes",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-card_types",
-    "a#image:resources/card_corp.sb-icon",
-    "Carte Corporation",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-card_types",
-    "a#image:resources/card_prelude.sb-icon",
-    "Carte Prélude",
+    "Carte",
     "",
     ""
    ],
@@ -758,6 +723,20 @@
     "misc",
     "a#image:misc/corp_tag_holder.sb-icon",
     "Support badge",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:resources/card_corp.sb-icon",
+    "Carte Corporation",
+    "",
+    ""
+   ],
+   [
+    "misc",
+    "a#image:resources/card_prelude.sb-icon",
+    "Carte Prélude",
     "",
     ""
    ],
@@ -1673,92 +1652,8 @@
    ],
    [
     "icons_extensions",
-    "a#image:icons_extensions/3T.sb-icon",
-    "Turmoil",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/4N.sb-icon",
-    "Némésis",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/5_Venus.sb-icon",
-    "Vénus",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/6_violette.sb-icon",
-    "Violette",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/7_venus 2.sb-icon",
-    "Vénus 2",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/8_corpera.sb-icon",
-    "Corp Era",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/9_moon.sb-icon",
-    "Moon",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/10_H.sb-icon",
-    "Hydrogène",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/11_silesia.sb-icon",
-    "Silésia",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/12_O.sb-icon",
-    "Oxygène",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/13_nuclear.sb-icon",
-    "Nucléaire",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/14_venus3.sb-icon",
-    "Vénus 3",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "a#image:icons_extensions/15_violet2.sb-icon",
-    "Violet 2",
+    "a#image:icons_extensions/off_prelude2.sb-icon",
+    "Prélude 2",
     "",
     ""
    ],
@@ -1771,8 +1666,29 @@
    ],
    [
     "icons_extensions",
-    "a#image:icons_extensions/17_ares .sb-icon",
-    "Arès",
+    "a#image:icons_extensions/19_colony2.sb-icon",
+    "Colonie 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/5_Venus.sb-icon",
+    "Vénus",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/7_venus 2.sb-icon",
+    "Vénus 2",
+    "",
+    ""
+   ],
+   [
+    "icons_extensions",
+    "a#image:icons_extensions/14_venus3.sb-icon",
+    "Vénus 3",
     "",
     ""
    ],
@@ -1785,8 +1701,8 @@
    ],
    [
     "icons_extensions",
-    "a#image:icons_extensions/19_colony2.sb-icon",
-    "Colonie 2",
+    "a#image:icons_extensions/3T.sb-icon",
+    "Turmoil",
     "",
     ""
    ],
@@ -1799,176 +1715,197 @@
    ],
    [
     "icons_extensions",
-    "a#image:icons_extensions/21_epic.sb-icon",
-    "Épique",
-    "",
+    "a#sbowner-ext_autres.sb-icon.sb-text-owner",
+    "Autres extensions25 éléments ▼",
+    "Autres extensions",
     ""
    ],
    [
     "icons_extensions",
-    "a#image:icons_extensions/22_fighter.sb-icon",
-    "Fighter",
+    "div#sbfolder-ext_autres.sb-folder",
+    "Autres extensionsPromoNémésisCorp EraMoonLa Lune (officielle)ArèsArès (officiell",
+    "",
+    "caché"
+   ],
+   [
+    "sbfolder-ext_autres",
+    "div.sb-folder-title",
+    "Autres extensions",
     "",
     ""
    ],
    [
-    "icons_extensions",
-    "a#image:icons_extensions/23_B.sb-icon",
-    "B",
-    "",
-    ""
-   ],
-   [
-    "icons_extensions",
+    "sbfolder-ext_autres",
     "a#image:icons_extensions/promo.sb-icon",
     "Promo",
     "",
     ""
    ],
    [
-    "icons_extensions",
-    "a#sbowner-ext_officielles.sb-icon.sb-text-owner",
-    "Icônes officielles18 éléments ▼",
-    "Icônes officielles",
-    ""
-   ],
-   [
-    "icons_extensions",
-    "div#sbfolder-ext_officielles.sb-folder",
-    "Icônes officiellesAgendas (officielle)Arès (officielle)PDG (officielle)Colonies ",
-    "",
-    "caché"
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "div.sb-folder-title",
-    "Icônes officielles",
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/4N.sb-icon",
+    "Némésis",
     "",
     ""
    ],
    [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_agendas.sb-icon",
-    "Agendas (officielle)",
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/8_corpera.sb-icon",
+    "Corp Era",
     "",
     ""
    ],
    [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_ares.sb-icon",
-    "Arès (officielle)",
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/9_moon.sb-icon",
+    "Moon",
     "",
     ""
    ],
    [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_ceo.sb-icon",
-    "PDG (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_colonies.sb-icon",
-    "Colonies (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_community.sb-icon",
-    "Communauté (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_corporateEra.sb-icon",
-    "Ère des corporations (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_deltaProject.sb-icon",
-    "Delta Project (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_escapeVelocity.sb-icon",
-    "Vitesse de libération (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_extras.sb-icon",
-    "Extras (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_pathfinders.sb-icon",
-    "Pathfinders (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_prelude.sb-icon",
-    "Prélude (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_prelude2.sb-icon",
-    "Prélude 2 (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_promo.sb-icon",
-    "Promo (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_starwars.sb-icon",
-    "Star Wars (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
+    "sbfolder-ext_autres",
     "a#image:icons_extensions/off_themoon.sb-icon",
     "La Lune (officielle)",
     "",
     ""
    ],
    [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_turmoil.sb-icon",
-    "Turmoil (officielle)",
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/17_ares .sb-icon",
+    "Arès",
     "",
     ""
    ],
    [
-    "sbfolder-ext_officielles",
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_ares.sb-icon",
+    "Arès (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/6_violette.sb-icon",
+    "Violette",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/15_violet2.sb-icon",
+    "Violet 2",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/10_H.sb-icon",
+    "Hydrogène",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/11_silesia.sb-icon",
+    "Silésia",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/12_O.sb-icon",
+    "Oxygène",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/13_nuclear.sb-icon",
+    "Nucléaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/21_epic.sb-icon",
+    "Épique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/22_fighter.sb-icon",
+    "Fighter",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/23_B.sb-icon",
+    "B",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_agendas.sb-icon",
+    "Agendas (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_ceo.sb-icon",
+    "PDG (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_community.sb-icon",
+    "Communauté (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_deltaProject.sb-icon",
+    "Delta Project (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_escapeVelocity.sb-icon",
+    "Vitesse de libération (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_extras.sb-icon",
+    "Extras (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_pathfinders.sb-icon",
+    "Pathfinders (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
+    "a#image:icons_extensions/off_starwars.sb-icon",
+    "Star Wars (officielle)",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-ext_autres",
     "a#image:icons_extensions/off_underworld.sb-icon",
     "Underworld (officielle)",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-ext_officielles",
-    "a#image:icons_extensions/off_venus.sb-icon",
-    "Vénus (officielle)",
     "",
     ""
    ],
@@ -2222,8 +2159,6 @@
    "OUTIL FAN MADE",
    "↩ Annuler",
    "Refaire ↪",
-   "🔍 ZOOM",
-   "102%",
    "🏠 Accueil",
    "FICHIER",
    "▼",
@@ -2266,7 +2201,6 @@
    "Chaleur",
    "NT",
    "Carte",
-   "+2",
    "Animal",
    "Microbe",
    "Flotteur",
@@ -2283,6 +2217,8 @@
    "Astérisque",
    "Slash",
    "Deux-points",
+   "Carte Corporation",
+   "Carte Prélude",
    "Effet (fond)",
    "Plus ou moins",
    "Objectif",
@@ -2362,10 +2298,10 @@
    "◀",
    "1/4",
    "▶",
-   "−",
-   "+",
    "⤢ Ajuster",
    "🧲 Aimant",
+   "🔍 ZOOM",
+   "102%",
    "◀",
    "1",
    "▶",

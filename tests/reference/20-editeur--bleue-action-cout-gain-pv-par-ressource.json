@@ -201,7 +201,7 @@
      "color": "#000000",
      "data": "Petites mais costaudes",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -485,6 +485,9 @@
    "entree": {
     "notes": [],
     "r": {
+     "cardRes": [
+      "microbe"
+     ],
      "cost": 9,
      "costId": "dragdropdiv2",
      "engine": {
@@ -516,7 +519,8 @@
      "scaling": null,
      "tags": [
       "microbe"
-     ]
+     ],
+     "vpPerRes": true
     }
    },
    "erreur": null,
