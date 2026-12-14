@@ -205,7 +205,12 @@ document.addEventListener("keydown", function(e) {
   // Copier le calque sélectionné
   if (e.ctrlKey && e.key === "c") { e.preventDefault(); copySelectedLayer(); }
   // Coller le calque copié
-  if (e.ctrlKey && e.key === "v") { e.preventDefault(); pasteLayer(); }
+  // Point 138 : pas de preventDefault, pour que le navigateur envoie l'événement « paste » (une image collée devient
+  // l'illustration, voir ergo/illustration.js) ; sans événement « paste », le calque copié est collé quand même.
+  if (e.ctrlKey && e.key === "v" && window.TMErgo) {
+    clearTimeout(TMErgo._pasteTimer);
+    TMErgo._pasteTimer = setTimeout(function () { TMErgo._pasteTimer = null; pasteLayer(); }, 120);
+  }
   // Supprimer le calque sélectionné avec la touche Suppr/Delete
   if ((e.key === "Delete" || e.key === "Backspace")) {
     // Point 8 : si mode groupe avec éléments groupés, supprimer tout le groupe

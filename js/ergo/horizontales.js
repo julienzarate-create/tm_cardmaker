@@ -257,9 +257,16 @@ function hzMigrate() {
 // Point 83 (14 décembre) : texte d'ambiance d'un Prélude ou d'une corporation : toute la largeur utile, la dernière ligne
 // reste en bas ; s'il y a plusieurs lignes, le bloc remonte, puis l'interligne, puis la taille diminuent pour tenir.
 var HZ_FL_BOTTOM = 723, HZ_FL_X0 = 100, HZ_FL_X1 = 1026;   // bords de la zone grise
-// Point 117 : sur une corporation, la mention FAN MADE est en bas à gauche : le texte d'ambiance commence après elle.
+// Point 117 : sur une ANCIENNE corporation, la mention FAN MADE est en bas à gauche : le texte d'ambiance commence après elle.
+// Point 130 : FAN MADE est désormais en haut au milieu, sous le bandeau CORPORATION : toute la largeur est libre.
 var HZ_FL_X0_CORP = 272;
-function hzFlX0() { return hzFam() === "corporation" ? HZ_FL_X0_CORP : HZ_FL_X0; }
+function hzFlX0() {
+  var x0 = HZ_FL_X0;
+  if (hzFam() === "corporation") { var fm = roles().fanmade ? L(roles().fanmade) : null; if (fm && fm.y > 600 && fm.x < 400) x0 = HZ_FL_X0_CORP; }
+  // Point 131 : les icônes d'extension rangées en bas à gauche ne sont jamais recouvertes par le texte d'ambiance.
+  if (typeof extIcons === "function" && extIcons().some(function (l) { return !l._extFree; })) x0 = Math.max(x0, 126);
+  return x0;
+}
 function hzFlavorFit() {
   if (vertical() || !hzFam() || magnetOff()) return false;
   var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl) return false;
@@ -276,7 +283,7 @@ function hzFlavorFit() {
   if (fl._hzW) {
     var wx0 = Math.max(hzFlX0(), fl._hzW.x - fl._hzW.w / 2), wx1 = Math.min(HZ_FL_X1, fl._hzW.x + fl._hzW.w / 2);
     fl.width = Math.round(wx1 - wx0); fl.x = Math.round((wx0 + wx1) / 2);
-  } else { fl.width = HZ_FL_X1 - hzFlX0() - (corp ? 0 : 26); fl.x = corp ? Math.round((hzFlX0() + HZ_FL_X1) / 2) : 563; }
+  } else { var cx0 = hzFlX0(), side = corp && cx0 !== HZ_FL_X0; fl.width = HZ_FL_X1 - cx0 - (side ? 0 : 26); fl.x = side ? Math.round((cx0 + HZ_FL_X1) / 2) : 563; }
   if (!fl._hzH0) fl._hzH0 = Math.max(18, Number(fl.height) || FLAVOR_H);
   var h = fl._hzH0, ls = 4, n = 1;
   for (var guard = 0; guard < 40; guard++) {
@@ -424,9 +431,10 @@ E.hzAfterAddImage = function (id) {
 };
 function hzFitBg(l) {
   var img = userImageList[l.iNum], iw = img ? (img.naturalWidth || img.width) : l.swidth, ih = img ? (img.naturalHeight || img.height) : l.sheight;
-  var R = HZ_BG, w = R.x1 - R.x0, h = R.y1 - R.y0, r = Math.max(w / iw, h / ih), sw = w / r, sh = h / r;
-  l.x = R.x0; l.y = R.y0; l.width = w; l.height = h;
-  l.sx = Math.round((iw - sw) / 2); l.sy = Math.round((ih - sh) / 2); l.swidth = Math.round(sw); l.sheight = Math.round(sh);
+  // Point 129 : l'image reste ENTIÈRE (rien n'est rogné) ; elle couvre la zone, centrée, et le cadre cache ce qui dépasse.
+  var R = HZ_BG, w = R.x1 - R.x0, h = R.y1 - R.y0, r = Math.max(w / iw, h / ih), dw = Math.round(iw * r), dh = Math.round(ih * r);
+  l.x = Math.round(R.x0 + (w - dw) / 2); l.y = Math.round(R.y0 + (h - dh) / 2); l.width = dw; l.height = dh;
+  l.sx = 0; l.sy = 0; l.swidth = iw; l.sheight = ih;
   l.alpha = HZ_BG_ALPHA; l._hzBg = true;
   // L'ancien fond est remplacé (pas empilé).
   ids().forEach(function (id) { var o = L(id); if (o && o !== l && isImage(o) && o._hzBg) removeLayer(id); });

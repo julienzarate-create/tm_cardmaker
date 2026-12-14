@@ -42,8 +42,9 @@ l'ordre de ce tableau.
 | `ergo/harmoniser-barre-laterale.js` | bouton Harmoniser, rubriques de la barre de gauche |
 | `ergo/horizontales.js` | Préludes et corporations (lot B) : zones (effet immédiat / départ, cadres EFFET et ACTION), rangement des icônes, textes automatiques par zone, badges et support, fond à 10 %, logo, variantes de modèle |
 | `ergo/extensions.js` | icônes d'extension : rangées en colonne le long du bord gauche (3 au plus), bascule, variantes exclusives, icône automatique Vénus / Colonies / Turmoil |
+| `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
-| `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ✏️ Peaufiner ») : assistant en étapes, retouches cumulables, historique ; utilise `TMAssist.img` |
+| `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, retouches cumulables, un seul bouton « Générer » (1 ou 4 images), historique ; utilise `TMAssist.img` |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,

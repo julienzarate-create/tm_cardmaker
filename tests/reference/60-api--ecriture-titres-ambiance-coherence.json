@@ -7,47 +7,37 @@
    "🎤",
    "🔄 Autres propositions ≈ 0,081 $",
    "⚡ Proposer 1 titre ≈ 0,032 $",
-   "🔓",
    "TITRE PROPOSÉ 1",
-   "Métier futuriste · idée 1",
+   "idée 1",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 2",
-   "Roman de SF classique · idée 2",
+   "idée 2",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 3",
-   "Cri de ralliement · idée 3",
+   "idée 3",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 4",
-   "Titre façon film noir · idée 4",
+   "idée 4",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 5",
-   "Nom de vaisseau culte · idée 5",
+   "idée 5",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 6",
-   "Vrai rover ou sonde · idée 6",
+   "idée 6",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 7",
-   "Record battu · idée 7",
+   "idée 7",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 8",
-   "Corporation au nom qui claque · idée 8",
+   "idée 8",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 9",
-   "Quartier d'une cité martienne · idée 9",
+   "idée 9",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 10",
-   "Œuvre d'art · idée 10",
+   "idée 10",
    "🎯",
-   "Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes. 🎯 = 10 variantes autour d’elle.",
+   "Clic sur une proposition = elle va sur la carte. 🎯 = 10 variantes autour d’elle.",
    "TEXTES D’AMBIANCE",
    "🎤",
    "Longueur max :",
@@ -68,53 +58,44 @@
    "Historique (10)",
    "Claude : 1 appel(s), 0.081 $ au total (import, équilibrage et écriture)."
   ],
+  "cadenasTitres": 0,
   "fin": [
    "Effets, titre et texte d’ambiance remplis : vérifie la cohérence, ou demande d’autres propositions.",
    "TITRES",
    "🎤",
    "🔄 Autres propositions ≈ 0,081 $",
    "⚡ Proposer 1 titre ≈ 0,032 $",
-   "🔒",
    "TITRE PROPOSÉ 1",
-   "Métier futuriste · idée 1",
+   "idée 1",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 2",
-   "Roman de SF classique · idée 2",
+   "idée 2",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 3",
-   "Cri de ralliement · idée 3",
+   "idée 3",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 4",
-   "Titre façon film noir · idée 4",
+   "idée 4",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 5",
-   "Nom de vaisseau culte · idée 5",
+   "idée 5",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 6",
-   "Vrai rover ou sonde · idée 6",
+   "idée 6",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 7",
-   "Record battu · idée 7",
+   "idée 7",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 8",
-   "Corporation au nom qui claque · idée 8",
+   "idée 8",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 9",
-   "Quartier d'une cité martienne · idée 9",
+   "idée 9",
    "🎯",
-   "🔓",
    "TITRE PROPOSÉ 10",
-   "Œuvre d'art · idée 10",
+   "idée 10",
    "🎯",
-   "Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes. 🎯 = 10 variantes autour d’elle.",
+   "Clic sur une proposition = elle va sur la carte. 🎯 = 10 variantes autour d’elle.",
    "TEXTES D’AMBIANCE",
    "🎤",
    "Longueur max :",
@@ -173,7 +154,7 @@
   ],
   "memoire": {
    "tm_assist_hist": "[{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 10\",\"d\":1797000000168},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 9\",\"d\":1797000000161},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 8\",\"d\":1797000000154},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 7\",\"d\":1797000000147},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 6\",\"d\":1797000000140},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 5\",\"d\":1797000000133},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 4\",\"d\":1797000000126},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 3\",\"d\":1797000000119},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 2\",\"d\":1797000000112},{\"k\":\"f\",\"t\":\"Texte d’ambiance numéro 1\",\"d\":1797000000105},{\"k\":\"t\",\"t\":\"Titre proposé 10\",\"d\":1797000000091},{\"k\":\"t\",\"t\":\"Titre proposé 9\",\"d\":1797000000084},{\"k\":\"t\",\"t\":\"Titre proposé 8\",\"d\":1797000000077},{\"k\":\"t\",\"t\":\"Titre proposé 7\",\"d\":1797000000070},{\"k\":\"t\",\"t\":\"Titre proposé 6\",\"d\":1797000000063},{\"k\":\"t\",\"t\":\"Titre proposé 5\",\"d\":1797000000056},{\"k\":\"t\",\"t\":\"Titre proposé 4\",\"d\":1797000000049},{\"k\":\"t\",\"t\":\"Titre proposé 3\",\"d\":1797000000042},{\"k\":\"t\",\"t\":\"Titre proposé 2\",\"d\":1797000000035},{\"k\":\"t\",\"t\":\"Titre proposé 1\",\"d\":1797000000028}]",
-   "tm_assist_writing": "{\"titles\":[{\"t\":\"Titre proposé 1\",\"idea\":\"idée 1\",\"angle\":\"Métier futuriste\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 2\",\"idea\":\"idée 2\",\"angle\":\"Roman de SF classique\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 3\",\"idea\":\"idée 3\",\"angle\":\"Cri de ralliement\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 4\",\"idea\":\"idée 4\",\"angle\":\"Titre façon film noir\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 5\",\"idea\":\"idée 5\",\"angle\":\"Nom de vaisseau culte\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 6\",\"idea\":\"idée 6\",\"angle\":\"Vrai rover ou sonde\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 7\",\"idea\":\"idée 7\",\"angle\":\"Record battu\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 8\",\"idea\":\"idée 8\",\"angle\":\"Corporation au nom qui claque\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 9\",\"idea\":\"idée 9\",\"angle\":\"Quartier d'une cité martienne\",\"links\":\"\",\"missing\":\"\",\"variant\":false},{\"t\":\"Titre proposé 10\",\"idea\":\"idée 10\",\"angle\":\"Œuvre d'art\",\"links\":\"\",\"missing\":\"\",\"variant\":false}],\"flavors\":[{\"t\":\"Texte d’ambiance numéro 1\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 2\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 3\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 4\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 5\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 6\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 7\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 8\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 9\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 10\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false}],\"lockT\":[\"Titre proposé 1\"],\"lockF\":[],\"check\":{\"ok\":false,\"comment\":\"Le titre ne parle pas de plantes.\"},\"hint\":{\"t\":\"\",\"f\":\"\",\"i\":\"\"},\"flen\":\"mix\"}",
+   "tm_assist_writing": "{\"titles\":[{\"t\":\"Titre proposé 1\",\"idea\":\"idée 1\",\"angle\":\"Transport\",\"variant\":false},{\"t\":\"Titre proposé 2\",\"idea\":\"idée 2\",\"angle\":\"Procédé industriel\",\"variant\":false},{\"t\":\"Titre proposé 3\",\"idea\":\"idée 3\",\"angle\":\"Échangeur, pompe ou compresseur\",\"variant\":false},{\"t\":\"Titre proposé 4\",\"idea\":\"idée 4\",\"angle\":\"Phénomène atmosphérique\",\"variant\":false},{\"t\":\"Titre proposé 5\",\"idea\":\"idée 5\",\"angle\":\"Station ou base\",\"variant\":false},{\"t\":\"Titre proposé 6\",\"idea\":\"idée 6\",\"angle\":\"Stockage d'énergie\",\"variant\":false},{\"t\":\"Titre proposé 7\",\"idea\":\"idée 7\",\"angle\":\"Matériau composite\",\"variant\":false},{\"t\":\"Titre proposé 8\",\"idea\":\"idée 8\",\"angle\":\"Espèce réelle acclimatée\",\"variant\":false},{\"t\":\"Titre proposé 9\",\"idea\":\"idée 9\",\"angle\":\"Lanceur ou catapulte\",\"variant\":false},{\"t\":\"Titre proposé 10\",\"idea\":\"idée 10\",\"angle\":\"Règlement ou norme\",\"variant\":false}],\"flavors\":[{\"t\":\"Texte d’ambiance numéro 1\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 2\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 3\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 4\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 5\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 6\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 7\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 8\",\"tone\":\"ironique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 9\",\"tone\":\"humoristique\",\"angle\":\"\",\"variant\":false},{\"t\":\"Texte d’ambiance numéro 10\",\"tone\":\"sérieux\",\"angle\":\"\",\"variant\":false}],\"lockT\":[],\"lockF\":[],\"check\":{\"ok\":false,\"comment\":\"Le titre ne parle pas de plantes.\"},\"hint\":{\"t\":\"\",\"f\":\"\",\"i\":\"\"},\"flen\":\"mix\"}",
    "tm_import_stats": "{\"count\":3,\"usd\":0.243}"
   },
   "requetes": [
@@ -185,7 +166,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : (vide)\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n1. Métier futuriste (Personnages et métiers)\n2. Roman de SF classique (Littérature et BD)\n3. Cri de ralliement (Expressions et répliques)\n4. Titre façon film noir (Ton et style)\n5. Nom de vaisseau culte (Cinéma et séries de SF)\n6. Vrai rover ou sonde (Vraie science et conquête spatiale)\n7. Record battu (Opérations et événements)\n8. Corporation au nom qui claque (Entreprises et pouvoir)\n9. Quartier d'une cité martienne (Lieux)\n10. Œuvre d'art (Objets et machines)\nPour chacun, \"idea\" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…) ; \"angle\" = l’angle suivi.\nPour chacun, \"links\" = les éléments de la fiche que le titre relie dans son histoire (quelques mots séparés par des virgules, ex. « forêt, chasseurs, prérequis Science ») ; \"missing\" = les éléments IMPORTANTS de la fiche que le titre n’évoque pas (vide s’il n’en manque aucun).",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : (vide)\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 10 titres, UN PAR FAMILLE de noms réels, dans cet ordre :\n1. Transport (Infrastructures)\n2. Procédé industriel (Procédés)\n3. Échangeur, pompe ou compresseur (Machines et appareils)\n4. Phénomène atmosphérique (Phénomènes exploités)\n5. Station ou base (Installations)\n6. Stockage d'énergie (Énergie)\n7. Matériau composite (Matériaux)\n8. Espèce réelle acclimatée (Vivant)\n9. Lanceur ou catapulte (Espace)\n10. Règlement ou norme (Organisations et métiers)\nSi une famille ne donne rien de juste pour cette carte, prends la technologie réelle la plus proche. Pour chacun, \"idea\" = UNE ligne courte en français (6 à 14 mots) : ce qu’est cette technologie ou cet objet réel et pourquoi il colle à l’effet (ex. « appareil réel qui puise la chaleur du sol : chaleur gagnée par badge Énergie »). \"angle\" = la famille suivie.",
          "type": "text"
         }
        ],
@@ -209,12 +190,6 @@
             "idea": {
              "type": "string"
             },
-            "links": {
-             "type": "string"
-            },
-            "missing": {
-             "type": "string"
-            },
             "title": {
              "type": "string"
             }
@@ -222,9 +197,7 @@
            "required": [
             "title",
             "idea",
-            "angle",
-            "links",
-            "missing"
+            "angle"
            ],
            "type": "object"
           },
@@ -244,7 +217,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration) et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. TITRES : chaque titre est le NOM d’une technologie, d’un objet, d’une installation, d’un procédé ou d’une espèce qui EXISTE VRAIMENT (ou un projet scientifique sérieux et plausible) et qui correspond à l’effet de la carte, comme les titres officiels (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre », « Pompe à chaleur », « Cogénération », « Centrale nucléaire »). JAMAIS de jeu de mots, de blague, de calembour, de référence à un film, une série, un livre ou un personnage, ni de nom inventé sans sens. Courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau) ; en lisant le seul nom, un joueur comprend ce que fait la carte. Le titre tient compte des éléments principaux de la fiche (effet, ressources, badges, prérequis). Chaque titre suit la famille de noms imposée, les 10 sont des technologies ou objets réels différents. Pour les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
        "type": "text"
       }
      ]
@@ -265,7 +238,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 54 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\n\"angle\" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).\n\"effectIdeas\" : laisse la liste vide.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : (vide)\n\nPropose exactement 10 textes d’ambiance : environ 3 d’une ligne, 4 de deux lignes, 3 de trois lignes (une ligne ≈ 54 caractères) ; mélange les tons.\nIls doivent coller au titre « TITRE PROPOSÉ 3 ».\n\"angle\" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).\n\"effectIdeas\" : laisse la liste vide.",
          "type": "text"
         }
        ],
@@ -328,7 +301,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration) et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. TITRES : chaque titre est le NOM d’une technologie, d’un objet, d’une installation, d’un procédé ou d’une espèce qui EXISTE VRAIMENT (ou un projet scientifique sérieux et plausible) et qui correspond à l’effet de la carte, comme les titres officiels (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre », « Pompe à chaleur », « Cogénération », « Centrale nucléaire »). JAMAIS de jeu de mots, de blague, de calembour, de référence à un film, une série, un livre ou un personnage, ni de nom inventé sans sens. Courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau) ; en lisant le seul nom, un joueur comprend ce que fait la carte. Le titre tient compte des éléments principaux de la fiche (effet, ressources, badges, prérequis). Chaque titre suit la famille de noms imposée, les 10 sont des technologies ou objets réels différents. Pour les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
        "type": "text"
       }
      ]
@@ -349,7 +322,7 @@
       {
        "content": [
         {
-         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : Texte d’ambiance numéro 2\nTitres gardés par l’auteur (🔒, prioritaires) : Titre proposé 1\n\nVérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ? \"ok\" = vrai si tout est cohérent. \"comment\" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.",
+         "text": "FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).\nType : carte verte (automatique), coût 10 M€\nBadges : Plante\nBas de la carte (texte officiel) : (Gagnez 1 plante.)\nÉléments posés sur la carte (chacun compte) : 1 plante\nTitre actuel : TITRE PROPOSÉ 3\nTexte d’ambiance actuel : Texte d’ambiance numéro 2\n\nVérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ? \"ok\" = vrai si tout est cohérent. \"comment\" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.",
          "type": "text"
         }
        ],
@@ -384,7 +357,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals : en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration) et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
+       "text": "Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu (M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars. TITRES : chaque titre est le NOM d’une technologie, d’un objet, d’une installation, d’un procédé ou d’une espèce qui EXISTE VRAIMENT (ou un projet scientifique sérieux et plausible) et qui correspond à l’effet de la carte, comme les titres officiels (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre », « Pompe à chaleur », « Cogénération », « Centrale nucléaire »). JAMAIS de jeu de mots, de blague, de calembour, de référence à un film, une série, un livre ou un personnage, ni de nom inventé sans sens. Courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau) ; en lisant le seul nom, un joueur comprend ce que fait la carte. Le titre tient compte des éléments principaux de la fiche (effet, ressources, badges, prérequis). Chaque titre suit la famille de noms imposée, les 10 sont des technologies ou objets réels différents. Pour les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus (films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement. Respecte le lexique des ressources donné avec la fiche. TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée (nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte. Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.",
        "type": "text"
       }
      ]

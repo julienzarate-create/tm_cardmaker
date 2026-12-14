@@ -101,8 +101,8 @@
       "type": "text",
       "weight": "normal",
       "width": 150,
-      "x": 198,
-      "y": 736
+      "x": 563,
+      "y": 146
      },
      "id": "dragdropdiv4",
      "nom": "Fan made"
@@ -167,8 +167,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 754,
-      "x": 649,
+      "width": 900,
+      "x": 563,
       "y": 723
      },
      "id": "dragdropdiv7",
@@ -561,7 +561,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 1175798,
+   "png": 1176282,
    "textes": {
     "cost": "",
     "description": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",

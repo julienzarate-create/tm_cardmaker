@@ -211,7 +211,7 @@ var megaTemplates = {
     {type:"block", iNum:N("misc/corp_tag_holder"), x:969, y:103,  width:161,    height:89,  params:"allimages allpreset", locked:false, _appliedPreset:"Tag Holder 0"},
     {type:"block", iNum:N("templates/corporation"), x:0,   y:0,   width:1126,   height:826, params:"allimages"},
     {type:"effect", titre:"EFFET", x:596, y:236, width:430, height:300, params:"allimages allpreset"},
-    {type:"text",   data:"FAN MADE",                x:198, y:736, width:150,  height:24, color:"#c3c3c3", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
+    {type:"text",   data:"FAN MADE",                x:563, y:146, width:150,  height:24, color:"#c3c3c3", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",   data:"C O R P O R A T I O N",  x:563, y:109, width:826,  height:24, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"},
     {type:"text",   data:t("default_description"), x:110, y:560, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"text",   data:t("default_flavor"), x:563, y:723, width:600, height:27, color:"#000000", font:"Pagella", style:"italic", weight:"bold", lineSpace:4, justify:"center", params:"allimages color alltext allpreset"}

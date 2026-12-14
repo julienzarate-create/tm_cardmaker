@@ -1,13 +1,16 @@
 // Point 15 (13 décembre, validé par Julien) : « Atelier d'images ».
-// Grande fenêtre ouverte par « ✏️ Peaufiner » sous une vignette (ou par « 🖼️ Atelier d'images ») :
+// Grande fenêtre ouverte par « ⚙️ Peaufiner » sous une vignette (ou par « 🖼️ Atelier d'images ») :
 //  - à gauche, l'assistant en étapes (message, sujet et cadrage, ambiance, style) avec « Surprends-moi » et « Tout choisir pour moi » ;
 //  - au centre, l'image en grand, avec l'aperçu du cadre de la carte posé dessus ;
 //  - à droite, les retouches cumulables (les opposées s'excluent), une phrase libre et « Appliquer (n retouches) » avec le prix ;
 //  - en bas, l'historique et les images épinglées ; « Mettre sur la carte » pose l'image choisie.
 // Les vignettes de la colonne restent pour les premières propositions. Fermer la fenêtre ne perd rien (même carte).
-// Point 87 : mode « logo » (✏️ Peaufiner sous un logo de corporation) : choix d'univers de graphiste (style, forme,
+// Point 87 : mode « logo » (⚙️ Peaufiner sous un logo de corporation) : choix d'univers de graphiste (style, forme,
 // symbole, palette, détail, police et position du nom), discussion « comme avec un graphiste », versions et retour arrière ;
-// beaucoup plus de choix et de retouches pour les images ; « Plus de choix comme celle-ci ». Point 89 : micro du site.
+// beaucoup plus de choix et de retouches pour les images. Point 89 : micro du site.
+// Points 133 et 136 (14 décembre) : UN SEUL bouton « Générer » en bas de l'Atelier, avec le réglage « 1 image / 4 images »
+// juste au-dessus : il tient compte de tout (choix de gauche, retouches cochées, phrase libre). Rien de coché = nouvelle
+// image ; des retouches cochées = « Retoucher cette image ». Plus de « variante » au hasard ni de boutons séparés.
 (function () {
   'use strict';
   function A() { return window.TMAssist && TMAssist.img; }
@@ -77,7 +80,7 @@
     ['symbole', 'Symbole plus grand', 'make the main symbol bigger', '']
   ];
   var DEFAUT = { subject: 'one', plan: 'large', angle: 'eye', scale: 'humaine', pos: 'center', light: 'day', atmo: 'sujet', color: 'sujet', detail: 'normal', style: 0 };
-  function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, msgs: [], msg: -1, own: '', s: JSON.parse(JSON.stringify(DEFAUT)), ret: {}, free: '', busy: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true }; }
+  function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, msgs: [], msg: -1, own: '', s: JSON.parse(JSON.stringify(DEFAUT)), ret: {}, free: '', nb: 1, busy: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true }; }
   var ST_IMG = neuf('image'), ST_LOGO = neuf('logo'), ST = ST_IMG;
   function logo() { return ST.mode === 'logo'; }
   function retList() { return logo() ? RET_LOGO : RETOUCHES; }
@@ -96,7 +99,7 @@
     o.id = 'atl-overlay'; o.className = 'overlay hidden';
     o.innerHTML = '<div class="modal"><h3 id="atl-titre">🖼️ Atelier d’images</h3>' +
       '<div class="atl-grid"><div class="atl-col" id="atl-left"></div><div class="atl-mid" id="atl-mid"></div><div class="atl-col" id="atl-right"></div></div>' +
-      '<div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div>' +
+      '<div class="atl-go" id="atl-go-bar"></div><div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div>' +
       '<div class="mact"><button class="btn btn-p" type="button" id="atl-use">Mettre sur la carte</button><button class="btn btn-g" type="button" id="atl-close">Fermer</button></div></div>';
     document.body.appendChild(o);
     var css = document.createElement('style');
@@ -130,6 +133,9 @@
       '.atl-mic { display: flex; gap: 4px; align-items: stretch; } .atl-mic > input, .atl-mic > textarea { flex: 1; min-width: 0; }',
       '.atl-chat { max-height: 160px; overflow-y: auto; margin: 4px 0; } .atl-chat div { margin: 3px 0; padding: 3px 7px; border-radius: 8px; }',
       '.atl-chat .toi { background: #3a2a0a; color: var(--gold); margin-left: 24px; } .atl-chat .gra { background: #0a1828; border: 1px solid var(--border); margin-right: 24px; }',
+      '.atl-go { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; text-align: center; }',
+      '.atl-go .atl-row { margin-bottom: 6px; } .atl-go .atl-btn { display: inline-block; width: auto; min-width: 320px; font-size: 15px; padding: 9px 22px; }',
+      '.atl-go .atl-prev { margin: 4px 0 0; }',
       '.atl-th button { position: absolute; top: 2px; right: 2px; font-size: 10px; padding: 0 3px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; }'
     ].join('\n');
     document.head.appendChild(css);
@@ -159,7 +165,7 @@
   }
 
   // ---------- Rendu ----------
-  function rendre() { rendreGauche(); rendreCentre(); rendreDroite(); rendreHist(); }
+  function rendre() { rendreGauche(); rendreCentre(); rendreDroite(); rendreHist(); rendreBas(); }
   // Point 89 : le micro du site (dictée du navigateur), le même que dans le panneau Écriture.
   function micHtml(k) { return (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" data-mic="' + k + '" title="Dicter : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : ''; }
   function wireMic(root, k, onText) { var b = root.querySelector('[data-mic="' + k + '"]'); if (b) b.onclick = function () { A().dictate(k, b, { onText: onText, say: status }); }; }
@@ -187,9 +193,6 @@
       h += '</div>';
     });
     h += '<div class="atl-prev"><b>Consigne :</b> ' + esc(apercu()) + '</div>';
-    var ok = !!(ST.msg >= 0 || ST.own.trim()) && !b;
-    h += '<button type="button" class="atl-btn" id="atl-gen1"' + (ok ? '' : ' disabled') + '>🎨 Générer 1 image ' + esc(prix(1)) + '</button>';
-    h += '<button type="button" class="atl-btn alt" id="atl-gen4"' + (ok ? '' : ' disabled') + '>🎨 Générer 4 variantes ' + esc(prix(4)) + '</button>';
     var L = $('atl-left'); L.innerHTML = h;
     L.querySelectorAll('[data-ch]').forEach(function (x) { x.onclick = function () { ST.s[x.getAttribute('data-ch')] = x.getAttribute('data-v'); rendreGauche(); }; });
     L.querySelectorAll('[data-msg]').forEach(function (x) { x.onclick = function () { var i = Number(x.getAttribute('data-msg')); ST.msg = ST.msg === i ? -1 : i; rendreGauche(); }; });
@@ -200,13 +203,9 @@
     $('atl-style').onchange = function () { ST.s.style = Number($('atl-style').value); rendreGauche(); };
     var ms = $('atl-msgs'); if (ms) ms.onclick = function () { messages(); };
     $('atl-all').onclick = function () { toutChoisir(); };
-    $('atl-gen1').onclick = function () { generer(1); };
-    $('atl-gen4').onclick = function () { generer(4); };
+    rendreBas();
   }
-  function majBoutons() {
-    var ok = !!(ST.msg >= 0 || ST.own.trim()) && !ST.busy;
-    ['atl-gen1', 'atl-gen4'].forEach(function (id) { var b = $(id); if (b) b.disabled = !ok; });
-  }
+  function majBoutons() { rendreBas(); }
   function lib(k) { var o = CHOIX[k][1].filter(function (x) { return x[0] === ST.s[k]; })[0]; return o || CHOIX[k][1][0]; }
   function apercu() {
     var m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg].fr : ST.own.trim() || '(choisis un message)';
@@ -261,10 +260,9 @@
   function nbRet() { return Object.keys(ST.ret).filter(function (k) { return ST.ret[k]; }).length + (ST.free.trim() ? 1 : 0); }
   function rendreDroite() {
     var R = $('atl-right'), b = ST.busy, LR = retList(), h = '';
-    // Point 87 : version précédente (retour arrière) et « Plus de choix comme celle-ci ».
+    // Point 87 : version précédente (retour arrière).
     var idx = ST.cur ? ST.hist.indexOf(ST.cur) : -1;
-    h += '<div class="atl-step"><h4>Versions</h4><button type="button" class="atl-btn alt" id="atl-back"' + (idx > 0 && !b ? '' : ' disabled') + '>↶ Version précédente</button>' +
-      '<button type="button" class="atl-btn alt" id="atl-more"' + (ST.cur && !b ? '' : ' disabled') + ' title="4 nouvelles versions proches de celle affichée">🔁 Plus de choix comme celle-ci ' + esc(prix(4)) + '</button></div>';
+    h += '<div class="atl-step"><h4>Versions</h4><button type="button" class="atl-btn alt" id="atl-back"' + (idx > 0 && !b ? '' : ' disabled') + '>↶ Version précédente</button></div>';
     h += '<div class="atl-step atl-ret"><h4>' + (logo() ? 'Discussion avec le graphiste' : 'Retouches cumulables') + '</h4>';
     if (logo() && ST.chat.length) h += '<div class="atl-chat" id="atl-chat">' + ST.chat.map(function (m) { return '<div class="' + (m.toi ? 'toi' : 'gra') + '">' + esc(m.txt) + '</div>'; }).join('') + '</div>';
     if (!ST.cur) h += '<div class="atl-prev">Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.</div>';
@@ -273,20 +271,39 @@
       h += '<label class="' + (bloque ? 'off' : '') + '" title="' + (bloque ? 'Opposée à une retouche déjà cochée' : '') + '"><input type="checkbox" data-ret="' + r[0] + '"' + (ST.ret[r[0]] ? ' checked' : '') + (bloque || !ST.cur ? ' disabled' : '') + '> ' + esc(r[1]) + '</label>';
     });
     h += '<div class="atl-mic"><textarea id="atl-free" rows="2" placeholder="' + (logo() ? 'Dis au graphiste ce que tu veux (ex. « sans le dôme », « plus sobre »)' : 'Autre chose ? (ex. « ajoute un rover au loin »)') + '"' + (ST.cur ? '' : ' disabled') + '>' + esc(ST.free) + '</textarea>' + micHtml('atl-free') + '</div>';
-    var n = nbRet();
-    h += '<button type="button" class="atl-btn" id="atl-apply"' + (n && ST.cur && !b ? '' : ' disabled') + '>' + libApply(n) + ' ' + esc(prix(1)) + '</button>';
-    h += '<div class="atl-prev">' + (logo() ? 'Le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique.' : 'Une seule nouvelle image combine toutes les retouches cochées. L’image d’avant reste dans l’historique.') + '</div></div>';
+    h += '<div class="atl-prev">' + (logo() ? 'Coche tes demandes puis « Retoucher ce logo » en bas : le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique.' : 'Coche tes retouches puis « Retoucher cette image » en bas : la nouvelle image combine toutes les retouches cochées. L’image d’avant reste dans l’historique.') + '</div></div>';
     R.innerHTML = h;
     var ch = $('atl-chat'); if (ch) ch.scrollTop = ch.scrollHeight;
     $('atl-back').onclick = function () { var i = ST.hist.indexOf(ST.cur); if (i > 0) { ST.cur = ST.hist[i - 1]; rendreCentre(); rendreDroite(); rendreHist(); } };
-    $('atl-more').onclick = function () { plusComme(); };
     wireMic(R, 'atl-free', function (t) { ST.free = (ST.free ? ST.free + ' ' : '') + t; var f2 = $('atl-free'); if (f2) f2.value = ST.free; majApply(); });
-    R.querySelectorAll('[data-ret]').forEach(function (c) { c.onchange = function () { ST.ret[c.getAttribute('data-ret')] = c.checked; rendreDroite(); }; });
+    R.querySelectorAll('[data-ret]').forEach(function (c) { c.onchange = function () { ST.ret[c.getAttribute('data-ret')] = c.checked; rendreDroite(); rendreBas(); }; });
     var f = $('atl-free'); f.oninput = function () { ST.free = f.value; majApply(); };
-    $('atl-apply').onclick = function () { retoucher(); };
   }
-  function libApply(n) { return logo() ? 'Envoyer au graphiste (' + n + ' demande' + (n > 1 ? 's' : '') + ')' : 'Appliquer (' + n + ' retouche' + (n > 1 ? 's' : '') + ')'; }
-  function majApply() { var ap = $('atl-apply'), k = nbRet(); if (!ap) return; ap.disabled = !(k && ST.cur && !ST.busy); ap.textContent = libApply(k) + ' ' + prix(1); }
+  function majApply() { rendreBas(); }
+  // ---------- Points 133 et 136 : le bouton unique, en bas ----------
+  // « retouche » si une image est affichée et qu'au moins une retouche (ou la phrase libre) est demandée ; sinon « nouvelle ».
+  function quoi() { return ST.cur && nbRet() ? 'retouche' : 'nouvelle'; }
+  function libGo() {
+    var n = ST.nb, q = quoi();
+    if (logo()) return q === 'retouche' ? '✏️ Retoucher ce logo' + (n > 1 ? ' (4 versions)' : '') : n > 1 ? '🎲 Générer 4 logos (4 univers différents)' : '🎨 Générer 1 logo';
+    return q === 'retouche' ? '✏️ Retoucher cette image' + (n > 1 ? ' (4 versions)' : '') : n > 1 ? '🎨 Générer 4 images' : '🎨 Générer 1 image';
+  }
+  function aideGo() {
+    var q = quoi(), k = nbRet();
+    if (q === 'retouche') return k + (logo() ? ' demande' : ' retouche') + (k > 1 ? 's' : '') + ' : ' + (logo() ? 'le logo affiché' : 'l’image affichée') + ' est retouché' + (logo() ? '' : 'e') + ' (l’ancienne version reste dans l’historique).';
+    if (!logo() && !(ST.msg >= 0 || ST.own.trim())) return 'Choisis d’abord un message (étape 1, à gauche) ; coche des retouches à droite pour modifier l’image affichée.';
+    return logo() ? 'Rien n’est coché à droite : nouveau logo d’après tes choix de gauche.' : 'Rien n’est coché à droite : nouvelle image d’après tes choix de gauche.';
+  }
+  function okGo() { return !ST.busy && (quoi() === 'retouche' || logo() || !!(ST.msg >= 0 || ST.own.trim())); }
+  function rendreBas() {
+    var B = $('atl-go-bar'); if (!B) return;
+    var u = logo() ? ['1 logo', '4 logos'] : ['1 image', '4 images'];
+    B.innerHTML = '<div class="atl-row"><span>Nombre :</span>' + [1, 4].map(function (n, i) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + u[i] + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="atl-btn" id="atl-go"' + (okGo() ? '' : ' disabled') + '>' + esc(libGo()) + ' ' + esc(prix(ST.nb)) + '</button><div class="atl-prev">' + esc(aideGo()) + '</div>';
+    B.querySelectorAll('[data-nb]').forEach(function (x) { x.onclick = function () { ST.nb = Number(x.getAttribute('data-nb')); rendreBas(); }; });
+    $('atl-go').onclick = function () { lancer(); };
+  }
+  function lancer() { return quoi() === 'retouche' ? retoucher(ST.nb) : generer(ST.nb); }
   function rendreHist() {
     var H = $('atl-hist');
     if (!ST.hist.length) { H.innerHTML = ''; return; }
@@ -301,7 +318,7 @@
   function byId(id) { return ST.hist.filter(function (h) { return h.id === id; })[0] || null; }
 
   // ---------- Actions ----------
-  function occupe(v, m) { ST.busy = v; if (m != null) status(m); rendreGauche(); rendreDroite(); }
+  function occupe(v, m) { ST.busy = v; if (m != null) status(m); rendreGauche(); rendreDroite(); rendreBas(); }
   function messages() {
     var a = A(), ct = TMErgo.cardTexts();
     if (!ct.description && !ct.effects.length && !ct.title) { status('Pose d’abord des icônes ou écris un titre : les messages partent de la carte.', true); return Promise.resolve(false); }
@@ -379,8 +396,10 @@
       return lg ? a.detourer(u) : u;
     });
   }
-  function retoucher() {
-    if (logo()) return retoucherLogo();
+  // n = 1 ou 4 (réglage du bouton unique) : n retouches de la même image, en parallèle.
+  function retoucher(n) {
+    if (logo()) return retoucherLogo(n);
+    n = n || 1;
     var a = A(), key = cle(), base = ST.cur; if (!key || !base || ST.busy) return Promise.resolve(false);
     var chg = RETOUCHES.filter(function (r) { return ST.ret[r[0]]; }), libs = chg.map(function (r) { return r[1].toLowerCase(); });
     var en = chg.map(function (r) { return r[2]; });
@@ -389,34 +408,18 @@
     var styleTxt = typeof base.style === 'number' && a.STYLES[base.style] ? a.STYLES[base.style][1] : '';
     var cEdit = 'Edit this card illustration. Keep the same subject, composition, art style and overall look, and apply only these changes: ' + en.join('; ') + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
     var cRedo = (base.prompt ? base.prompt.replace(/\. Art style:[\s\S]*$/, '') : (base.fr || 'the same scene')) + '. Changes: ' + en.join('; ') + '.' + (styleTxt ? ' Art style: ' + styleTxt + '.' : '') + ' ' + (a.artRules ? a.artRules() : a.ART_RULES);
-    occupe(true, 'OpenAI retouche l’image (20 à 60 secondes)…');
-    return editer(key, base, cEdit).catch(function (e) {
+    occupe(true, n === 1 ? 'OpenAI retouche l’image (20 à 60 secondes)…' : 'OpenAI fait 4 versions retouchées (20 à 60 secondes)…');
+    var calls = []; for (var i = 0; i < n; i++) calls.push(editer(key, base, cEdit).catch(function (e) {
       if (e && (e.status === 401 || e.status === 429)) throw e;
       return a.drawOne(key, cRedo);
     }).then(function (url) {
       ajouter({ id: uid(), url: url, fr: (base.fr || '') + ' (retouchée : ' + libs.join(', ') + ')', prompt: cRedo, style: base.style });
-      ST.ret = {}; ST.free = '';
-      occupe(false, 'Retouche prête. L’image d’avant est dans l’historique.');
-      rendreCentre(); rendreHist();
-      return true;
-    }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
-  }
-
-  // « Plus de choix comme celle-ci » : 4 versions proches de celle affichée (même idée, même style).
-  function plusComme() {
-    var a = A(), key = cle(), base = ST.cur; if (!key || !base || ST.busy) return Promise.resolve(false);
-    var lg = logo(), p0 = base.prompt || (lg ? '' : consigne());
-    occupe(true, 'OpenAI dessine 4 versions proches (20 à 60 secondes)…');
-    var calls = [0, 1, 2, 3].map(function (k) {
-      var pr = p0 + ' Close variation ' + (k + 1) + ' of 4: keep the same idea, style and colors, but explore a noticeably different arrangement of the details.';
-      return a.drawOne(key, pr, lg ? '1024x1024' : undefined, lg ? { transparent: true } : null).then(function (url) {
-        ajouter({ id: uid(), url: url, fr: (base.fr || '') + ' (version proche ' + (k + 1) + ')', prompt: p0, style: base.style, p: base.p, logo: lg });
-        rendreHist();
-      }, function (e) { return e; });
-    });
+      rendreHist();
+    }, function (e) { return e instanceof Error ? e : new Error(String(e)); }));
     return Promise.all(calls).then(function (r) {
       var bad = r.filter(function (x) { return x instanceof Error; });
-      occupe(false, bad.length ? bad.length + ' version(s) en échec : ' + bad[0].message : '4 versions proches prêtes : clique dans l’historique pour comparer.');
+      if (bad.length < n) { ST.ret = {}; ST.free = ''; }
+      occupe(false, bad.length ? bad.length + ' retouche(s) en échec : ' + bad[0].message : n === 1 ? 'Retouche prête. L’image d’avant est dans l’historique.' : '4 versions retouchées prêtes : clique dans l’historique pour comparer.');
       if (bad.length) status($('atl-status').textContent, true);
       rendreCentre(); rendreHist();
       return !bad.length;
@@ -461,8 +464,6 @@
       h += '</div>';
     });
     h += '<div class="atl-prev"><b>Consigne :</b> ' + esc(a.logoLib(ST.lp)) + (ST.withName && ST.name ? ' · nom « ' + esc(ST.name) + ' »' : ' · sans texte') + ' · fond transparent</div>';
-    h += '<button type="button" class="atl-btn" id="atl-gen1"' + (b ? ' disabled' : '') + '>🎨 Générer 1 logo avec ces choix ' + esc(prix(1)) + '</button>';
-    h += '<button type="button" class="atl-btn alt" id="atl-gen4"' + (b ? ' disabled' : '') + ' title="4 graphistes aux univers radicalement différents, jamais vus avant">🎲 4 univers différents ' + esc(prix(4)) + '</button>';
     var L = $('atl-left'); L.innerHTML = h;
     var nm = $('atl-lname'); nm.oninput = function () { ST.name = nm.value; }; nm.onchange = function () { rendreGauche(); };
     nm.addEventListener('keydown', function (e) { e.stopPropagation(); });
@@ -473,8 +474,7 @@
       e.cles.forEach(function (k) { ST.lp[k] = t[k]; }); rendreGauche();
     }; });
     $('atl-all').onclick = function () { ST.lp = a.logoDraw(1, ST.withName)[0]; rendreGauche(); status('Nouvel univers tiré : relis la consigne, puis « Générer ».'); };
-    $('atl-gen1').onclick = function () { generer(1); };
-    $('atl-gen4').onclick = function () { generer(4); };
+    rendreBas();
   }
   function genererLogo(n) {
     var a = A(), key = cle(); if (!key || ST.busy) return Promise.resolve(false);
@@ -496,7 +496,8 @@
       return !bad.length;
     });
   }
-  function retoucherLogo() {
+  function retoucherLogo(n) {
+    n = n || 1;
     var a = A(), key = cle(), base = ST.cur; if (!key || !base || ST.busy) return Promise.resolve(false);
     var chg = RET_LOGO.filter(function (r) { return ST.ret[r[0]]; }), libs = chg.map(function (r) { return r[1].toLowerCase(); }), en = chg.map(function (r) { return r[2]; });
     if (ST.free.trim()) { en.push(ST.free.trim()); libs.push('« ' + ST.free.trim() + ' »'); }
@@ -505,20 +506,28 @@
     var cEdit = 'Edit this corporation logo like a professional graphic designer would after client feedback. Keep the same concept and overall style, and apply these requests (they may be written in French): ' + en.join('; ') + '. ' + keepTxt + 'Transparent background, only the logo itself.';
     var cRedo = (base.prompt || '') + ' Client feedback to apply (may be in French): ' + en.join('; ') + '. ' + keepTxt;
     ST.chat.push({ toi: true, txt: libs.join(', ') });
-    occupe(true, 'Le graphiste retravaille le logo (20 à 60 secondes)…');
-    return editer(key, base, cEdit).catch(function (e) {
+    occupe(true, n === 1 ? 'Le graphiste retravaille le logo (20 à 60 secondes)…' : 'Le graphiste fait 4 versions retravaillées (20 à 60 secondes)…');
+    var calls = []; for (var i = 0; i < n; i++) calls.push(editer(key, base, cEdit).catch(function (e) {
       if (e && (e.status === 401 || e.status === 429)) throw e;
       return a.drawOne(key, cRedo, '1024x1024', { transparent: true });
     }).then(function (url) {
       ajouter({ id: uid(), url: url, fr: (base.fr || '') + ' (retravaillé : ' + libs.join(', ') + ')', prompt: cRedo, p: base.p, logo: true });
-      ST.chat.push({ txt: 'Voilà la version ' + ST.hist.length + '. La précédente reste dans l’historique (↶ Version précédente).' });
-      ST.ret = {}; ST.free = '';
-      occupe(false, 'Nouvelle version prête.');
+      rendreHist();
+    }, function (e) { return e instanceof Error ? e : new Error(String(e)); }));
+    return Promise.all(calls).then(function (r) {
+      var bad = r.filter(function (x) { return x instanceof Error; });
+      if (bad.length) ST.chat.push({ txt: 'Échec : ' + bad[0].message });
+      if (bad.length < n) {
+        ST.chat.push({ txt: n === 1 ? 'Voilà la version ' + ST.hist.length + '. La précédente reste dans l’historique (↶ Version précédente).' : 'Voilà ' + (n - bad.length) + ' nouvelles versions. Les précédentes restent dans l’historique.' });
+        ST.ret = {}; ST.free = '';
+      }
+      occupe(false, bad.length ? bad.length + ' version(s) en échec : ' + bad[0].message : n === 1 ? 'Nouvelle version prête.' : '4 nouvelles versions prêtes : clique dans l’historique pour comparer.');
+      if (bad.length) status($('atl-status').textContent, true);
       rendreCentre(); rendreHist();
-      return true;
-    }).catch(function (e) { ST.chat.push({ txt: 'Échec : ' + ((e && e.message) || String(e)) }); occupe(false); status((e && e.message) || String(e), true); return false; });
+      return !bad.length;
+    });
   }
 
-  window.TMAtelier = { open: open, retouches: RETOUCHES, retouchesLogo: RET_LOGO, choix: CHOIX, generer: generer, retoucher: retoucher, surprendre: surprendre, toutChoisir: toutChoisir, plusComme: plusComme };
+  window.TMAtelier = { open: open, retouches: RETOUCHES, retouchesLogo: RET_LOGO, choix: CHOIX, generer: generer, retoucher: retoucher, surprendre: surprendre, toutChoisir: toutChoisir, lancer: lancer };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

@@ -1,0 +1,147 @@
+"use strict";
+// ============================================================
+// ILLUSTRATION DE LA CARTE (points 128 et 138, 14 décembre 2026)
+// ============================================================
+// - Point 128 : pastille de qualité d'impression (dpi) dans un coin de la zone du dessin, mise à jour en direct quand
+//   l'image est zoomée, déplacée ou recadrée. La carte du site (826 px de large) s'imprime à 300 dpi : une image
+//   affichée « pixel pour pixel » vaut 300 dpi ; zoomée deux fois, 150 dpi. Vert ≥ 300, orange 200 à 300, rouge < 200.
+// - Point 138 : une image glissée depuis l'ordinateur sur la carte, ou collée (Ctrl+V), devient l'illustration :
+//   image entière, qui couvre la zone du dessin (le cadre cache ce qui dépasse), recadrable ensuite comme une image générée.
+
+var DPI_REF = 300, DPI_OK = 300, DPI_LIMITE = 200;
+var ART_DROP_NAME = "illustration déposée";
+
+// L'image qui sert d'illustration : la plus haute des images posées SOUS le cadre et qui touchent la zone du dessin
+// (jamais le logo d'une corporation, une icône inconnue, la carte de référence ni le fond par défaut d'une corporation).
+function artLayer() {
+  var win = artWin(); if (!win) return null;
+  var list = ids(), out = null;
+  for (var i = 0; i < list.length; i++) {
+    var l = L(list[i]);
+    if (isFrame(l)) break;
+    if (!isImage(l) || l._hzLogo || l._inconnu || l._isReference || Number(l.alpha) === 0) continue;
+    if (/^custom_assets\/corporation\/fond-\d\.jpg$/.test(l.filename || "")) continue;
+    if (l.x >= win[2] || l.y >= win[3] || l.x + l.width <= win[0] || l.y + l.height <= win[1]) continue;
+    out = l;
+  }
+  return out;
+}
+E.artLayer = artLayer;
+// dpi à l'impression : pixels de la source par pixel de la carte × 300 (le plus faible des deux sens).
+function artDpi(l) {
+  if (!l || !(l.width > 0) || !(l.height > 0)) return null;
+  var kx = Number(l.swidth) / Number(l.width), ky = Number(l.sheight) / Number(l.height);
+  if (!(kx > 0) || !(ky > 0)) return null;
+  return Math.round(DPI_REF * Math.min(kx, ky));
+}
+E.artDpi = artDpi;
+function dpiNiveau(d) { return d >= DPI_OK ? { mot: "Bonne", c: "#1a8f3c" } : d >= DPI_LIMITE ? { mot: "Limite", c: "#e8651a" } : { mot: "Floue", c: "#d01010" }; }
+E.dpiNiveau = dpiNiveau;
+
+var _dpiRect = null, _artDropOn = false;
+// Dessinée par drawProject (éditeur seulement, jamais dans l'image exportée).
+E.drawArtInfo = function (ctx) {
+  _dpiRect = null;
+  var win = artWin(); if (!win) return;
+  if (_artDropOn) {
+    // Point 138 : la zone du dessin s'allume pendant qu'on glisse une image au-dessus de la carte.
+    ctx.save();
+    ctx.fillStyle = "rgba(60,150,255,0.28)"; ctx.fillRect(win[0], win[1], win[2] - win[0], win[3] - win[1]);
+    ctx.strokeStyle = "rgba(30,120,255,0.95)"; ctx.lineWidth = 5; ctx.setLineDash([12, 8]);
+    ctx.strokeRect(win[0] + 3, win[1] + 3, win[2] - win[0] - 6, win[3] - win[1] - 6);
+    ctx.setLineDash([]); ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Roboto, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+    ctx.fillText("Lâcher ici : l’image devient l’illustration", (win[0] + win[2]) / 2, (win[1] + win[3]) / 2);
+    ctx.restore();
+    return;
+  }
+  var l = artLayer(), d = artDpi(l); if (d === null) return;
+  var n = dpiNiveau(d), lab = d + " dpi";
+  ctx.save();
+  ctx.font = "bold 18px Roboto, sans-serif";
+  var w = ctx.measureText(lab).width + 34, h = 26, x = win[0] + 10, y = win[1] + 10;
+  ctx.fillStyle = n.c; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, 13); else ctx.rect(x, y, w, h);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + 14, y + h / 2, 5, 0, 7); ctx.fill();
+  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(lab, x + 25, y + h / 2 + 1);
+  ctx.restore();
+  _dpiRect = { x: x, y: y, w: w, h: h, mot: n.mot, d: d };
+};
+// Au survol de la pastille : un mot (« Bonne », « Limite », « Floue ») dans l'info-bulle.
+(function () {
+  var c = $("cmcanvas"); if (!c) return;
+  c.addEventListener("mousemove", function (e) {
+    var r = c.getBoundingClientRect(), x = (e.clientX - r.left) * c.width / r.width, y = (e.clientY - r.top) * c.height / r.height, q = _dpiRect;
+    var on = q && x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h;
+    if (on) { c.title = "Qualité d’impression : " + q.mot + " (" + q.d + " dpi ; vert dès 300, orange de 200 à 300, rouge sous 200)"; c._dpiTip = true; }
+    else if (c._dpiTip) { c.removeAttribute("title"); c._dpiTip = false; }
+  });
+})();
+
+// ---------- Point 138 : image glissée ou collée = l'illustration ----------
+function cardOpen() {
+  var s = $("start-screen");
+  return !!(window.aLayers && aLayers.dragdropdiv0 && Object.keys(aLayers).length > 1 && !(s && s.style.display !== "none"));
+}
+function imageFile(list) {
+  for (var i = 0; list && i < list.length; i++) { var f = list[i]; if (f && /^image\//.test(f.type || "")) return f; }
+  return null;
+}
+function artFromFile(file) {
+  if (!file || !cardOpen()) return false;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      c.getContext("2d").drawImage(im, 0, 0);
+      E.useArtCanvas(c, ART_DROP_NAME);
+    };
+    im.onerror = function () { toast("Image illisible."); };
+    im.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+  return true;
+}
+// L'illustration précédente (générée ou déposée) est remplacée, pas empilée ; Ctrl+Z la fait revenir.
+E.useArtCanvas = function (c, name) {
+  if (!window.TMImport || !TMImport.placeArt) return null;
+  ids().forEach(function (id) { var l = L(id); if (l && isImage(l) && (l.filename === ART_DROP_NAME || l.filename === "illustration générée")) removeLayer(id); });
+  var id = TMImport.placeArt(c, E.templateName(), name || ART_DROP_NAME, "entiere");
+  if (!id) { toast("Ce modèle de carte n’a pas de zone de dessin connue."); return null; }
+  if (L(id)) L(id)._art = true;
+  orderGradients();
+  drawProject(); saveToHistory();
+  var d = artDpi(L(id)), n = d !== null ? dpiNiveau(d) : null;
+  toast("Image posée comme illustration" + (n ? " (" + d + " dpi : " + n.mot.toLowerCase() + ")" : "") + ". Déplace-la ou zoome-la pour la cadrer ; Ctrl+Z pour annuler.");
+  return id;
+};
+E.artFromFile = artFromFile;
+(function () {
+  var c = $("cmcanvas"); if (!c) return;
+  function fichiers(e) { var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, "Files") >= 0; }
+  function allume(v) { if (_artDropOn === v) return; _artDropOn = v; drawProject(); }
+  c.addEventListener("dragover", function (e) {
+    if (!fichiers(e) || !cardOpen()) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = "copy"; allume(true);
+  });
+  c.addEventListener("dragleave", function () { allume(false); });
+  c.addEventListener("drop", function (e) {
+    if (!fichiers(e)) return;
+    e.preventDefault(); allume(false);
+    var f = imageFile(e.dataTransfer.files);
+    if (!f) { toast("Ce fichier n’est pas une image."); return; }
+    artFromFile(f);
+  });
+  // Ctrl+V : une image dans le presse-papiers devient l'illustration ; sinon, le calque copié est collé comme avant.
+  document.addEventListener("paste", function (e) {
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    var items = (e.clipboardData && e.clipboardData.items) || [], f = null;
+    for (var i = 0; i < items.length && !f; i++) if (items[i].kind === "file" && /^image\//.test(items[i].type)) f = items[i].getAsFile();
+    if (E._pasteTimer) { clearTimeout(E._pasteTimer); E._pasteTimer = null; }
+    if (f && cardOpen()) { e.preventDefault(); artFromFile(f); return; }
+    if (typeof pasteLayer === "function") pasteLayer();
+  });
+})();

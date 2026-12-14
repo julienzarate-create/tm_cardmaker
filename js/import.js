@@ -672,6 +672,13 @@ function placeArt(canvas, tplKey, name, fit) {
   // Session 5, point 177 : l'image déborde de 3 px de chaque côté (cachés par le cadre) : plus de colonne blanche au bord.
   var BLEED = 3;
   var wx = win[0] - BLEED, wy = win[1] - BLEED, ww = win[2] - win[0] + 2 * BLEED, wh = win[3] - win[1] + 2 * BLEED;
+  // Point 129 (14 décembre) : fit = 'entiere' garde l'image ENTIÈRE (rien n'est rogné dans la source) : elle couvre la
+  // fenêtre, centrée, et le cadre de la carte cache ce qui dépasse. La déplacer ou la zoomer fait voir le reste.
+  if (fit === 'entiere') {
+    var ke = Math.max(ww / canvas.width, wh / canvas.height), ew = Math.round(canvas.width * ke), eh = Math.round(canvas.height * ke);
+    return addImageLayer(canvas, name || 'illustration importée', { x: Math.round(wx + (ww - ew) / 2), y: Math.round(wy + (wh - eh) / 2), w: ew, h: eh,
+      sx: 0, sy: 0, sw: canvas.width, sh: canvas.height }, false);
+  }
   if (fit === 'contain') {
     var k = Math.min(ww / canvas.width, wh / canvas.height), dw = Math.round(canvas.width * k), dh = Math.round(canvas.height * k);
     return addImageLayer(canvas, name || 'illustration importée', { x: Math.round(wx + (ww - dw) / 2), y: Math.round(wy + (wh - dh) / 2), w: dw, h: dh,

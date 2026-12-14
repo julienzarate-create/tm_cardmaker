@@ -131,6 +131,8 @@ function drawProject() {
 
   // Session 3, points 87-88 : zones en pointillés (éditeur seulement, jamais dans l'image exportée).
   if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawZones) { try { TMErgo.drawZones(ctx); } catch (e) {} }
+  // Points 128 et 138 : pastille dpi de l'illustration, zone du dessin allumée pendant le glisser d'une image.
+  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawArtInfo) { try { TMErgo.drawArtInfo(ctx); } catch (e) {} }
   // Dessiner le contour de sélection sur l'élément sélectionné
   if (!window.TM_CLEAN && selectedLayerId && aLayers[selectedLayerId]) {
     var selLayer = aLayers[selectedLayerId];

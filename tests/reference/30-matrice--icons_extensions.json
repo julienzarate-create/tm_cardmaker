@@ -386,8 +386,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -1044,8 +1044,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -1702,8 +1702,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -2360,8 +2360,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -3018,8 +3018,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -3676,8 +3676,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -4334,8 +4334,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -4992,8 +4992,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -5650,8 +5650,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -6308,8 +6308,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -6966,8 +6966,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -7624,8 +7624,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -7999,7 +7999,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "",
     "effets": [],
@@ -8032,7 +8032,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "(Gagnez 1 acier.)",
     "effets": [],
@@ -8071,7 +8071,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -8115,7 +8115,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "",
     "effets": [],
@@ -8236,7 +8236,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "",
     "effets": [],
@@ -8268,8 +8268,8 @@
      "params": "allimages",
      "type": "block",
      "width": 40,
-     "x": 543,
-     "y": 748
+     "x": 545,
+     "y": 725
     },
     "description": "",
     "effets": [],
@@ -8302,7 +8302,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "",
     "effets": [],
@@ -8506,7 +8506,7 @@
      "type": "block",
      "width": 40,
      "x": 393,
-     "y": 1046
+     "y": 1040
     },
     "description": "",
     "effets": [],
@@ -8914,8 +8914,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -9572,8 +9572,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -10230,8 +10230,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -10888,8 +10888,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -11546,8 +11546,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -12204,8 +12204,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -12862,8 +12862,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -13520,8 +13520,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -14178,8 +14178,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -14836,8 +14836,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -15494,8 +15494,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -16152,8 +16152,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -16810,8 +16810,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -17468,8 +17468,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -18126,8 +18126,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -18784,8 +18784,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -19442,8 +19442,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -20100,8 +20100,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -20758,8 +20758,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -21416,8 +21416,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -22074,8 +22074,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -22732,8 +22732,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
@@ -23390,8 +23390,8 @@
      "params": "allimages",
      "type": "block",
      "width": 38,
-     "x": 72,
-     "y": 676
+     "x": 80,
+     "y": 642
     },
     "description": "",
     "effets": [],
