@@ -48,6 +48,13 @@ function saveToHistory() {
   if (undoIndex < undoHistory.length - 1) {
     undoHistory = undoHistory.slice(0, undoIndex + 1);
   }
+  undoHistory.push(stateJson());
+  if (undoHistory.length > MAX_HISTORY) { undoHistory.shift(); }
+  else { undoIndex++; }
+  updateUndoButtons();
+}
+// Photo de l'état de la carte (même format que l'historique d'annulation).
+function stateJson() {
   var layerDivs = document.getElementsByClassName("divRec");
   var state = { layers: [], order: [] };
   for (var i = 0; i < layerDivs.length; i++) {
@@ -59,9 +66,15 @@ function saveToHistory() {
     if (nameEl) layerCopy.name = nameEl.value;
     state.layers.push({ id: id, data: layerCopy });
   }
-  undoHistory.push(JSON.stringify(state));
+  return JSON.stringify(state);
+}
+// Point 126 : remet la carte dans un état photographié (propositions de Claude annulées) ; Ctrl+Z revient en arrière.
+function restoreStateJson(s) {
+  if (undoIndex < undoHistory.length - 1) undoHistory = undoHistory.slice(0, undoIndex + 1);
+  undoHistory.push(s);
   if (undoHistory.length > MAX_HISTORY) { undoHistory.shift(); }
   else { undoIndex++; }
+  restoreHistory(undoIndex);
   updateUndoButtons();
 }
 

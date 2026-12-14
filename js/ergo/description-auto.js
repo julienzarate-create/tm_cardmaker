@@ -126,8 +126,15 @@ function mergeSame(list) {
   return out;
 }
 // Session 7, point 227 : badges portés par la carte elle-même (coin en haut à droite).
-function ownTags() { var o = {}; ids().map(L).forEach(function (l) { if (l && cat(l) === "tags" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) o[src(l)] = 1; }); return o; }
-function selfTag(tg) { var o = ownTags(); return tg.some(function (t) { return o[src(t)]; }) ? ", y compris celui-ci" : ""; }
+// Point 116 : on compte combien de badges de la carte entrent dans le décompte (« celui-ci », « ces deux-là »…).
+function ownTags() { var o = {}; ids().map(L).forEach(function (l) { if (l && cat(l) === "tags" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2)) o[src(l)] = (o[src(l)] || 0) + 1; }); return o; }
+var NB_LETTRES = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"];
+function selfTag(tg) {
+  var o = ownTags(), vus = {}, n = 0;
+  tg.forEach(function (t) { var k = src(t); if (!vus[k]) { vus[k] = 1; n += o[k] || 0; } });
+  if (!n) return "";
+  return n === 1 ? ", y compris celui-ci" : ", y compris ces " + (NB_LETTRES[n] || n) + "-là";
+}
 // « pour chaque badge Microbe en votre possession » / « … en jeu » (fond rouge) / « … possédé par vos ADVERSAIRES » (astérisque).
 function tagPerPhrase(tg) {
   var t0 = tg[0], k = nOf(t0);
@@ -817,7 +824,7 @@ function rowText(rw) {
     }
   }
   var res, first = realR[0];
-  if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; trig = trig.replace(", y compris celui-ci", ""); if (!trig) trig = "Lorsque vous jouez une carte"; }
+  if (only && isMcL(only) && only._sm && only._sm.neg) { res = "vous payez " + qtyL(only, nOf(only)) + " de moins"; trig = trig.replace(/, y compris (celui-ci|ces [a-z0-9]+-là)/, ""); if (!trig) trig = "Lorsque vous jouez une carte"; }
   else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {
     // « − 5 M€ + gains » : paiement facultatif (Neptunian Power Consultants, point 40 l).
     var rest = right.slice(right.indexOf(first) + 1);

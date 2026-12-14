@@ -348,6 +348,21 @@ E.replaceForBalance = function (id, key) {
   if (nid && q > 1) { E._explicit++; try { E.changeN(nid, q - 1); } finally { E._explicit--; } }
   afterChange(); return !!nid;
 };
+// Point 126 : « ajouter une icône » (ex. un badge Construction) : même chose qu'un clic sur son bouton de la barre de gauche.
+E.addForBalance = function (key, q) {
+  var p = String(key || "").split("/"), n = -1;
+  for (var i = 0; i < blockList.length; i++) if (blockList[i].putUnder === p[0] && blockList[i].src === p[1] && !blockList[i].hidden) { n = i; break; }
+  var btn = n >= 0 ? $("image" + n) : null; if (!btn) return false;
+  var before = Object.keys(aLayers);
+  deselectAll(); btn.click();
+  var nid = Object.keys(aLayers).filter(function (k) { return before.indexOf(k) < 0 && aLayers[k].type === "block" && aLayers[k].iNum === n; })[0];
+  if (!nid) return false;
+  q = Math.round(Number(q) || 1);
+  if (q > 1 && cat(L(nid)) === "tags") { for (var k = 1; k < Math.min(q, 3); k++) { deselectAll(); btn.click(); } }
+  else if (q > 1) { E._explicit++; try { E.changeN(nid, q - 1); } finally { E._explicit--; } }
+  afterChange(); return true;
+};
+E.elementName = function (key) { var p = String(key || "").split("/"); for (var i = 0; i < blockList.length; i++) if (blockList[i].putUnder === p[0] && blockList[i].src === p[1]) return blockList[i].fr || p[1]; return p[1] || key; };
 E.vpLayerId = function () { var v = vpLayer(); return v ? idOf(v) : null; };
 E.applyCost = function (n) {
   var ro = roles(); if (!ro.cost) return false;

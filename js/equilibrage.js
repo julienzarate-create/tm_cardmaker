@@ -158,7 +158,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'explanation', 'expert', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'explanation', 'expert', 'composition', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -180,13 +180,18 @@ function buildSchema() {
           gain: { type: 'number' }, uses: { type: 'number' }, confident: { type: 'boolean' }, reasoning: { type: 'string' } } }] },
       explanation: { type: 'string' },
       // Point 158 : analyse de joueur expert.
-      expert: { type: 'object', additionalProperties: false, required: ['timing', 'strong', 'weak', 'risks', 'variance'],
-        properties: { timing: { type: 'string' }, strong: { type: 'string' }, weak: { type: 'string' }, risks: { type: 'string' }, variance: { type: 'string' } } },
+      // Point 126 : avis critique sur le résultat du site, en plus de l'analyse de joueur expert.
+      expert: { type: 'object', additionalProperties: false, required: ['siteOpinion', 'timing', 'strong', 'weak', 'risks', 'variance'],
+        properties: { siteOpinion: { type: 'string' }, timing: { type: 'string' }, strong: { type: 'string' }, weak: { type: 'string' }, risks: { type: 'string' }, variance: { type: 'string' } } },
+      // Point 126 : avis de composition (originalité, intérêt, quoi ajouter ou enlever, effets uniques).
+      composition: { type: 'object', additionalProperties: false, required: ['style', 'originality', 'interest', 'add', 'remove', 'unique'],
+        properties: { style: { type: 'string', enum: ['atypique', 'originale', 'classique', 'banale'] }, originality: { type: 'string' }, interest: { type: 'string' },
+          add: { type: 'string' }, remove: { type: 'string' }, unique: { type: 'string' } } },
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
           action: { type: 'object', additionalProperties: false, required: ['type', 'target', 'newKey', 'delta'],
-            properties: { type: { type: 'string', enum: ['cost', 'remove', 'replace', 'quantity', 'none'] }, target: { type: 'string' }, newKey: { type: 'string' }, delta: nullableNum() } } } } }
+            properties: { type: { type: 'string', enum: ['cost', 'remove', 'replace', 'quantity', 'add', 'none'] }, target: { type: 'string' }, newKey: { type: 'string' }, delta: nullableNum() } } } } }
     }
   };
 }
@@ -245,10 +250,12 @@ function buildSystemPrompt() {
     '- Prélude : valeur totale visée ' + fr(TARGET.prelude[0]) + ' M€ (Préludes officiels entre ' + PRELUDE_MIN + ' et ' + PRELUDE_MAX + ' M€ ; en dehors, le Prélude est beaucoup trop faible ou trop fort). Sur un Prélude, 1 PV vaut ' + fr(PRELUDE_VP) + ' M€, y compris la part PV d’un NT ou d’un cran de paramètre global (NT ou cran : ' + fr(B.tr[0] - B.vp[0] + PRELUDE_VP) + ' M€). Effet ou action d’un Prélude : gain × ' + 8 + ' utilisations.',
     '- Corporation : tout compris (M€ de départ, ressources, productions, badges, effet ou action = gain × ' + 8 + ' utilisations) ≈ ' + fr(TARGET.corporation[0]) + ' M€.',
     '',
-    '"explanation" : 2 ou 3 phrases de résumé en français simple : la carte est-elle forte ou faible, et pourquoi.',
+    'TON RÔLE DANS L’AFFICHAGE : le créateur voit déjà, sur le site, le calcul du barème (verdict, valeur, prix réel, écart, lignes de valeur, cartes officielles proches). Ton texte est un AVIS EXTÉRIEUR CRITIQUE, pas une redite : ne répète jamais ces chiffres ni ces lignes, sauf pour dire en quoi tu n’es pas d’accord.',
+    '"explanation" : 2 ou 3 phrases : ton jugement d’ensemble, en français simple (forte, faible, intéressante ou pas, et pourquoi), sans recopier le calcul du site.',
     '',
     'ANALYSE DE JOUEUR EXPERT ("expert")',
     'Écris comme un des meilleurs joueurs de Terraforming Mars qui commente la carte pour un créateur de cartes. Sois concret, chiffré, sans phrases vides. Chaque champ : 2 à 4 phrases en français simple.',
+    '"expert.siteOpinion" : le RÉSULTAT DU SITE est donné avec la carte quand il existe (ex. « équilibrée, écart +1 M€ »). Dis si tu es d’accord, et surtout dans quels cas concrets la carte est en réalité trop forte ou trop faible (combos, moment de la partie, nombre de joueurs) que le barème ne voit pas. Sans résultat du site, donne ton propre verdict.',
     'Ce que savent les joueurs experts (forums BoardGameGeek et Reddit, guides de stratégie, analyses chiffrées des joueurs compétitifs) :',
     '- Une partie dure 8 à 12 générations (plus longue à 2 joueurs, plus courte à 4-5 ; plus courte avec beaucoup de terraformation directe). Une production rapporte une fois par génération restante : jouée en génération 1-2 elle rend 8 à 10 fois, en génération 7 elle ne rend presque plus rien. Les productions et les moteurs (actions, réductions, ressources sur carte) sont des cartes de début de partie ; les PV, les tuiles et la terraformation directe (NT, paramètres) gardent leur valeur jusqu’à la fin.',
     '- Le tempo compte : un gros coût en début de partie retarde tout le reste (moins de cartes achetées, moins de projets). Une carte chère et lente à rentabiliser est souvent « surévaluée ». La comparaison de base est toujours l’alternative simple : un projet standard (cité, forêt, océan, température) ou une carte de production simple (ex. 3 productions de M€ pour 10 M€).',
@@ -260,10 +267,16 @@ function buildSystemPrompt() {
     '- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.',
     '"expert.timing" : à quel moment la jouer (génération ou phase de partie) et pourquoi. "expert.strong" : les situations où elle est très forte (combos, corporations, cartes officielles qui vont avec, avec leur nom). "expert.weak" : quand elle est faible ou injouable. "expert.risks" : ce qui peut mal tourner (prérequis jamais atteint, ressources sans cible, piste épuisée, tempo). "expert.variance" : stable ou forte variance, avec un exemple chiffré du meilleur et du pire cas.',
     '',
-    '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée. Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
-    '   "action" : ce que le site doit faire sur la carte quand l’utilisateur clique « Appliquer ». type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
-    '   target = clé de l’icône concernée telle qu’elle apparaît dans la liste des calques (« Icône dossier/image », ex. tiles/city), sinon "". newKey = clé de la nouvelle icône pour "replace" (choisie dans la liste ci-dessous), sinon "". delta = null sauf pour "quantity".',
-    '   Clés d’icônes possibles : ' + iconKeys() + '.',
+    '',
+    'AVIS DE COMPOSITION ("composition") : comme un auteur de jeu expérimenté qui relit la carte d’un autre auteur. 1 à 3 phrases par champ, concrètes.',
+    '"composition.style" : la carte est-elle atypique, originale, classique ou banale (une seule valeur). "originality" : ce qui est neuf ou déjà vu (dis à quelle carte officielle elle ressemble si c’est le cas). "interest" : est-elle intéressante à jouer (choix, tension, combos) ?',
+    '"composition.add" : ce qu’on pourrait AJOUTER pour qu’elle colle mieux à son thème ou soit plus intéressante (ex. une carte « Rongeurs » qui parle d’animaux pourrait accueillir des ressources Animal : la ressource existe dans le jeu ; un badge qui va avec le thème). "remove" : ce qui est en trop ou incohérent. Vide si rien.',
+    '"composition.unique" : pour les effets uniques que le barème ne sait pas chiffrer (effet inventé, règle nouvelle), explique comment ils s’intègrent au jeu, avec quelles cartes ou stratégies, et leur impact réel sur une partie. Vide s’il n’y en a pas.',
+    '',
+    '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
+    '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
+    '   target = clé de l’icône concernée telle qu’elle apparaît dans la liste des calques (« Icône dossier/image », ex. tiles/city), sinon "". newKey = clé de la nouvelle icône pour "replace" ou "add" (choisie dans la liste ci-dessous), sinon "". delta = null sauf pour "quantity" et "add".',
+    '   Clés d’icônes possibles : ' + iconKeys() + '. Badges : ' + TAGS.map(function (t) { return 'tags/' + t; }).join(', ') + '.',
     'Si l’image ne montre pas de carte Terraforming Mars, cardFound = false.'
   ].join('\n');
 }
@@ -402,7 +415,7 @@ function analyze(src) {
     try { res = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
     res = sanitize(res);
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
-    st.result = res; st.applied = {}; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
+    st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
     saveHistory(res, preview);
     renderResult(res, st.calc);
@@ -460,7 +473,7 @@ function renderHistory() {
     b.onclick = function () {
       var e = readHistory()[+b.getAttribute('data-hist')]; if (!e) return;
       var res = sanitize(e.r);
-      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
+      st.preview = e.img || null; st.fromCurrent = false; st.sig = null; st.sigOk = null; st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
       renderResult(res, st.calc); showStep('result'); status('Analyse du ' + new Date(e.t).toLocaleString('fr-FR') + ' rouverte.');
     };
   });
@@ -523,12 +536,17 @@ function sanitize(r) {
     engine: eng, explanation: String(r.explanation || ''),
     expert: (function (x) {
       x = x && typeof x === 'object' ? x : {};
-      return { timing: String(x.timing || ''), strong: String(x.strong || ''), weak: String(x.weak || ''), risks: String(x.risks || ''), variance: String(x.variance || '') };
+      return { siteOpinion: String(x.siteOpinion || ''), timing: String(x.timing || ''), strong: String(x.strong || ''), weak: String(x.weak || ''), risks: String(x.risks || ''), variance: String(x.variance || '') };
     })(r.expert),
+    composition: (function (x) {
+      x = x && typeof x === 'object' ? x : {};
+      return { style: ['atypique', 'originale', 'classique', 'banale'].indexOf(x.style) >= 0 ? x.style : '', originality: String(x.originality || ''), interest: String(x.interest || ''),
+        add: String(x.add || ''), remove: String(x.remove || ''), unique: String(x.unique || '') };
+    })(r.composition),
     proposals: (Array.isArray(r.proposals) ? r.proposals : []).slice(0, 3).map(function (p) {
       p = p || {};
       var a = p.action && typeof p.action === 'object' ? p.action : {};
-      var t = ['cost', 'remove', 'replace', 'quantity', 'none'].indexOf(a.type) >= 0 ? a.type : (finite(p.newCost) !== null ? 'cost' : 'none');
+      var t = ['cost', 'remove', 'replace', 'quantity', 'add', 'none'].indexOf(a.type) >= 0 ? a.type : (finite(p.newCost) !== null ? 'cost' : 'none');
       return { label: String(p.label || ''), why: String(p.why || ''), newCost: finite(p.newCost),
         action: { type: t, target: String(a.target || ''), newKey: String(a.newKey || ''), delta: finite(a.delta) } };
     })
@@ -749,13 +767,6 @@ function similar(r, nMax) {
 }
 
 // Point 64 : la fenêtre d'analyse et l'onglet d'équilibrage en direct montrent la MÊME liste (5 cartes, lue sur la carte en cours).
-function similarFor(r) {
-  if (st.fromCurrent && hasCardInProgress()) {
-    try { var E = TE(), inp = E && E.balanceInput ? E.balanceInput() : null; if (inp && inp.r) return similar(inp.r, 5); } catch (e) {}
-  }
-  return similar(r, 5);
-}
-
 // ---------- Appliquer un nouveau coût ----------
 function findCostLayer(cost) {
   if (!hasCardInProgress() || cost === null) return null;
@@ -976,10 +987,10 @@ function panelHtml(r, c, opt) {
   return h.join('');
 }
 
-// ---------- Affichage de la fenêtre de Claude (points 157 à 160) ----------
-function verdictHtml(r, c) {
-  return '<div class="eq-verdict-name">' + esc(r.name || 'Carte sans nom') + ' <span class="eq-muted">(' + esc(KIND_FR[r.kind]) + ')</span></div>';
-}
+// ---------- Affichage de la fenêtre de Claude (points 157 à 160, refonte au point 126) ----------
+// Point 126 : la fenêtre ne répète plus ce que le site affiche déjà (verdict, valeur, prix réel, écart, lignes de valeur,
+// réductions, cartes officielles proches) : seulement l'avis écrit de Claude, et ses propositions, applicables à plusieurs,
+// visibles en direct sur l'image de la carte et annulables.
 function TE() { return window.TMErgo; }
 // Calcul local (barème, sans Claude) de la carte en cours : sert au « avant / après » des propositions.
 function localEcart() {
@@ -989,101 +1000,123 @@ function localEcart() {
     applyManual(inp.r);
     var c = compute(inp.r);
     if (c.ecart === undefined) return null;
-    return { ecart: c.ecart, value: c.value !== undefined ? c.value : c.total, price: c.price !== undefined ? c.price : c.target, verdict: c.verdict };
+    return { ecart: c.ecart, value: c.value !== undefined ? c.value : c.total, price: c.price !== undefined ? c.price : c.target, verdict: c.verdict, mode: c.mode };
   } catch (e) { return null; }
 }
 function ecartTxt(o) { return o ? 'écart ' + sgn0(o.ecart) + ' M€' + (o.verdict ? ' (' + o.verdict[1] + ')' : '') : '—'; }
-// Point 159 : que fait le bouton « Appliquer » de cette proposition ? null = à faire à la main.
+// Résultat du site envoyé à Claude avec la carte : il le commente au lieu de le refaire.
+function siteSummary() {
+  var o = localEcart(); if (!o) return '';
+  var v = o.verdict ? o.verdict[1].toLowerCase() : '';
+  var lab = o.mode === 'prelude' || o.mode === 'corporation' ? 'valeur ' + n0(o.value) + ' M€ pour une valeur visée de ' + n0(o.price) + ' M€'
+    : 'valeur ' + n0(o.value) + ' M€ pour un prix réel de ' + n0(o.price) + ' M€ (coût imprimé + 3 d’achat)';
+  return 'RÉSULTAT DU SITE (barème, déjà affiché au créateur) : ' + (v ? v + ', ' : '') + lab + ', écart ' + sgn0(o.ecart) + ' M€.';
+}
+function costOf0() { return st.cost0 !== undefined && st.cost0 !== null ? st.cost0 : (st.result ? st.result.cost : null); }
+// Point 159 (point 126) : que fait cette proposition sur la carte ? null = à faire à la main.
 function propAction(p, r) {
   var a = p.action || {}, E = TE();
   if (!st.fromCurrent || !hasCardInProgress() || !E) return null;
   if (a.type === 'cost') {
-    var nc = a.delta !== null && a.delta !== undefined && a.delta !== 0 && p.newCost === null ? (r.cost || 0) + a.delta : p.newCost;
-    if (nc === null || nc === undefined || nc === r.cost || !E.applyCost) return null;
-    return { lab: 'coût ' + Math.round(nc) + ' M€', run: function () {
-      if (!E.applyCost(nc)) return false;
-      st.result.cost = Math.round(nc); st.calc = compute(st.result, st.uses, st.count, st.adj); return true; } };
+    var c0 = costOf0();
+    var nc = a.delta !== null && a.delta !== undefined && a.delta !== 0 && p.newCost === null ? (c0 || 0) + a.delta : p.newCost;
+    if (nc === null || nc === undefined || nc === c0 || !E.applyCost) return null;
+    return { lab: 'coût ' + Math.round(nc) + ' M€', run: function () { return E.applyCost(nc); } };
+  }
+  if (a.type === 'add' && a.newKey && E.addForBalance) {
+    var q = Math.max(1, Math.round(a.delta || 1));
+    return { lab: 'ajouter ' + (q > 1 ? q + ' × ' : '') + (E.elementName ? E.elementName(a.newKey) : a.newKey), run: function () { return E.addForBalance(a.newKey, q); } };
   }
   var id = a.target && E.findKeyLayer ? E.findKeyLayer(a.target) : null;
+  // Une quantité à augmenter sur une icône absente = l'ajouter.
+  if (!id && a.type === 'quantity' && a.delta > 0 && a.target && E.addForBalance) {
+    var q2 = Math.round(a.delta);
+    return { lab: 'ajouter ' + (q2 > 1 ? q2 + ' × ' : '') + (E.elementName ? E.elementName(a.target) : a.target), run: function () { return E.addForBalance(a.target, q2); } };
+  }
   if (!id) return null;
-  if (a.type === 'remove') return { lab: 'retirer l’icône', run: function () { return E.removeForBalance(id); } };
-  if (a.type === 'replace' && a.newKey) return { lab: 'remplacer l’icône', run: function () { return E.replaceForBalance(id, a.newKey); } };
+  if (a.type === 'remove') return { lab: 'retirer l’icône', run: function () { return E.removeForBalance(E.findKeyLayer(a.target)); } };
+  if (a.type === 'replace' && a.newKey) return { lab: 'remplacer par ' + (E.elementName ? E.elementName(a.newKey) : a.newKey), run: function () { return E.replaceForBalance(E.findKeyLayer(a.target), a.newKey); } };
   if (a.type === 'quantity' && a.delta) return { lab: (a.delta > 0 ? '+' : '−') + Math.abs(a.delta) + ' sur l’icône',
-    run: function () { E._explicit++; try { E.changeN(id, a.delta); } finally { E._explicit--; } try { drawProject(); saveToHistory(); } catch (e) {} return true; } };
+    run: function () { var id2 = E.findKeyLayer(a.target); if (!id2) return false; E._explicit++; try { E.changeN(id2, a.delta); } finally { E._explicit--; } try { drawProject(); saveToHistory(); } catch (e) {} return true; } };
   return null;
 }
-// Point 168 (option A choisie par Julien) : petite fiche de la carte officielle dessinée par le site, avec le lien ssimeonoff.
-// (La page de ssimeonoff intégrée montrait toute la liste : on ne peut pas la recadrer depuis un autre site.)
-var SIM_KIND = { P: ['auto', 'Carte verte'], E: ['event', 'Carte rouge (événement)'], A: ['active', 'Carte bleue'], R: ['prelude', 'Prélude'], C: ['corp', 'Corporation'] };
-function simHtml(o) {
-  var cc = o.c, url = cc.u ? 'https://ssimeonoff.github.io/cards-list#' + cc.u : 'https://ssimeonoff.github.io/cards-list';
-  var kd = SIM_KIND[cc.k] || SIM_KIND.P;
-  var tags = (cc.x || []).filter(function (x) { return /^tag_/.test(x); }).map(function (x) { return '<span class="eqp-fiche-tag">' + esc(TAG_FR[x.slice(4)] || x.slice(4)) + '</span>'; }).join('');
-  var cost = cc.k === 'R' ? '' : '<span class="eqp-fiche-cost" title="' + (cc.k === 'C' ? 'M€ de départ' : 'Coût') + '">' + esc(cc.c == null ? '?' : cc.c) + '</span>';
-  return '<div class="eqp-fiche ' + kd[0] + '">' +
-    '<div class="eqp-fiche-head">' + cost + '<span class="eqp-fiche-name">' + esc(cc.f || cc.n) + '</span><span class="eqp-fiche-tags">' + tags + '</span></div>' +
-    '<div class="eqp-fiche-body">' +
-      '<div class="eq-muted">' + esc(kd[1]) + ' · ' + esc(cc.m) + (cc.f ? ' · ' + esc(cc.n) : '') + (cc.k === 'C' ? ' · ' + esc(cc.c) + ' M€ de départ' : '') + '</div>' +
-      (cc.q ? '<div class="eqp-fiche-req">Prérequis : ' + esc(cc.q) + '</div>' : '') +
-      '<div class="eqp-fiche-txt">' + esc(cc.d) + '</div>' +
-      '<a href="' + url + '" target="_blank" rel="noopener">Ouvrir sur ssimeonoff ↗</a>' +
-    '</div></div>';
+// Point 126 : propositions cochées = appliquées. On repart toujours de la carte d'avant (photo), puis on applique les
+// propositions cochées dans l'ordre : décocher annule, Ctrl+Z revient aussi en arrière.
+function applyChecked() {
+  if (st.base === null || st.base === undefined) return;
+  var r = st.result, fails = [];
+  try { restoreStateJson(st.base); } catch (e) { status('Impossible de revenir à la carte d’avant.', true); return; }
+  r.proposals.forEach(function (p, i) {
+    if (!st.on[i]) return;
+    var act = propAction(p, r), ok = false;
+    try { ok = !!(act && act.run()); } catch (e) { ok = false; }
+    if (!ok) { delete st.on[i]; fails.push(i + 1); }
+  });
+  try { drawProject(); } catch (e) {}
+  st.sigOk = cardSig();
+  try { st.preview = snapshotCurrent(); } catch (e) {}
+  showPreview();
+  renderResult(r, st.calc, true);
+  var n = Object.keys(st.on).length, now = localEcart();
+  status(fails.length ? 'Proposition ' + fails.join(', ') + ' : je n’ai pas pu la faire, elle reste à faire à la main.' :
+    n ? plural(n, 'proposition') + ' appliquée' + (n > 1 ? 's' : '') + ' sur la carte. Calcul du site : ' + ecartTxt(now) + '.' : 'Carte revenue comme avant les propositions.', !!fails.length);
+  try { window.TMAssist && TMAssist.tick && TMAssist.tick(); } catch (e) {}
+}
+function toggleProp(i, on) {
+  if (st.base === null || st.base === undefined) { st.base = stateJson(); st.ecart0 = localEcart(); }
+  if (on) st.on[i] = 1; else delete st.on[i];
+  applyChecked();
 }
 function updateLive() {
   if (!st.result) return;
   st.calc = compute(st.result, st.uses, st.count, st.adj);
   renderResult(st.result, st.calc, true);
 }
+var STYLE_FR = { atypique: ['Atypique', 'good'], originale: ['Originale', 'good'], classique: ['Classique', 'mid'], banale: ['Banale', 'low'] };
+function para(t, lab) { return t ? '<p>' + (lab ? '<b>' + lab + ' :</b> ' : '') + esc(t) + '</p>' : ''; }
 function renderResult(r, c, keepScroll) {
   var box = $('eq-result'), sc = keepScroll && box ? box.scrollTop : 0, h = [];
-  var stale = isStale(), locked = changedByUser();
-  // Point 169 : la carte a changé depuis l'analyse (à la main ou avec « Appliquer ») : le texte de Claude est périmé.
-  if (stale) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cette analyse' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') +
-    ' : le texte de Claude ci-dessous est périmé.' + (locked ? ' Les boutons « Appliquer » sont désactivés.' : '') +
+  var locked = changedByUser(), nOn = Object.keys(st.on || {}).length;
+  // Point 169 : carte changée à la main depuis l'analyse : le texte de Claude est périmé (les propositions cochées ne comptent pas).
+  if (locked) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cette analyse' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') +
+    ' : le texte de Claude ci-dessous est périmé et les propositions ne s’appliquent plus.' +
     ' <button class="btn btn-g" type="button" id="eq-redo">Nouvelle analyse' + (window.TMCost ? TMCost.indice('equilibrage') : '') + '</button></div>');
-  h.push(verdictHtml(r, c));
-  // Points 157 et 161 : même présentation que l'onglet ⚖️ (blocs, lignes fusionnées, valeur / prix réel / écart).
-  h.push(panelHtml(r, c, {}));
-  if (r.requirement.kind !== 'none' && (c.mode === 'prelude' || c.mode === 'corporation')) h.push('<p class="eq-muted">Prérequis : ' + esc(r.requirement.label || c.reqLabel) + ' (pris en compte par Claude).</p>');
-  if (c.mode === 'engine' && c.gainNeeded !== undefined) {
-    var conf = !r.engine || r.engine.confident !== false;
-    h.push('<p class="' + (conf ? 'eq-muted' : 'eq-warn') + '">' + (conf ? '' : '⚠️ Claude n’est pas sûr de la valeur de cette action. ') +
-      'Sans le reste de la carte, l’action doit rapporter <b>' + n0(c.gainNeeded) + ' M€</b> par utilisation pour être rentable au bout de ' + plural(c.target[1], 'utilisation') +
-      ' (Claude l’estime à ' + fr(c.gain1) + ' M€).</p>');
-  }
-  if (c.mode === 'corporation' && r.engine) {
-    h.push('<p class="eq-muted">Pour atteindre ' + n0(TARGET.corporation[0]) + ' M€, l’effet doit valoir <b>' + n0(Math.max(0, c.effectNeeded)) + ' M€</b> sur la partie' +
-      (c.usesToTarget !== undefined ? ', soit ' + plural(c.usesToTarget, 'utilisation') + ' à ' + fr(r.engine.gain) + ' M€' : '') + '.</p>');
-  }
-  if (r.engine && r.engine.reasoning) h.push('<p class="eq-muted">' + esc(r.engine.reasoning) + '</p>');
-  // Point 158 : analyse de joueur expert.
-  var x = r.expert || {}, parts = [['Quand la jouer', x.timing], ['Situations où elle est forte', x.strong], ['Situations où elle est faible', x.weak], ['Risques', x.risks], ['Variance', x.variance]];
-  if (r.explanation || parts.some(function (p) { return p[1]; })) {
-    h.push('<div class="eq-sec eqp-pro' + (stale ? ' eqp-stale-txt' : '') + '"><div class="eq-lab">Analyse de Claude (joueur expert)' + (stale ? ' — périmée' : '') + '</div>' + (r.explanation ? '<p>' + esc(r.explanation) + '</p>' : ''));
-    parts.forEach(function (p) { if (p[1]) h.push('<p><b>' + p[0] + ' :</b> ' + esc(p[1]) + '</p>'); });
-    h.push('</div>');
-  }
-  // Point 159 : propositions avec « Appliquer ».
+  var x = r.expert || {}, cp = r.composition || {}, old = locked ? ' eqp-stale-txt' : '';
+  h.push('<div class="eq-claude' + old + '">');
+  h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (cp.style && STYLE_FR[cp.style] ? ' <span class="eq-style ' + STYLE_FR[cp.style][1] + '">' + STYLE_FR[cp.style][0] + '</span>' : '') + '</div>');
+  if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
+  if (x.siteOpinion) h.push('<div class="eq-sec"><div class="eq-lab">🧮 Mon avis sur le résultat du site</div>' + para(x.siteOpinion) + '</div>');
+  var pro = para(x.timing, 'Quand la jouer') + para(x.strong, 'Très forte quand') + para(x.weak, 'Faible quand') + para(x.risks, 'Risques') + para(x.variance, 'Variance');
+  if (pro) h.push('<div class="eq-sec"><div class="eq-lab">🏆 En partie (regard de joueur expert)</div>' + pro + '</div>');
+  var comp = para(cp.originality, 'Originalité') + para(cp.interest, 'Intérêt');
+  if (comp) h.push('<div class="eq-sec"><div class="eq-lab">🎨 Composition</div>' + comp + '</div>');
+  var idea = para(cp.add, 'À ajouter') + para(cp.remove, 'À enlever');
+  if (idea) h.push('<div class="eq-sec"><div class="eq-lab">💡 Idées pour la carte</div>' + idea + '</div>');
+  if (cp.unique) h.push('<div class="eq-sec"><div class="eq-lab">✨ Effets uniques : place dans le jeu</div>' + para(cp.unique) + '</div>');
+  if (r.engine && r.engine.reasoning) h.push('<div class="eq-sec"><div class="eq-lab">⚙️ Action ou effet</div>' + para(r.engine.reasoning) + '</div>');
+  h.push('</div>');
+  // Propositions : on en coche une ou plusieurs, la carte change tout de suite (image à gauche) ; décocher annule.
   if (r.proposals.length) {
     h.push('<div class="eq-sec"><div class="eq-lab">Propositions</div>');
+    if (st.fromCurrent && !locked) h.push('<p class="eq-muted">Coche une ou plusieurs propositions : la carte change tout de suite (image à gauche). Décoche pour annuler.</p>');
     r.proposals.forEach(function (p, i) {
-      var act = st.applied[i] || locked ? null : propAction(p, r);
-      if (st.applied[i]) { h.push('<div class="eq-prop"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br><span class="eq-good">✓ ' + esc(st.applied[i]) + '</span></div>'); return; }
-      h.push('<div class="eq-prop"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br>' +
-        (act ? '<button class="btn btn-g" type="button" data-eq-prop="' + i + '">Appliquer : ' + esc(act.lab) + '</button> <span class="eq-muted" id="eq-prop-res-' + i + '"></span>'
-          : '<span class="eq-muted">' + (locked && !st.applied[i] ? 'Carte modifiée depuis l’analyse : refais une analyse pour appliquer.' : p.action && p.action.type === 'none' ? 'Idée à faire à la main.' : st.fromCurrent ? 'À faire à la main (je ne trouve pas l’élément sur la carte).' : 'À faire à la main (l’analyse ne porte pas sur la carte en cours).') + '</span>') + '</div>');
+      var act = locked ? null : propAction(p, r), on = !!(st.on && st.on[i]);
+      h.push('<div class="eq-prop' + (on ? ' on' : '') + '"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br>' +
+        (act ? '<label class="eq-prop-tg"><input type="checkbox" data-eq-on="' + i + '"' + (on ? ' checked' : '') + '> ' + (on ? '✓ Appliquée : ' : 'Appliquer : ') + esc(act.lab) + '</label>'
+          : '<span class="eq-muted">' + (locked ? 'Carte modifiée depuis l’analyse : refais une analyse pour appliquer.' : p.action && p.action.type === 'none' ? 'Idée à faire à la main.' : st.fromCurrent ? 'À faire à la main (je ne trouve pas l’élément sur la carte).' : 'À faire à la main (l’analyse ne porte pas sur la carte en cours).') + '</span>') + '</div>');
     });
-    h.push('<p class="eq-muted">Après « Appliquer », Ctrl+Z annule le changement.</p></div>');
+    var nAct = r.proposals.filter(function (p) { return !locked && propAction(p, r); }).length;
+    if (nAct > 1 || nOn) h.push('<div class="eq-prop-all">' + (nAct > nOn ? '<button class="btn btn-g" type="button" id="eq-prop-all">✓ Tout appliquer</button> ' : '') +
+      (nOn ? '<button class="btn btn-g" type="button" id="eq-prop-none">↺ Tout annuler</button>' : '') + '</div>');
+    if (nOn && st.ecart0) h.push('<p class="eq-muted">Calcul du site : avant ' + esc(ecartTxt(st.ecart0)) + ' → maintenant ' + esc(ecartTxt(localEcart())) + '.</p>');
+    h.push('</div>');
   }
-  var sims = similarFor(r);
-  h.push('<div class="eq-sec"><div class="eq-lab">Cartes officielles proches</div>');
-  if (!sims.length) h.push('<p class="eq-muted">Aucune carte officielle proche trouvée.</p>');
-  else h.push('<div class="eqp-sims">' + sims.map(simHtml).join('') + '</div>');
-  h.push('<p class="eq-muted">Liste issue du projet open source terraforming-mars (licence GPL-3.0) ; le lien ouvre la carte sur ssimeonoff.github.io.</p></div>');
+  // Une image analysée qui n'est pas la carte en cours : le calcul du barème n'est affiché nulle part ailleurs.
+  if (!st.fromCurrent) h.push('<details class="eq-sec"><summary class="eq-lab">Calcul du barème pour cette image</summary>' + panelHtml(r, c, {}) + '</details>');
 
   box.innerHTML = h.join('');
   if (!keepScroll) showPreview(); else box.scrollTop = sc;
-  // Réglages : utilisations, badges comptés.
+  // Réglages du calcul (image analysée seulement) : utilisations, badges comptés.
   box.querySelectorAll('[data-eqs]').forEach(function (b) {
     b.onclick = function () {
       var k = b.getAttribute('data-eqs'), d = Number(b.getAttribute('data-d')) || 0;
@@ -1091,7 +1124,7 @@ function renderResult(r, c, keepScroll) {
       else if (k === 'count') st.count = Math.max(0, Math.min(40, Math.round(((st.calc.count || 0) + d) * 2) / 2));
       else if (k === 'count-reset') st.count = null;
       else if (k === 'uses-reset') st.uses = null;
-      else if (k === 'adj') { st.adj = st.adj || {}; var ak = b.getAttribute('data-mk'), al = (st.calc.lines || []).filter(function (x) { return x.adj && x.adj.k === ak; })[0]; st.adj[ak] = Math.max(0, (st.adj[ak] != null ? st.adj[ak] : al ? al.adj.count : 0) + d); }
+      else if (k === 'adj') { st.adj = st.adj || {}; var ak = b.getAttribute('data-mk'), al = (st.calc.lines || []).filter(function (x2) { return x2.adj && x2.adj.k === ak; })[0]; st.adj[ak] = Math.max(0, (st.adj[ak] != null ? st.adj[ak] : al ? al.adj.count : 0) + d); }
       else if (k === 'adj-reset') { if (st.adj) delete st.adj[b.getAttribute('data-mk')]; }
       else if (k === 'vpv') { st.adj = st.adj || {}; st.adj.vp = Math.max(0, Math.min(20, (st.adj.vp != null ? st.adj.vp : st.calc.vpUnit) + d)); }
       else if (k === 'vpv-reset') { if (st.adj) delete st.adj.vp; }
@@ -1102,17 +1135,14 @@ function renderResult(r, c, keepScroll) {
     };
   });
   var redo = $('eq-redo'); if (redo) redo.onclick = analyzeCurrentCard;
-  box.querySelectorAll('[data-eq-prop]').forEach(function (b) {
-    b.onclick = function () {
-      var i = +b.getAttribute('data-eq-prop'), p = r.proposals[i], act = propAction(p, r); if (!act) return;
-      var before = localEcart(), ok = act.run(), after = localEcart();
-      if (!ok) { var out = $('eq-prop-res-' + i); if (out) out.textContent = 'Je n’ai pas pu le faire : à faire à la main.'; return; }
-      st.sigOk = cardSig();
-      st.applied[i] = 'Appliqué (' + act.lab + '). Calcul du site : avant ' + ecartTxt(before) + ' → après ' + ecartTxt(after) + '. Ctrl+Z pour annuler.';
-      renderResult(st.result, st.calc, true);
-      try { window.TMAssist && TMAssist.tick && TMAssist.tick(); } catch (e) {}
-    };
-  });
+  box.querySelectorAll('[data-eq-on]').forEach(function (cb) { cb.onchange = function () { toggleProp(+cb.getAttribute('data-eq-on'), cb.checked); }; });
+  var all = $('eq-prop-all');
+  if (all) all.onclick = function () {
+    if (st.base === null || st.base === undefined) { st.base = stateJson(); st.ecart0 = localEcart(); }
+    r.proposals.forEach(function (p, i) { if (propAction(p, r)) st.on[i] = 1; });
+    applyChecked();
+  };
+  var none = $('eq-prop-none'); if (none) none.onclick = function () { st.on = {}; applyChecked(); };
 }
 
 // ---------- Barème (lecture seule, point 129) ----------
@@ -1166,6 +1196,8 @@ function analyzeCurrentCard() {
   if (st.busy) return;
   if (!hasCardInProgress()) { status('Aucune carte en cours : crée ou ouvre une carte, ou choisis une image.', true); return; }
   var src = { b64: null, text: currentCardText() };
+  // Point 126 : Claude commente le résultat du site (avis extérieur), au lieu de le refaire.
+  var sum = siteSummary(); if (sum) src.text = (src.text ? src.text + '\n\n' : '') + sum;
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
   try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
@@ -1208,5 +1240,5 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
   startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
-  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
+  render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

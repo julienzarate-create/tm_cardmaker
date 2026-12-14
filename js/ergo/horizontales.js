@@ -162,6 +162,18 @@ function textOfZone(zid) {
 function textShown(t) { return !!(t && String(t.data || "").trim()); }
 // Range une zone : icônes en rangées centrées, texte dessous ; rapetisse d'abord les icônes, puis le texte, si besoin.
 var HZ_STEPS = [[1, 27], [0.9, 27], [0.8, 27], [0.8, 25], [0.8, 23], [0.7, 23], [0.7, 21], [0.6, 20]];
+// Point 120 : variantes de disposition proposées par « Harmoniser » (mêmes règles : icônes à leur taille native,
+// texte en 27, réduits seulement si la place manque). Chaque clic sur « Harmoniser » passe à la suivante.
+var HZ_MODES = [null,
+  { n: "équilibrée (icônes au-dessus du texte)" },
+  { n: "texte au-dessus des icônes", textFirst: true },
+  { n: "icônes à gauche, texte à droite", side: true },
+  { n: "étalée (icônes en haut, texte en bas)", spread: true }];
+var HZ_MODE_N = HZ_MODES.length - 1;
+function hzModeIndex() { var b = aLayers.dragdropdiv0; return b && b._hzMode >= 1 && b._hzMode <= HZ_MODE_N ? b._hzMode : 1; }
+function hzMode() { return HZ_MODES[hzModeIndex()]; }
+E.hzModeIndex = hzModeIndex; E.hzModeCount = HZ_MODE_N; E.hzModeName = function () { return hzMode().n; };
+var HZ_SIDE_GAP = 24;
 function hzLayoutZone(zid) {
   var rect = hzZoneRect(zid); if (!rect) return;
   // Points 100 et 102 (14 décembre) : un élément (M€ de départ, boîte de production…) ou le texte déplacé à la main dans
@@ -172,36 +184,63 @@ function hzLayoutZone(zid) {
   if (t && (t._frame || t._hzPin)) t = null;   // encadré réglé ou texte déplacé à la main : le texte reste où il est
   var W = rect.x1 - rect.x0, H = rect.y1 - rect.y0, isPan = zid !== "body";
   var base = isPan ? panelLines(items) : [items];
+  var mode = hzMode();
+  // Côte à côte seulement s'il y a des icônes ET un texte, et assez de largeur.
+  var side = !!(mode.side && items.length && textShown(t) && W >= 300);
+  var Wi = side ? Math.round((W - HZ_SIDE_GAP) * 0.45) : W, Wt = side ? W - Wi - HZ_SIDE_GAP : W;
   var pick = null;
+  // Point 118 : la « Tolérance d'évitement » du texte règle l'écart entre les icônes et le texte (et autour des icônes
+  // déplacées à la main) : − le texte s'approche, + il s'éloigne.
+  var tev = t ? evitOf(t) : null, tGap = Math.max(0, HZ_TEXT_GAP + (tev === null ? 0 : tev - EVIT_DEF));
   for (var i = 0; i < HZ_STEPS.length; i++) {
     var f = HZ_STEPS[i][0], th = HZ_STEPS[i][1];
     items.forEach(function (l) { hzNative(l, f); });
-    var lines = hzWrap(base, W), ih = 0;
+    var lines = hzWrap(base, Wi), ih = 0;
     lines.forEach(function (ln, k) { ih += lineH(ln) + (k ? HZ_LINE_GAP : 0); });
     var tH = 0;
-    if (textShown(t)) { t.height = th; t.width = W; t.justify = alignFor(t); tH = E.textBounds(t).h; }
-    var total = ih + (ih && tH ? HZ_TEXT_GAP : 0) + tH;
+    if (textShown(t)) { t.height = th; t.width = Wt; t.justify = alignFor(t); tH = E.textBounds(t).h; }
+    var total = side ? Math.max(ih, tH) : ih + (ih && tH ? tGap : 0) + tH;
     pick = { f: f, th: th, lines: lines, ih: ih, tH: tH, total: total };
     if (total <= H) break;
   }
   // Prélude et cadres : bloc centré en hauteur ; départ d'une corporation : en haut de sa zone.
   var top = rect.y0 + (zid === "body" && hzFam() === "corporation" ? 0 : Math.max(0, (H - pick.total) / 2));
-  var y = top;
-  pick.lines.forEach(function (ln, k) {
-    if (k) y += HZ_LINE_GAP;
-    var lw = lineW(ln), lh = lineH(ln), x = rect.x0 + (W - lw) / 2;
-    ln.forEach(function (l, j) {
-      if (j) x += gapBetweenHz(ln[j - 1], l);
-      moveItem(l, x, y + (lh - l.height) / 2);
-      x += l.width;
+  var spread = !!(mode.spread && pick.ih && textShown(t) && pick.total < H);
+  if (spread) top = rect.y0;
+  var textFirst = !!(mode.textFirst && pick.ih && textShown(t));
+  function placeIcons(y0, x0, w) {
+    var y = y0;
+    pick.lines.forEach(function (ln, k) {
+      if (k) y += HZ_LINE_GAP;
+      var lw = lineW(ln), lh = lineH(ln), x = x0 + (w - lw) / 2;
+      ln.forEach(function (l, j) {
+        if (j) x += gapBetweenHz(ln[j - 1], l);
+        moveItem(l, x, y + (lh - l.height) / 2);
+        x += l.width;
+      });
+      y += lh;
     });
-    y += lh;
-  });
+    return y;
+  }
+  if (side) {
+    placeIcons(top + (pick.total - pick.ih) / 2, rect.x0, Wi);
+    t.height = pick.th; delete t._flow;
+    putDesc(t, rect.x0 + Wi + HZ_SIDE_GAP, rect.x1, top + (pick.total - pick.tH) / 2);
+    return;
+  }
+  if (textFirst) {
+    t.height = pick.th; delete t._flow;
+    var tb = putDesc(t, rect.x0, rect.x1, top);
+    placeIcons(tb + tGap, rect.x0, W);
+    return;
+  }
+  var y = placeIcons(top, rect.x0, W);
   if (textShown(t)) {
     t.height = pick.th; delete t._flow;
-    var ty = pick.ih ? y + HZ_TEXT_GAP : top;
+    var ty = pick.ih ? y + tGap : top;
+    if (spread) ty = Math.max(ty, rect.y1 - pick.tH - 8);
     // Le texte passe sous les éléments déplacés à la main qui sont au-dessus de lui.
-    pins.forEach(function (l) { var r = rectOf(l); if (r && r.y < ty + 20) ty = Math.max(ty, r.y + r.h + HZ_TEXT_GAP); });
+    pins.forEach(function (l) { var r = rectOf(l); if (r && r.y < ty + 20) ty = Math.max(ty, r.y + r.h + tGap); });
     putDesc(t, rect.x0, rect.x1, ty);
   }
 }
@@ -218,6 +257,9 @@ function hzMigrate() {
 // Point 83 (14 décembre) : texte d'ambiance d'un Prélude ou d'une corporation : toute la largeur utile, la dernière ligne
 // reste en bas ; s'il y a plusieurs lignes, le bloc remonte, puis l'interligne, puis la taille diminuent pour tenir.
 var HZ_FL_BOTTOM = 723, HZ_FL_X0 = 100, HZ_FL_X1 = 1026;   // bords de la zone grise
+// Point 117 : sur une corporation, la mention FAN MADE est en bas à gauche : le texte d'ambiance commence après elle.
+var HZ_FL_X0_CORP = 272;
+function hzFlX0() { return hzFam() === "corporation" ? HZ_FL_X0_CORP : HZ_FL_X0; }
 function hzFlavorFit() {
   if (vertical() || !hzFam() || magnetOff()) return false;
   var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl) return false;
@@ -225,12 +267,16 @@ function hzFlavorFit() {
   // Point 104 (14 décembre) : cadre réglé à la main (rectangle orange pointillé) = limites gauche et droite du texte ;
   // la hauteur reste automatique (le bloc monte selon la place), comme sur les cartes normales.
   if (fl._frame) {
-    var fr = E.frameRect(fl), x0 = Math.max(HZ_FL_X0, fr.x), x1 = Math.min(HZ_FL_X1, fr.x + fr.w);
+    var fr = E.frameRect(fl), x0 = Math.max(hzFlX0(), fr.x), x1 = Math.min(HZ_FL_X1, fr.x + fr.w);
     if (x1 - x0 >= 120) fl._hzW = { x: Math.round((x0 + x1) / 2), w: Math.round(x1 - x0) };
     delete fl._frame;
   }
   fl.justify = "center";
-  if (fl._hzW) { fl.width = fl._hzW.w; fl.x = fl._hzW.x; } else { fl.width = corp ? 760 : 900; fl.x = corp ? 620 : 563; }
+  // Point 117 : même principe que le Prélude : toute la largeur de la zone grise (après FAN MADE sur une corporation).
+  if (fl._hzW) {
+    var wx0 = Math.max(hzFlX0(), fl._hzW.x - fl._hzW.w / 2), wx1 = Math.min(HZ_FL_X1, fl._hzW.x + fl._hzW.w / 2);
+    fl.width = Math.round(wx1 - wx0); fl.x = Math.round((wx0 + wx1) / 2);
+  } else { fl.width = HZ_FL_X1 - hzFlX0() - (corp ? 0 : 26); fl.x = corp ? Math.round((hzFlX0() + HZ_FL_X1) / 2) : 563; }
   if (!fl._hzH0) fl._hzH0 = Math.max(18, Number(fl.height) || FLAVOR_H);
   var h = fl._hzH0, ls = 4, n = 1;
   for (var guard = 0; guard < 40; guard++) {
@@ -628,7 +674,23 @@ E.hzHarmonize = function () {
   if (lg) { var img = userImageList[lg.iNum], iw = img ? img.naturalWidth || img.width : lg.width, ih = img ? img.naturalHeight || img.height : lg.height, R = HZ_LOGO, k = Math.min((R.x1 - R.x0) / iw, (R.y1 - R.y0) / ih); lg.width = Math.round(iw * k); lg.height = Math.round(ih * k); lg.x = Math.round(R.x0 + (R.x1 - R.x0 - lg.width) / 2); lg.y = Math.round(R.y0 + (R.y1 - R.y0 - lg.height) / 2); lg.sx = 0; lg.sy = 0; lg.swidth = iw; lg.sheight = ih; }
   E._explicit++; try { hzRefresh(); } finally { E._explicit--; }
   drawProject(); saveToHistory();
-  toast("Carte rangée : icônes à leur taille native, textes en 27 dans leurs zones.");
+  hzHarmoSig = hzSignature();
+  if (E.updateHarmoLabel) E.updateHarmoLabel();
+  if (!E._silentHarmo) toast("Carte rangée (variante " + hzModeIndex() + "/" + HZ_MODE_N + " : " + hzMode().n + "). Clique encore sur « Harmoniser » pour la variante suivante, Ctrl+Z pour revenir.");
+};
+// Point 120 : « Harmoniser » cliqué de nouveau sans rien toucher entre-temps = variante suivante.
+var hzHarmoSig = null;
+function hzSignature() { return JSON.stringify(ids().map(function (id) { var l = L(id); return l ? [id, l.x, l.y, l.width, l.height, l.data && l.type === "text" ? l.data : 0] : 0; })); }
+E.hzHarmonizeClick = function () {
+  var b = aLayers.dragdropdiv0;
+  if (b && hzHarmoSig && hzHarmoSig === hzSignature()) b._hzMode = (hzModeIndex() % HZ_MODE_N) + 1;
+  E.hzHarmonize();
+};
+E.hzVersion = function (dir) {
+  var b = aLayers.dragdropdiv0; if (!b) return;
+  b._hzMode = ((hzModeIndex() - 1 + dir + HZ_MODE_N) % HZ_MODE_N) + 1;
+  E._silentHarmo = true; try { E.hzHarmonize(); } finally { E._silentHarmo = false; }
+  toast("Variante " + hzModeIndex() + "/" + HZ_MODE_N + " : " + hzMode().n);
 };
 
 // ---------- Panneau d'un cadre EFFET / ACTION ----------

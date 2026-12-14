@@ -167,8 +167,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 760,
-      "x": 620,
+      "width": 754,
+      "x": 649,
       "y": 723
      },
      "id": "dragdropdiv7",
@@ -561,7 +561,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 1185118,
+   "png": 1175798,
    "textes": {
     "cost": "",
     "description": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
@@ -1033,7 +1033,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 509242,
+   "png": 500598,
    "textes": {
     "cost": "",
     "description": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",

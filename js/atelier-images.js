@@ -22,8 +22,9 @@
     scale: ['Échelle', [['intime', 'Intime', 'intimate small-scale scene'], ['humaine', 'Humaine', 'human-scale scene'], ['monu', 'Monumentale', 'monumental gigantic scale, tiny humans for scale']]],
     pos: ['Position', [['left', 'À gauche', 'main subject in the left third'], ['center', 'Au centre', 'main subject centered'], ['right', 'À droite', 'main subject in the right third']]],
     light: ['Lumière', [['day', 'Jour', 'bright daylight'], ['dawn', 'Aube', 'soft dawn light'], ['dusk', 'Crépuscule', 'warm dusk light with long shadows'], ['night', 'Nuit', 'night scene lit by artificial lights'], ['dust', 'Tempête de poussière', 'hazy dust storm atmosphere']]],
-    color: ['Couleurs', [['mars', 'Rouge martien', 'dominant rusty red and orange Martian palette'], ['blue', 'Bleu froid', 'dominant cold blue palette'], ['green', 'Vert vivant', 'dominant lush green palette'], ['gold', 'Doré', 'dominant warm golden palette']]],
-    atmo: ['Ciel', [['clair', 'Clair', 'clear thin Martian sky'], ['brume', 'Brume', 'light haze in the air'], ['etoiles', 'Étoilé', 'starry sky visible'], ['nuages', 'Nuages', 'dramatic clouds'], ['terre', 'Terre au loin', 'Earth or a moon visible in the sky']]],
+    // Point 122 : par défaut, les couleurs et le ciel suivent le sujet de la carte (Mars seulement si le sujet l'appelle).
+    color: ['Couleurs', [['sujet', 'Selon le sujet', 'colour palette that naturally suits the subject and its setting'], ['mars', 'Rouge martien', 'dominant rusty red and orange Martian palette'], ['blue', 'Bleu froid', 'dominant cold blue palette'], ['green', 'Vert vivant', 'dominant lush green palette'], ['gold', 'Doré', 'dominant warm golden palette']]],
+    atmo: ['Ciel', [['sujet', 'Selon le sujet', 'sky and surroundings that naturally suit the subject and its setting'], ['clair', 'Clair', 'clear sky'], ['brume', 'Brume', 'light haze in the air'], ['etoiles', 'Étoilé', 'starry sky visible'], ['nuages', 'Nuages', 'dramatic clouds'], ['terre', 'Terre au loin', 'Earth or a moon visible in the sky']]],
     detail: ['Détail', [['simple', 'Épuré', 'minimal details, clean simple shapes'], ['normal', 'Normal', 'moderate level of detail'], ['rich', 'Riche', 'rich detailed scenery, the subject stays clear']]]
   };
   var ETAPES = [
@@ -55,7 +56,9 @@
     ['profondeur', 'Plus de profondeur', 'stronger depth with clear foreground, middle ground and background', ''],
     ['cine', 'Plus cinématographique', 'more cinematic lighting and composition', ''],
     ['realiste', 'Plus réaliste', 'more realistic rendering', 'rea'],
-    ['stylise', 'Plus stylisé', 'more stylised, illustrative rendering', 'rea']
+    ['stylise', 'Plus stylisé', 'more stylised, illustrative rendering', 'rea'],
+    // Point 123 : rendre la scène plausible (ex. des lapins naturels branchés à des câbles = bizarre).
+    ['credible', 'Crédibilité / cohérence', 'make the whole scene believable and coherent: every creature, object and technology looks plausible in its setting and is shown in a way that makes physical and logical sense (for example a futuristic device is worn or built in a credible way, not wires plugged into a natural animal); nothing absurd or incoherent', '']
   ];
   // Point 87 : demandes rapides au graphiste (mode logo), cumulables comme les retouches.
   var RET_LOGO = [
@@ -73,7 +76,7 @@
     ['sanscadre', 'Sans cadre', 'remove the frame or border around the symbol', ''],
     ['symbole', 'Symbole plus grand', 'make the main symbol bigger', '']
   ];
-  var DEFAUT = { subject: 'one', plan: 'large', angle: 'eye', scale: 'humaine', pos: 'center', light: 'day', atmo: 'clair', color: 'mars', detail: 'normal', style: 0 };
+  var DEFAUT = { subject: 'one', plan: 'large', angle: 'eye', scale: 'humaine', pos: 'center', light: 'day', atmo: 'sujet', color: 'sujet', detail: 'normal', style: 0 };
   function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, msgs: [], msg: -1, own: '', s: JSON.parse(JSON.stringify(DEFAUT)), ret: {}, free: '', busy: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true }; }
   var ST_IMG = neuf('image'), ST_LOGO = neuf('logo'), ST = ST_IMG;
   function logo() { return ST.mode === 'logo'; }
@@ -355,6 +358,8 @@
   function erreurOai(r) {
     var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
     if (r.res.status === 401) m = 'clé OpenAI refusée'; else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
+    else if (A().isSafetyMsg && A().isSafetyMsg(m)) m = A().SAFETY_FR;   // point 121 : message en français
+    else m = 'OpenAI a refusé la demande (erreur ' + r.res.status + ' : ' + m + ')';
     var e = new Error(m); e.status = r.res.status; return e;
   }
   function editer(key, it, consigneRet) {
