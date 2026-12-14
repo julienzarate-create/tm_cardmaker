@@ -23,7 +23,7 @@
       "filename": "custom_assets/corporation/fond-1.jpg",
       "height": 646,
       "iNum": 0,
-      "locked": false,
+      "locked": true,
       "params": "allimages clipimages",
       "sheight": 1024,
       "swidth": 1515,

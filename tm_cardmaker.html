@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=f3389089cb">
-<link rel="stylesheet" href="css/import.css?v=f3389089cb">
-<link rel="stylesheet" href="css/equilibrage.css?v=f3389089cb">
-<link rel="stylesheet" href="css/generateur.css?v=f3389089cb">
+<link rel="stylesheet" href="css/site.css?v=dd8a0b6803">
+<link rel="stylesheet" href="css/import.css?v=dd8a0b6803">
+<link rel="stylesheet" href="css/equilibrage.css?v=dd8a0b6803">
+<link rel="stylesheet" href="css/generateur.css?v=dd8a0b6803">
 </head>
 
 <body>
@@ -378,8 +378,10 @@
 
   <div id="canvas-area">
     <div id="resize-left" class="resize-handle"></div>
-    <div id="canvas-main-wrap">
-      <canvas id="cmcanvas" height="1050px" width="750px"></canvas>
+    <div id="canvas-stage">
+      <div id="canvas-main-wrap">
+        <canvas id="cmcanvas" height="1050px" width="750px"></canvas>
+      </div>
     </div>
     <a id="projectlink"></a>
     <div id="layer-panel">
@@ -486,32 +488,32 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=f3389089cb"></script>
+<script src="js/ajustement-images.js?v=dd8a0b6803"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=f3389089cb"></script>
+<script src="js/traductions.js?v=dd8a0b6803"></script>
 
-<script src="js/outils.js?v=f3389089cb"></script>
-<script src="js/journal.js?v=f3389089cb"></script>
-<script src="js/catalogue.js?v=f3389089cb"></script>
-<script src="js/editeur/etat.js?v=f3389089cb"></script>
-<script src="js/editeur/donnees.js?v=f3389089cb"></script>
-<script src="js/editeur/calques.js?v=f3389089cb"></script>
-<script src="js/editeur/rendu.js?v=f3389089cb"></script>
-<script src="js/editeur/blocs-et-projets.js?v=f3389089cb"></script>
-<script src="js/editeur/parametres.js?v=f3389089cb"></script>
-<script src="js/editeur/images-polices.js?v=f3389089cb"></script>
-<script src="js/editeur/souris-clavier.js?v=f3389089cb"></script>
-<script src="js/editeur/modeles.js?v=f3389089cb"></script>
-<script src="js/editeur/divers.js?v=f3389089cb"></script>
-<script src="js/editeur/demarrage.js?v=f3389089cb"></script>
+<script src="js/outils.js?v=dd8a0b6803"></script>
+<script src="js/journal.js?v=dd8a0b6803"></script>
+<script src="js/catalogue.js?v=dd8a0b6803"></script>
+<script src="js/editeur/etat.js?v=dd8a0b6803"></script>
+<script src="js/editeur/donnees.js?v=dd8a0b6803"></script>
+<script src="js/editeur/calques.js?v=dd8a0b6803"></script>
+<script src="js/editeur/rendu.js?v=dd8a0b6803"></script>
+<script src="js/editeur/blocs-et-projets.js?v=dd8a0b6803"></script>
+<script src="js/editeur/parametres.js?v=dd8a0b6803"></script>
+<script src="js/editeur/images-polices.js?v=dd8a0b6803"></script>
+<script src="js/editeur/souris-clavier.js?v=dd8a0b6803"></script>
+<script src="js/editeur/modeles.js?v=dd8a0b6803"></script>
+<script src="js/editeur/divers.js?v=dd8a0b6803"></script>
+<script src="js/editeur/demarrage.js?v=dd8a0b6803"></script>
 
-<script src="js/interface/langue.js?v=f3389089cb"></script>
-<script src="js/interface/reglages-tutoriel.js?v=f3389089cb"></script>
-<script src="js/interface/recherche.js?v=f3389089cb"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=f3389089cb"></script>
+<script src="js/interface/langue.js?v=dd8a0b6803"></script>
+<script src="js/interface/reglages-tutoriel.js?v=dd8a0b6803"></script>
+<script src="js/interface/recherche.js?v=dd8a0b6803"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=dd8a0b6803"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -554,7 +556,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=f3389089cb"></script>
+<script src="js/import.js?v=dd8a0b6803"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -596,8 +598,8 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=f3389089cb"></script>
-<script src="js/equilibrage.js?v=f3389089cb"></script>
+<script src="equilibrage/cartes_officielles.js?v=dd8a0b6803"></script>
+<script src="js/equilibrage.js?v=dd8a0b6803"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -646,23 +648,23 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=f3389089cb"></script>
-<script src="js/generateur-construction.js?v=f3389089cb"></script>
-<script src="js/interface/fenetres.js?v=f3389089cb"></script>
+<script src="js/generateur.js?v=dd8a0b6803"></script>
+<script src="js/generateur-construction.js?v=dd8a0b6803"></script>
+<script src="js/interface/fenetres.js?v=dd8a0b6803"></script>
 
-<script src="js/ergo/base.js?v=f3389089cb"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=f3389089cb"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=f3389089cb"></script>
-<script src="js/ergo/pose-et-presets.js?v=f3389089cb"></script>
-<script src="js/ergo/quantites-production.js?v=f3389089cb"></script>
-<script src="js/ergo/description-auto.js?v=f3389089cb"></script>
-<script src="js/ergo/entree-equilibrage.js?v=f3389089cb"></script>
-<script src="js/ergo/asterisque-modes.js?v=f3389089cb"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=f3389089cb"></script>
-<script src="js/ergo/horizontales.js?v=f3389089cb"></script>
-<script src="js/ergo/extensions.js?v=f3389089cb"></script>
+<script src="js/ergo/base.js?v=dd8a0b6803"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=dd8a0b6803"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=dd8a0b6803"></script>
+<script src="js/ergo/pose-et-presets.js?v=dd8a0b6803"></script>
+<script src="js/ergo/quantites-production.js?v=dd8a0b6803"></script>
+<script src="js/ergo/description-auto.js?v=dd8a0b6803"></script>
+<script src="js/ergo/entree-equilibrage.js?v=dd8a0b6803"></script>
+<script src="js/ergo/asterisque-modes.js?v=dd8a0b6803"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=dd8a0b6803"></script>
+<script src="js/ergo/horizontales.js?v=dd8a0b6803"></script>
+<script src="js/ergo/extensions.js?v=dd8a0b6803"></script>
 
-<script src="js/aide-ecriture.js?v=f3389089cb"></script>
-<script src="js/atelier-images.js?v=f3389089cb"></script>
+<script src="js/aide-ecriture.js?v=dd8a0b6803"></script>
+<script src="js/atelier-images.js?v=dd8a0b6803"></script>
 </body>
 </html>

@@ -120,31 +120,31 @@
     {
      "calque": {
       "_flow": {
-       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|22|0|Pagella|normal|normal|664|0",
+       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|24|0|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 953,
+         "by": 944,
          "cx": 414,
          "t": "Diminuez votre production d’énergie de 4 et augmentez votre"
         },
         {
-         "by": 975,
+         "by": 968,
          "cx": 414,
          "t": "production de plantes de 2. Augmentez votre NT de 3."
         }
        ],
        "x0": 414,
-       "y0": 953
+       "y0": 944
       },
       "_frame": {
-       "dy": -49,
+       "dy": -39,
        "h": 90
       },
-      "_overflow": true,
+      "_overflow": false,
       "color": "#000000",
       "data": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.",
       "font": "Pagella",
-      "height": 22,
+      "height": 24,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -156,7 +156,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 953
+      "y": 944
      },
      "id": "dragdropdiv6",
      "nom": "Description"

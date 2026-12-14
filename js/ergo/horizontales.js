@@ -164,8 +164,12 @@ function textShown(t) { return !!(t && String(t.data || "").trim()); }
 var HZ_STEPS = [[1, 27], [0.9, 27], [0.8, 27], [0.8, 25], [0.8, 23], [0.7, 23], [0.7, 21], [0.6, 20]];
 function hzLayoutZone(zid) {
   var rect = hzZoneRect(zid); if (!rect) return;
-  var items = hzItemsOf(zid), t = textOfZone(zid);
-  if (t && t._frame) t = null;   // encadré réglé à la main : le texte reste où il est
+  // Points 100 et 102 (14 décembre) : un élément (M€ de départ, boîte de production…) ou le texte déplacé à la main dans
+  // la zone du bas reste là où on l'a lâché (_hzPin), comme sur une carte normale ; seuls les autres sont rangés.
+  // « Harmoniser » remet tout en place.
+  var all = hzItemsOf(zid), items = all.filter(function (l) { return !l._hzPin; }), pins = all.filter(function (l) { return l._hzPin; });
+  var t = textOfZone(zid);
+  if (t && (t._frame || t._hzPin)) t = null;   // encadré réglé ou texte déplacé à la main : le texte reste où il est
   var W = rect.x1 - rect.x0, H = rect.y1 - rect.y0, isPan = zid !== "body";
   var base = isPan ? panelLines(items) : [items];
   var pick = null;
@@ -195,7 +199,10 @@ function hzLayoutZone(zid) {
   });
   if (textShown(t)) {
     t.height = pick.th; delete t._flow;
-    putDesc(t, rect.x0, rect.x1, pick.ih ? y + HZ_TEXT_GAP : top);
+    var ty = pick.ih ? y + HZ_TEXT_GAP : top;
+    // Le texte passe sous les éléments déplacés à la main qui sont au-dessus de lui.
+    pins.forEach(function (l) { var r = rectOf(l); if (r && r.y < ty + 20) ty = Math.max(ty, r.y + r.h + HZ_TEXT_GAP); });
+    putDesc(t, rect.x0, rect.x1, ty);
   }
 }
 // Anciennes corporations : bandeau « Effect (bg) » et texte anglais « E F F E C T » à part -> le cadre porte son titre français.
@@ -210,12 +217,20 @@ function hzMigrate() {
 }
 // Point 83 (14 décembre) : texte d'ambiance d'un Prélude ou d'une corporation : toute la largeur utile, la dernière ligne
 // reste en bas ; s'il y a plusieurs lignes, le bloc remonte, puis l'interligne, puis la taille diminuent pour tenir.
-var HZ_FL_BOTTOM = 723;
+var HZ_FL_BOTTOM = 723, HZ_FL_X0 = 100, HZ_FL_X1 = 1026;   // bords de la zone grise
 function hzFlavorFit() {
   if (vertical() || !hzFam() || magnetOff()) return false;
-  var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl || fl._frame) return false;
+  var r = roles(), fl = r.flavor ? L(r.flavor) : null; if (!fl) return false;
   var corp = hzFam() === "corporation", top = corp ? 640 : 630;
-  fl.justify = "center"; fl.width = corp ? 760 : 900; fl.x = corp ? 620 : 563;
+  // Point 104 (14 décembre) : cadre réglé à la main (rectangle orange pointillé) = limites gauche et droite du texte ;
+  // la hauteur reste automatique (le bloc monte selon la place), comme sur les cartes normales.
+  if (fl._frame) {
+    var fr = E.frameRect(fl), x0 = Math.max(HZ_FL_X0, fr.x), x1 = Math.min(HZ_FL_X1, fr.x + fr.w);
+    if (x1 - x0 >= 120) fl._hzW = { x: Math.round((x0 + x1) / 2), w: Math.round(x1 - x0) };
+    delete fl._frame;
+  }
+  fl.justify = "center";
+  if (fl._hzW) { fl.width = fl._hzW.w; fl.x = fl._hzW.x; } else { fl.width = corp ? 760 : 900; fl.x = corp ? 620 : 563; }
   if (!fl._hzH0) fl._hzH0 = Math.max(18, Number(fl.height) || FLAVOR_H);
   var h = fl._hzH0, ls = 4, n = 1;
   for (var guard = 0; guard < 40; guard++) {
@@ -308,6 +323,7 @@ function hzAddImage(url, name, rect, mode, under, cb, next) {
       layer.x = Math.round(rect.x0 + (w - dw) / 2); layer.y = Math.round(rect.y0 + (h - dh) / 2); layer.width = dw; layer.height = dh;
     }
     userImageList.push(img);
+    if (under) layer.locked = true;   // point 103 (14 décembre) : le fond d'une corporation arrive verrouillé
     var was = E.quiet; E.quiet = true;
     try { addLayer(name, layer); } finally { E.quiet = was; }
     var id = idOf(layer), div = $(id), list = $("layerlist");
@@ -345,7 +361,7 @@ function hzAddDefaults(name) {
   // Le fond puis le logo, toujours dans cet ordre (état de la carte reproductible).
   hzAddImage("custom_assets/corporation/fond-" + n + ".jpg", "Fond de la corporation", HZ_BG, "cover", true, function (l) {
     if (tok !== E._hzStartTok) return;
-    l.alpha = HZ_BG_ALPHA; l._hzBg = true; l.locked = false;
+    l.alpha = HZ_BG_ALPHA; l._hzBg = true;
   }, function () {
     if (tok !== E._hzStartTok) return;
     hzAddImage("custom_assets/corporation/logo-" + n + ".png", "Logo", HZ_LOGO, "contain", false, function (l) {
@@ -407,7 +423,7 @@ E.hzSetVariant = function (name) {
   });
   // Corporation : le fond et le logo par défaut suivent la variante (une image choisie par l'auteur reste).
   var n = HZ_DEFAULTS[name], bg = hzBgLayer(), lg = hzLogo();
-  if (n && bg && /custom_assets\/corporation\/fond-\d\.jpg$/.test(bg.filename || "")) { removeLayer(idOf(bg)); hzAddImage("custom_assets/corporation/fond-" + n + ".jpg", "Fond de la corporation", HZ_BG, "cover", true, function (l) { l.alpha = HZ_BG_ALPHA; l._hzBg = true; l.locked = false; drawProject(); }); }
+  if (n && bg && /custom_assets\/corporation\/fond-\d\.jpg$/.test(bg.filename || "")) { removeLayer(idOf(bg)); hzAddImage("custom_assets/corporation/fond-" + n + ".jpg", "Fond de la corporation", HZ_BG, "cover", true, function (l) { l.alpha = HZ_BG_ALPHA; l._hzBg = true; drawProject(); }); }
   if (n && lg && /custom_assets\/corporation\/logo-\d\.png$/.test(lg.filename || "")) { removeLayer(idOf(lg)); hzAddImage("custom_assets/corporation/logo-" + n + ".png", "Logo", HZ_LOGO, "contain", false, function (l) { l._hzLogo = true; hzLayoutAll(); drawProject(); }); }
   currentTemplateName = name;
   applyTemplateLocks(name, true);
@@ -476,7 +492,7 @@ E.hzAfterAddProduction = function (id, box) {
   hzPlace(box, ps); arrangeProd(box); hzRefresh(); return true;
 };
 // Élément lâché (depuis la barre de gauche ou déplacé sur la carte) : il rejoint la zone où il tombe, à sa place dans l'ordre.
-function hzSettle(l, x, y) {
+function hzSettle(l, x, y, manual) {
   if (!hzItem(l) && !l._hzFree) return false;
   if (l.type === "block" && cat(l) === "tags" && inTagZone(x, y) && hzTopTags().filter(function (o) { return o !== l; }).length < hzSlots().length) { hzTagTo(l, x); return true; }
   var p = panelAt(x, y), br = hzBodyRect(), zid = null;
@@ -484,6 +500,7 @@ function hzSettle(l, x, y) {
   else if (x >= br.x0 - 30 && x <= br.x1 + 30 && y >= br.y0 - 40 && y <= br.y1 + 30) zid = "body";
   if (!zid) { l._hzFree = true; delete l._hz; delete l._hzRow; return true; }   // hors des zones : reste où on le lâche
   delete l._hzFree; l._hz = zid;
+  if (zid !== "body") delete l._hzPin; else if (manual) l._hzPin = true;
   if (zid !== "body" && !isAnchorL(l)) {
     var best = null;
     hzItemsOf(zid).filter(isAnchorL).forEach(function (a) { var d = Math.abs(a.y + a.height / 2 - y); if (!best || d < best.d) best = { a: a, d: d }; });
@@ -501,7 +518,9 @@ E.hzAfterDrop = function (id, layer, x, y) {
   if (c === "VPs" || c === "templates") return false;
   if (layer.type === "block" && canSmart(layer)) ensureSm(layer);
   var pb = typeof dropBoxAt === "function" ? dropBoxAt(layer, x, y) : null;
-  if (pb && prodAccepts(pb, rowAt(pb, y), layer)) { joinProd(id, pb, rowAt(pb, y)); hzRefresh(); return true; }
+  // Point 101 (14 décembre) : dans une boîte de production, mêmes règles que sur une carte normale (ligne visée,
+  // nouvelle ligne au-dessus / au-dessous, « par badge ») : la pose habituelle s'en charge, puis la carte est rangée.
+  if (pb) return false;
   if (c === "tags" && inTagZone(x, y) && hzTopTags().filter(function (o) { return o !== layer; }).length < hzSlots().length) { hzTagTo(layer, x); hzRefresh(); return true; }
   if (c === "tags") { layer.width = TAG_SMALL; layer.height = TAG_SMALL; layer._defW = TAG_SMALL; layer._defH = TAG_SMALL; }
   if (!hzItem(layer)) return false;
@@ -510,18 +529,23 @@ E.hzAfterDrop = function (id, layer, x, y) {
 };
 E.hzAfterMove = function (id) {
   var l = L(id); if (!l || magnetOff()) return false;
+  var moved = window._dragMoved === id; window._dragMoved = null;   // vrai glisser (pas un simple clic)
   if (isPanel(l)) { hzRefresh(); return true; }   // cadre déplacé ou agrandi : son contenu se range dedans
+  // Point 102 (14 décembre) : la description (ou le texte d'un cadre) déplacée à la main reste où on la lâche.
+  if (moved && l.type === "text" && (l.role === "description" || l._hzP)) l._hzPin = true;
   if (isImage(l) || l.type === "text") { if (l.type === "text") hzRefresh(); return true; }
   var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
   if (l.type === "block" && boxOf(l)) return false;   // icône d'une boîte de production : règles habituelles
   if (l.type === "block" && cat(l) === "misc" && src(l) === "bar" && prodBoxAt(cx, cy)) return false;
-  if (l.type === "block" && canSmart(l) && !l.type !== "production") {
+  if (l.type === "block" && (canSmart(l) || isOrL(l)) && !(typeof resizeHandle !== "undefined" && resizeHandle)) {
     var pb = prodBoxAt(cx, cy);
-    if (pb && pb !== l && prodAccepts(pb, rowAt(pb, cy), l)) { joinProd(id, pb, rowAt(pb, cy)); hzRefresh(); return true; }
+    if (pb && pb !== l) return false;   // point 101 : règles habituelles de la boîte de production (lignes, nouvelle ligne)
   }
+  // Point 101 : boîte de production agrandie ou rétrécie à la main : sa taille reste (mode manuel), sa place aussi.
+  if (moved && l.type === "production" && typeof resizeHandle !== "undefined" && resizeHandle) { l._manual = true; arrangeProd(l); if (hzZoneOf(l) === "body") l._hzPin = true; hzRefresh(); return true; }
   if (cat(l) === "misc" && src(l) === "corp_tag_holder") { hzFitTags(); return true; }
   if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block") { l._defW = l.width; l._defH = l.height; hzRefresh(); return true; }
-  if (!hzSettle(l, cx, cy)) return false;
+  if (!hzSettle(l, cx, cy, moved)) return false;
   hzRefresh(); return true;
 };
 // Pendant le glisser d'un cadre : tout ce qu'il contient le suit (icônes, boîtes, texte).
@@ -598,7 +622,7 @@ function joinEt(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", "
 // ---------- Harmoniser ----------
 E.hzHarmonize = function () {
   if (!hzFam()) return;
-  ids().map(L).forEach(function (l) { if (!l) return; delete l._hzFree; if (l.type === "block" && hzItem(l)) { delete l._defW; delete l._defH; } if (l.type === "text" && (l._hzP || l.role === "description")) delete l._frame; });
+  ids().map(L).forEach(function (l) { if (!l) return; delete l._hzFree; if (l.type === "block" && hzItem(l)) { delete l._defW; delete l._defH; } if (l.type === "text" && (l._hzP || l.role === "description")) { delete l._frame; delete l._hzPin; } if (l.type === "text" && l.role === "flavor") delete l._hzW; delete l._hzPin; });
   ids().map(L).forEach(function (l) { if (hzItem(l)) hzRenumber(hzZoneOf(l)); });
   var lg = hzLogo();
   if (lg) { var img = userImageList[lg.iNum], iw = img ? img.naturalWidth || img.width : lg.width, ih = img ? img.naturalHeight || img.height : lg.height, R = HZ_LOGO, k = Math.min((R.x1 - R.x0) / iw, (R.y1 - R.y0) / ih); lg.width = Math.round(iw * k); lg.height = Math.round(ih * k); lg.x = Math.round(R.x0 + (R.x1 - R.x0 - lg.width) / 2); lg.y = Math.round(R.y0 + (R.y1 - R.y0 - lg.height) / 2); lg.sx = 0; lg.sy = 0; lg.swidth = iw; lg.sheight = ih; }

@@ -152,56 +152,56 @@
     {
      "calque": {
       "_flow": {
-       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|24|0|Pagella|normal|normal|240|0",
+       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|25|0|Pagella|normal|normal|240|0",
        "lines": [
         {
-         "by": 850,
-         "cx": 407,
+         "by": 843,
+         "cx": 410,
          "t": "Requiert 13 %"
         },
         {
-         "by": 874,
-         "cx": 407,
+         "by": 868,
+         "cx": 410,
          "t": "d’oxygène. Diminuez"
         },
         {
-         "by": 898,
-         "cx": 407,
+         "by": 893,
+         "cx": 410,
          "t": "la production de"
         },
         {
-         "by": 922,
-         "cx": 407,
+         "by": 918,
+         "cx": 410,
          "t": "plantes de n’importe"
         },
         {
-         "by": 946,
-         "cx": 407,
+         "by": 943,
+         "cx": 410,
          "t": "quel joueur de 2."
         },
         {
-         "by": 970,
-         "cx": 407,
+         "by": 968,
+         "cx": 410,
          "t": "1 PV par animal sur"
         },
         {
-         "by": 994,
-         "cx": 407,
+         "by": 993,
+         "cx": 410,
          "t": "cette carte."
         }
        ],
        "x0": 410,
-       "y0": 850
+       "y0": 843
       },
       "_frame": {
-       "dy": -8,
-       "h": 184
+       "dy": -50,
+       "h": 234
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
       "font": "Pagella",
-      "height": 24,
+      "height": 25,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -213,7 +213,7 @@
       "weight": "normal",
       "width": 240,
       "x": 410,
-      "y": 850
+      "y": 843
      },
      "id": "dragdropdiv6",
      "nom": "Description"

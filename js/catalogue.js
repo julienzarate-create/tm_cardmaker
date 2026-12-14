@@ -256,22 +256,24 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube Argent", caW:100, caH:100, folder:"cubes"},
 
   // ---------- ICÔNES D’EXTENSION ----------
-  // Point 97 (14 décembre) : toujours visibles = Base, Prélude, Colonies, Vénus, Turmoil (variantes côte à côte) ;
-  // tout le reste derrière le bouton « Autres extensions ». Les doublons « officiels » ont été retirés (ANCIENNES_CLES).
-  {putUnder:"icons_extensions", src:"1A", text:"Base"},
+  // Point 97 (14 décembre) : toujours visibles = les principales ; tout le reste derrière le bouton « Autres extensions ».
+  // Les doublons « officiels » ont été retirés (ANCIENNES_CLES). Point 113 : Base, Colonie 2, Vénus 2 / 3 et Violet Vénus
+  // passent dans « Autres extensions », Corp Era dans les principales. Point 114 : le « T » vert cerclé n'est PAS Turmoil
+  // (icône d'origine inconnue, absente des extensions officielles) ; le vrai Turmoil est « Turmoil 1 » (clé 20_turmoil).
   {putUnder:"icons_extensions", src:"2prelude", text:"Prélude"},
   {putUnder:"icons_extensions", src:"off_prelude2", text:"Prélude 2"},
   {putUnder:"icons_extensions", src:"16_colony", text:"Colonie"},
-  {putUnder:"icons_extensions", src:"19_colony2", text:"Colonie 2"},
   {putUnder:"icons_extensions", src:"5_Venus", text:"Vénus"},
-  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2"},
-  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3"},
-  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus"},
-  {putUnder:"icons_extensions", src:"3T", text:"Turmoil"},
-  {putUnder:"icons_extensions", src:"20_turmoil", text:"Turmoil 2"},
+  {putUnder:"icons_extensions", src:"20_turmoil", text:"Turmoil 1"},
+  {putUnder:"icons_extensions", src:"3T", text:"T vert (non officielle)"},
+  {putUnder:"icons_extensions", src:"8_corpera", text:"Corp Era"},
+  {putUnder:"icons_extensions", src:"1A", text:"Base", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"19_colony2", text:"Colonie 2", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3", folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"promo", text:"Promo", extPos:{x:56, y:869, w:35}, folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"4N", text:"Némésis", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"8_corpera", text:"Corp Era", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"9_moon", text:"Moon", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"off_themoon", text:"La Lune (officielle)", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"17_ares ", text:"Arès", folder:"ext_autres"},
@@ -282,7 +284,7 @@ var CATALOGUE = [
   {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"12_O", text:"Oxygène", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1030, w:40}, folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1046, w:40}, folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}, folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)", folder:"ext_autres"},

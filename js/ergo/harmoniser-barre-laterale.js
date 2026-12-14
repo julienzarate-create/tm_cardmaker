@@ -331,8 +331,13 @@ function buildHarmoBar() {
   var mg = b("🧲 Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
   updateMagnetBtn();
   var zb = document.querySelector(".zoom-sidebar-bar");
-  if (zb) { zb.classList.add("in-harmo"); zb.addEventListener("mousedown", function (e) { e.stopPropagation(); }); bar.appendChild(zb); }
-  var wrap = $("canvas-main-wrap") || document.body; wrap.appendChild(bar);
+  // Point 109 : le curseur est le PREMIER élément de la barre (à gauche) : il ne bouge jamais quand la carte change de taille.
+  if (zb) { zb.classList.add("in-harmo"); zb.addEventListener("mousedown", function (e) { e.stopPropagation(); }); bar.insertBefore(zb, bar.firstChild); }
+  // Point 109 : hors de « canvas-main-wrap » (zoomé), pour que le zoom ne déplace ni ne grossisse la barre.
+  var st = $("canvas-stage"), wrap = $("canvas-main-wrap");
+  if (st) st.insertBefore(bar, st.firstChild); else (wrap || document.body).appendChild(bar);
+  // La carte commence sous la barre (une ou deux rangées de boutons selon la largeur de la carte).
+  if (st && window.ResizeObserver) new window.ResizeObserver(function () { st.style.paddingTop = (bar.offsetHeight ? bar.offsetHeight + 8 : 0) + "px"; }).observe(bar);
 }
 
 // ---------- « Support badge » : seulement pour les corporations et les préludes (point 22) ----------
