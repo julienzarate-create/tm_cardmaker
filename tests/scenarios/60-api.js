@@ -166,11 +166,12 @@ module.exports = [
     await page.click('#as-gen-t'); await page.waitForFunction(() => /^Fait/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 8000 });
     const apresTitres = await texte(page, '#as-wri');
     await page.click('[data-ap="t2"]'); await page.waitForTimeout(120);
-    await page.click('[data-lk="t0"]'); await page.waitForTimeout(50);
+    // Point 137 : plus de cadenas sur les titres.
+    const cadenasTitres = await page.evaluate(() => document.querySelectorAll('[data-lk^="t"]').length);
     await page.click('#as-gen-f'); await page.waitForFunction(() => /^Fait/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 8000 });
     await page.click('[data-ap="f1"]'); await page.waitForTimeout(120);
     await page.click('#as-check'); await page.waitForFunction(() => /Le titre ne parle pas/.test(document.getElementById('as-wri').innerText), null, { timeout: 8000 });
-    return { requetes, apresTitres, fin: await texte(page, '#as-wri'), textes: await page.evaluate(() => T.textes()), memoire: await memoire(page, ['tm_assist_writing', 'tm_assist_hist', 'tm_import_stats']) };
+    return { requetes, apresTitres, cadenasTitres, fin: await texte(page, '#as-wri'), textes: await page.evaluate(() => T.textes()), memoire: await memoire(page, ['tm_assist_writing', 'tm_assist_hist', 'tm_import_stats']) };
   } },
   { nom: 'ecriture-illustrations-openai', image: true, noeud: async (page) => {
     // Petite image PNG rouge 4×3 renvoyée par la fausse API OpenAI.
@@ -204,17 +205,19 @@ module.exports = [
     await page.click('[data-sur="msg"]'); await page.waitForFunction(() => TMAtelier.state.msg >= 0, null, { timeout: 8000 });
     await page.click('[data-ch="plan"][data-v="medium"]'); await page.click('[data-ch="light"][data-v="dusk"]');
     const gauche = await texte(page, '#atl-left');
-    await page.click('#atl-gen1'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    // Points 133 et 136 : un seul bouton en bas, réglage 1 / 4 images au-dessus.
+    const boutonNouvelle = await texte(page, '#atl-go-bar');
+    await page.click('#atl-go'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
     await page.click('[data-ret="marge"]'); await page.click('[data-ret="clair"]');
     const opposeeBloquee = await page.evaluate(() => document.querySelector('[data-ret="sombre"]').disabled);
     await page.fill('#atl-free', 'ajoute un rover au loin');
-    const bouton = await texte(page, '#atl-apply');
-    await page.click('#atl-apply'); await page.waitForFunction(() => /Retouche prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    const bouton = await texte(page, '#atl-go-bar');
+    await page.click('#atl-go'); await page.waitForFunction(() => /Retouche prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
     await page.waitForTimeout(300);
     const apres = { historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), cases: await page.evaluate(() => document.querySelectorAll('[data-ret]:checked').length) };
     await page.click('#atl-use'); await page.waitForTimeout(600);
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-    return { requetes, gauche, opposeeBloquee, bouton, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
+    return { requetes, gauche, boutonNouvelle, opposeeBloquee, bouton, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
   // Points 84, 86, 87, 89 et 93 (14 décembre) : Créateur de logo (fond transparent demandé à OpenAI, détourage de secours,
   // seul texte = le nom), « ✏️ Peaufiner » qui ouvre l'Atelier en mode logo, demande au graphiste, version précédente.
@@ -240,7 +243,7 @@ module.exports = [
     await page.click('[data-logo-ref="0"]'); await visible(page, '#atl-overlay .modal');
     const gauche = await texte(page, '#atl-left');
     await page.click('[data-ret="simple"]'); await page.fill('#atl-free', 'sans la fusée');
-    await page.click('#atl-apply'); await page.waitForFunction(() => /Nouvelle version prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    await page.click('#atl-go'); await page.waitForFunction(() => /Nouvelle version prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
     const droite = await texte(page, '#atl-right');
     await page.click('#atl-back'); await page.waitForTimeout(150);
     const retour = await page.evaluate(() => TMAtelier.state.hist.indexOf(TMAtelier.state.cur));

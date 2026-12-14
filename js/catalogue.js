@@ -284,7 +284,7 @@ var CATALOGUE = [
   {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"12_O", text:"Oxygène", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1046, w:40}, folder:"ext_autres"},
+  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1040, w:40}, folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter", folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}, folder:"ext_autres"},
   {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)", folder:"ext_autres"},

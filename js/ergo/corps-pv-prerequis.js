@@ -563,7 +563,7 @@ function fitAllGradients() {
 // derrière le cadre, même après un changement de modèle (le nouveau cadre était posé dessous et l'image passait devant).
 function isArtImage(l, win) {
   if (!isImage(l)) return false;
-  if (l.filename === "illustration générée" || l.filename === "illustration importée") return true;
+  if (l._art || l.filename === "illustration générée" || l.filename === "illustration importée") return true;
   win = win || artWin(); if (!win) return false;
   return Math.abs(l.x - win[0]) < 40 && Math.abs(l.y - win[1]) < 40 && Math.abs(l.width - (win[2] - win[0])) < 60;
 }
@@ -583,10 +583,12 @@ function fitImageToArt(l, win) {
   var img = userImageList[l.iNum]; if (!img || !win) return;
   var iw = img.width || l.swidth, ih = img.height || l.sheight;
   // Session 7, point 219 : 3 px de débord de chaque côté (cachés par le cadre), comme l'image générée.
+  // Point 129 (14 décembre) : l'image reste ENTIÈRE (rien n'est rogné) ; elle couvre la fenêtre, centrée, et le cadre
+  // cache ce qui dépasse : la déplacer ou la zoomer fait voir le reste.
   var B = 3, ww = win[2] - win[0] + 2 * B, wh = win[3] - win[1] + 2 * B, r2 = Math.max(ww / iw, wh / ih);
-  var sw = ww / r2, sh = wh / r2;
-  l.x = win[0] - B; l.y = win[1] - B; l.width = ww; l.height = wh;
-  l.sx = Math.round((iw - sw) / 2); l.sy = Math.round((ih - sh) / 2); l.swidth = Math.round(sw); l.sheight = Math.round(sh);
+  var dw = Math.round(iw * r2), dh = Math.round(ih * r2);
+  l.x = Math.round(win[0] - B + (ww - dw) / 2); l.y = Math.round(win[1] - B + (wh - dh) / 2); l.width = dw; l.height = dh;
+  l.sx = 0; l.sy = 0; l.swidth = iw; l.sheight = ih; l._art = true;
 }
 E.afterAddImage = function (id) {
   var l = L(id); if (!l) return;

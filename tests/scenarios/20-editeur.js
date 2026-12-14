@@ -352,6 +352,34 @@ const S = [
     return out;
   } },
   // Point 120 : « Harmoniser » d'un Prélude ou d'une corporation : chaque nouveau clic sans changement = variante suivante.
+  // Points 128, 129 et 138 (14 décembre) : image glissée sur la carte puis image collée (Ctrl+V) = l'illustration,
+  // entière (rien de rogné), et pastille dpi (300 dpi pour une image affichée pixel pour pixel).
+  { nom: 'illustration-deposee-collee-dpi', page: async () => {
+    function fichier(w, h, coul) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = coul; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(w / 2, h / 2, h / 4, 0, 7); x.fill();
+      return new Promise(r => c.toBlob(b => r(new File([b], 'dessin.png', { type: 'image/png' })), 'image/png'));
+    }
+    async function attendre(nom) { for (let i = 0; i < 200; i++) { if (Object.values(aLayers).some(l => l.filename === nom)) return; await T.pause(10); } }
+    await T.demarrer('green_normal');
+    const dt = new DataTransfer(); dt.items.add(await fichier(1536, 1024, '#2050c0'));
+    const cv = document.getElementById('cmcanvas'), r = cv.getBoundingClientRect();
+    cv.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + 50, clientY: r.top + 50 }));
+    cv.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt, clientX: r.left + 50, clientY: r.top + 50 }));
+    await attendre('illustration déposée'); await T.pause(50);
+    const l1 = TMErgo.artLayer(), depose = [l1.filename, l1.x, l1.y, l1.width, l1.height, l1.sx, l1.sy, l1.swidth, l1.sheight, TMErgo.artDpi(l1), TMErgo.dpiNiveau(TMErgo.artDpi(l1)).mot];
+    // Zoom ×3 : l'image devient floue à l'impression.
+    l1.width *= 3; l1.height *= 3; drawProject();
+    const zoome = [TMErgo.artDpi(l1), TMErgo.dpiNiveau(TMErgo.artDpi(l1)).mot];
+    const dt2 = new DataTransfer(); dt2.items.add(await fichier(800, 600, '#b5371f'));
+    document.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt2 }));
+    for (let i = 0; i < 200 && TMErgo.artLayer() === l1; i++) await T.pause(10);
+    await T.pause(50);
+    const l2 = TMErgo.artLayer(), colle = [l2.filename, l2.x, l2.y, l2.width, l2.height, l2.sx, l2.sy, l2.swidth, l2.sheight, TMErgo.artDpi(l2), TMErgo.dpiNiveau(TMErgo.artDpi(l2)).mot];
+    const nbIllustrations = Object.values(aLayers).filter(l => l.filename === 'illustration déposée').length;
+    T.deselectionner();
+    return { depose, zoome, colle, nbIllustrations, fin: await T.etat() };
+  } },
   { nom: 'variantes-harmoniser-horizontales', page: async () => {
     const out = {};
     for (const tpl of ['prelude', 'corporation']) {

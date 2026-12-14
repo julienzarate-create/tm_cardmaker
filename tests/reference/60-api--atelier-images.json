@@ -9,7 +9,14 @@
    ]
   },
   "bouton": [
-   "Appliquer (3 retouches) ≈ 0.020 $"
+   "Nombre :1 image4 images",
+   "✏️ Retoucher cette image ≈ 0.020 $",
+   "3 retouches : l’image affichée est retouchée (l’ancienne version reste dans l’historique)."
+  ],
+  "boutonNouvelle": [
+   "Nombre :1 image4 images",
+   "🎨 Générer 1 image ≈ 0.020 $",
+   "Rien n’est coché à droite : nouvelle image d’après tes choix de gauche."
   ],
   "etat": {
    "calques": [
@@ -32,17 +39,17 @@
       "_artPrompt": "A scene suggesting the effect, number 2. Composition: a single main subject, medium shot, eye-level view, human-scale scene, main subject centered. Mood: warm dusk light with long shadows, sky and surroundings that naturally suit the subject and its setting, colour palette that naturally suits the subject and its setting, moderate level of detail. Changes: zoom out: more empty background around the subject on every edge; brighter overall lighting; ajoute un rover au loin. Art style: realistic photograph, like a real photo, natural light, true-to-life colors, simple framing. Card illustration, iconic: one clear main subject with a readable silhouette even at small size; the scene subtly suggests what the card does, through realistic objects, places and actions (not through symbols). Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. Framing: the final card illustration has an aspect ratio of exactly 1.83:1 and is cut from the CENTER of this image: only the central 82% of the height is kept, the top and bottom are cropped away. Group the whole main subject in the middle of that 1.83:1 area, small enough to fill only its central half, with plain background scenery all around it: the image will often be zoomed in about 2x, so nothing important may be placed outside the central half.",
       "alpha": 100,
       "filename": "illustration générée",
-      "height": 371,
+      "height": 450,
       "iNum": 0,
       "params": "allimages clipimages",
-      "sheight": 247,
+      "sheight": 300,
       "swidth": 450,
       "sx": 0,
-      "sy": 26,
+      "sy": 0,
       "type": "userFile",
       "width": 675,
       "x": 76,
-      "y": 230
+      "y": 191
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration générée"
@@ -406,9 +413,7 @@
    "Low poly 3D",
    "Synthwave néon",
    "Voxel / blocs cubiques",
-   "Consigne : Message 2 · un seul sujet, plan moyen, à hauteur d’homme, humaine, au centre · crépuscule, selon le sujet, selon le sujet, normal · style Charte officielle · marge de 15 à 20 % sur chaque bord",
-   "🎨 Générer 1 image ≈ 0.020 $",
-   "🎨 Générer 4 variantes ≈ 0.080 $"
+   "Consigne : Message 2 · un seul sujet, plan moyen, à hauteur d’homme, humaine, au centre · crépuscule, selon le sujet, selon le sujet, normal · style Charte officielle · marge de 15 à 20 % sur chaque bord"
   ],
   "opposeeBloquee": true,
   "requetes": [

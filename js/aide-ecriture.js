@@ -45,7 +45,6 @@ css.textContent = [
   '.as-mic { background: #2a2f40; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 0 7px; font-size: 14px; } .as-mic.on { background: #c0392b; }',
   '.as-flen { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--muted); } .as-flen .as-btn { width: auto; margin: 0; padding: 3px 8px; font-size: 11.5px; } .as-flen .as-btn.on { border-color: var(--gold); color: var(--gold); }',
   '.as-angle { color: var(--gold); font-weight: 600; }',
-  '.as-restyle { font-size: 10.5px; padding: 2px 5px; margin-top: 3px; }',
   '.as-prop .as-var { flex: 0 0 auto; padding: 1px 5px; margin: 0; font-size: 12px; }',
   '.as-gal { position: relative; } .as-gal .del { position: absolute; top: 4px; right: 4px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 11px; padding: 0 5px; } .as-gal .del.ref { right: 30px; }',
   '.as-prop .lk { cursor: pointer; background: none; border: none; font-size: 13px; padding: 0 2px; opacity: 0.45; } .as-prop .lk.on { opacity: 1; }',
@@ -344,7 +343,9 @@ var LS_W = 'tm_assist_writing', LS_HIST = 'tm_assist_hist';
 var W = jget(LS_W, { titles: [], flavors: [], lockT: [], lockF: [], check: null });
 if (!W.hint) W.hint = { t: '', f: '', i: '' };
 if (!W.flen) W.flen = 'mix';
-function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: W.lockT, lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen })); }
+// Point 137 (14 décembre) : plus de cadenas sur les titres (un titre qui ne plaît pas ne plaît pas) : liste toujours vide.
+W.lockT = [];
+function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: [], lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen })); }
 // Session 3, point 89 : nouvelle carte (modèle, import, projet ouvert) = propositions, cadenas, idées d'images et vérification remises à zéro.
 // L'historique, lui, est gardé.
 function resetCard() {
@@ -400,8 +401,8 @@ function renderWriting() {
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + (busy.t ? '' : cout('titres')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : '⚡ Proposer 1 titre') + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
-  h += propList('t', W.titles, W.lockT, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea || x.angle ? '<br><span class="as-muted">' + (x.angle ? '<b class="as-angle">' + esc(x.angle) + '</b> · ' : '') + esc(x.idea || '') + '</span>' : '') +
-    (x.links ? '<br><span class="as-muted">🔗 relie : ' + esc(x.links) + '</span>' : '') + (x.missing ? '<br><span class="as-warn">⚠ n’évoque pas : ' + esc(x.missing) + '</span>' : ''); });
+  // Point 137 : sous chaque titre, une seule ligne courte : la référence réelle et pourquoi elle colle à l'effet.
+  h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea ? '<br><span class="as-muted">' + esc(x.idea) + '</span>' : ''); });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
@@ -427,13 +428,14 @@ function renderWriting() {
   box.innerHTML = h;
   wire(box, hs);
 }
+// locks = null : pas de cadenas (titres, point 137).
 function propList(k, list, locks, fmt) {
   if (!list.length) return '';
   return list.map(function (x, i) {
-    var on = locks.indexOf(x.t) >= 0;
-    return '<div class="as-prop"><button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button><span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span>' +
+    var on = !!locks && locks.indexOf(x.t) >= 0;
+    return '<div class="as-prop">' + (locks ? '<button class="lk' + (on ? ' on' : '') + '" data-lk="' + k + i + '" title="' + (on ? 'Gardée pour la prochaine série' : 'Garder (cadenas)') + '">' + (on ? '🔒' : '🔓') + '</button>' : '') + '<span class="t" data-ap="' + k + i + '" title="Cliquer pour mettre sur la carte">' + fmt(x) + '</span>' +
       '<button class="as-btn alt as-var" data-var="' + k + i + '"' + (busy[k] ? ' disabled' : '') + ' title="10 variantes autour de celle-ci (autres angles, pas des synonymes)' + (window.TMCost ? ', environ ' + esc(TMCost.format(TMCost.moyenne(k === 't' ? 'titres' : 'ambiance'))) : '') + '">🎯</button></div>';
-  }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte. 🔒 = gardée quand tu redemandes. 🎯 = 10 variantes autour d’elle.</div>';
+  }).join('') + '<div class="as-muted">Clic sur une proposition = elle va sur la carte.' + (locks ? ' 🔒 = gardée quand tu redemandes.' : '') + ' 🎯 = 10 variantes autour d’elle.</div>';
 }
 function wire(box, hs) {
   box.querySelectorAll('.as-keys').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); openKeys(); }; });
@@ -560,20 +562,33 @@ function cardBrief(ct, kind) {
   L.push('Titre actuel : ' + (ct.title || '(vide)'));
   L.push('Texte d’ambiance actuel : ' + (ct.flavor || '(vide)'));
   // Les propositions gardées (🔒) passent avant tout le reste.
-  if (kind !== 't' && W.lockT.length) L.push('Titres gardés par l’auteur (🔒, prioritaires) : ' + W.lockT.join(' ; '));
   if (kind !== 'f' && W.lockF.length) L.push('Textes d’ambiance gardés par l’auteur (🔒, prioritaires) : ' + W.lockF.join(' | '));
   return L.join('\n');
 }
-// Session 3, point 92 : 100 angles en 10 familles ; chaque série en tire un par famille, sans répéter avant d'avoir tout vu.
-var ANGLES = [["Cinéma et séries de SF", ["Titre de film de SF détourné", "Titre de série de SF détourné", "Nom de vaisseau culte", "Nom de planète ou de lieu imaginaire célèbre", "Personnage de film de SF", "Robot ou IA de cinéma", "Gadget ou arme de film", "Scène culte évoquée", "Film catastrophe spatial", "Film d'horreur dans l'espace"]], ["Littérature et BD", ["Roman de SF classique", "Personnage de roman de SF", "Concept inventé par un auteur de SF", "Bande dessinée ou manga de SF", "Mythe ou légende revisité", "Conte de fées détourné", "Héros de littérature d'aventure", "Utopie ou dystopie célèbre", "Poème ou vers connu détourné", "Titre de chapitre façon roman-feuilleton"]], ["Expressions et répliques", ["Réplique de film culte détournée", "Proverbe détourné", "Expression française détournée", "Slogan publicitaire parodié", "Devise ou maxime latine", "Cri de ralliement", "Formule de politesse martienne", "Titre de journal à sensation", "Message radio ou code", "Onomatopée"]], ["Vraie science et conquête spatiale", ["Vraie mission spatiale", "Vrai savant ou inventeur", "Vrai rover ou sonde", "Loi ou théorème scientifique", "Unité de mesure", "Élément chimique ou molécule", "Nom latin d'espèce", "Phénomène astronomique", "Expérience scientifique célèbre", "Programme de recherche (sigle)"]], ["Lieux", ["Lieu martien réel (volcan, vallée, cratère)", "Lune ou astéroïde réel", "Station ou colonie imaginaire", "Quartier d'une cité martienne", "Lieu terrestre transposé sur Mars", "Monument futur", "Marché ou bazar", "Laboratoire secret", "Frontière ou zone interdite", "Paradis ou jardin mythique"]], ["Entreprises et pouvoir", ["Corporation au nom qui claque", "Marque futuriste", "Contrat ou clause", "Brevet ou invention déposée", "Fusion d'entreprises", "Cartel ou consortium", "Décret ou loi martienne", "Parti ou mouvement politique", "Syndicat ou guilde", "Banque ou monnaie"]], ["Opérations et événements", ["Opération militaire ou secrète", "Nom de code", "Grande fête ou festival", "Catastrophe ou accident", "Record battu", "Course ou compétition", "Expédition historique de la colonie", "Révolte ou grève", "Découverte fortuite", "Date anniversaire"]], ["Personnages et métiers", ["Surnom d'un pionnier", "Métier futuriste", "Héros local ou légende de la colonie", "Méchant ou rival", "Famille ou dynastie", "Équipe ou escouade", "Créature ou mascotte", "Fantôme ou rumeur", "Gourou ou prophète", "Enfant né sur Mars"]], ["Objets et machines", ["Objet du quotidien futuriste", "Machine géante", "Outil ou instrument", "Véhicule", "Recette ou plat martien", "Boisson ou remède", "Jouet ou jeu", "Vêtement ou équipement", "Œuvre d'art", "Relique ou trésor"]], ["Ton et style", ["Jeu de mots", "Titre ironique", "Titre absurde", "Image poétique", "Titre en un seul mot fort", "Titre-question", "Titre-ordre (à l'impératif)", "Oxymore", "Titre façon western", "Titre façon film noir"]]];
+// Point 137 (14 décembre) : le titre = le nom d'une technologie, d'un objet, d'une installation ou d'un procédé RÉELS
+// qui correspondent à l'effet (« Centrale nucléaire », « Cogénération », « Pompe à chaleur »), comme les titres officiels
+// (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre »). Fini les jeux de mots, blagues et références pop.
+// Chaque série tire une famille de noms réels par titre (10 familles), sans répéter avant d'avoir tout vu.
+var ANGLES = [
+  ["Installations", ["Centrale ou usine", "Station ou base", "Raffinerie ou fonderie", "Serre ou ferme", "Entrepôt, dépôt ou réservoir", "Chantier ou atelier"]],
+  ["Procédés", ["Procédé industriel", "Procédé chimique", "Procédé biologique", "Technique agricole", "Technique de construction", "Recyclage ou récupération"]],
+  ["Machines et appareils", ["Machine industrielle", "Appareil de mesure", "Moteur ou propulseur", "Échangeur, pompe ou compresseur", "Robot ou automate", "Outil de forage ou d'extraction"]],
+  ["Énergie", ["Source d'énergie", "Stockage d'énergie", "Réseau ou distribution", "Récupération de chaleur perdue", "Convertisseur d'énergie", "Centrale d'appoint"]],
+  ["Espace", ["Engin spatial", "Satellite ou sonde", "Lanceur ou catapulte", "Station orbitale", "Technique de mission spatiale", "Exploitation d'astéroïde"]],
+  ["Vivant", ["Espèce réelle acclimatée", "Micro-organisme utile", "Technique de génie génétique", "Écosystème ou milieu", "Élevage ou culture", "Biotechnologie"]],
+  ["Matériaux", ["Matériau de construction", "Alliage ou métal", "Matériau composite", "Minerai ou ressource brute", "Produit chimique", "Revêtement ou isolant"]],
+  ["Infrastructures", ["Transport", "Réseau d'eau ou de gaz", "Communication", "Habitat", "Protection (bouclier, dôme, digue)", "Équipement public"]],
+  ["Organisations et métiers", ["Programme ou plan réel", "Organisme de recherche", "Contrat ou financement", "Équipe ou métier technique", "Entreprise (nom descriptif)", "Règlement ou norme"]],
+  ["Phénomènes exploités", ["Phénomène naturel capté", "Phénomène physique", "Cycle naturel accéléré", "Réaction chimique", "Ressource du sous-sol", "Phénomène atmosphérique"]]
+];
 function pickAngles() {
-  var used = jget('tm_assist_angles', []), out = [];
+  var used = jget('tm_assist_angles2', []), out = [];
   ANGLES.forEach(function (f, fi) {
-    var pool = f[1].map(function (a, ai) { return fi * 10 + ai; }).filter(function (k) { return used.indexOf(k) < 0; });
-    if (!pool.length) { used = used.filter(function (k) { return Math.floor(k / 10) !== fi; }); pool = f[1].map(function (a, ai) { return fi * 10 + ai; }); }
-    var k = pool[Math.floor(Math.random() * pool.length)]; used.push(k); out.push([f[0], f[1][k % 10]]);
+    var all = f[1].map(function (a, ai) { return fi * 100 + ai; }), pool = all.filter(function (k) { return used.indexOf(k) < 0; });
+    if (!pool.length) { used = used.filter(function (k) { return Math.floor(k / 100) !== fi; }); pool = all; }
+    var k = pool[Math.floor(Math.random() * pool.length)]; used.push(k); out.push([f[0], f[1][k % 100]]);
   });
-  lsSet('tm_assist_angles', JSON.stringify(used));
+  lsSet('tm_assist_angles2', JSON.stringify(used));
   for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
   return out;
 }
@@ -585,11 +600,14 @@ var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, 
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
   '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars.',
-  'Pour les titres et les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus',
+  'TITRES : chaque titre est le NOM d’une technologie, d’un objet, d’une installation, d’un procédé ou d’une espèce qui EXISTE VRAIMENT (ou un projet',
+  'scientifique sérieux et plausible) et qui correspond à l’effet de la carte, comme les titres officiels (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre »,',
+  '« Pompe à chaleur », « Cogénération », « Centrale nucléaire »). JAMAIS de jeu de mots, de blague, de calembour, de référence à un film, une série, un livre',
+  'ou un personnage, ni de nom inventé sans sens. Courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau) ;',
+  'en lisant le seul nom, un joueur comprend ce que fait la carte. Le titre tient compte des éléments principaux de la fiche (effet, ressources, badges, prérequis).',
+  'Chaque titre suit la famille de noms imposée, les 10 sont des technologies ou objets réels différents.',
+  'Pour les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus',
   '(films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement.',
-  'TITRES : courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau), très ICONIQUES et marquants, jamais banals :',
-  'en lisant le seul nom, on comprend ce que fait la carte. Le titre tient compte de TOUS les éléments de la fiche (haut, bas, tuiles, ressources, badges, prérequis, PV, prix, illustration)',
-  'et les relie en UNE SEULE histoire cohérente, comme un bon nom de carte officielle. Chaque titre suit l’angle imposé, les 10 sont très différents.',
   'Respecte le lexique des ressources donné avec la fiche.',
   'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
   '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
@@ -604,16 +622,20 @@ var SYS_IMG = [
   REF_RULE_FR
 ].join(' ');
 var SCHEMAS = {
-  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea', 'angle', 'links', 'missing'], properties: { title: { type: 'string' }, idea: { type: 'string' }, angle: { type: 'string' }, links: { type: 'string' }, missing: { type: 'string' } } } } } },
+  t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea', 'angle'], properties: { title: { type: 'string' }, idea: { type: 'string' }, angle: { type: 'string' } } } } } },
   f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone', 'angle'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] }, angle: { type: 'string' } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
   c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
   i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } }
 };
-var LINKS_RULE = '\nPour chacun, "links" = les éléments de la fiche que le titre relie dans son histoire (quelques mots séparés par des virgules, ex. « forêt, chasseurs, prérequis Science ») ; ' +
-  '"missing" = les éléments IMPORTANTS de la fiche que le titre n’évoque pas (vide s’il n’en manque aucun).';
+// Point 137 : une seule ligne d'explication sous chaque titre (la référence réelle et pourquoi elle colle à l'effet).
+var IDEA_RULE = '"idea" = UNE ligne courte en français (6 à 14 mots) : ce qu’est cette technologie ou cet objet réel et pourquoi il colle à l’effet ' +
+  '(ex. « appareil réel qui puise la chaleur du sol : chaleur gagnée par badge Énergie »).';
 // Session 5, point 180 : 10 variantes autour d'une proposition aimée (pas des synonymes).
 function variantRule(kind, base) {
   var what = kind === 't' ? 'le titre' : 'le texte d’ambiance';
+  if (kind === 't') return 'L’auteur aime le titre « ' + base.t + ' »' + (base.idea ? ' (' + base.idea + ')' : '') + '. Propose exactement 10 VARIANTES autour de lui : ' +
+    'd’autres noms de technologies, d’objets, d’installations ou de procédés RÉELS, proches de celui-ci et qui collent au même effet (même domaine, autre appareil, ' +
+    'autre procédé, nom plus précis ou plus général), jamais des synonymes ni un jeu de mots. "angle" = la famille du nom en 2 à 5 mots.';
   return 'L’auteur aime ' + what + ' « ' + base.t + ' »' + (base.idea ? ' (idée : ' + base.idea + ')' : '') + '. Propose exactement 10 VARIANTES autour de cette proposition : ' +
     'même esprit et même histoire, mais PAS des synonymes ni la même phrase reformulée. Chaque variante prend un angle différent ' +
     '(autre construction, autre référence, autre point de vue, autre ton, autre longueur' + (kind === 't' ? ', jeu de mots, titre en un seul mot' : ', texte très court et percutant') + '…), ' +
@@ -623,15 +645,14 @@ function ask(kind, ct, extra, around, one) {
   var b = cardBrief(ct, kind) + '\n\n';
   if (W.hint && W.hint[kind] && W.hint[kind].trim()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + W.hint[kind].trim() + ' »\n\n';
   if (kind === 't' && around) {
-    b += variantRule('t', around) + '\n"idea" = 4 à 10 mots en français qui disent ce que le titre évoque.' + LINKS_RULE;
+    b += variantRule('t', around) + '\n' + IDEA_RULE;
     var seenV = W.titles.map(function (x) { return x.t; }); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
   } else if (kind === 't') {
     var ang = extra || [];
-    if (one) b += 'Propose exactement 1 titre, selon cet angle :\n' + ang.slice(0, 1).map(function (a) { return a[1] + ' (' + a[0] + ')'; }).join('') +
-      '\n"idea" = 4 à 10 mots en français qui disent ce que le titre évoque ; "angle" = l’angle suivi.' + LINKS_RULE;
-    else b += 'Propose exactement 10 titres, UN PAR ANGLE, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
-      '\nPour chacun, "idea" = 4 à 10 mots en français qui disent ce que le titre évoque (et la référence s’il y en a une : film, livre, mission…) ; "angle" = l’angle suivi.' + LINKS_RULE;
-    if (W.lockT.length) b += '\nTitres que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockT.join(' ; ');
+    if (one) b += 'Propose exactement 1 titre : le nom d’une technologie, d’un objet ou d’une installation réels, de cette famille :\n' + ang.slice(0, 1).map(function (a) { return a[1] + ' (' + a[0] + ')'; }).join('') +
+      '\n' + IDEA_RULE + ' "angle" = la famille suivie.';
+    else b += 'Propose exactement 10 titres, UN PAR FAMILLE de noms réels, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
+      '\nSi une famille ne donne rien de juste pour cette carte, prends la technologie réelle la plus proche. Pour chacun, ' + IDEA_RULE + ' "angle" = la famille suivie.';
     var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
     if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
   } else if (kind === 'f') {
@@ -687,7 +708,7 @@ function generate(kind, around, one) {
       var x1 = kind === 't' ? (o.j.titles || [])[0] : (o.j.flavors || [])[0];
       var t1 = x1 ? String(kind === 't' ? x1.title || '' : x1.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '') : '';
       if (!t1 || (kind === 't' && isOfficialName(t1))) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
-      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || ''), links: String(x1.links || ''), missing: String(x1.missing || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); hist('t', [t1]); }
+      if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); hist('t', [t1]); }
       else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); hist('f', [t1]); }
       var ok1 = kind === 't' ? E.applyTitle(t1) : E.applyFlavor(t1);
       saveW(); renderWriting();
@@ -695,12 +716,10 @@ function generate(kind, around, one) {
       return;
     }
     if (kind === 't') {
-      // Point 180 : la proposition de départ reste en tête (gardée), les variantes suivent.
-      if (around && W.lockT.indexOf(around.t) < 0) W.lockT.push(around.t);
-      var locked = W.titles.filter(function (x) { return W.lockT.indexOf(x.t) >= 0; });
-      if (around) locked = [around].concat(locked.filter(function (x) { return x.t !== around.t; }));
+      // Point 180 : la proposition de départ reste en tête, les variantes suivent (point 137 : plus de cadenas sur les titres).
+      var locked = around ? [around] : [];
       var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: String(x.angle || '') || (angles && angles[i] ? angles[i][1] : ''),
-        links: String(x.links || ''), missing: String(x.missing || ''), variant: !!around }; })
+        variant: !!around }; })
         .filter(function (x) { return x.t && !isOfficialName(x.t) && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
       W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
@@ -802,8 +821,7 @@ function imagesHtml() {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
-        (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="Ouvrir cette image dans l’Atelier d’images : retouches, historique, aperçu du cadre">✏️ Peaufiner</button>' : '') +
-        (it.url && lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-restyle="' + i + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
+        (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="' + REFINE_TIP + '">⚙️ Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
@@ -812,11 +830,12 @@ function imagesHtml() {
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
       '<b>' + esc((STYLES[it.style] || ['?'])[0]) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
-      '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="Ouvrir cette image dans l’Atelier d’images : retouches, historique, aperçu du cadre">✏️ Peaufiner</button>' +
-      (lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-gal-var="' + esc(it.id) + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
+      '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">⚙️ Peaufiner</button></div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
 }
+// Point 133 : un seul outil pour peaufiner une image (plus de variantes au hasard).
+var REFINE_TIP = 'Ouvrir cette image dans l’Atelier d’images : retouches précises à cocher (cadrage, lumière, couleurs, style…), phrase libre, puis un seul bouton « Générer »';
 // Point 162 : petit prix estimé à côté de chaque bouton payant.
 var SPIN = '<span class="as-spin"></span>';
 // Prix d'un seul titre / texte : environ 40 % d'une série de 10 (la consigne et la fiche de la carte restent envoyées).
@@ -906,7 +925,7 @@ function logoPrompt(name, withName, ct, p, extra) {
 function logoHtml() {
   if (!/^corporation/.test(E.templateName() || '')) return '';
   var key = lsGet(LS_OAI);
-  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ✏️ Peaufiner = l’Atelier, pour le retravailler.</div>';
+  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ⚙️ Peaufiner = l’Atelier, pour le retravailler.</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += '<input id="as-logo-name" class="as-input" style="width:100%;box-sizing:border-box;margin:4px 0;" placeholder="Nom de la corporation (sinon : le titre de la carte)" value="' + esc(LOGO.name) + '">';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
@@ -914,7 +933,7 @@ function logoHtml() {
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
     return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
       (it.p ? '<span class="as-muted">' + esc(logoLib(it.p)) + '</span>' : '') +
-      (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">✏️ Peaufiner</button>' : '') + '</div>';
+      (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">⚙️ Peaufiner</button>' : '') + '</div>';
   }).join('') + '</div>';
   return h;
 }
@@ -998,8 +1017,6 @@ function wireImages(box) {
   box.querySelectorAll('[data-refine]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(IMG.items[Number(b.getAttribute('data-refine'))]); }; });
   box.querySelectorAll('[data-gal-ref]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-ref')).then(function (rec) { if (rec && window.TMAtelier) TMAtelier.open(rec); else if (!rec) wst('Image introuvable.', true); }); }; });
   var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
-  box.querySelectorAll('[data-restyle]').forEach(function (b) { b.onclick = function () { restyle(IMG.items[Number(b.getAttribute('data-restyle'))]); }; });
-  box.querySelectorAll('[data-gal-var]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-var')).then(function (rec) { if (rec) restyle(rec); else wst('Image introuvable.', true); }); }; });
 }
 function artSize() {
   var t = E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
@@ -1161,45 +1178,8 @@ function drawOne0(key, prompt, size, opts) {
     throw new Error(m);
   });
 }
-// Session 3, points 94 et 101 : « Variantes de cette idée » : même idée, 4 scènes vraiment différentes dans 4 autres styles.
-function pickOtherStyles(cur) {
-  var pool = []; for (var i = 0; i < STYLES.length; i++) if (i !== cur) pool.push(i);
-  var out = []; while (out.length < 4 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  return out;
-}
-// Session 3, point 101 : même idée, mais 4 images radicalement différentes (autres scènes, cadrages, moments), chacune dans un autre style.
-function restyle(src) {
-  var key = lsGet(LS_OAI); if (!key || !src || !src.url || IMG.busy) return;
-  var ct = E.cardTexts();
-  IMG.busy = true;
-  IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
-  var styles = pickOtherStyles(src.style);
-  IMG.items = styles.map(function (st) { return { style: st, fr: src.fr, url: null, err: '' }; });
-  renderWritingKeep(); wst('Claude imagine 4 variantes de cette idée…');
-  var txt = 'L’auteur aime cette idée d’illustration : « ' + (src.fr || '') + ' »' + (src.prompt ? ' (description : ' + src.prompt + ')' : '') + '. ' +
-    'Garde la MÊME IDÉE (le même sujet, le même sens), mais imagine 4 images RADICALEMENT différentes entre elles et de l’originale : ' +
-    'autre point de vue, autre cadrage, autre moment de l’histoire, autres éléments mis en avant, autre composition. Jamais la même scène redessinée. ' +
-    'Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (k) { return STYLES[k][0]; }).join(', ') + '. ' +
-    iconicRule(4) +
-    '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
-    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
-  callClaude('i', ask('i', ct, txt)).then(function (o) {
-    var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
-    if (!l.length) throw new Error('Claude n’a pas proposé de variante, réessaie.');
-    IMG.items.forEach(function (it, i) { var v = l[i] || l[0]; it.fr = v.fr; it.prompt = v.prompt; });
-    renderWritingKeep(); wst('OpenAI dessine les 4 variantes (20 à 60 secondes)…');
-    return Promise.all(IMG.items.map(function (it) {
-      return drawOne(key, it.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + artRules()).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
-    }));
-  }).then(function () {
-    IMG.busy = false; renderWritingKeep();
-    var bad = IMG.items.filter(function (x) { return !x.url; });
-    wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : '4 variantes prêtes (l’image de départ est dans « Toutes mes images »).', !!bad.length);
-  }).catch(function (e) {
-    IMG.busy = false; IMG.items = IMG.items.filter(function (x) { return x.url; }); renderWritingKeep();
-    wst((e && e.message) || String(e), true);
-  });
-}
+// Point 133 (14 décembre) : « Variantes de cette idée » (4 variantes au hasard) est retiré : on peaufine une image dans
+// l'Atelier d'images (retouches précises cochées une à une, phrase libre, un seul bouton « Générer »).
 function useImage(it) {
   if (!it || !it.url) return;
   var im = new Image(); im.crossOrigin = 'anonymous';
@@ -1209,8 +1189,8 @@ function useImage(it) {
     // L'illustration générée précédente est remplacée (pas empilée).
     Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée') E.removeLayer(id); });
     var tpl = E.templateName();
-    // Point 111 : l'image remplit toute la zone blanche (recadrée au centre au ratio exact de la zone).
-    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'cover');
+    // Point 111 : l'image remplit toute la zone blanche. Point 129 : l'image reste ENTIÈRE (le cadre cache ce qui dépasse).
+    var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'entiere');
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }

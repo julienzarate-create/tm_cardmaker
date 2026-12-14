@@ -4,7 +4,6 @@
   "droite": [
    "Versions",
    "↶ Version précédente",
-   "🔁 Plus de choix comme celle-ci ≈ 0.080 $",
    "Discussion avec le graphiste",
    "plus simple, « sans la fusée »",
    "Voilà la version 2. La précédente reste dans l’historique (↶ Version précédente).",
@@ -22,8 +21,7 @@
    "Sans cadre",
    "Symbole plus grand",
    "🎤",
-   "Envoyer au graphiste (0 demande) ≈ 0.020 $",
-   "Le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique."
+   "Coche tes demandes puis « Retoucher ce logo » en bas : le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique."
   ],
   "etat": {
    "calques": [
@@ -125,8 +123,8 @@
       "type": "text",
       "weight": "normal",
       "width": 150,
-      "x": 198,
-      "y": 736
+      "x": 563,
+      "y": 146
      },
      "id": "dragdropdiv4",
      "nom": "Fan made"
@@ -191,8 +189,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 754,
-      "x": 649,
+      "width": 900,
+      "x": 563,
       "y": 723
      },
      "id": "dragdropdiv7",
@@ -363,9 +361,7 @@
    "🎲 Surprends-moi",
    "Police du nom :GéométriqueAvec empattementCondensée industrielleFuturisteGravée",
    "Position du nom :DessousDessusÀ droiteEn arcIntégré",
-   "Consigne : Rétro-futuriste · triangle · fusée · acier · nom « Hélios Industries » · fond transparent",
-   "🎨 Générer 1 logo avec ces choix ≈ 0.020 $",
-   "🎲 4 univers différents ≈ 0.080 $"
+   "Consigne : Rétro-futuriste · triangle · fusée · acier · nom « Hélios Industries » · fond transparent"
   ],
   "panneau": [
    "Effets seuls : commence par le titre, puis le texte d’ambiance, puis l’illustration.",
@@ -384,13 +380,13 @@
    "✨ Proposer 10 textes ≈ 0,020 $",
    "⚡ Proposer 1 texte d’ambiance ≈ 0,008 $",
    "CRÉATEUR DE LOGO",
-   "Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ✏️ Peaufiner = l’Atelier, pour le retravailler.",
+   "Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ⚙️ Peaufiner = l’Atelier, pour le retravailler.",
    "Nom écrit dans le logo",
    "🏷️ 2 autres logos ≈ 0,040 $",
    "Rétro-futuriste · triangle · fusée · acier",
-   "✏️ Peaufiner",
+   "⚙️ Peaufiner",
    "Sceau gravé · rond · atome · bleu glacier",
-   "✏️ Peaufiner",
+   "⚙️ Peaufiner",
    "ILLUSTRATIONS",
    "Modèle et qualité des images : ⚙️ Paramètres → Clés API",
    "🎤",

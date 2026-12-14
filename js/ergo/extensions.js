@@ -12,7 +12,7 @@ var EXT_GROUP = { "2prelude": "prelude", "off_prelude2": "prelude", "5_Venus": "
   "20_turmoil": "turmoil", "16_colony": "colonies", "19_colony2": "colonies", "6_violette": "violet", "15_violet2": "violet", "9_moon": "moon", "off_themoon": "moon",
   "17_ares ": "ares", "off_ares": "ares" };
 var EXT_DEFAULT = { venus: "5_Venus", colonies: "16_colony", turmoil: "20_turmoil" };   // point 114 : le T vert n'est pas Turmoil
-var EXT_MAX = 3, EXT_SIZE = 38, EXT_STEP = 44;
+var EXT_MAX = 3, EXT_SIZE = 38, EXT_STEP = 44, EXT_STEP_HZ = 41;
 var EXT_EPIC = "21_epic";
 
 function isExtL(l) { return !!(l && l.type === "block" && cat(l) === "icons_extensions"); }
@@ -22,18 +22,23 @@ function extIcons() {
 }
 // Point 112 (14 décembre) : emplacements en COLONNE le long du bord gauche de la carte (à cheval sur le liseré),
 // la première icône en bas, les suivantes au-dessus.
+// Point 131 (14 décembre) : Préludes et corporations : pile verticale collée au bord gauche, dans le coin bas-gauche,
+// juste au-dessus de la courbe du cadre, un peu sur le liseré gris (la courbe commence plus haut sur un Prélude).
 function extSlot(k) {
   if (vertical()) return { x: 54, y: 930 - k * EXT_STEP };
-  return { x: 72, y: 676 - k * EXT_STEP };
+  if (hzFam() === "prelude") return { x: 80, y: 642 - k * EXT_STEP_HZ };
+  return { x: 78, y: 652 - k * EXT_STEP_HZ };
 }
 // Point 115 : « Épique » plus bas (sur le bord du bas), pour ne plus toucher le texte d'ambiance.
-function extEpicPos() { return vertical() ? { x: 413 - 20, y: 1046 } : { x: 563 - 20, y: 748 }; }
+// Point 132 : 6 px plus haut sur les cartes verticales ; X 545, Y 725 sur les Préludes et les corporations.
+function extEpicPos() { return vertical() ? { x: 413 - 20, y: 1040 } : { x: 545, y: 725 }; }
 function extLayout() {
   var k = 0;
   extIcons().forEach(function (l) {
     if (l._extFree) return;
     var s = extSlot(k++); l.x = s.x; l.y = s.y; l.width = EXT_SIZE; l.height = EXT_SIZE; l.lockedRatio = true;
   });
+  if (!vertical() && E.hzFlavorFit) E.hzFlavorFit();   // point 131 : le texte d'ambiance laisse la place aux icônes
 }
 E.extLayout = extLayout;
 var _extOrdN = 0;
