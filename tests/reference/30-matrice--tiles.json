@@ -8186,7 +8186,7 @@
       [
        "greenery",
        1,
-       "1 tuile Forêt"
+       "1 tuile Forêt *"
       ],
       [
        "oxygen",
@@ -8254,7 +8254,7 @@
       [
        "greenery",
        1,
-       "1 tuile Forêt"
+       "1 tuile Forêt *"
       ],
       [
        "oxygen",
@@ -8322,7 +8322,7 @@
       [
        "greenery",
        1,
-       "1 tuile Forêt"
+       "1 tuile Forêt *"
       ],
       [
        "oxygen",
@@ -8512,7 +8512,7 @@
       [
        "greenery",
        3,
-       "3 tuiles Forêt"
+       "3 tuiles Forêt *"
       ],
       [
        "oxygen",
@@ -8971,7 +8971,7 @@
       [
        "greenery",
        3,
-       "X tuile Forêt (X = 3)"
+       "X tuile Forêt (X = 3) *"
       ],
       [
        "oxygen",
@@ -18060,7 +18060,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ecological zone"
+       "1 tuile ecological zone *"
       ]
      ],
      "erreur": null,
@@ -18123,7 +18123,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ecological zone"
+       "1 tuile ecological zone *"
       ],
       [
        "plants",
@@ -18186,7 +18186,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ecological zone"
+       "1 tuile ecological zone *"
       ]
      ],
      "erreur": null,
@@ -18370,7 +18370,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -18819,7 +18819,7 @@
       [
        "special_tile",
        3,
-       "X tuile ecological zone (X = 3)"
+       "X tuile ecological zone (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -20074,7 +20074,7 @@
       [
        "special_tile",
        1,
-       "1 tuile industrial center"
+       "1 tuile industrial center *"
       ]
      ],
      "erreur": null,
@@ -20137,7 +20137,7 @@
       [
        "special_tile",
        1,
-       "1 tuile industrial center"
+       "1 tuile industrial center *"
       ],
       [
        "plants",
@@ -20200,7 +20200,7 @@
       [
        "special_tile",
        1,
-       "1 tuile industrial center"
+       "1 tuile industrial center *"
       ]
      ],
      "erreur": null,
@@ -20384,7 +20384,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -20833,7 +20833,7 @@
       [
        "special_tile",
        3,
-       "X tuile industrial center (X = 3)"
+       "X tuile industrial center (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -21088,7 +21088,7 @@
       [
        "special_tile",
        1,
-       "1 tuile lava flows"
+       "1 tuile lava flows *"
       ]
      ],
      "erreur": null,
@@ -21151,7 +21151,7 @@
       [
        "special_tile",
        1,
-       "1 tuile lava flows"
+       "1 tuile lava flows *"
       ],
       [
        "plants",
@@ -21214,7 +21214,7 @@
       [
        "special_tile",
        1,
-       "1 tuile lava flows"
+       "1 tuile lava flows *"
       ]
      ],
      "erreur": null,
@@ -21398,7 +21398,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -21847,7 +21847,7 @@
       [
        "special_tile",
        3,
-       "X tuile lava flows (X = 3)"
+       "X tuile lava flows (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -22102,7 +22102,7 @@
       [
        "special_tile",
        1,
-       "1 tuile mining area"
+       "1 tuile mining area *"
       ]
      ],
      "erreur": null,
@@ -22165,7 +22165,7 @@
       [
        "special_tile",
        1,
-       "1 tuile mining area"
+       "1 tuile mining area *"
       ],
       [
        "plants",
@@ -22228,7 +22228,7 @@
       [
        "special_tile",
        1,
-       "1 tuile mining area"
+       "1 tuile mining area *"
       ]
      ],
      "erreur": null,
@@ -22412,7 +22412,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -22861,7 +22861,7 @@
       [
        "special_tile",
        3,
-       "X tuile mining area (X = 3)"
+       "X tuile mining area (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -23116,7 +23116,7 @@
       [
        "special_tile",
        1,
-       "1 tuile mohole area"
+       "1 tuile mohole area *"
       ]
      ],
      "erreur": null,
@@ -23179,7 +23179,7 @@
       [
        "special_tile",
        1,
-       "1 tuile mohole area"
+       "1 tuile mohole area *"
       ],
       [
        "plants",
@@ -23242,7 +23242,7 @@
       [
        "special_tile",
        1,
-       "1 tuile mohole area"
+       "1 tuile mohole area *"
       ]
      ],
      "erreur": null,
@@ -23426,7 +23426,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -23875,7 +23875,7 @@
       [
        "special_tile",
        3,
-       "X tuile mohole area (X = 3)"
+       "X tuile mohole area (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -24130,7 +24130,7 @@
       [
        "special_tile",
        1,
-       "1 tuile natural preserve"
+       "1 tuile natural preserve *"
       ]
      ],
      "erreur": null,
@@ -24193,7 +24193,7 @@
       [
        "special_tile",
        1,
-       "1 tuile natural preserve"
+       "1 tuile natural preserve *"
       ],
       [
        "plants",
@@ -24256,7 +24256,7 @@
       [
        "special_tile",
        1,
-       "1 tuile natural preserve"
+       "1 tuile natural preserve *"
       ]
      ],
      "erreur": null,
@@ -24440,7 +24440,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -24889,7 +24889,7 @@
       [
        "special_tile",
        3,
-       "X tuile natural preserve (X = 3)"
+       "X tuile natural preserve (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -26144,7 +26144,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ocean farm"
+       "1 tuile ocean farm *"
       ]
      ],
      "erreur": null,
@@ -26207,7 +26207,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ocean farm"
+       "1 tuile ocean farm *"
       ],
       [
        "plants",
@@ -26270,7 +26270,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ocean farm"
+       "1 tuile ocean farm *"
       ]
      ],
      "erreur": null,
@@ -26454,7 +26454,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -26903,7 +26903,7 @@
       [
        "special_tile",
        3,
-       "X tuile ocean farm (X = 3)"
+       "X tuile ocean farm (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -27158,7 +27158,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ocean sanctuary"
+       "1 tuile ocean sanctuary *"
       ]
      ],
      "erreur": null,
@@ -27221,7 +27221,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ocean sanctuary"
+       "1 tuile ocean sanctuary *"
       ],
       [
        "plants",
@@ -27284,7 +27284,7 @@
       [
        "special_tile",
        1,
-       "1 tuile ocean sanctuary"
+       "1 tuile ocean sanctuary *"
       ]
      ],
      "erreur": null,
@@ -27468,7 +27468,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -27917,7 +27917,7 @@
       [
        "special_tile",
        3,
-       "X tuile ocean sanctuary (X = 3)"
+       "X tuile ocean sanctuary (X = 3) *"
       ]
      ],
      "erreur": null,
@@ -28172,7 +28172,7 @@
       [
        "special_tile",
        1,
-       "1 tuile oceanic city"
+       "1 tuile oceanic city *"
       ]
      ],
      "erreur": null,
@@ -28235,7 +28235,7 @@
       [
        "special_tile",
        1,
-       "1 tuile oceanic city"
+       "1 tuile oceanic city *"
       ],
       [
        "plants",
@@ -28298,7 +28298,7 @@
       [
        "special_tile",
        1,
-       "1 tuile oceanic city"
+       "1 tuile oceanic city *"
       ]
      ],
      "erreur": null,
@@ -28482,7 +28482,7 @@
       [
        "special_tile",
        3,
-       "3 tuiles spéciales"
+       "3 tuiles spéciales *"
       ]
      ],
      "erreur": null,
@@ -28931,7 +28931,7 @@
       [
        "special_tile",
        3,
-       "X tuile oceanic city (X = 3)"
+       "X tuile oceanic city (X = 3) *"
       ]
      ],
      "erreur": null,

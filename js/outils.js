@@ -78,7 +78,13 @@ var TMCost = {
   }
 };
 // Point 69 (14 décembre) : texte affiché en MAJUSCULES (É, È, À compris) sans toucher au texte saisi.
-function capsText(layer, s) { s = String(s == null ? "" : s); return layer && layer.caps ? s.toLocaleUpperCase("fr-FR") : s; }
+// Point 146 : le titre d'une carte (projet, Prélude, corporation) est TOUJOURS affiché en majuscules, accents gardés
+// (é → É), même tapé en minuscules ; le champ de saisie garde le texte tapé.
+function capsText(layer, s) {
+  s = String(s == null ? "" : s);
+  var up = layer && (layer.caps || (window.TMErgo && TMErgo.isTitle && TMErgo.isTitle(layer)));
+  return up ? s.toLocaleUpperCase("fr-FR") : s;
+}
 // Remplit les emplacements « ≈ prix » posés dans la page (boutons fixes du HTML).
 TMCost.majBoutons = function () {
   document.querySelectorAll('.tm-cout-slot[data-cout]').forEach(function (el) { el.innerHTML = TMCost.indice(el.getAttribute('data-cout')); });

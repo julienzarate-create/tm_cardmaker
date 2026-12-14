@@ -681,10 +681,16 @@
      "lines": [
       {
        "adj": null,
+       "ast": {
+        "def": 16,
+        "mod": false,
+        "uid": "dragdropdiv22",
+        "v": 16
+       },
        "detail": "1 × 16",
        "id": "dragdropdiv22",
        "key": "city",
-       "label": "1 tuile Cité",
+       "label": "1 tuile Cité *",
        "manual": false,
        "mk": null,
        "nm": null,
@@ -807,9 +813,10 @@
       },
       "items": [
        {
+        "ast": true,
         "id": "dragdropdiv22",
         "key": "city",
-        "label": "1 tuile Cité",
+        "label": "1 tuile Cité *",
         "qty": 1
        },
        {
@@ -1550,10 +1557,16 @@
      "lines": [
       {
        "adj": null,
+       "ast": {
+        "def": 16,
+        "mod": false,
+        "uid": "dragdropdiv22",
+        "v": 16
+       },
        "detail": "1 × 16",
        "id": "dragdropdiv22",
        "key": "city",
-       "label": "1 tuile Cité",
+       "label": "1 tuile Cité *",
        "manual": false,
        "mk": null,
        "nm": null,
@@ -1676,9 +1689,10 @@
       },
       "items": [
        {
+        "ast": true,
         "id": "dragdropdiv22",
         "key": "city",
-        "label": "1 tuile Cité",
+        "label": "1 tuile Cité *",
         "qty": 1
        },
        {

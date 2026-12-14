@@ -162,6 +162,8 @@ function renderBalance(inp) {
       else if (k === 'vpv-reset') delete bal.adj.vp;
       else if (k === 'eff') bal.adj.eff = Math.max(0, Math.min(40, (bal.adj.eff != null ? bal.adj.eff : bal.calc.effUses || 0) + d));   // point 92
       else if (k === 'eff-reset') delete bal.adj.eff;
+      else if (k === 'astv') { var au = b.getAttribute('data-mk'), al2 = (bal.calc.lines || []).filter(function (x) { return x.ast && x.ast.uid === au; })[0]; if (al2) E.setAstValue(au, al2.ast.v + d); }
+      else if (k === 'astv-reset') E.setAstValue(b.getAttribute('data-mk'), null);
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
       // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…).
       if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
@@ -413,13 +415,13 @@ function renderWriting() {
   var key = sh ? lsGet(sh.lsKey) : '';
   if (!key) h += '<div class="as-warn">Clé API Claude manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   // Titres
-  h += '<div class="as-sec">Titres</div>';
+  h += '<div class="as-sec">' + (isCorp() ? 'Noms de corporation' : 'Titres') + '</div>';
   h += hintHtml('t');
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? '🔄 Autres propositions' : '✨ Proposer 10 titres') + (busy.t ? '' : cout('titres')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : '⚡ Proposer 1 titre') + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
-  // Point 137 : sous chaque titre, une seule ligne courte : la référence réelle et pourquoi elle colle à l'effet.
-  h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') + (x.idea ? '<br><span class="as-muted">' + esc(x.idea) + '</span>' : ''); });
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? '🔄 Autres propositions' : (isCorp() ? '✨ Proposer 10 noms' : '✨ Proposer 10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '⚡ Proposer 1 nom' : '⚡ Proposer 1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
+  // Point 145 : la liste des titres seule (ni explication ni angle).
+  h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
@@ -482,6 +484,7 @@ function wire(box, hs) {
     b.onclick = function () {
       var v = b.getAttribute('data-ap'), kk = v.charAt(0), i = Number(v.slice(1));
       var t = (kk === 't' ? W.titles : W.flavors)[i].t;
+      if (kk === 't' && corpName(t)) return;
       var ok = kk === 't' ? E.applyTitle(t) : E.applyFlavor(t);
       wst(ok ? 'Mis sur la carte (Ctrl+Z pour annuler).' : 'Je ne trouve pas le calque du ' + (kk === 't' ? 'titre' : 'texte d’ambiance') + ' sur la carte.', !ok);
       setTimeout(renderWritingKeep, 50);
@@ -582,33 +585,33 @@ function cardBrief(ct, kind) {
   if (kind !== 'f' && W.lockF.length) L.push('Textes d’ambiance gardés par l’auteur (🔒, prioritaires) : ' + W.lockF.join(' | '));
   return L.join('\n');
 }
-// Point 137 (14 décembre) : le titre = le nom d'une technologie, d'un objet, d'une installation ou d'un procédé RÉELS
-// qui correspondent à l'effet (« Centrale nucléaire », « Cogénération », « Pompe à chaleur »), comme les titres officiels
-// (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre »). Fini les jeux de mots, blagues et références pop.
-// Chaque série tire une famille de noms réels par titre (10 familles), sans répéter avant d'avoir tout vu.
-var ANGLES = [
-  ["Installations", ["Centrale ou usine", "Station ou base", "Raffinerie ou fonderie", "Serre ou ferme", "Entrepôt, dépôt ou réservoir", "Chantier ou atelier"]],
-  ["Procédés", ["Procédé industriel", "Procédé chimique", "Procédé biologique", "Technique agricole", "Technique de construction", "Recyclage ou récupération"]],
-  ["Machines et appareils", ["Machine industrielle", "Appareil de mesure", "Moteur ou propulseur", "Échangeur, pompe ou compresseur", "Robot ou automate", "Outil de forage ou d'extraction"]],
-  ["Énergie", ["Source d'énergie", "Stockage d'énergie", "Réseau ou distribution", "Récupération de chaleur perdue", "Convertisseur d'énergie", "Centrale d'appoint"]],
-  ["Espace", ["Engin spatial", "Satellite ou sonde", "Lanceur ou catapulte", "Station orbitale", "Technique de mission spatiale", "Exploitation d'astéroïde"]],
-  ["Vivant", ["Espèce réelle acclimatée", "Micro-organisme utile", "Technique de génie génétique", "Écosystème ou milieu", "Élevage ou culture", "Biotechnologie"]],
-  ["Matériaux", ["Matériau de construction", "Alliage ou métal", "Matériau composite", "Minerai ou ressource brute", "Produit chimique", "Revêtement ou isolant"]],
-  ["Infrastructures", ["Transport", "Réseau d'eau ou de gaz", "Communication", "Habitat", "Protection (bouclier, dôme, digue)", "Équipement public"]],
-  ["Organisations et métiers", ["Programme ou plan réel", "Organisme de recherche", "Contrat ou financement", "Équipe ou métier technique", "Entreprise (nom descriptif)", "Règlement ou norme"]],
-  ["Phénomènes exploités", ["Phénomène naturel capté", "Phénomène physique", "Cycle naturel accéléré", "Réaction chimique", "Ressource du sous-sol", "Phénomène atmosphérique"]]
+// Point 145 (14 décembre, validé par Julien) : 10 titres par série, répartis par angle (l'angle n'est jamais affiché) :
+// 3 proches de l'orientation de l'auteur, 2 sur ce que fait la carte, 2 imagés, 2 inventés / futuristes, 1 décalé.
+// Exemple validé (3 Cités groupées, orientation « mégalopole ») : Hyperpole, Métropolis, Ville-monde / Triple Cité,
+// Mains jointes / L'Essaim, Éclosion / Néo-Tharsis, Marsopole / Embouteillage martien.
+var TITLE_ANGLES = [
+  [3, 'proche', 'PROCHES DE L’ORIENTATION : mots proches de l’idée de l’auteur (ou, sans idée, du thème principal de la carte) : synonyme fort, variante, mot forgé sur la même racine'],
+  [2, 'effet', 'CE QUE FAIT LA CARTE : le titre dit l’effet principal (ex. 3 Cités groupées → « Triple Cité », « Mains jointes »)'],
+  [2, 'image', 'IMAGÉS : une métaphore ou une image forte (ex. « L’Essaim », « Éclosion »)'],
+  [2, 'invente', 'INVENTÉS / FUTURISTES : un mot inventé ou une évocation de Mars et du futur (ex. « Néo-Tharsis », « Marsopole »)'],
+  [1, 'decale', 'DÉCALÉ : un ton humoristique sobre et concret (ex. « Embouteillage martien »)']
 ];
-function pickAngles() {
-  var used = jget('tm_assist_angles2', []), out = [];
-  ANGLES.forEach(function (f, fi) {
-    var all = f[1].map(function (a, ai) { return fi * 100 + ai; }), pool = all.filter(function (k) { return used.indexOf(k) < 0; });
-    if (!pool.length) { used = used.filter(function (k) { return Math.floor(k / 100) !== fi; }); pool = all; }
-    var k = pool[Math.floor(Math.random() * pool.length)]; used.push(k); out.push([f[0], f[1][k % 100]]);
-  });
-  lsSet('tm_assist_angles2', JSON.stringify(used));
-  for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
-  return out;
+// Point 154 : sur une corporation, les propositions sont des NOMS DE MARQUE ou d'entreprise (mélange libre).
+var CORP_ANGLES = [
+  [3, 'invente', 'NOMS DE MARQUE INVENTÉS, courts et sonores (ex. « Aquanova », « Hydrion », « Ferrolux », « Titanor »)'],
+  [2, 'realiste', 'NOMS D’ENTREPRISE RÉALISTES (ex. « Source Mars », « Ondine Industries », « Consortium des Eaux »)'],
+  [2, 'guilde', 'NOMS D’ORGANISATION OU D’INDUSTRIE (guilde, consortium, république, coopérative… ex. « Guilde des Forgerons »)'],
+  [2, 'serieux', 'NOMS SÉRIEUX DE GROUPE INDUSTRIEL (ex. « Bluecore », style Teractor, Helion, Credicor)'],
+  [1, 'fun', 'UN NOM PLUS FUN, qui fait sourire tout en sonnant comme une vraie marque']
+];
+function isCorp() { return /^corporation/.test((E.templateName && E.templateName()) || ''); }
+// Point 154 : sur une corporation sans calque de titre, un nom choisi devient le nom du créateur de logo.
+function corpName(t) {
+  if (!isCorp() || (E.roles && E.roles().title)) return false;
+  LOGO.name = t; renderWriting(); wst('Nom « ' + t + ' » repris dans le créateur de logo (plus bas) : crée les logos avec ce nom.');
+  return true;
 }
+function titleAngles() { return isCorp() ? CORP_ANGLES : TITLE_ANGLES; }
 // Point 121 : une référence à un personnage, une créature ou une œuvre protégée devient une créature ORIGINALE détaillée.
 var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, une créature, une mascotte ou une œuvre de marque (ex. un Pokémon, un héros de dessin animé), ' +
   'ne la nomme JAMAIS dans "prompt" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume, logo). ' +
@@ -616,15 +619,19 @@ var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, 
   'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor.';
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
-  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars.',
-  'TITRES : chaque titre est le NOM d’une technologie, d’un objet, d’une installation, d’un procédé ou d’une espèce qui EXISTE VRAIMENT (ou un projet',
-  'scientifique sérieux et plausible) et qui correspond à l’effet de la carte, comme les titres officiels (« Pièges à chaleur », « Zeppelins », « Récolte de la foudre »,',
-  '« Pompe à chaleur », « Cogénération », « Centrale nucléaire »). JAMAIS de jeu de mots, de blague, de calembour, de référence à un film, une série, un livre',
-  'ou un personnage, ni de nom inventé sans sens. Courts (idéalement 22 caractères au plus, ils sont écrits en capitales dans le bandeau) ;',
-  'en lisant le seul nom, un joueur comprend ce que fait la carte. Le titre tient compte des éléments principaux de la fiche (effet, ressources, badges, prérequis).',
-  'Chaque titre suit la famille de noms imposée, les 10 sont des technologies ou objets réels différents.',
-  'Pour les textes d’ambiance, le champ est libre : clins d’œil à la science-fiction et à la culture populaire bienvenus',
-  '(films, séries, livres, BD, jeux vidéo, personnages, vaisseaux, objets cultes, répliques célèbres détournées), sous forme d’allusion ou de court détournement.',
+  '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars.',
+  'TITRES : des titres ICONIQUES, faciles à retenir et compréhensibles tout de suite : UN mot fort, ou DEUX au maximum (jamais un assemblage',
+  'technique ou obscur, jamais une référence réelle lointaine). Le titre vient de ce que la carte FAIT (effets, ressources, tuiles, badges), de son illustration',
+  'et de l’idée de l’auteur. Il ne contredit JAMAIS la carte : ni le nombre (« jumelles » = 2), ni le sens, ni une ressource absente (pas d’eau sans océan).',
+  'Les noms de cartes officielles sont acceptés, une variante ou un mot ajouté est bienvenu. Accents corrects. Les 10 titres d’une série sont TOUS différents',
+  '(pas 10 variantes du même mot). Pas de phrase d’explication : "idea" reste vide.',
+  'CORPORATIONS : quand la carte est une corporation, chaque proposition est un NOM DE MARQUE, d’entreprise ou d’industrie (comme Teractor, Helion, Ecoline,',
+  'Credicor, Guilde minière), jamais un titre de carte projet.',
+  'TEXTES D’AMBIANCE (point 147) : chaque texte se rattache à un élément CONCRET de la carte (un effet, une ressource, une tuile, l’illustration, le titre) ;',
+  'jamais de phrase passe-partout qui irait sur n’importe quelle carte (« Mars s’éveille », slogans creux). Humour sobre et concret, sans lourdeur.',
+  'Exemples validés pour 3 Cités collées, −2 énergie, +3 M€ : « Trois villes, un seul réseau électrique, et un seul embouteillage » ;',
+  '« Le conseil municipal est unanime. Il n’y a qu’un seul siège pour les trois » ; « Les facteurs ont renoncé à comprendre les adresses ».',
+  'Un clin d’œil à la science-fiction ou à la culture populaire reste possible s’il colle à un élément concret de la carte.',
   'Respecte le lexique des ressources donné avec la fiche.',
   'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
   '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
@@ -642,17 +649,17 @@ var SCHEMAS = {
   t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea', 'angle'], properties: { title: { type: 'string' }, idea: { type: 'string' }, angle: { type: 'string' } } } } } },
   f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone', 'angle'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] }, angle: { type: 'string' } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
   c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
+  lc: { type: 'object', additionalProperties: false, required: ['concepts'], properties: { concepts: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['motif', 'lien'], properties: { motif: { type: 'string' }, lien: { type: 'string' } } } } } },
   i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } }
 };
-// Point 137 : une seule ligne d'explication sous chaque titre (la référence réelle et pourquoi elle colle à l'effet).
-var IDEA_RULE = '"idea" = UNE ligne courte en français (6 à 14 mots) : ce qu’est cette technologie ou cet objet réel et pourquoi il colle à l’effet ' +
-  '(ex. « appareil réel qui puise la chaleur du sol : chaleur gagnée par badge Énergie »).';
+// Point 145 : plus de phrase d'explication sous les titres.
+var IDEA_RULE = '"idea" = chaîne vide. "angle" = le code de l’angle suivi.';
 // Session 5, point 180 : 10 variantes autour d'une proposition aimée (pas des synonymes).
 function variantRule(kind, base) {
   var what = kind === 't' ? 'le titre' : 'le texte d’ambiance';
-  if (kind === 't') return 'L’auteur aime le titre « ' + base.t + ' »' + (base.idea ? ' (' + base.idea + ')' : '') + '. Propose exactement 10 VARIANTES autour de lui : ' +
-    'd’autres noms de technologies, d’objets, d’installations ou de procédés RÉELS, proches de celui-ci et qui collent au même effet (même domaine, autre appareil, ' +
-    'autre procédé, nom plus précis ou plus général), jamais des synonymes ni un jeu de mots. "angle" = la famille du nom en 2 à 5 mots.';
+  if (kind === 't') return 'L’auteur aime ' + (isCorp() ? 'le nom de corporation' : 'le titre') + ' « ' + base.t + ' ». Propose exactement 10 VARIANTES autour de lui, toutes différentes : ' +
+    'même esprit, mais d’autres mots (mot proche, mot forgé sur la même racine, mot ajouté, image voisine, version plus futuriste, version décalée), ' +
+    'un mot fort ou deux au maximum, jamais en contradiction avec la carte. "idea" = chaîne vide, "angle" = 2 à 5 mots.';
   return 'L’auteur aime ' + what + ' « ' + base.t + ' »' + (base.idea ? ' (idée : ' + base.idea + ')' : '') + '. Propose exactement 10 VARIANTES autour de cette proposition : ' +
     'même esprit et même histoire, mais PAS des synonymes ni la même phrase reformulée. Chaque variante prend un angle différent ' +
     '(autre construction, autre référence, autre point de vue, autre ton, autre longueur' + (kind === 't' ? ', jeu de mots, titre en un seul mot' : ', texte très court et percutant') + '…), ' +
@@ -665,12 +672,11 @@ function ask(kind, ct, extra, around, one) {
     b += variantRule('t', around) + '\n' + IDEA_RULE;
     var seenV = W.titles.map(function (x) { return x.t; }); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
   } else if (kind === 't') {
-    var ang = extra || [];
-    if (one) b += 'Propose exactement 1 titre : le nom d’une technologie, d’un objet ou d’une installation réels, de cette famille :\n' + ang.slice(0, 1).map(function (a) { return a[1] + ' (' + a[0] + ')'; }).join('') +
-      '\n' + IDEA_RULE + ' "angle" = la famille suivie.';
-    else b += 'Propose exactement 10 titres, UN PAR FAMILLE de noms réels, dans cet ordre :\n' + ang.map(function (a, i) { return (i + 1) + '. ' + a[1] + ' (' + a[0] + ')'; }).join('\n') +
-      '\nSi une famille ne donne rien de juste pour cette carte, prends la technologie réelle la plus proche. Pour chacun, ' + IDEA_RULE + ' "angle" = la famille suivie.';
-    var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenT.join(' ; ');
+    var ang = extra || titleAngles(), corp = isCorp(), quoi = corp ? 'noms de corporation' : 'titres';
+    if (!(W.hint && W.hint.t && W.hint.t.trim())) b += 'Pas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\n';
+    if (one) { var a1 = ang[Math.floor(Math.random() * ang.length)]; b += 'Propose exactement 1 ' + (corp ? 'nom de corporation' : 'titre') + ', selon cet angle : ' + a1[2] + '.\n' + IDEA_RULE; }
+    else b += 'Propose exactement 10 ' + quoi + ', répartis par angle, dans cet ordre :\n' + ang.map(function (a) { return '- ' + a[0] + ' × ' + a[2] + ' (angle « ' + a[1] + ' »)'; }).join('\n') + '\n' + IDEA_RULE;
+    var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés : n’en reprends AUCUN et trouve d’autres mots : ' + seenT.join(' ; ');
     if (ct.flavor) b += '\nLe titre doit coller au texte d’ambiance actuel.';
   } else if (kind === 'f') {
     var cpl = charsPerLine();
@@ -681,7 +687,8 @@ function ask(kind, ct, extra, around, one) {
       'C’est un maximum, pas une longueur à remplir : varie les longueurs, et ose parfois des textes très courts et percutants (1 à 3 mots). Mélange les tons.';
     if (ct.title) b += '\nIls doivent coller au titre « ' + ct.title + ' ».';
     if (W.lockF.length) b += '\nTextes que l’auteur aime (garde leur esprit, ne les répète pas) : ' + W.lockF.join(' | ');
-    if (!around) b += '\n"angle" = l’approche du texte en 2 à 5 mots (ex. « journal de bord », « réplique détournée »).';
+    b += '\nPoint 147 : chaque texte s’appuie sur un élément CONCRET de cette carte (un effet, une ressource, une tuile, l’illustration ou le titre), aucun texte passe-partout ; 10 textes très différents (élément choisi, construction, ton).';
+    if (!around) b += '\n"angle" = l’élément de la carte auquel le texte se rattache, en 2 à 5 mots (ex. « les trois Cités », « −2 énergie »).';
     var seenF = W.flavors.map(function (x) { return x.t; }); if (seenF.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenF.join(' | ');
     b += '\n"effectIdeas" : ' + (ct.description || ct.effects.length ? 'laisse la liste vide.' : '3 pistes d’effets courtes qui iraient avec ce titre (lexique officiel).');
   } else if (kind === 'c') {
@@ -696,37 +703,33 @@ function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'lc' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
     content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
-    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees' }[kind] || 'autre', cost);
+    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', lc: 'idees' }[kind] || 'autre', cost);
     var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
     return { j: j, cost: cost };
   });
-}
-var OFFICIAL = null;
-function isOfficialName(t) {
-  if (!OFFICIAL) { OFFICIAL = {}; (window.TM_OFFICIAL_CARDS || []).forEach(function (c) { if (c && c.n) OFFICIAL[String(c.n).toLowerCase()] = 1; if (c && c.f) OFFICIAL[String(c.f).toLowerCase()] = 1; }); }
-  return !!OFFICIAL[String(t).toLowerCase()];
 }
 function generate(kind, around, one) {
   var ct = E.cardTexts();
   if (!ct.description && !ct.effects.length && !ct.title) { wst('Pose d’abord des icônes (ou écris un titre) : je lis la carte pour proposer.', true); return; }
   var bk = one ? kind + '1' : kind;
   busy[bk] = 1; renderWritingKeep(); wst(kind === 'c' ? 'Vérification…' : around ? 'Claude écrit 10 variantes…' : one ? 'Claude écrit 1 proposition…' : 'Claude écrit 10 propositions…');
-  var angles = kind === 't' && !around ? pickAngles() : null;
+  var angles = kind === 't' && !around ? titleAngles() : null;
   callClaude(kind, ask(kind, ct, angles, around, one)).then(function (o) {
     busy[bk] = 0;
     // Point 220 : une seule proposition = posée tout de suite sur la carte et ajoutée en tête de la liste.
     if (one && (kind === 't' || kind === 'f')) {
       var x1 = kind === 't' ? (o.j.titles || [])[0] : (o.j.flavors || [])[0];
       var t1 = x1 ? String(kind === 't' ? x1.title || '' : x1.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, '') : '';
-      if (!t1 || (kind === 't' && isOfficialName(t1))) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
+      if (!t1) { saveW(); renderWritingKeep(); wst('Pas de proposition utilisable, réessaie.', true); return; }
       if (kind === 't') { W.titles = [{ t: t1, idea: String(x1.idea || ''), angle: String(x1.angle || '') }].concat(W.titles.filter(function (y) { return y.t !== t1; })); hist('t', [t1]); }
       else { W.flavors = [{ t: t1, tone: x1.tone || '', angle: String(x1.angle || '') }].concat(W.flavors.filter(function (y) { return y.t !== t1; })); hist('f', [t1]); }
+      if (kind === 't' && corpName(t1)) { saveW(); return; }
       var ok1 = kind === 't' ? E.applyTitle(t1) : E.applyFlavor(t1);
       saveW(); renderWriting();
       wst((ok1 ? 'Mis sur la carte' : 'Proposé (calque introuvable)') + ' (' + S().fmtUsd(o.cost) + ').', !ok1);
@@ -735,9 +738,9 @@ function generate(kind, around, one) {
     if (kind === 't') {
       // Point 180 : la proposition de départ reste en tête, les variantes suivent (point 137 : plus de cadenas sur les titres).
       var locked = around ? [around] : [];
-      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: String(x.angle || '') || (angles && angles[i] ? angles[i][1] : ''),
+      var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: String(x.angle || ''),
         variant: !!around }; })
-        .filter(function (x) { return x.t && !isOfficialName(x.t) && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
+        .filter(function (x) { return x.t && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
       W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
       if (around && W.lockF.indexOf(around.t) < 0) W.lockF.push(around.t);
@@ -758,10 +761,38 @@ function generate(kind, around, one) {
 }
 
 // ---------- Illustrations (OpenAI) ----------
-// 20 styles validés avec Julien (11 décembre 2026), 17 de plus au point 124 (14 décembre). Le 1er est toujours proposé ;
-// les 3 autres sont tirés au sort, en évitant ceux vus récemment. Les consignes ne citent jamais un jeu, une marque ni un artiste.
-// Point 122 : « Charte officielle » = une vraie photographie réaliste, sans planète ni couleurs imposées.
+// Point 143 (14 décembre, validé par Julien) : ~20 styles aux noms PARLANTS (le nom peut citer une référence connue pour
+// dire à quoi le style cherche à ressembler), choisis sur des VIGNETTES qu'on coche (plusieurs styles possibles).
+// RÈGLE : la consigne envoyée à l'IA décrit seulement les TRAITS du style (aplats, contours, palette, rendu…), JAMAIS le
+// nom d'une série, d'un jeu, d'un studio, d'un artiste ni d'un personnage.
+// [nom affiché, consigne en anglais, identifiant (gardé dans les images), emoji et dégradé de la vignette de secours]
+// Le 1er (« Charte officielle ») est toujours proposé dans la colonne de droite ; il reste le style par défaut.
 var STYLES = [
+  ['Charte officielle (photo réaliste)', 'realistic photograph, like a real photo, natural light, true-to-life colors', 'charte', '📷', '#6b7f8f,#c9b28a'],
+  ['Style carte Magic (fantasy peinte)', 'painted fantasy trading card illustration, rich oil and acrylic look, dramatic lighting, heroic composition, detailed painterly scenery', 'magic', '🐉', '#3b2a5a,#c2873a'],
+  ['Dessin animé jaune façon Simpsons', 'American TV sitcom cartoon style: thick clean black outlines, flat bright colors, characters with bright yellow skin and big round eyes, simple flat painted backgrounds', 'simpsons', '🟡', '#f6d32d,#4aa3df'],
+  ['Anime aquarelle façon Ghibli', 'soft hand-painted Japanese animation style, watercolor backgrounds, gentle warm light, delicate pastel washes, peaceful nostalgic mood', 'ghibli', '🍃', '#8fc9a8,#f3e3b1'],
+  ['Animation 3D façon Pixar', '3D animated feature film still, soft global illumination, appealing rounded stylized shapes, expressive, rich warm colors', 'pixar', '🎬', '#3a7bd5,#f9c74f'],
+  ['BD ligne claire façon Tintin', 'European clear-line comic style, uniform clean black outlines, flat colors without gradients, precise detailed backgrounds', 'tintin', '🖋️', '#e63946,#f1faee'],
+  ['Manga shonen façon Dragon Ball', 'dynamic shonen manga action style, speed lines, bold ink outlines, energetic poses, dramatic perspective, vivid cel-shaded colors', 'shonen', '💥', '#ff7b00,#1d3557'],
+  ['Kawaii mignon façon Pokémon', 'Japanese kawaii cartoon style, very cute round original creatures with big shiny eyes, soft pastel colors, clean outlines, cheerful mood', 'kawaii', '🌸', '#ffafcc,#a2d2ff'],
+  ['Affiche de film space opera', 'epic painted science-fiction movie poster, vast scale, dramatic rim lighting, rich saturated colors, cinematic grandeur', 'spaceopera', '🚀', '#0b132b,#ff9f1c'],
+  ['Cyberpunk néon façon Blade Runner', 'cyberpunk night scene, neon lights, rain reflections, magenta and cyan glow, high contrast, dense futuristic atmosphere', 'cyberpunk', '🌃', '#ff00a8,#00e5ff'],
+  ['BD SF années 70 façon Métal hurlant', '1970s European science-fiction comic art, fine ink hatching, surreal vast desert landscapes, flat airbrushed pastel colors', 'bdsf70', '🪐', '#f4a261,#2a9d8f'],
+  ['Affiche rétro spatiale années 50', '1950s retro space-age poster, bold limited colors, heroic optimistic composition, screen-print texture', 'retro50', '🛸', '#e76f51,#264653'],
+  ['Pixel art 16 bits façon Super Nintendo', 'detailed 16-bit pixel art, limited palette, crisp visible pixels, retro video game look', 'pixel', '👾', '#5f0f40,#0f4c5c'],
+  ['Monde en cubes façon Minecraft', 'voxel art made of small cubic blocks, blocky cube-built objects and landscape, bright colors, simple 3D look', 'voxel', '🧊', '#55a630,#8d5524'],
+  ['Pâte à modeler façon Wallace et Gromit', 'claymation stop-motion diorama, handmade modeling clay props and figures, visible fingerprints, miniature set, soft studio lighting', 'pate', '🧱', '#d4a373,#e9edc9'],
+  ['Estampe japonaise façon Hokusai', 'Japanese woodblock print style, flat color areas, fine carved outlines, wood grain texture, stylized waves, clouds or mountains', 'estampe', '🌊', '#1d3557,#f1e3c6'],
+  ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel', 'aquarelle', '🖌️', '#a8dadc,#f6eac2'],
+  ['Concept art industriel', 'industrial concept art, heavy machinery, hard surface design, muted metal tones, production design painting', 'concept', '🏭', '#495057,#adb5bd'],
+  ['Gravure scientifique ancienne', 'antique scientific engraving plate, fine line etching, encyclopedia illustration on aged sepia paper, the engraved scene fills the whole image', 'gravure', '📜', '#7f5539,#ede0d4'],
+  ['Plan technique (blueprint)', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text', 'blueprint', '📐', '#023e8a,#48cae4'],
+  ['Synthwave années 80', 'synthwave retro-futuristic art, neon pink and cyan glow, sunset gradient, grid horizon, 1980s retro mood', 'synthwave', '🌅', '#7209b7,#f72585'],
+  ['Low poly 3D', 'low poly 3D render, faceted geometric shapes, flat shaded polygons, clean gradients, minimal stylized scene', 'lowpoly', '🔺', '#118ab2,#ffd166']
+];
+// Avant le point 143, les images gardaient le NUMÉRO de leur style dans cette ancienne liste (figée : ne pas modifier).
+var STYLES_V1 = [
   ['Charte officielle', 'realistic photograph, like a real photo, natural light, true-to-life colors, simple framing'],
   ['Space opera peint', 'epic space opera digital painting, vast scale, dramatic lighting, rich saturated colors'],
   ['SF rétro années 70', 'retro 1970s science fiction paperback cover painting, airbrushed, bold shapes, warm vintage colors'],
@@ -803,6 +834,55 @@ var STYLES = [
   ['Synthwave néon', 'synthwave retro-futuristic art, neon pink and cyan glow, sunset gradient, grid horizon, 1980s retro mood'],
   ['Voxel / blocs cubiques', 'voxel art made of small cubic blocks, blocky cube-built characters and landscape, bright colors, isometric-friendly 3D look']
 ];
+// Style d'une image : identifiant (nouveau) ou numéro (ancienne liste). Rend [nom, consigne, id].
+function styleOf(v) {
+  if (typeof v === 'number') { var o = STYLES_V1[v]; return o ? [o[0], o[1], 'v1-' + v] : STYLES[0]; }
+  for (var i = 0; i < STYLES.length; i++) if (STYLES[i][2] === v) return STYLES[i];
+  return STYLES[0];
+}
+function styleName(v) { return styleOf(v)[0]; }
+function styleText(v) { return styleOf(v)[1]; }
+// Plusieurs styles cochés pour UNE image : la consigne les mélange.
+function stylesText(list) {
+  list = (list || []).filter(function (x) { return x != null; });
+  if (!list.length) return STYLES[0][1];
+  if (list.length === 1) return styleText(list[0]);
+  return 'a blend of these art styles: ' + list.map(styleText).join('; AND ');
+}
+// Point 143 : vignettes d'exemple. Même sujet simple pour tous les styles (aucun personnage protégé). Les images rangées
+// dans le site (VIGNETTES_SITE) passent en premier ; sinon celles créées dans ce navigateur avec la clé OpenAI (bouton
+// de l'Atelier, une seule fois) ; sinon une vignette de secours (emoji sur dégradé).
+var VIGNETTE_SUJET = 'A small glass greenhouse dome with a few green plants inside, standing on a rocky reddish plain, a little rover parked beside it, distant hills and a clear sky. No people, no characters, no text.';
+var LS_VIGN = 'tm_styles_vignettes';
+function vignettesPerso() { return jget(LS_VIGN, {}); }
+// Vignettes rangées dans le site (custom_assets/styles/<id>.jpg) : ajouter ici l'identifiant quand le fichier existe.
+var VIGNETTES_SITE = [];
+function vignetteHtml(st) {
+  var perso = vignettesPerso()[st[2]], c = String(st[4] || '#444,#888').split(',');
+  if (VIGNETTES_SITE.indexOf(st[2]) >= 0) return '<img class="vg-img" src="custom_assets/styles/' + st[2] + '.jpg" alt="">';
+  if (perso) return '<img class="vg-img" src="' + perso + '" alt="">';
+  return '<span class="vg-ph" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + st[3] + '</span>';
+}
+function vignettesManquantes() { var p = vignettesPerso(); return STYLES.filter(function (st) { return !p[st[2]] && VIGNETTES_SITE.indexOf(st[2]) < 0; }); }
+// Crée les vignettes manquantes avec la clé OpenAI (qualité basse, carré), réduites à 192 px et gardées dans ce navigateur.
+function creerVignettes(onStep) {
+  var key = lsGet(LS_OAI); if (!key) return Promise.reject(new Error('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.'));
+  var todo = vignettesManquantes(), done = 0;
+  function reduire(url) {
+    return new Promise(function (ok) {
+      var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); c.width = 192; c.height = 192; c.getContext('2d').drawImage(im, 0, 0, 192, 192); ok(c.toDataURL('image/jpeg', 0.82)); };
+      im.onerror = function () { ok(null); }; im.src = url;
+    });
+  }
+  return todo.reduce(function (pr, st) {
+    return pr.then(function () {
+      return drawOne0(key, VIGNETTE_SUJET + ' Art style: ' + st[1] + '.', '1024x1024', { quality: 'low' }).then(reduire).then(function (u) {
+        if (u) { var p = vignettesPerso(); p[st[2]] = u; lsSet(LS_VIGN, JSON.stringify(p)); }
+        done++; if (onStep) onStep(done, todo.length);
+      }, function (e) { done++; if (onStep) onStep(done, todo.length, e); });
+    });
+  }, Promise.resolve()).then(function () { return todo.length; });
+}
 var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
 // Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
@@ -811,11 +891,12 @@ var IMG = { ideas: null, styles: null, items: [], busy: false };
 function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
 function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
 function priceOne() { var p = OAI_PRICE[oaiModel()]; return p ? p[oaiQuality()] : null; }
+// Point 143 : les styles sont repérés par leur identifiant (« charte », « magic »…).
 function pickStyles() {
-  var recent = jget(LS_RECENT, []), pool = [];
-  for (var i = 1; i < STYLES.length; i++) if (recent.indexOf(i) < 0) pool.push(i);
-  if (pool.length < 3) { pool = []; for (var j = 1; j < STYLES.length; j++) pool.push(j); recent = []; }
-  var out = [0];
+  var recent = jget(LS_RECENT, []).filter(function (x) { return typeof x === 'string'; }), pool = [];
+  for (var i = 1; i < STYLES.length; i++) if (recent.indexOf(STYLES[i][2]) < 0) pool.push(STYLES[i][2]);
+  if (pool.length < 3) { pool = []; for (var j = 1; j < STYLES.length; j++) pool.push(STYLES[j][2]); recent = []; }
+  var out = [STYLES[0][2]];
   while (out.length < 4) { var k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; out.push(k); }
   lsSet(LS_RECENT, JSON.stringify(recent.concat(out.slice(1)).slice(-9)));
   return out;
@@ -837,7 +918,7 @@ function imagesHtml() {
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
-        '<b>' + esc(STYLES[it.style][0]) + '</b><br>' + esc(it.fr || '') +
+        '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
         (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="' + REFINE_TIP + '">⚙️ Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
@@ -845,7 +926,7 @@ function imagesHtml() {
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>🖼️ Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
-      '<b>' + esc((STYLES[it.style] || ['?'])[0]) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
+      '<b>' + esc(styleName(it.style)) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
       '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">⚙️ Peaufiner</button></div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
@@ -864,7 +945,7 @@ function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3)
 // Points 84, 86, 87 et 93 : logo très fini sur FOND TRANSPARENT (PNG transparent demandé à OpenAI ; détourage
 // automatique seulement en secours), seul texte possible = le nom de la corporation, et à chaque série des univers
 // de graphistes RADICALEMENT différents (style, forme, symbole, palette, police tirés sans répéter les précédents).
-var LOGO = { items: [], busy: false, name: '', withName: true };
+var LOGO = { items: [], busy: false, name: '', withName: true, want: '', avoid: '', histOpen: false };
 var LS_LOGO_USED = 'tm_logo_deja_vus';
 // [libellé, consigne en anglais, (vrai = seulement avec le nom écrit)]
 var LOGO_CAT = {
@@ -890,8 +971,9 @@ var LOGO_CAT = {
     ['Rond', 'circular badge'], ['Écusson', 'shield shape'], ['Hexagone', 'hexagonal shape'], ['Losange', 'diamond shape'],
     ['Triangle', 'triangular shape'], ['Anneau orbital', 'symbol surrounded by an orbital ring'], ['Étoile', 'star-shaped badge'], ['Sans cadre', 'free-standing symbol with no frame around it']
   ]],
+  // Point 153 : « Tiré du nom » (par défaut) = le motif est déduit du nom, avec un lien évident (jamais au hasard).
   symbol: ['Symbole', [
-    ['Planète', 'a planet'], ['Fusée', 'a rocket'], ['Dôme', 'a habitat dome'], ['Plante', 'a sprouting plant'], ['Engrenage', 'a gear'],
+    ['Tiré du nom', ''], ['Planète', 'a planet'], ['Fusée', 'a rocket'], ['Dôme', 'a habitat dome'], ['Plante', 'a sprouting plant'], ['Engrenage', 'a gear'],
     ['Atome', 'an atom'], ['Cristal', 'a mineral crystal'], ['Goutte d’eau', 'a water drop'], ['Soleil', 'a sun'], ['Satellite', 'a satellite'],
     ['Éclair', 'a lightning bolt'], ['Montagne', 'a mountain'], ['ADN', 'a DNA helix'], ['Astéroïde', 'an asteroid'], ['Aile', 'a stylised wing'], ['Flamme', 'a flame']
   ]],
@@ -912,6 +994,7 @@ function logoDraw(n, withName, fixe) {
     var p = {};
     LOGO_KEYS.forEach(function (k) {
       if (fixe && fixe[k] != null) { p[k] = fixe[k]; return; }
+      if (k === 'symbol') { p[k] = 0; return; }   // point 153 : le symbole vient du nom, pas du hasard
       var all = LOGO_CAT[k][1].map(function (o, j) { return j; }).filter(function (j) { return withName || !LOGO_CAT[k][1][j][2]; });
       var seen = used[k] || [], taken = out.map(function (q) { return q[k]; });
       var pool = all.filter(function (j) { return seen.indexOf(j) < 0 && taken.indexOf(j) < 0; });
@@ -930,40 +1013,125 @@ function logoInspiration(ct) {
   var act = [ct.description].concat(ct.effects || []).filter(Boolean).join(' ').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260);
   return act ? 'Inspiration only (NEVER write any of these words in the image): the company activity in the game is "' + act + '". ' : '';
 }
-function logoPrompt(name, withName, ct, p, extra) {
-  var c = LOGO_CAT;
+// Points 150, 152 et 153 : o.want / o.avoid = souhaits du client ; o.motif / o.lien = motif tiré du nom (Claude) ;
+// o.rang = rang du logo dans la série (0 = l'illustration la plus directe du nom).
+function logoPrompt(name, withName, ct, p, extra, o) {
+  var c = LOGO_CAT; o = o || {};
+  var sym = c.symbol[1][p.symbol] || c.symbol[1][0], wants = !!(o.want || o.avoid);
+  var motif = sym[1] ? 'Main symbol: ' + sym[1] + '. '
+    : o.motif ? 'Main symbol: ' + o.motif + ' (it must read at first glance as a picture of the company name' + (o.lien ? ': ' + o.lien : '') + '). '
+    : 'Main symbol: an OBVIOUS visual translation of the company name' + (name ? ' "' + name + '"' : '') + ': someone reading the name must immediately see the link (a name about water shows water, never a flame); ' +
+      (o.rang ? 'use a different visual translation of the same meaning than the most literal one (interpretation #' + (o.rang + 1) + '). ' : 'the most direct, literal illustration of the name. ');
   return 'Highly polished professional logo for a fictional corporation of a science-fiction Mars colonisation board game, designed by a top branding agency. ' +
-    'Style: ' + c.style[1][p.style][1] + '. Shape: ' + c.shape[1][p.shape][1] + '. Main symbol: ' + c.symbol[1][p.symbol][1] + '. Colors: ' + c.palette[1][p.palette][1] + '. Detail: ' + c.detail[1][p.detail][1] + '. ' +
+    motif + 'Style: ' + c.style[1][p.style][1] + '. Shape: ' + c.shape[1][p.shape][1] + '. Colors: ' + c.palette[1][p.palette][1] + '. Detail and finish: ' + c.detail[1][p.detail][1] + '. ' +
+    (wants ? 'The client\'s wishes come FIRST (they may be written in French): ' + (o.want ? 'WANTED: ' + o.want + '. ' : '') + (o.avoid ? 'NOT WANTED (never show): ' + o.avoid + '. ' : '') : '') +
     (withName && name ? 'The ONLY text in the image is the company name "' + name + '", spelled exactly like this, in ' + c.font[1][p.font][1] + ', ' + c.namePos[1][p.namePos][1] + '. No other words: no slogan, no tagline, no banner text, no sentence, no numbers. '
       : 'Absolutely no text: no letters, no words, no numbers. ') +
     logoInspiration(ct) + (extra ? extra + ' ' : '') +
     'Transparent background: only the logo itself, isolated, no background color, no backdrop, no square, no card, no mockup, no shadow on a surface, no photo. Centred with a small empty margin.';
 }
+// Point 153 : avant de dessiner, Claude choisit N motifs TIRÉS DU NOM, avec un lien de cause à effet évident (le 1er =
+// l'illustration la plus littérale ; les suivants = d'autres traductions graphiques du même sens). Sans clé Claude
+// (ou en cas d'échec), la consigne d'image demande elle-même un motif évident tiré du nom.
+function logoConcepts(name, n, ct, want, avoid) {
+  var sh = S(); if (!name || !sh || !lsGet(sh.lsKey)) return Promise.resolve([]);
+  var txt = 'Nom d’une corporation (jeu de société de science-fiction sur Mars) : « ' + name + ' ».\n' +
+    (want || avoid ? 'Souhaits du client, à suivre EN PRIORITÉ : ' + (want ? 'je veux : ' + want + '. ' : '') + (avoid ? 'je ne veux pas : ' + avoid + '.' : '') + '\n'
+      : 'Le client ne donne QUE le nom : tu es un graphiste qui ne sait rien d’autre ; le dessin se déduit du seul nom.\n') +
+    'Propose exactement ' + n + ' motifs centraux de logo, TRÈS différents entre eux, chacun avec un lien de cause à effet ÉVIDENT avec le nom ' +
+    '(ex. « Fontaine à eau » → une goutte, un jet d’eau, une vasque ; jamais une flamme). Le 1er est l’illustration la plus directe et littérale du nom ; ' +
+    'les suivants sont d’autres traductions graphiques du même sens. Écarte tout motif dont le lien n’est pas évident. ' +
+    '"motif" = le motif EN ANGLAIS (8 à 20 mots, sans texte écrit, sans nom de marque). "lien" = en français, 4 à 10 mots : pourquoi ce motif illustre le nom.';
+  return callClaude('lc', txt).then(function (o) {
+    return (o.j.concepts || []).filter(function (x) { return x && x.motif; }).slice(0, n).map(function (x) { return { motif: String(x.motif), lien: String(x.lien || '') }; });
+  }).catch(function () { return []; });
+}
+// Point 151 : historique PERSISTANT de tous les logos générés (100 derniers), dans ce navigateur (IndexedDB).
+var LOGO_HIST = { list: [], loaded: false }, LOGO_MAX = 100;
+function logoDb() {
+  return new Promise(function (ok, ko) {
+    if (!window.indexedDB) { ko(new Error('IndexedDB indisponible')); return; }
+    var r = indexedDB.open('tm_logos', 1);
+    r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('logo')) r.result.createObjectStore('logo', { keyPath: 'id' }); };
+    r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); };
+  });
+}
+function logoHistLoad() {
+  return logoDb().then(function (db) {
+    return new Promise(function (ok) {
+      var out = [], q = db.transaction('logo').objectStore('logo').openCursor();
+      q.onsuccess = function (e) {
+        var c = e.target.result;
+        if (c) { var v = c.value; out.push({ id: v.id, thumb: v.thumb, fr: v.fr, name: v.name, t: v.t }); c.continue(); return; }
+        var have = {}; out.forEach(function (x) { have[x.id] = 1; });
+        LOGO_HIST.list = LOGO_HIST.list.filter(function (x) { return !have[x.id]; }).concat(out).sort(function (a, b) { return b.t - a.t; });
+        LOGO_HIST.loaded = true; ok(LOGO_HIST.list);
+      };
+      q.onerror = function () { ok(LOGO_HIST.list); };
+    });
+  }).catch(function () { return LOGO_HIST.list; });
+}
+function logoHistAdd(it) {
+  if (!it || !it.url) return Promise.resolve(null);
+  return galThumb(it.url).then(function (thumb) {
+    var rec = { id: 'l' + Date.now() + '-' + Math.floor(Math.random() * 1e6), url: it.url, thumb: thumb, fr: it.fr || '', prompt: it.prompt || '', p: it.p || null, name: it.name || '', withName: it.withName !== false, t: Date.now() };
+    return logoDb().then(function (db) {
+      var tx = db.transaction('logo', 'readwrite'), os = tx.objectStore('logo');
+      os.put(rec);
+      LOGO_HIST.list.unshift({ id: rec.id, thumb: thumb, fr: rec.fr, name: rec.name, t: rec.t });
+      while (LOGO_HIST.list.length > LOGO_MAX) os.delete(LOGO_HIST.list.pop().id);
+      setTimeout(function () { if (tab === 'wri') renderWritingKeep(); }, 0);
+      return rec;
+    });
+  }).catch(function () { return null; });
+}
+function logoHistGet(id) {
+  return logoDb().then(function (db) { return new Promise(function (ok) { var q = db.transaction('logo').objectStore('logo').get(id); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; });
+}
+function logoHistDel(id) {
+  LOGO_HIST.list = LOGO_HIST.list.filter(function (x) { return x.id !== id; });
+  logoDb().then(function (db) { db.transaction('logo', 'readwrite').objectStore('logo').delete(id); }).catch(function () {});
+}
 function logoHtml() {
   if (!/^corporation/.test(E.templateName() || '')) return '';
   var key = lsGet(LS_OAI);
-  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Chaque série tire des styles différents de ceux déjà vus. Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ⚙️ Peaufiner = l’Atelier, pour le retravailler.</div>';
+  var h = '<div class="as-sec">Créateur de logo</div><div class="as-muted">Logo sur fond transparent (seul le dessin est posé sur la carte), avec seulement le nom de la corporation. Le dessin part du nom (lien évident), et chaque logo d’une série a son propre univers (style, couleurs, finition). Clic sur un logo = il remplace celui de la carte (Ctrl+Z pour annuler) ; ⚙️ Peaufiner = l’Atelier, pour le retravailler.</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   h += '<input id="as-logo-name" class="as-input" style="width:100%;box-sizing:border-box;margin:4px 0;" placeholder="Nom de la corporation (sinon : le titre de la carte)" value="' + esc(LOGO.name) + '">';
+  // Point 150 : ce que je veux / ce que je ne veux pas dans le logo (écrit ou dicté), transmis à l'IA.
+  var mic = function (k) { return (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" data-mic="' + k + '" title="Dicter : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : ''; };
+  h += '<div class="as-hint"><input class="as-in" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…" value="' + esc(LOGO.want) + '">' + mic('logo-want') + '</div>';
+  h += '<div class="as-hint"><input class="as-in" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…" value="' + esc(LOGO.avoid) + '">' + mic('logo-avoid') + '</div>';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
   h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>🏷️ ' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
     return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
-      (it.p ? '<span class="as-muted">' + esc(logoLib(it.p)) + '</span>' : '') +
+      (it.p ? '<span class="as-muted">' + esc(it.lien ? it.lien + ' · ' : '') + esc(logoLib(it.p)) + '</span>' : '') +
       (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">⚙️ Peaufiner</button>' : '') + '</div>';
   }).join('') + '</div>';
+  // Point 151 : tous les logos déjà générés (100 derniers), gardés dans ce navigateur.
+  if (LOGO_HIST.list.length) h += '<details' + (LOGO.histOpen ? ' open' : '') + ' id="as-logo-hist"><summary>🏷️ Tous mes logos (' + LOGO_HIST.list.length + ')</summary><div class="as-imgs">' + LOGO_HIST.list.map(function (it) {
+    return '<div class="as-img as-logo"><img src="' + it.thumb + '" data-lh="' + it.id + '" title="Mettre ce logo sur la carte">' + (it.name ? '<span class="as-muted">' + esc(it.name) + '</span>' : '') +
+      '<br><button class="as-btn alt as-refine" data-lh-ref="' + it.id + '" title="Ouvrir ce logo dans l’Atelier">⚙️ Peaufiner</button><button class="as-btn alt" data-lh-del="' + it.id + '" title="Retirer de l’historique">✕</button></div>';
+  }).join('') + '</div></details>';
   return h;
 }
 function logoName() { var ct = E.cardTexts(); return LOGO.name || ct.title || ''; }
+// Points 152 et 153 : N logos = N univers différents (style, forme, palette, finition, police) et N motifs tirés du nom.
 function createLogos() {
   var key = lsGet(LS_OAI); if (!key || LOGO.busy) return;
-  var ct = E.cardTexts(), nm = logoName(), picks = logoDraw(2, LOGO.withName && !!nm);
+  var ct = E.cardTexts(), nm = logoName(), picks = logoDraw(2, LOGO.withName && !!nm), want = LOGO.want.trim(), avoid = LOGO.avoid.trim();
   LOGO.busy = true; LOGO.items = picks.map(function (p) { return { url: null, err: '', p: p }; });
-  renderWritingKeep(); wst('OpenAI dessine 2 logos (20 à 60 secondes)…');
-  Promise.all(LOGO.items.map(function (it) {
-    it.prompt = logoPrompt(nm, LOGO.withName, ct, it.p); it.fr = logoLib(it.p); it.logo = true; it.withName = LOGO.withName; it.name = nm;
-    return drawOne(key, it.prompt, '1024x1024', { transparent: true }).then(function (url) { it.url = url; }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
-  })).then(function () {
+  renderWritingKeep(); wst('Recherche de motifs tirés du nom…');
+  logoConcepts(nm, 2, ct, want, avoid).then(function (cs) {
+    wst('OpenAI dessine 2 logos (20 à 60 secondes)…');
+    return Promise.all(LOGO.items.map(function (it, i) {
+      var cc = cs[i] || {};
+      it.prompt = logoPrompt(nm, LOGO.withName, ct, it.p, '', { want: want, avoid: avoid, motif: cc.motif, lien: cc.lien, rang: i }); it.fr = (cc.lien ? cc.lien + ' · ' : '') + logoLib(it.p); it.lien = cc.lien || '';
+      it.logo = true; it.withName = LOGO.withName; it.name = nm; it.want = want; it.avoid = avoid; it.motif = cc.motif || '';
+      return drawOne(key, it.prompt, '1024x1024', { transparent: true }).then(function (url) { it.url = url; logoHistAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
+    }));
+  }).then(function () {
     LOGO.busy = false; renderWritingKeep();
     var bad = LOGO.items.filter(function (x) { return !x.url; });
     wst(bad.length ? bad.length + ' logo(s) en échec : ' + bad[0].err : '2 logos prêts : clique sur celui que tu veux mettre sur la carte.', !!bad.length);
@@ -982,10 +1150,21 @@ function useLogo(it) {
 }
 function wireLogo(box) {
   var nm = $('as-logo-name'); if (nm) { nm.oninput = function () { LOGO.name = nm.value; }; nm.addEventListener('keydown', function (e) { e.stopPropagation(); }); }
+  [['as-logo-want', 'want'], ['as-logo-avoid', 'avoid']].forEach(function (f) {
+    var e = $(f[0]); if (e) { e.oninput = function () { LOGO[f[1]] = e.value; }; e.addEventListener('keydown', function (ev) { ev.stopPropagation(); }); }
+  });
+  [['logo-want', 'want', 'as-logo-want'], ['logo-avoid', 'avoid', 'as-logo-avoid']].forEach(function (f) {
+    var b = box.querySelector('[data-mic="' + f[0] + '"]');
+    if (b) b.onclick = function () { dictate(f[0], b, { onText: function (t) { LOGO[f[1]] = (LOGO[f[1]] ? LOGO[f[1]] + ' ' : '') + t; var e = $(f[2]); if (e) e.value = LOGO[f[1]]; } }); };
+  });
   var tx = $('as-logo-txt'); if (tx) tx.onchange = function () { LOGO.withName = tx.checked; };
   var go = $('as-logo-go'); if (go) go.onclick = createLogos;
   box.querySelectorAll('[data-logo]').forEach(function (im) { im.onclick = function () { useLogo(LOGO.items[Number(im.getAttribute('data-logo'))]); }; });
   box.querySelectorAll('[data-logo-ref]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(LOGO.items[Number(b.getAttribute('data-logo-ref'))], 'logo'); }; });
+  var hb = $('as-logo-hist'); if (hb) hb.ontoggle = function () { LOGO.histOpen = hb.open; };
+  box.querySelectorAll('[data-lh]').forEach(function (im) { im.onclick = function () { logoHistGet(im.getAttribute('data-lh')).then(function (r) { if (r) useLogo(r); else wst('Logo introuvable.', true); }); }; });
+  box.querySelectorAll('[data-lh-ref]').forEach(function (b) { b.onclick = function () { logoHistGet(b.getAttribute('data-lh-ref')).then(function (r) { if (r && window.TMAtelier) TMAtelier.open({ url: r.url, fr: r.fr, prompt: r.prompt, p: r.p, logo: true, name: r.name, withName: r.withName }, 'logo'); else if (!r) wst('Logo introuvable.', true); }); }; });
+  box.querySelectorAll('[data-lh-del]').forEach(function (b) { b.onclick = function () { logoHistDel(b.getAttribute('data-lh-del')); renderWritingKeep(); }; });
 }
 // Point 84 (secours) : si le modèle a rendu un fond plein, on le retire en partant des bords (couleur du fond ± tolérance).
 function detourer(url) {
@@ -1080,7 +1259,7 @@ function images(newIdeas, n, autoUse) {
     renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it, i) {
       var idea = ids[i] || ids[0];
-      var prompt = idea.prompt + '. Art style: ' + STYLES[it.style][1] + '. ' + artRules();
+      var prompt = idea.prompt + '. Art style: ' + styleText(it.style) + '. ' + artRules();
       return drawOne(key, prompt).then(function (url) { it.url = url; galAdd(it); }).catch(function (e) { it.err = (e && e.message) || String(e); }).then(function () { renderWritingKeep(); });
     }));
   }).then(function () {
@@ -1104,12 +1283,15 @@ var ART_RULES = 'Card illustration, iconic: one clear main subject with a readab
   'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
   'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, ' +
   'never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. ' +
-  'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol.';
+  'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol. ' +
+  // Point 149 (Julien) : contraste fort, lumière dirigée, fond simple mais souple (pas de « peu de détails » ni de « cadrage serré »).
+  'Strong contrast between the main subject and the background. Directed lighting from one clear light source that gives volume. ' +
+  'Keep the background simple and uncluttered behind the subject (it may be richer when the chosen style or variation calls for it).';
 // Point 14 : consigne commune des idées d'images (Claude).
 function iconicRule(nb) {
   return 'Chaque image doit SUGGÉRER SUBTILEMENT ce que fait la carte : on devine l’effet en regardant, sans le lire. Pars des effets réels de la carte (productions, ressources, tuiles, badges, PV) ' +
     'et montre-les par la scène, avec des objets, des lieux et des actions réalistes (ex. production de titane = une mine ou une cargaison de métal brut ; chaleur = un paysage qui fond ; colonie = une base éclairée sur une lune). ' +
-    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit, pas de détails inutiles. Jamais de texte ni de chiffre dans l’image. ' +
+    'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit. Jamais de texte ni de chiffre dans l’image. ' +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
     'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
@@ -1120,10 +1302,10 @@ function iconicRule(nb) {
 function ideas(ct, styles) {
   var nb = styles.length;
   var txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte, à partir du titre, du texte d’ambiance et des effets. Elle doit être ICONIQUE (règles ci-dessous). ' +
-      'Elle sera dessinée dans ce style : ' + STYLES[styles[0]][0] + '. '
+      'Elle sera dessinée dans ce style : ' + styleName(styles[0]) + '. '
     : 'Imagine ' + nb + ' illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
       'Chacune doit être ICONIQUE (règles ci-dessous). ' +
-      'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(function (s) { return STYLES[s][0]; }).join(', ') + '. ') +
+      'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(styleName).join(', ') + '. ') +
     iconicRule(nb) +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
     '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
@@ -1161,7 +1343,7 @@ function drawOne(key, prompt, size, opts) {
   });
 }
 function drawOne0(key, prompt, size, opts) {
-  var model = oaiModel(), q = oaiQuality(), tr = !!(opts && opts.transparent);
+  var model = oaiModel(), q = (opts && opts.quality) || oaiQuality(), tr = !!(opts && opts.transparent);
   function go(withQ) {
     var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
     if (withQ) body.quality = q;
@@ -1213,9 +1395,11 @@ function useImage(it) {
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
     // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
     if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
+    // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
+    if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
-    wst('Illustration mise sur la carte (style ' + STYLES[it.style][0] + ').');
+    wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
   im.src = it.url;
@@ -1383,10 +1567,10 @@ function renderDepenses() {
   sec.innerHTML = h;
   $('dep-reset').onclick = function () { TMCost.vider(); renderDepenses(); TMCost.majBoutons && TMCost.majBoutons(); };
 }
-function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
+function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

@@ -44,7 +44,7 @@ l'ordre de ce tableau.
 | `ergo/extensions.js` | icônes d'extension : rangées en colonne le long du bord gauche (3 au plus), bascule, variantes exclusives, icône automatique Vénus / Colonies / Turmoil |
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
-| `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, cadrage en direct (glisser, zoomer), « Remplir les zones vides », retouche par zone, variation, référence de style, remix, un seul bouton « Générer » (1, 2 ou 4 images), historique ; utilise `TMAssist.img` |
+| `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, cadrage en direct (glisser, zoomer), « Remplir les zones vides », retouche par zone, variation, référence de style, remix, un seul bouton « Générer » (1, 2 ou 4 images), styles en vignettes cochables, « Améliorer la résolution » (IA d’agrandissement ESRGAN chargée à la demande depuis jsDelivr, avant / après), historique, logos gardés ; utilise `TMAssist.img` |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), qui dit s'il est d'accord avec l'« Avis Claude » quand il existe |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test

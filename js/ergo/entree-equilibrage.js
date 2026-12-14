@@ -74,6 +74,12 @@ function balItems0(l, ctx, opt) {
     if (tk === "city" && subList(l).indexOf("space") >= 0) tk = "space_city";
     if (!tk) { push("other", 0, lab); return out; }
     push(tk, n, lab);
+    // Point 144 : tuile marquée d'un astérisque (placement contraint, cité forcée adjacente…) : sa valeur en M€ se règle
+    // à la main dans l'équilibrage (départ = barème), gardée sur la tuile elle-même (donc dans le projet).
+    if (typeof astsOf === "function" && astsOf(l).length) {
+      var it0 = out[out.length - 1]; it0.ast = true; it0.label += " *";
+      if (typeof l._eqVal === "number" && isFinite(l._eqVal)) it0.astV = l._eqVal;
+    }
     if (s === "greenery_no_O2") push("oxygen", -n, "sans augmenter l’oxygène");
     return out;
   }
@@ -388,6 +394,12 @@ E.cardTexts = function () {
   var auto = ""; try { auto = E.generateDescription(); } catch (e) {}
   return { title: real(ro.title, "card_name"), flavor: real(ro.flavor, "flavor"), description: desc || auto, effects: eff, tags: tags,
     cost: ro.cost ? String(L(ro.cost).data || "").trim() : "", template: E.templateName(), kind: balKind(), titleId: ro.title || null, flavorId: ro.flavor || null };
+};
+// Point 144 : valeur à la main d'une tuile à astérisque (null = retour au barème).
+E.setAstValue = function (id, v) {
+  var l = L(id); if (!l) return false;
+  if (v === null) delete l._eqVal; else l._eqVal = Math.max(-99, Math.min(99, Math.round(v * 2) / 2));
+  saveToHistory(); return true;
 };
 E.applyTitle = function (txt) {
   var ro = roles(); if (!ro.title) return false;

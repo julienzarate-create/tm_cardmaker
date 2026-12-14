@@ -88,9 +88,9 @@
     ['sanscadre', 'Sans cadre', 'remove the frame or border around the symbol', ''],
     ['symbole', 'Symbole plus grand', 'make the main symbol bigger', '']
   ];
-  var DEFAUT = { subject: 'one', plan: 'large', angle: 'eye', scale: 'humaine', pos: 'center', light: 'day', atmo: 'sujet', color: 'sujet', detail: 'normal', style: 0 };
+  var DEFAUT = { subject: 'one', plan: 'large', angle: 'eye', scale: 'humaine', pos: 'center', light: 'day', atmo: 'sujet', color: 'sujet', detail: 'normal', styles: ['charte'], mix: false };
   function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, msgs: [], msg: -1, own: '', s: JSON.parse(JSON.stringify(DEFAUT)), ret: {}, free: '', nb: 1, busy: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true,
-    zone: null, zAct: 'changer', zSel: false, vari: '', ref: null, refNom: '', remix: '' }; }
+    zone: null, zAct: 'changer', zSel: false, vari: '', ref: null, refNom: '', remix: '', cmp: false, split: 50, vgBusy: '' }; }
   // Point 142 : actions possibles sur une zone sélectionnée, variations.
   var ZONE_ACT = [['changer', 'Changer cette zone'], ['enlever', 'Enlever l’élément'], ['garder', 'Garder la zone, changer le reste']];
   var VARI = [['', 'Aucune'], ['subtile', 'Subtile'], ['forte', 'Forte']];
@@ -104,6 +104,7 @@
   function uid() { ST.n++; return 'a' + ST.n; }
   function status(m, err) { var e = $('atl-status'); if (e) { e.textContent = m || ''; e.className = 'atl-status' + (err ? ' err' : ''); } }
   function prix(n) { var a = A(), p = a.priceOne(); return p != null ? '≈ ' + a.fmtUsd(p * n) : ''; }
+  function prixVg(n) { var a = A(), p = a.oaiModel && /flare/.test(a.oaiModel()) ? 0.006 : 0.013; return '≈ ' + a.fmtUsd(p * n); }
   function prixIdees() { var v = window.TMCost ? TMCost.moyenne('idees') : 0; return v > 0 ? '≈ ' + A().fmtUsd(v) : ''; }
 
   // ---------- Fenêtre ----------
@@ -153,6 +154,13 @@
       '.atl-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 0 0 6px; }',
       '.atl-zoom { min-width: 48px; color: var(--muted); font-size: 11px; } .atl-fill { border-color: var(--rust); }',
       '.atl-mid canvas.atl-move { cursor: grab; touch-action: none; } .atl-mid canvas.atl-cross { cursor: crosshair; touch-action: none; }',
+      '.atl-vgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; max-height: 330px; overflow-y: auto; margin: 4px 0; }',
+      '.atl-vg { display: flex; flex-direction: column; border: 2px solid var(--border); border-radius: 5px; overflow: hidden; cursor: pointer; background: #0a1828; font-size: 10px; line-height: 1.2; }',
+      '.atl-vg.on { border-color: var(--gold); } .atl-vg span { padding: 3px 4px; } #atl-overlay .atl-vg input[type=checkbox] { width: auto; margin: 0 2px 0 0; vertical-align: middle; accent-color: var(--gold); }',
+      '.atl-vg .vg-img, .atl-vg .vg-ph { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; } .atl-vg .vg-ph { display: flex; align-items: center; justify-content: center; font-size: 30px; }',
+      '.atl-dpi { font-size: 12px; color: var(--muted); } .atl-up { border-color: #8a63d2; } #atl-split { width: 140px; }',
+      '.atl-gardes { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; padding-left: 10px; border-left: 1px solid var(--border); font-size: 11px; color: var(--muted); }',
+      '.atl-gardes img { height: 50px; border-radius: 4px; cursor: pointer; background: #fff linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%) 0 0 / 10px 10px; }',
       '.atl-ref { height: 34px; vertical-align: middle; border-radius: 3px; border: 1px solid var(--border); }',
       '.atl-th button { position: absolute; top: 2px; right: 2px; font-size: 10px; padding: 0 3px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; }'
     ].join('\n');
@@ -174,9 +182,11 @@
     if (ST.sig !== cardSig()) { var m0 = neuf('image'); Object.keys(m0).forEach(function (k) { ST[k] = m0[k]; }); ST.sig = cardSig(); }
     if (it && it.url) {
       var dej = ST.hist.filter(function (h) { return h.url === it.url; })[0];
-      if (!dej) { dej = { id: uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', style: it.style || 0 }; ST.hist.push(dej); }
+      if (!dej) { dej = { id: uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', style: it.style != null ? it.style : 'charte', styles: it.styles, agr: it.agr, src0: it.src0 }; ST.hist.push(dej); }
       ST.cur = dej;
-      if (typeof dej.style === 'number') ST.s.style = dej.style;
+      // Point 143 : les styles de l'image ouverte sont cochés (s'ils existent encore dans la liste).
+      var ids0 = (dej.styles || [dej.style]).filter(function (x) { return typeof x === 'string' && A().STYLES.some(function (st) { return st[2] === x; }); });
+      if (ids0.length) ST.s.styles = ids0;
     }
     $('atl-overlay').classList.remove('hidden');
     rendre();
@@ -206,7 +216,16 @@
         if (ST.msgs.length) h += '<button type="button" class="atl-mini" id="atl-msgs"' + (b ? ' disabled' : '') + '>💡 Autres messages ' + esc(prixIdees()) + '</button>';
         h += '<div class="atl-mic"><input type="text" id="atl-own" placeholder="… ou écris ton idée" value="' + esc(ST.own) + '">' + micHtml('atl-own') + '</div>';
       } else if (e.id === 'style') {
-        h += '<select id="atl-style">' + a.STYLES.map(function (s, i) { return '<option value="' + i + '"' + (ST.s.style === i ? ' selected' : '') + '>' + esc(s[0]) + '</option>'; }).join('') + '</select>';
+        // Point 143 : vignettes cochables, plusieurs styles possibles.
+        h += '<div class="atl-vgs">' + a.STYLES.map(function (st) {
+          var on = ST.s.styles.indexOf(st[2]) >= 0;
+          return '<label class="atl-vg' + (on ? ' on' : '') + '" title="' + esc(st[0]) + '">' + a.vignetteHtml(st) + '<span><input type="checkbox" data-sty="' + st[2] + '"' + (on ? ' checked' : '') + '> ' + esc(st[0]) + '</span></label>';
+        }).join('') + '</div>';
+        var nbS = ST.s.styles.length;
+        if (nbS > 1) h += '<div class="atl-row"><span>' + nbS + ' styles cochés :</span><button type="button" class="atl-chip' + (!ST.s.mix ? ' on' : '') + '" data-mix="0" title="Chaque image prend un des styles cochés, à tour de rôle">Un style par image</button>' +
+          '<button type="button" class="atl-chip' + (ST.s.mix ? ' on' : '') + '" data-mix="1" title="Chaque image mélange tous les styles cochés">Styles mélangés</button></div>';
+        var manq = a.vignettesManquantes().length;
+        if (manq) h += '<div class="atl-prev">Vignettes d’exemple : ' + (ST.vgBusy ? ST.vgBusy : '<button type="button" class="atl-mini" id="atl-vg-make" title="Dessine une seule fois les vignettes manquantes (même sujet pour tous les styles, qualité basse), gardées dans ce navigateur">🎨 Créer les ' + manq + ' vignettes d’exemple ' + esc(prixVg(manq)) + '</button>') + '</div>';
         // Point 142 : image de référence de style (seulement le style : couleurs, touche, rendu ; jamais son contenu).
         h += '<div class="atl-row"><span>Référence de style :</span>' + (ST.ref ? '<img class="atl-ref" src="' + ST.ref + '" alt=""> ' + esc(ST.refNom) + ' <button type="button" class="atl-mini" id="atl-ref-del" title="Ne plus utiliser cette image">✕</button>'
           : '<label class="atl-mini" style="display:inline-block">📎 Choisir une image<input type="file" id="atl-ref" accept="image/*" style="display:none"></label>') + '</div>' +
@@ -222,7 +241,18 @@
     var own = $('atl-own'); own.oninput = function () { ST.own = own.value; if (own.value.trim()) ST.msg = -1; majBoutons(); };
     own.onchange = function () { rendreGauche(); };
     wireMic(L, 'atl-own', function (t) { ST.own = (ST.own ? ST.own + ' ' : '') + t; ST.msg = -1; var o = $('atl-own'); if (o) o.value = ST.own; majBoutons(); });
-    $('atl-style').onchange = function () { ST.s.style = Number($('atl-style').value); rendreGauche(); };
+    L.querySelectorAll('[data-sty]').forEach(function (x) { x.onchange = function () {
+      var id = x.getAttribute('data-sty'), l = ST.s.styles.filter(function (y) { return y !== id; });
+      if (x.checked) l.push(id);
+      ST.s.styles = l.length ? l : [id];   // au moins un style coché
+      rendreGauche();
+    }; });
+    L.querySelectorAll('[data-mix]').forEach(function (x) { x.onclick = function () { ST.s.mix = x.getAttribute('data-mix') === '1'; rendreGauche(); }; });
+    var vg = $('atl-vg-make'); if (vg) vg.onclick = function () {
+      ST.vgBusy = 'création… 0 / ' + a.vignettesManquantes().length; rendreGauche();
+      a.creerVignettes(function (k, n, e) { ST.vgBusy = 'création… ' + k + ' / ' + n; if (e) status('Vignette en échec : ' + (e.message || e), true); rendreGauche(); })
+        .then(function () { ST.vgBusy = ''; rendreGauche(); status('Vignettes d’exemple prêtes.'); }, function (e) { ST.vgBusy = ''; rendreGauche(); status((e && e.message) || String(e), true); });
+    };
     var rf = $('atl-ref'); if (rf) rf.onchange = function () {
       var f = rf.files && rf.files[0]; if (!f) return;
       var fr = new FileReader(); fr.onload = function () { reduire(fr.result, 1024).then(function (u) { ST.ref = u; ST.refNom = f.name; rendreGauche(); }); }; fr.readAsDataURL(f);
@@ -237,12 +267,14 @@
   function apercu() {
     var m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg].fr : ST.own.trim() || '(choisis un message)';
     return m + ' · ' + ['subject', 'plan', 'angle', 'scale', 'pos'].map(function (k) { return lib(k)[1].toLowerCase(); }).join(', ') + ' · ' +
-      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[1].toLowerCase(); }).join(', ') + ' · style ' + A().STYLES[ST.s.style][0] + (ST.ref ? ' (d’après l’image de référence)' : '') + ' · marge de 15 à 20 % sur chaque bord';
+      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[1].toLowerCase(); }).join(', ') + ' · style ' + ST.s.styles.map(A().styleName).join(ST.s.mix ? ' + ' : ' / ') + (ST.s.styles.length > 1 ? (ST.s.mix ? ' (mélangés)' : ' (un par image)') : '') + (ST.ref ? ' (d’après l’image de référence)' : '') + ' · marge de 15 à 20 % sur chaque bord';
   }
-  function consigne() {
+  // Point 143 : styles de l'image n° i d'une série (un par image à tour de rôle, ou tous mélangés).
+  function stylesImage(i) { var l = ST.s.styles; return ST.s.mix || l.length < 2 ? l.slice() : [l[i % l.length]]; }
+  function consigne(sty) {
     var a = A(), m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg].prompt : ST.own.trim();
     return m + '. Composition: ' + ['subject', 'plan', 'angle', 'scale', 'pos'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Mood: ' +
-      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Art style: ' + a.STYLES[ST.s.style][1] + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
+      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Art style: ' + a.stylesText(sty || stylesImage(0)) + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
   }
   function rendreCentre() {
     var M = $('atl-mid');
@@ -258,7 +290,13 @@
       var c = cad(ST.cur);
       h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm" title="Dézoomer">🔍 −</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
         '<button type="button" class="atl-mini" id="atl-zp" title="Zoomer">🔍 +</button><button type="button" class="atl-mini" id="atl-z0" title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
-        '<button type="button" class="atl-mini atl-fill" id="atl-fill"' + (ST.busy ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans l’historique)">🧩 Remplir les zones vides ' + esc(prix(1)) + '</button></div>';
+        '<button type="button" class="atl-mini atl-fill" id="atl-fill"' + (ST.busy ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans l’historique)">🧩 Remplir les zones vides ' + esc(prix(1)) + '</button></div>' +
+        // Point 148 : qualité d'impression de l'image cadrée et agrandissement par IA (dans le navigateur, gratuit).
+        '<div class="atl-tools"><span class="atl-dpi" id="atl-dpi">… dpi</span>' +
+        '<button type="button" class="atl-mini atl-up" id="atl-up"' + (ST.busy ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans l’historique.">🔬 Améliorer la résolution (400 dpi)</button>' +
+        (ST.cur.agr ? '<button type="button" class="atl-chip' + (ST.cmp ? ' on' : '') + '" id="atl-cmp" title="Curseur avant / après sur l’image">↔ Avant / après</button>' +
+          (ST.cmp ? '<input type="range" id="atl-split" min="0" max="100" value="' + ST.split + '" title="Glisse : à gauche l’originale, à droite l’agrandie">' : '') +
+          '<button type="button" class="atl-mini" id="atl-orig" title="Revenir à l’image d’origine (elle est dans l’historique)">↩ Originale</button>' : '') + '</div>';
     } else {
       h += '<div class="atl-tools"><button type="button" class="atl-chip' + (ST.zSel ? ' on' : '') + '" id="atl-zsel" title="Trace un rectangle sur l’image à la souris">✂️ Sélectionner une zone</button>' +
         (ST.zone ? '<button type="button" class="atl-mini" id="atl-zdel">✕ Effacer la zone</button>' : '') + '</div>';
@@ -274,6 +312,10 @@
       $('atl-zp').onclick = function () { zoom(1.1); };
       $('atl-z0').onclick = function () { ST.cur.cad = { z: 1, dx: 0, dy: 0 }; majZoom(); };
       $('atl-fill').onclick = function () { remplir(); };
+      $('atl-up').onclick = function () { ameliorer(); };
+      var cm = $('atl-cmp'); if (cm) cm.onclick = function () { ST.cmp = !ST.cmp; rendreCentre(); };
+      var sp = $('atl-split'); if (sp) sp.oninput = function () { ST.split = Number(sp.value); dessiner(); };
+      var og = $('atl-orig'); if (og) og.onclick = function () { var o = byId(ST.cur.agr.src); if (o) { ST.cur = o; ST.cmp = false; rendreCentre(); rendreDroite(); rendreHist(); } };
       cv.addEventListener('wheel', function (ev) { ev.preventDefault(); zoom(ev.deltaY < 0 ? 1.08 : 1 / 1.08); }, { passive: false });
       glisser(cv, function (d) { var c3 = cad(ST.cur); c3.dx = Math.round(c3.dx + d.x); c3.dy = Math.round(c3.dy + d.y); dessiner(); });
     } else {
@@ -334,6 +376,18 @@
         x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height);
         var R = A().cadRect(im.naturalWidth, im.naturalHeight, cad(it), W);
         x.drawImage(im, R.x, R.y - top, R.w, R.h);
+        majDpi(it, im, R);
+        // Point 148 : avant / après : à gauche du curseur, l'image d'origine à la même place.
+        var o0 = it.agr && ST.cmp ? byId(it.agr.src) : null, im0 = o0 && _cache[o0.url];
+        if (im0) {
+          var g = it.agr, k0 = R.w / g.cw, sx = W.x + W.w * ST.split / 100;
+          x.save(); x.beginPath(); x.rect(0, 0, sx, cv.height); x.clip();
+          x.fillStyle = '#000'; x.fillRect(0, 0, sx, cv.height);
+          x.drawImage(im0, R.x - g.cx * k0, R.y - top - g.cy * k0, im0.naturalWidth * k0, im0.naturalHeight * k0); x.restore();
+          x.save(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx, cv.height); x.stroke();
+          x.font = 'bold 22px Roboto, sans-serif'; x.fillStyle = '#fff'; x.shadowColor = '#000'; x.shadowBlur = 4;
+          x.textAlign = 'right'; x.fillText('AVANT', sx - 10, W.y - top + 30); x.textAlign = 'left'; x.fillText('APRÈS (IA)', sx + 10, W.y - top + 30); x.restore();
+        } else if (o0) charger(o0.url).then(function () { dessiner(); });
         x.save(); if (corp) x.globalAlpha = 0.7; x.drawImage(cadre, 0, -top, fr.width, H); x.restore();
       } else if (logo()) {
         cv.width = im.naturalWidth; cv.height = im.naturalHeight; x.drawImage(im, 0, 0);
@@ -351,6 +405,69 @@
         }
       }
     }).catch(function () { status('Image illisible.', true); });
+  }
+  // ---------- Point 148 : dpi de l'image cadrée et agrandissement par IA ----------
+  var DPI_CIBLE = 400;
+  function dpiDe(im, R) { return Math.round(300 * Math.min(im.naturalWidth / R.w, im.naturalHeight / R.h)); }
+  function majDpi(it, im, R) {
+    var e = $('atl-dpi'); if (!e) return;
+    var d = dpiDe(im, R), n = window.TMErgo && TMErgo.dpiNiveau ? TMErgo.dpiNiveau(d) : { mot: '', c: '#888' };
+    var g = it.agr;
+    e.innerHTML = '<b style="color:' + (g ? '#b58cff' : n.c) + '">' + d + ' dpi</b>' + (g ? ' · <span title="Image agrandie par IA : ses dpi d’origine (vrais pixels) étaient ' + Math.round(d / g.f) + '">agrandie ×' + String(Math.round(g.f * 10) / 10).replace('.', ',') + ' par IA (origine ' + Math.round(d / g.f) + ' dpi)</span>' : n.mot ? ' (' + n.mot.toLowerCase() + ')' : '');
+    var b = $('atl-up'); if (b) { b.disabled = ST.busy || d >= DPI_CIBLE; b.title = d >= DPI_CIBLE ? 'Déjà ' + d + ' dpi : pas besoin d’agrandir.' : b.title; }
+  }
+  // Bibliothèques chargées à la demande (une seule fois) : TensorFlow.js, UpscalerJS et le modèle ESRGAN « medium ».
+  var UP_LIBS = ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js', 'https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js'];
+  function script(src) {
+    return new Promise(function (ok, ko) {
+      if (document.querySelector('script[data-up="' + src + '"]')) return ok();
+      var e = document.createElement('script'); e.src = src; e.async = true; e.setAttribute('data-up', src);
+      e.onload = function () { ok(); }; e.onerror = function () { ko(new Error('téléchargement de l’IA d’agrandissement impossible (connexion ?)')); };
+      document.head.appendChild(e);
+    });
+  }
+  function libsUp(scale) {
+    var g = 'ESRGANMedium' + scale + 'x';
+    return script(UP_LIBS[0]).then(function () { return script(UP_LIBS[1]); })
+      .then(function () { return script('https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/models/esrgan-medium/src/x' + scale + '/index.min.js'); })
+      .then(function () { if (!window.Upscaler || !window[g]) throw new Error('IA d’agrandissement introuvable'); return new window.Upscaler({ model: window[g] }); });
+  }
+  // Agrandit la partie de l'image visible dans le cadre, jusqu'à 400 dpi. Le cadrage est gardé ; l'originale reste.
+  function ameliorer() {
+    var a = A(), base = ST.cur; if (!base || ST.busy || logo()) return Promise.resolve(false);
+    var W = a.artFrameRect ? a.artFrameRect() : null; if (!W) { status('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return Promise.resolve(false); }
+    return charger(base.url).then(function (im) {
+      var R = a.cadRect(im.naturalWidth, im.naturalHeight, cad(base), W), d0 = dpiDe(im, R);
+      if (d0 >= DPI_CIBLE) { status('Déjà ' + d0 + ' dpi : pas besoin d’agrandir.'); return false; }
+      // Partie visible (cadre ∩ image), en pixels de l'image et de la carte.
+      var I = { x: Math.max(W.x, R.x), y: Math.max(W.y, R.y) }; I.w = Math.min(W.x + W.w, R.x + R.w) - I.x; I.h = Math.min(W.y + W.h, R.y + R.h) - I.y;
+      if (!(I.w > 4 && I.h > 4)) { status('L’image ne couvre pas le cadre.', true); return false; }
+      var ks = im.naturalWidth / R.w, cx = Math.floor((I.x - R.x) * ks), cy = Math.floor((I.y - R.y) * ks);
+      var cw = Math.min(im.naturalWidth - cx, Math.ceil(I.w * ks)), ch = Math.min(im.naturalHeight - cy, Math.ceil(I.h * ks));
+      var f = DPI_CIBLE / d0, scale = f <= 2 ? 2 : f <= 3 ? 3 : 4, fr = Math.min(f, scale);
+      var c = document.createElement('canvas'); c.width = cw; c.height = ch; c.getContext('2d').drawImage(im, cx, cy, cw, ch, 0, 0, cw, ch);
+      occupe(true, 'Téléchargement de l’IA d’agrandissement (la 1re fois seulement)…');
+      var t0 = Date.now();
+      return libsUp(scale).then(function (up) {
+        status('L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… 0 %');
+        return up.upscale(c, { output: 'base64', patchSize: 64, padding: 6, awaitNextFrame: true, progress: function (p) { status('L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… ' + Math.round(p * 100) + ' %'); } })
+          .then(function (b64) { try { up.dispose(); } catch (e) {} return charger(/^data:/.test(b64) ? b64 : 'data:image/png;base64,' + b64); });
+      }).then(function (big) {
+        // Ramenée pile à 400 dpi (×f) : l'IA travaille en ×2, ×3 ou ×4.
+        var o = document.createElement('canvas'); o.width = Math.round(cw * fr); o.height = Math.round(ch * fr);
+        var ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(big, 0, 0, o.width, o.height);
+        var url = o.toDataURL('image/png');
+        // Nouveau cadrage : la partie agrandie retombe exactement à la même place sur la carte.
+        var k = Math.max(W.w / o.width, W.h / o.height), z = (cw / ks) / (o.width * k);
+        var nv = { id: uid(), url: url, fr: (base.fr || '') + ' (agrandie ×' + String(Math.round(fr * 10) / 10).replace('.', ',') + ' par IA)', prompt: base.prompt, style: base.style, styles: base.styles,
+          cad: { z: Math.round(z * 10000) / 10000, dx: Math.round((I.x + I.w / 2) - (W.x + W.w / 2)), dy: Math.round((I.y + I.h / 2) - (W.y + W.h / 2)) },
+          agr: { f: fr, dpi0: d0, src: base.id, cx: cx, cy: cy, cw: cw, ch: ch } };
+        ajouter(nv); ST.cmp = true; ST.split = 50;
+        occupe(false, 'Image agrandie ×' + String(Math.round(fr * 10) / 10).replace('.', ',') + ' par IA en ' + Math.round((Date.now() - t0) / 1000) + ' s : ' + d0 + ' → ' + DPI_CIBLE + ' dpi' + (f > 4 ? ' (×4 au plus : il manque encore de la résolution)' : '') + '. Compare avec le curseur avant / après ; l’originale reste dans l’historique.');
+        rendreCentre(); rendreHist();
+        return true;
+      });
+    }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
   function nbRet() { return Object.keys(ST.ret).filter(function (k) { return ST.ret[k]; }).length + (ST.free.trim() ? 1 : 0); }
   function rendreDroite() {
@@ -446,7 +563,7 @@
   }
   function rendreHist() {
     var H = $('atl-hist');
-    if (!ST.hist.length) { H.innerHTML = ''; return; }
+    if (!ST.hist.length) { H.innerHTML = ''; gardes(H); return; }
     var l = ST.hist.slice().reverse().sort(function (a, b) { return (ST.pins[b.id] ? 1 : 0) - (ST.pins[a.id] ? 1 : 0); });
     H.innerHTML = l.map(function (it) {
       return '<div class="atl-th' + (ST.cur === it ? ' cur' : '') + (ST.pins[it.id] ? ' pin' : '') + '"><img src="' + it.url + '" data-h="' + it.id + '" title="' + esc(it.fr || '') + '">' +
@@ -454,6 +571,24 @@
     }).join('');
     H.querySelectorAll('[data-h]').forEach(function (x) { x.onclick = function () { ST.cur = byId(x.getAttribute('data-h')); rendreCentre(); rendreDroite(); rendreHist(); }; });
     H.querySelectorAll('[data-pin]').forEach(function (x) { x.onclick = function () { var id = x.getAttribute('data-pin'); ST.pins[id] = !ST.pins[id]; rendreHist(); }; });
+    gardes(H);
+  }
+  // Point 151 : en mode logo, les logos gardés dans le navigateur (100 derniers), cliquables pour les reprendre.
+  function gardes(H) {
+    var a = A(); if (!logo() || !a.logoHist) return;
+    var l = a.logoHist.list; if (!l.length) return;
+    var d = document.createElement('div'); d.className = 'atl-gardes';
+    d.innerHTML = '<span>Logos gardés (' + l.length + ') :</span>' + l.map(function (it) { return '<img src="' + it.thumb + '" data-lg="' + it.id + '" title="' + esc((it.name ? it.name + ' · ' : '') + (it.fr || '')) + '">'; }).join('');
+    H.appendChild(d);
+    d.querySelectorAll('[data-lg]').forEach(function (x) { x.onclick = function () {
+      a.logoHistGet(x.getAttribute('data-lg')).then(function (r) {
+        if (!r) { status('Logo introuvable.', true); return; }
+        var dej = ST.hist.filter(function (h) { return h.url === r.url; })[0];
+        if (!dej) { dej = { id: uid(), url: r.url, fr: r.fr || '', prompt: r.prompt || '', p: r.p, logo: true, name: r.name, withName: r.withName }; ST.hist.push(dej); }
+        ST.cur = dej; if (r.p) ST.lp = JSON.parse(JSON.stringify(r.p));
+        rendreCentre(); rendreDroite(); rendreHist();
+      });
+    }; });
   }
   function byId(id) { return ST.hist.filter(function (h) { return h.id === id; })[0] || null; }
 
@@ -481,7 +616,7 @@
       if (ST.msgs.length) { pick(); return Promise.resolve(); }
       return messages().then(function (ok) { if (ok) pick(); });
     }
-    if (id === 'style') ST.s.style = Math.floor(Math.random() * A().STYLES.length);
+    if (id === 'style') { ST.s.styles = [rnd(A().STYLES)[2]]; ST.s.mix = false; }
     else e.cles.forEach(function (k) { ST.s[k] = rnd(CHOIX[k][1])[0]; });
     rendreGauche();
     return Promise.resolve();
@@ -495,22 +630,29 @@
     if (!k) { status('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); a.openKeys(); }
     return k;
   }
-  function ajouter(it) { ST.hist.push(it); ST.cur = it; if (!it.logo) A().galAdd(it); }
+  function ajouter(it) {
+    ST.hist.push(it); ST.cur = it;
+    if (!it.logo) A().galAdd(it);
+    else if (A().logoHistAdd) { it.name = it.name || ST.name; it.withName = ST.withName; A().logoHistAdd(it).then(function () { if (logo()) rendreHist(); }); }   // point 151
+  }
   function generer(n) {
     if (logo()) return genererLogo(n);
     var a = A(), key = cle(); if (!key || ST.busy) return Promise.resolve(false);
-    var m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg] : { fr: ST.own.trim(), prompt: ST.own.trim() }, p = consigne(), style = ST.s.style;
+    var m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg] : { fr: ST.own.trim(), prompt: ST.own.trim() };
     occupe(true, n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
     // Point 142.4 : image de référence de style : OpenAI part de cette image, mais n'en garde que le style.
     var refTxt = ' Use the attached image ONLY as a style reference (colour palette, brushwork, rendering, mood): do not copy its subject, characters, objects or composition; draw a completely new scene.';
-    var une = function () {
+    var une = function (p) {
       if (!ST.ref) return a.drawOne(key, p);
       return blobDe(ST.ref).then(function (b) { return editer(key, { url: ST.ref }, p + refTxt, { image: b }); }).catch(function (e) {
         if (e && (e.status === 401 || e.status === 429)) throw e;
         return a.drawOne(key, p);
       });
     };
-    var calls = []; for (var i = 0; i < n; i++) calls.push(une().then(function (url) { ajouter({ id: uid(), url: url, fr: m.fr, prompt: p, style: style }); rendreHist(); }, function (e) { return e; }));
+    var calls = []; for (var i = 0; i < n; i++) (function (sty) {
+      var p = consigne(sty);
+      calls.push(une(p).then(function (url) { ajouter({ id: uid(), url: url, fr: m.fr, prompt: p, style: sty[0], styles: sty }); rendreHist(); }, function (e) { return e; }));
+    })(stylesImage(i));
     return Promise.all(calls).then(function (r) {
       var bad = r.filter(function (x) { return x instanceof Error; });
       occupe(false, bad.length ? bad.length + ' image(s) en échec : ' + bad[0].message : (n === 1 ? 'Image prête.' : n + ' images prêtes : clique dans l’historique pour comparer.'));
@@ -556,7 +698,7 @@
     var en = chg.map(function (r) { return r[2]; });
     if (ST.free.trim()) { en.push(ST.free.trim()); libs.push(ST.free.trim()); }
     if (!en.length) return Promise.resolve(false);
-    var styleTxt = typeof base.style === 'number' && a.STYLES[base.style] ? a.STYLES[base.style][1] : '';
+    var styleTxt = styleDe(base);
     var cEdit = 'Edit this card illustration. Keep the same subject, composition, art style and overall look, and apply only these changes: ' + en.join('; ') + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
     var cRedo = (base.prompt ? base.prompt.replace(/\. Art style:[\s\S]*$/, '') : (base.fr || 'the same scene')) + '. Changes: ' + en.join('; ') + '.' + (styleTxt ? ' Art style: ' + styleTxt + '.' : '') + ' ' + (a.artRules ? a.artRules() : a.ART_RULES);
     occupe(true, n === 1 ? 'OpenAI retouche l’image (20 à 60 secondes)…' : 'OpenAI fait ' + n + ' versions retouchées (20 à 60 secondes)…');
@@ -564,7 +706,7 @@
       if (e && (e.status === 401 || e.status === 429)) throw e;
       return a.drawOne(key, cRedo);
     }).then(function (url) {
-      ajouter({ id: uid(), url: url, fr: (base.fr || '') + ' (retouchée : ' + libs.join(', ') + ')', prompt: cRedo, style: base.style });
+      ajouter({ id: uid(), url: url, fr: (base.fr || '') + ' (retouchée : ' + libs.join(', ') + ')', prompt: cRedo, style: base.style, styles: base.styles });
       rendreHist();
     }, function (e) { return e instanceof Error ? e : new Error(String(e)); }));
     return Promise.all(calls).then(function (r) {
@@ -593,7 +735,7 @@
   function retEn() { var en = RETOUCHES.filter(function (r) { return ST.ret[r[0]]; }).map(function (r) { return r[2]; }); if (ST.free.trim()) en.push(ST.free.trim()); return en; }
   function retLib() { var l = RETOUCHES.filter(function (r) { return ST.ret[r[0]]; }).map(function (r) { return r[1].toLowerCase(); }); if (ST.free.trim()) l.push(ST.free.trim()); return l; }
   function regles() { var a = A(); return a.artRules ? a.artRules() : a.ART_RULES; }
-  function styleDe(it) { var a = A(); return typeof it.style === 'number' && a.STYLES[it.style] ? a.STYLES[it.style][1] : ''; }
+  function styleDe(it) { var a = A(); return it.style == null ? '' : it.styles && it.styles.length ? a.stylesText(it.styles) : a.styleText(it.style); }
   function sansStyle(it) { return it.prompt ? it.prompt.replace(/\. Art style:[\s\S]*$/, '') : (it.fr || 'the same scene'); }
   // n essais en parallèle ; fabrique() rend la promesse d'une adresse d'image ; chaque réussite entre dans l'historique.
   function serie(n, attente, fabrique, fiche, fin) {
@@ -630,7 +772,7 @@
         var lib = act === 'enlever' ? 'élément enlevé' : act === 'garder' ? 'zone gardée, reste changé' : 'zone changée';
         return serie(n, n === 1 ? 'OpenAI retouche la zone (20 à 60 secondes)…' : 'OpenAI fait ' + n + ' versions de la zone (20 à 60 secondes)…',
           function () { return editer(key, base, pr, { image: b[0], mask: b[1] }); },
-          function () { return { fr: (base.fr || '') + ' (' + lib + (en.length ? ' : ' + retLib().join(', ') : '') + ')', prompt: base.prompt, style: base.style }; },
+          function () { return { fr: (base.fr || '') + ' (' + lib + (en.length ? ' : ' + retLib().join(', ') : '') + ')', prompt: base.prompt, style: base.style, styles: base.styles }; },
           function () { ST.zone = null; ST.ret = {}; ST.free = ''; });
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
@@ -643,7 +785,7 @@
     var redo = txt + (en.length ? '. ' + en.join('; ') : '') + '.' + (st ? ' Art style: ' + st + '.' : '') + ' ' + regles();
     return serie(n, 'OpenAI fait le remix (20 à 60 secondes)…',
       function () { return editer(key, base, pr).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
-      function () { return { fr: 'Remix : ' + txt, prompt: redo, style: base.style }; },
+      function () { return { fr: 'Remix : ' + txt, prompt: redo, style: base.style, styles: base.styles }; },
       function () { ST.remix = ''; ST.ret = {}; ST.free = ''; });
   }
   // Point 142.4 : variation subtile (édition légère) ou forte (même idée, nouvelle composition).
@@ -654,7 +796,7 @@
     var sub = 'Create a subtle variation of this card illustration: same subject, composition, palette and art style; only small details change (textures, minor elements, nuances of light).' + (en.length ? ' Also: ' + en.join('; ') + '.' : '') + ' ' + regles();
     return serie(n, 'OpenAI fait ' + (n > 1 ? n + ' variations' : 'la variation') + ' (20 à 60 secondes)…',
       function () { return forte ? a.drawOne(key, redo) : editer(key, base, sub).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
-      function () { return { fr: (base.fr || '') + ' (variation ' + (forte ? 'forte' : 'subtile') + ')', prompt: forte ? redo : base.prompt, style: base.style }; },
+      function () { return { fr: (base.fr || '') + ' (variation ' + (forte ? 'forte' : 'subtile') + ')', prompt: forte ? redo : base.prompt, style: base.style, styles: base.styles }; },
       function () { ST.ret = {}; ST.free = ''; });
   }
   // Point 142.2 : « Remplir les zones vides » : la partie du cadre non couverte par l'image (cadrage actuel) est
@@ -677,7 +819,7 @@
       return canBlob(c).then(function (b) {
         return serie(1, 'OpenAI prolonge l’image dans les zones vides (20 à 60 secondes)…',
           function () { return editer(key, base, pr, { image: b, mask: b }); },
-          function () { return { fr: (base.fr || '') + ' (prolongée)', prompt: base.prompt, style: base.style, cad: { z: 1, dx: 0, dy: 0 } }; });
+          function () { return { fr: (base.fr || '') + ' (prolongée)', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 } }; });
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
@@ -690,11 +832,15 @@
   ];
   function ouvrirLogo(it) {
     var a = A();
-    if (ST.sig !== cardSig()) { var m = neuf('logo'); Object.keys(m).forEach(function (k) { ST[k] = m[k]; }); ST.sig = cardSig(); }
+    // Point 151 : l'historique des logos n'est plus effacé quand la carte change (Ctrl+Z, autre corporation…) ;
+    // tous les logos sont aussi gardés dans le navigateur (100 derniers, bandeau « Logos gardés »).
     if (!ST.name) ST.name = a.logoName();
+    if (!ST.want && a.logoState) ST.want = a.logoState.want || '';
+    if (!ST.avoid && a.logoState) ST.avoid = a.logoState.avoid || '';
+    if (a.logoHistLoad) a.logoHistLoad().then(function () { if (logo()) rendreHist(); });
     if (it && it.url) {
       var dej = ST.hist.filter(function (h) { return h.url === it.url; })[0];
-      if (!dej) { dej = { id: uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', p: it.p, logo: true }; ST.hist.push(dej); }
+      if (!dej) { dej = { id: uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', p: it.p, logo: true, name: it.name, withName: it.withName }; ST.hist.push(dej); }
       ST.cur = dej; if (it.p) ST.lp = JSON.parse(JSON.stringify(it.p));
       if (it.withName != null) ST.withName = it.withName;
       if (it.name) ST.name = it.name;
@@ -707,6 +853,9 @@
     var a = A(), C = a.LOGO_CAT, b = ST.busy, h = '';
     h += '<button type="button" class="atl-btn alt" id="atl-all"' + (b ? ' disabled' : '') + ' title="Tire un univers de graphiste jamais vu ; tu n’as plus qu’à générer">✨ Tout choisir pour moi</button>';
     h += '<div class="atl-step"><h4>1. Le nom</h4><input type="text" id="atl-lname" placeholder="Nom de la corporation" value="' + esc(ST.name) + '">' +
+      // Point 150 : ce que je veux / ce que je ne veux pas (écrit ou dicté), transmis à l'IA en priorité.
+      '<div class="atl-mic"><input type="text" id="atl-lwant" placeholder="Je veux : une fusée, des tons bleus…" value="' + esc(ST.want) + '">' + micHtml('atl-lwant') + '</div>' +
+      '<div class="atl-mic"><input type="text" id="atl-lavoid" placeholder="Je ne veux pas : pas de planète, pas de rouge…" value="' + esc(ST.avoid) + '">' + micHtml('atl-lavoid') + '</div>' +
       '<label class="atl-row" style="display:flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="atl-lwith" style="width:auto;margin:0;"' + (ST.withName ? ' checked' : '') + '> Nom écrit dans le logo (aucun autre texte)</label></div>';
     ETAPES_LOGO.forEach(function (e) {
       if (e.id === 'nom' && !ST.withName) return;
@@ -723,6 +872,11 @@
     var L = $('atl-left'); L.innerHTML = h;
     var nm = $('atl-lname'); nm.oninput = function () { ST.name = nm.value; }; nm.onchange = function () { rendreGauche(); };
     nm.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    [['atl-lwant', 'want'], ['atl-lavoid', 'avoid']].forEach(function (f) {
+      var e = $(f[0]); e.oninput = function () { ST[f[1]] = e.value; if (a.logoState) a.logoState[f[1]] = e.value; };
+      e.addEventListener('keydown', function (ev) { ev.stopPropagation(); });
+      wireMic(L, f[0], function (t) { ST[f[1]] = (ST[f[1]] ? ST[f[1]] + ' ' : '') + t; var e2 = $(f[0]); if (e2) e2.value = ST[f[1]]; if (a.logoState) a.logoState[f[1]] = ST[f[1]]; });
+    });
     $('atl-lwith').onchange = function () { ST.withName = $('atl-lwith').checked; if (!ST.withName && C.style[1][ST.lp.style][2]) ST.lp.style = 1; rendreGauche(); };
     L.querySelectorAll('[data-lc]').forEach(function (x) { x.onclick = function () { ST.lp[x.getAttribute('data-lc')] = Number(x.getAttribute('data-v')); rendreGauche(); }; });
     L.querySelectorAll('[data-lsur]').forEach(function (x) { x.onclick = function () {
@@ -732,21 +886,28 @@
     $('atl-all').onclick = function () { ST.lp = a.logoDraw(1, ST.withName)[0]; rendreGauche(); status('Nouvel univers tiré : relis la consigne, puis « Générer ».'); };
     rendreBas();
   }
+  // Points 152 et 153 : N logos = N univers différents (jamais les mêmes réglages) ; le motif vient du nom (lien évident),
+  // le 1er est l'illustration la plus directe ; les souhaits « Je veux / Je ne veux pas » passent en premier.
   function genererLogo(n) {
     var a = A(), key = cle(); if (!key || ST.busy) return Promise.resolve(false);
-    var ct = TMErgo.cardTexts(), picks = n === 1 ? [ST.lp] : a.logoDraw(n, ST.withName && !!ST.name);
-    occupe(true, n === 1 ? 'OpenAI dessine le logo (20 à 60 secondes)…' : 'OpenAI dessine 4 logos d’univers différents (20 à 60 secondes)…');
-    var calls = picks.map(function (p) {
-      var pr = a.logoPrompt(ST.name, ST.withName, ct, p);
-      return a.drawOne(key, pr, '1024x1024', { transparent: true }).then(function (url) {
-        ajouter({ id: uid(), url: url, fr: a.logoLib(p), prompt: pr, p: JSON.parse(JSON.stringify(p)), logo: true });
-        ST.chat.push({ txt: 'Version ' + ST.hist.length + ' : ' + a.logoLib(p) + '.' });
-        rendreHist();
-      }, function (e) { return e; });
-    });
-    return Promise.all(calls).then(function (r) {
+    var ct = TMErgo.cardTexts(), picks = n === 1 ? [ST.lp] : a.logoDraw(n, ST.withName && !!ST.name), want = (ST.want || '').trim(), avoid = (ST.avoid || '').trim();
+    occupe(true, 'Recherche de motifs tirés du nom…');
+    var auto = picks.some(function (p) { return !p.symbol; });
+    return (auto && a.logoConcepts ? a.logoConcepts(ST.name, n, ct, want, avoid) : Promise.resolve([])).then(function (cs) {
+      status(n === 1 ? 'OpenAI dessine le logo (20 à 60 secondes)…' : 'OpenAI dessine ' + n + ' logos d’univers différents (20 à 60 secondes)…');
+      var calls = picks.map(function (p, i) {
+        var cc = cs[i] || {}, pr = a.logoPrompt(ST.name, ST.withName, ct, p, '', { want: want, avoid: avoid, motif: cc.motif, lien: cc.lien, rang: i });
+        var lib = (cc.lien ? cc.lien + ' · ' : '') + a.logoLib(p);
+        return a.drawOne(key, pr, '1024x1024', { transparent: true }).then(function (url) {
+          ajouter({ id: uid(), url: url, fr: lib, prompt: pr, p: JSON.parse(JSON.stringify(p)), logo: true });
+          ST.chat.push({ txt: 'Version ' + ST.hist.length + ' : ' + lib + '.' });
+          rendreHist();
+        }, function (e) { return e; });
+      });
+      return Promise.all(calls);
+    }).then(function (r) {
       var bad = r.filter(function (x) { return x instanceof Error; });
-      occupe(false, bad.length ? bad.length + ' logo(s) en échec : ' + bad[0].message : (n === 1 ? 'Logo prêt.' : '4 logos prêts : clique dans l’historique pour comparer.'));
+      occupe(false, bad.length ? bad.length + ' logo(s) en échec : ' + bad[0].message : (n === 1 ? 'Logo prêt.' : n + ' logos prêts : clique dans l’historique pour comparer.'));
       if (bad.length) status($('atl-status').textContent, true);
       rendreCentre(); rendreHist();
       return !bad.length;
@@ -785,6 +946,6 @@
   }
 
   window.TMAtelier = { open: open, retouches: RETOUCHES, retouchesLogo: RET_LOGO, choix: CHOIX, generer: generer, retoucher: retoucher, surprendre: surprendre, toutChoisir: toutChoisir, lancer: lancer,
-    remplir: remplir, parZone: parZone, remixer: remixer, varier: varier, quoi: quoi };
+    remplir: remplir, ameliorer: ameliorer, parZone: parZone, remixer: remixer, varier: varier, quoi: quoi };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();
