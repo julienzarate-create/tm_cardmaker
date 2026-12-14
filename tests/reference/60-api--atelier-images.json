@@ -9,14 +9,14 @@
    ]
   },
   "bouton": [
-   "Nombre :1 image4 images",
-   "✏️ Retoucher cette image ≈ 0.020 $",
+   "Nombre :1 image2 images4 images",
+   "🎨 Générer : retoucher cette image ≈ 0.020 $",
    "3 retouches : l’image affichée est retouchée (l’ancienne version reste dans l’historique)."
   ],
   "boutonNouvelle": [
-   "Nombre :1 image4 images",
+   "Nombre :1 image2 images4 images",
    "🎨 Générer 1 image ≈ 0.020 $",
-   "Rien n’est coché à droite : nouvelle image d’après tes choix de gauche."
+   "Rien n’est demandé à droite : nouvelle image d’après tes choix de gauche."
   ],
   "etat": {
    "calques": [
@@ -413,6 +413,7 @@
    "Low poly 3D",
    "Synthwave néon",
    "Voxel / blocs cubiques",
+   "Référence de style :📎 Choisir une image",
    "Consigne : Message 2 · un seul sujet, plan moyen, à hauteur d’homme, humaine, au centre · crépuscule, selon le sujet, selon le sujet, normal · style Charte officielle · marge de 15 à 20 % sur chaque bord"
   ],
   "opposeeBloquee": true,
