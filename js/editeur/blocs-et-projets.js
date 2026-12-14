@@ -85,11 +85,32 @@ function layersFromSaved(saved, natif) {
     l.iNum = n;
   });
   if (perdus.length) console.warn("Éléments inconnus du catalogue, ignorés à l'ouverture : " + perdus.join(", "));
+  _ignores += perdus.length;
   return saved;
+}
+// Point 156b : un élément inconnu (retiré du site, ou venu d'une version plus récente) est ignoré, jamais bloquant ;
+// un message en français le dit une fois le projet ouvert.
+var _ignores = 0, _formatRecent = false;
+function lireTete(t, nomFichierOuvert) {
+  if (!t || !t._jz) return;
+  if (typeof t.v === "number" && t.v > FORMAT_RAW) _formatRecent = true;
+  if (window.TMNum) TMNum.depuisSauvegarde(t, nomFichierOuvert);
+}
+function messageOuverture() {
+  var m = [];
+  if (_ignores) m.push(_ignores === 1 ? "1 élément n’existe plus et a été ignoré." : _ignores + " éléments n’existent plus et ont été ignorés.");
+  if (_formatRecent) m.push("Ce fichier vient d’une version plus récente du site : ce que cette version ne connaît pas a été ignoré.");
+  _ignores = 0; _formatRecent = false;
+  if (!m.length) return;
+  window.TM_DERNIER_MESSAGE = m.join(" ");
+  if (window.TMErgo && TMErgo.toast) TMErgo.toast(m.join(" ")); else console.warn(m.join(" "));
 }
 function autoSave(layers) {
   // Insérer un objet sentinelle en tête pour marquer les fichiers de notre fork
-  var marked = [{_jz:1}].concat(layersForSaving(layers));
+  // Tête : marque de ce site, version du format (point 156b), série et numéro de la carte (point 156).
+  var tete = {_jz:1, v:FORMAT_RAW}, num = window.TMNum ? TMNum.tete() : {};
+  for (var k in num) tete[k] = num[k];
+  var marked = [tete].concat(layersForSaving(layers));
   lastAutoSave = projectDataToJson(marked);
   try {
     if (typeof Storage !== "undefined") {
@@ -311,6 +332,8 @@ function resetProject(loadautosave) {
   document.getElementById("xcanvases").innerHTML = "";
   aCanvases = [];
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:1126, width:826, params:"color"});
+  // Point 156 : nouvelle carte = numéro suivant de la série (la reprise automatique relit le sien juste après).
+  if (window.TMNum) TMNum.nouvelleCarte();
 
   // Enregistrer les menus de blocs
   for (var i = 0; i < blockList.length; i++) {
@@ -351,6 +374,7 @@ function loadFrom(saved, autoload, origine) {
   } else if (origine === "natif") {
     saved = layersFromSaved(saved, true);
   } else if (saved && saved.length && saved[0]._jz) {
+    lireTete(saved[0]);
     saved = layersFromSaved(saved.slice(1), true);
   } else {
     saved = layersFromSaved(saved, false);
@@ -418,6 +442,7 @@ function loadFrom(saved, autoload, origine) {
           break;
         default:
           console.warn("Type de calque inconnu :", layer.type);
+          _ignores++;
           break;
       }
       if (layer.name) {
@@ -431,6 +456,7 @@ function loadFrom(saved, autoload, origine) {
   if (unreloadable) alert(t("alert_local_files"));
   reloading = false;
   drawProject();
+  if (origine !== "modele") messageOuverture(); else { _ignores = 0; _formatRecent = false; }
 }
 
 function projectDataToJson(data) {
@@ -449,14 +475,87 @@ function autoSaveImmediately() {
 // ============================================================
 // EXPORT / IMPORT DE PROJET
 // ============================================================
-function clickSaveProject() {
+// Point 156b : RÈGLE PERMANENTE (Julien, 14 décembre) : tout fichier RAW, de n'importe quelle version du site, doit
+// rester ouvrable à vie. Voir js/LISEZMOI.md, « Fichiers RAW ouvrables à vie ».
+//   Version du format écrite en tête de chaque RAW et de la sauvegarde automatique : { _jz:1, v:FORMAT_RAW, serie, num }.
+//   v absent = fichier d'avant le 14 décembre 2026 (version 1). Les champs nouveaux sont toujours facultatifs.
+var FORMAT_RAW = 2;
+// Point 155 : image exportée en 600 DPI. La carte (826 × 1126) mesure 88 mm de haut : 600 DPI → 2079 px de haut.
+var EXPORT_DPI = 600, EXPORT_K = 2079 / 1126;
+
+function fichierNom() { return window.TMNum ? TMNum.nomFichier() : getCardFileName(); }
+function telecharger(blob, nom) {
+  var a = document.getElementById("projectlink"), url = URL.createObjectURL(blob);
+  a.setAttribute("download", nom); a.setAttribute("href", url); a.click();
+  setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+}
+function dataUrlVersOctets(u) {
+  var b = atob(u.split(",")[1]), o = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i);
+  return o;
+}
+// Somme de contrôle CRC-32 des blocs PNG.
+var _crcTable = null;
+function crc32(o, a, b) {
+  if (!_crcTable) { _crcTable = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; _crcTable[n] = c >>> 0; } }
+  var r = 0xFFFFFFFF; for (var i = a; i < b; i++) r = _crcTable[(r ^ o[i]) & 0xFF] ^ (r >>> 8);
+  return (r ^ 0xFFFFFFFF) >>> 0;
+}
+// Ajoute la résolution (bloc « pHYs ») juste après l'en-tête d'un PNG : 600 DPI = 23 622 pixels par mètre.
+function pngAvecDpi(octets, dpi) {
+  var ppm = Math.round(dpi / 0.0254), ch = new Uint8Array(21), dv = new DataView(ch.buffer);
+  dv.setUint32(0, 9); ch.set([112, 72, 89, 115], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); ch[16] = 1;
+  dv.setUint32(17, crc32(ch, 4, 17));
+  var fin = 33, out = new Uint8Array(octets.length + 21);   // signature (8) + IHDR (25)
+  out.set(octets.subarray(0, fin), 0); out.set(ch, fin); out.set(octets.subarray(fin), fin + 21);
+  return out;
+}
+// Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes, même cadre blanc), redessiné à
+// l'échelle : textes nets, images des modèles et icônes prises dans leur résolution d'origine.
+function imageBlob() {
+  var c = document.getElementById("cmcanvas"), url;
+  window.TM_CLEAN = true; window.TM_SCALE = EXPORT_K;
+  try { drawProject(); url = c.toDataURL("image/png"); }
+  finally { window.TM_SCALE = 1; window.TM_CLEAN = false; drawProject(); }
+  return new Blob([pngAvecDpi(dataUrlVersOctets(url), EXPORT_DPI)], { type: "image/png" });
+}
+
+// Point 155b : RAW allégé. Une image importée n'y garde que la partie visible dans la carte + 10 % de marge ; le reste
+// est supprimé. Le calque garde sa place et sa taille : seul le point de départ dans l'image (sx, sy) est décalé
+// (il peut devenir négatif : le navigateur ne dessine alors que la partie qui existe, le rendu est identique).
+function recadrePourRaw(l, img) {
+  var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, b = aLayers.dragdropdiv0 || { width: 826, height: 1126 };
+  var x = Number(l.x) || 0, y = Number(l.y) || 0, w = Number(l.width), h = Number(l.height);
+  var sx = Number(l.sx) || 0, sy = Number(l.sy) || 0, sw = Number(l.swidth) || W, sh = Number(l.sheight) || H;
+  var meme = { layer: l, img: img };
+  if (!(W > 0 && H > 0 && w > 0 && h > 0 && sw > 0 && sh > 0)) return meme;
+  var vx0 = Math.max(x, 0), vy0 = Math.max(y, 0), vx1 = Math.min(x + w, b.width), vy1 = Math.min(y + h, b.height);
+  if (vx1 <= vx0 || vy1 <= vy0) return meme;   // image hors de la carte : gardée telle quelle
+  var mx = (vx1 - vx0) * 0.1, my = (vy1 - vy0) * 0.1, kx = sw / w, ky = sh / h;
+  var s0x = Math.max(0, Math.floor(sx + (vx0 - mx - x) * kx)), s0y = Math.max(0, Math.floor(sy + (vy0 - my - y) * ky));
+  var s1x = Math.min(W, Math.ceil(sx + (vx1 + mx - x) * kx)), s1y = Math.min(H, Math.ceil(sy + (vy1 + my - y) * ky));
+  if (s1x - s0x < 2 || s1y - s0y < 2) return meme;
+  if (s0x <= 2 && s0y <= 2 && s1x >= W - 2 && s1y >= H - 2) return meme;   // rien (ou presque) à retirer
+  var cv = document.createElement("canvas"); cv.width = s1x - s0x; cv.height = s1y - s0y;
+  cv.getContext("2d").drawImage(img, s0x, s0y, cv.width, cv.height, 0, 0, cv.width, cv.height);
+  var nl = {}; for (var k in l) nl[k] = l[k];
+  nl.sx = sx - s0x; nl.sy = sy - s0y; nl.swidth = sw; nl.sheight = sh;
+  return { layer: nl, img: cv };
+}
+// Fichier RAW : une image PNG qui contient les calques (écrits dans les pixels) et les images importées.
+function rawBlob() {
   var layerDivs = document.getElementsByClassName("divRec");
-  var imagesForSaving = [];
+  var imagesForSaving = [], calques = [];
   for (var i = 0; i < layerDivs.length; i++) {
     var layer = aLayers[layerDivs[i].id];
-    if (layer.type !== "userFile" && layer.type !== "embedded") continue;
-    imagesForSaving.push(userImageList[layer.iNum]);
+    if ((layer.type === "userFile" || layer.type === "embedded") && userImageList[layer.iNum]) {
+      var r = recadrePourRaw(layer, userImageList[layer.iNum]);
+      calques.push(r.layer); imagesForSaving.push(r.img);
+    } else calques.push(layer);
   }
+  var tete = { _jz: 1, v: FORMAT_RAW }, num = window.TMNum ? TMNum.tete() : {};
+  for (var nk in num) tete[nk] = num[nk];
+  var donnees = projectDataToJson([tete].concat(layersForSaving(calques)));
   var imgData = {container:{width:200, height:200}, pos:[]};
   if (imagesForSaving.length) {
     imgData = fitImages(imagesForSaving, 200);
@@ -468,28 +567,35 @@ function clickSaveProject() {
     }
   }
   var posStr = projectDataToJson(imgData.pos);
-  extraRows = Math.ceil(8 + (lastAutoSave.length + posStr.length + 10) / 0.375 / imgData.container.width);
+  extraRows = Math.ceil(8 + (donnees.length + posStr.length + 10) / 0.375 / imgData.container.width);
   for (var k = 0; k < imgData.pos.length; k++) imgData.pos[k].y += extraRows;
   posStr = projectDataToJson(imgData.pos);
 
-  var c   = document.getElementById("cmcanvas");
+  var c   = document.getElementById("cmcanvas"), url;
   var ctx = c.getContext("2d");
-  c.height = imgData.container.height + extraRows;
-  c.width  = imgData.container.width;
+  try {
+    c.height = imgData.container.height + extraRows;
+    c.width  = imgData.container.width;
+    var imgPlus = ctx.createImageData(imgData.container.width, extraRows);
+    imgPlus.data.fill(255);
+    var p = 0;
+    p = string2array("tm_cmV01", imgPlus.data, p, false);
+    p = string2array(posStr,     imgPlus.data, p, true);
+    p = string2array(donnees,    imgPlus.data, p, true);
+    ctx.putImageData(imgPlus, 0, 0);
+    for (var m = 0; m < imgData.pos.length; m++) ctx.drawImage(imagesForSaving[m], imgData.pos[m].x, imgData.pos[m].y);
+    url = c.toDataURL("image/png");
+  } finally { extraRows = 0; drawProject(); }
+  return new Blob([dataUrlVersOctets(url)], { type: "image/png" });
+}
+window.TMExport = { rawBlob: rawBlob, imageBlob: imageBlob, recadrePourRaw: recadrePourRaw, pngAvecDpi: pngAvecDpi, dpi: EXPORT_DPI, echelle: EXPORT_K, format: FORMAT_RAW };
 
-  var tmp = "tm_cmV01";
-  var imgPlus = ctx.createImageData(imgData.container.width, extraRows);
-  imgPlus.data.fill(255);
-  var p = 0;
-  p = string2array(tmp,         imgPlus.data, p, false);
-  p = string2array(posStr,      imgPlus.data, p, true);
-  p = string2array(lastAutoSave,imgPlus.data, p, true);
-  ctx.putImageData(imgPlus, 0, 0);
-
-  for (var m = 0; m < imgData.pos.length; m++) {
-    ctx.drawImage(imagesForSaving[m], imgData.pos[m].x, imgData.pos[m].y);
-  }
-  setTimeout(saveProjectCont, 100, true);
+// « 📦 Export RAW » : le projet modifiable.
+function clickSaveProject() {
+  var nom = fichierNom() + ".png";
+  telecharger(rawBlob(), nom);
+  if (window.TMNum) { TMNum.enregistre(); TMNum.majChamps(); }
+  if (window.TMErgo && TMErgo.toast) TMErgo.toast("RAW enregistré : " + nom);
 }
 
 // Dessin « propre » (sans cadres de sélection ni zones de l'éditeur) le temps de lire l'image.
@@ -497,23 +603,10 @@ function withCleanCanvas(fn) {
   window.TM_CLEAN = true;
   try { drawProject(); return fn(); } finally { window.TM_CLEAN = false; drawProject(); }
 }
-function saveProjectCont(need2wait) {
-  // Export du projet (need2wait) : le canevas contient alors les DONNÉES du projet, pas la carte ; le redessiner
-  // les effacerait (le fichier exporté ne pouvait plus être rouvert). Le dessin « propre » ne sert qu'à l'image de la carte.
-  if (!need2wait && !window.TM_CLEAN) { withCleanCanvas(function () { saveProjectCont(need2wait); }); return; }
-  var c = document.getElementById("cmcanvas");
-  var projectlink = document.getElementById("projectlink");
-  var fname = getCardFileName();
-  projectlink.setAttribute("download", fname + ".png");
-  projectlink.setAttribute("href", c.toDataURL("image/png").replace("image/png","image/octet-stream"));
-  projectlink.click();
-  if (need2wait) saveDone();
-}
-
-function saveDone() {
-  confirm(t("confirm_done"));
-  var c = document.getElementById("cmcanvas");
-  c.height -= extraRows;
-  extraRows = 0;
-  drawProject();
+// « 🖼️ Export image » : l'image de la carte en 600 DPI (le paramètre des anciennes versions est ignoré).
+function saveProjectCont() {
+  var nom = fichierNom() + ".png";
+  telecharger(imageBlob(), nom);
+  if (window.TMNum) { TMNum.enregistre(); TMNum.majChamps(); }
+  if (window.TMErgo && TMErgo.toast) TMErgo.toast("Image enregistrée en " + EXPORT_DPI + " DPI : " + nom);
 }

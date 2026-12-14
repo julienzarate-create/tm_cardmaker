@@ -56,12 +56,12 @@ function applyLang() {
   });
 
   // Items fichier
-  var fileItems = document.querySelectorAll('#sf .sb-item');
-  if (fileItems[0]) fileItems[0].textContent = t('file_save');
-  if (fileItems[1]) fileItems[1].textContent = t('file_open');
-  // « Exporter projet » : repéré par son action (le 3e lien de la rubrique est « Importer une carte », qui recevait ce libellé par erreur).
-  var exportItem = document.querySelector('#sf .sb-item[onclick^="clickSaveProject"]');
-  if (exportItem) exportItem.textContent = t('file_export');
+  // Point 156 : les liens sont repérés par leur action (le bloc Série / Numéro / Export est ajouté en tête de la rubrique).
+  var openItem = document.querySelector('#sf .sb-item[onclick^="clickLoadNewProject"]');
+  if (openItem) openItem.textContent = t('file_open');
+  var imgItem = document.getElementById('btn-export-image'), rawItem = document.getElementById('btn-export-raw');
+  if (imgItem) imgItem.textContent = t('file_save');
+  if (rawItem) rawItem.textContent = t('file_export');
 
   // Items texte & outils
   var toolItems = document.querySelectorAll('#so .sb-item');

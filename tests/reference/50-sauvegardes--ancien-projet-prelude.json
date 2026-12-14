@@ -2,6 +2,10 @@
  "erreursJs": [],
  "resultat": {
   "allerRetour": "identique",
+  "numero": {
+   "caseDuNumero": "",
+   "nomDeFichier": "Card_SansTitre"
+  },
   "ouvert": {
    "calques": [
     {

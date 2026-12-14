@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=64b5274093">
-<link rel="stylesheet" href="css/import.css?v=64b5274093">
-<link rel="stylesheet" href="css/equilibrage.css?v=64b5274093">
-<link rel="stylesheet" href="css/generateur.css?v=64b5274093">
+<link rel="stylesheet" href="css/site.css?v=340dee7aed">
+<link rel="stylesheet" href="css/import.css?v=340dee7aed">
+<link rel="stylesheet" href="css/equilibrage.css?v=340dee7aed">
+<link rel="stylesheet" href="css/generateur.css?v=340dee7aed">
 </head>
 
 <body>
@@ -67,6 +67,13 @@
           </div>
         </div>
         <div class="smod-section">
+          <div class="smod-section-title">Enregistrement</div>
+          <div class="smod-row">
+            <span class="smod-label">Dossiers d’arrivée automatiques (Chrome ou Edge) : bouton « Enregistrer les deux » qui écrit le RAW et l’image dans deux dossiers choisis une fois</span>
+            <input type="checkbox" class="smod-cb" id="cb-dossiers">
+          </div>
+        </div>
+        <div class="smod-section">
           <div class="smod-section-title">Polices</div>
           <div class="smod-row">
             <span class="smod-label">Ajouter une police web (Google Fonts), gardée pour les prochaines fois</span>
@@ -112,7 +119,7 @@
             <li class="guide-step"><div class="guide-step-num">3</div><div class="guide-step-text" data-i18n="guide_3"><strong>Déplacer</strong> les éléments en cliquant-glissant sur le canvas.</div></li>
             <li class="guide-step"><div class="guide-step-num">4</div><div class="guide-step-text" data-i18n="guide_4"><strong>Redimensionner</strong> avec les carrés oranges aux coins de l'élément sélectionné.</div></li>
             <li class="guide-step"><div class="guide-step-num">5</div><div class="guide-step-text" data-i18n="guide_5"><strong>Ordonner les calques</strong> par glisser-déposer dans le panneau de droite.</div></li>
-            <li class="guide-step"><div class="guide-step-num">6</div><div class="guide-step-text" data-i18n="guide_6"><strong>Exporter</strong> via Fichier → Sauvegarder (PNG) ou Exporter projet.</div></li>
+            <li class="guide-step"><div class="guide-step-num">6</div><div class="guide-step-text" data-i18n="guide_6"><strong>Exporter</strong> via Fichier → « Export image » (PNG 600 DPI) ou « Export RAW » (projet modifiable).</div></li>
           </ol>
         </div>
       </div>
@@ -263,12 +270,10 @@
   <div class="sb-sec">
     <button class="sb-sec-btn" onclick="toggleSec(this,'sf')">Fichier <span class="arr">▼</span></button>
     <div class="sb-content" id="sf">
-      <a onclick="saveProjectCont(false)" href="#" class="sb-item">💾 Sauvegarder</a>
       <a onclick="clickLoadNewProject()" href="#" class="sb-item">📂 Ouvrir projet</a>
       <a href="#" class="sb-item imp-open">📷 Importer une carte (image)</a>
       <a href="#" class="sb-item eq-open">⚖️ Équilibrage de la carte</a>
       <a href="#" class="sb-item gen-open">🎲 Générateur de cartes</a>
-      <a onclick="clickSaveProject()" href="#" class="sb-item">📦 Exporter projet</a>
       <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
     </div>
   </div>
@@ -488,32 +493,33 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=64b5274093"></script>
+<script src="js/ajustement-images.js?v=340dee7aed"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=64b5274093"></script>
+<script src="js/traductions.js?v=340dee7aed"></script>
 
-<script src="js/outils.js?v=64b5274093"></script>
-<script src="js/journal.js?v=64b5274093"></script>
-<script src="js/catalogue.js?v=64b5274093"></script>
-<script src="js/editeur/etat.js?v=64b5274093"></script>
-<script src="js/editeur/donnees.js?v=64b5274093"></script>
-<script src="js/editeur/calques.js?v=64b5274093"></script>
-<script src="js/editeur/rendu.js?v=64b5274093"></script>
-<script src="js/editeur/blocs-et-projets.js?v=64b5274093"></script>
-<script src="js/editeur/parametres.js?v=64b5274093"></script>
-<script src="js/editeur/images-polices.js?v=64b5274093"></script>
-<script src="js/editeur/souris-clavier.js?v=64b5274093"></script>
-<script src="js/editeur/modeles.js?v=64b5274093"></script>
-<script src="js/editeur/divers.js?v=64b5274093"></script>
-<script src="js/editeur/demarrage.js?v=64b5274093"></script>
+<script src="js/outils.js?v=340dee7aed"></script>
+<script src="js/journal.js?v=340dee7aed"></script>
+<script src="js/catalogue.js?v=340dee7aed"></script>
+<script src="js/editeur/etat.js?v=340dee7aed"></script>
+<script src="js/editeur/donnees.js?v=340dee7aed"></script>
+<script src="js/editeur/calques.js?v=340dee7aed"></script>
+<script src="js/editeur/rendu.js?v=340dee7aed"></script>
+<script src="js/editeur/blocs-et-projets.js?v=340dee7aed"></script>
+<script src="js/editeur/parametres.js?v=340dee7aed"></script>
+<script src="js/editeur/images-polices.js?v=340dee7aed"></script>
+<script src="js/editeur/souris-clavier.js?v=340dee7aed"></script>
+<script src="js/editeur/modeles.js?v=340dee7aed"></script>
+<script src="js/editeur/divers.js?v=340dee7aed"></script>
+<script src="js/numerotation.js?v=340dee7aed"></script>
+<script src="js/editeur/demarrage.js?v=340dee7aed"></script>
 
-<script src="js/interface/langue.js?v=64b5274093"></script>
-<script src="js/interface/reglages-tutoriel.js?v=64b5274093"></script>
-<script src="js/interface/recherche.js?v=64b5274093"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=64b5274093"></script>
+<script src="js/interface/langue.js?v=340dee7aed"></script>
+<script src="js/interface/reglages-tutoriel.js?v=340dee7aed"></script>
+<script src="js/interface/recherche.js?v=340dee7aed"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=340dee7aed"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -556,7 +562,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=64b5274093"></script>
+<script src="js/import.js?v=340dee7aed"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -598,8 +604,8 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=64b5274093"></script>
-<script src="js/equilibrage.js?v=64b5274093"></script>
+<script src="equilibrage/cartes_officielles.js?v=340dee7aed"></script>
+<script src="js/equilibrage.js?v=340dee7aed"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -648,25 +654,26 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=64b5274093"></script>
-<script src="js/generateur-construction.js?v=64b5274093"></script>
-<script src="js/interface/fenetres.js?v=64b5274093"></script>
+<script src="js/generateur.js?v=340dee7aed"></script>
+<script src="js/generateur-construction.js?v=340dee7aed"></script>
+<script src="js/interface/fenetres.js?v=340dee7aed"></script>
 
-<script src="js/ergo/base.js?v=64b5274093"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=64b5274093"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=64b5274093"></script>
-<script src="js/ergo/pose-et-presets.js?v=64b5274093"></script>
-<script src="js/ergo/quantites-production.js?v=64b5274093"></script>
-<script src="js/ergo/description-auto.js?v=64b5274093"></script>
-<script src="js/ergo/entree-equilibrage.js?v=64b5274093"></script>
-<script src="js/ergo/asterisque-modes.js?v=64b5274093"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=64b5274093"></script>
-<script src="js/ergo/horizontales.js?v=64b5274093"></script>
-<script src="js/ergo/extensions.js?v=64b5274093"></script>
-<script src="js/ergo/illustration.js?v=64b5274093"></script>
+<script src="js/ergo/base.js?v=340dee7aed"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=340dee7aed"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=340dee7aed"></script>
+<script src="js/ergo/pose-et-presets.js?v=340dee7aed"></script>
+<script src="js/ergo/quantites-production.js?v=340dee7aed"></script>
+<script src="js/ergo/description-auto.js?v=340dee7aed"></script>
+<script src="js/ergo/entree-equilibrage.js?v=340dee7aed"></script>
+<script src="js/ergo/asterisque-modes.js?v=340dee7aed"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=340dee7aed"></script>
+<script src="js/ergo/horizontales.js?v=340dee7aed"></script>
+<script src="js/ergo/extensions.js?v=340dee7aed"></script>
+<script src="js/ergo/illustration.js?v=340dee7aed"></script>
 
-<script src="js/aide-ecriture.js?v=64b5274093"></script>
-<script src="js/atelier-images.js?v=64b5274093"></script>
-<script src="js/avis-chatgpt.js?v=64b5274093"></script>
+<script src="js/aide-ecriture.js?v=340dee7aed"></script>
+<script src="js/atelier-images.js?v=340dee7aed"></script>
+<script src="js/avis-chatgpt.js?v=340dee7aed"></script>
+<script src="js/relecture.js?v=340dee7aed"></script>
 </body>
 </html>

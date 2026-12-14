@@ -18,6 +18,7 @@ function drawProject() {
   var ctx = c.getContext("2d");
   var layerDivs = document.getElementsByClassName("divRec");
   var imagesForSaving = [];
+  var _S = window.TM_SCALE || 1;
 
   for (var i = 0; i < layerDivs.length; i++) {
     var layer = aLayers[layerDivs[i].id];
@@ -26,14 +27,16 @@ function drawProject() {
     switch (layer.type) {
 
       case "base":
-        c.height = layer.height;
-        c.width  = layer.width;
+        // Point 155 : export en 600 DPI = même dessin, à l'échelle TM_SCALE (1 à l'écran).
+        c.height = Math.round(layer.height * _S);
+        c.width  = Math.round(layer.width * _S);
+        if (_S !== 1) ctx.setTransform(_S, 0, 0, _S, 0, 0);
         ctx.fillStyle = layer.color;
         ctx.fillRect(0, 0, layer.width, layer.height);
         break;
 
       case "block":
-        if (i === 0) { c.height = layer.height; c.width = layer.width; }
+        if (i === 0) { c.height = Math.round(layer.height * _S); c.width = Math.round(layer.width * _S); if (_S !== 1) ctx.setTransform(_S, 0, 0, _S, 0, 0); }
         if (layer.obg && !(window.TMErgo && TMErgo.ownsObg(layer))) drawOtherBg(ctx, layer, layer.x, layer.y, layer.width, layer.height);
         if (layer.yob) drawYellowOutline(ctx, layer);
         if (!blockList[layer.iNum].obj) {
@@ -109,7 +112,7 @@ function drawProject() {
 
       case "line":
         ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.setTransform(_S, 0, 0, _S, 0, 0);
         ctx.lineWidth   = layer.width;
         ctx.strokeStyle = layer.color;
         ctx.translate(layer.x, layer.y);
@@ -126,6 +129,8 @@ function drawProject() {
         break;
     }
   }
+  // Point 156 : numéro de la carte dans la petite case en haut à droite de la zone de texte grise.
+  if (window.TMNum) { try { TMNum.dessiner(ctx); } catch (e) {} }
   // FIX : autoSave seulement quand le drag est terminé (pas pendant)
   if (!layerToDrag) autoSave(imagesForSaving);
 

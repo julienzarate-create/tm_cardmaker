@@ -257,7 +257,10 @@ module.exports = [
   } },
   // Point 141 (14 décembre) : « Avis ChatGPT » (joueur pro à la table), qui reçoit l'avis de Claude s'il existe.
   { nom: 'avis-chatgpt', noeud: async (page) => {
-    const avis = { accordClaude: 'en partie d’accord', pourquoiAccord: 'Claude a raison sur le prix, mais il oublie les combos plantes.', verdict: 'Je la prendrais souvent.', quand: 'Génération 1 à 3.', combos: 'Écoline.', abus: '', comparaisons: [{ carte: 'Lichen', pourquoi: 'proche mais moins chère' }], plaisir: 'Plate.', conseil: 'Ajouter un badge Plante.' };
+    // Point 157 : mêmes sections que l'« Avis Claude ».
+    const avis = { accordClaude: 'en partie d’accord', pourquoiAccord: 'Claude a raison sur le prix, mais il oublie les combos plantes.', name: 'Plante test', style: 'classique',
+      explanation: 'Je la prendrais souvent.', siteOpinion: 'D’accord avec le site, proche de Lichen.', timing: 'Génération 1 à 3.', strong: 'Avec Écoline.', weak: 'En fin de partie.', risks: '', variance: 'Stable.',
+      originality: 'Déjà vue.', interest: 'Plate.', add: 'Un badge Plante.', remove: '', unique: '', engine: '', proposals: [{ label: 'Ajouter un badge Plante', why: 'Pour les combos.' }] };
     const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }]);
     await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('bal'); });
     await page.waitForTimeout(900);

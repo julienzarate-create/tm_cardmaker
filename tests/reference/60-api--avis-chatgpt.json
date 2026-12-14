@@ -6,20 +6,27 @@
    "🔄 Nouveau≈ 0,081 $"
   ],
   "fenetre": [
+   "Plante test",
+   "Classique",
+   "Je la prendrais souvent.",
    "Avec Claude : je suis en partie d’accord.",
    "Claude a raison sur le prix, mais il oublie les combos plantes.",
-   "🎯 Mon verdict",
-   "Je la prendrais souvent.",
-   "⏱️ Quand je la joue",
-   "Génération 1 à 3.",
-   "🔗 Combos",
-   "Écoline.",
-   "🃏 Comparée aux cartes officielles",
-   "Lichen : proche mais moins chère",
-   "🎉 Plaisir de jeu",
-   "Plate.",
-   "🛠️ Ce que je changerais",
-   "Ajouter un badge Plante."
+   "🧮 Mon avis sur le résultat du site",
+   "D’accord avec le site, proche de Lichen.",
+   "🏆 En partie (regard de joueur expert)",
+   "Quand la jouer : Génération 1 à 3.",
+   "Très forte quand : Avec Écoline.",
+   "Faible quand : En fin de partie.",
+   "Variance : Stable.",
+   "🎨 Composition",
+   "Originalité : Déjà vue.",
+   "Intérêt : Plate.",
+   "💡 Idées pour la carte",
+   "À ajouter : Un badge Plante.",
+   "Propositions",
+   "Ajouter un badge Plante",
+   "Pour les combos.",
+   "Idée à faire à la main."
   ],
   "requetes": [
    {
@@ -27,7 +34,7 @@
     "corps": {
      "messages": [
       {
-       "content": "Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).\nUn créateur de cartes te montre sa carte, inventée par lui. Tu es assis à la table avec lui et tu réagis comme un joueur : à la première personne (« je la prendrais… », « moi, je… »), franc, concret, en français simple, sans jargon d’informaticien.\nTu n’es PAS un analyste de barème : ne refais pas le calcul en M€ ligne par ligne (le site et Claude le font déjà). Ton angle est celui du jeu réel : quand je la joue, avec quoi, comment je l’abuserais, à quoi elle ressemble, est-ce amusant.\nClaude (un autre analyste) a déjà donné son avis, ci-dessous. Commence par dire si tu es « d’accord », « pas d’accord » ou « en partie d’accord » avec lui (champ accordClaude) et pourquoi en 2 ou 3 phrases (pourquoiAccord). Ne recopie pas son avis.\nChamps (2 à 4 phrases chacun, en français) :\n\"verdict\" : ton verdict de joueur en une ou deux phrases (je la prends souvent, parfois, jamais ; trop forte, juste, trop faible).\n\"quand\" : à quel moment de la partie je la jouerais (génération, situation) et ce qui me ferait la garder ou la défausser au draft.\n\"combos\" : les combinaisons concrètes avec des cartes ou des corporations OFFICIELLES (avec leur nom français si tu le connais, sinon anglais).\n\"abus\" : comment un joueur malin pourrait en abuser (boucle, effet cumulé, partie à 2 joueurs…). Vide s’il n’y a rien à abuser.\n\"comparaisons\" : 2 ou 3 cartes officielles proches (nom, et pourquoi la comparaison : meilleure, moins bonne, équivalente).\n\"plaisir\" : est-elle amusante à jouer (choix, tension, moment fort) ou plate ?\n\"conseil\" : UN seul changement que tu ferais, en tant que joueur.\nRègles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.\n\nAVIS DE CLAUDE :\nJugement : Carte proche de la valeur attendue.\nProposition 1 : Baisser le coût (Un peu chère) → coût 19 M€",
+       "content": "Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).\nUn créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien.\nTon avis doit être le tien : ne recopie pas celui de Claude, cherche ce qu’il n’a pas vu (situations de jeu réelles, combos, abus, comparaison avec des cartes officielles, plaisir de jeu). Ne refais pas le calcul du barème ligne par ligne.\nClaude (un autre analyste) a déjà donné son avis, ci-dessous. Dis si tu es « d’accord », « pas d’accord » ou « en partie d’accord » avec lui (champ accordClaude) et pourquoi en 2 ou 3 phrases (pourquoiAccord).\nChamps (en français, 1 à 4 phrases chacun, vide s’il n’y a rien à dire) :\n\"name\" : le nom de la carte tel qu’écrit dessus. \"style\" : atypique, originale, classique ou banale.\n\"explanation\" : ton verdict de joueur en 2 ou 3 phrases (je la prends souvent, parfois, jamais ; trop forte, juste, trop faible).\n\"siteOpinion\" : le RÉSULTAT DU SITE est donné avec la carte (ex. « équilibrée, écart +1 M€ ») : es-tu d’accord ? Compare avec 1 ou 2 cartes officielles proches (nom français si tu le connais, sinon anglais).\n\"timing\" : quand je la joue (génération, situation) et ce qui me la fait garder ou défausser au draft. \"strong\" : quand elle est très forte (combos avec des cartes ou corporations OFFICIELLES nommées). \"weak\" : quand elle est faible ou injouable. \"risks\" : comment un joueur malin pourrait en abuser, ou ce qui peut mal tourner. \"variance\" : stable ou forte variance, avec le meilleur et le pire cas.\n\"originality\" : est-elle originale ou déjà vue. \"interest\" : est-elle amusante à jouer (choix, tension, moment fort) ou plate.\n\"add\" : ce que j’ajouterais. \"remove\" : ce que j’enlèverais. \"unique\" : si un effet n’existe sur aucune carte officielle, sa place dans le jeu ; sinon vide. \"engine\" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte ; sinon vide.\n\"proposals\" : 1 à 3 changements concrets que je ferais (label = le changement en quelques mots, why = pourquoi).\nRègles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.\n\nAVIS DE CLAUDE :\nJugement : Carte proche de la valeur attendue.\nProposition 1 : Baisser le coût (Un peu chère) → coût 19 M€",
        "role": "system"
       },
       {
@@ -53,9 +60,6 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "abus": {
-          "type": "string"
-         },
          "accordClaude": {
           "enum": [
            "d’accord",
@@ -65,54 +69,99 @@
           ],
           "type": "string"
          },
-         "combos": {
+         "add": {
           "type": "string"
          },
-         "comparaisons": {
-          "items": {
-           "additionalProperties": false,
-           "properties": {
-            "carte": {
-             "type": "string"
-            },
-            "pourquoi": {
-             "type": "string"
-            }
-           },
-           "required": [
-            "carte",
-            "pourquoi"
-           ],
-           "type": "object"
-          },
-          "type": "array"
-         },
-         "conseil": {
+         "engine": {
           "type": "string"
          },
-         "plaisir": {
+         "explanation": {
+          "type": "string"
+         },
+         "interest": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "originality": {
           "type": "string"
          },
          "pourquoiAccord": {
           "type": "string"
          },
-         "quand": {
+         "proposals": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "label": {
+             "type": "string"
+            },
+            "why": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "label",
+            "why"
+           ],
+           "type": "object"
+          },
+          "type": "array"
+         },
+         "remove": {
           "type": "string"
          },
-         "verdict": {
+         "risks": {
+          "type": "string"
+         },
+         "siteOpinion": {
+          "type": "string"
+         },
+         "strong": {
+          "type": "string"
+         },
+         "style": {
+          "enum": [
+           "atypique",
+           "originale",
+           "classique",
+           "banale"
+          ],
+          "type": "string"
+         },
+         "timing": {
+          "type": "string"
+         },
+         "unique": {
+          "type": "string"
+         },
+         "variance": {
+          "type": "string"
+         },
+         "weak": {
           "type": "string"
          }
         },
         "required": [
          "accordClaude",
          "pourquoiAccord",
-         "verdict",
-         "quand",
-         "combos",
-         "abus",
-         "comparaisons",
-         "plaisir",
-         "conseil"
+         "name",
+         "style",
+         "explanation",
+         "siteOpinion",
+         "timing",
+         "strong",
+         "weak",
+         "risks",
+         "variance",
+         "originality",
+         "interest",
+         "add",
+         "remove",
+         "unique",
+         "engine",
+         "proposals"
         ],
         "type": "object"
        },
