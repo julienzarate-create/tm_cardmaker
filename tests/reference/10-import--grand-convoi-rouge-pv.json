@@ -162,7 +162,7 @@
       "color": "#000000",
       "data": "Une énorme livraison venue de la Terre",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -572,6 +572,9 @@
       "Choix « OU » : l’option la plus forte est comptée."
      ],
      "r": {
+      "cardRes": [
+       "animal"
+      ],
       "cost": 36,
       "costId": "dragdropdiv2",
       "engine": null,

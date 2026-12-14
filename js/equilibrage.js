@@ -143,6 +143,8 @@ function bigTierLabel(rate) {
   return k ? String(BIG[k][1]).replace(/^coût /, 'coût imprimé ') : '';
 }
 function bigDiscount(cost) { return cost < 10 ? 0 : cost < 20 ? BIG.b10[0] : cost < 30 ? BIG.b20[0] : BIG.b30[0]; }
+// Point 92 : fourchette des corporations officielles (étude du 14 décembre 2026 : 10 % à 90 % = 57 à 74, médiane 68).
+var CORP_MIN = 57, CORP_MAX = 74;
 var KIND_FR = { automated: 'carte verte (automatique)', event: 'carte rouge (événement)', active: 'carte bleue (action ou effet)', prelude: 'Prélude', corporation: 'corporation' };
 
 function num(v) { return Math.round(v * 100) / 100; }
@@ -605,11 +607,20 @@ function compute(r, usesOverride, countOverride, adjOverride) {
     c.mode = 'corporation';
     var start = printed || 0, tc = TARGET.corporation[0];
     c.start = start;
-    c.engineValue = eng ? eng.gain * uses : 0;
+    // Point 92 : action (8 utilisations) et effet (déclenchements selon le badge) comptés séparément, chacun son curseur.
+    if (eng && eng.act !== undefined) {
+      c.actUses = eng.act > 0 ? uses : 0;
+      c.effUses = eng.eff > 0 ? (adjOverride && finite(adjOverride.eff) !== null ? adjOverride.eff : eng.effUses) : 0;
+      c.effUsesDef = eng.effUses;
+      c.engineValue = Math.max(0, eng.act) * c.actUses + Math.max(0, eng.eff) * c.effUses;
+    } else c.engineValue = eng ? eng.gain * uses : 0;
     c.total = start + val + c.engineValue;
-    var t = c.total;
-    c.target = tc; c.ecart = Math.round(t - tc);
-    c.verdict = c.ecart === 0 ? ['ok', 'Équilibre parfait'] : t > tc + 10 ? ['bad', 'Corporation trop forte'] : t > tc + 5 ? ['warn', 'Corporation un peu forte'] : t < tc - 10 ? ['bad', 'Corporation trop faible'] : t < tc - 5 ? ['warn', 'Corporation un peu faible'] : ['ok', 'Corporation équilibrée'];
+    var t = c.total, vt = Math.round(t);
+    c.target = tc; c.ecart = Math.round(t - tc); c.range = [CORP_MIN, CORP_MAX];
+    // Point 92 (Julien, 14 décembre) : cible 65, alertes rouges sous 57 et au-dessus de 74 (fourchette des corporations officielles).
+    c.verdict = c.ecart === 0 ? ['ok', 'Équilibre parfait'] : vt < CORP_MIN ? ['bad', 'Corporation beaucoup trop faible'] : vt > CORP_MAX ? ['bad', 'Corporation beaucoup trop forte'] : ['ok', 'Corporation équilibrée'];
+    if (vt < CORP_MIN) c.rangeAlert = 'Hors fourchette : ' + (CORP_MIN - vt) + ' M€ sous le minimum de ' + CORP_MIN + ' M€ des corporations officielles.';
+    else if (vt > CORP_MAX) c.rangeAlert = 'Hors fourchette : ' + (vt - CORP_MAX) + ' M€ au-dessus du maximum de ' + CORP_MAX + ' M€ des corporations officielles.';
     c.headline = 'Valeur : ' + Math.round(t) + ' M€ · valeur visée : ' + fr(tc) + ' M€ · écart : ' + fmtSigned(c.ecart) + ' M€.';
     c.startAdvice = Math.max(0, Math.round(tc - val - c.engineValue));
     // Valeur que l'effet doit avoir pour atteindre la cible, et nombre d'utilisations pour y arriver.
@@ -708,6 +719,9 @@ function features(r) {
     else if (FEAT_ITEM[k]) f[FEAT_ITEM[k] + (it.qty < 0 && /^(megacredits|steel|titanium|plants|energy|heat)$/.test(k) ? '_neg' : '')] = 1;
   });
   r.tags.forEach(function (t) { f['tag_' + t] = 1; });
+  // Point 64 : ressources posées sur la carte (Animaux domestiques : animal sur cette carte, PV par animal).
+  (r.cardRes || []).forEach(function (k) { f['res_' + k] = 1; f.res_here = 1; });
+  if (r.vpPerRes) f.vp_per_resource = 1;
   if (r.requirement.kind === 'max') f.req_max = 1; else if (r.requirement.kind !== 'none') f['req_' + r.requirement.kind] = 1;
   if (r.engine) {
     f[{ action: 'eng_action', effect: 'eng_effect', resource_vp: 'vp_per_resource', discount: 'discount' }[r.engine.kind]] = 1;
@@ -732,6 +746,14 @@ function similar(r, nMax) {
     if (r.cost !== null && c.c !== null) score -= Math.min(0.15, Math.abs(c.c - r.cost) / 100);
     return { c: c, s: score, inter: inter };
   }).filter(function (o) { return o.inter > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, nMax || 3);
+}
+
+// Point 64 : la fenêtre d'analyse et l'onglet d'équilibrage en direct montrent la MÊME liste (5 cartes, lue sur la carte en cours).
+function similarFor(r) {
+  if (st.fromCurrent && hasCardInProgress()) {
+    try { var E = TE(), inp = E && E.balanceInput ? E.balanceInput() : null; if (inp && inp.r) return similar(inp.r, 5); } catch (e) {}
+  }
+  return similar(r, 5);
 }
 
 // ---------- Appliquer un nouveau coût ----------
@@ -833,6 +855,9 @@ function lineHtml2(l, sign) {
 function panelHtml(r, c, opt) {
   opt = opt || {};
   var h = [], v = c.verdict || ['none', r.cost == null && c.mode !== 'prelude' && c.mode !== 'corporation' ? 'Pas de coût sur la carte' : 'À compléter'];
+  // Point 75 : coût X : pas de verdict de prix, la valeur de la carte reste affichée.
+  var costX = !!(r.costX && c.mode !== 'prelude' && c.mode !== 'corporation');
+  if (costX) v = ['none', 'Coût variable (X) : comparez avec la valeur calculée'];
   var perfect = v[1] === 'Équilibre parfait';
   h.push('<div class="eqp"><div class="eqp-v ' + v[0] + (perfect ? ' perfect' : '') + '">' + esc(v[1]) + (perfect ? ' ✓' : '') + '</div>');
   if (opt.price) h.push(opt.price);
@@ -846,6 +871,7 @@ function panelHtml(r, c, opt) {
     top.push(['Valeur de la carte' + (c.mode === 'engine' ? ' (' + plural(c.uses, 'utilisation') + ')' : ''), eur(c.value)],
       ['Prix réel <span class="eqp-note">(' + r.cost + ' imprimés + 3 d’achat)</span>', eur(c.price)], ['Écart', sgn0(c.ecart) + ' M€']);
   } else if (c.mode === 'project' && c.adjusted !== undefined) top.push(['Valeur de la carte', eur(c.adjusted)]);
+  else if (costX && c.value != null) top.push(['Valeur de la carte' + (c.mode === 'engine' ? ' (' + plural(c.uses, 'utilisation') + ')' : ''), eur(c.value)]);
   if (top.length) h.push('<div class="eqp-top">' + top.map(function (t, i) { return '<div' + (i === 2 ? ' class="eqp-ecart"' : '') + '><span>' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join('') + '</div>');
   if (c.mode === 'engine' && c.x !== undefined) {
     h.push('<div class="eqp-note">Rentable au bout de <b>' + plural(c.x, 'utilisation') + '</b> (cible : ' + c.target[1] + (r.requirement && r.requirement.kind !== 'none' ? ', avec prérequis' : '') + ').</div>');
@@ -856,6 +882,7 @@ function panelHtml(r, c, opt) {
   if (c.uncounted && c.uncounted.length) h.push('<div class="eqp-banner">⚠️ ' + plural(c.uncounted.length, 'élément') + ' non compté' + (c.uncounted.length > 1 ? 's' : '') + ' dans ce total : ' + esc(c.uncounted.join(', ')) +
     (opt.live ? '. Règle « Ma valeur » sous la ligne, ou clique sur « Analyse par Claude ».' : '. Claude ne leur a pas donné de valeur.') + '</div>');
   if (c.rangeAlert) h.push('<div class="eqp-banner eqp-alert eqp-range">⚠️ ' + esc(c.rangeAlert) + '</div>');
+  if (c.mode === 'corporation') h.push('<div class="eqp-note">Corporations officielles : ' + CORP_MIN + ' à ' + CORP_MAX + ' M€, médiane 68 ; effet moyen 12 M€. Équilibre parfait à ' + n0(c.target) + ' M€.</div>');
   if (c.mode === 'prelude' && c.range) h.push('<div class="eqp-note">Fourchette des Préludes officiels : ' + c.range[0] + ' à ' + c.range[1] + ' M€, équilibre parfait à ' + n0(c.target) + ' M€. Sur un Prélude, un PV vaut ' + fr(PRELUDE_VP) + ' M€ (NT ou cran : ' + fr(10 - B.vp[0] + PRELUDE_VP) + ' M€).</div>');
   var ra = reqAlert(r.requirement);
   if (ra) h.push('<div class="eqp-banner eqp-alert">⚠️ ' + esc(ra) + '</div>');
@@ -894,7 +921,21 @@ function panelHtml(r, c, opt) {
   pos.forEach(function (l) { h.push(lineHtml2(l, 'p') + under(l)); tg += l.v; if (/\(X = /.test(l.label)) lineX = true; });
   // Lot B, point 60 : corporation : détail « départ » puis « effet / action » (cible 65 M€ tout compris).
   if (c.mode === 'corporation') h.push('<div class="eqp-tot eqp-sub"><span>Sous-total départ (M€, ressources, productions, badges)</span><span>' + n0(tg) + '</span></div>');
-  if (r.engine && (c.mode === 'engine' || c.mode === 'corporation' || c.mode === 'prelude') && r.engine.gain > 0) {
+  if (c.mode === 'corporation' && r.engine && r.engine.act !== undefined && r.engine.gain > 0) {
+    // Point 92 : deux lignes et deux curseurs : utilisations de l'action, déclenchements de l'effet.
+    var evA = Math.max(0, r.engine.act) * c.actUses, evE = Math.max(0, r.engine.eff) * c.effUses;
+    if (r.engine.act > 0) {
+      h.push(lineHtml2({ label: 'Action', v: evA, detail: fr(r.engine.act) + ' M€ × ' + plural(c.actUses, 'utilisation') }, 'p'));
+      h.push(stepHtml('Utilisations de l’action :', 'uses', c.actUses, 1, ' <span class="eqp-why">Conseillé : 8 (toute la partie)</span>'));
+    }
+    if (r.engine.eff > 0) {
+      h.push(lineHtml2({ label: 'Effet', v: evE, detail: fr(r.engine.eff) + ' M€ × ' + plural(c.effUses, 'déclenchement') }, 'p'));
+      h.push(stepHtml('Déclenchements de l’effet :', 'eff', c.effUses, 1, (c.effUses !== c.effUsesDef ? ' <button type="button" data-eqs="eff-reset" title="Revenir au nombre conseillé">↺ ' + c.effUsesDef + '</button>' : '') +
+        ' <span class="eqp-why">Conseillé : ' + c.effUsesDef + (r.engine.effTrig ? ' (badge ' + esc(r.engine.effTrig) + ' : fréquence dans les cartes officielles × 25 cartes jouées)' : ' (toute la partie)') + '</span>'));
+    }
+    tg += evA + evE;
+    h.push('<div class="eqp-tot eqp-sub"><span>Sous-total action et effet</span><span>' + n0(evA + evE) + '</span></div>');
+  } else if (r.engine && (c.mode === 'engine' || c.mode === 'corporation' || c.mode === 'prelude') && r.engine.gain > 0) {
     var ev = c.mode === 'engine' ? c.gainUses : c.engineValue, nu = c.uses;
     var uw = r.engine.kind === 'effect' ? 'déclenchement' : 'utilisation';
     h.push(lineHtml2({ label: /^(effet|action) :/i.test(r.engine.label || '') ? cap1(r.engine.label) : (r.engine.kind === 'effect' ? 'Effet : ' : r.engine.kind === 'action' ? 'Action : ' : '') + r.engine.label, v: ev, detail: fr(r.engine.gain) + ' M€ × ' + plural(nu, uw) + (c.mode === 'engine' && !c.usesTest ? ' (cible du barème)' : '') }, 'p'));
@@ -1034,7 +1075,7 @@ function renderResult(r, c, keepScroll) {
     });
     h.push('<p class="eq-muted">Après « Appliquer », Ctrl+Z annule le changement.</p></div>');
   }
-  var sims = similar(r);
+  var sims = similarFor(r);
   h.push('<div class="eq-sec"><div class="eq-lab">Cartes officielles proches</div>');
   if (!sims.length) h.push('<p class="eq-muted">Aucune carte officielle proche trouvée.</p>');
   else h.push('<div class="eqp-sims">' + sims.map(simHtml).join('') + '</div>');
@@ -1054,6 +1095,8 @@ function renderResult(r, c, keepScroll) {
       else if (k === 'adj-reset') { if (st.adj) delete st.adj[b.getAttribute('data-mk')]; }
       else if (k === 'vpv') { st.adj = st.adj || {}; st.adj.vp = Math.max(0, Math.min(20, (st.adj.vp != null ? st.adj.vp : st.calc.vpUnit) + d)); }
       else if (k === 'vpv-reset') { if (st.adj) delete st.adj.vp; }
+      else if (k === 'eff') { st.adj = st.adj || {}; st.adj.eff = Math.max(0, Math.min(40, (st.adj.eff != null ? st.adj.eff : st.calc.effUses || 0) + d)); }
+      else if (k === 'eff-reset') { if (st.adj) delete st.adj.eff; }
       else return;
       updateLive();
     };

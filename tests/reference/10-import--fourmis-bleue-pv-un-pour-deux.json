@@ -165,7 +165,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 866
+      "y": 865
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -222,7 +222,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 952
+      "y": 950
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -232,7 +232,7 @@
       "color": "#000000",
       "data": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -244,7 +244,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 977
+      "y": 975
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -484,6 +484,9 @@
       "Action / effet : gain par utilisation nul ou négatif d’après le barème."
      ],
      "r": {
+      "cardRes": [
+       "microbe"
+      ],
       "cost": 9,
       "costId": "dragdropdiv2",
       "engine": {
@@ -508,7 +511,8 @@
       "scaling": null,
       "tags": [
        "microbe"
-      ]
+      ],
+      "vpPerRes": true
      }
     },
     "erreur": null,

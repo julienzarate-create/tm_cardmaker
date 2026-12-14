@@ -16618,7 +16618,7 @@
      "valeur": 8,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -16680,7 +16680,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -16726,7 +16726,7 @@
      "valeur": 1,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "apresRessource": {
@@ -16776,7 +16776,7 @@
      "valeur": 3,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "apresTuile": {
@@ -16831,7 +16831,7 @@
      "valeur": 18.40625,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "corps": {
@@ -16875,7 +16875,7 @@
      "valeur": 1,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "effetDeclencheur": {
@@ -16937,7 +16937,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -16997,7 +16997,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "fois3": {
@@ -17041,7 +17041,7 @@
      "valeur": 1,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "horizontale": {
@@ -17078,7 +17078,7 @@
      "valeur": 1,
      "zeros": []
     },
-    "nbCalques": 8,
+    "nbCalques": 9,
     "prerequisTexte": null
    },
    "negatif": {
@@ -17124,7 +17124,7 @@
      "valeur": 1,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "pastillePV": {
@@ -17180,7 +17180,7 @@
      "valeur": 16.625,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -17223,7 +17223,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": "max"
    },
    "prerequisMin": {
@@ -17266,7 +17266,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": ""
    },
    "production": {
@@ -17324,7 +17324,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -17382,7 +17382,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "x": {
@@ -17427,7 +17427,7 @@
      "valeur": 1,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    }
   },

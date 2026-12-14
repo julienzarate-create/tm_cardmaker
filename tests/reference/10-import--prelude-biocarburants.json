@@ -114,17 +114,18 @@
       "weight": "normal",
       "width": 902,
       "x": 563,
-      "y": 679
+      "y": 678
      },
      "id": "dragdropdiv5",
      "nom": "Description"
     },
     {
      "calque": {
+      "_hzH0": 27,
       "color": "#000000",
       "data": "Une production organique de carburants",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -134,7 +135,7 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 600,
+      "width": 900,
       "x": 563,
       "y": 723
      },
@@ -184,7 +185,7 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 392,
-      "_py": 528,
+      "_py": 527,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
       "height": 120,
@@ -192,7 +193,7 @@
       "type": "production",
       "width": 200,
       "x": 392,
-      "y": 528
+      "y": 527
      },
      "id": "dragdropdiv8",
      "nom": "Production"
@@ -224,7 +225,7 @@
       "type": "block",
       "width": 78,
       "x": 408,
-      "y": 549
+      "y": 548
      },
      "id": "dragdropdiv9",
      "nom": "Énergie"
@@ -256,7 +257,7 @@
       "type": "block",
       "width": 78,
       "x": 498,
-      "y": 549
+      "y": 548
      },
      "id": "dragdropdiv10",
      "nom": "Plante"
@@ -287,7 +288,7 @@
       "type": "block",
       "width": 131,
       "x": 604,
-      "y": 557
+      "y": 556
      },
      "id": "dragdropdiv11",
      "nom": "Plante"
@@ -384,6 +385,9 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "microbe"
+      ],
       "cost": null,
       "costId": null,
       "engine": null,

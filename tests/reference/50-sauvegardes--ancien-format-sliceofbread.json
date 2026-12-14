@@ -1441,6 +1441,13 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "animal",
+       "floater",
+       "microbe",
+       "radiation",
+       "science"
+      ],
       "cost": null,
       "costId": null,
       "engine": null,

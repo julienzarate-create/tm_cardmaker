@@ -152,50 +152,50 @@
     {
      "calque": {
       "_flow": {
-       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|24|0|Pagella|normal|normal|240",
+       "key": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.|24|0|Pagella|normal|normal|240|0",
        "lines": [
         {
-         "by": 846,
+         "by": 850,
          "cx": 407,
          "t": "Requiert 13 %"
         },
         {
-         "by": 870,
+         "by": 874,
          "cx": 407,
          "t": "d’oxygène. Diminuez"
         },
         {
-         "by": 894,
+         "by": 898,
          "cx": 407,
          "t": "la production de"
         },
         {
-         "by": 918,
+         "by": 922,
          "cx": 407,
          "t": "plantes de n’importe"
         },
         {
-         "by": 942,
+         "by": 946,
          "cx": 407,
          "t": "quel joueur de 2."
         },
         {
-         "by": 966,
+         "by": 970,
          "cx": 407,
          "t": "1 PV par animal sur"
         },
         {
-         "by": 990,
+         "by": 994,
          "cx": 407,
          "t": "cette carte."
         }
        ],
        "x0": 410,
-       "y0": 846
+       "y0": 850
       },
       "_frame": {
-       "dy": -4,
-       "h": 176
+       "dy": -8,
+       "h": 184
       },
       "_overflow": false,
       "color": "#000000",
@@ -213,7 +213,7 @@
       "weight": "normal",
       "width": 240,
       "x": 410,
-      "y": 846
+      "y": 850
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -280,7 +280,7 @@
       "color": "#000000",
       "data": "Cui-cui !",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -620,6 +620,9 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "animal"
+      ],
       "cost": 10,
       "costId": "dragdropdiv2",
       "engine": {
@@ -657,7 +660,8 @@
       "scaling": null,
       "tags": [
        "animal"
-      ]
+      ],
+      "vpPerRes": true
      }
     },
     "erreur": null,

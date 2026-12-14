@@ -976,7 +976,12 @@ E.changeN = function (id, d) {
   } else if ((smKind(l) === "mc" || smKind(l) === "icon") && !l._inReq && !l._inVP && (l._sm.x || ((l._sm.n || 1) + d <= 0 && d < 0))) {
     // En dessous de 1 on passe à X (puis le menu propose 2X, X+2, ?, −X) ; au-dessus de X on revient à 1.
     // M€ (point 32), puis toutes les icônes : ressources, tuiles, cartes, badges, dans une boîte ou une rangée (point 44).
-    if (l._sm.x && d > 0) { delete l._sm.x; l._sm.n = 1; reflow(l); }
+    // Point 74 (14 décembre) : prérequis de production (boîte dans l'encadré) : … 2, 1, 0, X.
+    var reqBox = boxOf(l) && boxOf(l)._inReq;
+    if (reqBox && !l._sm.x && d < 0) { l._sm.x = "0"; reflow(l); }
+    else if (reqBox && l._sm.x === "X" && d > 0) { l._sm.x = "0"; reflow(l); }
+    else if (l._sm.x && d > 0) { delete l._sm.x; l._sm.n = 1; reflow(l); }
+    else if (reqBox && l._sm.x === "0" && d < 0) { l._sm.x = "X"; reflow(l); }
     else if (l._sm.x && d < 0) { var bx1 = boxOf(l); removeLayer(id); deselectAll(); if (bx1) { arrangeProd(bx1); if (bx1._inReq) arrangeReq(); } else relayoutAuto(); if (BLUE_TOP[E.templateName()]) E.layoutTopRows(); }
     else { l._sm.x = "X"; reflow(l); }
   } else {
@@ -1090,8 +1095,8 @@ function costStepper(id, l) {
   var key = "cost|" + id;
   if (el._key !== key) {
     el._key = key; el.innerHTML = ""; el._subFor = id;
-    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var c0 = parseInt(String(L(id).data || "").trim(), 10) || 0; E.applyCost(Math.min(99, Math.max(0, c0 + d))); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) {} }); el.appendChild(x); }
-    b("◀", "Prix plus bas (−1 M€)", -1);
+    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var t0 = String(L(id).data || "").trim(), c0 = /^x$/i.test(t0) ? "X" : (parseInt(t0, 10) || 0); E.applyCost(E.costStep(c0, d)); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) {} }); el.appendChild(x); }
+    b("◀", "Prix plus bas (−1 M€ ; après 0 : coût variable X)", -1);
     var gap = document.createElement("span"); gap.className = "sm-costgap"; el.appendChild(gap);
     b("▶", "Prix plus haut (+1 M€)", 1);
   }
@@ -1114,7 +1119,7 @@ function stepperEl() {
   }
   return el;
 }
-// Bonhomme « autre joueur » (point 21) : rouge sur fond gris, blanc sur fond rouge quand il est actif.
+// Bonhomme « autre joueur » : blanc sur fond gris (inactif), rouge quand il est actif (point 81, 14 décembre).
 var SVG_PLAYER = '<svg viewBox="0 0 14 16" aria-hidden="true"><circle cx="7" cy="4" r="3.3"/><path d="M1 16c0-4.2 2.7-7 6-7s6 2.8 6 7z"/></svg>';
 var SUB_TAGS = ["building", "space", "science", "power", "earth", "jovian", "venus", "plant", "microbe", "animal", "city", "event", "mars", "moon", "wild"];
 var SUB_OTHER = [["event", "Carte Événement"], ["blue", "Carte bleue"], ["req", "Carte avec un prérequis"], ["notag", "Carte sans badge"], ["floater", "Carte avec une ressource flotteur"], ["multitag", "Badge différent"]];
@@ -1169,7 +1174,7 @@ E.updateStepper = function () {
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
       // Valeurs en lettres du M€ (point 32)
-      if ((k === "mc" || k === "icon") && l._sm && l._sm.x && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
+      if ((k === "mc" || k === "icon") && l._sm && l._sm.x && l._sm.x !== "0" && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
     }
     // Session 8, point 253 : NT de l'encadré de prérequis comparé aux autres joueurs.
     if (l._inReq && src(l) === "TR") sel(TR_REFS.map(function (o) { return [o[0], "Comparer à : " + o[1]]; }), (l._sm && l._sm.trRef) || "", "NT comparé à un nombre ou aux autres joueurs", function (v) { E.setSm(id, "trRef", v); });

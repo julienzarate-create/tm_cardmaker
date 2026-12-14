@@ -1,0 +1,113 @@
+"use strict";
+// ============================================================
+// ICÔNES D'EXTENSION (points 96 à 98, 14 décembre 2026)
+// ============================================================
+// - Les icônes se rangent en bas à gauche de la zone grise, comme les badges du haut mais vers la droite : première posée,
+//   première place ; 3 au plus (la 4e remplace la plus ancienne) ; si on en retire une, les autres se décalent.
+// - Clic sur une icône déjà posée : elle est retirée (bascule). « Épique » est à part : centrée en bas, dans la carte.
+// - Variantes d'une même extension : une seule à la fois (Prélude 1 / 2, Vénus…, Turmoil 1 / 2, Colonies 1 / 2).
+// - Icône automatique pour Vénus, Colonies et Turmoil quand un élément de cette extension est posé (flotteur seul : rien).
+
+var EXT_GROUP = { "2prelude": "prelude", "off_prelude2": "prelude", "5_Venus": "venus", "7_venus 2": "venus", "14_venus3": "venus", "18_violetvenus": "venus",
+  "3T": "turmoil", "20_turmoil": "turmoil", "16_colony": "colonies", "19_colony2": "colonies", "6_violette": "violet", "15_violet2": "violet", "9_moon": "moon", "off_themoon": "moon",
+  "17_ares ": "ares", "off_ares": "ares" };
+var EXT_DEFAULT = { venus: "5_Venus", colonies: "16_colony", turmoil: "3T" };
+var EXT_MAX = 3, EXT_SIZE = 38, EXT_STEP = 44;
+var EXT_EPIC = "21_epic";
+
+function isExtL(l) { return !!(l && l.type === "block" && cat(l) === "icons_extensions"); }
+function extIcons() {
+  return ids().map(L).filter(function (l) { return isExtL(l) && src(l) !== EXT_EPIC; })
+    .sort(function (a, b) { return (a._extOrd || 0) - (b._extOrd || 0); });
+}
+// Emplacements : bas gauche de la zone grise (au-dessus de la ligne d'ambiance), alignés vers la droite.
+function extSlot(k) {
+  if (vertical()) return { x: 54 + k * EXT_STEP, y: 867 };
+  return { x: 100 + k * EXT_STEP, y: 676 };
+}
+function extEpicPos() { return vertical() ? { x: 413 - 20, y: 1030 } : { x: 563 - 20, y: 748 }; }
+function extLayout() {
+  var k = 0;
+  extIcons().forEach(function (l) {
+    if (l._extFree) return;
+    var s = extSlot(k++); l.x = s.x; l.y = s.y; l.width = EXT_SIZE; l.height = EXT_SIZE; l.lockedRatio = true;
+  });
+}
+E.extLayout = extLayout;
+var _extOrdN = 0;
+function extNextOrd() { extIcons().forEach(function (l) { _extOrdN = Math.max(_extOrdN, l._extOrd || 0); }); return ++_extOrdN; }
+// Règles communes à un clic et à un dépôt : variantes exclusives, 3 au plus (la plus ancienne part).
+function extRules(id, layer) {
+  var s = src(layer), g = EXT_GROUP[s];
+  extIcons().forEach(function (o) {
+    if (o === layer) return;
+    if (src(o) === s || (g && EXT_GROUP[src(o)] === g)) removeLayer(idOf(o));
+  });
+  var others = extIcons().filter(function (o) { return o !== layer; });
+  while (others.length >= EXT_MAX) removeLayer(idOf(others.shift()));
+  layer._extOrd = extNextOrd();
+}
+// Clic dans la barre de gauche (ou dépôt depuis elle).
+E.extAfterAdd = function (id, layer, b) {
+  var s = b.src;
+  if (s === EXT_EPIC) {
+    var old = ids().map(L).filter(function (o) { return isExtL(o) && o !== layer && src(o) === EXT_EPIC; });
+    if (old.length && !E.dropping) { old.forEach(function (o) { removeLayer(idOf(o)); }); removeLayer(id); return; }
+    old.forEach(function (o) { removeLayer(idOf(o)); });
+    if (!E.dropping) { var p = extEpicPos(); layer.x = p.x; layer.y = p.y; layer.width = 40; layer.height = 40; layer.lockedRatio = true; }
+    return;
+  }
+  // Bascule : la même icône déjà posée est retirée (point 97 b).
+  if (!E.dropping && extIcons().some(function (o) { return o !== layer && src(o) === s; })) {
+    extIcons().forEach(function (o) { if (o !== layer && src(o) === s) removeLayer(idOf(o)); });
+    removeLayer(id); extLayout(); return;
+  }
+  extRules(id, layer);
+  if (E.dropping) layer._extFree = true;
+  extLayout();
+};
+// Icône déplacée à la main : elle reste où on la lâche.
+E.extAfterMove = function (id) { var l = L(id); if (isExtL(l) && src(l) !== EXT_EPIC) { l._extFree = true; extLayout(); return true; } return false; };
+
+// ---------- Icône automatique (point 98) ----------
+function extTriggers() {
+  var t = { venus: [], colonies: [], turmoil: [] };
+  ids().forEach(function (id) {
+    var l = L(id); if (!l || l.type !== "block") return;
+    var c = cat(l), s = src(l), f = blockList[l.iNum] && blockList[l.iNum].folder;
+    if ((c === "tags" && s === "venus") || (c === "globalparameters" && s === "venus") || (l._sm && (l._sm.sub === "venus" || l._sm.sub2 === "venus"))) t.venus.push(id);
+    else if (c === "tiles" && f === "colonies") t.colonies.push(id);
+    else if (c === "parties" || (c === "misc" && f === "turmoil")) t.turmoil.push(id);
+  });
+  return t;
+}
+// Une icône retirée à la main ne revient qu'avec un NOUVEL élément de son extension : extAuto ne réagit qu'aux éléments
+// qu'il n'a pas encore vus (_extMem).
+function extPut(key) {
+  var n = Catalogue.numero("icons_extensions/" + key); if (n < 0) return null;
+  var bl = blockList[n];
+  var layer = { type: "block", name: "", iNum: n, x: 0, y: 0, width: EXT_SIZE, height: EXT_SIZE, params: "allimages", lockedRatio: true };
+  var nl = addLayer(bl.text, layer), nid = lastLayerIdCore();
+  extRules(nid, nl); nl._extAuto = true;
+  return nl;
+}
+var _extBusy = false, _extMem = { base: null, seen: null };   // éléments déjà vus (en mémoire, pas dans le projet)
+// Appelé juste avant chaque photo de l'historique : ajoute ou retire l'icône d'extension automatique.
+E.extAuto = function () {
+  if (_extBusy || E.quiet || (typeof reloading !== "undefined" && reloading)) return false;
+  var base = window.aLayers && aLayers.dragdropdiv0; if (!base || Object.keys(aLayers).length < 2) return false;
+  _extBusy = true;
+  try {
+    var t = extTriggers(), seen = _extMem.base === base ? _extMem.seen : null, ch = false;
+    if (!seen) { _extMem.base = base; _extMem.seen = t; return false; }   // carte ouverte ou annulée : rien n'est ajouté
+    ["venus", "colonies", "turmoil"].forEach(function (g) {
+      var fresh = t[g].filter(function (u) { return (seen[g] || []).indexOf(u) < 0; });
+      var mine = extIcons().filter(function (o) { return EXT_GROUP[src(o)] === g; });
+      if (fresh.length && !mine.length) { if (extPut(EXT_DEFAULT[g])) ch = true; }
+      else if (!t[g].length) mine.forEach(function (o) { if (o._extAuto) { removeLayer(idOf(o)); ch = true; } });
+    });
+    _extMem.seen = t;
+    if (ch) extLayout();
+    return ch;
+  } catch (e) { return false; } finally { _extBusy = false; }
+};

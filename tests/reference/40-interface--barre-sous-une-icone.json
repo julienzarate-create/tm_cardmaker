@@ -31,7 +31,7 @@
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ],
   "cout": [
-   "button « ◀ » (Prix plus bas (−1 M€))",
+   "button « ◀ » (Prix plus bas (−1 M€ ; après 0 : coût variable X))",
    "span.sm-costgap «  »",
    "button « ▶ » (Prix plus haut (+1 M€))"
   ],

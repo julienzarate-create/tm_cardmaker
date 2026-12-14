@@ -84,6 +84,9 @@ function relayoutAuto() {
   function unitW(u) { var w = 0; u.forEach(function (id, k) { w += wOf(L(id)) + (k ? gapBetween(L(u[k - 1]), L(id)) : 0); }); return w; }
   function unitH(u) { var h = 0; u.forEach(function (id) { h = Math.max(h, Number(L(id).height) || 92); }); return h; }
   var b0 = aLayers.dragdropdiv0, y = E._startY || (HMo.above && b0 && b0._hTop) || z.topCenter, rows = [], row = null;
+  // Point 79 (14 décembre) : versions 3/4 et 4/4 : l'ensemble icônes + texte est recentré dans la zone grise (décalage mémorisé).
+  var hOff = b0 && b0._hOff && (HMo.align === "left" || HMo.single) ? b0._hOff : null;
+  if (hOff && !E._startY) y += hOff.dy;
   // Largeur utile d'une rangée qui commence en y : on s'arrête avant la pastille PV si la rangée la touche.
   function span(yy, h) { return (z.vp && yy + h > z.vp.top) ? [z.left, z.vp.left] : [z.left, z.right]; }
   units.forEach(function (u) {
@@ -101,6 +104,7 @@ function relayoutAuto() {
   rows.forEach(function (rw) {
     var sp = span(rw.y, rw.h), y = rw.y;
     var x = HMo.align === "left" ? sp[0] + 6 : HMo.align === "right" ? Math.round(sp[1] - rw.w - 6) : Math.round((sp[0] + sp[1]) / 2 - rw.w / 2);
+    if (hOff) x += hOff.dx;
     rw.ids.forEach(function (id, k) {
       var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
       if (k) x += gapBetween(L(rw.ids[k - 1]), l);
@@ -142,7 +146,8 @@ function vpLayout(iconW) {
   var signPart = sg ? sw + (per ? 18 : VP_GAP_SIGN) : 0, glyphW = g[1] - g[0];
   var iw = per ? Math.max(0, iconW || 0) / u : 0, room = per ? VP_USE - signPart - glyphW - VP_GAP_ICON : 0;
   var total = signPart + glyphW + (per && iw ? VP_GAP_ICON + Math.min(iw, room) : 0);
-  var start = 463 - total / 2;
+  // Point 70 (14 décembre) : « −1 » : le 1 est étroit, l'ensemble paraissait trop à droite (le 1 collait au bord) : décalé vers la gauche.
+  var start = 463 - total / 2 + (sg && !per && src(val) === "1" ? -45 : 0);
   return { u: u, v: v, per: per, room: room * u, start: start, sign: sg ? { x: start, s: ss, cy: g[2] } : null,
     valDx: (start + signPart - g[0]) * u, iconX: v.x + (start + signPart + glyphW + VP_GAP_ICON) * u };
 }
@@ -155,9 +160,20 @@ E.vpDrawRect = function (layer) {
   if (s0 === "VPnegative") {
     if (!lay.sign) return null;
     var s = lay.sign.s, w = v.width * s, h = v.height * s;
-    return { x: v.x + lay.sign.x * u - VP_MINUS[0] * u * s, y: v.y + lay.sign.cy * u - VP_MINUS[2] * u * s, w: w, h: h };
+    var vl = vpValueLayer(), ox = vl && vl._vpDx || 0, oy = vl && vl._vpDy || 0;   // point 70 : le signe suit le chiffre déplacé
+    return { x: v.x + lay.sign.x * u - VP_MINUS[0] * u * s + ox, y: v.y + lay.sign.cy * u - VP_MINUS[2] * u * s + oy, w: w, h: h };
   }
-  return { x: layer.x + lay.valDx + (v.x - layer.x) + (layer.width - v.width) / 2, y: layer.y, w: layer.width, h: layer.height };
+  // Point 70 : décalage réglé à la main (chiffre glissé dans le rond), gardé quand le rond bouge.
+  return { x: layer.x + lay.valDx + (v.x - layer.x) + (layer.width - v.width) / 2 + (layer._vpDx || 0), y: layer.y + (layer._vpDy || 0), w: layer.width, h: layer.height };
+};
+// Point 70 : chiffre de la pastille glissé à la main : on garde son décalage par rapport au rond (±30 % du rond).
+E.vpValueMoved = function (l) {
+  var v = vpCircle(); if (!v || !l || v === l || l._inReq || cat(l) !== "VPs" || !VP_GLYPH[src(l)] || !vertical()) return false;
+  var m = v.width * 0.3, dx = l.x - v.x, dy = l.y - v.y;
+  if (!dx && !dy) return false;
+  l._vpDx = Math.max(-m, Math.min(m, (l._vpDx || 0) + dx)); l._vpDy = Math.max(-m, Math.min(m, (l._vpDy || 0) + dy));
+  if (!l._vpDx) delete l._vpDx; if (!l._vpDy) delete l._vpDy;
+  l.x = v.x; l.y = v.y; return true;
 };
 function fitVP(l) {
   var v = vpCircle(); if (!v || !l) return;
@@ -185,6 +201,13 @@ function ensureVPFor() {
 }
 function setInVP(id) {
   var l = L(id); if (!l || !canSmart(l) || l._inReq || (l._sm && l._sm.g)) return false;
+  // Point 72 (14 décembre) : une seule icône dans le rond : la nouvelle REMPLACE l'ancienne (avant, elle se cachait derrière).
+  vpIcons().forEach(function (o) {
+    if (o === l) return;
+    if (o.type === "production") members(o).forEach(function (m) { removeLayer(m); });
+    astsOf(o).forEach(function (a) { removeLayer(idOf(a)); });
+    removeLayer(idOf(o));
+  });
   ensureVPFor();
   l._inVP = true; l._auto = false; fitVP(l);
   // L'icône passe au-dessus de la pastille.
@@ -234,11 +257,12 @@ function vpSentence() {
   return vpLead() + ph;
 }
 // Points 43 et 50 (après PR 43) : la phrase suit le signe de la pastille. « − 1 / donnée » =
-// « Vous perdez 1 point de victoire par donnée sur cette carte. » (avant, le signe était perdu : « 1 PV par donnée… »).
+// « Vous perdez 1 PV par donnée sur cette carte. » (point 71 ; avant, le signe était perdu : « 1 PV par donnée… »).
 function vpNegative() { return !!vpSignLayer(); }
 function vpLead() {
   var n = vpForValue();
-  return vpNegative() ? "Vous perdez " + n + (n > 1 ? " points" : " point") + " de victoire " : n + " PV ";
+  // Point 71 (14 décembre) : « Vous perdez 1 PV par titane en votre possession. » (PV abrégé, comme les autres textes).
+  return vpNegative() ? "Vous perdez " + n + " PV " : n + " PV ";
 }
 // Valeur signée d'un « N PV par … » (point 49 : un PV négatif compte comme une perte dans l'équilibrage).
 function vpForSigned() { return vpNegative() ? -vpForValue() : vpForValue(); }
@@ -338,6 +362,22 @@ function freeTagSlot(exceptId) {
 function putTagInSlot(l, k) {
   var p = blockDefaults.tags[k];
   l.x = p.x; l.y = p.y; l.width = p.width; l.height = p.height; l._appliedPreset = p.label; l._auto = false;
+}
+// Point 63 : un badge lâché dans la zone du haut s'insère à l'endroit visé (à gauche, à droite ou entre deux badges) ;
+// les autres se décalent. Les emplacements se remplissent de droite à gauche, comme sur les cartes officielles.
+function topTagsExcept(exceptId) {
+  return ids().filter(function (id) {
+    var l = L(id); if (id === exceptId || !l || cat(l) !== "tags" || l._inReq || l._inVP) return false;
+    return TAG_SLOTS.some(function (s) { return Math.abs(l.x - s.x) < 40 && Math.abs(l.y - s.y) < 40; });
+  }).map(L).sort(function (a, b) { return b.x - a.x; });
+}
+function dropTopTag(id, cx) {
+  var l = L(id), others = topTagsExcept(id);
+  if (!l || others.length >= TAG_SLOTS.length) return false;
+  var at = others.filter(function (o) { return o.x + o.width / 2 > cx; }).length;
+  others.splice(at, 0, l);
+  others.forEach(function (o, k) { putTagInSlot(o, k); });
+  return true;
 }
 // Lot B : sur un Prélude ou une corporation, les badges sont en haut à droite, au-dessus du titre.
 function inTagZone(x, y) { return vertical() ? y < 195 && x > 390 : y < 215 && x > 640; }
@@ -496,6 +536,8 @@ function wrapReqButtons() {
       var id = th.parentNode.parentNode.parentNode.parentNode.id, l = L(id);
       if (l && (l.role === "req" || (cat(l) === "requisites" && th.id !== "inputwidth"))) { arrangeReq(); drawProject(); }
       // Description ou texte d'action tapé à la main : il reste en 27 et se replace (points 9 et 10).
+      // Point 83 : texte d'ambiance d'un Prélude ou d'une corporation : il s'adapte dès la saisie.
+      if (l && l.type === "text" && th.id === "inputdata" && !vertical() && id === roles().flavor && E.hzFlavorFit && E.hzFlavorFit()) { E.hzLayoutAll(); drawProject(); }
       if (l && l.type === "text" && th.id === "inputdata" && vertical()) {
         var rr = roles(), isDesc = id === rr.description, isTop = (l.role === "effect" || l.role === "effect2") && BLUE_TOP[E.templateName()];
         if (isDesc || isTop) {
@@ -512,6 +554,10 @@ function artWin(tpl) { return ART[tpl || E.templateName()]; }
 function fitGradient(l) {
   var w = artWin(); if (!w || !l) return;
   l.x = w[0] - 4; l.y = w[1] - 26; l.width = w[2] - w[0] + 8; l.height = w[3] + 8 - l.y; l.lockedRatio = false;
+}
+function fitAllGradients() {
+  ids().forEach(function (id) { var l = L(id); if (isGradient(l)) fitGradient(l); });
+  orderGradients();
 }
 // Session 7, point 219 : l'illustration (image qui remplit la fenêtre du modèle) est toujours juste au-dessus de la Base,
 // derrière le cadre, même après un changement de modèle (le nouveau cadre était posé dessous et l'image passait devant).

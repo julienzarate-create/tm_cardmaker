@@ -129,12 +129,16 @@ function perCountInfo(per, instant) {
 }
 function perCountDefault(per, instant) { return perCountInfo(per, instant).n; }
 function perLabel(per) { return perPhrase(per); }
+// Point 92 (Julien, 14 décembre) : déclenchements conseillés d'un effet de corporation selon son badge
+// (fréquence du badge dans les cartes officielles × 25 cartes jouées). Sans badge (tuile posée…) : 8, comme une action.
+var EFF_TRIGGERS = { earth: 3, science: 4, space: 6, building: 6, plant: 2, microbe: 2, power: 2, venus: 3, jovian: 2, animal: 1, city: 2, event: 5, wild: 1 };
+function effTriggers(tag) { return tag ? (EFF_TRIGGERS[tag] || 2) : HZ_USES; }
 E.balanceInput = function () {
   _balB = null;
   var r = { kind: balKind(), cost: null, tags: [], items: [], requirement: { kind: "none", label: "", amount: null, tag: null }, scaling: null, engine: null };
   var notes = [];
   var ro = roles();
-  if (ro.cost) { var cv = String(L(ro.cost).data || "").trim(); if (/^\d+$/.test(cv)) r.cost = Number(cv); }
+  if (ro.cost) { var cv = String(L(ro.cost).data || "").trim(); if (/^\d+$/.test(cv)) r.cost = Number(cv); else if (/^x$/i.test(cv)) r.costX = true; }   // point 75 : coût X
   r.costId = ro.cost || null;
   // Badges du coin en haut à droite.
   ids().map(L).forEach(function (l) {
@@ -230,6 +234,10 @@ E.balanceInput = function () {
     if (sc.items.some(function (it) { return it.key === "other"; })) r.items.push({ key: "other", qty: 0, label: sc.label + " (élément hors barème)" });
   });
   delete r.vpPer;
+  // Point 64 : ressources posées sur la carte (animal, microbe…) et PV par ressource : servent à trouver les cartes officielles proches.
+  var cres = []; ids().map(L).forEach(function (l) { if (l && l.type === "block" && CARD_RES[src(l)] && cres.indexOf(src(l)) < 0) cres.push(src(l)); });
+  if (cres.length) r.cardRes = cres;
+  if (ctx.vpRes) r.vpPerRes = true;
   if (cardHasX()) r.hasX = E.balX;
   // Cartes bleues : actions et effets (rangées du haut). Valeur d'une utilisation = gain − dépense.
   var acts = [], effs = [];
@@ -250,7 +258,11 @@ E.balanceInput = function () {
         if (!i || v < spent) { spent = v; leftIts = its; }
       });
       acts.push({ g: g - spent, keys: rightIts.map(function (it) { return it.key; }), label: (leftIts.length ? leftIts.map(function (it) { return it.label.replace(/^− /, ""); }).join(", ") + " → " : "") + lab });
-    } else effs.push({ g: g, keys: rightIts.map(function (it) { return it.key; }), label: lab });
+    } else {
+      // Point 92 : badge déclencheur de l'effet (à gauche des deux-points) : sert au nombre de déclenchements conseillé.
+      var trig = null; rw.left.forEach(function (l) { if (!trig && l && cat(l) === "tags") trig = src(l) === "multitag" ? "wild" : src(l); });
+      effs.push({ g: g, keys: rightIts.map(function (it) { return it.key; }), label: lab, trig: trig });
+    }
   });
   if (acts.length || effs.length) {
     var gain = 0, lbl = [], keys = [];
@@ -260,6 +272,14 @@ E.balanceInput = function () {
     // Lot B : l'effet ou l'action d'une corporation (ou d'un Prélude) sert dès la 1re génération : 8 utilisations conseillées.
     if (!vertical()) T = HZ_USES;
     r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "", keys: keys.filter(function (k) { return k && k !== "other"; }) };
+    // Point 92 : corporation : l'action compte 8 utilisations, l'effet un nombre de déclenchements propre à son badge
+    // (fréquence du badge dans les cartes officielles × 25 cartes jouées). Deux curseurs séparés dans l'équilibrage.
+    if (r.kind === "corporation") {
+      var ag = acts.length ? acts.slice().sort(function (a, b) { return b.g - a.g; })[0].g : 0, eg = 0, ed = null;
+      effs.forEach(function (e) { eg += e.g; var d = effTriggers(e.trig); if (ed === null || d > ed) ed = d; });
+      r.engine.act = Math.round(ag * 100) / 100; r.engine.eff = Math.round(eg * 100) / 100; r.engine.effUses = ed === null ? HZ_USES : ed;
+      r.engine.effTrig = effs.length && effs[0].trig ? tagName(effs[0].trig) : null;
+    }
     if (r.engine.gain <= 0) notes.push("Action / effet : gain par utilisation nul ou négatif d’après le barème.");
   }
   // Prérequis.
@@ -332,8 +352,15 @@ E.vpLayerId = function () { var v = vpLayer(); return v ? idOf(v) : null; };
 E.applyCost = function (n) {
   var ro = roles(); if (!ro.cost) return false;
   var b0 = aLayers.dragdropdiv0; if (b0 && b0._autoCost) { b0._autoCost = false; delete b0._autoLast; }   // coût choisi à la main : « Auto » se décoche (point 10)
-  L(ro.cost).data = String(Math.max(0, Math.round(n)));
+  L(ro.cost).data = n === "X" ? "X" : String(Math.max(0, Math.round(n)));   // point 75 : « X » vient après 0
   drawProject(); saveToHistory(); return true;
+};
+// Point 75 : pas suivant du coût : … 2, 1, 0, X (◀ depuis 0 donne X, ▶ depuis X donne 0).
+E.costStep = function (cur, d) {
+  if (cur === "X" || cur == null && d > 0) return d > 0 ? 0 : "X";
+  var n = Number(cur) || 0;
+  if (n === 0 && d < 0) return "X";
+  return Math.min(99, Math.max(0, n + d));
 };
 // Textes de la carte pour l'aide à l'écriture : vides si ce sont encore les textes par défaut.
 E.cardTexts = function () {

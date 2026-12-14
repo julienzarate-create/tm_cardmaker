@@ -3422,6 +3422,20 @@
       "Choix « OU » : l’option la plus forte est comptée."
      ],
      "r": {
+      "cardRes": [
+       "animal",
+       "data",
+       "fighter",
+       "floater",
+       "microbe",
+       "radiation",
+       "science",
+       "asteroid",
+       "ore",
+       "disease",
+       "graphene",
+       "hydroelectric"
+      ],
       "cost": 10,
       "costId": "dragdropdiv3",
       "engine": null,

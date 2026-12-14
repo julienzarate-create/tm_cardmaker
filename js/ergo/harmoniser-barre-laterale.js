@@ -155,6 +155,7 @@ E.autoTemplate = function (upOnly) {
   return true;
 };
 E.harmonize = function (delta) {
+  try { fitAllGradients(); } catch (e) {}   // point 95 : le dégradé perso suit le format de la carte
   if (!vertical()) { if (hzFam()) E.hzHarmonize(); else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
@@ -197,6 +198,10 @@ E.harmonize = function (delta) {
   followAsterisks();
   // Point 184 : l'ordre a pu changer (dépense avant gain) : le texte écrit tout seul suit.
   try { E.refreshTexts(); } catch (e) {}
+  // Point 82 (14 décembre) : le texte d'ambiance et sa ligne sont recalés AVANT la description (avant, ils remontaient
+  // après coup et la description passait dessus).
+  if (whole && r.flavor && L(r.flavor) && !L(r.flavor)._frame) L(r.flavor).height = FLAVOR_H;
+  arrangeReq(); E.layoutFlavor();
   // 3) Description en 27, placée dans l'espace libre ; prérequis et texte d'ambiance recalés.
   if (r.description) harmoDescription(L(r.description), r.description);
   else {
@@ -209,9 +214,15 @@ E.harmonize = function (delta) {
   if (whole) vpIcons().forEach(fitVP);
   // Textes d'action / d'effet dans un cadre réglé à la main : le cadre se recentre sous sa rangée (point 8).
   if (whole) effectTexts().forEach(function (t2) { if (t2._frame) centerFrameAt(t2, 413, null); });
-  // Session 6, point 199 : le texte d'ambiance revient à sa taille officielle (26).
-  if (whole && r.flavor && L(r.flavor) && !L(r.flavor)._frame) L(r.flavor).height = FLAVOR_H;
   arrangeReq(); E.layoutFlavor();
+  // Point 82 : Harmoniser aboutit toujours à une carte qui tient : sinon la description est refaite (interligne, puis
+  // taille), puis on passe à une version qui laisse plus de place.
+  if (whole && !delta && r.description && L(r.description) && !L(r.description)._frame && !layoutViable(r.description)) {
+    E.autoDescription(r.description, true);
+    var bV = aLayers.dragdropdiv0, m0 = bV ? bV._hmode : undefined;
+    for (var hv = 1; hv <= HM_N && !layoutViable(r.description) && bV; hv++) { bV._hmode = hv; relayoutAuto(); E.autoDescription(r.description, true); }
+    if (bV && !layoutViable(r.description)) { bV._hmode = m0; relayoutAuto(); E.autoDescription(r.description, true); }
+  }
   drawProject(); saveToHistory(); updateHarmoLabel();
   // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
   var shrunk = whole && !delta && ((E._topStep || 0) > 0 || bodyF() < 0.99 || (r.description && L(r.description) && L(r.description).height < DESC_H));
@@ -312,29 +323,15 @@ function buildHarmoBar() {
   b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); }).id = "harmo-prev";
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
   b("▶", "Version suivante de la mise en page (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";
-  // Session 5, point 178 : quand une illustration est sélectionnée, − et + la zooment (5 % par clic, en continu si on
-  // garde le bouton appuyé) ; sinon ils règlent la taille des icônes comme avant.
-  function hold(txt, dir) {
-    var x = document.createElement("button"); x.type = "button"; x.textContent = txt; bar.appendChild(x);
-    x.title = dir > 0 ? "Plus grand : l’illustration sélectionnée (zoom), sinon les icônes" : "Plus petit : l’illustration sélectionnée (zoom arrière), sinon les icônes";
-    var t1 = null, t2 = null;
-    function stop() { clearTimeout(t1); clearInterval(t2); t1 = t2 = null; }
-    x.addEventListener("pointerdown", function (e) {
-      e.preventDefault(); e.stopPropagation(); stop();
-      var img = selectedImage();
-      if (!img) { E.harmonize(dir); return; }
-      zoomImage(img, dir); t1 = setTimeout(function () { t2 = setInterval(function () { zoomImage(img, dir); }, 90); }, 420);
-    });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { x.addEventListener(ev, function () { var was = !!(t1 || t2); stop(); if (was) { try { saveToHistory(); } catch (e) {} } }); });
-    return x;
-  }
-  hold("−", -1); hold("+", 1);
+  // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
   b("⤢ Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
     var img = selectedImage(); if (!img) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return; }
     if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); } else toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue.");
   });
   var mg = b("🧲 Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
   updateMagnetBtn();
+  var zb = document.querySelector(".zoom-sidebar-bar");
+  if (zb) { zb.classList.add("in-harmo"); zb.addEventListener("mousedown", function (e) { e.stopPropagation(); }); bar.appendChild(zb); }
   var wrap = $("canvas-main-wrap") || document.body; wrap.appendChild(bar);
 }
 

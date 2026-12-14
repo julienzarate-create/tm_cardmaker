@@ -193,7 +193,7 @@
       "color": "#000000",
       "data": "Personne ne pourra jamais le prouver",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -664,6 +664,10 @@
     "entree": {
      "notes": [],
      "r": {
+      "cardRes": [
+       "science",
+       "microbe"
+      ],
       "cost": 14,
       "costId": "dragdropdiv2",
       "engine": null,

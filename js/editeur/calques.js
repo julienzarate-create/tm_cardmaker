@@ -426,6 +426,7 @@ function selectLayer() {
     } else {
       section.classList.remove("hidden");
       // Remplir les valeurs
+      if (section.id === "alltext" && typeof syncCapsBtn === "function") syncCapsBtn(thisLayer);   // point 69
       for (var intype of ["input", "textarea", "select"]) {
         var chInputs = section.getElementsByTagName(intype);
         for (var sub of chInputs) {

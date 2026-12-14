@@ -52,7 +52,7 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
         var halfH = Math.round((newLayer.height || 0) / 2);
         newLayer.x = dropX - halfW;
         newLayer.y = dropY - halfH;
-        if (window.TMErgo) TMErgo.afterDrop(lastLayerIdCore(), newLayer, dropX, dropY);
+        if (window.TMErgo) TMErgo.afterDrop(layerIdOf(newLayer), newLayer, dropX, dropY);
         // Mettre à jour les champs si le panneau est ouvert
         var ixEl = document.getElementById("inputx"); if (ixEl) ixEl.value = newLayer.x;
         var iyEl = document.getElementById("inputy"); if (iyEl) iyEl.value = newLayer.y;
@@ -70,7 +70,7 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
         var halfH2 = Math.round((newLayer2.height || 0) / 2);
         newLayer2.x = dropX - halfW2;
         newLayer2.y = dropY - halfH2;
-        if (window.TMErgo) { TMErgo.dropping = false; TMErgo.afterDropBox(lastLayerIdCore(), newLayer2, dropX, dropY); }
+        if (window.TMErgo) { TMErgo.dropping = false; TMErgo.afterDropBox(layerIdOf(newLayer2), newLayer2, dropX, dropY); }
         var ixEl2 = document.getElementById("inputx"); if (ixEl2) ixEl2.value = newLayer2.x;
         var iyEl2 = document.getElementById("inputy"); if (iyEl2) iyEl2.value = newLayer2.y;
         drawProject();
@@ -85,7 +85,20 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
   canvas.addEventListener("dragleave", function() {
     if (window.TMErgo && TMErgo.hover) { TMErgo.hover = null; drawProject(); }
   }, false);
-  document.addEventListener("dragstart", function() { document.body.classList.add("sb-dragging"); }, true);
+  // Point 85 : un curseur (ou un champ) du panneau de réglages d'un calque bouge seul : la ligne du calque ne se glisse pas avec.
+  var _noDragRow = null;
+  document.addEventListener("mousedown", function(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (!t.closest("input, select, textarea, button")) return;
+    var row = t.closest(".divRec"); if (!row || !row.draggable) return;
+    row.draggable = false; _noDragRow = row;
+  }, true);
+  document.addEventListener("mouseup", function() { if (_noDragRow) { _noDragRow.draggable = true; _noDragRow = null; } }, true);
+  document.addEventListener("dragstart", function(e) {
+    var t = e.target;
+    if (t && t.nodeType === 1 && t.matches && t.matches("input[type=range]")) { e.preventDefault(); return; }
+    document.body.classList.add("sb-dragging");
+  }, true);
   document.addEventListener("dragend", function() {
     document.body.classList.remove("sb-dragging");
     _sbDragIdx = null; _sbDragType = null;
@@ -284,7 +297,7 @@ function dragStart(event) {
         if (!nl || nl.locked) continue;
         if (clickIsWithinLayer(nl, mouse.x, mouse.y)) {
           var insideDiv2 = layerDivs[ni].querySelector(".inside");
-          if (insideDiv2) insideDiv2.onclick.call(insideDiv2);
+          if (insideDiv2 && !layerDivs[ni].classList.contains("selected")) insideDiv2.onclick.call(insideDiv2);
           layerToDrag = nl;
           layerToDragId = layerDivs[ni].id;
           dragOffsetX = nl.x - mouse.x;
@@ -311,7 +324,9 @@ function dragStart(event) {
         if (altId && document.getElementById(altId)) { layer = aLayers[altId]; for (var ai = 0; ai < layerDivs.length; ai++) if (layerDivs[ai].id === altId) { i = ai; break; } }
       }
       var insideDiv = layerDivs[i].querySelector(".inside");
-      if (insideDiv) insideDiv.onclick.call(insideDiv);
+      // Point 73 (14 décembre) : un clic sur la carte sélectionne toujours (avant, recliquer un élément déjà sélectionné le
+      // désélectionnait, et sa barre ◀ n ▶ ne revenait qu'au clic suivant).
+      if (insideDiv && !layerDivs[i].classList.contains("selected")) insideDiv.onclick.call(insideDiv);
       layerToDrag = layer;
       layerToDragId = layerDivs[i].id;
       // Astérisque attrapée : c'est son icône qui se déplace, l'astérisque reste collée à elle (session 2, point 9).
@@ -328,7 +343,7 @@ function dragStart(event) {
     var costId = TMErgo.roles().cost;
     if (costId && aLayers[costId] && clickIsWithinLayer(aLayers[costId], mouse.x, mouse.y)) {
       var cDiv = document.getElementById(costId), cIns = cDiv && cDiv.querySelector(".inside");
-      if (cIns) cIns.onclick.call(cIns);
+      if (cIns && !cDiv.classList.contains("selected")) cIns.onclick.call(cIns);
       layerToDrag = null; layerToDragId = null;
       setTimeout(function () { try { TMErgo.updateStepper(); drawProject(); } catch (e) {} }, 0);
       return;

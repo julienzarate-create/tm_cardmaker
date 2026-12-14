@@ -527,6 +527,8 @@ function addBlock(th) {
 }
 
 function lastLayerIdCore() { return "dragdropdiv" + (ddcount - 1); }
+// Identifiant d'un calque donné (un autre calque a pu être créé juste après lui, ex. l'icône d'extension automatique).
+function layerIdOf(layer) { for (var k in aLayers) if (aLayers[k] === layer) return k; return lastLayerIdCore(); }
 
 function addMegaTemplate() {
   if (!confirm(t("confirm_new"))) return;
@@ -539,6 +541,28 @@ function addMegaTemplate() {
   loadFrom(megaTemplates[mega].layers, false, "modele");
 }
 
+// Point 69 (14 décembre) : bascule « MAJUSCULES / Normal » de chaque zone de texte. MAJUSCULES = affichage en majuscules
+// + gras + police du texte officiel (point 65) ; Normal = retour à la police et à la graisse d'avant.
+var CAPS_FONT = "RobotoCondensed";
+try { if (document.fonts && document.fonts.load) document.fonts.load("bold 27px " + CAPS_FONT).then(function () { try { if (Object.keys(aLayers).length) drawProject(); } catch (e) {} }); } catch (e) {}
+function setCaps(layer, on) {
+  if (!layer || layer.type !== "text" || !!layer.caps === !!on) return;
+  if (on) { layer._capsPrev = { font: layer.font, weight: layer.weight }; layer.caps = true; layer.font = CAPS_FONT; layer.weight = "bold"; }
+  else { var p = layer._capsPrev || {}; layer.font = p.font && p.font !== CAPS_FONT ? p.font : "Pagella"; layer.weight = p.weight || "normal"; delete layer.caps; delete layer._capsPrev; }
+}
+function syncCapsBtn(layer) {
+  var b = document.getElementById("btncaps"); if (!b || !layer) return;
+  b.textContent = layer.caps ? "MAJUSCULES" : "Normal"; b.classList.toggle("on", !!layer.caps);
+  var f = document.getElementById("inputfont"); if (f) f.value = layer.font;
+  var w = document.getElementById("inputweight"); if (w) w.value = layer.weight;
+}
+function toggleCaps(btn) {
+  var id = selectedLayerId, layer = id ? aLayers[id] : null; if (!layer || layer.type !== "text") return;
+  setCaps(layer, !layer.caps);
+  syncCapsBtn(layer);
+  if (window.TMErgo && TMErgo.refreshTexts) { try { TMErgo.refreshTexts(); } catch (e) {} }
+  drawProject(); saveToHistory();
+}
 type2FuncList.text = addTextBox;
 function addTextBox(th) {
   var layer = {
@@ -550,7 +574,8 @@ function addTextBox(th) {
   else {
     layer.data = t("default_replace");
     // Session 7, point 235 : la « Zone de texte libre » s'écrit comme les textes des cartes (taille 27).
-    layer.font = "Pagella"; layer.height = 27;
+    // Point 69 : en MAJUSCULES par défaut (texte gras central, « AUCUN ANIMAL NE PEUT ÊTRE RETIRÉ DE CETTE CARTE. »).
+    layer.font = "Pagella"; layer.height = 27; setCaps(layer, true);
   }
   var c = document.getElementById("cmcanvas");
   layer.x = Math.round(c.width / 2);

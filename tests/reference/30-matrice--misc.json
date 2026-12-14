@@ -396,7 +396,7 @@
      "type": "block",
      "width": 99,
      "x": 514,
-     "y": 565
+     "y": 564
     },
     "description": "",
     "effets": [],
@@ -1746,7 +1746,7 @@
      "type": "block",
      "width": 162,
      "x": 482,
-     "y": 569
+     "y": 568
     },
     "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
     "effets": [],
@@ -2764,7 +2764,7 @@
      "valeur": 8,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -2828,7 +2828,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -2883,7 +2883,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "apresRessource": {
@@ -2939,7 +2939,7 @@
      "valeur": 2,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "apresTuile": {
@@ -3000,7 +3000,7 @@
      "valeur": 17.45625,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "corps": {
@@ -3050,7 +3050,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "effetDeclencheur": {
@@ -3108,7 +3108,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -3170,7 +3170,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "fois3": {
@@ -3220,7 +3220,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "horizontale": {
@@ -3270,7 +3270,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 8,
+    "nbCalques": 9,
     "prerequisTexte": null
    },
    "negatif": {
@@ -3322,7 +3322,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "pastillePV": {
@@ -3376,7 +3376,7 @@
      "valeur": 14.25,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -3417,7 +3417,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": "max"
    },
    "prerequisMin": {
@@ -3458,7 +3458,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": ""
    },
    "production": {
@@ -3508,7 +3508,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -3557,7 +3557,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "x": {
@@ -5416,7 +5416,7 @@
      "type": "block",
      "width": 9,
      "x": 559,
-     "y": 565
+     "y": 564
     },
     "description": "",
     "effets": [],
@@ -6357,7 +6357,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -6415,7 +6415,7 @@
      "valeur": 12,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -6472,7 +6472,7 @@
       "− 1 délégué (adversaire : 0, barème)"
      ]
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "apresRessource": {
@@ -6528,7 +6528,7 @@
      "valeur": 6,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "apresTuile": {
@@ -6589,7 +6589,7 @@
      "valeur": 21.256249999999998,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "corps": {
@@ -6640,7 +6640,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "effetDeclencheur": {
@@ -6698,7 +6698,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -6756,7 +6756,7 @@
      "valeur": 16,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "fois3": {
@@ -6807,7 +6807,7 @@
      "valeur": 12,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "horizontale": {
@@ -6857,7 +6857,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 8,
+    "nbCalques": 9,
     "prerequisTexte": null
    },
    "negatif": {
@@ -6910,7 +6910,7 @@
      "valeur": -4,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "pastillePV": {
@@ -6964,7 +6964,7 @@
      "valeur": 14.25,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -7005,7 +7005,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": "max"
    },
    "prerequisMin": {
@@ -7046,7 +7046,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": ""
    },
    "production": {
@@ -7096,7 +7096,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -7148,7 +7148,7 @@
      "valeur": -4,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "x": {
@@ -7200,7 +7200,7 @@
      "valeur": 12,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    }
   },
@@ -8906,7 +8906,7 @@
      "type": "block",
      "width": 77,
      "x": 525,
-     "y": 563
+     "y": 562
     },
     "description": "",
     "effets": [],
@@ -10108,7 +10108,7 @@
      "valeur": 8,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -10153,7 +10153,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -10197,7 +10197,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "apresRessource": {
@@ -10246,7 +10246,7 @@
      "valeur": 2,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "apresTuile": {
@@ -10300,7 +10300,7 @@
      "valeur": 17.45625,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "corps": {
@@ -10344,7 +10344,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "effetDeclencheur": {
@@ -10389,7 +10389,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -10432,7 +10432,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "fois3": {
@@ -10476,7 +10476,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "horizontale": {
@@ -10495,7 +10495,7 @@
      "type": "block",
      "width": 99,
      "x": 514,
-     "y": 536
+     "y": 535
     },
     "description": "",
     "effets": [],
@@ -10520,7 +10520,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 8,
+    "nbCalques": 9,
     "prerequisTexte": null
    },
    "negatif": {
@@ -10564,7 +10564,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "pastillePV": {
@@ -10610,7 +10610,7 @@
      "valeur": 5,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -10643,7 +10643,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "prerequisMin": {
@@ -10676,7 +10676,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "production": {
@@ -10717,7 +10717,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -10758,7 +10758,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "x": {
@@ -10802,7 +10802,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    }
   },
@@ -12159,7 +12159,7 @@
      "type": "block",
      "width": 196,
      "x": 465,
-     "y": 549
+     "y": 548
     },
     "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
     "effets": [],
@@ -12873,7 +12873,7 @@
      "type": "block",
      "width": 66,
      "x": 530,
-     "y": 568
+     "y": 567
     },
     "description": "",
     "effets": [],
@@ -13219,7 +13219,7 @@
      "valeur": 8,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -13283,7 +13283,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -13338,7 +13338,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "apresRessource": {
@@ -13394,7 +13394,7 @@
      "valeur": 2,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "apresTuile": {
@@ -13455,7 +13455,7 @@
      "valeur": 17.45625,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "corps": {
@@ -13505,7 +13505,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "effetDeclencheur": {
@@ -13563,7 +13563,7 @@
      "valeur": 4,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -13625,7 +13625,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 13,
+    "nbCalques": 14,
     "prerequisTexte": null
    },
    "fois3": {
@@ -13675,7 +13675,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "horizontale": {
@@ -13725,7 +13725,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 8,
+    "nbCalques": 9,
     "prerequisTexte": null
    },
    "negatif": {
@@ -13777,7 +13777,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "pastillePV": {
@@ -13831,7 +13831,7 @@
      "valeur": 14.25,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -13872,7 +13872,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": "max"
    },
    "prerequisMin": {
@@ -13913,7 +13913,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": ""
    },
    "production": {
@@ -13963,7 +13963,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -14012,7 +14012,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "x": {
@@ -14063,7 +14063,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    }
   },
@@ -14555,7 +14555,7 @@
      "type": "block",
      "width": 49,
      "x": 539,
-     "y": 565
+     "y": 564
     },
     "description": "",
     "effets": [],
@@ -17062,13 +17062,13 @@
      "_auto": false,
      "_rowA": "umxj3ejwlxaltp",
      "_top": true,
-     "height": 34,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 247,
-     "y": 312
+     "width": 232,
+     "x": 195,
+     "y": 298
     },
     "description": "",
     "effets": [
@@ -17110,13 +17110,13 @@
      "_auto": false,
      "_rowA": "umxj3ejx60wv4p",
      "_top": true,
-     "height": 34,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 454,
-     "y": 276
+     "width": 232,
+     "x": 402,
+     "y": 262
     },
     "description": "",
     "effets": [
@@ -17161,16 +17161,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 350,
+     "_ax": 299,
      "_ay": 733,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 350,
+     "width": 231,
+     "x": 299,
      "y": 733
     },
     "description": "",
@@ -17205,16 +17205,16 @@
      "_appliedPreset": null,
      "_auto": true,
      "_ax": 180,
-     "_ay": 701,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_ay": 688,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
+     "width": 231,
      "x": 180,
-     "y": 701
+     "y": 688
     },
     "description": "(Gagnez 1 acier.)",
     "effets": [],
@@ -17252,17 +17252,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 207,
-     "_ay": 723,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_ax": 312,
+     "_ay": 709,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 207,
-     "y": 723
+     "width": 231,
+     "x": 312,
+     "y": 709
     },
     "description": "(Placez une tuile Cité. Volez 1 plante à n’importe quel joueur.)",
     "effets": [],
@@ -17305,16 +17305,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 350,
+     "_ax": 299,
      "_ay": 679,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 350,
+     "width": 231,
+     "x": 299,
      "y": 679
     },
     "description": "",
@@ -17351,13 +17351,13 @@
      "_auto": false,
      "_rowA": "umxj3ejxd96r1o",
      "_top": true,
-     "height": 34,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 289,
-     "y": 276
+     "width": 232,
+     "x": 237,
+     "y": 262
     },
     "description": "",
     "effets": [
@@ -17399,13 +17399,13 @@
      "_auto": false,
      "_rowA": "umxj3ejxyjh7fb",
      "_top": true,
-     "height": 34,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 410,
-     "y": 276
+     "width": 232,
+     "x": 358,
+     "y": 262
     },
     "description": "",
     "effets": [],
@@ -17448,16 +17448,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 350,
+     "_ax": 299,
      "_ay": 679,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 350,
+     "width": 231,
+     "x": 299,
      "y": 679
     },
     "description": "",
@@ -17491,17 +17491,17 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": false,
-     "_defH": 34,
-     "_defW": 129,
+     "_defH": 61,
+     "_defW": 231,
      "_hz": "body",
      "_hzo": 10,
-     "height": 34,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 499,
-     "y": 571
+     "width": 231,
+     "x": 448,
+     "y": 557
     },
     "description": "",
     "effets": [],
@@ -17534,16 +17534,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 350,
+     "_ax": 299,
      "_ay": 679,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 350,
+     "width": 231,
+     "x": 299,
      "y": 679
     },
     "description": "",
@@ -17576,13 +17576,13 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 40,
+     "height": 72,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 152,
-     "x": 577,
-     "y": 926
+     "width": 272,
+     "x": 517,
+     "y": 910
     },
     "description": "",
     "effets": [],
@@ -17619,13 +17619,13 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 40,
+     "height": 72,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 152,
-     "x": 203,
-     "y": 102
+     "width": 272,
+     "x": 143,
+     "y": 86
     },
     "description": "",
     "effets": [],
@@ -17651,13 +17651,13 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 40,
+     "height": 72,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 152,
-     "x": 178,
-     "y": 102
+     "width": 272,
+     "x": 118,
+     "y": 86
     },
     "description": "",
     "effets": [],
@@ -17683,14 +17683,14 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ax": 336,
+     "_ax": 276,
      "_ay": 822,
-     "height": 40,
+     "height": 72,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 152,
-     "x": 336,
+     "width": 272,
+     "x": 276,
      "y": 822
     },
     "description": "",
@@ -17723,15 +17723,15 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ax": 327,
-     "_ay": 656,
-     "height": 40,
+     "_ax": 276,
+     "_ay": 623,
+     "height": 72,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 152,
-     "x": 327,
-     "y": 656
+     "width": 272,
+     "x": 276,
+     "y": 623
     },
     "description": "",
     "effets": [],
@@ -17764,16 +17764,16 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 350,
+     "_ax": 299,
      "_ay": 679,
-     "_defH": 34,
-     "_defW": 129,
-     "height": 34,
+     "_defH": 61,
+     "_defW": 231,
+     "height": 61,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 129,
-     "x": 350,
+     "width": 231,
+     "x": 299,
      "y": 679
     },
     "description": "",

@@ -216,6 +216,38 @@ module.exports = [
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     return { requetes, gauche, opposeeBloquee, bouton, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
+  // Points 84, 86, 87, 89 et 93 (14 décembre) : Créateur de logo (fond transparent demandé à OpenAI, détourage de secours,
+  // seul texte = le nom), « ✏️ Peaufiner » qui ouvre l'Atelier en mode logo, demande au graphiste, version précédente.
+  { nom: 'createur-de-logo-et-atelier', image: true, noeud: async (page) => {
+    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#2050c0'; x.fillRect(0, 0, 300, 300); x.fillStyle = '#f08020'; x.beginPath(); x.arc(150, 150, 80, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
+    const requetes = await fausseApi(page, [{ body: { data: [{ b64_json: png }] } }]);
+    await page.evaluate(async () => {
+      let g = 0; Math.random = function () { g = (g * 7 + 3) % 11; return g / 11; };   // tirages reproductibles
+      localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); localStorage.removeItem('tm_logo_deja_vus');
+      await T.demarrer('corporation');
+      TMAssist.setTab('wri');
+    });
+    await page.fill('#as-logo-name', 'Hélios Industries');
+    await page.click('#as-logo-go');
+    await page.waitForFunction(() => /2 logos prêts/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 10000 });
+    await page.waitForTimeout(300);
+    const panneau = await texte(page, '#as-wri');
+    const transparence = await page.evaluate(async () => {
+      const im = new Image(); im.src = document.querySelector('.as-logo img').src; await new Promise(r => { im.onload = r; });
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      return { coin: x.getImageData(3, 3, 1, 1).data[3], centre: x.getImageData(150, 150, 1, 1).data[3] };
+    });
+    await page.click('[data-logo-ref="0"]'); await visible(page, '#atl-overlay .modal');
+    const gauche = await texte(page, '#atl-left');
+    await page.click('[data-ret="simple"]'); await page.fill('#atl-free', 'sans la fusée');
+    await page.click('#atl-apply'); await page.waitForFunction(() => /Nouvelle version prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    const droite = await texte(page, '#atl-right');
+    await page.click('#atl-back'); await page.waitForTimeout(150);
+    const retour = await page.evaluate(() => TMAtelier.state.hist.indexOf(TMAtelier.state.cur));
+    await page.click('#atl-use'); await page.waitForTimeout(600);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    return { requetes, panneau, transparence, gauche, droite, retour, etat: await page.evaluate(() => T.etat()) };
+  } },
   { nom: 'ecriture-sans-cle-et-parametres-cles', noeud: async (page) => {
     const requetes = await fausseApi(page, [erreur(500, 'x')]);
     await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('wri'); });

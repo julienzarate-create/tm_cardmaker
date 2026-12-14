@@ -72,7 +72,7 @@ function drawProject() {
         // Texte qui contourne les icônes (session 2, point 57) : lignes posées une à une.
         var _fl = window.TMErgo && TMErgo.flowLines ? TMErgo.flowLines(layer) : null;
         if (_fl) { ctx.textAlign = "center"; for (var _fi = 0; _fi < _fl.length; _fi++) ctx.fillText(_fl[_fi].t, _fl[_fi].cx, _fl[_fi].by); break; }
-        var lines = layer.data.split("\n");
+        var lines = capsText(layer, layer.data).split("\n");
         var cnt = 0;
         for (var ln = 0; ln < lines.length; ln++) {
           var spl = lines[ln].split(" ");

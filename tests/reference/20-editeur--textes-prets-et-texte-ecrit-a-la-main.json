@@ -203,7 +203,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -330,16 +330,21 @@
    },
    {
     "calque": {
+     "_capsPrev": {
+      "font": "Pagella",
+      "weight": "normal"
+     },
+     "caps": true,
      "color": "#000000",
      "data": "Remplacez ce texte !",
-     "font": "Pagella",
+     "font": "RobotoCondensed",
      "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "params": "allimages color alltext allpreset",
      "style": "normal",
      "type": "text",
-     "weight": "normal",
+     "weight": "bold",
      "width": 600,
      "x": 413,
      "y": 563

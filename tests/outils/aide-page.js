@@ -11,9 +11,14 @@
     throw new Error('Élément inconnu : ' + cle);
   };
   T.ids = function () { return Array.prototype.map.call(document.getElementById('layerlist').children, function (c) { return c.id; }); };
-  T.dernier = function () { return 'dragdropdiv' + (ddcount - 1); };
+  // Le dernier élément posé ; l'icône d'extension ajoutée toute seule juste après (point 98) ne compte pas.
+  T.dernier = function () { for (let k = ddcount - 1; k >= 0; k--) { const l = aLayers['dragdropdiv' + k]; if (l && !l._extAuto) return 'dragdropdiv' + k; } return 'dragdropdiv' + (ddcount - 1); };
   // Démarre une carte depuis l'accueil (mêmes options que les vignettes de l'accueil).
-  T.demarrer = function (tpl, opts) { var p = { tpl: tpl }; for (var k in (opts || {})) p[k] = opts[k]; TMErgo.startPreset(p); return T.pause(10); };
+  // Préludes et corporations : on attend que les images par défaut (fond, logo) soient posées, pour un état reproductible.
+  T.demarrer = async function (tpl, opts) {
+    var p = { tpl: tpl }; for (var k in (opts || {})) p[k] = opts[k]; TMErgo.startPreset(p); await T.pause(10);
+    for (var i = 0; i < 300 && TMErgo.hzPending; i++) await T.pause(10);
+  };
   // Clic sur un bouton de la barre de gauche. Renvoie l'identifiant du calque créé.
   T.clic = function (cle) {
     var el = document.getElementById('image' + T.idx(cle));

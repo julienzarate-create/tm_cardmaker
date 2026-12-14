@@ -76,11 +76,11 @@ function hm() { return HMODES[hmIndex()]; }
 E.hmCount = HM_N;
 E.hmIndex = hmIndex;
 var DESC_H = 27;   // RÈGLE CAPITALE (Julien) : description, action et effet toujours en 27 (taille officielle mesurée sur la carte imprimée, session 6, point 199), réduits seulement si rien d'autre ne marche (point 9).
-var FLAVOR_H = 26; // Texte d'ambiance : 26 (session 6, point 199).
+var FLAVOR_H = 27; // Texte d’ambiance : 27 (point 68, 14 décembre ; avant 26, session 6, point 199).
 // ---------- Texte qui contourne les icônes (session 2, points 57 et 58) ----------
 // Chaque ligne a sa propre largeur : la plus grande plage libre de sa hauteur (entre les icônes, la boîte de
 // production, la pastille PV…), et le texte est centré dans cette plage.
-function flowKey(d) { return [d.data, d.height, d.lineSpace, d.font, d.style, d.weight, d.width].join("|"); }
+function flowKey(d) { return [d.data, d.height, d.lineSpace, d.font, d.style, d.weight, d.width, d.caps ? 1 : 0].join("|"); }
 E.flowLines = function (d) {
   var f = d && d._flow; if (!f || f.key !== flowKey(d)) return null;
   var dx = d.x - f.x0, dy = d.y - f.y0;
@@ -105,7 +105,7 @@ function flowIn(d, R, obs, top, minSpan, side) {
   setFont(d);
   var al = alignFor(d, side);
   var h = Number(d.height) || DESC_H, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
-  var paras = String(d.data == null ? "" : d.data).split("\n").map(function (p0) { return p0.split(" ").filter(function (w) { return w !== ""; }); });
+  var paras = capsText(d, d.data).split("\n").map(function (p0) { return p0.split(" ").filter(function (w) { return w !== ""; }); });
   var pi = 0, words = paras[0] || [], guard = 0;
   while (pi < paras.length && guard++ < 400) {
     if (!words.length) { pi++; words = paras[pi] || []; if (pi < paras.length && !words.length) y += lh; continue; }
@@ -212,16 +212,21 @@ E.setAlign = function (id, v) {
 E.frameLimits = function (layer) {
   if (!layer || !vertical()) return null;
   var g = layer.role || guessRole(layer);
-  if (g === "effect" || g === "effect2") { var bt = BLUE_TOP[E.templateName()]; if (!bt) return null; return { x0: SIDE_L, x1: SIDE_R, y0: 230, y1: bt[1] + 20, tab: null }; }
+  // Point 80 (14 décembre) : zones agrandies. Cartes bleues, zone du haut : quelques pixels de plus de chaque côté.
+  if (g === "effect" || g === "effect2") { var bt = BLUE_TOP[E.templateName()]; if (!bt) return null; return { x0: SIDE_L - 10, x1: SIDE_R + 10, y0: 222, y1: bt[1] + 30, tab: null }; }
   if (g !== "description") return null;
-  var z = bodyZone();
-  return { x0: SIDE_L, x1: SIDE_R, y0: z.top, y1: z.bottom, tab: z.topCenter };
+  // Description : jusque sur le liseré vert (marge d'impression minimale), du bas du cadre central à la ligne d'ambiance,
+  // en évitant le petit rectangle en haut à droite de la zone grise.
+  var z = bodyZone(), r = roles(), ln = r.line ? L(r.line) : null, bt0 = bodyTop();
+  return { x0: FRAME_L, x1: FRAME_R, y0: bt0 + 2, y1: ln ? ln.y - 4 : z.bottom, tab: z.topCenter, notch: { x0: NOTCH_X0, y1: bt0 + NOTCH_H } };
 };
+var FRAME_L = 40, FRAME_R = 786, NOTCH_X0 = 684, NOTCH_H = 40;
 E.clampFrame = function (layer, f) {
   var lim = E.frameLimits(layer); if (!lim || !f) return f;
   var x0 = Math.max(lim.x0, f.x), x1 = Math.min(lim.x1, f.x + f.w);
   var top = lim.y0;
   if (lim.tab && x1 > TAB_L && x0 < TAB_R) top = lim.tab;   // l'onglet FAN MADE descend au centre
+  if (lim.notch && x1 > lim.notch.x0) top = Math.max(top, lim.notch.y1);   // point 80 : petit rectangle en haut à droite
   var y0 = Math.max(top, f.y), y1 = Math.min(lim.y1, f.y + f.h);
   if (x1 - x0 < 60) { if (f.x < lim.x0) x1 = x0 + 60; else x0 = x1 - 60; }
   if (y1 - y0 < 30) { if (f.y < top) y1 = y0 + 30; else y0 = y1 - 30; }
@@ -349,6 +354,7 @@ E.autoDescription = function (id, silent) {
     for (var i = 0; i < cands.length; i++) { if (M.above && cands[i] !== TOP) relayoutAuto(); if (cands[i]()) return true; }
     return false;
   }
+  var bH = aLayers.dragdropdiv0; if (bH) delete bH._hOff;   // point 79 : recalculé à chaque mise en page
   var placed = false, steps = descSteps(M, full, short);
   for (var k = 0; k < steps.length && !placed; k++) {
     var st = steps[k];
@@ -369,6 +375,7 @@ E.autoDescription = function (id, silent) {
     }
   }
   // (sinon on garde la plus petite version essayée : elle déborde le moins possible)
+  if (placed && (M.align === "left" || M.single) && !d._flow) centerBlock(d, id, z);
   followAsterisks();
   if (!silent) {
     if (!placed) toast("Pas assez de place : raccourcis la description ou réduis les icônes.");
@@ -378,6 +385,22 @@ E.autoDescription = function (id, silent) {
   d.role = "description";
   return placed;
 };
+// Point 79 (14 décembre) : versions « icônes à gauche, texte à droite » et « une seule ligne » : l'ensemble icônes + texte
+// est centré dans la zone grise (en hauteur et en largeur), ni collé en haut ni contre la ligne d'ambiance.
+function centerBlock(d, id, z) {
+  var b = aLayers.dragdropdiv0; if (!b) return;
+  var icons = bodyIconIds(), u = unionRect(icons), tb = E.textBounds(d);
+  if (!u) return;
+  var x0 = Math.min(u.x, tb.x), x1 = Math.max(u.x1, tb.x + tb.w), y0 = Math.min(u.y, tb.y), y1 = Math.max(u.y1, tb.y + tb.h);
+  var right = z.vp && y1 > z.vp.top ? Math.min(z.right, z.vp.left) : z.right;
+  var dy = Math.round((z.topCenter + z.bottom) / 2 - (y0 + y1) / 2), dx = Math.round((z.left + right) / 2 - (x0 + x1) / 2);
+  dy = Math.round(Math.max(z.topCenter - y0, Math.min(z.bottom - y1, dy))); dx = Math.round(Math.max(z.left - x0, Math.min(right - x1, dx)));
+  if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
+  var sx = d.x, sy = d.y;
+  b._hOff = { dx: dx, dy: dy }; relayoutAuto(); followAsterisks();
+  d.x = Math.round(sx + dx); d.y = Math.round(sy + dy);
+  if (!layoutViable(id)) { delete b._hOff; relayoutAuto(); followAsterisks(); d.x = sx; d.y = sy; }
+}
 // Session 2, points 76 et 81 (PRIORITÉ ABSOLUE) : une mise en page est « viable » quand toutes les icônes et tout le texte
 // restent dans la carte : icônes dans la zone grise (sous le bandeau FAN MADE, au-dessus du texte d'ambiance et de sa ligne,
 // jamais sous la pastille PV), description dans la même zone et sur aucune icône.
@@ -451,8 +474,10 @@ E.flavorInfo = function () {
   var fl = L(r.flavor), v = vpLayer(), w;
   if (fl._frame && E.frameRect(fl)) w = E.frameRect(fl).w;
   else if (v && vertical()) w = v.x + Math.round(v.width * 0.12) - 100;
-  else w = vertical() ? TEXT_W : Number(fl.width) || TEXT_W;
-  return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + (Number(fl.height) || FLAVOR_H) + "px " + (fl.font || "Pagella") };
+  // Point 83 : Prélude / corporation : la ligne est bien plus longue (toute la largeur utile de la carte).
+  else w = vertical() ? TEXT_W : (hzFam() === "corporation" ? 760 : 900);
+  var fh = !vertical() && fl._hzH0 ? fl._hzH0 : (Number(fl.height) || FLAVOR_H);
+  return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + fh + "px " + (fl.font || "Pagella") };
 };
 E.layoutFlavor = function () {
   var r = roles(); if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;

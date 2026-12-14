@@ -76,7 +76,7 @@ function wrapLines(layer) {
   setFont(layer);
   var fl0 = E.flowLines ? E.flowLines(layer) : null; if (fl0) return fl0.map(function (ln) { return ln.t; });
   var out = [];
-  String(layer.data == null ? "" : layer.data).split("\n").forEach(function (line) {
+  capsText(layer, layer.data).split("\n").forEach(function (line) {
     var spl = line.split(" ");
     while (spl.length) {
       var o = spl.shift();

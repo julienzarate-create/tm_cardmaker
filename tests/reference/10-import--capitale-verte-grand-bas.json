@@ -186,7 +186,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 982
+      "y": 981
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -196,7 +196,7 @@
       "color": "#000000",
       "data": "Idéalement située et dotée de toutes les installations, voici la vraie capitale de Mars",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -208,7 +208,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1007
+      "y": 1006
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

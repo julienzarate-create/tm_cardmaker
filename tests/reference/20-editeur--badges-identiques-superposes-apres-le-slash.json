@@ -161,7 +161,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 26,
+     "height": 27,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -438,6 +438,9 @@
    "entree": {
     "notes": [],
     "r": {
+     "cardRes": [
+      "science"
+     ],
      "cost": 10,
      "costId": "dragdropdiv2",
      "engine": null,

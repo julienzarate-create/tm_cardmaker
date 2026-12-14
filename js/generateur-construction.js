@@ -233,7 +233,8 @@ function build(f, opts) {
   opts = opts || {};
   var imp = !!opts.import;
   var report = [], tpl = TMImport.templateKey(f), Er = E();
-  Er.startPreset(presetFor(f, tpl));
+  // Point 90 : la carte construite (import, générateur) apporte ses propres M€ de départ : pas d'icône M€ ajoutée d'office.
+  Er._noStartMC = true; try { Er.startPreset(presetFor(f, tpl)); } finally { Er._noStartMC = false; }
   var r = Er.roles();
   var title = imp ? ((f.title && f.title.fr) || '') : ((f.title && (f.title.short || f.title.fr)) || '');
   if (title && r.title) Er.applyTitle(title);
