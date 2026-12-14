@@ -577,6 +577,11 @@ function pickAngles() {
   for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
   return out;
 }
+// Point 121 : une référence à un personnage, une créature ou une œuvre protégée devient une créature ORIGINALE détaillée.
+var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, une créature, une mascotte ou une œuvre de marque (ex. un Pokémon, un héros de dessin animé), ' +
+  'ne la nomme JAMAIS dans "prompt" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume, logo). ' +
+  'Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, ' +
+  'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor.';
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
   '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne reprends jamais le nom ni le texte d’une carte officielle de Terraforming Mars.',
@@ -589,6 +594,14 @@ var SYS = [
   'TEXTES D’AMBIANCE : style des cartes officielles, une phrase d’ambiance qui raconte le monde de la carte. Respecte la longueur demandée',
   '(nombre de caractères maximum donné dans la demande). Tons variés : sérieux, ironique, humoristique. Jamais de point final. Pas de guillemets autour du texte.',
   'Tiens compte de TOUT ce qui est déjà sur la carte (effets, titre, texte d’ambiance) pour rester cohérent.'
+].join(' ');
+// Point 122 : pour les idées d'images, aucune notion de « Terraforming Mars » : le décor et la palette suivent le SUJET.
+var SYS_IMG = [
+  'Tu aides un auteur de cartes de jeu de société à imaginer les illustrations de ses cartes, en français.',
+  'Le décor, la lumière et la palette suivent le SUJET de la carte (Terre, campagne, mer, ville, laboratoire, usine, espace, autre planète, intérieur…) :',
+  'une planète rouge ou un sol martien seulement si le sujet l’appelle vraiment, jamais par défaut.',
+  'Ne reprends jamais un nom de jeu, de marque, d’auteur ni d’artiste.',
+  REF_RULE_FR
 ].join(' ');
 var SCHEMAS = {
   t: { type: 'object', additionalProperties: false, required: ['titles'], properties: { titles: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'idea', 'angle', 'links', 'missing'], properties: { title: { type: 'string' }, idea: { type: 'string' }, angle: { type: 'string' }, links: { type: 'string' }, missing: { type: 'string' } } } } } },
@@ -645,7 +658,7 @@ function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return SYS; }, schema: function () { return SCHEMAS[kind]; },
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
     content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
@@ -709,10 +722,11 @@ function generate(kind, around, one) {
 }
 
 // ---------- Illustrations (OpenAI) ----------
-// 20 styles validés avec Julien (11 décembre 2026). Le 1er est toujours proposé ; les 3 autres sont tirés au sort,
-// en évitant ceux vus récemment. Les consignes ne citent jamais un jeu ni un artiste.
+// 20 styles validés avec Julien (11 décembre 2026), 17 de plus au point 124 (14 décembre). Le 1er est toujours proposé ;
+// les 3 autres sont tirés au sort, en évitant ceux vus récemment. Les consignes ne citent jamais un jeu, une marque ni un artiste.
+// Point 122 : « Charte officielle » = une vraie photographie réaliste, sans planète ni couleurs imposées.
 var STYLES = [
-  ['Charte officielle', 'photorealistic, like a real photograph taken on Mars or in a near-future space industry setting, natural light, rusty orange Martian palette, simple framing, cinematic realism'],
+  ['Charte officielle', 'realistic photograph, like a real photo, natural light, true-to-life colors, simple framing'],
   ['Space opera peint', 'epic space opera digital painting, vast scale, dramatic lighting, rich saturated colors'],
   ['SF rétro années 70', 'retro 1970s science fiction paperback cover painting, airbrushed, bold shapes, warm vintage colors'],
   ['Cyberpunk néons', 'cyberpunk digital art, neon lights, night, magenta and cyan glow, high contrast'],
@@ -727,11 +741,31 @@ var STYLES = [
   ['Manga / anime', 'anime style illustration, clean cel shading, expressive, vivid sky'],
   ['Animation 3D', '3D animated film still, soft global illumination, appealing stylized characters and props'],
   ['BD ligne claire', 'European clear-line comic style, uniform clean black outlines, flat colors, precise backgrounds'],
-  ['Icône flat design', 'flat design vector illustration, minimal geometric shapes, bold flat colors, centered symbol placed on a full-bleed colored background (Martian sky gradient, stylized dunes or planets) with a soft halo behind the symbol'],
+  ['Icône flat design', 'flat design vector illustration, minimal geometric shapes, bold flat colors, centered symbol placed on a full-bleed colored background (sky gradient or stylized landscape suited to the subject) with a soft halo behind the symbol'],
   ['Affiche rétro 50s', '1950s retro space-age propaganda poster, bold limited colors, heroic composition, screen-print texture'],
   ['Pixel art', 'detailed pixel art, 16-bit video game style, limited palette, crisp pixels'],
   ['Blueprint', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text'],
-  ['Gravure scientifique', 'antique scientific engraving plate, fine line etching, encyclopedia illustration, a detailed engraved landscape or scene fills the whole image on aged sepia paper']
+  ['Gravure scientifique', 'antique scientific engraving plate, fine line etching, encyclopedia illustration, a detailed engraved landscape or scene fills the whole image on aged sepia paper'],
+  // Point 124 : 17 styles de plus (plusieurs genres de manga), décrits sans aucun nom de jeu, de marque ni d'artiste.
+  ['Kawaii japonais', 'Japanese kawaii cartoon style, very cute round characters with big shiny eyes, soft pastel colors, clean outlines, cheerful mood'],
+  ['Anime aquarelle douce', 'soft watercolor anime style, hand-painted backgrounds, gentle light, delicate pastel washes, nostalgic peaceful mood'],
+  ['Chibi', 'chibi style, super-deformed characters with big heads and tiny bodies, playful poses, bright clean colors, cute and funny'],
+  ['Manga shonen dynamique', 'dynamic shonen manga action style, speed lines, bold ink outlines, energetic poses, dramatic perspective, vivid colors'],
+  ['Manga shojo', 'shojo manga style, romantic and luminous, sparkles and soft glows, elegant slender characters, flowers and light pastel tones'],
+  ['Manga seinen', 'seinen manga style, realistic proportions, detailed ink rendering, dark mature atmosphere, muted colors, cinematic framing'],
+  ['Dessin animé années 90', '1990s Western TV cartoon style, bold outlines, flat saturated colors, expressive exaggerated characters, painted cartoon backgrounds'],
+  ['Gouache carte à collectionner', 'trading card game gouache painting, rich opaque colors, dramatic creature or scene portrait, painterly detailed background'],
+  ['Fantasy peinte classique', 'classic painted fantasy illustration, rich oil and acrylic look, heroic composition, warm dramatic lighting, detailed scenery'],
+  ['Gouache livre pour enfants', 'children’s picture book gouache painting, matte opaque colors, simple charming shapes, warm cozy mood, painted background filling the whole image'],
+  ['Lavis d’encre et aquarelle', 'ink wash and watercolor travel sketchbook style, loose ink lines, transparent washes, paper texture, spontaneous on-location feel'],
+  ['Estampe japonaise', 'Japanese woodblock print style, flat color areas, fine carved outlines, wood grain texture, traditional composition with stylized waves, clouds or mountains'],
+  ['Photo macro', 'macro photography, extreme close-up of the subject, very shallow depth of field, creamy blurred background, crisp fine details'],
+  ['Photo documentaire animalier', 'wildlife documentary photograph, telephoto lens, natural habitat, natural light, candid moment, realistic textures'],
+  ['Diorama pâte à modeler', 'claymation stop-motion diorama, handmade modeling clay characters and props, visible fingerprints, miniature set, soft studio lighting'],
+  ['Papier découpé en couches', 'layered cut paper art, several paper layers with soft shadows between them, depth effect, clean shapes, gentle colors'],
+  ['Low poly 3D', 'low poly 3D render, faceted geometric shapes, flat shaded polygons, clean gradients, minimal stylized scene'],
+  ['Synthwave néon', 'synthwave retro-futuristic art, neon pink and cyan glow, sunset gradient, grid horizon, 1980s retro mood'],
+  ['Voxel / blocs cubiques', 'voxel art made of small cubic blocks, blocky cube-built characters and landscape, bright colors, isometric-friendly 3D look']
 ];
 var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
@@ -776,8 +810,10 @@ function imagesHtml() {
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>🖼️ Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
-      '<button class="del ref" data-gal-ref="' + esc(it.id) + '" title="Peaufiner dans l’Atelier d’images">✏️</button>' +
-      '<b>' + esc((STYLES[it.style] || ['?'])[0]) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') + '</div>';
+      '<b>' + esc((STYLES[it.style] || ['?'])[0]) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
+      // Point 125 : les mêmes boutons que les images du moment.
+      '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="Ouvrir cette image dans l’Atelier d’images : retouches, historique, aperçu du cadre">✏️ Peaufiner</button>' +
+      (lsGet(LS_OAI) ? '<br><button class="as-btn alt as-restyle" data-gal-var="' + esc(it.id) + '"' + (IMG.busy ? ' disabled' : '') + ' title="Même idée, 4 images vraiment différentes (autres scènes, autres cadrages) dans 4 autres styles">🎨 Variantes de cette idée' + coutImg(4, true) + '</button>' : '') + '</div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
 }
@@ -963,6 +999,7 @@ function wireImages(box) {
   box.querySelectorAll('[data-gal-ref]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-ref')).then(function (rec) { if (rec && window.TMAtelier) TMAtelier.open(rec); else if (!rec) wst('Image introuvable.', true); }); }; });
   var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
   box.querySelectorAll('[data-restyle]').forEach(function (b) { b.onclick = function () { restyle(IMG.items[Number(b.getAttribute('data-restyle'))]); }; });
+  box.querySelectorAll('[data-gal-var]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-var')).then(function (rec) { if (rec) restyle(rec); else wst('Image introuvable.', true); }); }; });
 }
 function artSize() {
   var t = E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
@@ -1031,7 +1068,7 @@ var ART_RULES = 'Card illustration, iconic: one clear main subject with a readab
   'through realistic objects, places and actions (not through symbols). ' +
   'Safe margins for cropping: keep the main subject and every key element (faces, heads, hands, key objects) inside the central area, with 15 to 20% of free background on EVERY edge (left, right, top and bottom); ' +
   'nothing important touches or comes near an edge; the outer band shows only background scenery (sky, ground, landscape) so the image can be cropped and zoomed freely. ' +
-  'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (Martian landscape, sky, gradient, lighting effect), ' +
+  'Full-bleed background: the whole image is filled edge to edge with a colored scene or textured background (landscape, sky, gradient, lighting effect) that suits the subject, ' +
   'never a plain white, empty or transparent background. No text, no letters, no numbers, no digits, no logo, no card frame, no border. ' +
   'No game icons or UI symbols, unless the description explicitly asks for one small discreet symbol.';
 // Point 14 : consigne commune des idées d'images (Claude).
@@ -1041,7 +1078,10 @@ function iconicRule(nb) {
     'Le titre et le texte d’ambiance donnent le thème, mais l’effet prime. Un seul sujet principal, une silhouette lisible en petit, pas de détails inutiles. Jamais de texte ni de chiffre dans l’image. ' +
     (nb > 1 ? 'Les icônes du jeu (symboles de ressources, de PV, de badges) ne sont pas interdites mais RARES : au plus UNE des ' + nb + ' idées en contient une, petite et discrète, jamais comme sujet principal ; les autres n’en ont aucune. '
       : 'En général aucune icône du jeu (symboles de ressources, de PV, de badges) ; si c’est vraiment utile, une seule, petite et discrète, jamais comme sujet principal. ') +
-    'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ';
+    'Cadrage : plan assez large, sujet principal au centre avec 15 à 20 % de marge vide sur chaque bord (on doit pouvoir recadrer sans couper une tête ou un objet clé), décor qui remplit toute l’image. ' +
+    // Point 122 : le décor et la palette suivent le sujet (ex. du bétail = une vache dans un pré sur Terre).
+    'Le DÉCOR et la PALETTE suivent le sujet de la carte (Terre, campagne, mer, ville, intérieur, espace, lune…) : la planète Mars et ses tons rouille seulement si le sujet l’appelle. ' +
+    REF_RULE_FR + ' ';
 }
 function ideas(ct, styles) {
   var nb = styles.length;
@@ -1062,7 +1102,31 @@ function ideas(ct, styles) {
 }
 // Point 84 : opts.transparent = PNG à fond transparent demandé à OpenAI (background « transparent ») ; si le modèle
 // refuse ce réglage, on redemande sans, puis le fond est retiré par détourage automatique (secours).
+// Point 121 : image refusée par le filtre de sécurité d'OpenAI (souvent une référence à un personnage de marque) :
+// message clair en français, et UNE seule relance par image, avec une description réécrite par Claude encore plus
+// éloignée de la référence (jamais de boucle).
+function isSafetyMsg(m) { return /safety|moderation|content[_ ]?policy|rejected|not allowed|inappropriate|violat/i.test(String(m || '')); }
+var SAFETY_FR = 'image refusée par le filtre de sécurité d’OpenAI (sans doute une référence trop proche d’un personnage ou d’une marque protégés)';
+function rewriteSafe(prompt) {
+  var txt = 'Le générateur d’images a REFUSÉ cette description (filtre de sécurité), sans doute parce qu’elle évoque un personnage, une créature ou une marque protégés : « ' + prompt + ' ». ' +
+    'Réécris-la pour qu’elle passe : garde le même sujet, le même décor, le même style et les mêmes consignes de cadrage, mais remplace toute référence par une créature ou un personnage ' +
+    'entièrement ORIGINAL décrit en détail (animal réel d’inspiration, morphologie, couleurs, yeux, oreilles, queue, attitude, effets), encore plus éloigné de la référence, ' +
+    'sans aucun nom propre ni signe distinctif. Donne exactement 1 idée : "fr" = l’idée en 6 à 12 mots en français, "prompt" = la description complète EN ANGLAIS.';
+  return callClaude('i', txt).then(function (o) {
+    var x = (o.j.ideas || [])[0]; if (!x || !x.prompt) throw new Error('pas de réécriture');
+    return String(x.prompt);
+  });
+}
 function drawOne(key, prompt, size, opts) {
+  return drawOne0(key, prompt, size, opts).catch(function (e) {
+    if (!(e && e.safety) || (opts && opts.noRetry)) throw e;
+    var o2 = {}; for (var k in (opts || {})) o2[k] = opts[k]; o2.noRetry = true;
+    if (typeof wst === 'function') wst('Image refusée par le filtre d’OpenAI : nouvel essai avec une description plus originale…');
+    return rewriteSafe(prompt).then(function (p2) { return drawOne0(key, p2, size, o2); }, function () { throw e; })
+      .catch(function (e2) { throw (e2 && e2.safety) ? new Error(SAFETY_FR + ', même après un nouvel essai : reformule l’idée') : e2; });
+  });
+}
+function drawOne0(key, prompt, size, opts) {
   var model = oaiModel(), q = oaiQuality(), tr = !!(opts && opts.transparent);
   function go(withQ) {
     var body = { model: model, prompt: prompt, n: 1, size: size || artSize() };
@@ -1081,6 +1145,8 @@ function drawOne(key, prompt, size, opts) {
       if (r.res.status === 401) m = 'clé OpenAI refusée';
       else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans ⚙️ Paramètres → Clés API)';
       else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
+      else if (isSafetyMsg(m) || (r.d && r.d.error && isSafetyMsg(r.d.error.code))) { var se = new Error(SAFETY_FR); se.safety = true; throw se; }
+      else m = 'OpenAI a refusé la demande (erreur ' + r.res.status + ' : ' + m + ')';
       throw new Error(m);
     }
     var d0 = (r.d.data || [])[0] || {};
@@ -1089,6 +1155,7 @@ function drawOne(key, prompt, size, opts) {
     if (!u) throw new Error('réponse sans image');
     return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
+    if (e && e.safety) throw e;
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
     throw new Error(m);
@@ -1301,6 +1368,6 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN };
+  priceOne: priceOne, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

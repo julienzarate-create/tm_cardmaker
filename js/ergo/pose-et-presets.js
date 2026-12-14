@@ -458,8 +458,11 @@ E.onSelect = function (id, layer) {
   if (layer && layer.type === "production") { prodPanel(id, layer); return; }
   if (layer && E.hzPanelButtons && E.hzPanelButtons(id, layer)) return;   // lot B : cadre EFFET / ACTION
   if (layer && E.hzAlphaSlider && E.hzAlphaSlider(id, layer)) return;     // lot B : opacité d'une image (fond à 10 %)
-  if (!layer || layer.type !== "text" || !vertical()) return;
-  var role = guessRole(layer), r = roles();
+  if (!layer || layer.type !== "text") return;
+  // Point 118 : Préludes et corporations : la « Tolérance d'évitement » existe aussi pour leurs textes.
+  var hzCard = !vertical() && !!hzFam();
+  if (!vertical() && !hzCard) return;
+  var role = layer.role || guessRole(layer), r = roles();
   if (id === r.description) role = "description";
   var div = document.createElement("div");
   div.id = "ergo-auto-btns";
@@ -492,7 +495,8 @@ E.onSelect = function (id, layer) {
     function step(k) {
       layer._evit = Math.max(EVIT_MIN, Math.min(EVIT_MAX, cur() + k * EVIT_STEP)); show();
       delete layer._flow;
-      if (layer._frame) fitFrame(layer, id);
+      if (hzCard) { if (layer._frame) fitFrame(layer, id); else E.hzLayoutAll(); }
+      else if (layer._frame) fitFrame(layer, id);
       else if (role === "description") E.autoDescription(id, true);
       else { try { E.layoutTopRows(); } catch (e) {} }
       drawProject(); saveToHistory();
@@ -517,6 +521,7 @@ E.onSelect = function (id, layer) {
       domParams.insertBefore(outer, domParams.firstChild);
     } else domParams.insertBefore(div, domParams.firstChild);
   }
+  if (hzCard) { if (withEvit) { div.appendChild(alignBtns()); put(); } return; }
   if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); put(); return; }
   var b = document.createElement("button");
   b.className = "btn btn-p"; b.style.flex = "1";

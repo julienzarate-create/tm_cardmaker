@@ -156,7 +156,7 @@ E.autoTemplate = function (upOnly) {
 };
 E.harmonize = function (delta) {
   try { fitAllGradients(); } catch (e) {}   // point 95 : le dégradé perso suit le format de la carte
-  if (!vertical()) { if (hzFam()) E.hzHarmonize(); else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
+  if (!vertical()) { if (hzFam()) { if (delta) E.hzHarmonize(); else E.hzHarmonizeClick(); } else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
   // icônes à leur taille officielle dans les zones du haut et du bas les plus petites possibles (illustration la plus grande).
@@ -230,6 +230,7 @@ E.harmonize = function (delta) {
 };
 // ◀ N/4 ▶ : quelques mises en page différentes, dans un ordre régulier (points 56, 185 ; point 39 après PR 43).
 E.harmoVersion = function (dir) {
+  if (!vertical() && hzFam()) { E.hzVersion(dir); return; }
   var b = aLayers.dragdropdiv0; if (!b || !vertical()) return;
   // Point 39 (après PR 43) : ordre régulier 1, 2, 3, 4 dans les deux sens, retour au début après la dernière
   // (plus de version sautée quand elle donne la même carte : l'ordre restait irrégulier).
@@ -243,6 +244,7 @@ E.harmoVersion = function (dir) {
 function updateHarmoLabel() {
   updateMagnetBtn();
   var lab = $("harmo-ver"); if (!lab) return;
+  if (!vertical() && hzFam()) { lab.textContent = E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
   lab.textContent = hmIndex() + "/" + HM_N; lab.title = "Version de mise en page : " + hm().n;
 }
 E.updateHarmoLabel = updateHarmoLabel;
@@ -346,8 +348,8 @@ function updateSidebarForTemplate() {
   var i = idxOf("misc", "corp_tag_holder"), el = i >= 0 ? $("image" + i) : null;
   if (el) el.style.display = vertical() ? "none" : "";
   var hb = $("harmo-bar"); if (hb) hb.style.display = (vertical() || hzFam()) && Object.keys(aLayers).length > 1 ? "flex" : "none";
-  // Lot B : les versions de mise en page ne concernent que les cartes verticales.
-  ["harmo-prev", "harmo-ver", "harmo-next"].forEach(function (k) { var x = $(k); if (x) x.style.display = vertical() ? "" : "none"; });
+  // Point 120 : ◀ N/4 ▶ aussi sur les Préludes et corporations (variantes de disposition).
+  ["harmo-prev", "harmo-ver", "harmo-next"].forEach(function (k) { var x = $(k); if (x) x.style.display = vertical() || hzFam() ? "" : "none"; });
 }
 E.updateSidebarForTemplate = updateSidebarForTemplate;
 

@@ -339,6 +339,29 @@ const S = [
     for (let k = 0; k < 5; k++) { TMErgo.harmoVersion(1); v.push(TMErgo.hmIndex()); }
     for (let k = 0; k < 5; k++) { TMErgo.harmoVersion(-1); v.push(TMErgo.hmIndex()); }
     return { versions: v, nombre: TMErgo.hmCount };
+  } },
+  // Point 116 : « y compris celui-ci » devient « y compris ces deux-là » quand deux badges de la carte comptent.
+  { nom: 'y-compris-ces-deux-la', page: async () => {
+    const out = {};
+    for (const n of [1, 2, 3]) {
+      await T.demarrer('green_normal');
+      for (let k = 0; k < n; k++) T.clic('tags/power');
+      T.deselectionner(); T.deposer('misc/megacredit', 300, 800); T.deposer('misc/bar', 380, 800); T.deposer('tags/power', 450, 800);
+      out[n] = T.textes().description;
+    }
+    return out;
+  } },
+  // Point 120 : « Harmoniser » d'un Prélude ou d'une corporation : chaque nouveau clic sans changement = variante suivante.
+  { nom: 'variantes-harmoniser-horizontales', page: async () => {
+    const out = {};
+    for (const tpl of ['prelude', 'corporation']) {
+      await T.demarrer(tpl);
+      T.clic('resources/plant'); T.clic('resources/steel'); T.deselectionner();
+      const v = [];
+      for (let k = 0; k < 5; k++) { TMErgo.harmonize(0); v.push([TMErgo.hzModeIndex(), T.calques().filter(c => c.calque && c.calque.element === 'resources/plant').map(c => [c.calque.x, c.calque.y])[0]]); }
+      out[tpl] = v;
+    }
+    return out;
   } }
 ];
 
