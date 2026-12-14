@@ -133,24 +133,6 @@ const S = [
     out.description = T.textes();
     return out;
   } },
-  // Point 158 : « 🔎 Relecture automatique » (règles locales, sans IA) : remarques, correction proposée, l'utilisateur décide.
-  { nom: 'relecture-automatique', page: async function () {
-    await T.demarrer('green_normal', { vp: true }); T.clic('resources/plant'); T.deselectionner();
-    TMErgo.applyTitle('Évènement de la grande vapeur souterraine');
-    var ro = TMErgo.roles(); aLayers[ro.description].data = 'Gagner 3 megacrédits et augmente ta production d energie de 1.'; drawProject();
-    var out = {};
-    out.bouton = (document.getElementById('harmo-relecture') || {}).textContent || null;
-    document.getElementById('harmo-relecture').click(); await T.pause(100);
-    out.fenetre = Array.prototype.map.call(document.querySelectorAll('#relecture-win .rl-item'), function (e) { return e.innerText.replace(/\s+/g, ' ').trim(); });
-    document.querySelector('#relecture-win [data-rl-ok]').click(); await T.pause(100);
-    out.apresUneCorrection = aLayers[ro.description].data;
-    document.getElementById('rl-tout').click(); await T.pause(100);
-    out.apresToutCorriger = { titre: aLayers[ro.title].data, description: aLayers[ro.description].data };
-    out.fenetreFinale = Array.prototype.map.call(document.querySelectorAll('#relecture-win .rl-item, #relecture-win .rl-rien'), function (e) { return e.innerText.replace(/\s+/g, ' ').trim(); });
-    document.getElementById('rl-fermer').click();
-    out.fermee = !document.getElementById('relecture-win');
-    return out;
-  } },
 ];
 
 const editeur = require('./20-editeur.js');

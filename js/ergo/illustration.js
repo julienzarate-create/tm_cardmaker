@@ -124,7 +124,15 @@ E.useArtCanvas = function (c, name) {
 E.artFromFile = artFromFile;
 (function () {
   var c = $("cmcanvas"); if (!c) return;
-  function fichiers(e) { var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, "Files") >= 0; }
+  // Point 160 (14 décembre) : un glisser parti du SITE (icône de la colonne de gauche, ligne de calque…) peut porter
+  // « Files » chez certains navigateurs (image glissée) : il n'est jamais pris pour une image de l'ordinateur.
+  var interne = false;
+  document.addEventListener("dragstart", function () { interne = true; }, true);
+  document.addEventListener("dragend", function () { interne = false; allume(false); }, true);
+  function fichiers(e) {
+    if (interne || window._sbDragIdx != null || window._sbDragType) return false;
+    var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, "Files") >= 0;
+  }
   function allume(v) { if (_artDropOn === v) return; _artDropOn = v; drawProject(); }
   c.addEventListener("dragover", function (e) {
     if (!fichiers(e) || !cardOpen()) return;

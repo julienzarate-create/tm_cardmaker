@@ -252,7 +252,9 @@ function smParts(l, h) {
     var xs0 = (src(l) === "card" ? h * 0.8 : h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
     parts.push({ k: "txt", s: sm.x.replace("-", "−"), x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
-  } else if (n >= 4 || (l._inVP && n > 1)) {
+  } else if (n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l))) {
+    // Point 159 (14 décembre) : des CARTES EN MAIN après le « / » s'écrivent toujours « 3 [carte] » (chiffre + UNE carte),
+    // jamais 3 mini-cartes illisibles. Badges et ressources gardent leurs icônes répétées de 1 à 3.
     // Cartes officielles : hauteur du chiffre = 50 % de la hauteur d'une icône carrée (police 0,7 × icône) ;
     // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
@@ -281,6 +283,8 @@ function smParts(l, h) {
   var mr = x; parts.forEach(function (p) { if (p.k === "sub" || p.k === "pad") mr = Math.max(mr, p.x + p.w); });
   return { w: mr, parts: parts };
 }
+// Point 159 : icône « carte en main » (ressource Carte du catalogue).
+function cardInHand(l) { return !!l && cat(l) === "resources" && src(l) === "card"; }
 function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
 function needsSmartDraw(l) {
   if (!l || !l._sm) return false;

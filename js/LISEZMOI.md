@@ -45,13 +45,13 @@ l'ordre de ce tableau.
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
 | `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, cadrage en direct (glisser, zoomer), « Remplir les zones vides », retouche par zone, variation, référence de style, remix, un seul bouton « Générer » (1, 2 ou 4 images), styles en vignettes cochables, « Améliorer la résolution » (IA d’agrandissement ESRGAN chargée à la demande depuis jsDelivr, avant / après), historique, logos gardés ; utilise `TMAssist.img` |
-| `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), qui dit s'il est d'accord avec l'« Avis Claude » quand il existe |
+| `icone-proposee.js` | 🔣 section « Iconographie » des deux avis (cohérence icônes ↔ texte, proposition) et « Proposer une solution » : icône dessinée par OpenAI sur fond transparent, « Poser sur la carte » (calque image déplaçable), « Autre icône » |
+| `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
 | `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CardB07_Titre`), numéro suivant, option ⚙️ « Dossiers d’arrivée automatiques » (« Enregistrer les deux ») |
-| `relecture.js` | 🔎 « Relecture automatique » (barre d’Harmoniser) : règles locales sans IA (orthographe courante, vocabulaire officiel, point final, longueur du titre, formulation des effets), corrections proposées dans une petite fenêtre déplaçable |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `numerotation.js` et `relecture.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMNum`, `TMRelecture`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `icone-proposee.js` et `numerotation.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMIcone`, `TMNum`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
