@@ -158,7 +158,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'explanation', 'expert', 'composition', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'explanation', 'expert', 'composition', 'iconography', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -187,6 +187,8 @@ function buildSchema() {
       composition: { type: 'object', additionalProperties: false, required: ['style', 'originality', 'interest', 'add', 'remove', 'unique'],
         properties: { style: { type: 'string', enum: ['atypique', 'originale', 'classique', 'banale'] }, originality: { type: 'string' }, interest: { type: 'string' },
           add: { type: 'string' }, remove: { type: 'string' }, unique: { type: 'string' } } },
+      // Point 163 (14 décembre) : avis sur l'iconographie (cohérence icônes ↔ texte de description), js/icone-proposee.js.
+      iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
@@ -272,6 +274,8 @@ function buildSystemPrompt() {
     '"composition.style" : la carte est-elle atypique, originale, classique ou banale (une seule valeur). "originality" : ce qui est neuf ou déjà vu (dis à quelle carte officielle elle ressemble si c’est le cas). "interest" : est-elle intéressante à jouer (choix, tension, combos) ?',
     '"composition.add" : ce qu’on pourrait AJOUTER pour qu’elle colle mieux à son thème ou soit plus intéressante (ex. une carte « Rongeurs » qui parle d’animaux pourrait accueillir des ressources Animal : la ressource existe dans le jeu ; un badge qui va avec le thème). "remove" : ce qui est en trop ou incohérent. Vide si rien.',
     '"composition.unique" : pour les effets uniques que le barème ne sait pas chiffrer (effet inventé, règle nouvelle), explique comment ils s’intègrent au jeu, avec quelles cartes ou stratégies, et leur impact réel sur une partie. Vide s’il n’y en a pas.',
+    '',
+    window.TMIcone ? TMIcone.consigne() : '',
     '',
     '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
@@ -543,6 +547,7 @@ function sanitize(r) {
       return { style: ['atypique', 'originale', 'classique', 'banale'].indexOf(x.style) >= 0 ? x.style : '', originality: String(x.originality || ''), interest: String(x.interest || ''),
         add: String(x.add || ''), remove: String(x.remove || ''), unique: String(x.unique || '') };
     })(r.composition),
+    iconography: window.TMIcone ? TMIcone.nettoyer(r.iconography) : {},
     proposals: (Array.isArray(r.proposals) ? r.proposals : []).slice(0, 3).map(function (p) {
       p = p || {};
       var a = p.action && typeof p.action === 'object' ? p.action : {};
@@ -1102,6 +1107,7 @@ function renderResult(r, c, keepScroll) {
   if (idea) h.push('<div class="eq-sec"><div class="eq-lab">💡 Idées pour la carte</div>' + idea + '</div>');
   if (cp.unique) h.push('<div class="eq-sec"><div class="eq-lab">✨ Effets uniques : place dans le jeu</div>' + para(cp.unique) + '</div>');
   if (r.engine && r.engine.reasoning) h.push('<div class="eq-sec"><div class="eq-lab">⚙️ Action ou effet</div>' + para(r.engine.reasoning) + '</div>');
+  if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'claude'));
   h.push('</div>');
   // Propositions : on en coche une ou plusieurs, la carte change tout de suite (image à gauche) ; décocher annule.
   if (r.proposals.length) {
@@ -1123,6 +1129,7 @@ function renderResult(r, c, keepScroll) {
   if (!st.fromCurrent) h.push('<details class="eq-sec"><summary class="eq-lab">Calcul du barème pour cette image</summary>' + panelHtml(r, c, {}) + '</details>');
 
   box.innerHTML = h.join('');
+  if (window.TMIcone) TMIcone.brancher(box);
   if (!keepScroll) showPreview(); else box.scrollTop = sc;
   // Réglages du calcul (image analysée seulement) : utilisations, badges comptés.
   box.querySelectorAll('[data-eqs]').forEach(function (b) {
@@ -1223,19 +1230,6 @@ function startBackground() {
   analyzeCurrentCard();
 }
 function cancelAnalysis() { if (st.abort) st.abort.abort(); }
-// Point 141 : texte de l'avis de Claude (dernière analyse de la carte en cours), transmis à ChatGPT pour qu'il dise s'il
-// est d'accord. Vide s'il n'y a pas d'avis de Claude sur cette carte.
-function claudeSummary() {
-  var r = st.result; if (!r || !st.fromCurrent) return '';
-  var x = r.expert || {}, out = [];
-  if (r.explanation) out.push('Jugement : ' + r.explanation);
-  if (x.siteOpinion) out.push('Avis sur le résultat du site : ' + x.siteOpinion);
-  if (x.timing) out.push('Quand la jouer : ' + x.timing);
-  if (x.strong) out.push('Très forte quand : ' + x.strong);
-  if (x.weak) out.push('Faible quand : ' + x.weak);
-  (r.proposals || []).forEach(function (p, i) { out.push('Proposition ' + (i + 1) + ' : ' + (p.label || '') + (p.why ? ' (' + p.why + ')' : '') + (p.newCost != null ? ' → coût ' + p.newCost + ' M€' : '')); });
-  return out.join('\n');
-}
 function bgState() { return { busy: st.busy, has: !!st.result && st.fromCurrent, stale: isStale(), error: st.error || null, when: st.when }; }
 
 // ---------- Câblage ----------
@@ -1260,6 +1254,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, claudeSummary: claudeSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

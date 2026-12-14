@@ -1,6 +1,14 @@
 {
  "erreursJs": [],
  "resultat": {
+  "apresDessin": [
+   "🔣 Iconographie À améliorer",
+   "La plante seule ne dit pas qu’elle pousse chaque génération.",
+   "Pour ce texte, je ferais plutôt : Mettre la plante dans une boîte de production.",
+   "Icône à créer : Une pousse dans une serre",
+   "📌 Poser sur la carte",
+   "🔄 Autre icône ≈ 0,020 $"
+  ],
   "boutons": [
    "📋 Revoir l’avis Claude",
    "🔄 Nouveau≈ 0,081 $"
@@ -9,8 +17,6 @@
    "Plante test",
    "Classique",
    "Je la prendrais souvent.",
-   "Avec Claude : je suis en partie d’accord.",
-   "Claude a raison sur le prix, mais il oublie les combos plantes.",
    "🧮 Mon avis sur le résultat du site",
    "D’accord avec le site, proche de Lichen.",
    "🏆 En partie (regard de joueur expert)",
@@ -23,10 +29,23 @@
    "Intérêt : Plate.",
    "💡 Idées pour la carte",
    "À ajouter : Un badge Plante.",
+   "🔣 Iconographie À améliorer",
+   "La plante seule ne dit pas qu’elle pousse chaque génération.",
+   "Pour ce texte, je ferais plutôt : Mettre la plante dans une boîte de production.",
+   "Icône à créer : Une pousse dans une serre",
+   "🖌️ Proposer une solution ≈ 0,020 $",
    "Propositions",
    "Ajouter un badge Plante",
    "Pour les combos.",
    "Idée à faire à la main."
+  ],
+  "posee": [
+   "userFile",
+   "icône proposée",
+   353,
+   683,
+   120,
+   120
   ],
   "requetes": [
    {
@@ -34,7 +53,7 @@
     "corps": {
      "messages": [
       {
-       "content": "Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).\nUn créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien.\nTon avis doit être le tien : ne recopie pas celui de Claude, cherche ce qu’il n’a pas vu (situations de jeu réelles, combos, abus, comparaison avec des cartes officielles, plaisir de jeu). Ne refais pas le calcul du barème ligne par ligne.\nClaude (un autre analyste) a déjà donné son avis, ci-dessous. Dis si tu es « d’accord », « pas d’accord » ou « en partie d’accord » avec lui (champ accordClaude) et pourquoi en 2 ou 3 phrases (pourquoiAccord).\nChamps (en français, 1 à 4 phrases chacun, vide s’il n’y a rien à dire) :\n\"name\" : le nom de la carte tel qu’écrit dessus. \"style\" : atypique, originale, classique ou banale.\n\"explanation\" : ton verdict de joueur en 2 ou 3 phrases (je la prends souvent, parfois, jamais ; trop forte, juste, trop faible).\n\"siteOpinion\" : le RÉSULTAT DU SITE est donné avec la carte (ex. « équilibrée, écart +1 M€ ») : es-tu d’accord ? Compare avec 1 ou 2 cartes officielles proches (nom français si tu le connais, sinon anglais).\n\"timing\" : quand je la joue (génération, situation) et ce qui me la fait garder ou défausser au draft. \"strong\" : quand elle est très forte (combos avec des cartes ou corporations OFFICIELLES nommées). \"weak\" : quand elle est faible ou injouable. \"risks\" : comment un joueur malin pourrait en abuser, ou ce qui peut mal tourner. \"variance\" : stable ou forte variance, avec le meilleur et le pire cas.\n\"originality\" : est-elle originale ou déjà vue. \"interest\" : est-elle amusante à jouer (choix, tension, moment fort) ou plate.\n\"add\" : ce que j’ajouterais. \"remove\" : ce que j’enlèverais. \"unique\" : si un effet n’existe sur aucune carte officielle, sa place dans le jeu ; sinon vide. \"engine\" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte ; sinon vide.\n\"proposals\" : 1 à 3 changements concrets que je ferais (label = le changement en quelques mots, why = pourquoi).\nRègles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.\n\nAVIS DE CLAUDE :\nJugement : Carte proche de la valeur attendue.\nProposition 1 : Baisser le coût (Un peu chère) → coût 19 M€",
+       "content": "Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).\nUn créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien.\nTon avis est le tien, de joueur : situations de jeu réelles, combos, abus, comparaison avec des cartes officielles, plaisir de jeu. Ne refais pas le calcul du barème ligne par ligne.\nChamps (en français, 1 à 4 phrases chacun, vide s’il n’y a rien à dire) :\n\"name\" : le nom de la carte tel qu’écrit dessus. \"style\" : atypique, originale, classique ou banale.\n\"explanation\" : ton verdict de joueur en 2 ou 3 phrases (je la prends souvent, parfois, jamais ; trop forte, juste, trop faible).\n\"siteOpinion\" : le RÉSULTAT DU SITE est donné avec la carte (ex. « équilibrée, écart +1 M€ ») : es-tu d’accord ? Compare avec 1 ou 2 cartes officielles proches (nom français si tu le connais, sinon anglais).\n\"timing\" : quand je la joue (génération, situation) et ce qui me la fait garder ou défausser au draft. \"strong\" : quand elle est très forte (combos avec des cartes ou corporations OFFICIELLES nommées). \"weak\" : quand elle est faible ou injouable. \"risks\" : comment un joueur malin pourrait en abuser, ou ce qui peut mal tourner. \"variance\" : stable ou forte variance, avec le meilleur et le pire cas.\n\"originality\" : est-elle originale ou déjà vue. \"interest\" : est-elle amusante à jouer (choix, tension, moment fort) ou plate.\n\"add\" : ce que j’ajouterais. \"remove\" : ce que j’enlèverais. \"unique\" : si un effet n’existe sur aucune carte officielle, sa place dans le jeu ; sinon vide. \"engine\" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte ; sinon vide.\n\"proposals\" : 1 à 3 changements concrets que je ferais (label = le changement en quelques mots, why = pourquoi).\nICONOGRAPHIE (\"iconography\") : regarde les icônes de la carte et le texte de description (la phrase entre parenthèses dans la zone grise).\nLes icônes disent-elles bien la même chose que le texte, comme sur les cartes officielles ? Sois attentif surtout à une iconographie nouvelle ou atypique (effet inventé, symbole détourné, icône ambiguë ou qui manque).\n\"iconography.verdict\" : « cohérente », « à améliorer » ou « rien à dire » (carte sans icône à juger).\n\"iconography.avis\" : 1 à 3 phrases sur ce qui est clair ou ambigu entre les icônes et le texte. Vide si rien.\n\"iconography.proposition\" : « Pour ce texte, je ferais plutôt ça » : quelles icônes poser et dans quel ordre (avec les icônes officielles existantes si possible). Vide si c’est déjà bien.\n\"iconography.icone\" : si une icône NOUVELLE serait utile (aucune icône officielle ne dit cet effet), décris-la en quelques mots en français ; sinon vide (une seule icône).\n\"iconography.dessin\" : si \"icone\" est rempli, la description EN ANGLAIS pour la dessiner : un seul symbole simple dans le style des icônes du jeu (ressource ou badge), formes nettes, lisible en tout petit, sans texte ni chiffre, design original (aucun personnage, logo ou marque existants) ; sinon vide.\nRègles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.",
        "role": "system"
       },
       {
@@ -60,15 +79,6 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "accordClaude": {
-          "enum": [
-           "d’accord",
-           "pas d’accord",
-           "en partie d’accord",
-           "sans avis de Claude"
-          ],
-          "type": "string"
-         },
          "add": {
           "type": "string"
          },
@@ -78,6 +88,39 @@
          "explanation": {
           "type": "string"
          },
+         "iconography": {
+          "additionalProperties": false,
+          "properties": {
+           "avis": {
+            "type": "string"
+           },
+           "dessin": {
+            "type": "string"
+           },
+           "icone": {
+            "type": "string"
+           },
+           "proposition": {
+            "type": "string"
+           },
+           "verdict": {
+            "enum": [
+             "cohérente",
+             "à améliorer",
+             "rien à dire"
+            ],
+            "type": "string"
+           }
+          },
+          "required": [
+           "verdict",
+           "avis",
+           "proposition",
+           "icone",
+           "dessin"
+          ],
+          "type": "object"
+         },
          "interest": {
           "type": "string"
          },
@@ -85,9 +128,6 @@
           "type": "string"
          },
          "originality": {
-          "type": "string"
-         },
-         "pourquoiAccord": {
           "type": "string"
          },
          "proposals": {
@@ -144,8 +184,6 @@
          }
         },
         "required": [
-         "accordClaude",
-         "pourquoiAccord",
          "name",
          "style",
          "explanation",
@@ -161,6 +199,7 @@
          "remove",
          "unique",
          "engine",
+         "iconography",
          "proposals"
         ],
         "type": "object"
@@ -169,6 +208,23 @@
       },
       "type": "json_schema"
      }
+    },
+    "entetes": {
+     "authorization": "Bearer cle-de-test-openai",
+     "content-type": "application/json"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.openai.com/v1/images/generations",
+    "corps": {
+     "background": "transparent",
+     "model": "gpt-image-2.6-flare",
+     "n": 1,
+     "output_format": "png",
+     "prompt": "Small board game icon for a fan-made card of a science-fiction terraforming board game: a small sprout inside a glass greenhouse dome. One single bold symbol, centred, simple clean shapes, thick dark outline, flat vivid colors with light shading, readable at a very small size like resource and tag icons of board games. Original design: no existing character, mascot, logo or brand. No text, no letters, no numbers, no frame, no card. Transparent background: only the icon itself, isolated, no background color, no backdrop, no shadow on a surface. Small empty margin around it.",
+     "quality": "medium",
+     "size": "1024x1024"
     },
     "entetes": {
      "authorization": "Bearer cle-de-test-openai",

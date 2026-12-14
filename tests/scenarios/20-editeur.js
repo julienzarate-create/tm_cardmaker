@@ -277,6 +277,16 @@ const S = [
     TMErgo.setTagMode('top');
     return T.etat();
   } },
+  // Point 159 (14 décembre) : « 1 M€ / 3 cartes en main » = « 3 » + UNE seule carte ; les badges restent répétés.
+  { nom: 'cartes-en-main-apres-le-slash', page: async () => {
+    // Carte « Orbithèque » : production de 1 M€ / 3 cartes en main, dans une boîte de production.
+    await T.demarrer('green_normal');
+    const b = T.deposerBoite('production', 413, 760); T.dansBoite(b, 'misc/megacredit'); await T.pause(100);
+    T.selectionner(b); T.clic('misc/bar'); await T.pause(200);
+    const k = T.clic('resources/card'); await T.pause(200); TMErgo.changeN(k, 1); TMErgo.changeN(k, 1); await T.pause(200);
+    T.deselectionner();
+    return T.etat();
+  } },
   { nom: 'ressource-standard-et-cartes-en-main', page: async () => {
     // Session 8, points 250 et 255 : « Ressource standard » (rond à 6 couleurs sur le coin), dans le corps et dans une
     // boîte de production ; prérequis « Nécessite 10 cartes en main ».
@@ -379,6 +389,32 @@ const S = [
     const nbIllustrations = Object.values(aLayers).filter(l => l.filename === 'illustration déposée').length;
     T.deselectionner();
     return { depose, zoome, colle, nbIllustrations, fin: await T.etat() };
+  } },
+  // Point 160 (14 décembre) : une icône glissée depuis la colonne de gauche n'est jamais prise pour une image de
+  // l'ordinateur (même si le navigateur dit « Files ») : pas de zone bleue, pas d'illustration ; un vrai fichier, si.
+  { nom: 'glisser-icone-pas-illustration', page: async () => {
+    function fichier() {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64; c.getContext('2d').fillRect(0, 0, 64, 64);
+      return new Promise(r => c.toBlob(b => r(new File([b], 'icone.png', { type: 'image/png' })), 'image/png'));
+    }
+    await T.demarrer('green_normal');
+    const dt = new DataTransfer(); dt.items.add(await fichier());
+    const cv = document.getElementById('cmcanvas'), r = cv.getBoundingClientRect(), pos = { clientX: r.left + 200, clientY: r.top + 300 };
+    const icone = document.getElementById('image' + T.idx('resources/plant'));
+    icone.dispatchEvent(new DragEvent('dragstart', Object.assign({ bubbles: true, cancelable: true, dataTransfer: dt }, pos)));
+    const ov = new DragEvent('dragover', Object.assign({ bubbles: true, cancelable: true, dataTransfer: dt }, pos)); cv.dispatchEvent(ov);
+    const zoneBleueSite = window._artDropOn;
+    cv.dispatchEvent(new DragEvent('drop', Object.assign({ bubbles: true, cancelable: true, dataTransfer: dt }, pos)));
+    icone.dispatchEvent(new DragEvent('dragend', Object.assign({ bubbles: true, dataTransfer: dt }, pos)));
+    await T.pause(300);
+    const illusSite = Object.values(aLayers).filter(l => l.filename === 'illustration déposée').length;
+    // Le même fichier venant de l'ordinateur (aucun glisser parti du site) devient l'illustration.
+    const dt2 = new DataTransfer(); dt2.items.add(await fichier());
+    cv.dispatchEvent(new DragEvent('dragover', Object.assign({ bubbles: true, cancelable: true, dataTransfer: dt2 }, pos)));
+    cv.dispatchEvent(new DragEvent('drop', Object.assign({ bubbles: true, cancelable: true, dataTransfer: dt2 }, pos)));
+    for (let i = 0; i < 200 && !Object.values(aLayers).some(l => l.filename === 'illustration déposée'); i++) await T.pause(10);
+    const illusOrdi = Object.values(aLayers).filter(l => l.filename === 'illustration déposée').length;
+    return { zoneBleueSite, illusSite, illusOrdi };
   } },
   { nom: 'variantes-harmoniser-horizontales', page: async () => {
     const out = {};
