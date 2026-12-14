@@ -219,6 +219,57 @@ module.exports = [
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     return { requetes, gauche, boutonNouvelle, opposeeBloquee, bouton, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
+  // Point 142 (14 décembre) : cadrage en direct, « Remplir les zones vides » (édition avec masque), retouche par zone,
+  // variation, remix ; un seul bouton « Générer » (1, 2 ou 4 images) ; le cadrage est gardé sur la carte.
+  { nom: 'atelier-images-cadrage-zones-variations', image: true, noeud: async (page) => {
+    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 450; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#2f7d4f'; x.fillRect(0, 0, 450, 300); x.fillStyle = '#f2c14e'; x.fillRect(150, 80, 150, 140); return c.toDataURL('image/png').split(',')[1]; });
+    const requetes = await fausseApi(page, [{ body: { data: [{ b64_json: png }] } }]);
+    await page.evaluate(async (png) => {
+      localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
+      await T.demarrer('green_normal'); T.clic('resources/plant');
+      TMAtelier.open({ url: 'data:image/png;base64,' + png, fr: 'Serre géante', prompt: 'A giant greenhouse. Art style: x', style: 0 });
+    }, png);
+    await visible(page, '#atl-overlay .modal');
+    // Dézoom (zones vides), puis « Remplir les zones vides ».
+    await page.click('#atl-zm'); await page.click('#atl-zm'); await page.click('#atl-zm');
+    const zoom = await texte(page, '#atl-zv');
+    await page.click('#atl-fill'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    // Vue « Image seule », zone tracée à la souris, « Enlever l'élément ».
+    await page.click('[data-vue="image"]'); await page.click('#atl-zsel'); await page.waitForTimeout(100);
+    const b = await page.evaluate(() => { const r = document.getElementById('atl-canvas').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+    await page.mouse.move(b.x + b.w * 0.3, b.y + b.h * 0.3); await page.mouse.down(); await page.mouse.move(b.x + b.w * 0.6, b.y + b.h * 0.6, { steps: 4 }); await page.mouse.up();
+    await page.click('[data-zact="enlever"]');
+    const boutonZone = await texte(page, '#atl-go-bar');
+    await page.click('#atl-go'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    // Variation forte, 2 images.
+    await page.click('[data-vari="forte"]'); await page.click('[data-nb="2"]');
+    const boutonVariation = await texte(page, '#atl-go-bar');
+    await page.click('#atl-go'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    // Remix (prioritaire sur la variation), 1 image.
+    await page.click('[data-vari=""]'); await page.click('[data-nb="1"]'); await page.fill('#atl-remix', 'une serre à la place du dôme');
+    const boutonRemix = await texte(page, '#atl-go-bar');
+    await page.click('#atl-go'); await page.waitForFunction(() => TMAtelier.state.hist.length === 6 && !TMAtelier.state.busy, null, { timeout: 8000 });
+    // Cadrage gardé sur la carte.
+    await page.click('[data-vue="carte"]'); await page.click('#atl-zp'); await page.waitForTimeout(100);
+    await page.click('#atl-use'); await page.waitForTimeout(600);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    return { requetes, zoom, boutonZone, boutonVariation, boutonRemix, historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), etat: await page.evaluate(() => T.etat()) };
+  } },
+  // Point 141 (14 décembre) : « Avis ChatGPT » (joueur pro à la table), qui reçoit l'avis de Claude s'il existe.
+  { nom: 'avis-chatgpt', noeud: async (page) => {
+    const avis = { accordClaude: 'en partie d’accord', pourquoiAccord: 'Claude a raison sur le prix, mais il oublie les combos plantes.', verdict: 'Je la prendrais souvent.', quand: 'Génération 1 à 3.', combos: 'Écoline.', abus: '', comparaisons: [{ carte: 'Lichen', pourquoi: 'proche mais moins chère' }], plaisir: 'Plate.', conseil: 'Ajouter un badge Plante.' };
+    const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }]);
+    await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('bal'); });
+    await page.waitForTimeout(900);
+    await page.click('#as-deep'); await page.waitForFunction(() => document.getElementById('as-deep-see') && /Revoir/.test(document.getElementById('as-deep-see').textContent), null, { timeout: 8000 });
+    await page.evaluate(() => document.getElementById('eq-overlay').classList.add('hidden'));
+    await page.waitForTimeout(900);
+    await page.click('#as-gpt'); await visible(page, '#gpt-overlay .modal'); await page.waitForTimeout(200);
+    const fenetre = await texte(page, '#gpt-body');
+    await page.click('#gpt-close'); await page.waitForTimeout(900);
+    const boutons = await texte(page, '#as-bal .as-deep-row');
+    return { requetes: requetes.slice(1), fenetre, boutons };
+  } },
   // Points 84, 86, 87, 89 et 93 (14 décembre) : Créateur de logo (fond transparent demandé à OpenAI, détourage de secours,
   // seul texte = le nom), « ✏️ Peaufiner » qui ouvre l'Atelier en mode logo, demande au graphiste, version précédente.
   { nom: 'createur-de-logo-et-atelier', image: true, noeud: async (page) => {

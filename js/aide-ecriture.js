@@ -98,7 +98,7 @@ function tick() {
   if (document.hidden || bal.dragging) return;
   var inp;
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
-  var bg = TB().bgState ? JSON.stringify(TB().bgState()) : '';
+  var bg = (TB().bgState ? JSON.stringify(TB().bgState()) : '') + (window.TMAvisGPT ? JSON.stringify(TMAvisGPT.etat()) : '');
   var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + JSON.stringify(bal.adj) + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
   if (sig === lastSig) return;
   lastSig = sig;
@@ -233,21 +233,38 @@ function autoCost() {
 // Session 5, point 166 : l'analyse de Claude tourne en arrière-plan, sans fenêtre ; on continue à modifier la carte.
 // Quand elle est prête, le bouton devient « Voir l'analyse » (point 165 : rouvrir ne repaie pas).
 function deepHtml() {
-  var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '';
-  if (b.busy) return '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’analyse"><span class="as-spin"></span>Analyse de Claude en cours…</button>' +
-    '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter l’analyse">✕</button></div>' +
-    '<div class="as-muted">Tu peux continuer à modifier la carte : l’analyse porte sur la carte au moment du clic.</div>';
-  if (b.has) return '<div class="as-deep-row"><button class="as-btn" id="as-deep-see">📋 Voir l’analyse de Claude</button>' +
-    '<button class="as-btn alt" id="as-deep" style="flex:0 0 auto" title="Refaire une analyse de la carte actuelle">🔄 Nouvelle' + prix + '</button></div>' +
-    (b.stale ? '<div class="as-warn">La carte a changé depuis cette analyse : son texte est périmé.</div>' : '');
-  return '<button class="as-btn" id="as-deep" style="width:100%">⚖️ Analyse par Claude' + prix + '</button>' +
+  var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '', h = '';
+  // Point 141 : deux avis, deux angles : « Avis Claude » (analyste chiffré) et « Avis ChatGPT » (joueur pro à la table).
+  if (b.busy) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’avis"><span class="as-spin"></span>Avis de Claude en cours…</button>' +
+    '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
+  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see">📋 Revoir l’avis Claude</button>' +
+    '<button class="as-btn alt" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">🔄 Nouveau' + prix + '</button></div>' +
+    (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
+  else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">🧮 Avis Claude' + prix + '</button>' +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
+  var g = window.TMAvisGPT ? TMAvisGPT.etat() : null, pg = window.TMCost ? TMCost.indice('avis_chatgpt') : '';
+  if (g) {
+    var avecC = b.has && !b.stale;
+    if (g.busy) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-wait"><span class="as-spin"></span>Avis de ChatGPT en cours…</button>' +
+      '<button class="as-btn alt" id="as-gpt-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
+    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-see">📋 Revoir l’avis ChatGPT</button>' +
+      '<button class="as-btn alt" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">🔄 Nouveau' + pg + '</button></div>' +
+      (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
+    else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">🎲 Avis ChatGPT' + pg + '</button>' +
+      (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
+  }
+  if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
+  return h;
 }
 function wireDeep() {
   var go = $('as-deep'), see = $('as-deep-see'), stop = $('as-deep-cancel');
   if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) {} lastSig = ''; tick(); };
   if (see) see.onclick = function () { try { TB().show(); } catch (e) {} };
   if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) {} };
+  var gg = $('as-gpt'), gs = $('as-gpt-see'), gc = $('as-gpt-cancel');
+  if (gg) gg.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.lancer(); lastSig = ''; tick(); };
+  if (gs) gs.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.montrer(); };
+  if (gc) gc.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.annuler(); };
 }
 document.addEventListener('tm-balance-state', function () { lastSig = ''; tick(); });
 // Point 146 : jauge. Écart 0 = curseur dans la zone vert foncé du centre (« Équilibre parfait »).
@@ -1194,12 +1211,34 @@ function useImage(it) {
     if (!ok) { wst('Ce modèle de carte n’a pas de fenêtre d’illustration connue.', true); return; }
     // Point 179 : l'idée et la description de l'image restent attachées à elle, pour les prochains titres et textes.
     if (aLayers[ok]) { aLayers[ok]._artIdea = it.fr || ''; aLayers[ok]._artPrompt = it.prompt || ''; }
+    // Point 142 : cadrage fait dans l'Atelier (déplacer, zoomer, dézoomer) appliqué tel quel sur la carte.
+    if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
     wst('Illustration mise sur la carte (style ' + STYLES[it.style][0] + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
   im.src = it.url;
+}
+
+// Point 142 : zone que l'illustration doit couvrir (coordonnées de la carte) : fenêtre du dessin (+3 px cachés par le
+// cadre) ou, sur une corporation, le fond sous le cadre. Le cadrage de l'Atelier se mesure par rapport à elle :
+// z = zoom (1 = l'image couvre juste la zone), dx / dy = décalage du centre de l'image en pixels de carte.
+function artFrameRect() {
+  var t = E.templateName() || '';
+  if (/^corporation/.test(t) && window.HZ_BG) { var R = window.HZ_BG; return { x: R.x0, y: R.y0, w: R.x1 - R.x0, h: R.y1 - R.y0 }; }
+  var aw = (window.TMImport && window.TMImport.artWindow) || {}, w = aw[t] || (/^prelude/.test(t) ? aw.prelude : null);
+  if (!w) return null;
+  return { x: w[0] - 3, y: w[1] - 3, w: w[2] - w[0] + 6, h: w[3] - w[1] + 6 };
+}
+function cadRect(iw, ih, cad, W) {
+  W = W || artFrameRect(); if (!W || !iw || !ih) return null;
+  var c = cad || {}, z = c.z || 1, k = Math.max(W.w / iw, W.h / ih) * z, w = iw * k, h = ih * k;
+  return { x: W.x + W.w / 2 + (c.dx || 0) - w / 2, y: W.y + W.h / 2 + (c.dy || 0) - h / 2, w: w, h: h };
+}
+function cadApply(l, cad) {
+  var r = cadRect(l.swidth, l.sheight, cad); if (!r) return;
+  l.x = Math.round(r.x); l.y = Math.round(r.y); l.width = Math.round(r.w); l.height = Math.round(r.h);
 }
 
 // ---------- Galerie des images générées (session 5, point 176) ----------
@@ -1348,6 +1387,6 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
+  priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

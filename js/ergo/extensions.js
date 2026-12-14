@@ -26,8 +26,9 @@ function extIcons() {
 // juste au-dessus de la courbe du cadre, un peu sur le liseré gris (la courbe commence plus haut sur un Prélude).
 function extSlot(k) {
   if (vertical()) return { x: 54, y: 930 - k * EXT_STEP };
-  if (hzFam() === "prelude") return { x: 80, y: 642 - k * EXT_STEP_HZ };
-  return { x: 78, y: 652 - k * EXT_STEP_HZ };
+  // Point 139 : X = 64 pour toutes les icônes de la pile (juste à l'intérieur du cadre, plus de débordement à gauche).
+  if (hzFam() === "prelude") return { x: 64, y: 642 - k * EXT_STEP_HZ };
+  return { x: 64, y: 652 - k * EXT_STEP_HZ };
 }
 // Point 115 : « Épique » plus bas (sur le bord du bas), pour ne plus toucher le texte d'ambiance.
 // Point 132 : 6 px plus haut sur les cartes verticales ; X 545, Y 725 sur les Préludes et les corporations.

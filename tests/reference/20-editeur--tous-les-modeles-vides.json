@@ -2194,7 +2194,7 @@
    },
    {
     "calque": {
-     "color": "#c3c3c3",
+     "color": "#8c8c8c",
      "data": "FAN MADE",
      "font": "Prototype",
      "height": 24,
@@ -2209,7 +2209,7 @@
      "weight": "normal",
      "width": 150,
      "x": 563,
-     "y": 146
+     "y": 139
     },
     "id": "dragdropdiv4",
     "nom": "Fan made"

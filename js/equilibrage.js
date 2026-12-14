@@ -891,7 +891,7 @@ function panelHtml(r, c, opt) {
   }
   // Point 142 : bandeau des éléments non comptés.
   if (c.uncounted && c.uncounted.length) h.push('<div class="eqp-banner">⚠️ ' + plural(c.uncounted.length, 'élément') + ' non compté' + (c.uncounted.length > 1 ? 's' : '') + ' dans ce total : ' + esc(c.uncounted.join(', ')) +
-    (opt.live ? '. Règle « Ma valeur » sous la ligne, ou clique sur « Analyse par Claude ».' : '. Claude ne leur a pas donné de valeur.') + '</div>');
+    (opt.live ? '. Règle « Ma valeur » sous la ligne, ou clique sur « Avis Claude ».' : '. Claude ne leur a pas donné de valeur.') + '</div>');
   if (c.rangeAlert) h.push('<div class="eqp-banner eqp-alert eqp-range">⚠️ ' + esc(c.rangeAlert) + '</div>');
   if (c.mode === 'corporation') h.push('<div class="eqp-note">Corporations officielles : ' + CORP_MIN + ' à ' + CORP_MAX + ' M€, médiane 68 ; effet moyen 12 M€. Équilibre parfait à ' + n0(c.target) + ' M€.</div>');
   if (c.mode === 'prelude' && c.range) h.push('<div class="eqp-note">Fourchette des Préludes officiels : ' + c.range[0] + ' à ' + c.range[1] + ' M€, équilibre parfait à ' + n0(c.target) + ' M€. Sur un Prélude, un PV vaut ' + fr(PRELUDE_VP) + ' M€ (NT ou cran : ' + fr(10 - B.vp[0] + PRELUDE_VP) + ' M€).</div>');
@@ -1215,6 +1215,19 @@ function startBackground() {
   analyzeCurrentCard();
 }
 function cancelAnalysis() { if (st.abort) st.abort.abort(); }
+// Point 141 : texte de l'avis de Claude (dernière analyse de la carte en cours), transmis à ChatGPT pour qu'il dise s'il
+// est d'accord. Vide s'il n'y a pas d'avis de Claude sur cette carte.
+function claudeSummary() {
+  var r = st.result; if (!r || !st.fromCurrent) return '';
+  var x = r.expert || {}, out = [];
+  if (r.explanation) out.push('Jugement : ' + r.explanation);
+  if (x.siteOpinion) out.push('Avis sur le résultat du site : ' + x.siteOpinion);
+  if (x.timing) out.push('Quand la jouer : ' + x.timing);
+  if (x.strong) out.push('Très forte quand : ' + x.strong);
+  if (x.weak) out.push('Faible quand : ' + x.weak);
+  (r.proposals || []).forEach(function (p, i) { out.push('Proposition ' + (i + 1) + ' : ' + (p.label || '') + (p.why ? ' (' + p.why + ')' : '') + (p.newCost != null ? ' → coût ' + p.newCost + ' M€' : '')); });
+  return out.join('\n');
+}
 function bgState() { return { busy: st.busy, has: !!st.result && st.fromCurrent, stale: isStale(), error: st.error || null, when: st.when }; }
 
 // ---------- Câblage ----------
@@ -1239,6 +1252,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, claudeSummary: claudeSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();
