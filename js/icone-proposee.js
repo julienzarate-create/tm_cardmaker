@@ -100,7 +100,7 @@
       var hz = /^(prelude|corporation)/.test(window.E && E.templateName ? E.templateName() : ''), W = hz ? 1126 : 826, H = hz ? 826 : 1126, T = 120;
       var id = TMImport.addImageLayer(c, 'icône proposée', { x: Math.round((W - T) / 2), y: Math.round(H * (hz ? 0.55 : 0.66) - T / 2), w: T, h: T }, true);
       if (!id) { it.err = 'Impossible de poser l’icône.'; majZones(i); return; }
-      if (window.E && E.selectId) { try { E.selectId(id); } catch (e) {} }
+      if (window.E && E.selectId) { try { E.selectId(id); } catch (e) { console.warn("[TM]", e); } }
       if (typeof drawProject === 'function') drawProject();
       if (typeof saveToHistory === 'function') saveToHistory();
       it.posee = true; it.err = null; majZones(i);

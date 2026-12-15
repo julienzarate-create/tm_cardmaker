@@ -2,12 +2,13 @@
  "erreursJs": [],
  "resultat": {
   "accueil": [
-   "TM CARD MAKER",
+   "CRÉATEUR DE CARTES TM",
    "TERRAFORMING MARS — OUTIL FAN MADE",
    "Crée tes propres cartes pour Terraforming Mars",
+   "🗂️ Mes cartes",
    "📂 Charger un projet",
    "📷 Importer une carte",
-   "⚖️ Équilibrer une carte",
+   "🧮 Avis Claude sur une image de carte",
    "🎲 Générer une carte",
    "📊 Analyser une série",
    "CHOISIR UN TYPE DE CARTE",
@@ -71,13 +72,6 @@
    ],
    [
     "sf",
-    "a#btn-export-raw.sb-item",
-    "📦 Export RAW",
-    "Le projet modifiable (à rouvrir avec « Ouvrir projet »)",
-    ""
-   ],
-   [
-    "sf",
     "a#btn-export-image.sb-item",
     "🖼️ Export image",
     "L’image de la carte en 600 DPI, prête à imprimer",
@@ -85,17 +79,38 @@
    ],
    [
     "sf",
+    "a#btn-export-raw.sb-item",
+    "📦 Export RAW",
+    "Le projet modifiable (à rouvrir avec « Ouvrir projet »)",
+    ""
+   ],
+   [
+    "sf",
     "a#btn-export-deux.sb-item",
     "💾 Enregistrer les deux",
-    "Écrit le RAW et l’image dans les deux dossiers choisis",
-    "caché"
+    "Écrit l’image et le RAW dans le dossier choisi",
+    ""
    ],
    [
     "sf",
     "a#btn-dossiers.sb-item",
-    "📁 Choisir les dossiers d’arrivée",
-    "Choisir le dossier des RAW et celui des images",
+    "📁 Choisir le dossier d’arrivée",
+    "Choisir le dossier où arrivent l’image et le RAW",
     "caché"
+   ],
+   [
+    "sf",
+    "a.sb-item.mc-open",
+    "🗂️ Mes cartes",
+    "Toutes tes cartes, gardées dans ce navigateur",
+    ""
+   ],
+   [
+    "sf",
+    "a#btn-dupliquer.sb-item",
+    "➕ Dupliquer pour la carte suivante",
+    "Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire",
+    ""
    ],
    [
     "sf",
@@ -114,7 +129,7 @@
    [
     "sf",
     "a.sb-item.eq-open",
-    "⚖️ Équilibrage de la carte",
+    "🧮 Avis Claude",
     "",
     ""
    ],
@@ -136,7 +151,7 @@
     "",
     "button.sb-sec-btn.open",
     "PRÉREQUIS ▼",
-    "",
+    "Astuce : glisse un badge, une tuile, une ressource ou une boîte de production sur la case, il se range tout seul. Le même badge glissé encore = un de plus (ou ◀ ▶ sous l’icône).",
     ""
    ],
    [
@@ -702,7 +717,7 @@
    [
     "",
     "button.sb-sec-btn.open",
-    "DIVERS ▼",
+    "SYMBOLES & DIVERS ▼",
     "",
     ""
    ],
@@ -1185,8 +1200,8 @@
    [
     "",
     "button.sb-sec-btn.open",
-    "EXTENSIONS ▼",
-    "",
+    "ÉLÉMENTS DES EXTENSIONS ▼",
+    "Éléments propres aux extensions (flotteurs, colonies…)",
     ""
    ],
    [
@@ -1458,7 +1473,7 @@
    [
     "",
     "button.sb-sec-btn.open",
-    "TEXTE & OUTILS ▼",
+    "TEXTES ▼",
     "",
     ""
    ],
@@ -1485,15 +1500,8 @@
    ],
    [
     "so",
-    "a.sb-ready",
-    "🎯 Texte de prérequis",
-    "",
-    ""
-   ],
-   [
-    "so",
     "a.sb-item",
-    "🔤 Zone de texte",
+    "🔤 Zone de texte libre",
     "",
     ""
    ],
@@ -1505,17 +1513,31 @@
     ""
    ],
    [
-    "so",
-    "a.sb-item",
-    "🌐 Image web",
+    "",
+    "button.sb-sec-btn.open",
+    "ILLUSTRATION ▼",
     "",
     ""
    ],
    [
-    "so",
+    "sill",
     "a.sb-item",
-    "📁 Image locale",
+    "📁 Image de l’ordinateur",
     "",
+    ""
+   ],
+   [
+    "sill",
+    "a.sb-item",
+    "🌐 Image web (adresse)",
+    "",
+    ""
+   ],
+   [
+    "sill",
+    "a.sb-item",
+    "🎨 Créer une illustration par IA",
+    "Onglet ✍️ Écriture, à droite : illustrations par IA puis Atelier d’images",
     ""
    ],
    [
@@ -1647,8 +1669,8 @@
    [
     "",
     "button.sb-sec-btn",
-    "ICÔNES EXTENSIONS ▼",
-    "",
+    "ICÔNE D’EXTENSION (BAS DE CARTE) ▼",
+    "Petite icône d’extension en bas à gauche de la carte",
     ""
    ],
    [
@@ -1927,8 +1949,15 @@
    [
     "",
     "button.sb-sec-btn",
-    "MODÈLES ▼",
+    "CHANGER DE MODÈLE DE CARTE ▼",
     "",
+    ""
+   ],
+   [
+    "stpl",
+    "a.sb-item.tpl-verrou",
+    "🔓 Modèle libre",
+    "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.",
     ""
    ],
    [
@@ -2170,7 +2199,7 @@
   ],
   "page": [
    "⚙️",
-   "TM CARD MAKER",
+   "CRÉATEUR DE CARTES TM",
    "OUTIL FAN MADE",
    "↩ Annuler",
    "Refaire ↪",
@@ -2183,7 +2212,6 @@
    "Prérequis minimum",
    "Sans prérequis",
    "🎯 Texte du prérequis",
-   "ASTUCE : GLISSE UN BADGE, UNE TUILE, UNE RESSOURCE OU UNE BOÎTE DE PRODUCTION SUR LA CASE, IL SE RANGE TOUT SEUL. LE MÊME BADGE GLISSÉ ENCORE = UN DE PLUS (OU ◀ ▶ SOUS L’ICÔNE).",
    "BADGES",
    "▼",
    "Un clic place le badge :",
@@ -2226,7 +2254,7 @@
    "Ressource standard",
    "Ressources spéciales",
    "27 éléments ▼",
-   "DIVERS",
+   "SYMBOLES & DIVERS",
    "▼",
    "Action",
    "Astérisque",
@@ -2273,7 +2301,7 @@
    "Oxygène",
    "Température",
    "Vénus",
-   "EXTENSIONS",
+   "ÉLÉMENTS DES EXTENSIONS",
    "▼",
    "Colonies",
    "5 éléments ▼",
@@ -2291,29 +2319,33 @@
    "Fond PV",
    "-PV",
    "🗑️ Supprimer le point de victoire",
-   "TEXTE & OUTILS",
+   "TEXTES",
    "▼",
    "TEXTES PRÊTS À L’EMPLOI (UN CLIC = AU BON ENDROIT)",
    "📝 Description",
    "⚡ Texte d’effet",
    "💬 Texte d’ambiance",
-   "🎯 Texte de prérequis",
-   "🔤 Zone de texte",
+   "🔤 Zone de texte libre",
    "— Ligne",
-   "🌐 Image web",
-   "📁 Image locale",
+   "ILLUSTRATION",
+   "▼",
+   "📁 Image de l’ordinateur",
+   "🌐 Image web (adresse)",
+   "🎨 Créer une illustration par IA",
+   "OU COLLE UNE IMAGE AVEC CTRL + V, OU GLISSE-LA SUR LA CARTE.",
    "ASSETS PERSO",
    "▼",
-   "ICÔNES EXTENSIONS",
+   "ICÔNE D’EXTENSION (BAS DE CARTE)",
    "▼",
-   "MODÈLES",
+   "CHANGER DE MODÈLE DE CARTE",
    "▼",
    "🔍 ZOOM",
    "102%",
    "✨ Harmoniser",
    "✍️ Écrire les textes",
+   "🔓 Modèle libre",
    "◀",
-   "1/4",
+   "Disposition 1/4",
    "▶",
    "⤢ Ajuster",
    "🧲 Aimant",
@@ -2323,7 +2355,7 @@
    "−",
    "+",
    "✱",
-   "CALQUES — DOUBLE-CLIC SUR TEXTE = ÉDITER",
+   "CALQUES",
    "🃏",
    "🔒",
    "X",

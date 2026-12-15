@@ -751,3 +751,9 @@ body.sb-dragging #sm-stepper, body.sb-dragging #ast-menu, body.sb-dragging #ergo
 /* Audit E14 : cadenas et ✕ des calques seulement au survol de la ligne (moins de clics par erreur). */
 #layerlist .layer-lock, #layerlist .layer-del { opacity: 0.2 !important; transition: opacity .15s; }
 #layerlist > *:hover .layer-lock, #layerlist > *:hover .layer-del, #layerlist .layer-lock:focus, #layerlist .layer-del:focus { opacity: 1 !important; }
+/* Audit C1 : les cases X, Y, Largeur, Hauteur… restent dans le cadre du panneau de réglages. */
+.pr .pi { box-sizing: border-box; min-width: 0; flex: 0 1 135px; max-width: 135px; }
+.pr .pl { min-width: 60px; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+/* Audit E25 : « Générer aussi l’illustration » et les messages du générateur ne se coupent plus mot par mot. */
+.gen-imgopt { white-space: nowrap; }
+#gen-status { overflow-wrap: anywhere; }

@@ -350,7 +350,7 @@ function create(fiche) {
     ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
     : Promise.resolve();
   return fontsReady.then(function () {
-    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
+    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) { console.warn("[TM]", e); } }
     var report;
     try { report = window.TMJournal ? TMJournal.silence(function () { return build(fiche); }) : build(fiche); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
     if (report.length && typeof toast === 'function') toast('Carte générée. ' + report.join(' · '));

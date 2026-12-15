@@ -131,11 +131,11 @@
   function evaluer(couches) {
     return dansBacASable(couches, function () {
       var E = window.TMErgo, TB = window.TMBalance, out = { titre: '' };
-      try { var ro = roles(); if (ro.title && aLayers[ro.title]) out.titre = String(aLayers[ro.title].data || '').trim(); } catch (e) {}
+      try { var ro = roles(); if (ro.title && aLayers[ro.title]) out.titre = String(aLayers[ro.title].data || '').trim(); } catch (e) { console.warn("[TM]", e); }
       // Même préparation que l'onglet ⚖️ Équilibrage : éléments « adversaire » (0 au barème) mis de côté.
       var inp = E.balanceInput(), r = JSON.parse(JSON.stringify(inp.r));
       r.items = (r.items || []).filter(function (it) { return it.key !== 'zero'; });
-      try { TB.applyManual(r); } catch (e) {}
+      try { TB.applyManual(r); } catch (e) { console.warn("[TM]", e); }
       var c = TB.compute(r);
       out.kind = r.kind; out.cout = typeof r.cost === 'number' ? r.cost : null;
       out.tags = (r.tags || []).slice();

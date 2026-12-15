@@ -84,7 +84,7 @@
    "3Déplacer les éléments en cliquant-glissant sur le canvas.",
    "4Redimensionner avec les carrés oranges aux coins de l'élément sélectionné.",
    "5Ordonner les calques par glisser-déposer dans le panneau de droite.",
-   "6Exporter via Fichier → « Export image » (PNG 600 DPI) ou « Export RAW » (projet modifiable).",
+   "6Exporter via Fichier → « Export image » (CARTE_…png, 600 DPI) ou « Export RAW » (RAW_…png, projet modifiable). Toutes les cartes restent aussi dans 🗂️ Mes cartes.",
    "Règles FryxGames",
    "Les cartes créées avec cet outil sont du contenu fan-made non officiel. Selon Jacob Fryxelius (FryxGames) : marquez toutes vos cartes \"Fan Made\", n'utilisez pas d'illustrations sous droits d'auteur sans permission, et ne commercialisez pas le contenu fan-made sous quelque forme que ce soit.",
    "Licence de l'outil (GPL v3)",

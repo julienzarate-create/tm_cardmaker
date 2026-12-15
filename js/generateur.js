@@ -30,7 +30,7 @@ function renderStats() {
 
 function openGen() {
   var sh = S();
-  if (!sh || !window.TMBalance) { alert('Les modules d’import et d’équilibrage ne sont pas chargés.'); return; }
+  if (!sh || !window.TMBalance) { TMDialogue.alerte('Les modules d’import et d’équilibrage ne sont pas chargés.'); return; }
   $('gen-key').value = lsGet(sh.lsKey) || '';
   var sel = $('gen-model');
   sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
@@ -82,7 +82,7 @@ function defaultTexts() {
   try {
     ['fr'].forEach(function (l) { var d = (typeof I18N !== 'undefined' && I18N[l]) || {}; Object.keys(d).forEach(function (k) { if (/^default_/.test(k)) set[String(d[k])] = 1; }); });
     if (typeof DEFAULT_CARD_TEXTS !== 'undefined') Object.keys(DEFAULT_CARD_TEXTS).forEach(function (k) { [].concat(DEFAULT_CARD_TEXTS[k]).forEach(function (v) { set[String(v)] = 1; }); });
-  } catch (e) {}
+  } catch (e) { console.warn("[TM]", e); }
   set['FAN MADE'] = 1;
   DEFAULT_TEXTS = set; return set;
 }
@@ -120,7 +120,7 @@ function constraintsText() {
 }
 function userContent(useSchema) {
   var content = [];
-  if (useCurrent()) { try { content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: window.TMBalance.currentCardB64() } }); } catch (e) {} }
+  if (useCurrent()) { try { content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: window.TMBalance.currentCardB64() } }); } catch (e) { console.warn("[TM]", e); } }
   content.push({ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) });
   return content;
 }
@@ -267,8 +267,9 @@ function init() {
   $('gen-close').onclick = closeGen;
   $('gen-only-kept').onchange = renderList;
   $('gen-clear').onclick = function () {
-    if (!confirm('Supprimer toutes les cartes générées sauf celles gardées (⭐) ?')) return;
-    saveHist(hist().filter(function (c) { return c.kept; })); renderList();
+    TMDialogue.confirmer('Supprimer toutes les cartes générées sauf celles gardées (⭐) ?', { oui: 'Supprimer', non: 'Annuler' }).then(function (ok) {
+      if (ok) { saveHist(hist().filter(function (c) { return c.kept; })); renderList(); }
+    });
   };
   $('gen-key').onchange = function () { var sh = S(); if (sh) lsSet(sh.lsKey, (this.value || '').trim() || null); };
   $('gen-list').addEventListener('click', onListClick);
@@ -283,7 +284,7 @@ function init() {
 var mic = { r: null, stop: false, t: null };
 function micStop(msg) {
   mic.stop = true; clearTimeout(mic.t);
-  var r = mic.r; mic.r = null; if (r) { try { r.stop(); } catch (e) {} }
+  var r = mic.r; mic.r = null; if (r) { try { r.stop(); } catch (e) { console.warn("[TM]", e); } }
   var b = $('gen-mic'); if (b) b.classList.remove('on');
   if (msg) status(msg);
 }

@@ -1,11 +1,11 @@
 "use strict";
 // ---------- Mode de clic par colonne : « Dans le texte » ou « Prérequis » (point 14) ----------
 var CLICK_MODES = { tiles: "body", globalparameters: "body" };
-try { ["tiles", "globalparameters"].forEach(function (k) { var v = localStorage.getItem("tm_clickmode_" + k); if (v === "req" || v === "body") CLICK_MODES[k] = v; }); } catch (e) {}
+try { ["tiles", "globalparameters"].forEach(function (k) { var v = localStorage.getItem("tm_clickmode_" + k); if (v === "req" || v === "body") CLICK_MODES[k] = v; }); } catch (e) { console.warn("[TM]", e); }
 function clickMode(putUnder) { return putUnder === "tags" ? (tagMode === "req" ? "req" : "") : (CLICK_MODES[putUnder] === "req" ? "req" : ""); }
 E.setClickMode = function (putUnder, m) {
   CLICK_MODES[putUnder] = m === "req" ? "req" : "body";
-  try { localStorage.setItem("tm_clickmode_" + putUnder, CLICK_MODES[putUnder]); } catch (e) {}
+  try { localStorage.setItem("tm_clickmode_" + putUnder, CLICK_MODES[putUnder]); } catch (e) { console.warn("[TM]", e); }
   document.querySelectorAll('.click-mode-btn[data-col="' + putUnder + '"]').forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === CLICK_MODES[putUnder]); });
 };
 function buildClickModeBars() {
@@ -292,9 +292,13 @@ function updateAstMenu() {
       if (!a._ast) a._ast = { t: t ? uidOf(t) : "", rule: "" };
       var oldRule = a._ast.rule || "";
       if (sel.value === "free") {
-        var v = prompt("Règle de l’astérisque (elle sera écrite en MAJUSCULES dans la description) :", a._ast.rule || "");
-        if (v === null) { el._key = ""; return; }
-        a._ast.rule = v.trim().toUpperCase(); a._ast.m = "after";
+        TMDialogue.demander("Règle de l’astérisque (elle sera écrite en MAJUSCULES dans la description) :", a._ast.rule || "", "Astérisque").then(function (v) {
+          if (v === null) { el._key = ""; return; }
+          a._ast.rule = v.trim().toUpperCase(); a._ast.m = "after";
+          syncAstIcon(a, oldRule);
+          E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+        });
+        return;
       } else if (sel.value.charAt(0) === "r") { var r = rules[Number(sel.value.slice(1))]; a._ast.rule = r.t; a._ast.m = r.m || "after"; }
       else if (sel.value === "") a._ast.rule = "";
       syncAstIcon(a, oldRule);

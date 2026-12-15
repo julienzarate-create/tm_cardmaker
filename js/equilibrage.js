@@ -280,7 +280,7 @@ function isStale() { return !!(st.result && st.fromCurrent && st.sig !== null &&
 // … et changé par l'utilisateur (pas par nos boutons « Appliquer ») : on grise alors « Appliquer ».
 function changedByUser() { return !!(st.result && st.fromCurrent && st.sigOk !== null && cardSig() !== st.sigOk); }
 function overlayOpen() { var o = $('eq-overlay'); return !!o && !o.classList.contains('hidden'); }
-function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) {} }
+function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) { console.warn("[TM]", e); } }
 // Aperçu affiché à gauche des critiques : copie du dessin de la carte en cours, ou l'image choisie.
 function snapshotCurrent() {
   var c = $('cmcanvas'), k = Math.min(1, 720 / Math.max(c.width, c.height)), o = document.createElement('canvas');
@@ -308,7 +308,7 @@ function renderStats() {
 }
 function openBalance() {
   var sh = S();
-  if (!sh) { alert('Le module d’import n’est pas chargé.'); return; }
+  if (!sh) { TMDialogue.alerte('Le module d’import n’est pas chargé.'); return; }
   $('eq-key').value = lsGet(sh.lsKey) || '';
   var sel = $('eq-model');
   sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
@@ -1041,7 +1041,7 @@ function propAction(p, r) {
   if (a.type === 'remove') return { lab: 'retirer l’icône', run: function () { return E.removeForBalance(E.findKeyLayer(a.target)); } };
   if (a.type === 'replace' && a.newKey) return { lab: 'remplacer par ' + (E.elementName ? E.elementName(a.newKey) : a.newKey), run: function () { return E.replaceForBalance(E.findKeyLayer(a.target), a.newKey); } };
   if (a.type === 'quantity' && a.delta) return { lab: (a.delta > 0 ? '+' : '−') + Math.abs(a.delta) + ' sur l’icône',
-    run: function () { var id2 = E.findKeyLayer(a.target); if (!id2) return false; E._explicit++; try { E.changeN(id2, a.delta); } finally { E._explicit--; } try { drawProject(); saveToHistory(); } catch (e) {} return true; } };
+    run: function () { var id2 = E.findKeyLayer(a.target); if (!id2) return false; E._explicit++; try { E.changeN(id2, a.delta); } finally { E._explicit--; } try { drawProject(); saveToHistory(); } catch (e) { console.warn("[TM]", e); } return true; } };
   return null;
 }
 // Point 126 : propositions cochées = appliquées. On repart toujours de la carte d'avant (photo), puis on applique les
@@ -1056,15 +1056,15 @@ function applyChecked() {
     try { ok = !!(act && act.run()); } catch (e) { ok = false; }
     if (!ok) { delete st.on[i]; fails.push(i + 1); }
   });
-  try { drawProject(); } catch (e) {}
+  try { drawProject(); } catch (e) { console.warn("[TM]", e); }
   st.sigOk = cardSig();
-  try { st.preview = snapshotCurrent(); } catch (e) {}
+  try { st.preview = snapshotCurrent(); } catch (e) { console.warn("[TM]", e); }
   showPreview();
   renderResult(r, st.calc, true);
   var n = Object.keys(st.on).length, now = localEcart();
   status(fails.length ? 'Proposition ' + fails.join(', ') + ' : je n’ai pas pu la faire, elle reste à faire à la main.' :
     n ? plural(n, 'proposition') + ' appliquée' + (n > 1 ? 's' : '') + ' sur la carte. Calcul du site : ' + ecartTxt(now) + '.' : 'Carte revenue comme avant les propositions.', !!fails.length);
-  try { window.TMAssist && TMAssist.tick && TMAssist.tick(); } catch (e) {}
+  try { window.TMAssist && TMAssist.tick && TMAssist.tick(); } catch (e) { console.warn("[TM]", e); }
 }
 function toggleProp(i, on) {
   if (st.base === null || st.base === undefined) { st.base = stateJson(); st.ecart0 = localEcart(); }

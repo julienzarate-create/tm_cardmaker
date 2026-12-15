@@ -332,7 +332,7 @@
   function glisser(cv, f) {
     cv.addEventListener('pointerdown', function (ev) {
       if (ST.busy) return;
-      ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { console.warn("[TM]", e); }
       var k = cv.width / Math.max(1, cv.getBoundingClientRect().width), x0 = ev.clientX, y0 = ev.clientY;
       function mv(e2) { var d = { x: (e2.clientX - x0) * k, y: (e2.clientY - y0) * k }; x0 = e2.clientX; y0 = e2.clientY; f(d); }
       function up() { cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); }
@@ -343,7 +343,7 @@
   function tracerZone(cv) {
     cv.addEventListener('pointerdown', function (ev) {
       if (ST.busy) return;
-      ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { console.warn("[TM]", e); }
       var r = cv.getBoundingClientRect(), k = cv.width / Math.max(1, r.width);
       var p0 = { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k };
       function pt(e2) { return { x: Math.max(0, Math.min(cv.width, (e2.clientX - r.left) * k)), y: Math.max(0, Math.min(cv.height, (e2.clientY - r.top) * k)) }; }
@@ -418,10 +418,21 @@
   }
   // Bibliothèques chargées à la demande (une seule fois) : TensorFlow.js, UpscalerJS et le modèle ESRGAN « medium ».
   var UP_LIBS = ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js', 'https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js'];
+  // Audit A7 : empreinte (SRI) de chaque fichier : le navigateur refuse un fichier modifié sur le serveur.
+  // Empreintes calculées sur les paquets npm officiels de ces versions exactes (sha384).
+  var SRI = {
+    'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js': 'sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre',
+    'https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js': 'sha384-QMCS4oRU0yhc/triRbY4mcIreg38XzA/8NNuZfTWWvv/km8cX/L63yLb3hh0IaA3',
+    'https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/models/esrgan-medium/src/x2/index.min.js': 'sha384-NScIcbitHB2f44lnOmmm8RBZ50zbE6jrBoCy6mXOkYIM937WU3XbgqjR2g4n/YcP',
+    'https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/models/esrgan-medium/src/x3/index.min.js': 'sha384-gSxx3JjOX7OFfWXasbBnf/XepcTVlk4PnJpnT3hHJuUCpAxHphpFQZjBTdRZOHkj',
+    'https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/models/esrgan-medium/src/x4/index.min.js': 'sha384-5fJ01HD6+MUDQcTDVhBsqg1yPTfOJb6urBcnZ13EqPInN+9vUsTnoaN56Wlg1x9d',
+    'https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/models/esrgan-medium/src/x8/index.min.js': 'sha384-7VSPX61Q4Cie2fZcX9ajyosebkepOFIMJ9POcI0t/Tf8H9EW1Uu5LK7qEEABXM1C'
+  };
   function script(src) {
     return new Promise(function (ok, ko) {
       if (document.querySelector('script[data-up="' + src + '"]')) return ok();
       var e = document.createElement('script'); e.src = src; e.async = true; e.setAttribute('data-up', src);
+      if (SRI[src]) { e.integrity = SRI[src]; e.crossOrigin = 'anonymous'; }
       e.onload = function () { ok(); }; e.onerror = function () { ko(new Error('téléchargement de l’IA d’agrandissement impossible (connexion ?)')); };
       document.head.appendChild(e);
     });
@@ -451,7 +462,7 @@
       return libsUp(scale).then(function (up) {
         status('L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… 0 %');
         return up.upscale(c, { output: 'base64', patchSize: 64, padding: 6, awaitNextFrame: true, progress: function (p) { status('L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… ' + Math.round(p * 100) + ' %'); } })
-          .then(function (b64) { try { up.dispose(); } catch (e) {} return charger(/^data:/.test(b64) ? b64 : 'data:image/png;base64,' + b64); });
+          .then(function (b64) { try { up.dispose(); } catch (e) { console.warn("[TM]", e); } return charger(/^data:/.test(b64) ? b64 : 'data:image/png;base64,' + b64); });
       }).then(function (big) {
         // Ramenée pile à 400 dpi (×f) : l'IA travaille en ×2, ×3 ou ×4.
         var o = document.createElement('canvas'); o.width = Math.round(cw * fr); o.height = Math.round(ch * fr);

@@ -52,16 +52,34 @@ function getParameterByName(name, url) {
 // ============================================================
 // ZOOM AUTO CANVAS (format horizontal)
 // ============================================================
+// Audit E2 : zoom de départ ajusté à la fenêtre : le bas de la carte (texte d'ambiance) n'est plus coupé.
+function zoomAjuste(wrap, maxi) {
+  // La largeur de la carte dépend aussi de la fenêtre (règles CSS) : on essaie des zooms de plus en plus petits
+  // jusqu'à ce que le bas de la carte tienne dans la fenêtre.
+  try {
+    var z = maxi;
+    for (var i = 0; i < 25; i++) {
+      wrap.style.zoom = String(z);
+      var r = wrap.getBoundingClientRect();
+      if (!(r.height > 50) || r.bottom <= window.innerHeight - 8 || z <= 0.45) break;
+      z = Math.round((z - 0.03) * 100) / 100;
+    }
+    return String(z);
+  } catch (e) { return String(maxi); }
+}
 function applyCanvasZoom() {
   var baseLayer = aLayers["dragdropdiv0"];
   var isHoriz = baseLayer && (baseLayer.width > baseLayer.height);
   var canvasWrap = document.getElementById('canvas-main-wrap');
   // Ne pas écraser un zoom déjà positionné par restoreLayout
   var currentZoom = canvasWrap ? (parseFloat(canvasWrap.style.zoom) || 0) : 0;
-  if (canvasWrap && currentZoom === 0) {
-    canvasWrap.style.zoom = isHoriz ? "0.72" : "1.02";
-  } else if (canvasWrap && !currentZoom) {
-    canvasWrap.style.zoom = isHoriz ? "0.72" : "1.02";
+  if (canvasWrap && !currentZoom) {
+    var zMax = isHoriz ? 0.72 : 1.02, zMis = canvasWrap.style.zoom = zoomAjuste(canvasWrap, zMax);
+    // La carte finit de se dessiner un peu plus tard : on réajuste tant que personne n'a touché au zoom.
+    [300, 1000].forEach(function (ms) { setTimeout(function () {
+      if (canvasWrap.style.zoom !== zMis) return;
+      zMis = canvasWrap.style.zoom = zoomAjuste(canvasWrap, Number(zMis)); _syncZoomSlider();
+    }, ms); });
   }
   _syncZoomSlider();
 }
@@ -108,10 +126,13 @@ function updateTemplateList() {
 
   stpl.innerHTML = "";
   // Audit G1 : le cadenas du modèle, aussi dans la barre au-dessus de la carte.
-  if (!isHoriz && window.TMErgo && TMErgo.basculerVerrouModele) {
+  if (!isHoriz) {
     var vr = document.createElement("a"); vr.href = "#"; vr.className = "sb-item tpl-verrou";
-    vr.onclick = function () { TMErgo.basculerVerrouModele(); return false; };
-    stpl.appendChild(vr); TMErgo.majVerrouModele();
+    vr.textContent = "🔓 Modèle libre";
+    vr.title = "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.";
+    vr.onclick = function () { if (window.TMErgo && TMErgo.basculerVerrouModele) TMErgo.basculerVerrouModele(); return false; };
+    stpl.appendChild(vr);
+    if (window.TMErgo && TMErgo.majVerrouModele) TMErgo.majVerrouModele();
   }
   for (var i = 0; i < ALL_TEMPLATES.length; i++) {
     var tpl = ALL_TEMPLATES[i];

@@ -84,7 +84,7 @@ var TUT_TARGETS = [
   '#cmcanvas',                // 2 — Déplacer
   '#cmcanvas',                // 3 — Redimensionner
   '#layer-panel',             // 4 — Panneau calques
-  '#so',                      // 5 — Image locale
+  '#sill',                    // 5 — Illustration (audit E8)
   '#sq',                      // 6 — Prérequis
   null,                       // 7 — Ajuster prérequis
   null,                       // 8 — Fond autres
@@ -195,7 +195,7 @@ function _tutInstallAutoDetect(step) {
   // Étape 5 — image locale : détecter clic sur le sb-item image locale
   if (step === 5) {
     var fired5 = false;
-    var localBtn = document.querySelector('#so .sb-item:nth-child(6)');
+    var localBtn = document.querySelector('#sill [onclick*="fileselection"]');
     if (!localBtn) localBtn = document.querySelector('[onclick*="fileselection"]');
     _tutAddAutoListener(localBtn, 'click', function() {
       if (!fired5 && tutStep === 5) { fired5 = true; setTimeout(tutorialAutoAdvance, 400); }

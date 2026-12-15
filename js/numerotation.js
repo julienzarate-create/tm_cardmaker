@@ -13,7 +13,7 @@
   'use strict';
   function $(id) { return document.getElementById(id); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { console.warn("[TM]", e); } }
   function toast(m) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); }
 
   // ---------- Compteurs (mémoire du navigateur) ----------
@@ -57,7 +57,7 @@
     }).join('').slice(0, 80);
   }
   function titre() {
-    try { if (window.TMErgo && TMErgo.cardTexts) return TMErgo.cardTexts().title || ''; } catch (e) {}
+    try { if (window.TMErgo && TMErgo.cardTexts) return TMErgo.cardTexts().title || ''; } catch (e) { console.warn("[TM]", e); }
     return '';
   }
   // Audit D2 (15 décembre) : un seul dossier, deux préfixes. CARTE_B07_Titre.png = l'image à imprimer,
@@ -138,7 +138,7 @@
     if (nd) nd.textContent = nomFichier('CARTE') + '.png + ' + nomFichier('RAW') + '.png';
     majDossiers();
   }
-  function redessiner() { try { drawProject(); } catch (e) {} majChamps(); }
+  function redessiner() { try { drawProject(); } catch (e) { console.warn("[TM]", e); } majChamps(); }
   function changeSerie(v) {
     var s = nettoieSerie(v);
     if (s === carte.serie) return;
@@ -194,7 +194,7 @@
     return null;   // corporation : pas de case
   }
   function modele() {
-    try { if (window.TMErgo && TMErgo.templateName) return TMErgo.templateName(); } catch (e) {}
+    try { if (window.TMErgo && TMErgo.templateName) return TMErgo.templateName(); } catch (e) { console.warn("[TM]", e); }
     return typeof currentTemplateName !== 'undefined' ? currentTemplateName : '';
   }
   function dessiner(ctx) {
@@ -241,7 +241,7 @@
     }); }).catch(function () { dossiersLus = true; });
   }
   function activerOption(on) {
-    if (on && !possible()) { lsSet(LS_OPT, null); majDossiers(); alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    if (on && !possible()) { lsSet(LS_OPT, null); majDossiers(); TMDialogue.alerte('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
     lsSet(LS_OPT, on ? '1' : null);
     if (on) lireDossiers().then(majDossiers);
     majDossiers();
@@ -250,7 +250,7 @@
   function plusGrandNumero() {
     var s = carte.serie, re = new RegExp('^(?:Card|CARTE_|RAW_)' + (lettre(s) ? s.toUpperCase() : s) + '(\\d{1,4})_', lettre(s) ? 'i' : ''), max = 0;
     var listes = [dossiers.raw, dossiers.image].filter(Boolean).map(function (d) {
-      return (async function () { try { for await (var k of d.keys()) { var m = re.exec(k); if (m) max = Math.max(max, parseInt(m[1], 10)); } } catch (e) {} })();
+      return (async function () { try { for await (var k of d.keys()) { var m = re.exec(k); if (m) max = Math.max(max, parseInt(m[1], 10)); } } catch (e) { console.warn("[TM]", e); } })();
     });
     return Promise.all(listes).then(function () { return max; });
   }
@@ -261,13 +261,13 @@
     if (carte.auto && carte.num !== null && carte.num <= max) { carte.num = max + 1; redessiner(); toast('Numéro repris après le plus grand trouvé dans les dossiers : ' + caseTexte() + '.'); }
   }
   function choisirDossiers() {
-    if (!possible()) { alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    if (!possible()) { TMDialogue.alerte('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
     // Audit D2 : un seul dossier pour les images (CARTE_…) et les projets (RAW_…).
     window.showDirectoryPicker({ id: 'tm-raw', mode: 'readwrite' }).then(function (a) {
       dossiers.raw = a; dossiers.image = a; dossiersLus = true;
       garderDossiers(); majDossiers();
       return plusGrandNumero().then(apresScan);
-    }).catch(function (e) { if (e && e.name !== 'AbortError') alert('Dossier impossible à utiliser : ' + (e.message || e)); majDossiers(); });
+    }).catch(function (e) { if (e && e.name !== 'AbortError') TMDialogue.alerte('Dossier impossible à utiliser : ' + (e.message || e)); majDossiers(); });
   }
   function permission(d) {
     var o = { mode: 'readwrite' };
@@ -288,14 +288,14 @@
     });
   }
   function enregistrerLesDeux() {
-    if (!possible()) { alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    if (!possible()) { TMDialogue.alerte('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
     lireDossiers().then(function () {
       if (!dossiers.raw || !dossiers.image) { choisirDossiers(); return; }
       var nom = nomFichier('CARTE'), nomR = nomFichier('RAW');
       // Fichiers fabriqués tout de suite (la carte ne doit pas changer pendant les questions).
       var raw = rawBlob(), img = imageBlob();
       return permission(dossiers.raw).then(function (p1) { return permission(dossiers.image).then(function (p2) { return p1 === 'granted' && p2 === 'granted'; }); }).then(function (ok) {
-        if (!ok) { alert('Autorisation refusée : les fichiers n’ont pas été écrits.'); return; }
+        if (!ok) { TMDialogue.alerte('Autorisation refusée : les fichiers n’ont pas été écrits.'); return; }
         return Promise.all([existe(dossiers.raw, nomR + '.png'), existe(dossiers.image, nom + '.png')]).then(function (ex) {
           if (!ex[0] && !ex[1]) return '';
           return demander(nom + '.png').then(function (r) {
@@ -314,7 +314,7 @@
           });
         });
       });
-    }).catch(function (e) { alert('Enregistrement impossible : ' + ((e && e.message) || e)); });
+    }).catch(function (e) { TMDialogue.alerte('Enregistrement impossible : ' + ((e && e.message) || e)); });
   }
   // Audit D1 : vérification juste avant l'export (textes d'exemple, titre, illustration absente ou floue, équilibrage).
   function oublis() {

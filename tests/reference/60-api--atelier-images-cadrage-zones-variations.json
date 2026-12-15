@@ -3,17 +3,17 @@
  "resultat": {
   "boutonRemix": [
    "Nombre :1 image2 images4 images",
-   "🎨 Générer : remix de cette image ≈ 0.020 $",
+   "🎨 Générer : remix de cette image ≈ 0,020 $",
    "Même image (composition, couleurs, style), nouvelle consigne."
   ],
   "boutonVariation": [
    "Nombre :1 image2 images4 images",
-   "🎨 Générer : variation forte (2 versions) ≈ 0.040 $",
+   "🎨 Générer : variation forte (2 versions) ≈ 0,040 $",
    "Même idée et même style, composition nouvelle."
   ],
   "boutonZone": [
    "Nombre :1 image2 images4 images",
-   "🎨 Générer : enlever l’élément de la zone ≈ 0.020 $",
+   "🎨 Générer : enlever l’élément de la zone ≈ 0,020 $",
    "Seule la zone sélectionnée change (l’image d’avant reste dans l’historique)."
   ],
   "etat": {

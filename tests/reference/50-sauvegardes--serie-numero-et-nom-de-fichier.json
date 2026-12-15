@@ -4,7 +4,7 @@
   "apresEnregistrement": [
    "B01",
    "B02",
-   "CardB02_SansTitre"
+   "CARTE_B02_SansTitre"
   ],
   "camel": [
    "VapeurDeSousCroute",
@@ -61,8 +61,8 @@
    },
    "serie": "B"
   },
-  "exportImage": "CardB02_SansTitre.png",
-  "exportRaw": "CardB01_SansTitre.png",
+  "exportImage": "CARTE_B02_SansTitre.png",
+  "exportRaw": "RAW_B01_SansTitre.png",
   "nomsLus": [
    [
     "CardB07_VapeurDeSousCroute.png",
@@ -93,21 +93,21 @@
   "nouvelleCarteSansEnregistrer": "B01",
   "numeroALaMain": [
    "B07",
-   "CardB07_FourmiliereGeante"
+   "CARTE_B07_FourmiliereGeante"
   ],
   "reEnregistrerNeSautePas": "B03",
   "retourSerieB": "B03",
   "sansSerie": [
    "",
-   "Card_SansTitre"
+   "CARTE_SansTitre"
   ],
   "serieB": [
    "B01",
-   "CardB01_VapeurDeSousCroute"
+   "CARTE_B01_VapeurDeSousCroute"
   ],
   "serieMot": [
    "001",
-   "CardSouscroute001_FourmiliereGeante"
+   "CARTE_Souscroute001_FourmiliereGeante"
   ]
  }
 }

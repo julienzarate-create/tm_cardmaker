@@ -84,6 +84,19 @@ const CONSTRUIRE = {
       T.deposer('misc/megacredit', 520, 580); T.deposer('resources/card', 640, 580);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Audit complet (15 décembre) : format version 3 : Vénus au rapport 1,5, boîte de production où la carte et la
+  // température gardent leur taille par rapport à une ressource, modèle verrouillé (cadenas), série C n° 3.
+  'format-3-verrou-venus': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal');
+      T.clic('globalparameters/venus'); T.deselectionner();
+      const b = T.deposerBoite('production', 300, 760); T.dansBoite(b, 'resources/card'); T.dansBoite(b, 'globalparameters/temperature'); T.dansBoite(b, 'resources/plant');
+      T.deselectionner(); TMErgo.basculerVerrouModele();
+      T.habiller(12, 'Brume acide', 'Les nuages piquent les yeux');
+      TMNum.changeSerie('C'); TMNum.changeNumero(3);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);
@@ -101,7 +114,7 @@ const S = NOMS.map(n => ({ nom: 'ancien-projet-' + n, image: true, noeud: async 
   fs.unlinkSync(tmp);
   const pareil = JSON.stringify(ouvert) === JSON.stringify(rouvert);
   // Point 156 : série et numéro gardés (ou lus dans le nom du fichier) ; un ancien RAW sans numéro n'en reçoit pas.
-  const numero = await page.evaluate(() => ({ caseDuNumero: TMNum.caseTexte(), nomDeFichier: TMNum.nomFichier() }));
+  const numero = await page.evaluate(() => ({ caseDuNumero: TMNum.caseTexte(), nomDeFichier: TMNum.nomFichier(), modeleVerrouille: TMErgo.modeleVerrouille() }));
   return { ouvert: ouvert, numero: numero, allerRetour: pareil ? 'identique' : rouvert };
 } }));
 
@@ -117,6 +130,31 @@ S.push({ nom: 'reprise-automatique-apres-fermeture', image: true, noeud: async p
   await page.waitForTimeout(600);
   const apres = await page.evaluate(async () => { await T.attendreImages(); return { accueilVisible: document.getElementById('start-screen').style.display !== 'none', boutonRevenirALaCarte: getComputedStyle(document.getElementById('start-back')).display !== 'none', calques: T.calques() }; });
   return { avant, apres };
+} });
+
+// Audit A1 + D4 (15 décembre) : « 🗂️ Mes cartes » : après F5, la carte revient AVEC son illustration ; la carte
+// est rangée dans l'historique (titre, pastilles) ; « Dupliquer pour la suivante » donne le numéro suivant sans illustration.
+S.push({ nom: 'mes-cartes-illustration-apres-f5', noeud: async page => {
+  await preparer(page);
+  await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Forêt de brume'); TMNum.changeSerie('D'); TMNum.changeNumero(4); T.deselectionner(); });
+  await page.setInputFiles('#fileselection', PHOTO);
+  await page.waitForFunction(() => Object.values(aLayers).some(l => l.type === 'userFile' || l.type === 'embedded'), null, { timeout: 8000 });
+  await page.evaluate(() => { T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately(); TMCartes.enregistrer(true); });
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  await page.addScriptTag({ path: path.join(__dirname, '..', 'outils', 'aide-page.js') });
+  await page.waitForTimeout(2500);
+  const apres = await page.evaluate(async () => {
+    const cartes = await TMCartes.liste();
+    return { imagesSurLaCarte: Object.values(aLayers).filter(l => l.type === 'embedded' || l.type === 'userFile').length,
+      cartesGardees: cartes.length, titre: cartes[0] && cartes[0].titre, code: cartes[0] && (cartes[0].serie + cartes[0].num),
+      pastilles: cartes[0] && cartes[0].p };
+  });
+  await page.evaluate(async () => { hideStart(); TMCartes.dupliquer(); });
+  await page.waitForTimeout(800);
+  const double = await page.evaluate(() => ({ caseDuNumero: TMNum.caseTexte(), nomImage: TMNum.nomFichier('CARTE'), nomRaw: TMNum.nomFichier('RAW'), images: Object.values(aLayers).filter(l => l.type === 'embedded' || l.type === 'userFile').length }));
+  return { apres, double };
 } });
 
 // Sauvegarde automatique laissée par une version du site d'avant le catalogue : les éléments y sont notés par leur

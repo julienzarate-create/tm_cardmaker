@@ -240,7 +240,7 @@ E.afterDrop = function (id, layer, x, y) {
     putInReq(id);
     if (c === "VPs") handleVPChange(true);
     // L'icône déposée dans l'encadré est sélectionnée : sa barre ◀ ▶ apparaît tout de suite (point 14).
-    if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) {} }, 0); }
+    if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) { console.warn("[TM]", e); } }, 0); }
   } else if (c === "tags" && inTagZone(x, y) && dropTopTag(id, x)) {
     /* point 63 : rangé à l'endroit du dépôt */
   } else {
@@ -503,7 +503,7 @@ E.onSelect = function (id, layer) {
       if (hzCard) { if (layer._frame) fitFrame(layer, id); else E.hzLayoutAll(); }
       else if (layer._frame) fitFrame(layer, id);
       else if (role === "description") E.autoDescription(id, true);
-      else { try { E.layoutTopRows(); } catch (e) {} }
+      else { try { E.layoutTopRows(); } catch (e) { console.warn("[TM]", e); } }
       drawProject(); saveToHistory();
     }
     [["−", -1, "Moins de marge : le texte s’approche des icônes"], ["+", 1, "Plus de marge : retour à la ligne plus tôt"]].forEach(function (a, i) {

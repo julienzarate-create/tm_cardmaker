@@ -10,12 +10,12 @@
   },
   "bouton": [
    "Nombre :1 image2 images4 images",
-   "🎨 Générer : retoucher cette image ≈ 0.020 $",
+   "🎨 Générer : retoucher cette image ≈ 0,020 $",
    "3 retouches : l’image affichée est retouchée (l’ancienne version reste dans l’historique)."
   ],
   "boutonNouvelle": [
    "Nombre :1 image2 images4 images",
-   "🎨 Générer 1 image ≈ 0.020 $",
+   "🎨 Générer 1 image ≈ 0,020 $",
    "Rien n’est demandé à droite : nouvelle image d’après tes choix de gauche."
   ],
   "etat": {
@@ -357,7 +357,7 @@
    "Message 2",
    "Message 3",
    "Message 4",
-   "💡 Autres messages ≈ 0.081 $",
+   "💡 Autres messages ≈ 0,081 $",
    "🎤",
    "2. Sujet et cadrage",
    "🎲 Surprends-moi",
@@ -418,7 +418,7 @@
    "Synthwave années 80",
    "🔺",
    "Low poly 3D",
-   "Vignettes d’exemple : 🎨 Créer les 22 vignettes d’exemple ≈ 0.13 $",
+   "Vignettes d’exemple : 🎨 Créer les 22 vignettes d’exemple ≈ 0,13 $",
    "Référence de style :📎 Choisir une image",
    "Consigne : Message 2 · un seul sujet, plan moyen, à hauteur d’homme, humaine, au centre · crépuscule, selon le sujet, selon le sujet, normal · style Charte officielle (photo réaliste) · marge de 15 à 20 % sur chaque bord"
   ],

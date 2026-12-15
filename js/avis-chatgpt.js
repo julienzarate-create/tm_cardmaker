@@ -20,7 +20,7 @@
   var st = { busy: false, res: null, sig: null, when: 0, error: null, abort: null };
 
   function sig() { try { return TB() && TB().hasCardInProgress() ? TB().currentCardText() : ''; } catch (e) { return ''; } }
-  function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) {} }
+  function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) { console.warn("[TM]", e); } }
   function etat() { return { busy: st.busy, has: !!st.res, stale: !!(st.res && st.sig !== sig()), error: st.error, when: st.when }; }
 
   function chaine() { return { type: 'string' }; }
@@ -56,15 +56,15 @@
     if (!key) { a.openKeys(); st.error = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; notify(); return; }
     if (!tb.hasCardInProgress()) { st.error = 'Aucune carte en cours.'; notify(); return; }
     var txt = tb.currentCardText(), sum = '', proches = '';
-    try { sum = tb.siteSummary(); } catch (e) {}
+    try { sum = tb.siteSummary(); } catch (e) { console.warn("[TM]", e); }
     try {
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
       if (inp && inp.r) proches = (tb.similar(inp.r, 5) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
-    } catch (e) {}
+    } catch (e) { console.warn("[TM]", e); }
     var texte = txt + (sum ? '\n\n' + sum : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '');
     var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte }];
     var apercu = null;
-    try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: apercu } }); } } catch (e) {}
+    try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: apercu } }); } } catch (e) { console.warn("[TM]", e); }
     var corps = { model: MODELE, messages: [{ role: 'system', content: consigne() }, { role: 'user', content: contenu }],
       response_format: { type: 'json_schema', json_schema: { name: 'avis_joueur', strict: true, schema: SCHEMA } } };
     st.busy = true; st.error = null; st.abort = new AbortController();

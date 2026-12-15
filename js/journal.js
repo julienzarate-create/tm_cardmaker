@@ -197,7 +197,10 @@ function download() {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
 }
 function clear(force) {
-  if (!force && !confirm('Vider le journal ? Pense à le télécharger avant si tu veux me l’envoyer.')) return false;
+  if (!force) {
+    TMDialogue.confirmer('Vider le journal ? Pense à le télécharger avant si tu veux me l’envoyer.', { oui: 'Vider', non: 'Garder' }).then(function (ok) { if (ok) clear(true); });
+    return false;
+  }
   entries = []; save(); refreshUI(); return true;
 }
 

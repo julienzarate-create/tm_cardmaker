@@ -173,7 +173,7 @@ E.autoTemplate = function (upOnly) {
   return true;
 };
 E.harmonize = function (delta) {
-  try { fitAllGradients(); } catch (e) {}   // point 95 : le dégradé perso suit le format de la carte
+  try { fitAllGradients(); } catch (e) { console.warn("[TM]", e); }   // point 95 : le dégradé perso suit le format de la carte
   if (!vertical()) { if (hzFam()) { if (delta) E.hzHarmonize(); else E.hzHarmonizeClick(); } else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
@@ -215,7 +215,7 @@ E.harmonize = function (delta) {
   if (body.length) relayoutAuto();
   followAsterisks();
   // Point 184 : l'ordre a pu changer (dépense avant gain) : le texte écrit tout seul suit.
-  try { E.refreshTexts(); } catch (e) {}
+  try { E.refreshTexts(); } catch (e) { console.warn("[TM]", e); }
   // Point 82 (14 décembre) : le texte d'ambiance et sa ligne sont recalés AVANT la description (avant, ils remontaient
   // après coup et la description passait dessus).
   if (whole && r.flavor && L(r.flavor) && !L(r.flavor)._frame) L(r.flavor).height = FLAVOR_H;
@@ -328,7 +328,7 @@ E.zoomImage = zoomImage; E.fitImage = fitImage;
       img.x = Math.round(px - (px - img.x) * w / img.width); img.y = Math.round(py - (py - img.y) * h / img.height);
       img.width = w; img.height = h;
       drawProject();
-      clearTimeout(timer); timer = setTimeout(function () { try { saveToHistory(); } catch (e) {} }, 400);
+      clearTimeout(timer); timer = setTimeout(function () { try { saveToHistory(); } catch (e) { console.warn("[TM]", e); } }, 400);
     }, { passive: false });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
@@ -389,7 +389,7 @@ E.toast = toast;
 // ---------- Sections de la barre latérale : ouvert / fermé mémorisé ----------
 function initSections() {
   var saved = {};
-  try { saved = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {}; } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {}; } catch (e) { console.warn("[TM]", e); }
   Object.keys(saved).forEach(function (id) {
     var el = $(id); if (!el) return;
     var btn = el.previousElementSibling;
@@ -403,7 +403,7 @@ function initSections() {
       var st = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {};
       st[id] = $(id).classList.contains("open");
       localStorage.setItem("tm_sb_open", JSON.stringify(st));
-    } catch (e) {}
+    } catch (e) { console.warn("[TM]", e); }
   };
 }
 

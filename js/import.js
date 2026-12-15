@@ -192,7 +192,7 @@ function basePromptLines() {
 
 // ---------- Statistiques de coût ----------
 function getStats() {
-  try { var s = JSON.parse(lsGet(LS_STATS) || 'null'); if (s && typeof s.count === 'number') return s; } catch (e) {}
+  try { var s = JSON.parse(lsGet(LS_STATS) || 'null'); if (s && typeof s.count === 'number') return s; } catch (e) { console.warn("[TM]", e); }
   return { count: 0, usd: 0 };
 }
 function addStats(usd) { var s = getStats(); s.count += 1; s.usd += usd; lsSet(LS_STATS, JSON.stringify(s)); }
@@ -798,7 +798,7 @@ function finishCreate(f) {
   var report = [], unknown = [];
   st.importId = 'imp-' + Date.now();
   function run() {
-    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
+    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) { console.warn("[TM]", e); } }
     var rows = [];
     report = TMGenBuild.build(f, { import: true, onRow: function (row, a, b) { rows.push({ row: row, a: a, b: b }); } }) || [];
     placeRows(rows, f);
@@ -987,7 +987,7 @@ function renderEcarts() {
     else if (a === 'ok') applyEcart(k);
     else if (a === 'no') ecarts.splice(k, 1);
     else if (a === 'close') ecarts = [];
-    if (a !== 'no' && a !== 'close') { try { drawProject(); saveToHistory(); } catch (e2) {} }
+    if (a !== 'no' && a !== 'close') { try { drawProject(); saveToHistory(); } catch (e2) { console.warn("[TM]", e2); } }
     renderEcarts();
   };
 }
@@ -995,7 +995,7 @@ function renderEcarts() {
 // ---------- Câblage ----------
 function init() {
   // Charge la police des titres pour mesurer correctement les textes ajustés.
-  try { if (document.fonts && document.fonts.load) document.fonts.load('40px Prototype'); } catch (e) {}
+  try { if (document.fonts && document.fonts.load) document.fonts.load('40px Prototype'); } catch (e) { console.warn("[TM]", e); }
   document.querySelectorAll('.imp-open').forEach(function (b) {
     b.addEventListener('click', function (ev) { ev.preventDefault(); openImport(); });
     // Session 4, point 130 : une image glissée depuis l'explorateur sur le bouton ouvre l'import avec cette image.

@@ -419,7 +419,7 @@ function hzAddDefaults(name) {
     if (tok !== E._hzStartTok) return;
     hzAddImage("custom_assets/corporation/logo-" + n + ".png", "Logo", HZ_LOGO, "contain", false, function (l) {
       if (tok !== E._hzStartTok) return;
-      l._hzLogo = true; hzLayoutAll(); try { saveToHistory(); } catch (e) {}
+      l._hzLogo = true; hzLayoutAll(); try { saveToHistory(); } catch (e) { console.warn("[TM]", e); }
     });
   });
 }

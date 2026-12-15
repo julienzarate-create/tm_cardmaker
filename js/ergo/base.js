@@ -297,7 +297,7 @@ E.endLasso = function () {
   return true;
 };
 E.drawLasso = function (ctx) {
-  try { drawHover(ctx); E.updateStepper(); } catch (e) {}
+  try { drawHover(ctx); E.updateStepper(); } catch (e) { console.warn("[TM]", e); }
   if (!lasso) return;
   var x = Math.min(lasso.x0, lasso.x1), y = Math.min(lasso.y0, lasso.y1), w = Math.abs(lasso.x1 - lasso.x0), h = Math.abs(lasso.y1 - lasso.y0);
   ctx.save();

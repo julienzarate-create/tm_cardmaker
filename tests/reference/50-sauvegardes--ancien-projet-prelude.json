@@ -4,7 +4,8 @@
   "allerRetour": "identique",
   "numero": {
    "caseDuNumero": "",
-   "nomDeFichier": "Card_SansTitre"
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_SansTitre"
   },
   "ouvert": {
    "calques": [
@@ -97,7 +98,7 @@
       "y": 99
      },
      "id": "dragdropdiv4",
-     "nom": "Texte:P R E L U D E"
+     "nom": "Bandeau Prélude"
     },
     {
      "calque": {
@@ -174,6 +175,7 @@
       "_aw": 147,
       "_deco": [],
       "_nNeg": 0,
+      "_prodAncien": true,
       "_px": 225,
       "_py": 503,
       "_sid": "pbmxj3ei6kdius",

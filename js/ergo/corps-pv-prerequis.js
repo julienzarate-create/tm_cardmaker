@@ -345,10 +345,10 @@ E.removeVP = function () {
 
 // ---------- Badges (points 9 et 22) ----------
 var tagMode = "top";
-try { var tm0 = localStorage.getItem("tm_tagmode"); tagMode = tm0 === "body" || tm0 === "req" ? tm0 : "top"; } catch (e) {}
+try { var tm0 = localStorage.getItem("tm_tagmode"); tagMode = tm0 === "body" || tm0 === "req" ? tm0 : "top"; } catch (e) { console.warn("[TM]", e); }
 E.setTagMode = function (m) {
   tagMode = m === "body" || m === "req" ? m : "top";
-  try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) {}
+  try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) { console.warn("[TM]", e); }
   document.querySelectorAll(".tag-mode-btn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === tagMode); });
 };
 function freeTagSlot(exceptId) {
@@ -549,7 +549,7 @@ function wrapReqButtons() {
           E._typeT = setTimeout(function () { if (!L(id)) return; if (isDesc) E.autoDescription(id, true); else E.layoutTopRows(); drawProject(); }, 350);
         }
       }
-    } catch (e) {}
+    } catch (e) { console.warn("[TM]", e); }
   };
 }
 

@@ -521,7 +521,7 @@ var EXPORT_DPI = 600, EXPORT_K = 2079 / 1126;
 function telecharger(blob, nom) {
   var a = document.getElementById("projectlink"), url = URL.createObjectURL(blob);
   a.setAttribute("download", nom); a.setAttribute("href", url); a.click();
-  setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+  setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { console.warn("[TM]", e); } }, 60000);
 }
 function dataUrlVersOctets(u) {
   var b = atob(u.split(",")[1]), o = new Uint8Array(b.length);

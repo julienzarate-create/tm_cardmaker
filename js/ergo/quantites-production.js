@@ -1127,7 +1127,7 @@ E.toggleAst = function (id) {
   E.refreshTexts(); fixDescription();
   deselectAll(); selectId(aid);
   drawProject(); saveToHistory();
-  try { updateAstMenu(); } catch (e) {}
+  try { updateAstMenu(); } catch (e) { console.warn("[TM]", e); }
 };
 function costStepper(id, l) {
   // Session 3, point 97 : juste deux flèches de part et d'autre de l'hexagone du prix (le chiffre change dans l'hexagone).
@@ -1135,7 +1135,7 @@ function costStepper(id, l) {
   var key = "cost|" + id;
   if (el._key !== key) {
     el._key = key; el.innerHTML = ""; el._subFor = id;
-    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var t0 = String(L(id).data || "").trim(), c0 = /^x$/i.test(t0) ? "X" : (parseInt(t0, 10) || 0); E.applyCost(E.costStep(c0, d)); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) {} }); el.appendChild(x); }
+    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var t0 = String(L(id).data || "").trim(), c0 = /^x$/i.test(t0) ? "X" : (parseInt(t0, 10) || 0); E.applyCost(E.costStep(c0, d)); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) { console.warn("[TM]", e2); } }); el.appendChild(x); }
     b("◀", "Prix plus bas (−1 M€ ; après 0 : coût variable X)", -1);
     var gap = document.createElement("span"); gap.className = "sm-costgap"; el.appendChild(gap);
     b("▶", "Prix plus haut (+1 M€)", 1);
@@ -1174,7 +1174,7 @@ function astBtnOk(l) {
   return canSmart(l);
 }
 E.updateStepper = function () {
-  try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) {}
+  try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) { console.warn("[TM]", e); }
   var el = $("sm-stepper"), id = selectedLayerId, l = id ? L(id) : null;
   var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
   // Session 3, point 86 : clic sur le prix de la carte -> ◀ prix ▶.

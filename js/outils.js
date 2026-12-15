@@ -60,10 +60,10 @@ var TMCost = {
   noter: function (genre, usd, n) {
     if (!(usd >= 0)) return;
     var l = TMCost.liste(); l.unshift({ t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 });
-    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e) {}
+    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e) { console.warn("[TM]", e); }
+    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e) { console.warn("[TM]", e); }
   },
-  vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) {} },
+  vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) { console.warn("[TM]", e); } },
   // Coût moyen d'un clic sur ce bouton (les 10 derniers), sinon l'estimation par défaut.
   moyenne: function (genre) {
     var l = TMCost.liste().filter(function (e) { return e.k === genre; }).slice(0, 10);
