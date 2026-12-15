@@ -567,14 +567,14 @@
       },
       "_auto": false,
       "element": "misc/asterisc",
-      "height": 44,
+      "height": 39,
       "lockedRatio": true,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 44,
-      "x": 268,
-      "y": 811
+      "width": 39,
+      "x": 269,
+      "y": 812
      },
      "id": "dragdropdiv23",
      "nom": "Astérisque"
@@ -1447,14 +1447,14 @@
       },
       "_auto": false,
       "element": "misc/asterisc",
-      "height": 44,
+      "height": 39,
       "lockedRatio": true,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 44,
-      "x": 268,
-      "y": 811
+      "width": 39,
+      "x": 269,
+      "y": 812
      },
      "id": "dragdropdiv23",
      "nom": "Astérisque"

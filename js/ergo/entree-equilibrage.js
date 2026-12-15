@@ -80,7 +80,7 @@ function balItems0(l, ctx, opt) {
       var it0 = out[out.length - 1]; it0.ast = true; it0.label += " *";
       if (typeof l._eqVal === "number" && isFinite(l._eqVal)) it0.astV = l._eqVal;
     }
-    if (s === "greenery_no_O2") push("oxygen", -n, "sans augmenter l’oxygène");
+    if (s === "greenery_no_O2") { push("oxygen", -n, "sans augmenter l’oxygène"); out[out.length - 1].moinsReel = true; }
     return out;
   }
   if (c === "globalparameters") { push(s, sgn * n, lab); return out; }
@@ -107,7 +107,8 @@ var _balB = null;
 function B_HAS(k) { if (!_balB) { try { _balB = window.TMBalance.bareme().B; } catch (e) { _balB = {}; } } return !!_balB[k]; }
 function B_VAL(k) { if (!_balB) B_HAS(k); return _balB[k] ? _balB[k][0] : 0; }
 function fr2(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
-function itemsValue(list) { return list.reduce(function (s, it) { return s + (it.key === "other" || it.key === "zero" ? 0 : it.qty * B_VAL(it.key)); }, 0); }
+// Point 164 : baisse d’oxygène, de température ou de Vénus = 0 M€.
+function itemsValue(list) { return list.reduce(function (s, it) { return s + (it.key === "other" || it.key === "zero" || (it.qty < 0 && /^(oxygen|temperature|venus)$/.test(it.key) && !it.moinsReel) ? 0 : it.qty * B_VAL(it.key)); }, 0); }
 // Défaut pour une production / un gain « par badge » ou « par tuile » : nombre estimé, réglable dans le panneau.
 // Point 150 (validé le 11 décembre) : nombre de badges supposé, mesuré sur les cartes officielles « par badge »
 // (Cartel, Satellites, Worms, Power Grid, Sulphur Exports, Medical Lab, Insects, Galilean Waystation…), arrondi à 0,5.

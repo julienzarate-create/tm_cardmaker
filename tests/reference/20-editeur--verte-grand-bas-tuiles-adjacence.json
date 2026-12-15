@@ -184,7 +184,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 117,
+     "_ax": 120,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -208,7 +208,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 94,
-     "x": 117,
+     "x": 120,
      "y": 629
     },
     "id": "dragdropdiv9",
@@ -224,14 +224,14 @@
      },
      "_auto": false,
      "element": "misc/asterisc",
-     "height": 44,
+     "height": 39,
      "lockedRatio": true,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 204,
-     "y": 616
+     "width": 39,
+     "x": 208,
+     "y": 617
     },
     "id": "dragdropdiv10",
     "nom": "Astérisque"
@@ -282,14 +282,14 @@
      },
      "_auto": false,
      "element": "misc/asterisc",
-     "height": 44,
+     "height": 39,
      "lockedRatio": true,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 359,
-     "y": 616
+     "width": 39,
+     "x": 360,
+     "y": 617
     },
     "id": "dragdropdiv12",
     "nom": "Astérisque"
@@ -299,7 +299,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 420,
+     "_ax": 417,
      "_ay": 649,
      "_defH": 78,
      "_defW": 78,
@@ -320,7 +320,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 70,
-     "x": 420,
+     "x": 417,
      "y": 649
     },
     "id": "dragdropdiv13",
@@ -331,7 +331,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.865424430641822,
      "_auto": true,
-     "_ax": 510,
+     "_ax": 507,
      "_ay": 629,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -354,7 +354,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 202,
-     "x": 510,
+     "x": 507,
      "y": 629
     },
     "id": "dragdropdiv14",
@@ -366,7 +366,7 @@
      "_ar": 0.8661087866108786,
      "_astRule": "SANS AUGMENTER L’OXYGÈNE",
      "_auto": true,
-     "_ax": 350,
+     "_ax": 352,
      "_ay": 752,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -390,7 +390,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 94,
-     "x": 350,
+     "x": 352,
      "y": 752
     },
     "id": "dragdropdiv15",
@@ -406,14 +406,14 @@
      },
      "_auto": false,
      "element": "misc/asterisc",
-     "height": 44,
+     "height": 39,
      "lockedRatio": true,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 44,
-     "x": 437,
-     "y": 739
+     "width": 39,
+     "x": 440,
+     "y": 740
     },
     "id": "dragdropdiv16",
     "nom": "Astérisque"
@@ -616,6 +616,7 @@
        "id": "dragdropdiv15",
        "key": "oxygen",
        "label": "sans augmenter l’oxygène",
+       "moinsReel": true,
        "qty": -1
       }
      ],

@@ -46,12 +46,14 @@ l'ordre de ce tableau.
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
 | `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, cadrage en direct (glisser, zoomer), « Remplir les zones vides », retouche par zone, variation, référence de style, remix, un seul bouton « Générer » (1, 2 ou 4 images), styles en vignettes cochables, « Améliorer la résolution » (IA d’agrandissement ESRGAN chargée à la demande depuis jsDelivr, avant / après), historique, logos gardés ; utilise `TMAssist.img` |
 | `icone-proposee.js` | 🔣 section « Iconographie » des deux avis (cohérence icônes ↔ texte, proposition) et « Proposer une solution » : icône dessinée par OpenAI sur fond transparent, « Poser sur la carte » (calque image déplaçable), « Autre icône » |
+| `avis-synthese.js` | 🧾 plan commun des deux avis (points 166 à 168) : 1 Équilibrage, 2 Jouer cette carte, 3 Composition, 4 Cohérence (titre, effets, prérequis, icônes, illustration, texte d’ambiance) ; verdict ✔ / ✘, 3 puces au plus, une solution « Je mettrais… » par section, « Détails » repliés |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
+| `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude) |
 | `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CardB07_Titre`), numéro suivant, option ⚙️ « Dossiers d’arrivée automatiques » (« Enregistrer les deux ») |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `icone-proposee.js` et `numerotation.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMIcone`, `TMNum`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js` et `numerotation.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMNum`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 

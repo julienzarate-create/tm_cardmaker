@@ -24,14 +24,14 @@
   function etat() { return { busy: st.busy, has: !!st.res, stale: !!(st.res && st.sig !== sig()), error: st.error, when: st.when }; }
 
   function chaine() { return { type: 'string' }; }
+  // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
+  // Les anciens champs (siteOpinion, timing…) ne sont plus demandés ; un ancien avis encore ouvert s'affiche comme avant.
   var SCHEMA = { type: 'object', additionalProperties: false,
-    required: ['name', 'style', 'explanation', 'siteOpinion', 'timing', 'strong', 'weak', 'risks', 'variance',
-      'originality', 'interest', 'add', 'remove', 'unique', 'engine', 'iconography', 'proposals'],
+    required: ['name', 'synthese', 'engine', 'iconography', 'proposals'],
     properties: {
       name: chaine(),
-      style: { type: 'string', enum: ['atypique', 'originale', 'classique', 'banale'] },
-      explanation: chaine(), siteOpinion: chaine(), timing: chaine(), strong: chaine(), weak: chaine(), risks: chaine(), variance: chaine(),
-      originality: chaine(), interest: chaine(), add: chaine(), remove: chaine(), unique: chaine(), engine: chaine(),
+      synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
+      engine: chaine(),
       iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why'], properties: { label: chaine(), why: chaine() } } }
     } };
@@ -39,16 +39,12 @@
   function consigne() {
     return [
       'Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).',
-      'Un créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien.',
+      'Un créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien, en puces très courtes.',
       'Ton avis est le tien, de joueur : situations de jeu réelles, combos, abus, comparaison avec des cartes officielles, plaisir de jeu. Ne refais pas le calcul du barème ligne par ligne.',
-      'Champs (en français, 1 à 4 phrases chacun, vide s’il n’y a rien à dire) :',
-      '"name" : le nom de la carte tel qu’écrit dessus. "style" : atypique, originale, classique ou banale.',
-      '"explanation" : ton verdict de joueur en 2 ou 3 phrases (je la prends souvent, parfois, jamais ; trop forte, juste, trop faible).',
-      '"siteOpinion" : le RÉSULTAT DU SITE est donné avec la carte (ex. « équilibrée, écart +1 M€ ») : es-tu d’accord ? Compare avec 1 ou 2 cartes officielles proches (nom français si tu le connais, sinon anglais).',
-      '"timing" : quand je la joue (génération, situation) et ce qui me la fait garder ou défausser au draft. "strong" : quand elle est très forte (combos avec des cartes ou corporations OFFICIELLES nommées). "weak" : quand elle est faible ou injouable. "risks" : comment un joueur malin pourrait en abuser, ou ce qui peut mal tourner. "variance" : stable ou forte variance, avec le meilleur et le pire cas.',
-      '"originality" : est-elle originale ou déjà vue. "interest" : est-elle amusante à jouer (choix, tension, moment fort) ou plate.',
-      '"add" : ce que j’ajouterais. "remove" : ce que j’enlèverais. "unique" : si un effet n’existe sur aucune carte officielle, sa place dans le jeu ; sinon vide. "engine" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte ; sinon vide.',
-      '"proposals" : 1 à 3 changements concrets que je ferais (label = le changement en quelques mots, why = pourquoi).',
+      '"name" : le nom de la carte tel qu’écrit dessus.',
+      window.TMSynthese ? TMSynthese.consigne() : '',
+      '"engine" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte, en une ligne ; sinon vide.',
+      '"proposals" : 1 à 3 changements concrets que je ferais (label = le changement en 4 à 10 mots, why = pourquoi, une ligne de 12 mots au plus).',
       window.TMIcone ? TMIcone.consigne() : '',
       'Règles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.'
     ].join('\n');
@@ -126,6 +122,11 @@
     var r = st.res, h = [];
     if (st.sig !== sig()) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cet avis' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') + ' : il porte sur l’ancienne version.</div>');
     h.push('<div class="eq-claude">');
+    if (r.synthese && window.TMSynthese) {
+      h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu,
+        extra: { jouer: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
+        apres: window.TMIcone ? TMIcone.section(r.iconography, 'gpt') : '' }));
+    } else {
     h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (r.style && STYLE_FR[r.style] ? ' <span class="eq-style ' + STYLE_FR[r.style][1] + '">' + STYLE_FR[r.style][0] + '</span>' : '') + '</div>');
     if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
     h.push(sec('🧮 Mon avis sur le résultat du site', para(r.siteOpinion)));
@@ -135,6 +136,7 @@
     h.push(sec('✨ Effets uniques : place dans le jeu', para(r.unique)));
     h.push(sec('⚙️ Action ou effet', para(r.engine)));
     if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'gpt'));
+    }
     h.push('</div>');
     var props = (r.proposals || []).filter(function (p) { return p && (p.label || p.why); });
     if (props.length) h.push(sec('Propositions', props.map(function (p) { return '<div class="eq-prop"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br><span class="eq-muted">Idée à faire à la main.</span></div>'; }).join('')));

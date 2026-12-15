@@ -251,4 +251,33 @@ if (process.env.TESTS_CREER_PROJETS) {
     return faits;
   } });
 }
+// Points 169 à 177 (15 décembre) : « 📊 Analyser une série » lit plusieurs RAW (anciens témoins compris) sans toucher à la
+// carte en cours ; statistiques comparées aux cartes officielles, tri, filtre, solutions, carte rechargée = remplacée.
+S.push({ nom: 'analyse-de-serie', noeud: async page => {
+  await preparer(page);
+  await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); });
+  const avant = await etat(page);
+  await page.evaluate(() => { showStart(); document.querySelector('.serie-open').click(); });
+  await page.waitForSelector('#serie-overlay:not(.hidden) #sr-files', { state: 'attached' });
+  const out = { accueil: await page.evaluate(() => document.querySelector('.serie-open').textContent), vide: await page.evaluate(() => document.getElementById('sr-body').innerText) };
+  await page.setInputFiles('#sr-files', NOMS.map(fichierDe));
+  await page.waitForFunction(n => TMSerie.etat().cartes.length === n, NOMS.length, { timeout: 15000 });
+  await page.waitForTimeout(300);
+  const lire = () => page.evaluate(() => document.getElementById('sr-body').innerText.replace(/\n{2,}/g, '\n').split('\n').map(x => x.trim()).filter(Boolean));
+  out.cartes = await page.evaluate(() => TMSerie.etat().cartes.map(c => { const o = {}; ['fichier', 'titre', 'serie', 'num', 'kind', 'tags', 'cout', 'req', 'pvK', 'f', 'famille', 'crans', 'horsBareme', 'valeur', 'prix', 'ecart', 'erreur'].forEach(k => { o[k] = c[k]; }); return o; }));
+  out.basePrelude = await lire();
+  out.carteEnCoursIntacte = JSON.stringify(await etat(page)) === JSON.stringify(avant);
+  await page.selectOption('#sr-ref', 'tous'); await page.waitForTimeout(100);
+  out.toutEnsemble = await lire();
+  await page.click('[data-sr-f="b:microbe"]'); await page.waitForTimeout(100);
+  await page.click('[data-sr-tri="ecart"]'); await page.waitForTimeout(100);
+  out.filtreMicrobeTriEcart = await page.evaluate(() => Array.from(document.querySelectorAll('.sr-grp')).map(g => g.innerText.replace(/\n{2,}/g, '\n')));
+  // Carte rechargée (modifiée) : elle remplace l'ancienne version au lieu de s'ajouter.
+  await page.setInputFiles('#sr-files', [fichierDe(NOMS[0])]);
+  await page.waitForFunction(() => /remplacée/.test(document.getElementById('sr-body').innerText), null, { timeout: 15000 });
+  out.recharge = await page.evaluate(() => [TMSerie.etat().cartes.length, document.querySelector('.sr-msg').textContent]);
+  out.solutions = await page.evaluate(() => TMSerie.solutions(TMSerie.stats()).map(x => [x.t, x.effort, x.r]));
+  out.carteEnCoursToujoursIntacte = JSON.stringify(await etat(page)) === JSON.stringify(avant);
+  return out;
+} });
 module.exports = S;

@@ -214,7 +214,9 @@ function cardHtml(c) {
   if (f.effectAction && f.effectAction.fr) h += '<p><b>' + (f.effectAction.kind === 'action' ? 'Action' : 'Effet') + ' :</b> ' + esc(f.effectAction.fr.replace(/^(Action|Effet)\s*:\s*/i, '')) + '</p>';
   if (f.description && f.description.fr) h += '<p>' + esc(f.description.fr) + '</p>';
   if (f.flavor && f.flavor.fr) h += '<p class="gen-flavor">' + esc(f.flavor.fr) + '</p>';
-  if (b.explanation) h += '<div class="gen-meta">' + esc(b.explanation) + '</div>';
+  // Point 168 : l'analyse ne donne plus « explanation » mais un verdict d'une ligne (synthese.verdict).
+  var bv = b.explanation || (b.synthese && b.synthese.verdict) || '';
+  if (bv) h += '<div class="gen-meta">' + esc(bv) + '</div>';
   if (f.artPrompt) h += '<div class="gen-prompt">🎨 ' + esc(f.artPrompt) + '</div>';
   h += '</div><div class="gen-actions">' +
     '<button class="btn btn-p" type="button" data-act="create">Créer cette carte</button>' +

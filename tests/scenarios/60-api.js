@@ -54,6 +54,12 @@ const FICHE = { cardFound: true, language: 'en', cardType: 'red', layout: 'norma
 const BILAN = { cardFound: true, name: 'Comète', kind: 'event', cost: 21, tags: ['space', 'event'],
   items: [{ key: 'temperature', qty: 1, label: '1 température', estimate: null }, { key: 'ocean', qty: 1, label: '1 océan', estimate: null }, { key: 'other', qty: 1, label: 'retirer 3 plantes', estimate: 2 }],
   requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: null,
+  // Points 166 à 168 : avis synthétique (4 sections, ✔ / ✘, solution, Détails repliés).
+  synthese: { style: 'classique', verdict: 'Proche de la valeur attendue.',
+    equilibrage: { ok: true, puces: ['D’accord avec le site'], solution: 'Je garderais tel quel.', details: '- Comète officielle : même effet' },
+    jouer: { ok: true, puces: ['Milieu de partie', 'Avec Optimal Aerobraking'], solution: 'Je mettrais 1 titane en plus.', details: '' },
+    composition: { ok: false, puces: ['Copie de Comète'], solution: 'Je mettrais un effet de glace en plus.', details: '' },
+    coherence: { ok: true, puces: ['Titre et effets collent'], solution: 'Je garderais tel quel.', details: '', controles: [{ element: 'titre', statut: 'oui', note: 'comète = océan + chaleur' }, { element: 'ambiance', statut: 'absent', note: '' }] } },
   explanation: 'Carte proche de la valeur attendue.', proposals: [{ label: 'Baisser le coût', why: 'Un peu chère', newCost: 19 }] };
 
 async function ouvrirImport(page) { await page.evaluate(() => { document.querySelector('.imp-open').click(); document.getElementById('imp-key').value = 'cle-de-test-claude'; }); }
@@ -259,9 +265,15 @@ module.exports = [
   // l'avis de Claude). Point 163 : section « Iconographie », « Proposer une solution » (icône dessinée), « Poser sur la carte ».
   { nom: 'avis-chatgpt', noeud: async (page) => {
     // Point 157 : mêmes sections que l'« Avis Claude ».
-    const avis = { name: 'Plante test', style: 'classique',
-      explanation: 'Je la prendrais souvent.', siteOpinion: 'D’accord avec le site, proche de Lichen.', timing: 'Génération 1 à 3.', strong: 'Avec Écoline.', weak: 'En fin de partie.', risks: '', variance: 'Stable.',
-      originality: 'Déjà vue.', interest: 'Plate.', add: 'Un badge Plante.', remove: '', unique: '', engine: '',
+    // Points 166 à 168 : avis synthétique en 4 sections (✔ / ✘, 3 puces, solution, Détails repliés).
+    const sec = (ok, puces, solution, details) => ({ ok, puces, solution, details });
+    const avis = { name: 'Plante test', engine: '',
+      synthese: { style: 'classique', verdict: 'Correcte, sans surprise.',
+        equilibrage: sec(true, ['D’accord avec le site', 'Proche de Lichen'], 'Je garderais tel quel.', '- Coût juste pour 1 plante'),
+        jouer: sec(true, ['Génération 1 à 3', 'Combo avec Écoline'], 'Je mettrais un badge Plante.', ''),
+        composition: sec(false, ['Déjà vue', 'Plate', 'Un quatrième point coupé'], 'Je mettrais un effet de serre en plus.', '- Ajouter un badge Plante\n- Rien à enlever'),
+        coherence: Object.assign(sec(false, ['Prérequis absent du titre'], 'Je mettrais une serre dans l’illustration.', ''),
+          { controles: [{ element: 'titre', statut: 'oui', note: 'colle aux effets' }, { element: 'illustration', statut: 'non', note: 'pas de plante visible' }, { element: 'prerequis', statut: 'absent', note: '' }] }) },
       iconography: { verdict: 'à améliorer', avis: 'La plante seule ne dit pas qu’elle pousse chaque génération.', proposition: 'Mettre la plante dans une boîte de production.', icone: 'Une pousse dans une serre', dessin: 'a small sprout inside a glass greenhouse dome' },
       proposals: [{ label: 'Ajouter un badge Plante', why: 'Pour les combos.' }] };
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 200; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#3a9a40'; x.beginPath(); x.arc(100, 100, 60, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });

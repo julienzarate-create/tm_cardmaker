@@ -35,7 +35,7 @@ Un test qui échoue sans raison voulue = un bug à corriger dans le code, pas un
 | `20-editeur` | 18 cartes créées dans l'éditeur : clics, glisser-déposer, ◀ n ▶, Harmoniser, changement de modèle, aimant, annuler… |
 | `30-matrice` | **chaque élément de la barre de gauche** essayé dans 18 situations (corps, ×3, X, négatif, adversaire, production, prérequis, action, effet, pastille PV…) : description, textes d'effet et équilibrage |
 | `40-interface` | barre de gauche et écran d’accueil, recherche d'un élément, panneau de réglages, barre sous une icône, paramètres, tutoriel, équilibrage en direct |
-| `50-sauvegardes` | anciens projets (RAW témoins) rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique (format actuel et ancien format à numéros), ancien format SliceOfBread, élément inconnu ignoré avec message, série / numéro / nom de fichier, export image 600 DPI, RAW allégé |
+| `50-sauvegardes` | anciens projets (RAW témoins) rouverts à l'identique, aller-retour exporter / ouvrir, reprise automatique (format actuel et ancien format à numéros), ancien format SliceOfBread, élément inconnu ignoré avec message, série / numéro / nom de fichier, export image 600 DPI, RAW allégé, « Analyser une série » (les témoins lus ensemble, carte en cours intacte) |
 | `60-api` | requêtes exactes envoyées à Claude et à OpenAI (import, équilibrage, générateur, écriture, illustrations) et affichage des réponses et des erreurs |
 | `70-equilibrage` | calculs du barème sur 19 cartes types, fenêtre de résultat, barème modifié, consignes et schémas |
 
@@ -48,3 +48,9 @@ Un nouvel élément de la barre de gauche entre tout seul dans `30-matrice` (il 
 `tests/fichiers/projet-*.png` sont d'anciens projets témoins : ils ne se régénèrent jamais (voir `50-sauvegardes.js`).
 Règle permanente : **un témoin de plus à chaque lot** qui touche aux sauvegardes (ajouter sa recette dans `CONSTRUIRE`, puis
 `TESTS_CREER_PROJETS=1 node tests/lancer.js sauvegardes--creer`, qui ne crée que les fichiers absents). Voir `js/LISEZMOI.md`.
+
+## Référence officielle de l’« Analyse de série »
+
+`equilibrage/reference-serie.js` est fabriqué (ne pas le modifier à la main) à partir de la base des cartes officielles du
+projet : `node tests/outils/reference-serie.js chemin/vers/cartes-officielles.csv`. Les pourcentages de badges sont ceux du
+tableau de Julien (écrits dans l’outil).
