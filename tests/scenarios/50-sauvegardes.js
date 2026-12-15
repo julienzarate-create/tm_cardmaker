@@ -281,3 +281,71 @@ S.push({ nom: 'analyse-de-serie', noeud: async page => {
   return out;
 } });
 module.exports = S;
+// Points 178 à 183 (15 décembre) : images de cartes (exportées par le site : lecture exacte ; sans le bloc caché : reconnaissance
+// locale, sans IA), mélange RAW + images, RAW ancien abîmé lu sans erreur, correction à la main, tolérance proportionnelle.
+S.push({ nom: 'analyse-de-serie-images', noeud: async page => {
+  await preparer(page);
+  const out = {};
+  // Deux cartes construites dans l'éditeur, exportées en image (Export image).
+  const exporter = () => page.evaluate(async () => { T.deselectionner(); drawProject(); const b = TMExport.imageBlob(); return await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); });
+  const lire = () => page.evaluate(() => { const r = TMErgo.balanceInput().r; return { kind: r.kind, cost: r.cost, tags: r.tags }; });
+  await page.evaluate(async () => {
+    await T.demarrer('blue_normal', { vp: true });
+    const a = T.ancre('arrow'); const m = T.gaucheDe(a, 'misc/megacredit'); TMErgo.changeN(m, 1); T.droiteDe(a, 'resources/microbe');
+    T.deselectionner(); const b = T.deposerBoite('production', 250, 900); T.dansBoite(b, 'resources/power'); T.dansBoite(b, 'resources/plant');
+    T.deselectionner(); T.clic('tags/microbe'); T.clic('tags/science'); T.habiller(9, 'Fourmilière géante', 'Petites mais costaudes');
+  });
+  out.bleueEditeur = await lire(); const bleue = await exporter();
+  await page.evaluate(async () => {
+    await T.demarrer('red_normal'); T.clic('globalparameters/temperature'); T.clic('globalparameters/temperature'); T.clic('tiles/ocean');
+    T.deselectionner(); T.clic('tags/space'); T.habiller(31, 'Comète glacée', '');
+  });
+  out.rougeEditeur = await lire(); const rouge = await exporter();
+  await page.evaluate(async () => {
+    await T.demarrer('green_normal'); const q = T.clic('requisites/min_medium'), c = T.centre(q); const o = T.deposer('globalparameters/oxygen', c.x, c.y); TMErgo.changeN(o, 1);
+    T.deselectionner(); const b = T.deposerBoite('production', 300, 760); T.dansBoite(b, 'resources/steel'); T.dansBoite(b, 'resources/steel');
+    T.deselectionner(); T.clic('tags/building'); T.habiller(6, 'Mine profonde', '');
+  });
+  out.verteEditeur = await lire(); const verte = await exporter();
+  await page.evaluate(async () => { await T.demarrer('green_normal'); T.clic('resources/plant'); });
+  const avant = await etat(page);
+  await page.evaluate(() => { showStart(); document.querySelector('.serie-open').click(); });
+  await page.waitForSelector('#serie-overlay:not(.hidden) #sr-files', { state: 'attached' });
+  // Fichiers : image exportée (exacte), même image réenregistrée sans le bloc caché (PNG et JPEG), RAW ancien abîmé.
+  await page.evaluate(async ([bleue, rouge, verte]) => {
+    const charge = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+    const versFichier = async (src, nom, type) => { const im = await charge(src), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0); const b = await new Promise(ok => c.toBlob(ok, type, 0.92)); return new File([b], nom, { type }); };
+    const tel = async (src, nom) => new File([await (await fetch(src)).blob()], nom, { type: 'image/png' });
+    // RAW d'une ancienne version : carte 750 × 1050, sans tête, calques abîmés (null, texte numérique, élément inconnu).
+    const vieux = [null, { type: 'base', color: '#ffffff', width: 750, height: 1050 }, { type: 'block', cle: 'templates/red_normal', x: 0, y: 0, width: 750, height: 1050 },
+      { type: 'text', data: 12, x: 107, y: 137, width: 91, height: 61, font: 'Prototype', role: 'cost', justify: 'center', color: '#000000', style: 'normal', weight: 'normal', lineSpace: 4 },
+      { type: 'block', cle: 'tags/earth', x: 583, y: 62, width: 100, height: 100 }, { type: 'block', cle: 'nexistepas/du_tout', x: 10, y: 10, width: 5, height: 5 }, 'abime'];
+    const c = document.createElement('canvas'); c.width = 200; const txt = projectDataToJson(vieux);
+    const rows = Math.ceil(8 + (txt.length + 12) / 0.375 / 200); c.height = rows;
+    const x = c.getContext('2d'), d = x.createImageData(200, rows); d.data.fill(255);
+    let p = string2array('tm_cmV01', d.data, 0, false); p = string2array('[]', d.data, p, true); string2array(txt, d.data, p, true); x.putImageData(d, 0, 0);
+    const raw = new File([await new Promise(ok => c.toBlob(ok, 'image/png'))], 'vieux-raw.png', { type: 'image/png' });
+    window._fichiersTest = [await tel(bleue, 'CardA01_Fourmiliere.png'), await versFichier(bleue, 'fourmiliere-sans-donnees.png', 'image/png'), await versFichier(rouge, 'comete.jpg', 'image/jpeg'),
+      await versFichier(verte, 'mine-profonde.jpg', 'image/jpeg'), raw];
+  }, [bleue, rouge, verte]);
+  await page.evaluate(() => TMSerie.charger(window._fichiersTest));
+  await page.waitForFunction(() => TMSerie.etat().cartes.length === 5, null, { timeout: 60000 });
+  const champs = c => { const o = {}; ['fichier', 'source', 'titre', 'kind', 'tags', 'cout', 'req', 'pvK', 'f', 'crans', 'horsBareme', 'nonReconnus', 'valeur', 'ecart', 'erreur', 'partielle'].forEach(k => { o[k] = c[k]; }); if (c.reco) o.elements = c.reco.elements.map(e => (e.ok ? '' : '? ') + e.cle + (e.n ? ' ×' + e.n : '') + (e.boite !== undefined ? ' (production)' : '')); return o; };
+  out.cartes = await page.evaluate(f => TMSerie.etat().cartes.map(eval(f)), champs.toString());
+  out.memeValeurExacteEtVue = await page.evaluate(() => { const c = TMSerie.etat().cartes; return c[0].valeur === c[1].valeur && c[0].ecart === c[1].ecart && c[0].cout === c[1].cout && c[0].tags.join() === c[1].tags.join(); });
+  out.panneau = await page.evaluate(() => { const d = document.querySelector('.sr-imgs'); return d ? d.querySelector('summary').innerText : null; });
+  // Correction à la main : badge Espace remplacé par Jovien sur la carte rouge, coût 30, une icône « ignorée ».
+  await page.evaluate(() => { const i = TMSerie.etat().cartes.findIndex(c => c.fichier === 'comete.jpg'); const box = document.querySelector('[data-sr-i="' + i + '"]');
+    const t = box.querySelector('[data-sr-c="tag"][data-sr-k="0"]'); t.value = 'tags/jovian'; t.onchange();
+  });
+  await page.evaluate(() => { const i = TMSerie.etat().cartes.findIndex(c => c.fichier === 'comete.jpg'); const box = document.querySelector('[data-sr-i="' + i + '"]');
+    const c = box.querySelector('[data-sr-c="cout"]'); c.value = '30'; c.onchange();
+    const e = box.querySelector('[data-sr-c="el"][data-sr-k="0"]'); e.value = ''; e.onchange();
+  });
+  out.corrigee = await page.evaluate(f => { const g = eval(f); return g(TMSerie.etat().cartes.find(c => c.fichier === 'comete.jpg')); }, champs.toString());
+  // Tolérance proportionnelle (exemples de Julien).
+  out.tolerance = await page.evaluate(() => [[35, 36], [5.4 + 27.9, 27.9], [54.4 + 4.4, 54.4], [17.7 + 1, 17.7], [5.6 + 0.8, 5.6], [53, 50], [53.5, 50], [56.6, 50], [6, 5], [6.1, 5], [33.9, 36], [33.7, 36], [38.1, 36]].map(([s, r]) => [s, r, TMSerie.verdict(s, r)]));
+  out.texte = await page.evaluate(() => { const b = document.getElementById('sr-body').cloneNode(true); b.querySelectorAll('.sr-imgs select').forEach(x => x.remove()); document.body.appendChild(b); const t = b.innerText; b.remove(); return t; }).then(t => t.replace(/\n{2,}/g, '\n').split('\n').map(x => x.trim()).filter(Boolean).filter(l => /Tolérance|Coût affiché|Moyenne|Médiane|Verte|Bleue|Rouge|Images|Lues exactement|reconnu|à vérifier/.test(l)));
+  out.carteEnCoursIntacte = JSON.stringify(await etat(page)) === JSON.stringify(avant);
+  return out;
+} });
