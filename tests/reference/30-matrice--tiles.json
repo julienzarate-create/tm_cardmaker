@@ -752,7 +752,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -1752,7 +1752,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile Cité ou moins.)",
@@ -2752,7 +2752,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou Cité ou moins.)",
@@ -3752,7 +3752,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 76,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 colonie ou moins.)",
@@ -4729,7 +4729,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 132,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -5697,7 +5697,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 132,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 colonie ou moins.)",
@@ -6700,7 +6700,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "",
@@ -7700,7 +7700,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 68,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile Forêt ou moins.)",
@@ -8739,7 +8739,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile Forêt ou moins.)",
@@ -9698,7 +9698,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -10620,7 +10620,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -11582,7 +11582,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 67,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -12574,7 +12574,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile Océan ou moins.)",
@@ -13575,7 +13575,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -14575,7 +14575,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -15575,7 +15575,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -16575,7 +16575,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -17575,7 +17575,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -18587,7 +18587,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -19589,7 +19589,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -20601,7 +20601,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -21615,7 +21615,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -22629,7 +22629,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -23643,7 +23643,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -24657,7 +24657,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -25659,7 +25659,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -26671,7 +26671,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -27685,7 +27685,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -28699,7 +28699,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -29701,7 +29701,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -30701,7 +30701,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -31701,7 +31701,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -32701,7 +32701,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",
@@ -33701,7 +33701,7 @@
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
      "width": 76,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite 1 tuile spéciale ou moins.)",

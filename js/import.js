@@ -401,10 +401,50 @@ function warpQuad() {
 }
 
 // ---------- Appel à Claude ----------
+// Point 186 : lecture tolérante de la réponse. Sans format imposé (repli), Claude peut entourer le JSON de texte ou de
+// ```json, mettre de vrais retours à la ligne dans les textes (les « Détails » de l'avis), ou laisser une virgule en
+// trop : on répare ces cas avant d'abandonner. Tous les objets complets trouvés sont essayés, le plus long d'abord.
+function reparerJson(t) {
+  var out = '', dans = false, esc = false;
+  for (var i = 0; i < t.length; i++) {
+    var c = t[i];
+    if (dans) {
+      if (esc) { out += c; esc = false; continue; }
+      if (c === '\\') { out += c; esc = true; continue; }
+      if (c === '"') { dans = false; out += c; continue; }
+      if (c === '\n') { out += '\\n'; continue; }
+      if (c === '\r') continue;
+      if (c === '\t') { out += '\\t'; continue; }
+      out += c;
+    } else {
+      if (c === '"') dans = true;
+      out += c;
+    }
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+function objetsJson(t) {
+  var res = [], prof = 0, debut = -1, dans = false, esc = false;
+  for (var i = 0; i < t.length; i++) {
+    var c = t[i];
+    if (dans) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') dans = false; continue; }
+    if (c === '"') { if (prof > 0) dans = true; continue; }
+    if (c === '{') { if (prof === 0) debut = i; prof++; }
+    else if (c === '}' && prof > 0) { prof--; if (prof === 0 && debut >= 0) { res.push(t.slice(debut, i + 1)); debut = -1; } }
+  }
+  return res.sort(function (a, b) { return b.length - a.length; });
+}
 function extractJson(text) {
+  text = String(text || '').replace(/^\uFEFF/, '');
   var a = text.indexOf('{'), b = text.lastIndexOf('}');
   if (a < 0 || b <= a) throw new Error('réponse sans JSON');
-  return JSON.parse(text.slice(a, b + 1));
+  var essais = [text.slice(a, b + 1)].concat(objetsJson(text)), err = null;
+  for (var i = 0; i < essais.length; i++) {
+    try { return JSON.parse(essais[i]); } catch (e) { err = err || e; }
+    try { return JSON.parse(reparerJson(essais[i])); } catch (e) { /* essai suivant */ }
+  }
+  try { console.warn('[TM] Réponse de Claude illisible :', text.slice(0, 2000)); } catch (e) { /* rien */ }
+  throw err || new Error('JSON illisible');
 }
 function importPrompt() { return buildSystemPrompt({ import: true }); }
 function importSchema() { return buildSchema({ import: true }); }

@@ -198,10 +198,23 @@ function debounceSaveHistory() {
   _historySaveTimer = setTimeout(function() { saveToHistory(); }, 800);
 }
 
+// Point 191 : un champ où l'on écrit (texte, zone de texte) garde son propre Ctrl+Z ; partout ailleurs (curseur du zoom,
+// case à cocher, bouton, liste…), Ctrl+Z / Ctrl+Y annulent et rétablissent sur la carte. Majuscules (verr. maj.),
+// Cmd sur Mac et Ctrl+Maj+Z (rétablir) compris.
+function champDeSaisie(el) {
+  if (!el || !el.tagName) return false;
+  if (el.isContentEditable || el.tagName === "TEXTAREA") return true;
+  if (el.tagName !== "INPUT") return false;
+  return /^(text|search|url|email|password|number|tel)$/.test(el.type || "text");
+}
 document.addEventListener("keydown", function(e) {
-  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-  if (e.ctrlKey && e.key === "z") { e.preventDefault(); undo(); }
-  if (e.ctrlKey && e.key === "y") { e.preventDefault(); redo(); }
+  var k = String(e.key || "").toLowerCase(), mod = e.ctrlKey || e.metaKey;
+  if (mod && !e.altKey && (k === "z" || k === "y") && !champDeSaisie(e.target) && !document.querySelector(".overlay:not(.hidden)")) {
+    e.preventDefault();
+    if (k === "y" || e.shiftKey) redo(); else undo();
+    return;
+  }
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
   // Copier le calque sélectionné
   if (e.ctrlKey && e.key === "c") { e.preventDefault(); copySelectedLayer(); }
   // Coller le calque copié

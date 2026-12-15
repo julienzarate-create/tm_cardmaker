@@ -6,8 +6,8 @@
    "TERRAFORMING MARS — OUTIL FAN MADE",
    "Crée tes propres cartes pour Terraforming Mars",
    "🗂️ Mes cartes",
-   "📂 Charger un projet",
-   "📷 Importer une carte",
+   "📦 Charger un fichier RAW",
+   "🖼️ Importer une carte (image)",
    "🧮 Avis Claude sur une image de carte",
    "🎲 Générer une carte",
    "📊 Analyser une série",
@@ -81,7 +81,7 @@
     "sf",
     "a#btn-export-raw.sb-item",
     "📦 Export RAW",
-    "Le projet modifiable (à rouvrir avec « Ouvrir projet »)",
+    "Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)",
     ""
    ],
    [
@@ -115,14 +115,14 @@
    [
     "sf",
     "a.sb-item",
-    "📂 Ouvrir projet",
-    "",
+    "📦 Charger un fichier RAW",
+    "Rouvrir une carte enregistrée avec « 📦 Export RAW »",
     ""
    ],
    [
     "sf",
     "a.sb-item.imp-open",
-    "📷 Importer une carte (image)",
+    "🖼️ Importer une carte (image)",
     "",
     ""
    ],
@@ -2423,6 +2423,9 @@
    "MICRO-AJUSTEMENTS",
    "Mettre le prix à 0 M€",
    "→ Équilibrée",
+   "AJOUTS MANUELS",
+   "➕ Ajouter",
+   "Pour un effet que les icônes ne montrent pas : valeur positive = bonus, négative = malus. Gardé dans la carte.",
    "CARTES OFFICIELLES PROCHES",
    "Robots pollinisateurs 9 M€ Promo",
    "Serres 6 M€ Base",

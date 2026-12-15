@@ -306,7 +306,21 @@ function renderStats() {
   var s = sh.getStats();
   el.textContent = s.count ? (s.count + ' analyse(s) (import et équilibrage), ' + sh.fmtUsd(s.usd) + ' au total, ' + sh.fmtUsd(s.usd / s.count) + ' en moyenne.') : 'Aucune analyse pour l’instant.';
 }
-function openBalance() {
+// Point 190 : depuis l'écran d'accueil (« Avis Claude sur une image de carte »), la fenêtre s'ouvre sur le choix d'une
+// image (le sélecteur de fichier s'ouvre tout de suite), jamais sur un ancien avis. Depuis l'éditeur (« Avis Claude »),
+// un avis encore valable sur la carte en cours s'affiche (sans repayer) ; sinon une analyse neuve de la carte en cours part.
+function openFromButton(b) {
+  var accueil = !!(b && b.closest && b.closest('#start-screen'));
+  if (accueil || !hasCardInProgress()) {
+    openBalance({ choix: true });
+    if (!st.busy) { try { $('eq-file').click(); } catch (e) { console.warn('[TM]', e); } }
+    return;
+  }
+  if (st.busy || (st.result && st.fromCurrent && !isStale())) { openBalance(); return; }
+  openBalance({ choix: true }); analyzeCurrentCard();
+}
+function openBalance(opt) {
+  opt = opt || {};
   var sh = S();
   if (!sh) { TMDialogue.alerte('Le module d’import n’est pas chargé.'); return; }
   $('eq-key').value = lsGet(sh.lsKey) || '';
@@ -316,8 +330,9 @@ function openBalance() {
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
   if (st.busy) showStep('busy');
-  else if (st.result) { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); showStep('result'); }
+  else if (st.result && !opt.choix) { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); showStep('result'); }
   else showStep('pick');
+  var cur = $('eq-current'); if (cur) cur.style.display = hasCardInProgress() ? '' : 'none';
   $('eq-overlay').classList.remove('hidden');
 }
 // Point 166 : fermer la fenêtre n'arrête plus l'analyse (seul « Annuler » l'arrête).
@@ -353,6 +368,12 @@ function currentCardText() {
       out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + extra);
     } else if (l.type === 'production') out.push('- Boîte de production' + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + (l._inReq ? ', dans la case de prérequis' : ''));
     else if (l.type === 'userFile') out.push('- Image importée (illustration)' + pos);
+  }
+  // Point 185 : ajouts manuels du créateur, déjà comptés dans le résultat du site.
+  var aj = TE() && TE().ajouts ? TE().ajouts() : [];
+  if (aj.length) {
+    out.push('', 'AJOUTS MANUELS DU CRÉATEUR (effets ou corrections que les icônes ne montrent pas, déjà comptés dans le résultat du site) :');
+    aj.forEach(function (a) { out.push('- ' + a.l + ' : ' + (a.v > 0 ? '+' : '') + fr(a.v) + ' M€'); });
   }
   return out.join('\n');
 }
@@ -395,14 +416,20 @@ function analyze(src) {
   st.abort = new AbortController(); st.busy = true;
   var signal = st.abort.signal, fromCurrent = st.fromCurrent, sig = fromCurrent ? cardSig() : null, preview = st.preview;
   notify();
-  callClaude(key, model, src, signal).then(function (r) {
-    st.abort = null; st.busy = false;
+  // Point 186 : une réponse illisible est redemandée une fois toute seule avant d'afficher l'erreur.
+  var cost = 0;
+  function lire(r, essai) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
-    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); if (window.TMCost) TMCost.noter('equilibrage', cost); renderStats();
+    var c1 = sh.usageCost(model, r.data.usage); cost += c1; sh.addStats(c1); if (window.TMCost) TMCost.noter('equilibrage', c1); renderStats();
     if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé d’analyser cette image.');
     var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
-    var res;
-    try { res = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
+    try { return sh.extractJson(text); } catch (e) {
+      if (essai === 1 && !signal.aborted) { status('Réponse incomplète, deuxième essai…'); return callClaude(key, model, src, signal).then(function (r2) { return lire(r2, 2); }); }
+      throw new Error(r.data.stop_reason === 'max_tokens' ? 'Réponse trop longue, coupée par Claude. Réessaie.' : 'Réponse de Claude illisible deux fois de suite (fin : ' + (r.data.stop_reason || 'inconnue') + '). Réessaie dans un moment.');
+    }
+  }
+  callClaude(key, model, src, signal).then(function (r) { return lire(r, 1); }).then(function (res) {
+    st.abort = null; st.busy = false;
     res = sanitize(res);
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
     st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
@@ -563,7 +590,8 @@ function compute(r, usesOverride, countOverride, adjOverride) {
     if (it.key === 'other') {
       v = finite(it.estimate) || 0;
       // Point 156 : valeur réglée par l'utilisateur (« Ma valeur »), gardée dans ce navigateur.
-      if (it.manual) detail = 'valeur à toi';
+      if (it.ajout !== undefined) detail = 'ajout manuel';   // point 185
+      else if (it.manual) detail = 'valeur à toi';
       else if (finite(it.estimate) === null) { unc = true; uncounted.push(it.label || 'élément inconnu'); detail = 'non compté'; }
       else { unk = true; unknown.push(it.label || 'élément inconnu'); detail = 'estimation de Claude'; }
     } else if (ADJ[it.key]) {
@@ -802,7 +830,7 @@ function manualSet(k, v) { var o = manualStore(); if (v === null) delete o[k]; e
 function applyManual(r) {
   var o = manualStore();
   (r.items || []).forEach(function (it) {
-    if (it.key !== 'other') return;
+    if (it.key !== 'other' || it.ajout !== undefined) return;   // point 185 : un ajout manuel garde sa valeur
     var k = manualKey(it); it.mk = k;
     if (o[k] !== undefined) { it.estimate = o[k]; it.manual = true; }
   });
@@ -1232,7 +1260,7 @@ function bgState() { return { busy: st.busy, has: !!st.result && st.fromCurrent,
 
 // ---------- Câblage ----------
 function init() {
-  document.querySelectorAll('.eq-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openBalance(); }); });
+  document.querySelectorAll('.eq-open').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); openFromButton(b); }); });
   $('eq-close').onclick = closeBalance;
   renderBareme();
   $('eq-cancel').onclick = cancelAnalysis;

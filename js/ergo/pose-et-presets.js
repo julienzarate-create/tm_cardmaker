@@ -489,16 +489,19 @@ E.onSelect = function (id, layer) {
     return grp;
   }
   // Point 106 (14 décembre) : « Tolérance d'évitement » (marge gardée autour des icônes et de la pastille PV).
-  function evitRow() {
-    var row = document.createElement("div"); row.className = "evit-row";
-    row.style.cssText = "display:flex;align-items:center;gap:6px;font:12px Roboto,sans-serif;color:var(--text,#ddd);";
-    var lab = document.createElement("span"); lab.textContent = "Tolérance d’évitement"; lab.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-    lab.title = "Marge gardée autour des icônes et de la pastille PV. − : le texte s’approche des icônes. + : il passe à la ligne plus tôt.";
+  // Point 193 : deux réglages séparés : « Évitement des icônes » (_evit) et « Évitement des bords de carte » (_evitBord).
+  function evitRow(bord) {
+    var cle = bord ? "_evitBord" : "_evit", DEF = bord ? EVIT_BORD_DEF : EVIT_DEF, MIN = bord ? EVIT_BORD_MIN : EVIT_MIN, MAX = bord ? EVIT_BORD_MAX : EVIT_MAX;
+    var row = document.createElement("div"); row.className = "evit-row" + (bord ? " evit-bord" : "");
+    row.style.cssText = "display:flex;align-items:center;gap:6px;font:12px Roboto,sans-serif;color:var(--text,#ddd);" + (bord ? "margin-top:5px;" : "");
+    var lab = document.createElement("span"); lab.textContent = bord ? "Évitement des bords de carte" : "Évitement des icônes"; lab.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+    lab.title = bord ? "Marge gardée le long des bords gauche et droit de la zone de texte. + : le texte s’éloigne des bords de la carte."
+      : "Marge gardée autour des icônes et de la pastille PV. − : le texte s’approche des icônes. + : il passe à la ligne plus tôt.";
     var val = document.createElement("b"); val.style.cssText = "min-width:44px;text-align:center;white-space:nowrap;";
-    function cur() { return layer._evit !== undefined ? Number(layer._evit) : EVIT_DEF; }
+    function cur() { return layer[cle] !== undefined && isFinite(Number(layer[cle])) ? Number(layer[cle]) : DEF; }
     function show() { val.textContent = cur() + " px"; }
     function step(k) {
-      layer._evit = Math.max(EVIT_MIN, Math.min(EVIT_MAX, cur() + k * EVIT_STEP)); show();
+      layer[cle] = Math.max(MIN, Math.min(MAX, cur() + k * EVIT_STEP)); show();
       delete layer._flow;
       if (hzCard) { if (layer._frame) fitFrame(layer, id); else E.hzLayoutAll(); }
       else if (layer._frame) fitFrame(layer, id);
@@ -506,8 +509,9 @@ E.onSelect = function (id, layer) {
       else { try { E.layoutTopRows(); } catch (e) { console.warn("[TM]", e); } }
       drawProject(); saveToHistory();
     }
-    [["−", -1, "Moins de marge : le texte s’approche des icônes"], ["+", 1, "Plus de marge : retour à la ligne plus tôt"]].forEach(function (a, i) {
-      var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g evit-" + (a[1] < 0 ? "moins" : "plus");
+    (bord ? [["−", -1, "Moins de marge : le texte s’approche des bords"], ["+", 1, "Plus de marge : le texte s’éloigne des bords"]]
+      : [["−", -1, "Moins de marge : le texte s’approche des icônes"], ["+", 1, "Plus de marge : retour à la ligne plus tôt"]]).forEach(function (a, i) {
+      var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g evit-" + (bord ? "bord-" : "") + (a[1] < 0 ? "moins" : "plus");
       bt.innerText = a[0]; bt.title = a[2]; bt.style.cssText = "min-width:30px;padding:3px 8px;font-size:15px;";
       bt.onclick = function (ev) { ev.stopPropagation(); step(a[1]); };
       if (i === 0) { row.appendChild(lab); row.appendChild(bt); row.appendChild(val); } else row.appendChild(bt);
@@ -522,7 +526,7 @@ E.onSelect = function (id, layer) {
       var outer = document.createElement("div"); outer.id = "ergo-auto-btns";
       outer.style.cssText = "margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);";
       div.id = ""; div.style.marginBottom = "8px"; div.style.paddingBottom = "0"; div.style.borderBottom = "none";
-      outer.appendChild(div); outer.appendChild(evitRow());
+      outer.appendChild(div); outer.appendChild(evitRow(false)); outer.appendChild(evitRow(true));
       domParams.insertBefore(outer, domParams.firstChild);
     } else domParams.insertBefore(div, domParams.firstChild);
   }

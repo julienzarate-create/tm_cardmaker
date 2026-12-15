@@ -322,7 +322,22 @@ E.balanceInput = function () {
     r.items = r.items.filter(function (it) { if (it.key === "megacredits" && it.qty > 0) { st += it.qty; return false; } return true; });
     if (st) r.cost = st;
   }
+  // Point 185 : ajouts manuels du créateur (libellé + valeur en M€, positive ou négative), gardés dans la carte.
+  E.ajouts().forEach(function (a, i) { r.items.push({ key: "other", qty: 1, label: a.l, estimate: a.v, ajout: i, manual: true }); });
   return { r: r, notes: notes };
+};
+// Point 185 : ajouts manuels de l'équilibrage, enregistrés sur le calque de base (clé « _ajouts », donc dans le RAW,
+// l'historique Annuler / Refaire et « Mes cartes ») : [{ l: libellé, v: valeur en M€ }].
+E.ajouts = function () {
+  var b = window.aLayers && aLayers.dragdropdiv0, a = b && Array.isArray(b._ajouts) ? b._ajouts : [];
+  return a.filter(function (x) { return x && typeof x === "object" && isFinite(Number(x.v)); })
+    .map(function (x) { return { l: String(x.l || "").trim() || "Ajout manuel", v: Math.max(-99, Math.min(99, Math.round(Number(x.v) * 2) / 2)) }; });
+};
+E.setAjouts = function (list) {
+  var b = window.aLayers && aLayers.dragdropdiv0; if (!b) return false;
+  if (list && list.length) b._ajouts = list.map(function (x) { return { l: String(x.l || "").trim().slice(0, 80), v: Math.max(-99, Math.min(99, Math.round(Number(x.v) * 2) / 2)) }; });
+  else delete b._ajouts;
+  drawProject(); saveToHistory(); return true;
 };
 var TILE_UNIT = { city: "cités", colony: "colonies", colony_tile: "colonies", ocean: "océans", greenery: "forêts", greenery_no_O2: "forêts" };
 function perUnitName(per) {

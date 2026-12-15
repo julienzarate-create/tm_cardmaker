@@ -698,9 +698,11 @@ body.sb-dragging #sm-stepper, body.sb-dragging #ast-menu, body.sb-dragging #ergo
 #num-bloc .num-boutons .sb-item { padding-left: 4px; }
 
 /* Audit D9 : le nom du fichier juste à côté de chaque bouton d'export */
-#num-bloc .num-export { display: flex; align-items: center; gap: 6px; }
-#num-bloc .num-export .sb-item { flex: none; }
-#num-bloc .num-nom { font-size: 10px; color: #9aa7b8; word-break: break-all; line-height: 1.25; }
+/* Point 187 : nom du fichier SOUS le bouton (plus de colonne étroite à droite ni de grands vides). */
+#num-bloc .num-export { display: block; }
+#num-bloc .num-export .sb-item { display: block; }
+#num-bloc .num-nom { display: block; font-size: 10px; color: #9aa7b8; overflow-wrap: anywhere; line-height: 1.25; padding: 0 4px 4px 30px; margin-top: -3px; }
+#num-bloc .num-nom:empty { display: none; }
 
 /* 🗂️ Mes cartes (js/mes-cartes.js) */
 .mc-modal { width: min(1180px, 96vw); max-height: 92vh; overflow: auto; position: relative; }
@@ -757,3 +759,4 @@ body.sb-dragging #sm-stepper, body.sb-dragging #ast-menu, body.sb-dragging #ergo
 /* Audit E25 : « Générer aussi l’illustration » et les messages du générateur ne se coupent plus mot par mot. */
 .gen-imgopt { white-space: nowrap; }
 #gen-status { overflow-wrap: anywhere; }
+#mc-overlay { z-index: 1100; }

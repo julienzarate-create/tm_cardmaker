@@ -13,7 +13,7 @@ function officialSize0(l) {
   if (b.defW && b.defH) return { w: b.defW, h: b.defH };
   if (c === "tiles") return { w: s === "greenery" ? 169 : 142, h: (s === "colony" || s === "trade") ? 120 : 142 };
   if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 166, h: 123 }; return { w: 92, h: 92 }; }
-  if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return { w: l._venusLarge ? 220 : VENUS_W, h: 123 }; return { w: 141, h: 141 }; }
+  if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return l._venusLarge ? { w: 220, h: 123 } : { w: VENUS_W, h: VENUS_H }; return { w: 141, h: 141 }; }
   if (c === "parties") return { w: 187, h: 135 };
   if (c === "misc") {
     var m = { megacredit: [92, 92], arrow: [116, 55], bar: [34, 92], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [117, 123], party_leader: [77, 99] }[s];

@@ -724,7 +724,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 89,
-     "x": 265,
+     "x": 276,
      "y": 89
     },
     "description": "(Nécessite un NT de 1 ou moins.)",
@@ -1678,7 +1678,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 activiste ou moins.)",
@@ -2632,7 +2632,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 agenda ou moins.)",
@@ -3576,7 +3576,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 animal ou moins.)",
@@ -4520,7 +4520,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 59,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 astéroïde ou moins.)",
@@ -5484,7 +5484,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource bâtiment ou moins.)",
@@ -6438,7 +6438,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource de camp ou moins.)",
@@ -7394,7 +7394,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 41,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 carte en main ou moins.)",
@@ -8348,7 +8348,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 79,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 carte Corporation ou moins.)",
@@ -9302,7 +9302,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 80,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 carte Prélude ou moins.)",
@@ -10256,7 +10256,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 Cathédrale ou moins.)",
@@ -11210,7 +11210,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 clone ou moins.)",
@@ -12154,7 +12154,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 donnée ou moins.)",
@@ -13108,7 +13108,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource Diplomatie ou moins.)",
@@ -14062,7 +14062,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource directeur ou moins.)",
@@ -15006,7 +15006,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 maladie ou moins.)",
@@ -15970,7 +15970,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 type de ressource ou moins.)",
@@ -16914,7 +16914,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 54,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 chasseur ou moins.)",
@@ -17858,7 +17858,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 flotteur ou moins.)",
@@ -18802,7 +18802,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 graphène ou moins.)",
@@ -19766,7 +19766,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 68,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 handicap ou moins.)",
@@ -20720,7 +20720,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 chaleur ou moins.)",
@@ -21664,7 +21664,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource hydroélectrique ou moins.)",
@@ -22618,7 +22618,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 journalisme ou moins.)",
@@ -23562,7 +23562,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 microbe ou moins.)",
@@ -24526,7 +24526,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource « 1 » ou moins.)",
@@ -25470,7 +25470,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 57,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 minerai ou moins.)",
@@ -26424,7 +26424,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 plante ou moins.)",
@@ -27388,7 +27388,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 85,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 politique ou moins.)",
@@ -28340,7 +28340,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 énergie ou moins.)",
@@ -29292,7 +29292,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 énergie ou chaleur ou moins.)",
@@ -30236,7 +30236,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 radiation ou moins.)",
@@ -31190,7 +31190,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource de Sauvegarde ou moins.)",
@@ -32134,7 +32134,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource Science ou moins.)",
@@ -33088,7 +33088,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 59,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 graine ou moins.)",
@@ -34042,7 +34042,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 robot spécialisé ou moins.)",
@@ -34996,7 +34996,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 acier ou moins.)",
@@ -35950,7 +35950,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource chaîne d’approvisionnement ou moins.)",
@@ -36904,7 +36904,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 titane ou moins.)",
@@ -37858,7 +37858,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 outil ou moins.)",
@@ -38812,7 +38812,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 habitat vénusien ou moins.)",
@@ -39766,7 +39766,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 article ou moins.)",
@@ -40720,7 +40720,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource de votre choix ou moins.)",
@@ -41674,7 +41674,7 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 71,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 ressource standard ou moins.)",
