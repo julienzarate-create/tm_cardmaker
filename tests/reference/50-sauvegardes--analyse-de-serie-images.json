@@ -1,0 +1,290 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bleueEditeur": {
+   "cost": 9,
+   "kind": "active",
+   "tags": [
+    "microbe",
+    "science"
+   ]
+  },
+  "carteEnCoursIntacte": true,
+  "cartes": [
+   {
+    "cout": 9,
+    "crans": 0,
+    "ecart": 21,
+    "f": {
+     "moteur": true,
+     "parametres": false,
+     "production": true,
+     "pv": true,
+     "ressources": false,
+     "tuiles": false
+    },
+    "fichier": "CardA01_Fourmiliere.png",
+    "horsBareme": [],
+    "kind": "active",
+    "pvK": "1",
+    "req": "",
+    "source": "image",
+    "tags": [
+     "microbe",
+     "science"
+    ],
+    "titre": "FOURMILIÈRE GÉANTE",
+    "valeur": 33.32
+   },
+   {
+    "cout": 9,
+    "crans": 0,
+    "ecart": 21,
+    "elements": [
+     "misc/megacredit ×2",
+     "misc/arrow",
+     "resources/microbe",
+     "resources/plant (production)",
+     "resources/power (production)"
+    ],
+    "f": {
+     "moteur": true,
+     "parametres": false,
+     "production": true,
+     "pv": true,
+     "ressources": false,
+     "tuiles": false
+    },
+    "fichier": "fourmiliere-sans-donnees.png",
+    "horsBareme": [],
+    "kind": "active",
+    "nonReconnus": 0,
+    "pvK": "1",
+    "req": "",
+    "source": "vue",
+    "tags": [
+     "microbe",
+     "science"
+    ],
+    "titre": "fourmiliere-sans-donnees",
+    "valeur": 33.32
+   },
+   {
+    "cout": 31,
+    "crans": 3,
+    "ecart": -2,
+    "elements": [
+     "globalparameters/temperature",
+     "globalparameters/temperature",
+     "tiles/ocean"
+    ],
+    "f": {
+     "moteur": false,
+     "parametres": true,
+     "production": false,
+     "pv": false,
+     "ressources": false,
+     "tuiles": false
+    },
+    "fichier": "comete.jpg",
+    "horsBareme": [],
+    "kind": "event",
+    "nonReconnus": 0,
+    "pvK": "",
+    "req": "",
+    "source": "vue",
+    "tags": [
+     "space",
+     "event"
+    ],
+    "titre": "comete",
+    "valeur": 31.5
+   },
+   {
+    "cout": 6,
+    "crans": 0,
+    "ecart": 4,
+    "elements": [
+     "resources/steel (production)",
+     "resources/steel (production)"
+    ],
+    "f": {
+     "moteur": false,
+     "parametres": false,
+     "production": true,
+     "pv": false,
+     "ressources": false,
+     "tuiles": false
+    },
+    "fichier": "mine-profonde.jpg",
+    "horsBareme": [],
+    "kind": "automated",
+    "nonReconnus": 0,
+    "pvK": "",
+    "req": "parametre",
+    "source": "vue",
+    "tags": [
+     "building"
+    ],
+    "titre": "mine-profonde",
+    "valeur": 13.266071428571427
+   },
+   {
+    "cout": 12,
+    "crans": 0,
+    "ecart": -14,
+    "f": {
+     "moteur": false,
+     "parametres": false,
+     "production": false,
+     "pv": false,
+     "ressources": false,
+     "tuiles": false
+    },
+    "fichier": "vieux-raw.png",
+    "horsBareme": [],
+    "kind": "event",
+    "pvK": "",
+    "req": "",
+    "source": "raw",
+    "tags": [
+     "earth",
+     "event"
+    ],
+    "titre": "",
+    "valeur": 1
+   }
+  ],
+  "corrigee": {
+   "cout": 30,
+   "crans": 2,
+   "ecart": -10,
+   "elements": [
+    "globalparameters/temperature",
+    "globalparameters/temperature",
+    "tiles/ocean"
+   ],
+   "f": {
+    "moteur": false,
+    "parametres": true,
+    "production": false,
+    "pv": false,
+    "ressources": false,
+    "tuiles": false
+   },
+   "fichier": "comete.jpg",
+   "horsBareme": [],
+   "kind": "event",
+   "nonReconnus": 0,
+   "pvK": "",
+   "req": "",
+   "source": "vue",
+   "tags": [
+    "jovian",
+    "event"
+   ],
+   "titre": "comete",
+   "valeur": 23.400000000000002
+  },
+  "memeValeurExacteEtVue": true,
+  "panneau": "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA)",
+  "rougeEditeur": {
+   "cost": 31,
+   "kind": "event",
+   "tags": [
+    "space"
+   ]
+  },
+  "texte": [
+   "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA)",
+   "Une image exportée par le site (« 🖼️ Export image ») contient les calques de la carte : elle est lue exactement. Les autres images sont reconnues pixel par pixel : vérifie et corrige ici (type, coût, badges, PV, éléments). Chaque correction recalcule tout ; rien ne bloque l’analyse.",
+   "🖼️ Lues exactement : FOURMILIÈRE GÉANTE",
+   "fourmiliere-sans-donnees fourmiliere-sans-donnees.png ✔ tout est reconnu",
+   "comete comete.jpg ✔ tout est reconnu",
+   "mine-profonde mine-profonde.jpg ✔ tout est reconnu",
+   "Tolérance (points 180 et 181) : ✔ vert si l’écart à l’officiel ≤ 6 % de la valeur officielle (au moins 1 point), ≈ orange jusqu’à 15 % (au moins 2,5 points), ✘ rouge au-delà. Survoler une ligne pour voir sa fourchette.",
+   "💰 Coût affiché (en haut à gauche de la carte) — 5 cartes",
+   "≈ Moyenne 13,2 M€ (officiel 11,9)",
+   "≈ Médiane 9 M€ (officiel 11)",
+   "✘ Verte\t1\t20 %\t54,4 %\t−34,4 pts",
+   "✘ Bleue\t2\t40 %\t27,9 %\t+12,1 pts",
+   "✘ Rouge\t2\t40 %\t17,7 %\t+22,3 pts",
+   "Médiane du coût affiché : 9 M€ contre 11 M€ officiels. Grosses cartes de fin de partie (PV, plusieurs crans).",
+   "📈 Médiane attendue après : environ 11,5 M€ (officiel 11 M€)."
+  ],
+  "tolerance": [
+   [
+    35,
+    36,
+    "ok"
+   ],
+   [
+    33.3,
+    27.9,
+    "bad"
+   ],
+   [
+    58.8,
+    54.4,
+    "warn"
+   ],
+   [
+    18.7,
+    17.7,
+    "ok"
+   ],
+   [
+    6.3999999999999995,
+    5.6,
+    "ok"
+   ],
+   [
+    53,
+    50,
+    "ok"
+   ],
+   [
+    53.5,
+    50,
+    "warn"
+   ],
+   [
+    56.6,
+    50,
+    "warn"
+   ],
+   [
+    6,
+    5,
+    "ok"
+   ],
+   [
+    6.1,
+    5,
+    "warn"
+   ],
+   [
+    33.9,
+    36,
+    "ok"
+   ],
+   [
+    33.7,
+    36,
+    "warn"
+   ],
+   [
+    38.1,
+    36,
+    "ok"
+   ]
+  ],
+  "verteEditeur": {
+   "cost": 6,
+   "kind": "automated",
+   "tags": [
+    "building"
+   ]
+  }
+ }
+}

@@ -48,6 +48,9 @@ var TAB_L = 290, TAB_R = 540;           // l'onglet FAN MADE descend au centre
 var FLAVOR_Y = 1037, LINE_Y = 1012;     // texte d'ambiance (dernière ligne) et sa ligne
 var TAG_SLOTS = [{ x: 642, y: 67 }, { x: 531, y: 67 }, { x: 420, y: 67 }], TAG_BIG = 110, TAG_SMALL = 78;   // badge du corps = hauteur d'une ressource (session 2, point 17 ; 78 depuis le point 200)
 
+// Point 179 : géométrie des modèles, lue par la reconnaissance d'images de l'Analyse de série (js/reconnaissance-image.js).
+E.geo = { ART: ART, BODY_TOP: BODY_TOP, BLUE_TOP: BLUE_TOP };
+
 // ---------- Utilitaires ----------
 function ids() { var out = [], k = $("layerlist").children; for (var i = 0; i < k.length; i++) out.push(k[i].id); return out; }
 function L(id) { return aLayers[id]; }

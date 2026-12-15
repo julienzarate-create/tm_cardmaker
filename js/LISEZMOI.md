@@ -48,12 +48,13 @@ l'ordre de ce tableau.
 | `icone-proposee.js` | 🔣 section « Iconographie » des deux avis (cohérence icônes ↔ texte, proposition) et « Proposer une solution » : icône dessinée par OpenAI sur fond transparent, « Poser sur la carte » (calque image déplaçable), « Autre icône » |
 | `avis-synthese.js` | 🧾 plan commun des deux avis (points 166 à 168) : 1 Équilibrage, 2 Jouer cette carte, 3 Composition, 4 Cohérence (titre, effets, prérequis, icônes, illustration, texte d’ambiance) ; verdict ✔ / ✘, 3 puces au plus, une solution « Je mettrais… » par section, « Détails » repliés |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
+| `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
 | `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude) |
 | `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CardB07_Titre`), numéro suivant, option ⚙️ « Dossiers d’arrivée automatiques » (« Enregistrer les deux ») |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js` et `numerotation.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMNum`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `reconnaissance-image.js` et `numerotation.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMReco`, `TMNum`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -84,6 +85,9 @@ Un fichier RAW (« 📦 Export RAW ») enregistré par N'IMPORTE QUELLE version 
    (« 1 élément n’existe plus et a été ignoré »), jamais de blocage.
 6. **Un RAW témoin par lot** dans `tests/fichiers/projet-*.png`, jamais régénéré ; `tests/scenarios/50-sauvegardes.js`
    les rouvre tous à chaque lancement des tests.
+
+« 🖼️ Export image » (point 178) range aussi les calques de la carte (sans les images importées) dans un bloc de texte
+caché du PNG, nommé `tm_cardmaker` : mêmes règles que le RAW (tête versionnée, clés d’éléments). Bloc facultatif.
 
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 

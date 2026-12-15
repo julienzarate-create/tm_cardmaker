@@ -5,7 +5,7 @@
 //     badges = pourcentages EXACTS des colonnes du tableau de Julien (pas de fourchette) ; le reste vient de
 //     equilibrage/reference-serie.js (fabriqué par tests/outils/reference-serie.js à partir de la base des cartes officielles) ;
 //   - par badge : % de la série, % officiel, écart, nombre de cartes à ajouter ou à retirer, écarts du plus gros au plus petit ;
-//   - badges par carte, coût imprimé (min, max, moyenne, médiane, tranches), valeur du barème (moyenne, médiane, écart au
+//   - badges par carte, coût affiché (min, max, moyenne, médiane, tranches), valeur du barème (moyenne, médiane, écart au
 //     prix réel), couleur, profil des effets, prérequis, PV, accélération de la partie (point 170) et crans de paramètres ;
 //   - corporations et préludes comptés à part (point 177), Joker compté sans verdict, carte avec un élément hors barème
 //     = « non évaluée » (hors des moyennes) ; bandeau « série très petite / petite » (< 20, 20 à 59 cartes) ;
@@ -15,6 +15,14 @@
 //   - environ dix solutions réellement différentes, chiffrées, classées par effort (points 174 et 176) ;
 //   - bouton facultatif « 🤖 Proposer des pistes » (Claude) qui reçoit les chiffres déjà calculés.
 // La carte en cours n'est jamais modifiée : chaque RAW est lu dans une liste de calques à part, le temps du calcul.
+// Points 178 à 183 (15 décembre, après la PR 54) :
+//   - IMAGES de cartes en plus des RAW (mélange possible) : lues par js/reconnaissance-image.js (TMReco), 100 % local, sans IA ;
+//     une image exportée par le site est lue exactement (calques rangés dans l'image), les autres sont reconnues à l'œil et
+//     listées dans « 🔎 Images de cartes lues », corrigeables à la main (type, coût, badges, PV, éléments), sans bloquer ;
+//   - anciens RAW (autre version du site) : remis à l'échelle, calques abîmés écartés, lecture de secours si le calcul échoue ;
+//   - tolérance proportionnelle (verdictTol) : vert ≤ max(6 % de l'officiel, 1 pt), orange ≤ max(15 %, 2,5 pts), rouge au-delà,
+//     pour tous les pourcentages (badges, couleurs, profils…) et les moyennes / médianes ;
+//   - la statistique de valeur est le COÛT AFFICHÉ (moyenne, médiane, min, max) ; la valeur au barème reste « en plus ».
 // Fichier fermé : n'expose que TMSerie.
 (function () {
   'use strict';
@@ -68,15 +76,40 @@
     });
   }
   // Calques d'un RAW → calques de session (numéros d'éléments du moment), sans toucher à la carte en cours.
+  // Point 178 : un RAW d'une autre version du site s'ouvre toujours ici : carte d'origine 750 × 1050 remise à l'échelle
+  // (comme « 📂 Charger un projet »), calques abîmés ou inconnus écartés un par un, jamais de blocage.
+  var ECHELLE = { x: 1, y: 1, width: 1, height: 1 };
   function convertir(couches) {
+    if (!Array.isArray(couches)) throw new Error('fichier RAW illisible');
     var tete = couches.length && couches[0] && couches[0]._jz ? couches[0] : null;
-    var liste = tete ? couches.slice(1) : couches;
+    var liste = (tete ? couches.slice(1) : couches).filter(function (l) { return l && typeof l === 'object'; });
     var avant = window._ignores;
-    var conv = layersFromSaved(liste, !!tete);
-    var perdus = (window._ignores || 0) - (avant || 0);
-    window._ignores = avant;   // pas de message « élément ignoré » dans l'éditeur pour une carte analysée ici
-    conv = conv.filter(function (l) { return l && /^(base|block|text|production|effect|line)$/.test(l.type) && (l.type !== 'block' || blockList[l.iNum]); });
+    var conv;
+    try { conv = layersFromSaved(liste, !!tete); }
+    finally { var perdus = (window._ignores || 0) - (avant || 0); window._ignores = avant; }   // pas de message « élément ignoré » dans l'éditeur
+    var base = conv.filter(function (l) { return l && l.type === 'base'; })[0], k = null;
+    if (base && Number(base.height) === 1050 && Number(base.width) === 750) { k = { x: 826 / 750, y: 1126 / 1050 }; base.width = 826; base.height = 1126; }
+    conv = conv.filter(function (l) {
+      if (!l || !/^(base|block|text|production|effect|line)$/.test(l.type) || (l.type === 'block' && !blockList[l.iNum])) return false;
+      ['x', 'y', 'width', 'height'].forEach(function (c) { if (l[c] !== undefined && l[c] !== null && l[c] !== '') { var v = Number(l[c]); l[c] = isFinite(v) ? v : 0; } });
+      if (k && l.type !== 'base') { l.x = (l.x || 0) * k.x; l.y = (l.y || 0) * k.y; if (l.width) l.width *= (l.type === 'text' || l.type === 'line' ? 1 : k.x); if (l.height) l.height *= (l.type === 'text' ? 1 : k.y); }
+      if (l.type === 'text' && typeof l.data !== 'string') l.data = l.data === undefined || l.data === null ? '' : String(l.data);
+      return true;
+    });
     return { tete: tete || {}, couches: conv, perdus: perdus };
+  }
+  // Lecture de secours (calcul du barème impossible sur un RAW très ancien) : type, coût et badges lus directement.
+  function evaluerSecours(couches, err) {
+    var out = { titre: '', kind: 'automated', cout: null, tags: [], f: { production: false, pv: false, parametres: false, ressources: false, tuiles: false, moteur: false }, crans: 0, pvK: '', famille: 'neutre', req: '', horsBareme: ['carte lue en partie (' + ((err && err.message) || 'erreur') + ')'], valeur: null, prix: null, ecart: null, verdict: null, partielle: true };
+    couches.forEach(function (l) {
+      var b = l.type === 'block' ? blockList[l.iNum] : null;
+      if (b && b.putUnder === 'templates') out.kind = /^red/.test(b.src) ? 'event' : /^blue/.test(b.src) ? 'active' : /prelude/.test(b.src) ? 'prelude' : /corp/.test(b.src) ? 'corporation' : 'automated';
+      if (b && b.putUnder === 'tags' && l.y < 200 && l.x > 380) out.tags.push(b.src === 'multitag' ? 'wild' : b.src);
+      if (l.type === 'text' && (l.role === 'cost' || (l.font === 'Prototype' && l.x < 200 && l.y < 200)) && /^\d+$/.test(String(l.data).trim())) out.cout = Number(String(l.data).trim());
+      if (l.type === 'text' && l.role === 'title') out.titre = String(l.data || '').trim();
+    });
+    if (out.kind === 'event' && out.tags.indexOf('event') < 0) out.tags.push('event');
+    return out;
   }
   // Calcul du barème sur une liste de calques à part : la liste de calques et aLayers de l'éditeur sont mis de côté le temps
   // du calcul (aucun dessin, aucune sauvegarde automatique), puis remis exactement comme avant.
@@ -134,8 +167,35 @@
       return out;
     });
   }
+  function evaluerSur(couches) { try { return evaluer(couches); } catch (e) { console.warn('Analyse de série : carte lue en partie', e); return evaluerSecours(couches, e); } }
   function cleDe(rec) { return rec.serie || rec.num !== undefined && rec.num !== null ? 's:' + (rec.serie || '') + ':' + rec.num : 'f:' + rec.fichier; }
   function codeDe(rec) { return rec.num !== null && rec.num !== undefined ? (rec.serie || '') + (rec.num < 10 ? '0' : '') + rec.num : ''; }
+  // Point 178 : un fichier = un RAW, ou une image de carte (export du site : lecture exacte ; autre : reconnaissance locale).
+  function lireCarte(fi) {
+    var png = /\.png$/i.test(fi.name) || fi.type === 'image/png';
+    var raw = png ? lireRaw(fi).then(function (c) { return { source: 'raw', couches: c }; }) : Promise.reject(new Error('pas un RAW'));
+    return raw.catch(function (e) {
+      if (!window.TMReco || (e && /JSON|Unexpected/.test(e.message || ''))) throw e;
+      return TMReco.lireFichier(fi).then(function (r) { return { source: r.source === 'donnees' ? 'image' : 'vue', couches: r.couches, reco: r.reco }; });
+    });
+  }
+  function titreDeNom(nom) { return String(nom || '').replace(/\.[a-z0-9]+$/i, '').replace(/^card[a-z]*\d+[_ -]*/i, '').replace(/[_]+/g, ' ').trim(); }
+  // Carte reconnue à l'œil : corrections à la main (type, coût, badges, PV, éléments) puis nouveau calcul.
+  function appliquerReco(rec) {
+    var r = rec.reco, c = rec.corr || {};
+    rec.titre = rec.titre && !/^NOM DE LA CARTE$/i.test(rec.titre) ? rec.titre : titreDeNom(rec.fichier);
+    var nr = 0; r.elements.forEach(function (e, i) { var v = c.el && c.el[i] !== undefined ? c.el[i] : (e.ok ? e.cle : null); if (v === null) nr++; });
+    rec.nonReconnus = nr;
+    if (r.req && !r.req.icone && c.req === undefined && rec.req === 'autre') rec.req = 'autre';
+  }
+  function recalculer(rec) {
+    var cv = convertir(TMReco.calques(rec.reco, rec.corr)), ev = evaluerSur(cv.couches);
+    var garde = { fichier: rec.fichier, source: rec.source, serie: rec.serie, num: rec.num, reco: rec.reco, corr: rec.corr, cle: rec.cle };
+    Object.keys(rec).forEach(function (k) { delete rec[k]; });
+    Object.keys(garde).forEach(function (k) { rec[k] = garde[k]; });
+    Object.keys(ev).forEach(function (k) { rec[k] = ev[k]; });
+    appliquerReco(rec);
+  }
   function charger(fichiers) {
     var L = Array.prototype.slice.call(fichiers || []);
     if (!L.length) return Promise.resolve();
@@ -143,11 +203,13 @@
     var remplacees = 0, lues = 0;
     return L.reduce(function (p, fi) {
       return p.then(function () {
-        return lireRaw(fi).then(function (couches) {
-          var cv = convertir(couches), ev = evaluer(cv.couches);
-          var rec = { fichier: fi.name, serie: cv.tete.serie || '', num: typeof cv.tete.num === 'number' ? cv.tete.num : null, perdus: cv.perdus };
+        return lireCarte(fi).then(function (lu) {
+          var cv = convertir(lu.couches), ev = evaluerSur(cv.couches);
+          var rec = { fichier: fi.name, source: lu.source, serie: cv.tete.serie || '', num: typeof cv.tete.num === 'number' ? cv.tete.num : null, perdus: cv.perdus };
+          if (lu.reco) { rec.reco = lu.reco; rec.corr = {}; }
           if (rec.num === null && window.TMNum && TMNum.depuisNom) { var dn = TMNum.depuisNom(fi.name); if (dn) { rec.serie = dn.serie; rec.num = dn.num; } }
           Object.keys(ev).forEach(function (k) { rec[k] = ev[k]; });
+          if (rec.reco) appliquerReco(rec);
           rec.cle = cleDe(rec);
           var i0 = -1; S.cartes.forEach(function (c, i) { if (c.cle === rec.cle) i0 = i; });
           if (i0 >= 0) { S.cartes[i0] = rec; remplacees++; } else S.cartes.push(rec);
@@ -170,7 +232,13 @@
     if (c.kind === 'prelude') return 'prelude';
     return 'projet';
   }
-  function evaluee(c) { return groupe(c) === 'projet' && !(c.horsBareme && c.horsBareme.length) && c.ecart !== null; }
+  function evaluee(c) { return groupe(c) === 'projet' && !(c.horsBareme && c.horsBareme.length) && !c.nonReconnus && c.ecart !== null; }
+  // Points 180, 181 et 183 : tolérance PROPORTIONNELLE à la valeur officielle (plus de « pixel perfect ») :
+  //   vert si l'écart ≤ 6 % de la valeur officielle (au moins 1 point), orange jusqu'à 15 % (au moins 2,5 points), rouge au-delà.
+  //   Ex. officiel 50 % : vert de 47 à 53 ; 36 % : 33,8 à 38,2 ; 5 % : 4 à 6. Même règle pour les moyennes et médianes.
+  var TOL_VERT = 0.06, TOL_VERT_MIN = 1, TOL_ORANGE = 0.15, TOL_ORANGE_MIN = 2.5;
+  function tolerance(ref) { var r = Math.abs(Number(ref) || 0); return { vert: Math.max(TOL_VERT * r, TOL_VERT_MIN), orange: Math.max(TOL_ORANGE * r, TOL_ORANGE_MIN) }; }
+  function verdictTol(serie, ref) { var d = Math.abs(serie - ref), t = tolerance(ref); return d <= t.vert + 1e-9 ? 'ok' : d <= t.orange + 1e-9 ? 'warn' : 'bad'; }
   function badgesDe(c) { return (c.tags || []).filter(function (t) { return t !== 'wild'; }); }
   function aBadge(c, b) { var t = c.tags || []; return b === 'none' ? !t.length : t.indexOf(b) >= 0; }
   // Nombre de cartes à changer pour revenir au ratio officiel p (N cartes, c portent le badge).
@@ -184,15 +252,19 @@
     o.badges = BADGES.filter(function (b) { return b[0] !== 'venus' || avecVenus() || P.some(function (c) { return aBadge(c, 'venus'); }); }).map(function (b) {
       var cnt = P.filter(function (c) { return aBadge(c, b[0]); }).length, ps = pc(cnt, N), po = pc(RB[b[0]] || 0, RB.n), p = po / 100;
       var plus = ps < po ? aAjouter(cnt, N, p) : 0, moins = ps > po ? aRetirer(cnt, N, p) : 0, k = Math.max(plus, moins);
-      return { k: b[0], nom: b[1], cnt: cnt, serie: ps, ref: po, ecart: ps - po, plus: plus, moins: moins, cartes: k, verdict: k === 0 ? 'ok' : (k >= 2 || Math.abs(ps - po) >= 10) ? 'bad' : 'warn' };
+      var v = verdictTol(ps, po);
+      if (v === 'ok') { plus = 0; moins = 0; k = 0; }
+      else if (!plus && !moins) { if (ps < po) plus = 1; else moins = 1; k = 1; }   // hors tolérance : au moins une carte à changer
+      return { k: b[0], nom: b[1], cnt: cnt, serie: ps, ref: po, ecart: ps - po, plus: plus, moins: moins, cartes: k, verdict: v };
     }).sort(function (a, b) { return Math.abs(b.ecart) - Math.abs(a.ecart); });
     o.joker = P.filter(function (c) { return aBadge(c, 'wild'); }).length;
     o.jokerRef = pc(RB.wild || 0, RB.n);
     // Badges par carte.
     o.parCarte = [0, 1, 2, 3].map(function (i) { var n = P.filter(function (c) { var l = badgesDe(c).length; return i < 3 ? l === i : l >= 3; }).length; return { k: i, cnt: n, serie: pc(n, N), ref: R.badgesParCarte[i] }; });
-    // Coût imprimé.
+    // Coût affiché.
     var couts = P.filter(function (c) { return c.cout !== null && c.cout !== undefined; }).map(function (c) { return c.cout; });
     o.cout = { n: couts.length, min: couts.length ? Math.min.apply(null, couts) : null, max: couts.length ? Math.max.apply(null, couts) : null, moy: moy(couts), med: med(couts),
+      vMoy: couts.length ? verdictTol(moy(couts), R.cout.moy) : 'ok', vMed: couts.length ? verdictTol(med(couts), R.cout.med) : 'ok',
       tranches: [[0, 9], [10, 19], [20, 29], [30, 999]].map(function (b, i) { var n = couts.filter(function (v) { return v >= b[0] && v <= b[1]; }).length; return { k: i, cnt: n, serie: pc(n, couts.length), ref: R.cout.tranches[i] }; }) };
     // Valeur du barème.
     var ev = P.filter(evaluee);
@@ -213,7 +285,9 @@
     var cr = P.reduce(function (s, c) { return s + (c.crans || 0); }, 0), need = CRANS_PARTIE + (avecVenus() ? CRANS_VENUS : 0);
     o.crans = { total: cr, parCarte: N ? cr / N : 0, ref: R.crans.parCarte, besoin: need, attendu: R.crans.parCarte * N };
     var rc = o.crans.ref ? o.crans.parCarte / o.crans.ref : 1;
-    o.crans.verdict = !N ? 'ok' : rc > 1.4 ? 'bad' : rc > 1.15 ? 'warn' : rc < 0.6 ? 'bad' : rc < 0.85 ? 'warn' : 'ok';
+    // Point 181 : même tolérance proportionnelle que les pourcentages (6 % / 15 % de la valeur officielle, sans minimum en points).
+    var dc = Math.abs(o.crans.parCarte - o.crans.ref);
+    o.crans.verdict = !N || !o.crans.ref ? 'ok' : dc <= 0.06 * o.crans.ref ? 'ok' : dc <= 0.15 * o.crans.ref ? 'warn' : 'bad';
     o.crans.sens = rc > 1 ? 'rapide' : 'lente';
     // Préludes et corporations : comptés à part.
     o.preludes = S.cartes.filter(function (c) { return groupe(c) === 'prelude'; });
@@ -222,12 +296,7 @@
     o.nonEval = P.filter(function (c) { return !evaluee(c); });
     return o;
   }
-  function verdictPct(serie, ref, N) {
-    // Écart exprimé en cartes : 0 = dans le ratio, 1 = à surveiller, 2 ou plus = écart.
-    // Gros écart en points (10 ou plus) : rouge même dans une petite série.
-    var k = Math.round(Math.abs(serie - ref) * N / 100);
-    return k === 0 ? 'ok' : (k >= 2 || Math.abs(serie - ref) >= 10) ? 'bad' : 'warn';
-  }
+  function verdictPct(serie, ref) { return verdictTol(serie, ref); }
 
   // ---------- Solutions (points 174 et 176) : une dizaine, différentes, chiffrées, classées par effort ----------
   function nomCarte(c) { return '« ' + (c.titre || c.fichier) + ' »' + (codeDe(c) ? ' (' + codeDe(c) + ')' : ''); }
@@ -262,7 +331,7 @@
     }
     // 4. Carte à 3 badges ou plus → 1 badge (si la série a trop de cartes multi-badges).
     var multi = o.P.filter(function (c) { return badgesDe(c).length >= 3; });
-    if (multi.length && o.parCarte[3].serie > o.parCarte[3].ref) {
+    if (multi.length && o.parCarte[3].serie > o.parCarte[3].ref && verdictTol(o.parCarte[3].serie, o.parCarte[3].ref) !== 'ok') {
       var cm = multi[0], tropDe = badgesDe(cm).filter(function (t) { return trop.some(function (b) { return b.k === t; }); });
       out.push({ t: 'Passer ' + nomCarte(cm) + ' de ' + badgesDe(cm).length + ' badges à 1', effort: 1, cat: 'multi', cartes: [cm],
         x: 'Garder le badge le plus utile au thème' + (tropDe.length ? ', retirer d’abord ' + tropDe.map(function (t) { return BADGE_FR[t]; }).join(' et ') + ' (déjà en trop dans la série)' : '') + '.',
@@ -273,7 +342,7 @@
     if (ev[0] && Math.abs(ev[0].ecart) > 1) {
       var w = ev[0], nc = Math.max(0, (w.cout || 0) + w.ecart);
       out.push({ t: 'Retoucher ' + nomCarte(w), effort: 1, cat: 'retoucher', cartes: [w],
-        x: 'La carte la plus déséquilibrée de la série (écart ' + sgn(w.ecart, ' M€') + ') : ' + (w.ecart > 0 ? 'trop forte' : 'trop chère') + '. Changer son coût imprimé de ' + (w.cout || 0) + ' à ' + nc + ' M€, ou ' + (w.ecart > 0 ? 'retirer' : 'ajouter') + ' un effet de ' + Math.abs(w.ecart) + ' M€.',
+        x: 'La carte la plus déséquilibrée de la série (écart ' + sgn(w.ecart, ' M€') + ') : ' + (w.ecart > 0 ? 'trop forte' : 'trop chère') + '. Changer son coût affiché de ' + (w.cout || 0) + ' à ' + nc + ' M€, ou ' + (w.ecart > 0 ? 'retirer' : 'ajouter') + ' un effet de ' + Math.abs(w.ecart) + ' M€.',
         r: 'Écart moyen de la série : ' + sgn(o.valeur.ecartMoy, ' M€') + ' → ' + sgn(moy(ev.map(function (c) { return c === w ? 0 : c.ecart; })), ' M€') + '.' });
     }
     // 6. Deuxième badge en manque, combiné avec le premier sur les mêmes nouvelles cartes.
@@ -285,7 +354,7 @@
     }
     // 7. Couleur de carte.
     var coulE = o.couleur.slice().sort(function (a, b) { return (a.serie - a.ref) - (b.serie - b.ref); })[0];
-    if (coulE && coulE.ref - coulE.serie > 100 / Math.max(N, 1)) {
+    if (coulE && coulE.serie < coulE.ref && verdictTol(coulE.serie, coulE.ref) !== 'ok') {
       var k7 = Math.max(1, aAjouter(coulE.cnt, N, coulE.ref / 100));
       out.push({ t: 'Créer ' + k7 + ' carte' + (k7 > 1 ? 's' : '') + ' ' + coulE.nom.toLowerCase() + (k7 > 1 ? 's' : ''), effort: k7, cat: 'couleur',
         x: 'La série manque de cartes ' + coulE.nom.toLowerCase() + 's' + (coulE.k === 'rouge' ? ' (événements : effet immédiat, badge Événement)' : coulE.k === 'bleu' ? ' (action ou effet permanent)' : ' (effet immédiat, souvent de la production)') + '.',
@@ -302,7 +371,7 @@
     }
     // 9. Prérequis.
     var dR = Math.round((o.req.ref - o.req.serie) * N / 100);
-    if (Math.abs(dR) >= 1) {
+    if (Math.abs(dR) >= 1 && verdictTol(o.req.serie, o.req.ref) !== 'ok') {
       var typeR = o.req.types.slice().sort(function (a, b) { return (b.ref - b.serie) - (a.ref - a.serie); })[0];
       var sansReq = o.P.filter(function (c) { return !c.req && (c.valeur || 0) > 0; }).sort(function (a, b) { return (b.ecart || 0) - (a.ecart || 0); });
       out.push({ t: dR > 0 ? 'Ajouter un prérequis à ' + dR + ' carte' + (dR > 1 ? 's' : '') : 'Retirer le prérequis de ' + (-dR) + ' carte' + (dR < -1 ? 's' : ''), effort: Math.abs(dR), cat: 'prerequis', cartes: dR > 0 ? sansReq.slice(0, dR) : [],
@@ -311,16 +380,16 @@
     }
     // 10. PV.
     var dP = Math.round((o.pv.ref - o.pv.serie) * N / 100);
-    if (Math.abs(dP) >= 1) {
+    if (Math.abs(dP) >= 1 && verdictTol(o.pv.serie, o.pv.ref) !== 'ok') {
       out.push({ t: dP > 0 ? 'Donner des PV à ' + dP + ' carte' + (dP > 1 ? 's' : '') : 'Retirer les PV de ' + (-dP) + ' carte' + (dP < -1 ? 's' : ''), effort: Math.abs(dP), cat: 'pv',
         x: dP > 0 ? '1 PV (ou 1 PV par ressource sur une carte bleue), en baissant un autre effet de 5 M€ pour garder l’équilibre.' : 'Remplacer les PV par un effet de même valeur (1 PV = 5 M€ au barème).',
         r: 'Cartes à PV : ' + fr1(o.pv.serie) + ' % → ' + fr1(pc(o.pv.cnt + dP, N)) + ' % (officiel ' + fr1(o.pv.ref) + ' %).' });
     }
     // 11. Coût : médiane trop haute ou trop basse.
-    if (o.cout.n && Math.abs(o.cout.med - medRef) >= 3) {
+    if (o.cout.n && o.cout.vMed !== 'ok') {
       var haut = o.cout.med > medRef, k11 = Math.max(1, Math.round(o.cout.n * 0.2));
       out.push({ t: 'Créer ' + k11 + ' carte' + (k11 > 1 ? 's' : '') + (haut ? ' bon marché (moins de 10 M€)' : ' chères (20 M€ et plus)'), effort: k11, cat: 'cout',
-        x: 'Médiane du coût imprimé : ' + fr1(o.cout.med) + ' M€ contre ' + fr1(medRef) + ' M€ officiels. ' + (haut ? 'Petites cartes à effet simple (1 badge, 1 effet).' : 'Grosses cartes de fin de partie (PV, plusieurs crans).'),
+        x: 'Médiane du coût affiché : ' + fr1(o.cout.med) + ' M€ contre ' + fr1(medRef) + ' M€ officiels. ' + (haut ? 'Petites cartes à effet simple (1 badge, 1 effet).' : 'Grosses cartes de fin de partie (PV, plusieurs crans).'),
         r: 'Médiane attendue après : environ ' + fr1((o.cout.med * o.cout.n + (haut ? 6 : 24) * k11) / (o.cout.n + k11)) + ' M€ (officiel ' + fr1(medRef) + ' M€).' });
     }
     // 12. Badge en manque sur une carte existante sans badge.
@@ -349,8 +418,9 @@
   // ---------- Affichage ----------
   var VCL = { ok: 'sr-ok', warn: 'sr-warn', bad: 'sr-bad' }, VTX = { ok: '✔', warn: '≈', bad: '✘' };
   function ligne(nom, serie, ref, N, cnt, filtre, extra, verdict) {
-    var v = verdict || verdictPct(serie, ref, N), on = S.filtre && filtre && S.filtre === filtre;
-    return '<tr class="' + VCL[v] + (filtre ? ' sr-clic' : '') + (on ? ' sr-on' : '') + '"' + (filtre ? ' data-sr-f="' + esc(filtre) + '" title="Cliquer pour voir ces cartes"' : '') + '>' +
+    var v = verdict || verdictPct(serie, ref, N), on = S.filtre && filtre && S.filtre === filtre, tl = tolerance(ref);
+    var aide = 'Tolérance : vert si l’écart ≤ ' + fr1(tl.vert) + ' pts, orange jusqu’à ' + fr1(tl.orange) + ' pts' + (filtre ? '. Cliquer pour voir ces cartes' : '');
+    return '<tr class="' + VCL[v] + (filtre ? ' sr-clic' : '') + (on ? ' sr-on' : '') + '"' + (filtre ? ' data-sr-f="' + esc(filtre) + '"' : '') + ' title="' + esc(aide) + '">' +
       '<td>' + VTX[v] + ' ' + esc(nom) + '</td><td>' + (cnt !== undefined && cnt !== null ? cnt : '') + '</td><td>' + fr1(serie) + ' %</td><td>' + fr1(ref) + ' %</td><td>' + sgn(serie - ref, ' pts') + '</td>' + (extra !== undefined ? '<td>' + extra + '</td>' : '') + '</tr>';
   }
   function tableau(titre, tete, lignes) { return '<div class="sr-bloc"><div class="sr-h">' + titre + '</div><table class="sr-t"><tr>' + tete.map(function (t) { return '<th>' + t + '</th>'; }).join('') + '</tr>' + lignes.join('') + '</table></div>'; }
@@ -359,19 +429,22 @@
   function htmlStats(o) {
     var h = [], N = o.N, R = o.R;
     FILTRES = {};
+    h.push('<p class="sr-muted sr-tol">Tolérance (points 180 et 181) : <span class="sr-oktxt">✔ vert</span> si l’écart à l’officiel ≤ 6 % de la valeur officielle (au moins 1 point), <span class="sr-warntxt">≈ orange</span> jusqu’à 15 % (au moins 2,5 points), <span class="sr-badtxt">✘ rouge</span> au-delà. Survoler une ligne pour voir sa fourchette.</p>');
     // Badges.
     h.push(tableau('🏷️ Badges (référence ' + esc(REFS[S.ref]) + ', ' + R.badges.n + ' cartes officielles) — du plus gros écart au plus petit', ['Badge', 'Cartes', 'Série', 'Officiel', 'Écart', 'Pour revenir au ratio'],
       o.badges.map(function (b) {
-        var fix = b.plus ? '+' + b.plus + ' carte' + (b.plus > 1 ? 's' : '') + ' ' + esc(b.nom) : b.moins ? (b.k === 'none' ? 'mettre un badge sur ' : 'retirer le badge de ') + b.moins + ' carte' + (b.moins > 1 ? 's' : '') : 'au ratio';
+        var fix = b.plus ? '+' + b.plus + ' carte' + (b.plus > 1 ? 's' : '') + ' ' + esc(b.nom) : b.moins ? (b.k === 'none' ? 'mettre un badge sur ' : 'retirer le badge de ') + b.moins + ' carte' + (b.moins > 1 ? 's' : '') : 'dans la tolérance';
         return ligne(b.nom, b.serie, b.ref, N, b.cnt, filtreDe('b:' + b.k, function (c) { return aBadge(c, b.k); }), fix, b.verdict);
       }).concat(['<tr class="sr-na' + (S.filtre === 'b:wild' ? ' sr-on' : '') + ' sr-clic" data-sr-f="' + filtreDe('b:wild', function (c) { return aBadge(c, 'wild'); }) + '"><td>— Joker (compté à part, sans verdict)</td><td>' + o.joker + '</td><td>' + fr1(pc(o.joker, N)) + ' %</td><td>' + fr1(o.jokerRef) + ' %</td><td></td><td></td></tr>'])));
     h.push(tableau('🔢 Nombre de badges par carte', ['Badges', 'Cartes', 'Série', 'Officiel', 'Écart'], o.parCarte.map(function (p) {
       return ligne(p.k === 3 ? '3 ou plus' : String(p.k), p.serie, p.ref, N, p.cnt, filtreDe('n:' + p.k, function (c) { var l = badgesDe(c).length; return p.k < 3 ? l === p.k : l >= 3; }));
     })));
     // Coût.
-    var cout = '<div class="sr-bloc"><div class="sr-h">💰 Coût imprimé</div><div class="sr-kv">' +
-      '<span>Min <b>' + (o.cout.min !== null ? o.cout.min : '—') + '</b> (officiel ' + R.cout.min + ')</span><span>Max <b>' + (o.cout.max !== null ? o.cout.max : '—') + '</b> (officiel ' + R.cout.max + ')</span>' +
-      '<span>Moyenne <b>' + fr1(o.cout.moy) + '</b> (officiel ' + fr1(R.cout.moy) + ')</span><span>Médiane <b>' + fr1(o.cout.med) + '</b> (officiel ' + fr1(R.cout.med) + ')</span></div>' +
+    // Point 182 : la statistique de « valeur » est le COÛT AFFICHÉ de la carte (en haut à gauche), comparé aux cartes officielles.
+    function kvT(nom, v, ref, vd) { var tl = tolerance(ref); return '<span class="' + VCL[vd] + 'txt" title="Tolérance : vert ±' + fr1(tl.vert) + ', orange ±' + fr1(tl.orange) + '">' + VTX[vd] + ' ' + nom + ' <b>' + fr1(v) + ' M€</b> (officiel ' + fr1(ref) + ')</span>'; }
+    var cout = '<div class="sr-bloc"><div class="sr-h">💰 Coût affiché (en haut à gauche de la carte) — ' + o.cout.n + ' carte' + (o.cout.n > 1 ? 's' : '') + '</div><div class="sr-kv sr-kv-g">' +
+      (o.cout.n ? kvT('Moyenne', o.cout.moy, R.cout.moy, o.cout.vMoy) + kvT('Médiane', o.cout.med, R.cout.med, o.cout.vMed) : '<span class="sr-muted">Aucune carte avec un coût.</span>') +
+      '<span>Min <b>' + (o.cout.min !== null ? o.cout.min + ' M€' : '—') + '</b> (officiel ' + R.cout.min + ')</span><span>Max <b>' + (o.cout.max !== null ? o.cout.max + ' M€' : '—') + '</b> (officiel ' + R.cout.max + ')</span></div>' +
       '<table class="sr-t"><tr><th>Tranche</th><th>Cartes</th><th>Série</th><th>Officiel</th><th>Écart</th></tr>' + o.cout.tranches.map(function (t, i) {
         var b = [[0, 9], [10, 19], [20, 29], [30, 999]][i];
         return ligne(['0 à 9 M€', '10 à 19 M€', '20 à 29 M€', '30 M€ et plus'][i], t.serie, t.ref, o.cout.n, t.cnt, filtreDe('c:' + i, function (c) { return c.cout !== null && c.cout >= b[0] && c.cout <= b[1]; }));
@@ -379,7 +452,7 @@
     h.push(cout);
     // Valeur du barème.
     var v = o.valeur;
-    h.push('<div class="sr-bloc"><div class="sr-h">⚖️ Valeur au barème du site (' + v.n + ' carte' + (v.n > 1 ? 's' : '') + ' évaluée' + (v.n > 1 ? 's' : '') + (v.nonEval ? ', ' + v.nonEval + ' non évaluée' + (v.nonEval > 1 ? 's' : '') : '') + ')</div><div class="sr-kv">' +
+    h.push('<div class="sr-bloc"><div class="sr-h">⚖️ En plus : valeur au barème du site (' + v.n + ' carte' + (v.n > 1 ? 's' : '') + ' évaluée' + (v.n > 1 ? 's' : '') + (v.nonEval ? ', ' + v.nonEval + ' non évaluée' + (v.nonEval > 1 ? 's' : '') : '') + ')</div><div class="sr-kv">' +
       '<span>Valeur moyenne <b>' + fr1(v.moy) + ' M€</b></span><span>Valeur médiane <b>' + fr1(v.med) + ' M€</b></span>' +
       '<span class="' + (Math.abs(v.ecartMoy) > 1 ? 'sr-badtxt' : '') + '">Écart moyen au prix réel <b>' + sgn(v.ecartMoy, ' M€') + '</b></span><span>Écart médian <b>' + sgn(v.ecartMed, ' M€') + '</b></span>' +
       '<span class="sr-clic' + (S.filtre === 'e:hors' ? ' sr-on' : '') + '" data-sr-f="' + filtreDe('e:hors', function (c) { return evaluee(c) && Math.abs(c.ecart) > 1; }) + '">' + v.horsEq + ' carte' + (v.horsEq > 1 ? 's' : '') + ' hors équilibre (écart de plus de 1 M€)</span></div>' +
@@ -408,7 +481,8 @@
   function puceCarte(c) {
     var t = (c.tags || []).map(function (x) { return BADGE_FR[x] || x; }).join(', ') || 'sans badge';
     var e = c.ecart !== null && c.ecart !== undefined && evaluee(c) ? '<span class="sr-e ' + (Math.abs(c.ecart) <= 1 ? 'sr-ok' : Math.abs(c.ecart) <= 3 ? 'sr-warn' : 'sr-bad') + '">' + sgn(c.ecart, ' M€') + '</span>' : '';
-    return '<div class="sr-carte"><b>' + esc(c.titre || c.fichier) + '</b>' + (codeDe(c) ? ' <span class="sr-muted">' + esc(codeDe(c)) + '</span>' : '') +
+    var src = c.source === 'vue' ? ' <span class="sr-src" title="Image reconnue à l’œil (sans IA) : à vérifier en haut">🔎 image</span>' : c.source === 'image' ? ' <span class="sr-src" title="Image exportée par le site : lue exactement">🖼️ image</span>' : '';
+    return '<div class="sr-carte"><b>' + esc(c.titre || c.fichier) + '</b>' + (codeDe(c) ? ' <span class="sr-muted">' + esc(codeDe(c)) + '</span>' : '') + src +
       ' · ' + (c.cout !== null && c.cout !== undefined ? c.cout + ' M€' : 'sans coût') + ' · ' + esc(t) + ' ' + e +
       (c.horsBareme && c.horsBareme.length && groupe(c) === 'projet' ? '<div class="sr-muted">Hors barème : ' + esc(c.horsBareme.join(', ')) + '</div>' : '') +
       (c.erreur ? '<div class="sr-muted">' + esc(c.fichier) + ' : ' + esc(c.erreur) + '</div>' : '') + '</div>';
@@ -433,10 +507,11 @@
     h.push('<div class="sr-grp vert"><div class="sr-gh">✔ Dans les statistiques (' + dans.length + ')</div>' + (dans.map(puceCarte).join('') || '<p class="sr-muted">Aucune carte.</p>') + '</div>');
     // Hors statistiques : chaque groupe rouge a sa solution.
     var rouges = [
-      [o.nonEval, 'Non évaluées (élément absent du barème)', 'Solution : donner une valeur à l’élément avec « Ma valeur » dans l’onglet ⚖️ Équilibrage de la carte, puis recharger son RAW ici. Elles comptent déjà dans les badges, la couleur et le profil, pas dans les moyennes de valeur.'],
+      [o.nonEval.filter(function (c) { return c.nonReconnus; }), 'Images à vérifier (élément non reconnu)', 'Solution : choisir l’élément dans « 🔎 Images de cartes lues » (en haut), ou « ignorer ». Elles comptent déjà dans les badges, le coût et la couleur.'],
+      [o.nonEval.filter(function (c) { return !c.nonReconnus; }), 'Non évaluées (élément absent du barème)', 'Solution : donner une valeur à l’élément avec « Ma valeur » dans l’onglet ⚖️ Équilibrage de la carte, puis recharger son RAW ici. Elles comptent déjà dans les badges, la couleur et le profil, pas dans les moyennes de valeur.'],
       [o.preludes, 'Préludes (comptés à part)', o.preludes.length ? 'Valeur visée 23 M€ (fourchette officielle 18 à 28). ' + (function () { var hors = o.preludes.filter(function (c) { return c.valeur !== null && (c.valeur < 18 || c.valeur > 28); }); return hors.length ? 'Hors fourchette : ' + hors.map(nomCarte).join(', ') + ' : à retoucher en premier.' : 'Tous dans la fourchette.'; })() : ''],
       [o.corpos, 'Corporations (comptées à part)', o.corpos.length ? 'Valeur visée autour de 68 M€ (fourchette officielle 57 à 74). ' + (function () { var hors = o.corpos.filter(function (c) { return c.valeur !== null && (c.valeur < 57 || c.valeur > 74); }); return hors.length ? 'Hors fourchette : ' + hors.map(nomCarte).join(', ') + '.' : 'Toutes dans la fourchette.'; })() : ''],
-      [o.illisibles, 'Fichiers illisibles', 'Solution : rouvrir la carte dans le site et refaire « 📦 Export RAW » (seuls les RAW du site se lisent ici).']
+      [o.illisibles, 'Fichiers illisibles', 'Solution : rouvrir la carte dans le site et refaire « 📦 Export RAW » ou « 🖼️ Export image » (RAW et images de cartes se lisent ici).']
     ];
     var nr = rouges.reduce(function (s, g) { return s + (f ? g[0].filter(f).length : g[0].length); }, 0);
     h.push('<div class="sr-grp rouge"><div class="sr-gh">✘ Hors statistiques (' + nr + ')</div>');
@@ -447,6 +522,74 @@
     if (!nr) h.push('<p class="sr-muted">Aucune.</p>');
     h.push('</div></div>');
     return h.join('');
+  }
+  // ---------- Point 178 : images de cartes lues, corrigeables à la main (sans bloquer l'analyse) ----------
+  var PV_CHOIX = [['', 'aucun'], ['VPs/1', '1 PV'], ['VPs/2', '2 PV'], ['VPs/3', '3 PV'], ['VPs/4', '4 PV'], ['VPs/5', '5 PV'], ['VPs/1_for', '1 PV par…'], ['VPs/2_for', '2 PV par…'], ['VPs/n_for', 'n PV par…']];
+  var RUBRIQUES = [['resources', 'Ressources'], ['tiles', 'Tuiles'], ['globalparameters', 'Paramètres globaux'], ['tags', 'Badges'], ['misc', 'Divers'], ['parties', 'Partis']];
+  function nomEl(cle) { var i = window.Catalogue ? Catalogue.numero(cle) : -1, b = i >= 0 ? blockList[i] : null; return b ? (b.fr || b.text || b.src) : cle; }
+  var _optsTous = null;
+  function optionsTous() {
+    if (_optsTous) return _optsTous;
+    return (_optsTous = RUBRIQUES.map(function (r) {
+      return '<optgroup label="' + esc(r[1]) + '">' + blockList.filter(function (b) { return b.putUnder === r[0] && !b.hidden && !(b.text && /otherbg/.test(b.text)); })
+        .map(function (b) { var k = b.putUnder + '/' + b.src; return '<option value="' + esc(k) + '">' + esc(b.fr || b.text || b.src) + '</option>'; }).join('') + '</optgroup>';
+    }).join(''));
+  }
+  function sel(attrs, choix, val) { return '<select ' + attrs + '>' + choix.map(function (c) { return '<option value="' + esc(c[0]) + '"' + (String(c[0]) === String(val) ? ' selected' : '') + '>' + esc(c[1]) + '</option>'; }).join('') + '</select>'; }
+  function htmlImages() {
+    var exactes = S.cartes.filter(function (c) { return c.source === 'image'; }), vues = S.cartes.filter(function (c) { return c.source === 'vue'; });
+    if (!exactes.length && !vues.length) return '';
+    var nk = vues.filter(function (c) { return c.nonReconnus; }).length;
+    var h = ['<details class="sr-imgs"' + (vues.length && (nk || vues.length <= 12) ? ' open' : '') + '><summary>🔎 Images de cartes lues : ' +
+      (exactes.length ? exactes.length + ' exacte' + (exactes.length > 1 ? 's' : '') + ' (exportée' + (exactes.length > 1 ? 's' : '') + ' par le site)' : '') + (exactes.length && vues.length ? ', ' : '') +
+      (vues.length ? vues.length + ' reconnue' + (vues.length > 1 ? 's' : '') + ' à l’œil (sans IA)' + (nk ? ', dont <span class="sr-badtxt">' + nk + ' avec des éléments non reconnus</span>' : '') : '') + '</summary>'];
+    h.push('<p class="sr-muted">Une image exportée par le site (« 🖼️ Export image ») contient les calques de la carte : elle est lue exactement. Les autres images sont reconnues pixel par pixel : vérifie et corrige ici (type, coût, badges, PV, éléments). Chaque correction recalcule tout ; rien ne bloque l’analyse.</p>');
+    if (exactes.length) h.push('<div class="sr-muted">🖼️ Lues exactement : ' + exactes.map(function (c) { return esc(c.titre || c.fichier); }).join(', ') + '</div>');
+    vues.forEach(function (c) {
+      var i = S.cartes.indexOf(c), r = c.reco, k = c.corr || {}, hz = r.modele === 'prelude' || r.modele === 'corporation';
+      var mod = k.modele || r.modele, types = blockList.filter(function (b) { return b.putUnder === 'templates' && hz === /prelude|corporation/.test(b.src); }).map(function (b) { return [b.src, b.fr || b.src]; });
+      var tags = k.tags || r.tags.map(function (t) { return t.cle; }), tagsC = [['', '—']].concat(blockList.filter(function (b) { return b.putUnder === 'tags' && !b.hidden && !(b.text && /otherbg/.test(b.text)); }).map(function (b) { return ['tags/' + b.src, b.fr || b.src]; }));
+      var cout = k.cout !== undefined ? k.cout : r.cout, pv = k.pv !== undefined ? k.pv : r.pv ? r.pv.cle || '' : '';
+      var douteux = [];
+      if (!hz && r.cout !== null && !r.coutSur) douteux.push('coût');
+      if (r.tags.some(function (t) { return !t.sur; })) douteux.push('badges');
+      if (r.pv && !r.pv.sur) douteux.push('PV');
+      h.push('<div class="sr-img' + (c.nonReconnus ? ' ko' : '') + '" data-sr-i="' + i + '"><div class="sr-imgh"><b>' + esc(c.titre || c.fichier) + '</b> <span class="sr-muted">' + esc(c.fichier) + '</span>' +
+        (c.nonReconnus ? ' <span class="sr-badtxt">❓ ' + c.nonReconnus + ' élément' + (c.nonReconnus > 1 ? 's' : '') + ' non reconnu' + (c.nonReconnus > 1 ? 's' : '') + '</span>' : ' <span class="sr-oktxt">✔ tout est reconnu</span>') +
+        (douteux.length ? ' <span class="sr-warntxt">≈ à vérifier : ' + douteux.join(', ') + '</span>' : '') + '</div>');
+      h.push('<div class="sr-imgf"><label>Type ' + sel('data-sr-c="modele"', types, mod) + '</label>' +
+        (hz ? '' : '<label>Coût <input type="text" class="sr-cout" data-sr-c="cout" value="' + esc(cout === null || cout === undefined ? '' : cout) + '" placeholder="—"></label>') +
+        '<label>Badges ' + [0, 1, 2].map(function (j) { return sel('data-sr-c="tag" data-sr-k="' + j + '"', tagsC, tags[j] || ''); }).join(' ') + '</label>' +
+        (hz ? '' : '<label>PV ' + sel('data-sr-c="pv"', PV_CHOIX, pv) + '</label>') +
+        (r.req ? '<label>Prérequis ' + sel('data-sr-c="req"', [['garder', (r.req.cle === 'requisites/max_big' ? 'maximum' : 'minimum') + (r.req.icone ? ' : ' + nomEl(r.req.icone.cle) : '')], ['', 'aucun']], k.req === '' ? '' : 'garder') + '</label>' : '') + '</div>');
+      if (r.elements.length) {
+        h.push('<div class="sr-chips">' + r.elements.map(function (e, j) {
+          var v = k.el && k.el[j] !== undefined ? k.el[j] : e.ok ? e.cle : '?', inconnu = v === '?';
+          var opts = (inconnu ? '<option value="?" selected>❓ non reconnu : choisir</option>' : '') + '<option value=""' + (v === '' ? ' selected' : '') + '>— ignorer —</option>';
+          var vus = {}; [e.cle].concat(e.alts || []).forEach(function (a) { if (a && !vus[a]) { vus[a] = 1; opts += '<option value="' + esc(a) + '"' + (a === v ? ' selected' : '') + '>' + esc(nomEl(a)) + (a === e.cle && !e.ok ? ' (le plus proche)' : '') + '</option>'; } });
+          if (v && v !== '?' && !vus[v]) opts += '<option value="' + esc(v) + '" selected>' + esc(nomEl(v)) + '</option>';
+          opts += '<optgroup label="Tous les éléments">' + optionsTous().replace(/<\/?optgroup[^>]*>/g, '') + '</optgroup>';
+          return '<span class="sr-chip' + (inconnu ? ' ko' : '') + '">' + (e.apercu ? '<img src="' + e.apercu + '" alt="">' : '') +
+            (e.n && e.n !== 1 ? '<span class="sr-n">×' + esc(e.n) + '</span>' : '') + (e.neg ? '<span class="sr-n">−</span>' : '') + (e.boite !== undefined ? '<span class="sr-n" title="dans une boîte de production">prod.</span>' : '') +
+            '<select data-sr-c="el" data-sr-k="' + j + '">' + opts + '</select></span>';
+        }).join('') + '</div>');
+      } else if (r.modele === 'corporation') h.push('<div class="sr-muted">Corporation : seuls le type et les badges sont lus sur une image.</div>');
+      h.push('</div>');
+    });
+    h.push('</details>');
+    return h.join('');
+  }
+  function corriger(el) {
+    var box = el.closest('[data-sr-i]'); if (!box) return;
+    var rec = S.cartes[Number(box.getAttribute('data-sr-i'))]; if (!rec || !rec.reco) return;
+    var k = rec.corr || (rec.corr = {}), quoi = el.getAttribute('data-sr-c'), j = Number(el.getAttribute('data-sr-k')), v = el.value;
+    if (quoi === 'modele') k.modele = v;
+    else if (quoi === 'cout') { v = String(v).trim().toUpperCase(); k.cout = v === '' ? null : v === 'X' ? 'X' : /^\d+$/.test(v) ? String(Number(v)) : (rec.reco.cout); }
+    else if (quoi === 'tag') { var t = (k.tags || rec.reco.tags.map(function (x) { return x.cle; })).slice(); while (t.length < 3) t.push(''); t[j] = v; k.tags = t.filter(function (x) { return !!x; }); }
+    else if (quoi === 'pv') k.pv = v;
+    else if (quoi === 'req') { if (v === '') k.req = ''; else delete k.req; }
+    else if (quoi === 'el') { k.el = k.el || {}; if (v === '?') delete k.el[j]; else k.el[j] = v; }
+    recalculer(rec); S.ia.res = null; rendre();
   }
   function htmlSolutions(o) {
     var L = solutions(o);
@@ -472,18 +615,19 @@
     bati();
     var o = stats(), h = [];
     h.push('<div class="sr-top"><label>Référence : <select id="sr-ref">' + Object.keys(REFS).map(function (k) { return '<option value="' + k + '"' + (S.ref === k ? ' selected' : '') + '>' + REFS[k] + '</option>'; }).join('') + '</select></label>' +
-      '<button class="btn btn-p" type="button" id="sr-add">📂 Ajouter des fichiers RAW</button>' +
+      '<button class="btn btn-p" type="button" id="sr-add">📂 Ajouter des fichiers (RAW ou images)</button>' +
       (S.cartes.length ? '<button class="btn btn-g" type="button" id="sr-vider">🗑 Tout retirer</button>' : '') +
-      '<input type="file" id="sr-files" accept=".png,image/png" multiple style="display:none"></div>');
-    h.push('<p class="sr-muted">Calcul 100 % local et gratuit. Glisse aussi des fichiers RAW dans cette fenêtre. Recharger une carte modifiée (même série et numéro, ou même nom de fichier) remplace l’ancienne version. La carte en cours n’est pas touchée.</p>');
+      '<input type="file" id="sr-files" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple style="display:none"></div>');
+    h.push('<p class="sr-muted">Calcul 100 % local et gratuit, sans IA. RAW et images de cartes (exportées par le site), mélangés si besoin. Glisse aussi des fichiers dans cette fenêtre. Recharger une carte modifiée (même série et numéro, ou même nom de fichier) remplace l’ancienne version. La carte en cours n’est pas touchée.</p>');
     if (S.msg) h.push('<p class="sr-msg">' + esc(S.msg) + '</p>');
-    if (!S.cartes.length) { h.push('<div class="sr-vide">Charge les fichiers RAW de ta série (ou de toutes tes cartes) : « 📂 Ajouter des fichiers RAW ».</div>'); }
+    if (!S.cartes.length) { h.push('<div class="sr-vide">Charge les fichiers de ta série (ou de toutes tes cartes), RAW ou images : « 📂 Ajouter des fichiers (RAW ou images) ».</div>'); }
     else if (!o.R) h.push('<p class="sr-badtxt">Référence officielle absente (fichier equilibrage/reference-serie.js).</p>');
     else {
       h.push(bandeau(o.N));
       h.push('<div class="sr-resume">' + o.N + ' carte' + (o.N > 1 ? 's' : '') + ' projet dans les statistiques' +
         (o.preludes.length ? ' · ' + o.preludes.length + ' prélude' + (o.preludes.length > 1 ? 's' : '') : '') + (o.corpos.length ? ' · ' + o.corpos.length + ' corporation' + (o.corpos.length > 1 ? 's' : '') : '') +
         (o.illisibles.length ? ' · ' + o.illisibles.length + ' fichier' + (o.illisibles.length > 1 ? 's' : '') + ' illisible' + (o.illisibles.length > 1 ? 's' : '') : '') + '</div>');
+      h.push(htmlImages());
       if (o.N) {
         var stH = htmlStats(o);
         h.push('<div class="sr-cols"><div class="sr-col">' + stH + '</div><div class="sr-col">' + htmlSolutions(o) + htmlCartes(o) + '</div></div>');
@@ -501,6 +645,7 @@
     b.querySelectorAll('[data-sr-f]').forEach(function (el) { el.onclick = function () { var k = el.getAttribute('data-sr-f'); S.filtre = S.filtre === k ? null : k; rendre(); }; });
     b.querySelectorAll('[data-sr-tri]').forEach(function (el) { el.onclick = function () { S.tri = el.getAttribute('data-sr-tri'); rendre(); }; });
     if ($('sr-sansfiltre')) $('sr-sansfiltre').onclick = function () { S.filtre = null; rendre(); };
+    b.querySelectorAll('[data-sr-c]').forEach(function (el) { el.onchange = function () { corriger(el); }; });
     if ($('sr-ia')) $('sr-ia').onclick = pistesIA;
     if ($('sr-ia-stop')) $('sr-ia-stop').onclick = function () { if (S.ia.abort) S.ia.abort.abort(); };
   }
@@ -512,7 +657,7 @@
     var L = ['Référence : ' + REFS[S.ref] + '. Série : ' + o.N + ' cartes projet, ' + o.preludes.length + ' préludes, ' + o.corpos.length + ' corporations.'];
     L.push('Badges (série % / officiel % / cartes à ajouter ou retirer) : ' + o.badges.map(function (b) { return b.nom + ' ' + fr1(b.serie) + '/' + fr1(b.ref) + (b.plus ? ' (+' + b.plus + ')' : b.moins ? ' (−' + b.moins + ')' : ''); }).join(' ; ') + '.');
     L.push('Badges par carte 0/1/2/3+ : ' + o.parCarte.map(function (p) { return fr1(p.serie) + '/' + fr1(p.ref); }).join(' ; ') + '.');
-    L.push('Coût imprimé : médiane ' + fr1(o.cout.med) + ' (officiel ' + fr1(o.R.cout.med) + '), moyenne ' + fr1(o.cout.moy) + ' (officiel ' + fr1(o.R.cout.moy) + ').');
+    L.push('Coût affiché : médiane ' + fr1(o.cout.med) + ' (officiel ' + fr1(o.R.cout.med) + '), moyenne ' + fr1(o.cout.moy) + ' (officiel ' + fr1(o.R.cout.moy) + ').');
     L.push('Écart moyen au barème : ' + sgn(o.valeur.ecartMoy, ' M€') + ', ' + o.valeur.horsEq + ' cartes hors équilibre.');
     L.push('Couleurs : ' + o.couleur.map(function (c) { return c.nom + ' ' + fr1(c.serie) + '/' + fr1(c.ref); }).join(' ; ') + '. Profil : ' + o.profil.map(function (p) { return p.nom + ' ' + fr1(p.serie) + '/' + fr1(p.ref); }).join(' ; ') + '.');
     L.push('Prérequis ' + fr1(o.req.serie) + '/' + fr1(o.req.ref) + ' ; PV ' + fr1(o.pv.serie) + '/' + fr1(o.pv.ref) + ' ; accélération ' + o.acc.map(function (a) { return a.k + ' ' + fr1(a.serie) + '/' + fr1(a.ref); }).join(' ; ') + ' ; crans par carte ' + fr1(o.crans.parCarte) + '/' + fr1(o.crans.ref) + '.');
@@ -574,8 +719,14 @@
     '.sr-grp { border-radius: 6px; padding: 5px 8px; margin: 6px 0; } .sr-grp.vert { border: 1px solid #3f8f45; background: rgba(76,175,80,0.07); } .sr-grp.rouge { border: 1px solid #a5433a; background: rgba(229,83,61,0.07); }' +
     '.sr-gh { font-weight: 700; margin-bottom: 3px; } .sr-grp.vert .sr-gh { color: #7fdc84; } .sr-grp.rouge .sr-gh { color: #ff8a7a; }' +
     '.sr-carte { font-size: 12.5px; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.05); } .sr-e { font-size: 11px; padding: 0 5px; border-radius: 8px; border: 1px solid currentColor; }' +
-    '.sr-e.sr-ok { color: #7fdc84; } .sr-e.sr-warn { color: #f0c040; } .sr-e.sr-bad { color: #ff8a7a; } .sr-sous { margin: 4px 0 8px; } .sr-sol { color: var(--gold, #f0c040); font-size: 12px; margin: 2px 0; }';
+    '.sr-e.sr-ok { color: #7fdc84; } .sr-e.sr-warn { color: #f0c040; } .sr-e.sr-bad { color: #ff8a7a; } .sr-sous { margin: 4px 0 8px; } .sr-sol { color: var(--gold, #f0c040); font-size: 12px; margin: 2px 0; }' +
+    '.sr-tol { margin: 0 0 8px; } .sr-kv-g span { font-size: 13px; } .sr-src { font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 0 5px; }' +
+    '.sr-imgs { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; margin: 6px 0 12px; } .sr-imgs > summary { cursor: pointer; font-weight: 700; }' +
+    '.sr-img { border-top: 1px solid rgba(255,255,255,0.08); padding: 6px 0; } .sr-img.ko { border-left: 3px solid #e5533d; padding-left: 6px; } .sr-imgh { font-size: 12.5px; margin-bottom: 4px; }' +
+    '.sr-imgf { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; align-items: center; } .sr-imgf label { display: inline-flex; align-items: center; gap: 4px; margin: 0; } #serie-overlay .sr-imgf input.sr-cout { width: 52px; padding: 2px 5px; display: inline-block; } .sr-imgf select, .sr-chip select { font-size: 11.5px; max-width: 170px; }' +
+    '.sr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; } .sr-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; }' +
+    '.sr-chip.ko { border-color: #e5533d; background: rgba(229,83,61,0.12); } .sr-chip img { height: 30px; width: auto; max-width: 50px; background: #ccc; border-radius: 3px; } .sr-n { font-size: 11px; color: var(--muted); }';
   document.head.appendChild(css);
 
-  window.TMSerie = { ouvrir: ouvrir, charger: charger, stats: stats, solutions: solutions, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
+  window.TMSerie = { ouvrir: ouvrir, charger: charger, stats: stats, solutions: solutions, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
 })();

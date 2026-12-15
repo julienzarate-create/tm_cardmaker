@@ -510,6 +510,28 @@ function pngAvecDpi(octets, dpi) {
   out.set(octets.subarray(0, fin), 0); out.set(ch, fin); out.set(octets.subarray(fin), fin + 21);
   return out;
 }
+// Point 178 : les calques de la carte (même contenu qu'un RAW, sans les images importées) sont rangés dans un bloc de
+// texte caché « tm_cardmaker » de l'image exportée : « 📊 Analyser une série » relit ainsi l'image EXACTEMENT.
+// Le texte est en ASCII (projectDataToJson échappe les accents). Bloc facultatif : une image sans lui reste lisible.
+function pngAvecTexte(octets, cle, texte) {
+  var n = cle.length + 1 + texte.length, ch = new Uint8Array(12 + n), dv = new DataView(ch.buffer), i;
+  dv.setUint32(0, n); ch.set([116, 69, 88, 116], 4);
+  for (i = 0; i < cle.length; i++) ch[8 + i] = cle.charCodeAt(i);
+  ch[8 + cle.length] = 0;
+  for (i = 0; i < texte.length; i++) ch[9 + cle.length + i] = texte.charCodeAt(i) & 0xFF;
+  dv.setUint32(8 + n, crc32(ch, 4, 8 + n));
+  // Placé après la résolution (« pHYs ») si elle est là, sinon juste après l'en-tête.
+  var fin = String.fromCharCode(octets[37], octets[38], octets[39], octets[40]) === "pHYs" ? 54 : 33, out = new Uint8Array(octets.length + ch.length);
+  out.set(octets.subarray(0, fin), 0); out.set(ch, fin); out.set(octets.subarray(fin), fin + ch.length);
+  return out;
+}
+function calquesPourImage() {
+  var divs = document.getElementsByClassName("divRec"), L = [];
+  for (var i = 0; i < divs.length; i++) { var l = aLayers[divs[i].id]; if (l && !(l.type === "userFile" || l.type === "embedded" || l.type === "webFile")) L.push(l); }
+  var tete = { _jz: 1, v: FORMAT_RAW }, num = window.TMNum ? TMNum.tete() : {};
+  for (var k in num) tete[k] = num[k];
+  return projectDataToJson([tete].concat(layersForSaving(L)));
+}
 // Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes, même cadre blanc), redessiné à
 // l'échelle : textes nets, images des modèles et icônes prises dans leur résolution d'origine.
 function imageBlob() {
@@ -517,7 +539,9 @@ function imageBlob() {
   window.TM_CLEAN = true; window.TM_SCALE = EXPORT_K;
   try { drawProject(); url = c.toDataURL("image/png"); }
   finally { window.TM_SCALE = 1; window.TM_CLEAN = false; drawProject(); }
-  return new Blob([pngAvecDpi(dataUrlVersOctets(url), EXPORT_DPI)], { type: "image/png" });
+  var o = pngAvecDpi(dataUrlVersOctets(url), EXPORT_DPI);
+  try { o = pngAvecTexte(o, "tm_cardmaker", calquesPourImage()); } catch (e) { console.warn("Calques non joints à l'image :", e); }
+  return new Blob([o], { type: "image/png" });
 }
 
 // Point 155b : RAW allégé. Une image importée n'y garde que la partie visible dans la carte + 10 % de marge ; le reste
