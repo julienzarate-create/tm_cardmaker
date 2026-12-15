@@ -16,24 +16,38 @@
   "fenetre": [
    "Plante test",
    "Classique",
-   "Je la prendrais souvent.",
-   "🧮 Mon avis sur le résultat du site",
-   "D’accord avec le site, proche de Lichen.",
-   "🏆 En partie (regard de joueur expert)",
-   "Quand la jouer : Génération 1 à 3.",
-   "Très forte quand : Avec Écoline.",
-   "Faible quand : En fin de partie.",
-   "Variance : Stable.",
-   "🎨 Composition",
-   "Originalité : Déjà vue.",
-   "Intérêt : Plate.",
-   "💡 Idées pour la carte",
-   "À ajouter : Un badge Plante.",
+   "Correcte, sans surprise.",
+   "✔",
+   "⚖️ 1. Équilibrage",
+   "D’accord avec le site",
+   "Proche de Lichen",
+   "→ Je garderais tel quel.",
+   "Détails",
+   "✔",
+   "🏆 2. Jouer cette carte",
+   "Génération 1 à 3",
+   "Combo avec Écoline",
+   "→ Je mettrais un badge Plante.",
+   "✘",
+   "🎨 3. Composition",
+   "Déjà vue",
+   "Plate",
+   "Un quatrième point coupé",
+   "→ Je mettrais un effet de serre en plus.",
+   "Détails",
+   "✘",
+   "🧩 4. Cohérence",
+   "Prérequis absent du titre",
+   "✔ Titre",
+   "— Prérequis",
+   "✘ Illustration : pas de plante visible",
+   "→ Je mettrais une serre dans l’illustration.",
    "🔣 Iconographie À améliorer",
    "La plante seule ne dit pas qu’elle pousse chaque génération.",
    "Pour ce texte, je ferais plutôt : Mettre la plante dans une boîte de production.",
    "Icône à créer : Une pousse dans une serre",
    "🖌️ Proposer une solution ≈ 0,020 $",
+   "📷 L’image de la carte est jointe à l’avis (l’illustration est jugée) : coût un peu plus élevé.",
    "Propositions",
    "Ajouter un badge Plante",
    "Pour les combos.",
@@ -53,7 +67,7 @@
     "corps": {
      "messages": [
       {
-       "content": "Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).\nUn créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien.\nTon avis est le tien, de joueur : situations de jeu réelles, combos, abus, comparaison avec des cartes officielles, plaisir de jeu. Ne refais pas le calcul du barème ligne par ligne.\nChamps (en français, 1 à 4 phrases chacun, vide s’il n’y a rien à dire) :\n\"name\" : le nom de la carte tel qu’écrit dessus. \"style\" : atypique, originale, classique ou banale.\n\"explanation\" : ton verdict de joueur en 2 ou 3 phrases (je la prends souvent, parfois, jamais ; trop forte, juste, trop faible).\n\"siteOpinion\" : le RÉSULTAT DU SITE est donné avec la carte (ex. « équilibrée, écart +1 M€ ») : es-tu d’accord ? Compare avec 1 ou 2 cartes officielles proches (nom français si tu le connais, sinon anglais).\n\"timing\" : quand je la joue (génération, situation) et ce qui me la fait garder ou défausser au draft. \"strong\" : quand elle est très forte (combos avec des cartes ou corporations OFFICIELLES nommées). \"weak\" : quand elle est faible ou injouable. \"risks\" : comment un joueur malin pourrait en abuser, ou ce qui peut mal tourner. \"variance\" : stable ou forte variance, avec le meilleur et le pire cas.\n\"originality\" : est-elle originale ou déjà vue. \"interest\" : est-elle amusante à jouer (choix, tension, moment fort) ou plate.\n\"add\" : ce que j’ajouterais. \"remove\" : ce que j’enlèverais. \"unique\" : si un effet n’existe sur aucune carte officielle, sa place dans le jeu ; sinon vide. \"engine\" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte ; sinon vide.\n\"proposals\" : 1 à 3 changements concrets que je ferais (label = le changement en quelques mots, why = pourquoi).\nICONOGRAPHIE (\"iconography\") : regarde les icônes de la carte et le texte de description (la phrase entre parenthèses dans la zone grise).\nLes icônes disent-elles bien la même chose que le texte, comme sur les cartes officielles ? Sois attentif surtout à une iconographie nouvelle ou atypique (effet inventé, symbole détourné, icône ambiguë ou qui manque).\n\"iconography.verdict\" : « cohérente », « à améliorer » ou « rien à dire » (carte sans icône à juger).\n\"iconography.avis\" : 1 à 3 phrases sur ce qui est clair ou ambigu entre les icônes et le texte. Vide si rien.\n\"iconography.proposition\" : « Pour ce texte, je ferais plutôt ça » : quelles icônes poser et dans quel ordre (avec les icônes officielles existantes si possible). Vide si c’est déjà bien.\n\"iconography.icone\" : si une icône NOUVELLE serait utile (aucune icône officielle ne dit cet effet), décris-la en quelques mots en français ; sinon vide (une seule icône).\n\"iconography.dessin\" : si \"icone\" est rempli, la description EN ANGLAIS pour la dessiner : un seul symbole simple dans le style des icônes du jeu (ressource ou badge), formes nettes, lisible en tout petit, sans texte ni chiffre, design original (aucun personnage, logo ou marque existants) ; sinon vide.\nRègles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.",
+       "content": "Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).\nUn créateur de cartes te montre sa carte, inventée par lui. Tu donnes TON avis de joueur, à la première personne (« je la prendrais… »), franc, concret, en français simple, sans jargon d’informaticien, en puces très courtes.\nTon avis est le tien, de joueur : situations de jeu réelles, combos, abus, comparaison avec des cartes officielles, plaisir de jeu. Ne refais pas le calcul du barème ligne par ligne.\n\"name\" : le nom de la carte tel qu’écrit dessus.\nFORMAT DE L’AVIS (\"synthese\") : le créateur veut lire TRÈS VITE. Jamais de phrases : des puces télégraphiques de 3 à 12 mots.\n\"synthese.verdict\" : ton verdict d’ensemble en UNE ligne (12 mots au plus). \"synthese.style\" : atypique, originale, classique ou banale.\nQuatre sections, chacune avec : \"ok\" = true (✔ rien d’important à corriger) ou false (✘ un vrai problème) ; \"puces\" = 1 à 3 puces d’une ligne, les plus importantes d’abord (jamais plus de 3) ;\n\"solution\" = TOUJOURS une solution concrète en une ligne qui commence par « Je mettrais » (ou « Je garderais tel quel, sauf… » si tout va bien) : quoi changer exactement (coût, icône, badge, prérequis, titre, texte, illustration) ;\n\"details\" = le développement pour qui veut creuser : 2 à 5 puces qui commencent par « - », séparées par des retours à la ligne (affiché replié).\n- \"equilibrage\" : par rapport au RÉSULTAT DU SITE donné avec la carte (barème du site, déjà affiché : ne recopie pas ses chiffres) : d’accord ou non, et ce que le barème ne voit pas (moment de la partie, combos, nombre de joueurs). Une carte officielle proche (nom français si tu le connais).\n- \"jouer\" : quand la jouer (génération), combinaisons avec des cartes ou corporations OFFICIELLES nommées, forces, faiblesses, risques ou abus.\n- \"composition\" : originalité (déjà vu ? quelle carte officielle lui ressemble), intérêt à jouer (choix, tension), plus-value pour le jeu, idées pour l’améliorer (à ajouter, à enlever).\n- \"coherence\" : vérifie PRÉCISÉMENT que le titre, les effets, le prérequis, les icônes, l’illustration (image de la carte jointe) et le texte d’ambiance racontent la même histoire.\n  Exemples de défauts : un prérequis (ex. 5 % d’oxygène) qu’on ne retrouve ni dans l’image, ni dans le titre, ni dans le texte d’ambiance ; une carte « Rongeurs » sans ressource Animal ; une illustration de forêt pour un effet d’énergie ; un texte d’ambiance qui parle d’autre chose.\n  \"coherence.controles\" : une entrée pour CHACUN des 6 éléments (titre, effets, prerequis, icones, illustration, ambiance) : statut « oui » (colle avec le reste), « non » (ne colle pas) ou « absent » (l’élément n’existe pas sur la carte) ; note = 3 à 10 mots (ce qui colle ou ce qui cloche).\n\"engine\" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte, en une ligne ; sinon vide.\n\"proposals\" : 1 à 3 changements concrets que je ferais (label = le changement en 4 à 10 mots, why = pourquoi, une ligne de 12 mots au plus).\nICONOGRAPHIE (\"iconography\") : regarde les icônes de la carte et le texte de description (la phrase entre parenthèses dans la zone grise).\nLes icônes disent-elles bien la même chose que le texte, comme sur les cartes officielles ? Sois attentif surtout à une iconographie nouvelle ou atypique (effet inventé, symbole détourné, icône ambiguë ou qui manque).\n\"iconography.verdict\" : « cohérente », « à améliorer » ou « rien à dire » (carte sans icône à juger).\n\"iconography.avis\" : 1 ou 2 puces très courtes (3 à 12 mots, pas de phrases) sur ce qui est clair ou ambigu entre les icônes et le texte. Vide si rien.\n\"iconography.proposition\" : « Pour ce texte, je ferais plutôt ça » en une ligne : quelles icônes poser et dans quel ordre (avec les icônes officielles existantes si possible). Vide si c’est déjà bien.\n\"iconography.icone\" : si une icône NOUVELLE serait utile (aucune icône officielle ne dit cet effet), décris-la en quelques mots en français ; sinon vide (une seule icône).\n\"iconography.dessin\" : si \"icone\" est rempli, la description EN ANGLAIS pour la dessiner : un seul symbole simple dans le style des icônes du jeu (ressource ou badge), formes nettes, lisible en tout petit, sans texte ni chiffre, design original (aucun personnage, logo ou marque existants) ; sinon vide.\nRègles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.",
        "role": "system"
       },
       {
@@ -79,13 +93,7 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
-         "add": {
-          "type": "string"
-         },
          "engine": {
-          "type": "string"
-         },
-         "explanation": {
           "type": "string"
          },
          "iconography": {
@@ -121,13 +129,7 @@
           ],
           "type": "object"
          },
-         "interest": {
-          "type": "string"
-         },
          "name": {
-          "type": "string"
-         },
-         "originality": {
           "type": "string"
          },
          "proposals": {
@@ -149,55 +151,181 @@
           },
           "type": "array"
          },
-         "remove": {
-          "type": "string"
-         },
-         "risks": {
-          "type": "string"
-         },
-         "siteOpinion": {
-          "type": "string"
-         },
-         "strong": {
-          "type": "string"
-         },
-         "style": {
-          "enum": [
-           "atypique",
-           "originale",
-           "classique",
-           "banale"
+         "synthese": {
+          "additionalProperties": false,
+          "properties": {
+           "coherence": {
+            "additionalProperties": false,
+            "properties": {
+             "controles": {
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "element": {
+                 "enum": [
+                  "titre",
+                  "effets",
+                  "prerequis",
+                  "icones",
+                  "illustration",
+                  "ambiance"
+                 ],
+                 "type": "string"
+                },
+                "note": {
+                 "type": "string"
+                },
+                "statut": {
+                 "enum": [
+                  "oui",
+                  "non",
+                  "absent"
+                 ],
+                 "type": "string"
+                }
+               },
+               "required": [
+                "element",
+                "statut",
+                "note"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "details": {
+              "type": "string"
+             },
+             "ok": {
+              "type": "boolean"
+             },
+             "puces": {
+              "items": {
+               "type": "string"
+              },
+              "type": "array"
+             },
+             "solution": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "ok",
+             "puces",
+             "solution",
+             "details",
+             "controles"
+            ],
+            "type": "object"
+           },
+           "composition": {
+            "additionalProperties": false,
+            "properties": {
+             "details": {
+              "type": "string"
+             },
+             "ok": {
+              "type": "boolean"
+             },
+             "puces": {
+              "items": {
+               "type": "string"
+              },
+              "type": "array"
+             },
+             "solution": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "ok",
+             "puces",
+             "solution",
+             "details"
+            ],
+            "type": "object"
+           },
+           "equilibrage": {
+            "additionalProperties": false,
+            "properties": {
+             "details": {
+              "type": "string"
+             },
+             "ok": {
+              "type": "boolean"
+             },
+             "puces": {
+              "items": {
+               "type": "string"
+              },
+              "type": "array"
+             },
+             "solution": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "ok",
+             "puces",
+             "solution",
+             "details"
+            ],
+            "type": "object"
+           },
+           "jouer": {
+            "additionalProperties": false,
+            "properties": {
+             "details": {
+              "type": "string"
+             },
+             "ok": {
+              "type": "boolean"
+             },
+             "puces": {
+              "items": {
+               "type": "string"
+              },
+              "type": "array"
+             },
+             "solution": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "ok",
+             "puces",
+             "solution",
+             "details"
+            ],
+            "type": "object"
+           },
+           "style": {
+            "enum": [
+             "atypique",
+             "originale",
+             "classique",
+             "banale"
+            ],
+            "type": "string"
+           },
+           "verdict": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "style",
+           "verdict",
+           "equilibrage",
+           "jouer",
+           "composition",
+           "coherence"
           ],
-          "type": "string"
-         },
-         "timing": {
-          "type": "string"
-         },
-         "unique": {
-          "type": "string"
-         },
-         "variance": {
-          "type": "string"
-         },
-         "weak": {
-          "type": "string"
+          "type": "object"
          }
         },
         "required": [
          "name",
-         "style",
-         "explanation",
-         "siteOpinion",
-         "timing",
-         "strong",
-         "weak",
-         "risks",
-         "variance",
-         "originality",
-         "interest",
-         "add",
-         "remove",
-         "unique",
+         "synthese",
          "engine",
          "iconography",
          "proposals"

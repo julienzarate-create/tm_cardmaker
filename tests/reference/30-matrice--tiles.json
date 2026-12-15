@@ -150,7 +150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "any_tile",
      "height": 121,
      "name": "",
@@ -158,7 +158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 88,
      "y": 733
     },
@@ -630,7 +630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "any_tile",
      "height": 121,
      "name": "",
@@ -638,7 +638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -1150,7 +1150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "city",
      "height": 121,
      "name": "",
@@ -1158,7 +1158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 88,
      "y": 733
     },
@@ -1630,7 +1630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "city",
      "height": 121,
      "name": "",
@@ -1638,7 +1638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -2150,7 +2150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "city_or_special",
      "height": 121,
      "name": "",
@@ -2158,7 +2158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 88,
      "y": 733
     },
@@ -2630,7 +2630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "city_or_special",
      "height": 121,
      "name": "",
@@ -2638,7 +2638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -3150,7 +3150,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 175,
+     "_sw": 161,
      "_tileSrc": "colony",
      "height": 102,
      "name": "",
@@ -3158,7 +3158,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 175,
+     "width": 161,
      "x": 88,
      "y": 733
     },
@@ -3630,7 +3630,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 175,
+     "_sw": 161,
      "_tileSrc": "colony",
      "height": 102,
      "name": "",
@@ -3638,7 +3638,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 175,
+     "width": 161,
      "x": 82,
      "y": 679
     },
@@ -4147,7 +4147,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 182,
+     "_sw": 186,
      "_tileSrc": "colony_plus1",
      "height": 71,
      "name": "",
@@ -4155,7 +4155,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 182,
+     "width": 186,
      "x": 88,
      "y": 733
     },
@@ -4613,13 +4613,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 182,
+     "_sw": 186,
      "_tileSrc": "colony_plus1",
      "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 182,
+     "width": 186,
      "x": 82,
      "y": 679
     },
@@ -5115,7 +5115,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 182,
+     "_sw": 186,
      "_tileSrc": "colony_tile",
      "height": 71,
      "name": "",
@@ -5123,7 +5123,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 182,
+     "width": 186,
      "x": 88,
      "y": 733
     },
@@ -5581,13 +5581,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 182,
+     "_sw": 186,
      "_tileSrc": "colony_tile",
      "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 182,
+     "width": 186,
      "x": 82,
      "y": 679
     },
@@ -6092,7 +6092,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "empty",
      "height": 121,
      "name": "",
@@ -6100,7 +6100,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 88,
      "y": 733
     },
@@ -6578,7 +6578,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "empty",
      "height": 121,
      "name": "",
@@ -6586,7 +6586,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -7098,7 +7098,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 192,
+     "_sw": 168,
      "_tileSrc": "greenery",
      "height": 121,
      "name": "",
@@ -7106,7 +7106,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 192,
+     "width": 168,
      "x": 88,
      "y": 733
     },
@@ -7578,7 +7578,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 192,
+     "_sw": 168,
      "_tileSrc": "greenery",
      "height": 121,
      "name": "",
@@ -7586,7 +7586,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 192,
+     "width": 168,
      "x": 82,
      "y": 679
     },
@@ -8100,7 +8100,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "greenery_no_O2",
      "_uid": "umxj3einajswsd",
      "height": 121,
@@ -8109,7 +8109,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 88,
      "y": 733
     },
@@ -8216,7 +8216,7 @@
      "_ar": 0.8661087866108786,
      "_astRule": "SANS AUGMENTER L’OXYGÈNE",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -8238,7 +8238,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et une tuile Forêt SANS AUGMENTER L’OXYGÈNE. Gagnez 1 plante.)",
@@ -8616,7 +8616,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 148,
      "_tileSrc": "greenery_no_O2",
      "_uid": "umxj3eimw6hy6h",
      "height": 121,
@@ -8625,7 +8625,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -9128,7 +9128,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 328,
+     "_ax": 340,
      "_ay": 733,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -9150,8 +9150,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
-     "x": 328,
+     "width": 148,
+     "x": 340,
      "y": 733
     },
     "description": "",
@@ -9570,7 +9570,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 328,
+     "_ax": 340,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -9592,8 +9592,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
-     "x": 328,
+     "width": 148,
+     "x": 340,
      "y": 679
     },
     "description": "",
@@ -10084,7 +10084,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 272,
+     "_sw": 217,
      "_tileSrc": "mars_space_group3",
      "height": 175,
      "name": "",
@@ -10092,7 +10092,7 @@
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 272,
+     "width": 217,
      "x": 88,
      "y": 733
     },
@@ -10498,7 +10498,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.9929078014184397,
      "_auto": true,
-     "_ax": 278,
+     "_ax": 306,
      "_ay": 679,
      "_bodyHeight": 206,
      "_bodyWidth": 230,
@@ -10518,8 +10518,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 272,
-     "x": 278,
+     "width": 217,
+     "x": 306,
      "y": 679
     },
     "description": "",
@@ -11972,7 +11972,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 172,
+     "_sw": 148,
      "_tileSrc": "ocean",
      "height": 121,
      "name": "",
@@ -11980,7 +11980,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 172,
+     "width": 148,
      "x": 88,
      "y": 733
     },
@@ -12452,7 +12452,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 172,
+     "_sw": 148,
      "_tileSrc": "ocean",
      "height": 121,
      "name": "",
@@ -12460,7 +12460,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 172,
+     "width": 148,
      "x": 82,
      "y": 679
     },
@@ -12973,7 +12973,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_bio_fertilizer",
      "height": 121,
      "name": "",
@@ -12981,7 +12981,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -13453,7 +13453,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_bio_fertilizer",
      "height": 121,
      "name": "",
@@ -13461,7 +13461,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -13973,7 +13973,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_capital",
      "height": 121,
      "name": "",
@@ -13981,7 +13981,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -14453,7 +14453,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_capital",
      "height": 121,
      "name": "",
@@ -14461,7 +14461,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -14973,7 +14973,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_commercial_district",
      "height": 121,
      "name": "",
@@ -14981,7 +14981,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -15453,7 +15453,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_commercial_district",
      "height": 121,
      "name": "",
@@ -15461,7 +15461,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -15973,7 +15973,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_crater",
      "height": 121,
      "name": "",
@@ -15981,7 +15981,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -16453,7 +16453,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_crater",
      "height": 121,
      "name": "",
@@ -16461,7 +16461,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -16973,7 +16973,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_dust_storm",
      "height": 121,
      "name": "",
@@ -16981,7 +16981,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -17453,7 +17453,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_dust_storm",
      "height": 121,
      "name": "",
@@ -17461,7 +17461,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -17974,7 +17974,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_ecological_zone",
      "_uid": "umxj3ekl3tq50r",
      "height": 121,
@@ -17983,7 +17983,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -18085,7 +18085,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE FORÊT",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -18107,7 +18107,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE FORÊT. Gagnez 1 plante.)",
@@ -18464,7 +18464,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_ecological_zone",
      "_uid": "umxj3ekkp2s4ae",
      "height": 121,
@@ -18473,7 +18473,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -18987,7 +18987,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_erosion",
      "height": 121,
      "name": "",
@@ -18995,7 +18995,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -19467,7 +19467,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_erosion",
      "height": 121,
      "name": "",
@@ -19475,7 +19475,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -19988,7 +19988,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_industrial_center",
      "_uid": "umxj3eksoejemg",
      "height": 121,
@@ -19997,7 +19997,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -20099,7 +20099,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE CITÉ",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -20121,7 +20121,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile ADJACENTE À UNE TUILE CITÉ. Gagnez 1 plante.)",
@@ -20478,7 +20478,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_industrial_center",
      "_uid": "umxj3eksa9i9mm",
      "height": 121,
@@ -20487,7 +20487,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -21002,7 +21002,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_lava_flows",
      "_uid": "umxj3el09xp1p2",
      "height": 121,
@@ -21011,7 +21011,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -21113,7 +21113,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE VOLCANIQUE",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -21135,7 +21135,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE VOLCANIQUE. Gagnez 1 plante.)",
@@ -21492,7 +21492,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_lava_flows",
      "_uid": "umxj3ekzvf257l",
      "height": 121,
@@ -21501,7 +21501,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -22002,7 +22002,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 311,
+     "_ax": 88,
      "_ay": 733,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -22016,7 +22016,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_mining_area",
      "_uid": "umxj3ellnuefgc",
      "height": 121,
@@ -22025,8 +22025,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
-     "x": 311,
+     "width": 149,
+     "x": 88,
      "y": 733
     },
     "description": "(Retirez 1 de vos tuiles spéciales SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -22064,7 +22064,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 394,
+     "_ax": 395,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -22086,7 +22086,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 394,
+     "x": 395,
      "y": 679
     },
     "description": "(Gagnez 1 acier. Placez cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -22127,7 +22127,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -22149,7 +22149,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 plante.)",
@@ -22379,7 +22379,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 225,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -22401,7 +22401,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 225,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -22492,7 +22492,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 311,
+     "_ax": 82,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -22506,7 +22506,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_mining_area",
      "_uid": "umxj3ell918etr",
      "height": 121,
@@ -22515,8 +22515,8 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
-     "x": 311,
+     "width": 149,
+     "x": 82,
      "y": 679
     },
     "description": "(Retirez 1 de vos tuiles spéciales SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -23030,7 +23030,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_mohole_area",
      "_uid": "umxj3elt8qweya",
      "height": 121,
@@ -23039,7 +23039,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -23141,7 +23141,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -23163,7 +23163,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Gagnez 1 plante.)",
@@ -23393,7 +23393,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 225,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -23415,7 +23415,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 225,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN.)",
@@ -23520,7 +23520,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_mohole_area",
      "_uid": "umxj3elsu8zdv3",
      "height": 121,
@@ -23529,7 +23529,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -24044,7 +24044,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_natural_preserve",
      "_uid": "umxj3el7utdnmq",
      "height": 121,
@@ -24053,7 +24053,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -24155,7 +24155,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À AUCUNE AUTRE TUILE",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -24177,7 +24177,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile ADJACENTE À AUCUNE AUTRE TUILE. Gagnez 1 plante.)",
@@ -24407,7 +24407,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À AUCUNE AUTRE TUILE",
      "_auto": true,
-     "_ax": 225,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -24429,7 +24429,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 225,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles ADJACENTE À AUCUNE AUTRE TUILE.)",
@@ -24534,7 +24534,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_natural_preserve",
      "_uid": "umxj3el7gph2n8",
      "height": 121,
@@ -24543,7 +24543,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -25057,7 +25057,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_nuclear_zone",
      "height": 121,
      "name": "",
@@ -25065,7 +25065,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -25537,7 +25537,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_nuclear_zone",
      "height": 121,
      "name": "",
@@ -25545,7 +25545,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -26058,7 +26058,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_ocean_farm",
      "_uid": "umxj3em71ljt4v",
      "height": 121,
@@ -26067,7 +26067,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -26169,7 +26169,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE TUILE OCÉAN",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -26191,7 +26191,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 plante.)",
@@ -26548,7 +26548,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_ocean_farm",
      "_uid": "umxj3em6no2h9w",
      "height": 121,
@@ -26557,7 +26557,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -27072,7 +27072,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_ocean_sanctuary",
      "_uid": "umxj3emem3ptkc",
      "height": 121,
@@ -27081,7 +27081,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -27183,7 +27183,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE TUILE OCÉAN",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -27205,7 +27205,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE TUILE OCÉAN. Gagnez 1 plante.)",
@@ -27562,7 +27562,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_ocean_sanctuary",
      "_uid": "umxj3eme88ehw8",
      "height": 121,
@@ -27571,7 +27571,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -28086,7 +28086,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_oceanic_city",
      "_uid": "umxj3emm7on2fb",
      "height": 121,
@@ -28095,7 +28095,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -28197,7 +28197,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 362,
+     "_ax": 363,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -28219,7 +28219,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 362,
+     "x": 363,
      "y": 679
     },
     "description": "(Placez une tuile Cité et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Gagnez 1 plante.)",
@@ -28449,7 +28449,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
      "_auto": true,
-     "_ax": 225,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -28471,7 +28471,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 225,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN.)",
@@ -28576,7 +28576,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_oceanic_city",
      "_uid": "umxj3emltr4prl",
      "height": 121,
@@ -28585,7 +28585,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -29099,7 +29099,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_restricted_area",
      "height": 121,
      "name": "",
@@ -29107,7 +29107,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -29579,7 +29579,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_restricted_area",
      "height": 121,
      "name": "",
@@ -29587,7 +29587,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -30099,7 +30099,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_solar_farm",
      "height": 121,
      "name": "",
@@ -30107,7 +30107,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -30579,7 +30579,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "sp_solar_farm",
      "height": 121,
      "name": "",
@@ -30587,7 +30587,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -31099,7 +31099,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "special",
      "height": 121,
      "name": "",
@@ -31107,7 +31107,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -31579,7 +31579,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "special",
      "height": 121,
      "name": "",
@@ -31587,7 +31587,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -32099,7 +32099,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "special_antenna",
      "height": 121,
      "name": "",
@@ -32107,7 +32107,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 88,
      "y": 733
     },
@@ -32579,7 +32579,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 173,
+     "_sw": 149,
      "_tileSrc": "special_antenna",
      "height": 121,
      "name": "",
@@ -32587,7 +32587,7 @@
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 173,
+     "width": 149,
      "x": 82,
      "y": 679
     },
@@ -33099,7 +33099,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 175,
+     "_sw": 161,
      "_tileSrc": "trade",
      "height": 102,
      "name": "",
@@ -33107,7 +33107,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 175,
+     "width": 161,
      "x": 88,
      "y": 733
     },
@@ -33579,7 +33579,7 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 175,
+     "_sw": 161,
      "_tileSrc": "trade",
      "height": 102,
      "name": "",
@@ -33587,7 +33587,7 @@
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 175,
+     "width": 161,
      "x": 82,
      "y": 679
     },

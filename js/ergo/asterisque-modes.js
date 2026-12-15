@@ -111,7 +111,8 @@ function lastIcon(exceptId) {
 // L'image misc/asterisc.png a une marge : le signe n'occupe que 59 % du carré (40 à 153 sur 193 px).
 // Session 2, point 13 : le signe * est un CARACTÈRE de taille fixe (jeu officiel : police 23 px pour une ressource
 // de 30 px) : il fait toujours ~26 px de haut (28 % d'une ressource), quelle que soit l'icône ou sa taille.
-var AST_PAD = 40 / 193, AST_GLYPH_PX = 26, AST_LAYER = Math.round(AST_GLYPH_PX / (113 / 193));
+// Point 165 (15 décembre) : audit contre l’officiel : « * » = 30 % d’une ressource native (78 px), soit 23 px.
+var AST_PAD = 40 / 193, AST_GLYPH_PX = 23, AST_LAYER = Math.round(AST_GLYPH_PX / (113 / 193));
 var AST_GAP = 2, AST_UP = 4;   // le signe démarre juste à droite de l'icône, son haut un peu au-dessus d'elle
 function astH(t) { return Math.max(20, Number(t && t.height) || 92); }
 function sizeAst(a, t) { a.width = AST_LAYER; a.height = AST_LAYER; a.lockedRatio = true; }

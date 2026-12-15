@@ -21,8 +21,8 @@
       'ICONOGRAPHIE ("iconography") : regarde les icônes de la carte et le texte de description (la phrase entre parenthèses dans la zone grise).',
       'Les icônes disent-elles bien la même chose que le texte, comme sur les cartes officielles ? Sois attentif surtout à une iconographie nouvelle ou atypique (effet inventé, symbole détourné, icône ambiguë ou qui manque).',
       '"iconography.verdict" : « cohérente », « à améliorer » ou « rien à dire » (carte sans icône à juger).',
-      '"iconography.avis" : 1 à 3 phrases sur ce qui est clair ou ambigu entre les icônes et le texte. Vide si rien.',
-      '"iconography.proposition" : « Pour ce texte, je ferais plutôt ça » : quelles icônes poser et dans quel ordre (avec les icônes officielles existantes si possible). Vide si c’est déjà bien.',
+      '"iconography.avis" : 1 ou 2 puces très courtes (3 à 12 mots, pas de phrases) sur ce qui est clair ou ambigu entre les icônes et le texte. Vide si rien.',
+      '"iconography.proposition" : « Pour ce texte, je ferais plutôt ça » en une ligne : quelles icônes poser et dans quel ordre (avec les icônes officielles existantes si possible). Vide si c’est déjà bien.',
       '"iconography.icone" : si une icône NOUVELLE serait utile (aucune icône officielle ne dit cet effet), décris-la en quelques mots en français ; sinon vide (une seule icône).',
       '"iconography.dessin" : si "icone" est rempli, la description EN ANGLAIS pour la dessiner : un seul symbole simple dans le style des icônes du jeu (ressource ou badge), formes nettes, lisible en tout petit, sans texte ni chiffre, design original (aucun personnage, logo ou marque existants) ; sinon vide.'
     ].join('\n');

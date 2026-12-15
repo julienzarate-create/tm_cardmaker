@@ -113,6 +113,15 @@ function smImg(putUnder, s) {
 var MC_X = ["X", "2X", "X+2", "?", "-X"];
 // Signes « − » / « + » : dessinés comme les images officielles (barre de 1/6 de leur largeur), 40 % d'une ressource (point 42).
 var SIGN_F = 0.4, SIGN_GAP = 0.16;
+// Point 165 (15 décembre) : le signe a une taille NATIVE unique, celle des cartes officielles (12 px pour une ressource
+// de 30 px) : 40 % d'une ressource à 100 %, quelle que soit l'icône qu'il précède (oxygène, tuile, carte…). Il suit
+// seulement l'agrandissement ou la réduction de son icône par rapport à la taille native de celle-ci.
+function signRef(l, h) {
+  var o = null;
+  try { o = typeof officialSize === "function" && l && l.type === "block" ? officialSize(l) : null; } catch (e) { o = null; }
+  if (!o || !o.h) return h;
+  return BODY_H * h / o.h;
+}
 // Points 1 et 8 (13 décembre) : boîte serrée autour des icônes (marge 20 % d'une icône sur les côtés, 27 % en haut et
 // en bas) ; une tuile hexagonale y fait la hauteur de la boîte, soit 1,54 × une ressource (cartes officielles).
 var PROD_PADX = 0.2, PROD_PADY = 0.27, PROD_TILE_F = 1 + 2 * PROD_PADY;
@@ -211,7 +220,7 @@ function smParts(l, h) {
   if (k === "mc") {
     // Signes « − » / « + » officiels (minus.png 12×8, plus.png 12×12 pour une ressource de 30 : 40 % de sa hauteur),
     // posés devant la pièce, jamais dans la pièce (session 2, points 42 et 51).
-    if (pos || neg) { parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: h * SIGN_F }); x = h * (SIGN_F + SIGN_GAP); }
+    if (pos || neg) { var sr0 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr0 * SIGN_F }); x = sr0 * (SIGN_F + SIGN_GAP); }
     parts.push({ k: "img", x: x, w: iw });
     parts.push({ k: "in", s: mcLabel(l), x: x, w: iw });
     x += iw;
@@ -231,7 +240,7 @@ function smParts(l, h) {
     parts.push({ k: "in", s: vpLabel(l), x: 0, w: iw, vp: true });
     return { w: iw, parts: parts };
   }
-  if (neg || pos) { parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: h * SIGN_F }); x += h * (SIGN_F + SIGN_GAP); }
+  if (neg || pos) { var sr1 = signRef(l, h); parts.push({ k: "sgn", s: neg ? "-" : "+", x: 0, w: sr1 * SIGN_F }); x += sr1 * (SIGN_F + SIGN_GAP); }
   if (l.obg) gap += 2 * (Number(l.obgSize) || 6);   // fonds rouges « autre joueur » côte à côte sans se toucher
   var n = smCount(l);
   // Session 8, point 253 : NT comparé aux autres joueurs, dans l'encadré de prérequis :
@@ -350,6 +359,14 @@ function drawTrRef(ctx, kind, x, y, w, h) {
 // Contour du chiffre des PV (orange puis jaune, comme le « 1 » de la pastille) ; le remplissage noir vient après.
 E.drawSmart = function (ctx, l, img) {
   if (!needsSmartDraw(l)) return false;
+  // Point 165 : un projet enregistré avant la taille native du signe garde son icône : la largeur du calque est recalculée
+  // une fois (centre conservé), sinon l'icône serait agrandie pour remplir l'ancienne largeur.
+  // Marque invisible (jamais enregistrée dans le projet) : une seule fois par calque ouvert.
+  if (l._sm && (l._sm.neg || l._sm.pos) && !l._sm.g && !l._inReq && !l._gW && !l._sg2) {
+    Object.defineProperty(l, "_sg2", { value: 1, enumerable: false, writable: true, configurable: true });
+    var w2 = smartWidth(l);
+    if (Math.abs(w2 - (Number(l.width) || 0)) > 1) { var cx2 = l.x + (Number(l.width) || 0) / 2; l.width = w2; l.x = Math.round(cx2 - w2 / 2); }
+  }
   var h = Number(l.height) || 1, P = smParts(l, h), s = P.w > 0 ? (Number(l.width) || P.w) / P.w : 1;
   var hh = h * s, y0 = l.y + (h - hh) / 2;
   P.parts.forEach(function (p) {

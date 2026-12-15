@@ -158,7 +158,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'explanation', 'expert', 'composition', 'iconography', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'iconography', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -178,15 +178,9 @@ function buildSchema() {
         properties: { kind: { type: 'string', enum: ['action', 'effect', 'resource_vp', 'discount'] }, label: { type: 'string' },
           keys: { type: 'array', items: { type: 'string', enum: Object.keys(B_DEFAULT) } },
           gain: { type: 'number' }, uses: { type: 'number' }, confident: { type: 'boolean' }, reasoning: { type: 'string' } } }] },
-      explanation: { type: 'string' },
-      // Point 158 : analyse de joueur expert.
-      // Point 126 : avis critique sur le résultat du site, en plus de l'analyse de joueur expert.
-      expert: { type: 'object', additionalProperties: false, required: ['siteOpinion', 'timing', 'strong', 'weak', 'risks', 'variance'],
-        properties: { siteOpinion: { type: 'string' }, timing: { type: 'string' }, strong: { type: 'string' }, weak: { type: 'string' }, risks: { type: 'string' }, variance: { type: 'string' } } },
-      // Point 126 : avis de composition (originalité, intérêt, quoi ajouter ou enlever, effets uniques).
-      composition: { type: 'object', additionalProperties: false, required: ['style', 'originality', 'interest', 'add', 'remove', 'unique'],
-        properties: { style: { type: 'string', enum: ['atypique', 'originale', 'classique', 'banale'] }, originality: { type: 'string' }, interest: { type: 'string' },
-          add: { type: 'string' }, remove: { type: 'string' }, unique: { type: 'string' } } },
+      // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js). Les anciens champs (explanation,
+      // expert, composition) ne sont plus demandés ; ils restent lisibles dans les anciennes analyses de l'historique.
+      synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       // Point 163 (14 décembre) : avis sur l'iconographie (cohérence icônes ↔ texte de description), js/icone-proposee.js.
       iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       // Point 159 : chaque proposition porte une action que le site sait faire.
@@ -253,11 +247,8 @@ function buildSystemPrompt() {
     '- Corporation : tout compris (M€ de départ, ressources, productions, badges, effet ou action = gain × ' + 8 + ' utilisations) ≈ ' + fr(TARGET.corporation[0]) + ' M€.',
     '',
     'TON RÔLE DANS L’AFFICHAGE : le créateur voit déjà, sur le site, le calcul du barème (verdict, valeur, prix réel, écart, lignes de valeur, cartes officielles proches). Ton texte est un AVIS EXTÉRIEUR CRITIQUE, pas une redite : ne répète jamais ces chiffres ni ces lignes, sauf pour dire en quoi tu n’es pas d’accord.',
-    '"explanation" : 2 ou 3 phrases : ton jugement d’ensemble, en français simple (forte, faible, intéressante ou pas, et pourquoi), sans recopier le calcul du site.',
     '',
-    'ANALYSE DE JOUEUR EXPERT ("expert")',
-    'Écris comme un des meilleurs joueurs de Terraforming Mars qui commente la carte pour un créateur de cartes. Sois concret, chiffré, sans phrases vides. Chaque champ : 2 à 4 phrases en français simple.',
-    '"expert.siteOpinion" : le RÉSULTAT DU SITE est donné avec la carte quand il existe (ex. « équilibrée, écart +1 M€ »). Dis si tu es d’accord, et surtout dans quels cas concrets la carte est en réalité trop forte ou trop faible (combos, moment de la partie, nombre de joueurs) que le barème ne voit pas. Sans résultat du site, donne ton propre verdict.',
+    'TON AVIS : écris comme un des meilleurs joueurs de Terraforming Mars qui relit la carte d’un autre auteur : concret, chiffré, sans phrases vides.',
     'Ce que savent les joueurs experts (forums BoardGameGeek et Reddit, guides de stratégie, analyses chiffrées des joueurs compétitifs) :',
     '- Une partie dure 8 à 12 générations (plus longue à 2 joueurs, plus courte à 4-5 ; plus courte avec beaucoup de terraformation directe). Une production rapporte une fois par génération restante : jouée en génération 1-2 elle rend 8 à 10 fois, en génération 7 elle ne rend presque plus rien. Les productions et les moteurs (actions, réductions, ressources sur carte) sont des cartes de début de partie ; les PV, les tuiles et la terraformation directe (NT, paramètres) gardent leur valeur jusqu’à la fin.',
     '- Le tempo compte : un gros coût en début de partie retarde tout le reste (moins de cartes achetées, moins de projets). Une carte chère et lente à rentabiliser est souvent « surévaluée ». La comparaison de base est toujours l’alternative simple : un projet standard (cité, forêt, océan, température) ou une carte de production simple (ex. 3 productions de M€ pour 10 M€).',
@@ -267,17 +258,12 @@ function buildSystemPrompt() {
     '- Les pistes partagées s’épuisent : 9 océans pour toute la table, plafonds de température, d’oxygène et de Vénus. Un effet qui dépend d’un paramètre presque fini perd sa valeur ; être le premier à les prendre vaut cher.',
     '- Variance : une carte a une forte variance quand sa valeur dépend beaucoup de la situation (badges déjà posés, combos, nombre de joueurs, moment). Les experts la jugent souvent « nulle en général mais excellente dans tel cas » : donne ce cas précis avec un exemple chiffré.',
     '- Les effets sur les adversaires (retirer des plantes, des ressources) comptent peu dans l’équilibrage mais peuvent compter à 2 joueurs.',
-    '"expert.timing" : à quel moment la jouer (génération ou phase de partie) et pourquoi. "expert.strong" : les situations où elle est très forte (combos, corporations, cartes officielles qui vont avec, avec leur nom). "expert.weak" : quand elle est faible ou injouable. "expert.risks" : ce qui peut mal tourner (prérequis jamais atteint, ressources sans cible, piste épuisée, tempo). "expert.variance" : stable ou forte variance, avec un exemple chiffré du meilleur et du pire cas.',
     '',
-    '',
-    'AVIS DE COMPOSITION ("composition") : comme un auteur de jeu expérimenté qui relit la carte d’un autre auteur. 1 à 3 phrases par champ, concrètes.',
-    '"composition.style" : la carte est-elle atypique, originale, classique ou banale (une seule valeur). "originality" : ce qui est neuf ou déjà vu (dis à quelle carte officielle elle ressemble si c’est le cas). "interest" : est-elle intéressante à jouer (choix, tension, combos) ?',
-    '"composition.add" : ce qu’on pourrait AJOUTER pour qu’elle colle mieux à son thème ou soit plus intéressante (ex. une carte « Rongeurs » qui parle d’animaux pourrait accueillir des ressources Animal : la ressource existe dans le jeu ; un badge qui va avec le thème). "remove" : ce qui est en trop ou incohérent. Vide si rien.',
-    '"composition.unique" : pour les effets uniques que le barème ne sait pas chiffrer (effet inventé, règle nouvelle), explique comment ils s’intègrent au jeu, avec quelles cartes ou stratégies, et leur impact réel sur une partie. Vide s’il n’y en a pas.',
+    window.TMSynthese ? TMSynthese.consigne() : '',
     '',
     window.TMIcone ? TMIcone.consigne() : '',
     '',
-    '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
+    '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. Très court : label = 4 à 10 mots, why = une ligne de 12 mots au plus. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
     '   target = clé de l’icône concernée telle qu’elle apparaît dans la liste des calques (« Icône dossier/image », ex. tiles/city), sinon "". newKey = clé de la nouvelle icône pour "replace" ou "add" (choisie dans la liste ci-dessous), sinon "". delta = null sauf pour "quantity" et "add".',
     '   Clés d’icônes possibles : ' + iconKeys() + '. Badges : ' + TAGS.map(function (t) { return 'tags/' + t; }).join(', ') + '.',
@@ -548,6 +534,7 @@ function sanitize(r) {
         add: String(x.add || ''), remove: String(x.remove || ''), unique: String(x.unique || '') };
     })(r.composition),
     iconography: window.TMIcone ? TMIcone.nettoyer(r.iconography) : {},
+    synthese: window.TMSynthese && r.synthese ? TMSynthese.nettoyer(r.synthese) : null,
     proposals: (Array.isArray(r.proposals) ? r.proposals : []).slice(0, 3).map(function (p) {
       p = p || {};
       var a = p.action && typeof p.action === 'object' ? p.action : {};
@@ -564,6 +551,7 @@ function sanitize(r) {
 // [compte par défaut (= valeur du barème), ce qu'on compte, M€ par unité comptée et par cran de l'effet]
 var ADJ = { discount_all: [7.5, 'cartes concernées', 1], discount_space: [3.5, 'cartes Espace concernées', 1], discount_venus: [2.5, 'cartes Vénus concernées', 1],
   discount_earth: [1, 'cartes Terre concernées', 1], sp_bonus: [4 / 3, 'projets standards payés', 3], titanium_value: [5, 'titanes dépensés', 1], steel_value: [5, 'aciers dépensés', 1] };
+var BAISSE_GRATUITE = { oxygen: 1, temperature: 1, venus: 1 };
 function compute(r, usesOverride, countOverride, adjOverride) {
   var lines = [], unknown = [], uncounted = [], gain = 0, loss = 0, vpNet = 0;
   // Point 6 (13 décembre) : valeur d'un PV réglable pour tester (5 par défaut, pas de 0,5, jamais gardée d'une carte à l'autre).
@@ -594,6 +582,9 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       if (r.kind === 'prelude' && (it.key === 'vp' || PRELUDE_TR_KEYS[it.key])) { unitV -= B.vp[0] - PRELUDE_VP; preNote = ' (PV à ' + fr(PRELUDE_VP) + ' M€ sur un Prélude)'; }
       v = it.qty * unitV;
       detail = fr(it.qty) + ' × ' + fr(unitV) + preNote + (astMod ? ' (modifiée, barème ' + fr(B[it.key][0]) + ')' : '');
+      // Point 164 (Julien, 15 décembre) : faire baisser l'oxygène, la température ou Vénus vaut 0 M€ (une hausse reste à 10).
+      // Exception : la forêt « sans augmenter l'oxygène » garde sa déduction (moinsReel).
+      if (it.qty < 0 && BAISSE_GRATUITE[it.key] && !it.moinsReel) { v = 0; detail = 'baisse d’un paramètre global : 0 M€ (barème)'; }
       astL = it.ast && it.id ? { uid: it.id, v: unitV, def: B[it.key][0], mod: astMod } : null;
     }
     add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
@@ -1096,6 +1087,12 @@ function renderResult(r, c, keepScroll) {
     ' <button class="btn btn-g" type="button" id="eq-redo">Nouvelle analyse' + (window.TMCost ? TMCost.indice('equilibrage') : '') + '</button></div>');
   var x = r.expert || {}, cp = r.composition || {}, old = locked ? ' eqp-stale-txt' : '';
   h.push('<div class="eq-claude' + old + '">');
+  // Points 166 à 168 : nouvel avis synthétique (anciennes analyses de l'historique : présentation d'avant, plus bas).
+  if (r.synthese && window.TMSynthese) {
+    h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview,
+      extra: { equilibrage: r.engine && r.engine.reasoning ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine.reasoning) + '</p>' : '' },
+      apres: window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '' }));
+  } else {
   h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (cp.style && STYLE_FR[cp.style] ? ' <span class="eq-style ' + STYLE_FR[cp.style][1] + '">' + STYLE_FR[cp.style][0] + '</span>' : '') + '</div>');
   if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
   if (x.siteOpinion) h.push('<div class="eq-sec"><div class="eq-lab">🧮 Mon avis sur le résultat du site</div>' + para(x.siteOpinion) + '</div>');
@@ -1108,6 +1105,7 @@ function renderResult(r, c, keepScroll) {
   if (cp.unique) h.push('<div class="eq-sec"><div class="eq-lab">✨ Effets uniques : place dans le jeu</div>' + para(cp.unique) + '</div>');
   if (r.engine && r.engine.reasoning) h.push('<div class="eq-sec"><div class="eq-lab">⚙️ Action ou effet</div>' + para(r.engine.reasoning) + '</div>');
   if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'claude'));
+  }
   h.push('</div>');
   // Propositions : on en coche une ou plusieurs, la carte change tout de suite (image à gauche) ; décocher annule.
   if (r.proposals.length) {
