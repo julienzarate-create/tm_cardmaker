@@ -381,6 +381,8 @@ function drag(event) {
   if (groupResize) { applyGroupResize(getMousePos(event)); drawProject(); return; }
   if (window.TMErgo && TMErgo.moveLasso(event)) return;
   if (layerToDrag === null) return;
+  // Audit G2 : position de départ, pour inverser deux icônes d'une rangée d'action / d'effet.
+  if (window._dragMoved !== layerToDragId) window._dragDepart = { id: layerToDragId, x: layerToDrag.x, y: layerToDrag.y };
   window._dragMoved = layerToDragId;
   var mouse = getMousePos(event);
 

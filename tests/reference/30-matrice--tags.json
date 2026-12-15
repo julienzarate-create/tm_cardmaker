@@ -893,11 +893,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 building pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Construction pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1770,7 +1770,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 city pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Cité pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2643,7 +2643,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 earth pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Terre pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3512,11 +3512,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 272
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 event pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Événement pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4385,11 +4385,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 galactic pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Galactique pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5262,7 +5262,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 infrastructure pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Infrastructure pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6131,11 +6131,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 jovian pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Jovien pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7008,7 +7008,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 mars pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Mars pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7877,11 +7877,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 mercury pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Mercure pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9617,7 +9617,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 moon pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Lune pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10486,11 +10486,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 multitag pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge différent pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11359,11 +11359,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 planetary pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Planète pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12232,11 +12232,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 plante pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Plante pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13105,11 +13105,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 272
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 énergie pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Énergie pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13978,11 +13978,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 radioactive pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Radioactif pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15714,11 +15714,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 space pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Espace pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16587,11 +16587,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 venus pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Vénus pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17460,11 +17460,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 273
+     "y": 289
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 ressource de votre choix pour piocher 1 carte.)"
+     "(Action : Dépensez 1 badge Joker pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,

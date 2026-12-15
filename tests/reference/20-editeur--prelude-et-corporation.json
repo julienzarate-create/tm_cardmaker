@@ -129,10 +129,10 @@
     },
     {
      "calque": {
-      "_autoFull": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
-      "_autoText": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "_autoFull": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "_autoText": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "color": "#000000",
-      "data": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "data": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -561,10 +561,10 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 1176830,
+   "png": 1175882,
    "textes": {
     "cost": "",
-    "description": "(Vous commencez avec 1 M€, 1 M€ et une production d’acier de 1. Piochez 1 carte.)",
+    "description": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv7",
@@ -775,7 +775,7 @@
      "calque": {
       "_ah": 120,
       "_auto": false,
-      "_aw": 304,
+      "_aw": 311,
       "_deco": [
        {
         "cy": 60,
@@ -802,15 +802,15 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 411,
+      "_px": 408,
       "_py": 529,
       "_sid": "pbmxj3ei2v931e",
       "_splitRel": null,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 304,
-      "x": 411,
+      "width": 311,
+      "x": 408,
       "y": 529
      },
      "id": "dragdropdiv9",
@@ -842,7 +842,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 517,
+      "x": 514,
       "y": 550
      },
      "id": "dragdropdiv10",
@@ -875,7 +875,7 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 427,
+      "x": 424,
       "y": 550
      },
      "id": "dragdropdiv11",
@@ -890,7 +890,7 @@
       "_inReq": false,
       "_resSrc": "card",
       "_rx": 238,
-      "_ry": 24,
+      "_ry": 20,
       "_sm": {
        "g": "pbmxj3ei2v931e",
        "ln": 0,
@@ -904,15 +904,15 @@
        "row": "pos"
       },
       "element": "resources/card",
-      "height": 72,
+      "height": 81,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 50,
-      "x": 649,
-      "y": 553
+      "width": 57,
+      "x": 646,
+      "y": 549
      },
      "id": "dragdropdiv12",
      "nom": "Carte"
@@ -1033,7 +1033,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 500598,
+   "png": 504330,
    "textes": {
     "cost": "",
     "description": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",

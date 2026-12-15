@@ -42,8 +42,9 @@ function getImageFromUrl(url, callback) {
   img.src = url;
 }
 
+var _projetDejaVide = false;
 function loadInitialProject(url) {
-  projectLoad = true;
+  projectLoad = true; _projetDejaVide = true;
   try {
     getImageFromUrl(url, function(blobImage) {
       var reader = new FileReader();
@@ -92,6 +93,9 @@ function userImageLoaded() {
             localCanvases.push(cvs);
           }
           var newLayers = JSON.parse(layerStr);
+          // Le fichier est bien un projet : nouvelle carte (l'ancienne reste dans « 🗂️ Mes cartes »).
+          if (!_projetDejaVide) { resetProject(false); if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard(); }
+          _projetDejaVide = false;
           // Détecter si c'est un fichier de notre fork (sentinelle _jz en tête)
           var _isNativeFork = (newLayers.length && newLayers[0]._jz);
           // Point 156 : série et numéro gardés tels quels (ou lus dans le nom du fichier pour un RAW plus ancien).
@@ -110,6 +114,7 @@ function userImageLoaded() {
             }
           }
           loadFrom(newLayers, false, _isNativeFork ? "natif" : undefined);
+          if (window.TMCartes) TMCartes.commencee();
           projectLoad = false;
           setTimeout(drawProject, 100);
         } catch(err) {

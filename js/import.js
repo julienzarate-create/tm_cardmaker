@@ -63,7 +63,7 @@ function frFix(t) {
 }
 var NAME_INDEX = {};
 Object.keys(DATA.names).forEach(function (k) { NAME_INDEX[norm(k)] = DATA.names[k]; });
-function fmtUsd(v) { return v < 0.1 ? v.toFixed(3) + ' $' : v.toFixed(2) + ' $'; }
+function fmtUsd(v) { return TMCost.format(v); }   // audit C3 : toujours avec une virgule (0,020 $)
 
 // ---------- Schéma de la fiche de contenu (commun avec le générateur) ----------
 function nullable(s) { return { anyOf: [s, { type: 'null' }] }; }
@@ -787,11 +787,8 @@ function smallPng(canvas, maxSide) {
 }
 
 function createCard(f) {
-  var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
-  if (hasProject && !confirm('La carte en cours sera remplacée par la carte importée. Continuer ?')) {
-    showStep('pick'); status('Import annulé : ta carte en cours est gardée.');
-    return Promise.resolve(null);
-  }
+  // La carte en cours n'est plus perdue : elle reste dans « 🗂️ Mes cartes » (plus de question).
+  if (window.TMCartes) TMCartes.enregistrer();
   var fontsReady = (document.fonts && document.fonts.load)
     ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (x) { return document.fonts.load(x).catch(function () {}); }))
     : Promise.resolve();
@@ -819,6 +816,7 @@ function finishCreate(f) {
     drawProject();
     undoHistory = []; undoIndex = -1; saveToHistory();
     if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
+    if (window.TMCartes) TMCartes.commencee();
   }
   try { if (window.TMJournal) TMJournal.silence(run); else run(); }
   catch (err) { console.error(err); report.push('Erreur inattendue : ' + (err && err.message || err)); }

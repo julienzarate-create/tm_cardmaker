@@ -228,11 +228,11 @@ function applyLangToLayers() {
     // Text: prefix
     if (lyr.type === 'text' && curName.indexOf('Text:') === 0) {
       var suffix = curName.slice(5);
-      nameEl.value = t('layer_text') + suffix;
+      nameEl.value = nomLisible('Texte:' + suffix);
     }
     if (lyr.type === 'text' && curName.indexOf('Texte:') === 0) {
       var suffix2 = curName.slice(6);
-      nameEl.value = t('layer_text') + suffix2;
+      nameEl.value = nomLisible('Texte:' + suffix2);
     }
     // Web image
     if ((lyr.type === 'webFile') && (curName === 'Web image' || curName === 'Image web')) {

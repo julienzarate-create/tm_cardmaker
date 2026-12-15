@@ -182,7 +182,7 @@
     "calque": {
      "_H": 78,
      "_ah": 120,
-     "_aw": 244,
+     "_aw": 254,
      "_deco": [
       {
        "cy": 60,
@@ -208,7 +208,7 @@
      ],
      "_nLines": 1,
      "_nNeg": 0,
-     "_px": 291,
+     "_px": 286,
      "_py": 703,
      "_sid": "pbmxj3ei2v931e",
      "_slash": "pos",
@@ -216,8 +216,8 @@
      "height": 120,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 244,
-     "x": 291,
+     "width": 254,
+     "x": 286,
      "y": 703
     },
     "id": "dragdropdiv9",
@@ -248,7 +248,7 @@
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 307,
+     "x": 302,
      "y": 724
     },
     "id": "dragdropdiv10",
@@ -263,7 +263,7 @@
      "_inReq": false,
      "_resSrc": "card",
      "_rx": 147,
-     "_ry": 24,
+     "_ry": 20,
      "_sm": {
       "g": "pbmxj3ei2v931e",
       "n": 3,
@@ -274,15 +274,15 @@
       "row": "pos"
      },
      "element": "resources/card",
-     "height": 72,
+     "height": 81,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 81,
-     "x": 438,
-     "y": 727
+     "width": 91,
+     "x": 433,
+     "y": 723
     },
     "id": "dragdropdiv12",
     "nom": "Carte"

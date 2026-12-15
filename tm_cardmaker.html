@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>TM Card Maker</title>
+<title>Créateur de cartes TM</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=6d141f878a">
-<link rel="stylesheet" href="css/import.css?v=6d141f878a">
-<link rel="stylesheet" href="css/equilibrage.css?v=6d141f878a">
-<link rel="stylesheet" href="css/generateur.css?v=6d141f878a">
+<link rel="stylesheet" href="css/site.css?v=74db86369b">
+<link rel="stylesheet" href="css/import.css?v=74db86369b">
+<link rel="stylesheet" href="css/equilibrage.css?v=74db86369b">
+<link rel="stylesheet" href="css/generateur.css?v=74db86369b">
 </head>
 
 <body>
@@ -184,14 +184,15 @@
 <div id="start-screen">
   <div class="start-logo">
     <div class="start-planet"></div>
-    <div class="start-title">TM Card Maker<span>Terraforming Mars — Outil Fan Made</span></div>
+    <div class="start-title">Créateur de cartes TM<span>Terraforming Mars — outil fan made</span></div>
   </div>
   <p class="start-sub">Crée tes propres cartes pour Terraforming Mars</p>
   <button class="sbtn sbtn-primary" id="start-back" onclick="hideStart()">↩ Revenir à la carte en cours</button>
   <div class="start-actions">
+    <button class="sbtn sbtn-ghost mc-open">🗂️ Mes cartes</button>
     <button class="sbtn sbtn-ghost" onclick="startLoad()">📂 Charger un projet</button>
     <button class="sbtn sbtn-ghost imp-open">📷 Importer une carte</button>
-    <button class="sbtn sbtn-ghost eq-open">⚖️ Équilibrer une carte</button>
+    <button class="sbtn sbtn-ghost eq-open" title="Claude lit une image de carte (ou la carte en cours) et donne son avis sur l’équilibrage">🧮 Avis Claude sur une image de carte</button>
     <button class="sbtn sbtn-ghost gen-open">🎲 Générer une carte</button>
     <button class="sbtn sbtn-ghost serie-open">📊 Analyser une série</button>
   </div>
@@ -239,7 +240,7 @@
      ============================================================ -->
 <header id="topbar">
   <button class="mbtn" onclick="toggleSB()">☰</button>
-  <span class="mtitle">TM Card Maker</span>
+  <span class="mtitle">Créateur de cartes TM</span>
   <button class="undo-btn" onclick="showStart()" title="Accueil" style="width:34px;flex:none;">🏠</button>
   <button id="btn-undo-top" class="undo-btn" onclick="undo()" disabled style="width:34px;flex:none;">↩</button>
   <button id="btn-redo-top" class="undo-btn" onclick="redo()" disabled style="width:34px;flex:none;">↪</button>
@@ -252,7 +253,7 @@
 <nav id="mySidebar">
   <div class="sb-head">
     <div class="sb-planet"></div>
-    <div class="sb-title">TM Card Maker<span>Fan Made Tool</span></div>
+    <div class="sb-title">Créateur de cartes TM<span>Outil fan made</span></div>
   </div>
   <div class="undo-bar">
     <button id="btn-undo" class="undo-btn" onclick="undo()" disabled title="Ctrl+Z">↩ Annuler</button>
@@ -281,7 +282,7 @@
     <div class="sb-content" id="sf">
       <a onclick="clickLoadNewProject()" href="#" class="sb-item">📂 Ouvrir projet</a>
       <a href="#" class="sb-item imp-open">📷 Importer une carte (image)</a>
-      <a href="#" class="sb-item eq-open">⚖️ Équilibrage de la carte</a>
+      <a href="#" class="sb-item eq-open">🧮 Avis Claude</a>
       <a href="#" class="sb-item gen-open">🎲 Générateur de cartes</a>
       <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
     </div>
@@ -399,7 +400,7 @@
     </div>
     <a id="projectlink"></a>
     <div id="layer-panel">
-      <h2>Calques — <small style="color:var(--muted);font-size:9px;">Double-clic sur texte = éditer</small></h2>
+      <h2 title="Double-clic sur un texte de la carte pour le modifier">Calques</h2>
       <section id="layerlist"></section>
       <div class="group-row">
         <input id="groupmode" type="checkbox" onchange="groupModeToggle()">
@@ -502,33 +503,34 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=6d141f878a"></script>
+<script src="js/ajustement-images.js?v=74db86369b"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=6d141f878a"></script>
+<script src="js/traductions.js?v=74db86369b"></script>
 
-<script src="js/outils.js?v=6d141f878a"></script>
-<script src="js/journal.js?v=6d141f878a"></script>
-<script src="js/catalogue.js?v=6d141f878a"></script>
-<script src="js/editeur/etat.js?v=6d141f878a"></script>
-<script src="js/editeur/donnees.js?v=6d141f878a"></script>
-<script src="js/editeur/calques.js?v=6d141f878a"></script>
-<script src="js/editeur/rendu.js?v=6d141f878a"></script>
-<script src="js/editeur/blocs-et-projets.js?v=6d141f878a"></script>
-<script src="js/editeur/parametres.js?v=6d141f878a"></script>
-<script src="js/editeur/images-polices.js?v=6d141f878a"></script>
-<script src="js/editeur/souris-clavier.js?v=6d141f878a"></script>
-<script src="js/editeur/modeles.js?v=6d141f878a"></script>
-<script src="js/editeur/divers.js?v=6d141f878a"></script>
-<script src="js/numerotation.js?v=6d141f878a"></script>
-<script src="js/editeur/demarrage.js?v=6d141f878a"></script>
+<script src="js/outils.js?v=74db86369b"></script>
+<script src="js/journal.js?v=74db86369b"></script>
+<script src="js/catalogue.js?v=74db86369b"></script>
+<script src="js/editeur/etat.js?v=74db86369b"></script>
+<script src="js/editeur/donnees.js?v=74db86369b"></script>
+<script src="js/editeur/calques.js?v=74db86369b"></script>
+<script src="js/editeur/rendu.js?v=74db86369b"></script>
+<script src="js/editeur/blocs-et-projets.js?v=74db86369b"></script>
+<script src="js/editeur/parametres.js?v=74db86369b"></script>
+<script src="js/editeur/images-polices.js?v=74db86369b"></script>
+<script src="js/editeur/souris-clavier.js?v=74db86369b"></script>
+<script src="js/editeur/modeles.js?v=74db86369b"></script>
+<script src="js/editeur/divers.js?v=74db86369b"></script>
+<script src="js/numerotation.js?v=74db86369b"></script>
+<script src="js/mes-cartes.js?v=74db86369b"></script>
+<script src="js/editeur/demarrage.js?v=74db86369b"></script>
 
-<script src="js/interface/langue.js?v=6d141f878a"></script>
-<script src="js/interface/reglages-tutoriel.js?v=6d141f878a"></script>
-<script src="js/interface/recherche.js?v=6d141f878a"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=6d141f878a"></script>
+<script src="js/interface/langue.js?v=74db86369b"></script>
+<script src="js/interface/reglages-tutoriel.js?v=74db86369b"></script>
+<script src="js/interface/recherche.js?v=74db86369b"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=74db86369b"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -571,7 +573,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=6d141f878a"></script>
+<script src="js/import.js?v=74db86369b"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -580,7 +582,7 @@
      ============================================================ -->
 <div class="overlay hidden" id="eq-overlay">
   <div class="modal">
-    <h3>⚖️ ÉQUILIBRAGE DE LA CARTE</h3>
+    <h3>🧮 AVIS CLAUDE</h3>
     <p>Claude lit la carte, puis le site calcule un coût conseillé avec le barème : des valeurs fixes, mesurées sur les cartes officielles, visibles en bas de cette fenêtre.</p>
     <details id="eq-settings">
       <summary>Réglages : clé API et modèle (les mêmes que pour l’import)</summary>
@@ -613,9 +615,9 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=6d141f878a"></script>
-<script src="equilibrage/reference-serie.js?v=6d141f878a"></script>
-<script src="js/equilibrage.js?v=6d141f878a"></script>
+<script src="equilibrage/cartes_officielles.js?v=74db86369b"></script>
+<script src="equilibrage/reference-serie.js?v=74db86369b"></script>
+<script src="js/equilibrage.js?v=74db86369b"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -664,29 +666,30 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=6d141f878a"></script>
-<script src="js/generateur-construction.js?v=6d141f878a"></script>
-<script src="js/interface/fenetres.js?v=6d141f878a"></script>
+<script src="js/generateur.js?v=74db86369b"></script>
+<script src="js/generateur-construction.js?v=74db86369b"></script>
+<script src="js/interface/fenetres.js?v=74db86369b"></script>
 
-<script src="js/ergo/base.js?v=6d141f878a"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=6d141f878a"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=6d141f878a"></script>
-<script src="js/ergo/pose-et-presets.js?v=6d141f878a"></script>
-<script src="js/ergo/quantites-production.js?v=6d141f878a"></script>
-<script src="js/ergo/description-auto.js?v=6d141f878a"></script>
-<script src="js/ergo/entree-equilibrage.js?v=6d141f878a"></script>
-<script src="js/ergo/asterisque-modes.js?v=6d141f878a"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=6d141f878a"></script>
-<script src="js/ergo/horizontales.js?v=6d141f878a"></script>
-<script src="js/ergo/extensions.js?v=6d141f878a"></script>
-<script src="js/ergo/illustration.js?v=6d141f878a"></script>
+<script src="js/ergo/base.js?v=74db86369b"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=74db86369b"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=74db86369b"></script>
+<script src="js/ergo/pose-et-presets.js?v=74db86369b"></script>
+<script src="js/ergo/quantites-production.js?v=74db86369b"></script>
+<script src="js/ergo/description-auto.js?v=74db86369b"></script>
+<script src="js/ergo/entree-equilibrage.js?v=74db86369b"></script>
+<script src="js/ergo/asterisque-modes.js?v=74db86369b"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=74db86369b"></script>
+<script src="js/ergo/horizontales.js?v=74db86369b"></script>
+<script src="js/ergo/extensions.js?v=74db86369b"></script>
+<script src="js/ergo/illustration.js?v=74db86369b"></script>
+<script src="js/ergo/insertion.js?v=74db86369b"></script>
 
-<script src="js/aide-ecriture.js?v=6d141f878a"></script>
-<script src="js/atelier-images.js?v=6d141f878a"></script>
-<script src="js/avis-synthese.js?v=6d141f878a"></script>
-<script src="js/icone-proposee.js?v=6d141f878a"></script>
-<script src="js/avis-chatgpt.js?v=6d141f878a"></script>
-<script src="js/reconnaissance-image.js?v=6d141f878a"></script>
-<script src="js/analyse-serie.js?v=6d141f878a"></script>
+<script src="js/aide-ecriture.js?v=74db86369b"></script>
+<script src="js/atelier-images.js?v=74db86369b"></script>
+<script src="js/avis-synthese.js?v=74db86369b"></script>
+<script src="js/icone-proposee.js?v=74db86369b"></script>
+<script src="js/avis-chatgpt.js?v=74db86369b"></script>
+<script src="js/reconnaissance-image.js?v=74db86369b"></script>
+<script src="js/analyse-serie.js?v=74db86369b"></script>
 </body>
 </html>

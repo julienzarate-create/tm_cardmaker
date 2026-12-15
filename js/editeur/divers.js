@@ -107,6 +107,12 @@ function updateTemplateList() {
   if (stplSection) stplSection.style.display = '';
 
   stpl.innerHTML = "";
+  // Audit G1 : le cadenas du modèle, aussi dans la barre au-dessus de la carte.
+  if (!isHoriz && window.TMErgo && TMErgo.basculerVerrouModele) {
+    var vr = document.createElement("a"); vr.href = "#"; vr.className = "sb-item tpl-verrou";
+    vr.onclick = function () { TMErgo.basculerVerrouModele(); return false; };
+    stpl.appendChild(vr); TMErgo.majVerrouModele();
+  }
   for (var i = 0; i < ALL_TEMPLATES.length; i++) {
     var tpl = ALL_TEMPLATES[i];
     if (tpl.horiz !== isHoriz) continue;

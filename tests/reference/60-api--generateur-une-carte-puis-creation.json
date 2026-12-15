@@ -259,7 +259,7 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_auto": true,
-      "_ax": 108,
+      "_ax": 104,
       "_ay": 687,
       "_defH": 104,
       "_defW": 75,
@@ -281,7 +281,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 195,
-      "x": 108,
+      "x": 104,
       "y": 687
      },
      "id": "dragdropdiv13",
@@ -292,7 +292,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 323,
+      "_ax": 319,
       "_ay": 700,
       "_defH": 78,
       "_defW": 78,
@@ -313,7 +313,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 165,
-      "x": 323,
+      "x": 319,
       "y": 700
      },
      "id": "dragdropdiv14",
@@ -324,8 +324,8 @@
       "_H": 78,
       "_ah": 120,
       "_auto": true,
-      "_aw": 213,
-      "_ax": 508,
+      "_aw": 220,
+      "_ax": 504,
       "_ay": 679,
       "_deco": [
        {
@@ -352,15 +352,15 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 508,
+      "_px": 504,
       "_py": 679,
       "_sid": "pbmxj3ei4fdius",
       "_splitRel": null,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 213,
-      "x": 508,
+      "width": 220,
+      "x": 504,
       "y": 679
      },
      "id": "dragdropdiv15",
@@ -393,7 +393,7 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 524,
+      "x": 520,
       "y": 700
      },
      "id": "dragdropdiv16",
@@ -408,7 +408,7 @@
       "_inReq": false,
       "_resSrc": "card",
       "_rx": 147,
-      "_ry": 24,
+      "_ry": 20,
       "_sm": {
        "g": "pbmxj3ei4fdius",
        "ln": 0,
@@ -421,15 +421,15 @@
        "row": "pos"
       },
       "element": "resources/card",
-      "height": 72,
+      "height": 81,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 50,
-      "x": 655,
-      "y": 703
+      "width": 57,
+      "x": 651,
+      "y": 699
      },
      "id": "dragdropdiv18",
      "nom": "Carte"

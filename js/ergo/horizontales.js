@@ -658,7 +658,7 @@ function hzTexts(force) {
 }
 // Corporation : « Vous commencez avec 42 M€, une production d’énergie de 1 et 3 plantes. » puis les autres effets de départ.
 function hzStartPhrase(list) {
-  var have = [], rest = [], used = [];
+  var have = [], rest = [], used = [], mc = 0, res = {};
   list.forEach(function (l) {
     if (l.type === "production") {
       var mem = members(l).map(L), neg = mem.some(function (m) { return m._sm && m._sm.row === "neg"; });
@@ -666,10 +666,13 @@ function hzStartPhrase(list) {
       mem.forEach(function (m) { have.push("une production " + PROD_OF[src(m)] + " de " + nOf(m)); });
       used.push(l); return;
     }
-    if (canSmart(l) && src(l) === "megacredit" && !(l._sm && l._sm.neg)) { have.unshift(nOf(l) + " M€"); used.push(l); return; }
-    if (canSmart(l) && cat(l) === "resources" && RES_FR[src(l)] && !CARD_RES[src(l)] && !(l._sm && (l._sm.neg || l._sm.other)) && src(l) !== "card" && src(l) !== "TR") { have.push(qty(nOf(l), src(l))); used.push(l); return; }
+    if (canSmart(l) && src(l) === "megacredit" && !(l._sm && l._sm.neg)) { mc += nOf(l); used.push(l); return; }
+    if (canSmart(l) && cat(l) === "resources" && RES_FR[src(l)] && !CARD_RES[src(l)] && !(l._sm && (l._sm.neg || l._sm.other)) && src(l) !== "card" && src(l) !== "TR") { if (!(src(l) in res)) { res[src(l)] = 0; have.push({ r: src(l) }); } res[src(l)] += nOf(l); used.push(l); return; }
     rest.push(l);
   });
+  // Audit F20 : deux icônes de la même ressource s'additionnent (« 2 M€ et 1 acier », pas « 1 M€, 1 M€ et 1 acier »).
+  have = have.map(function (h) { return typeof h === "string" ? h : qty(res[h.r], h.r); });
+  if (mc) have.unshift(mc + " M€");
   return { have: have, rest: rest, used: used };
 }
 function joinEt(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1]; }

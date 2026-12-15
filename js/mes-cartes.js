@@ -1,0 +1,555 @@
+// 🗂️ « Mes cartes » (audit du 15 décembre 2026, points A1, D4 à D8) : toutes les cartes commencées sont gardées toutes
+// seules dans la mémoire du navigateur (IndexedDB « tm_mes_cartes »), illustration comprise.
+//  - Historique automatique : une carte entre dans « Mes cartes » dès qu'on la modifie ; elle survit à F5 et à la
+//    fermeture du site (images comprises : l'illustration ne disparaît plus au rechargement).
+//  - Pastilles vertes / rouges : image exportée, RAW exporté, titre, illustration, description, texte d'ambiance, équilibrage.
+//  - Suppression : croix sur chaque carte, ou sélection de plusieurs cartes.
+//  - Séries (fiche « Série » : nom, code = la série de la case « B07 », icône d'extension, style d'illustration) séparées
+//    de l'historique : une carte appartient à une série quand sa série (rubrique Fichier) est le code de la fiche.
+//  - « Dupliquer pour la carte suivante », « Exporter la série » (ZIP : CARTE_… et RAW_… + planche A4), « Analyser ».
+// Rien n'est envoyé sur internet. Effacer les « données du site » dans le navigateur efface aussi « Mes cartes ».
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { console.warn('Mes cartes : mémoire du navigateur pleine', e); } }
+  function toast(m) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); }
+  function E() { return window.TMErgo; }
+
+  // ---------- Base du navigateur ----------
+  var DB = 'tm_mes_cartes', _db = null;
+  function base() {
+    if (_db) return _db;
+    _db = new Promise(function (ok, ko) {
+      if (!window.indexedDB) { ko(new Error('Mémoire du navigateur indisponible')); return; }
+      var r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = function () {
+        var d = r.result;
+        if (!d.objectStoreNames.contains('cartes')) d.createObjectStore('cartes', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('images')) d.createObjectStore('images');
+        if (!d.objectStoreNames.contains('series')) d.createObjectStore('series', { keyPath: 'id' });
+      };
+      r.onsuccess = function () { ok(r.result); };
+      r.onerror = function () { ko(r.error); };
+    });
+    _db.catch(function (e) { console.warn('Mes cartes indisponible :', e); });
+    return _db;
+  }
+  function tx(store, mode, fn) {
+    return base().then(function (d) {
+      return new Promise(function (ok, ko) {
+        var t = d.transaction(store, mode), res;
+        t.oncomplete = function () { ok(res); };
+        t.onerror = function () { ko(t.error); };
+        t.onabort = function () { ko(t.error); };
+        res = fn(t);
+      });
+    });
+  }
+  function lire(store, cle) { return tx(store, 'readonly', function (t) { var o = {}; var q = t.objectStore(store).get(cle); q.onsuccess = function () { o.v = q.result; }; return o; }).then(function (o) { return o.v; }); }
+  function tout(store) { return tx(store, 'readonly', function (t) { var o = { v: [] }; var q = t.objectStore(store).getAll(); q.onsuccess = function () { o.v = q.result || []; }; return o; }).then(function (o) { return o.v; }); }
+  function ecrire(store, val, cle) { return tx(store, 'readwrite', function (t) { if (cle === undefined) t.objectStore(store).put(val); else t.objectStore(store).put(val, cle); }); }
+  function effacer(store, cle) { return tx(store, 'readwrite', function (t) { t.objectStore(store).delete(cle); }); }
+
+  // Horloge et hasard propres au module (ne consomment pas Date.now / Math.random : les essais restent reproductibles).
+  function maintenant() { return Math.round(performance.timeOrigin + performance.now()); }
+  function hasard(n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0].toString(36).slice(0, n); }
+  function nouvelId() { return 'c' + maintenant().toString(36) + hasard(5); }
+  function empreinte(s) { var h = 5381; s = String(s || ''); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ':' + s.length; }
+
+  // ---------- Carte en cours ----------
+  var LS_COURANTE = 'tm_carte_courante';
+  var courant = lsGet(LS_COURANTE) || null;   // identifiant de la carte en cours dans « Mes cartes »
+  var existe = false;        // la carte en cours a déjà une fiche dans la base
+  var depart = null;         // non nul : carte à garder même sans action (reprise d'une ancienne sauvegarde, import, générateur)
+  var dernier = null;        // empreinte de la dernière version enregistrée
+  var ouverture = null;      // carte rouverte depuis « Mes cartes » : garde son identifiant
+  var suspendu = 0;          // > 0 pendant un export de série (cartes chargées une à une)
+  var minuterie = null;
+  var cleImage = typeof WeakMap === 'function' ? new WeakMap() : null;   // image de la session → clé dans la base
+
+  if (!courant) { courant = nouvelId(); lsSet(LS_COURANTE, courant); existe = false; depart = 'reprise'; }
+  else { existe = true; }    // reprise après F5 : la fiche existe peut-être déjà (vérifiée à la première écriture)
+
+  // Une nouvelle carte commence (modèle choisi, carte vide, projet ouvert) : nouvelle fiche, sauf réouverture.
+  function nouvelle() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); }
+    if (ouverture) { courant = ouverture; ouverture = null; existe = true; depart = null; }
+    else { courant = nouvelId(); existe = false; depart = null; }
+    dernier = null;
+    lsSet(LS_COURANTE, courant);
+  }
+  // Appelée par la sauvegarde automatique (autoSave) : enregistrement une seconde après la dernière modification.
+  function planifier() {
+    if (suspendu) return;
+    if (minuterie) clearTimeout(minuterie);
+    minuterie = setTimeout(function () { minuterie = null; enregistrer(); }, 1000);
+  }
+  function calquesCourants() { try { return JSON.parse(lastAutoSave || 'null'); } catch (e) { return null; } }
+  function estImage(l) { return l && (l.type === 'userFile' || l.type === 'embedded'); }
+
+  // Image de la session → Blob (une seule fois par image).
+  function versBlob(img) {
+    var src = img && img.src;
+    if (src && /^(data|blob):/.test(src)) return fetch(src).then(function (r) { return r.blob(); });
+    return new Promise(function (ok, ko) {
+      try {
+        var c = document.createElement('canvas'); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+        c.getContext('2d').drawImage(img, 0, 0);
+        c.toBlob(function (b) { if (b) ok(b); else ko(new Error('image illisible')); }, 'image/png');
+      } catch (e) { ko(e); }
+    });
+  }
+  function garderImages(calques) {
+    var table = {}, attente = [];
+    (calques || []).forEach(function (l) {
+      if (!estImage(l) || !(l.iNum >= 0)) return;
+      var img = userImageList[l.iNum]; if (!img) return;
+      var cle = cleImage && cleImage.get(img);
+      if (cle) { table[l.iNum] = cle; return; }
+      cle = 'i' + maintenant().toString(36) + hasard(6);
+      attente.push(versBlob(img).then(function (b) { return ecrire('images', b, cle); }).then(function () { if (cleImage) cleImage.set(img, cle); table[l.iNum] = cle; })
+        .catch(function (e) { console.warn('Mes cartes : image non gardée', e); }));
+    });
+    return Promise.all(attente).then(function () { return table; });
+  }
+  // Vignette : la carte dessinée « propre » (sans cadres de l'éditeur), en petit.
+  function vignette() {
+    try {
+      var c = $('cmcanvas'), out = document.createElement('canvas'), w;
+      window.TM_CLEAN = true;
+      try { drawProject(); w = c.width > c.height ? 240 : 170; out.width = w; out.height = Math.round(w * c.height / c.width); out.getContext('2d').drawImage(c, 0, 0, out.width, out.height); }
+      finally { window.TM_CLEAN = false; drawProject(); }
+      return out.toDataURL('image/jpeg', 0.82);
+    } catch (e) { console.warn('Mes cartes : vignette impossible', e); return ''; }
+  }
+  // Pastilles : true = vert, false = rouge, null = sans objet.
+  function pastilles(h, ancienne) {
+    var p = { image: !!(ancienne && ancienne.expImage === h), raw: !!(ancienne && ancienne.expRaw === h), titre: false, illustration: false, description: false, ambiance: false, equilibrage: null };
+    try {
+      var t = E().cardTexts();
+      p.titre = !!t.title; p.description = !!(t.description || (t.effects && t.effects.length)); p.ambiance = !!t.flavor;
+      if (t.flavorId === null) p.ambiance = null;
+    } catch (e) { console.warn(e); }
+    try { p.illustration = !!(E().artLayer && E().artLayer()); } catch (e) { console.warn(e); }
+    try { var v = window.TMAssist && TMAssist.verdictCourant ? TMAssist.verdictCourant() : null; p.equilibrage = v === null ? null : v === 'ok'; } catch (e) { console.warn(e); }
+    return p;
+  }
+  // Enregistre la carte en cours dans « Mes cartes » (force : même si elle n'a pas encore été modifiée).
+  var _enCours = Promise.resolve();
+  function enregistrer(force) {
+    _enCours = _enCours.then(function () { return enregistrerMaintenant(force); }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); });
+    return _enCours;
+  }
+  function enregistrerMaintenant(force) {
+    if (suspendu || !courant || typeof lastAutoSave !== 'string' || !lastAutoSave) return Promise.resolve();
+    var json = lastAutoSave, cal = calquesCourants();
+    if (!cal || cal.length < 3) return Promise.resolve();   // carte vide (tête + fond seulement)
+    var h = empreinte(json);
+    if (!force && h === dernier) return Promise.resolve();
+    // Modèle tout juste posé, rien d'autre : pas encore une carte commencée (une action de l'utilisateur ajoute une étape
+    // à Annuler / Refaire).
+    if (!existe && !force && depart === null && !(typeof undoHistory !== 'undefined' && undoHistory.length > 1)) return Promise.resolve();
+    var id = courant;
+    return lire('cartes', id).then(function (ancienne) {
+      if (id !== courant) return;   // la carte a changé pendant la lecture
+      return garderImages(cal.slice(1)).then(function (images) {
+        if (id !== courant) return;
+        var num = window.TMNum ? TMNum.etat() : {}, t = {};
+        try { t = E().cardTexts(); } catch (e) { console.warn(e); }
+        var rec = ancienne || { id: id, cree: maintenant() };
+        rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images;
+        rec.titre = t.title || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
+        rec.vignette = vignette();
+        rec.p = pastilles(h, ancienne);
+        return ecrire('cartes', rec).then(function () { existe = true; dernier = h; if (ouverte()) rendre(); });
+      });
+    });
+  }
+  // Un fichier vient d'être exporté (« raw » ou « image ») : pastille verte tant que la carte ne change pas.
+  function exporte(genre) {
+    var h = typeof lastAutoSave === 'string' ? empreinte(lastAutoSave) : null;
+    enregistrer(true).then(function () {
+      return lire('cartes', courant).then(function (r) {
+        if (!r) return;
+        if (genre === 'raw') r.expRaw = h; else r.expImage = h;
+        r.p = r.p || {}; if (genre === 'raw') r.p.raw = true; else r.p.image = true;
+        return ecrire('cartes', r);
+      });
+    }).catch(function (e) { console.warn(e); });
+  }
+
+  // ---------- Ouvrir une carte gardée ----------
+  function imagesDe(rec) {
+    var t = rec.images || {}, out = {};
+    return Promise.all(Object.keys(t).map(function (iNum) {
+      return lire('images', t[iNum]).then(function (b) {
+        if (!b) return;
+        return new Promise(function (ok) {
+          var im = new Image(); im.onload = function () { if (cleImage) cleImage.set(im, t[iNum]); out[iNum] = im; ok(); };
+          im.onerror = function () { ok(); }; im.src = URL.createObjectURL(b);
+        });
+      });
+    })).then(function () { return out; });
+  }
+  // Calques (avec tête) + images retrouvées → carte dans l'éditeur. Les images introuvables sont retirées avec un message.
+  function poser(calques, images) {
+    var perdues = 0;
+    calques = calques.filter(function (l, i) {
+      if (i === 0 || !estImage(l)) return true;
+      var im = images[l.iNum];
+      if (!im) { perdues++; return false; }
+      l.iNum = userImageList.length; userImageList.push(im); l.type = 'embedded';
+      if (!l.name) l.name = l._art ? 'Illustration' : 'Image';
+      return true;
+    });
+    loadFrom(calques, false);
+    if (perdues) toast(perdues === 1 ? 'Une image n’a pas pu être retrouvée dans « Mes cartes ».' : perdues + ' images n’ont pas pu être retrouvées dans « Mes cartes ».');
+  }
+  function ouvrirCarte(id, opts) {
+    opts = opts || {};
+    return lire('cartes', id).then(function (rec) {
+      if (!rec) { toast('Cette carte n’existe plus.'); return; }
+      return imagesDe(rec).then(function (images) {
+        var cal = JSON.parse(rec.json);
+        if (!opts.garderCourante) enregistrer();
+        ouverture = id;
+        if (typeof hideStart === 'function') hideStart();
+        resetProject(false);
+        if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
+        poser(cal, images);
+        dernier = rec.h || null;
+        if (typeof saveToHistory === 'function') saveToHistory();
+      });
+    });
+  }
+  // F5 / réouverture du site : la carte reprise retrouve ses images (point A1). Appelée par allLoadingDone.
+  function reprendreImages(calques) {
+    var avec = (calques || []).some(estImage);
+    if (!avec) return false;
+    var id = courant;
+    lire('cartes', id).then(function (rec) {
+      if (!rec || !rec.images || !Object.keys(rec.images).length) { toast('L’illustration de la carte n’a pas pu être retrouvée : remets-la avec « Illustration ».'); return; }
+      return imagesDe(rec).then(function (images) {
+        if (id !== courant) return;
+        ouverture = id;
+        var back = $('start-back'), montre = back && back.style.display;
+        resetProject(false);
+        poser(JSON.parse(JSON.stringify(calques)), images);
+        if (back && montre) back.style.display = montre;
+        dernier = null; enregistrer(true);
+      });
+    }).catch(function (e) { console.warn('Reprise des images impossible', e); });
+    return true;
+  }
+
+  // ---------- D5 : dupliquer pour la carte suivante ----------
+  function dupliquerCourante() {
+    var cal = calquesCourants(); if (!cal) return Promise.resolve();
+    return enregistrer(true).then(function () {
+      var num = window.TMNum ? TMNum.etat() : {}, tete = cal[0] || {};
+      var garde = cal.filter(function (l, i) { return i === 0 || !estImage(l); });
+      resetProject(false);
+      if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
+      loadFrom(garde, false);
+      try {
+        var t = E().cardTexts(), n = window.knownTexts;
+        if (t.titleId && aLayers[t.titleId]) aLayers[t.titleId].data = (n && n('card_name')[0]) || 'NOM DE LA CARTE';
+        if (t.flavorId && aLayers[t.flavorId]) aLayers[t.flavorId].data = (n && n('flavor')[0]) || 'Texte d’ambiance !';
+      } catch (e) { console.warn(e); }
+      if (window.TMNum && typeof num.num === 'number') { TMNum.depuisSauvegarde({ serie: tete.serie || num.serie, num: num.num + 1 }); }
+      drawProject(); if (typeof saveToHistory === 'function') saveToHistory();
+      toast('Carte suivante prête' + (window.TMNum && TMNum.caseTexte() ? ' (' + TMNum.caseTexte() + ')' : '') + ' : même mise en page, titre, ambiance et illustration à refaire.');
+    });
+  }
+
+  // ---------- Fiches « Série » (D6) ----------
+  function codeDe(s) { return String(s || '').toUpperCase(); }
+  function serieDeCarte(rec, series) { var c = codeDe(rec.serie); if (!c) return null; for (var i = 0; i < series.length; i++) if (codeDe(series[i].code) === c) return series[i]; return null; }
+  var _seriesCache = [];
+  function chargerSeries() { return tout('series').then(function (l) { _seriesCache = l; return l; }); }
+  // Série de la carte en cours (fiche), ou null.
+  function serieCourante() {
+    var s = window.TMNum ? codeDe(TMNum.etat().serie) : '';
+    if (!s) return null;
+    for (var i = 0; i < _seriesCache.length; i++) if (codeDe(_seriesCache[i].code) === s) return _seriesCache[i];
+    return null;
+  }
+  // Carte faite par l'import ou le générateur : elle compte tout de suite comme commencée.
+  function commencee() { if (!existe) depart = 'commencee'; planifier(); }
+  function styleSerie() { var s = serieCourante(); return s && s.style ? s.style : null; }
+  // Nouvelle carte d'une série : l'icône d'extension de la fiche est posée toute seule.
+  function apresNouvelleCarte() {
+    var s = serieCourante(); if (!s || !s.icone) return;
+    setTimeout(function () {
+      try {
+        var p = s.icone.split('/'), deja = false;
+        for (var k in aLayers) { var l = aLayers[k]; if (l && l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].putUnder === p[0] && blockList[l.iNum].src === p[1]) deja = true; }
+        if (deja) return;
+        for (var i = 0; i < blockList.length; i++) if (blockList[i].putUnder === p[0] && blockList[i].src === p[1]) { addBlock(i); drawProject(); saveToHistory(); break; }
+      } catch (e) { console.warn('Icône de la série non posée', e); }
+    }, 60);
+  }
+
+  // ---------- Fenêtre « 🗂️ Mes cartes » ----------
+  var V = { onglet: 'historique', choix: {}, serie: null, msg: '' };
+  function ouverte() { var o = $('mc-overlay'); return !!(o && !o.classList.contains('hidden')); }
+  function bati() {
+    if ($('mc-overlay')) return;
+    var o = document.createElement('div'); o.className = 'overlay hidden'; o.id = 'mc-overlay';
+    o.innerHTML = '<div class="modal mc-modal"><h3>🗂️ MES CARTES</h3>' +
+      '<div class="mc-onglets"><button type="button" class="mc-onglet" data-o="historique">Historique</button><button type="button" class="mc-onglet" data-o="series">Séries</button></div>' +
+      '<div id="mc-corps"></div><button type="button" id="mc-close" style="display:none"></button></div>';
+    document.body.appendChild(o);
+    o.querySelectorAll('.mc-onglet').forEach(function (b) { b.onclick = function () { V.onglet = b.getAttribute('data-o'); V.serie = null; V.choix = {}; rendre(); }; });
+    $('mc-close').onclick = function () { o.classList.add('hidden'); };
+  }
+  function ouvrir(onglet) {
+    bati(); if (onglet) V.onglet = onglet;
+    enregistrer().then(function () { $('mc-overlay').classList.remove('hidden'); rendre(); });
+  }
+  var NOMS_P = [['image', 'Image exportée'], ['raw', 'RAW exporté'], ['titre', 'Titre'], ['illustration', 'Illustration'], ['description', 'Description'], ['ambiance', 'Texte d’ambiance'], ['equilibrage', 'Équilibrage']];
+  function pastillesHtml(p) {
+    p = p || {};
+    return '<div class="mc-pastilles">' + NOMS_P.map(function (n) {
+      var v = p[n[0]], c = v === true ? 'ok' : v === false ? 'ko' : 'na';
+      return '<span class="mc-p ' + c + '" title="' + esc(n[1]) + (v === true ? ' : oui' : v === false ? ' : non' : ' : sans objet') + '">' + esc(n[1]) + '</span>';
+    }).join('') + '</div>';
+  }
+  function code(rec) { return window.TMNum && rec.num !== null && rec.num !== undefined ? TMNum.codePour(rec.serie, rec.num) : ''; }
+  function date(t) { try { return new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function tuile(rec) {
+    var en = rec.id === courant;
+    return '<div class="mc-carte' + (en ? ' mc-en-cours' : '') + (V.choix[rec.id] ? ' mc-choisie' : '') + '" data-id="' + esc(rec.id) + '">' +
+      '<label class="mc-case" title="Choisir cette carte"><input type="checkbox" data-choix="' + esc(rec.id) + '"' + (V.choix[rec.id] ? ' checked' : '') + '></label>' +
+      '<button type="button" class="mc-suppr" data-suppr="' + esc(rec.id) + '" title="Supprimer cette carte">✕</button>' +
+      '<div class="mc-vignette" data-ouvrir="' + esc(rec.id) + '" title="Ouvrir cette carte">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '</div>' +
+      '<div class="mc-nom">' + (code(rec) ? '<b>' + esc(code(rec)) + '</b> ' : '') + esc(rec.titre || 'Sans titre') + '</div>' +
+      '<div class="mc-date">' + (en ? 'Carte en cours · ' : '') + esc(date(rec.modifie)) + '</div>' + pastillesHtml(rec.p) +
+      '<div class="mc-actions"><button type="button" class="btn btn-g" data-ouvrir="' + esc(rec.id) + '">Ouvrir</button><button type="button" class="btn btn-g" data-dup="' + esc(rec.id) + '" title="Même mise en page, numéro suivant, titre, ambiance et illustration à refaire">Dupliquer</button></div></div>';
+  }
+  function rendre() {
+    if (!ouverte()) return;
+    Promise.all([tout('cartes'), chargerSeries()]).then(function (r) {
+      var cartes = r[0], series = r[1];
+      document.querySelectorAll('#mc-overlay .mc-onglet').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-o') === V.onglet); });
+      var h = '';
+      if (V.msg) h += '<div class="mc-msg">' + esc(V.msg) + '</div>';
+      if (V.onglet === 'historique') {
+        var hist = cartes.filter(function (c) { return !serieDeCarte(c, series); }).sort(function (a, b) { return b.modifie - a.modifie; });
+        h += barre(hist, null);
+        h += hist.length ? '<div class="mc-grille">' + hist.map(tuile).join('') + '</div>' : '<p class="mc-vide">Aucune carte pour l’instant. Toute carte commencée arrive ici toute seule (elle survit au rechargement de la page).</p>';
+      } else if (V.serie) {
+        var s = series.filter(function (x) { return x.id === V.serie; })[0];
+        if (!s) { V.serie = null; return rendre(); }
+        var dans = cartes.filter(function (c) { var x = serieDeCarte(c, series); return x && x.id === s.id; }).sort(function (a, b) { return (a.num || 0) - (b.num || 0) || a.cree - b.cree; });
+        h += '<div class="mc-fil"><a href="#" id="mc-retour">◀ Toutes les séries</a></div>' + ficheHtml(s) + barre(dans, s);
+        h += dans.length ? '<div class="mc-grille">' + dans.map(tuile).join('') + '</div>' : '<p class="mc-vide">Aucune carte dans cette série. « ➕ Nouvelle carte de la série » choisit la série et ouvre l’écran des modèles.</p>';
+      } else {
+        h += '<div class="mc-barre"><button type="button" class="btn btn-p" id="mc-serie-nouvelle">➕ Nouvelle série</button></div>';
+        h += series.length ? '<div class="mc-series">' + series.sort(function (a, b) { return a.cree - b.cree; }).map(function (s) {
+          var n = cartes.filter(function (c) { var x = serieDeCarte(c, series); return x && x.id === s.id; }).length;
+          return '<div class="mc-serie" data-serie="' + esc(s.id) + '"><b>' + esc(s.nom || s.code) + '</b> <span class="mc-code">' + esc(s.code) + '</span><span class="mc-date">' + n + ' carte' + (n > 1 ? 's' : '') + '</span></div>';
+        }).join('') + '</div>' : '<p class="mc-vide">Une série regroupe les cartes d’une extension : même code (la lettre de la case « B07 »), même icône d’extension, même style d’illustration. Les cartes de test restent dans l’Historique.</p>';
+      }
+      $('mc-corps').innerHTML = h;
+      brancher(cartes, series);
+    }).catch(function (e) { $('mc-corps').innerHTML = '<p class="mc-vide">« Mes cartes » est indisponible dans ce navigateur (' + esc(e && e.message || e) + ').</p>'; });
+  }
+  function barre(liste, s) {
+    var n = Object.keys(V.choix).filter(function (k) { return V.choix[k]; }).length;
+    return '<div class="mc-barre">' +
+      (s ? '<button type="button" class="btn btn-p" id="mc-serie-carte">➕ Nouvelle carte de la série</button><button type="button" class="btn btn-g" id="mc-serie-export"' + (liste.length ? '' : ' disabled') + '>📦 Exporter la série</button><button type="button" class="btn btn-g" id="mc-serie-analyse"' + (liste.length ? '' : ' disabled') + '>📊 Analyser la série</button>' : '') +
+      '<span class="mc-sep"></span><label class="mc-tout"><input type="checkbox" id="mc-tout"' + (liste.length && n === liste.length ? ' checked' : '') + '> Tout choisir</label>' +
+      '<button type="button" class="btn btn-g" id="mc-suppr-choix"' + (n ? '' : ' disabled') + '>🗑️ Supprimer (' + n + ')</button>' +
+      (s ? '' : '<button type="button" class="btn btn-g" id="mc-analyse-choix"' + (n ? '' : ' disabled') + '>📊 Analyser (' + n + ')</button><button type="button" class="btn btn-g" id="mc-export-choix"' + (n ? '' : ' disabled') + '>📦 Exporter (' + n + ')</button>') +
+      '</div>';
+  }
+  function optionsIcones(choisi) {
+    var h = '<option value="">Aucune</option>';
+    blockList.forEach(function (b) { if (b.putUnder === 'icons_extensions' && !b.hidden) { var k = b.putUnder + '/' + b.src; h += '<option value="' + esc(k) + '"' + (k === choisi ? ' selected' : '') + '>' + esc(b.fr || b.src) + '</option>'; } });
+    return h;
+  }
+  function optionsStyles(choisi) {
+    var h = '<option value="">Au choix (comme d’habitude)</option>', st = window.TMAssist && TMAssist.styles || [];
+    st.forEach(function (x) { h += '<option value="' + esc(x[2]) + '"' + (x[2] === choisi ? ' selected' : '') + '>' + esc(x[0]) + '</option>'; });
+    return h;
+  }
+  function ficheHtml(s) {
+    return '<div class="mc-fiche"><label>Nom<input type="text" id="mc-f-nom" value="' + esc(s.nom || '') + '"></label>' +
+      '<label title="Une lettre (case « B07 ») ou un mot (case « 001 ») : c’est la « Série » de la rubrique Fichier">Code<input type="text" id="mc-f-code" maxlength="20" value="' + esc(s.code || '') + '"></label>' +
+      '<label>Icône d’extension<select id="mc-f-icone">' + optionsIcones(s.icone) + '</select></label>' +
+      '<label>Style d’illustration<select id="mc-f-style">' + optionsStyles(s.style) + '</select></label>' +
+      '<button type="button" class="btn btn-g" id="mc-f-suppr" title="Supprime la fiche ; les cartes reviennent dans l’Historique">Supprimer la fiche</button></div>';
+  }
+  function choisis() { return Object.keys(V.choix).filter(function (k) { return V.choix[k]; }); }
+  function brancher(cartes, series) {
+    var corps = $('mc-corps');
+    corps.querySelectorAll('[data-ouvrir]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-ouvrir'); $('mc-overlay').classList.add('hidden'); if (id === courant) { if (typeof hideStart === 'function') hideStart(); return; } ouvrirCarte(id); }; });
+    corps.querySelectorAll('[data-dup]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-dup'); $('mc-overlay').classList.add('hidden'); (id === courant ? dupliquerCourante() : ouvrirCarte(id).then(dupliquerCourante)); }; });
+    corps.querySelectorAll('[data-choix]').forEach(function (c) { c.onchange = function () { V.choix[c.getAttribute('data-choix')] = c.checked; rendre(); }; });
+    corps.querySelectorAll('[data-suppr]').forEach(function (b) { b.onclick = function () { supprimer([b.getAttribute('data-suppr')]); }; });
+    var t = $('mc-tout'); if (t) t.onchange = function () { var vis = Array.prototype.map.call(corps.querySelectorAll('[data-choix]'), function (c) { return c.getAttribute('data-choix'); }); V.choix = {}; if (t.checked) vis.forEach(function (k) { V.choix[k] = true; }); rendre(); };
+    var sc = $('mc-suppr-choix'); if (sc) sc.onclick = function () { supprimer(choisis()); };
+    var ac = $('mc-analyse-choix'); if (ac) ac.onclick = function () { analyser(choisis()); };
+    var ec = $('mc-export-choix'); if (ec) ec.onclick = function () { exporterCartes(choisis(), 'SELECTION'); };
+    var r = $('mc-retour'); if (r) r.onclick = function (e) { e.preventDefault(); V.serie = null; V.choix = {}; rendre(); };
+    var ns = $('mc-serie-nouvelle'); if (ns) ns.onclick = nouvelleSerie;
+    corps.querySelectorAll('[data-serie]').forEach(function (d) { d.onclick = function () { V.serie = d.getAttribute('data-serie'); V.choix = {}; rendre(); }; });
+    var s = series.filter(function (x) { return x.id === V.serie; })[0];
+    if (s) {
+      var maj = function () {
+        s.nom = $('mc-f-nom').value.trim(); var c = window.TMNum ? TMNum.nettoieSerie($('mc-f-code').value) : $('mc-f-code').value.trim();
+        s.code = c || s.code; s.icone = $('mc-f-icone').value; s.style = $('mc-f-style').value;
+        ecrire('series', s).then(chargerSeries).then(rendre);
+      };
+      ['mc-f-nom', 'mc-f-code', 'mc-f-icone', 'mc-f-style'].forEach(function (id) { $(id).onchange = maj; $(id).addEventListener('keydown', function (e) { e.stopPropagation(); }); });
+      $('mc-f-suppr').onclick = function () { TMDialogue.confirmer('Supprimer la fiche « ' + (s.nom || s.code) + ' » ? Les cartes ne sont pas supprimées : elles reviennent dans l’Historique.', { oui: 'Supprimer la fiche' }).then(function (ok) { if (ok) effacer('series', s.id).then(chargerSeries).then(function () { V.serie = null; rendre(); }); }); };
+      $('mc-serie-carte').onclick = function () { if (window.TMNum) TMNum.changeSerie(s.code); $('mc-overlay').classList.add('hidden'); enregistrer().then(function () { if (typeof showStart === 'function') showStart(); toast('Choisis le modèle : la carte prendra le numéro suivant de la série ' + s.code + '.'); }); };
+      $('mc-serie-export').onclick = function () { exporterCartes(cartesDeSerie(cartes, series, s).map(function (c) { return c.id; }), 'SERIE_' + s.code, true); };
+      $('mc-serie-analyse').onclick = function () { analyser(cartesDeSerie(cartes, series, s).map(function (c) { return c.id; })); };
+    }
+  }
+  function cartesDeSerie(cartes, series, s) { return cartes.filter(function (c) { var x = serieDeCarte(c, series); return x && x.id === s.id; }).sort(function (a, b) { return (a.num || 0) - (b.num || 0); }); }
+  function nouvelleSerie() {
+    var cur = window.TMNum ? TMNum.etat().serie : '';
+    TMDialogue.demander('Code de la série : une lettre (cases « B01 », « B02 »…) ou un mot (cases « 001 »…). La carte en cours en fait partie si sa série est ce code.', cur || '', 'Nouvelle série').then(function (v) {
+      var c = window.TMNum ? TMNum.nettoieSerie(v) : String(v || '').trim();
+      if (!c) return;
+      var s = { id: 's' + maintenant().toString(36), code: c, nom: c.length === 1 ? 'Série ' + c.toUpperCase() : c, icone: '', style: '', cree: maintenant() };
+      return ecrire('series', s).then(chargerSeries).then(function () { V.serie = s.id; rendre(); });
+    });
+  }
+  function supprimer(ids) {
+    if (!ids.length) return;
+    TMDialogue.confirmer(ids.length === 1 ? 'Supprimer cette carte de « Mes cartes » ? (les fichiers déjà exportés ne sont pas touchés)' : 'Supprimer ces ' + ids.length + ' cartes de « Mes cartes » ? (les fichiers déjà exportés ne sont pas touchés)', { oui: 'Supprimer' }).then(function (ok) {
+      if (!ok) return;
+      return Promise.all(ids.map(function (id) { return effacer('cartes', id); })).then(function () {
+        ids.forEach(function (id) { delete V.choix[id]; if (id === courant) { existe = false; depart = null; dernier = null; } });
+        return nettoyerImages();
+      }).then(rendre);
+    });
+  }
+  // Images qui ne servent plus à aucune carte : retirées de la base.
+  function nettoyerImages() {
+    return tout('cartes').then(function (cartes) {
+      var vues = {}; cartes.forEach(function (c) { Object.keys(c.images || {}).forEach(function (k) { vues[c.images[k]] = 1; }); });
+      return tx('images', 'readonly', function (t) { var o = { v: [] }; var q = t.objectStore('images').getAllKeys(); q.onsuccess = function () { o.v = q.result || []; }; return o; }).then(function (o) {
+        var inutiles = o.v.filter(function (k) { return !vues[k]; });
+        if (!inutiles.length) return;
+        return tx('images', 'readwrite', function (t) { inutiles.forEach(function (k) { t.objectStore('images').delete(k); }); });
+      });
+    }).catch(function (e) { console.warn(e); });
+  }
+
+  // ---------- D8 : analyser depuis « Mes cartes » ----------
+  function analyser(ids) {
+    if (!ids.length || !window.TMSerie) return;
+    enregistrer().then(function () { return Promise.all(ids.map(function (id) { return lire('cartes', id); })); }).then(function (recs) {
+      var liste = recs.filter(Boolean).map(function (r) {
+        var nom = window.TMNum ? TMNum.nomPour('RAW', r.serie, r.num, r.titre) + '.png' : (r.titre || r.id);
+        return { name: nom, couches: JSON.parse(r.json) };
+      });
+      $('mc-overlay').classList.add('hidden');
+      TMSerie.ouvrir();
+      return TMSerie.chargerCalques(liste);
+    }).catch(function (e) { toast('Analyse impossible : ' + (e && e.message || e)); });
+  }
+
+  // ---------- D7 : exporter une série (ZIP : CARTE_… et RAW_… dans un seul dossier, planche A4) ----------
+  function attendrePret() {
+    return new Promise(function (ok) {
+      var t0 = maintenant();
+      (function boucle() {
+        var pret = true;
+        for (var k in aLayers) { var l = aLayers[k]; if (l && l.type === 'block' && blockList[l.iNum] && !(blockList[l.iNum].obj && blockList[l.iNum].obj.complete)) { pret = false; if (!blockList[l.iNum].obj) fetchBlock(l.iNum); } }
+        if (window.TMErgo && TMErgo.hzPending > 0) pret = false;
+        if (pret || maintenant() - t0 > 4000) { drawProject(); setTimeout(ok, 60); } else setTimeout(boucle, 50);
+      })();
+    });
+  }
+  function versOctets(b) { return b.arrayBuffer().then(function (a) { return new Uint8Array(a); }); }
+  // Fichier ZIP sans compression (les PNG sont déjà compressés).
+  function zip(fichiers) {
+    var parts = [], central = [], pos = 0, enc = new TextEncoder();
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    var d = new Date(maintenant()), heure = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), jour = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    fichiers.forEach(function (f) {
+      var nom = enc.encode(f.nom), o = f.octets, c = crc32(o, 0, o.length);
+      var tete = [].concat([0x50, 0x4b, 3, 4], u16(20), u16(0x0800), u16(0), u16(heure), u16(jour), u32(c), u32(o.length), u32(o.length), u16(nom.length), u16(0));
+      parts.push(new Uint8Array(tete), nom, o);
+      central.push(new Uint8Array([].concat([0x50, 0x4b, 1, 2], u16(20), u16(20), u16(0x0800), u16(0), u16(heure), u16(jour), u32(c), u32(o.length), u32(o.length), u16(nom.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(pos))), nom);
+      pos += tete.length + nom.length + o.length;
+    });
+    var taille = central.reduce(function (s, p) { return s + p.length; }, 0);
+    var fin = new Uint8Array([].concat([0x50, 0x4b, 5, 6], u16(0), u16(0), u16(fichiers.length), u16(fichiers.length), u32(taille), u32(pos), u16(0)));
+    return new Blob(parts.concat(central, [fin]), { type: 'application/zip' });
+  }
+  // Planche A4 à 300 DPI : 9 cartes (63 × 88 mm) par page, traits de coupe ; Préludes et corporations tournées.
+  function planches(images) {
+    var W = 2480, H = 3508, cw = 744, ch = 1039, x0 = Math.round((W - 3 * cw) / 2), y0 = Math.round((H - 3 * ch) / 2), pages = [];
+    for (var p = 0; p < images.length; p += 9) {
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      images.slice(p, p + 9).forEach(function (im, i) {
+        var x = x0 + (i % 3) * cw, y = y0 + Math.floor(i / 3) * ch;
+        g.save();
+        if (im.width > im.height) { g.translate(x + cw, y); g.rotate(Math.PI / 2); g.drawImage(im, 0, 0, ch, cw); }
+        else g.drawImage(im, x, y, cw, ch);
+        g.restore();
+      });
+      g.strokeStyle = '#000'; g.lineWidth = 2;
+      for (var k = 0; k <= 3; k++) {
+        var xx = x0 + k * cw, yy = y0 + k * ch;
+        [[xx, 20, xx, y0 - 15], [xx, y0 + 3 * ch + 15, xx, H - 20], [20, yy, x0 - 15, yy], [x0 + 3 * cw + 15, yy, W - 20, yy]].forEach(function (s) { g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); g.stroke(); });
+      }
+      pages.push(c);
+    }
+    return pages;
+  }
+  function canvasVersOctets(c) { return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/png'); }).then(versOctets).then(function (o) { return pngAvecDpi(o, 300); }); }
+  function exporterCartes(ids, nomZip, avecPlanche) {
+    if (!ids.length) return Promise.resolve();
+    var retour = courant, fichiers = [], images = [], ok = 0;
+    $('mc-overlay').classList.add('hidden');
+    toast('Export de ' + ids.length + ' carte' + (ids.length > 1 ? 's' : '') + ' en cours…');
+    return enregistrer(true).then(function () {
+      return ids.reduce(function (p, id) {
+        return p.then(function () {
+          suspendu++;
+          return ouvrirCarte(id, { garderCourante: true }).then(attendrePret).then(function () {
+            var nom = TMNum.nomFichier('CARTE'), nomRaw = TMNum.nomFichier('RAW'), img = TMExport.imageBlob(), raw = TMExport.rawBlob();
+            return Promise.all([versOctets(img), versOctets(raw)]).then(function (o) {
+              fichiers.push({ nom: nom + '.png', octets: o[0] }, { nom: nomRaw + '.png', octets: o[1] });
+              ok++;
+              if (avecPlanche !== false) return new Promise(function (r) { var im = new Image(); im.onload = function () { images.push(im); r(); }; im.onerror = function () { r(); }; im.src = URL.createObjectURL(img); });
+            });
+          }).then(function () { suspendu--; }, function (e) { suspendu--; console.warn('Carte non exportée', e); });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      return Promise.all(planches(images).map(function (c, i) { return canvasVersOctets(c).then(function (o) { fichiers.push({ nom: 'PLANCHE_A4_' + (i + 1) + '.png', octets: o }); }); }));
+    }).then(function () {
+      var b = zip(fichiers);
+      telecharger(b, (nomZip || 'MES_CARTES') + '.zip');
+      return ouvrirCarte(retour, { garderCourante: true });
+    }).then(function () {
+      toast(ok + ' carte' + (ok > 1 ? 's' : '') + ' exportée' + (ok > 1 ? 's' : '') + ' (images CARTE_…, projets RAW_… et planche A4 dans un seul fichier ZIP).');
+    }).catch(function (e) { suspendu = 0; toast('Export impossible : ' + (e && e.message || e)); });
+  }
+
+  function init() {
+    chargerSeries().catch(function () {});
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mc-open'); if (b) { e.preventDefault(); ouvrir(); } });
+    // Avant de quitter la page : dernière écriture (si le navigateur en laisse le temps).
+    window.addEventListener('pagehide', function () { if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.TMCartes = { nouvelle: nouvelle, planifier: planifier, enregistrer: enregistrer, exporte: exporte, reprendreImages: reprendreImages, ouvrir: ouvrir, ouvrirCarte: ouvrirCarte,
+    dupliquer: dupliquerCourante, commencee: commencee, styleSerie: styleSerie, serieCourante: serieCourante, apresNouvelleCarte: apresNouvelleCarte, exporter: exporterCartes, analyser: analyser,
+    zip: zip, planches: planches, liste: function () { return tout('cartes'); }, series: function () { return tout('series'); }, ajouterSerie: function (s) { s.id = s.id || 's' + maintenant().toString(36); s.cree = s.cree || maintenant(); return ecrire('series', s).then(chargerSeries).then(function () { return s; }); },
+    courante: function () { return courant; } };
+})();

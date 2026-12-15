@@ -241,7 +241,7 @@ function vpSentence() {
   var l = vpIcons()[0]; if (!l) return "";
   if (l.type === "production") {
     var m = members(l).map(L)[0]; if (!m) return "";
-    var nm = nOf(m), of = PROD_OF[src(m)] || ("de " + (RES_FR[src(m)] ? RES_FR[src(m)][1] : src(m)));
+    var nm = nOf(m), of = prodDe(src(m));
     return vpForValue() + " PV " + (nm > 1 ? "par groupe de " + nm + " productions " : "par production ") + of + " que vous avez";
   }
   var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg, ph = "";
@@ -249,10 +249,14 @@ function vpSentence() {
   if (s === "cathedral") ph = "par Cité avec une Cathédrale dedans";
   else if (c === "tags") ph = (n > 1 ? "par groupe de " + n + " badges " : "par badge ") + tagName(s) + " " + own;
   else if (c === "tiles") {
-    var one = TILE_FR[s] ? "tuile " + TILE_FR[s] : (s === "colony" || s === "colony_tile") ? "colonie" : s === "empty" || s === "any_tile" ? "tuile" : "tuile spéciale";
+    var one = tileWord(s, 1);
     ph = (n > 1 ? "par groupe de " + n + " " + tilePlural(l) : "par " + one) + " " + own;
-  } else if (CARD_RES[s]) { var f = RES_FR[s] || [s, s]; ph = (n > 1 ? "par groupe de " + n + " " + f[1] : "par " + f[0]) + " sur cette carte"; }
-  else { var f2 = RES_FR[s] || [s, s]; ph = n > 1 ? "par groupe de " + n + " " + f2[1] + " " + own : "par " + f2[0] + " " + own; }
+  } else if (c === "globalparameters") ph = n > 1 ? "par groupe de " + n + " " + motRes(s)[1] : "par " + motRes(s)[0];
+  else if (s === "chairman") ph = "si vous êtes Président";
+  else if (c === "parties") ph = (n > 1 ? "par groupe de " + n + " délégués" : "par délégué") + " que vous avez dans le parti " + (PARTY_FR[s] || s);
+  else if (s === "generation") ph = n > 1 ? "par groupe de " + n + " générations jouées" : "par génération jouée";
+  else if (CARD_RES[s]) { var f = motRes(s); ph = (n > 1 ? "par groupe de " + n + " " + f[1] : "par " + f[0]) + " sur cette carte"; }
+  else { var f2 = motRes(s), own2 = MOTS_EN_PLUS[s] || s === "plus_minus" ? "que vous avez" : own; ph = n > 1 ? "par groupe de " + n + " " + f2[1] + " " + own2 : "par " + f2[0] + " " + own2; }
   var r = astRule(l); if (r && r.rule && (r.m || "after") === "after") ph += " " + r.rule;
   return vpLead() + ph;
 }

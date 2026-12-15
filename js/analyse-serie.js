@@ -78,7 +78,6 @@
   // Calques d'un RAW → calques de session (numéros d'éléments du moment), sans toucher à la carte en cours.
   // Point 178 : un RAW d'une autre version du site s'ouvre toujours ici : carte d'origine 750 × 1050 remise à l'échelle
   // (comme « 📂 Charger un projet »), calques abîmés ou inconnus écartés un par un, jamais de blocage.
-  var ECHELLE = { x: 1, y: 1, width: 1, height: 1 };
   function convertir(couches) {
     if (!Array.isArray(couches)) throw new Error('fichier RAW illisible');
     var tete = couches.length && couches[0] && couches[0]._jz ? couches[0] : null;
@@ -87,12 +86,13 @@
     var conv;
     try { conv = layersFromSaved(liste, !!tete); }
     finally { var perdus = (window._ignores || 0) - (avant || 0); window._ignores = avant; }   // pas de message « élément ignoré » dans l'éditeur
-    var base = conv.filter(function (l) { return l && l.type === 'base'; })[0], k = null;
-    if (base && Number(base.height) === 1050 && Number(base.width) === 750) { k = { x: 826 / 750, y: 1126 / 1050 }; base.width = 826; base.height = 1126; }
+    // Audit A4 : même lecteur des anciens formats que « 📂 Ouvrir projet » (js/editeur/blocs-et-projets.js).
+    var base = conv.filter(function (l) { return l && l.type === 'base'; })[0], k = estAncienneCarte(base);
+    if (k) { base.width = 826; base.height = 1126; }
     conv = conv.filter(function (l) {
       if (!l || !/^(base|block|text|production|effect|line)$/.test(l.type) || (l.type === 'block' && !blockList[l.iNum])) return false;
       ['x', 'y', 'width', 'height'].forEach(function (c) { if (l[c] !== undefined && l[c] !== null && l[c] !== '') { var v = Number(l[c]); l[c] = isFinite(v) ? v : 0; } });
-      if (k && l.type !== 'base') { l.x = (l.x || 0) * k.x; l.y = (l.y || 0) * k.y; if (l.width) l.width *= (l.type === 'text' || l.type === 'line' ? 1 : k.x); if (l.height) l.height *= (l.type === 'text' ? 1 : k.y); }
+      if (k) mettreAEchelleAncienne(l);
       if (l.type === 'text' && typeof l.data !== 'string') l.data = l.data === undefined || l.data === null ? '' : String(l.data);
       return true;
     });
@@ -172,6 +172,7 @@
   function codeDe(rec) { return rec.num !== null && rec.num !== undefined ? (rec.serie || '') + (rec.num < 10 ? '0' : '') + rec.num : ''; }
   // Point 178 : un fichier = un RAW, ou une image de carte (export du site : lecture exacte ; autre : reconnaissance locale).
   function lireCarte(fi) {
+    if (fi && fi.couches) return Promise.resolve({ source: 'raw', couches: fi.couches });   // carte de « 🗂️ Mes cartes »
     var png = /\.png$/i.test(fi.name) || fi.type === 'image/png';
     var raw = png ? lireRaw(fi).then(function (c) { return { source: 'raw', couches: c }; }) : Promise.reject(new Error('pas un RAW'));
     return raw.catch(function (e) {
@@ -179,7 +180,7 @@
       return TMReco.lireFichier(fi).then(function (r) { return { source: r.source === 'donnees' ? 'image' : 'vue', couches: r.couches, reco: r.reco }; });
     });
   }
-  function titreDeNom(nom) { return String(nom || '').replace(/\.[a-z0-9]+$/i, '').replace(/^card[a-z]*\d+[_ -]*/i, '').replace(/[_]+/g, ' ').trim(); }
+  function titreDeNom(nom) { return String(nom || '').replace(/\.[a-z0-9]+$/i, '').replace(/^(?:card[a-z]*\d+|(?:carte|raw)_(?:[a-z]*\d+_)?)[_ -]*/i, '').replace(/[_]+/g, ' ').trim(); }
   // Carte reconnue à l'œil : corrections à la main (type, coût, badges, PV, éléments) puis nouveau calcul.
   function appliquerReco(rec) {
     var r = rec.reco, c = rec.corr || {};
@@ -728,5 +729,5 @@
     '.sr-chip.ko { border-color: #e5533d; background: rgba(229,83,61,0.12); } .sr-chip img { height: 30px; width: auto; max-width: 50px; background: #ccc; border-radius: 3px; } .sr-n { font-size: 11px; color: var(--muted); }';
   document.head.appendChild(css);
 
-  window.TMSerie = { ouvrir: ouvrir, charger: charger, stats: stats, solutions: solutions, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
+  window.TMSerie = { ouvrir: ouvrir, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
 })();

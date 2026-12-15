@@ -44,7 +44,7 @@ function balItems0(l, ctx, opt) {
     members(l).map(L).forEach(function (m) {
       if (perItem(m) || isOrL(m)) return;
       var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? xQty(m) : nOf(m), neg = prodNeg(m), other = !!(m.obg || l.obg);
-      var lab = "production " + (PROD_OF[src(m)] || src(m));
+      var lab = "production " + prodDe(src(m));
       if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
       if (!k || !B_HAS("prod_" + k)) { push("other", 0, lab, idOf(m)); return; }
       push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + (m._sm && m._sm.x ? xLab(m) + xSuffix() : n), idOf(m));
@@ -162,7 +162,7 @@ E.balanceInput = function () {
         // Session 7, point 246 : « 1 PV par production de plantes » : curseur = nombre de productions en fin de partie.
         var vm = members(vpI).map(L)[0], kk = vm ? nOf(vm) : 1;
         if (vm) r.vpPer = { per: [vm], perUnit: vpForSigned() / kk * B_VAL("vp"), label: vpSentence(),
-          unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + (PROD_OF[src(vm)] || src(vm)),
+          unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + prodDe(src(vm)),
           count: Math.max(1, Math.round(4 / kk * 2) / 2), why: "estimation : 4 productions en fin de partie" + (kk > 1 ? ", par groupe de " + kk : "") };
       } else if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
       else r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence() };
@@ -207,7 +207,7 @@ E.balanceInput = function () {
       perGroups(l, row).groups.forEach(function (g) {
         var tg = g.tg, per = g.per;
         if (!tg.length) return;
-        scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
+        scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + prodDe(src(m)) + " de " + nOf(m), id: idOf(m) }; }),
           per: tg, label: "production" + perPhrase(tg) });
         l._balSkip = (l._balSkip || []).concat(per.map(idOf));
       });

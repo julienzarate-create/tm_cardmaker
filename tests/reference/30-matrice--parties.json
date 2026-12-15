@@ -593,7 +593,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par bureacrats en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -601,7 +601,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par bureacrats en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Bureaucrates",
       "perUnit": 5,
       "unit": "bureacrats",
       "vp": true,
@@ -1408,7 +1408,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par centrists en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1416,7 +1416,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par centrists en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Centristes",
       "perUnit": 5,
       "unit": "centrists",
       "vp": true,
@@ -2223,7 +2223,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par empower en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2231,7 +2231,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par empower en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Émancipateurs",
       "perUnit": 5,
       "unit": "empower",
       "vp": true,
@@ -3038,7 +3038,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par greens en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3046,7 +3046,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par greens en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Verts",
       "perUnit": 5,
       "unit": "greens",
       "vp": true,
@@ -3853,7 +3853,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par kelvinists en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3861,7 +3861,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par kelvinists en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Kelvinistes",
       "perUnit": 5,
       "unit": "kelvinists",
       "vp": true,
@@ -4668,7 +4668,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par mars_first en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4676,7 +4676,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par mars_first en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Priorité Mars",
       "perUnit": 5,
       "unit": "mars_first",
       "vp": true,
@@ -5483,7 +5483,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par populists en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5491,7 +5491,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par populists en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Populistes",
       "perUnit": 5,
       "unit": "populists",
       "vp": true,
@@ -6298,7 +6298,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par reds en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6306,7 +6306,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par reds en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Rouges",
       "perUnit": 5,
       "unit": "reds",
       "vp": true,
@@ -7113,7 +7113,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par scientists en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7121,7 +7121,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par scientists en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Scientifiques",
       "perUnit": 5,
       "unit": "scientists",
       "vp": true,
@@ -7928,7 +7928,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par spome en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7936,7 +7936,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par spome en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Spome",
       "perUnit": 5,
       "unit": "spome",
       "vp": true,
@@ -8743,7 +8743,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par transhumanists en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8751,7 +8751,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par transhumanists en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Transhumanistes",
       "perUnit": 5,
       "unit": "transhumanists",
       "vp": true,
@@ -9558,7 +9558,7 @@
      "x": 642,
      "y": 911
     },
-    "description": "(1 PV par unity en votre possession.)",
+    "description": "(1 PV par délégué que vous avez dans le parti Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9566,7 +9566,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par unity en votre possession",
+      "label": "1 PV par délégué que vous avez dans le parti Unité",
       "perUnit": 5,
       "unit": "unity",
       "vp": true,

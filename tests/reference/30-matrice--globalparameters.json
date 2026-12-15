@@ -649,7 +649,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par oxygen en votre possession.)",
+    "description": "(1 PV par cran d’oxygène.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -657,7 +657,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par oxygen en votre possession",
+      "label": "1 PV par cran d’oxygène",
       "perUnit": 5,
       "unit": "oxygen",
       "vp": true,
@@ -1544,7 +1544,7 @@
      "x": 679,
      "y": 911
     },
-    "description": "(1 PV par temperature en votre possession.)",
+    "description": "(1 PV par cran de température.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1552,7 +1552,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par temperature en votre possession",
+      "label": "1 PV par cran de température",
       "perUnit": 5,
       "unit": "temperature",
       "vp": true,
@@ -1643,7 +1643,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(La température doit être de -8°C ou plus.)",
+    "description": "(Nécessite une température d’au moins -8°C.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1654,7 +1654,7 @@
      "prerequis": {
       "amount": -8,
       "kind": "temperature_min",
-      "label": "La température doit être de -8°C ou plus",
+      "label": "Nécessite une température d’au moins -8°C",
       "tag": null
      },
      "valeur": 0,
@@ -1815,8 +1815,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
-     "x": 218,
+     "width": 156,
+     "x": 233,
      "y": 275
     },
     "description": "",
@@ -1876,8 +1876,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
-     "x": 425,
+     "width": 156,
+     "x": 440,
      "y": 275
     },
     "description": "",
@@ -1918,10 +1918,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 299,
+     "_ax": 313,
      "_ay": 733,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -1931,15 +1931,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 231,
+     "_sw": 202,
      "height": 105,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 231,
-     "x": 299,
+     "width": 202,
+     "x": 313,
      "y": 733
     },
     "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
@@ -1977,7 +1977,7 @@
      "_ax": 180,
      "_ay": 679,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -1985,12 +1985,12 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 188,
+     "_sw": 158,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 188,
+     "width": 158,
      "x": 180,
      "y": 679
     },
@@ -2031,10 +2031,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 207,
      "_ay": 687,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2042,13 +2042,13 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 188,
+     "_sw": 158,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 188,
-     "x": 334,
+     "width": 158,
+     "x": 207,
      "y": 687
     },
     "description": "(Placez une tuile Cité. Augmentez Vénus de 1. Gagnez 1 plante.)",
@@ -2096,7 +2096,7 @@
      "_ax": 82,
      "_ay": 679,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2104,12 +2104,12 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 188,
+     "_sw": 158,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 188,
+     "width": 158,
      "x": 82,
      "y": 679
     },
@@ -2162,8 +2162,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
-     "x": 260,
+     "width": 156,
+     "x": 275,
      "y": 275
     },
     "description": "",
@@ -2221,8 +2221,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 186,
-     "x": 381,
+     "width": 156,
+     "x": 396,
      "y": 260
     },
     "description": "",
@@ -2263,10 +2263,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 120,
+     "_ax": 165,
      "_ay": 679,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2274,13 +2274,13 @@
       "n": 3,
       "row": "pos"
      },
-     "_sw": 589,
+     "_sw": 499,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 589,
-     "x": 120,
+     "width": 499,
+     "x": 165,
      "y": 679
     },
     "description": "(Augmentez Vénus de 3.)",
@@ -2316,7 +2316,7 @@
      "_ar": 1.7939814814814814,
      "_auto": false,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_hz": "body",
@@ -2330,8 +2330,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 188,
-     "x": 469,
+     "width": 158,
+     "x": 484,
      "y": 534
     },
     "description": "(Augmentez Vénus de 1.)",
@@ -2366,10 +2366,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 299,
+     "_ax": 313,
      "_ay": 679,
      "_defH": 105,
-     "_defW": 187,
+     "_defW": 157,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2379,13 +2379,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 231,
+     "_sw": 202,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 231,
-     "x": 299,
+     "width": 202,
+     "x": 313,
      "y": 679
     },
     "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
@@ -2431,15 +2431,15 @@
      "_vpSig": "1_for",
      "_vpx": 542,
      "_vpy": 836,
-     "height": 62,
+     "height": 69,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 111,
-     "x": 634,
-     "y": 914
+     "width": 104,
+     "x": 638,
+     "y": 911
     },
-    "description": "(1 PV par venus en votre possession.)",
+    "description": "(1 PV par cran de Vénus.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2447,7 +2447,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par venus en votre possession",
+      "label": "1 PV par cran de Vénus",
       "perUnit": 5,
       "unit": "venus",
       "vp": true,
@@ -2489,11 +2489,11 @@
      "obg": false,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 107,
+     "width": 90,
      "x": 320,
      "y": 92
     },
-    "description": "(Vénus doit être de 8% ou moins.)",
+    "description": "(Vénus doit être à 8% ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2504,7 +2504,7 @@
      "prerequis": {
       "amount": 8,
       "kind": "max",
-      "label": "Vénus doit être de 8% ou moins",
+      "label": "Vénus doit être à 8% ou moins",
       "param": "venus",
       "tag": null
      },
@@ -2534,11 +2534,11 @@
      "obg": false,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 107,
+     "width": 90,
      "x": 254,
      "y": 92
     },
-    "description": "(Vénus doit être de 8% ou plus.)",
+    "description": "(Nécessite que Vénus ait atteint 8%.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2549,7 +2549,7 @@
      "prerequis": {
       "amount": 8,
       "kind": "venus_min",
-      "label": "Vénus doit être de 8% ou plus",
+      "label": "Nécessite que Vénus ait atteint 8%",
       "tag": null
      },
      "valeur": 0,
@@ -2563,10 +2563,10 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
-     "_ax": 302,
+     "_ax": 320,
      "_ay": 820,
      "_defH": 123,
-     "_defW": 220,
+     "_defW": 185,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2574,13 +2574,13 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 220,
+     "_sw": 185,
      "height": 123,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 220,
-     "x": 302,
+     "width": 185,
+     "x": 320,
      "y": 820
     },
     "description": "(Augmentez Vénus de 1.)",
@@ -2614,10 +2614,10 @@
     "calque": {
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
-     "_ax": 302,
+     "_ax": 320,
      "_ay": 573,
      "_defH": 123,
-     "_defW": 220,
+     "_defW": 185,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2627,13 +2627,13 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 121,
+     "_sw": 106,
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 121,
-     "x": 366,
+     "width": 106,
+     "x": 372,
      "y": 615
     },
     "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
