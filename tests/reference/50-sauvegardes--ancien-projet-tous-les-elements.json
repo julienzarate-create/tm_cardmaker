@@ -4,7 +4,8 @@
   "allerRetour": "identique",
   "numero": {
    "caseDuNumero": "",
-   "nomDeFichier": "Card_SansTitre"
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_SansTitre"
   },
   "ouvert": {
    "calques": [
@@ -221,6 +222,7 @@
       "_appliedPreset": "Corps de carte (Venus)",
       "_gpSrc": "venus",
       "_hidePresetMenu": true,
+      "_venusLarge": true,
       "element": "globalparameters/venus",
       "height": 46,
       "name": "",
@@ -3643,7 +3645,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "10",
-    "description": "Piochez 1 carte Corporation. Piochez 1 carte Prélude. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une TUILE SPÉCIALE OU CITÉ ou construisez une Cathédrale dans une Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Placez une tuile.",
+    "description": "Piochez 1 carte Corporation. Piochez 1 carte Prélude. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Placez cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile, cette tuile et une colonie. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Ajoutez 1 maladie sur cette carte. Ajoutez 1 graphène sur cette carte. Gagnez 1 énergie ou chaleur et 1 type de ressource différente. Ajoutez 1 ressource hydroélectrique sur cette carte. Placez une tuile spéciale ou Cité ou construisez une Cathédrale dans une Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Placez une tuile.",
     "effects": [],
     "flavor": "",
     "flavorId": "dragdropdiv8",

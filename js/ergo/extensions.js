@@ -111,7 +111,13 @@ E.extAuto = function () {
     ["venus", "colonies", "turmoil"].forEach(function (g) {
       var fresh = t[g].filter(function (u) { return (seen[g] || []).indexOf(u) < 0; });
       var mine = extIcons().filter(function (o) { return EXT_GROUP[src(o)] === g; });
-      if (fresh.length && !mine.length) { if (extPut(EXT_DEFAULT[g])) ch = true; }
+      if (fresh.length && !mine.length) {
+        if (extPut(EXT_DEFAULT[g])) {
+          ch = true;
+          // Audit F10 : la première fois, un message dit d'où vient la petite icône posée toute seule.
+          if (!lsGet("tm_ext_auto_vu", "")) { lsSet("tm_ext_auto_vu", "1"); setTimeout(function () { toast("Icône d’extension " + ({ venus: "Vénus", colonies: "Colonies", turmoil: "Turmoil" })[g] + " posée toute seule en bas à gauche (un élément de cette extension est sur la carte). Elle s’enlève avec Suppr."); }, 0); }
+        }
+      }
       else if (!t[g].length) mine.forEach(function (o) { if (o._extAuto) { removeLayer(idOf(o)); ch = true; } });
     });
     _extMem.seen = t;

@@ -91,8 +91,11 @@ function layersFromSaved(saved, natif) {
 // Point 156b : un élément inconnu (retiré du site, ou venu d'une version plus récente) est ignoré, jamais bloquant ;
 // un message en français le dit une fois le projet ouvert.
 var _ignores = 0, _formatRecent = false;
+// Version du fichier en cours d'ouverture (1 = avant le 14 décembre 2026, ou fichier SliceOfBread).
+var _versionLue = 3;
 function lireTete(t, nomFichierOuvert) {
   if (!t || !t._jz) return;
+  _versionLue = typeof t.v === "number" ? t.v : 1;
   if (typeof t.v === "number" && t.v > FORMAT_RAW) _formatRecent = true;
   if (window.TMNum) TMNum.depuisSauvegarde(t, nomFichierOuvert);
 }
@@ -119,6 +122,8 @@ function autoSave(layers) {
   } catch(e) {
     console.warn("Autosave échoué :", e);
   }
+  // 🗂️ Mes cartes (js/mes-cartes.js) : la carte, images comprises, est gardée une seconde après la dernière modification.
+  if (window.TMCartes) TMCartes.planifier();
 }
 
 // ============================================================
@@ -334,6 +339,8 @@ function resetProject(loadautosave) {
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:1126, width:826, params:"color"});
   // Point 156 : nouvelle carte = numéro suivant de la série (la reprise automatique relit le sien juste après).
   if (window.TMNum) TMNum.nouvelleCarte();
+  // 🗂️ Mes cartes : nouvelle fiche (la reprise automatique garde celle de la carte en cours).
+  if (!loadautosave && window.TMCartes) TMCartes.nouvelle();
 
   // Enregistrer les menus de blocs
   for (var i = 0; i < blockList.length; i++) {
@@ -348,7 +355,10 @@ function allLoadingDone(loadautosave) {
   try {
     if (loadautosave) {
       // La sentinelle _jz (fichier de ce site) est reconnue et retirée par loadFrom.
-      loadFrom(JSON.parse(localStorage.getItem("autosave")), true);
+      // Audit A1 : les images (illustration…) ne sont pas dans la sauvegarde automatique ; « Mes cartes » les rend juste après.
+      var sauve = JSON.parse(localStorage.getItem("autosave"));
+      _imagesReprises = !!(window.TMCartes && sauve && TMCartes.reprendreImages(sauve));
+      loadFrom(sauve, true);
       // Une carte en cours a été rechargée (F5, réouverture du site) : l'écran d'accueil propose d'y revenir.
       var back = document.getElementById("start-back");
       if (back && Object.keys(aLayers).length > 1) back.style.display = "inline-block";
@@ -369,6 +379,8 @@ function allLoadingDone(loadautosave) {
 function loadFrom(saved, autoload, origine) {
   reloading    = true;
   unreloadable = false;
+  if (origine === "modele") _versionLue = FORMAT_RAW;
+  else if (origine !== "natif") _versionLue = saved && saved.length && saved[0] && saved[0]._jz ? (typeof saved[0].v === "number" ? saved[0].v : 1) : 1;
   if (origine === "modele") {
     // rien à convertir
   } else if (origine === "natif") {
@@ -431,19 +443,23 @@ function loadFrom(saved, autoload, origine) {
           for (var key4 in layer) {
             if (ignore.indexOf(key4) !== -1) continue;
             newLayer[key4] = layer[key4];
-            if (layer[key4] === 1050) {
-              if (confirm(t("confirm_resize"))) {
-                newLayer.height = 1126; newLayer.width = 826;
-                scale.x = scale.width = 826/750; scale.y = scale.height = 1126/1050;
-                break;
-              }
-            }
+          }
+          // Audit A4 : ancienne carte 750 × 1050 remise au format actuel sans question (même règle que l'Analyse de série).
+          if (estAncienneCarte(layer)) {
+            newLayer.height = 1126; newLayer.width = 826;
+            scale.x = scale.width = ECHELLE_ANCIENNE.x; scale.y = scale.height = ECHELLE_ANCIENNE.y;
           }
           break;
         default:
           console.warn("Type de calque inconnu :", layer.type);
           _ignores++;
           break;
+      }
+      // Format 3 (audit F1 / F3, 15 décembre) : les cartes plus anciennes gardent leurs tailles (Vénus large, boîte de
+      // production rangée à la hauteur de la ligne). Repère enregistré avec le calque.
+      if (_versionLue < 3 && newLayer) {
+        if (newLayer.type === "production") newLayer._prodAncien = true;
+        if (newLayer.type === "block" && blockList[newLayer.iNum] && blockList[newLayer.iNum].putUnder === "globalparameters" && blockList[newLayer.iNum].src === "venus") newLayer._venusLarge = true;
       }
       if (layer.name) {
         var nameEl = document.getElementById("layername" + (ddcount - 1));
@@ -453,10 +469,27 @@ function loadFrom(saved, autoload, origine) {
   } catch(e) {
     console.warn("Erreur lors du chargement :", e);
   }
-  if (unreloadable) alert(t("alert_local_files"));
+  if (unreloadable && !_imagesReprises) toastOuConsole(t("alert_local_files"));
+  _imagesReprises = false;
   reloading = false;
+  _versionLue = FORMAT_RAW;
   drawProject();
   if (origine !== "modele") messageOuverture(); else { _ignores = 0; _formatRecent = false; }
+}
+
+var _imagesReprises = false;
+function toastOuConsole(m) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); else console.warn(m); }
+
+// Audit A4 : UN SEUL lecteur des anciens formats, utilisé par « 📂 Ouvrir projet » et par « 📊 Analyser une série ».
+// Carte d'avant le format 826 × 1126 (750 × 1050) : tout est remis à l'échelle, sans question (positions et tailles).
+var ECHELLE_ANCIENNE = { x: 826 / 750, y: 1126 / 1050 };
+function estAncienneCarte(base) { return !!(base && Number(base.width) === 750 && Number(base.height) === 1050); }
+function mettreAEchelleAncienne(l) {
+  var k = ECHELLE_ANCIENNE;
+  if (!l || l.type === "base") return l;
+  ["x", "width"].forEach(function (c) { if (l[c] !== undefined && l[c] !== null && l[c] !== "" && isFinite(Number(l[c]))) l[c] = Number(l[c]) * k.x; });
+  ["y", "height"].forEach(function (c) { if (l[c] !== undefined && l[c] !== null && l[c] !== "" && isFinite(Number(l[c]))) l[c] = Number(l[c]) * k.y; });
+  return l;
 }
 
 function projectDataToJson(data) {
@@ -479,15 +512,16 @@ function autoSaveImmediately() {
 // rester ouvrable à vie. Voir js/LISEZMOI.md, « Fichiers RAW ouvrables à vie ».
 //   Version du format écrite en tête de chaque RAW et de la sauvegarde automatique : { _jz:1, v:FORMAT_RAW, serie, num }.
 //   v absent = fichier d'avant le 14 décembre 2026 (version 1). Les champs nouveaux sont toujours facultatifs.
-var FORMAT_RAW = 2;
+// Version 3 (15 décembre 2026) : cadenas du modèle (base._tplVerrou), Vénus au rapport 1,5 et icônes de la boîte de
+// production à leurs proportions ; les fichiers plus anciens s'ouvrent avec leurs tailles d'origine (_venusLarge, _prodAncien).
+var FORMAT_RAW = 3;
 // Point 155 : image exportée en 600 DPI. La carte (826 × 1126) mesure 88 mm de haut : 600 DPI → 2079 px de haut.
 var EXPORT_DPI = 600, EXPORT_K = 2079 / 1126;
 
-function fichierNom() { return window.TMNum ? TMNum.nomFichier() : getCardFileName(); }
 function telecharger(blob, nom) {
   var a = document.getElementById("projectlink"), url = URL.createObjectURL(blob);
   a.setAttribute("download", nom); a.setAttribute("href", url); a.click();
-  setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+  setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { console.warn("[TM]", e); } }, 60000);
 }
 function dataUrlVersOctets(u) {
   var b = atob(u.split(",")[1]), o = new Uint8Array(b.length);
@@ -616,9 +650,10 @@ window.TMExport = { rawBlob: rawBlob, imageBlob: imageBlob, recadrePourRaw: reca
 
 // « 📦 Export RAW » : le projet modifiable.
 function clickSaveProject() {
-  var nom = fichierNom() + ".png";
+  var nom = (window.TMNum ? TMNum.nomFichier("RAW") : getCardFileName()) + ".png";
   telecharger(rawBlob(), nom);
   if (window.TMNum) { TMNum.enregistre(); TMNum.majChamps(); }
+  if (window.TMCartes) TMCartes.exporte("raw");
   if (window.TMErgo && TMErgo.toast) TMErgo.toast("RAW enregistré : " + nom);
 }
 
@@ -629,8 +664,9 @@ function withCleanCanvas(fn) {
 }
 // « 🖼️ Export image » : l'image de la carte en 600 DPI (le paramètre des anciennes versions est ignoré).
 function saveProjectCont() {
-  var nom = fichierNom() + ".png";
+  var nom = (window.TMNum ? TMNum.nomFichier("CARTE") : getCardFileName()) + ".png";
   telecharger(imageBlob(), nom);
   if (window.TMNum) { TMNum.enregistre(); TMNum.majChamps(); }
+  if (window.TMCartes) TMCartes.exporte("image");
   if (window.TMErgo && TMErgo.toast) TMErgo.toast("Image enregistrée en " + EXPORT_DPI + " DPI : " + nom);
 }

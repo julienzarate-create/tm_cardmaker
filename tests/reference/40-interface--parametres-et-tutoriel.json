@@ -30,7 +30,7 @@
    "5",
    "Ordonner les calques par glisser-déposer dans le panneau de droite.",
    "6",
-   "Exporter via Fichier → « Export image » (PNG 600 DPI) ou « Export RAW » (projet modifiable)."
+   "Exporter via Fichier → « Export image » (CARTE_…png, 600 DPI) ou « Export RAW » (RAW_…png, projet modifiable). Toutes les cartes restent aussi dans 🗂️ Mes cartes."
   ],
   "reglages-params": [
    "PARAMÈTRES",
@@ -136,8 +136,8 @@
    ],
    [
     "ÉTAPE 6 / 10",
-    "Image locale",
-    "Cliquez sur Image locale dans la sidebar pour importer une illustration depuis votre ordinateur.",
+    "Illustration",
+    "Dans la rubrique Illustration, cliquez sur Image de l’ordinateur pour poser une illustration (ou collez une image avec Ctrl + V).",
     "Passer",
     "Suivant →"
    ],

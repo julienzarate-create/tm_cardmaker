@@ -24,7 +24,7 @@ function balName(l) {
 // Point 85 : un élément illisible ne bloque plus tout le calcul, il devient une ligne « ⚠️ élément non lu ».
 function balItems(l, ctx, opt) {
   try { return balItems0(l, ctx, opt); }
-  catch (e) { var nm = ""; try { nm = balName(l); } catch (e2) {} return [{ key: "other", qty: 0, label: "élément non lu" + (nm ? " (" + nm + ")" : ""), id: idOf(l) }]; }
+  catch (e) { var nm = ""; try { nm = balName(l); } catch (e2) { console.warn("[TM]", e2); } return [{ key: "other", qty: 0, label: "élément non lu" + (nm ? " (" + nm + ")" : ""), id: idOf(l) }]; }
 }
 // PV fixes du rond : chiffre (VPs/1…5) et signe « − » (VPs/VPnegative), hors encadré de prérequis.
 function fixedVPValue() {
@@ -39,12 +39,12 @@ function fixedVPValue() {
 function balItems0(l, ctx, opt) {
   opt = opt || {};
   var out = [], s = src(l), c = cat(l);
-  function push(key, q, label, id) { var it = { key: key, qty: q, label: label, id: id || idOf(l) }; if (key === "other") { try { it.nm = balName(l); } catch (e) {} } out.push(it); }
+  function push(key, q, label, id) { var it = { key: key, qty: q, label: label, id: id || idOf(l) }; if (key === "other") { try { it.nm = balName(l); } catch (e) { console.warn("[TM]", e); } } out.push(it); }
   if (l.type === "production") {
     members(l).map(L).forEach(function (m) {
       if (perItem(m) || isOrL(m)) return;
       var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? xQty(m) : nOf(m), neg = prodNeg(m), other = !!(m.obg || l.obg);
-      var lab = "production " + (PROD_OF[src(m)] || src(m));
+      var lab = "production " + prodDe(src(m));
       if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
       if (!k || !B_HAS("prod_" + k)) { push("other", 0, lab, idOf(m)); return; }
       push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + (m._sm && m._sm.x ? xLab(m) + xSuffix() : n), idOf(m));
@@ -162,7 +162,7 @@ E.balanceInput = function () {
         // Session 7, point 246 : « 1 PV par production de plantes » : curseur = nombre de productions en fin de partie.
         var vm = members(vpI).map(L)[0], kk = vm ? nOf(vm) : 1;
         if (vm) r.vpPer = { per: [vm], perUnit: vpForSigned() / kk * B_VAL("vp"), label: vpSentence(),
-          unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + (PROD_OF[src(vm)] || src(vm)),
+          unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + prodDe(src(vm)),
           count: Math.max(1, Math.round(4 / kk * 2) / 2), why: "estimation : 4 productions en fin de partie" + (kk > 1 ? ", par groupe de " + kk : "") };
       } else if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
       else r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence() };
@@ -207,7 +207,7 @@ E.balanceInput = function () {
       perGroups(l, row).groups.forEach(function (g) {
         var tg = g.tg, per = g.per;
         if (!tg.length) return;
-        scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + (PROD_OF[src(m)] || src(m)) + " de " + nOf(m), id: idOf(m) }; }),
+        scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + prodDe(src(m)) + " de " + nOf(m), id: idOf(m) }; }),
           per: tg, label: "production" + perPhrase(tg) });
         l._balSkip = (l._balSkip || []).concat(per.map(idOf));
       });
@@ -275,7 +275,7 @@ E.balanceInput = function () {
     var gain = 0, lbl = [], keys = [];
     if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; keys = keys.concat(ba.keys); lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }
     effs.forEach(function (e) { gain += e.g; keys = keys.concat(e.keys); lbl.push("effet : " + e.label); });
-    var T = 4; try { T = window.TMBalance.bareme().TARGET.uses[0]; } catch (e) {}
+    var T = 4; try { T = window.TMBalance.bareme().TARGET.uses[0]; } catch (e) { console.warn("[TM]", e); }
     // Lot B : l'effet ou l'action d'une corporation (ou d'un Prélude) sert dès la 1re génération : 8 utilisations conseillées.
     if (!vertical()) T = HZ_USES;
     r.engine = { kind: acts.length ? "action" : "effect", label: lbl.join(" ; "), gain: Math.round(gain * 100) / 100, uses: T, confident: true, reasoning: "", keys: keys.filter(function (k) { return k && k !== "other"; }) };
@@ -339,7 +339,7 @@ E.findKeyLayer = function (key) {
   var body = hit.filter(function (l) { return !l._inReq && !l._inVP; });
   return (body[0] || hit[0]) ? idOf(body[0] || hit[0]) : null;
 };
-function afterChange() { try { relayoutAuto(); } catch (e) {} try { E.refreshTexts(); fixDescription(); } catch (e) {} drawProject(); saveToHistory(); }
+function afterChange() { try { relayoutAuto(); } catch (e) { console.warn("[TM]", e); } try { E.refreshTexts(); fixDescription(); } catch (e) { console.warn("[TM]", e); } drawProject(); saveToHistory(); }
 E.removeForBalance = function (id) { var l = L(id); if (!l) return false; var bx = boxOf(l); removeLayer(id); deselectAll(); if (bx) { arrangeProd(bx); if (bx._inReq) arrangeReq(); } afterChange(); return true; };
 // Remplacer : on retire l'icône et on dépose la nouvelle au même endroit (même placement automatique qu'un glisser-déposer).
 E.replaceForBalance = function (id, key) {
@@ -392,7 +392,7 @@ E.cardTexts = function () {
   if (DESC_PLACEHOLDERS.indexOf(desc) >= 0) desc = "";
   var eff = effectTexts().map(function (t) { return String(t.data || "").trim(); }).filter(function (d) { return d && EFFECT_PLACEHOLDERS.indexOf(d) < 0 && knownTexts("effect_action").indexOf(d) < 0; });
   var tags = ids().map(L).filter(function (l) { return l && cat(l) === "tags" && !l._inReq && !l._inVP && inTagZone(l.x + l.width / 2, l.y + l.height / 2); }).map(function (l) { return tagName(src(l)); });
-  var auto = ""; try { auto = E.generateDescription(); } catch (e) {}
+  var auto = ""; try { auto = E.generateDescription(); } catch (e) { console.warn("[TM]", e); }
   return { title: real(ro.title, "card_name"), flavor: real(ro.flavor, "flavor"), description: desc || auto, effects: eff, tags: tags,
     cost: ro.cost ? String(L(ro.cost).data || "").trim() : "", template: E.templateName(), kind: balKind(), titleId: ro.title || null, flavorId: ro.flavor || null };
 };
@@ -435,7 +435,7 @@ function setAuto(t2, txt) { if (!txt || t2.data === txt) return false; t2.data =
 // Marque non enregistrée (propriété non énumérable : absente des sauvegardes).
 var TOP_PLACED = {
   has: function (l) { return !!(l && l.__topPlaced); },
-  add: function (l) { try { Object.defineProperty(l, "__topPlaced", { value: true, enumerable: false, configurable: true }); } catch (e) {} }
+  add: function (l) { try { Object.defineProperty(l, "__topPlaced", { value: true, enumerable: false, configurable: true }); } catch (e) { console.warn("[TM]", e); } }
 };
 function effectTexts() {
   if (!vertical()) return hzPanelTexts();

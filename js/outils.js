@@ -60,10 +60,10 @@ var TMCost = {
   noter: function (genre, usd, n) {
     if (!(usd >= 0)) return;
     var l = TMCost.liste(); l.unshift({ t: Date.now(), k: TMCost.NOMS[genre] ? genre : 'autre', usd: usd, n: n || 1 });
-    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e) {}
+    try { localStorage.setItem(TMCost.LS, JSON.stringify(l.slice(0, TMCost.MAX))); } catch (e) { console.warn("[TM]", e); }
+    try { document.dispatchEvent(new CustomEvent('tm-depense')); } catch (e) { console.warn("[TM]", e); }
   },
-  vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) {} },
+  vider: function () { try { localStorage.removeItem(TMCost.LS); } catch (e) { console.warn("[TM]", e); } },
   // Coût moyen d'un clic sur ce bouton (les 10 derniers), sinon l'estimation par défaut.
   moyenne: function (genre) {
     var l = TMCost.liste().filter(function (e) { return e.k === genre; }).slice(0, 10);
@@ -91,3 +91,38 @@ TMCost.majBoutons = function () {
 };
 document.addEventListener('tm-depense', TMCost.majBoutons);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TMCost.majBoutons); else TMCost.majBoutons();
+
+// ---------- Fenêtres du site à la place des fenêtres grises du navigateur (alert, confirm, prompt) ----------
+// TMDialogue.alerte(texte) ; TMDialogue.confirmer(texte, { oui, non }) → promesse de true / false ;
+// TMDialogue.demander(texte, valeurParDefaut) → promesse du texte tapé (null si Annuler).
+var TMDialogue = (function () {
+  var _dlgN = 0;
+  function fenetre(titre, texte, champ, boutons) {
+    return new Promise(function (ok) {
+      var o = document.createElement('div'); o.className = 'overlay tm-dialogue';
+      var h = '<div class="modal" style="width:min(480px,94vw)"><h3>' + esc(titre) + '</h3><p style="white-space:pre-line">' + esc(texte) + '</p>' +
+        (champ ? '<input type="text" class="tm-dlg-champ" autocomplete="off" spellcheck="false">' : '') + '<div class="mact">';
+      boutons.forEach(function (b, i) { h += '<button type="button" class="btn ' + (b.principal ? 'btn-p' : 'btn-g') + '" data-i="' + i + '">' + esc(b.texte) + '</button>'; });
+      o.innerHTML = h + '</div></div>';
+      var fini = false;
+      function fin(v) { if (fini) return; fini = true; o.remove(); ok(v); }
+      // Fermeture par la croix, le fond ou Échap (js/interface/fenetres.js) = dernier bouton (Annuler).
+      var dernier = boutons[boutons.length - 1];
+      var fermer = document.createElement('button'); fermer.type = 'button'; fermer.id = 'tm-dlg-' + (++_dlgN) + '-close'; fermer.style.display = 'none';
+      fermer.onclick = function () { fin(dernier.valeur === 'champ' ? null : dernier.valeur); };
+      o.querySelector('.mact').appendChild(fermer);
+      o.querySelectorAll('[data-i]').forEach(function (b) {
+        b.onclick = function () { var x = boutons[+b.getAttribute('data-i')]; fin(x.valeur === 'champ' ? o.querySelector('.tm-dlg-champ').value : x.valeur); };
+      });
+      document.body.appendChild(o);
+      var c = o.querySelector('.tm-dlg-champ');
+      if (c) { c.value = champ.valeur || ''; c.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') fin(c.value); if (e.key === 'Escape') fin(null); }); setTimeout(function () { c.focus(); c.select(); }, 30); }
+      else { var p = o.querySelector('.btn-p'); if (p) setTimeout(function () { p.focus(); }, 30); }
+    });
+  }
+  return {
+    alerte: function (texte, titre) { return fenetre(titre || 'Information', texte, null, [{ texte: 'OK', principal: true, valeur: true }]); },
+    confirmer: function (texte, o) { o = o || {}; return fenetre(o.titre || 'Confirmation', texte, null, [{ texte: o.oui || 'Continuer', principal: true, valeur: true }, { texte: o.non || 'Annuler', valeur: false }]); },
+    demander: function (texte, valeur, titre) { return fenetre(titre || 'À remplir', texte, { valeur: valeur }, [{ texte: 'Valider', principal: true, valeur: 'champ' }, { texte: 'Annuler', valeur: null }]); }
+  };
+})();

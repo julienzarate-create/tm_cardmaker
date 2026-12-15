@@ -6,7 +6,7 @@ function addUserFile(th) {
   if (!th.value) return;
   try {
     var file = th.files[0];
-    if (file.type && file.type.indexOf("image") === -1) { alert(t("alert_not_image")); return; }
+    if (file.type && file.type.indexOf("image") === -1) { TMDialogue.alerte(t("alert_not_image")); return; }
     mostRecentFile = file;
     var reader = new FileReader();
     reader.addEventListener("load", function() {
@@ -18,7 +18,7 @@ function addUserFile(th) {
     reader.readAsDataURL(file);
   } catch(e) {
     projectLoad = false;
-    alert(t("alert_load_error"));
+    TMDialogue.alerte(t("alert_load_error"));
   }
   th.value = "";
 }
@@ -42,8 +42,9 @@ function getImageFromUrl(url, callback) {
   img.src = url;
 }
 
+var _projetDejaVide = false;
 function loadInitialProject(url) {
-  projectLoad = true;
+  projectLoad = true; _projetDejaVide = true;
   try {
     getImageFromUrl(url, function(blobImage) {
       var reader = new FileReader();
@@ -57,7 +58,7 @@ function loadInitialProject(url) {
     });
   } catch(e) {
     projectLoad = false;
-    alert(t("alert_project_error") + e);
+    TMDialogue.alerte(t("alert_project_error") + e);
   }
 }
 
@@ -92,6 +93,9 @@ function userImageLoaded() {
             localCanvases.push(cvs);
           }
           var newLayers = JSON.parse(layerStr);
+          // Le fichier est bien un projet : nouvelle carte (l'ancienne reste dans « 🗂️ Mes cartes »).
+          if (!_projetDejaVide) { resetProject(false); if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard(); }
+          _projetDejaVide = false;
           // Détecter si c'est un fichier de notre fork (sentinelle _jz en tête)
           var _isNativeFork = (newLayers.length && newLayers[0]._jz);
           // Point 156 : série et numéro gardés tels quels (ou lus dans le nom du fichier pour un RAW plus ancien).
@@ -101,6 +105,7 @@ function userImageLoaded() {
             if (newLayers[0] && newLayers[0].type === "base" && aLayers["dragdropdiv0"]) {
               var base = aLayers["dragdropdiv0"];
               base.width = newLayers[0].width; base.height = newLayers[0].height; base.color = newLayers[0].color;
+              if (newLayers[0]._tplVerrou) base._tplVerrou = true; else delete base._tplVerrou;   // audit G1 : cadenas du modèle
               newLayers.shift(); jj = 0; if (!newLayers.length) break;
             }
             if ((newLayers[jj].type === "userFile") || (newLayers[jj].type === "embedded")) {
@@ -110,6 +115,7 @@ function userImageLoaded() {
             }
           }
           loadFrom(newLayers, false, _isNativeFork ? "natif" : undefined);
+          if (window.TMCartes) TMCartes.commencee();
           projectLoad = false;
           setTimeout(drawProject, 100);
         } catch(err) {
@@ -202,7 +208,7 @@ function webImageReloaded(th) {
   userImageList.push(th);
   for (var l in aLayers) {
     // Lot B : les images du site (fond et logo d'une corporation) sont gardées avec leur chemin relatif.
-    var _fn = aLayers[l].filename; try { _fn = new URL(_fn, location.href).href; } catch (e) {}
+    var _fn = aLayers[l].filename; try { _fn = new URL(_fn, location.href).href; } catch (e) { console.warn("[TM]", e); }
     if (aLayers[l].type === "webFile" && (aLayers[l].filename === th.src || _fn === th.src) && aLayers[l].iNum === -1) {
       aLayers[l].iNum = iNum;
     }
@@ -230,7 +236,7 @@ function showSavedFonts() {
 }
 function forgetSavedFonts() { lsSet("tm_polices", "[]"); showSavedFonts(); }
 window.addEventListener("load", function () {
-  savedFonts().forEach(function (u) { if (!fontList[fontNameOf(u)]) { try { loadFont(u); } catch (e) {} } });
+  savedFonts().forEach(function (u) { if (!fontList[fontNameOf(u)]) { try { loadFont(u); } catch (e) { console.warn("[TM]", e); } } });
   showSavedFonts();
 });
 

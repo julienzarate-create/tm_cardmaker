@@ -212,6 +212,7 @@ function startTemplate(name) {
   var baseH = isHorizontal ? 826 : 1126;
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:baseH, width:baseW, params:"color"});
   if (window.TMNum) TMNum.nouvelleCarte();   // point 156 : numéro suivant de la série
+  if (window.TMCartes) TMCartes.nouvelle();   // 🗂️ Mes cartes : l'ancienne carte reste gardée, celle-ci est nouvelle
   loadFrom(megaTemplates[name].layers, false, "modele");
   applyCanvasZoom();
   if (window._restoreLayout) window._restoreLayout();
@@ -221,6 +222,7 @@ function startTemplate(name) {
   if (window.TMErgo) TMErgo.afterStart(name);
   if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
   saveToHistory();
+  if (window.TMCartes) TMCartes.apresNouvelleCarte();   // carte d'une série : son icône d'extension
 }
 
 function startLoad() { hideStart(); clickLoadNewProject(); }
@@ -337,11 +339,20 @@ function createTextbox(txt) {
   toAdd.id = "layername" + ddcount;
   toAdd.maxLength = 40;
   toAdd.size = 15;
-  toAdd.value = txt;
+  toAdd.value = nomLisible(txt);
   toAdd.onchange = function() { updateLayerName(this); };
   return toAdd;
 }
 
+// Audit C2 : noms techniques des textes du modèle remplacés par un nom lisible dans la liste des calques.
+function nomLisible(txt) {
+  var m = /^Texte?:\s*(.*)$/.exec(String(txt || "")); if (!m) return txt;
+  var d = m[1];
+  if (/^P R E L U D E/.test(d)) return "Bandeau Prélude";
+  if (/^C O R P/.test(d)) return "Bandeau Corporation";
+  if (/^(F A N|FAN MADE)/.test(d)) return "Mention Fan made";
+  return "Texte : " + d;
+}
 function createLockIcon(layer) {
   var lk = document.createElement("span");
   lk.className = "layer-lock";
@@ -368,6 +379,7 @@ function updateLayerName(th) {
 function deleteButton() {
   var toAdd = document.createElement("button");
   toAdd.innerHTML = "X";
+  toAdd.className = "layer-del"; toAdd.title = "Supprimer ce calque";
   toAdd.style.float = "right";
   toAdd.onclick = function(e) { deleteListItem(e, this); };
   return toAdd;

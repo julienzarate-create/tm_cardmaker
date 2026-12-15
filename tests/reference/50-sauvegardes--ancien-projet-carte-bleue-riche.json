@@ -446,6 +446,7 @@
        }
       ],
       "_nNeg": 1,
+      "_prodAncien": true,
       "_px": 268,
       "_py": 843,
       "_sid": "pbmxj3ei48ks5m",
@@ -879,7 +880,8 @@
   },
   "numero": {
    "caseDuNumero": "",
-   "nomDeFichier": "Card_FourmiliereGeante"
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_FourmiliereGeante"
   },
   "ouvert": {
    "calques": [
@@ -1326,6 +1328,7 @@
        }
       ],
       "_nNeg": 1,
+      "_prodAncien": true,
       "_px": 268,
       "_py": 843,
       "_sid": "pbmxj3ei48ks5m",

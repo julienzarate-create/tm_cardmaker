@@ -1,0 +1,26 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "cartesGardees": 1,
+   "code": "D4",
+   "imagesSurLaCarte": 1,
+   "pastilles": {
+    "ambiance": false,
+    "description": true,
+    "equilibrage": false,
+    "illustration": true,
+    "image": false,
+    "raw": false,
+    "titre": true
+   },
+   "titre": "FORÊT DE BRUME"
+  },
+  "double": {
+   "caseDuNumero": "D05",
+   "images": 0,
+   "nomImage": "CARTE_D05_SansTitre",
+   "nomRaw": "RAW_D05_SansTitre"
+  }
+ }
+}

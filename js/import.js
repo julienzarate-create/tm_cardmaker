@@ -63,7 +63,7 @@ function frFix(t) {
 }
 var NAME_INDEX = {};
 Object.keys(DATA.names).forEach(function (k) { NAME_INDEX[norm(k)] = DATA.names[k]; });
-function fmtUsd(v) { return v < 0.1 ? v.toFixed(3) + ' $' : v.toFixed(2) + ' $'; }
+function fmtUsd(v) { return TMCost.format(v); }   // audit C3 : toujours avec une virgule (0,020 $)
 
 // ---------- Schéma de la fiche de contenu (commun avec le générateur) ----------
 function nullable(s) { return { anyOf: [s, { type: 'null' }] }; }
@@ -192,7 +192,7 @@ function basePromptLines() {
 
 // ---------- Statistiques de coût ----------
 function getStats() {
-  try { var s = JSON.parse(lsGet(LS_STATS) || 'null'); if (s && typeof s.count === 'number') return s; } catch (e) {}
+  try { var s = JSON.parse(lsGet(LS_STATS) || 'null'); if (s && typeof s.count === 'number') return s; } catch (e) { console.warn("[TM]", e); }
   return { count: 0, usd: 0 };
 }
 function addStats(usd) { var s = getStats(); s.count += 1; s.usd += usd; lsSet(LS_STATS, JSON.stringify(s)); }
@@ -787,11 +787,8 @@ function smallPng(canvas, maxSide) {
 }
 
 function createCard(f) {
-  var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
-  if (hasProject && !confirm('La carte en cours sera remplacée par la carte importée. Continuer ?')) {
-    showStep('pick'); status('Import annulé : ta carte en cours est gardée.');
-    return Promise.resolve(null);
-  }
+  // La carte en cours n'est plus perdue : elle reste dans « 🗂️ Mes cartes » (plus de question).
+  if (window.TMCartes) TMCartes.enregistrer();
   var fontsReady = (document.fonts && document.fonts.load)
     ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (x) { return document.fonts.load(x).catch(function () {}); }))
     : Promise.resolve();
@@ -801,7 +798,7 @@ function finishCreate(f) {
   var report = [], unknown = [];
   st.importId = 'imp-' + Date.now();
   function run() {
-    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
+    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) { console.warn("[TM]", e); } }
     var rows = [];
     report = TMGenBuild.build(f, { import: true, onRow: function (row, a, b) { rows.push({ row: row, a: a, b: b }); } }) || [];
     placeRows(rows, f);
@@ -819,6 +816,7 @@ function finishCreate(f) {
     drawProject();
     undoHistory = []; undoIndex = -1; saveToHistory();
     if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
+    if (window.TMCartes) TMCartes.commencee();
   }
   try { if (window.TMJournal) TMJournal.silence(run); else run(); }
   catch (err) { console.error(err); report.push('Erreur inattendue : ' + (err && err.message || err)); }
@@ -989,7 +987,7 @@ function renderEcarts() {
     else if (a === 'ok') applyEcart(k);
     else if (a === 'no') ecarts.splice(k, 1);
     else if (a === 'close') ecarts = [];
-    if (a !== 'no' && a !== 'close') { try { drawProject(); saveToHistory(); } catch (e2) {} }
+    if (a !== 'no' && a !== 'close') { try { drawProject(); saveToHistory(); } catch (e2) { console.warn("[TM]", e2); } }
     renderEcarts();
   };
 }
@@ -997,7 +995,7 @@ function renderEcarts() {
 // ---------- Câblage ----------
 function init() {
   // Charge la police des titres pour mesurer correctement les textes ajustés.
-  try { if (document.fonts && document.fonts.load) document.fonts.load('40px Prototype'); } catch (e) {}
+  try { if (document.fonts && document.fonts.load) document.fonts.load('40px Prototype'); } catch (e) { console.warn("[TM]", e); }
   document.querySelectorAll('.imp-open').forEach(function (b) {
     b.addEventListener('click', function (ev) { ev.preventDefault(); openImport(); });
     // Session 4, point 130 : une image glissée depuis l'explorateur sur le bouton ouvre l'import avec cette image.

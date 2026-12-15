@@ -130,14 +130,14 @@ function drawProject() {
     }
   }
   // Point 156 : numéro de la carte dans la petite case en haut à droite de la zone de texte grise.
-  if (window.TMNum) { try { TMNum.dessiner(ctx); } catch (e) {} }
+  if (window.TMNum) { try { TMNum.dessiner(ctx); } catch (e) { console.warn("[TM]", e); } }
   // FIX : autoSave seulement quand le drag est terminé (pas pendant)
   if (!layerToDrag) autoSave(imagesForSaving);
 
   // Session 3, points 87-88 : zones en pointillés (éditeur seulement, jamais dans l'image exportée).
-  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawZones) { try { TMErgo.drawZones(ctx); } catch (e) {} }
+  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawZones) { try { TMErgo.drawZones(ctx); } catch (e) { console.warn("[TM]", e); } }
   // Points 128 et 138 : pastille dpi de l'illustration, zone du dessin allumée pendant le glisser d'une image.
-  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawArtInfo) { try { TMErgo.drawArtInfo(ctx); } catch (e) {} }
+  if (!window.TM_CLEAN && window.TMErgo && TMErgo.drawArtInfo) { try { TMErgo.drawArtInfo(ctx); } catch (e) { console.warn("[TM]", e); } }
   // Dessiner le contour de sélection sur l'élément sélectionné
   if (!window.TM_CLEAN && selectedLayerId && aLayers[selectedLayerId]) {
     var selLayer = aLayers[selectedLayerId];
@@ -241,7 +241,7 @@ function drawProject() {
   }
   if (window.TMErgo && !window.TM_CLEAN) TMErgo.drawLasso(ctx);
   // Refonte de l'import (point 8) : icônes inconnues entourées d'un cadre rouge clignotant (jamais dans l'export).
-  if (window.TMImport && TMImport.drawMarks && !window.TM_CLEAN) { try { TMImport.drawMarks(ctx); } catch (e) {} }
+  if (window.TMImport && TMImport.drawMarks && !window.TM_CLEAN) { try { TMImport.drawMarks(ctx); } catch (e) { console.warn("[TM]", e); } }
 }
 
 // Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).

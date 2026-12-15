@@ -54,7 +54,8 @@ function natRatio(l) {
   var s = src(l);
   // Session 6, point 215 : seulement les PARAMÈTRES globaux (le badge Vénus, rond, porte le même nom « venus »).
   if (cat(l) === "globalparameters" && s === "temperature") return 42 / 141;
-  if (cat(l) === "globalparameters" && s === "venus") return 220 / 123;   // proportions de l'image (point 18)
+  // Audit F1 : Vénus au rapport 1,5 du jeu officiel (l'image, plus large, est resserrée) ; anciennes cartes : 220 / 123.
+  if (cat(l) === "globalparameters" && s === "venus") return l._venusLarge ? 220 / 123 : VENUS_W / 123;
   var b = bl(l), o = b && b.obj;
   if (o && o.naturalWidth && o.naturalHeight) return (l._ar = o.naturalWidth / o.naturalHeight);
   // Image pas encore chargée (première utilisation de l'icône) : proportions mémorisées, sinon carrée.
@@ -552,6 +553,19 @@ function prodH(box) {
   return box._H || BODY_H;   // même taille qu'une icône posée à côté (cartes officielles)
 }
 E.arrangeProd = arrangeProd;
+// Audit F3 (15 décembre) : dans une boîte de production, chaque icône garde son rapport de taille avec une ressource,
+// comme hors de la boîte (carte × 1,33, température × 1,54, NT × 1,34…) au lieu d'être forcée à la hauteur de la ligne.
+// Les boîtes des cartes enregistrées avant ce changement (box._prodAncien, mis à l'ouverture) gardent l'ancien rangement.
+function prodHF(l, base) {
+  var c = cat(l);
+  if (c === "tiles") return PROD_TILE_IN;
+  if (src(l) === "generation") return 0.8;
+  // Seules les icônes plus hautes qu'une ressource changent (carte, NT, paramètres globaux) ; M€, acier, plantes… gardent la hauteur de ligne.
+  if (!(c === "globalparameters" || (c === "resources" && (src(l) === "card" || src(l) === "TR")))) return base;
+  var o = typeof officialSize === "function" ? officialSize(l) : null;
+  if (!o || !o.h) return base;
+  return Math.max(0.6, Math.min(1.6, base * o.h / 92));   // 92 = hauteur officielle d'une ressource
+}
 function arrangeProd(box) {
   if (!box || box.type !== "production") return;
   var mem = members(box).map(L).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
@@ -584,7 +598,7 @@ function arrangeProd(box) {
       function tail(a, per, tg) {
         if (!per.length && tg.length && prodSign(tg[0])) a.push({ k: "sign", s: prodSign(tg[0]), w: H * SIGN_F });
         a.push({ k: "slash", w: H * SLASH_AR });
-        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; a.push(item(l, src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_IN : 0.92)); });
+        tg.forEach(function (l) { if (l._sm) l._sm.ov = true; a.push(item(l, box._prodAncien ? (src(l) === "generation" ? 0.8 : cat(l) === "tiles" ? PROD_TILE_IN : 0.92) : prodHF(l, 0.92))); });
       }
       var fixedAll = pg.fixed.concat(ors).sort(function (a, b) { return (a._sm.o || 0) - (b._sm.o || 0); });
       var lineGroups = pg.groups.filter(function (g) { return g.ln !== null; }), leg = pg.groups.filter(function (g) { return g.ln === null; })[0];
@@ -596,13 +610,13 @@ function arrangeProd(box) {
         var a = []; a._row = rowKey; a._ln = k;
         var g = lineGroups.filter(function (q) { return q.ln === k; })[0];
         var its = g ? g.per : fixedAll.filter(function (l) { return (l._sm && l._sm.ln || 0) === k; });
-        its.forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_IN : 1); });
+        its.forEach(function (l) { put(a, l, cat(l) === "tiles" ? PROD_TILE_IN : box._prodAncien ? 1 : prodHF(l, 1)); });
         if (g) { a._pl = true; tail(a, g.per, g.tg); }
         out.push(a);
       });
       if (leg) {
         var b2 = []; b2._row = rowKey; b2._per = true;
-        leg.per.forEach(function (l) { put(b2, l, 1); });
+        leg.per.forEach(function (l) { put(b2, l, box._prodAncien ? 1 : prodHF(l, 1)); });
         tail(b2, leg.per, leg.tg);
         out.push(b2);
       }
@@ -624,7 +638,11 @@ function arrangeProd(box) {
     var col = lines.some(function (ln) { return ln.lead; }) ? H * SIGN_F + H * 0.16 : 0;
     var W = 0; lines.forEach(function (ln) { ln.ind = ln.lead ? 0 : col; W = Math.max(W, ln.w + ln.ind); });
     // Point 8 : une tuile (1,55 × une ressource) déborde dans la marge de la boîte ; entre deux lignes, on lui laisse la place.
-    var y = 0; lines.forEach(function (ln, i) { if (i) y += H * 0.22 + 2 * obgPad + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H); ln.cy = y + H / 2; y += H; });
+    // Audit F3 : une icône plus haute qu'une ressource (carte, température) agrandit la boîte au lieu d'en déborder.
+    var bord = box._prodAncien || !lines.length ? 0 : 1;
+    var y = bord ? Math.max(0, lines[0].ov - PROD_PADY * H) : 0;
+    lines.forEach(function (ln, i) { if (i) y += H * 0.22 + 2 * obgPad + Math.max(0, lines[i - 1].ov - PROD_PADY * H) + Math.max(0, ln.ov - PROD_PADY * H); ln.cy = y + H / 2; y += H; });
+    if (bord) y += Math.max(0, lines[lines.length - 1].ov - PROD_PADY * H);
     return { lines: lines, W: W, Hc: lines.length ? y : 0, H: H };
   }
   var H = prodH(box), lay = build(H);
@@ -906,6 +924,7 @@ E.dragHover = function (x, y, idx) {
   E.hover = nh; drawProject();
 };
 function drawHover(ctx) {
+  if (typeof drawInsertion === "function") drawInsertion(ctx);   // audit G2 (js/ergo/insertion.js)
   var pt = E.hover;
   if (!pt && typeof layerToDrag !== "undefined" && layerToDrag && !resizeHandle && canSmart(layerToDrag) && $("cmcanvas").classList.contains("dragging")) {
     pt = { x: layerToDrag.x + layerToDrag.width / 2, y: layerToDrag.y + layerToDrag.height / 2 };
@@ -923,7 +942,7 @@ function drawHover(ctx) {
     if (tl.kind === "line") {
       var lh = tl.h * 1.1;
       ctx.fillStyle = "rgba(40,170,60,0.30)"; ctx.fillRect(b.x, tl.cy - lh / 2, b.width, lh);
-      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tl.bx, tl.cy - lh / 2); ctx.lineTo(tl.bx, tl.cy + lh / 2); ctx.stroke();
+      ctx.strokeStyle = "#E8A838"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(tl.bx, tl.cy - lh / 2); ctx.lineTo(tl.bx, tl.cy + lh / 2); ctx.stroke();   // barre dorée (audit G2)
       ctx.fillStyle = "#ffffff"; ctx.fillText("Ajouter sur cette ligne", b.x + b.width / 2, tl.cy - lh / 2 - 10);
     } else {
       ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.setLineDash([8, 5]);
@@ -1108,7 +1127,7 @@ E.toggleAst = function (id) {
   E.refreshTexts(); fixDescription();
   deselectAll(); selectId(aid);
   drawProject(); saveToHistory();
-  try { updateAstMenu(); } catch (e) {}
+  try { updateAstMenu(); } catch (e) { console.warn("[TM]", e); }
 };
 function costStepper(id, l) {
   // Session 3, point 97 : juste deux flèches de part et d'autre de l'hexagone du prix (le chiffre change dans l'hexagone).
@@ -1116,7 +1135,7 @@ function costStepper(id, l) {
   var key = "cost|" + id;
   if (el._key !== key) {
     el._key = key; el.innerHTML = ""; el._subFor = id;
-    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var t0 = String(L(id).data || "").trim(), c0 = /^x$/i.test(t0) ? "X" : (parseInt(t0, 10) || 0); E.applyCost(E.costStep(c0, d)); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) {} }); el.appendChild(x); }
+    function b(t, title, d) { var x = document.createElement("button"); x.type = "button"; x.textContent = t; x.title = title; x.addEventListener("click", function (e) { e.stopPropagation(); var t0 = String(L(id).data || "").trim(), c0 = /^x$/i.test(t0) ? "X" : (parseInt(t0, 10) || 0); E.applyCost(E.costStep(c0, d)); E.updateStepper(); try { window.TMAssist && TMAssist.tick(); } catch (e2) { console.warn("[TM]", e2); } }); el.appendChild(x); }
     b("◀", "Prix plus bas (−1 M€ ; après 0 : coût variable X)", -1);
     var gap = document.createElement("span"); gap.className = "sm-costgap"; el.appendChild(gap);
     b("▶", "Prix plus haut (+1 M€)", 1);
@@ -1155,7 +1174,7 @@ function astBtnOk(l) {
   return canSmart(l);
 }
 E.updateStepper = function () {
-  try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) {}
+  try { updateAstMenu(); updateSidebarForTemplate(); } catch (e) { console.warn("[TM]", e); }
   var el = $("sm-stepper"), id = selectedLayerId, l = id ? L(id) : null;
   var dragging = $("cmcanvas") && $("cmcanvas").classList.contains("dragging");
   // Session 3, point 86 : clic sur le prix de la carte -> ◀ prix ▶.

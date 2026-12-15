@@ -263,7 +263,7 @@
       if (t.w >= 56 && t.h >= 56 && typeof drawProduction === 'function' && estBoite(R, t)) boites.push(t); else restes.push(t);
     });
     var fond2 = toile(W, B.h), f2 = fond2.getContext('2d'); f2.drawImage(R.fond, 0, 0);
-    boites.forEach(function (b) { try { drawProduction(f2, { x: b.x, y: b.y, width: b.w, height: b.h }); } catch (e) {} });
+    boites.forEach(function (b) { try { drawProduction(f2, { x: b.x, y: b.y, width: b.w, height: b.h }); } catch (e) { console.warn("[TM]", e); } });
     var F2 = px(fond2), dansBoites = [];
     boites.forEach(function (b, k) {
       var Mb = masque(D, F2, W, b.x + 3, b.y + 3, b.x + b.w - 3, b.y + b.h - 3, 46);
@@ -519,7 +519,7 @@
   function lireFichier(f) {
     return octets(f).then(function (u8) {
       var txt = lireBloc(u8);
-      if (txt) { try { return { source: 'donnees', couches: JSON.parse(txt) }; } catch (e) {} }
+      if (txt) { try { return { source: 'donnees', couches: JSON.parse(txt) }; } catch (e) { console.warn("[TM]", e); } }
       return image(f).then(function (im) {
         if (im.width < 200 || im.height < 200) throw new Error('image trop petite pour être lue');
         return chargerPV().then(function () { return lire(im, f.name); }).then(function (reco) { _vu++; return { source: 'vue', reco: reco, couches: calques(reco) }; });

@@ -274,20 +274,20 @@ function _isEffectText(lyr) {
 }
 
 
+// La carte en cours n'est jamais perdue : elle reste dans « 🗂️ Mes cartes » (plus de question « Nouveau projet ? »).
 function clickNew() {
-  if (confirm(t("confirm_new"))) { resetProject(false); if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard(); }
+  resetProject(false); if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
 }
 
 function clickLoadNewProject() {
-  if (confirm(t("confirm_new"))) {
-    resetProject(false);
-    if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
-    clickLoadProject();
-  }
+  clickLoadProject();
 }
 
 var projectLoadFlag = false;
 function clickLoadProject() {
   projectLoad = true;
-  document.getElementById("fileselection").click();
+  var fs = document.getElementById("fileselection");
+  // Fenêtre de choix fermée sans fichier : le prochain fichier choisi redevient une image, pas un projet.
+  fs.addEventListener("cancel", function () { projectLoad = false; }, { once: true });
+  fs.click();
 }

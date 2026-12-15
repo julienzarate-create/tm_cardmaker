@@ -531,7 +531,6 @@ function lastLayerIdCore() { return "dragdropdiv" + (ddcount - 1); }
 function layerIdOf(layer) { for (var k in aLayers) if (aLayers[k] === layer) return k; return lastLayerIdCore(); }
 
 function addMegaTemplate() {
-  if (!confirm(t("confirm_new"))) return;
   if (this.id.slice(0,4) !== "mega") return;
   var mega = this.id.slice(4);
   if (!megaTemplates[mega]) return;
@@ -544,7 +543,7 @@ function addMegaTemplate() {
 // Point 69 (14 décembre) : bascule « MAJUSCULES / Normal » de chaque zone de texte. MAJUSCULES = affichage en majuscules
 // + gras + police du texte officiel (point 65) ; Normal = retour à la police et à la graisse d'avant.
 var CAPS_FONT = "RobotoCondensed";
-try { if (document.fonts && document.fonts.load) document.fonts.load("bold 27px " + CAPS_FONT).then(function () { try { if (Object.keys(aLayers).length) drawProject(); } catch (e) {} }); } catch (e) {}
+try { if (document.fonts && document.fonts.load) document.fonts.load("bold 27px " + CAPS_FONT).then(function () { try { if (Object.keys(aLayers).length) drawProject(); } catch (e) { console.warn("[TM]", e); } }); } catch (e) { console.warn("[TM]", e); }
 function setCaps(layer, on) {
   if (!layer || layer.type !== "text" || !!layer.caps === !!on) return;
   if (on) { layer._capsPrev = { font: layer.font, weight: layer.weight }; layer.caps = true; layer.font = CAPS_FONT; layer.weight = "bold"; }
@@ -560,7 +559,7 @@ function toggleCaps(btn) {
   var id = selectedLayerId, layer = id ? aLayers[id] : null; if (!layer || layer.type !== "text") return;
   setCaps(layer, !layer.caps);
   syncCapsBtn(layer);
-  if (window.TMErgo && TMErgo.refreshTexts) { try { TMErgo.refreshTexts(); } catch (e) {} }
+  if (window.TMErgo && TMErgo.refreshTexts) { try { TMErgo.refreshTexts(); } catch (e) { console.warn("[TM]", e); } }
   drawProject(); saveToHistory();
 }
 type2FuncList.text = addTextBox;
@@ -597,7 +596,7 @@ function addTextBox(th) {
 function focusContentField() {
   setTimeout(function () {
     var ta = document.getElementById("inputdata");
-    if (ta && ta.offsetParent !== null) { focusInLayerPanel(ta); try { ta.select(); } catch (e) {} }
+    if (ta && ta.offsetParent !== null) { focusInLayerPanel(ta); try { ta.select(); } catch (e) { console.warn("[TM]", e); } }
   }, 0);
 }
 // Point 57 (après PR 43) : la carte ne bouge JAMAIS. La colonne des calques défile seule : on y amène le champ sans

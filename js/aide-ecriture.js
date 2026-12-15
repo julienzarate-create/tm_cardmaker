@@ -260,9 +260,9 @@ function deepHtml() {
 }
 function wireDeep() {
   var go = $('as-deep'), see = $('as-deep-see'), stop = $('as-deep-cancel');
-  if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) {} lastSig = ''; tick(); };
-  if (see) see.onclick = function () { try { TB().show(); } catch (e) {} };
-  if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) {} };
+  if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) { console.warn("[TM]", e); } lastSig = ''; tick(); };
+  if (see) see.onclick = function () { try { TB().show(); } catch (e) { console.warn("[TM]", e); } };
+  if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) { console.warn("[TM]", e); } };
   var gg = $('as-gpt'), gs = $('as-gpt-see'), gc = $('as-gpt-cancel');
   if (gg) gg.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.lancer(); lastSig = ''; tick(); };
   if (gs) gs.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.montrer(); };
@@ -298,7 +298,7 @@ function wireGauge(r, c) {
     want = cost;
   }
   g.addEventListener('pointerdown', function (ev) {
-    ev.preventDefault(); bal.dragging = true; try { g.setPointerCapture(ev.pointerId); } catch (e) {} at(ev);
+    ev.preventDefault(); bal.dragging = true; try { g.setPointerCapture(ev.pointerId); } catch (e) { console.warn("[TM]", e); } at(ev);
     function mv(e2) { at(e2); }
     function up() {
       g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up);
@@ -373,7 +373,7 @@ function resetCard() {
   if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
   IMG.ideas = null; IMG.styles = null; IMG.items = [];
   lastSig = '';
-  try { if (tab === 'wri') renderWriting(); } catch (e) {}
+  try { if (tab === 'wri') renderWriting(); } catch (e) { console.warn("[TM]", e); }
 }
 var busy = {};
 function hist(kind, list) {
@@ -391,7 +391,7 @@ function situation(ct) {
   return { k: 'empty', txt: 'Carte vide : pose d’abord des icônes ou écris un titre.' };
 }
 // Place réelle du texte d'ambiance (plus étroite avec un rond de PV : session 3, point 93).
-function flavorBox() { var f = null; try { f = E.flavorInfo(); } catch (e) {} return f || { width: 600, font: 'italic bold 26px Pagella' }; }
+function flavorBox() { var f = null; try { f = E.flavorInfo(); } catch (e) { console.warn("[TM]", e); } return f || { width: 600, font: 'italic bold 26px Pagella' }; }
 function flavorLines(t) {
   var fb = flavorBox(), c = document.createElement('canvas').getContext('2d'); c.font = fb.font;
   var words = String(t).split(/\s+/), n = 1, line = '';
@@ -504,7 +504,7 @@ function armSilence() { clearTimeout(dic.silT); dic.silT = setTimeout(function (
 function stopDictation(msg) {
   dic.stop = true; clearTimeout(dic.silT);
   var r = recog; recog = null;
-  if (r) { try { r.stop(); } catch (e) {} }
+  if (r) { try { r.stop(); } catch (e) { console.warn("[TM]", e); } }
   var b = micBtn(); if (b) b.classList.remove('on');
   if (msg) wst(msg);
   dic.k = null; dic.say = null;
@@ -560,7 +560,7 @@ function placedArt() {
 // Fiche complète de la carte envoyée à Claude pour les titres, les textes d'ambiance et les idées d'images (points 174 et 179).
 function cardBrief(ct, kind) {
   var L = [], inp = null, kinds = {};
-  try { inp = E.balanceInput(); } catch (e) {}
+  try { inp = E.balanceInput(); } catch (e) { console.warn("[TM]", e); }
   Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id], b = l && l.type === 'block' && typeof blockList !== 'undefined' ? blockList[l.iNum] : null; if (b && GLOSS[b.src]) kinds[b.src] = 1; });
   L.push('FICHE COMPLÈTE DE LA CARTE (tout compte : haut, bas, badges, prérequis, prix, illustration).');
   L.push('Type : ' + (((TB() && TB().kindFr) || {})[ct.kind] || ct.kind) + (ct.cost ? ', coût ' + ct.cost + ' M€' : ''));
@@ -940,7 +940,7 @@ var SPIN = '<span class="as-spin"></span>';
 function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 : null; }
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
-function fmtUsd(v) { var sh = S(); return sh ? sh.fmtUsd(v) : '$' + v.toFixed(3); }
+function fmtUsd(v) { return TMCost.format(v); }   // audit C3
 // ---------- Lot B, point 62 : Créateur de logo (corporations) ----------
 // Points 84, 86, 87 et 93 : logo très fini sur FOND TRANSPARENT (PNG transparent demandé à OpenAI ; détourage
 // automatique seulement en secours), seul texte possible = le nom de la corporation, et à chaque série des univers
@@ -1503,14 +1503,14 @@ function keysSection() {
   host.insertBefore(sec, host.firstChild);
   $('key-save').onclick = function () {
     var sh = S(), c = $('key-claude').value.trim(), o = $('key-openai').value.trim(), cu = $('key-oai-custom').value.trim();
-    if (sh) { if (c) lsSet(sh.lsKey, c); else try { localStorage.removeItem(sh.lsKey); } catch (e) {} }
-    if (o) lsSet(LS_OAI, o); else try { localStorage.removeItem(LS_OAI); } catch (e) {}
+    if (sh) { if (c) lsSet(sh.lsKey, c); else try { localStorage.removeItem(sh.lsKey); } catch (e) { console.warn("[TM]", e); } }
+    if (o) lsSet(LS_OAI, o); else try { localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
     lsSet(LS_OAI_M, cu || $('key-oai-model').value); lsSet(LS_OAI_Q, $('key-oai-q').value);
     $('key-msg').textContent = '✅ Enregistré : clé Claude ' + (c ? 'présente' : 'absente') + ', clé OpenAI ' + (o ? 'présente' : 'absente') + '.';
     syncKeyFields(); if (tab === 'wri') renderWritingKeep();
   };
   $('key-forget').onclick = function () {
-    var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) {}
+    var sh = S(); try { if (sh) localStorage.removeItem(sh.lsKey); localStorage.removeItem(LS_OAI); } catch (e) { console.warn("[TM]", e); }
     fillKeys(); $('key-msg').textContent = 'Clés effacées de ce navigateur.'; syncKeyFields(); if (tab === 'wri') renderWritingKeep();
   };
   fillKeys();
@@ -1528,7 +1528,7 @@ function fillKeys() {
 // Les champs de clé des autres fenêtres (import, équilibrage, générateur) suivent.
 function syncKeyFields() { var sh = S(); ['imp-key', 'eq-key', 'gen-key'].forEach(function (id) { if ($(id) && sh) $(id).value = lsGet(sh.lsKey) || ''; }); }
 function openKeys() {
-  try { openSettings(); switchSettingsTab('params'); } catch (e) {}
+  try { openSettings(); switchSettingsTab('params'); } catch (e) { console.warn("[TM]", e); }
   fillKeys();
   var sec = $('keys-section'); if (sec) { sec.scrollIntoView({ block: 'start' }); var f = !$('key-claude').value ? $('key-claude') : $('key-openai'); f.focus(); }
 }
@@ -1572,5 +1572,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
-window.TMAssist = { img: IMG_API, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) {} return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+// 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
+function verdictCourant() {
+  try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
+  catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
+}
+window.TMAssist = { img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

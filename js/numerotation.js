@@ -3,7 +3,8 @@
 //    (dans la sauvegarde automatique et dans le fichier RAW, en tête : { _jz:1, v, serie, num }).
 //  - La petite case en haut à droite de la zone de texte grise affiche le numéro : série d'UNE lettre → « B07 »,
 //    série en MOT (ou vide) → « 001 ». Gris foncé #353535, police Prototype.
-//  - Nom des fichiers : Card + série + numéro + _ + titre en CamelCase sans accents (CardB07_VapeurDeSousCroute).
+//  - Nom des fichiers (audit D2) : CARTE_ (image) ou RAW_ (projet) + série et numéro + _ + titre en CamelCase sans accents
+//    (CARTE_B07_VapeurDeSousCroute, RAW_B07_VapeurDeSousCroute). Anciens noms (CardB07_…) toujours lus.
 //  - Numéro suivant proposé tout seul pour une nouvelle carte (+1), seulement si un fichier (RAW ou image) a été
 //    enregistré pour la carte en cours. Un RAW rouvert garde son numéro (ou le lit dans le nom du fichier) et ne
 //    touche pas au compteur.
@@ -12,7 +13,7 @@
   'use strict';
   function $(id) { return document.getElementById(id); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { console.warn("[TM]", e); } }
   function toast(m) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); }
 
   // ---------- Compteurs (mémoire du navigateur) ----------
@@ -56,15 +57,22 @@
     }).join('').slice(0, 80);
   }
   function titre() {
-    try { if (window.TMErgo && TMErgo.cardTexts) return TMErgo.cardTexts().title || ''; } catch (e) {}
+    try { if (window.TMErgo && TMErgo.cardTexts) return TMErgo.cardTexts().title || ''; } catch (e) { console.warn("[TM]", e); }
     return '';
   }
-  function nomFichier() {
-    var s = carte.serie, base = 'Card';
-    if (lettre(s)) base += s.toUpperCase(); else base += s;
-    base += numTexte(s, carte.num);
-    return base + '_' + (camel(titre()) || 'SansTitre');
+  // Audit D2 (15 décembre) : un seul dossier, deux préfixes. CARTE_B07_Titre.png = l'image à imprimer,
+  // RAW_B07_Titre.png = le projet modifiable. Triés par nom, les deux groupes se séparent tout seuls.
+  // Les anciens noms (CardB07_Titre.png) restent lus (depuisNom).
+  function codePour(serie, num) {
+    if (num === null || num === undefined || !isFinite(num)) return '';
+    return (lettre(serie) ? String(serie).toUpperCase() : (serie || '')) + numTexte(serie, num);
   }
+  function nomPour(genre, serie, num, t) {
+    var c = codePour(serie, num);
+    return (genre === 'RAW' ? 'RAW_' : 'CARTE_') + (c ? c + '_' : '') + (camel(t) || 'SansTitre');
+  }
+  // genre : 'CARTE' (image, par défaut) ou 'RAW' (projet).
+  function nomFichier(genre) { return nomPour(genre === 'RAW' ? 'RAW' : 'CARTE', carte.serie, carte.num, titre()); }
 
   // ---------- Nouvelle carte / carte ouverte ----------
   function nouvelleCarte() {
@@ -76,9 +84,10 @@
     else { carte.num = null; carte.auto = false; }
     majChamps();
   }
-  // Numéro lu dans un nom de fichier : CardB07_Titre, CardSouscroute001_Titre, Card007_Titre.
+  // Numéro lu dans un nom de fichier : CARTE_B07_Titre, RAW_B07_Titre, RAW_Souscroute001_Titre ; anciens noms
+  // CardB07_Titre, CardSouscroute001_Titre, Card007_Titre (et « (1) » ajouté par le navigateur).
   function depuisNom(nom) {
-    var m = /^Card([A-Za-z]*?)(\d{1,4})(?:_|\.|$)/.exec(String(nom || '').replace(/^.*[\\\/]/, ''));
+    var m = /^(?:Card|CARTE_|RAW_)([A-Za-z]*?)(\d{1,4})(?:_|\.|\s|$)/.exec(String(nom || '').replace(/^.*[\\\/]/, ''));
     if (!m) return null;
     return { serie: m[1], num: parseInt(m[2], 10) };
   }
@@ -121,10 +130,15 @@
     if (n && document.activeElement !== n) n.value = carte.num === null ? '' : String(carte.num);
     if (n) n.readOnly = verrou;
     if (v) { v.textContent = verrou ? '🔒' : '🔓'; v.title = verrou ? 'Numéro verrouillé (proposé tout seul). Clic : le modifier à la main.' : 'Numéro modifiable. Clic : le verrouiller.'; }
-    if (a) a.textContent = carte.num === null ? 'Fichier : ' + nomFichier() + '.png' : 'Case : ' + caseTexte() + ' · fichier : ' + nomFichier() + '.png';
+    if (a) a.textContent = carte.num === null ? 'Pas de numéro sur la carte (série vide).' : 'Case sur la carte : ' + caseTexte();
+    // Audit D9 : le nom exact du fichier juste à côté de chaque bouton d'export.
+    var nr = $('nom-export-raw'), ni = $('nom-export-image'), nd = $('nom-export-deux');
+    if (nr) nr.textContent = nomFichier('RAW') + '.png';
+    if (ni) ni.textContent = nomFichier('CARTE') + '.png';
+    if (nd) nd.textContent = nomFichier('CARTE') + '.png + ' + nomFichier('RAW') + '.png';
     majDossiers();
   }
-  function redessiner() { try { drawProject(); } catch (e) {} majChamps(); }
+  function redessiner() { try { drawProject(); } catch (e) { console.warn("[TM]", e); } majChamps(); }
   function changeSerie(v) {
     var s = nettoieSerie(v);
     if (s === carte.serie) return;
@@ -148,10 +162,12 @@
     d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B → case « B07 ») ou un mot (case « 001 »)">' +
       '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
-      '<div class="num-boutons"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « Ouvrir projet »)">📦 Export RAW</a>' +
-      '<a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">🖼️ Export image</a>' +
-      '<a href="#" class="sb-item" id="btn-export-deux" style="display:none" title="Écrit le RAW et l’image dans les deux dossiers choisis">💾 Enregistrer les deux</a>' +
-      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier des RAW et celui des images">📁 Choisir les dossiers d’arrivée</a></div>';
+      '<div class="num-boutons"><div class="num-export"><a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">🖼️ Export image</a><span class="num-nom" id="nom-export-image"></span></div>' +
+      '<div class="num-export"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « Ouvrir projet »)">📦 Export RAW</a><span class="num-nom" id="nom-export-raw"></span></div>' +
+      '<div class="num-export" id="ligne-export-deux" style="display:none"><a href="#" class="sb-item" id="btn-export-deux" title="Écrit l’image et le RAW dans le dossier choisi">💾 Enregistrer les deux</a><span class="num-nom" id="nom-export-deux"></span></div>' +
+      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW">📁 Choisir le dossier d’arrivée</a>' +
+      '<a href="#" class="sb-item mc-open" title="Toutes tes cartes, gardées dans ce navigateur">🗂️ Mes cartes</a>' +
+      '<a href="#" class="sb-item" id="btn-dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire">➕ Dupliquer pour la carte suivante</a></div>';
     sf.insertBefore(d, sf.firstChild);
     var s = $('num-serie'), n = $('num-numero');
     s.addEventListener('change', function () { changeSerie(s.value); });
@@ -159,9 +175,10 @@
     n.addEventListener('change', function () { changeNumero(n.value); });
     n.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') n.blur(); });
     $('num-verrou').onclick = function () { verrou = !verrou; majChamps(); if (!verrou) n.focus(); };
-    $('btn-export-raw').onclick = function (e) { e.preventDefault(); clickSaveProject(); };
-    $('btn-export-image').onclick = function (e) { e.preventDefault(); saveProjectCont(false); };
-    $('btn-export-deux').onclick = function (e) { e.preventDefault(); enregistrerLesDeux(); };
+    $('btn-export-raw').onclick = function (e) { e.preventDefault(); verifierAvant('raw').then(function (ok) { if (ok) clickSaveProject(); }); };
+    $('btn-export-image').onclick = function (e) { e.preventDefault(); verifierAvant('image').then(function (ok) { if (ok) saveProjectCont(false); }); };
+    $('btn-dupliquer').onclick = function (e) { e.preventDefault(); if (window.TMCartes) TMCartes.dupliquer(); };
+    $('btn-export-deux').onclick = function (e) { e.preventDefault(); verifierAvant('deux').then(function (ok) { if (ok) enregistrerLesDeux(); }); };
     $('btn-dossiers').onclick = function (e) { e.preventDefault(); choisirDossiers(); };
     majChamps();
   }
@@ -177,7 +194,7 @@
     return null;   // corporation : pas de case
   }
   function modele() {
-    try { if (window.TMErgo && TMErgo.templateName) return TMErgo.templateName(); } catch (e) {}
+    try { if (window.TMErgo && TMErgo.templateName) return TMErgo.templateName(); } catch (e) { console.warn("[TM]", e); }
     return typeof currentTemplateName !== 'undefined' ? currentTemplateName : '';
   }
   function dessiner(ctx) {
@@ -198,9 +215,9 @@
   function optionActive() { return lsGet(LS_OPT) === '1'; }
   function possible() { return typeof window.showDirectoryPicker === 'function'; }
   function majDossiers() {
-    var on = optionActive(), b2 = $('btn-export-deux'), bd = $('btn-dossiers');
+    var on = optionActive(), b2 = $('ligne-export-deux'), bd = $('btn-dossiers');
     if (b2) b2.style.display = on ? '' : 'none';
-    if (bd) { bd.style.display = on ? '' : 'none'; bd.textContent = dossiers.raw && dossiers.image ? '📁 Dossiers : ' + dossiers.raw.name + ' / ' + dossiers.image.name : '📁 Choisir les dossiers d’arrivée'; }
+    if (bd) { bd.style.display = on ? '' : 'none'; bd.textContent = dossiers.raw ? '📁 Dossier : ' + dossiers.raw.name : '📁 Choisir le dossier d’arrivée'; }
     var cb = $('cb-dossiers'); if (cb) cb.checked = on;
   }
   function base() {
@@ -224,16 +241,16 @@
     }); }).catch(function () { dossiersLus = true; });
   }
   function activerOption(on) {
-    if (on && !possible()) { lsSet(LS_OPT, null); majDossiers(); alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    if (on && !possible()) { lsSet(LS_OPT, null); majDossiers(); TMDialogue.alerte('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
     lsSet(LS_OPT, on ? '1' : null);
     if (on) lireDossiers().then(majDossiers);
     majDossiers();
   }
   // Idée incluse : reprendre après le plus grand numéro de la série trouvé dans les dossiers.
   function plusGrandNumero() {
-    var s = carte.serie, re = new RegExp('^Card' + (lettre(s) ? s.toUpperCase() : s) + '(\\d{1,4})_', lettre(s) ? 'i' : ''), max = 0;
+    var s = carte.serie, re = new RegExp('^(?:Card|CARTE_|RAW_)' + (lettre(s) ? s.toUpperCase() : s) + '(\\d{1,4})_', lettre(s) ? 'i' : ''), max = 0;
     var listes = [dossiers.raw, dossiers.image].filter(Boolean).map(function (d) {
-      return (async function () { try { for await (var k of d.keys()) { var m = re.exec(k); if (m) max = Math.max(max, parseInt(m[1], 10)); } } catch (e) {} })();
+      return (async function () { try { for await (var k of d.keys()) { var m = re.exec(k); if (m) max = Math.max(max, parseInt(m[1], 10)); } } catch (e) { console.warn("[TM]", e); } })();
     });
     return Promise.all(listes).then(function () { return max; });
   }
@@ -244,16 +261,13 @@
     if (carte.auto && carte.num !== null && carte.num <= max) { carte.num = max + 1; redessiner(); toast('Numéro repris après le plus grand trouvé dans les dossiers : ' + caseTexte() + '.'); }
   }
   function choisirDossiers() {
-    if (!possible()) { alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
-    alert('Choisis d’abord le dossier des fichiers RAW, puis celui des images.');
+    if (!possible()) { TMDialogue.alerte('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    // Audit D2 : un seul dossier pour les images (CARTE_…) et les projets (RAW_…).
     window.showDirectoryPicker({ id: 'tm-raw', mode: 'readwrite' }).then(function (a) {
-      dossiers.raw = a;
-      return window.showDirectoryPicker({ id: 'tm-image', mode: 'readwrite' });
-    }).then(function (b) {
-      dossiers.image = b; dossiersLus = true;
+      dossiers.raw = a; dossiers.image = a; dossiersLus = true;
       garderDossiers(); majDossiers();
       return plusGrandNumero().then(apresScan);
-    }).catch(function (e) { if (e && e.name !== 'AbortError') alert('Dossier impossible à utiliser : ' + (e.message || e)); majDossiers(); });
+    }).catch(function (e) { if (e && e.name !== 'AbortError') TMDialogue.alerte('Dossier impossible à utiliser : ' + (e.message || e)); majDossiers(); });
   }
   function permission(d) {
     var o = { mode: 'readwrite' };
@@ -274,32 +288,57 @@
     });
   }
   function enregistrerLesDeux() {
-    if (!possible()) { alert('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
+    if (!possible()) { TMDialogue.alerte('Les dossiers d’arrivée automatiques ne marchent que dans Chrome ou Edge (sur ordinateur).'); return; }
     lireDossiers().then(function () {
       if (!dossiers.raw || !dossiers.image) { choisirDossiers(); return; }
-      var nom = nomFichier();
+      var nom = nomFichier('CARTE'), nomR = nomFichier('RAW');
       // Fichiers fabriqués tout de suite (la carte ne doit pas changer pendant les questions).
       var raw = rawBlob(), img = imageBlob();
       return permission(dossiers.raw).then(function (p1) { return permission(dossiers.image).then(function (p2) { return p1 === 'granted' && p2 === 'granted'; }); }).then(function (ok) {
-        if (!ok) { alert('Autorisation refusée : les fichiers n’ont pas été écrits.'); return; }
-        return Promise.all([existe(dossiers.raw, nom + '.png'), existe(dossiers.image, nom + '.png')]).then(function (ex) {
-          if (!ex[0] && !ex[1]) return nom;
+        if (!ok) { TMDialogue.alerte('Autorisation refusée : les fichiers n’ont pas été écrits.'); return; }
+        return Promise.all([existe(dossiers.raw, nomR + '.png'), existe(dossiers.image, nom + '.png')]).then(function (ex) {
+          if (!ex[0] && !ex[1]) return '';
           return demander(nom + '.png').then(function (r) {
-            if (r === 'remplacer') return nom;
+            if (r === 'remplacer') return '';
             if (r !== 'garder') return null;
             var k = 2;
-            function libre() { var n2 = nom + '_v' + k; return Promise.all([existe(dossiers.raw, n2 + '.png'), existe(dossiers.image, n2 + '.png')]).then(function (e2) { if (!e2[0] && !e2[1]) return n2; k++; return libre(); }); }
+            function libre() { var v = '_v' + k; return Promise.all([existe(dossiers.raw, nomR + v + '.png'), existe(dossiers.image, nom + v + '.png')]).then(function (e2) { if (!e2[0] && !e2[1]) return v; k++; return libre(); }); }
             return libre();
           });
-        }).then(function (final) {
-          if (!final) { toast('Enregistrement annulé.'); return; }
-          return Promise.all([ecrire(dossiers.raw, final + '.png', raw), ecrire(dossiers.image, final + '.png', img)]).then(function () {
+        }).then(function (v) {
+          if (v === null) { toast('Enregistrement annulé.'); return; }
+          return Promise.all([ecrire(dossiers.raw, nomR + v + '.png', raw), ecrire(dossiers.image, nom + v + '.png', img)]).then(function () {
             enregistre(); majChamps();
-            toast('Enregistré : ' + final + '.png (RAW dans « ' + dossiers.raw.name + ' », image dans « ' + dossiers.image.name + ' »).');
+            if (window.TMCartes) { TMCartes.exporte('raw'); TMCartes.exporte('image'); }
+            toast('Enregistré dans « ' + dossiers.raw.name + ' » : ' + nom + v + '.png et ' + nomR + v + '.png.');
           });
         });
       });
-    }).catch(function (e) { alert('Enregistrement impossible : ' + ((e && e.message) || e)); });
+    }).catch(function (e) { TMDialogue.alerte('Enregistrement impossible : ' + ((e && e.message) || e)); });
+  }
+  // Audit D1 : vérification juste avant l'export (textes d'exemple, titre, illustration absente ou floue, équilibrage).
+  function oublis() {
+    var o = [];
+    try {
+      var E = window.TMErgo, t = E.cardTexts(), L = window.aLayers || {};
+      if (!t.title) o.push('Le titre est encore « NOM DE LA CARTE » (ou vide).');
+      var exemples = [].concat(knownTexts('description'), knownTexts('flavor'), knownTexts('card_name'));
+      if (typeof DESC_PLACEHOLDERS !== 'undefined') exemples = exemples.concat(DESC_PLACEHOLDERS);
+      var vus = {};
+      for (var k in L) { var l = L[k]; if (l && l.type === 'text' && !(l.role === 'title' || k === t.titleId)) { var d = String(l.data || '').trim(); if (d && exemples.indexOf(d) >= 0 && !vus[d]) { vus[d] = 1; o.push('Texte d’exemple encore sur la carte : « ' + (d.length > 60 ? d.slice(0, 57) + '…' : d) + ' ».'); } } }
+      var art = E.artLayer && E.artLayer();
+      if (!art && t.kind !== 'corporation') o.push('Pas d’illustration.');
+      else if (art && E.artDpi) { var dpi = E.artDpi(art); if (dpi && dpi < 200) o.push('Illustration floue à l’impression (' + dpi + ' dpi, il faut 300).'); }
+      var v = window.TMAssist && TMAssist.verdictCourant ? TMAssist.verdictCourant() : null;
+      if (v === 'bad') o.push('Équilibrage en rouge (onglet ⚖️ Équilibrage).');
+    } catch (e) { console.warn('Vérification avant export :', e); }
+    return o;
+  }
+  function verifierAvant(genre) {
+    if (genre === 'raw') return Promise.resolve(true);   // le RAW est un projet en cours : il s'enregistre sans question
+    var o = oublis();
+    if (!o.length || !window.TMDialogue) return Promise.resolve(true);
+    return TMDialogue.confirmer('Avant d’exporter, à vérifier :\n• ' + o.join('\n• '), { titre: 'Vérification avant export', oui: 'Exporter quand même', non: 'Corriger d’abord' });
   }
   function rawBlob() { return window.TMExport.rawBlob(); }
   function imageBlob() { return window.TMExport.imageBlob(); }
@@ -314,7 +353,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMNum = { nouvelleCarte: nouvelleCarte, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
-    nomFichier: nomFichier, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero,
+    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
     activerOption: activerOption, majChamps: majChamps };
 })();

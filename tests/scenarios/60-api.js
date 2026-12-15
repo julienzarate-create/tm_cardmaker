@@ -290,7 +290,7 @@ module.exports = [
     const avant = await page.evaluate(() => T.ids().length);
     await page.click('#gpt-body [data-ic-pose]'); await page.waitForTimeout(400);
     const posee = await page.evaluate((n) => { const id = T.ids().slice(n)[0], l = id && aLayers[id]; return l ? [l.type, l.filename, l.x, l.y, l.width, l.height] : null; }, avant);
-    await page.click('#gpt-close'); await page.waitForTimeout(900);
+    await page.click('#gpt-overlay .fen-x'); await page.waitForTimeout(900);
     const boutons = await texte(page, '#as-bal .as-deep-row');
     return { requetes: requetes.slice(1), fenetre, apresDessin, posee, boutons };
   } },

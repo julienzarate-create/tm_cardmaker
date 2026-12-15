@@ -248,7 +248,7 @@ E.setAlign = function (id, v) {
   delete l._flow;
   if (l._frame) fitFrame(l, id);
   else if (g === "description") E.autoDescription(id, true);
-  else { try { E.layoutTopRows(); } catch (e) {} }
+  else { try { E.layoutTopRows(); } catch (e) { console.warn("[TM]", e); } }
   return true;
 };
 // Point 13 (13 décembre) : un cadre de texte réglé à la main reste dans SA zone grise : jamais sur le bandeau du titre,

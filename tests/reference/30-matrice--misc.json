@@ -3349,7 +3349,7 @@
      "x": 662,
      "y": 911
     },
-    "description": "(1 PV par chairman en votre possession.)",
+    "description": "(1 PV si vous êtes Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3357,7 +3357,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par chairman en votre possession",
+      "label": "1 PV si vous êtes Président",
       "perUnit": 5,
       "unit": "chairman",
       "vp": true,
@@ -6937,7 +6937,7 @@
      "x": 663,
      "y": 911
     },
-    "description": "(1 PV par délégué en votre possession.)",
+    "description": "(1 PV par délégué que vous avez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6945,7 +6945,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par délégué en votre possession",
+      "label": "1 PV par délégué que vous avez",
       "perUnit": 5,
       "unit": "délégués",
       "vp": true,
@@ -9796,7 +9796,7 @@
      "x": 634,
      "y": 928
     },
-    "description": "(1 PV par generation en votre possession.)",
+    "description": "(1 PV par génération jouée.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9804,7 +9804,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par generation en votre possession",
+      "label": "1 PV par génération jouée",
       "perUnit": 5,
       "unit": "generation",
       "vp": true,
@@ -13804,7 +13804,7 @@
      "x": 663,
      "y": 911
     },
-    "description": "(1 PV par party_leader en votre possession.)",
+    "description": "(1 PV par chef de parti que vous avez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13812,7 +13812,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par party_leader en votre possession",
+      "label": "1 PV par chef de parti que vous avez",
       "perUnit": 5,
       "unit": "party_leader",
       "vp": true,
@@ -14645,7 +14645,7 @@
      "x": 654,
      "y": 911
     },
-    "description": "(1 PV par plus_minus en votre possession.)",
+    "description": "(1 PV par plus ou moins que vous avez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14653,7 +14653,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par plus_minus en votre possession",
+      "label": "1 PV par plus ou moins que vous avez",
       "perUnit": 5,
       "unit": "plus_minus",
       "vp": true,
@@ -16838,7 +16838,7 @@
      "x": 634,
      "y": 919
     },
-    "description": "(1 PV par standard_projects en votre possession.)",
+    "description": "(1 PV par projet standard que vous avez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16846,7 +16846,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par standard_projects en votre possession",
+      "label": "1 PV par projet standard que vous avez",
       "perUnit": 5,
       "unit": "standard_projects",
       "vp": true,

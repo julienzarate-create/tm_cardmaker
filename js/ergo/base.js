@@ -40,6 +40,8 @@ var SIDE_L = 82, SIDE_R = 746;          // bords utiles de la zone de texte (poi
 // Session 6, points 200 et 217 : taille imprimée mesurée sur une carte officielle (Station de péage) :
 // une ressource du corps fait 78 px (0,85 × l'ancienne taille 92), une carte 1/3 plus haute, une boîte de production 78.
 var ICON_K = 0.85, BODY_H = 78;
+// Audit F1 : largeur officielle du paramètre Vénus (hauteur 123) : rapport 1,5 comme le jeu en ligne (avant : 220).
+var VENUS_W = 185;
 // Point 8 (13 décembre) : UN seul « / » partout (boîte de production, corps, rangées du haut) : hauteur d'une icône,
 // trait de 8 % de cette hauteur (misc/bar.png redessiné). Largeur = hauteur × SLASH_AR.
 var SLASH_AR = 121 / 327;
@@ -295,7 +297,7 @@ E.endLasso = function () {
   return true;
 };
 E.drawLasso = function (ctx) {
-  try { drawHover(ctx); E.updateStepper(); } catch (e) {}
+  try { drawHover(ctx); E.updateStepper(); } catch (e) { console.warn("[TM]", e); }
   if (!lasso) return;
   var x = Math.min(lasso.x0, lasso.x1), y = Math.min(lasso.y0, lasso.y1), w = Math.abs(lasso.x1 - lasso.x0), h = Math.abs(lasso.y1 - lasso.y0);
   ctx.save();

@@ -10,7 +10,7 @@ function applyLang() {
   // Écran de démarrage
   var startSub = document.querySelector('.start-sub');
   if (startSub) startSub.textContent = t('start_subtitle');
-  var startLoad = document.querySelector('.start-actions .sbtn-ghost');
+  var startLoad = document.querySelector('.start-actions .sbtn-ghost[onclick^="startLoad"]');
   if (startLoad) startLoad.textContent = t('start_load');
   var tplLabel = document.querySelector('.tpl-label');
   if (tplLabel) tplLabel.textContent = t('start_choose');
@@ -26,8 +26,6 @@ function applyLang() {
   if (tutSkipInv) tutSkipInv.textContent = t('tuto_invite_skip');
 
   // Sidebar
-  var sbSpan = document.querySelector('.sb-title span');
-  if (sbSpan) sbSpan.textContent = t('sb_subtitle');
   var btnUndo = document.getElementById('btn-undo');
   if (btnUndo) btnUndo.textContent = t('btn_undo');
   var btnRedo = document.getElementById('btn-redo');
@@ -37,23 +35,7 @@ function applyLang() {
   var newBtn = document.querySelector('.new-btn');
   if (newBtn) newBtn.textContent = t('btn_new');
 
-  // Sections sidebar
-  var sectionMap = {
-    'sf': 'sec_file', 'st': 'sec_tags', 'sv': 'sec_vps',
-    'sxt': 'sec_extensions', 'sr': 'sec_resources', 'sti': 'sec_tiles',
-    'so': 'sec_tools', 'sq': 'sec_requisites', 'sg': 'sec_global',
-    'sm': 'sec_misc', 'stpl': 'sec_templates'
-  };
-  Object.keys(sectionMap).forEach(function(secId) {
-    var el = document.getElementById(secId);
-    if (!el) return;
-    var btn = el.previousElementSibling;
-    if (btn && btn.classList.contains('sb-sec-btn')) {
-      var arr = btn.querySelector('.arr');
-      btn.childNodes[0].textContent = t(sectionMap[secId]) + ' ';
-      if (arr) btn.appendChild(arr);
-    }
-  });
+  // Audit (15 décembre) : les noms des rubriques de la barre de gauche sont écrits directement dans tm_cardmaker.html.
 
   // Items fichier
   // Point 156 : les liens sont repérés par leur action (le bloc Série / Numéro / Export est ajouté en tête de la rubrique).
@@ -63,18 +45,7 @@ function applyLang() {
   if (imgItem) imgItem.textContent = t('file_save');
   if (rawItem) rawItem.textContent = t('file_export');
 
-  // Items texte & outils
-  var toolItems = document.querySelectorAll('#so .sb-item');
-  // Session 7, point 236 : « Boîte production » (déjà dans Ressources), « Boîte effet » (dans Divers) et « Police web »
-  // (dans ⚙️ Paramètres) ne sont plus ici.
-  var toolKeys = ['tool_textbox','tool_line','tool_webimg','tool_localimg'];
-  Array.prototype.filter.call(toolItems, function(item) { return !item.id; }).forEach(function(item, i) {
-    if (toolKeys[i]) item.textContent = t(toolKeys[i]);
-  });
-
   // Panneau calques
-  var layerH2 = document.querySelector('#layer-panel h2');
-  if (layerH2) layerH2.innerHTML = t('layers_title') + ' — <small style="color:var(--muted);font-size:9px;">' + t('layers_hint') + '</small>';
   var grpLabel = document.querySelector('label[for="groupmode"]');
   if (grpLabel) grpLabel.textContent = t('grp_mode');
 
@@ -228,11 +199,11 @@ function applyLangToLayers() {
     // Text: prefix
     if (lyr.type === 'text' && curName.indexOf('Text:') === 0) {
       var suffix = curName.slice(5);
-      nameEl.value = t('layer_text') + suffix;
+      nameEl.value = nomLisible('Texte:' + suffix);
     }
     if (lyr.type === 'text' && curName.indexOf('Texte:') === 0) {
       var suffix2 = curName.slice(6);
-      nameEl.value = t('layer_text') + suffix2;
+      nameEl.value = nomLisible('Texte:' + suffix2);
     }
     // Web image
     if ((lyr.type === 'webFile') && (curName === 'Web image' || curName === 'Image web')) {

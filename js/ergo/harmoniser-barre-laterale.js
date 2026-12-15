@@ -13,7 +13,7 @@ function officialSize0(l) {
   if (b.defW && b.defH) return { w: b.defW, h: b.defH };
   if (c === "tiles") return { w: s === "greenery" ? 169 : 142, h: (s === "colony" || s === "trade") ? 120 : 142 };
   if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 166, h: 123 }; return { w: 92, h: 92 }; }
-  if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return { w: 220, h: 123 }; return { w: 141, h: 141 }; }
+  if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return { w: l._venusLarge ? 220 : VENUS_W, h: 123 }; return { w: 141, h: 141 }; }
   if (c === "parties") return { w: 187, h: 135 };
   if (c === "misc") {
     var m = { megacredit: [92, 92], arrow: [116, 55], bar: [34, 92], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [117, 123], party_leader: [77, 99] }[s];
@@ -137,9 +137,27 @@ function bluePick(upOnly) {
   if (upOnly && bestDef > 0.5) return null;
   return best;
 }
+// Audit G1 : cadenas « Verrouiller le modèle » (enregistré dans la carte : base._tplVerrou ; ancienne RAW = ouvert).
+// Fermé : Harmoniser, les versions ◀ N/4 ▶ et la pose d'icônes rangent la carte sans jamais changer de modèle.
+E.modeleVerrouille = function () { var b = aLayers.dragdropdiv0; return !!(b && b._tplVerrou); };
+E.basculerVerrouModele = function () {
+  var b = aLayers.dragdropdiv0; if (!b) return;
+  if (b._tplVerrou) delete b._tplVerrou; else b._tplVerrou = true;
+  majVerrouModele(); saveToHistory(); autoSaveImmediately();
+  toast(b._tplVerrou ? "Modèle verrouillé : « " + ((typeof ALL_TEMPLATES !== "undefined" && ALL_TEMPLATES.filter(function (t) { return t.name === E.templateName(); })[0] || {}).label || E.templateName()) + " » ne changera plus tout seul (Harmoniser, versions, pose d’icônes)." : "Modèle déverrouillé : Harmoniser peut de nouveau choisir le modèle.");
+};
+function majVerrouModele() {
+  var on = E.modeleVerrouille();
+  document.querySelectorAll(".tpl-verrou").forEach(function (x) {
+    x.textContent = on ? "🔒 Modèle verrouillé" : "🔓 Modèle libre";
+    x.classList.toggle("on", on);
+    x.title = on ? "Le modèle de carte ne change plus tout seul. Clic : laisser Harmoniser choisir le modèle." : "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.";
+  });
+}
+E.majVerrouModele = majVerrouModele;
 E.autoTemplate = function (upOnly) {
   var b = aLayers.dragdropdiv0, tpl = E.templateName();
-  if (!vertical() || (b && b._tplManual) || typeof swapTemplate !== "function") return false;
+  if (!vertical() || (b && (b._tplManual || b._tplVerrou)) || typeof swapTemplate !== "function") return false;
   var fam = tpl.split("_")[0], list = TPL_FAM[fam]; if (!list) return false;
   var pick = null;
   if (fam === "blue") pick = bluePick(upOnly);
@@ -155,7 +173,7 @@ E.autoTemplate = function (upOnly) {
   return true;
 };
 E.harmonize = function (delta) {
-  try { fitAllGradients(); } catch (e) {}   // point 95 : le dégradé perso suit le format de la carte
+  try { fitAllGradients(); } catch (e) { console.warn("[TM]", e); }   // point 95 : le dégradé perso suit le format de la carte
   if (!vertical()) { if (hzFam()) { if (delta) E.hzHarmonize(); else E.hzHarmonizeClick(); } else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
@@ -197,7 +215,7 @@ E.harmonize = function (delta) {
   if (body.length) relayoutAuto();
   followAsterisks();
   // Point 184 : l'ordre a pu changer (dépense avant gain) : le texte écrit tout seul suit.
-  try { E.refreshTexts(); } catch (e) {}
+  try { E.refreshTexts(); } catch (e) { console.warn("[TM]", e); }
   // Point 82 (14 décembre) : le texte d'ambiance et sa ligne sont recalés AVANT la description (avant, ils remontaient
   // après coup et la description passait dessus).
   if (whole && r.flavor && L(r.flavor) && !L(r.flavor)._frame) L(r.flavor).height = FLAVOR_H;
@@ -244,8 +262,9 @@ E.harmoVersion = function (dir) {
 function updateHarmoLabel() {
   updateMagnetBtn();
   var lab = $("harmo-ver"); if (!lab) return;
-  if (!vertical() && hzFam()) { lab.textContent = E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
-  lab.textContent = hmIndex() + "/" + HM_N; lab.title = "Version de mise en page : " + hm().n;
+  if (!vertical() && hzFam()) { lab.textContent = "Disposition " + E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
+  lab.textContent = "Disposition " + hmIndex() + "/" + HM_N; lab.title = "Disposition (variante de mise en page) : " + hm().n;
+  majVerrouModele();
 }
 E.updateHarmoLabel = updateHarmoLabel;
 // Session 2, point 8 : un cadre de texte réglé à la main garde sa taille, mais « Harmoniser » le replace là où
@@ -309,7 +328,7 @@ E.zoomImage = zoomImage; E.fitImage = fitImage;
       img.x = Math.round(px - (px - img.x) * w / img.width); img.y = Math.round(py - (py - img.y) * h / img.height);
       img.width = w; img.height = h;
       drawProject();
-      clearTimeout(timer); timer = setTimeout(function () { try { saveToHistory(); } catch (e) {} }, 400);
+      clearTimeout(timer); timer = setTimeout(function () { try { saveToHistory(); } catch (e) { console.warn("[TM]", e); } }, 400);
     }, { passive: false });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
@@ -322,16 +341,17 @@ function buildHarmoBar() {
   b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); });
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
   b("✍️ Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
-  b("◀", "Version précédente de la mise en page", function () { E.harmoVersion(-1); }).id = "harmo-prev";
+  var vm = b("🔓 Modèle libre", "", function () { E.basculerVerrouModele(); }); vm.id = "harmo-verrou"; vm.className = "tpl-verrou";
+  b("◀", "Disposition précédente (variante de mise en page)", function () { E.harmoVersion(-1); }).id = "harmo-prev";
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
-  b("▶", "Version suivante de la mise en page (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";
+  b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
   b("⤢ Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
     var img = selectedImage(); if (!img) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return; }
     if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); } else toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue.");
   });
   var mg = b("🧲 Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
-  updateMagnetBtn();
+  updateMagnetBtn(); majVerrouModele();
   var zb = document.querySelector(".zoom-sidebar-bar");
   // Point 109 : le curseur est le PREMIER élément de la barre (à gauche) : il ne bouge jamais quand la carte change de taille.
   if (zb) { zb.classList.add("in-harmo"); zb.addEventListener("mousedown", function (e) { e.stopPropagation(); }); bar.insertBefore(zb, bar.firstChild); }
@@ -369,7 +389,7 @@ E.toast = toast;
 // ---------- Sections de la barre latérale : ouvert / fermé mémorisé ----------
 function initSections() {
   var saved = {};
-  try { saved = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {}; } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {}; } catch (e) { console.warn("[TM]", e); }
   Object.keys(saved).forEach(function (id) {
     var el = $(id); if (!el) return;
     var btn = el.previousElementSibling;
@@ -383,7 +403,7 @@ function initSections() {
       var st = JSON.parse(localStorage.getItem("tm_sb_open") || "{}") || {};
       st[id] = $(id).classList.contains("open");
       localStorage.setItem("tm_sb_open", JSON.stringify(st));
-    } catch (e) {}
+    } catch (e) { console.warn("[TM]", e); }
   };
 }
 

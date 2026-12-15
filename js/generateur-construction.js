@@ -329,6 +329,7 @@ function build(f, opts) {
   refreshNames(); drawProject();
   undoHistory = []; undoIndex = -1; saveToHistory();
   if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
+  if (window.TMCartes) TMCartes.commencee();
   // Point 192 : le titre est prêt à être retouché.
   r = Er.roles();
   if (r.title && exists(r.title)) { deselectAll(); selectId(r.title); if (typeof focusContentField === 'function') focusContentField(); }
@@ -343,13 +344,13 @@ function effectTextLayers() {
 function idOfLayer(l) { for (var k in aLayers) if (aLayers[k] === l) return k; return null; }
 function wantImage() { var v = lsGet(LS_IMG); return v === null || v === undefined || v === '' ? true : v === '1'; }
 function create(fiche) {
-  var hasProject = $('layerlist') && $('layerlist').children.length > 0 && $('start-screen') && $('start-screen').style.display === 'none';
-  if (hasProject && !confirm('La carte en cours sera remplacée par la carte générée. Continuer ?')) return Promise.resolve(null);
+  // La carte en cours n'est plus perdue : elle reste dans « 🗂️ Mes cartes » (plus de question).
+  if (window.TMCartes) TMCartes.enregistrer();
   var fontsReady = (document.fonts && document.fonts.load)
     ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
     : Promise.resolve();
   return fontsReady.then(function () {
-    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) {} }
+    if (typeof hideStart === 'function') { try { hideStart(); } catch (e) { console.warn("[TM]", e); } }
     var report;
     try { report = window.TMJournal ? TMJournal.silence(function () { return build(fiche); }) : build(fiche); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
     if (report.length && typeof toast === 'function') toast('Carte générée. ' + report.join(' · '));

@@ -8,7 +8,7 @@ l'ordre de ce tableau.
 |---|---|
 | `ajustement-images.js` | rangement des images de l'utilisateur dans un projet exporté |
 | `traductions.js` | tous les textes de l’interface (le site est uniquement en français) |
-| `outils.js` | petites fonctions communes (`$`, `esc`, `lsGet`, `lsSet`) et **l'unique appel à Claude** (`TMClaude.appeler`) |
+| `outils.js` | petites fonctions communes (`$`, `esc`, `lsGet`, `lsSet`), **l'unique appel à Claude** (`TMClaude.appeler`) et les fenêtres du site `TMDialogue.alerte / confirmer / demander` (jamais `alert`, `confirm`, `prompt` du navigateur) |
 | `catalogue.js` | **le catalogue des éléments** : une fiche par élément (voir plus bas) |
 | `editeur/etat.js` | état de l'éditeur, annuler / refaire |
 | `editeur/donnees.js` | réglages prédéfinis (positions, tailles) et modèles de carte |
@@ -42,6 +42,7 @@ l'ordre de ce tableau.
 | `ergo/harmoniser-barre-laterale.js` | bouton Harmoniser, rubriques de la barre de gauche |
 | `ergo/horizontales.js` | Préludes et corporations (lot B) : zones (effet immédiat / départ, cadres EFFET et ACTION), rangement des icônes, textes automatiques par zone, badges et support, fond à 10 %, logo, variantes de modèle |
 | `ergo/extensions.js` | icônes d'extension : rangées en colonne le long du bord gauche (3 au plus), bascule, variantes exclusives, icône automatique Vénus / Colonies / Turmoil |
+| `ergo/insertion.js` | glisser une icône pour l’insérer entre deux autres (barre dorée) ou l’inverser avec une autre, dans le corps, les lignes action / effet et la boîte de production (audit G2) |
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) |
 | `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : assistant en étapes, cadrage en direct (glisser, zoomer), « Remplir les zones vides », retouche par zone, variation, référence de style, remix, un seul bouton « Générer » (1, 2 ou 4 images), styles en vignettes cochables, « Améliorer la résolution » (IA d’agrandissement ESRGAN chargée à la demande depuis jsDelivr, avant / après), historique, logos gardés ; utilise `TMAssist.img` |
@@ -50,11 +51,12 @@ l'ordre de ce tableau.
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
 | `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
 | `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude) |
-| `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CardB07_Titre`), numéro suivant, option ⚙️ « Dossiers d’arrivée automatiques » (« Enregistrer les deux ») |
+| `numerotation.js` | série et numéro de la carte (case « B07 » sur la carte), nom des fichiers exportés (`CARTE_B07_Titre.png` pour l’image, `RAW_B07_Titre.png` pour le projet ; les anciens noms `CardB07_…` sont toujours lus), nom affiché à côté de chaque bouton d’export, vérification avant export, numéro suivant, dossier d’arrivée unique (« Enregistrer les deux ») |
+| `mes-cartes.js` | 🗂️ « Mes cartes » (audit D4) : historique automatique dans le navigateur (IndexedDB `tm_mes_cartes` : cartes, images, séries), illustration gardée après F5, pastilles vert / rouge, suppression, séries (icône d’extension, style d’illustration), « Dupliquer pour la carte suivante », export de toute une série (ZIP + planches A4), analyse de série. N’utilise jamais `Date.now` ni `Math.random` (essais reproductibles) |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `reconnaissance-image.js` et `numerotation.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMReco`, `TMNum`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `reconnaissance-image.js`, `numerotation.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMReco`, `TMNum`, `TMCartes`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -88,6 +90,11 @@ Un fichier RAW (« 📦 Export RAW ») enregistré par N'IMPORTE QUELLE version 
 
 « 🖼️ Export image » (point 178) range aussi les calques de la carte (sans les images importées) dans un bloc de texte
 caché du PNG, nommé `tm_cardmaker` : mêmes règles que le RAW (tête versionnée, clés d’éléments). Bloc facultatif.
+
+Versions du format : 1 = avant le 14 décembre 2026 ; 2 = série et numéro ; **3 (15 décembre 2026)** = cadenas du
+modèle (`_tplVerrou` sur la base), Vénus au rapport 1,5 et icônes de la boîte de production à leur taille par rapport à
+une ressource. Une carte de version 1 ou 2 rouvre ses anciennes tailles (`_venusLarge` sur Vénus, `_prodAncien` sur la
+boîte de production), et les garde quand elle est réenregistrée.
 
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 

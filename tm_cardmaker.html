@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>TM Card Maker</title>
+<title>Créateur de cartes TM</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800">
-<link rel="stylesheet" href="css/site.css?v=6d141f878a">
-<link rel="stylesheet" href="css/import.css?v=6d141f878a">
-<link rel="stylesheet" href="css/equilibrage.css?v=6d141f878a">
-<link rel="stylesheet" href="css/generateur.css?v=6d141f878a">
+<link rel="stylesheet" href="css/site.css?v=b748a0b43a">
+<link rel="stylesheet" href="css/import.css?v=b748a0b43a">
+<link rel="stylesheet" href="css/equilibrage.css?v=b748a0b43a">
+<link rel="stylesheet" href="css/generateur.css?v=b748a0b43a">
 </head>
 
 <body>
@@ -184,14 +184,15 @@
 <div id="start-screen">
   <div class="start-logo">
     <div class="start-planet"></div>
-    <div class="start-title">TM Card Maker<span>Terraforming Mars — Outil Fan Made</span></div>
+    <div class="start-title">Créateur de cartes TM<span>Terraforming Mars — outil fan made</span></div>
   </div>
   <p class="start-sub">Crée tes propres cartes pour Terraforming Mars</p>
   <button class="sbtn sbtn-primary" id="start-back" onclick="hideStart()">↩ Revenir à la carte en cours</button>
   <div class="start-actions">
+    <button class="sbtn sbtn-ghost mc-open">🗂️ Mes cartes</button>
     <button class="sbtn sbtn-ghost" onclick="startLoad()">📂 Charger un projet</button>
     <button class="sbtn sbtn-ghost imp-open">📷 Importer une carte</button>
-    <button class="sbtn sbtn-ghost eq-open">⚖️ Équilibrer une carte</button>
+    <button class="sbtn sbtn-ghost eq-open" title="Claude lit une image de carte (ou la carte en cours) et donne son avis sur l’équilibrage">🧮 Avis Claude sur une image de carte</button>
     <button class="sbtn sbtn-ghost gen-open">🎲 Générer une carte</button>
     <button class="sbtn sbtn-ghost serie-open">📊 Analyser une série</button>
   </div>
@@ -239,7 +240,7 @@
      ============================================================ -->
 <header id="topbar">
   <button class="mbtn" onclick="toggleSB()">☰</button>
-  <span class="mtitle">TM Card Maker</span>
+  <span class="mtitle">Créateur de cartes TM</span>
   <button class="undo-btn" onclick="showStart()" title="Accueil" style="width:34px;flex:none;">🏠</button>
   <button id="btn-undo-top" class="undo-btn" onclick="undo()" disabled style="width:34px;flex:none;">↩</button>
   <button id="btn-redo-top" class="undo-btn" onclick="redo()" disabled style="width:34px;flex:none;">↪</button>
@@ -252,7 +253,7 @@
 <nav id="mySidebar">
   <div class="sb-head">
     <div class="sb-planet"></div>
-    <div class="sb-title">TM Card Maker<span>Fan Made Tool</span></div>
+    <div class="sb-title">Créateur de cartes TM<span>Outil fan made</span></div>
   </div>
   <div class="undo-bar">
     <button id="btn-undo" class="undo-btn" onclick="undo()" disabled title="Ctrl+Z">↩ Annuler</button>
@@ -281,7 +282,7 @@
     <div class="sb-content" id="sf">
       <a onclick="clickLoadNewProject()" href="#" class="sb-item">📂 Ouvrir projet</a>
       <a href="#" class="sb-item imp-open">📷 Importer une carte (image)</a>
-      <a href="#" class="sb-item eq-open">⚖️ Équilibrage de la carte</a>
+      <a href="#" class="sb-item eq-open">🧮 Avis Claude</a>
       <a href="#" class="sb-item gen-open">🎲 Générateur de cartes</a>
       <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
     </div>
@@ -290,10 +291,9 @@
        Les sections rarement utilisées sont repliées ; l'état ouvert/fermé est mémorisé. -->
   <div class="sb-two-cols sb-one-col">
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sq')">Prérequis <span class="arr">▼</span></button>
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sq')" title="Astuce : glisse un badge, une tuile, une ressource ou une boîte de production sur la case, il se range tout seul. Le même badge glissé encore = un de plus (ou ◀ ▶ sous l’icône).">Prérequis <span class="arr">▼</span></button>
         <div class="sb-content open" id="sq"><div class="sb-icon-grid" id="requisites"></div>
           <div class="sb-ready-grid"><a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte du prérequis</a></div>
-          <div class="sb-ready-title" style="padding-top:0">Astuce : glisse un badge, une tuile, une ressource ou une boîte de production sur la case, il se range tout seul. Le même badge glissé encore = un de plus (ou ◀ ▶ sous l’icône).</div>
         </div>
       </div>
       <div class="sb-sec">
@@ -325,7 +325,7 @@
         <div class="sb-content open" id="sg"><div class="sb-icon-grid" id="globalparameters"></div></div>
       </div>
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'sxt')">Extensions <span class="arr">▼</span></button>
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sxt')" title="Éléments propres aux extensions (flotteurs, colonies…)">Éléments des extensions <span class="arr">▼</span></button>
         <div class="sb-content open" id="sxt"><div class="sb-icon-grid" id="extensions"></div></div>
       </div>
       <div class="sb-sec">
@@ -335,21 +335,28 @@
         </div>
       </div>
       <div class="sb-sec">
-        <button class="sb-sec-btn open" onclick="toggleSec(this,'so')">Texte &amp; outils <span class="arr">▼</span></button>
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'so')">Textes <span class="arr">▼</span></button>
         <div class="sb-content open" id="so">
           <div class="sb-ready-title">Textes prêts à l’emploi (un clic = au bon endroit)</div>
           <div class="sb-ready-grid">
             <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('description');return false;">📝 Description</a>
             <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('effect');return false;">⚡ Texte d’effet</a>
             <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('flavor');return false;">💬 Texte d’ambiance</a>
-            <a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte de prérequis</a>
           </div>
           <a onclick="addTextBox()" href="#" class="sb-item" draggable="false">🔤 Zone de texte libre</a>
           <a onclick="addLine()" href="#" class="sb-item" draggable="false">— Ligne</a>
-          <a onclick="openOverlay('overlay')" href="#" class="sb-item" draggable="false">🌐 Image web</a>
-          <a onclick="document.getElementById('fileselection').click()" href="#" class="sb-item" draggable="false">📁 Image locale</a>
+          <input type="file" id="compare-fileselection" class="hidden" accept="image/*" onchange="loadCompareImage(this)">
+        </div>
+      </div>
+      <!-- Audit E8 : l'illustration a sa propre rubrique (avant, elle était au milieu des textes). -->
+      <div class="sb-sec">
+        <button class="sb-sec-btn open" onclick="toggleSec(this,'sill')">Illustration <span class="arr">▼</span></button>
+        <div class="sb-content open" id="sill">
+          <a onclick="document.getElementById('fileselection').click()" href="#" class="sb-item" draggable="false">📁 Image de l’ordinateur</a>
+          <a onclick="openOverlay('overlay')" href="#" class="sb-item" draggable="false">🌐 Image web (adresse)</a>
+          <a onclick="var b=document.querySelector('.as-tab[data-t=wri]');if(b)b.click();return false;" href="#" class="sb-item" draggable="false" title="Onglet ✍️ Écriture, à droite : illustrations par IA puis Atelier d’images">🎨 Créer une illustration par IA</a>
+          <div class="sb-ready-title" style="padding-top:2px">Ou colle une image avec Ctrl + V, ou glisse-la sur la carte.</div>
           <input type="file" id="fileselection" class="hidden" onchange="addUserFile(this)">
-      <input type="file" id="compare-fileselection" class="hidden" accept="image/*" onchange="loadCompareImage(this)">
         </div>
       </div>
       <div class="sb-sec">
@@ -357,7 +364,7 @@
         <div class="sb-content" id="scust"><div class="sb-icon-grid" id="custom_assets"></div></div>
       </div>
       <div class="sb-sec">
-        <button class="sb-sec-btn" onclick="toggleSec(this,'sext')">Icônes extensions <span class="arr">▼</span></button>
+        <button class="sb-sec-btn" onclick="toggleSec(this,'sext')" title="Petite icône d’extension en bas à gauche de la carte">Icône d’extension (bas de carte) <span class="arr">▼</span></button>
         <div class="sb-content" id="sext"><div class="sb-icon-grid" id="icons_extensions"></div></div>
       </div>
       <div class="sb-sec">
@@ -399,7 +406,7 @@
     </div>
     <a id="projectlink"></a>
     <div id="layer-panel">
-      <h2>Calques — <small style="color:var(--muted);font-size:9px;">Double-clic sur texte = éditer</small></h2>
+      <h2 title="Double-clic sur un texte de la carte pour le modifier">Calques</h2>
       <section id="layerlist"></section>
       <div class="group-row">
         <input id="groupmode" type="checkbox" onchange="groupModeToggle()">
@@ -502,33 +509,34 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=6d141f878a"></script>
+<script src="js/ajustement-images.js?v=b748a0b43a"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=6d141f878a"></script>
+<script src="js/traductions.js?v=b748a0b43a"></script>
 
-<script src="js/outils.js?v=6d141f878a"></script>
-<script src="js/journal.js?v=6d141f878a"></script>
-<script src="js/catalogue.js?v=6d141f878a"></script>
-<script src="js/editeur/etat.js?v=6d141f878a"></script>
-<script src="js/editeur/donnees.js?v=6d141f878a"></script>
-<script src="js/editeur/calques.js?v=6d141f878a"></script>
-<script src="js/editeur/rendu.js?v=6d141f878a"></script>
-<script src="js/editeur/blocs-et-projets.js?v=6d141f878a"></script>
-<script src="js/editeur/parametres.js?v=6d141f878a"></script>
-<script src="js/editeur/images-polices.js?v=6d141f878a"></script>
-<script src="js/editeur/souris-clavier.js?v=6d141f878a"></script>
-<script src="js/editeur/modeles.js?v=6d141f878a"></script>
-<script src="js/editeur/divers.js?v=6d141f878a"></script>
-<script src="js/numerotation.js?v=6d141f878a"></script>
-<script src="js/editeur/demarrage.js?v=6d141f878a"></script>
+<script src="js/outils.js?v=b748a0b43a"></script>
+<script src="js/journal.js?v=b748a0b43a"></script>
+<script src="js/catalogue.js?v=b748a0b43a"></script>
+<script src="js/editeur/etat.js?v=b748a0b43a"></script>
+<script src="js/editeur/donnees.js?v=b748a0b43a"></script>
+<script src="js/editeur/calques.js?v=b748a0b43a"></script>
+<script src="js/editeur/rendu.js?v=b748a0b43a"></script>
+<script src="js/editeur/blocs-et-projets.js?v=b748a0b43a"></script>
+<script src="js/editeur/parametres.js?v=b748a0b43a"></script>
+<script src="js/editeur/images-polices.js?v=b748a0b43a"></script>
+<script src="js/editeur/souris-clavier.js?v=b748a0b43a"></script>
+<script src="js/editeur/modeles.js?v=b748a0b43a"></script>
+<script src="js/editeur/divers.js?v=b748a0b43a"></script>
+<script src="js/numerotation.js?v=b748a0b43a"></script>
+<script src="js/mes-cartes.js?v=b748a0b43a"></script>
+<script src="js/editeur/demarrage.js?v=b748a0b43a"></script>
 
-<script src="js/interface/langue.js?v=6d141f878a"></script>
-<script src="js/interface/reglages-tutoriel.js?v=6d141f878a"></script>
-<script src="js/interface/recherche.js?v=6d141f878a"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=6d141f878a"></script>
+<script src="js/interface/langue.js?v=b748a0b43a"></script>
+<script src="js/interface/reglages-tutoriel.js?v=b748a0b43a"></script>
+<script src="js/interface/recherche.js?v=b748a0b43a"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=b748a0b43a"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -571,7 +579,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=6d141f878a"></script>
+<script src="js/import.js?v=b748a0b43a"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -580,7 +588,7 @@
      ============================================================ -->
 <div class="overlay hidden" id="eq-overlay">
   <div class="modal">
-    <h3>⚖️ ÉQUILIBRAGE DE LA CARTE</h3>
+    <h3>🧮 AVIS CLAUDE</h3>
     <p>Claude lit la carte, puis le site calcule un coût conseillé avec le barème : des valeurs fixes, mesurées sur les cartes officielles, visibles en bas de cette fenêtre.</p>
     <details id="eq-settings">
       <summary>Réglages : clé API et modèle (les mêmes que pour l’import)</summary>
@@ -613,9 +621,9 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=6d141f878a"></script>
-<script src="equilibrage/reference-serie.js?v=6d141f878a"></script>
-<script src="js/equilibrage.js?v=6d141f878a"></script>
+<script src="equilibrage/cartes_officielles.js?v=b748a0b43a"></script>
+<script src="equilibrage/reference-serie.js?v=b748a0b43a"></script>
+<script src="js/equilibrage.js?v=b748a0b43a"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -664,29 +672,30 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=6d141f878a"></script>
-<script src="js/generateur-construction.js?v=6d141f878a"></script>
-<script src="js/interface/fenetres.js?v=6d141f878a"></script>
+<script src="js/generateur.js?v=b748a0b43a"></script>
+<script src="js/generateur-construction.js?v=b748a0b43a"></script>
+<script src="js/interface/fenetres.js?v=b748a0b43a"></script>
 
-<script src="js/ergo/base.js?v=6d141f878a"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=6d141f878a"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=6d141f878a"></script>
-<script src="js/ergo/pose-et-presets.js?v=6d141f878a"></script>
-<script src="js/ergo/quantites-production.js?v=6d141f878a"></script>
-<script src="js/ergo/description-auto.js?v=6d141f878a"></script>
-<script src="js/ergo/entree-equilibrage.js?v=6d141f878a"></script>
-<script src="js/ergo/asterisque-modes.js?v=6d141f878a"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=6d141f878a"></script>
-<script src="js/ergo/horizontales.js?v=6d141f878a"></script>
-<script src="js/ergo/extensions.js?v=6d141f878a"></script>
-<script src="js/ergo/illustration.js?v=6d141f878a"></script>
+<script src="js/ergo/base.js?v=b748a0b43a"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=b748a0b43a"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=b748a0b43a"></script>
+<script src="js/ergo/pose-et-presets.js?v=b748a0b43a"></script>
+<script src="js/ergo/quantites-production.js?v=b748a0b43a"></script>
+<script src="js/ergo/description-auto.js?v=b748a0b43a"></script>
+<script src="js/ergo/entree-equilibrage.js?v=b748a0b43a"></script>
+<script src="js/ergo/asterisque-modes.js?v=b748a0b43a"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=b748a0b43a"></script>
+<script src="js/ergo/horizontales.js?v=b748a0b43a"></script>
+<script src="js/ergo/extensions.js?v=b748a0b43a"></script>
+<script src="js/ergo/illustration.js?v=b748a0b43a"></script>
+<script src="js/ergo/insertion.js?v=b748a0b43a"></script>
 
-<script src="js/aide-ecriture.js?v=6d141f878a"></script>
-<script src="js/atelier-images.js?v=6d141f878a"></script>
-<script src="js/avis-synthese.js?v=6d141f878a"></script>
-<script src="js/icone-proposee.js?v=6d141f878a"></script>
-<script src="js/avis-chatgpt.js?v=6d141f878a"></script>
-<script src="js/reconnaissance-image.js?v=6d141f878a"></script>
-<script src="js/analyse-serie.js?v=6d141f878a"></script>
+<script src="js/aide-ecriture.js?v=b748a0b43a"></script>
+<script src="js/atelier-images.js?v=b748a0b43a"></script>
+<script src="js/avis-synthese.js?v=b748a0b43a"></script>
+<script src="js/icone-proposee.js?v=b748a0b43a"></script>
+<script src="js/avis-chatgpt.js?v=b748a0b43a"></script>
+<script src="js/reconnaissance-image.js?v=b748a0b43a"></script>
+<script src="js/analyse-serie.js?v=b748a0b43a"></script>
 </body>
 </html>

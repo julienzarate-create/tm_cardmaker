@@ -35,7 +35,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+     "(Action : Retirez 1 tuile pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2023,19 +2023,19 @@
       "k": "umxj3eo2b85xqo",
       "s": "L"
      },
-     "height": 120,
+     "height": 111,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 104,
-     "x": 259,
-     "y": 267
+     "width": 96,
+     "x": 271,
+     "y": 257
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+     "(Action : Retirez 1 tuile spéciale ou Cité pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2100,7 +2100,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour placer une TUILE SPÉCIALE OU CITÉ.)"
+     "(Action : Dépensez 1 M€ pour placer une tuile spéciale ou Cité.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2162,7 +2162,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez 1 de vos TUILES SPÉCIALES OU CITÉS.)",
+    "description": "(Retirez 1 de vos tuiles spéciales ou Cités.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2220,7 +2220,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Placez une TUILE SPÉCIALE OU CITÉ.)",
+    "description": "(Gagnez 1 acier. Placez une tuile spéciale ou Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2257,7 +2257,7 @@
      "_appliedPreset": "Corps de carte",
      "_ar": 0.8658280922431866,
      "_auto": true,
-     "_ax": 379,
+     "_ax": 214,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -2278,10 +2278,10 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 105,
-     "x": 379,
+     "x": 214,
      "y": 679
     },
-    "description": "(Placez une tuile Cité et une TUILE SPÉCIALE OU CITÉ. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et une tuile spéciale ou Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2347,7 +2347,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Placez une TUILE SPÉCIALE OU CITÉ.)",
+    "description": "(Placez une tuile spéciale ou Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2402,11 +2402,11 @@
      "type": "block",
      "width": 104,
      "x": 301,
-     "y": 285
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous placez une TUILE SPÉCIALE OU CITÉ, gagnez 1 M€.)"
+     "(Effet : Lorsque vous placez une tuile spéciale ou Cité, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2457,19 +2457,19 @@
       "k": "umxj3eo42tcl8z",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, placez une TUILE SPÉCIALE OU CITÉ.)"
+     "(Effet : Lorsque vous jouez un badge Science, placez une tuile spéciale ou Cité.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2529,7 +2529,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Placez 3 TUILES SPÉCIALES OU CITÉS.)",
+    "description": "(Placez 3 tuiles spéciales ou Cités.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2537,7 +2537,7 @@
       [
        "special_tile",
        3,
-       "3 TUILES SPÉCIALES OU CITÉS"
+       "3 tuiles spéciales ou Cités"
       ]
      ],
      "erreur": null,
@@ -2584,7 +2584,7 @@
      "x": 511,
      "y": 527
     },
-    "description": "Placez une TUILE SPÉCIALE OU CITÉ.",
+    "description": "Placez une tuile spéciale ou Cité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2642,7 +2642,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 de vos TUILES SPÉCIALES OU CITÉS.)",
+    "description": "(Retirez 1 de vos tuiles spéciales ou Cités.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2699,7 +2699,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale ou Cité en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2707,7 +2707,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale ou Cité en votre possession",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -2755,7 +2755,7 @@
      "x": 265,
      "y": 89
     },
-    "description": "(Nécessite 1 TUILE SPÉCIALE OU CITÉ ou moins.)",
+    "description": "(Nécessite 1 tuile spéciale ou Cité ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2766,7 +2766,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 TUILE SPÉCIALE OU CITÉ ou moins",
+      "label": "Nécessite 1 tuile spéciale ou Cité ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -2801,7 +2801,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Nécessite que vous possédiez 2 TUILES SPÉCIALES OU CITÉS.)",
+    "description": "(Nécessite que vous possédiez 2 tuiles spéciales ou Cités.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2812,7 +2812,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 TUILES SPÉCIALES OU CITÉS",
+      "label": "Nécessite que vous possédiez 2 tuiles spéciales ou Cités",
       "tag": null
      },
      "valeur": 0,
@@ -2852,7 +2852,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque TUILE SPÉCIALE OU CITÉ en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale ou Cité en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2860,7 +2860,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque TUILE SPÉCIALE OU CITÉ en jeu",
+      "label": "production pour chaque tuile spéciale ou Cité en jeu",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -2913,7 +2913,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque TUILE SPÉCIALE OU CITÉ en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale ou Cité en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2921,7 +2921,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque TUILE SPÉCIALE OU CITÉ en jeu",
+      "label": "production pour chaque tuile spéciale ou Cité en jeu",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -2974,7 +2974,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Placez X TUILES SPÉCIALES OU CITÉS.)",
+    "description": "(Placez X tuiles spéciales ou Cités.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3035,7 +3035,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+     "(Action : Retirez 1 colonie pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4034,7 +4034,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+     "(Action : Retirez 1 colonie pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4678,7 +4678,7 @@
      "x": 634,
      "y": 917
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par colonie en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4686,7 +4686,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par colonie en votre possession",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -4825,7 +4825,7 @@
      "x": 343,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque colonie en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4833,7 +4833,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque colonie en votre possession",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -4884,7 +4884,7 @@
      "x": 366,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque colonie en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4892,7 +4892,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque colonie en votre possession",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -5002,7 +5002,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+     "(Action : Retirez 1 colonie pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5973,7 +5973,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+     "(Action : Retirez 1 tuile pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,

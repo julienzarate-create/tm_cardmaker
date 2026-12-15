@@ -197,7 +197,10 @@ function download() {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
 }
 function clear(force) {
-  if (!force && !confirm('Vider le journal ? Pense à le télécharger avant si tu veux me l’envoyer.')) return false;
+  if (!force) {
+    TMDialogue.confirmer('Vider le journal ? Pense à le télécharger avant si tu veux me l’envoyer.', { oui: 'Vider', non: 'Garder' }).then(function (ok) { if (ok) clear(true); });
+    return false;
+  }
   entries = []; save(); refreshUI(); return true;
 }
 
@@ -215,7 +218,9 @@ function installUI() {
   chip.id = 'journal-chip'; chip.type = 'button';
   chip.title = 'Journal des imports et de tes actions : clique pour le télécharger ou le vider (⚙️ Paramètres)';
   chip.onclick = function () { if (typeof openSettings === 'function') openSettings(); var s = document.getElementById('journal-section'); if (s) s.scrollIntoView({ block: 'center' }); };
-  document.body.appendChild(chip);
+  // Audit C5 : la pastille se range dans l'en-tête de la barre de gauche au lieu de flotter par-dessus ses rubriques.
+  var tete = document.querySelector('#mySidebar .sb-head');
+  (tete || document.body).appendChild(chip);
   var host = document.getElementById('stab-params');
   if (host) {
     var sec = document.createElement('div');

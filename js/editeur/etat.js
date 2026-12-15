@@ -43,8 +43,8 @@ var MAX_HISTORY = 50;
 function saveToHistory() {
   // Point 10 (13 décembre) : coût automatique (case « Auto » de l'onglet Équilibrage) mis à jour avant la photo de l'état.
   // Point 98 (14 décembre) : icône d'extension automatique (Vénus, Colonies, Turmoil) ajoutée ou retirée avant la photo.
-  if (window.TMErgo && TMErgo.extAuto) { try { if (TMErgo.extAuto() && typeof drawProject === "function") drawProject(); } catch (e) {} }
-  if (window.TMAssist && TMAssist.autoCost) { try { if (TMAssist.autoCost() && typeof drawProject === "function") drawProject(); } catch (e) {} }
+  if (window.TMErgo && TMErgo.extAuto) { try { if (TMErgo.extAuto() && typeof drawProject === "function") drawProject(); } catch (e) { console.warn("[TM]", e); } }
+  if (window.TMAssist && TMAssist.autoCost) { try { if (TMAssist.autoCost() && typeof drawProject === "function") drawProject(); } catch (e) { console.warn("[TM]", e); } }
   if (undoIndex < undoHistory.length - 1) {
     undoHistory = undoHistory.slice(0, undoIndex + 1);
   }
@@ -240,8 +240,15 @@ document.addEventListener("keydown", function(e) {
       var layerToDelete = document.getElementById(selectedLayerId);
       if (layerToDelete) {
         var layer = aLayers[selectedLayerId];
-        if (layer && layer.locked) {
-          if (!confirm(t("confirm_locked"))) return;
+        if (layer && layer.locked && !layer._supprOk) {
+          // Audit B : fenêtre du site au lieu de la boîte du navigateur ; Suppr est relancé après « Supprimer ».
+          var id0 = selectedLayerId;
+          TMDialogue.confirmer(t("confirm_locked"), { oui: "Supprimer", non: "Garder" }).then(function (ok) {
+            if (!ok || !aLayers[id0]) return;
+            aLayers[id0]._supprOk = true; selectedLayerId = id0;
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Delete", bubbles: true }));
+          });
+          return;
         }
         if (domParams.parentNode === layerToDelete) layerToDelete.removeChild(domParams);
         delete aLayers[selectedLayerId];

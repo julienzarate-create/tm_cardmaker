@@ -219,7 +219,8 @@ body {
 }
 .sb-icon:hover { background: var(--mars); border-color: var(--rust); }
 .sb-icon img { width: 38px; height: 38px; object-fit: contain; border-radius: 3px; }
-.sb-icon span { font-size: 8px; color: var(--muted); text-align: center; line-height: 1.2; max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Audit E6 : noms sur 2 lignes au lieu d'être coupés (« Prérequis ma… ») */
+.sb-icon span { font-size: 8px; color: var(--muted); text-align: center; line-height: 1.2; max-width: 60px; overflow: hidden; white-space: normal; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .sb-icon:hover span { color: #fff; }
 /* Sous-dossiers (ex. tuiles spéciales) : un mini-bouton en bas à droite du bouton principal ouvre la liste */
 .sb-icon { position: relative; }
@@ -695,3 +696,64 @@ body.sb-dragging #sm-stepper, body.sb-dragging #ast-menu, body.sb-dragging #ergo
 #num-bloc #num-verrou { background: none; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; padding: 1px 4px; font-size: 12px; }
 #num-bloc .num-apercu { font-size: 10px; color: #9aa7b8; margin: 4px 0 2px; word-break: break-all; }
 #num-bloc .num-boutons .sb-item { padding-left: 4px; }
+
+/* Audit D9 : le nom du fichier juste à côté de chaque bouton d'export */
+#num-bloc .num-export { display: flex; align-items: center; gap: 6px; }
+#num-bloc .num-export .sb-item { flex: none; }
+#num-bloc .num-nom { font-size: 10px; color: #9aa7b8; word-break: break-all; line-height: 1.25; }
+
+/* 🗂️ Mes cartes (js/mes-cartes.js) */
+.mc-modal { width: min(1180px, 96vw); max-height: 92vh; overflow: auto; position: relative; }
+.mc-onglets { display: flex; gap: 6px; margin-bottom: 10px; }
+.mc-onglet { padding: 6px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; font-size: 12px; }
+.mc-onglet.on { background: var(--rust); color: #fff; border-color: var(--rust); }
+.mc-barre { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+.mc-barre .btn:disabled { opacity: 0.45; cursor: default; }
+.mc-sep { flex: 1; }
+.mc-tout { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.mc-tout input, .mc-case input { width: auto; margin: 0; }
+.mc-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.mc-carte { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.mc-carte.mc-en-cours { border-color: var(--gold); }
+.mc-carte.mc-choisie { box-shadow: 0 0 0 2px var(--rust); }
+.mc-case { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.55); border-radius: 4px; padding: 2px 3px; z-index: 1; }
+.mc-suppr { position: absolute; top: 4px; right: 4px; z-index: 1; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(0,0,0,0.6); color: #fff; cursor: pointer; font-size: 12px; }
+.mc-suppr:hover { background: #b3261e; }
+.mc-vignette { height: 210px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: #0c0f16; border-radius: 4px; }
+.mc-vignette img { max-width: 100%; max-height: 100%; }
+.mc-nom { font-size: 12px; color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-date { font-size: 10px; color: var(--muted); }
+.mc-pastilles { display: flex; flex-wrap: wrap; gap: 3px; }
+.mc-p { font-size: 9px; padding: 1px 5px; border-radius: 8px; color: #fff; }
+.mc-p.ok { background: #1a8f3c; }
+.mc-p.ko { background: #b3261e; }
+.mc-p.na { background: #4a4f5c; color: #c8ccd4; }
+.mc-actions { display: flex; gap: 5px; }
+.mc-actions .btn { padding: 4px 8px; font-size: 11px; flex: 1; }
+.mc-vide { color: var(--muted); font-size: 12px; padding: 18px 4px; }
+.mc-msg { font-size: 12px; color: var(--gold); margin-bottom: 6px; }
+.mc-series { display: flex; flex-direction: column; gap: 6px; }
+.mc-serie { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; color: var(--text); font-size: 13px; }
+.mc-serie:hover { border-color: var(--rust); }
+.mc-code { font-family: Prototype, monospace; color: var(--gold); }
+.mc-fil a { color: var(--gold); font-size: 12px; }
+.mc-fiche { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; background: var(--panel); border-radius: 6px; padding: 10px; margin: 8px 0; }
+.mc-fiche label { display: flex; flex-direction: column; font-size: 11px; color: var(--muted); gap: 3px; }
+.mc-fiche input, .mc-fiche select { margin: 0; padding: 5px 7px; background: #0a1828; border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 12px; min-width: 140px; }
+
+/* Audit G1 : cadenas du modèle */
+#harmo-bar button.tpl-verrou.on, .sb-item.tpl-verrou.on { background: #6b4a12; border-color: var(--gold); color: #fff; }
+.sb-item.tpl-verrou { font-weight: 600; }
+/* Audit E22 : la croix ✕ suffit ; les boutons « Fermer » en double sont cachés (la croix les utilise toujours). */
+#serie-close, #imp-close, #eq-close, #gen-close, #atl-close, #gpt-close { display: none; }
+/* Audit E23 : prix lisible sur les boutons orange. */
+.btn-p .tm-cout-slot, .btn-p .tm-cout, .sbtn-primary .tm-cout-slot { color: #fff !important; opacity: 0.95; }
+/* Audit E14 : cadenas et ✕ des calques seulement au survol de la ligne (moins de clics par erreur). */
+#layerlist .layer-lock, #layerlist .layer-del { opacity: 0.2 !important; transition: opacity .15s; }
+#layerlist > *:hover .layer-lock, #layerlist > *:hover .layer-del, #layerlist .layer-lock:focus, #layerlist .layer-del:focus { opacity: 1 !important; }
+/* Audit C1 : les cases X, Y, Largeur, Hauteur… restent dans le cadre du panneau de réglages. */
+.pr .pi { box-sizing: border-box; min-width: 0; flex: 0 1 135px; max-width: 135px; }
+.pr .pl { min-width: 60px; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+/* Audit E25 : « Générer aussi l’illustration » et les messages du générateur ne se coupent plus mot par mot. */
+.gen-imgopt { white-space: nowrap; }
+#gen-status { overflow-wrap: anywhere; }

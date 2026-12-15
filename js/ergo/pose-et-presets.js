@@ -240,7 +240,7 @@ E.afterDrop = function (id, layer, x, y) {
     putInReq(id);
     if (c === "VPs") handleVPChange(true);
     // L'icône déposée dans l'encadré est sélectionnée : sa barre ◀ ▶ apparaît tout de suite (point 14).
-    if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) {} }, 0); }
+    if (L(id)) { deselectAll(); selectId(id); setTimeout(function () { try { E.updateStepper(); } catch (e) { console.warn("[TM]", e); } }, 0); }
   } else if (c === "tags" && inTagZone(x, y) && dropTopTag(id, x)) {
     /* point 63 : rangé à l'endroit du dépôt */
   } else {
@@ -317,6 +317,11 @@ E.afterMove = function (id) {
   if (pb && boxOf(l) !== pb && canReq(l) && inReqDrop(rb, cx, cy) && !inBoxStrict(pb, cx, cy)) pb = null;
   if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && !(canReq(l) && inReqDrop(rb, cx, cy)) && !(cat(l) === "tags" && inTagZone(cx, cy)) && zoneItem(l) && !boxOf(l)) {
     if (zoneDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
+  }
+  // Audit G2 : icône glissée sur une rangée du corps ou d'action / d'effet : insérée à la place visée, ou inversée.
+  if (!pb && window._dragMoved === id && E.insTarget) {
+    var ic = E.insTarget(l, cx, cy);
+    if (ic && E.insApply(id, ic)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
   }
   var nlM = pb && !(typeof resizeHandle !== "undefined" && resizeHandle) ? newLineAt(pb, cy) : null;
   if (pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && prodLineDrop(id, pb, cx, cy, boxOf(l) === pb ? undefined : prodSign(l))) { /* point 223 */ }
@@ -498,7 +503,7 @@ E.onSelect = function (id, layer) {
       if (hzCard) { if (layer._frame) fitFrame(layer, id); else E.hzLayoutAll(); }
       else if (layer._frame) fitFrame(layer, id);
       else if (role === "description") E.autoDescription(id, true);
-      else { try { E.layoutTopRows(); } catch (e) {} }
+      else { try { E.layoutTopRows(); } catch (e) { console.warn("[TM]", e); } }
       drawProject(); saveToHistory();
     }
     [["−", -1, "Moins de marge : le texte s’approche des icônes"], ["+", 1, "Plus de marge : retour à la ligne plus tôt"]].forEach(function (a, i) {
@@ -693,9 +698,19 @@ E.writeAllTexts = function () {
     if (made) E.layoutTopRows();
   }
   E.refreshTexts();
-  r = roles(); if (made && r.description) E.autoDescription(r.description, true);
+  r = roles();
+  // Audit E11 : une description restée au texte d'exemple compte comme vide : elle est écrite.
+  var exemples = [].concat(knownTexts("description"), typeof DESC_PLACEHOLDERS !== "undefined" ? DESC_PLACEHOLDERS : []);
+  if (!made && r.description && exemples.indexOf(String(r.description.data || "").trim()) >= 0) made++;
+  if (made && r.description) E.autoDescription(r.description, true);
   deselectAll(); drawProject(); saveToHistory();
-  toast(made ? (made > 1 ? made + " textes ajoutés et écrits." : "Texte ajouté et écrit.") : "Tous les textes sont déjà sur la carte.");
+  // Les textes que le site ne peut pas écrire seul (titre, ambiance) encore à leur texte d'exemple sont signalés.
+  var reste = [], ct = E.cardTexts ? E.cardTexts() : {};
+  if (!ct.title) reste.push("le titre");
+  var amb = knownTexts("flavor");
+  if (Object.keys(aLayers).some(function (k) { var l = aLayers[k]; return l && l.type === "text" && amb.indexOf(String(l.data || "").trim()) >= 0; })) reste.push("le texte d’ambiance");
+  var fin = reste.length ? " Encore à écrire toi-même : " + reste.join(" et ") + " (onglet ✍️ Écriture pour des idées)." : "";
+  toast((made ? (made > 1 ? made + " textes ajoutés et écrits." : "Texte ajouté et écrit.") : reste.length ? "Les textes automatiques sont écrits." : "Tous les textes sont déjà sur la carte.") + fin);
 };
 
 // ---------- Presets de cartes sur l'accueil (point 1) ----------

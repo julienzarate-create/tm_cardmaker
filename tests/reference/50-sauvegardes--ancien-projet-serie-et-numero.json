@@ -424,7 +424,8 @@
   },
   "numero": {
    "caseDuNumero": "B07",
-   "nomDeFichier": "CardB07_VapeurDeSousCroute"
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_B07_VapeurDeSousCroute"
   },
   "ouvert": {
    "calques": [

@@ -201,10 +201,10 @@ function applyGroupResize(mouse) {
     // Coin haut-gauche et taille mis à l'échelle autour du coin fixe.
     l.x = Math.round(g.ax + (s.x - g.ax) * k); l.y = Math.round(g.ay + (s.y - g.ay) * k);
     l.width = Math.max(4, Math.round(s.w * k)); l.height = Math.max(4, Math.round(s.h * k));
-    if (l.type === "production" && s.H) { l._H = Math.max(10, Math.round(s.H * k)); l._manual = true; l._auto = false; try { TMErgo.arrangeProd(l); } catch (e) {} }
+    if (l.type === "production" && s.H) { l._H = Math.max(10, Math.round(s.H * k)); l._manual = true; l._auto = false; try { TMErgo.arrangeProd(l); } catch (e) { console.warn("[TM]", e); } }
     if (l.type === "block") { l._auto = false; l._man = true; }
   });
-  try { TMErgo.followAsterisks(); } catch (e) {}
+  try { TMErgo.followAsterisks(); } catch (e) { console.warn("[TM]", e); }
 }
 function endGroupResize() {
   if (!groupResize) return false;
@@ -215,7 +215,7 @@ function endGroupResize() {
     l._gW = l.width; l._gH = l.height;
   });
   groupResize = null;
-  try { TMErgo.refreshTexts(); } catch (e) {}
+  try { TMErgo.refreshTexts(); } catch (e) { console.warn("[TM]", e); }
   drawProject(); autoSaveImmediately(); saveToHistory();
   document.getElementById("cmcanvas").classList.remove("dragging");
   return true;
@@ -346,7 +346,7 @@ function dragStart(event) {
       var cDiv = document.getElementById(costId), cIns = cDiv && cDiv.querySelector(".inside");
       if (cIns && !cDiv.classList.contains("selected")) cIns.onclick.call(cIns);
       layerToDrag = null; layerToDragId = null;
-      setTimeout(function () { try { TMErgo.updateStepper(); drawProject(); } catch (e) {} }, 0);
+      setTimeout(function () { try { TMErgo.updateStepper(); drawProject(); } catch (e) { console.warn("[TM]", e); } }, 0);
       return;
     }
   }
@@ -374,13 +374,15 @@ function dragEnd(event) {
   if (window.TMErgo && TMErgo.endLinkDrag) TMErgo.endLinkDrag();
   document.getElementById("cmcanvas").classList.remove("dragging");
   // La barre d'options (◀ ▶, fond rouge) et le menu de l'astérisque réapparaissent dès qu'on relâche (session 2, point 4).
-  if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.followAsterisks(); TMErgo.updateStepper(); drawProject(); } catch (e) {} }
+  if (window.TMErgo && TMErgo.updateStepper) { try { TMErgo.followAsterisks(); TMErgo.updateStepper(); drawProject(); } catch (e) { console.warn("[TM]", e); } }
 }
 
 function drag(event) {
   if (groupResize) { applyGroupResize(getMousePos(event)); drawProject(); return; }
   if (window.TMErgo && TMErgo.moveLasso(event)) return;
   if (layerToDrag === null) return;
+  // Audit G2 : position de départ, pour inverser deux icônes d'une rangée d'action / d'effet.
+  if (window._dragMoved !== layerToDragId) window._dragDepart = { id: layerToDragId, x: layerToDrag.x, y: layerToDrag.y };
   window._dragMoved = layerToDragId;
   var mouse = getMousePos(event);
 
