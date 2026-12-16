@@ -1245,6 +1245,11 @@ E.updateStepper = function () {
     if (canSmart(l) && typeof isTuileSpeciale === "function" && isTuileSpeciale(l) && !inBoxOrReq && !l._inVP) {
       var fjOn = !!(l._sm && l._sm.fj);
       btn(SVG_FJ, fjOn ? "Fond jaune (retirer la forme jaune et le bonus d’adjacence)" : "Fond jaune : forme jaune et bonus d’adjacence sous la tuile", function () { E.setFondJaune(id, !fjOn); }, fjOn, true);
+      // Point 202 : tuile bleue, logo foncé par défaut ou logo blanc.
+      if (typeof tuileLogoBlancOk === "function" && tuileLogoBlancOk(l)) {
+        var lbOn = !!(l._sm && l._sm.lb);
+        btn("Logo blanc", lbOn ? "Logo blanc (cliquer pour revenir au logo foncé)" : "Logo blanc sur la tuile bleue (par défaut : logo foncé)", function () { E.setSm(id, "lb", !lbOn); }, lbOn);
+      }
       if (fjOn) {
         var fjDef = blockList[l.iNum].adj || "-", fjCur = fondJauneSpec(l) || "-", fjOpts = FJ_CHOIX.slice();
         [fjDef, fjCur].forEach(function (v) { if (!fjOpts.some(function (o) { return o[0] === v; })) fjOpts.unshift([v, v]); });

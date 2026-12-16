@@ -232,6 +232,18 @@ const S = [
     T.deselectionner();
     return T.etat();
   } },
+  { nom: 'tuiles-bleues-logo-blanc', page: async () => {   // point 202
+    await T.demarrer('green_normal');
+    const f = T.clic('tiles/sp_ocean_farm'); T.selectionner(f); TMErgo.updateStepper();
+    const boutons = Array.from(document.querySelectorAll('#sm-stepper button')).map(function (b) { return b.textContent; });
+    TMErgo.setSm(f, 'lb', true);
+    T.deselectionner(); T.clic('tiles/sp_oceanic_city');
+    T.deselectionner(); const s = T.clic('tiles/sp_ocean_sanctuary'); TMErgo.setSm(s, 'lb', true); TMErgo.setSm(s, 'lb', false);
+    T.deselectionner(); const m = T.clic('tiles/sp_mining_area'); T.selectionner(m); TMErgo.updateStepper();
+    const boutonsBrune = Array.from(document.querySelectorAll('#sm-stepper button')).map(function (b) { return b.textContent; });
+    T.deselectionner(); await T.pause(400); drawProject();
+    return { boutonLogoBlanc: boutons.indexOf('Logo blanc') >= 0, pasSurTuileBrune: boutonsBrune.indexOf('Logo blanc') < 0, fin: await T.etat() };
+  } },
   { nom: 'contour-jaune-fond-adversaire-reglages-du-panneau', page: async () => {
     await T.demarrer('green_normal');
     const t = T.clic('tiles/special'); T.selectionner(t);
