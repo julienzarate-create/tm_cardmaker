@@ -197,7 +197,8 @@ module.exports = [
     await page.click('[data-use="1"]'); await page.waitForTimeout(600);
     return { requetes, panneau, etat: await page.evaluate(() => T.etat()) };
   } },
-  // Point 15 (13 décembre) : Atelier d'images : « Surprends-moi » sur le message, génération, retouches cumulables, historique.
+  // Point 15 (13 décembre) : Atelier d'images. Refonte points 251 à 264 (16 décembre) : un seul champ de message, idées de
+  // Claude, plusieurs styles cochés = une image par style (253), message qui modifie l'image affichée (259), bande du bas.
   { nom: 'atelier-images', image: true, noeud: async (page) => {
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 450; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#b5371f'; x.fillRect(0, 0, 450, 300); x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(225, 150, 70, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
     const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Message ' + i, prompt: 'A scene suggesting the effect, number ' + i })) };
@@ -208,25 +209,28 @@ module.exports = [
       TMAssist.setTab('wri');
     });
     await page.click('#as-atelier'); await visible(page, '#atl-overlay .modal');
-    await page.click('[data-sur="msg"]'); await page.waitForFunction(() => TMAtelier.state.msg >= 0, null, { timeout: 8000 });
-    await page.click('[data-ch="plan"][data-v="medium"]'); await page.click('[data-ch="light"][data-v="dusk"]');
+    // Idées d'après la carte, la 2e est mise dans le message.
+    await page.click('#atl-msgs'); await page.waitForSelector('[data-msg="1"]', { timeout: 8000 });
+    await page.click('[data-msg="1"]');
+    // Point 253 : un clic sur une vignette = surbrillance, sans redessiner la colonne ni la faire défiler.
+    await page.evaluate(() => { const v = document.querySelector('#atl-right [data-sty="pixar"]'); v.scrollIntoView({ block: 'center' }); window._vg = v; window._defil = document.getElementById('atl-right').scrollTop; });
+    await page.click('#atl-right [data-sty="pixar"]');
+    const coche = await page.evaluate(() => ({ memeElement: window._vg === document.querySelector('#atl-right [data-sty="pixar"]'), surbrillance: window._vg.classList.contains('on'), colonneImmobile: window._defil === document.getElementById('atl-right').scrollTop, styles: TMAtelier.state.s.styles.slice() }));
     const gauche = await texte(page, '#atl-left');
-    // Points 133 et 136 : un seul bouton en bas, réglage 1 / 4 images au-dessus.
-    const boutonNouvelle = await texte(page, '#atl-go-bar');
-    await page.click('#atl-go'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
-    await page.click('[data-ret="marge"]'); await page.click('[data-ret="clair"]');
-    const opposeeBloquee = await page.evaluate(() => document.querySelector('[data-ret="sombre"]').disabled);
-    await page.fill('#atl-free', 'ajoute un rover au loin');
-    const bouton = await texte(page, '#atl-go-bar');
-    await page.click('#atl-go'); await page.waitForFunction(() => /Retouche prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    const bande = await texte(page, '#atl-band');
+    const haut = await texte(page, '#atl-top');
+    await page.click('#atl-go'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    // Point 259 : le même message modifie l'image affichée.
+    await page.fill('#atl-own', 'ajoute un rover au loin');
+    await page.click('#atl-edit'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
     await page.waitForTimeout(300);
-    const apres = { historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), cases: await page.evaluate(() => document.querySelectorAll('[data-ret]:checked').length) };
+    const apres = { historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), bandeDuBas: await texte(page, '#atl-hist') };
     await page.click('#atl-use'); await page.waitForTimeout(600);
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-    return { requetes, gauche, boutonNouvelle, opposeeBloquee, bouton, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
+    return { requetes, gauche, bande, haut, coche, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
   // Point 142 (14 décembre) : cadrage en direct, « Remplir les zones vides » (édition avec masque), retouche par zone,
-  // variation, remix ; un seul bouton « Générer » (1, 2 ou 4 images) ; le cadrage est gardé sur la carte.
+  // variation (bouton en haut, point 257), « Surprends-moi » (point 264) ; le cadrage est gardé sur la carte.
   { nom: 'atelier-images-cadrage-zones-variations', image: true, noeud: async (page) => {
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 450; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#2f7d4f'; x.fillRect(0, 0, 450, 300); x.fillStyle = '#f2c14e'; x.fillRect(150, 80, 150, 140); return c.toDataURL('image/png').split(',')[1]; });
     const requetes = await fausseApi(page, [{ body: { data: [{ b64_json: png }] } }]);
@@ -236,30 +240,44 @@ module.exports = [
       TMAtelier.open({ url: 'data:image/png;base64,' + png, fr: 'Serre géante', prompt: 'A giant greenhouse. Art style: x', style: 0 });
     }, png);
     await visible(page, '#atl-overlay .modal');
-    // Dézoom (zones vides), puis « Remplir les zones vides ».
+    // Point 255 : la molette sur le bord de la carte ne zoome pas ; sur l'image, si.
+    const cv = await page.evaluate(() => { const r = document.getElementById('atl-canvas').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+    await page.mouse.move(cv.x + 4, cv.y + 4); await page.mouse.wheel(0, -200); await page.waitForTimeout(100);
+    const zoomBord = await texte(page, '#atl-zv');
+    await page.mouse.move(cv.x + cv.w / 2, cv.y + cv.h / 2); await page.mouse.wheel(0, -200); await page.waitForTimeout(100);
+    const zoomImage = await texte(page, '#atl-zv');
+    await page.click('#atl-z0');
+    // Dézoom (zones vides), puis « Remplir les zones vides » : image verrouillée et pastille pendant le travail.
     await page.click('#atl-zm'); await page.click('#atl-zm'); await page.click('#atl-zm');
     const zoom = await texte(page, '#atl-zv');
-    await page.click('#atl-fill'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    // On note ce qui s'affiche pendant le travail (la fausse API répond tout de suite).
+    await page.evaluate(() => { window._verrou = { pastille: false, boutonsGrises: false }; const ob = new MutationObserver(() => {
+      if (document.querySelector('#atl-lock .atl-spin')) window._verrou.pastille = true;
+      const zp = document.getElementById('atl-zp'); if (zp && zp.disabled && document.getElementById('atl-lock')) window._verrou.boutonsGrises = true;
+    }); ob.observe(document.getElementById('atl-mid'), { subtree: true, childList: true, attributes: true }); window._obVerrou = ob; });
+    await page.click('#atl-fill');
+    await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    const verrou = await page.evaluate(() => { window._obVerrou.disconnect(); return window._verrou; });
+    const verrouParti = await page.evaluate(() => !document.getElementById('atl-lock'));
     // Vue « Image seule », zone tracée à la souris, « Enlever l'élément ».
     await page.click('[data-vue="image"]'); await page.click('#atl-zsel'); await page.waitForTimeout(100);
     const b = await page.evaluate(() => { const r = document.getElementById('atl-canvas').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
     await page.mouse.move(b.x + b.w * 0.3, b.y + b.h * 0.3); await page.mouse.down(); await page.mouse.move(b.x + b.w * 0.6, b.y + b.h * 0.6, { steps: 4 }); await page.mouse.up();
     await page.click('[data-zact="enlever"]');
-    const boutonZone = await texte(page, '#atl-go-bar');
-    await page.click('#atl-go'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
-    // Variation forte, 2 images.
+    await page.click('#atl-edit'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    // Variation forte (en haut), 2 images.
     await page.click('[data-vari="forte"]'); await page.click('[data-nb="2"]');
-    const boutonVariation = await texte(page, '#atl-go-bar');
-    await page.click('#atl-go'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
-    // Remix (prioritaire sur la variation), 1 image.
-    await page.click('[data-vari=""]'); await page.click('[data-nb="1"]'); await page.fill('#atl-remix', 'une serre à la place du dôme');
-    const boutonRemix = await texte(page, '#atl-go-bar');
-    await page.click('#atl-go'); await page.waitForFunction(() => TMAtelier.state.hist.length === 6 && !TMAtelier.state.busy, null, { timeout: 8000 });
+    const haut = await texte(page, '#atl-top');
+    await page.click('#atl-var'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    // Point 264 : « Autre style, même image ».
+    await page.click('[data-nb="1"]');
+    await page.evaluate(() => { Math.random = () => 0.5; });
+    await page.click('[data-surp="image"]'); await page.waitForFunction(() => TMAtelier.state.hist.length === 6 && !TMAtelier.state.busy, null, { timeout: 8000 });
     // Cadrage gardé sur la carte.
     await page.click('[data-vue="carte"]'); await page.click('#atl-zp'); await page.waitForTimeout(100);
     await page.click('#atl-use'); await page.waitForTimeout(600);
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-    return { requetes, zoom, boutonZone, boutonVariation, boutonRemix, historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), etat: await page.evaluate(() => T.etat()) };
+    return { requetes, zoomBord, zoomImage, zoom, verrou, verrouParti, haut, historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), etat: await page.evaluate(() => T.etat()) };
   } },
   // Point 141 (14 décembre) : « Avis ChatGPT » (joueur pro à la table). Point 162 : avis indépendant (il ne reçoit plus
   // l'avis de Claude). Point 163 : section « Iconographie », « Proposer une solution » (icône dessinée), « Poser sur la carte ».
@@ -274,7 +292,7 @@ module.exports = [
         composition: sec(false, ['Déjà vue', 'Plate', 'Un quatrième point coupé'], 'Je mettrais un effet de serre en plus.', '- Ajouter un badge Plante\n- Rien à enlever'),
         coherence: Object.assign(sec(false, ['Prérequis absent du titre'], 'Je mettrais une serre dans l’illustration.', ''),
           { controles: [{ element: 'titre', statut: 'oui', note: 'colle aux effets' }, { element: 'illustration', statut: 'non', note: 'pas de plante visible' }, { element: 'prerequis', statut: 'absent', note: '' }] }) },
-      iconography: { verdict: 'à améliorer', avis: 'La plante seule ne dit pas qu’elle pousse chaque génération.', proposition: 'Mettre la plante dans une boîte de production.', icone: 'Une pousse dans une serre', dessin: 'a small sprout inside a glass greenhouse dome' },
+      iconography: { verdict: 'à améliorer', texte: 'Vos plantes ne peuvent pas être retirées.', avis: 'Aucune icône ne dit cette protection.', proposition: 'devant la phrase, dans la zone grise', icone: 'Une ressource plante protégée par un bouclier', dessin: 'a green plant resource token with a small blue shield in front of it' },
       proposals: [{ label: 'Ajouter un badge Plante', why: 'Pour les combos.' }] };
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 200; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#3a9a40'; x.beginPath(); x.arc(100, 100, 60, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
     const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }, { body: { data: [{ b64_json: png }] } }]);
