@@ -37,6 +37,8 @@ css.textContent = [
   '.as-btn.alt { background: var(--panel); border-color: var(--border); }',
   '.as-sug { display: block; width: 100%; text-align: left; } .as-sug small { color: var(--muted); }',
   '.as-step { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; } .as-step button { width: 22px; padding: 1px 0; }',
+  '.as-ajout { display: flex; align-items: center; gap: 4px; padding: 2px 0; font-size: 12px; } .as-ajout-l { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; } .as-ajout b.pos { color: #6fd08c; } .as-ajout b.neg { color: #ff8a80; } .as-ajout .as-btn { padding: 1px 7px; min-width: 0; }' +
+  '.as-ajout-form { display: flex; gap: 4px; margin: 4px 0 2px; } .as-ajout-form input { min-width: 0; padding: 3px 5px; background: #0a1828; border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 12px; } #as-aj-l { flex: 1 1 auto; } #as-aj-v { width: 62px; flex: none; } .as-ajout-form .as-btn { flex: none; }' +
   '.as-sims { margin: 2px 0 4px; } .as-sim { padding: 2px 0; font-size: 12px; } .as-sim a { color: var(--gold); text-decoration: none; } .as-sim a:hover { text-decoration: underline; }',
   '.as-auto { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font-size: 11.5px; color: var(--muted); cursor: pointer; } .as-auto input { margin: 0; }',
   '.as-prop { display: flex; gap: 5px; align-items: flex-start; padding: 4px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); }',
@@ -143,8 +145,9 @@ function renderBalance(inp) {
     bal.sugs = sg;
     if (P.zeros.length) h += '<div class="as-muted">Compté 0 (règle du barème : nuire à un adversaire ne vaut rien) : ' + esc(P.zeros.join(', ')) + '</div>';
     (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
-    h += simsHtml(r);
   }
+  h += ajoutsHtml();
+  if (!nothing) h += simsHtml(r);
   var box = $('as-bal');
   box.innerHTML = h;
   box.querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
@@ -190,6 +193,38 @@ function renderBalance(inp) {
   };
   wireDeep();
   wireGauge(r, c);
+  wireAjouts();
+}
+// Point 185 : ajouts MANUELS (libellé + valeur en M€, positive ou négative) : comptés dans le prix et l'équilibre de la
+// carte, envoyés à « Avis Claude » et « Avis ChatGPT », enregistrés dans la carte (RAW, Mes cartes, Annuler / Refaire).
+function ajoutsHtml() {
+  var l = E && E.ajouts ? E.ajouts() : [];
+  var h = '<div class="as-sec">Ajouts manuels</div><div class="as-ajouts">';
+  l.forEach(function (a, i) {
+    h += '<div class="as-ajout"><span class="as-ajout-l">✎ ' + esc(a.l) + '</span><b class="' + (a.v < 0 ? 'neg' : 'pos') + '">' + (a.v > 0 ? '+' : '') + String(a.v).replace('.', ',') + ' M€</b>' +
+      '<button type="button" class="as-btn alt" data-aj-d="-1" data-aj="' + i + '" title="0,5 M€ de moins">−</button><button type="button" class="as-btn alt" data-aj-d="1" data-aj="' + i + '" title="0,5 M€ de plus">+</button>' +
+      '<button type="button" class="as-btn alt" data-aj-suppr="' + i + '" title="Retirer cet ajout">✕</button></div>';
+  });
+  h += '<div class="as-ajout-form"><input type="text" id="as-aj-l" maxlength="80" placeholder="Libellé (ex. pioche une carte de plus)">' +
+    '<input type="number" id="as-aj-v" step="0.5" min="-99" max="99" placeholder="M€" title="Valeur en M€ : positive (bonus) ou négative (malus)">' +
+    '<button type="button" class="as-btn" id="as-aj-ok">➕ Ajouter</button></div>' +
+    '<div class="as-muted">Pour un effet que les icônes ne montrent pas : valeur positive = bonus, négative = malus. Gardé dans la carte.</div></div>';
+  return h;
+}
+function wireAjouts() {
+  var box = $('as-bal'); if (!box || !E || !E.setAjouts) return;
+  function maj(list) { E.setAjouts(list); lastSig = ''; tick(); }
+  box.querySelectorAll('[data-aj-suppr]').forEach(function (b) { b.onclick = function () { var l = E.ajouts(); l.splice(Number(b.getAttribute('data-aj-suppr')), 1); maj(l); }; });
+  box.querySelectorAll('[data-aj]').forEach(function (b) { b.onclick = function () { var l = E.ajouts(), i = Number(b.getAttribute('data-aj')); if (!l[i]) return; l[i].v += 0.5 * Number(b.getAttribute('data-aj-d')); maj(l); }; });
+  var ok = $('as-aj-ok'), li = $('as-aj-l'), vi = $('as-aj-v');
+  if (!ok) return;
+  function ajouter() {
+    var v = parseFloat(String(vi.value || '').replace(',', '.'));
+    if (!isFinite(v) || v === 0) { vi.focus(); toast('Écris une valeur en M€ (positive ou négative), par exemple 3 ou -2.'); return; }
+    var l = E.ajouts(); l.push({ l: (li.value || '').trim() || 'Ajout manuel', v: v }); maj(l);
+  }
+  ok.onclick = ajouter;
+  [li, vi].forEach(function (x) { x.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); ajouter(); } }); });
 }
 // Point 11 (13 décembre) : en bas de l'onglet, les cartes officielles (boîtes officielles seulement) qui ressemblent le
 // plus à la carte en cours : nom, prix, extension, et un lien qui ouvre la carte. Calcul local, sans frais.
@@ -417,8 +452,9 @@ function renderWriting() {
   // Titres
   h += '<div class="as-sec">' + (isCorp() ? 'Noms de corporation' : 'Titres') + '</div>';
   h += hintHtml('t');
+  // Point 188 : après une série, le bouton garde « 10 » dans son nom (« 🔄 10 autres titres ») : on voit qu'il existe toujours.
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? '🔄 Autres propositions' : (isCorp() ? '✨ Proposer 10 noms' : '✨ Proposer 10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '🔄 10 autres noms' : '🔄 10 autres titres') : (isCorp() ? '✨ Proposer 10 noms' : '✨ Proposer 10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '⚡ Proposer 1 nom' : '⚡ Proposer 1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
   h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
@@ -426,7 +462,7 @@ function renderWriting() {
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '🔄 Autres propositions' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>' +
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '🔄 10 autres textes' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '⚡ Proposer 1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
   h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');

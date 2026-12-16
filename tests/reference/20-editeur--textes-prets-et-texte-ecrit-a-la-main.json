@@ -291,7 +291,7 @@
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 30,
+     "height": 36,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -302,7 +302,7 @@
      "weight": "normal",
      "width": 113,
      "x": 257,
-     "y": 133
+     "y": 135
     },
     "id": "dragdropdiv14",
     "nom": "Texte du prérequis"

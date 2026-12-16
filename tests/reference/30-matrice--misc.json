@@ -3397,7 +3397,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 47,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Vous devez être Président.)",
@@ -6985,7 +6985,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 45,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 délégué ou moins.)",
@@ -13852,7 +13852,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 45,
-     "x": 265,
+     "x": 276,
      "y": 93
     },
     "description": "(Nécessite 1 chef de parti ou moins.)",

@@ -97,6 +97,21 @@ const CONSTRUIRE = {
       TMNum.changeSerie('C'); TMNum.changeNumero(3);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Points 185, 193 et 194 (15 décembre) : ajouts manuels de l'équilibrage (base._ajouts), évitement des bords de carte
+  // sur la description (_evitBord), Vénus aux proportions de son image.
+  'ajouts-manuels-bords-venus': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal', { vp: true });
+      const v = T.clic('globalparameters/venus'); TMErgo.changeN(v, 1); T.deselectionner();
+      T.clic('resources/plant'); T.deselectionner(); T.clic('tags/venus');
+      T.habiller(9, 'Nuées dorées', 'Le ciel de Vénus brille enfin');
+      const d = TMErgo.cardTexts && Object.keys(aLayers).filter(k => aLayers[k].role === 'description')[0];
+      if (d) { aLayers[d]._evitBord = 24; TMErgo.autoDescription(d, true); }
+      TMErgo.setAjouts([{ l: 'Pioche une carte de plus', v: 3 }, { l: 'Effet gênant', v: -1.5 }]);
+      TMNum.changeSerie('D'); TMNum.changeNumero(1);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

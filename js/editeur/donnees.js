@@ -30,7 +30,7 @@ var blockDefaults = {
   text: [
     {label:"Card Cost",    x:118, y:147,  height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Card Name",    x:413, y:214,  height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
-    {label:"Prérequis",    x:253, y:133,  height:30, width:120, left:200, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
+    {label:"Prérequis",    x:253, y:133,  height:36, width:120, left:200, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Description",  height:27, lineSpace:4, color:"#000000", font:"Pagella", style:"normal", weight:"normal", justify:"center"},
     {label:"Flavor Text",  x:413, y:1037, height:26, lineSpace:4, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   justify:"center"},
     {label:"FAN MADE",     x:413, y:611,  height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", justify:"center"},

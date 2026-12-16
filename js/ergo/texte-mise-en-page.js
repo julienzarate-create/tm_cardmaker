@@ -153,6 +153,15 @@ function applyFlow(d, res, cx, w, side) {
 // gardée autour des icônes et de la pastille PV. Plus petite = texte plus près ; plus grande = retour à la ligne plus tôt.
 var EVIT_DEF = 8, EVIT_MIN = -12, EVIT_MAX = 40, EVIT_STEP = 4;
 function evitOf(d) { return d && d._evit !== undefined && isFinite(Number(d._evit)) ? Number(d._evit) : null; }
+// Point 193 : « Évitement des bords de carte » (calque._evitBord, 0 par défaut = comme avant) : retrait de la zone de texte
+// à gauche et à droite, indépendant de l'évitement des icônes.
+var EVIT_BORD_DEF = 0, EVIT_BORD_MIN = 0, EVIT_BORD_MAX = 60;
+function evitBordOf(d) { var v = d && d._evitBord !== undefined ? Number(d._evitBord) : 0; return isFinite(v) ? Math.max(EVIT_BORD_MIN, Math.min(EVIT_BORD_MAX, v)) : 0; }
+function retraitBords(R, d) {
+  var b = evitBordOf(d); if (!b) return R;
+  var w = Math.max(60, R.w - 2 * b);
+  return { x: R.x + (R.w - w) / 2, y: R.y, w: w, h: R.h };
+}
 function vpCircleObs(m) {
   var v = vpLayer(); if (!v) return null;
   var w = Number(v.width) || 0, h = Number(v.height) || w;
@@ -172,7 +181,7 @@ function flowDesc(d, z, exceptId) {
   var ev = evitOf(d), obs = flowObstacles(exceptId, ev === null ? undefined : ev + 4, ev);
   // L'onglet FAN MADE descend au centre du haut de la zone.
   obs.push({ x: TAB_L, y: z.top - 60, w: TAB_R - TAB_L, h: z.topCenter - z.top + 60 });
-  var R = { x: z.left, y: z.top, w: z.right - z.left, h: z.bottom - z.top };
+  var R = retraitBords({ x: z.left, y: z.top, w: z.right - z.left, h: z.bottom - z.top }, d);
   // Une ligne n'est posée que dans une plage d'au moins un tiers de la largeur (pas de mot isolé dans un coin).
   var res = flowIn(d, R, obs, z.top, Math.max(110, R.w * 0.34));
   if (!res.fits) return false;
@@ -215,6 +224,7 @@ function fitFrame(d, id, R) {
       if (flowR.y + flowR.h > yb) flowR.h = Math.max(30, yb - flowR.y);
     }
   }
+  flowR = retraitBords(flowR, d);
   var done = null, wasOver = !!d._overflow;
   // Pas de mot isolé dans un coin (à côté de l'onglet FAN MADE, par exemple) : une ligne demande un tiers de la largeur.
   var minS = flowR !== R ? Math.max(110, Math.min(flowR.w * 0.34, 240)) : undefined;

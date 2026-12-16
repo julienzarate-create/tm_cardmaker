@@ -92,9 +92,14 @@ Un fichier RAW (« 📦 Export RAW ») enregistré par N'IMPORTE QUELLE version 
 caché du PNG, nommé `tm_cardmaker` : mêmes règles que le RAW (tête versionnée, clés d’éléments). Bloc facultatif.
 
 Versions du format : 1 = avant le 14 décembre 2026 ; 2 = série et numéro ; **3 (15 décembre 2026)** = cadenas du
-modèle (`_tplVerrou` sur la base), Vénus au rapport 1,5 et icônes de la boîte de production à leur taille par rapport à
+modèle (`_tplVerrou` sur la base), Vénus redimensionnée et icônes de la boîte de production à leur taille par rapport à
 une ressource. Une carte de version 1 ou 2 rouvre ses anciennes tailles (`_venusLarge` sur Vénus, `_prodAncien` sur la
 boîte de production), et les garde quand elle est réenregistrée.
+
+Champs ajoutés sans changer de version (facultatifs, règle 3) : `_ajouts` sur la base (point 185, ajouts manuels de
+l’équilibrage : `[{ l: libellé, v: M€ }]`), `_evitBord` sur un texte (point 193, évitement des bords de carte, 0 par
+défaut). Point 194 : Vénus reprend les proportions de son image (775 × 432) à 79 % de l’ancienne taille ; seules les
+cartes de version 1 ou 2 gardent 220 × 123 (`_venusLarge`).
 
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 

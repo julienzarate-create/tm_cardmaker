@@ -54,8 +54,8 @@ function natRatio(l) {
   var s = src(l);
   // Session 6, point 215 : seulement les PARAMÈTRES globaux (le badge Vénus, rond, porte le même nom « venus »).
   if (cat(l) === "globalparameters" && s === "temperature") return 42 / 141;
-  // Audit F1 : Vénus au rapport 1,5 du jeu officiel (l'image, plus large, est resserrée) ; anciennes cartes : 220 / 123.
-  if (cat(l) === "globalparameters" && s === "venus") return l._venusLarge ? 220 / 123 : VENUS_W / 123;
+  // Point 194 : Vénus aux proportions de son image (VENUS_W / VENUS_H) ; anciennes cartes : 220 / 123.
+  if (cat(l) === "globalparameters" && s === "venus") return l._venusLarge ? 220 / 123 : VENUS_W / VENUS_H;
   var b = bl(l), o = b && b.obj;
   if (o && o.naturalWidth && o.naturalHeight) return (l._ar = o.naturalWidth / o.naturalHeight);
   // Image pas encore chargée (première utilisation de l'icône) : proportions mémorisées, sinon carrée.
@@ -268,7 +268,8 @@ function smParts(l, h) {
     // Cartes officielles : hauteur du chiffre = 50 % de la hauteur d'une icône carrée (police 0,7 × icône) ;
     // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
-    var ds = l._inReq ? h * 0.5 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
+    // Point 192 : chiffre de l'encadré agrandi (0,5 → 0,72 de l'icône), entre les cartes officielles et le réglage à la main de Julien.
+    var ds = l._inReq ? h * 0.72 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
     // Session 7, point 246 : dans la pastille PV, le N de « 1/N », un peu plus petit que le « 1 ».
     // Point 3 (13 décembre) : chiffre noir simple, sans contour jaune (comme le coût en M€).
     if (l._inVP) { ds = (src(l) === "card" ? h * 0.8 : h) * 1.15; dw = protoW(String(n), ds) + ds * 0.16; parts.push({ k: "txt", s: String(n), x: x + ds * 0.08, w: dw, size: ds, vpd: true }); x += dw + gap * 0.5; }

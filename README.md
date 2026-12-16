@@ -19,7 +19,7 @@ d'éviter les illustrations protégées si on publie les cartes, et de ne jamais
 - **Harmoniser** range la carte comme les cartes officielles ; la description s'écrit toute seule.
 - **🗂️ Mes cartes** : toutes les cartes sont gardées dans le navigateur (illustration comprise), même après F5.
 - **Export** (rubrique Fichier) : `CARTE_B07_Titre.png` (image 600 DPI à imprimer) et `RAW_B07_Titre.png` (projet modifiable,
-  à rouvrir avec « Ouvrir projet »). Les anciens fichiers (`CardB07_…`) s'ouvrent toujours.
+  à rouvrir avec « Charger un fichier RAW »). Les anciens fichiers (`CardB07_…`) s'ouvrent toujours.
 - **Colonne de droite** : ⚖️ Équilibrage (calcul local, sans frais) et ✍️ Écriture (titres, ambiance, illustrations par IA,
   avec ta propre clé API).
 

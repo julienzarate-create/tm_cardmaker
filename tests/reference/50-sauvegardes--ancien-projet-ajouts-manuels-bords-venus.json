@@ -1,0 +1,541 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": "identique",
+  "numero": {
+   "caseDuNumero": "D01",
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_D01_NueesDorees"
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "_ajouts": [
+       {
+        "l": "Pioche une carte de plus",
+        "v": 3
+       },
+       {
+        "l": "Effet gênant",
+        "v": -1.5
+       }
+      ],
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "No Req",
+      "_hidePresetMenu": true,
+      "element": "requisites/normal",
+      "height": 60,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 21,
+      "x": 180,
+      "y": 92
+     },
+     "id": "dragdropdiv2",
+     "nom": "Sans prérequis"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "9",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "NUÉES DORÉES",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 214
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#24770d",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 612
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "_autoFull": "(Augmentez Vénus de 2. Gagnez 1 plante.)",
+      "_autoText": "(Augmentez Vénus de 2. Gagnez 1 plante.)",
+      "_evitBord": 24,
+      "color": "#000000",
+      "data": "(Augmentez Vénus de 2. Gagnez 1 plante.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 414,
+      "y": 795
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne + PV",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 160,
+      "y": 1012
+     },
+     "id": "dragdropdiv7",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Le ciel de Vénus brille enfin",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 487,
+      "x": 326,
+      "y": 1037
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Standard",
+      "_hidePresetMenu": true,
+      "element": "VPs/blank",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "obg": false,
+      "obgSize": 2,
+      "params": "allimages vp_otherbg allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv9",
+     "nom": "Fond PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Positif",
+      "_hidePresetMenu": true,
+      "_vpSrc": "1",
+      "element": "VPs/1",
+      "height": 223,
+      "locked": true,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 223,
+      "x": 542,
+      "y": 836
+     },
+     "id": "dragdropdiv10",
+     "nom": "1 PV"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Corps de carte (Venus)",
+      "_ar": 1.7939814814814814,
+      "_auto": true,
+      "_ax": 213,
+      "_ay": 679,
+      "_defH": 82,
+      "_defW": 148,
+      "_gpSrc": "venus",
+      "_hidePresetMenu": true,
+      "_sm": {
+       "g": "",
+       "n": 2,
+       "o": 1797000000007001,
+       "row": "pos"
+      },
+      "_sw": 304,
+      "element": "globalparameters/venus",
+      "height": 82,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 304,
+      "x": 213,
+      "y": 679
+     },
+     "id": "dragdropdiv11",
+     "nom": "Vénus"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_extAuto": true,
+      "_extOrd": 1,
+      "element": "icons_extensions/5_Venus",
+      "height": 38,
+      "lockedRatio": true,
+      "name": "",
+      "params": "allimages",
+      "type": "block",
+      "width": 38,
+      "x": 54,
+      "y": 930
+     },
+     "id": "dragdropdiv12",
+     "nom": "Vénus"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": true,
+      "_ax": 537,
+      "_ay": 681,
+      "_defH": 78,
+      "_defW": 78,
+      "_hidePresetMenu": true,
+      "_resSrc": "plant",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000014002,
+       "row": "pos"
+      },
+      "_sw": 78,
+      "element": "resources/plant",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 537,
+      "y": 681
+     },
+     "id": "dragdropdiv13",
+     "nom": "Plante"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "First Tag",
+      "_ar": 1,
+      "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021003,
+       "row": "pos"
+      },
+      "_tagSrc": true,
+      "element": "tags/venus",
+      "height": 110,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages tag_otherbg allpreset",
+      "type": "block",
+      "width": 110,
+      "x": 642,
+      "y": 67
+     },
+     "id": "dragdropdiv14",
+     "nom": "Vénus"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "adjusted": 26.8875,
+     "big": 0.1,
+     "cost": 24,
+     "count": 0,
+     "delta": -15,
+     "ecart": 15,
+     "exact": 23.8875,
+     "gain": 31.375,
+     "gained": 28.3875,
+     "headline": "Valeur 27 M€ · prix réel 12 M€ (9 imprimés + 3 d’achat) · écart +15 M€.",
+     "lines": [
+      {
+       "adj": null,
+       "detail": "1 × 5",
+       "id": "dragdropdiv9",
+       "key": "vp",
+       "label": "1 PV",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 5,
+       "unknown": false,
+       "v": 5,
+       "vp": true
+      },
+      {
+       "adj": null,
+       "detail": "2 × 10",
+       "id": "dragdropdiv11",
+       "key": "venus",
+       "label": "2 crans de Vénus",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 2,
+       "uncounted": false,
+       "unit": 10,
+       "unknown": false,
+       "v": 20,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "1 × 2,38",
+       "id": "dragdropdiv13",
+       "key": "plants",
+       "label": "1 plante",
+       "manual": false,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": 2.375,
+       "unknown": false,
+       "v": 2.375,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "ajout manuel",
+       "id": null,
+       "key": "other",
+       "label": "Pioche une carte de plus",
+       "manual": true,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": null,
+       "unknown": false,
+       "v": 3,
+       "vp": false
+      },
+      {
+       "adj": null,
+       "detail": "ajout manuel",
+       "id": null,
+       "key": "other",
+       "label": "Effet gênant",
+       "manual": true,
+       "mk": null,
+       "nm": null,
+       "qty": 1,
+       "uncounted": false,
+       "unit": null,
+       "unknown": false,
+       "v": -1.5,
+       "vp": false
+      },
+      {
+       "detail": "",
+       "label": "Badge Vénus",
+       "v": 1
+      }
+     ],
+     "loss": 1.5,
+     "mode": "project",
+     "net": 14.8875,
+     "paid": 13.5,
+     "price": 12,
+     "redBig": 2.9875000000000003,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "uncounted": [],
+     "unknown": [],
+     "uses": 0,
+     "value": 26.8875,
+     "verdict": [
+      "bad",
+      "Trop forte"
+     ],
+     "vp": 5,
+     "vpDef": 5,
+     "vpUnit": 5
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 9,
+      "costId": "dragdropdiv3",
+      "engine": null,
+      "items": [
+       {
+        "id": "dragdropdiv9",
+        "key": "vp",
+        "label": "1 PV",
+        "qty": 1
+       },
+       {
+        "id": "dragdropdiv11",
+        "key": "venus",
+        "label": "2 crans de Vénus",
+        "qty": 2
+       },
+       {
+        "id": "dragdropdiv13",
+        "key": "plants",
+        "label": "1 plante",
+        "qty": 1
+       },
+       {
+        "ajout": 0,
+        "estimate": 3,
+        "key": "other",
+        "label": "Pioche une carte de plus",
+        "manual": true,
+        "qty": 1
+       },
+       {
+        "ajout": 1,
+        "estimate": -1.5,
+        "key": "other",
+        "label": "Effet gênant",
+        "manual": true,
+        "qty": 1
+       }
+      ],
+      "kind": "automated",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": [
+       "venus"
+      ]
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "9",
+    "description": "(Augmentez Vénus de 2. Gagnez 1 plante.)",
+    "effects": [],
+    "flavor": "Le ciel de Vénus brille enfin",
+    "flavorId": "dragdropdiv8",
+    "kind": "automated",
+    "tags": [
+     "Vénus"
+    ],
+    "template": "green_normal",
+    "title": "NUÉES DORÉES",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

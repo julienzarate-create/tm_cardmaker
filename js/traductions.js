@@ -9,7 +9,7 @@ var I18N = {
   fr: {
     // Écran de démarrage
     start_subtitle: "Crée tes propres cartes pour Terraforming Mars",
-    start_load: "📂 Charger un projet",
+    start_load: "📦 Charger un fichier RAW",
     start_choose: "Choisir un type de carte",
     tpl_green_name: "Carte Verte", tpl_green_sub: "Standard",
     tpl_blue_name: "Carte Bleue", tpl_blue_sub: "Standard",
@@ -28,7 +28,7 @@ var I18N = {
     sec_parties: "Partis", sec_extensions: "Extensions", sec_resources: "Ressources", sec_tiles: "Tuiles",
     sec_tools: "Textes", sec_requisites: "Prérequis",
     sec_global: "Paramètres globaux", sec_misc: "Divers", sec_templates: "Modèles",
-    file_save: "🖼️ Export image", file_open: "📂 Ouvrir projet", file_export: "📦 Export RAW",
+    file_save: "🖼️ Export image", file_open: "📦 Charger un fichier RAW", file_export: "📦 Export RAW",
     tool_textbox: "🔤 Zone de texte", tool_production: "⬛ Boîte production",
     tool_effect: "✦ Boîte effet", tool_line: "— Ligne",
     tool_webimg: "🌐 Image web", tool_localimg: "📁 Image de l’ordinateur", tool_webfont: "🔡 Police web",
