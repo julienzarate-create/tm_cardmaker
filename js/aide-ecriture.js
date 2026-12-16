@@ -1002,11 +1002,11 @@ function stylesText(list) {
 }
 // Point 143 : vignettes d'exemple. Points 252 et 260 (16 décembre) : NOUVELLE scène, identique pour tous les styles,
 // colorée (rouge, bleu, jaune) : paysage (océan, ciel, nuages, forêt), bâtiment (dôme), personnage, objet.
-// Ordre de priorité d'une vignette : celle créée dans ce navigateur avec la nouvelle scène (IndexedDB, bouton de l'Atelier),
-// puis le fichier rangé dans le site (custom_assets/styles/<id>.jpg, liste VIGNETTES_SITE), puis l'ancienne vignette
+// Ordre de priorité d'une vignette (depuis les points 268 et suivants) : le fichier rangé dans le site
+// (custom_assets/styles/<id>.jpg, liste VIGNETTES_SITE), puis celle créée dans ce navigateur (IndexedDB), puis l'ancienne vignette
 // gardée dans le navigateur (ancienne scène), puis une vignette de secours (emoji sur dégradé).
-// Boutons PROVISOIRES de l'Atelier : créer / régénérer les vignettes, « Télécharger toutes les vignettes » (ZIP de fichiers
-// <id>.jpg) ; Julien donne ces fichiers, ils sont rangés dans custom_assets/styles/ et leurs identifiants ajoutés ci-dessous.
+// Les boutons provisoires de l'Atelier (créer / régénérer / télécharger les vignettes) sont retirés depuis l'intégration des
+// 133 fichiers ; les fonctions ci-dessous (creerVignettes, vignettesZip) restent pour un futur style à illustrer.
 // Points 265 à 267 (16 décembre) : la scène unique est remplacée par une scène PAR STYLE (js/vignettes-scenes.js),
 // palette subtile et équilibrée. Le prompt envoyé ne contient jamais le nom affiché du style (« Façon Zelda… »).
 // generique = scène de secours, envoyée une seule fois si OpenAI refuse la première (point 266).
@@ -1019,7 +1019,21 @@ function vignetteVersion() { return (window.TM_VIGNETTES && TM_VIGNETTES.VERSION
 var LS_VIGN = 'tm_styles_vignettes';   // anciennes vignettes (ancienne scène, 192 px) : encore affichées en secours
 function vignettesPerso() { return jget(LS_VIGN, {}); }
 // Vignettes rangées dans le site (custom_assets/styles/<id>.jpg) : ajouter ici l'identifiant quand le fichier existe.
-var VIGNETTES_SITE = [];
+// Points 268 et suivants (16 décembre) : les 133 vignettes créées par Julien (VIGNETTES_STYLES.zip) sont rangées dans le site ;
+// elles passent avant celles gardées dans le navigateur. Un futur style sans fichier garde son emoji de secours.
+var VIGNETTES_SITE = [
+  'charte', 'magic', 'simpsons', 'ghibli', 'pixar', 'tintin', 'shonen', 'kawaii', 'spaceopera', 'cyberpunk', 'bdsf70', 'retro50', 'pixel', 'voxel',
+  'pate', 'estampe', 'aquarelle', 'concept', 'gravure', 'blueprint', 'synthwave', 'lowpoly', 'huile', 'impression', 'pointillisme', 'fauvisme',
+  'expression', 'cubisme', 'baroque', 'renaissance', 'preraph', 'surreal', 'naive', 'soie', 'fresque', 'velours', 'fusain', 'lavis', 'crayons',
+  'bille', 'cahier', 'sepiaplume', 'pastel', 'trottoir', 'coupe', 'archi', 'lino', 'comics90', 'comics50', 'bdhumour', 'romangraph', 'shojo',
+  'webtoon', 'chibi', 'rubber', 'anim60', 'samedi', 'marionnettes', 'anime80', 'bits8', 'zelda2d', 'sonic', 'stardew', 'cuphead', 'hollow',
+  'gtacouv', 'zeldacel', 'zeldasombre', 'zeldaouvert', 'gta2000', 'fallout', 'borderlands', 'mario', 'skyrim', 'fortnite', 'overwatch', 'portal',
+  'mobile', 'ps1', 'iso', 'argile', 'holo', 'artdeco', 'artnouveau', 'popart', 'bauhaus', 'riso', 'vecteur', 'infographie', 'pochoir', 'neon',
+  'affiche80', 'pulp', 'voyage', 'timbre', 'cartejeu', 'caisse', 'collage', 'carton', 'origami', 'ombres', 'tapisserie', 'pointcroix', 'patchwork',
+  'feutre', 'vitrail', 'verremosaique', 'mosaique', 'ceramique', 'basrelief', 'sable', 'rupestre', 'egypte', 'grec', 'enluminure', 'steampunk',
+  'atompunk', 'postapo', 'noir', 'sepia', 'polaroid', 'reportage', 'doubleexpo', 'macro', 'infrarouge', 'satellite', 'telescope', 'miniature',
+  'briques', 'figurines', 'peluches', 'bois', 'jeusociete'
+];
 // Familles de styles (points 261 à 263) : ordre de la grille continue, petit titre de séparation discret.
 var FAMILLES = [['photo', 'Photo'], ['peinture', 'Peinture'], ['dessin', 'Dessin et gravure'], ['bd', 'BD et manga'], ['anim', 'Dessin animé et animation'],
   ['jv2d', 'Jeux vidéo 2D'], ['jv3d', 'Jeux vidéo 3D'], ['3d', '3D et numérique'], ['affiche', 'Affiche et graphisme'], ['matiere', 'Matières et artisanat'],
@@ -1055,8 +1069,8 @@ function vignetteRanger(id, url) {
   }).catch(function () {});
 }
 function vignetteSrc(st) {
-  if (VG2[st[2]]) return VG2[st[2]];
   if (VIGNETTES_SITE.indexOf(st[2]) >= 0) return 'custom_assets/styles/' + st[2] + '.jpg';
+  if (VG2[st[2]]) return VG2[st[2]];
   return vignettesPerso()[st[2]] || '';
 }
 function vignetteHtml(st) {

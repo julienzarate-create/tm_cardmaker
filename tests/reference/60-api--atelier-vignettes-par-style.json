@@ -1,51 +1,6 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bilanPlafond": [
-   "Dernière génération (toutes les vignettes) : 0 vignette créée sur 133 · coût réel ≈ 0,000 $ (≈ 0,000 €) (images réellement créées × prix en qualité basse ; les refus ne sont pas facturés)",
-   "Arrêt : limite ou crédit de ta clé OpenAI atteint : change de clé ou relève ta limite de dépense, puis « Ne recréer que les manquantes »."
-  ],
-  "bilanTest": [
-   "Dernière génération (le test sur 3 styles) : 2 vignettes créées sur 3 · coût réel ≈ 0,012 $ (≈ 0,011 €) (images réellement créées × prix en qualité basse ; les refus ne sont pas facturés)",
-   "Refusées par OpenAI (1), l’emoji reste à leur place :",
-   "Façon GTA (illustration de couverture) : refusée par OpenAI, même avec une scène plus simple : description trop proche d’une œuvre protégée"
-  ],
-  "boutons": [
-   "Vignettes d’exemple (boutons provisoires) : 🧪 Tester sur 3 styles ≈ 0,018 $ (≈ 0,016 €)🔄 Recréer toutes les vignettes (133) ≈ 0,80 $ (≈ 0,72 €)🎨 Ne recréer que les manquantes (133) ≈ 0,80 $ (≈ 0,72 €)💾 Télécharger toutes les vignettes (0)",
-   "Toujours en qualité basse et petite taille, quel que soit le réglage de l’Atelier. Plafond de test : 2,00 € par génération (confirmation demandée au-delà). Survole une vignette puis ↻ pour ne refaire qu’elle."
-  ],
-  "boutonsApres": [
-   "🧪 Tester sur 3 styles ≈ 0,018 $ (≈ 0,016 €)",
-   "🔄 Recréer toutes les vignettes (133) ≈ 0,80 $ (≈ 0,72 €)",
-   "🎨 Ne recréer que les manquantes (131) ≈ 0,79 $ (≈ 0,71 €)",
-   "💾 Télécharger toutes les vignettes (2)"
-  ],
-  "confirmation": [
-   "Créer toutes les vignettes (133 images, qualité basse) ? Coût estimé : 0,80 $ (≈ 0,72 €). Les vignettes déjà créées dans ce navigateur seront remplacées."
-  ],
-  "corps": [
-   {
-    "debut": "A dewdrop on a leaf with a tiny insect, extreme close-up, no",
-    "qualite": "low",
-    "taille": "1024x1024"
-   },
-   {
-    "debut": "A girl on a grassy hill looking at a floating island with a ",
-    "qualite": "low",
-    "taille": "1024x1024"
-   },
-   {
-    "debut": "A sunlit coastal city skyline with palm trees and a converti",
-    "qualite": "low",
-    "taille": "1024x1024"
-   },
-   {
-    "debut": "A simple, original, peaceful landscape: soft rolling hills, ",
-    "qualite": "low",
-    "taille": "1024x1024"
-   }
-  ],
-  "nbRequetesApresPlafond": 5,
   "prompts": {
    "avecRegles": 133,
    "differents": 133,
@@ -55,8 +10,12 @@
    "sansScene": [],
    "satellite": "A top-down view of a river delta with green fields and a city grid, no person"
   },
-  "statutTest": [
-   "2 vignettes créées, coût réel ≈ 0,012 $ (≈ 0,011 €). 1 sans image (voir la liste sous les boutons)."
-  ]
+  "requetes": 0,
+  "vignettes": {
+   "boutonsProvisoires": 0,
+   "cases": 133,
+   "fichiersDuSite": 133,
+   "illisibles": []
+  }
  }
 }

@@ -1152,6 +1152,8 @@ function costStepper(id, l) {
     b("▶", "Prix plus haut (+1 M€)", 1);
   }
   el.classList.add("sm-cost");
+  if (el._fige && el._posFor === id) { el.style.display = "flex"; el._aRecaler = true; return; }   // point 277
+  el._posFor = id;
   var cv = $("cmcanvas"), r = rectOf(l), sc = (cv.offsetWidth || cv.width) / cv.width;
   var HEX = 118, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
   el.style.display = "flex";
@@ -1164,6 +1166,10 @@ function stepperEl() {
   if (!el) {
     el = document.createElement("div"); el.id = "sm-stepper";
     el.addEventListener("mousedown", function (e) { if (e.target && e.target.tagName === "SELECT") { e.stopPropagation(); return; } e.stopPropagation(); e.preventDefault(); });
+    // Point 277 (16 décembre) : tant que la souris est sur la barre, elle ne bouge plus (◀ et ▶ restent sous la souris même
+    // si la valeur change la largeur de l'icône ou de la case du prérequis) ; elle se recale quand la souris la quitte.
+    el.addEventListener("mouseenter", function () { el._fige = true; });
+    el.addEventListener("mouseleave", function () { el._fige = false; if (el._aRecaler) { el._aRecaler = false; E.updateStepper(); } });
     var wrap = $("canvas-main-wrap") || document.body;
     if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
     wrap.appendChild(el);
@@ -1323,6 +1329,9 @@ E.updateStepper = function () {
   // Pixels CSS de la carte SANS le zoom (le zoom s'applique aussi à la barre) : session 2, point 12.
   var sc = (cv.offsetWidth || cv.width) / cv.width;
   el.style.display = "flex";
+  // Point 277 : souris sur la barre et même icône : la barre garde sa place (se recale à la sortie de la souris).
+  if (el._fige && el._posFor === id) { el._aRecaler = true; return; }
+  el._posFor = id;
   var cx = cv.offsetLeft + (r.x + r.w / 2) * sc, ty = cv.offsetTop + (r.y + r.h) * sc + 8;
   el.style.left = Math.round(cx - el.offsetWidth / 2) + "px"; el.style.top = Math.round(ty) + "px";
 };

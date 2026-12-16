@@ -45,6 +45,8 @@ function balItems0(l, ctx, opt) {
       if (perItem(m) || isOrL(m)) return;
       var k = BAL_RES[src(m)], n = m._sm && m._sm.x ? xQty(m) : nOf(m), neg = prodNeg(m), other = !!(m.obg || l.obg);
       var lab = "production " + prodDe(src(m));
+      // Point 280 : production « de votre choix » (Joker) comptée comme du titane, comme la ressource au choix du barème.
+      if (src(m) === "wild") { k = "titanium"; lab = "production de votre choix (comptée comme du titane)"; }
       if (neg && other) { push("zero", 0, lab + " d’un adversaire (0, barème)", idOf(m)); return; }
       if (!k || !B_HAS("prod_" + k)) { push("other", 0, lab, idOf(m)); return; }
       push("prod_" + k, (neg ? -1 : 1) * n, (neg ? "baisse de " : "") + lab + " de " + (m._sm && m._sm.x ? xLab(m) + xSuffix() : n), idOf(m));
@@ -208,7 +210,7 @@ E.balanceInput = function () {
       perGroups(l, row).groups.forEach(function (g) {
         var tg = g.tg, per = g.per;
         if (!tg.length) return;
-        scal.push({ items: per.map(function (m) { var k = BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + prodDe(src(m)) + " de " + nOf(m), id: idOf(m) }; }),
+        scal.push({ items: per.map(function (m) { var k = src(m) === "wild" ? "titanium" : BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + prodDe(src(m)) + " de " + nOf(m), id: idOf(m) }; }),
           per: tg, label: "production" + perPhrase(tg) });
         l._balSkip = (l._balSkip || []).concat(per.map(idOf));
       });

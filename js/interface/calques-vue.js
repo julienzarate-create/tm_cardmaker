@@ -159,9 +159,14 @@ function majModes(id) {
   var l = aLayers[id]; if (!l) return;
   ["gp-mode-btns", "br-mode-btns", "vp-mode-btns"].forEach(function (bid) {
     var d = document.getElementById(bid); if (!d) return;
-    var bs = d.querySelectorAll("button"); if (bs.length !== 2) return;
+    var bs = d.querySelectorAll("button"); if (bs.length < 2) return;
+    // Points 278 et 279 : boutons de zone repérés par data-zone (corps, req, badge, pv).
+    var Eg = window.TMErgo, haut = !!(Eg && Eg.inTopSlot && Eg.inTopSlot(l));
+    var etat = { corps: !l._inReq && !l._inVP && !haut, req: !!l._inReq, badge: haut, pv: !!l._inVP };
     var deux = bid === "vp-mode-btns" ? [l._appliedPreset !== "Négatif", l._appliedPreset === "Négatif"] : [!l._inReq, !!l._inReq];
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < bs.length; i++) {
+      var z = bs[i].getAttribute("data-zone");
+      if (z) deux[i] = !!etat[z];
       bs[i].classList.add("btn-bascule"); bs[i].classList.remove("btn-g");
       bs[i].classList.toggle("on", deux[i]);
       if (!bs[i]._suivi) { bs[i]._suivi = true; bs[i].addEventListener("click", function () { setTimeout(function () { majModes(id); }, 0); }); }

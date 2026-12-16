@@ -387,6 +387,48 @@ function dropTopTag(id, cx) {
   others.forEach(function (o, k) { putTagInSlot(o, k); });
   return true;
 }
+// ---------- Points 278 et 279 (16 décembre) : boutons de zone « Zone badge » et « Points de victoire » ----------
+// Panneau d'un calque : badge = Corps de carte, Prérequis, Zone badge, Points de victoire ; ressource = Corps de carte,
+// Prérequis, Points de victoire. « Zone badge » range le badge dans les emplacements du haut (à la suite des autres) ;
+// « Points de victoire » le range dans le rond des PV (« 1 PV par animal », « 1 PV par badge Plante »), position et taille auto.
+function inTopSlot(l) {
+  return !!l && vertical() && cat(l) === "tags" && !l._inReq && !l._inVP && !boxOf(l) && TAG_SLOTS.some(function (s) { return Math.abs(l.x - s.x) < 40 && Math.abs(l.y - s.y) < 40; });
+}
+E.inTopSlot = inTopSlot;
+E.hasVP = function () { return !!vpCircle(); };
+// Taille « corps de carte » retenue avant de partir dans une zone (pour la retrouver avec « Corps de carte »).
+function memBody(l) { if (l._bodyWidth === undefined && !l._inReq && !l._inVP && !inTopSlot(l)) { l._bodyWidth = l.width; l._bodyHeight = l.height; } }
+function quitterZones(l) {
+  var wasAuto = stillAuto(l);
+  if (l._sm && l._sm.g) leaveProd(l);
+  if (l._inReq) { l._inReq = false; arrangeReq(); }
+  if (l._inVP) { delete l._inVP; delete l._vpx; delete l._vpy; delete l._vpSig; }
+  return wasAuto;
+}
+E.zoneBadge = function (id) {
+  var l = L(id); if (!l || cat(l) !== "tags") return false;
+  if (!vertical()) { toast("Sur ce modèle, glisse le badge dans le coin des badges."); return false; }
+  if (inTopSlot(l)) { toast("Ce badge est déjà dans la zone des badges."); return true; }
+  if (topTagsExcept(id).length >= TAG_SLOTS.length) { toast("Les " + TAG_SLOTS.length + " emplacements de badges sont déjà pris."); return false; }
+  memBody(l);
+  var wasAuto = quitterZones(l);
+  dropTopTag(id, -1e9);
+  if (wasAuto) relayoutAuto();
+  E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+  return true;
+};
+E.zonePV = function (id) {
+  var l = L(id); if (!l || (cat(l) !== "tags" && cat(l) !== "resources")) return false;
+  if (!vpCircle()) { toast("Ajoute d’abord un point de victoire à la carte (rubrique PV de la barre de gauche)."); return false; }
+  if (l._inVP) { toast("Déjà dans le rond des points de victoire."); return true; }
+  memBody(l);
+  var wasAuto = quitterZones(l);
+  if (!setInVP(id)) { toast("Cet élément ne peut pas aller dans le rond des points de victoire."); return false; }
+  if (wasAuto) relayoutAuto();
+  if (typeof followAsterisks === "function") followAsterisks();
+  E.refreshTexts(); fixDescription(); drawProject(); saveToHistory();
+  return true;
+};
 // Lot B : sur un Prélude ou une corporation, les badges sont en haut à droite, au-dessus du titre.
 function inTagZone(x, y) { return vertical() ? y < 195 && x > 390 : y < 215 && x > 640; }
 
@@ -537,10 +579,20 @@ function wrapReqButtons() {
   ["applyGPMode", "applyBodyReqMode"].forEach(function (fn) {
     var orig = window[fn]; if (typeof orig !== "function") return;
     window[fn] = function (layerId, isRequisite) {
+      var l0 = L(layerId), deZone = !!(l0 && (l0._inVP || inTopSlot(l0)));   // points 278 et 279
+      if (l0 && isRequisite && l0._inVP) { delete l0._inVP; delete l0._vpx; delete l0._vpy; delete l0._vpSig; }
       orig.apply(this, arguments);
       var l = L(layerId); if (!l || E.quiet) return;
       if (isRequisite && reqBoxLayer()) { putInReq(layerId); }
       else if (!isRequisite && l._inReq) { l._inReq = false; arrangeReq(); }
+      else if (!isRequisite && deZone) {
+        // Retour au corps depuis le rond des PV ou la zone des badges : taille du corps (retenue, sinon celle d'un badge ou
+        // d'une ressource du corps), puis la mise en page automatique le range.
+        if (l._inVP) { delete l._inVP; delete l._vpx; delete l._vpy; delete l._vpSig; }
+        if (l._bodyWidth === undefined && l.type === "block") { l.height = cat(l) === "tags" ? TAG_SMALL : 92; l.width = smartWidth(l); }
+        if (l.type === "block" && canSmart(l) && !magnetOff()) { l._auto = true; l._ax = l.x; l._ay = l.y; relayoutAuto(); }
+        E.refreshTexts(); fixDescription();
+      }
       drawProject();
     };
   });

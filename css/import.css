@@ -41,6 +41,7 @@
 #imp-unknown-box .iu-title { font-weight: bold; color: #ff8a7a; margin-bottom: 4px; }
 #imp-unknown-box .iu-what, #imp-unknown-box .iu-help { margin-bottom: 6px; }
 #imp-unknown-box .btn { width: 100%; }
+#imp-unknown-box .btn + .btn { margin-top: 5px; }
 #journal-chip { position: fixed; left: 12px; bottom: 12px; z-index: 1000; background: var(--navy); color: var(--text); border: 1px solid var(--border);
   border-radius: 14px; padding: 4px 10px; font-size: 11px; cursor: pointer; opacity: 0.85; }
 #journal-chip:hover { opacity: 1; border-color: var(--rust); }

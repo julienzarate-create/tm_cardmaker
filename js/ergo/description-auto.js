@@ -280,6 +280,8 @@ function prodSentence(box) {
 function prodSentenceOf(box, mem) {
   function prodOf(l, own) {
     var s = src(l), of = prodDe(s), n = xOf(l) || nOf(l);
+    // Point 280 : Joker dans la boîte = « Augmentez une production de votre choix. » (« Diminuez… » en négatif).
+    if (s === "wild") return applyAst(l, { imp: "une production de votre choix" + (String(n) === "1" ? "" : " de " + n), inf: "" }).imp;
     return applyAst(l, { imp: (l.obg && !own ? "n’importe quelle production " : "votre production ") + of + " de " + n, inf: "" }).imp;
   }
   // Après le « / » : badges, tuiles (point 115) ou pastille Génération (point 128).
@@ -301,7 +303,7 @@ function prodSentenceOf(box, mem) {
   // Session 7, point 224 : productions de même valeur regroupées, comme les cartes officielles :
   // « vos productions de plantes et d’énergie de 1 chacune », « vos productions de M€, d’acier et de titane de 1 ».
   function grouped(list, own, hasPer) {
-    var plain = function (l) { return !astRule(l) && !(l.obg && !own) && !xOf(l); };
+    var plain = function (l) { return !astRule(l) && !(l.obg && !own) && !xOf(l) && src(l) !== "wild"; };   // point 280 : Joker jamais regroupé
     var out = [], byN = {};
     list.forEach(function (l) {
       if (!plain(l)) { out.push({ one: l }); return; }

@@ -8,6 +8,9 @@
 // Bouton « 🖌️ Proposer une icône » : l'icône est dessinée par OpenAI (PNG à fond transparent, même clé, même prix qu'une
 // illustration, affiché sur le bouton). « 🔄 Autre icône » la redessine ; « 📌 Poser sur la carte » l'ajoute en calque image
 // déplaçable (rien n'est remplacé, Ctrl+Z pour annuler).
+// Point 273 (16 décembre) : quand l'avis ne propose rien, la section reste visible avec « 🔣 Forcer une iconographie » :
+// ChatGPT (même clé OpenAI) propose quand même UNE icône d'après l'action de la carte, très fidèle à la charte du jeu
+// (comme si elle avait existé dans la boîte de base, jamais un dessin au hasard), puis elle se dessine comme les autres.
 // Fichier fermé : n'expose que TMIcone. Aucune nouvelle clé d'élément : l'icône posée est un calque image ordinaire.
 (function () {
   'use strict';
@@ -63,16 +66,70 @@
     return h + '</div>';
   }
   var VCL = { 'cohérente': 'good', 'à améliorer': 'low', 'rien à dire': 'mid' };
-  // Section HTML. Point 251 : seulement quand une icône est à créer pour une phrase sans iconographie ; sinon rien (masquée).
+  // Point 273 : icône « forcée » par carte (signature = texte de la carte) et par avis.
+  var FORCE = {}, FBUSY = {}, FERR = {};
+  function carteSig() { try { return window.TMBalance && TMBalance.hasCardInProgress() ? TMBalance.currentCardText() : ''; } catch (e) { return ''; } }
+  function forceeDe(qui) { var f = FORCE[qui]; return f && f.sig === carteSig() ? f.ic : null; }
+  function zoneForce(qui) {
+    var h = '<div class="ic-act"><button class="btn btn-g" type="button" data-ic-force="' + esc(qui) + '"' + (FBUSY[qui] ? ' disabled' : '') + ' title="Demande quand même une icône d’après l’action de la carte, fidèle à la charte graphique du jeu original (comme si elle existait dans la boîte de base)">' +
+      (FBUSY[qui] ? 'Recherche de l’icône…' : '🔣 Forcer une iconographie') + '</button></div>';
+    if (FERR[qui]) h += '<div class="ic-err">⚠️ ' + esc(FERR[qui]) + '</div>';
+    return h;
+  }
+  // Section HTML. Point 251 : une icône est proposée seulement pour une phrase sans iconographie. Point 273 : sinon, la
+  // section reste visible (courte) avec le bouton « Forcer une iconographie ».
   function section(ic, qui) {
-    ic = nettoyer(ic);
-    if (!ic.icone.trim() || ic.verdict === 'rien à dire') return '';
-    var h = '<div class="eq-sec ic-sec"><div class="eq-lab">🔣 Iconographie <span class="eq-style ' + VCL['à améliorer'] + '">Phrase sans icône</span></div>';
+    ic = nettoyer(ic); qui = qui || '';
+    if (!ic.icone.trim() || ic.verdict === 'rien à dire') {
+      var f = forceeDe(qui);
+      if (!f) return '<div class="eq-sec ic-sec" data-ic-sec="' + esc(qui) + '"><div class="eq-lab">🔣 Iconographie <span class="eq-style ' + VCL['rien à dire'] + '">Rien à proposer</span></div>' +
+        '<p class="eq-muted">Chaque phrase de la carte a déjà son icône.</p>' + zoneForce(qui) + '</div>';
+      ic = f;
+    }
+    var h = '<div class="eq-sec ic-sec" data-ic-sec="' + esc(qui) + '"><div class="eq-lab">🔣 Iconographie <span class="eq-style ' + VCL['à améliorer'] + '">' + (forceeDe(qui) === ic ? 'Icône demandée' : 'Phrase sans icône') + '</span></div>';
     if (ic.texte) h += '<p><b>Phrase sans icône :</b> « ' + esc(ic.texte) + ' »</p>';
     if (ic.avis) h += '<p>' + esc(ic.avis) + '</p>';
     h += '<p><b>Icône proposée :</b> ' + esc(ic.icone) + (ic.proposition ? ' <span class="eq-muted">(' + esc(ic.proposition) + ')</span>' : '') + '</p>';
     var i = itemFor(ic, qui || '');
     return h + '<div class="ic-zone" data-ic-zone="' + i + '">' + zoneHtml(i) + '</div></div>';
+  }
+  // Point 273 : ChatGPT choisit l'icône d'après l'action de la carte, puis elle est dessinée tout de suite.
+  var FORCE_SCHEMA = { type: 'object', additionalProperties: false, required: ['texte', 'icone', 'dessin', 'proposition'],
+    properties: { texte: { type: 'string' }, icone: { type: 'string' }, dessin: { type: 'string' }, proposition: { type: 'string' } } };
+  function consigneForce() {
+    return ['Tu es le graphiste officiel d’un jeu de société de terraformation de Mars. On te donne une carte créée par un fan.',
+      'Propose UNE icône (une seule, d’un seul tenant) qui résume l’action ou l’effet principal de la carte, même si la carte a déjà ses icônes.',
+      'EXIGENCE ABSOLUE : l’icône doit être si fidèle à l’iconographie officielle du jeu qu’on croirait qu’elle existait déjà dans la boîte de base. Pas de création libre ni « au hasard » :',
+      'tu COMBINES les symboles officiels existants (ressources : plante, animal, microbe, acier, titane, énergie, chaleur, M€, carte ; tuiles : cité, forêt, océan ; badges ronds ; flèche rouge d’action ; boîte de production marron ; NT ; paramètres globaux) selon les règles de composition du jeu (flèche = convertir, boîte marron = production, fond rouge = autres joueurs, astérisque = règle spéciale).',
+      '"texte" = la phrase ou l’action de la carte que l’icône représente ; "icone" = l’icône en quelques mots en français ; "proposition" = où la poser sur la carte, en quelques mots ;',
+      '"dessin" = la même icône EN ANGLAIS pour la dessiner : quels symboles officiels, leur forme, leurs couleurs et leur assemblage exact, sans texte ni chiffre.'].join('\n');
+  }
+  function forcer(qui) {
+    var a = IMG(); if (!a || FBUSY[qui]) return;
+    var key = a.keyOai();
+    if (!key) { FERR[qui] = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; majForce(qui); a.openKeys(); return; }
+    var txt = carteSig(); if (!txt) { FERR[qui] = 'Aucune carte en cours.'; majForce(qui); return; }
+    FBUSY[qui] = true; FERR[qui] = ''; majForce(qui);
+    var corps = { model: (window.TMAvisGPT && TMAvisGPT.modele) || 'chat-latest', messages: [{ role: 'system', content: consigneForce() }, { role: 'user', content: 'Voici la carte :\n\n' + txt }],
+      response_format: { type: 'json_schema', json_schema: { name: 'icone_forcee', strict: true, schema: FORCE_SCHEMA } } };
+    fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
+      .then(function (r) {
+        if (!r.res.ok) throw new Error(r.res.status === 401 ? 'Clé OpenAI refusée.' : r.res.status === 429 ? 'Limite ou crédit OpenAI atteint.' : 'OpenAI a refusé la demande (erreur ' + r.res.status + ').');
+        var msg = ((r.d.choices || [])[0] || {}).message || {}, o;
+        try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
+        var ic = nettoyer({ verdict: 'à améliorer', texte: o.texte, icone: o.icone || o.dessin, dessin: o.dessin || o.icone, proposition: o.proposition });
+        if (!ic.icone.trim()) throw new Error('ChatGPT n’a pas proposé d’icône, réessaie.');
+        FORCE[qui] = { sig: carteSig(), ic: ic }; FBUSY[qui] = false; majForce(qui);
+        dessiner(itemFor(ic, qui));
+      })
+      .catch(function (e) { FBUSY[qui] = false; FERR[qui] = (e && e.message) || String(e); majForce(qui); });
+  }
+  function majForce(qui) {
+    document.querySelectorAll('[data-ic-sec="' + qui + '"]').forEach(function (z) {
+      var t = document.createElement('div'); t.innerHTML = section({}, qui); var n = t.firstChild;
+      if (n) { z.replaceWith(n); brancher(n); }
+    });
   }
   function majZones(i) {
     document.querySelectorAll('[data-ic-zone="' + i + '"]').forEach(function (z) { z.innerHTML = zoneHtml(i); brancher(z); });
@@ -81,12 +138,15 @@
     if (!box) return;
     box.querySelectorAll('[data-ic-go]').forEach(function (b) { b.onclick = function () { dessiner(Number(b.getAttribute('data-ic-go'))); }; });
     box.querySelectorAll('[data-ic-pose]').forEach(function (b) { b.onclick = function () { poser(Number(b.getAttribute('data-ic-pose'))); }; });
+    box.querySelectorAll('[data-ic-force]').forEach(function (b) { b.onclick = function () { forcer(b.getAttribute('data-ic-force')); }; });
   }
   // Point 251 : charte visuelle du jeu officiel, décrite (sans nom de jeu ni de marque) pour que l'icône s'y fonde.
   var CHARTE = 'Match the official iconography of this board game exactly: glossy, slightly bevelled tokens that look a little 3D, with a thick dark outline, ' +
     'soft white highlights on top and saturated colors. Resources are small rounded squares: green leaf for plants, brown metal beam for steel, black tile with a yellow star for titanium, ' +
     'purple tile with a white lightning bolt for energy, orange-red tile with a flame for heat, golden coin for money, small animal paw for animals, microbe for microbes. ' +
-    'Tags are round badges with a dark rim and a white symbol. Arrows are thick and simple. ';
+    'Tags are round badges with a dark rim and a white symbol. Arrows are thick and simple. ' +
+    // Point 273 : jamais un dessin au hasard : on doit croire que l'icône était déjà dans la boîte de base.
+    'It must look as if it had always been printed in the original base game: same proportions, line weight, palette and finish as the official symbols, no new art style, no random decorative element. ';
   function promptOf(ic) {
     var sujet = ic.dessin || ic.icone || ic.proposition;
     return 'One single compact composite icon for a fan-made card of a science-fiction terraforming board game, meaning: ' + sujet + '. ' + CHARTE +

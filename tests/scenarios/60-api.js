@@ -229,9 +229,8 @@ module.exports = [
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     return { requetes, gauche, bande, haut, coche, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
-  // Points 265 à 267 (16 décembre) : vignettes d'exemple, une scène par style, sans nom protégé dans le prompt ;
-  // « Tester sur 3 styles » (qualité basse, petite taille), refus d'OpenAI = un seul nouvel essai générique puis liste
-  // récapitulative ; coût réel affiché ; plafond de la clé = la série s'arrête ; « Ne recréer que les manquantes ».
+  // Points 265 à 267 (16 décembre) : vignettes d'exemple, une scène par style, sans nom protégé dans le prompt.
+  // Points 268 et suivants : les 133 vignettes sont des fichiers du site (custom_assets/styles/), boutons provisoires retirés.
   { nom: 'atelier-vignettes-par-style', noeud: async (page) => {
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#4f7d9c'; x.fillRect(0, 0, 64, 64); return c.toDataURL('image/png').split(',')[1]; });
     const ok = { body: { data: [{ b64_json: png }] } }, refus = { status: 400, body: { error: { code: 'moderation_blocked', message: 'Your request was rejected by the safety system.' } } };
@@ -248,19 +247,59 @@ module.exports = [
         nomsInterdits: l.filter(x => interdits.test(x.p) || interdits.test(x.g)).map(x => x.id), avecRegles: l.filter(x => /Subtle, balanced palette/.test(x.p)).length,
         macro: l.find(x => x.id === 'macro').p.split('. Rendered')[0], satellite: l.find(x => x.id === 'satellite').p.split('. Rendered')[0] };
     });
+    // Points 268 et suivants : les 133 vignettes sont des fichiers du site ; plus de boutons provisoires.
     await page.click('#as-atelier'); await visible(page, '#atl-overlay .modal');
-    const boutons = await texte(page, '#atl-right .atl-vgtools');
-    await page.click('#atl-vg-test');
-    await page.waitForFunction(() => document.getElementById('atl-vg-bilan'), null, { timeout: 8000 });
-    const bilanTest = await texte(page, '#atl-vg-bilan'), statutTest = await texte(page, '#atl-status');
-    const corps = requetes.map(r => ({ taille: r.corps && r.corps.size, qualite: r.corps && r.corps.quality, debut: String(r.corps && r.corps.prompt).slice(0, 60) }));
-    // Plafond de la clé : « Recréer toutes » demande confirmation (remplacement), puis s'arrête dès le premier 429.
-    await page.click('#atl-vg-all'); await page.waitForSelector('.tm-dialogue .btn-p');
-    const confirmation = await texte(page, '.tm-dialogue p');
-    await page.click('.tm-dialogue .btn-p');
-    await page.waitForFunction(() => /Arrêt/.test((document.getElementById('atl-vg-bilan') || {}).textContent || ''), null, { timeout: 8000 });
-    const bilanPlafond = await texte(page, '#atl-vg-bilan');
-    return { prompts, boutons, bilanTest, statutTest, corps, confirmation, nbRequetesApresPlafond: requetes.length, bilanPlafond, boutonsApres: await page.evaluate(() => [...document.querySelectorAll('#atl-right .atl-vgtools button')].map(b => b.textContent)) };
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('#atl-right .vg-img')].map(im => { im.loading = 'eager'; return im.complete ? null : new Promise(ok => { im.onload = im.onerror = ok; }); })));
+    const vignettes = await page.evaluate(() => {
+      const ims = [...document.querySelectorAll('#atl-right .atl-vg')];
+      return { cases: ims.length, fichiersDuSite: ims.filter(v => /^custom_assets\/styles\/[a-z0-9-]+\.jpg$/.test((v.querySelector('.vg-img') || {}).getAttribute ? v.querySelector('.vg-img').getAttribute('src') : '')).length,
+        illisibles: ims.filter(v => { const im = v.querySelector('.vg-img'); return !im || !im.naturalWidth; }).map(v => v.getAttribute('data-sty')),
+        boutonsProvisoires: document.querySelectorAll('#atl-right .atl-vgtools, #atl-right [data-vgre], #atl-vg-zip').length };
+    });
+    return { prompts, vignettes, requetes: requetes.length };
+  } },
+  // Points 268 à 274 (16 décembre) : pastille pendant « Générer », vignettes décochées après, « Plus libre » (une idée par
+  // image), 4 images par style = 4 idées, étiquette de style dans la bande du bas (plus d'épingle), « Variante de cette idée »
+  // sur une image importée (son style sert de référence).
+  { nom: 'atelier-points-268-274', noeud: async (page) => {
+    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#7a3fb0'; x.fillRect(0, 0, 300, 200); return c.toDataURL('image/png').split(',')[1]; });
+    const img = { body: { data: [{ b64_json: png }] } };
+    const idees = n => claude({ ideas: Array.from({ length: n }, (v, i) => ({ fr: 'Idée ' + (i + 1), prompt: 'Completely different scene number ' + (i + 1) })) });
+    const requetes = await fausseApi(page, [idees(2), img, img, idees(4), img, img, img, img, idees(1), img]);
+    await page.evaluate(async () => {
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
+      await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre'); TMAssist.setTab('wri');
+    });
+    await page.click('#as-atelier'); await visible(page, '#atl-overlay .modal');
+    await page.fill('#atl-own', 'une serre sous un dôme');
+    await page.evaluate(() => { TMAtelier.basculerStyle('charte'); TMAtelier.basculerStyle('pixar'); TMAtelier.basculerStyle('macro'); });
+    const bande = await texte(page, '#atl-band');
+    await page.click('#atl-band [data-libre="1"]');
+    // Point 268 : la pastille qui tourne pendant le travail (bouton, ligne d'état, cases « en cours » en bas).
+    await page.evaluate(() => { window._pastille = {}; const ob = new MutationObserver(() => {
+      if (document.querySelector('#atl-go .atl-spin')) window._pastille.bouton = true;
+      if (document.querySelector('#atl-status.busy')) window._pastille.etat = true;
+      if (document.querySelector('#atl-hist .atl-wait')) window._pastille.bas = true;
+    }); ob.observe(document.getElementById('atl-overlay'), { subtree: true, childList: true, attributes: true }); });
+    await page.click('#atl-go'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    const libre = await page.evaluate(() => ({ pastille: window._pastille, styles: TMAtelier.state.s.styles.slice(), cochees: document.querySelectorAll('#atl-right .atl-vg.on').length,
+      goGrise: document.getElementById('atl-go').disabled, aide: document.getElementById('atl-go-aide').textContent,
+      prompts: TMAtelier.state.hist.map(h => h.prompt.split('. Art style')[0]) }));
+    // Point 274 : 4 images par style = 4 idées différentes.
+    await page.evaluate(() => TMAtelier.basculerStyle('macro'));
+    await page.click('#atl-left [data-nb="4"]');
+    await page.click('#atl-go'); await page.waitForFunction(() => /4 images prêtes/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    const quatre = await page.evaluate(() => TMAtelier.state.hist.slice(-4).map(h => h.prompt.split('. Art style')[0]));
+    // Point 272 : bande du bas : étiquettes de style, plus d'épingle.
+    const basDePage = await page.evaluate(() => ({ etiquettes: [...document.querySelectorAll('#atl-hist .atl-sty')].map(e => e.textContent), epingles: document.querySelectorAll('#atl-hist [data-pin]').length }));
+    // Point 270 : image importée puis « Variante de cette idée » (édition avec l'image comme référence de style).
+    await page.setInputFiles('#atl-imp', { name: 'dessin.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+    await page.waitForFunction(() => TMAtelier.state.cur && TMAtelier.state.cur.importe, null, { timeout: 5000 });
+    await page.click('#atl-videe'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    const variante = await page.evaluate(() => { const h = TMAtelier.state.hist; const d = h[h.length - 1]; return { fr: d.fr, etiquette: document.querySelector('#atl-hist .atl-th .atl-sty').textContent }; });
+    const derniere = requetes[requetes.length - 1];
+    return { bande, libre, quatre, basDePage, variante, derniere: { adresse: derniere.adresse, image: derniere.corps.image, debut: String(derniere.corps.prompt).slice(0, 120) },
+      adresses: requetes.map(r => r.adresse.replace('https://', '')) };
   } },
   // Point 142 (14 décembre) : cadrage en direct, « Remplir les zones vides » (édition avec masque), retouche par zone,
   // variation (bouton en haut, point 257), « Surprends-moi » (point 264) ; le cadrage est gardé sur la carte.
