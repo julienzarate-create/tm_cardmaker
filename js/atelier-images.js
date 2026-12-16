@@ -1,77 +1,27 @@
 // Point 15 (13 décembre, validé par Julien) : « Atelier d'images ».
-// Grande fenêtre ouverte par « ⚙️ Peaufiner » sous une vignette (ou par « 🖼️ Atelier d'images ») :
-//  - à gauche, l'assistant en étapes (message, sujet et cadrage, ambiance, style) avec « Surprends-moi » et « Tout choisir pour moi » ;
-//  - au centre, l'image en grand, avec l'aperçu du cadre de la carte posé dessus ;
-//  - à droite, les retouches cumulables (les opposées s'excluent), une phrase libre et « Appliquer (n retouches) » avec le prix ;
-//  - en bas, l'historique et les images épinglées ; « Mettre sur la carte » pose l'image choisie.
-// Les vignettes de la colonne restent pour les premières propositions. Fermer la fenêtre ne perd rien (même carte).
-// Point 87 : mode « logo » (⚙️ Peaufiner sous un logo de corporation) : choix d'univers de graphiste (style, forme,
-// symbole, palette, détail, police et position du nom), discussion « comme avec un graphiste », versions et retour arrière ;
-// beaucoup plus de choix et de retouches pour les images. Point 89 : micro du site.
-// Points 133 et 136 (14 décembre) : UN SEUL bouton « Générer » en bas de l'Atelier, avec le réglage « 1 image / 4 images »
-// juste au-dessus : il tient compte de tout (choix de gauche, retouches cochées, phrase libre). Rien de coché = nouvelle
-// image ; des retouches cochées = « Retoucher cette image ». Plus de « variante » au hasard ni de boutons séparés.
-// Point 142 (14 décembre) : refonte de l'Atelier d'images :
-//  1. cadrage en direct dans « Aperçu dans le cadre de la carte » : glisser pour déplacer, molette ou −/+ pour zoomer ;
-//     ce cadrage est appliqué tel quel par « Mettre sur la carte » ;
-//  2. « 🧩 Remplir les zones vides » : OpenAI prolonge l'image (édition avec masque) là où le cadre est vide ; l'originale
-//     reste dans l'historique ;
-//  3. retouche par zone (vue « Image seule ») : sélectionner une zone, puis la changer, enlever l'élément ou la garder
-//     en changeant le reste ;
-//  4. variation subtile ou forte, image de référence de style (étape 4), remix (nouvelle consigne, même image) ;
-//  5. un seul bouton « Générer » : le nombre d'images est un réglage (1, 2 ou 4), le coût est écrit sur le bouton.
+// Grande fenêtre ouverte par « ⚙️ Peaufiner » sous une vignette (ou par « 🖼️ Atelier d'images »).
+// Point 87 : mode « logo » (⚙️ Peaufiner sous un logo de corporation) : univers de graphiste, discussion, versions.
+// Point 142 (14 décembre) : cadrage en direct, « Remplir les zones vides », retouche par zone, variation, référence de style.
+// Point 148 : « Améliorer la résolution » (IA d'agrandissement dans le navigateur).
+// Points 251 à 264 (16 décembre, refonte de l'Atelier pour les illustrations) :
+//  - 256 : plus de réglages Sujet / Cadrage / Ambiance ni de « Retouches cumulables » : l'Atelier est centré sur UN champ
+//    de message (écrit ou dicté) ; 259 : ce champ sert à la fois à la première image et aux retouches (plus d'onglet Remix) ;
+//  - 257 : « Mettre sur la carte » et « Générer la variation » en haut de la fenêtre, toujours visibles ;
+//  - 258 : les nouvelles images arrivent dans la bande du bas (toujours visible, sans défiler) ; un clic les affiche au centre ;
+//  - 253 : vignettes de style plus grandes ; un clic les met en surbrillance SANS redessiner ni faire défiler la colonne ;
+//    plusieurs styles cochés = un visuel par style ;
+//  - 254 : « Générer » n'est jamais grisé d'office ; s'il manque une information, un message dit laquelle ;
+//  - 255 : zoom et déplacement seulement quand la souris est sur l'image ; fond en damier ; image verrouillée et pastille qui
+//    tourne pendant « Remplir les zones vides » ;
+//  - 252, 260 : vignettes (nouvelle scène) créées / régénérées / téléchargées par des boutons provisoires ;
+//  - 261 à 263 : grille continue des ~140 styles, classés par famille, bande des styles cochés fixe en haut ;
+//  - 264 : trois « Surprends-moi » (même style autre image, autre style même image, tout changer).
+// Les anciennes images (historique, galerie, sauvegardes) restent ouvrables : elles gardent leur consigne et leur style.
 (function () {
   'use strict';
   function A() { return window.TMAssist && TMAssist.img; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
-
-  // Choix des étapes 2 et 3 : [clé, libellé, consigne en anglais pour le générateur].
-  var CHOIX = {
-    subject: ['Sujet', [['one', 'Un seul sujet', 'a single main subject'], ['two', 'Deux sujets', 'two main subjects that interact']]],
-    plan: ['Plan', [['large', 'Plan large', 'wide shot'], ['medium', 'Plan moyen', 'medium shot'], ['close', 'Gros plan', 'close-up on the subject, still keeping the safe margins']]],
-    angle: ['Vue', [['eye', 'À hauteur d’homme', 'eye-level view'], ['high', 'Plongée', 'high-angle view looking down'], ['low', 'Contre-plongée', 'low-angle view looking up, heroic'], ['aerial', 'Vue aérienne', 'aerial bird’s-eye view'], ['orbit', 'Depuis l’espace', 'view from orbit']]],
-    scale: ['Échelle', [['intime', 'Intime', 'intimate small-scale scene'], ['humaine', 'Humaine', 'human-scale scene'], ['monu', 'Monumentale', 'monumental gigantic scale, tiny humans for scale']]],
-    pos: ['Position', [['left', 'À gauche', 'main subject in the left third'], ['center', 'Au centre', 'main subject centered'], ['right', 'À droite', 'main subject in the right third']]],
-    light: ['Lumière', [['day', 'Jour', 'bright daylight'], ['dawn', 'Aube', 'soft dawn light'], ['dusk', 'Crépuscule', 'warm dusk light with long shadows'], ['night', 'Nuit', 'night scene lit by artificial lights'], ['dust', 'Tempête de poussière', 'hazy dust storm atmosphere']]],
-    // Point 122 : par défaut, les couleurs et le ciel suivent le sujet de la carte (Mars seulement si le sujet l'appelle).
-    color: ['Couleurs', [['sujet', 'Selon le sujet', 'colour palette that naturally suits the subject and its setting'], ['mars', 'Rouge martien', 'dominant rusty red and orange Martian palette'], ['blue', 'Bleu froid', 'dominant cold blue palette'], ['green', 'Vert vivant', 'dominant lush green palette'], ['gold', 'Doré', 'dominant warm golden palette']]],
-    atmo: ['Ciel', [['sujet', 'Selon le sujet', 'sky and surroundings that naturally suit the subject and its setting'], ['clair', 'Clair', 'clear sky'], ['brume', 'Brume', 'light haze in the air'], ['etoiles', 'Étoilé', 'starry sky visible'], ['nuages', 'Nuages', 'dramatic clouds'], ['terre', 'Terre au loin', 'Earth or a moon visible in the sky']]],
-    detail: ['Détail', [['simple', 'Épuré', 'minimal details, clean simple shapes'], ['normal', 'Normal', 'moderate level of detail'], ['rich', 'Riche', 'rich detailed scenery, the subject stays clear']]]
-  };
-  var ETAPES = [
-    { id: 'msg', titre: '1. Le message à faire passer' },
-    { id: 'cadre', titre: '2. Sujet et cadrage', cles: ['subject', 'plan', 'angle', 'scale', 'pos'] },
-    { id: 'amb', titre: '3. Ambiance', cles: ['light', 'atmo', 'color', 'detail'] },
-    { id: 'style', titre: '4. Style' }
-  ];
-  // Retouches cumulables : [clé, libellé, consigne, groupe] ; deux retouches du même groupe s'excluent.
-  var RETOUCHES = [
-    ['marge', 'Plus de marge autour', 'zoom out: more empty background around the subject on every edge', 'zoom'],
-    ['grand', 'Sujet plus grand', 'zoom in a little so the subject is bigger, still keeping safe margins', 'zoom'],
-    ['clair', 'Plus clair', 'brighter overall lighting', 'lum'],
-    ['sombre', 'Plus sombre', 'darker, moodier lighting', 'lum'],
-    ['simple', 'Plus simple, moins de détails', 'simpler, fewer details, cleaner background', 'det'],
-    ['riche', 'Plus de détails', 'more details in the scenery', 'det'],
-    ['chaud', 'Couleurs plus chaudes', 'warmer colors', 'col'],
-    ['froid', 'Couleurs plus froides', 'colder colors', 'col'],
-    ['nuit', 'De nuit', 'turn it into a night scene', 'heure'],
-    ['jour', 'De jour', 'turn it into a daylight scene', 'heure'],
-    ['sanspers', 'Sans personnage', 'remove all people and characters', ''],
-    ['calme', 'Fond plus calme', 'calmer, less busy background', ''],
-    ['contraste', 'Plus de contraste', 'stronger contrast', 'con'],
-    ['doux', 'Plus doux', 'softer, lower contrast', 'con'],
-    ['vif', 'Couleurs plus vives', 'more vivid saturated colors', 'sat'],
-    ['sobre', 'Couleurs plus sobres', 'more muted, desaturated colors', 'sat'],
-    ['gauche', 'Sujet vers la gauche', 'move the main subject toward the left third', 'pos'],
-    ['droite', 'Sujet vers la droite', 'move the main subject toward the right third', 'pos'],
-    ['profondeur', 'Plus de profondeur', 'stronger depth with clear foreground, middle ground and background', ''],
-    ['cine', 'Plus cinématographique', 'more cinematic lighting and composition', ''],
-    ['realiste', 'Plus réaliste', 'more realistic rendering', 'rea'],
-    ['stylise', 'Plus stylisé', 'more stylised, illustrative rendering', 'rea'],
-    // Point 123 : rendre la scène plausible (ex. des lapins naturels branchés à des câbles = bizarre).
-    ['credible', 'Crédibilité / cohérence', 'make the whole scene believable and coherent: every creature, object and technology looks plausible in its setting and is shown in a way that makes physical and logical sense (for example a futuristic device is worn or built in a credible way, not wires plugged into a natural animal); nothing absurd or incoherent', '']
-  ];
   // Point 87 : demandes rapides au graphiste (mode logo), cumulables comme les retouches.
   var RET_LOGO = [
     ['simple', 'Plus simple', 'simpler, fewer elements, bolder shapes', 'det'],
@@ -88,16 +38,16 @@
     ['sanscadre', 'Sans cadre', 'remove the frame or border around the symbol', ''],
     ['symbole', 'Symbole plus grand', 'make the main symbol bigger', '']
   ];
-  var DEFAUT = { subject: 'one', plan: 'large', angle: 'eye', scale: 'humaine', pos: 'center', light: 'day', atmo: 'sujet', color: 'sujet', detail: 'normal', styles: ['charte'], mix: false };
-  function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, msgs: [], msg: -1, own: '', s: JSON.parse(JSON.stringify(DEFAUT)), ret: {}, free: '', nb: 1, busy: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true,
-    zone: null, zAct: 'changer', zSel: false, vari: '', ref: null, refNom: '', remix: '', cmp: false, split: 50, vgBusy: '' }; }
+  function neuf(mode) { return { mode: mode, cur: null, hist: [], pins: {}, neuves: {}, msgs: [], msg: -1, used: {}, own: '', s: { styles: ['charte'], mix: false }, ret: {}, free: '', nb: 1, busy: false, remplit: false, vue: 'carte', sig: null, n: 0, chat: [], lp: null, name: '', withName: true,
+    zone: null, zAct: 'changer', zSel: false, vari: 'subtile', ref: null, refNom: '', cmp: false, split: 50, vgBusy: '' }; }
   // Point 142 : actions possibles sur une zone sélectionnée, variations.
   var ZONE_ACT = [['changer', 'Changer cette zone'], ['enlever', 'Enlever l’élément'], ['garder', 'Garder la zone, changer le reste']];
-  var VARI = [['', 'Aucune'], ['subtile', 'Subtile'], ['forte', 'Forte']];
+  var VARI = [['subtile', 'Subtile'], ['forte', 'Forte']];
   var NB = [1, 2, 4];
   var ST_IMG = neuf('image'), ST_LOGO = neuf('logo'), ST = ST_IMG;
   function logo() { return ST.mode === 'logo'; }
-  function retList() { return logo() ? RET_LOGO : RETOUCHES; }
+  // Point 264 : idées de composition tirées au hasard quand l'idée vient de la carte sans Claude.
+  var COMPOS = ['a wide landscape view', 'a close-up on the key object', 'a character in action', 'an aerial view of the site', 'a dramatic low-angle view of a building', 'a detailed interior scene', 'a view from orbit'];
 
   function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
   function cardSig() { var b = window.aLayers && aLayers.dragdropdiv0; return b || null; }
@@ -112,52 +62,79 @@
     if ($('atl-overlay')) return;
     var o = document.createElement('div');
     o.id = 'atl-overlay'; o.className = 'overlay hidden';
-    o.innerHTML = '<div class="modal"><h3 id="atl-titre">🖼️ Atelier d’images</h3>' +
+    o.innerHTML = '<div class="modal atl-modal">' +
+      '<div class="atl-top"><h3 id="atl-titre">🖼️ Atelier d’images</h3><div class="atl-top-act" id="atl-top"></div>' +
+      '<button class="btn btn-p" type="button" id="atl-use">✅ Mettre sur la carte</button><button class="btn btn-g" type="button" id="atl-close">Fermer</button></div>' +
       '<div class="atl-grid"><div class="atl-col" id="atl-left"></div><div class="atl-mid" id="atl-mid"></div><div class="atl-col" id="atl-right"></div></div>' +
-      '<div class="atl-go" id="atl-go-bar"></div><div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div>' +
-      '<div class="mact"><button class="btn btn-p" type="button" id="atl-use">Mettre sur la carte</button><button class="btn btn-g" type="button" id="atl-close">Fermer</button></div></div>';
+      '<div class="atl-go" id="atl-go-bar"></div><div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div></div>';
     document.body.appendChild(o);
     var css = document.createElement('style');
     css.textContent = [
-      '#atl-overlay .modal { width: min(1320px, 97vw); max-height: 95vh; overflow-y: auto; padding: 20px 24px; }',
-      '.atl-grid { display: grid; grid-template-columns: 300px 1fr 280px; gap: 16px; align-items: start; }',
-      '.atl-col { font-size: 12px; color: var(--text); }',
+      // Points 257 et 258 : la fenêtre tient dans l'écran ; seules les colonnes défilent ; haut et bande du bas toujours visibles.
+      '#atl-overlay .modal.atl-modal { width: min(1560px, 98vw); height: 94vh; max-height: 94vh; overflow: hidden; padding: 12px 18px; display: flex; flex-direction: column; box-sizing: border-box; }',
+      '#atl-overlay .modal.atl-modal { position: relative; } #atl-overlay .atl-modal > .fen-x { position: absolute; top: 10px; right: 10px; margin: 0; float: none; }',
+      '.atl-top { padding-right: 40px; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; flex-wrap: wrap; }',
+      '.atl-top h3 { margin: 0; flex: 0 0 auto; } .atl-top-act { flex: 1 1 auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }',
+      '.atl-top .btn { margin: 0; }',
+      '.atl-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr) 470px; gap: 14px; align-items: stretch; flex: 1 1 auto; min-height: 0; }',
+      '.atl-modal.atl-logo .atl-grid { grid-template-columns: 300px minmax(0, 1fr) 280px; }',
+      '.atl-col, .atl-mid { min-height: 0; overflow-y: auto; } .atl-col { font-size: 12px; color: var(--text); padding-right: 4px; }',
       '.atl-step { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }',
       '.atl-step h4 { font-size: 12px; color: var(--gold); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }',
       '.atl-row { margin: 4px 0; } .atl-row > span { color: var(--muted); margin-right: 4px; }',
       '.atl-chip { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 8px; border: 1px solid var(--border); border-radius: 12px; background: #0a1828; color: var(--text); cursor: pointer; font-size: 11px; }',
       '.atl-chip.on { border-color: var(--gold); background: #3a2a0a; color: var(--gold); }',
       '.atl-mini { font-size: 11px; padding: 1px 7px; border: 1px solid var(--border); border-radius: 4px; background: #0a1828; color: var(--text); cursor: pointer; }',
+      '.atl-mini:disabled { opacity: .5; cursor: default; }',
       '.atl-msg { display: block; width: 100%; text-align: left; margin: 3px 0; }',
       '.atl-col textarea, .atl-col input[type=text], .atl-col select { width: 100%; box-sizing: border-box; background: #0a1828; border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-size: 12px; padding: 5px 7px; margin: 3px 0; }',
-      '.atl-col input[type=text] { margin-bottom: 3px; }',
+      '#atl-own { font-size: 13px; min-height: 86px; resize: vertical; }',
       '.atl-prev { color: var(--muted); font-size: 11px; margin: 6px 0; }',
       '.atl-btn { display: block; width: 100%; margin: 4px 0; padding: 6px 8px; border-radius: 5px; border: 1px solid var(--rust); background: var(--rust); color: #fff; cursor: pointer; font-size: 12px; }',
       '.atl-btn.alt { background: transparent; color: var(--text); border-color: var(--border); }',
+      '.atl-btn.gros { font-size: 14px; padding: 9px 10px; font-weight: bold; }',
       '.atl-btn:disabled { opacity: .5; cursor: default; }',
-      '.atl-mid { text-align: center; } .atl-mid canvas, .atl-mid img { max-width: 100%; max-height: 62vh; border-radius: 6px; background: #000; }',
+      '.atl-surp { display: grid; grid-template-columns: 1fr; gap: 4px; } .atl-surp .atl-btn { margin: 0; text-align: left; }',
+      '.atl-mid { text-align: center; position: relative; } .atl-mid canvas, .atl-mid img { max-width: 100%; max-height: calc(94vh - 330px); border-radius: 6px; }',
+      // Point 255 : fond en damier (zones vides visibles) au lieu du noir.
+      '.atl-damier { background-color: #fff; background-image: linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%), linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }',
       '.atl-vues { margin-bottom: 6px; } .atl-empty { color: var(--muted); padding: 80px 10px; border: 1px dashed var(--border); border-radius: 8px; }',
       '.atl-ret label { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; } .atl-ret label.off { opacity: .45; }',
       '#atl-overlay .atl-ret input[type=checkbox] { width: auto; margin: 0; accent-color: var(--rust); }',
-      '.atl-status { min-height: 18px; margin: 8px 0 4px; font-size: 12px; color: var(--muted); } .atl-status.err { color: #e36a4f; }',
-      '.atl-hist { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 10px; }',
+      '.atl-status { min-height: 18px; margin: 6px 0 2px; font-size: 12px; color: var(--muted); flex: 0 0 auto; } .atl-status.err { color: #e36a4f; }',
+      '.atl-hist { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; flex: 0 0 auto; min-height: 84px; align-items: center; border-top: 1px solid var(--border); }',
+      '.atl-hist-lab { flex: 0 0 auto; font-size: 11px; color: var(--muted); width: 92px; text-align: left; line-height: 1.3; }',
       '.atl-th { position: relative; flex: 0 0 auto; } .atl-th img { height: 74px; border-radius: 4px; border: 2px solid transparent; cursor: pointer; display: block; }',
       '.atl-th.cur img { border-color: var(--rust); } .atl-th.pin img { box-shadow: 0 0 0 2px var(--gold); }',
-      '.atl-mid canvas.atl-damier { background: #fff linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%) 0 0 / 16px 16px; }',
-      '.atl-mid canvas.atl-damier { background-image: linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%), linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }',
+      '.atl-th .atl-neuf { position: absolute; left: 2px; bottom: 2px; font-size: 9px; padding: 0 4px; border-radius: 3px; background: var(--gold); color: #1a1a1a; font-weight: bold; }',
       '.atl-mic { display: flex; gap: 4px; align-items: stretch; } .atl-mic > input, .atl-mic > textarea { flex: 1; min-width: 0; }',
       '.atl-chat { max-height: 160px; overflow-y: auto; margin: 4px 0; } .atl-chat div { margin: 3px 0; padding: 3px 7px; border-radius: 8px; }',
       '.atl-chat .toi { background: #3a2a0a; color: var(--gold); margin-left: 24px; } .atl-chat .gra { background: #0a1828; border: 1px solid var(--border); margin-right: 24px; }',
-      '.atl-go { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; text-align: center; }',
+      '.atl-go { flex: 0 0 auto; text-align: center; } .atl-go:empty { display: none; } .atl-go:not(:empty) { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }',
       '.atl-go .atl-row { margin-bottom: 6px; } .atl-go .atl-btn { display: inline-block; width: auto; min-width: 320px; font-size: 15px; padding: 9px 22px; }',
       '.atl-go .atl-prev { margin: 4px 0 0; }',
       '.atl-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 0 0 6px; }',
       '.atl-zoom { min-width: 48px; color: var(--muted); font-size: 11px; } .atl-fill { border-color: var(--rust); }',
-      '.atl-mid canvas.atl-move { cursor: grab; touch-action: none; } .atl-mid canvas.atl-cross { cursor: crosshair; touch-action: none; }',
-      '.atl-vgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; max-height: 330px; overflow-y: auto; margin: 4px 0; }',
-      '.atl-vg { display: flex; flex-direction: column; border: 2px solid var(--border); border-radius: 5px; overflow: hidden; cursor: pointer; background: #0a1828; font-size: 10px; line-height: 1.2; }',
-      '.atl-vg.on { border-color: var(--gold); } .atl-vg span { padding: 3px 4px; } #atl-overlay .atl-vg input[type=checkbox] { width: auto; margin: 0 2px 0 0; vertical-align: middle; accent-color: var(--gold); }',
-      '.atl-vg .vg-img, .atl-vg .vg-ph { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; } .atl-vg .vg-ph { display: flex; align-items: center; justify-content: center; font-size: 30px; }',
+      '.atl-mid canvas.atl-cross { cursor: crosshair; touch-action: none; } .atl-mid canvas { touch-action: none; }',
+      // Point 255 : pendant « Remplir les zones vides », l'image est verrouillée et une pastille tourne.
+      '.atl-cvbox { position: relative; display: inline-block; max-width: 100%; }',
+      '.atl-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(0,0,0,.35); border-radius: 6px; color: #fff; font-size: 13px; cursor: wait; }',
+      '.atl-spin { width: 38px; height: 38px; border: 4px solid rgba(255,255,255,.35); border-top-color: var(--gold); border-radius: 50%; animation: atl-tourne 0.9s linear infinite; }',
+      '@keyframes atl-tourne { to { transform: rotate(360deg); } }',
+      // Points 253, 261 à 263 : grille continue, grandes vignettes, familles, bande des styles cochés fixe en haut.
+      '.atl-band { position: sticky; top: 0; z-index: 2; background: var(--panel, #0d1b2a); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; height: 64px; box-sizing: border-box; }',
+      '.atl-band-l { display: flex; gap: 4px; overflow-x: auto; white-space: nowrap; align-items: center; height: 28px; }',
+      '.atl-band-l .atl-chip { flex: 0 0 auto; } .atl-band-t { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }',
+      '.atl-fam { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 10px 2px 4px; border-bottom: 1px solid var(--border); padding-bottom: 2px; }',
+      '.atl-vgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }',
+      '.atl-vg { position: relative; display: flex; flex-direction: column; border: 3px solid transparent; outline: 1px solid var(--border); border-radius: 6px; overflow: hidden; cursor: pointer; background: #0a1828; font-size: 11px; line-height: 1.25; user-select: none; }',
+      '.atl-vg.on { border-color: var(--gold); outline-color: var(--gold); box-shadow: 0 0 10px rgba(240,190,80,.55); } .atl-vg.on .atl-vg-n { color: var(--gold); }',
+      '.atl-vg .atl-vg-n { padding: 4px 5px; min-height: 28px; } .atl-vg .atl-coche { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: #1a1a1a; font-weight: bold; display: none; align-items: center; justify-content: center; font-size: 13px; }',
+      '.atl-vg.on .atl-coche { display: flex; }',
+      '.atl-vg .vg-img, .atl-vg .vg-ph { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; } .atl-vg .vg-ph { display: flex; align-items: center; justify-content: center; font-size: 40px; }',
+      '.atl-vg .atl-vg-re { position: absolute; top: 4px; right: 4px; font-size: 11px; padding: 0 4px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; display: none; }',
+      '.atl-vg:hover .atl-vg-re { display: block; }',
+      '.atl-vgtools { border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 11px; color: var(--muted); } .atl-vgtools .atl-mini { margin: 2px 3px 2px 0; }',
       '.atl-dpi { font-size: 12px; color: var(--muted); } .atl-up { border-color: #8a63d2; } #atl-split { width: 140px; }',
       '.atl-gardes { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; padding-left: 10px; border-left: 1px solid var(--border); font-size: 11px; color: var(--muted); }',
       '.atl-gardes img { height: 50px; border-radius: 4px; cursor: pointer; background: #fff linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%) 0 0 / 10px 10px; }',
@@ -167,7 +144,7 @@
     document.head.appendChild(css);
     $('atl-close').onclick = function () { o.classList.add('hidden'); };
     $('atl-use').onclick = function () {
-      if (!ST.cur) return;
+      if (!ST.cur) { status('Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.', true); return; }
       if (logo()) { A().useLogo(ST.cur); status('Logo mis sur la carte (Ctrl+Z pour annuler).'); }
       else { A().useImage(ST.cur); status('Image mise sur la carte (Ctrl+Z pour annuler).'); }
     };
@@ -177,6 +154,7 @@
     bati();
     ST = (mode === 'logo' || (it && it.logo)) ? ST_LOGO : ST_IMG;
     $('atl-titre').textContent = logo() ? '🏷️ Atelier d’images : logo de la corporation' : '🖼️ Atelier d’images';
+    document.querySelector('#atl-overlay .atl-modal').classList.toggle('atl-logo', logo());
     if (logo()) return ouvrirLogo(it);
     // Une autre carte qu'à la dernière ouverture : on repart de zéro (l'historique est lié à la carte).
     if (ST.sig !== cardSig()) { var m0 = neuf('image'); Object.keys(m0).forEach(function (k) { ST[k] = m0[k]; }); ST.sig = cardSig(); }
@@ -185,160 +163,175 @@
       if (!dej) { dej = { id: uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', style: it.style != null ? it.style : 'charte', styles: it.styles, agr: it.agr, src0: it.src0 }; ST.hist.push(dej); }
       ST.cur = dej;
       // Point 143 : les styles de l'image ouverte sont cochés (s'ils existent encore dans la liste).
-      var ids0 = (dej.styles || [dej.style]).filter(function (x) { return typeof x === 'string' && A().STYLES.some(function (st) { return st[2] === x; }); });
+      var ids0 = stylesDe(dej);
       if (ids0.length) ST.s.styles = ids0;
     }
     $('atl-overlay').classList.remove('hidden');
     rendre();
+    // Points 252 et 260 : les vignettes de la nouvelle scène sont lues dans le navigateur (IndexedDB), puis la grille est redessinée.
+    if (A().vignettesCharger) A().vignettesCharger().then(function () { if (!logo() && !$('atl-overlay').classList.contains('hidden')) rendreDroite(); });
   }
+  // Styles (identifiants encore dans la liste) d'une image de l'historique.
+  function stylesDe(it) { return ((it && (it.styles || [it.style])) || []).filter(function (x) { return typeof x === 'string' && A().STYLES.some(function (st) { return st[2] === x; }); }); }
 
   // ---------- Rendu ----------
-  function rendre() { rendreGauche(); rendreCentre(); rendreDroite(); rendreHist(); rendreBas(); }
+  function rendre() { rendreHaut(); rendreGauche(); rendreCentre(); rendreDroite(); rendreHist(); rendreBas(); }
+  // Point 257 : en haut, toujours visibles : « Générer la variation » (subtile ou forte) à côté de « Mettre sur la carte ».
+  function rendreHaut() {
+    var T = $('atl-top'); if (!T) return;
+    if (logo()) { T.innerHTML = ''; return; }
+    var b = ST.busy;
+    T.innerHTML = '<span class="atl-prev" style="margin:0">Variation :</span>' + VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.vari === o[0] ? ' on' : '') + '" data-vari="' + o[0] + '" title="' + (o[0] === 'forte' ? 'Même idée et même style, composition nouvelle' : 'Mêmes sujet et composition, petits détails changés') + '">' + esc(o[1]) + '</button>'; }).join('') +
+      '<button type="button" class="btn btn-g" id="atl-var"' + (b ? ' disabled' : '') + ' title="Nouvelle version de l’image affichée au centre (elle reste dans la bande du bas)">🔁 Générer la variation ' + esc(prix(ST.nb)) + '</button>';
+    T.querySelectorAll('[data-vari]').forEach(function (x) { x.onclick = function () { ST.vari = x.getAttribute('data-vari'); rendreHaut(); }; });
+    $('atl-var').onclick = function () { varier(ST.nb); };
+  }
   // Point 89 : le micro du site (dictée du navigateur), le même que dans le panneau Écriture.
   function micHtml(k) { return (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" data-mic="' + k + '" title="Dicter : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : ''; }
   function wireMic(root, k, onText) { var b = root.querySelector('[data-mic="' + k + '"]'); if (b) b.onclick = function () { A().dictate(k, b, { onText: onText, say: status }); }; }
-  function chips(k) {
-    var c = CHOIX[k];
-    return '<div class="atl-row"><span>' + esc(c[0]) + ' :</span>' + c[1].map(function (o) {
-      return '<button type="button" class="atl-chip' + (ST.s[k] === o[0] ? ' on' : '') + '" data-ch="' + k + '" data-v="' + o[0] + '">' + esc(o[1]) + '</button>';
-    }).join('') + '</div>';
-  }
-  function surprise(id) { return '<button type="button" class="atl-mini" data-sur="' + id + '" title="Claude choisit pour toi">🎲 Surprends-moi</button>'; }
+  // Points 256 et 259 : à gauche, UN champ de message (première image ET retouche de l'image affichée), Générer, Surprends-moi.
   function rendreGauche() {
     if (logo()) return rendreGaucheLogo();
-    var a = A(), b = ST.busy, h = '';
-    h += '<button type="button" class="atl-btn alt" id="atl-all"' + (b ? ' disabled' : '') + ' title="Remplit toutes les étapes d’un coup ; tu n’as plus qu’à générer">✨ Tout choisir pour moi</button>';
-    ETAPES.forEach(function (e) {
-      h += '<div class="atl-step"><h4>' + esc(e.titre) + surprise(e.id) + '</h4>';
-      if (e.id === 'msg') {
-        if (!ST.msgs.length) h += '<button type="button" class="atl-mini" id="atl-msgs"' + (b ? ' disabled' : '') + '>💡 Proposer des messages ' + esc(prixIdees()) + '</button>';
-        ST.msgs.forEach(function (m, i) { h += '<button type="button" class="atl-chip atl-msg' + (ST.msg === i ? ' on' : '') + '" data-msg="' + i + '">' + esc(m.fr) + '</button>'; });
-        if (ST.msgs.length) h += '<button type="button" class="atl-mini" id="atl-msgs"' + (b ? ' disabled' : '') + '>💡 Autres messages ' + esc(prixIdees()) + '</button>';
-        h += '<div class="atl-mic"><input type="text" id="atl-own" placeholder="… ou écris ton idée" value="' + esc(ST.own) + '">' + micHtml('atl-own') + '</div>';
-      } else if (e.id === 'style') {
-        // Point 143 : vignettes cochables, plusieurs styles possibles.
-        h += '<div class="atl-vgs">' + a.STYLES.map(function (st) {
-          var on = ST.s.styles.indexOf(st[2]) >= 0;
-          return '<label class="atl-vg' + (on ? ' on' : '') + '" title="' + esc(st[0]) + '">' + a.vignetteHtml(st) + '<span><input type="checkbox" data-sty="' + st[2] + '"' + (on ? ' checked' : '') + '> ' + esc(st[0]) + '</span></label>';
-        }).join('') + '</div>';
-        var nbS = ST.s.styles.length;
-        if (nbS > 1) h += '<div class="atl-row"><span>' + nbS + ' styles cochés :</span><button type="button" class="atl-chip' + (!ST.s.mix ? ' on' : '') + '" data-mix="0" title="Chaque image prend un des styles cochés, à tour de rôle">Un style par image</button>' +
-          '<button type="button" class="atl-chip' + (ST.s.mix ? ' on' : '') + '" data-mix="1" title="Chaque image mélange tous les styles cochés">Styles mélangés</button></div>';
-        var manq = a.vignettesManquantes().length;
-        if (manq) h += '<div class="atl-prev">Vignettes d’exemple : ' + (ST.vgBusy ? ST.vgBusy : '<button type="button" class="atl-mini" id="atl-vg-make" title="Dessine une seule fois les vignettes manquantes (même sujet pour tous les styles, qualité basse), gardées dans ce navigateur">🎨 Créer les ' + manq + ' vignettes d’exemple ' + esc(prixVg(manq)) + '</button>') + '</div>';
-        // Point 142 : image de référence de style (seulement le style : couleurs, touche, rendu ; jamais son contenu).
-        h += '<div class="atl-row"><span>Référence de style :</span>' + (ST.ref ? '<img class="atl-ref" src="' + ST.ref + '" alt=""> ' + esc(ST.refNom) + ' <button type="button" class="atl-mini" id="atl-ref-del" title="Ne plus utiliser cette image">✕</button>'
-          : '<label class="atl-mini" style="display:inline-block">📎 Choisir une image<input type="file" id="atl-ref" accept="image/*" style="display:none"></label>') + '</div>' +
-          (ST.ref ? '<div class="atl-prev">Les nouvelles images copient seulement le style de cette image (couleurs, touche, rendu), jamais son sujet.</div>' : '');
-      } else e.cles.forEach(function (k) { h += chips(k); });
-      h += '</div>';
-    });
-    h += '<div class="atl-prev"><b>Consigne :</b> ' + esc(apercu()) + '</div>';
-    var L = $('atl-left'); L.innerHTML = h;
-    L.querySelectorAll('[data-ch]').forEach(function (x) { x.onclick = function () { ST.s[x.getAttribute('data-ch')] = x.getAttribute('data-v'); rendreGauche(); }; });
-    L.querySelectorAll('[data-msg]').forEach(function (x) { x.onclick = function () { var i = Number(x.getAttribute('data-msg')); ST.msg = ST.msg === i ? -1 : i; rendreGauche(); }; });
-    L.querySelectorAll('[data-sur]').forEach(function (x) { x.onclick = function () { surprendre(x.getAttribute('data-sur')); }; });
-    var own = $('atl-own'); own.oninput = function () { ST.own = own.value; if (own.value.trim()) ST.msg = -1; majBoutons(); };
-    own.onchange = function () { rendreGauche(); };
-    wireMic(L, 'atl-own', function (t) { ST.own = (ST.own ? ST.own + ' ' : '') + t; ST.msg = -1; var o = $('atl-own'); if (o) o.value = ST.own; majBoutons(); });
-    L.querySelectorAll('[data-sty]').forEach(function (x) { x.onchange = function () {
-      var id = x.getAttribute('data-sty'), l = ST.s.styles.filter(function (y) { return y !== id; });
-      if (x.checked) l.push(id);
-      ST.s.styles = l.length ? l : [id];   // au moins un style coché
-      rendreGauche();
+    var b = ST.busy, h = '';
+    h += '<div class="atl-step"><h4>1. Ce que tu veux voir</h4>' +
+      '<div class="atl-mic"><textarea id="atl-own" rows="4" placeholder="Écris ou dicte ce que tu veux voir, ex. « une serre géante sous un dôme, au coucher du soleil ». Avec une image au centre, ce message sert aussi à la modifier (ex. « ajoute un rover au loin »).">' + esc(ST.own) + '</textarea>' + micHtml('atl-own') + '</div>';
+    ST.msgs.forEach(function (m, i) { h += '<button type="button" class="atl-chip atl-msg' + (ST.msg === i ? ' on' : '') + '" data-msg="' + i + '" title="Mettre cette idée dans le message">💡 ' + esc(m.fr) + '</button>'; });
+    h += '<button type="button" class="atl-mini" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">💡 ' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + esc(prixIdees()) + '</button></div>';
+    h += '<div class="atl-step"><h4>2. Générer</h4><div class="atl-row"><span>Images par style :</span>' + NB.map(function (n) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="atl-btn gros" id="atl-go"' + (b ? ' disabled' : '') + '></button><div class="atl-prev" id="atl-go-aide"></div>' +
+      '<button type="button" class="atl-btn alt" id="atl-edit"' + (b ? ' disabled' : '') + ' title="Applique le message à l’image affichée au centre (ou seulement à la zone sélectionnée en vue « Image seule »)">✏️ Modifier l’image affichée avec ce message</button></div>';
+    // Point 264 : trois « Surprends-moi ».
+    h += '<div class="atl-step"><h4>3. Surprends-moi</h4><div class="atl-surp">' +
+      '<button type="button" class="atl-btn alt" data-surp="style"' + (b ? ' disabled' : '') + ' title="On garde le style, autre composition sur le thème de la carte">🎲 Même style, autre image</button>' +
+      '<button type="button" class="atl-btn alt" data-surp="image"' + (b ? ' disabled' : '') + ' title="On garde l’image affichée (composition), dans un tout autre style">🎨 Autre style, même image</button>' +
+      '<button type="button" class="atl-btn alt" data-surp="tout"' + (b ? ' disabled' : '') + ' title="Autre style et autre composition, toujours sur le thème de la carte">✨ Tout changer</button></div>' +
+      '<div class="atl-prev">Une image à chaque clic ' + esc(prix(1)) + ', elle arrive dans la bande du bas.</div></div>';
+    // Point 142.4 : image de référence de style (seulement le style : couleurs, touche, rendu ; jamais son contenu).
+    h += '<div class="atl-step"><h4>Référence de style (facultatif)</h4>' + (ST.ref ? '<img class="atl-ref" src="' + ST.ref + '" alt=""> ' + esc(ST.refNom) + ' <button type="button" class="atl-mini" id="atl-ref-del" title="Ne plus utiliser cette image">✕</button>' +
+      '<div class="atl-prev">Les nouvelles images copient seulement le style de cette image (couleurs, touche, rendu), jamais son sujet.</div>'
+      : '<label class="atl-mini" style="display:inline-block">📎 Choisir une image<input type="file" id="atl-ref" accept="image/*" style="display:none"></label>') + '</div>';
+    h += '<div class="atl-prev" id="atl-consigne"></div>';
+    var L = $('atl-left'), sc = L.scrollTop; L.innerHTML = h; L.scrollTop = sc;
+    L.querySelectorAll('[data-msg]').forEach(function (x) { x.onclick = function () {
+      var i = Number(x.getAttribute('data-msg')); ST.msg = i; ST.own = ST.msgs[i].fr; var o = $('atl-own'); if (o) o.value = ST.own;
+      L.querySelectorAll('[data-msg]').forEach(function (y) { y.classList.toggle('on', y === x); }); majGo();
     }; });
-    L.querySelectorAll('[data-mix]').forEach(function (x) { x.onclick = function () { ST.s.mix = x.getAttribute('data-mix') === '1'; rendreGauche(); }; });
-    var vg = $('atl-vg-make'); if (vg) vg.onclick = function () {
-      ST.vgBusy = 'création… 0 / ' + a.vignettesManquantes().length; rendreGauche();
-      a.creerVignettes(function (k, n, e) { ST.vgBusy = 'création… ' + k + ' / ' + n; if (e) status('Vignette en échec : ' + (e.message || e), true); rendreGauche(); })
-        .then(function () { ST.vgBusy = ''; rendreGauche(); status('Vignettes d’exemple prêtes.'); }, function (e) { ST.vgBusy = ''; rendreGauche(); status((e && e.message) || String(e), true); });
-    };
+    var own = $('atl-own'); own.oninput = function () { ST.own = own.value; if (ST.msg >= 0 && (!ST.msgs[ST.msg] || ST.msgs[ST.msg].fr !== own.value)) { ST.msg = -1; L.querySelectorAll('[data-msg]').forEach(function (y) { y.classList.remove('on'); }); } majGo(); };
+    own.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    wireMic(L, 'atl-own', function (t) { ST.own = (ST.own ? ST.own + ' ' : '') + t; ST.msg = -1; var o = $('atl-own'); if (o) o.value = ST.own; majGo(); });
+    L.querySelectorAll('[data-nb]').forEach(function (x) { x.onclick = function () { ST.nb = Number(x.getAttribute('data-nb')); L.querySelectorAll('[data-nb]').forEach(function (y) { y.classList.toggle('on', y === x); }); majGo(); rendreHaut(); }; });
+    $('atl-go').onclick = function () { generer(ST.nb); };
+    $('atl-edit').onclick = function () { modifier(ST.nb); };
+    L.querySelectorAll('[data-surp]').forEach(function (x) { x.onclick = function () { surprendre(x.getAttribute('data-surp')); }; });
     var rf = $('atl-ref'); if (rf) rf.onchange = function () {
       var f = rf.files && rf.files[0]; if (!f) return;
       var fr = new FileReader(); fr.onload = function () { reduire(fr.result, 1024).then(function (u) { ST.ref = u; ST.refNom = f.name; rendreGauche(); }); }; fr.readAsDataURL(f);
     };
     var rd = $('atl-ref-del'); if (rd) rd.onclick = function () { ST.ref = null; ST.refNom = ''; rendreGauche(); };
-    var ms = $('atl-msgs'); if (ms) ms.onclick = function () { messages(); };
-    $('atl-all').onclick = function () { toutChoisir(); };
-    rendreBas();
+    $('atl-msgs').onclick = function () { messages(); };
+    majGo();
   }
-  function majBoutons() { rendreBas(); }
-  function lib(k) { var o = CHOIX[k][1].filter(function (x) { return x[0] === ST.s[k]; })[0]; return o || CHOIX[k][1][0]; }
-  function apercu() {
-    var m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg].fr : ST.own.trim() || '(choisis un message)';
-    return m + ' · ' + ['subject', 'plan', 'angle', 'scale', 'pos'].map(function (k) { return lib(k)[1].toLowerCase(); }).join(', ') + ' · ' +
-      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[1].toLowerCase(); }).join(', ') + ' · style ' + ST.s.styles.map(A().styleName).join(ST.s.mix ? ' + ' : ' / ') + (ST.s.styles.length > 1 ? (ST.s.mix ? ' (mélangés)' : ' (un par image)') : '') + (ST.ref ? ' (d’après l’image de référence)' : '') + ' · marge de 15 à 20 % sur chaque bord';
+  // Styles utilisés pour « Générer » : ceux cochés, sinon la charte officielle (point 254 : jamais bloqué).
+  function stylesCoches() { return ST.s.styles.length ? ST.s.styles.slice() : ['charte']; }
+  // Point 253 : un visuel par style coché (× « Images par style ») ; ou, si « Mélanger » est coché, des images qui mélangent tout.
+  function lots(n) {
+    var l = stylesCoches(), out = [];
+    if (ST.s.mix && l.length > 1) { for (var i = 0; i < n; i++) out.push(l); }
+    else l.forEach(function (s) { for (var j = 0; j < n; j++) out.push([s]); });
+    return out;
   }
-  // Point 143 : styles de l'image n° i d'une série (un par image à tour de rôle, ou tous mélangés).
-  function stylesImage(i) { var l = ST.s.styles; return ST.s.mix || l.length < 2 ? l.slice() : [l[i % l.length]]; }
-  function consigne(sty) {
-    var a = A(), m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg].prompt : ST.own.trim();
-    return m + '. Composition: ' + ['subject', 'plan', 'angle', 'scale', 'pos'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Mood: ' +
-      ['light', 'atmo', 'color', 'detail'].map(function (k) { return lib(k)[2]; }).join(', ') + '. Art style: ' + a.stylesText(sty || stylesImage(0)) + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
+  function message() { return ST.msg >= 0 && ST.msgs[ST.msg] && ST.msgs[ST.msg].fr === ST.own ? ST.msgs[ST.msg] : { fr: ST.own.trim(), prompt: ST.own.trim() }; }
+  function majGo() {
+    var g = $('atl-go'); if (!g || logo()) return;
+    var k = lots(ST.nb).length, l = stylesCoches();
+    g.textContent = '🎨 Générer ' + (k > 1 ? k + ' images' : '1 image') + (l.length > 1 && !ST.s.mix ? ' (' + (ST.nb > 1 ? ST.nb + ' par style' : 'une par style') + ')' : '') + ' ' + prix(k);
+    var aide = [];
+    if (!ST.own.trim()) aide.push('Message vide : l’idée viendra de la carte (titre, effets).');
+    if (!ST.s.styles.length) aide.push('Aucun style coché : « Charte officielle » sera utilisé.');
+    else aide.push('Style' + (l.length > 1 ? 's' : '') + ' : ' + l.map(A().styleName).join(ST.s.mix ? ' + ' : ', ') + (l.length > 1 ? (ST.s.mix ? ' (mélangés)' : '') : '') + '.');
+    if (ST.ref) aide.push('D’après l’image de référence.');
+    var e = $('atl-go-aide'); if (e) e.textContent = aide.join(' ');
+    var c = $('atl-consigne'); if (c) c.innerHTML = '<b>Consigne envoyée :</b> ' + esc(ST.own.trim() || '(idée tirée de la carte)') + ' · marge de 15 à 20 % sur chaque bord';
   }
+  // Consigne d'une image : le message + le style + les règles d'illustration (marges, sujet lisible).
+  function consigne(msgPrompt, sty) { return msgPrompt + '. Art style: ' + A().stylesText(sty) + '. ' + regles(); }
   function rendreCentre() {
     var M = $('atl-mid');
-    if (!ST.cur) { M.innerHTML = '<div class="atl-empty">Aucune ' + (logo() ? 'version du logo' : 'image') + ' pour l’instant.<br>Suis les étapes à gauche, puis « Générer ».</div>'; return; }
+    if (!ST.cur) { M.innerHTML = '<div class="atl-empty">Aucune ' + (logo() ? 'version du logo' : 'image') + ' pour l’instant.<br>' + (logo() ? 'Suis les étapes à gauche, puis « Générer ».' : 'Écris ce que tu veux voir à gauche (ou rien : l’idée vient de la carte), coche des styles à droite, puis « Générer ».') + '</div>'; return; }
     if (logo()) {
       M.innerHTML = '<div class="atl-prev">Fond transparent (damier) : seul le dessin est posé sur la carte.</div><canvas id="atl-canvas" class="atl-damier"></canvas><div class="atl-prev">' + esc(ST.cur.fr || '') + '</div>';
       dessiner(); return;
     }
+    var b = ST.busy;
     var h = '<div class="atl-vues"><button type="button" class="atl-chip' + (ST.vue === 'carte' ? ' on' : '') + '" data-vue="carte">Aperçu dans le cadre de la carte</button>' +
       '<button type="button" class="atl-chip' + (ST.vue === 'image' ? ' on' : '') + '" data-vue="image">Image seule (marges de 15-20 % en pointillés)</button></div>';
     if (ST.vue === 'carte') {
       // Point 142.1 et 142.2 : cadrage en direct et « Remplir les zones vides ».
       var c = cad(ST.cur);
-      h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm" title="Dézoomer">🔍 −</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
-        '<button type="button" class="atl-mini" id="atl-zp" title="Zoomer">🔍 +</button><button type="button" class="atl-mini" id="atl-z0" title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
-        '<button type="button" class="atl-mini atl-fill" id="atl-fill"' + (ST.busy ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans l’historique)">🧩 Remplir les zones vides ' + esc(prix(1)) + '</button></div>' +
+      h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm"' + (b ? ' disabled' : '') + ' title="Dézoomer">🔍 −</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
+        '<button type="button" class="atl-mini" id="atl-zp"' + (b ? ' disabled' : '') + ' title="Zoomer">🔍 +</button><button type="button" class="atl-mini" id="atl-z0"' + (b ? ' disabled' : '') + ' title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
+        '<button type="button" class="atl-mini atl-fill" id="atl-fill"' + (b ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans la bande du bas)">🧩 Remplir les zones vides ' + esc(prix(1)) + '</button></div>' +
         // Point 148 : qualité d'impression de l'image cadrée et agrandissement par IA (dans le navigateur, gratuit).
         '<div class="atl-tools"><span class="atl-dpi" id="atl-dpi">… dpi</span>' +
-        '<button type="button" class="atl-mini atl-up" id="atl-up"' + (ST.busy ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans l’historique.">🔬 Améliorer la résolution (400 dpi)</button>' +
+        '<button type="button" class="atl-mini atl-up" id="atl-up"' + (b ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans la bande du bas.">🔬 Améliorer la résolution (400 dpi)</button>' +
         (ST.cur.agr ? '<button type="button" class="atl-chip' + (ST.cmp ? ' on' : '') + '" id="atl-cmp" title="Curseur avant / après sur l’image">↔ Avant / après</button>' +
           (ST.cmp ? '<input type="range" id="atl-split" min="0" max="100" value="' + ST.split + '" title="Glisse : à gauche l’originale, à droite l’agrandie">' : '') +
-          '<button type="button" class="atl-mini" id="atl-orig" title="Revenir à l’image d’origine (elle est dans l’historique)">↩ Originale</button>' : '') + '</div>';
+          '<button type="button" class="atl-mini" id="atl-orig" title="Revenir à l’image d’origine (elle est dans la bande du bas)">↩ Originale</button>' : '') + '</div>';
     } else {
       h += '<div class="atl-tools"><button type="button" class="atl-chip' + (ST.zSel ? ' on' : '') + '" id="atl-zsel" title="Trace un rectangle sur l’image à la souris">✂️ Sélectionner une zone</button>' +
         (ST.zone ? '<button type="button" class="atl-mini" id="atl-zdel">✕ Effacer la zone</button>' : '') + '</div>';
+      // Point 142.3 : que faire de la zone sélectionnée ; le message de gauche dit comment (bouton « Modifier l'image affichée »).
+      if (ST.zone) h += '<div class="atl-tools">' + ZONE_ACT.map(function (o) { return '<button type="button" class="atl-chip' + (ST.zAct === o[0] ? ' on' : '') + '" data-zact="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
     }
-    h += '<canvas id="atl-canvas"' + (ST.vue === 'carte' ? ' class="atl-move"' : ST.zSel ? ' class="atl-cross"' : '') + '></canvas>';
-    h += '<div class="atl-prev">' + (ST.vue === 'carte' ? 'Glisse l’image pour la déplacer, molette pour zoomer ou dézoomer : « Mettre sur la carte » garde ce cadrage. ' : ST.zSel ? 'Trace un rectangle autour de l’élément, puis choisis quoi en faire à droite. ' : '') + esc(ST.cur.fr || '') + '</div>';
+    h += '<div class="atl-cvbox"><canvas id="atl-canvas" class="atl-damier' + (ST.vue !== 'carte' && ST.zSel ? ' atl-cross' : '') + '"></canvas>' +
+      (ST.remplit ? '<div class="atl-lock" id="atl-lock"><div class="atl-spin"></div><div>OpenAI remplit les zones vides… image verrouillée</div></div>' : '') + '</div>';
+    h += '<div class="atl-prev">' + (ST.vue === 'carte' ? 'Souris sur l’image : glisse pour la déplacer, molette pour zoomer ; « Mettre sur la carte » garde ce cadrage. ' : ST.zSel ? 'Trace un rectangle autour de l’élément. ' : ST.zone ? 'Choisis quoi faire de la zone, écris à gauche ce que tu veux, puis « Modifier l’image affichée ». ' : '') + esc(ST.cur.fr || '') + '</div>';
     M.innerHTML = h;
     M.querySelectorAll('[data-vue]').forEach(function (x) { x.onclick = function () { ST.vue = x.getAttribute('data-vue'); rendreCentre(); }; });
+    M.querySelectorAll('[data-zact]').forEach(function (x) { x.onclick = function () { ST.zAct = x.getAttribute('data-zact'); rendreCentre(); }; });
     var cv = $('atl-canvas');
     if (ST.vue === 'carte') {
-      var zoom = function (f) { var c2 = cad(ST.cur); c2.z = Math.max(0.3, Math.min(5, Math.round(c2.z * f * 1000) / 1000)); majZoom(); };
+      var zoom = function (f) { if (ST.busy) return; var c2 = cad(ST.cur); c2.z = Math.max(0.3, Math.min(5, Math.round(c2.z * f * 1000) / 1000)); majZoom(); };
       $('atl-zm').onclick = function () { zoom(1 / 1.1); };
       $('atl-zp').onclick = function () { zoom(1.1); };
-      $('atl-z0').onclick = function () { ST.cur.cad = { z: 1, dx: 0, dy: 0 }; majZoom(); };
+      $('atl-z0').onclick = function () { if (ST.busy) return; ST.cur.cad = { z: 1, dx: 0, dy: 0 }; majZoom(); };
       $('atl-fill').onclick = function () { remplir(); };
       $('atl-up').onclick = function () { ameliorer(); };
       var cm = $('atl-cmp'); if (cm) cm.onclick = function () { ST.cmp = !ST.cmp; rendreCentre(); };
       var sp = $('atl-split'); if (sp) sp.oninput = function () { ST.split = Number(sp.value); dessiner(); };
-      var og = $('atl-orig'); if (og) og.onclick = function () { var o = byId(ST.cur.agr.src); if (o) { ST.cur = o; ST.cmp = false; rendreCentre(); rendreDroite(); rendreHist(); } };
-      cv.addEventListener('wheel', function (ev) { ev.preventDefault(); zoom(ev.deltaY < 0 ? 1.08 : 1 / 1.08); }, { passive: false });
+      var og = $('atl-orig'); if (og) og.onclick = function () { var o = byId(ST.cur.agr.src); if (o) { ST.cur = o; ST.cmp = false; rendreCentre(); rendreHist(); } };
+      // Point 255 : la molette ne zoome que si la souris est sur l'image (dans la fenêtre d'illustration) ; ailleurs, la page défile.
+      cv.addEventListener('wheel', function (ev) { if (ST.busy || !surImage(cv, ev)) return; ev.preventDefault(); zoom(ev.deltaY < 0 ? 1.08 : 1 / 1.08); }, { passive: false });
+      cv.addEventListener('pointermove', function (ev) { if (!cv._glisse) cv.style.cursor = ST.busy ? 'wait' : surImage(cv, ev) ? 'grab' : 'default'; });
       glisser(cv, function (d) { var c3 = cad(ST.cur); c3.dx = Math.round(c3.dx + d.x); c3.dy = Math.round(c3.dy + d.y); dessiner(); });
     } else {
       $('atl-zsel').onclick = function () { ST.zSel = !ST.zSel; rendreCentre(); };
-      var zd = $('atl-zdel'); if (zd) zd.onclick = function () { ST.zone = null; rendreCentre(); rendreDroite(); rendreBas(); };
+      var zd = $('atl-zdel'); if (zd) zd.onclick = function () { ST.zone = null; rendreCentre(); };
       if (ST.zSel) tracerZone(cv);
     }
     dessiner();
   }
   function majZoom() { var e = $('atl-zv'); if (e && ST.cur) e.textContent = Math.round(cad(ST.cur).z * 100) + ' %'; dessiner(); }
-  // Cadrage d'une image (point 142.1) : z = zoom, dx / dy = décalage en pixels de carte (voir TMAssist.img.cadRect).
-  function cad(it) { if (!it.cad) it.cad = { z: 1, dx: 0, dy: 0 }; return it.cad; }
-  // Glisser à la souris sur le canevas : d = déplacement en pixels du canevas (donc de la carte).
+  // Point 255 : la souris est-elle sur l'image (partie visible dans la fenêtre d'illustration, jamais sur le bord de la carte) ?
+  function surImage(cv, ev) {
+    var z = cv._actif; if (!z) return false;
+    var r = cv.getBoundingClientRect(), k = cv.width / Math.max(1, r.width), x = (ev.clientX - r.left) * k, y = (ev.clientY - r.top) * k;
+    return x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
+  }
+  // Glisser à la souris sur l'image : d = déplacement en pixels du canevas (donc de la carte).
   function glisser(cv, f) {
     cv.addEventListener('pointerdown', function (ev) {
-      if (ST.busy) return;
+      if (ST.busy || !surImage(cv, ev)) return;
       ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) { console.warn("[TM]", e); }
       var k = cv.width / Math.max(1, cv.getBoundingClientRect().width), x0 = ev.clientX, y0 = ev.clientY;
-      function mv(e2) { var d = { x: (e2.clientX - x0) * k, y: (e2.clientY - y0) * k }; x0 = e2.clientX; y0 = e2.clientY; f(d); }
-      function up() { cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); }
+      cv._glisse = true; cv.style.cursor = 'grabbing';
+      function mv(e2) { if (ST.busy) return; var d = { x: (e2.clientX - x0) * k, y: (e2.clientY - y0) * k }; x0 = e2.clientX; y0 = e2.clientY; f(d); }
+      function up() { cv._glisse = false; cv.style.cursor = 'grab'; cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); }
       cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     });
   }
+  // Cadrage d'une image (point 142.1) : z = zoom, dx / dy = décalage en pixels de carte (voir TMAssist.img.cadRect).
+  function cad(it) { if (!it.cad) it.cad = { z: 1, dx: 0, dy: 0 }; return it.cad; }
   // Point 142.3 : rectangle tracé sur l'image seule (coordonnées de l'image d'origine).
   function tracerZone(cv) {
     cv.addEventListener('pointerdown', function (ev) {
@@ -351,8 +344,8 @@
       function up() {
         cv.removeEventListener('pointermove', mv); cv.removeEventListener('pointerup', up);
         if (ST.zone && (ST.zone.w < 8 || ST.zone.h < 8)) ST.zone = null;
-        if (ST.zone) { ST.zSel = false; rendreCentre(); }
-        rendreDroite(); rendreBas();
+        if (ST.zone) ST.zSel = false;
+        rendreCentre();
       }
       cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up);
     });
@@ -370,11 +363,14 @@
       if (ST.cur !== it || !$('atl-canvas')) return;
       var im = r[0], cadre = r[1], x = cv.getContext('2d');
       if (avecCadre && cadre) {
-        // Comme sur la carte : l'image cadrée (point 142.1), le cadre par-dessus ; les zones vides restent noires.
+        // Comme sur la carte : l'image cadrée (point 142.1), le cadre par-dessus ; les zones vides montrent le damier (point 255).
         var H = fr.height, top = Math.max(0, W.y - 120), bot = Math.min(H, W.y + W.h + 160);
         if (cv.width !== fr.width || cv.height !== bot - top) { cv.width = fr.width; cv.height = bot - top; }
-        x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height);
+        x.clearRect(0, 0, cv.width, cv.height);
         var R = A().cadRect(im.naturalWidth, im.naturalHeight, cad(it), W);
+        // Point 255 : partie de l'image visible dans la fenêtre d'illustration = seule zone où la souris zoome et déplace.
+        var ax = Math.max(R.x, W.x), ay = Math.max(R.y, W.y), aw = Math.min(R.x + R.w, W.x + W.w) - ax, ah = Math.min(R.y + R.h, W.y + W.h) - ay;
+        cv._actif = aw > 0 && ah > 0 ? { x: ax, y: ay - top, w: aw, h: ah } : null;
         x.drawImage(im, R.x, R.y - top, R.w, R.h);
         majDpi(it, im, R);
         // Point 148 : avant / après : à gauche du curseur, l'image d'origine à la même place.
@@ -382,7 +378,7 @@
         if (im0) {
           var g = it.agr, k0 = R.w / g.cw, sx = W.x + W.w * ST.split / 100;
           x.save(); x.beginPath(); x.rect(0, 0, sx, cv.height); x.clip();
-          x.fillStyle = '#000'; x.fillRect(0, 0, sx, cv.height);
+          x.clearRect(0, 0, sx, cv.height);
           x.drawImage(im0, R.x - g.cx * k0, R.y - top - g.cy * k0, im0.naturalWidth * k0, im0.naturalHeight * k0); x.restore();
           x.save(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx, cv.height); x.stroke();
           x.font = 'bold 22px Roboto, sans-serif'; x.fillStyle = '#fff'; x.shadowColor = '#000'; x.shadowBlur = 4;
@@ -480,107 +476,120 @@
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
-  function nbRet() { return Object.keys(ST.ret).filter(function (k) { return ST.ret[k]; }).length + (ST.free.trim() ? 1 : 0); }
+  // ---------- Points 253, 261 à 263 : les styles (colonne de droite) ----------
   function rendreDroite() {
-    var R = $('atl-right'), b = ST.busy, LR = retList(), h = '';
-    // Point 87 : version précédente (retour arrière).
+    if (logo()) return rendreDroiteLogo();
+    var a = A(), R = $('atl-right'), sc = R.scrollTop, h = '';
+    h += '<div class="atl-band" id="atl-band"></div>';
+    // Points 252 et 260 : boutons PROVISOIRES pour (re)créer les vignettes avec la nouvelle scène et les télécharger.
+    var manq = a.vignettesManquantes ? a.vignettesManquantes().length : 0, faites = a.vignettesCreees ? a.vignettesCreees().length : 0, tot = a.STYLES.length;
+    h += '<div class="atl-vgtools"><b>Vignettes d’exemple</b> (boutons provisoires) : ' + (ST.vgBusy ? '<span id="atl-vg-prog">' + esc(ST.vgBusy) + '</span>' :
+      (manq ? '<button type="button" class="atl-mini" id="atl-vg-make" title="Dessine les vignettes qui n’ont pas encore la nouvelle scène (même scène pour tous les styles, qualité basse), gardées dans ce navigateur">🎨 Créer les ' + manq + ' vignettes manquantes ' + esc(prixVg(manq)) + '</button>' : '') +
+      '<button type="button" class="atl-mini" id="atl-vg-all" title="Redessine TOUTES les vignettes avec la nouvelle scène">🔄 Régénérer les ' + tot + ' vignettes ' + esc(prixVg(tot)) + '</button>' +
+      '<button type="button" class="atl-mini" id="atl-vg-zip"' + (faites ? '' : ' disabled') + ' title="Un fichier ZIP avec une image par style (nom = identifiant du style), à me donner pour les intégrer au site">💾 Télécharger toutes les vignettes (' + faites + ')</button>') +
+      '<div>Survole une vignette puis ↻ pour ne refaire qu’elle.</div></div>';
+    a.stylesParFamille().forEach(function (g) {
+      h += '<div class="atl-fam">' + esc(g.nom) + '</div><div class="atl-vgs">' + g.styles.map(function (st) {
+        var on = ST.s.styles.indexOf(st[2]) >= 0;
+        return '<div class="atl-vg' + (on ? ' on' : '') + '" data-sty="' + st[2] + '" title="' + esc(st[0]) + '" role="checkbox" aria-checked="' + on + '">' + a.vignetteHtml(st) +
+          '<span class="atl-coche">✓</span><button type="button" class="atl-vg-re" data-vgre="' + st[2] + '" title="Refaire cette vignette ' + esc(prixVg(1)) + '">↻</button><span class="atl-vg-n">' + esc(st[0]) + '</span></div>';
+      }).join('') + '</div>';
+    });
+    R.innerHTML = h; R.scrollTop = sc;
+    rendreBande();
+    // Point 253 : un clic = surbrillance, rien n'est redessiné (la colonne ne bouge pas).
+    R.querySelectorAll('[data-sty]').forEach(function (x) { x.onclick = function (ev) { if (ev.target.closest('[data-vgre]')) return; basculerStyle(x.getAttribute('data-sty')); }; });
+    R.querySelectorAll('[data-vgre]').forEach(function (x) { x.onclick = function (ev) { ev.stopPropagation(); var st = a.styleOf(x.getAttribute('data-vgre')); faireVignettes([st]); }; });
+    var mk = $('atl-vg-make'); if (mk) mk.onclick = function () { faireVignettes(null); };
+    var al = $('atl-vg-all'); if (al) al.onclick = function () {
+      var go = function () { faireVignettes(a.STYLES.slice()); };
+      if (window.TMDialogue && TMDialogue.confirmer) TMDialogue.confirmer('Redessiner les ' + tot + ' vignettes avec la nouvelle scène (' + prixVg(tot) + ') ? Les vignettes actuelles de ce navigateur seront remplacées.').then(function (ok) { if (ok) go(); });
+      else go();
+    };
+    var zp = $('atl-vg-zip'); if (zp) zp.onclick = function () { a.vignettesZip().then(function (n) { status(n + ' vignettes téléchargées (VIGNETTES_STYLES.zip) : donne-moi ce fichier pour les intégrer au site.'); }, function (e) { status((e && e.message) || String(e), true); }); };
+  }
+  function basculerStyle(id) {
+    var l = ST.s.styles.filter(function (y) { return y !== id; });
+    if (l.length === ST.s.styles.length) l.push(id);
+    ST.s.styles = l;
+    var on = l.indexOf(id) >= 0;
+    document.querySelectorAll('#atl-right [data-sty="' + id + '"]').forEach(function (x) { x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
+    rendreBande(); majGo();
+  }
+  // Bande des styles cochés, fixe en haut de la colonne (hauteur fixe : la grille ne saute pas quand on coche).
+  function rendreBande() {
+    var B = $('atl-band'); if (!B) return;
+    var a = A(), l = ST.s.styles;
+    B.innerHTML = '<div class="atl-band-t"><span>' + (l.length ? l.length + ' style' + (l.length > 1 ? 's' : '') + ' coché' + (l.length > 1 ? 's' : '') + (l.length > 1 && !ST.s.mix ? ' : une image par style' : '') : 'Aucun style coché : « Charte officielle » sera utilisé') + '</span>' +
+      (l.length > 1 ? '<label style="cursor:pointer;white-space:nowrap"><input type="checkbox" id="atl-mix" style="width:auto;margin:0 3px 0 0;vertical-align:middle"' + (ST.s.mix ? ' checked' : '') + '>Mélanger en une seule image</label>' : '') +
+      (l.length ? '<button type="button" class="atl-mini" id="atl-unall" title="Décocher tous les styles">Tout décocher</button>' : '') + '</div>' +
+      '<div class="atl-band-l">' + l.map(function (id) { return '<button type="button" class="atl-chip on" data-unsty="' + id + '" title="Décocher">' + esc(a.styleName(id)) + ' ✕</button>'; }).join('') + '</div>';
+    B.querySelectorAll('[data-unsty]').forEach(function (x) { x.onclick = function () { basculerStyle(x.getAttribute('data-unsty')); }; });
+    var mx = $('atl-mix'); if (mx) mx.onchange = function () { ST.s.mix = mx.checked; rendreBande(); majGo(); };
+    var un = $('atl-unall'); if (un) un.onclick = function () { ST.s.styles.slice().forEach(basculerStyle); };
+  }
+  function faireVignettes(liste) {
+    var a = A(); if (ST.vgBusy) return;
+    var n = (liste || a.vignettesManquantes()).length; if (!n) return;
+    ST.vgBusy = 'création… 0 / ' + n; rendreDroite();
+    a.creerVignettes(function (k, t, e, st) {
+      ST.vgBusy = 'création… ' + k + ' / ' + t; if (e) status('Vignette « ' + (st ? st[0] : '') + ' » en échec : ' + (e.message || e), true);
+      var box = st && document.querySelector('#atl-right [data-sty="' + st[2] + '"]');
+      if (box && !e) { var vieux = box.querySelector('.vg-img, .vg-ph'), tmp = document.createElement('div'); tmp.innerHTML = a.vignetteHtml(st); if (vieux && tmp.firstChild) vieux.replaceWith(tmp.firstChild); }
+      var sp = $('atl-vg-prog'); if (sp) sp.textContent = ST.vgBusy;
+    }, liste).then(function () { ST.vgBusy = ''; rendreDroite(); status('Vignettes prêtes. « Télécharger toutes les vignettes » pour me les donner.'); }, function (e) { ST.vgBusy = ''; rendreDroite(); status((e && e.message) || String(e), true); });
+  }
+  // Mode logo : versions, discussion avec le graphiste et demandes rapides cumulables (inchangé).
+  function nbRet() { return Object.keys(ST.ret).filter(function (k) { return ST.ret[k]; }).length + (ST.free.trim() ? 1 : 0); }
+  function rendreDroiteLogo() {
+    var R = $('atl-right'), b = ST.busy, LR = RET_LOGO, h = '';
     var idx = ST.cur ? ST.hist.indexOf(ST.cur) : -1;
     h += '<div class="atl-step"><h4>Versions</h4><button type="button" class="atl-btn alt" id="atl-back"' + (idx > 0 && !b ? '' : ' disabled') + '>↶ Version précédente</button></div>';
-    h += '<div class="atl-step atl-ret"><h4>' + (logo() ? 'Discussion avec le graphiste' : 'Retouches cumulables') + '</h4>';
-    if (logo() && ST.chat.length) h += '<div class="atl-chat" id="atl-chat">' + ST.chat.map(function (m) { return '<div class="' + (m.toi ? 'toi' : 'gra') + '">' + esc(m.txt) + '</div>'; }).join('') + '</div>';
-    if (!ST.cur) h += '<div class="atl-prev">Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.</div>';
+    h += '<div class="atl-step atl-ret"><h4>Discussion avec le graphiste</h4>';
+    if (ST.chat.length) h += '<div class="atl-chat" id="atl-chat">' + ST.chat.map(function (m) { return '<div class="' + (m.toi ? 'toi' : 'gra') + '">' + esc(m.txt) + '</div>'; }).join('') + '</div>';
+    if (!ST.cur) h += '<div class="atl-prev">Choisis ou génère d’abord un logo.</div>';
     LR.forEach(function (r) {
       var bloque = r[3] && LR.some(function (o) { return o[0] !== r[0] && o[3] === r[3] && ST.ret[o[0]]; });
-      h += '<label class="' + (bloque ? 'off' : '') + '" title="' + (bloque ? 'Opposée à une retouche déjà cochée' : '') + '"><input type="checkbox" data-ret="' + r[0] + '"' + (ST.ret[r[0]] ? ' checked' : '') + (bloque || !ST.cur ? ' disabled' : '') + '> ' + esc(r[1]) + '</label>';
+      h += '<label class="' + (bloque ? 'off' : '') + '" title="' + (bloque ? 'Opposée à une demande déjà cochée' : '') + '"><input type="checkbox" data-ret="' + r[0] + '"' + (ST.ret[r[0]] ? ' checked' : '') + (bloque || !ST.cur ? ' disabled' : '') + '> ' + esc(r[1]) + '</label>';
     });
-    h += '<div class="atl-mic"><textarea id="atl-free" rows="2" placeholder="' + (logo() ? 'Dis au graphiste ce que tu veux (ex. « sans le dôme », « plus sobre »)' : 'Autre chose ? (ex. « ajoute un rover au loin »)') + '"' + (ST.cur ? '' : ' disabled') + '>' + esc(ST.free) + '</textarea>' + micHtml('atl-free') + '</div>';
-    h += '<div class="atl-prev">' + (logo() ? 'Coche tes demandes puis « Retoucher ce logo » en bas : le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique.' : 'Coche tes retouches puis « Générer » en bas : la nouvelle image combine toutes les retouches cochées. L’image d’avant reste dans l’historique.') + '</div></div>';
-    if (!logo()) {
-      // Point 142.3 : zone sélectionnée (vue « Image seule »).
-      h += '<div class="atl-step"><h4>Retouche par zone</h4>';
-      if (!ST.zone) h += '<div class="atl-prev">' + (ST.cur ? 'Vue « Image seule », puis « ✂️ Sélectionner une zone » : trace un rectangle autour d’un élément à garder, changer ou enlever.' : 'Choisis ou génère d’abord une image.') + '</div>';
-      else h += ZONE_ACT.map(function (o) { return '<button type="button" class="atl-chip' + (ST.zAct === o[0] ? ' on' : '') + '" data-zact="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') +
-        '<div class="atl-prev">' + (ST.zAct === 'enlever' ? 'L’élément de la zone est effacé, le décor est complété.' : ST.zAct === 'garder' ? 'La zone reste identique ; le reste change selon tes retouches et ta phrase.' : 'Seule la zone change, selon tes retouches et ta phrase.') + '</div>';
-      h += '</div>';
-      // Point 142.4 : variation, remix.
-      h += '<div class="atl-step"><h4>Variation</h4>' + VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.vari === o[0] ? ' on' : '') + '" data-vari="' + o[0] + '"' + (ST.cur ? '' : ' disabled') + '>' + esc(o[1]) + '</button>'; }).join('') +
-        '<div class="atl-prev">Subtile : mêmes sujet et composition, petits détails changés. Forte : même idée, composition nouvelle.</div></div>';
-      h += '<div class="atl-step"><h4>Remix</h4><div class="atl-mic"><textarea id="atl-remix" rows="2" placeholder="Nouvelle consigne en gardant l’image (composition, couleurs, style), ex. « une serre à la place du dôme »"' + (ST.cur ? '' : ' disabled') + '>' + esc(ST.remix) + '</textarea>' + micHtml('atl-remix') + '</div></div>';
-    }
+    h += '<div class="atl-mic"><textarea id="atl-free" rows="2" placeholder="Dis au graphiste ce que tu veux (ex. « sans le dôme », « plus sobre »)"' + (ST.cur ? '' : ' disabled') + '>' + esc(ST.free) + '</textarea>' + micHtml('atl-free') + '</div>';
+    h += '<div class="atl-prev">Coche tes demandes puis « Retoucher ce logo » en bas : le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique.</div></div>';
     R.innerHTML = h;
-    R.querySelectorAll('[data-zact]').forEach(function (x) { x.onclick = function () { ST.zAct = x.getAttribute('data-zact'); rendreDroite(); rendreBas(); }; });
-    R.querySelectorAll('[data-vari]').forEach(function (x) { x.onclick = function () { ST.vari = x.getAttribute('data-vari'); rendreDroite(); rendreBas(); }; });
-    var rx = $('atl-remix'); if (rx) { rx.oninput = function () { ST.remix = rx.value; rendreBas(); }; wireMic(R, 'atl-remix', function (t) { ST.remix = (ST.remix ? ST.remix + ' ' : '') + t; var r2 = $('atl-remix'); if (r2) r2.value = ST.remix; rendreBas(); }); }
     var ch = $('atl-chat'); if (ch) ch.scrollTop = ch.scrollHeight;
     $('atl-back').onclick = function () { var i = ST.hist.indexOf(ST.cur); if (i > 0) { ST.cur = ST.hist[i - 1]; rendreCentre(); rendreDroite(); rendreHist(); } };
-    wireMic(R, 'atl-free', function (t) { ST.free = (ST.free ? ST.free + ' ' : '') + t; var f2 = $('atl-free'); if (f2) f2.value = ST.free; majApply(); });
+    wireMic(R, 'atl-free', function (t) { ST.free = (ST.free ? ST.free + ' ' : '') + t; var f2 = $('atl-free'); if (f2) f2.value = ST.free; rendreBas(); });
     R.querySelectorAll('[data-ret]').forEach(function (c) { c.onchange = function () { ST.ret[c.getAttribute('data-ret')] = c.checked; rendreDroite(); rendreBas(); }; });
-    var f = $('atl-free'); f.oninput = function () { ST.free = f.value; majApply(); };
+    var f = $('atl-free'); f.oninput = function () { ST.free = f.value; rendreBas(); };
   }
-  function majApply() { rendreBas(); }
-  // ---------- Points 133, 136 et 142.5 : le bouton unique, en bas ----------
-  // Ce que fait « Générer », dans cet ordre : zone sélectionnée > remix > variation > retouches cochées > nouvelle image.
-  function quoi() {
-    if (logo()) return ST.cur && nbRet() ? 'retouche' : 'nouvelle';
-    if (!ST.cur) return 'nouvelle';
-    if (ST.zone) return 'zone';
-    if (ST.remix.trim()) return 'remix';
-    if (ST.vari) return 'variation';
-    return nbRet() ? 'retouche' : 'nouvelle';
-  }
-  function libGo() {
-    var n = ST.nb, q = quoi(), s = n > 1 ? ' (' + n + ' versions)' : '';
-    if (logo()) return q === 'retouche' ? '✏️ Retoucher ce logo' + s : n > 1 ? '🎲 Générer ' + n + ' logos (univers différents)' : '🎨 Générer 1 logo';
-    if (q === 'zone') return '🎨 Générer : ' + (ST.zAct === 'enlever' ? 'enlever l’élément de la zone' : ST.zAct === 'garder' ? 'garder la zone, changer le reste' : 'changer la zone') + s;
-    if (q === 'remix') return '🎨 Générer : remix de cette image' + s;
-    if (q === 'variation') return '🎨 Générer : variation ' + ST.vari + s;
-    if (q === 'retouche') return '🎨 Générer : retoucher cette image' + s;
-    return '🎨 Générer ' + (n > 1 ? n + ' images' : '1 image') + (ST.ref ? ' (style de la référence)' : '');
-  }
-  function aideGo() {
-    var q = quoi(), k = nbRet();
-    if (logo()) {
-      if (q === 'retouche') return k + ' demande' + (k > 1 ? 's' : '') + ' : le logo affiché est retouché (l’ancienne version reste dans l’historique).';
-      return 'Rien n’est coché à droite : nouveau logo d’après tes choix de gauche.';
-    }
-    if (q === 'zone') return 'Seule la zone sélectionnée' + (ST.zAct === 'garder' ? ' reste identique' : ' change') + (k ? ', avec ' + k + ' retouche' + (k > 1 ? 's' : '') : '') + ' (l’image d’avant reste dans l’historique).';
-    if (q === 'remix') return 'Même image (composition, couleurs, style), nouvelle consigne' + (k ? ' + ' + k + ' retouche' + (k > 1 ? 's' : '') : '') + '.';
-    if (q === 'variation') return ST.vari === 'forte' ? 'Même idée et même style, composition nouvelle.' : 'Mêmes sujet et composition, petits détails changés.';
-    if (q === 'retouche') return k + ' retouche' + (k > 1 ? 's' : '') + ' : l’image affichée est retouchée (l’ancienne version reste dans l’historique).';
-    if (!(ST.msg >= 0 || ST.own.trim())) return 'Choisis d’abord un message (étape 1, à gauche) ; coche des retouches à droite pour modifier l’image affichée.';
-    return 'Rien n’est demandé à droite : nouvelle image d’après tes choix de gauche.';
-  }
-  function okGo() {
-    if (ST.busy) return false;
-    var q = quoi();
-    if (q === 'zone') return true;
-    return q !== 'nouvelle' || logo() || !!(ST.msg >= 0 || ST.own.trim());
-  }
+  // ---------- Mode logo : le bouton unique, en bas (points 133 et 136) ----------
   function rendreBas() {
     var B = $('atl-go-bar'); if (!B) return;
-    var u = logo() ? ['logo', 'logos'] : ['image', 'images'];
-    B.innerHTML = '<div class="atl-row"><span>Nombre :</span>' + NB.map(function (n) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + n + ' ' + (n > 1 ? u[1] : u[0]) + '</button>'; }).join('') + '</div>' +
-      '<button type="button" class="atl-btn" id="atl-go"' + (okGo() ? '' : ' disabled') + '>' + esc(libGo()) + ' ' + esc(prix(ST.nb)) + '</button><div class="atl-prev">' + esc(aideGo()) + '</div>';
+    if (!logo()) { B.innerHTML = ''; return; }
+    var q = ST.cur && nbRet() ? 'retouche' : 'nouvelle', n = ST.nb, s = n > 1 ? ' (' + n + ' versions)' : '', k = nbRet();
+    var lib = q === 'retouche' ? '✏️ Retoucher ce logo' + s : n > 1 ? '🎲 Générer ' + n + ' logos (univers différents)' : '🎨 Générer 1 logo';
+    var aide = q === 'retouche' ? k + ' demande' + (k > 1 ? 's' : '') + ' : le logo affiché est retouché (l’ancienne version reste dans l’historique).' : 'Rien n’est coché à droite : nouveau logo d’après tes choix de gauche.';
+    B.innerHTML = '<div class="atl-row"><span>Nombre :</span>' + NB.map(function (m) { return '<button type="button" class="atl-chip' + (ST.nb === m ? ' on' : '') + '" data-nb="' + m + '">' + m + ' ' + (m > 1 ? 'logos' : 'logo') + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="atl-btn" id="atl-go"' + (ST.busy ? ' disabled' : '') + '>' + esc(lib) + ' ' + esc(prix(ST.nb)) + '</button><div class="atl-prev">' + esc(aide) + '</div>';
     B.querySelectorAll('[data-nb]').forEach(function (x) { x.onclick = function () { ST.nb = Number(x.getAttribute('data-nb')); rendreBas(); }; });
     $('atl-go').onclick = function () { lancer(); };
   }
   function lancer() {
-    var q = quoi();
-    if (logo()) return q === 'retouche' ? retoucherLogo(ST.nb) : genererLogo(ST.nb);
-    if (q === 'zone') return parZone(ST.nb);
-    if (q === 'remix') return remixer(ST.nb);
-    if (q === 'variation') return varier(ST.nb);
-    return q === 'retouche' ? retoucher(ST.nb) : generer(ST.nb);
+    if (logo()) return ST.cur && nbRet() ? retoucherLogo(ST.nb) : genererLogo(ST.nb);
+    return generer(ST.nb);
   }
+  // Point 258 : la bande du bas (toujours visible) : les nouvelles images arrivent en premier, un clic les montre au centre.
   function rendreHist() {
     var H = $('atl-hist');
-    if (!ST.hist.length) { H.innerHTML = ''; gardes(H); return; }
+    var lab = '<div class="atl-hist-lab">' + (logo() ? 'Versions' : 'Images<br>(clic = aperçu au centre)') + '</div>';
+    if (!ST.hist.length) { H.innerHTML = lab + '<span class="atl-prev">Les nouvelles images apparaîtront ici.</span>'; gardes(H); return; }
     var l = ST.hist.slice().reverse().sort(function (a, b) { return (ST.pins[b.id] ? 1 : 0) - (ST.pins[a.id] ? 1 : 0); });
-    H.innerHTML = l.map(function (it) {
+    H.innerHTML = lab + l.map(function (it) {
       return '<div class="atl-th' + (ST.cur === it ? ' cur' : '') + (ST.pins[it.id] ? ' pin' : '') + '"><img src="' + it.url + '" data-h="' + it.id + '" title="' + esc(it.fr || '') + '">' +
-        '<button type="button" data-pin="' + it.id + '" title="' + (ST.pins[it.id] ? 'Désépingler' : 'Épingler (reste en tête de l’historique)') + '">' + (ST.pins[it.id] ? '📌' : '📍') + '</button></div>';
+        (ST.neuves[it.id] ? '<span class="atl-neuf">Nouveau</span>' : '') +
+        '<button type="button" data-pin="' + it.id + '" title="' + (ST.pins[it.id] ? 'Désépingler' : 'Épingler (reste en tête)') + '">' + (ST.pins[it.id] ? '📌' : '📍') + '</button></div>';
     }).join('');
-    H.querySelectorAll('[data-h]').forEach(function (x) { x.onclick = function () { ST.cur = byId(x.getAttribute('data-h')); rendreCentre(); rendreDroite(); rendreHist(); }; });
+    H.scrollLeft = 0;
+    H.querySelectorAll('[data-h]').forEach(function (x) { x.onclick = function () { if (ST.busy && ST.remplit) return; var id = x.getAttribute('data-h'); ST.cur = byId(id); delete ST.neuves[id]; ST.zone = null; rendreCentre(); if (logo()) rendreDroite(); rendreHist(); }; });
     H.querySelectorAll('[data-pin]').forEach(function (x) { x.onclick = function () { var id = x.getAttribute('data-pin'); ST.pins[id] = !ST.pins[id]; rendreHist(); }; });
     gardes(H);
   }
@@ -604,37 +613,41 @@
   function byId(id) { return ST.hist.filter(function (h) { return h.id === id; })[0] || null; }
 
   // ---------- Actions ----------
-  function occupe(v, m) { ST.busy = v; if (m != null) status(m); rendreGauche(); rendreDroite(); rendreBas(); }
-  function messages() {
+  function occupe(v, m) { ST.busy = v; if (m != null) status(m); rendreHaut(); rendreGauche(); if (logo()) rendreDroite(); rendreBas(); if (!logo()) majOutils(); }
+  // Pendant un travail, les boutons du centre sont grisés (sans redessiner l'image ni perdre le cadrage).
+  function majOutils() { ['atl-zm', 'atl-zp', 'atl-z0', 'atl-fill', 'atl-up'].forEach(function (id) { var e = $(id); if (e) e.disabled = ST.busy; }); }
+  // Claude propose 4 idées de scènes d'après la carte. silencieux : pas de message d'attente (utilisé par Surprends-moi).
+  function messages(silencieux) {
     var a = A(), ct = TMErgo.cardTexts();
-    if (!ct.description && !ct.effects.length && !ct.title) { status('Pose d’abord des icônes ou écris un titre : les messages partent de la carte.', true); return Promise.resolve(false); }
-    occupe(true, 'Claude cherche 4 façons de suggérer l’effet de la carte…');
+    if (!ct.description && !ct.effects.length && !ct.title) { status('Pose d’abord des icônes ou écris un titre : les idées partent de la carte.', true); return Promise.resolve(false); }
+    if (!silencieux) occupe(true, 'Claude cherche 4 façons de suggérer l’effet de la carte…');
     var txt = 'Propose 4 façons TRÈS différentes de suggérer l’effet de cette carte en image : 4 « messages » à faire passer, chacun avec une scène différente. ' + a.iconicRule(4) +
-      '"fr" = le message en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS cadrage, ambiance ni style (ils sont choisis à part), ' +
+      '"fr" = le message en 6 à 12 mots en français. "prompt" = la scène EN ANGLAIS (sujet, éléments clés), 30 à 60 mots, SANS style de dessin (il est choisi à part), ' +
       'sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
     return a.callClaude('i', a.ask('i', ct, txt)).then(function (o) {
       var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; }).slice(0, 4);
-      if (!l.length) throw new Error('Claude n’a pas proposé de message, réessaie.');
-      ST.msgs = l; ST.msg = -1;
-      occupe(false, 'Choisis un message (ou « Surprends-moi »).');
+      if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
+      ST.msgs = l; ST.msg = -1; ST.used = {};
+      if (!silencieux) occupe(false, 'Clique une idée pour la mettre dans le message (tu peux la modifier).');
+      else rendreGauche();
       return true;
-    }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
+    }).catch(function (e) { if (!silencieux) occupe(false); status((e && e.message) || String(e), true); return false; });
   }
-  function surprendre(id) {
-    var e = ETAPES.filter(function (x) { return x.id === id; })[0]; if (!e) return Promise.resolve();
-    if (id === 'msg') {
-      var pick = function () { if (ST.msgs.length) { ST.msg = Math.floor(Math.random() * ST.msgs.length); ST.own = ''; } rendreGauche(); };
-      if (ST.msgs.length) { pick(); return Promise.resolve(); }
-      return messages().then(function (ok) { if (ok) pick(); });
-    }
-    if (id === 'style') { ST.s.styles = [rnd(A().STYLES)[2]]; ST.s.mix = false; }
-    else e.cles.forEach(function (k) { ST.s[k] = rnd(CHOIX[k][1])[0]; });
-    rendreGauche();
-    return Promise.resolve();
-  }
-  function toutChoisir() {
-    ['cadre', 'amb', 'style'].forEach(function (id) { surprendre(id); });
-    return surprendre('msg').then(function () { if (ST.msg >= 0) status('Tout est choisi : relis la consigne, puis « Générer ».'); });
+  // Point 264 : une idée sur le thème de la carte, jamais la même deux fois de suite (idées de Claude, sinon titre et effets).
+  function ideeCarte() {
+    var pick = function () {
+      var libres = ST.msgs.map(function (m, i) { return i; }).filter(function (i) { return !ST.used[i]; });
+      if (!libres.length) return null;
+      var i = rnd(libres); ST.used[i] = true; return ST.msgs[i];
+    };
+    var m = pick(); if (m) return Promise.resolve(m);
+    return messages(true).then(function (ok) {
+      var m2 = ok && pick(); if (m2) return m2;
+      var ct = TMErgo.cardTexts();
+      if (!ct.title && !ct.description && !ct.effects.length) throw new Error('Écris ce que tu veux voir dans « 1. Ce que tu veux voir », ou pose des icônes / un titre sur la carte.');
+      var eff = ct.description || ct.effects.join(', ');
+      return { fr: ct.title || eff, prompt: 'An evocative card illustration for "' + (ct.title || 'a science-fiction card') + '"' + (eff ? ', suggesting this effect: ' + eff : '') + '. Composition: ' + rnd(COMPOS) };
+    });
   }
   function cle() {
     var a = A(), k = a.keyOai();
@@ -642,15 +655,23 @@
     return k;
   }
   function ajouter(it) {
-    ST.hist.push(it); ST.cur = it;
+    ST.hist.push(it); ST.cur = it; ST.neuves[it.id] = true; ST.zone = null;
     if (!it.logo) A().galAdd(it);
     else if (A().logoHistAdd) { it.name = it.name || ST.name; it.withName = ST.withName; A().logoHistAdd(it).then(function () { if (logo()) rendreHist(); }); }   // point 151
   }
+  // Points 253 et 254 : « Générer » = un visuel par style coché ; message vide = idée tirée de la carte ; aucun style = charte.
   function generer(n) {
     if (logo()) return genererLogo(n);
-    var a = A(), key = cle(); if (!key || ST.busy) return Promise.resolve(false);
-    var m = ST.msg >= 0 && ST.msgs[ST.msg] ? ST.msgs[ST.msg] : { fr: ST.own.trim(), prompt: ST.own.trim() };
-    occupe(true, n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
+    var key = cle(); if (!key || ST.busy) return Promise.resolve(false);
+    var m = message();
+    if (m.prompt) return dessinerLots(key, m, lots(n || 1));
+    occupe(true, 'Message vide : je cherche une idée d’après la carte…');
+    return ideeCarte().then(function (m2) { ST.busy = false; return dessinerLots(key, m2, lots(n || 1)); }, function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
+  }
+  // Dessine une image par lot de styles (en parallèle) ; chaque réussite arrive dans la bande du bas.
+  function dessinerLots(key, m, groupes) {
+    var a = A(), k = groupes.length;
+    occupe(true, k === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + k + ' images (20 à 60 secondes)…');
     // Point 142.4 : image de référence de style : OpenAI part de cette image, mais n'en garde que le style.
     var refTxt = ' Use the attached image ONLY as a style reference (colour palette, brushwork, rendering, mood): do not copy its subject, characters, objects or composition; draw a completely new scene.';
     var une = function (p) {
@@ -660,17 +681,52 @@
         return a.drawOne(key, p);
       });
     };
-    var calls = []; for (var i = 0; i < n; i++) (function (sty) {
-      var p = consigne(sty);
-      calls.push(une(p).then(function (url) { ajouter({ id: uid(), url: url, fr: m.fr, prompt: p, style: sty[0], styles: sty }); rendreHist(); }, function (e) { return e; }));
-    })(stylesImage(i));
+    var calls = groupes.map(function (sty) {
+      var p = consigne(m.prompt, sty);
+      return une(p).then(function (url) { ajouter({ id: uid(), url: url, fr: m.fr + (groupes.length > 1 ? ' (' + sty.map(a.styleName).join(' + ') + ')' : ''), prompt: p, style: sty[0], styles: sty }); rendreHist(); }, function (e) { return e; });
+    });
     return Promise.all(calls).then(function (r) {
       var bad = r.filter(function (x) { return x instanceof Error; });
-      occupe(false, bad.length ? bad.length + ' image(s) en échec : ' + bad[0].message : (n === 1 ? 'Image prête.' : n + ' images prêtes : clique dans l’historique pour comparer.'));
+      occupe(false, bad.length ? bad.length + ' image(s) en échec : ' + bad[0].message : (k === 1 ? 'Image prête.' : k + ' images prêtes : clique dans la bande du bas pour comparer.'));
       if (bad.length) status($('atl-status').textContent, true);
       rendreCentre(); rendreHist();
       return !bad.length;
     });
+  }
+  // Point 259 : le même message modifie l'image affichée (ou seulement la zone sélectionnée, point 142.3).
+  function modifier(n) {
+    var a = A(), base = ST.cur, txt = ST.own.trim();
+    if (!base) { status('Il n’y a pas encore d’image au centre : « Générer » d’abord, ou clique une image dans la bande du bas.', true); return Promise.resolve(false); }
+    if (ST.zone) return parZone(n);
+    if (!txt) { status('Écris d’abord dans « 1. Ce que tu veux voir » ce qu’il faut changer (ex. « ajoute un rover au loin »).', true); return Promise.resolve(false); }
+    var key = cle(); if (!key || ST.busy) return Promise.resolve(false);
+    var st = styleDe(base);
+    var pr = 'Edit this card illustration following this request (it may be written in French): ' + txt + '. Keep everything else (subject, composition, framing, colour palette, art style) unless the request asks to change it. ' + regles();
+    var redo = sansStyle(base) + '. Changes: ' + txt + '.' + (st ? ' Art style: ' + st + '.' : '') + ' ' + regles();
+    return serie(n || 1, 'OpenAI modifie l’image (20 à 60 secondes)…',
+      function () { return editer(key, base, pr).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
+      function () { return { fr: (base.fr || '') + ' (modifiée : ' + txt + ')', prompt: redo, style: base.style, styles: base.styles }; });
+  }
+  // Point 264 : les trois « Surprends-moi ».
+  function styleAuHasard(sauf) { var l = A().STYLES.filter(function (st) { return (sauf || []).indexOf(st[2]) < 0; }); return rnd(l)[2]; }
+  function surprendre(quoi) {
+    var a = A(); if (ST.busy) return Promise.resolve(false);
+    var key = cle(); if (!key) return Promise.resolve(false);
+    var base = ST.cur;
+    if (quoi === 'image') {
+      // Autre style, même image : la composition est gardée, seul le rendu change.
+      if (!base) { status('« Autre style, même image » part de l’image affichée au centre : « Générer » d’abord, ou clique une image dans la bande du bas.', true); return Promise.resolve(false); }
+      var sid = styleAuHasard(stylesDe(base)), stx = a.styleText(sid);
+      var pr = 'Redraw this exact card illustration in a completely different art style: ' + stx + '. Keep the same subject, elements, composition, layout and framing; change only the rendering style. ' + regles();
+      var redo = sansStyle(base) + '. Art style: ' + stx + '. ' + regles();
+      return serie(1, 'OpenAI redessine l’image dans le style « ' + a.styleName(sid) + ' » (20 à 60 secondes)…',
+        function () { return editer(key, base, pr).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
+        function () { return { fr: (base.fr || '') + ' (style ' + a.styleName(sid) + ')', prompt: redo, style: sid, styles: [sid] }; });
+    }
+    // Même style, autre image / Tout changer : nouvelle idée sur le thème de la carte.
+    var sty = quoi === 'style' ? (stylesDe(base).length ? stylesDe(base) : ST.s.styles.length ? [rnd(ST.s.styles)] : ['charte']) : [styleAuHasard(stylesDe(base))];
+    occupe(true, 'Je cherche une autre idée sur le thème de la carte…');
+    return ideeCarte().then(function (m) { ST.busy = false; return dessinerLots(key, m, [sty]); }, function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
   // Retouche : OpenAI modifie l'image actuelle (images/edits) ; s'il refuse, on redessine avec la consigne modifiée.
   function lire(r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); }
@@ -701,34 +757,6 @@
     });
   }
   // n = 1 ou 4 (réglage du bouton unique) : n retouches de la même image, en parallèle.
-  function retoucher(n) {
-    if (logo()) return retoucherLogo(n);
-    n = n || 1;
-    var a = A(), key = cle(), base = ST.cur; if (!key || !base || ST.busy) return Promise.resolve(false);
-    var chg = RETOUCHES.filter(function (r) { return ST.ret[r[0]]; }), libs = chg.map(function (r) { return r[1].toLowerCase(); });
-    var en = chg.map(function (r) { return r[2]; });
-    if (ST.free.trim()) { en.push(ST.free.trim()); libs.push(ST.free.trim()); }
-    if (!en.length) return Promise.resolve(false);
-    var styleTxt = styleDe(base);
-    var cEdit = 'Edit this card illustration. Keep the same subject, composition, art style and overall look, and apply only these changes: ' + en.join('; ') + '. ' + (a.artRules ? a.artRules() : a.ART_RULES);
-    var cRedo = (base.prompt ? base.prompt.replace(/\. Art style:[\s\S]*$/, '') : (base.fr || 'the same scene')) + '. Changes: ' + en.join('; ') + '.' + (styleTxt ? ' Art style: ' + styleTxt + '.' : '') + ' ' + (a.artRules ? a.artRules() : a.ART_RULES);
-    occupe(true, n === 1 ? 'OpenAI retouche l’image (20 à 60 secondes)…' : 'OpenAI fait ' + n + ' versions retouchées (20 à 60 secondes)…');
-    var calls = []; for (var i = 0; i < n; i++) calls.push(editer(key, base, cEdit).catch(function (e) {
-      if (e && (e.status === 401 || e.status === 429)) throw e;
-      return a.drawOne(key, cRedo);
-    }).then(function (url) {
-      ajouter({ id: uid(), url: url, fr: (base.fr || '') + ' (retouchée : ' + libs.join(', ') + ')', prompt: cRedo, style: base.style, styles: base.styles });
-      rendreHist();
-    }, function (e) { return e instanceof Error ? e : new Error(String(e)); }));
-    return Promise.all(calls).then(function (r) {
-      var bad = r.filter(function (x) { return x instanceof Error; });
-      if (bad.length < n) { ST.ret = {}; ST.free = ''; }
-      occupe(false, bad.length ? bad.length + ' retouche(s) en échec : ' + bad[0].message : n === 1 ? 'Retouche prête. L’image d’avant est dans l’historique.' : n + ' versions retouchées prêtes : clique dans l’historique pour comparer.');
-      if (bad.length) status($('atl-status').textContent, true);
-      rendreCentre(); rendreHist();
-      return !bad.length;
-    });
-  }
 
   // ---------- Point 142 : outils communs ----------
   function blobDe(url) { return fetch(url).then(function (r) { return r.blob(); }); }
@@ -743,8 +771,6 @@
       return c.toDataURL('image/png');
     }).catch(function () { return url; });
   }
-  function retEn() { var en = RETOUCHES.filter(function (r) { return ST.ret[r[0]]; }).map(function (r) { return r[2]; }); if (ST.free.trim()) en.push(ST.free.trim()); return en; }
-  function retLib() { var l = RETOUCHES.filter(function (r) { return ST.ret[r[0]]; }).map(function (r) { return r[1].toLowerCase(); }); if (ST.free.trim()) l.push(ST.free.trim()); return l; }
   function regles() { var a = A(); return a.artRules ? a.artRules() : a.ART_RULES; }
   function styleDe(it) { var a = A(); return it.style == null ? '' : it.styles && it.styles.length ? a.stylesText(it.styles) : a.styleText(it.style); }
   function sansStyle(it) { return it.prompt ? it.prompt.replace(/\. Art style:[\s\S]*$/, '') : (it.fr || 'the same scene'); }
@@ -755,9 +781,10 @@
     return Promise.all(calls).then(function (r) {
       var bad = r.filter(function (x) { return x instanceof Error; });
       if (bad.length < n && fin) fin();
-      occupe(false, bad.length ? bad.length + ' image(s) en échec : ' + bad[0].message : n === 1 ? 'Image prête. L’image d’avant est dans l’historique.' : n + ' images prêtes : clique dans l’historique pour comparer.');
+      ST.remplit = false;
+      occupe(false, bad.length ? bad.length + ' image(s) en échec : ' + bad[0].message : n === 1 ? 'Image prête. L’image d’avant reste dans la bande du bas.' : n + ' images prêtes : clique dans la bande du bas pour comparer.');
       if (bad.length) status($('atl-status').textContent, true);
-      rendreCentre(); rendreDroite(); rendreHist();
+      rendreCentre(); if (logo()) rendreDroite(); rendreHist();
       return !bad.length;
     });
   }
@@ -765,7 +792,8 @@
   // Point 142.3 : retouche d'une zone (masque : partie transparente = partie redessinée).
   function parZone(n) {
     var key = cle(), base = ST.cur, z = ST.zone; if (!key || !base || !z || ST.busy) return Promise.resolve(false);
-    var en = retEn(), act = ST.zAct, T = tailleArt();
+    var txt = ST.own.trim(), en = txt ? [txt] : [], act = ST.zAct, T = tailleArt();
+    if (act === 'changer' && !txt) { status('Écris d’abord dans « 1. Ce que tu veux voir » comment changer la zone (ex. « un rover à la place »).', true); return Promise.resolve(false); }
     return charger(base.url).then(function (im) {
       var kx = T.w / im.naturalWidth, ky = T.h / im.naturalHeight;
       var ci = document.createElement('canvas'); ci.width = T.w; ci.height = T.h; ci.getContext('2d').drawImage(im, 0, 0, T.w, T.h);
@@ -774,7 +802,7 @@
       m.fillStyle = '#000';
       if (act === 'garder') m.fillRect(zx, zy, zw, zh);
       else { m.fillRect(0, 0, T.w, T.h); m.clearRect(zx, zy, zw, zh); }
-      var ch = en.length ? en.join('; ') : '';
+      var ch = en.length ? en.join('; ') + ' (the request may be written in French)' : '';
       var pr = act === 'enlever' ? 'Remove the object or element inside the masked (transparent) area of this card illustration and fill that area with matching background scenery, seamlessly.' + (ch ? ' Also: ' + ch + '.' : '') + ' Everything outside that area stays exactly identical.'
         : act === 'garder' ? 'Keep the unmasked area (the selected element) exactly identical. Redraw everything else around it' + (ch ? ', applying these changes: ' + ch : ' as a fresh take on the same scene') + ', same art style, seamless blend.'
         : 'Edit only the masked (transparent) area of this card illustration: ' + (ch || 'redraw it with a different detail') + '. Everything outside that area stays exactly identical; blend seamlessly.';
@@ -783,32 +811,22 @@
         var lib = act === 'enlever' ? 'élément enlevé' : act === 'garder' ? 'zone gardée, reste changé' : 'zone changée';
         return serie(n, n === 1 ? 'OpenAI retouche la zone (20 à 60 secondes)…' : 'OpenAI fait ' + n + ' versions de la zone (20 à 60 secondes)…',
           function () { return editer(key, base, pr, { image: b[0], mask: b[1] }); },
-          function () { return { fr: (base.fr || '') + ' (' + lib + (en.length ? ' : ' + retLib().join(', ') : '') + ')', prompt: base.prompt, style: base.style, styles: base.styles }; },
-          function () { ST.zone = null; ST.ret = {}; ST.free = ''; });
+          function () { return { fr: (base.fr || '') + ' (' + lib + (txt ? ' : ' + txt : '') + ')', prompt: base.prompt, style: base.style, styles: base.styles }; },
+          function () { ST.zone = null; });
       });
     }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
   }
-  // Point 142.4 : remix (même image, nouvelle consigne).
-  function remixer(n) {
-    var a = A(), key = cle(), base = ST.cur; if (!key || !base || ST.busy) return Promise.resolve(false);
-    var txt = ST.remix.trim(), en = retEn(), st = styleDe(base);
-    var pr = 'Keep the exact composition, layout, framing, camera angle, colour palette and art style of this image, but change its content to: ' + txt + (en.length ? '. Also: ' + en.join('; ') : '') + '. ' + regles();
-    var redo = txt + (en.length ? '. ' + en.join('; ') : '') + '.' + (st ? ' Art style: ' + st + '.' : '') + ' ' + regles();
-    return serie(n, 'OpenAI fait le remix (20 à 60 secondes)…',
-      function () { return editer(key, base, pr).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
-      function () { return { fr: 'Remix : ' + txt, prompt: redo, style: base.style, styles: base.styles }; },
-      function () { ST.remix = ''; ST.ret = {}; ST.free = ''; });
-  }
   // Point 142.4 : variation subtile (édition légère) ou forte (même idée, nouvelle composition).
   function varier(n) {
-    var a = A(), key = cle(), base = ST.cur; if (!key || !base || ST.busy) return Promise.resolve(false);
-    var en = retEn(), st = styleDe(base), forte = ST.vari === 'forte';
+    var a = A(), base = ST.cur; if (ST.busy) return Promise.resolve(false);
+    if (!base) { status('« Générer la variation » part de l’image affichée au centre : « Générer » d’abord, ou clique une image dans la bande du bas.', true); return Promise.resolve(false); }
+    var key = cle(); if (!key) return Promise.resolve(false);
+    var en = [], st = styleDe(base), forte = ST.vari === 'forte';
     var redo = sansStyle(base) + '. A strongly different interpretation of the same idea: new composition, new viewpoint, different arrangement of the elements.' + (en.length ? ' Changes: ' + en.join('; ') + '.' : '') + (st ? ' Art style: ' + st + '.' : '') + ' ' + regles();
     var sub = 'Create a subtle variation of this card illustration: same subject, composition, palette and art style; only small details change (textures, minor elements, nuances of light).' + (en.length ? ' Also: ' + en.join('; ') + '.' : '') + ' ' + regles();
     return serie(n, 'OpenAI fait ' + (n > 1 ? n + ' variations' : 'la variation') + ' (20 à 60 secondes)…',
       function () { return forte ? a.drawOne(key, redo) : editer(key, base, sub).catch(function (e) { if (e && (e.status === 401 || e.status === 429)) throw e; return a.drawOne(key, redo); }); },
-      function () { return { fr: (base.fr || '') + ' (variation ' + (forte ? 'forte' : 'subtile') + ')', prompt: forte ? redo : base.prompt, style: base.style, styles: base.styles }; },
-      function () { ST.ret = {}; ST.free = ''; });
+      function () { return { fr: (base.fr || '') + ' (variation ' + (forte ? 'forte' : 'subtile') + ')', prompt: forte ? redo : base.prompt, style: base.style, styles: base.styles }; });
   }
   // Point 142.2 : « Remplir les zones vides » : la partie du cadre non couverte par l'image (cadrage actuel) est
   // dessinée par OpenAI dans le prolongement de l'image. La nouvelle image couvre tout le cadre ; l'originale reste.
@@ -828,12 +846,15 @@
       c.getContext('2d').drawImage(im, (F.x - R.x) * k, (F.y - R.y) * k, F.w * k, F.h * k);
       var pr = 'Outpainting: extend this card illustration into the transparent empty areas. Keep the existing picture exactly as it is; continue its scenery, lighting, perspective and art style seamlessly so that the result looks like one single picture. No text, no frame, no border.';
       return canBlob(c).then(function (b) {
+        ST.remplit = true; rendreCentre();
         return serie(1, 'OpenAI prolonge l’image dans les zones vides (20 à 60 secondes)…',
           function () { return editer(key, base, pr, { image: b, mask: b }); },
           function () { return { fr: (base.fr || '') + ' (prolongée)', prompt: base.prompt, style: base.style, styles: base.styles, cad: { z: 1, dx: 0, dy: 0 } }; });
       });
-    }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; });
+    }).catch(function (e) { occupe(false); status((e && e.message) || String(e), true); return false; })
+      .then(function (r) { if (ST.remplit) { ST.remplit = false; rendreCentre(); } return r; });
   }
+
 
   // ---------- Mode logo (point 87) ----------
   var ETAPES_LOGO = [
@@ -956,7 +977,7 @@
     });
   }
 
-  window.TMAtelier = { open: open, retouches: RETOUCHES, retouchesLogo: RET_LOGO, choix: CHOIX, generer: generer, retoucher: retoucher, surprendre: surprendre, toutChoisir: toutChoisir, lancer: lancer,
-    remplir: remplir, ameliorer: ameliorer, parZone: parZone, remixer: remixer, varier: varier, quoi: quoi };
+  window.TMAtelier = { open: open, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
+    remplir: remplir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

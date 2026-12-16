@@ -1,9 +1,13 @@
 // Point 163 (14 décembre) : section « 🔣 Iconographie » dans l'« Avis Claude » ET l'« Avis ChatGPT ».
-// Chaque avis dit si les icônes de la carte correspondent au texte de description (surtout une iconographie nouvelle ou
-// atypique) et propose, si besoin, « pour ce texte, je ferais plutôt ça ».
-// Bouton « 🖌️ Proposer une solution » : l'icône proposée est dessinée par OpenAI (PNG à fond transparent, comme le créateur
-// de logos ; même clé, même prix qu'une illustration, affiché sur le bouton). Une icône à la fois ; « 🔄 Autre icône » la
-// redessine ; « 📌 Poser sur la carte » l'ajoute en calque image déplaçable (rien n'est remplacé, Ctrl+Z pour annuler).
+// Point 251 (16 décembre, Julien) : la section ne sert PLUS à juger ni à remplacer l'iconographie déjà posée. Elle ne propose
+// une icône QUE pour une phrase de la carte qui n'a aucune iconographie (ex. « Vos plantes ne peuvent pas être retirées »,
+// « On ne peut pas retirer vos animaux de cette carte »). Jamais en remplacement d'une icône déjà présente (Titanogenèse :
+// la boîte de production existe déjà, donc rien). L'icône proposée est UNIQUE, d'un seul tenant (« one shot »), elle contient
+// tout le sens de la phrase et respecte la charte visuelle du jeu officiel (consigne de style détaillée dans promptOf).
+// Rien à proposer : la section est masquée (anciens avis compris, s'ils ne proposaient pas d'icône à créer).
+// Bouton « 🖌️ Proposer une icône » : l'icône est dessinée par OpenAI (PNG à fond transparent, même clé, même prix qu'une
+// illustration, affiché sur le bouton). « 🔄 Autre icône » la redessine ; « 📌 Poser sur la carte » l'ajoute en calque image
+// déplaçable (rien n'est remplacé, Ctrl+Z pour annuler).
 // Fichier fermé : n'expose que TMIcone. Aucune nouvelle clé d'élément : l'icône posée est un calque image ordinaire.
 (function () {
   'use strict';
@@ -11,25 +15,29 @@
   function IMG() { return window.TMAssist && TMAssist.img; }
   var VERDICTS = ['cohérente', 'à améliorer', 'rien à dire'];
 
+  // Point 251 : "texte" = la phrase de la carte qui n'a aucune icône (ajouté ; les anciens avis sans ce champ restent lisibles).
   function schema() {
     var s = { type: 'string' };
-    return { type: 'object', additionalProperties: false, required: ['verdict', 'avis', 'proposition', 'icone', 'dessin'],
-      properties: { verdict: { type: 'string', enum: VERDICTS }, avis: s, proposition: s, icone: s, dessin: s } };
+    return { type: 'object', additionalProperties: false, required: ['verdict', 'texte', 'avis', 'proposition', 'icone', 'dessin'],
+      properties: { verdict: { type: 'string', enum: VERDICTS }, texte: s, avis: s, proposition: s, icone: s, dessin: s } };
   }
   function consigne() {
     return [
-      'ICONOGRAPHIE ("iconography") : regarde les icônes de la carte et le texte de description (la phrase entre parenthèses dans la zone grise).',
-      'Les icônes disent-elles bien la même chose que le texte, comme sur les cartes officielles ? Sois attentif surtout à une iconographie nouvelle ou atypique (effet inventé, symbole détourné, icône ambiguë ou qui manque).',
-      '"iconography.verdict" : « cohérente », « à améliorer » ou « rien à dire » (carte sans icône à juger).',
-      '"iconography.avis" : 1 ou 2 puces très courtes (3 à 12 mots, pas de phrases) sur ce qui est clair ou ambigu entre les icônes et le texte. Vide si rien.',
-      '"iconography.proposition" : « Pour ce texte, je ferais plutôt ça » en une ligne : quelles icônes poser et dans quel ordre (avec les icônes officielles existantes si possible). Vide si c’est déjà bien.',
-      '"iconography.icone" : si une icône NOUVELLE serait utile (aucune icône officielle ne dit cet effet), décris-la en quelques mots en français ; sinon vide (une seule icône).',
-      '"iconography.dessin" : si "icone" est rempli, la description EN ANGLAIS pour la dessiner : un seul symbole simple dans le style des icônes du jeu (ressource ou badge), formes nettes, lisible en tout petit, sans texte ni chiffre, design original (aucun personnage, logo ou marque existants) ; sinon vide.'
+      'ICONOGRAPHIE ("iconography") : son SEUL rôle est de proposer une icône pour une phrase de la carte qui n’a AUCUNE iconographie.',
+      'Lis le texte de description (la phrase entre parenthèses dans la zone grise) et regarde les icônes posées sur la carte. Cherche une phrase d’effet que AUCUNE icône de la carte ne représente, souvent un effet unique qui n’existe pas en icône dans le jeu (ex. « Vos plantes ne peuvent pas être retirées », « On ne peut pas retirer vos animaux de cette carte »).',
+      'INTERDIT : proposer de remplacer, redessiner ou améliorer une icône déjà posée sur la carte. Si chaque phrase a déjà son iconographie (boîte de production, ressources, badges, flèches…), même simple, tu ne proposes RIEN.',
+      'S’il n’y a rien à proposer : "verdict" = « rien à dire » et TOUS les autres champs vides.',
+      'Sinon : "verdict" = « à améliorer » ;',
+      '"iconography.texte" : la phrase exacte de la carte qui n’a pas d’icône ;',
+      '"iconography.avis" : une puce très courte (3 à 12 mots) qui dit pourquoi une icône aiderait ; vide si évident ;',
+      '"iconography.proposition" : où poser l’icône sur la carte, en quelques mots (ex. « devant la phrase, dans la zone grise ») ;',
+      '"iconography.icone" : l’icône UNIQUE proposée, d’un seul tenant, qui contient TOUT le sens de la phrase, décrite en quelques mots en français. Réutilise les symboles officiels du jeu quand ils existent (ressource plante, animal, acier, titane, énergie, chaleur, M€, badges, flèches…) et combine-les en UNE seule icône (ex. « une ressource plante protégée par un bouclier ») ;',
+      '"iconography.dessin" : la même icône EN ANGLAIS pour la dessiner : les symboles officiels à combiner et comment (ex. "a green plant resource token with a small blue shield in front of it"), sans texte ni chiffre, design original (aucun personnage, logo ou marque existants).'
     ].join('\n');
   }
   function nettoyer(x) {
     x = x && typeof x === 'object' ? x : {};
-    return { verdict: VERDICTS.indexOf(x.verdict) >= 0 ? x.verdict : '', avis: String(x.avis || ''), proposition: String(x.proposition || ''),
+    return { verdict: VERDICTS.indexOf(x.verdict) >= 0 ? x.verdict : '', texte: String(x.texte || ''), avis: String(x.avis || ''), proposition: String(x.proposition || ''),
       icone: String(x.icone || ''), dessin: String(x.dessin || '') };
   }
 
@@ -49,20 +57,20 @@
     if (it.err) h += '<div class="ic-err">⚠️ ' + esc(it.err) + '</div>';
     if (it.posee) h += '<div class="eq-muted">✓ Icône posée sur la carte : déplace-la ou redimensionne-la comme un calque (Ctrl+Z pour annuler).</div>';
     h += '<div class="ic-act">';
-    if (!it.url) h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🖌️ Proposer une solution' + prix() + '</button>';
+    if (!it.url) h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🖌️ Proposer une icône' + prix() + '</button>';
     else h += '<button class="btn btn-g" type="button" data-ic-pose="' + i + '"' + (it.busy ? ' disabled' : '') + '>📌 Poser sur la carte</button>' +
       '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🔄 Autre icône' + prix() + '</button>';
     return h + '</div>';
   }
   var VCL = { 'cohérente': 'good', 'à améliorer': 'low', 'rien à dire': 'mid' };
-  // Section HTML (vide si l'avis ne dit rien sur l'iconographie : anciens avis gardés dans l'historique compris).
+  // Section HTML. Point 251 : seulement quand une icône est à créer pour une phrase sans iconographie ; sinon rien (masquée).
   function section(ic, qui) {
     ic = nettoyer(ic);
-    if (!ic.avis && !ic.proposition && !ic.icone) return '';
-    var h = '<div class="eq-sec ic-sec"><div class="eq-lab">🔣 Iconographie' + (ic.verdict ? ' <span class="eq-style ' + VCL[ic.verdict] + '">' + esc(ic.verdict.charAt(0).toUpperCase() + ic.verdict.slice(1)) + '</span>' : '') + '</div>';
+    if (!ic.icone.trim() || ic.verdict === 'rien à dire') return '';
+    var h = '<div class="eq-sec ic-sec"><div class="eq-lab">🔣 Iconographie <span class="eq-style ' + VCL['à améliorer'] + '">Phrase sans icône</span></div>';
+    if (ic.texte) h += '<p><b>Phrase sans icône :</b> « ' + esc(ic.texte) + ' »</p>';
     if (ic.avis) h += '<p>' + esc(ic.avis) + '</p>';
-    if (ic.proposition) h += '<p><b>Pour ce texte, je ferais plutôt :</b> ' + esc(ic.proposition) + '</p>';
-    if (ic.icone) h += '<p><b>Icône à créer :</b> ' + esc(ic.icone) + '</p>';
+    h += '<p><b>Icône proposée :</b> ' + esc(ic.icone) + (ic.proposition ? ' <span class="eq-muted">(' + esc(ic.proposition) + ')</span>' : '') + '</p>';
     var i = itemFor(ic, qui || '');
     return h + '<div class="ic-zone" data-ic-zone="' + i + '">' + zoneHtml(i) + '</div></div>';
   }
@@ -74,10 +82,15 @@
     box.querySelectorAll('[data-ic-go]').forEach(function (b) { b.onclick = function () { dessiner(Number(b.getAttribute('data-ic-go'))); }; });
     box.querySelectorAll('[data-ic-pose]').forEach(function (b) { b.onclick = function () { poser(Number(b.getAttribute('data-ic-pose'))); }; });
   }
+  // Point 251 : charte visuelle du jeu officiel, décrite (sans nom de jeu ni de marque) pour que l'icône s'y fonde.
+  var CHARTE = 'Match the official iconography of this board game exactly: glossy, slightly bevelled tokens that look a little 3D, with a thick dark outline, ' +
+    'soft white highlights on top and saturated colors. Resources are small rounded squares: green leaf for plants, brown metal beam for steel, black tile with a yellow star for titanium, ' +
+    'purple tile with a white lightning bolt for energy, orange-red tile with a flame for heat, golden coin for money, small animal paw for animals, microbe for microbes. ' +
+    'Tags are round badges with a dark rim and a white symbol. Arrows are thick and simple. ';
   function promptOf(ic) {
     var sujet = ic.dessin || ic.icone || ic.proposition;
-    return 'Small board game icon for a fan-made card of a science-fiction terraforming board game: ' + sujet + '. ' +
-      'One single bold symbol, centred, simple clean shapes, thick dark outline, flat vivid colors with light shading, readable at a very small size like resource and tag icons of board games. ' +
+    return 'One single compact composite icon for a fan-made card of a science-fiction terraforming board game, meaning: ' + sujet + '. ' + CHARTE +
+      'Combine the needed official symbols into ONE icon that says the whole effect at a glance (one shot, nothing else around it). Simple bold shapes, readable at a very small size. ' +
       'Original design: no existing character, mascot, logo or brand. No text, no letters, no numbers, no frame, no card. ' +
       'Transparent background: only the icon itself, isolated, no background color, no backdrop, no shadow on a surface. Small empty margin around it.';
   }

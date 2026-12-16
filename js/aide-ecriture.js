@@ -803,29 +803,144 @@ function generate(kind, around, one) {
 // nom d'une série, d'un jeu, d'un studio, d'un artiste ni d'un personnage.
 // [nom affiché, consigne en anglais, identifiant (gardé dans les images), emoji et dégradé de la vignette de secours]
 // Le 1er (« Charte officielle ») est toujours proposé dans la colonne de droite ; il reste le style par défaut.
+// Points 261 à 263 (16 décembre) : environ 140 styles, tous différents ; 6e champ = famille (classement automatique de la grille).
+// Les noms peuvent citer un jeu (« Façon Zelda… »), la consigne décrit seulement le style visuel (jamais de nom de jeu,
+// d'artiste ni de personnage). Ne jamais renommer ni retirer un identifiant (il est rangé dans les images et les séries).
 var STYLES = [
-  ['Charte officielle (photo réaliste)', 'realistic photograph, like a real photo, natural light, true-to-life colors', 'charte', '📷', '#6b7f8f,#c9b28a'],
-  ['Style carte Magic (fantasy peinte)', 'painted fantasy trading card illustration, rich oil and acrylic look, dramatic lighting, heroic composition, detailed painterly scenery', 'magic', '🐉', '#3b2a5a,#c2873a'],
-  ['Dessin animé jaune façon Simpsons', 'American TV sitcom cartoon style: thick clean black outlines, flat bright colors, characters with bright yellow skin and big round eyes, simple flat painted backgrounds', 'simpsons', '🟡', '#f6d32d,#4aa3df'],
-  ['Anime aquarelle façon Ghibli', 'soft hand-painted Japanese animation style, watercolor backgrounds, gentle warm light, delicate pastel washes, peaceful nostalgic mood', 'ghibli', '🍃', '#8fc9a8,#f3e3b1'],
-  ['Animation 3D façon Pixar', '3D animated feature film still, soft global illumination, appealing rounded stylized shapes, expressive, rich warm colors', 'pixar', '🎬', '#3a7bd5,#f9c74f'],
-  ['BD ligne claire façon Tintin', 'European clear-line comic style, uniform clean black outlines, flat colors without gradients, precise detailed backgrounds', 'tintin', '🖋️', '#e63946,#f1faee'],
-  ['Manga shonen façon Dragon Ball', 'dynamic shonen manga action style, speed lines, bold ink outlines, energetic poses, dramatic perspective, vivid cel-shaded colors', 'shonen', '💥', '#ff7b00,#1d3557'],
-  ['Kawaii mignon façon Pokémon', 'Japanese kawaii cartoon style, very cute round original creatures with big shiny eyes, soft pastel colors, clean outlines, cheerful mood', 'kawaii', '🌸', '#ffafcc,#a2d2ff'],
-  ['Affiche de film space opera', 'epic painted science-fiction movie poster, vast scale, dramatic rim lighting, rich saturated colors, cinematic grandeur', 'spaceopera', '🚀', '#0b132b,#ff9f1c'],
-  ['Cyberpunk néon façon Blade Runner', 'cyberpunk night scene, neon lights, rain reflections, magenta and cyan glow, high contrast, dense futuristic atmosphere', 'cyberpunk', '🌃', '#ff00a8,#00e5ff'],
-  ['BD SF années 70 façon Métal hurlant', '1970s European science-fiction comic art, fine ink hatching, surreal vast desert landscapes, flat airbrushed pastel colors', 'bdsf70', '🪐', '#f4a261,#2a9d8f'],
-  ['Affiche rétro spatiale années 50', '1950s retro space-age poster, bold limited colors, heroic optimistic composition, screen-print texture', 'retro50', '🛸', '#e76f51,#264653'],
-  ['Pixel art 16 bits façon Super Nintendo', 'detailed 16-bit pixel art, limited palette, crisp visible pixels, retro video game look', 'pixel', '👾', '#5f0f40,#0f4c5c'],
-  ['Monde en cubes façon Minecraft', 'voxel art made of small cubic blocks, blocky cube-built objects and landscape, bright colors, simple 3D look', 'voxel', '🧊', '#55a630,#8d5524'],
-  ['Pâte à modeler façon Wallace et Gromit', 'claymation stop-motion diorama, handmade modeling clay props and figures, visible fingerprints, miniature set, soft studio lighting', 'pate', '🧱', '#d4a373,#e9edc9'],
-  ['Estampe japonaise façon Hokusai', 'Japanese woodblock print style, flat color areas, fine carved outlines, wood grain texture, stylized waves, clouds or mountains', 'estampe', '🌊', '#1d3557,#f1e3c6'],
-  ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel', 'aquarelle', '🖌️', '#a8dadc,#f6eac2'],
-  ['Concept art industriel', 'industrial concept art, heavy machinery, hard surface design, muted metal tones, production design painting', 'concept', '🏭', '#495057,#adb5bd'],
-  ['Gravure scientifique ancienne', 'antique scientific engraving plate, fine line etching, encyclopedia illustration on aged sepia paper, the engraved scene fills the whole image', 'gravure', '📜', '#7f5539,#ede0d4'],
-  ['Plan technique (blueprint)', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text', 'blueprint', '📐', '#023e8a,#48cae4'],
-  ['Synthwave années 80', 'synthwave retro-futuristic art, neon pink and cyan glow, sunset gradient, grid horizon, 1980s retro mood', 'synthwave', '🌅', '#7209b7,#f72585'],
-  ['Low poly 3D', 'low poly 3D render, faceted geometric shapes, flat shaded polygons, clean gradients, minimal stylized scene', 'lowpoly', '🔺', '#118ab2,#ffd166']
+  ['Charte officielle (photo réaliste)', 'realistic photograph, like a real photo, natural light, true-to-life colors', 'charte', '📷', '#6b7f8f,#c9b28a', 'photo'],
+  ['Style carte Magic (fantasy peinte)', 'painted fantasy trading card illustration, rich oil and acrylic look, dramatic lighting, heroic composition, detailed painterly scenery', 'magic', '🐉', '#3b2a5a,#c2873a', 'peinture'],
+  ['Dessin animé jaune façon Simpsons', 'American TV sitcom cartoon style: thick clean black outlines, flat bright colors, characters with bright yellow skin and big round eyes, simple flat painted backgrounds', 'simpsons', '🟡', '#f6d32d,#4aa3df', 'anim'],
+  ['Anime aquarelle façon Ghibli', 'soft hand-painted Japanese animation style, watercolor backgrounds, gentle warm light, delicate pastel washes, peaceful nostalgic mood', 'ghibli', '🍃', '#8fc9a8,#f3e3b1', 'anim'],
+  ['Animation 3D façon Pixar', '3D animated feature film still, soft global illumination, appealing rounded stylized shapes, expressive, rich warm colors', 'pixar', '🎬', '#3a7bd5,#f9c74f', 'anim'],
+  ['BD ligne claire façon Tintin', 'European clear-line comic style, uniform clean black outlines, flat colors without gradients, precise detailed backgrounds', 'tintin', '🖋️', '#e63946,#f1faee', 'bd'],
+  ['Manga shonen façon Dragon Ball', 'dynamic shonen manga action style, speed lines, bold ink outlines, energetic poses, dramatic perspective, vivid cel-shaded colors', 'shonen', '💥', '#ff7b00,#1d3557', 'bd'],
+  ['Kawaii mignon façon Pokémon', 'Japanese kawaii cartoon style, very cute round original creatures with big shiny eyes, soft pastel colors, clean outlines, cheerful mood', 'kawaii', '🌸', '#ffafcc,#a2d2ff', 'anim'],
+  ['Affiche de film space opera', 'epic painted science-fiction movie poster, vast scale, dramatic rim lighting, rich saturated colors, cinematic grandeur', 'spaceopera', '🚀', '#0b132b,#ff9f1c', 'affiche'],
+  ['Cyberpunk néon façon Blade Runner', 'cyberpunk night scene, neon lights, rain reflections, magenta and cyan glow, high contrast, dense futuristic atmosphere', 'cyberpunk', '🌃', '#ff00a8,#00e5ff', 'epoque'],
+  ['BD SF années 70 façon Métal hurlant', '1970s European science-fiction comic art, fine ink hatching, surreal vast desert landscapes, flat airbrushed pastel colors', 'bdsf70', '🪐', '#f4a261,#2a9d8f', 'bd'],
+  ['Affiche rétro spatiale années 50', '1950s retro space-age poster, bold limited colors, heroic optimistic composition, screen-print texture', 'retro50', '🛸', '#e76f51,#264653', 'affiche'],
+  ['Pixel art 16 bits façon Super Nintendo', 'detailed 16-bit pixel art, limited palette, crisp visible pixels, retro video game look', 'pixel', '👾', '#5f0f40,#0f4c5c', 'jv2d'],
+  ['Monde en cubes façon Minecraft', 'voxel art made of small cubic blocks, blocky cube-built objects and landscape, bright colors, simple 3D look', 'voxel', '🧊', '#55a630,#8d5524', 'jv3d'],
+  ['Pâte à modeler façon Wallace et Gromit', 'claymation stop-motion diorama, handmade modeling clay props and figures, visible fingerprints, miniature set, soft studio lighting', 'pate', '🧱', '#d4a373,#e9edc9', 'anim'],
+  ['Estampe japonaise façon Hokusai', 'Japanese woodblock print style, flat color areas, fine carved outlines, wood grain texture, stylized waves, clouds or mountains', 'estampe', '🌊', '#1d3557,#f1e3c6', 'dessin'],
+  ['Aquarelle naturaliste', 'naturalist watercolor illustration, delicate washes, paper texture, field-notebook feel', 'aquarelle', '🖌️', '#a8dadc,#f6eac2', 'peinture'],
+  ['Concept art industriel', 'industrial concept art, heavy machinery, hard surface design, muted metal tones, production design painting', 'concept', '🏭', '#495057,#adb5bd', 'peinture'],
+  ['Gravure scientifique ancienne', 'antique scientific engraving plate, fine line etching, encyclopedia illustration on aged sepia paper, the engraved scene fills the whole image', 'gravure', '📜', '#7f5539,#ede0d4', 'dessin'],
+  ['Plan technique (blueprint)', 'technical blueprint drawing, white lines on deep blue paper, schematic annotations without readable text', 'blueprint', '📐', '#023e8a,#48cae4', 'dessin'],
+  ['Synthwave années 80', 'synthwave retro-futuristic art, neon pink and cyan glow, sunset gradient, grid horizon, 1980s retro mood', 'synthwave', '🌅', '#7209b7,#f72585', 'epoque'],
+  ['Low poly 3D', 'low poly 3D render, faceted geometric shapes, flat shaded polygons, clean gradients, minimal stylized scene', 'lowpoly', '🔺', '#118ab2,#ffd166', '3d']
+,
+  ['Peinture à l’huile romantique', 'romantic oil painting, dramatic sky, visible expressive brushstrokes, glowing golden light, sublime grand landscape mood', 'huile', '🖼️', '#5a3e1b,#e0a458', 'peinture'],
+  ['Impressionniste', 'impressionist painting, small vibrant dabs of pure color, shimmering light, loose visible brushwork, outdoor plein-air feel', 'impression', '🌻', '#7fb3d5,#f7dc6f', 'peinture'],
+  ['Pointillisme', 'pointillist painting made entirely of countless tiny dots of pure color, luminous optical color mixing, calm composition', 'pointillisme', '🔵', '#5dade2,#f5b041', 'peinture'],
+  ['Fauvisme', 'fauvist painting, wild flat pure colors used unnaturally, simplified forms, bold loose brushstrokes', 'fauvisme', '🎨', '#e74c3c,#27ae60', 'peinture'],
+  ['Expressionnisme', 'expressionist painting, violent unnatural colors, distorted swirling forms, thick agitated brushstrokes, intense emotional mood', 'expression', '😱', '#c0392b,#1a5276', 'peinture'],
+  ['Cubisme', 'cubist painting, objects broken into geometric facets seen from several angles at once, fragmented flat planes, muted earthy palette with a few bright accents', 'cubisme', '🔷', '#7e5109,#aab7b8', 'peinture'],
+  ['Baroque clair-obscur', 'baroque oil painting, dramatic chiaroscuro, deep black shadows and one strong warm light source, rich dark palette, theatrical', 'baroque', '🕯️', '#1b1b1b,#d4a017', 'peinture'],
+  ['Renaissance italienne', 'Italian Renaissance painting, balanced harmonious composition, soft sfumato modelling, linear perspective, rich natural pigments, serene light', 'renaissance', '⛪', '#8e6e53,#d5c4a1', 'peinture'],
+  ['Préraphaélite', 'pre-Raphaelite painting, meticulous detail, jewel-like saturated colors, lush flowers and nature, romantic poetic mood', 'preraph', '🌹', '#1e8449,#a93226', 'peinture'],
+  ['Surréalisme onirique', 'dreamlike surrealist painting, impossible floating objects, strange perspective, smooth precise rendering, uncanny calm', 'surreal', '🌀', '#85c1e9,#f8c471', 'peinture'],
+  ['Peinture naïve', 'naive folk art painting, flat perspective, bright cheerful colors, simple charming figures, many small details', 'naive', '🏡', '#f4d03f,#52be80', 'peinture'],
+  ['Peinture sur soie chinoise', 'traditional Chinese painting on silk, delicate fine ink lines, soft mineral colors, misty mountains, generous empty space', 'soie', '🎋', '#d5dbdb,#7dcea0', 'peinture'],
+  ['Fresque murale antique', 'ancient wall fresco, faded pigments on cracked plaster, earthy ochre and terracotta tones, flat stylized figures', 'fresque', '🏺', '#c39b77,#e8d8c3', 'peinture'],
+  ['Peinture sur velours noir', 'kitsch painting on black velvet, glowing saturated colors on a deep black background, soft airbrushed glow', 'velours', '🌌', '#000000,#e056fd', 'peinture'],
+  ['Fusain et craie sur papier gris', 'charcoal and white chalk drawing on mid-grey toned paper, smudged soft shadows, bright chalk highlights, monochrome', 'fusain', '✏️', '#5d6d7e,#d5d8dc', 'dessin'],
+  ['Encre de Chine et lavis', 'black Indian ink line drawing with grey ink washes, brush strokes of varying width, soft diluted ink gradients on white paper', 'lavis', '🖋️', '#17202a,#d6dbdf', 'dessin'],
+  ['Crayons de couleur, dessin d’enfant', 'child’s colored pencil drawing, naive wobbly shapes, uneven scribbled coloring, visible paper texture, joyful and simple', 'crayons', '🖍️', '#f5b7b1,#aed6f1', 'dessin'],
+  ['Croquis au stylo bille', 'detailed blue ballpoint pen drawing on white paper, fine crosshatching, realistic shading, only blue ink', 'bille', '🖊️', '#1f3a93,#ecf0f1', 'dessin'],
+  ['Griffonnage de cahier d’école', 'doodle in the margin of a lined school notebook, playful simple blue ballpoint scribbles, ruled lines visible', 'cahier', '📓', '#2e86c1,#fdfefe', 'dessin'],
+  ['Plume et encre sépia', 'pen and sepia ink drawing, fine nib lines, old explorer sketchbook paper, light sepia washes', 'sepiaplume', '🪶', '#784212,#f6ddcc', 'dessin'],
+  ['Pastel gras', 'oil pastel drawing, thick waxy strokes, vivid blended colors, rough textured paper', 'pastel', '🖌️', '#e67e22,#8e44ad', 'dessin'],
+  ['Craie sur trottoir', 'colorful chalk drawing on grey asphalt pavement, dusty chalk texture, sidewalk art', 'trottoir', '🧱', '#566573,#f9e79f', 'dessin'],
+  ['Dessin technique en coupe', 'technical cutaway illustration, cross-section revealing the inside, clean precise lines, arrows without text, muted colors', 'coupe', '⚙️', '#566573,#f0b27a', 'dessin'],
+  ['Esquisse d’architecte', 'architect’s concept sketch, loose fine-liner lines, light grey and colored marker shading, perspective guidelines', 'archi', '📏', '#abb2b9,#f8f9f9', 'dessin'],
+  ['Linogravure / gravure sur bois', 'linocut print, bold carved black lines, high contrast, rough gouge marks, one or two ink colors on cream paper', 'lino', '🪵', '#1c2833,#f5cba7', 'dessin'],
+  ['Comics américain des années 90', '1990s American superhero comic book art, heavy black inks, dramatic shadows, dynamic angles, bold saturated digital coloring, crosshatching', 'comics90', '🦸', '#1a5276,#e74c3c', 'bd'],
+  ['Comics des années 50', '1950s vintage comic book, four-color printing, visible halftone dots on yellowed newsprint, slightly off-register colors', 'comics50', '📰', '#f7dc6f,#c0392b', 'bd'],
+  ['BD jeunesse humoristique', 'Franco-Belgian humorous comic for kids, big-nosed cartoony characters, round dynamic shapes, bright flat colors, clean outlines', 'bdhumour', '😄', '#f39c12,#3498db', 'bd'],
+  ['Roman graphique noir et blanc', 'black and white graphic novel art, heavy brush ink, stark contrast, moody cinematic framing, no text', 'romangraph', '📕', '#000000,#f2f3f4', 'bd'],
+  ['Manga shojo', 'shojo manga, sparkling big eyes, flowers and soft glows, delicate thin lines, light pastel tones', 'shojo', '💮', '#f5b7b1,#d7bde2', 'bd'],
+  ['Webtoon couleur', 'modern webtoon digital comic, clean lines, soft gradient coloring, glossy polished look', 'webtoon', '📱', '#a569bd,#5dade2', 'bd'],
+  ['Chibi', 'chibi style, super-deformed characters with big heads and tiny bodies, playful poses, bright clean colors, cute and funny', 'chibi', '🍡', '#fadbd8,#a3e4d7', 'bd'],
+  ['Dessin animé années 30 (noir et blanc)', '1930s black and white rubber-hose cartoon, bendy noodle limbs, pie-cut eyes, film scratches and flicker', 'rubber', '🎞️', '#1c1c1c,#bfc9ca', 'anim'],
+  ['Animation limitée années 60', '1960s limited-animation TV cartoon, flat stylized backgrounds, thin lines, retro mid-century colors and shapes', 'anim60', '📺', '#e59866,#48c9b0', 'anim'],
+  ['Dessin animé du samedi matin', '1980s Saturday morning TV cartoon, bold outlines, flat bright colors, simple painted backgrounds, action poses', 'samedi', '🥣', '#f4d03f,#e74c3c', 'anim'],
+  ['Marionnettes en papier découpé', 'cut-out paper puppet animation, flat colored construction-paper pieces with visible joints and fasteners, simple shapes, handmade stop-motion feel', 'marionnettes', '✂️', '#82e0aa,#f5b041', 'anim'],
+  ['Anime de science-fiction années 80', '1980s science-fiction anime cel, hand-painted cels, detailed machinery, glossy highlights, film grain, retro VHS colors', 'anime80', '🤖', '#2e4053,#ec7063', 'anim'],
+  ['Jeu vidéo 8 bits', '8-bit retro video game graphics, very limited color palette, large chunky pixels, simple sprites', 'bits8', '🕹️', '#212f3d,#58d68d', 'jv2d'],
+  ['Façon Zelda 2D (vue de dessus)', 'top-down 2D adventure video game, bright 16-bit pixel art, tile-based overworld seen from above, chunky dark outlines, cheerful palette', 'zelda2d', '🗡️', '#58d68d,#f4d03f', 'jv2d'],
+  ['Façon Sonic (années 90)', '1990s 16-bit fast-paced platform game, saturated blues and greens, checkered ground patterns, loops and speed lines, bright pixel art', 'sonic', '💨', '#2e86c1,#58d68d', 'jv2d'],
+  ['Façon Stardew Valley (pixel champêtre)', 'cozy countryside farming pixel art game, warm soft palette, detailed small pixel tiles, three-quarter top-down view', 'stardew', '🌾', '#7dcea0,#f8c471', 'jv2d'],
+  ['Façon Cuphead (cartoon années 30 en couleur)', '1930s hand-drawn cartoon in color, rubber-hose animation, watercolor painted backgrounds, vintage film grain, muted retro colors', 'cuphead', '☕', '#d35400,#f9e79f', 'jv2d'],
+  ['Façon Hollow Knight (gravure sombre 2D)', 'dark hand-drawn 2D game art, inky silhouettes, muted blue-grey palette, soft glowing accents, melancholic underground mood', 'hollow', '🦋', '#1b2631,#85c1e9', 'jv2d'],
+  ['Façon GTA (illustration de couverture)', 'video game cover illustration, bold painted digital art, thick outlines, sunny saturated colors, stylized realistic figures, urban glamour', 'gtacouv', '🌴', '#f39c12,#8e44ad', 'jv2d'],
+  ['Façon Zelda 3D cel-shading', 'toon-shaded 3D adventure game, cel-shading with bold flat shadows, bright saturated sea and sky, cartoon proportions, expressive simple shapes', 'zeldacel', '⛵', '#3498db,#f7dc6f', 'jv3d'],
+  ['Façon Zelda 3D réaliste sombre', 'dark realistic 3D fantasy adventure game, twilight lighting, desaturated sepia and teal tones, soft bloom, moody', 'zeldasombre', '🌒', '#4d5656,#a9cce3', 'jv3d'],
+  ['Façon Zelda monde ouvert aquarellé', 'open-world 3D game with soft painterly cel shading, watercolor-like pastel textures, wide grassy vistas, gentle light', 'zeldaouvert', '⛰️', '#a9dfbf,#aed6f1', 'jv3d'],
+  ['Façon GTA (rendu des années 2000)', 'early 2000s 3D video game graphics, blocky models, low-resolution textures, hazy bloom, sunset sky, urban', 'gta2000', '🚗', '#e67e22,#5d6d7e', 'jv3d'],
+  ['Façon Fallout (rétro-futurisme post-apo)', '1950s retro-futuristic post-apocalyptic world, atomic-age design, rusty ruins, cheerful vintage advertising look clashing with the wasteland, muted greens and browns', 'fallout', '☢️', '#6e7c3a,#d4ac0d', 'jv3d'],
+  ['Façon Borderlands (cel-shading BD)', '3D game with comic book cel-shading, thick black ink outlines, hand-drawn hatching textures, gritty desert palette', 'borderlands', '🔫', '#ca6f1e,#1c1c1c', 'jv3d'],
+  ['Façon Mario 3D (colorée et ronde)', 'colorful 3D platform game world, round toy-like shapes, glossy plastic look, bright primary colors, cheerful bouncy mood', 'mario', '🍄', '#e74c3c,#3498db', 'jv3d'],
+  ['Façon Skyrim (fantasy réaliste froide)', 'realistic cold Nordic fantasy video game, snowy mountains, misty pine forests, ancient stone ruins, cold blue-grey light', 'skyrim', '🏔️', '#5d6d7e,#d6eaf8', 'jv3d'],
+  ['Façon Fortnite (3D cartoon)', 'vibrant stylized 3D cartoon game look, exaggerated proportions, saturated colors, painterly textures, sunny', 'fortnite', '🪂', '#8e44ad,#f4d03f', 'jv3d'],
+  ['Façon Overwatch (3D stylisé héroïque)', 'stylized heroic 3D game art, clean painterly textures, bright optimistic future, dynamic heroic poses, polished rim lighting', 'overwatch', '🛡️', '#f39c12,#2e86c1', 'jv3d'],
+  ['Façon Portal (laboratoire blanc)', 'clean sterile white science laboratory look, white panels and grey metal, cool lighting, minimalist futuristic test chamber, subtle orange and blue glows', 'portal', '🔵', '#f2f3f4,#f39c12', 'jv3d'],
+  ['Rendu 3D de jeu mobile', 'casual mobile game 3D render, chunky glossy shapes, bright candy colors, soft lighting, cute stylized props', 'mobile', '📲', '#ff7eb9,#7afcff', '3d'],
+  ['3D brute des années 90', 'late 1990s early 3D video game graphics, low-resolution blurry textures, jagged low-polygon models, distance fog', 'ps1', '💾', '#626567,#a3e4d7', '3d'],
+  ['Isométrique de jeu de gestion', 'isometric city-builder game view, small detailed buildings and tiles, clean bright colors, 45-degree diorama look', 'iso', '🏙️', '#48c9b0,#f5cba7', '3d'],
+  ['Rendu en argile blanche', 'white clay render, every object in matte unpainted white clay, soft ambient occlusion, monochrome sculpture look', 'argile', '⚪', '#d5d8dc,#ffffff', '3d'],
+  ['Hologramme', 'glowing blue hologram projection, translucent wireframe and scan lines, flickering light, dark background', 'holo', '🔹', '#0b1d3a,#00e5ff', '3d'],
+  ['Art déco', 'art deco illustration, elegant symmetrical composition, gold and black with jewel tones, streamlined geometric shapes, sunburst motifs, luxurious 1920s poster feel', 'artdeco', '🏛️', '#1c1c1c,#d4af37', 'affiche'],
+  ['Art nouveau', 'art nouveau illustration, flowing organic curves, ornamental floral frame, soft muted colors, decorative outlines, 1900s poster elegance', 'artnouveau', '🌿', '#a9cce3,#d4ac0d', 'affiche'],
+  ['Pop art', 'pop art, bold flat primary colors, thick black outlines, large halftone dots, screen-print look, punchy graphic contrast', 'popart', '💬', '#f4d03f,#e74c3c', 'affiche'],
+  ['Affiche suisse / Bauhaus', 'modernist geometric poster style, simple circles, squares and triangles, strict grid, flat primary colors on off-white, minimalist abstract composition', 'bauhaus', '🔴', '#e74c3c,#f4f6f6', 'affiche'],
+  ['Risographie', 'risograph print, two or three overlapping spot inks (fluorescent pink, blue, yellow), grainy texture, slight misregistration, zine look', 'riso', '🖨️', '#ff6b9d,#4d9de0', 'affiche'],
+  ['Vecteur plat minimaliste', 'minimalist flat vector illustration, simple geometric shapes, no outlines, flat colors without gradients, clean negative space', 'vecteur', '🟦', '#5dade2,#f8c471', 'affiche'],
+  ['Infographie plate', 'flat infographic style, simple pictograms, diagram-like layout with arrows, limited corporate palette, no text', 'infographie', '📊', '#2e86c1,#58d68d', 'affiche'],
+  ['Street art / pochoir', 'street art stencil graffiti on a concrete wall, spray paint drips, bold stencil layers, urban texture', 'pochoir', '🧯', '#566573,#ff5733', 'affiche'],
+  ['Enseigne néon', 'the whole scene drawn as glowing neon tube signs on a dark brick wall, bright colored light lines, glow halos, night', 'neon', '💡', '#1c1c1c,#ff00d4', 'affiche'],
+  ['Affiche de cinéma années 80', '1980s painted movie poster, airbrushed, chrome highlights, dramatic montage composition, glowing sunset colors, no text', 'affiche80', '🎥', '#6c3483,#f5b041', 'affiche'],
+  ['Couverture de roman pulp', '1940s pulp magazine cover painting, lurid saturated colors, dramatic action, rough printed texture, no text', 'pulp', '📚', '#b03a2e,#f4d03f', 'affiche'],
+  ['Affiche de voyage vintage', 'vintage 1930s travel poster, flat gouache colors, panoramic sunny view, simplified shapes, lithograph texture, no text', 'voyage', '🧳', '#48c9b0,#f5cba7', 'affiche'],
+  ['Timbre-poste', 'vintage postage stamp, fine engraved lines, perforated edges, limited ink colors, small framed scene, no readable text', 'timbre', '✉️', '#a93226,#fdebd0', 'affiche'],
+  ['Carte à jouer ancienne', 'antique playing card illustration, flat colors, ornate symmetrical frame, woodcut lines, aged paper, no letters or numbers', 'cartejeu', '🃏', '#922b21,#f6ddcc', 'affiche'],
+  ['Étiquette de caisse ancienne', 'vintage fruit crate label, bold lithograph colors, decorative border, cheerful stylized scene, no readable text', 'caisse', '🍊', '#e67e22,#1f618d', 'affiche'],
+  ['Collage de papier découpé', 'mixed-media collage of torn magazine photos and colored paper scraps, visible cut edges, glue texture, layered handmade composition', 'collage', '📎', '#f1948a,#85c1e9', 'matiere'],
+  ['Maquette en carton plié', 'diorama built from folded cardboard and paper, visible corrugated edges, craft glue, handmade miniature set, soft studio light', 'carton', '📦', '#a0522d,#f5deb3', 'matiere'],
+  ['Origami', 'origami paper sculpture, folded paper with crisp creases, soft shadows, pastel papers', 'origami', '🦢', '#f9e79f,#aed6f1', 'matiere'],
+  ['Ombres chinoises', 'shadow puppet theater, black cut-paper silhouettes against a glowing warm backlit screen', 'ombres', '🎭', '#000000,#f39c12', 'matiere'],
+  ['Tapisserie médiévale', 'medieval embroidered tapestry, woven wool texture, flat stylized figures, limited earthy palette, decorative border', 'tapisserie', '🧵', '#7b241c,#d4ac0d', 'matiere'],
+  ['Broderie point de croix', 'cross-stitch embroidery on aida fabric, visible X-shaped stitches forming pixel-like shapes, colored threads', 'pointcroix', '🪡', '#fdfefe,#e74c3c', 'matiere'],
+  ['Patchwork', 'patchwork quilt, stitched fabric patches with different prints, visible seams, cozy textile', 'patchwork', '🧶', '#e59866,#76d7c4', 'matiere'],
+  ['Laine feutrée', 'needle felted wool, fuzzy soft fibers, cute rounded shapes, handmade craft', 'feutre', '🐑', '#f5cba7,#a9cce3', 'matiere'],
+  ['Vitrail', 'stained glass window, bright translucent colored glass pieces, thick dark lead lines, light shining through', 'vitrail', '🪟', '#1f618d,#f4d03f', 'matiere'],
+  ['Mosaïque de verre', 'modern glass mosaic, shiny colored glass pieces, bright reflections, grout lines', 'verremosaique', '💠', '#17a589,#5b2c6f', 'matiere'],
+  ['Mosaïque romaine', 'ancient Roman floor mosaic, small stone tesserae, earthy colors, slightly irregular tiles, worn surface', 'mosaique', '🏛️', '#a04000,#f6ddcc', 'matiere'],
+  ['Céramique peinte', 'hand-painted glazed ceramic tiles, cobalt blue and colored glaze on white, glossy surface', 'ceramique', '🍶', '#1f3a93,#fdfefe', 'matiere'],
+  ['Bas-relief en pierre', 'carved stone bas-relief, sculpted shallow relief, weathered grey stone, side lighting', 'basrelief', '🗿', '#7f8c8d,#d5d8dc', 'matiere'],
+  ['Dessin dans le sable', 'drawing traced in fine sand, grooves and ridges in the sand, soft shadows, warm beige monochrome', 'sable', '🏖️', '#d4ac6e,#f9e79f', 'matiere'],
+  ['Peinture rupestre', 'prehistoric cave painting, ochre and charcoal on a rough rock wall, simple stylized figures', 'rupestre', '🦬', '#935116,#e5c49b', 'epoque'],
+  ['Égypte ancienne', 'ancient Egyptian wall painting, figures in profile, flat colors, decorative bands of symbols without real text', 'egypte', '𓂀', '#d4ac0d,#1a5276', 'epoque'],
+  ['Vase grec à figures noires', 'ancient Greek black-figure vase painting, black silhouettes on terracotta orange, fine incised details, decorative bands', 'grec', '⚱️', '#d35400,#1c1c1c', 'epoque'],
+  ['Enluminure médiévale', 'medieval illuminated manuscript page, gold leaf, flat bright pigments, ornate margins, stylized perspective, parchment texture, no readable text', 'enluminure', '📜', '#d4af37,#7b241c', 'epoque'],
+  ['Steampunk', 'steampunk, brass gears, copper pipes and steam, Victorian machinery, warm sepia tones', 'steampunk', '⚙️', '#7e5109,#d4ac0d', 'epoque'],
+  ['Atompunk (futur optimiste années 50)', 'optimistic atomic-age retro-futurism, chrome curves, tail fins, pastel colors, bright clean future', 'atompunk', '⚛️', '#76d7c4,#f1948a', 'epoque'],
+  ['Post-apocalyptique usé', 'gritty post-apocalyptic scene, ruined rusty structures, dust and debris, desaturated palette, realistic', 'postapo', '🏚️', '#6e6259,#b9a48a', 'epoque'],
+  ['Film noir', 'film noir black and white cinematography, hard dramatic shadows, venetian blind light, high contrast, smoky mysterious mood', 'noir', '🕵️', '#000000,#bdc3c7', 'photo'],
+  ['Photo ancienne sépia', 'antique 19th century sepia photograph, soft focus, faded brown tones, scratches and vignetting, glass plate look', 'sepia', '🟫', '#6e4b2a,#e5d3b3', 'photo'],
+  ['Polaroïd / argentique granuleux', 'instant film or grainy analog photo, faded warm colors, light leaks, soft focus, visible film grain', 'polaroid', '📸', '#f5cba7,#85c1e9', 'photo'],
+  ['Reportage noir et blanc', 'black and white photojournalism, grainy 35mm film, candid documentary moment, natural light', 'reportage', '🎞️', '#2c3e50,#ecf0f1', 'photo'],
+  ['Double exposition', 'double exposure photograph, two images blended together, silhouette filled with a landscape, dreamy', 'doubleexpo', '👥', '#34495e,#f0b27a', 'photo'],
+  ['Photo macro', 'macro photography, extreme close-up, very shallow depth of field, crisp tiny details, creamy blurred background', 'macro', '🔍', '#27ae60,#f9e79f', 'photo'],
+  ['Photo infrarouge', 'infrared photography, glowing white foliage, dark sky, false surreal colors', 'infrarouge', '🌳', '#fdfefe,#c39bd3', 'photo'],
+  ['Vue satellite', 'satellite view from orbit looking straight down, realistic terrain, map-like', 'satellite', '🛰️', '#1b4f72,#a9dfbf', 'photo'],
+  ['Cliché de télescope', 'astronomical telescope image, deep space colors, stars and nebula glow, scientific imaging', 'telescope', '🔭', '#0b0b2b,#bb8fce', 'photo'],
+  ['Jouets en plastique, effet miniature', 'glossy plastic toy miniature set photographed with tilt-shift, shallow depth of field, bright toy colors, tiny world look', 'miniature', '🧸', '#f1c40f,#3498db', 'jouet'],
+  ['Briques de jeu de construction', 'built entirely from plastic interlocking toy bricks with visible studs, bright primary colors, toy photography', 'briques', '🧱', '#e74c3c,#f4d03f', 'jouet'],
+  ['Figurines articulées', 'articulated action figures photographed in a diorama, visible plastic joints, toy photography', 'figurines', '🦾', '#566573,#e59866', 'jouet'],
+  ['Peluches', 'soft plush toys, fuzzy fabric, stitched seams, cute stuffed characters and objects', 'peluches', '🐻', '#f5cba7,#d7bde2', 'jouet'],
+  ['Jouets en bois', 'wooden toys, smooth painted wood, simple rounded shapes, visible wood grain', 'bois', '🪀', '#ba8b5f,#f9e79f', 'jouet'],
+  ['Jeu de société illustré', 'board game box cover illustration, warm painted style, inviting composition, rich details, no text', 'jeusociete', '🎲', '#6c3483,#f4d03f', 'jouet']
 ];
 // Avant le point 143, les images gardaient le NUMÉRO de leur style dans cette ancienne liste (figée : ne pas modifier).
 var STYLES_V1 = [
@@ -885,39 +1000,105 @@ function stylesText(list) {
   if (list.length === 1) return styleText(list[0]);
   return 'a blend of these art styles: ' + list.map(styleText).join('; AND ');
 }
-// Point 143 : vignettes d'exemple. Même sujet simple pour tous les styles (aucun personnage protégé). Les images rangées
-// dans le site (VIGNETTES_SITE) passent en premier ; sinon celles créées dans ce navigateur avec la clé OpenAI (bouton
-// de l'Atelier, une seule fois) ; sinon une vignette de secours (emoji sur dégradé).
-var VIGNETTE_SUJET = 'A small glass greenhouse dome with a few green plants inside, standing on a rocky reddish plain, a little rover parked beside it, distant hills and a clear sky. No people, no characters, no text.';
-var LS_VIGN = 'tm_styles_vignettes';
+// Point 143 : vignettes d'exemple. Points 252 et 260 (16 décembre) : NOUVELLE scène, identique pour tous les styles,
+// colorée (rouge, bleu, jaune) : paysage (océan, ciel, nuages, forêt), bâtiment (dôme), personnage, objet.
+// Ordre de priorité d'une vignette : celle créée dans ce navigateur avec la nouvelle scène (IndexedDB, bouton de l'Atelier),
+// puis le fichier rangé dans le site (custom_assets/styles/<id>.jpg, liste VIGNETTES_SITE), puis l'ancienne vignette
+// gardée dans le navigateur (ancienne scène), puis une vignette de secours (emoji sur dégradé).
+// Boutons PROVISOIRES de l'Atelier : créer / régénérer les vignettes, « Télécharger toutes les vignettes » (ZIP de fichiers
+// <id>.jpg) ; Julien donne ces fichiers, ils sont rangés dans custom_assets/styles/ et leurs identifiants ajoutés ci-dessous.
+var VIGNETTE_SCENE = 'Wide establishing shot of a colorful science-fiction scene, simple bold shapes, strong contrast, readable at very small size. ' +
+  'Background: a vivid alien landscape with a blue ocean, a clear sky with fluffy white clouds, and a green forest on a hillside. ' +
+  'Middle ground: a small futuristic dome-shaped building with glowing windows. Foreground: one friendly astronaut character in a bright red and yellow spacesuit with blue accents, ' +
+  'standing next to a small yellow supply crate. Rich saturated palette with clear red, blue and yellow accents. No text, no logo. Rendered in the style of: [STYLE].';
+function vignettePrompt(st) { return VIGNETTE_SCENE.replace('[STYLE]', st[1]); }
+var LS_VIGN = 'tm_styles_vignettes';   // anciennes vignettes (ancienne scène, 192 px) : encore affichées en secours
 function vignettesPerso() { return jget(LS_VIGN, {}); }
 // Vignettes rangées dans le site (custom_assets/styles/<id>.jpg) : ajouter ici l'identifiant quand le fichier existe.
 var VIGNETTES_SITE = [];
+// Familles de styles (points 261 à 263) : ordre de la grille continue, petit titre de séparation discret.
+var FAMILLES = [['photo', 'Photo'], ['peinture', 'Peinture'], ['dessin', 'Dessin et gravure'], ['bd', 'BD et manga'], ['anim', 'Dessin animé et animation'],
+  ['jv2d', 'Jeux vidéo 2D'], ['jv3d', 'Jeux vidéo 3D'], ['3d', '3D et numérique'], ['affiche', 'Affiche et graphisme'], ['matiere', 'Matières et artisanat'],
+  ['epoque', 'Époques et ambiances'], ['jouet', 'Jouets et miniatures']];
+function stylesParFamille() {
+  return FAMILLES.map(function (f) { return { id: f[0], nom: f[1], styles: STYLES.filter(function (st) { return (st[5] || 'peinture') === f[0]; }) }; })
+    .filter(function (g) { return g.styles.length; });
+}
+// Nouvelles vignettes (scène du point 252) : IndexedDB « tm_vignettes » (le stockage classique est trop petit pour ~140 images).
+var VG2 = {}, VG2_PRET = false;
+function vgDb() {
+  return new Promise(function (ok, ko) {
+    if (!window.indexedDB) { ko(new Error('IndexedDB indisponible')); return; }
+    var r = indexedDB.open('tm_vignettes', 1);
+    r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains('vg')) r.result.createObjectStore('vg', { keyPath: 'id' }); };
+    r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); };
+  });
+}
+function vignettesCharger() {
+  if (VG2_PRET) return Promise.resolve(VG2);
+  return vgDb().then(function (db) {
+    return new Promise(function (ok) {
+      var q = db.transaction('vg').objectStore('vg').openCursor();
+      q.onsuccess = function (e) { var c = e.target.result; if (c) { if (!VG2[c.value.id]) VG2[c.value.id] = c.value.url; c.continue(); } else { VG2_PRET = true; ok(VG2); } };
+      q.onerror = function () { VG2_PRET = true; ok(VG2); };
+    });
+  }).catch(function () { VG2_PRET = true; return VG2; });
+}
+function vignetteRanger(id, url) {
+  VG2[id] = url;
+  return vgDb().then(function (db) {
+    return new Promise(function (ok) { var t = db.transaction('vg', 'readwrite'); t.objectStore('vg').put({ id: id, url: url }); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; });
+  }).catch(function () {});
+}
+function vignetteSrc(st) {
+  if (VG2[st[2]]) return VG2[st[2]];
+  if (VIGNETTES_SITE.indexOf(st[2]) >= 0) return 'custom_assets/styles/' + st[2] + '.jpg';
+  return vignettesPerso()[st[2]] || '';
+}
 function vignetteHtml(st) {
-  var perso = vignettesPerso()[st[2]], c = String(st[4] || '#444,#888').split(',');
-  if (VIGNETTES_SITE.indexOf(st[2]) >= 0) return '<img class="vg-img" src="custom_assets/styles/' + st[2] + '.jpg" alt="">';
-  if (perso) return '<img class="vg-img" src="' + perso + '" alt="">';
+  var u = vignetteSrc(st), c = String(st[4] || '#444,#888').split(',');
+  if (u) return '<img class="vg-img" src="' + u + '" alt="" loading="lazy">';
   return '<span class="vg-ph" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + st[3] + '</span>';
 }
-function vignettesManquantes() { var p = vignettesPerso(); return STYLES.filter(function (st) { return !p[st[2]] && VIGNETTES_SITE.indexOf(st[2]) < 0; }); }
-// Crée les vignettes manquantes avec la clé OpenAI (qualité basse, carré), réduites à 192 px et gardées dans ce navigateur.
-function creerVignettes(onStep) {
+// Manquantes = sans vignette de la nouvelle scène (ni dans ce navigateur, ni dans le site).
+function vignettesManquantes() { return STYLES.filter(function (st) { return !VG2[st[2]] && VIGNETTES_SITE.indexOf(st[2]) < 0; }); }
+function vignettesCreees() { return STYLES.filter(function (st) { return !!VG2[st[2]]; }); }
+// Crée des vignettes avec la clé OpenAI (qualité basse, carré), réduites à 384 px (JPEG) et gardées dans ce navigateur.
+// liste = styles à (re)faire ; par défaut, les manquantes. onStep(fait, total, erreur, style).
+function creerVignettes(onStep, liste) {
   var key = lsGet(LS_OAI); if (!key) return Promise.reject(new Error('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.'));
-  var todo = vignettesManquantes(), done = 0;
+  var todo = liste || vignettesManquantes(), done = 0;
   function reduire(url) {
     return new Promise(function (ok) {
-      var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); c.width = 192; c.height = 192; c.getContext('2d').drawImage(im, 0, 0, 192, 192); ok(c.toDataURL('image/jpeg', 0.82)); };
+      var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); c.width = 384; c.height = 384; c.getContext('2d').drawImage(im, 0, 0, 384, 384); ok(c.toDataURL('image/jpeg', 0.86)); };
       im.onerror = function () { ok(null); }; im.src = url;
     });
   }
-  return todo.reduce(function (pr, st) {
-    return pr.then(function () {
-      return drawOne0(key, VIGNETTE_SUJET + ' Art style: ' + st[1] + '.', '1024x1024', { quality: 'low' }).then(reduire).then(function (u) {
-        if (u) { var p = vignettesPerso(); p[st[2]] = u; lsSet(LS_VIGN, JSON.stringify(p)); }
-        done++; if (onStep) onStep(done, todo.length);
-      }, function (e) { done++; if (onStep) onStep(done, todo.length, e); });
+  return vignettesCharger().then(function () {
+    return todo.reduce(function (pr, st) {
+      return pr.then(function () {
+        return drawOne0(key, vignettePrompt(st), '1024x1024', { quality: 'low' }).then(reduire).then(function (u) {
+          return u ? vignetteRanger(st[2], u) : null;
+        }).then(function () { done++; if (onStep) onStep(done, todo.length, null, st); }, function (e) { done++; if (onStep) onStep(done, todo.length, e, st); });
+      });
+    }, Promise.resolve());
+  }).then(function () { return todo.length; });
+}
+// « Télécharger toutes les vignettes » : un ZIP avec un fichier <id>.jpg par vignette de la nouvelle scène.
+function vignettesZip() {
+  return vignettesCharger().then(function () {
+    var l = vignettesCreees(); if (!l.length) throw new Error('Aucune vignette de la nouvelle scène dans ce navigateur : crée-les d’abord.');
+    if (!window.TMCartes || !TMCartes.zip) throw new Error('Export ZIP indisponible.');
+    var f = l.map(function (st) {
+      var b = atob(VG2[st[2]].split(',')[1] || ''), o = new Uint8Array(b.length);
+      for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i);
+      return { nom: st[2] + '.jpg', octets: o };
     });
-  }, Promise.resolve()).then(function () { return todo.length; });
+    var blob = TMCartes.zip(f), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'VIGNETTES_STYLES.zip'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    return l.length;
+  });
 }
 var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
@@ -1610,7 +1791,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
