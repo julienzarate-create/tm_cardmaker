@@ -229,6 +229,39 @@ module.exports = [
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     return { requetes, gauche, bande, haut, coche, apres, fermee: await page.evaluate(() => document.getElementById('atl-overlay').classList.contains('hidden')), etat: await page.evaluate(() => T.etat()) };
   } },
+  // Points 265 à 267 (16 décembre) : vignettes d'exemple, une scène par style, sans nom protégé dans le prompt ;
+  // « Tester sur 3 styles » (qualité basse, petite taille), refus d'OpenAI = un seul nouvel essai générique puis liste
+  // récapitulative ; coût réel affiché ; plafond de la clé = la série s'arrête ; « Ne recréer que les manquantes ».
+  { nom: 'atelier-vignettes-par-style', noeud: async (page) => {
+    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#4f7d9c'; x.fillRect(0, 0, 64, 64); return c.toDataURL('image/png').split(',')[1]; });
+    const ok = { body: { data: [{ b64_json: png }] } }, refus = { status: 400, body: { error: { code: 'moderation_blocked', message: 'Your request was rejected by the safety system.' } } };
+    const requetes = await fausseApi(page, [ok, ok, refus, refus, { status: 429, body: { error: { code: 'insufficient_quota', message: 'You exceeded your current quota.' } } }]);
+    await page.evaluate(async () => {
+      localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); localStorage.setItem('tm_openai_quality', 'high');
+      await T.demarrer('green_normal'); TMAssist.setTab('wri');
+    });
+    // Les prompts : un par style, tous différents, jamais de nom de jeu, d'artiste, de studio ni de personnage.
+    const prompts = await page.evaluate(() => {
+      const A = TMAssist.img, interdits = /zelda|mario|sonic|gta|grand theft|fallout|borderlands|skyrim|fortnite|overwatch|portal|hollow knight|cuphead|stardew|minecraft|pok[eé]mon|pixar|ghibli|simpsons|tintin|dragon ball|blade runner|m[ée]tal hurlant|hokusai|wallace|gromit|nintendo|lego|disney|marvel|dal[ií]|link\b|hyrule|triforce|master sword|pip-boy|vault/i;
+      const l = A.STYLES.map(st => ({ id: st[2], p: A.vignettePrompt(st), g: A.vignettePrompt(st, true) }));
+      return { nombre: l.length, differents: new Set(l.map(x => x.p)).size, sansScene: l.filter(x => !window.TM_VIGNETTES.SCENES[x.id]).map(x => x.id),
+        nomsInterdits: l.filter(x => interdits.test(x.p) || interdits.test(x.g)).map(x => x.id), avecRegles: l.filter(x => /Subtle, balanced palette/.test(x.p)).length,
+        macro: l.find(x => x.id === 'macro').p.split('. Rendered')[0], satellite: l.find(x => x.id === 'satellite').p.split('. Rendered')[0] };
+    });
+    await page.click('#as-atelier'); await visible(page, '#atl-overlay .modal');
+    const boutons = await texte(page, '#atl-right .atl-vgtools');
+    await page.click('#atl-vg-test');
+    await page.waitForFunction(() => document.getElementById('atl-vg-bilan'), null, { timeout: 8000 });
+    const bilanTest = await texte(page, '#atl-vg-bilan'), statutTest = await texte(page, '#atl-status');
+    const corps = requetes.map(r => ({ taille: r.corps && r.corps.size, qualite: r.corps && r.corps.quality, debut: String(r.corps && r.corps.prompt).slice(0, 60) }));
+    // Plafond de la clé : « Recréer toutes » demande confirmation (remplacement), puis s'arrête dès le premier 429.
+    await page.click('#atl-vg-all'); await page.waitForSelector('.tm-dialogue .btn-p');
+    const confirmation = await texte(page, '.tm-dialogue p');
+    await page.click('.tm-dialogue .btn-p');
+    await page.waitForFunction(() => /Arrêt/.test((document.getElementById('atl-vg-bilan') || {}).textContent || ''), null, { timeout: 8000 });
+    const bilanPlafond = await texte(page, '#atl-vg-bilan');
+    return { prompts, boutons, bilanTest, statutTest, corps, confirmation, nbRequetesApresPlafond: requetes.length, bilanPlafond, boutonsApres: await page.evaluate(() => [...document.querySelectorAll('#atl-right .atl-vgtools button')].map(b => b.textContent)) };
+  } },
   // Point 142 (14 décembre) : cadrage en direct, « Remplir les zones vides » (édition avec masque), retouche par zone,
   // variation (bouton en haut, point 257), « Surprends-moi » (point 264) ; le cadrage est gardé sur la carte.
   { nom: 'atelier-images-cadrage-zones-variations', image: true, noeud: async (page) => {

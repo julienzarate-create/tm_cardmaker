@@ -13,7 +13,9 @@
 //  - 254 : « Générer » n'est jamais grisé d'office ; s'il manque une information, un message dit laquelle ;
 //  - 255 : zoom et déplacement seulement quand la souris est sur l'image ; fond en damier ; image verrouillée et pastille qui
 //    tourne pendant « Remplir les zones vides » ;
-//  - 252, 260 : vignettes (nouvelle scène) créées / régénérées / téléchargées par des boutons provisoires ;
+//  - 252, 260 : vignettes créées / régénérées / téléchargées par des boutons provisoires ;
+//  - 265 à 267 : une scène par style, « Tester sur 3 styles », « Recréer toutes », « Ne recréer que les manquantes »,
+//    refus d'OpenAI listés, coût estimé avant et coût réel après, plafond de test de 2 € ;
 //  - 261 à 263 : grille continue des ~140 styles, classés par famille, bande des styles cochés fixe en haut ;
 //  - 264 : trois « Surprends-moi » (même style autre image, autre style même image, tout changer).
 // Les anciennes images (historique, galerie, sauvegardes) restent ouvrables : elles gardent leur consigne et leur style.
@@ -54,7 +56,8 @@
   function uid() { ST.n++; return 'a' + ST.n; }
   function status(m, err) { var e = $('atl-status'); if (e) { e.textContent = m || ''; e.className = 'atl-status' + (err ? ' err' : ''); } }
   function prix(n) { var a = A(), p = a.priceOne(); return p != null ? '≈ ' + a.fmtUsd(p * n) : ''; }
-  function prixVg(n) { var a = A(), p = a.oaiModel && /flare/.test(a.oaiModel()) ? 0.006 : 0.013; return '≈ ' + a.fmtUsd(p * n); }
+  // Point 267 : prix d'une vignette = qualité basse du modèle choisi, en $ et en € (estimation).
+  function prixVg(n) { var a = A(); return '≈ ' + a.fmtCoutVg(a.vignetteCout(n)); }
   function prixIdees() { var v = window.TMCost ? TMCost.moyenne('idees') : 0; return v > 0 ? '≈ ' + A().fmtUsd(v) : ''; }
 
   // ---------- Fenêtre ----------
@@ -134,7 +137,8 @@
       '.atl-vg .vg-img, .atl-vg .vg-ph { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; } .atl-vg .vg-ph { display: flex; align-items: center; justify-content: center; font-size: 40px; }',
       '.atl-vg .atl-vg-re { position: absolute; top: 4px; right: 4px; font-size: 11px; padding: 0 4px; background: #000a; color: #fff; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; display: none; }',
       '.atl-vg:hover .atl-vg-re { display: block; }',
-      '.atl-vgtools { border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 11px; color: var(--muted); } .atl-vgtools .atl-mini { margin: 2px 3px 2px 0; }',
+      '.atl-vgtools { border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 11px; color: var(--muted); } .atl-vgtools .atl-mini { margin: 2px 3px 2px 0; }' +
+      '.atl-vg-bilan { margin-top: 5px; padding-top: 5px; border-top: 1px dotted var(--border); color: var(--text, inherit); } .atl-vg-bilan ul { margin: 2px 0 0 16px; padding: 0; } .atl-vg-bilan .err { color: #c0392b; }',
       '.atl-dpi { font-size: 12px; color: var(--muted); } .atl-up { border-color: #8a63d2; } #atl-split { width: 140px; }',
       '.atl-gardes { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; padding-left: 10px; border-left: 1px solid var(--border); font-size: 11px; color: var(--muted); }',
       '.atl-gardes img { height: 50px; border-radius: 4px; cursor: pointer; background: #fff linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%) 0 0 / 10px 10px; }',
@@ -481,13 +485,15 @@
     if (logo()) return rendreDroiteLogo();
     var a = A(), R = $('atl-right'), sc = R.scrollTop, h = '';
     h += '<div class="atl-band" id="atl-band"></div>';
-    // Points 252 et 260 : boutons PROVISOIRES pour (re)créer les vignettes avec la nouvelle scène et les télécharger.
+    // Points 252, 260, 265 à 267 : boutons PROVISOIRES pour (re)créer les vignettes (une scène par style) et les télécharger.
     var manq = a.vignettesManquantes ? a.vignettesManquantes().length : 0, faites = a.vignettesCreees ? a.vignettesCreees().length : 0, tot = a.STYLES.length;
     h += '<div class="atl-vgtools"><b>Vignettes d’exemple</b> (boutons provisoires) : ' + (ST.vgBusy ? '<span id="atl-vg-prog">' + esc(ST.vgBusy) + '</span>' :
-      (manq ? '<button type="button" class="atl-mini" id="atl-vg-make" title="Dessine les vignettes qui n’ont pas encore la nouvelle scène (même scène pour tous les styles, qualité basse), gardées dans ce navigateur">🎨 Créer les ' + manq + ' vignettes manquantes ' + esc(prixVg(manq)) + '</button>' : '') +
-      '<button type="button" class="atl-mini" id="atl-vg-all" title="Redessine TOUTES les vignettes avec la nouvelle scène">🔄 Régénérer les ' + tot + ' vignettes ' + esc(prixVg(tot)) + '</button>' +
+      '<button type="button" class="atl-mini" id="atl-vg-test" title="Crée 3 vignettes (photo macro, anime aquarelle, couverture de jeu vidéo) pour juger le rendu et le prix réel avant de tout lancer">🧪 Tester sur 3 styles ' + esc(prixVg(VG_TEST.length)) + '</button>' +
+      '<button type="button" class="atl-mini" id="atl-vg-all" title="Recrée TOUTES les vignettes avec leur scène propre, y compris celles déjà créées (elles sont remplacées)">🔄 Recréer toutes les vignettes (' + tot + ') ' + esc(prixVg(tot)) + '</button>' +
+      (manq ? '<button type="button" class="atl-mini" id="atl-vg-make" title="Crée seulement les vignettes qui n’ont pas encore leur nouvelle scène (pour reprendre après un plafond de clé ou des refus)">🎨 Ne recréer que les manquantes (' + manq + ') ' + esc(prixVg(manq)) + '</button>' : '') +
       '<button type="button" class="atl-mini" id="atl-vg-zip"' + (faites ? '' : ' disabled') + ' title="Un fichier ZIP avec une image par style (nom = identifiant du style), à me donner pour les intégrer au site">💾 Télécharger toutes les vignettes (' + faites + ')</button>') +
-      '<div>Survole une vignette puis ↻ pour ne refaire qu’elle.</div></div>';
+      '<div>Toujours en qualité basse et petite taille, quel que soit le réglage de l’Atelier. Plafond de test : ' + esc(a.fmtEur(a.VG_PLAFOND_EUR)) + ' par génération (confirmation demandée au-delà). Survole une vignette puis ↻ pour ne refaire qu’elle.</div>' +
+      bilanVg() + '</div>';
     a.stylesParFamille().forEach(function (g) {
       h += '<div class="atl-fam">' + esc(g.nom) + '</div><div class="atl-vgs">' + g.styles.map(function (st) {
         var on = ST.s.styles.indexOf(st[2]) >= 0;
@@ -499,13 +505,10 @@
     rendreBande();
     // Point 253 : un clic = surbrillance, rien n'est redessiné (la colonne ne bouge pas).
     R.querySelectorAll('[data-sty]').forEach(function (x) { x.onclick = function (ev) { if (ev.target.closest('[data-vgre]')) return; basculerStyle(x.getAttribute('data-sty')); }; });
-    R.querySelectorAll('[data-vgre]').forEach(function (x) { x.onclick = function (ev) { ev.stopPropagation(); var st = a.styleOf(x.getAttribute('data-vgre')); faireVignettes([st]); }; });
-    var mk = $('atl-vg-make'); if (mk) mk.onclick = function () { faireVignettes(null); };
-    var al = $('atl-vg-all'); if (al) al.onclick = function () {
-      var go = function () { faireVignettes(a.STYLES.slice()); };
-      if (window.TMDialogue && TMDialogue.confirmer) TMDialogue.confirmer('Redessiner les ' + tot + ' vignettes avec la nouvelle scène (' + prixVg(tot) + ') ? Les vignettes actuelles de ce navigateur seront remplacées.').then(function (ok) { if (ok) go(); });
-      else go();
-    };
+    R.querySelectorAll('[data-vgre]').forEach(function (x) { x.onclick = function (ev) { ev.stopPropagation(); var st = a.styleOf(x.getAttribute('data-vgre')); if (st) faireVignettes([st]); }; });
+    var mk = $('atl-vg-make'); if (mk) mk.onclick = function () { faireVignettes(null, 'les vignettes manquantes'); };
+    var te = $('atl-vg-test'); if (te) te.onclick = function () { faireVignettes(VG_TEST.map(a.styleOf).filter(Boolean), 'le test sur 3 styles'); };
+    var al = $('atl-vg-all'); if (al) al.onclick = function () { faireVignettes(a.STYLES.slice(), 'toutes les vignettes', 'Les vignettes déjà créées dans ce navigateur seront remplacées.'); };
     var zp = $('atl-vg-zip'); if (zp) zp.onclick = function () { a.vignettesZip().then(function (n) { status(n + ' vignettes téléchargées (VIGNETTES_STYLES.zip) : donne-moi ce fichier pour les intégrer au site.'); }, function (e) { status((e && e.message) || String(e), true); }); };
   }
   function basculerStyle(id) {
@@ -528,16 +531,45 @@
     var mx = $('atl-mix'); if (mx) mx.onchange = function () { ST.s.mix = mx.checked; rendreBande(); majGo(); };
     var un = $('atl-unall'); if (un) un.onclick = function () { ST.s.styles.slice().forEach(basculerStyle); };
   }
-  function faireVignettes(liste) {
+  // Point 267 : 3 styles variés pour « Tester sur 3 styles » (dont une couverture de jeu vidéo, pour voir les refus).
+  var VG_TEST = ['macro', 'ghibli', 'gtacouv'];
+  // Bilan de la dernière génération (point 266 : liste des refusées ; point 267 : coût réel).
+  function bilanVg() {
+    var B = ST.vgBilan; if (!B) return '';
+    var h = '<div class="atl-vg-bilan" id="atl-vg-bilan"><b>Dernière génération (' + esc(B.quoi) + ')</b> : ' + B.faites + ' vignette' + (B.faites > 1 ? 's' : '') + ' créée' + (B.faites > 1 ? 's' : '') + ' sur ' + B.total +
+      ' · coût réel ≈ ' + esc(A().fmtCoutVg(B.cout)) + ' (images réellement créées × prix en qualité basse ; les refus ne sont pas facturés)';
+    if (B.arret) h += '<div class="err">Arrêt : ' + esc(B.arret) + '.</div>';
+    if (B.refusees.length) h += '<div>Refusées par OpenAI (' + B.refusees.length + '), l’emoji reste à leur place : <ul>' + B.refusees.map(function (r) { return '<li><b>' + esc(r.nom) + '</b> : ' + esc(r.raison) + '</li>'; }).join('') + '</ul></div>';
+    if (B.echecs.length) h += '<div>En échec (' + B.echecs.length + ') : <ul>' + B.echecs.map(function (r) { return '<li><b>' + esc(r.nom) + '</b> : ' + esc(r.raison) + '</li>'; }).join('') + '</ul></div>';
+    return h + '</div>';
+  }
+  // Avant de lancer : coût estimé ; confirmation si on remplace des vignettes ou si l'estimation dépasse le plafond de 2 €.
+  function faireVignettes(liste, quoi, remplace) {
     var a = A(); if (ST.vgBusy) return;
-    var n = (liste || a.vignettesManquantes()).length; if (!n) return;
-    ST.vgBusy = 'création… 0 / ' + n; rendreDroite();
+    var l = liste || a.vignettesManquantes(), n = l.length; if (!n) return;
+    var est = a.vignetteCout(n), trop = est.eur > a.VG_PLAFOND_EUR;
+    var lancer = function () { genererVignettes(l, quoi || (n === 1 ? 'la vignette « ' + l[0][0] + ' »' : n + ' vignettes'), trop ? est.eur * 1.1 : a.VG_PLAFOND_EUR); };
+    if (!trop && !remplace) return lancer();
+    var txt = 'Créer ' + (quoi || n + ' vignettes') + ' (' + n + ' image' + (n > 1 ? 's' : '') + ', qualité basse) ? Coût estimé : ' + a.fmtCoutVg(est) + '.' +
+      (trop ? ' ATTENTION : c’est plus que le plafond de test de ' + a.fmtEur(a.VG_PLAFOND_EUR) + '.' : '') + (remplace ? ' ' + remplace : '');
+    if (window.TMDialogue && TMDialogue.confirmer) TMDialogue.confirmer(txt).then(function (ok) { if (ok) lancer(); });
+    else lancer();
+  }
+  function genererVignettes(liste, quoi, budgetEur) {
+    var a = A(), n = liste.length;
+    ST.vgBusy = 'création… 0 / ' + n; ST.vgBilan = null; rendreDroite();
     a.creerVignettes(function (k, t, e, st) {
-      ST.vgBusy = 'création… ' + k + ' / ' + t; if (e) status('Vignette « ' + (st ? st[0] : '') + ' » en échec : ' + (e.message || e), true);
+      ST.vgBusy = 'création… ' + k + ' / ' + t;
+      if (e) status('Vignette « ' + (st ? st[0] : '') + ' » : ' + (e.message || e) + '. Les autres continuent.', true);
       var box = st && document.querySelector('#atl-right [data-sty="' + st[2] + '"]');
       if (box && !e) { var vieux = box.querySelector('.vg-img, .vg-ph'), tmp = document.createElement('div'); tmp.innerHTML = a.vignetteHtml(st); if (vieux && tmp.firstChild) vieux.replaceWith(tmp.firstChild); }
       var sp = $('atl-vg-prog'); if (sp) sp.textContent = ST.vgBusy;
-    }, liste).then(function () { ST.vgBusy = ''; rendreDroite(); status('Vignettes prêtes. « Télécharger toutes les vignettes » pour me les donner.'); }, function (e) { ST.vgBusy = ''; rendreDroite(); status((e && e.message) || String(e), true); });
+    }, liste, { budgetEur: budgetEur }).then(function (B) {
+      B.quoi = quoi; ST.vgBilan = B; ST.vgBusy = ''; rendreDroite();
+      var pb = B.refusees.length + B.echecs.length;
+      status(B.faites + ' vignette' + (B.faites > 1 ? 's' : '') + ' créée' + (B.faites > 1 ? 's' : '') + ', coût réel ≈ ' + a.fmtCoutVg(B.cout) + '.' + (pb ? ' ' + pb + ' sans image (voir la liste sous les boutons).' : '') + (B.arret ? ' Arrêt : ' + B.arret + '.' : ''), !!(B.arret || pb));
+      var bi = $('atl-vg-bilan'); if (bi && bi.scrollIntoView) bi.scrollIntoView({ block: 'nearest' });
+    }, function (e) { ST.vgBusy = ''; rendreDroite(); status((e && e.message) || String(e), true); });
   }
   // Mode logo : versions, discussion avec le graphiste et demandes rapides cumulables (inchangé).
   function nbRet() { return Object.keys(ST.ret).filter(function (k) { return ST.ret[k]; }).length + (ST.free.trim() ? 1 : 0); }
