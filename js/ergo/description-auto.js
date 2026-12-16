@@ -1003,6 +1003,7 @@ function mergePerSentences(text) {
   });
   return out.map(function (o) { return o.txt; }).join(". ") + ".";
 }
+var PAPILLON_RULE = "Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur";
 E.generateDescription = function () {
   var rows = topRows(), parts = reqSentence() || [];
   // Lot B, point 60 : corporation : « Vous commencez avec 42 M€ et une production d’énergie de 1 », puis le reste.
@@ -1011,6 +1012,17 @@ E.generateDescription = function () {
     if (sp.have.length) parts.push("Vous commencez avec " + joinEt(sp.have));
     parts = parts.concat(bodyClauses(rows, sp.used));
   } else parts = parts.concat(bodyClauses(rows));
+  // Point 197 : tuile spéciale avec Fond jaune : « Elle offre un bonus d’adjacence de … », juste après « Placez … » (sans doublon).
+  if (typeof fondJaunePhrase === "function") {
+    var adjs = [];
+    ids().map(L).forEach(function (l) { if (l && !l._inReq && !l._inVP) { var ph = fondJaunePhrase(l, motRes); if (ph && adjs.indexOf(ph) < 0) adjs.push(ph); } });
+    if (adjs.length) {
+      var at = -1; parts.forEach(function (p0, k) { if (at < 0 && /[Pp]lacez/.test(p0)) at = k; });
+      if (at < 0) parts = parts.concat(adjs); else parts = parts.slice(0, at + 1).concat(adjs, parts.slice(at + 1));
+    }
+  }
+  // Point 200 : Effet papillon posé sur la carte : sa règle s'écrit toute seule.
+  if (ids().some(function (id) { var l = L(id); return l && l.type === "block" && cat(l) === "misc" && src(l) === "effet_papillon"; })) parts.push(PAPILLON_RULE);
   var vs = vpSentence(); if (vs) parts.push(vs);
   // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
   if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);

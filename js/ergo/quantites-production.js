@@ -1084,6 +1084,14 @@ E.toggleSm = function (id, what) {
   E.refreshTexts(); fixDescription();
   drawProject(); saveToHistory();
 };
+// Point 197 : Fond jaune mis / retiré. Coupé, le bonus d'adjacence disparaît avec lui (le choix de bonus est oublié).
+E.setFondJaune = function (id, on) {
+  var l = L(id); if (!l) return; ensureSm(l);
+  if (on) l._sm.fj = true; else { delete l._sm.fj; delete l._sm.fjb; }
+  reflow(l); if (!boxOf(l) && !l._inReq && topRowOf(l)) E.layoutTopRows();
+  E.refreshTexts(); fixDescription();
+  drawProject(); saveToHistory();
+};
 // Réglage d'une option de l'icône (symbole, coût minimal, payable avec, valeur X).
 E.setSm = function (id, key, val) {
   var l = L(id); if (!l) return;
@@ -1163,6 +1171,7 @@ function stepperEl() {
   return el;
 }
 // Bonhomme « autre joueur » : blanc sur fond gris (inactif), rouge quand il est actif (point 81, 14 décembre).
+var SVG_FJ = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0.5l6.2 3.6v7.2L7 14.9 0.8 11.3V4.1z" fill="#ffe500" stroke="#b08c00" stroke-width="1"/></svg>';   // point 197
 var SVG_PLAYER = '<svg viewBox="0 0 14 16" aria-hidden="true"><circle cx="7" cy="4" r="3.3"/><path d="M1 16c0-4.2 2.7-7 6-7s6 2.8 6 7z"/></svg>';
 var SUB_TAGS = ["building", "space", "science", "power", "earth", "jovian", "venus", "plant", "microbe", "animal", "city", "event", "mars", "moon", "wild"];
 var SUB_OTHER = [["event", "Carte Événement"], ["blue", "Carte bleue"], ["req", "Carte avec un prérequis"], ["notag", "Carte sans badge"], ["floater", "Carte avec une ressource flotteur"], ["multitag", "Badge différent"]];
@@ -1232,6 +1241,16 @@ E.updateStepper = function () {
     // Fond rouge « autre joueur » partout où l'icône peut l'avoir : corps, boîte, après un « / », case de prérequis (points 25 et 27).
     var obgTitle = l._inReq ? "En jeu : compte les éléments de tous les joueurs (fond rouge)" : cat(l) === "tags" ? "Badges en jeu / des adversaires (fond rouge)" : src(l) === "card" ? "Tous vos adversaires (fond rouge)" : "Autre joueur (fond rouge)";
     if (canSmart(l) && !gpReq && !vpReq && blockList[l.iNum] && blockList[l.iNum].otherbg) btn(SVG_PLAYER, obgTitle, function () { E.toggleSm(id, "obg"); }, l.obg, true);
+    // Point 197 : « Fond jaune » d'une tuile spéciale (forme jaune officielle + bonus d'adjacence posé dessous, à cheval).
+    if (canSmart(l) && typeof isTuileSpeciale === "function" && isTuileSpeciale(l) && !inBoxOrReq && !l._inVP) {
+      var fjOn = !!(l._sm && l._sm.fj);
+      btn(SVG_FJ, fjOn ? "Fond jaune (retirer la forme jaune et le bonus d’adjacence)" : "Fond jaune : forme jaune et bonus d’adjacence sous la tuile", function () { E.setFondJaune(id, !fjOn); }, fjOn, true);
+      if (fjOn) {
+        var fjDef = blockList[l.iNum].adj || "-", fjCur = fondJauneSpec(l) || "-", fjOpts = FJ_CHOIX.slice();
+        [fjDef, fjCur].forEach(function (v) { if (!fjOpts.some(function (o) { return o[0] === v; })) fjOpts.unshift([v, v]); });
+        sel(fjOpts.map(function (o) { return [o[0], "Bonus : " + o[1] + (o[0] === fjDef ? " (officiel)" : "")]; }), fjCur, "Bonus d’adjacence posé sous la tuile", function (v) { E.setSm(id, "fjb", v === fjDef ? "" : v); });
+      }
+    }
     // M€ « payable avec » (point 26)
     if (k === "mc" && !inBoxOrReq) sel([["", "payable avec…"], ["steel", "(acier)"], ["titanium", "(titane)"], ["both", "(acier et titane)"]], (l._sm && l._sm.pay) || "", "Payable avec de l’acier et / ou du titane", function (v) { E.setSm(id, "pay", v); });
     // Symbole sur l'icône (points 29 et 30) : cartes (badge, carte bleue…, coût minimal) et tuiles Cité (badge Espace).

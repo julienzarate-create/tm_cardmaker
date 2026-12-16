@@ -877,6 +877,13 @@
    ],
    [
     "misc",
+    "a#image:misc/effet_papillon.sb-icon",
+    "Effet papillon",
+    "",
+    ""
+   ],
+   [
+    "misc",
     "a#sb-effect-btn.sb-icon",
     "Boîte effet",
     "Boîte effet : fond gris dégradé des cartes à effet",
@@ -983,14 +990,14 @@
    [
     "tiles",
     "a#image:tiles/special.sb-icon",
-    "Spéciale +19",
+    "Spéciale +25",
     "",
     ""
    ],
    [
     "tiles",
     "span#sbsub-special_tiles.sb-sub-btn",
-    "+19",
+    "+25",
     "Tuiles spéciales",
     ""
    ],
@@ -1067,7 +1074,7 @@
    [
     "sbfolder-special_tiles",
     "a#image:tiles/sp_crater.sb-icon",
-    "Cratère",
+    "Astéroïde métallique",
     "",
     ""
    ],
@@ -1138,6 +1145,48 @@
     "sbfolder-special_tiles",
     "a#image:tiles/sp_dust_storm.sb-icon",
     "Tempête",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_deimos_down.sb-icon",
+    "Destruction de Deimos",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_giant_dome.sb-icon",
+    "Dôme géant",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_invak.sb-icon",
+    "Cité d’Invak",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mars_wonders.sb-icon",
+    "Merveilles naturelles de Mars",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_floater_office.sb-icon",
+    "Bureau du projet de flotteurs",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_great_dam.sb-icon",
+    "Grand barrage",
     "",
     ""
    ],
@@ -1550,21 +1599,21 @@
    [
     "custom_assets",
     "a#image:custom_assets/cube_bleu.sb-icon",
-    "Cube Bleu+2",
+    "Cube Bleu+4",
     "",
     ""
    ],
    [
     "custom_assets",
     "span#sbsub-cubes.sb-sub-btn",
-    "+2",
+    "+4",
     "Cubes",
     ""
    ],
    [
     "custom_assets",
     "div#sbfolder-cubes.sb-folder",
-    "CubesCube RougeCube Argent",
+    "CubesCube RougeCube ArgentCube BronzeCube Or",
     "",
     "caché"
    ],
@@ -1586,6 +1635,20 @@
     "sbfolder-cubes",
     "a#image:custom_assets/cube_argent.sb-icon",
     "Cube Argent",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_bronze.sb-icon",
+    "Cube Bronze",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-cubes",
+    "a#image:custom_assets/cube_or.sb-icon",
+    "Cube Or",
     "",
     ""
    ],
@@ -2277,6 +2340,7 @@
    "Premier joueur",
    "Coche",
    "Coche cerclée",
+   "Effet papillon",
    "Boîte effet",
    "TUILES",
    "▼",
@@ -2290,7 +2354,7 @@
    "Forêt",
    "Océan",
    "Spéciale",
-   "+19",
+   "+25",
    "Cité ou spéciale",
    "Tuile ?",
    "PARAMÈTRES GLOBAUX",

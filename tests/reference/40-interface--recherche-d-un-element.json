@@ -53,7 +53,9 @@
    "cube": [
     "custom_assets/cube_bleu = Cube Bleu",
     "custom_assets/cube_rouge = Cube Rouge",
-    "custom_assets/cube_argent = Cube Argent"
+    "custom_assets/cube_argent = Cube Argent",
+    "custom_assets/cube_bronze = Cube Bronze",
+    "custom_assets/cube_or = Cube Or"
    ],
    "m€": [
     "misc/megacredit = M€"

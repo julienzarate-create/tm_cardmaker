@@ -28,6 +28,8 @@
 //   defW, defH      taille de départ (sinon : taille standard de la rubrique)
 //   extPos          place fixe d'une icône d'extension ; ca… : réglages des assets perso
 //   seul            1 = élément sans quantité (pas de ◀ n ▶), mais lu par la description (pastille « Projets standards »)
+//   adj             tuile spéciale : bonus d’adjacence fixe posé sous la tuile avec « Fond jaune » (point 197).
+//                   "plant", "heat*2" (2 icônes), "megacredit:2" (M€ chiffré), "plant+microbe" (et), "steel/titanium" (ou)
 //   coin            1 = ressource qui peut porter un badge en coin (Jovien, Vénus), bouton ◉ de sa barre (session 4, point 117)
 //
 // L'ordre des fiches est l'ordre des boutons dans chaque rubrique de la barre de gauche.
@@ -139,27 +141,34 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"trade", fr:"Commerce", ia:"commerce (vaisseau de commerce : commercer avec une colonie)", bareme:"free_trade", otherbg:"tiles_colony_otherbg", folder:"colonies"},
   {putUnder:"tiles", src:"other_player_background", text:"tiles_otherbg", hidden:true},
   {putUnder:"tiles", src:"colony_trade_bg", text:"tiles_colony_otherbg", hidden:true},
-  {putUnder:"tiles", src:"special_antenna", fr:"Antenne", ia:"tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)", bareme:"special_tile", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"special_antenna", adj:"plant+microbe", fr:"Antenne", ia:"tuile spéciale brune avec une antenne/tour émettrice (ondes en arcs)", bareme:"special_tile", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"mars_space", fr:"Case de Mars", ia:"case de Mars vide (hexagone au contour noir épais, intérieur transparent)", otherbg:"tiles_otherbg", folder:"mars_spaces"},
   {putUnder:"tiles", src:"mars_space_group3", fr:"Groupe de 3 cases", ia:"groupe de 3 cases de Mars en nid d’abeille (contours noirs)", folder:"mars_spaces", defW:230, defH:206},
-  {putUnder:"tiles", src:"sp_bio_fertilizer", fr:"Usine de bio-engrais", ia:"tuile spéciale brune : pousse de plante dans la terre (Bio-Fertilizer Facility)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_capital", fr:"Capitale", ia:"tuile spéciale blanche : ville sous un dôme (Capitale)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_commercial_district", fr:"Quartier commercial", ia:"tuile spéciale brune : symbole € (Quartier commercial)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_ecological_zone", fr:"Zone écologique", ia:"tuile spéciale brune : patte d’animal avec halo vert (Zone écologique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_industrial_center", fr:"Centre industriel", ia:"tuile spéciale brune : usine avec cheminée (Centre industriel)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_lava_flows", fr:"Fleuves de lave", ia:"tuile spéciale brune : volcan (Fleuves de lave)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_natural_preserve", fr:"Préservation de la nature", ia:"tuile spéciale brune : symbole de Mars ♂ (Préservation de la nature)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_crater", fr:"Cratère", ia:"tuile spéciale brune : météorite qui tombe (Cratère)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_mining_area", fr:"Carrière", ia:"tuile spéciale brune : pelle et pioche croisées (Carrière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_mohole_area", fr:"Zone de Mohole", ia:"tuile spéciale brune : flèche qui sort d’un trou vers un nuage (Zone de Mohole)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_nuclear_zone", fr:"Zone nucléaire", ia:"tuile spéciale rouge : symbole radioactif (Zone nucléaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_ocean_farm", fr:"Ferme océanique", ia:"tuile spéciale bleue : algue blanche (Ferme océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_ocean_sanctuary", fr:"Sanctuaire océanique", ia:"tuile spéciale bleue : queue de baleine sur des vagues (Sanctuaire océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_bio_fertilizer", adj:"plant+microbe", fr:"Usine de bio-engrais", ia:"tuile spéciale brune : pousse de plante dans la terre (Bio-Fertilizer Facility)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_capital", adj:"megacredit:2", fr:"Capitale", ia:"tuile spéciale blanche : ville sous un dôme (Capitale)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_commercial_district", adj:"megacredit:2", fr:"Quartier commercial", ia:"tuile spéciale brune : symbole € (Quartier commercial)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ecological_zone", adj:"animal", fr:"Zone écologique", ia:"tuile spéciale brune : patte d’animal avec halo vert (Zone écologique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_industrial_center", adj:"steel", fr:"Centre industriel", ia:"tuile spéciale brune : usine avec cheminée (Centre industriel)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_lava_flows", adj:"heat*2", fr:"Fleuves de lave", ia:"tuile spéciale brune : volcan (Fleuves de lave)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_natural_preserve", adj:"megacredit:1", fr:"Préservation de la nature", ia:"tuile spéciale brune : symbole de Mars ♂ (Préservation de la nature)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_crater", adj:"titanium", fr:"Astéroïde métallique", ia:"tuile spéciale brune : astéroïde qui tombe, traînées et couronne de rayons (Astéroïde métallique, ancien nom sur le site : Cratère)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_mining_area", adj:"steel/titanium", fr:"Carrière", ia:"tuile spéciale brune : pelle et pioche croisées (Carrière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_mohole_area", adj:"heat*2", fr:"Zone de Mohole", ia:"tuile spéciale brune : flèche qui sort d’un trou vers un nuage (Zone de Mohole)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_nuclear_zone", adj:"megacredit:-2", fr:"Zone nucléaire", ia:"tuile spéciale rouge : symbole radioactif (Zone nucléaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ocean_farm", adj:"plant", fr:"Ferme océanique", ia:"tuile spéciale bleue : algue blanche (Ferme océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ocean_sanctuary", adj:"animal", fr:"Sanctuaire océanique", ia:"tuile spéciale bleue : queue de baleine sur des vagues (Sanctuaire océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_oceanic_city", fr:"Cité océanique", ia:"tuile spéciale bleue : ville blanche sous dôme (Cité océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_solar_farm", fr:"Ferme solaire", ia:"tuile spéciale brune : soleil avec un éclair (Ferme solaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
-  {putUnder:"tiles", src:"sp_restricted_area", fr:"Zone interdite", ia:"tuile spéciale brune : panneau sens interdit (Zone interdite)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_solar_farm", adj:"power*2", fr:"Ferme solaire", ia:"tuile spéciale brune : soleil avec un éclair (Ferme solaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_restricted_area", adj:"card", fr:"Zone interdite", ia:"tuile spéciale brune : panneau sens interdit (Zone interdite)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_erosion", fr:"Érosion", ia:"tuile danger rouge : falaise qui s’effrite (Érosion)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_dust_storm", fr:"Tempête", ia:"tuile danger rouge : nuage et tourbillons de vent (Tempête de poussière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Point 199 (16 décembre) : nouvelles tuiles spéciales relevées sur les cartes Arès (bonus d'adjacence fixe dans « adj »).
+  {putUnder:"tiles", src:"sp_deimos_down", adj:"asteroid+steel", fr:"Destruction de Deimos", ia:"tuile spéciale brune : disque sombre avec 8 rayons clairs (Destruction de Deimos)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_giant_dome", adj:"microbe", fr:"Dôme géant", ia:"tuile spéciale brune : dôme géodésique en triangles (Dôme géant)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_invak", adj:"plant", fr:"Cité d’Invak", ia:"tuile spéciale VERTE : ville sous un dôme (Cité d’Invak)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_mars_wonders", adj:"data", fr:"Merveilles naturelles de Mars", ia:"tuile spéciale brune : mesa / canyon rocheux avec un petit soleil (Merveilles naturelles de Mars)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_floater_office", adj:"floater", fr:"Bureau du projet de flotteurs", ia:"tuile spéciale brune : deux dirigeables (Bureau du projet de flotteurs)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_great_dam", adj:"power*2", fr:"Grand barrage", ia:"tuile spéciale brune : vagues contre un barrage (Grand barrage)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"colony_tile", fr:"Tuile colonie", ia:"tuile colonie du plateau Colonies (capsule bleu foncé arrondie avec une planète), différente du marqueur colonie triangulaire", bareme:"colony", folder:"colonies", defW:168, defH:84},
   {putUnder:"tiles", src:"colony_plus1", fr:"Colonie +1", bareme:"colony_track", ia:"tuile colonie (capsule bleu foncé) avec un carré blanc « +1 » au centre : faire progresser toutes les tuiles colonie", folder:"colonies", defW:168, defH:84},
   {putUnder:"tiles", src:"merchant_fleet", fr:"Flotte marchande", bareme:"trade_fleet", ia:"flèche blanche épaisse vers le haut au contour noir (flotte de commerce supplémentaire, extension Colonies)", folder:"colonies", defW:93, defH:92},
@@ -215,6 +224,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"first_player", fr:"Premier joueur", ia:"onglet gris « 1er » (premier joueur)", defW:90, defH:60},
   {putUnder:"misc", src:"checkmark", fr:"Coche", ia:"coche noire « ✓ »", defW:70, defH:56},
   {putUnder:"misc", src:"circle_checkmark", fr:"Coche cerclée", ia:"coche bleue dans un cercle bleu", defW:64, defH:64},
+  {putUnder:"misc", src:"effet_papillon", fr:"Effet papillon", ia:"bande orange de prérequis avec des tuiles Danger (flèches circulaires, plaques argentées) suivie de « : ±1 » (Effet papillon : déplacer chaque marqueur Danger d’un palier)", defW:680, defH:118},   // point 200
   {putUnder:"misc", src:"req_diagonal", text:"req_diagonal", hidden:true},
 
   // ---------- ENCADRÉS DE PRÉREQUIS ----------
@@ -254,6 +264,8 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"card_border", text:"Card Border", caFullCanvas:true},
   {putUnder:"custom_assets", src:"cercle_rouge_100pct", text:"Cercle Rouge", caW:92, caH:92},
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube Argent", caW:100, caH:100, folder:"cubes"},
+  {putUnder:"custom_assets", src:"cube_bronze", text:"Cube Bronze", caW:100, caH:95, folder:"cubes"},   // point 201
+  {putUnder:"custom_assets", src:"cube_or", text:"Cube Or", caW:100, caH:95, folder:"cubes"},
 
   // ---------- ICÔNES D’EXTENSION ----------
   // Point 97 (14 décembre) : toujours visibles = les principales ; tout le reste derrière le bouton « Autres extensions ».

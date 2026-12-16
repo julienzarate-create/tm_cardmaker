@@ -152,6 +152,7 @@
    "button « − » (Perte : la ressource est retirée (signe moins))",
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",
+   "button «  » (Fond jaune : forme jaune et bonus d’adjacence sous la tuile)",
    "button « ⬡⬡ » (Collée à la tuile de gauche (adjacente))",
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ]

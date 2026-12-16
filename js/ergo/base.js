@@ -152,6 +152,9 @@ function rectOf(layer) {
   if (layer.type === "line") return { x: layer.x, y: layer.y - 2, w: layer.len, h: 4 };
   var x = Number(layer.x) || 0, y = Number(layer.y) || 0, w = Number(layer.width) || 0, h = Number(layer.height) || 0;
   if (layer.obg) { var o = Number(layer.obgSize) || 6; x -= o; y -= o; w += 2 * o; h += 2 * o; }
+  // Point 197 : le Fond jaune et le bonus d'adjacence sous une tuile spéciale font partie de sa place (texte, rangées).
+  var fj = typeof fondJauneBox === "function" ? fondJauneBox(layer) : null;
+  if (fj) { var x2 = Math.max(x + w, fj.x + fj.w), y2 = Math.max(y + h, fj.y + fj.h); x = Math.min(x, fj.x); y = Math.min(y, fj.y); w = x2 - x; h = y2 - y; }
   return { x: x, y: y, w: w, h: h };
 }
 function inter(a, b, m) { m = m || 0; return a && b && a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m; }

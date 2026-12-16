@@ -7825,6 +7825,730 @@
     "prerequisTexte": null
    }
   },
+  "misc/effet_papillon": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": -55,
+     "y": 234
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [
+     "(Action : Piochez 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": 225,
+     "y": 234
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [
+     "(Action : Dépensez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -1,
+      "keys": [],
+      "kind": "action",
+      "label": "action : 1 M€ → ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 125,
+     "_ay": 733,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 125,
+     "y": 733
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 125,
+     "_ay": 771,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 125,
+     "y": 771
+    },
+    "description": "(Gagnez 1 acier. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 2,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 87,
+     "_ay": 780,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 87,
+     "y": 780
+    },
+    "description": "(Placez une tuile Cité. Gagnez 1 plante. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 17.45625,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 125,
+     "_ay": 679,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 125,
+     "y": 679
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": -4,
+     "y": 234
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [
+     "(Effet : Gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 4,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": 186,
+     "y": 234
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 0,
+      "keys": [],
+      "kind": "effect",
+      "label": "effet : ",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 125,
+     "_ay": 679,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 125,
+     "y": 679
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": false,
+     "_defH": 100,
+     "_defW": 578,
+     "_hz": "body",
+     "_hzo": 10,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 274,
+     "y": 521
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 125,
+     "_ay": 679,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 125,
+     "y": 679
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ax": 116,
+     "_ay": 886,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": 116,
+     "y": 886
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "vp",
+       1,
+       "1 PV"
+      ],
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 5,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": -61,
+     "y": 63
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": -86,
+     "y": 63
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ax": 72,
+     "_ay": 819,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": 72,
+     "y": 819
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ax": 55,
+     "_ay": 578,
+     "height": 118,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 680,
+     "x": 55,
+     "y": 578
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_auto": true,
+     "_ax": 125,
+     "_ay": 679,
+     "_defH": 100,
+     "_defW": 578,
+     "height": 100,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 578,
+     "x": 125,
+     "y": 679
+    },
+    "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "other",
+       0,
+       "1 effet_papillon"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
   "misc/equals": {
    "actionCout": {
     "badges": [],
