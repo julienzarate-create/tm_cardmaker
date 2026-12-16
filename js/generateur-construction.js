@@ -30,7 +30,11 @@ function decorate(id, t) {
   else setN(id, t.n);
   if (t.obg && l.type === 'block' && blockList[l.iNum] && blockList[l.iNum].otherbg && !l.obg) E().toggleSm(id, 'obg');
   if (t.marker && exists(id)) E().setSubs(id, [t.marker]);
-  if (t.yob && exists(id) && typeof supportsYellowOutline === 'function') { /* option du calque, gardée telle quelle */ }
+  // Point 197 : tuile spéciale entourée de jaune = Fond jaune ; les ressources entourées de jaune juste après = son bonus d'adjacence.
+  if (t.yob && exists(id) && typeof isTuileSpeciale === 'function' && isTuileSpeciale(aLayers[id])) {
+    E().setFondJaune(id, true);
+    if (t.adj && t.adj.length) E().setSm(id, 'fjb', t.adj.join('+'));
+  }
 }
 // Une ligne d'icônes de la fiche -> suite de jetons : icône (avec son nombre, son signe, son badge en coin) ou symbole.
 // Deux icônes identiques à la suite deviennent une seule icône avec le compteur 2 (comme dans l'éditeur).
@@ -49,7 +53,13 @@ function tokens(items) {
     }
     if (it.type !== 'icon' || !it.icon) return;
     if (it.icon === 'misc/red_cross') return;
-    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', prod: !!it.production };
+    var t = { k: 'icon', key: it.icon, n: 1, x: '', sign: sign, obg: !!it.otherPlayer, marker: it.marker || '', prod: !!it.production, yob: !!it.yellowOutline };
+    // Point 197 : bonus d'adjacence (ressource ou M€ entourés de jaune) collé à une tuile spéciale entourée de jaune.
+    var pt = out[out.length - 1], ptN = pt && pt.k === 'icon' ? Catalogue.numero(pt.key) : -1;
+    if (t.yob && !t.prod && ptN >= 0 && pt.yob && (blockList[ptN].folder === 'special_tiles' || blockList[ptN].folderOwner === 'special_tiles') && /^(resources|misc\/megacredit)/.test(it.icon)) {
+      var rk = it.icon === 'misc/megacredit' ? 'megacredit:' + (parseInt(it.value, 10) || 1) : it.icon.replace('resources/', '');
+      (pt.adj = pt.adj || []).push(rk); num = null; sign = ''; return;
+    }
     var v2 = String(it.value || '').trim();
     if (/^[+-]?\d+$/.test(v2)) { t.n = Math.abs(parseInt(v2, 10)) || 1; if (v2.charAt(0) === '-') t.sign = '-'; }
     else if (/x/i.test(v2)) t.x = 'X';

@@ -219,6 +219,19 @@ const S = [
     }
     return out;
   } },
+  // Points 197 et 200 (16 décembre) : « Fond jaune » de tuiles spéciales (bonus officiel, bonus changé, malus de la Zone nucléaire,
+  // Fond jaune coupé = bonus retiré) et Effet papillon avec sa règle écrite toute seule.
+  { nom: 'fond-jaune-bonus-adjacence-effet-papillon', page: async () => {
+    await T.demarrer('green_normal');
+    const c = T.clic('tiles/sp_capital'); TMErgo.setFondJaune(c, true);
+    T.deselectionner(); const m = T.clic('tiles/sp_mining_area'); TMErgo.setFondJaune(m, true);
+    T.deselectionner(); const g = T.clic('tiles/sp_great_dam'); TMErgo.setFondJaune(g, true); TMErgo.setSm(g, 'fjb', 'plant+microbe');
+    T.deselectionner(); const n = T.clic('tiles/sp_nuclear_zone'); TMErgo.setFondJaune(n, true);
+    T.deselectionner(); const o = T.clic('tiles/sp_oceanic_city'); TMErgo.setFondJaune(o, true); TMErgo.setFondJaune(o, false);
+    T.deselectionner(); T.clic('misc/effet_papillon');
+    T.deselectionner();
+    return T.etat();
+  } },
   { nom: 'contour-jaune-fond-adversaire-reglages-du-panneau', page: async () => {
     await T.demarrer('green_normal');
     const t = T.clic('tiles/special'); T.selectionner(t);

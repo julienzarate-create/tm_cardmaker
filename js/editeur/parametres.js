@@ -290,6 +290,8 @@ function supportsYellowOutline(layer) {
   if (!layer || layer.type !== "block" || !blockList[layer.iNum]) return false;
   var b = blockList[layer.iNum];
   if (b.hidden) return false;
+  // Point 197 : sur une tuile spéciale, « Fond jaune » (petit menu) remplace « Contour jaune » ; un ancien projet qui l'a coché le garde.
+  if (b.putUnder === "tiles" && isTuileSpeciale(layer) && !layer.yob) return false;
   if (b.putUnder === "tiles") return b.src !== "colony" && b.src !== "trade";
   return b.putUnder === "resources" || (b.putUnder === "misc" && b.src === "megacredit");
 }
@@ -328,6 +330,118 @@ function drawYellowOutline(ctx, layer) {
     ctx.strokeRect(layer.x - o, layer.y - o, layer.width + sz, layer.height + sz);
   }
   ctx.restore();
+}
+
+// ---------- Fond jaune des tuiles spéciales (point 197, 16 décembre) ----------
+// Bouton « Fond jaune » du petit menu de la tuile : la forme jaune officielle entoure la tuile ET son bonus d'adjacence,
+// posé dessous, à cheval sur la pointe basse (comme sur les cartes Arès). Le bonus est lié au Fond jaune : coupé, il disparaît.
+// Bonus fixe de chaque tuile : champ « adj » de sa fiche dans js/catalogue.js ; l'utilisateur peut le changer (layer._sm.fjb,
+// "-" = aucun bonus). Remplace l'ancien « Contour jaune » sur ces tuiles (un ancien projet avec yob reste ouvrable et dessiné).
+var FJ_IMG = { megacredit: "misc/megacredit" };
+// Bonus proposés dans le petit menu (valeur, libellé).
+var FJ_CHOIX = [["-", "aucun"], ["steel", "1 acier"], ["titanium", "1 titane"], ["steel/titanium", "1 acier ou 1 titane"], ["plant", "1 plante"],
+  ["microbe", "1 microbe"], ["animal", "1 animal"], ["plant+microbe", "1 plante et 1 microbe"], ["heat*2", "2 chaleurs"], ["power", "1 énergie"],
+  ["power*2", "2 énergies"], ["heat", "1 chaleur"], ["megacredit:1", "1 M€"], ["megacredit:2", "2 M€"], ["card", "1 carte"], ["floater", "1 flotteur"],
+  ["data", "1 donnée"], ["asteroid", "1 astéroïde"], ["asteroid+steel", "1 astéroïde et 1 acier"], ["megacredit:-2", "malus −2 M€ (fond rouge)"]];
+function isTuileSpeciale(layer) {
+  if (!layer || layer.type !== "block" || !blockList[layer.iNum]) return false;
+  var b = blockList[layer.iNum];
+  return b.putUnder === "tiles" && !b.hidden && (b.folder === "special_tiles" || b.folderOwner === "special_tiles");
+}
+function fondJauneActif(layer) { return !!(isTuileSpeciale(layer) && layer._sm && layer._sm.fj); }
+function fondJauneSpec(layer) {
+  var sm = layer._sm || {};
+  if (typeof sm.fjb === "string" && sm.fjb) return sm.fjb === "-" ? "" : sm.fjb;
+  return blockList[layer.iNum].adj || "";
+}
+// "plant+microbe" -> [{res:"plant"}, {res:"microbe", sep:"+"}] ; "heat*2" -> 2 icônes ; "megacredit:2" -> M€ chiffré.
+function parseAdj(spec) {
+  var out = [];
+  String(spec || "").split(/(?=[+\/])/).forEach(function (part) {
+    var sep = part.charAt(0) === "+" || part.charAt(0) === "/" ? part.charAt(0) : "";
+    var t = sep ? part.slice(1) : part; if (!t) return;
+    var m = /^([a-z_]+)(?:\*(\d+))?(?::(-?\d+))?$/.exec(t); if (!m) return;
+    out.push({ res: m[1], rep: m[2] ? Number(m[2]) : 1, mc: m[3] !== undefined ? Number(m[3]) : null, sep: sep });
+  });
+  return out;
+}
+function fondJauneImg(res) {
+  var n = Catalogue.numero(FJ_IMG[res] || ("resources/" + res)); if (n < 0) return null;
+  var b = blockList[n]; if (!b.obj) fetchBlock(n);
+  return b.obj && b.obj.complete && b.obj.naturalWidth ? b.obj : null;
+}
+// Géométrie : hexagone jaune élargi autour de la tuile + cadre autour des icônes de bonus, à cheval sur la pointe basse.
+function fondJauneGeom(layer) {
+  var w = Number(layer.width) || 0, h = Number(layer.height) || 0, x = Number(layer.x) || 0, y = Number(layer.y) || 0;
+  if (!(w > 0 && h > 0)) return null;
+  var b = w * 0.085, cx = x + w / 2, cy = y + h / 2;
+  var hex = { cx: cx, cy: cy, a: w / 2 + b, r: h / 2 + b * 1.1547 };
+  var items = parseAdj(fondJauneSpec(layer)), icons = [], slashes = [], n = 0, rouge = false;
+  items.forEach(function (it) { n += it.rep; if (it.mc !== null && it.mc < 0) rouge = true; });
+  var s = n > 2 ? w * 0.34 : w * 0.40, gap = s * 0.04, sl = s * 0.42, tw = 0;
+  items.forEach(function (it, k) { if (k && it.sep === "/") tw += sl; else if (k) tw += gap; tw += it.rep * s + (it.rep - 1) * gap; });
+  var x0 = cx - tw / 2, yi = y + h * 0.86, cur = x0;
+  items.forEach(function (it, k) {
+    if (k && it.sep === "/") { slashes.push({ x: cur, y: yi, w: sl, s: s }); cur += sl; } else if (k) cur += gap;
+    for (var r = 0; r < it.rep; r++) { icons.push({ res: it.res, mc: it.mc, x: cur, y: yi, s: s }); cur += s + (r < it.rep - 1 ? gap : 0); }
+  });
+  var fb = b * 0.75, frame = icons.length ? { x: x0 - fb, y: yi - fb, w: tw + 2 * fb, h: s + 2 * fb } : null;
+  var bx = { x: cx - hex.a, y: cy - hex.r, w: 2 * hex.a, h: 2 * hex.r };
+  if (frame) { var x2 = Math.max(bx.x + bx.w, frame.x + frame.w), y2 = Math.max(bx.y + bx.h, frame.y + frame.h); bx.x = Math.min(bx.x, frame.x); bx.y = Math.min(bx.y, frame.y); bx.w = x2 - bx.x; bx.h = y2 - bx.y; }
+  return { b: b, hex: hex, icons: icons, slashes: slashes, frame: frame, box: bx, rouge: rouge };
+}
+function fondJauneBox(layer) { if (!fondJauneActif(layer)) return null; var g = fondJauneGeom(layer); return g ? g.box : null; }
+function fjPath(ctx, g, grow) {
+  var hx = g.hex, a = hx.a + grow, r = hx.r + grow * 1.1547;
+  ctx.moveTo(hx.cx, hx.cy - r); ctx.lineTo(hx.cx + a, hx.cy - r / 2); ctx.lineTo(hx.cx + a, hx.cy + r / 2);
+  ctx.lineTo(hx.cx, hx.cy + r); ctx.lineTo(hx.cx - a, hx.cy + r / 2); ctx.lineTo(hx.cx - a, hx.cy - r / 2); ctx.closePath();
+  if (g.frame) { var f = g.frame; ctx.rect(f.x - grow, f.y - grow, f.w + 2 * grow, f.h + 2 * grow); }
+}
+// Sous la tuile : la forme jaune (rouge pour un malus, Zone nucléaire), avec un fin bord plus foncé.
+function drawFondJaune(ctx, layer) {
+  var g = fondJauneGeom(layer); if (!g) return;
+  var o = Math.max(1, g.b * 0.12);
+  ctx.save();
+  ctx.beginPath(); fjPath(ctx, g, o); ctx.fillStyle = g.rouge ? "#7a0b0b" : "#c9a200"; ctx.fill("nonzero");
+  ctx.beginPath(); fjPath(ctx, g, 0); ctx.fillStyle = g.rouge ? "#e3201b" : "#ffe500"; ctx.fill("nonzero");
+  ctx.restore();
+}
+// Par-dessus la tuile : les icônes du bonus (M€ chiffré, « / » entre deux choix).
+function drawFondJauneBonus(ctx, layer) {
+  var g = fondJauneGeom(layer); if (!g || !g.icons.length) return;
+  ctx.save();
+  g.icons.forEach(function (ic) {
+    var img = fondJauneImg(ic.res);
+    if (img) ctx.drawImage(img, ic.x, ic.y, ic.s, ic.s);
+    if (ic.mc !== null) {
+      var txt = ic.mc < 0 ? "−" + Math.abs(ic.mc) : String(ic.mc), fs = ic.s * (txt.length > 2 ? 0.46 : txt.length > 1 ? 0.5 : 0.62);
+      ctx.font = "normal normal " + Math.round(fs) + "px Prototype"; ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(txt, ic.x + ic.s / 2, ic.y + ic.s / 2 + fs * 0.06);
+    }
+  });
+  g.slashes.forEach(function (sl) {
+    ctx.strokeStyle = "#000"; ctx.lineWidth = Math.max(2, sl.s * 0.07); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(sl.x + sl.w * 0.72, sl.y + sl.s * 0.18); ctx.lineTo(sl.x + sl.w * 0.28, sl.y + sl.s * 0.82); ctx.stroke();
+  });
+  ctx.restore();
+}
+// Phrase de la description automatique : « Elle offre un bonus d’adjacence de 1 plante et 1 microbe. »
+function fondJaunePhrase(layer, motRes) {
+  if (!fondJauneActif(layer)) return "";
+  var items = parseAdj(fondJauneSpec(layer)); if (!items.length) return "";
+  if (items.length === 1 && items[0].res === "megacredit" && items[0].mc !== null && items[0].mc < 0)
+    return "Les joueurs doivent payer " + Math.abs(items[0].mc) + " M€ lorsqu’ils placent une tuile adjacente à celle-ci";
+  var parts = [];
+  items.forEach(function (it) {
+    var q;
+    if (it.res === "megacredit") q = (it.mc !== null ? Math.abs(it.mc) : it.rep) + " M€";
+    else if (it.res === "card") q = it.rep + (it.rep > 1 ? " cartes" : " carte") + " à piocher";
+    else { var f = motRes(it.res); q = it.rep + " " + (it.rep > 1 ? f[1] : f[0]); }
+    parts.push({ q: q, sep: it.sep });
+  });
+  var txt = parts[0].q;
+  for (var k = 1; k < parts.length; k++) txt += (parts[k].sep === "/" ? " ou " : " et ") + parts[k].q;
+  return "Elle offre un bonus d’adjacence de " + txt;
 }
 
 function addBlock(th) {

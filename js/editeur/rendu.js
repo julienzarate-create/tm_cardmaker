@@ -39,6 +39,7 @@ function drawProject() {
         if (i === 0) { c.height = Math.round(layer.height * _S); c.width = Math.round(layer.width * _S); if (_S !== 1) ctx.setTransform(_S, 0, 0, _S, 0, 0); }
         if (layer.obg && !(window.TMErgo && TMErgo.ownsObg(layer))) drawOtherBg(ctx, layer, layer.x, layer.y, layer.width, layer.height);
         if (layer.yob) drawYellowOutline(ctx, layer);
+        if (fondJauneActif(layer)) drawFondJaune(ctx, layer);   // point 197
         if (!blockList[layer.iNum].obj) {
           fetchBlock(layer.iNum);
         } else if (blockList[layer.iNum].obj.complete) {
@@ -64,6 +65,7 @@ function drawProject() {
             else ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
           }
           if (layer.barre) drawBarre(ctx, layer);
+          if (fondJauneActif(layer)) drawFondJauneBonus(ctx, layer);
         }
         break;
 
