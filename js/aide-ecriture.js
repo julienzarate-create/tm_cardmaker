@@ -1007,11 +1007,15 @@ function stylesText(list) {
 // gardée dans le navigateur (ancienne scène), puis une vignette de secours (emoji sur dégradé).
 // Boutons PROVISOIRES de l'Atelier : créer / régénérer les vignettes, « Télécharger toutes les vignettes » (ZIP de fichiers
 // <id>.jpg) ; Julien donne ces fichiers, ils sont rangés dans custom_assets/styles/ et leurs identifiants ajoutés ci-dessous.
-var VIGNETTE_SCENE = 'Wide establishing shot of a colorful science-fiction scene, simple bold shapes, strong contrast, readable at very small size. ' +
-  'Background: a vivid alien landscape with a blue ocean, a clear sky with fluffy white clouds, and a green forest on a hillside. ' +
-  'Middle ground: a small futuristic dome-shaped building with glowing windows. Foreground: one friendly astronaut character in a bright red and yellow spacesuit with blue accents, ' +
-  'standing next to a small yellow supply crate. Rich saturated palette with clear red, blue and yellow accents. No text, no logo. Rendered in the style of: [STYLE].';
-function vignettePrompt(st) { return VIGNETTE_SCENE.replace('[STYLE]', st[1]); }
+// Points 265 à 267 (16 décembre) : la scène unique est remplacée par une scène PAR STYLE (js/vignettes-scenes.js),
+// palette subtile et équilibrée. Le prompt envoyé ne contient jamais le nom affiché du style (« Façon Zelda… »).
+// generique = scène de secours, envoyée une seule fois si OpenAI refuse la première (point 266).
+function vignettePrompt(st, generique) {
+  var V = window.TM_VIGNETTES || { SCENES: {}, GENERIQUE_STYLE: {}, GENERIQUE: 'A simple original landscape', REGLES: '' };
+  var sc = generique ? (V.GENERIQUE_STYLE[st[2]] || V.GENERIQUE) : (V.SCENES[st[2]] || V.GENERIQUE);
+  return sc + '. Rendered in the style of: ' + st[1] + '. ' + V.REGLES;
+}
+function vignetteVersion() { return (window.TM_VIGNETTES && TM_VIGNETTES.VERSION) || 1; }
 var LS_VIGN = 'tm_styles_vignettes';   // anciennes vignettes (ancienne scène, 192 px) : encore affichées en secours
 function vignettesPerso() { return jget(LS_VIGN, {}); }
 // Vignettes rangées dans le site (custom_assets/styles/<id>.jpg) : ajouter ici l'identifiant quand le fichier existe.
@@ -1025,7 +1029,7 @@ function stylesParFamille() {
     .filter(function (g) { return g.styles.length; });
 }
 // Nouvelles vignettes (scène du point 252) : IndexedDB « tm_vignettes » (le stockage classique est trop petit pour ~140 images).
-var VG2 = {}, VG2_PRET = false;
+var VG2 = {}, VG2V = {}, VG2_PRET = false;   // VG2V = version de scène de chaque vignette (point 265)
 function vgDb() {
   return new Promise(function (ok, ko) {
     if (!window.indexedDB) { ko(new Error('IndexedDB indisponible')); return; }
@@ -1039,15 +1043,15 @@ function vignettesCharger() {
   return vgDb().then(function (db) {
     return new Promise(function (ok) {
       var q = db.transaction('vg').objectStore('vg').openCursor();
-      q.onsuccess = function (e) { var c = e.target.result; if (c) { if (!VG2[c.value.id]) VG2[c.value.id] = c.value.url; c.continue(); } else { VG2_PRET = true; ok(VG2); } };
+      q.onsuccess = function (e) { var c = e.target.result; if (c) { if (!VG2[c.value.id]) { VG2[c.value.id] = c.value.url; VG2V[c.value.id] = c.value.v || 2; } c.continue(); } else { VG2_PRET = true; ok(VG2); } };
       q.onerror = function () { VG2_PRET = true; ok(VG2); };
     });
   }).catch(function () { VG2_PRET = true; return VG2; });
 }
 function vignetteRanger(id, url) {
-  VG2[id] = url;
+  VG2[id] = url; VG2V[id] = vignetteVersion();
   return vgDb().then(function (db) {
-    return new Promise(function (ok) { var t = db.transaction('vg', 'readwrite'); t.objectStore('vg').put({ id: id, url: url }); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; });
+    return new Promise(function (ok) { var t = db.transaction('vg', 'readwrite'); t.objectStore('vg').put({ id: id, url: url, v: vignetteVersion() }); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; });
   }).catch(function () {});
 }
 function vignetteSrc(st) {
@@ -1060,34 +1064,70 @@ function vignetteHtml(st) {
   if (u) return '<img class="vg-img" src="' + u + '" alt="" loading="lazy">';
   return '<span class="vg-ph" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + st[3] + '</span>';
 }
-// Manquantes = sans vignette de la nouvelle scène (ni dans ce navigateur, ni dans le site).
-function vignettesManquantes() { return STYLES.filter(function (st) { return !VG2[st[2]] && VIGNETTES_SITE.indexOf(st[2]) < 0; }); }
-function vignettesCreees() { return STYLES.filter(function (st) { return !!VG2[st[2]]; }); }
-// Crée des vignettes avec la clé OpenAI (qualité basse, carré), réduites à 384 px (JPEG) et gardées dans ce navigateur.
+// Manquantes = sans vignette de la scène ACTUELLE (point 265 : celles des anciennes scènes sont à refaire ; elles restent
+// affichées en attendant d'être remplacées).
+function vignetteAJour(st) { return (!!VG2[st[2]] && VG2V[st[2]] >= vignetteVersion()) || VIGNETTES_SITE.indexOf(st[2]) >= 0; }
+function vignettesManquantes() { return STYLES.filter(function (st) { return !vignetteAJour(st); }); }
+function vignettesCreees() { return STYLES.filter(function (st) { return !!VG2[st[2]] && VG2V[st[2]] >= vignetteVersion(); }); }
+// Point 267 : coût des vignettes. Toujours qualité BASSE et plus petite taille (1024 × 1024, le minimum d'OpenAI ; réduite
+// ensuite à 384 px), quel que soit le réglage de qualité du reste de l'Atelier. Plafond de 2 € en phase de test.
+var VG_QUALITE = 'low', VG_TAILLE = '1024x1024', VG_PLAFOND_EUR = 2, USD_EUR = 0.9;   // taux approximatif
+function vignettePrix() { var p = OAI_PRICE[oaiModel()]; return p ? p.low : 0.013; }
+function vignetteCout(n) { var usd = vignettePrix() * n; return { usd: usd, eur: usd * USD_EUR }; }
+function fmtEur(v) { var x = Number(v) || 0; return (x < 0.1 ? x.toFixed(3) : x.toFixed(2)).replace('.', ',') + ' €'; }
+function fmtCoutVg(c) { return fmtUsd(c.usd) + ' (≈ ' + fmtEur(c.eur) + ')'; }
+// Le plafond de la clé (crédit épuisé, limite de dépense) arrête la série : inutile d'insister sur les suivantes.
+function estPlafond(e) { return !!(e && (e.plafond || /limite ou crédit|quota|billing|hard limit|insufficient/i.test(e.message || ''))); }
+// Crée des vignettes avec la clé OpenAI, une par style, réduites à 384 px (JPEG) et gardées dans ce navigateur.
 // liste = styles à (re)faire ; par défaut, les manquantes. onStep(fait, total, erreur, style).
-function creerVignettes(onStep, liste) {
+// opts.budgetEur = dépense maximale (par défaut le plafond de 2 €) : la série s'arrête avant de le dépasser.
+// Point 266 : si OpenAI refuse une vignette, UN seul nouvel essai avec la scène de secours (plus générique) ; si c'est encore
+// refusé, l'emoji de secours reste et la vignette va dans la liste récapitulative, sans bloquer les autres.
+// Renvoie le bilan : { total, faites, refusees: [{ nom, raison }], echecs: [{ nom, raison }], arret, cout: { usd, eur } }.
+function creerVignettes(onStep, liste, opts) {
   var key = lsGet(LS_OAI); if (!key) return Promise.reject(new Error('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.'));
-  var todo = liste || vignettesManquantes(), done = 0;
+  var todo = liste || vignettesManquantes(), done = 0, images = 0, stop = '';
+  var budget = (opts && opts.budgetEur) || VG_PLAFOND_EUR;
+  var B = { total: todo.length, faites: 0, refusees: [], echecs: [], arret: '', cout: { usd: 0, eur: 0 } };
+  var o = { quality: VG_QUALITE, strictQuality: true };
   function reduire(url) {
     return new Promise(function (ok) {
       var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); c.width = 384; c.height = 384; c.getContext('2d').drawImage(im, 0, 0, 384, 384); ok(c.toDataURL('image/jpeg', 0.86)); };
       im.onerror = function () { ok(null); }; im.src = url;
     });
   }
+  function dessiner(st) {
+    return drawOne0(key, vignettePrompt(st), VG_TAILLE, o).then(function (u) { images++; return u; }, function (e) {
+      if (!(e && e.safety)) throw e;
+      return drawOne0(key, vignettePrompt(st, true), VG_TAILLE, o).then(function (u) { images++; return u; }, function (e2) {
+        if (e2 && e2.safety) { var r = new Error('refusée par OpenAI, même avec une scène plus simple : description trop proche d’une œuvre protégée'); r.refus = true; throw r; }
+        throw e2;
+      });
+    });
+  }
   return vignettesCharger().then(function () {
     return todo.reduce(function (pr, st) {
       return pr.then(function () {
-        return drawOne0(key, vignettePrompt(st), '1024x1024', { quality: 'low' }).then(reduire).then(function (u) {
-          return u ? vignetteRanger(st[2], u) : null;
-        }).then(function () { done++; if (onStep) onStep(done, todo.length, null, st); }, function (e) { done++; if (onStep) onStep(done, todo.length, e, st); });
+        if (stop) { done++; return; }
+        if (vignetteCout(images + 1).eur > budget + 1e-9) { stop = 'plafond de dépense atteint (' + fmtEur(budget) + ')'; done++; return; }
+        return dessiner(st).then(reduire).then(function (u) {
+          return u ? vignetteRanger(st[2], u).then(function () { B.faites++; }) : null;
+        }).then(function () { done++; if (onStep) onStep(done, todo.length, null, st); }, function (e) {
+          done++;
+          if (e && e.refus) B.refusees.push({ id: st[2], nom: st[0], raison: e.message });
+          else if (e && e.stopSerie && !estPlafond(e)) stop = e.message;
+          else if (estPlafond(e)) stop = 'limite ou crédit de ta clé OpenAI atteint : change de clé ou relève ta limite de dépense, puis « Ne recréer que les manquantes »';
+          else B.echecs.push({ id: st[2], nom: st[0], raison: (e && e.message) || String(e) });
+          if (onStep) onStep(done, todo.length, e, st);
+        });
       });
     }, Promise.resolve());
-  }).then(function () { return todo.length; });
+  }).then(function () { B.arret = stop; B.cout = vignetteCout(images); return B; });
 }
 // « Télécharger toutes les vignettes » : un ZIP avec un fichier <id>.jpg par vignette de la nouvelle scène.
 function vignettesZip() {
   return vignettesCharger().then(function () {
-    var l = vignettesCreees(); if (!l.length) throw new Error('Aucune vignette de la nouvelle scène dans ce navigateur : crée-les d’abord.');
+    var l = vignettesCreees(); if (!l.length) throw new Error('Aucune vignette avec les nouvelles scènes dans ce navigateur : crée-les d’abord.');
     if (!window.TMCartes || !TMCartes.zip) throw new Error('Export ZIP indisponible.');
     var f = l.map(function (st) {
       var b = atob(VG2[st[2]].split(',')[1] || ''), o = new Uint8Array(b.length);
@@ -1107,7 +1147,7 @@ var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 
 var IMG = { ideas: null, styles: null, items: [], busy: false };
 function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
 function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
-function priceOne() { var p = OAI_PRICE[oaiModel()]; return p ? p[oaiQuality()] : null; }
+function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || oaiQuality()] : null; }
 // Point 143 : les styles sont repérés par leur identifiant (« charte », « magic »…).
 function pickStyles() {
   var recent = jget(LS_RECENT, []).filter(function (x) { return typeof x === 'string'; }), pool = [];
@@ -1569,7 +1609,8 @@ function drawOne0(key, prompt, size, opts) {
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { res: res, d: d }; }); });
   }
   return go(true).then(function (r) {
-    if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) return go(false);
+    // Point 267 : pour les vignettes (strictQuality), jamais de nouvel essai sans qualité (le prix pourrait monter).
+    if (!r.res.ok && r.res.status === 400 && /quality/i.test(JSON.stringify(r.d))) { if (opts && opts.strictQuality) { var qe = new Error('le modèle « ' + model + ' » refuse la qualité basse : vignettes arrêtées pour ne pas payer plus cher'); qe.stopSerie = true; throw qe; } q = null; return go(false); }
     if (!r.res.ok && r.res.status === 400 && tr && /background|output_format|transparen/i.test(JSON.stringify(r.d))) { tr = false; return go(true); }
     return r;
   }).then(function (r) {
@@ -1577,18 +1618,18 @@ function drawOne0(key, prompt, size, opts) {
       var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
       if (r.res.status === 401) m = 'clé OpenAI refusée';
       else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans ⚙️ Paramètres → Clés API)';
-      else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
+      else if (r.res.status === 429 || /insufficient_quota|billing_hard_limit|billing/i.test(JSON.stringify(r.d))) { var pe = new Error('limite ou crédit OpenAI atteint'); pe.plafond = pe.stopSerie = true; throw pe; }
       else if (isSafetyMsg(m) || (r.d && r.d.error && isSafetyMsg(r.d.error.code))) { var se = new Error(SAFETY_FR); se.safety = true; throw se; }
       else m = 'OpenAI a refusé la demande (erreur ' + r.res.status + ' : ' + m + ')';
       throw new Error(m);
     }
     var d0 = (r.d.data || [])[0] || {};
-    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne() || TMCost.DEFAUT.images);
+    if ((d0.b64_json || d0.url) && window.TMCost) TMCost.noter('images', priceOne(q || undefined) || TMCost.DEFAUT.images);   // point 267 : prix de la qualité réellement demandée
     var u = d0.b64_json ? 'data:image/png;base64,' + d0.b64_json : d0.url;
     if (!u) throw new Error('réponse sans image');
     return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
-    if (e && e.safety) throw e;
+    if (e && (e.safety || e.stopSerie)) throw e;
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
     throw new Error(m);
@@ -1791,7 +1832,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
