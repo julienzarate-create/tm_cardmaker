@@ -165,6 +165,7 @@ E.balanceInput = function () {
           unitName: (kk > 1 ? "groupes de " + kk + " " : "") + "productions " + prodDe(src(vm)),
           count: Math.max(1, Math.round(4 / kk * 2) / 2), why: "estimation : 4 productions en fin de partie" + (kk > 1 ? ", par groupe de " + kk : "") };
       } else if (CARD_RES[src(vpI)]) { ctx.vpRes = src(vpI); ctx.vpPer = per0; }
+      else if (vpCapitale(vpI)) r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence(), unitName: "tuiles Océan adjacentes", count: 2, why: "estimation : 2 Océans adjacents à la Cité en fin de partie" };   // point 214
       else r.vpPer = { per: [vpI], perUnit: per0 * B_VAL("vp"), label: vpSentence() };
     } else {
       var vv = fixedVPValue();
