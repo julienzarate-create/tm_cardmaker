@@ -447,8 +447,8 @@ input[type=number] { width: auto; }
 #settings-overlay.hidden { display: none; }
 #settings-modal {
   background: var(--navy); border: 1px solid var(--rust); border-radius: 10px;
-  padding: 0; box-shadow: 0 8px 48px rgba(0,0,0,0.8); min-width: 420px; max-width: 560px; width: 90vw;
-  max-height: 80vh; display: flex; flex-direction: column;
+  padding: 0; box-shadow: 0 8px 48px rgba(0,0,0,0.8); min-width: 420px; max-width: 680px; width: 90vw;
+  max-height: 86vh; display: flex; flex-direction: column;
 }
 .smod-header {
   display: flex; align-items: center; justify-content: space-between;
@@ -480,7 +480,10 @@ input[type=number] { width: auto; }
   font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--rust); margin-bottom: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
 }
-.smod-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.smod-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 14px; }
+.smod-row > .smod-label { flex: 1 1 auto; }
+.smod-row > .smod-btn, .smod-row > .smod-cb { flex-shrink: 0; }
+.dep-detail summary { cursor: pointer; margin-top: 6px; color: var(--gold); }
 .smod-label { color: var(--muted); font-size: 12px; }
 
 /* Toggle langue FR/EN */
@@ -488,7 +491,7 @@ input[type=number] { width: auto; }
 /* Checkbox settings */
 .smod-cb { accent-color: var(--rust); width: 14px; height: 14px; cursor: pointer; }
 
-/* Bouton reset tuto */
+/* Bouton des paramètres */
 .smod-btn {
   padding: 7px 14px; border-radius: 5px; border: 1px solid var(--border);
   background: transparent; color: var(--muted); font-size: 11px;
@@ -531,76 +534,6 @@ input[type=number] { width: auto; }
 .tos-text { color: var(--muted); font-size: 11px; line-height: 1.6; }
 .tos-text a { color: var(--gold); text-decoration: underline; }
 .tos-text strong { color: var(--text); }
-
-/* ============================================================
-   TUTORIEL INTERACTIF (coach marks)
-   ============================================================ */
-#tutorial-overlay {
-  position: fixed; inset: 0; z-index: 800; pointer-events: none;
-}
-#tutorial-overlay.hidden { display: none; }
-#tutorial-backdrop {
-  position: absolute; inset: 0; background: transparent; pointer-events: none;
-}
-#tutorial-bubble {
-  position: absolute; background: var(--navy); border: 1px solid var(--rust);
-  border-radius: 10px; padding: 16px 18px; max-width: 280px; min-width: 220px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.7); pointer-events: all; z-index: 1;
-}
-.tut-step-label {
-  font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;
-  margin-bottom: 6px;
-}
-.tut-title {
-  font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 700;
-  color: var(--gold); margin-bottom: 8px;
-}
-.tut-text { font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-.tut-actions { display: flex; gap: 7px; justify-content: flex-end; }
-.tut-btn-skip {
-  padding: 5px 10px; background: transparent; border: 1px solid var(--border);
-  color: var(--muted); font-size: 10px; font-family: "Montserrat", sans-serif;
-  font-weight: 700; border-radius: 4px; cursor: pointer; transition: all 0.12s;
-}
-.tut-btn-skip:hover { color: var(--text); border-color: var(--muted); }
-.tut-btn-next {
-  padding: 5px 14px; background: linear-gradient(135deg, var(--mars), var(--rust));
-  border: none; color: #fff; font-size: 10px; font-family: "Montserrat", sans-serif;
-  font-weight: 700; border-radius: 4px; cursor: pointer; transition: all 0.12s;
-}
-.tut-btn-next:hover { filter: brightness(1.1); }
-/* Flèche de la bulle */
-#tutorial-bubble::before {
-  content: ""; position: absolute; width: 10px; height: 10px;
-  background: var(--navy); border: 1px solid var(--rust);
-  transform: rotate(45deg);
-}
-#tutorial-bubble.arrow-left::before { left: -6px; top: 18px; border-right: none; border-top: none; }
-#tutorial-bubble.arrow-right::before { right: -6px; top: 18px; border-left: none; border-bottom: none; }
-#tutorial-bubble.arrow-top::before { top: -6px; left: 20px; border-bottom: none; border-right: none; }
-#tutorial-bubble.arrow-bottom::before { bottom: -6px; left: 20px; border-top: none; border-left: none; }
-
-/* Highlight zone cible */
-.tut-highlight {
-  position: absolute; border: 2px solid var(--rust); border-radius: 6px;
-  pointer-events: none; z-index: 0; transition: all 0.3s;
-}
-
-/* ============================================================
-   FILIGRANE RACCOURCIS
-   ============================================================ */
-#shortcuts-watermark {
-  position: fixed; right: 56px; top: 50%; transform: translateY(-50%);
-  z-index: 5; pointer-events: none; user-select: none;
-  display: flex; flex-direction: column; gap: 3px;
-}
-#shortcuts-watermark.hidden { display: none; }
-.wm-row { display: flex; gap: 8px; align-items: center; }
-.wm-key {
-  font-family: monospace; font-size: 9px; color: rgba(232,168,56,0.25);
-  white-space: nowrap; letter-spacing: 0.02em;
-}
-.wm-desc { font-size: 9px; color: rgba(240,230,211,0.12); white-space: nowrap; }
 
 /* ============================================================
    ZOOM CARTE — dans la sidebar (section dédiée)
@@ -760,3 +693,76 @@ body.sb-dragging #sm-stepper, body.sb-dragging #ast-menu, body.sb-dragging #ergo
 .gen-imgopt { white-space: nowrap; }
 #gen-status { overflow-wrap: anywhere; }
 #mc-overlay { z-index: 1100; }
+
+/* ============================================================
+   16 DÉCEMBRE — CALQUES (points 217 à 220, 241, 242), RÉGLAGES D'UN CALQUE (228 à 237), MODE EXPERT
+   ============================================================ */
+#layer-panel h2.calques-titre { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.calques-mode { font: 700 9px "Montserrat", sans-serif; letter-spacing: 0.06em; text-transform: none; padding: 3px 9px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; }
+.calques-mode:hover { color: var(--text); border-color: var(--muted); }
+.calques-mode.on { color: #fff; background: var(--mars); border-color: var(--rust); }
+/* Point 242 : plus de cases à cocher de sélection multiple (la case reste dans la page, cachée). */
+#layerlist .groupcheck { display: none !important; }
+/* Mode Allégé : calques automatiques cachés (sauf celui qu'on vient d'ouvrir en cliquant sur la carte). */
+#layerlist.allege { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
+#layerlist.allege > * { flex: 1 1 100%; box-sizing: border-box; margin-bottom: 0; min-width: 0; }
+#layerlist.allege > .calque-auto:not(.selected) { display: none; }
+/* Point 241 : tuiles compactes, 4 par ligne, icône seule (nom au survol). Sélectionnée : ligne pleine avec ses réglages. */
+#layerlist.allege > .calque-tuile:not(.selected) { flex: 0 0 calc(25% - 3px); }
+#layerlist.allege > .calque-tuile:not(.selected) .inside { justify-content: center; padding: 4px 2px; }
+#layerlist.allege > .calque-tuile:not(.selected) .inside input[type=text],
+#layerlist.allege > .calque-tuile:not(.selected) .layer-lock,
+#layerlist.allege > .calque-tuile:not(.selected) .layer-del { display: none; }
+#layerlist.allege > .calque-tuile:not(.selected) .layer-thumb { width: 30px !important; height: 30px !important; margin: 0 !important; }
+#layerlist.allege > .calque-tuile:not(.selected) .layer-thumb img { width: 30px !important; height: 30px !important; }
+/* Point 242 : éléments de la sélection multiple en surbrillance (fond orangé + liseré). */
+#layerlist .divRec.grp-sel { border-color: var(--rust); background: rgba(232,101,26,0.2); box-shadow: inset 0 0 0 1px var(--rust); }
+/* Boutons qui s'allument (point 232) : Corps de carte, Prérequis, Contour rouge, Contour jaune, Barré, Ratio fixe… */
+.btn-bascule { padding: 5px 11px; border-radius: 5px; border: 1px solid var(--border); background: transparent; color: var(--muted);
+  font: 700 11px "Montserrat", sans-serif; letter-spacing: 0.03em; cursor: pointer; }
+.btn-bascule:hover { color: var(--text); border-color: var(--muted); }
+.btn-bascule.on { color: #fff; background: linear-gradient(135deg, var(--mars), var(--rust)); border-color: var(--rust); }
+#gp-mode-btns .btn-bascule, #br-mode-btns .btn-bascule, #vp-mode-btns .btn-bascule { flex: 1; }
+.pr.pr-bascule { justify-content: flex-start; }
+.pr.pr-bascule > .pl { display: none; }
+.cb-cache { display: none !important; }
+.cache-taille { display: none !important; }
+/* Point 237 : rangée Gras / Italique / alignement façon Word ; les anciens menus déroulants restent cachés. */
+.pr.pr-mot { display: none !important; }
+.pr-word .mots { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.btn-mot { min-width: 28px; height: 26px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--border); background: #0a1828; color: var(--muted);
+  font: 14px "Times New Roman", serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.btn-mot:hover { color: var(--text); border-color: var(--muted); }
+.btn-mot.on { color: #fff; background: var(--mars); border-color: var(--rust); }
+.mots-sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+.pr-word.sans-align .mot-align, .pr-word.sans-align .mots-sep { display: none; }
+/* Mode expert (⚙️ Paramètres) : réglages précis cachés sinon (épaisseurs, préréglage, interligne, police). */
+body:not(.mode-expert) .expert-only { display: none !important; }
+
+/* ============================================================
+   16 DÉCEMBRE — RESSENTI (points 215, 216, 248) : une seule durée (150 ms) et une seule courbe
+   ============================================================ */
+:root { --tm-anim: 150ms; --tm-courbe: cubic-bezier(.2,.8,.2,1); }
+@keyframes tm-apparait { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes tm-fondu { from { opacity: 0; } to { opacity: 1; } }
+/* Fenêtres et avis : ouverture en douceur. */
+.overlay:not(.hidden), #settings-overlay:not(.hidden) { animation: tm-fondu var(--tm-anim) var(--tm-courbe); }
+.overlay:not(.hidden) > .modal, #settings-overlay:not(.hidden) > #settings-modal { animation: tm-apparait var(--tm-anim) var(--tm-courbe); }
+/* Barre ◀ n ▶ sous une icône, menus : apparition en fondu. */
+#sm-stepper { animation: tm-fondu var(--tm-anim) var(--tm-courbe); }
+/* Sélection dans la liste des calques : la surbrillance s'installe en fondu. */
+.divRec { transition: border-color var(--tm-anim) var(--tm-courbe), background-color var(--tm-anim) var(--tm-courbe), box-shadow var(--tm-anim) var(--tm-courbe); }
+/* Retour visuel des boutons : survol (déjà en place) et léger enfoncement au clic. */
+.btn, .as-btn, .sbtn, .smod-btn, .sb-icon, .sb-item, .sb-sec-btn, .btn-bascule, .btn-mot, .calques-mode, .inside button, #sm-stepper button, .smod-tab {
+  transition: transform var(--tm-anim) var(--tm-courbe), background-color var(--tm-anim) var(--tm-courbe), border-color var(--tm-anim) var(--tm-courbe), color var(--tm-anim) var(--tm-courbe), filter var(--tm-anim) var(--tm-courbe);
+}
+.btn:active, .as-btn:active, .sbtn:active, .smod-btn:active, .sb-icon:active, .sb-item:active, .btn-bascule:active, .btn-mot:active, .calques-mode:active, .inside button:active, #sm-stepper button:active {
+  transform: scale(0.96); transition-duration: 60ms;
+}
+/* Bouton qui apparaît (ex. « Nouveau » d'un avis) : fondu. */
+.tm-apparait { animation: tm-fondu var(--tm-anim) var(--tm-courbe); }
+/* « Réduire les animations » (Windows, macOS, navigateur) : tout redevient instantané (sauf la roue « en cours »). */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.as-spin), *:not(.as-spin)::before, *:not(.as-spin)::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

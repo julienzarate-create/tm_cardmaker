@@ -23,6 +23,9 @@ function drawProject() {
   for (var i = 0; i < layerDivs.length; i++) {
     var layer = aLayers[layerDivs[i].id];
     imagesForSaving.push(layer);
+    // Point 248 : petit « pop » d'un élément qu'on vient de créer (éditeur seulement, jamais dans l'image exportée).
+    var _pop = i > 0 && typeof popDe === "function" ? popDe(layer) : null;
+    if (_pop) { var _pc = popCentre(layer); ctx.save(); ctx.translate(_pc.x, _pc.y); ctx.scale(_pop.s, _pop.s); ctx.translate(-_pc.x, -_pc.y); ctx.globalAlpha = _pop.a; }
 
     switch (layer.type) {
 
@@ -130,6 +133,7 @@ function drawProject() {
         console.warn("Type de calque inconnu :", layer.type);
         break;
     }
+    if (_pop) ctx.restore();
   }
   // Point 156 : numéro de la carte dans la petite case en haut à droite de la zone de texte grise.
   if (window.TMNum) { try { TMNum.dessiner(ctx); } catch (e) { console.warn("[TM]", e); } }
@@ -244,6 +248,8 @@ function drawProject() {
   if (window.TMErgo && !window.TM_CLEAN) TMErgo.drawLasso(ctx);
   // Refonte de l'import (point 8) : icônes inconnues entourées d'un cadre rouge clignotant (jamais dans l'export).
   if (window.TMImport && TMImport.drawMarks && !window.TM_CLEAN) { try { TMImport.drawMarks(ctx); } catch (e) { console.warn("[TM]", e); } }
+  // Points 217, 241, 242 : liste des calques (mode Allégé, tuiles compactes, surbrillance de la sélection).
+  if (!window.TM_CLEAN && !layerToDrag && typeof majVueCalques === "function") { try { majVueCalques(); } catch (e) { console.warn("[TM]", e); } }
 }
 
 // Fond rouge « autre joueur » d'une icône, sur le rectangle donné (une icône répétée en dessine un par copie).

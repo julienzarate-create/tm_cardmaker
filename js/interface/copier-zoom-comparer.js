@@ -164,18 +164,7 @@ function loadCompareImage(input) {
 // INIT SETTINGS AU DÉMARRAGE
 // ============================================================
 (function initSettings() {
-  // Appliquer watermark selon préférence sauvegardée
-  var wm = document.getElementById('shortcuts-watermark');
-  if (wm) {
-    if (WATERMARK_ON) {
-      wm.classList.remove('hidden');
-    } else {
-      wm.classList.add('hidden');
-    }
-  }
-  // Sync checkbox watermark
-  var cbWm = document.getElementById('cb-watermark');
-  if (cbWm) cbWm.checked = WATERMARK_ON;
+  // Point 224 (16 décembre) : le filigrane des raccourcis est retiré (la liste reste dans ⚙️ Paramètres → Aide).
   // Point 23 : brancher le bouton settings ici (openSettings est défini dans ce bloc)
   var settingsBtn = document.getElementById('settings-btn');
   if (settingsBtn) settingsBtn.addEventListener('click', function() { openSettings(); });

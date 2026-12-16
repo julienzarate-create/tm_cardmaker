@@ -10,7 +10,7 @@
    "🔄 Autre icône ≈ 0,020 $"
   ],
   "boutons": [
-   "📋 Revoir l’avis Claude",
+   "📋 Voir l’avis Claude ●",
    "🔄 Nouveau≈ 0,081 $"
   ],
   "fenetre": [
@@ -60,6 +60,9 @@
    683,
    120,
    120
+  ],
+  "pret": [
+   "📋 Voir l’avis ChatGPT ●"
   ],
   "requetes": [
    {

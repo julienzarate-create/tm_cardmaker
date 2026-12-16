@@ -17,14 +17,6 @@ function applyLang() {
 
   // (Les cartes de l'écran de démarrage sont dessinées par TMErgo.renderHome, js/ergo/pose-et-presets.js.)
 
-  // Invitation tutoriel
-  var tutp = document.querySelector('#tuto-invite p');
-  if (tutp) tutp.textContent = t('tuto_invite_text');
-  var tutStart = document.getElementById('tuto-invite-start');
-  if (tutStart) tutStart.textContent = t('tuto_invite_start');
-  var tutSkipInv = document.getElementById('tuto-invite-skip');
-  if (tutSkipInv) tutSkipInv.textContent = t('tuto_invite_skip');
-
   // Sidebar
   var btnUndo = document.getElementById('btn-undo');
   if (btnUndo) btnUndo.textContent = t('btn_undo');
@@ -44,10 +36,6 @@ function applyLang() {
   var imgItem = document.getElementById('btn-export-image'), rawItem = document.getElementById('btn-export-raw');
   if (imgItem) imgItem.textContent = t('file_save');
   if (rawItem) rawItem.textContent = t('file_export');
-
-  // Panneau calques
-  var grpLabel = document.querySelector('label[for="groupmode"]');
-  if (grpLabel) grpLabel.textContent = t('grp_mode');
 
   // Params — labels
   var paramLabelMap = {
@@ -115,12 +103,6 @@ function applyLang() {
   if (wimgp) wimgp.textContent = t('modal_webimg_url');
   var wimginput = document.getElementById('url2load');
   if (wimginput) wimginput.placeholder = t('modal_webimg_ph');
-  var wfont = document.querySelector('#fontoverlay .modal h3');
-  if (wfont) wfont.textContent = t('modal_font_title');
-  var wfontp = document.querySelector('#fontoverlay .modal p');
-  if (wfontp) wfontp.textContent = t('modal_font_url');
-  var wfontinput = document.getElementById('fonturl2load');
-  if (wfontinput) wfontinput.placeholder = t('modal_font_ph');
 
   // Boutons cancel/load des modales
   document.querySelectorAll('.btn-g').forEach(function(b) {
@@ -131,7 +113,6 @@ function applyLang() {
   document.querySelectorAll('.btn-p').forEach(function(b) {
     var oc = b.getAttribute('onclick') || '';
     if (oc.indexOf('loadWebImage') !== -1) b.textContent = t('modal_load');
-    if (oc.indexOf('loadSpecifiedFont') !== -1) b.textContent = t('modal_load');
   });
 
   // Settings modale — éléments data-i18n
@@ -141,12 +122,6 @@ function applyLang() {
     if (val && val !== key) {
       if (val.indexOf('<') !== -1) { el.innerHTML = val; } else { el.textContent = val; }
     }
-  });
-
-  // Filigrane
-  document.querySelectorAll('#shortcuts-watermark [data-i18n]').forEach(function(el) {
-    var key = el.getAttribute('data-i18n');
-    el.textContent = t(key);
   });
 
   // Noms calques existants (auto-générés non modifiés)

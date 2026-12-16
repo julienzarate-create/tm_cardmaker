@@ -1,0 +1,184 @@
+// ============================================================
+// LISTE DES CALQUES ET PANNEAU DE RÉGLAGES D'UN CALQUE (16 décembre, points 217 à 220, 228 à 237, 241, 242)
+//  - Mode « Allégé » (par défaut) / « Complet » : bouton à côté du titre « Calques ». En Allégé, les calques réglés
+//    automatiquement (Base, Description, Ligne d'ambiance, Fan made, Coût, Prérequis) sont cachés de la liste ; ils
+//    existent toujours sur la carte, et un clic sur eux dans la carte ouvre leur calque.
+//  - Allégé : les icônes (ressources, badges, tuiles, symboles…) sont des tuiles compactes, 4 par ligne, icône seule,
+//    nom au survol. Un clic ouvre les réglages sur toute la largeur. L'ordre réel des calques ne change pas.
+//  - Sélection multiple : plus de cases à cocher, les calques sélectionnés sont en surbrillance.
+//  - Panneau : « Taille » (une valeur avec « Ratio fixe »), boutons qui s'allument (Corps de carte, Prérequis,
+//    Contour rouge, Contour jaune, Barré, Ratio fixe), rangée Gras / Italique / alignement façon Word.
+// Rien de tout cela ne change la carte ni le RAW : affichage seulement.
+// ============================================================
+var CALQUES_ROLES_AUTO = ["description", "line", "fanmade", "cost", "reqBox", "req"];
+var CALQUES_CAT_TUILE = { resources: 1, tags: 1, tiles: 1, globalparameters: 1, parties: 1, misc: 1, custom_assets: 1, icons_extensions: 1 };
+// Éléments qui se posent par-dessus d'autres (croix, fonds, bandes) : ils gardent leur ligne pour voir leur ordre.
+var CALQUES_SRC_LIGNE = { red_cross: 1, effect: 1, effet_papillon: 1, corp_tag_holder: 1, req_diagonal: 1 };
+
+function modeCalques() { return lsGet("tm_calques_mode") === "complet" ? "complet" : "allege"; }
+function calqueEnTuile(l) {
+  if (!l || l.type !== "block" || l.barre) return false;
+  var b = blockList[l.iNum];
+  return !!(b && CALQUES_CAT_TUILE[b.putUnder] && !CALQUES_SRC_LIGNE[b.src]);
+}
+function calquesAuto() {
+  var r = {}, out = { dragdropdiv0: 1 };
+  try { if (window.TMErgo && TMErgo.roles) r = TMErgo.roles(); } catch (e) { console.warn("[TM]", e); }
+  CALQUES_ROLES_AUTO.forEach(function (k) { if (r[k]) out[r[k]] = 1; });
+  // Case « pas de prérequis » des modèles (verrouillée, réglée par le site).
+  Object.keys(aLayers).forEach(function (id) { var l = aLayers[id]; if (l && l.type === "block" && blockList[l.iNum] && blockList[l.iNum].putUnder === "requisites") out[id] = 1; });
+  return out;
+}
+function majBoutonModeCalques() {
+  var b = document.getElementById("calques-mode"); if (!b) return;
+  var allege = modeCalques() === "allege";
+  b.textContent = allege ? "Allégé" : "Complet";
+  b.classList.toggle("on", !allege);
+  b.title = allege ? "Liste allégée : les calques réglés automatiquement (Base, Description, Ligne d’ambiance, Fan made, Coût, Prérequis) sont cachés. Clic : voir tous les calques."
+    : "Liste complète : tous les calques, comme avant. Clic : revenir à la liste allégée.";
+}
+function majVueCalques() {
+  var ll = document.getElementById("layerlist"); if (!ll) return;
+  var allege = modeCalques() === "allege";
+  ll.classList.toggle("allege", allege);
+  var auto = allege ? calquesAuto() : {}, grp = {};
+  var gm = document.getElementById("groupmode");
+  if (gm && gm.checked && groupSelection.length > 1) groupSelection.forEach(function (id) { grp[id] = 1; });
+  var kids = ll.children;
+  for (var i = 0; i < kids.length; i++) {
+    var ch = kids[i], l = aLayers[ch.id]; if (!l) continue;
+    var tuile = allege && calqueEnTuile(l);
+    ch.classList.toggle("calque-auto", !!auto[ch.id]);
+    ch.classList.toggle("calque-tuile", tuile);
+    ch.classList.toggle("grp-sel", !!grp[ch.id]);
+    var inp = ch.querySelector(".inside input[type=text]");
+    if (tuile) { if (inp && ch.title !== inp.value) ch.title = inp.value; }
+    else if (ch.title) ch.removeAttribute("title");
+  }
+  syncBascules();
+}
+(function () {
+  var b = document.getElementById("calques-mode"); if (!b) return;
+  majBoutonModeCalques();
+  b.addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    lsSet("tm_calques_mode", modeCalques() === "allege" ? "complet" : null);
+    majBoutonModeCalques(); majVueCalques();
+  });
+})();
+
+// ---------- Panneau de réglages ----------
+// Boutons qui s'allument (point 232) à la place des cases à cocher : la case reste dans la page (cachée), le bouton
+// la coche et prévient le site comme avant (updateValue).
+var CALQUES_BASCULES = [["inputobg", "Contour rouge"], ["inputyob", "Contour jaune"], ["inputbarre", "Barré"], ["lar", "Ratio fixe"], ["inputlockedHeight", "Figer la hauteur"]];
+function syncBascules() {
+  CALQUES_BASCULES.forEach(function (c) {
+    var cb = document.getElementById(c[0]), b = cb && cb._bascule; if (b) b.classList.toggle("on", !!cb.checked);
+  });
+  var w = document.getElementById("pr-word"); if (!w) return;
+  var v = function (id) { var e = document.getElementById(id); return e ? e.value : ""; };
+  w.querySelectorAll("[data-mot]").forEach(function (b) {
+    var k = b.getAttribute("data-mot");
+    b.classList.toggle("on", k === "gras" ? v("inputweight") === "bold" : k === "italique" ? v("inputstyle") === "italic" : v("inputjustify") === k);
+  });
+}
+function creerBascules() {
+  CALQUES_BASCULES.forEach(function (c) {
+    var cb = document.getElementById(c[0]); if (!cb || cb._bascule) return;
+    var pr = cb.closest(".pr"); if (!pr) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn-bascule"; b.textContent = c[1];
+    b.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event("change", { bubbles: true }));
+      syncBascules();
+    });
+    pr.classList.add("pr-bascule"); cb.classList.add("cb-cache");
+    pr.insertBefore(b, pr.firstChild);
+    cb._bascule = b;
+    cb.addEventListener("change", function () { syncBascules(); if (cb.id === "lar") majTaille(); });
+  });
+}
+// Point 237 : Style, Graisse et Alignement en une rangée de boutons à icônes (G, I, gauche, centre, droite).
+var SVG_ALIGN = {
+  left: '<svg viewBox="0 0 16 16" width="15" height="15"><path d="M1 3h14M1 6.5h9M1 10h14M1 13.5h9" stroke="currentColor" stroke-width="1.6"/></svg>',
+  center: '<svg viewBox="0 0 16 16" width="15" height="15"><path d="M1 3h14M3.5 6.5h9M1 10h14M3.5 13.5h9" stroke="currentColor" stroke-width="1.6"/></svg>',
+  right: '<svg viewBox="0 0 16 16" width="15" height="15"><path d="M1 3h14M6 6.5h9M1 10h14M6 13.5h9" stroke="currentColor" stroke-width="1.6"/></svg>'
+};
+function creerRangeeMots() {
+  var sec = document.getElementById("alltext"); if (!sec || document.getElementById("pr-word")) return;
+  var row = document.createElement("div"); row.className = "pr pr-word"; row.id = "pr-word";
+  var lab = document.createElement("span"); lab.className = "pl"; lab.textContent = "Mise en forme"; row.appendChild(lab);
+  var grp = document.createElement("span"); grp.className = "mots"; row.appendChild(grp);
+  function choisir(selId, val) {
+    var s = document.getElementById(selId); if (!s) return;
+    s.value = val; s.dispatchEvent(new Event("change", { bubbles: true })); syncBascules();
+  }
+  [["gras", "<b>G</b>", "Gras"], ["italique", "<i>I</i>", "Italique"], ["|"], ["left", SVG_ALIGN.left, "Aligner à gauche"], ["center", SVG_ALIGN.center, "Centrer"], ["right", SVG_ALIGN.right, "Aligner à droite"]].forEach(function (d) {
+    if (d[0] === "|") { var sp = document.createElement("span"); sp.className = "mots-sep"; grp.appendChild(sp); return; }
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn-mot" + (/^(left|center|right)$/.test(d[0]) ? " mot-align" : "");
+    b.innerHTML = d[1]; b.title = d[2]; b.setAttribute("data-mot", d[0]);
+    b.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var w = document.getElementById("inputweight"), st = document.getElementById("inputstyle");
+      if (d[0] === "gras") choisir("inputweight", w && w.value === "bold" ? "normal" : "bold");
+      else if (d[0] === "italique") choisir("inputstyle", st && st.value === "italic" ? "normal" : "italic");
+      else choisir("inputjustify", d[0]);
+    });
+    grp.appendChild(b);
+  });
+  // Juste après le contenu du texte (et la casse).
+  var caps = document.getElementById("btncaps"), apres = caps ? caps.closest(".pr") : null;
+  if (apres && apres.parentNode === sec) sec.insertBefore(row, apres.nextSibling); else sec.appendChild(row);
+}
+// Point 228 / 238 : « Hauteur » devient « Taille ». Ratio fixe coché = une seule valeur (la largeur suit) ;
+// décoché = Largeur et Hauteur séparées. Pour un texte, la valeur est la taille des lettres (en pixels).
+var _calqueVu = null;
+function majTaille() {
+  var l = _calqueVu ? aLayers[_calqueVu] : null; if (!l) return;
+  var iw = document.getElementById("inputwidth"), ih = document.getElementById("inputheight"), lar = document.getElementById("lar");
+  var rw = iw && iw.closest(".pr"), rh = ih && ih.closest(".pr"), rl = lar && lar.closest(".pr");
+  var lw = rw && rw.querySelector(".pl"), lh = rh && rh.querySelector(".pl");
+  if (!rw || !rh || !lw || !lh) return;
+  var src = l.type === "block" && blockList[l.iNum] ? blockList[l.iNum].src : "";
+  var libre = l.type === "production" || l.type === "effect" || src === "min_medium" || src === "max_big" || src === "corp_tag_holder";
+  if (l.type === "text") {
+    lw.textContent = "Largeur"; lh.textContent = "Taille du texte"; ih.title = "Taille des lettres, en pixels";
+    rw.classList.remove("cache-taille"); if (rl) rl.classList.add("cache-taille");
+  } else if (libre || !(lar && lar.checked)) {
+    lw.textContent = "Largeur"; lh.textContent = "Hauteur"; ih.title = "";
+    rw.classList.remove("cache-taille"); if (rl) rl.classList.toggle("cache-taille", libre);
+  } else {
+    lh.textContent = "Taille"; ih.title = "Taille de l’élément (sa hauteur, en pixels) : la largeur suit, les proportions sont gardées";
+    rw.classList.add("cache-taille"); if (rl) rl.classList.remove("cache-taille");
+  }
+}
+// Point 232 : « Corps de carte » / « Prérequis » (et Positif / Négatif) : même style que les autres boutons, celui qui
+// est actif est allumé (et suit le clic).
+function majModes(id) {
+  var l = aLayers[id]; if (!l) return;
+  ["gp-mode-btns", "br-mode-btns", "vp-mode-btns"].forEach(function (bid) {
+    var d = document.getElementById(bid); if (!d) return;
+    var bs = d.querySelectorAll("button"); if (bs.length !== 2) return;
+    var deux = bid === "vp-mode-btns" ? [l._appliedPreset !== "Négatif", l._appliedPreset === "Négatif"] : [!l._inReq, !!l._inReq];
+    for (var i = 0; i < 2; i++) {
+      bs[i].classList.add("btn-bascule"); bs[i].classList.remove("btn-g");
+      bs[i].classList.toggle("on", deux[i]);
+      if (!bs[i]._suivi) { bs[i]._suivi = true; bs[i].addEventListener("click", function () { setTimeout(function () { majModes(id); }, 0); }); }
+    }
+  });
+}
+// Appelé à chaque sélection d'un calque (editeur/calques.js, selectLayer).
+function panneauCalque(id, layer) {
+  _calqueVu = id;
+  creerBascules(); creerRangeeMots();
+  majTaille();
+  // Point 232 : « Corps de carte » / « Prérequis » (et Positif / Négatif) : même style que les autres boutons,
+  // celui qui est actif est allumé.
+  majModes(id);
+  // L'alignement de la description et des textes d'action est déjà en haut du panneau (à côté de « Réglage auto ») :
+  // pas de doublon dans la rangée Word.
+  var w = document.getElementById("pr-word"), ergoAlign = document.querySelector("#ergo-auto-btns .align-btns");
+  if (w) w.classList.toggle("sans-align", !!ergoAlign);
+  syncBascules();
+}

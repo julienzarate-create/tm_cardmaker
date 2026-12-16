@@ -21,7 +21,7 @@
 
   function sig() { try { return TB() && TB().hasCardInProgress() ? TB().currentCardText() : ''; } catch (e) { return ''; } }
   function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) { console.warn("[TM]", e); } }
-  function etat() { return { busy: st.busy, has: !!st.res, stale: !!(st.res && st.sig !== sig()), error: st.error, when: st.when }; }
+  function etat() { return { busy: st.busy, has: !!st.res, stale: !!(st.res && st.sig !== sig()), error: st.error, when: st.when, vu: !!st.vu }; }
 
   function chaine() { return { type: 'string' }; }
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
@@ -83,7 +83,9 @@
         if (msg.refusal) throw new Error('ChatGPT a refusé de donner son avis.');
         var o; try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
         st.res = o; st.sig = s0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
-        notify(); montrer();
+        st.vu = false;
+        // Point 243 (16 décembre) : l'avis se charge en arrière-plan, comme l'« Avis Claude » ; on clique pour le voir.
+        notify();
       })
       .catch(function (e) {
         st.busy = false; st.abort = null;
@@ -146,7 +148,9 @@
     pv.innerHTML = '';
     if (st.apercu) { var im = new Image(); im.src = st.apercu; im.alt = 'Carte analysée'; pv.appendChild(im); lay.classList.remove('no-prev'); } else lay.classList.add('no-prev');
     $('gpt-redo').innerHTML = '🔄 Nouvel avis' + (window.TMCost ? ' ' + TMCost.indice('avis_chatgpt') : '');
+    $('gpt-redo').style.display = st.sig !== sig() ? '' : 'none';   // point 244 : seulement si la carte a changé
     $('gpt-overlay').classList.remove('hidden');
+    if (!st.vu) { st.vu = true; notify(); }   // point 246 : « Revoir » seulement après une première consultation
   }
 
   window.TMAvisGPT = { lancer: lancer, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE };

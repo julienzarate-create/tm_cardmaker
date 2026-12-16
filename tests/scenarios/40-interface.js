@@ -1,5 +1,5 @@
 // Ce que l'utilisateur lit à l'écran : barre de gauche (ordre, noms, sous-dossiers), écran d'accueil,
-// panneau de réglages d'un calque, barre ◀ n ▶ sous une icône, menu de l'astérisque, paramètres, tutoriel.
+// panneau de réglages d'un calque, barre ◀ n ▶ sous une icône, menu de l'astérisque, paramètres, sélection au clavier, calques Allégé/Complet.
 'use strict';
 
 function aides() {
@@ -86,18 +86,28 @@ const S = [
     await voir('fleche', T.trouver('misc/arrow'));
     return out;
   } },
-  { nom: 'parametres-et-tutoriel', page: async () => {
+  { nom: 'parametres-et-selection', page: async () => {
     const out = {};
     openSettings(); await T.pause(50);
     for (const t of ['params', 'help', 'tos']) { switchSettingsTab(t); await T.pause(30); out['reglages-' + t] = T.lignes('#settings-overlay'); }
     closeSettings();
     await T.demarrer('green_normal');
-    startTutorial(); await T.pause(200);
-    out.tutoriel = [];
-    for (let k = 0; k < 40; k++) {
-      const ov = document.getElementById('tutorial-overlay'); if (!ov || ov.classList.contains('hidden')) break;
-      out.tutoriel.push(T.lignes(ov)); tutorialNext(); await T.pause(120);
-    }
+    const p = T.clic('resources/plant');
+    // 240: les flèches du clavier mettent à jour X et Y tout de suite.
+    const touche = k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, bubbles: true }));
+    const x0 = aLayers[p].x, y0 = aLayers[p].y;
+    touche('ArrowRight'); touche('ArrowDown'); await T.pause(30);
+    out.fleches = { dx: aLayers[p].x - x0, dy: aLayers[p].y - y0,
+      champsAJour: +document.getElementById('inputx').value === Math.round(aLayers[p].x) && +document.getElementById('inputy').value === Math.round(aLayers[p].y) };
+    // 250: Échap désélectionne.
+    touche('Escape'); await T.pause(30);
+    out.echapDeselectionne = !document.querySelector('#layerlist .selected');
+    // 217-218: liste Allégé / Complet.
+    const visibles = () => [...document.querySelectorAll('#layerlist .divRec')].filter(d => d.offsetParent).map(d => d.querySelector('input[type=text]') ? d.querySelector('input[type=text]').value : d.title);
+    lsSet('tm_calques_mode', 'allege'); majBoutonModeCalques(); majVueCalques(); await T.pause(30);
+    out.allege = { bouton: document.getElementById('calques-mode').textContent, calques: visibles(), tuiles: document.querySelectorAll('#layerlist .calque-tuile').length };
+    lsSet('tm_calques_mode', 'complet'); majBoutonModeCalques(); majVueCalques(); await T.pause(30);
+    out.complet = { bouton: document.getElementById('calques-mode').textContent, calques: visibles() };
     return out;
   } },
   { nom: 'equilibrage-en-direct-colonne-de-droite', page: async () => {

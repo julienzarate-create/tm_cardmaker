@@ -297,8 +297,9 @@ function dragStart(event) {
         var nl = aLayers[layerDivs[ni].id];
         if (!nl || nl.locked) continue;
         if (clickIsWithinLayer(nl, mouse.x, mouse.y)) {
-          var insideDiv2 = layerDivs[ni].querySelector(".inside");
-          if (insideDiv2 && !layerDivs[ni].classList.contains("selected")) insideDiv2.onclick.call(insideDiv2);
+          // Point 249 : le groupe reste sélectionné et ne bouge pas. Un glisser déplace seulement cet élément ;
+          // un simple clic (sans glisser) fait passer la sélection sur lui (voir dragEnd).
+          window._clicHorsGroupe = layerDivs[ni].id; window._clicHorsGroupePos = mouse;
           layerToDrag = nl;
           layerToDragId = layerDivs[ni].id;
           dragOffsetX = nl.x - mouse.x;
@@ -358,6 +359,15 @@ function dragStart(event) {
 
 function dragEnd(event) {
   if (endGroupResize()) return;
+  // Point 249 : simple clic (sans glisser) sur un élément hors du groupe : la sélection passe sur lui.
+  var _hors = window._clicHorsGroupe; window._clicHorsGroupe = null;
+  if (_hors && layerToDrag !== null && !window._dragMoved && aLayers[_hors]) {
+    layerToDrag = null; layerToDragId = null;
+    document.getElementById("cmcanvas").classList.remove("dragging");
+    if (window.TMErgo) { TMErgo.deselectAll(); TMErgo.selectId(_hors); }
+    drawProject();
+    return;
+  }
   if (window.TMErgo && TMErgo.endLasso()) return;
   // Point 27 (13 décembre) : un groupe (lasso) déplacé reste tel quel au lâcher : rien ne se réarrange ni ne rapetisse.
   var gMove = layerToDrag !== null && !resizeHandle && document.getElementById("groupmode").checked && groupSelection.length > 1 && groupSelection.indexOf(layerToDragId) !== -1;
@@ -381,6 +391,11 @@ function drag(event) {
   if (groupResize) { applyGroupResize(getMousePos(event)); drawProject(); return; }
   if (window.TMErgo && TMErgo.moveLasso(event)) return;
   if (layerToDrag === null) return;
+  // Point 249 : élément hors du groupe : il ne bouge qu'au-delà de 4 pixels (un simple clic avec un léger tremblement le sélectionne).
+  if (window._clicHorsGroupe && !window._dragMoved && window._clicHorsGroupePos) {
+    var _m0 = getMousePos(event), _p0 = window._clicHorsGroupePos;
+    if (Math.abs(_m0.x - _p0.x) <= 4 && Math.abs(_m0.y - _p0.y) <= 4) return;
+  }
   // Audit G2 : position de départ, pour inverser deux icônes d'une rangée d'action / d'effet.
   if (window._dragMoved !== layerToDragId) window._dragDepart = { id: layerToDragId, x: layerToDrag.x, y: layerToDrag.y };
   window._dragMoved = layerToDragId;
@@ -462,9 +477,11 @@ function drag(event) {
     }
   } else {
     // Aussi vérifier les checkboxes classiques du panneau
+    // Point 249 : les cases du groupe ne déplacent le groupe que si l'élément attrapé en fait partie.
     var allGroups = document.getElementsByClassName("groupcheck");
     var anyGroupChecked = false;
-    for (var ag = 0; ag < allGroups.length; ag++) {
+    var _ownCb = document.getElementById(layerToDragId) ? document.getElementById(layerToDragId).querySelector(".groupcheck") : null;
+    for (var ag = 0; _ownCb && _ownCb.checked && ag < allGroups.length; ag++) {
       if (allGroups[ag].checked) { anyGroupChecked = true; break; }
     }
     if (anyGroupChecked) {
@@ -603,8 +620,17 @@ function moveLayerWithKey(event) {
     keyFocusLayer.width   = newW;
     keyFocusLayer.height  = newH;
     drawProject();
+    majChampsPosition(keyFocusLayer);   // point 240 : X, Y (et la taille) suivent en direct, comme à la souris
   }
   event.preventDefault();
+}
+
+// Point 240 : champs X, Y, Largeur et Taille du panneau du calque mis à jour pendant un déplacement au clavier.
+function majChampsPosition(layer) {
+  if (!layer || (selectedLayerId && aLayers[selectedLayerId] !== layer)) return;
+  [["inputx", "x"], ["inputy", "y"], ["inputwidth", "width"], ["inputheight", "height"]].forEach(function (c) {
+    var el = document.getElementById(c[0]); if (el && layer[c[1]] !== undefined && document.activeElement !== el) el.value = Math.round(Number(layer[c[1]]) * 100) / 100;
+  });
 }
 
 function getMoveDeltas(event, aspectRatio) {
@@ -800,4 +826,33 @@ elem.addEventListener("click", function(event) {
       return;
     }
   }
+}, false);
+
+// ============================================================
+// Point 250 : tout désélectionner : touche Échap, ou clic dans la marge autour de la carte
+// (le simple clic sur le fond de la carte désélectionne déjà : voir le lasso dans ergo/base.js).
+// ============================================================
+function toutDeselectionner() {
+  if (!selectedLayerId && !groupSelection.length) return false;
+  if (window.TMErgo && TMErgo.deselectAll) TMErgo.deselectAll();
+  else { selectedLayerId = null; groupSelection = []; }
+  drawProject();
+  return true;
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key !== "Escape" || ev.ctrlKey || ev.altKey) return;
+  var t = ev.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  // Une fenêtre ouverte se ferme d'abord (interface/fenetres.js) : la sélection reste.
+  var ouverte = Array.prototype.some.call(document.querySelectorAll(".overlay, #settings-overlay, #start-screen"), function (o) {
+    if (o.id === "start-screen") return o.style.display !== "none" && o.getClientRects().length > 0;
+    return !o.classList.contains("hidden") && o.getClientRects().length > 0;
+  });
+  if (ouverte) return;
+  toutDeselectionner();
+}, false);
+document.addEventListener("mousedown", function (ev) {
+  if (ev.button !== 0 || ev.ctrlKey) return;
+  var t = ev.target;
+  if (t && (t.id === "canvas-area" || t.id === "canvas-stage" || t.id === "canvas-main-wrap")) toutDeselectionner();
 }, false);

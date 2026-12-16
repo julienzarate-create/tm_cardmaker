@@ -2,8 +2,6 @@
 // TEXTES DE L'INTERFACE (français)
 // ============================================================
 // Le site est uniquement en français (l'anglais a été retiré à la demande de Julien, décembre 2026).
-var WATERMARK_ON = localStorage.getItem('tm_watermark') === null ? false : localStorage.getItem('tm_watermark') === '1';
-var TUTORIAL_DONE = localStorage.getItem('tm_tutorial_done') === '1';
 
 var I18N = {
   fr: {
@@ -16,9 +14,6 @@ var I18N = {
     tpl_red_name: "Carte Rouge", tpl_red_sub: "Standard",
     tpl_prelude_name: "Prélude", tpl_prelude_sub: "Horizontale",
     tpl_corp_name: "Corporation", tpl_corp_sub: "Horizontale",
-    tuto_invite_text: "C'est votre première visite ! Voulez-vous faire un tour guidé de l'outil ?",
-    tuto_invite_start: "🎓 Démarrer le tutoriel",
-    tuto_invite_skip: "Passer",
     // Sidebar
     sb_subtitle: "Outil Fan Made",
     btn_undo: "↩ Annuler", btn_redo: "Refaire ↪",
@@ -31,11 +26,10 @@ var I18N = {
     file_save: "🖼️ Export image", file_open: "📦 Charger un fichier RAW", file_export: "📦 Export RAW",
     tool_textbox: "🔤 Zone de texte", tool_production: "⬛ Boîte production",
     tool_effect: "✦ Boîte effet", tool_line: "— Ligne",
-    tool_webimg: "🌐 Image web", tool_localimg: "📁 Image de l’ordinateur", tool_webfont: "🔡 Police web",
+    tool_webimg: "🌐 Image web", tool_localimg: "📁 Image de l’ordinateur",
     // Panneau calques
     layers_title: "Calques",
     layers_hint: "Double-clic sur texte = éditer",
-    group_mode: "Mode groupe",
     // Params
     pt_position: "Position & Taille",
     pl_x: "X", pl_y: "Y", pl_width: "Largeur", pl_height: "Hauteur",
@@ -43,7 +37,7 @@ var I18N = {
     pt_crop: "Recadrage image",
     pl_opacity: "Opacité %", pl_sx: "Source X", pl_sy: "Source Y",
     pl_sw: "Source L", pl_sh: "Source H",
-    pl_otherbg: "Fond autres", pl_yellowob: "Contour jaune", pl_thickness: "Épaisseur",
+    pl_otherbg: "Contour rouge", pl_yellowob: "Contour jaune", pl_thickness: "Épaisseur",
     pl_lockedh: "Figer hauteur",
     pt_text: "Texte",
     pl_content: "Contenu", pl_linespace: "Interligne", pl_font: "Police",
@@ -61,38 +55,9 @@ var I18N = {
     modal_webimg_url: "URL de l'image :",
     modal_webimg_ph: "https://exemple.com/image.png",
     modal_cancel: "Annuler", modal_load: "Charger",
-    modal_font_title: "Charger une police web",
-    modal_font_url: "URL Google Fonts :",
-    modal_font_ph: "https://fonts.googleapis.com/css2?family=...",
     // Settings
     settings_title: "Paramètres",
     tab_params: "Paramètres", tab_help: "Aide", tab_tos: "Conditions",
-    display_section: "Affichage",
-    watermark_label: "Afficher les raccourcis en filigrane",
-    tuto_section: "Tutoriel",
-    tuto_reset_label: "Réactiver le tutoriel au prochain lancement",
-    tuto_reset_btn: "Réactiver",
-    layout_section: "Mise en page",
-    layout_reset_label: "Réinitialiser la taille des sidebars",
-    layout_reset_btn: "Réinitialiser",
-    // Aide — raccourcis
-    shortcuts_section: "Raccourcis clavier",
-    sc_th_key: "Touche", sc_th_action: "Action",
-    sc_undo: "Annuler", sc_redo: "Refaire",
-    sc_key_del: "Suppr / Backspace", sc_del: "Supprimer calque",
-    sc_move1: "Déplacer de 1px", sc_move25: "Déplacer de 25px",
-    sc_resizev: "Redimensionner verticalement",
-    sc_resizeh: "Redimensionner horizontalement",
-    sc_group: "Ajouter/retirer du groupe",
-    sc_key_dbl: "Double-clic", sc_edit: "Éditer un texte",
-    // Guide
-    guide_section: "Guide de démarrage rapide",
-    guide_1: "<strong>Choisir un type de carte</strong> depuis l'écran d'accueil (bouton 🏠 Accueil).",
-    guide_2: "<strong>Ajouter des éléments</strong> depuis la sidebar : badges, ressources, tuiles, textes…",
-    guide_3: "<strong>Déplacer</strong> les éléments en cliquant-glissant sur le canvas.",
-    guide_4: "<strong>Redimensionner</strong> avec les carrés oranges aux coins de l'élément sélectionné.",
-    guide_5: "<strong>Ordonner les calques</strong> par glisser-déposer dans le panneau de droite.",
-    guide_6: "<strong>Exporter</strong> via Fichier → « Export image » (CARTE_…png, 600 DPI) ou « Export RAW » (RAW_…png, projet modifiable). Toutes les cartes restent aussi dans 🗂️ Mes cartes.",
     // Conditions d'utilisation
     tos_fryx_title: "Règles FryxGames",
     tos_fryx_text: "Les cartes créées avec cet outil sont du <strong>contenu fan-made non officiel</strong>. Selon Jacob Fryxelius (FryxGames) : marquez toutes vos cartes \"Fan Made\", n'utilisez pas d'illustrations sous droits d'auteur sans permission, et ne commercialisez pas le contenu fan-made sous quelque forme que ce soit.",
@@ -110,21 +75,6 @@ var I18N = {
     tos_privacy_text: "Cet outil fonctionne <strong>entièrement dans votre navigateur</strong>. Vos créations restent sur votre machine. Seule exception : la fonction facultative « Importer une carte » envoie l'image choisie à l'API d'Anthropic (Claude) avec votre propre clé API, qui reste stockée dans votre navigateur et n'est jamais incluse dans vos projets.",
     tos_attribution_title: "Attribution",
     tos_attribution_text: "Cet outil est basé sur le travail original de <strong>SliceOfBread</strong>. En cas de redistribution ou de fork, merci de mentionner cette attribution.",
-    // Tutoriel
-    tut_skip: "Passer", tut_next: "Suivant →", tut_finish: "Terminer",
-    tut_of: "/",
-    tut_steps: [
-      { title: "La sidebar", text: "La sidebar à gauche contient tous les éléments disponibles. Vous pouvez <strong>agrandir ou rétrécir</strong> la sidebar en glissant son bord droit. Cliquez sur un <strong>onglet</strong> pour le déplier ou replier." },
-      { title: "Ajouter des éléments", text: "<strong>Cliquez</strong> sur un badge, une tuile et un paramètre global pour les ajouter à la carte. Essayez d'en ajouter un de chaque type !", auto: true },
-      { title: "Déplacer un élément", text: "Cliquez sur un élément du canvas et <strong>faites-le glisser</strong> pour le repositionner. Le tutoriel avancera automatiquement dès qu'un déplacement est détecté.", auto: true },
-      { title: "Redimensionner un élément", text: "Utilisez les <strong>carrés oranges aux coins</strong> pour redimensionner l'élément sélectionné. Le tutoriel avancera dès qu'un redimensionnement est détecté.", auto: true },
-      { title: "Panneau calques", text: "<strong>Glissez-déposez</strong> les calques de haut en bas pour les mettre en avant ou en arrière. Le panneau permet aussi d'ajuster finement la position et les dimensions.", auto: true },
-      { title: "Illustration", text: "Dans la rubrique <strong>Illustration</strong>, cliquez sur <strong>Image de l’ordinateur</strong> pour poser une illustration (ou collez une image avec Ctrl + V).", auto: true },
-      { title: "Prérequis", text: "Cliquez sur un prérequis (<strong>Min</strong> ou <strong>Max</strong>) pour l'ajouter à la carte.", auto: true },
-      { title: "Ajuster le prérequis", text: "Vous pouvez ajuster librement la <strong>largeur</strong> du prérequis en faisant glisser ses bords directement sur la carte." },
-      { title: "Fond autres", text: "Sélectionnez un calque qui le supporte, puis cliquez sur <strong>Fond autres</strong> dans le panneau de paramètres pour ajouter un contour coloré autour de lui.", auto: true },
-      { title: "Raccourcis clavier", text: "Voici les raccourcis disponibles pendant le travail :<br><em>(Le filigrane dans le coin vous rappelle les raccourcis à tout moment.)</em>" }
-    ],
     confirm_new: "Supprimer le travail actuel et recommencer ?",
     confirm_locked: "Ce calque est verrouillé. Supprimer quand même ?",
     confirm_done: "Cliquez quand c'est terminé.",
@@ -178,8 +128,6 @@ var I18N = {
     layer_base: "Base",
     // Verrou
     lock_lock: "Verrouiller", lock_unlock: "Déverrouiller",
-    // Mode groupe
-    grp_mode: "Mode groupe",
     // Boutons GP/VP
     btn_corps: "Corps de carte", btn_prereq: "Prérequis",
     btn_positif: "Positif", btn_negatif: "Négatif",
