@@ -793,20 +793,6 @@
    ],
    [
     "misc",
-    "a#image:misc/red_cross.sb-icon",
-    "Croix rouge",
-    "",
-    ""
-   ],
-   [
-    "misc",
-    "a#image:misc/swap_arrows.sb-icon",
-    "Échange",
-    "",
-    ""
-   ],
-   [
-    "misc",
     "a#image:misc/equals.sb-icon",
     "Égal",
     "",
@@ -849,29 +835,8 @@
    ],
    [
     "misc",
-    "a#image:misc/shield.sb-icon",
-    "Bouclier",
-    "",
-    ""
-   ],
-   [
-    "misc",
-    "a#image:misc/first_player.sb-icon",
-    "Premier joueur",
-    "",
-    ""
-   ],
-   [
-    "misc",
     "a#image:misc/checkmark.sb-icon",
     "Coche",
-    "",
-    ""
-   ],
-   [
-    "misc",
-    "a#image:misc/circle_checkmark.sb-icon",
-    "Coche cerclée",
     "",
     ""
    ],
@@ -920,42 +885,7 @@
    [
     "tiles",
     "a#image:tiles/empty.sb-icon",
-    "Vide +2",
-    "",
-    ""
-   ],
-   [
-    "tiles",
-    "span#sbsub-mars_spaces.sb-sub-btn",
-    "+2",
-    "Cases de Mars",
-    ""
-   ],
-   [
-    "tiles",
-    "div#sbfolder-mars_spaces.sb-folder",
-    "Cases de MarsCase de MarsGroupe de 3 cases",
-    "",
-    "caché"
-   ],
-   [
-    "sbfolder-mars_spaces",
-    "div.sb-folder-title",
-    "Cases de Mars",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-mars_spaces",
-    "a#image:tiles/mars_space.sb-icon",
-    "Case de Mars",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-mars_spaces",
-    "a#image:tiles/mars_space_group3.sb-icon",
-    "Groupe de 3 cases",
+    "Vide",
     "",
     ""
    ],
@@ -1004,7 +934,7 @@
    [
     "tiles",
     "div#sbfolder-special_tiles.sb-folder",
-    "Tuiles spécialesAntenneUsine de bio-engraisCapitaleQuartier commercialZone écolo",
+    "Tuiles spécialesCapitaleCité océaniqueCité d’InvakFerme océaniqueSanctuaire océa",
     "",
     "caché"
    ],
@@ -1017,20 +947,6 @@
    ],
    [
     "sbfolder-special_tiles",
-    "a#image:tiles/special_antenna.sb-icon",
-    "Antenne",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_bio_fertilizer.sb-icon",
-    "Usine de bio-engrais",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
     "a#image:tiles/sp_capital.sb-icon",
     "Capitale",
     "",
@@ -1038,64 +954,15 @@
    ],
    [
     "sbfolder-special_tiles",
-    "a#image:tiles/sp_commercial_district.sb-icon",
-    "Quartier commercial",
+    "a#image:tiles/sp_oceanic_city.sb-icon",
+    "Cité océanique",
     "",
     ""
    ],
    [
     "sbfolder-special_tiles",
-    "a#image:tiles/sp_ecological_zone.sb-icon",
-    "Zone écologique",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_industrial_center.sb-icon",
-    "Centre industriel",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_lava_flows.sb-icon",
-    "Fleuves de lave",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_natural_preserve.sb-icon",
-    "Préservation de la nature",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_crater.sb-icon",
-    "Astéroïde métallique",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_mining_area.sb-icon",
-    "Carrière",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_mohole_area.sb-icon",
-    "Zone de Mohole",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_nuclear_zone.sb-icon",
-    "Zone nucléaire",
+    "a#image:tiles/sp_invak.sb-icon",
+    "Cité d’Invak",
     "",
     ""
    ],
@@ -1115,22 +982,8 @@
    ],
    [
     "sbfolder-special_tiles",
-    "a#image:tiles/sp_oceanic_city.sb-icon",
-    "Cité océanique",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_solar_farm.sb-icon",
-    "Ferme solaire",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-special_tiles",
-    "a#image:tiles/sp_restricted_area.sb-icon",
-    "Zone interdite",
+    "a#image:tiles/sp_nuclear_zone.sb-icon",
+    "Zone nucléaire",
     "",
     ""
    ],
@@ -1157,15 +1010,92 @@
    ],
    [
     "sbfolder-special_tiles",
-    "a#image:tiles/sp_giant_dome.sb-icon",
-    "Dôme géant",
+    "a#image:tiles/special_antenna.sb-icon",
+    "Antenne",
     "",
     ""
    ],
    [
     "sbfolder-special_tiles",
-    "a#image:tiles/sp_invak.sb-icon",
-    "Cité d’Invak",
+    "a#image:tiles/sp_bio_fertilizer.sb-icon",
+    "Usine de bio-engrais",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_commercial_district.sb-icon",
+    "Quartier commercial",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ecological_zone.sb-icon",
+    "Zone écologique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_industrial_center.sb-icon",
+    "Centre industriel",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_solar_farm.sb-icon",
+    "Ferme solaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mining_area.sb-icon",
+    "Carrière",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_lava_flows.sb-icon",
+    "Fleuves de lave",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_natural_preserve.sb-icon",
+    "Préservation de la nature",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_crater.sb-icon",
+    "Astéroïde métallique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_mohole_area.sb-icon",
+    "Zone de Mohole",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_restricted_area.sb-icon",
+    "Zone interdite",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_giant_dome.sb-icon",
+    "Dôme géant",
     "",
     ""
    ],
@@ -1599,56 +1529,42 @@
    [
     "custom_assets",
     "a#image:custom_assets/cube_bleu.sb-icon",
-    "Cube Bleu+4",
+    "Cube Bleu",
     "",
     ""
    ],
    [
     "custom_assets",
-    "span#sbsub-cubes.sb-sub-btn",
-    "+4",
-    "Cubes",
-    ""
-   ],
-   [
-    "custom_assets",
-    "div#sbfolder-cubes.sb-folder",
-    "CubesCube RougeCube ArgentCube BronzeCube Or",
-    "",
-    "caché"
-   ],
-   [
-    "sbfolder-cubes",
-    "div.sb-folder-title",
-    "Cubes",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-cubes",
     "a#image:custom_assets/cube_rouge.sb-icon",
     "Cube Rouge",
     "",
     ""
    ],
    [
-    "sbfolder-cubes",
-    "a#image:custom_assets/cube_argent.sb-icon",
-    "Cube Argent",
-    "",
-    ""
-   ],
-   [
-    "sbfolder-cubes",
+    "custom_assets",
     "a#image:custom_assets/cube_bronze.sb-icon",
     "Cube Bronze",
     "",
     ""
    ],
    [
-    "sbfolder-cubes",
+    "custom_assets",
     "a#image:custom_assets/cube_or.sb-icon",
     "Cube Or",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_argent_metal.sb-icon",
+    "Cube Argent",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:custom_assets/cube_argent.sb-icon",
+    "Cube transparent",
     "",
     ""
    ],
@@ -1726,6 +1642,55 @@
     "custom_assets",
     "a#image:custom_assets/cercle_rouge_100pct.sb-icon",
     "Cercle Rouge",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:tiles/mars_space.sb-icon",
+    "Case de Mars",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:tiles/mars_space_group3.sb-icon",
+    "Groupe de 3 cases",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/red_cross.sb-icon",
+    "Croix rouge",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/swap_arrows.sb-icon",
+    "Échange",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/shield.sb-icon",
+    "Bouclier",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/first_player.sb-icon",
+    "Premier joueur",
+    "",
+    ""
+   ],
+   [
+    "custom_assets",
+    "a#image:misc/circle_checkmark.sb-icon",
+    "Coche cerclée",
     "",
     ""
    ],
@@ -2328,18 +2293,13 @@
    "Effet (fond)",
    "Plus ou moins",
    "Objectif",
-   "Croix rouge",
-   "Échange",
    "Égal",
    "OU",
    "Volez",
    "Récompense",
    "Projets standards",
    "Génération",
-   "Bouclier",
-   "Premier joueur",
    "Coche",
-   "Coche cerclée",
    "Effet papillon",
    "Boîte effet",
    "TUILES",
@@ -2349,7 +2309,6 @@
    "Prérequis",
    "Cité",
    "Vide",
-   "+2",
    "Forêt sans O₂",
    "Forêt",
    "Océan",

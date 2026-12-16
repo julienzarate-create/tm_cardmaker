@@ -35,9 +35,9 @@
    "   ": [],
    "OCEAN": [
     "tiles/ocean = Océan",
+    "tiles/sp_oceanic_city = Cité océanique",
     "tiles/sp_ocean_farm = Ferme océanique",
-    "tiles/sp_ocean_sanctuary = Sanctuaire océanique",
-    "tiles/sp_oceanic_city = Cité océanique"
+    "tiles/sp_ocean_sanctuary = Sanctuaire océanique"
    ],
    "acier": [
     "resources/steel = Acier",
@@ -47,15 +47,15 @@
     "tags/science = Science"
    ],
    "cases de mars": [
-    "tiles/mars_space = Case de Mars",
     "tiles/mars_space_group3 = Groupe de 3 cases"
    ],
    "cube": [
     "custom_assets/cube_bleu = Cube Bleu",
     "custom_assets/cube_rouge = Cube Rouge",
-    "custom_assets/cube_argent = Cube Argent",
     "custom_assets/cube_bronze = Cube Bronze",
-    "custom_assets/cube_or = Cube Or"
+    "custom_assets/cube_or = Cube Or",
+    "custom_assets/cube_argent_metal = Cube Argent",
+    "custom_assets/cube_argent = Cube transparent"
    ],
    "m€": [
     "misc/megacredit = M€"
@@ -65,9 +65,9 @@
    ],
    "océan": [
     "tiles/ocean = Océan",
+    "tiles/sp_oceanic_city = Cité océanique",
     "tiles/sp_ocean_farm = Ferme océanique",
-    "tiles/sp_ocean_sanctuary = Sanctuaire océanique",
-    "tiles/sp_oceanic_city = Cité océanique"
+    "tiles/sp_ocean_sanctuary = Sanctuaire océanique"
    ],
    "ou": [
     "resources/tool = Outil",
@@ -117,7 +117,7 @@
     "resources/one = Un",
     "resources/policy = Politique",
     "resources/handicap = Handicap",
-    "tiles/special_antenna = Antenne"
+    "tiles/sp_capital = Capitale"
    ],
    "steel": [
     "resources/steel = Acier"

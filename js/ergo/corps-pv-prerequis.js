@@ -212,6 +212,7 @@ function setInVP(id) {
   l._inVP = true; l._auto = false; fitVP(l);
   // L'icône passe au-dessus de la pastille.
   var v = vpCircle(); if (v) moveAbove(id, idOf(v));
+  if (typeof autoAstCapitaleVP === "function") autoAstCapitaleVP();   // point 214
   return true;
 }
 // Session 7, point 246 : une boîte de production avec UNE ressource peut aller dans la pastille (« 1 PV par production de plantes »).
@@ -237,6 +238,7 @@ function vpForValue() {
   ids().map(L).forEach(function (l) { if (cat(l) === "VPs" && /^(\d)_for$/.test(src(l))) out = Number(src(l).charAt(0)); });
   return out;
 }
+function vpCapitale(l) { var r = l && l.type === "block" && src(l) === "ocean" ? astRule(l) : null; return !!(r && r.m === "vpcap"); }
 function vpSentence() {
   var l = vpIcons()[0]; if (!l) return "";
   if (l.type === "production") {
@@ -245,6 +247,8 @@ function vpSentence() {
     return vpForValue() + " PV " + (nm > 1 ? "par groupe de " + nm + " productions " : "par production ") + of + " que vous avez";
   }
   var c = cat(l), s = src(l), n = nOf(l), red = !!l.obg, ph = "";
+  // Point 214 : phrase officielle de la Capitale (« +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ »).
+  if (vpCapitale(l)) return vpNegative() ? "Vous perdez " + vpForValue() + " PV pour chaque tuile Océan ADJACENTE À CETTE TUILE CITÉ" : "+" + vpForValue() + " PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ";
   var own = red ? "en jeu" : "en votre possession";
   if (s === "cathedral") ph = "par Cité avec une Cathédrale dedans";
   else if (c === "tags") ph = (n > 1 ? "par groupe de " + n + " badges " : "par badge ") + tagName(s) + " " + own;

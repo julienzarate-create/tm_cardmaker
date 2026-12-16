@@ -56,8 +56,13 @@ var AST_RULES = {
   delegate: [ { t: "VOUS POUVEZ LES PLACER DANS DES PARTIS DIFFÉRENTS", m: "sentence" }, { t: "NON NEUTRE" } ],
   cathedral: [ { t: "MAXIMUM UNE PAR CITÉ. LE PROPRIÉTAIRE DE LA CITÉ PEUT DÉPENSER 2 M€ POUR PIOCHER UNE CARTE", m: "sentence" } ],
   res: [ { t: "POUR CHAQUE ADVERSAIRE" } ],
+  // Point 214 (16 décembre) : Océan dans la pastille PV (Capitale) : « +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ ».
+  vpocean: [ { t: "ADJACENTE À CETTE TUILE CITÉ", m: "vpcap", label: "+1 PV pour chaque tuile Océan adjacente à cette tuile Cité (Capitale)" } ],
   other: []
 };
+var AST_VP_CAPITALE = "ADJACENTE À CETTE TUILE CITÉ";
+// Une tuile Capitale est posée sur la carte (hors prérequis).
+function capitaleSurCarte() { return ids().map(L).some(function (l) { return l && l.type === "block" && cat(l) === "tiles" && src(l) === "sp_capital" && !l._inReq; }); }
 function astKind(t) {
   if (!t) return "other";
   if (t.type === "production") return "other";
@@ -65,7 +70,7 @@ function astKind(t) {
   if (c === "tiles") {
     if (s === "city" || s === "off-world_city") return "city";
     if (s === "greenery" || s === "greenery_no_O2") return "greenery";
-    if (s === "ocean") return "ocean";
+    if (s === "ocean") return t._inVP ? "vpocean" : "ocean";
     if (s === "colony" || s === "colony_tile") return "colony";
     if (s === "trade") return "other";
     return "tile";
@@ -125,6 +130,8 @@ function attachAsterisk(id, target, dropped, force) {
   astsOf(target).forEach(function (o) { if (o !== a) removeLayer(idOf(o)); });
   a._ast = { t: uidOf(target), rule: "", m: "after" };
   if (target.type === "block" && autoAstRule(target)) { a._ast.rule = autoAstRule(target); target._astRule = a._ast.rule; }
+  // Point 214 : Océan de la pastille PV sur une carte avec la Capitale : la règle officielle est cochée d'office.
+  else if (target.type === "block" && target._inVP && src(target) === "ocean" && capitaleSurCarte()) { a._ast.rule = AST_VP_CAPITALE; a._ast.m = "vpcap"; target._astRule = a._ast.rule; }
   sizeAst(a, target); a._auto = false;
   moveAbove(id, idOf(target));
   reflowFor(target);
@@ -214,12 +221,12 @@ function syncCardObg(l) {
   if (l.obg && !a) addAstWithRule(l, AST_CARD_OPP);
   else if (!l.obg && a && a._ast.rule === AST_CARD_OPP) { removeLayer(idOf(a)); reflowFor(l); }
 }
-function addAstWithRule(l, rule) {
+function addAstWithRule(l, rule, m) {
   var ai = idxOf("misc", "asterisc"); if (ai < 0) return;
   var keepSel = selectedLayerId;
   E.quiet = true; var a = addBlock(ai); E.quiet = false;
   attachAsterisk(idOf(a), l);
-  var al = L(idOf(a)); if (al && al._ast) { al._ast.rule = rule; al._ast.m = rule === AST_CARD_OPP ? "sentence" : "after"; l._astRule = rule; }
+  var al = L(idOf(a)); if (al && al._ast) { al._ast.rule = rule; al._ast.m = m || (rule === AST_CARD_OPP ? "sentence" : "after"); l._astRule = rule; }
   if (keepSel && L(keepSel)) { deselectAll(); selectId(keepSel); }
 }
 // Session 2, point 78 : « M€ / tuile vide » = Ordre Hermétique de Mars, Vague de tourisme rouge : l'astérisque officielle suit la tuile
@@ -232,7 +239,15 @@ function emptyAfterBar(l) {
     var br = rectOf(b); return Math.abs(br.y + br.h / 2 - cy) < Math.max(40, r.h * 0.5) && br.x + br.w <= r.x + 12 && r.x - (br.x + br.w) < 70;
   });
 }
+// Point 214 : Capitale + « N PV / Océan » : l'astérisque « ADJACENTE À CETTE TUILE CITÉ » se pose d'office sur l'Océan de la pastille.
+function autoAstCapitaleVP() {
+  if (!vertical() || magnetOff() || !capitaleSurCarte()) return;
+  var o = vpIcons().filter(function (l) { return l.type === "block" && src(l) === "ocean"; })[0];
+  if (!o || astsOf(o).length) return;
+  addAstWithRule(o, AST_VP_CAPITALE, "vpcap");
+}
 function autoAsteriskFor(id) {
+  autoAstCapitaleVP();
   var l = L(id); if (!l || !vertical() || magnetOff()) return;
   if ((!autoAstRule(l) && !emptyAfterBar(l)) || astsOf(l).length) return;
   var ai = idxOf("misc", "asterisc"); if (ai < 0) return;

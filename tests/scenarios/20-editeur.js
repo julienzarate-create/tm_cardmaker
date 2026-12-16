@@ -221,6 +221,14 @@ const S = [
   } },
   // Points 197 et 200 (16 décembre) : « Fond jaune » de tuiles spéciales (bonus officiel, bonus changé, malus de la Zone nucléaire,
   // Fond jaune coupé = bonus retiré) et Effet papillon avec sa règle écrite toute seule.
+  // Point 214 : Capitale + « 1 PV / Océan » : l'astérisque « ADJACENTE À CETTE TUILE CITÉ » se pose d'office (phrase officielle),
+  // dans les deux ordres de pose ; le menu de l'astérisque propose cette règle.
+  { nom: 'capitale-pv-par-ocean-adjacent', page: async () => {
+    await T.demarrer('green_normal', { vp: true });
+    T.deselectionner(); T.clic('VPs/1_for'); T.clic('tiles/ocean'); T.deselectionner(); T.clic('tiles/sp_capital'); T.deselectionner();
+    T.habiller(26, 'Capitale', 'La vraie capitale de Mars');
+    return T.etat();
+  } },
   { nom: 'fond-jaune-bonus-adjacence-effet-papillon', page: async () => {
     await T.demarrer('green_normal');
     const c = T.clic('tiles/sp_capital'); TMErgo.setFondJaune(c, true);
