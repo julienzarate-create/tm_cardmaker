@@ -700,7 +700,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 342,
+     "x": 350,
      "y": 89
     },
     "description": "(Le niveau d’oxygène doit être de 4% ou moins.)",
@@ -745,7 +745,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 66,
-     "x": 263,
+     "x": 266,
      "y": 89
     },
     "description": "(Nécessite au moins 6% d’oxygène.)",
@@ -1595,7 +1595,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 20,
-     "x": 364,
+     "x": 372,
      "y": 89
     },
     "description": "(La température doit être de -10°C ou moins.)",
@@ -1640,7 +1640,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 20,
-     "x": 277,
+     "x": 281,
      "y": 89
     },
     "description": "(Nécessite une température d’au moins -8°C.)",
@@ -2490,7 +2490,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 108,
-     "x": 342,
+     "x": 349,
      "y": 92
     },
     "description": "(Vénus doit être à 8% ou moins.)",
@@ -2535,7 +2535,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 108,
-     "x": 263,
+     "x": 267,
      "y": 92
     },
     "description": "(Nécessite que Vénus ait atteint 8%.)",

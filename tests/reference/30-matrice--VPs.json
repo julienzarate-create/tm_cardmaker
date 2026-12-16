@@ -559,11 +559,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "max",
      "color": "#000000",
      "data": "max",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -572,9 +573,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 72,
-     "x": 236,
-     "y": 135
+     "width": 76,
+     "x": 238,
+     "y": 136
     },
     "description": "(Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
@@ -600,11 +601,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -615,7 +617,7 @@
      "weight": "normal",
      "width": 69,
      "x": 235,
-     "y": 135
+     "y": 136
     },
     "description": "(Nécessite au moins 1 PV FIXES sur vos cartes jouées.)",
     "effets": [],
@@ -1984,11 +1986,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "max",
      "color": "#000000",
      "data": "max",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -1997,9 +2000,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 72,
-     "x": 236,
-     "y": 135
+     "width": 76,
+     "x": 238,
+     "y": 136
     },
     "description": "(Nécessite d’avoir 2 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
@@ -2025,11 +2028,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -2040,7 +2044,7 @@
      "weight": "normal",
      "width": 69,
      "x": 235,
-     "y": 135
+     "y": 136
     },
     "description": "(Nécessite au moins 2 PV FIXES sur vos cartes jouées.)",
     "effets": [],
@@ -3409,11 +3413,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "max",
      "color": "#000000",
      "data": "max",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -3422,9 +3427,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 72,
-     "x": 236,
-     "y": 135
+     "width": 76,
+     "x": 238,
+     "y": 136
     },
     "description": "(Nécessite d’avoir 3 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
@@ -3450,11 +3455,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -3465,7 +3471,7 @@
      "weight": "normal",
      "width": 69,
      "x": 235,
-     "y": 135
+     "y": 136
     },
     "description": "(Nécessite au moins 3 PV FIXES sur vos cartes jouées.)",
     "effets": [],
@@ -4169,11 +4175,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "max",
      "color": "#000000",
      "data": "max",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -4182,9 +4189,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 72,
-     "x": 236,
-     "y": 135
+     "width": 76,
+     "x": 238,
+     "y": 136
     },
     "description": "(Nécessite d’avoir 4 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
@@ -4210,11 +4217,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -4225,7 +4233,7 @@
      "weight": "normal",
      "width": 69,
      "x": 235,
-     "y": 135
+     "y": 136
     },
     "description": "(Nécessite au moins 4 PV FIXES sur vos cartes jouées.)",
     "effets": [],
@@ -4929,11 +4937,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "max",
      "color": "#000000",
      "data": "max",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -4942,9 +4951,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 72,
-     "x": 236,
-     "y": 135
+     "width": 76,
+     "x": 238,
+     "y": 136
     },
     "description": "(Nécessite d’avoir 5 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
@@ -4970,11 +4979,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -4985,7 +4995,7 @@
      "weight": "normal",
      "width": 69,
      "x": 235,
-     "y": 135
+     "y": 136
     },
     "description": "(Nécessite au moins 5 PV FIXES sur vos cartes jouées.)",
     "effets": [],
@@ -5613,11 +5623,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "max",
      "color": "#000000",
      "data": "max",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -5626,9 +5637,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 72,
-     "x": 236,
-     "y": 135
+     "width": 76,
+     "x": 238,
+     "y": 136
     },
     "description": "(Nécessite d’avoir -1 PV FIXES ou moins sur vos cartes jouées.)",
     "effets": [],
@@ -5654,11 +5665,12 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -5669,7 +5681,7 @@
      "weight": "normal",
      "width": 69,
      "x": 235,
-     "y": 135
+     "y": 136
     },
     "description": "(Nécessite au moins -1 PV FIXES sur vos cartes jouées.)",
     "effets": [],
@@ -6323,7 +6335,7 @@
      "params": "allimages vp_otherbg allpreset",
      "type": "block",
      "width": 65,
-     "x": 276,
+     "x": 280,
      "y": 89
     },
     "description": "(Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.)",

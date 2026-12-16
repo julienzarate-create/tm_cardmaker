@@ -37,6 +37,15 @@ const S = [
     T.habiller(12, 'Bosquet', 'Un coin de verdure');
     return T.etat();
   } },
+  // Point 195 : pastille « Gen 10 » dans l'encadré, à la taille unique des prérequis (même taille que « 5% » ou « max »).
+  { nom: 'verte-prerequis-generation-taille-unique', page: async () => {
+    await T.demarrer('green_normal');
+    const q = T.clic('requisites/min_medium'), c = T.centre(q);
+    const g = T.deposer('misc/generation', c.x, c.y); for (let k = 0; k < 12; k++) TMErgo.changeN(g, 1);
+    T.deselectionner();
+    T.habiller(8, 'Vétérans', 'Ils ont tout vu');
+    return T.etat();
+  } },
   { nom: 'verte-prerequis-max-temperature-et-badges', page: async () => {
     await T.demarrer('green_small_bottom');
     const q = T.clic('requisites/max_big'), c = T.centre(q);

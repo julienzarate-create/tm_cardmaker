@@ -388,6 +388,12 @@ function inTagZone(x, y) { return vertical() ? y < 195 && x > 390 : y < 215 && x
 
 // ---------- Prérequis : icônes et texte rangés dans la case (point 22 et textes prêts) ----------
 function reqBoxLayer() { var r = roles(); return r.reqBox ? L(r.reqBox) : null; }
+// Point 195 : TAILLE UNIQUE de tout ce qui s'écrit dans l'encadré de prérequis (« 5% », « -10°C », « max », « Gen N »,
+// chiffres devant les icônes) : la hauteur d'un chiffre = 56 % de la hauteur visible de l'encadré.
+// Police Prototype : un chiffre mesure 0,717 de la taille de police ; le cadre visible fait 0,81 de la hauteur du calque.
+// Taille de police = 0,56 × 0,81 / 0,717 ≈ 0,633 × hauteur du calque (38 pour l'encadré de 60).
+var REQ_FS = 0.633;
+function reqFs() { var b = reqBoxLayer(); return Math.round((b ? Number(b.height) || 60 : 60) * REQ_FS); }
 function inBox(box, x, y) { return box && x >= box.x - 10 && x <= box.x + box.width + 10 && y >= box.y - 10 && y <= box.y + box.height + 10; }
 var REQ_CATS = { tags: 1, resources: 1, globalparameters: 1, tiles: 1, parties: 1 };
 var REQ_MISC = Catalogue.table("req", ["misc"]);   // symboles Divers acceptés dans l'encadré de prérequis (champ « req » des fiches)
@@ -450,6 +456,8 @@ function arrangeReq() {
     if (smKind(l) === "gp") gpValue(l);
   });
   var txt = reqTextLayer();
+  // Point 195 : le texte prend la taille unique, sauf si tu as changé sa taille toi-même (ancien 36 compris, il est mis à jour).
+  if (txt) { var fs0 = reqFs(); if (txt.height === 36 || txt.height === 30 || txt.height === txt._autoH) { txt.height = fs0; txt._autoH = fs0; } }
   // Le texte suit les icônes tant que tu ne l'as pas modifié toi-même.
   if (txt && (!txt._autoText && txt._autoText !== "" || txt.data === txt._autoText || /^(max )?1$/.test(txt.data))) { txt.data = reqDefaultText(box, icons); txt._autoText = txt.data; }
   function opOf(l) { return l.obg && l.type === "block" ? 2 * (Number(l.obgSize) || 6) : 0; }
@@ -487,7 +495,7 @@ function ensureReqText(defaultData) {
   var data = defaultData || reqDefaultText(box, box ? reqIcons(box) : []);
   var t2 = addTextBox(data);
   var p = (blockDefaults.text || []).filter(function (x) { return x.label === "Prérequis"; })[0] || { x: 253, y: 133, height: 30 };
-  t2.x = p.x; t2.y = p.y; t2.height = p.height || 30; t2.width = 120; t2.font = "Prototype"; t2.style = "normal"; t2.weight = "normal";
+  t2.x = p.x; t2.y = p.y; t2.height = reqFs(); t2._autoH = t2.height; t2.width = 120; t2.font = "Prototype"; t2.style = "normal"; t2.weight = "normal";
   t2.color = "#000000"; t2.justify = "center"; t2.role = "req"; t2._appliedPreset = "Prérequis"; t2._autoText = data;
   setName(idOf(t2), ROLE_NAMES.req);
   return t2;
