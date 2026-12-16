@@ -348,6 +348,25 @@ function isTuileSpeciale(layer) {
   var b = blockList[layer.iNum];
   return b.putUnder === "tiles" && !b.hidden && (b.folder === "special_tiles" || b.folderOwner === "special_tiles");
 }
+// Point 202 : tuiles spéciales bleues = logo foncé par défaut ; « Logo blanc » (petit menu de la tuile posée) affiche
+// l'image sœur « <tuile>_logo_blanc.png ». Même élément, même clé : aucune nouvelle icône dans la barre de gauche.
+var LOGO_BLANC_TUILES = { sp_ocean_farm: 1, sp_ocean_sanctuary: 1, sp_oceanic_city: 1 };
+var _logoBlancImgs = {};
+function tuileLogoBlancOk(layer) { return isTuileSpeciale(layer) && !!LOGO_BLANC_TUILES[blockList[layer.iNum].src]; }
+function chargerLogoBlanc(k) {
+  var im = _logoBlancImgs[k];
+  if (!im) {
+    im = _logoBlancImgs[k] = new Image();
+    im.onload = function () { if (typeof drawProject === "function") drawProject(); };
+    im.src = "tiles/" + k + "_logo_blanc.png";
+  }
+  return im;
+}
+function imageTuile(layer, img) {
+  if (!(layer && layer._sm && layer._sm.lb) || !tuileLogoBlancOk(layer)) return img;
+  var im = chargerLogoBlanc(blockList[layer.iNum].src);
+  return im.complete && im.naturalWidth ? im : img;
+}
 function fondJauneActif(layer) { return !!(isTuileSpeciale(layer) && layer._sm && layer._sm.fj); }
 function fondJauneSpec(layer) {
   var sm = layer._sm || {};

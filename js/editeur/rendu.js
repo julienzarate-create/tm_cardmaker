@@ -42,8 +42,8 @@ function drawProject() {
         if (fondJauneActif(layer)) drawFondJaune(ctx, layer);   // point 197
         if (!blockList[layer.iNum].obj) {
           fetchBlock(layer.iNum);
-        } else if (blockList[layer.iNum].obj.complete) {
-          var _bimg = blockList[layer.iNum].obj, _bsrc = blockList[layer.iNum].src;
+        } else if (blockList[layer.iNum].obj.complete) {   // point 202 : imageTuile = logo blanc éventuel
+          var _bimg = imageTuile(layer, blockList[layer.iNum].obj), _bsrc = blockList[layer.iNum].src;
           if ((_bsrc === "min_medium" || _bsrc === "max_big") && _bimg.naturalWidth) {
             // Case de prérequis : les deux bouts gardent leur forme, seul le milieu s'allonge (ou rétrécit).
             var _s = layer.height / _bimg.naturalHeight, _lc = 70, _rc = 40;
