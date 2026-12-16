@@ -287,11 +287,12 @@
    {
     "calque": {
      "_appliedPreset": "Prérequis",
+     "_autoH": 38,
      "_autoText": "",
      "color": "#000000",
      "data": "",
      "font": "Prototype",
-     "height": 36,
+     "height": 38,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte du prérequis",
@@ -302,7 +303,7 @@
      "weight": "normal",
      "width": 113,
      "x": 257,
-     "y": 135
+     "y": 136
     },
     "id": "dragdropdiv14",
     "nom": "Texte du prérequis"

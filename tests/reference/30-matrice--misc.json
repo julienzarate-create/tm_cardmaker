@@ -3397,7 +3397,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 47,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Vous devez être Président.)",
@@ -6985,7 +6985,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 45,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 délégué ou moins.)",
@@ -9843,8 +9843,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 125,
-     "x": 205,
+     "width": 138,
+     "x": 198,
      "y": 92
     },
     "description": "(Nécessite que la partie soit à la génération 1 ou moins.)",
@@ -9884,8 +9884,8 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 125,
-     "x": 205,
+     "width": 138,
+     "x": 198,
      "y": 92
     },
     "description": "(Nécessite que la partie soit à la génération 2 ou plus.)",
@@ -13852,7 +13852,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 45,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 chef de parti ou moins.)",

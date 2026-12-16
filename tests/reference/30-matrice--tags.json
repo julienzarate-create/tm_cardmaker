@@ -636,7 +636,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Animaux ou moins.)",
@@ -1509,7 +1509,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Construction ou moins.)",
@@ -2382,7 +2382,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Cité ou moins.)",
@@ -3255,7 +3255,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Terre ou moins.)",
@@ -4128,7 +4128,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite que vous ayez joué au plus 1 carte Événement.)",
@@ -5001,7 +5001,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Galactique ou moins.)",
@@ -5874,7 +5874,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Infrastructure ou moins.)",
@@ -6747,7 +6747,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Jovien ou moins.)",
@@ -7620,7 +7620,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Mars ou moins.)",
@@ -8493,7 +8493,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Mercure ou moins.)",
@@ -9356,7 +9356,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Microbes ou moins.)",
@@ -10229,7 +10229,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Lune ou moins.)",
@@ -11102,7 +11102,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge différent ou moins.)",
@@ -11975,7 +11975,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Planète ou moins.)",
@@ -12848,7 +12848,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Plante ou moins.)",
@@ -13721,7 +13721,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Énergie ou moins.)",
@@ -14594,7 +14594,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Radioactif ou moins.)",
@@ -15457,7 +15457,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Science ou moins.)",
@@ -16330,7 +16330,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Espace ou moins.)",
@@ -17203,7 +17203,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Vénus ou moins.)",
@@ -18076,7 +18076,7 @@
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
      "width": 58,
-     "x": 276,
+     "x": 280,
      "y": 93
     },
     "description": "(Nécessite 1 badge Joker ou moins.)",

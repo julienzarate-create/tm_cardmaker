@@ -191,8 +191,9 @@ function subParts(l, x, iw, h) {
 // Dans l'encadré de prérequis : « Gen N », hauteur = celle de l'encadré, même longueur en minimum et en maximum.
 function genValue(l) { ensureSm(l); if (l._sm.v === undefined) l._sm.v = l._inReq ? 2 : 0; if (l._inReq && l._sm.v < 1) l._sm.v = 1; return l._sm.v; }
 function genLabel(l) { var v = genValue(l); return l._inReq ? "Gen " + v : v ? "Génération " + v : "Génération"; }
-function genWidth(l, h) { return l._inReq ? h * 2.09 : Math.max(h * 1.6, protoW(genLabel(l), h * 0.5) + h * 0.7); }
-function drawGenPill(ctx, x, y, w, h, label) {
+// Point 195 : dans l'encadré, la pastille s'élargit (2,09 → 2,3) pour que « Gen 10 » tienne à la taille unique des prérequis.
+function genWidth(l, h) { return l._inReq ? h * 2.3 : Math.max(h * 1.6, protoW(genLabel(l), h * 0.5) + h * 0.7); }
+function drawGenPill(ctx, x, y, w, h, label, fsF) {
   function rr(x0, y0, w0, h0, r) {
     ctx.beginPath(); ctx.moveTo(x0 + r, y0); ctx.lineTo(x0 + w0 - r, y0); ctx.arcTo(x0 + w0, y0, x0 + w0, y0 + r, r); ctx.lineTo(x0 + w0, y0 + h0 - r);
     ctx.arcTo(x0 + w0, y0 + h0, x0 + w0 - r, y0 + h0, r); ctx.lineTo(x0 + r, y0 + h0); ctx.arcTo(x0, y0 + h0, x0, y0 + h0 - r, r); ctx.lineTo(x0, y0 + r); ctx.arcTo(x0, y0, x0 + r, y0, r); ctx.closePath();
@@ -203,14 +204,14 @@ function drawGenPill(ctx, x, y, w, h, label) {
   g.addColorStop(0, "#ffeb14"); g.addColorStop(0.12, "#ffeb14"); g.addColorStop(0.13, "#fbb018"); g.addColorStop(0.7, "#fbb018"); g.addColorStop(1, "#ce5622");
   rr(x + b, y + b, w - 2 * b, h - 2 * b, h * 0.28); ctx.fillStyle = g; ctx.fill();
   rr(x + w * 0.05, y + h * 0.15, w * 0.9, h * 0.7, h * 0.22); ctx.fillStyle = "#fbb018"; ctx.fill();
-  var fs = h * 0.52; while (fs > 6 && protoW(label, fs) > w * 0.84) fs--;
+  var fs = h * (fsF || 0.52); while (fs > 6 && protoW(label, fs) > w * 0.84) fs--;
   ctx.font = "normal normal " + Math.round(fs) + "px Prototype"; ctx.fillStyle = "#000000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText(label, x + w / 2, y + h / 2 + fs * 0.06);
   ctx.restore();
 }
 function smParts(l, h) {
   var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
-  if (k === "gen") { var gw = genWidth(l, h); return { w: gw, parts: [{ k: "gen", s: genLabel(l), x: 0, w: gw }] }; }
+  if (k === "gen") { var gw = genWidth(l, h); return { w: gw, parts: [{ k: "gen", s: genLabel(l), x: 0, w: gw, inReq: !!l._inReq }] }; }
   // « ± N » (session 4, point 112) : le symbole puis le chiffre.
   if (src(l) === "plus_minus") {
     var pn = String(Math.max(1, sm.n | 0)), ps0 = h * 0.7, pw0 = protoW(pn, ps0);
@@ -249,7 +250,7 @@ function smParts(l, h) {
   if (l._inReq && src(l) === "TR" && sm.trRef) {
     var rb0 = reqBoxLayer(), mx0 = !!(rb0 && src(rb0) === "max_big"), r0 = sm.trRef;
     if (r0 !== "top" && r0 !== "bottom") {
-      var lab0 = (r0 === "gapBottom" || !mx0 ? "+" : "−") + Math.max(1, sm.n | 0), ds0 = h * 0.5, dw0 = protoW(lab0, ds0);
+      var lab0 = (r0 === "gapBottom" || !mx0 ? "+" : "−") + Math.max(1, sm.n | 0), ds0 = reqFs(), dw0 = protoW(lab0, ds0);
       parts.push({ k: "txt", s: lab0, x: x, w: dw0, size: ds0 }); x += dw0 + gap * 0.7;
     }
     parts.push({ k: "img", x: x, w: iw }); x += iw + gap * 0.5;
@@ -268,8 +269,9 @@ function smParts(l, h) {
     // Cartes officielles : hauteur du chiffre = 50 % de la hauteur d'une icône carrée (police 0,7 × icône) ;
     // la carte piochée est plus haute qu'une icône carrée, on ne compte que 80 % de sa hauteur.
     // Dans une case de prérequis : 45 % de la hauteur intérieure de la case (même taille que « max », « 5% »…).
-    // Point 192 : chiffre de l'encadré agrandi (0,5 → 0,72 de l'icône), entre les cartes officielles et le réglage à la main de Julien.
-    var ds = l._inReq ? h * 0.72 : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
+    // Point 195 : dans l'encadré, le chiffre a la taille unique des prérequis (56 % de la hauteur de l'encadré, voir reqFs),
+    // quelle que soit l'icône (badge Terre, NT, tuile…), comme « 5% », « max » ou « Gen N ».
+    var ds = l._inReq ? reqFs() : (src(l) === "card" ? h * 0.8 : h) * 0.7, dw = protoW(String(n), ds);
     // Session 7, point 246 : dans la pastille PV, le N de « 1/N », un peu plus petit que le « 1 ».
     // Point 3 (13 décembre) : chiffre noir simple, sans contour jaune (comme le coût en M€).
     if (l._inVP) { ds = (src(l) === "card" ? h * 0.8 : h) * 1.15; dw = protoW(String(n), ds) + ds * 0.16; parts.push({ k: "txt", s: String(n), x: x + ds * 0.08, w: dw, size: ds, vpd: true }); x += dw + gap * 0.5; }
@@ -374,7 +376,7 @@ E.drawSmart = function (ctx, l, img) {
   P.parts.forEach(function (p) {
     var x = l.x + p.x * s, w = p.w * s;
     ctx.save();
-    if (p.k === "gen") { drawGenPill(ctx, x, y0, w, hh, p.s); ctx.restore(); return; }
+    if (p.k === "gen") { drawGenPill(ctx, x, y0, w, hh, p.s, p.inReq ? REQ_FS : 0); ctx.restore(); return; }
     if (p.k === "pad") { ctx.restore(); return; }
     if (p.k === "trref") { drawTrRef(ctx, p.s, x, y0, w, hh); ctx.restore(); return; }
     if (p.k === "img") {

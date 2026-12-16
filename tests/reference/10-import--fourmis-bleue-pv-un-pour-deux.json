@@ -46,7 +46,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 166,
+      "width": 169,
       "x": 180,
       "y": 92
      },
@@ -75,7 +75,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 66,
-      "x": 264,
+      "x": 267,
       "y": 89
      },
      "id": "dragdropdiv13",
@@ -271,11 +271,12 @@
     {
      "calque": {
       "_appliedPreset": "Prérequis",
+      "_autoH": 38,
       "_autoText": "4%",
       "color": "#000000",
       "data": "4%",
       "font": "Prototype",
-      "height": 36,
+      "height": 38,
       "justify": "center",
       "lineSpace": 4,
       "name": "Texte du prérequis",
@@ -284,9 +285,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 60,
-      "x": 230,
-      "y": 135
+      "width": 63,
+      "x": 232,
+      "y": 136
      },
      "id": "dragdropdiv14",
      "nom": "Texte du prérequis"
