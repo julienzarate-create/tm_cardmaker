@@ -15,12 +15,11 @@
   } else {
     resetProject(true);
   }
-  // Appliquer la langue et afficher l'invitation tutoriel.
+  // Appliquer les textes de l'interface (point 225 : plus d'invitation au tutoriel, retiré).
   // applyLang est défini dans un script chargé plus bas : sur une machine lente il n'existait pas encore au bout de 50 ms
   // (erreur « applyLang is not defined », langue et invitation non appliquées). On attend donc qu'il soit là.
   setTimeout(function bootLang() {
-    if (typeof applyLang !== "function" || typeof injectTutoInvite !== "function") { setTimeout(bootLang, 30); return; }
+    if (typeof applyLang !== "function") { setTimeout(bootLang, 30); return; }
     applyLang();
-    injectTutoInvite();
   }, 50);
 })();

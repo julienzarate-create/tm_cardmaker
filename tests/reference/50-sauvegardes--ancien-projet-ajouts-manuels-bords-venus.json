@@ -402,6 +402,7 @@
       },
       {
        "adj": null,
+       "ajout": 0,
        "detail": "ajout manuel",
        "id": null,
        "key": "other",
@@ -418,6 +419,7 @@
       },
       {
        "adj": null,
+       "ajout": 1,
        "detail": "ajout manuel",
        "id": null,
        "key": "other",

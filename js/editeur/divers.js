@@ -205,40 +205,6 @@ function getCardFileName() {
   return "cardMaker";
 }
 
-// ============================================================
-// AJUSTEMENT POSITION FILIGRANE RACCOURCIS (Point 17)
-// ============================================================
-function _adjustShortcutsWatermark() {
-  var wm = document.getElementById('shortcuts-watermark');
-  if (!wm || wm.classList.contains('hidden')) return;
-  var layerPanel = document.getElementById('layer-panel');
-  if (!layerPanel) return;
-  var lpRect = layerPanel.getBoundingClientRect();
-  var wmRect = wm.getBoundingClientRect();
-  var isHoriz = aLayers['dragdropdiv0'] && (aLayers['dragdropdiv0'].width > aLayers['dragdropdiv0'].height);
-  // Si espace insuffisant à droite ou carte horizontale → passer en bas
-  if (lpRect.right + wmRect.width + 20 > window.innerWidth || isHoriz) {
-    wm.style.right = '';
-    wm.style.top = '';
-    wm.style.transform = '';
-    wm.style.bottom = '12px';
-    wm.style.left = '50%';
-    wm.style.position = 'fixed';
-    wm.style.transform = 'translateX(-50%)';
-    wm.style.flexDirection = 'row';
-    wm.style.flexWrap = 'wrap';
-    wm.style.justifyContent = 'center';
-  } else {
-    wm.style.right = '56px';
-    wm.style.top = '50%';
-    wm.style.bottom = '';
-    wm.style.left = '';
-    wm.style.transform = 'translateY(-50%)';
-    wm.style.flexDirection = 'column';
-    wm.style.flexWrap = '';
-    wm.style.justifyContent = '';
-  }
-}
 
 // ============================================================
 // RESIZE SIDEBARS (séparateurs glissables)
@@ -336,7 +302,6 @@ function initResizeHandles() {
     layerPanel.style.minWidth = newW + "px";
     layerPanel.style.maxWidth = newW + "px";
     layerPanel.style.width    = newW + "px";
-    _adjustShortcutsWatermark();
     _saveLayout();
   });
 }

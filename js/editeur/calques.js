@@ -181,8 +181,6 @@ function closeOverlay(id) { document.getElementById(id).classList.add("hidden");
 // Alias conservés pour la compatibilité avec l'ancien code HTML inline
 function clickLoadWebImage() { openOverlay("overlay"); }
 function cancelOverlay()     { closeOverlay("overlay"); }
-function clickLoadFont()     { openOverlay("fontoverlay"); }
-function cancelFontOverlay() { closeOverlay("fontoverlay"); }
 
 // ============================================================
 // SIDEBAR
@@ -230,8 +228,10 @@ function startLoad() { hideStart(); clickLoadNewProject(); }
 function toggleSec(btn, id) {
   var el = document.getElementById(id);
   if (!el) return;
-  var o = el.classList.toggle("open");
+  var o = !el.classList.contains("open");
   btn.classList.toggle("open", o);
+  // Point 215 : la rubrique se déroule (ou s'enroule) en 150 ms au lieu de claquer.
+  if (typeof derouler === "function") derouler(el, o); else el.classList.toggle("open", o);
 }
 
 function toggleSB() {
@@ -286,6 +286,7 @@ function addLayer(title, layer) {
   }
   aLayers[toAdd.id] = layer;
   ddcount++;
+  if (typeof noterCreation === "function") noterCreation(layer);   // point 248 : « pop » d'un élément créé
 
   sortable(layerlist, function() {});
   return layer;
@@ -585,6 +586,7 @@ function selectLayer() {
 
   if (window.TMErgo) TMErgo.onSelect(clickedNode.id, thisLayer);
   if (window.TMImport && TMImport.onSelect) TMImport.onSelect(clickedNode.id, thisLayer);
+  if (typeof panneauCalque === "function") panneauCalque(clickedNode.id, thisLayer);   // points 228 à 237
   focusKeyInput(thisLayer);
   drawProject(); // redessiner pour afficher le contour de sélection
 }

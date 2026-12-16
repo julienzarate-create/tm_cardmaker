@@ -15,7 +15,7 @@
     var btn = o.querySelector('[id$="-close"]:not(.fen-x)');
     if (btn) { btn.click(); return; }
     if (o.id === 'settings-overlay' && typeof closeSettings === 'function') { closeSettings(); return; }
-    if (typeof closeOverlay === 'function' && (o.id === 'overlay' || o.id === 'fontoverlay')) { closeOverlay(o.id); return; }
+    if (typeof closeOverlay === 'function' && o.id === 'overlay') { closeOverlay(o.id); return; }
     o.classList.add('hidden');
   }
   function ajouterCroix(o) {

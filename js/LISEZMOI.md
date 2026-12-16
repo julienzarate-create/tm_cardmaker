@@ -22,7 +22,9 @@ l'ordre de ce tableau.
 | `editeur/divers.js` | données cachées dans l'image, zoom, nom de fichier, largeur des colonnes |
 | `editeur/demarrage.js` | démarrage du site |
 | `interface/langue.js` | application des textes de l’interface à toute la page |
-| `interface/reglages-tutoriel.js` | fenêtre ⚙ Paramètres, tutoriel |
+| `interface/reglages.js` | fenêtre ⚙ Paramètres (ordre des sections, case « Mode expert ») ; le tutoriel a été retiré (point 225) |
+| `interface/ressenti.js` | animations de ressenti (points 215, 216, 248) : déroulés, apparition « pop » d'un élément créé à la main ; l'état de l'animation n'est jamais rangé dans le calque (donc jamais dans le RAW) ; tout est coupé si le système demande moins d'animations |
+| `interface/calques-vue.js` | liste des calques Allégé / Complet, tuiles compactes, panneau d'un calque (« Taille », boutons qui s'allument, rangée Gras / Italique / alignement) : affichage seulement, ne change ni la carte ni le RAW |
 | `interface/recherche.js` | champ de recherche au-dessus de la barre de gauche |
 | `interface/copier-zoom-comparer.js` | copier / coller un calque, zoom, comparaison avec une image |
 | `interface/fenetres.js` | fermeture commune de toutes les fenêtres : croix ✕, clic sur le fond, touche Échap |

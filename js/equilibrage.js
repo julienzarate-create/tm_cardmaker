@@ -330,7 +330,7 @@ function openBalance(opt) {
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
   if (st.busy) showStep('busy');
-  else if (st.result && !opt.choix) { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); showStep('result'); }
+  else if (st.result && !opt.choix) { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); showStep('result'); if (!st.vu) { st.vu = true; setTimeout(notify, 0); } }
   else showStep('pick');
   var cur = $('eq-current'); if (cur) cur.style.display = hasCardInProgress() ? '' : 'none';
   $('eq-overlay').classList.remove('hidden');
@@ -434,6 +434,7 @@ function analyze(src) {
     if (!res.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée.');
     st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(res);
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
+    st.vu = overlayOpen();   // point 246 : vu tout de suite seulement si la fenêtre est ouverte à l'arrivée de l'avis
     saveHistory(res, preview);
     renderResult(res, st.calc);
     showStep('result');
@@ -616,7 +617,8 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       astL = it.ast && it.id ? { uid: it.id, v: unitV, def: B[it.key][0], mod: astMod } : null;
     }
     add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
-      vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null });
+      vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null,
+      ajout: it.ajout !== undefined ? it.ajout : undefined });
     if (astL) lines[lines.length - 1].ast = astL;
   });
   r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '' }); });
@@ -956,12 +958,20 @@ function panelHtml(r, c, opt) {
       ' <span class="eqp-why">Barème : ' + esc(fr(l.adj.def)) + '</span>').replace(/data-eqs="adj(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.adj.k) + '"'; });
     return s;
   }
+  // Point 247 (16 décembre) : un ajout manuel se règle sur SA ligne (−, +, ✕), en surbrillance, avec sa valeur exacte.
+  function ligne(l, sign) {
+    if (!(opt.live && l.ajout !== undefined)) return lineHtml2(l, sign) + under(l);
+    var v = num(l.v), i = l.ajout;
+    return '<div class="eqp-row eqp-ajout"><span class="l">✎ ' + esc(l.label) + '</span><span class="eqp-aj">' +
+      '<button type="button" data-aj-d="-1" data-aj="' + i + '" title="0,5 M€ de moins">−</button><b class="n ' + sign + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + fr(Math.abs(v)) + '</b>' +
+      '<button type="button" data-aj-d="1" data-aj="' + i + '" title="0,5 M€ de plus">+</button><button type="button" data-aj-suppr="' + i + '" title="Retirer cet ajout">✕</button></span></div>';
+  }
   // Ce que rapporte la carte.
   var tg = 0;
   h.push('<div class="eqp-sec">Ce que rapporte la carte</div>');
   if (c.mode === 'corporation') { h.push(lineHtml2({ label: 'M€ de départ', v: c.start }, 'p')); tg += c.start; }
   var lineX = false;
-  pos.forEach(function (l) { h.push(lineHtml2(l, 'p') + under(l)); tg += l.v; if (/\(X = /.test(l.label)) lineX = true; });
+  pos.forEach(function (l) { h.push(ligne(l, 'p')); tg += l.v; if (/\(X = /.test(l.label)) lineX = true; });
   // Lot B, point 60 : corporation : détail « départ » puis « effet / action » (cible 65 M€ tout compris).
   if (c.mode === 'corporation') h.push('<div class="eqp-tot eqp-sub"><span>Sous-total départ (M€, ressources, productions, badges)</span><span>' + n0(tg) + '</span></div>');
   if (c.mode === 'corporation' && r.engine && r.engine.act !== undefined && r.engine.gain > 0) {
@@ -996,7 +1006,7 @@ function panelHtml(r, c, opt) {
   if (neg.length) {
     var tl = 0;
     h.push('<div class="eqp-sec">Ce qu’elle fait perdre</div>');
-    neg.forEach(function (l) { h.push(lineHtml2(l, 'm') + under(l)); tl += l.v; if (/\(X = /.test(l.label)) lineX = true; });
+    neg.forEach(function (l) { h.push(ligne(l, 'm')); tl += l.v; if (/\(X = /.test(l.label)) lineX = true; });
     h.push('<div class="eqp-tot"><span>Total</span><span>' + sgn0(tl) + '</span></div>');
   }
   if (opt.x != null && !lineX) h.push(stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X.</span>'));
@@ -1010,11 +1020,13 @@ function panelHtml(r, c, opt) {
     reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + Math.round(x[1] * 100) + ' % → −' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });
     if (c.vp && c.redReq) h.push('<div class="eqp-d">Les PV ne subissent pas la décote du prérequis.</div>');
   }
-  var fv = c.mode === 'prelude' ? c.value : c.mode === 'corporation' ? c.total : c.value !== undefined ? c.value : c.adjusted;
-  if (fv !== undefined) h.push('<div class="eqp-final"><span>Valeur de la carte</span><span>' + eur(fv) + '</span></div>');
   if (c.usesWarn) h.push('<div class="eqp-note w">' + esc(c.usesWarn) + '</div>');
   if (c.variance) h.push('<div class="eqp-note w">⚠️ Grosse variance : avec ' + plural(Math.max(0, c.uses - 2), 'utilisation') + ', le bilan est de ' + sgn0(c.netMinus) +
     ' M€ ; avec ' + plural(c.uses + 2, 'utilisation') + ', il est de ' + sgn0(c.netPlus) + ' M€.</div>');
+  // Point 247 : formulaire d'ajout manuel juste avant le solde ; « Valeur de la carte » = solde final, dernière ligne.
+  if (opt.ajoutForm) h.push(opt.ajoutForm);
+  var fv = c.mode === 'prelude' ? c.value : c.mode === 'corporation' ? c.total : c.value !== undefined ? c.value : c.adjusted;
+  if (fv !== undefined) h.push('<div class="eqp-final"><span>Valeur de la carte</span><span>' + eur(fv) + '</span></div>');
   h.push('</div>');
   return h.join('');
 }
@@ -1256,7 +1268,7 @@ function startBackground() {
   analyzeCurrentCard();
 }
 function cancelAnalysis() { if (st.abort) st.abort.abort(); }
-function bgState() { return { busy: st.busy, has: !!st.result && st.fromCurrent, stale: isStale(), error: st.error || null, when: st.when }; }
+function bgState() { return { busy: st.busy, has: !!st.result && st.fromCurrent, stale: isStale(), error: st.error || null, when: st.when, vu: !!st.vu }; }
 
 // ---------- Câblage ----------
 function init() {

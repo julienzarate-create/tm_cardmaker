@@ -66,7 +66,8 @@ const DETERMINISME = `(() => {
 
 async function ouvrir(nav, serveur, options) {
   options = options || {};
-  const ctx = await nav.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
+  // Point 248 : « réduire les animations » activé : le site est instantané, les résultats ne dépendent pas du moment de la mesure.
+  const ctx = await nav.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1, locale: 'fr-FR', timezoneId: 'Europe/Paris', reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   const journal = [];
   page.on('console', m => { if (m.type() === 'error') { const t = m.text(); if (!/ERR_FAILED|Failed to load resource/.test(t)) journal.push('console.error : ' + t); } });

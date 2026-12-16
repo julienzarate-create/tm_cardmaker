@@ -145,7 +145,10 @@ function flowIn(d, R, obs, top, minSpan, side, snap) {
 }
 function applyFlow(d, res, cx, w, side) {
   var al = alignFor(d, side);
-  d.justify = al; d.width = Math.round(w); d.x = Math.round(al === "left" ? cx - w / 2 : al === "right" ? cx + w / 2 : cx);
+  d.justify = al; d.width = Math.round(w);
+  // Point 239 : texte encadré : position exacte (sans arrondi), sinon le cadre glissait d'un pixel à chaque clic.
+  var _x = al === "left" ? cx - w / 2 : al === "right" ? cx + w / 2 : cx;
+  d.x = d._frame ? _x : Math.round(_x);
   d.y = res.lines.length ? res.lines[0].by : d.y;
   d._flow = { key: flowKey(d), x0: d.x, y0: d.y, lines: res.lines };
 }
@@ -242,7 +245,7 @@ function fitFrame(d, id, R) {
   if (!done) { d.height = 22; d.lineSpace = 0; done = flowIn(d, { x: flowR.x, y: flowR.y, w: flowR.w, h: 4000 }, obs, flowR.y, minS, undefined, true); }
   applyFlow(d, done, R.x + R.w / 2, R.w);
   var tb = E.textBounds(d);
-  d._frame = { h: R.h, dy: Math.round(R.y - tb.y) };
+  d._frame = { h: R.h, dy: R.y - tb.y };   // point 239 : écart exact, le haut du cadre ne dérive plus
   if (d._overflow && !wasOver && !E.quiet && !E._silentHarmo && typeof toast === "function") toast("Le texte ne tient pas dans son cadre, même serré et réduit : raccourcis la phrase ou agrandis le cadre.");
   return !d._overflow;
 }
@@ -254,7 +257,7 @@ E.setAlign = function (id, v) {
   if (g !== "description" && g !== "effect" && g !== "effect2") return false;
   var f = E.frameRect(l);
   l._align = v; l.justify = v;
-  l.x = Math.round(v === "left" ? f.x : v === "right" ? f.x + f.w : f.x + f.w / 2);
+  l.x = v === "left" ? f.x : v === "right" ? f.x + f.w : f.x + f.w / 2;   // point 239 : sans arrondi (le cadre ne bouge pas)
   delete l._flow;
   if (l._frame) fitFrame(l, id);
   else if (g === "description") E.autoDescription(id, true);

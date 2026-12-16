@@ -140,7 +140,7 @@ E.setFrame = function (layer, f) {
   var g = layer.role || guessRole(layer);
   if (g === "description" || g === "effect" || g === "effect2") layer.height = DESC_H;   // toujours en 27, même si l'encadré est petit
   layer.width = f.w;
-  if (layer.justify === "center") layer.x = Math.round(f.x + f.w / 2); else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;
+  if (layer.justify === "center") layer.x = f.x + f.w / 2; else if (layer.justify === "right") layer.x = f.x + f.w; else layer.x = f.x;
   var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);
   layer.y = Math.round(f.y + asc);
   layer._frame = { h: f.h };

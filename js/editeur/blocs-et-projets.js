@@ -174,7 +174,8 @@ function _ensureTextFolderOwner(key) {
   own.addEventListener("click", function (e) {
     e.preventDefault();
     var open = !box.classList.contains("open");
-    box.classList.toggle("open", open);
+    // Point 216 : le dossier (Ressources spéciales…) se déroule au lieu d'apparaître d'un coup.
+    if (typeof derouler === "function") derouler(box, open); else box.classList.toggle("open", open);
     own.classList.toggle("folder-open", open);
     _updateSubFolderCount(key);
   });
@@ -218,7 +219,7 @@ function _attachSubFolder(ownerIcon, key, putUnder) {
   btn.addEventListener("click", function (e) {
     e.preventDefault(); e.stopPropagation();
     var open = !box.classList.contains("open");
-    box.classList.toggle("open", open);
+    if (typeof derouler === "function") derouler(box, open); else box.classList.toggle("open", open);
     ownerIcon.classList.toggle("folder-open", open);
     btn.innerText = open ? "\u2212" : "+" + (grid.children.length || "");
   });

@@ -280,10 +280,13 @@ module.exports = [
     const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }, { body: { data: [{ b64_json: png }] } }]);
     await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('bal'); });
     await page.waitForTimeout(900);
-    await page.click('#as-deep'); await page.waitForFunction(() => document.getElementById('as-deep-see') && /Revoir/.test(document.getElementById('as-deep-see').textContent), null, { timeout: 8000 });
+    await page.click('#as-deep'); await page.waitForFunction(() => document.getElementById('as-deep-see') && /Voir l’avis Claude|Revoir/.test(document.getElementById('as-deep-see').textContent), null, { timeout: 8000 });
     await page.evaluate(() => document.getElementById('eq-overlay').classList.add('hidden'));
     await page.waitForTimeout(900);
-    await page.click('#as-gpt'); await visible(page, '#gpt-overlay .modal'); await page.waitForTimeout(200);
+    // Point 243 : l'avis ChatGPT arrive en arrière-plan, sans s'ouvrir ; « Voir l'avis ChatGPT » l'ouvre.
+    await page.click('#as-gpt'); await page.waitForSelector('#as-gpt-see', { timeout: 8000 });
+    const pret = await texte(page, '#as-gpt-see');
+    await page.click('#as-gpt-see'); await visible(page, '#gpt-overlay .modal'); await page.waitForTimeout(200);
     const fenetre = await texte(page, '#gpt-body');
     await page.click('#gpt-body [data-ic-go]'); await page.waitForSelector('#gpt-body [data-ic-pose]', { timeout: 8000 });
     const apresDessin = await texte(page, '#gpt-body .ic-sec');
@@ -292,7 +295,7 @@ module.exports = [
     const posee = await page.evaluate((n) => { const id = T.ids().slice(n)[0], l = id && aLayers[id]; return l ? [l.type, l.filename, l.x, l.y, l.width, l.height] : null; }, avant);
     await page.click('#gpt-overlay .fen-x'); await page.waitForTimeout(900);
     const boutons = await texte(page, '#as-bal .as-deep-row');
-    return { requetes: requetes.slice(1), fenetre, apresDessin, posee, boutons };
+    return { requetes: requetes.slice(1), pret, fenetre, apresDessin, posee, boutons };
   } },
   // Points 84, 86, 87, 89 et 93 (14 décembre) : Créateur de logo (fond transparent demandé à OpenAI, détourage de secours,
   // seul texte = le nom), « ✏️ Peaufiner » qui ouvre l'Atelier en mode logo, demande au graphiste, version précédente.

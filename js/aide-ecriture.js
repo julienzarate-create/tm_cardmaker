@@ -136,7 +136,7 @@ function renderBalance(inp) {
     h += '<div class="eqp-v none">Carte vide</div>' + price;
     h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
   } else {
-    h += TB().panelHtml(r, c, { live: true, price: price, gauge: gaugeHtml(r, c), askMention: true, x: r.hasX != null ? E.balX : null });
+    h += TB().panelHtml(r, c, { live: true, price: price, gauge: gaugeHtml(r, c), askMention: true, x: r.hasX != null ? E.balX : null, ajoutForm: ajoutsHtml() });
     var sg = suggestions(r, c);
     if (sg.length) {
       h += '<div class="as-sec">Micro-ajustements</div>';
@@ -146,7 +146,7 @@ function renderBalance(inp) {
     if (P.zeros.length) h += '<div class="as-muted">Compté 0 (règle du barème : nuire à un adversaire ne vaut rien) : ' + esc(P.zeros.join(', ')) + '</div>';
     (inp.notes || []).forEach(function (n) { h += '<div class="as-muted">ℹ️ ' + esc(n) + '</div>'; });
   }
-  h += ajoutsHtml();
+  if (nothing) h += ajoutsHtml();
   if (!nothing) h += simsHtml(r);
   var box = $('as-bal');
   box.innerHTML = h;
@@ -198,18 +198,12 @@ function renderBalance(inp) {
 // Point 185 : ajouts MANUELS (libellé + valeur en M€, positive ou négative) : comptés dans le prix et l'équilibre de la
 // carte, envoyés à « Avis Claude » et « Avis ChatGPT », enregistrés dans la carte (RAW, Mes cartes, Annuler / Refaire).
 function ajoutsHtml() {
-  var l = E && E.ajouts ? E.ajouts() : [];
-  var h = '<div class="as-sec">Ajouts manuels</div><div class="as-ajouts">';
-  l.forEach(function (a, i) {
-    h += '<div class="as-ajout"><span class="as-ajout-l">✎ ' + esc(a.l) + '</span><b class="' + (a.v < 0 ? 'neg' : 'pos') + '">' + (a.v > 0 ? '+' : '') + String(a.v).replace('.', ',') + ' M€</b>' +
-      '<button type="button" class="as-btn alt" data-aj-d="-1" data-aj="' + i + '" title="0,5 M€ de moins">−</button><button type="button" class="as-btn alt" data-aj-d="1" data-aj="' + i + '" title="0,5 M€ de plus">+</button>' +
-      '<button type="button" class="as-btn alt" data-aj-suppr="' + i + '" title="Retirer cet ajout">✕</button></div>';
-  });
-  h += '<div class="as-ajout-form"><input type="text" id="as-aj-l" maxlength="80" placeholder="Libellé (ex. pioche une carte de plus)">' +
+  // Point 247 (16 décembre) : plus de section « Ajouts manuels » en double. Chaque ajout est sur sa ligne dans « Ce que
+  // rapporte la carte » ou « Ce qu'elle fait perdre » (js/equilibrage.js) ; il reste ici le formulaire d'ajout.
+  return '<div class="as-ajout-form" title="Pour un effet que les icônes ne montrent pas : valeur positive = bonus, négative = malus. Gardé dans la carte.">' +
+    '<input type="text" id="as-aj-l" maxlength="80" placeholder="Ajout manuel (libellé)">' +
     '<input type="number" id="as-aj-v" step="0.5" min="-99" max="99" placeholder="M€" title="Valeur en M€ : positive (bonus) ou négative (malus)">' +
-    '<button type="button" class="as-btn" id="as-aj-ok">➕ Ajouter</button></div>' +
-    '<div class="as-muted">Pour un effet que les icônes ne montrent pas : valeur positive = bonus, négative = malus. Gardé dans la carte.</div></div>';
-  return h;
+    '<button type="button" class="as-btn" id="as-aj-ok">➕ Ajouter</button></div>';
 }
 function wireAjouts() {
   var box = $('as-bal'); if (!box || !E || !E.setAjouts) return;
@@ -269,13 +263,18 @@ function autoCost() {
 }
 // Session 5, point 166 : l'analyse de Claude tourne en arrière-plan, sans fenêtre ; on continue à modifier la carte.
 // Quand elle est prête, le bouton devient « Voir l'analyse » (point 165 : rouvrir ne repaie pas).
+// Point 248 : un bouton qui apparaît (« Nouveau ») arrive en fondu, une seule fois (pas à chaque mise à jour du panneau).
+var _nouveauAvant = {}, _nouveauMaintenant = {};
+function apparait(k) { _nouveauMaintenant[k] = 1; return _nouveauAvant[k] ? '' : ' tm-apparait'; }
 function deepHtml() {
   var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '', h = '';
   // Point 141 : deux avis, deux angles : « Avis Claude » (analyste chiffré) et « Avis ChatGPT » (joueur pro à la table).
   if (b.busy) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’avis"><span class="as-spin"></span>Avis de Claude en cours…</button>' +
     '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see">📋 Revoir l’avis Claude</button>' +
-    '<button class="as-btn alt" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">🔄 Nouveau' + prix + '</button></div>' +
+  // Points 243 à 246 (16 décembre) : « Voir l'avis » tant qu'il n'a jamais été ouvert (avec un signal « prêt »),
+  // « Revoir » ensuite ; « Nouveau » seulement si la carte a changé depuis l'avis (un pixel suffit).
+  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? '📋 Revoir l’avis Claude' : '📋 Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
+    (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">🔄 Nouveau' + prix + '</button>' : '') + '</div>' +
     (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
   else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">🧮 Avis Claude' + prix + '</button>' +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
@@ -284,13 +283,14 @@ function deepHtml() {
     var avecC = b.has && !b.stale;
     if (g.busy) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-wait"><span class="as-spin"></span>Avis de ChatGPT en cours…</button>' +
       '<button class="as-btn alt" id="as-gpt-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-see">📋 Revoir l’avis ChatGPT</button>' +
-      '<button class="as-btn alt" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">🔄 Nouveau' + pg + '</button></div>' +
+    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? '📋 Revoir l’avis ChatGPT' : '📋 Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
+      (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">🔄 Nouveau' + pg + '</button>' : '') + '</div>' +
       (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
     else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">🎲 Avis ChatGPT' + pg + '</button>' +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
   }
   if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
+  _nouveauAvant = _nouveauMaintenant; _nouveauMaintenant = {};
   return h;
 }
 function wireDeep() {
@@ -1586,22 +1586,26 @@ function renderDepenses() {
     tot += e.usd; byK[e.k] = (byK[e.k] || 0) + e.usd;
     var d = new Date(e.t).toLocaleDateString('fr-FR'); byD[d] = (byD[d] || 0) + e.usd;
   });
+  // Point 227 (16 décembre) : seulement le total ; le détail est dans un menu déroulant fermé au départ.
   var F = TMCost.format, h = '<div class="smod-section-title">Dépenses d’API</div>';
-  h += '<div class="smod-label">Estimation des sommes payées avec tes clés (gardée dans ce navigateur). Le montant exact est sur ta facture Anthropic / OpenAI.</div>';
-  if (!l.length) h += '<div class="smod-label" style="margin-top:6px">Aucune dépense notée pour l’instant.</div>';
+  if (!l.length) h += '<div class="smod-label">Aucune dépense notée pour l’instant.</div>';
   else {
-    h += '<div class="smod-label" style="margin-top:6px"><b>Total : ' + F(tot) + '</b> (' + l.length + ' appel' + (l.length > 1 ? 's' : '') + ')</div>';
+    h += '<div class="smod-label"><b>Total : ' + F(tot) + '</b> (' + l.length + ' appel' + (l.length > 1 ? 's' : '') + ')</div>';
+    h += '<details class="dep-detail"><summary class="smod-label">Voir le détail</summary>';
+    h += '<div class="smod-label" style="margin-top:6px">Estimation des sommes payées avec tes clés (gardée dans ce navigateur). Le montant exact est sur ta facture Anthropic / OpenAI.</div>';
     h += '<div class="smod-label" style="margin-top:6px">Par fonction</div><table>' + Object.keys(byK).sort(function (x, y) { return byK[y] - byK[x]; }).map(function (x) {
       return '<tr><td>' + esc(TMCost.NOMS[x] || x) + '</td><td class="n">' + F(byK[x]) + '</td></tr>'; }).join('') + '</table>';
     h += '<div class="smod-label">Par jour</div><table>' + Object.keys(byD).slice(0, 14).map(function (x) { return '<tr><td>' + esc(x) + '</td><td class="n">' + F(byD[x]) + '</td></tr>'; }).join('') + '</table>';
-    h += '<details><summary class="smod-label">Détail des derniers appels</summary><table>' + l.slice(0, 60).map(function (e) {
+    h += '<div class="smod-label">Derniers appels</div><table>' + l.slice(0, 60).map(function (e) {
       var d = new Date(e.t);
       return '<tr><td>' + esc(d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + '</td><td>' + esc(TMCost.NOMS[e.k] || e.k) + '</td><td class="n">' + F(e.usd) + '</td></tr>';
-    }).join('') + '</table></details>';
+    }).join('') + '</table>';
+    h += '<div class="smod-row"><button class="smod-btn" id="dep-reset">Remettre à zéro</button></div></details>';
   }
-  h += '<div class="smod-row"><button class="smod-btn" id="dep-reset">Remettre à zéro</button></div>';
+  var ouvert = sec.querySelector('details.dep-detail[open]');
   sec.innerHTML = h;
-  $('dep-reset').onclick = function () { TMCost.vider(); renderDepenses(); TMCost.majBoutons && TMCost.majBoutons(); };
+  if (ouvert && sec.querySelector('details.dep-detail')) sec.querySelector('details.dep-detail').open = true;
+  var rz = $('dep-reset'); if (rz) rz.onclick = function () { TMCost.vider(); renderDepenses(); TMCost.majBoutons && TMCost.majBoutons(); };
 }
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
