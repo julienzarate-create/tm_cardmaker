@@ -559,8 +559,23 @@ function selectLayer() {
     btnBrReq.className = "btn btn-g"; btnBrReq.innerText = t("btn_prereq");
     btnBrReq.style.flex = "1";
     btnBrReq.onclick = function() { applyBodyReqMode(clickedNode.id, true); };
+    btnBrNorm.setAttribute("data-zone", "corps"); btnBrReq.setAttribute("data-zone", "req");
     brDiv.appendChild(btnBrNorm);
     brDiv.appendChild(btnBrReq);
+    // Points 278 et 279 (16 décembre) : « Zone badge » (badges seulement) et « Points de victoire » (badges et ressources).
+    brDiv.style.flexWrap = "wrap";
+    if (thisLayer._tagSrc || thisLayer._resSrc) { btnBrNorm.style.flex = "1 1 calc(50% - 4px)"; btnBrReq.style.flex = "1 1 calc(50% - 4px)"; }
+    var zoneBtn = function (txt, zone, title, fn) {
+      var b = document.createElement("button");
+      b.className = "btn btn-g"; b.innerText = txt; b.title = title; b.style.flex = "1 1 calc(50% - 4px)"; b.setAttribute("data-zone", zone);
+      b.onclick = fn; brDiv.appendChild(b); return b;
+    };
+    if (thisLayer._tagSrc && window.TMErgo && TMErgo.zoneBadge)
+      zoneBtn("Zone badge", "badge", "Ranger ce badge dans les emplacements de badges, en haut à droite de la carte", function() { TMErgo.zoneBadge(clickedNode.id); });
+    if ((thisLayer._tagSrc || thisLayer._resSrc) && window.TMErgo && TMErgo.zonePV) {
+      var pvB = zoneBtn("Points de victoire", "pv", "Ranger cet élément dans le rond des points de victoire (ex. « 1 PV par animal », « 1 PV par badge Plante ») : position et taille automatiques", function() { TMErgo.zonePV(clickedNode.id); });
+      if (TMErgo.hasVP && !TMErgo.hasVP()) { pvB.disabled = true; pvB.title = "Ajoute d’abord un point de victoire à la carte (rubrique PV de la barre de gauche)"; }
+    }
     domParams.insertBefore(brDiv, domParams.firstChild);
   }
 

@@ -5,12 +5,13 @@
    "bandeDuBas": [
     "Images",
     "(clic = aperçu au centre)",
+    "📎 Importer une image",
     "Nouveau",
-    "📍",
+    "Animation 3D façon Pixar",
     "Nouveau",
-    "📍",
+    "Animation 3D façon Pixar",
     "Nouveau",
-    "📍"
+    "Charte officielle (photo réaliste)"
    ],
    "historique": [
     "Message 2 (Charte officielle (photo réaliste))",
@@ -23,7 +24,9 @@
    "Mélanger en une seule image",
    "Tout décocher",
    "Charte officielle (photo réaliste) ✕",
-   "Animation 3D façon Pixar ✕"
+   "Animation 3D façon Pixar ✕",
+   "Même description pour tous les styles",
+   "Plus libre (une idée par image)"
   ],
   "coche": {
    "colonneImmobile": true,
@@ -391,7 +394,8 @@
    "Variation :",
    "Subtile",
    "Forte",
-   "🔁 Générer la variation ≈ 0,020 $"
+   "🔁 Générer la variation ≈ 0,020 $",
+   "🎲 Variante de cette idée ≈ 0,020 $"
   ],
   "requetes": [
    {

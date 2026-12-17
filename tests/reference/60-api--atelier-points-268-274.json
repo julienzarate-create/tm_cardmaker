@@ -1,0 +1,67 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "adresses": [
+   "api.anthropic.com/v1/messages",
+   "api.openai.com/v1/images/generations",
+   "api.openai.com/v1/images/generations",
+   "api.anthropic.com/v1/messages",
+   "api.openai.com/v1/images/generations",
+   "api.openai.com/v1/images/generations",
+   "api.openai.com/v1/images/generations",
+   "api.openai.com/v1/images/generations",
+   "api.anthropic.com/v1/messages",
+   "api.openai.com/v1/images/edits"
+  ],
+  "bande": [
+   "2 styles cochés : une image par style",
+   "Mélanger en une seule image",
+   "Tout décocher",
+   "Animation 3D façon Pixar ✕",
+   "Photo macro ✕",
+   "Même description pour tous les styles",
+   "Plus libre (une idée par image)"
+  ],
+  "basDePage": {
+   "epingles": 0,
+   "etiquettes": [
+    "Photo macro",
+    "Photo macro",
+    "Photo macro",
+    "Photo macro",
+    "Photo macro",
+    "Animation 3D façon Pixar"
+   ]
+  },
+  "derniere": {
+   "adresse": "https://api.openai.com/v1/images/edits",
+   "debut": "Completely different scene number 1. Card illustration, iconic: one clear main subject with a readable silhouette even a",
+   "image": "(fichier image.png)"
+  },
+  "libre": {
+   "aide": "Images générées : les vignettes ont été décochées. Coche un ou plusieurs styles (ou change le message) pour générer à nouveau.",
+   "cochees": 0,
+   "goGrise": true,
+   "pastille": {
+    "bas": true,
+    "bouton": true,
+    "etat": true
+   },
+   "prompts": [
+    "Completely different scene number 1",
+    "Completely different scene number 2"
+   ],
+   "styles": []
+  },
+  "quatre": [
+   "Completely different scene number 1",
+   "Completely different scene number 2",
+   "Completely different scene number 3",
+   "Completely different scene number 4"
+  ],
+  "variante": {
+   "etiquette": "Style de l’image importée",
+   "fr": "Idée 1 (variante d’idée)"
+  }
+ }
+}

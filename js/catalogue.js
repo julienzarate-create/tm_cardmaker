@@ -94,9 +94,10 @@ var CATALOGUE = [
   {putUnder:"resources", src:"science", fr:"Science", bareme:"res_science", ia:"ressource science", mot:["ressource Science", "ressources Science"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"asteroid", fr:"Astéroïde", bareme:"asteroid", ia:"ressource astéroïde", mot:["astéroïde", "astéroïdes"], surCarte:1, otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"fighter", fr:"Chasseur", bareme:"fighter", ia:"ressource chasseur", mot:["chasseur", "chasseurs"], surCarte:1, otherbg:"res_otherbg", coin:1},
+  // Point 280 (16 décembre) : le Joker entre aussi dans une boîte de production (« Augmentez une production de votre choix. »).
   // Session 8, point 250 : Joker (« ? » seul) = n'importe quelle ressource, standard ou spéciale ; « Ressource standard »
   // (« ? » + rond à 6 couleurs centré sur le coin haut droit) = une des 6 ressources du plateau (M€, acier, titane, plante, énergie, chaleur).
-  {putUnder:"resources", src:"wild", fr:"Joker", bareme:"wild_res", ia:"ressource joker (carré blanc avec un « ? » seul : n’importe quelle ressource)", mot:["ressource de votre choix", "ressources de votre choix"], fem:1, otherbg:"res_otherbg", coin:1},
+  {putUnder:"resources", src:"wild", fr:"Joker", bareme:"wild_res", ia:"ressource joker (carré blanc avec un « ? » seul : n’importe quelle ressource)", mot:["ressource de votre choix", "ressources de votre choix"], prod:"de votre choix", fem:1, otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"wild_standard", fr:"Ressource standard", bareme:"wild_res", ia:"ressource standard au choix (carré blanc « ? » avec un petit rond à 6 couleurs en haut à droite)", mot:["ressource standard", "ressources standard"], prod:"d’une ressource standard", fem:1, otherbg:"res_otherbg"},
   {putUnder:"resources", src:"power_heat", fr:"Énergie ou chaleur", ia:"ressource énergie OU chaleur (carré coupé en deux : éclair violet à gauche, flammes à droite)", mot:["énergie ou chaleur", "énergies ou chaleurs"], prod:"d’énergie ou de chaleur", fem:1, bareme:"energy", otherbg:"res_otherbg", folder:"res_special"},
   {putUnder:"resources", src:"data", fr:"Data", bareme:"data", ia:"ressource données", mot:["donnée", "données"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},

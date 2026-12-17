@@ -67,7 +67,8 @@
 .eqp-step { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; background: rgba(0,0,0,0.25); border-radius: 6px; padding: 3px 7px; margin: 2px 0 5px 12px; font-size: 11.5px; color: #c8cede; }
 .eqp-step button { background: var(--panel, #1a2233); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 0 6px; cursor: pointer; font-size: 11.5px; line-height: 18px; }
 .eqp-step button:hover { border-color: var(--gold); }
-.eqp-step b { min-width: 22px; text-align: center; color: var(--gold); }
+/* Point 277 : largeur fixe de la valeur entre ◀ et ▶ (le ▶ ne bouge pas quand la valeur change). */
+.eqp-step b { min-width: 46px; text-align: center; color: var(--gold); white-space: nowrap; }
 .eqp-step .eqp-why { color: var(--muted); font-size: 10.5px; flex-basis: 100%; }
 .eqp-note { color: var(--muted); font-size: 11px; margin: 3px 0; } .eqp-note.w { color: #ffcf7a; }
 /* Jauge (point 146) : zone vert foncé au centre = équilibre parfait, curseur déplaçable. */

@@ -866,6 +866,11 @@ function finishCreate(f) {
       rapport: report.slice(), ignores: f.ignored.map(function (i) { return i.what; }), carte: unknown.length && st.sendCanvas ? smallJpeg(st.sendCanvas, 700, 0.72) : undefined });
     unknown.forEach(function (x) { TMJournal.note('inconnue', { importId: st.importId, n: x.n, quoi: x.u.what, zone: ZONE_FR[x.u.zone] || x.u.zone, img: smallPng(x.canvas, 160) }); });
   }
+  // Point 276 : chaque icône inconnue est aussi gardée dans la liste « 🆕 Icônes à ajouter au site » (image en taille réelle).
+  if (window.TMIconesInconnues) unknown.forEach(function (x) {
+    var png = ''; try { png = x.canvas.toDataURL('image/png'); } catch (e) { console.warn('[TM]', e); }
+    TMIconesInconnues.ajouter({ id: st.importId + '-' + x.n, n: x.n, quoi: x.u.what, zone: ZONE_FR[x.u.zone] || x.u.zone, carte: f.title.fr || f.title.source || '', date: Date.now(), img: png });
+  });
   st.report = report;
   closeImport();
   refreshPanel(true);
@@ -902,6 +907,7 @@ function confirmUnknown(id) {
   var tb = $(id) && $(id).querySelector('.inside'); if (tb && window.TMErgo) TMErgo.refreshNames();
   renameLayerDiv(id, '🆕 Icône à ajouter : ' + l._inconnu.quoi);
   if (window.TMJournal) TMJournal.note('confirmee', { importId: l._inconnu.imp, n: l._inconnu.n, quoi: l._inconnu.quoi });
+  if (window.TMIconesInconnues) TMIconesInconnues.confirmer(l._inconnu.imp + '-' + l._inconnu.n);
   drawProject(); saveToHistory(); refreshPanel();
   var box = $('imp-unknown-box'); if (box) box.remove();
 }
@@ -935,6 +941,7 @@ function interceptAdd(iNum) {
       l.x = Math.round(u.x + (u.width - l.width) / 2); l.y = Math.round(u.y + (u.height - l.height) / 2); l._auto = false;
     }
     if (window.TMJournal) TMJournal.note('correction', { importId: u._inconnu.imp, n: u._inconnu.n, quoi: u._inconnu.quoi, devient: b.text || b.src, cle: b.putUnder + '/' + b.src });
+    if (window.TMIconesInconnues) TMIconesInconnues.retirer(u._inconnu.imp + '-' + u._inconnu.n);   // point 276 : elle n'était pas inconnue
     removeLayerById(uid);
     drawProject(); saveToHistory(); refreshPanel();
     if (nid && window.TMErgo) TMErgo.selectId(nid);
@@ -955,11 +962,19 @@ function onSelect(id, layer) {
   var info = layer._inconnu;
   div.innerHTML = '<div class="iu-title">' + (info.ok ? '🆕 Icône à ajouter au site' : '❓ Icône inconnue') + '</div>' +
     '<div class="iu-what">Claude a vu : <b>' + esc(info.quoi) + '</b> (' + esc(ZONE_FR[info.zone] || info.zone) + ')</div>' +
-    (info.ok ? '<div class="iu-help">Elle est notée dans le journal pour être ajoutée au site.</div>'
+    (info.ok ? '<div class="iu-help">Elle est gardée dans la liste « 🆕 Icônes à ajouter au site » : télécharge-la (ou toute la liste) et dépose le fichier dans le fil pour qu’on l’ajoute au site.</div>'
       : '<div class="iu-help">Elle existe déjà sur le site ? Clique sur le bon élément dans le panneau de gauche : il la remplacera ici.</div>' +
-        '<button type="button" class="btn btn-p" id="imp-unknown-ok">✓ Elle est vraiment inconnue</button>');
+        '<button type="button" class="btn btn-p" id="imp-unknown-ok">✓ Elle est vraiment inconnue</button>') +
+    // Points 275 et 276 : télécharger cette icône, ou ouvrir la liste de toutes les icônes inconnues gardées.
+    '<button type="button" class="btn btn-g" id="imp-unknown-dl" title="Le morceau découpé de la carte d’origine, en PNG, nommé d’après ce que Claude a vu">💾 Télécharger l’icône</button>' +
+    '<button type="button" class="btn btn-g ii-open" title="Toutes les icônes inconnues détectées à l’import, gardées dans ce navigateur : cases à cocher, ZIP, suppression">🆕 Toutes les icônes à ajouter</button>';
   domParams.insertBefore(div, domParams.firstChild);
   var ok = $('imp-unknown-ok'); if (ok) ok.onclick = function (ev) { ev.stopPropagation(); confirmUnknown(id); };
+  var dl = $('imp-unknown-dl'); if (dl) dl.onclick = function (ev) {
+    ev.stopPropagation();
+    var cv = userImageList[layer.iNum];
+    if (cv && window.TMIconesInconnues) TMIconesInconnues.telechargerUne(cv, { quoi: info.quoi });
+  };
 }
 
 // ---------- Bandeau après l'import ----------
