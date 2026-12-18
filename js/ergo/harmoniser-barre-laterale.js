@@ -159,7 +159,8 @@ function majVerrouModele() {
 E.majVerrouModele = majVerrouModele;
 E.autoTemplate = function (upOnly) {
   var b = aLayers.dragdropdiv0, tpl = E.templateName();
-  if (!vertical() || (b && (b._tplManual || b._tplVerrou)) || typeof swapTemplate !== "function") return false;
+  // Point 284 : hauteur de l'image réglée à la main = le modèle ne change plus tout seul.
+  if (!vertical() || (b && (b._tplManual || b._tplVerrou || b._imgH)) || typeof swapTemplate !== "function") return false;
   var fam = tpl.split("_")[0], list = TPL_FAM[fam]; if (!list) return false;
   var pick = null;
   if (fam === "blue") pick = bluePick(upOnly);

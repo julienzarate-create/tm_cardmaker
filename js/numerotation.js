@@ -190,7 +190,9 @@
     red_normal: 695, red_small_bottom: 727, red_xl_text: 604, red_xl_art: 785 };
   function caseRect(tpl) {
     if (tpl === 'prelude') return { x: 977, y: 500, w: 52, h: 26 };
-    if (CASE_Y[tpl] !== undefined) return { x: 692, y: CASE_Y[tpl], w: 46, h: 24 };
+    // Point 284 : la case suit le bandeau FAN MADE quand la hauteur de l'image a été réglée.
+    var dB = 0; try { dB = window.TMErgo && TMErgo.imgDecal ? TMErgo.imgDecal(tpl).b : 0; } catch (e) { dB = 0; }
+    if (CASE_Y[tpl] !== undefined) return { x: 692, y: CASE_Y[tpl] + dB, w: 46, h: 24 };
     return null;   // corporation : pas de case
   }
   function modele() {

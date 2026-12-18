@@ -770,3 +770,11 @@ body:not(.mode-expert) .expert-only { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *:not(.as-spin), *:not(.as-spin)::before, *:not(.as-spin)::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* Point 284 : poignées « hauteur de l'image » (éléments de la page, jamais dans l'image exportée). */
+.imgh-poignee { position: absolute; z-index: 45; display: none; align-items: center; justify-content: center; width: 64px; height: 22px;
+  background: #ff8a3d; color: #fff; border: 2px solid #fff; border-radius: 11px; box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: ns-resize;
+  font: 700 14px Roboto, sans-serif; user-select: none; }
+.imgh-poignee:hover { background: #ff6a10; }
+body.imgh-glisse, body.imgh-glisse * { cursor: ns-resize !important; }
+#harmo-imgh.on { box-shadow: inset 0 0 0 2px #ff8a3d; color: #ff8a3d; }
