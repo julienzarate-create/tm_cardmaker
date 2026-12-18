@@ -124,15 +124,19 @@ E.afterAddBlock = function (id, layer, b) {
       E.refreshTexts(); if (topRowOf(pbox0)) E.layoutTopRows(); fixDescription(); return;
     }
   }
-  if ((canSmart(layer) || isOrL(layer)) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
+  // Point 281 (18 décembre) : le « / » cliqué juste après une icône de la rangée Action / Effet (ou la flèche, les deux-points)
+  // entre dans la rangée comme un badge ou une ressource : il suit l'élément sélectionné, l'élément suivant vient après lui,
+  // et le cadre s'adapte (avant, il partait en bas de la carte).
+  if ((canSmart(layer) || isOrL(layer) || isBarG(layer)) && prevSel && vertical() && !E.dropping && BLUE_TOP[E.templateName()]) {
     var isAnchor = cat(prevSel) === "misc" && (src(prevSel) === "arrow" || src(prevSel) === "colon" || src(prevSel) === "equals");
     var rowOfPrev = isAnchor ? null : topRowOf(prevSel);
     var anc = isAnchor ? prevSel : rowOfPrev ? rowOfPrev.a : null;
     if (anc) {
-      ensureSm(layer); if (!layer.width) layer.width = 80; if (!layer.height) layer.height = 80;
+      if (!isBarG(layer)) ensureSm(layer); if (!layer.width) layer.width = 80; if (!layer.height) layer.height = 80;
       // À gauche de la flèche, l'icône reste à gauche (juste après celle sélectionnée) ; sinon elle suit à droite.
       var onLeft = rowOfPrev && rowOfPrev.left.indexOf(prevSel) >= 0;
-      if (onLeft && !isOrL(layer) && prevSel.height) { layer.height = Math.round(prevSel.height); layer.width = smartWidth(layer); }
+      if (isBarG(layer)) { var hb = Math.round((prevSel && !isAnchor && prevSel.height) || BODY_H); layer.height = hb; layer.width = Math.max(4, Math.round(hb * SLASH_AR)); }
+      else if (onLeft && !isOrL(layer) && prevSel.height) { layer.height = Math.round(prevSel.height); layer.width = smartWidth(layer); }
       layer.x = Math.round(onLeft ? prevSel.x + 1 : prevSel.x + prevSel.width + 1); layer.y = Math.round(anc.y + anc.height / 2 - layer.height / 2); layer._auto = false;
       if (rowOfPrev && !onLeft) layer._rowA = uidOf(anc);
       if (isOrL(layer)) { if (onLeft) layer.x = Math.round(prevSel.x + prevSel.width + 1); layer._zone = { k: uidOf(anc), s: onLeft ? "L" : "R" }; orToMiddle(layer); }
