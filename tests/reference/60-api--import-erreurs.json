@@ -4,11 +4,11 @@
   "nbRequetes": 8,
   "stats": [],
   "statuts": [
-   "Clé API refusée. Vérifie-la dans les réglages de l’import.",
-   "Accès refusé par l’API (403). forbidden",
-   "Trop de requêtes ou crédit épuisé (429). rate limit",
-   "Le service est surchargé, réessaie dans un instant.",
-   "Erreur de l’API (500). boom",
+   "Clé Claude refusée : vérifie-la dans ⚙️ Paramètres → Clés API. Message d’origine : « invalid x-api-key » (code 401 x).",
+   "Accès refusé par Claude (Anthropic) : droits de la clé ou du compte insuffisants. Message d’origine : « forbidden » (code 403 x).",
+   "Trop de demandes envoyées à Claude (Anthropic) en peu de temps : réessaie dans une minute. Message d’origine : « rate limit » (code 429 x).",
+   "Claude (Anthropic) est surchargé : réessaie dans un instant. Message d’origine : « overloaded » (code 529 x).",
+   "Claude (Anthropic) a eu un problème de son côté : réessaie dans un instant. Message d’origine : « boom » (code 500 x).",
    "Claude a refusé d’analyser cette image.",
    "Réponse illisible (end_turn). Réessaie.",
    "Aucune carte Terraforming Mars trouvée sur l’image."

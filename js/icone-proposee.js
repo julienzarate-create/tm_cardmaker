@@ -115,7 +115,7 @@
     fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
       .then(function (r) {
-        if (!r.res.ok) throw new Error(r.res.status === 401 ? 'Clé OpenAI refusée.' : r.res.status === 429 ? 'Limite ou crédit OpenAI atteint.' : 'OpenAI a refusé la demande (erreur ' + r.res.status + ').');
+        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299
         var msg = ((r.d.choices || [])[0] || {}).message || {}, o;
         try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
         var ic = nettoyer({ verdict: 'à améliorer', texte: o.texte, icone: o.icone || o.dessin, dessin: o.dessin || o.icone, proposition: o.proposition });

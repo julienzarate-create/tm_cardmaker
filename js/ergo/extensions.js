@@ -40,6 +40,7 @@ function extLayout() {
     var s = extSlot(k++); l.x = s.x; l.y = s.y; l.width = EXT_SIZE; l.height = EXT_SIZE; l.lockedRatio = true;
   });
   if (!vertical() && E.hzFlavorFit) E.hzFlavorFit();   // point 131 : le texte d'ambiance laisse la place aux icônes
+  if (vertical() && !E.quiet && !magnetOff() && typeof avoidEdges === "function" && avoidEdges() && roles().description) E.autoDescription(null, true);   // point 291
 }
 E.extLayout = extLayout;
 var _extOrdN = 0;

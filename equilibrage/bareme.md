@@ -156,7 +156,9 @@ Le prix bouge donc à chaque badge en plus (exemple Science 1 à 7 : 18, 27, 35,
 (badges : Science 7, Terre 4, Énergie 3, Vénus 3, Jovien 2 ; pistes « maximum » : température −20 °C, oxygène 4 %,
 océans 3, Vénus 10 %, colonies 1). Un badge sans carte officielle est comparé à 7 badges Science (environ 51 cartes à jouer).
 
-**Réductions fixes** : parti au pouvoir (Turmoil) 31 %, autre prérequis minimum 20 %, prérequis maximum 20 %.
+**Réductions fixes** : autre prérequis minimum 20 %, prérequis maximum 20 %.
+
+**Parti au pouvoir (Turmoil)** (point 294, 18 décembre 2026) : **montant fixe de 4 M€** retiré de la valeur hors PV (et non plus 31 %). Mesures sur les cartes officielles Turmoil et Prélude 2 : décote de 2 à 5 M€, médiane environ 3,75, sans lien avec le coût de la carte. Plafond logique : 5 M€ (le prix d'un délégué pour remplir le prérequis).
 Les effets sur les adversaires valent 0.
 
 ### Production « par … » (par badge, par cité…)
@@ -171,6 +173,8 @@ Verdict : écart de 1 M€ ou moins = équilibrée ; 2 à 3 = un peu chère ou u
 - X = (prix réel − valeur immédiate) ÷ gain par utilisation, arrondi au-dessus.
 - Cible : 4 utilisations ; 3 avec un prérequis. Le verdict et l'écart sont toujours calculés à la cible (session 5, point 169).
 - Le prérequis ne réduit que la valeur immédiate hors PV, jamais la valeur de l'action (sinon il serait compté deux fois).
+- Point 285 (18 décembre 2026) : la **réduction des grosses cartes** s'applique aussi aux cartes à action, sur toute la valeur (immédiate + action), selon le coût imprimé. Elle s'affiche en ligne séparée dans « Réductions » (% et M€).
+- Un prérequis de parti (montant fixe) se retire de la valeur totale de la carte, action comprise.
 - Plage officielle : les cartes à action sont rentables entre 2 et 6 utilisations ; le rappel ne s'affiche que hors de cette plage.
 - Référence officielle : Pompage de l'Aquifère (coût 18, 8 M€ → 1 océan) = 4 utilisations.
 - **« Tester avec : ◀ n ▶ utilisations »** : sert seulement à tester, le verdict reste celui de la cible.

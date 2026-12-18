@@ -11,6 +11,13 @@ var RES_FEM = Catalogue.table("fem", ["resources"]);            // mots féminin
 var TAG_FR = Catalogue.table("mot", ["tags"]);                  // { building: "Construction", … }
 var TILE_FR = Catalogue.table("mot", ["tiles"]);                // { city: "Cité", … }
 var PARTY_FR = Catalogue.table("mot", ["parties"]);             // { reds: "Rouges", … }
+// Point 295 : « les Scientifiques gouvernent », « l’Unité gouverne », « Priorité Mars gouverne ».
+function partiGouverne(s) {
+  var nm = PARTY_FR[s] || cap(s);
+  if (s === "unity") return "l’Unité gouverne";
+  if (s === "mars_first" || s === "spome") return nm + " gouverne";
+  return "les " + nm + " gouvernent";
+}
 // Audit F12-F22 (15 décembre) : jamais de nom interne anglais (oxygen, ocean, chairman…) dans une description.
 // motRes(s) = [singulier, pluriel] ; prodDe(s) = « d’acier », « d’oxygène »… (production de …).
 var FR_NOM = Catalogue.table("fr", ["resources", "misc", "globalparameters", "tiles"]);
@@ -56,8 +63,8 @@ function qty(n, s, c) { var f = motRes(s, c); return s === "megacredit" ? n + " 
 function xOf(l) { return l && l.type === "block" && l._sm && l._sm.x && !l._inReq ? l._sm.x.replace("-", "−") : ""; }
 function qtyL(l, n) {
   var x = xOf(l); if (!x) return qty(n, src(l), cat(l));
-  var s0 = src(l), f = motRes(s0, cat(l));
-  return x + " " + (s0 === "megacredit" ? "M€" : f[1]);
+  var s0 = src(l), f = motRes(s0, cat(l)), mx = maxOf(l);
+  return x + " " + (s0 === "megacredit" ? "M€" : f[1]) + (mx ? ", " + mx + " au maximum" : "");
 }
 // M€ payable avec de l'acier / du titane (point 26) ; « may » : tournure de Neptunian Power Consultants.
 function payNote(l, may) {
@@ -287,7 +294,7 @@ function prodSentenceOf(box, mem) {
   // Après le « / » : badges, tuiles (point 115) ou pastille Génération (point 128).
   function perOf(tg) {
     var tags = tg.filter(function (l) { return cat(l) === "tags"; });
-    if (tags.length) return tagPerPhrase(tags);
+    if (tags.length) return perPhrase(tags);
     if (tg.some(function (l) { return src(l) === "generation"; })) return GEN_PER;
     return perPhrase(tg);
   }
@@ -400,7 +407,9 @@ function reqSentence() {
     }
     // Pastille « Gen N » (point 126).
     if (s === "generation") { extra.push("Nécessite que la partie soit à la génération " + genValue(l) + " ou " + (isMax ? "moins" : "plus")); return; }
-    if (c === "parties") { extra.push("Le parti " + (PARTY_FR[s] || cap(s)) + " doit être au pouvoir"); return; }
+    // Point 295 : tournure des cartes françaises (« Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués
+    // dans ce parti. »), avec l'accord du parti (l'Unité / Priorité Mars gouverne).
+    if (c === "parties") { extra.push("Nécessite que " + partiGouverne(s) + " ou que vous ayez 2 délégués dans ce parti"); return; }
     if (s === "chairman") { extra.push("Vous devez être Président"); return; }
     // Session 7, point 228 : maximum d'une chose qui se compte = « Nécessite N X ou moins » (comme les Océans).
     if (isMax && (s === "party_leader" || s === "delegate")) { extra.push("Nécessite " + n + " " + (s === "delegate" ? (n > 1 ? "délégués" : "délégué") : (n > 1 ? "chefs de parti" : "chef de parti")) + " ou moins"); return; }
@@ -749,8 +758,29 @@ function actionCost(left) {
   return parts.map(function (p, i) { return i ? low(p) : p; }).join(" et ");
 }
 function isMcL(l) { return !!(l && l.type === "block" && smKind(l) === "mc"); }
+// Points 297 et 298 (18 décembre) : « Dépensez votre chaleur pour gagner autant de M€ », « … le double en M€ »,
+// « Dépensez jusqu’à 5 chaleurs pour gagner le double en M€ ». Une ressource marquée X à gauche, un gain X à 5X à droite.
+var X_MULT = { "2": "le double", "3": "le triple", "4": "le quadruple", "5": "le quintuple" };
+var X_POSS = { heat: "votre chaleur", power: "votre énergie", titanium: "votre titane", steel: "votre acier", plant: "vos plantes", megacredit: "vos M€" };
+function xSpend(cost, gain) {
+  if (!cost || !gain || cost.type !== "block" || gain.type !== "block") return "";
+  var cx = cost._sm && cost._sm.x, gx = gain._sm && gain._sm.x, m = /^([1-5])?X$/.exec(gx || "");
+  if (cx !== "X" || !m || CARD_RES[src(cost)] || cat(cost) !== "resources" && smKind(cost) !== "mc") return "";
+  var cs = src(cost), f = motRes(cs, cat(cost)), mx = maxOf(cost) || maxOf(gain);
+  var what = mx ? "jusqu’à " + mx + " " + (cs === "megacredit" ? "M€" : mx > 1 ? f[1] : f[0]) : (X_POSS[cs] || "vos " + f[1]);
+  var gs = src(gain), gw = gs === "megacredit" ? "M€" : motRes(gs, cat(gain))[1];
+  var mult = m[1] && m[1] !== "1" ? X_MULT[m[1]] + " en " + gw : "autant " + (/^[aeéèiouyh]/i.test(gw) ? "d’" : "de ") + gw;
+  return "Dépensez " + what + " pour gagner " + mult;
+}
 function rowText(rw) {
-  var left = rw.left.filter(function (l) { return !isOrL(l) && !isBarG(l); }), right = rw.right.filter(function (l) { return !isBarG(l); }), realR = right.filter(function (l) { return !isOrL(l); });
+  // Point 281 (18 décembre) : « / » dans la rangée, à droite de la flèche ou des deux-points : ce qui suit est le « par … »
+  // (« Gagnez 1 M€ pour chaque badge Science que vous avez »), comme dans le corps de la carte.
+  var rBar = -1; rw.right.some(function (l, i) { if (isBarG(l)) { rBar = i; return true; } return false; });
+  var perR = rBar >= 0 ? rw.right.slice(rBar + 1).filter(function (l) { return !isOrL(l) && !isBarG(l); }) : [];
+  function withPer(t) { return t && perR.length ? t + perPhrase(perR) : t; }
+  var left = rw.left.filter(function (l) { return !isOrL(l) && !isBarG(l); }), right = (rBar >= 0 ? rw.right.slice(0, rBar) : rw.right).filter(function (l) { return !isBarG(l); }), realR = right.filter(function (l) { return !isOrL(l); });
+  // Rien d'écrit avant le « / » (badge seul, par exemple) : on lit la rangée entière comme avant.
+  if (perR.length && !clauseRuns(right, "imp")) { perR = []; right = rw.right.filter(function (l) { return !isBarG(l); }); realR = right.filter(function (l) { return !isOrL(l); }); }
   if (!realR.length && !left.length) return "";
   // « ressource = valeur » (Stormcraft, Carbon Nanosystems, point 31)
   if (rw.kind === "equals") {
@@ -761,13 +791,15 @@ function rowText(rw) {
     return "Effet : Les " + pl + (CARD_RES[es] ? " de cette carte" : "") + " peuvent être utilisé" + (fem ? "es" : "s") + " comme " + qtyL(eb, nOf(eb)) + " " + (fem ? "chacune" : "chacun");
   }
   if (rw.kind === "action") {
-    if (!left.length) return "Action : " + clauseRuns(right, "imp");
-    var gain = clauseRuns(right, "inf");
+    var xs = left.length === 1 && realR.length === 1 && !perR.length ? xSpend(left[0], realR[0]) : "";
+    if (xs) return "Action : " + xs;
+    if (!left.length) return "Action : " + withPer(clauseRuns(right, "imp"));
+    var gain = withPer(clauseRuns(right, "inf"));
     // Coût avec « OU » (point 99) : « Dépensez 2 M€ ou retirez 1 microbe de cette carte pour … ».
     var cruns = [[]]; rw.left.forEach(function (l) { if (isOrL(l) && !l._lead) cruns.push([]); else if (!isOrL(l) && !isBarG(l)) cruns[cruns.length - 1].push(l); });
     var cost = "", clv = "";
     cruns.filter(function (r) { return r.length; }).forEach(function (r) { var t = actionCost(r); if (!t) return; cost = cost ? orJoin(cost, clv, t) : t; clv = t.split(" ")[0]; });
-    if (!cost) return "Action : " + clauseRuns(right, "imp");
+    if (!cost) return "Action : " + withPer(clauseRuns(right, "imp"));
     return "Action : " + cost + (gain ? " pour " + gain : "");
   }
   // « ± N » (session 4, point 112, Adaptation Technology) : ajuster les prérequis des cartes jouées.
@@ -865,9 +897,9 @@ function rowText(rw) {
   else if (first && isMcL(first) && first._sm && first._sm.neg && realR.length > 1) {
     // « − 5 M€ + gains » : paiement facultatif (Neptunian Power Consultants, point 40 l).
     var rest = right.slice(right.indexOf(first) + 1);
-    res = "vous POUVEZ payer " + qtyL(first, nOf(first)) + payNote(first, true) + " pour " + clauseRuns(rest, "inf");
+    res = "vous POUVEZ payer " + qtyL(first, nOf(first)) + payNote(first, true) + " pour " + withPer(clauseRuns(rest, "inf"));
   }
-  else res = low(clauseRuns(right, "imp"));
+  else res = low(withPer(clauseRuns(right, "imp")));
   if (!res) return "";
   if (perAdj) res += perAdj;
   if (ntBar) trig = trig ? trig + ", si vous n’avez pas augmenté votre NT" : "Si vous n’avez pas augmenté votre NT";
@@ -959,13 +991,19 @@ function bodyClauses(rows, skip0) {
   return out;
 }
 function perPhrase(per) {
+  // Point 298 : limite « (N MAX) » sur l'élément compté : « …, jusqu’à N fois » à la fin.
+  var mx = 0; per.forEach(function (l) { mx = Math.max(mx, maxOf(l)); });
+  var t = perPhrase0(per);
+  return mx && t ? t + ", jusqu’à " + mx + " fois" : t;
+}
+function perPhrase0(per) {
   var tg = per.filter(function (l) { return cat(l) === "tags"; });
   if (tg.length) return tagPerPhrase(tg);
   if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
   if (src(per[0]) === "generation") return GEN_PER;
   // Audit F18 : plusieurs éléments différents après le « / » (carte ET animal) : une tournure pour chacun, sans en oublier.
   var srcs = []; per.forEach(function (l) { if (srcs.indexOf(src(l)) < 0) srcs.push(src(l)); });
-  if (srcs.length > 1) return " " + joinFr(srcs.map(function (s1) { return perPhrase(per.filter(function (l) { return src(l) === s1; })).trim(); }));
+  if (srcs.length > 1) return " " + joinFr(srcs.map(function (s1) { return perPhrase0(per.filter(function (l) { return src(l) === s1; })).trim(); }));
   var t0 = per[0], k = nOf(t0), s0 = src(t0), red = per.some(function (l) { return l.obg; });
   // Session 6, point 211 : après le « / », une carte, une NT ou une autre ressource.
   if (cat(t0) !== "tiles") {
@@ -980,18 +1018,19 @@ function perPhrase(per) {
   // Les Océans n'appartiennent à personne : ils se comptent toujours « en jeu ».
   if (s0 === "ocean") return k > 1 ? " pour chaque groupe de " + k + " tuiles Océan en jeu" : " pour chaque tuile Océan en jeu";
   // « / tuile vide » : Hermetic Order of Mars ; « / tuile ? » : chacune de vos tuiles (points 61 et 64).
-  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles en votre possession" : " pour chaque tuile en votre possession";
+  // Point 293 : une tuile sans cadre rouge = « que vous possédez » ; « en jeu » seulement avec le cadre rouge (autre joueur).
+  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles que vous possédez" : " pour chaque tuile que vous possédez";
   if (s0 === "empty") return red ? " pour chaque ZONE VIDE ADJACENTE À UNE TUILE" : " pour chaque ZONE VIDE ADJACENTE À VOS TUILES";
-  if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "en votre possession") : " pour chaque tuile " + (red ? "en jeu" : "en votre possession");
+  if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "que vous possédez") : " pour chaque tuile " + (red ? "en jeu" : "que vous possédez");
   var one = tileWord(s0, 1);
   var many = tilePlural(t0);
-  // Point 211 : « pour chaque tuile X en jeu » (une colonie reste « en votre possession », sauf fond rouge).
-  var owner = red || one !== "colonie" ? "en jeu" : "en votre possession";
+  // Point 293 (remplace le point 211) : « que vous possédez » sans cadre rouge, « en jeu » avec le cadre rouge (autre joueur).
+  var owner = red ? "en jeu" : "que vous possédez";
   return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
 }
 // Session 6, point 213 : deux productions « par … » de la même ressource et du même propriétaire se disent en une phrase :
 // « Augmentez votre production de M€ de 1 pour chaque badge Espace et de 1 pour chaque badge Microbe en votre possession. »
-var PER_RX = /^(Augmentez|Diminuez) (votre production .+?) de (\d+|X) ((?:pour chaque|par groupe de) .+?) (en votre possession|en jeu|que vous avez|dans votre main)$/;
+var PER_RX = /^(Augmentez|Diminuez) (votre production .+?) de (\d+|X) ((?:pour chaque|par groupe de) .+?) (en votre possession|en jeu|que vous avez|que vous possédez|dans votre main)$/;
 function mergePerSentences(text) {
   var ss = text.replace(/\.$/, "").split(/\. (?=[A-ZÉÈÀ(«])/), out = [];
   ss.forEach(function (s0) {

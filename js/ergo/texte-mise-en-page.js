@@ -177,7 +177,7 @@ function flowObstacles(exceptId, m, ev) {
   var vp = vpBox();
   if (vp && ev !== null && ev !== undefined) { var co = vpCircleObs(ev); if (co) out.push(co); }
   else if (vp) out.push({ x: vp.left - 6, y: vp.top - 6, w: 1000, h: 1000 });
-  return out;
+  return out.concat(edgeRects(m));   // point 291 : le texte évite aussi les logos d'extension du bord gauche
 }
 // Description qui coule dans toute la zone grise, autour des icônes (point 57).
 function flowDesc(d, z, exceptId) {
@@ -197,7 +197,7 @@ var FRAME_STEPS = [[27, 4], [27, 3], [27, 2], [27, 1], [27, 0], [26, 0], [25, 0]
 function fitFrame(d, id, R) {
   if (!d || !d._frame) return false;
   id = id || idOf(d);
-  R = R || E.frameRect(d);
+  R = R || E.frameRect(d, true);   // point 286 : position exacte
   var g = d.role || guessRole(d);
   var obs = [], ev = evitOf(d), m = ev === null ? EVIT_DEF : ev;
   ids().forEach(function (oid) {
@@ -210,6 +210,7 @@ function fitFrame(d, id, R) {
     obs.push({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m });
   });
   if (g === "description" && vpBox()) { var co = vpCircleObs(m); if (co) obs.push(co); }
+  edgeRects(m).forEach(function (er) { if (inter(er, R)) obs.push(er); });   // point 291
   // Point 107 (14 décembre) : on n'écrit que sur la zone grise. Le cadre pointillé peut dépasser (point 105 : son haut
   // monte jusqu'au bas du dessin), mais le texte évite les bords de couleur, la bande et l'onglet FAN MADE, le petit
   // rectangle de numérotation, le texte d'ambiance et sa ligne.
@@ -245,7 +246,7 @@ function fitFrame(d, id, R) {
   if (!done) { d.height = 22; d.lineSpace = 0; done = flowIn(d, { x: flowR.x, y: flowR.y, w: flowR.w, h: 4000 }, obs, flowR.y, minS, undefined, true); }
   applyFlow(d, done, R.x + R.w / 2, R.w);
   var tb = E.textBounds(d);
-  d._frame = { h: R.h, dy: R.y - tb.y };   // point 239 : écart exact, le haut du cadre ne dérive plus
+  d._frame = { h: R.h, dy: R.y - tb.y, ty: R.y - Number(d.y) };   // points 239 et 286 : écart exact, le haut du cadre ne dérive plus
   if (d._overflow && !wasOver && !E.quiet && !E._silentHarmo && typeof toast === "function") toast("Le texte ne tient pas dans son cadre, même serré et réduit : raccourcis la phrase ou agrandis le cadre.");
   return !d._overflow;
 }
@@ -255,7 +256,7 @@ E.setAlign = function (id, v) {
   var l = L(id); if (!l || l.type !== "text") return false;
   var g = l.role || guessRole(l);
   if (g !== "description" && g !== "effect" && g !== "effect2") return false;
-  var f = E.frameRect(l);
+  var f = E.frameRect(l, true);
   l._align = v; l.justify = v;
   l.x = v === "left" ? f.x : v === "right" ? f.x + f.w : f.x + f.w / 2;   // point 239 : sans arrondi (le cadre ne bouge pas)
   delete l._flow;
@@ -517,8 +518,29 @@ function bodySizesOff() {
     return Math.abs(l.height - Math.round(l._defH * f)) > 1;
   });
 }
+// Point 291 : dernier contrôle après toute mise en page : un élément du corps (boîte de production, icône) qui touche un
+// logo d'extension du bord gauche se décale vers la droite (sa boîte emmène ses icônes). Renvoie vrai si quelque chose a bougé.
+function avoidEdges() {
+  var er = edgeRects(); if (!er.length) return false;
+  var moved = false;
+  ids().forEach(function (id) {
+    var l = L(id); if (!settleable(l) || boxOf(l) || topRowOf(l)) return;
+    if (l.type === "block" && cat(l) === "tags" && l.y < 200) return;
+    var r = rectOf(l); if (!r) return;
+    var pre = l.type === "production" ? preW(l) : 0, x0 = r.x - pre;
+    var ex = edgeMinX(r.y, r.h); if (x0 >= ex) return;
+    var dx = Math.ceil(ex - x0);
+    l.x = Math.round(l.x + dx); if (l._auto || l._ax !== undefined) { l._ax = l.x; }
+    if (l.type === "production") followBox(l);
+    moved = true;
+  });
+  if (moved) followAsterisks();
+  return moved;
+}
+E.avoidEdges = avoidEdges;
 function fixDescription() {
   if (magnetOff()) return;
+  if (vertical() && avoidEdges() && !E.quiet && roles().description) { E.autoDescription(null, true); return; }
   if (!vertical()) { if (hzFam() && !E.quiet) hzLayoutAll(); return; }
   if (vertical() && !E.quiet && (bodySizesOff() || bodyF() < 1)) {
     if (roles().description) { E.autoDescription(null, true); return; }

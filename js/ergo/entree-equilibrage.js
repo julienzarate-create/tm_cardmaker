@@ -96,8 +96,11 @@ E.balX = 3;
 function xForm(l) { return String((l && l._sm && l._sm.x) || "X"); }
 function xNeg(l) { return /^-/.test(xForm(l)); }
 function xQty(l) {
-  var f = xForm(l), X = E.balX;
-  if (f === "2X") return 2 * X;
+  var f = xForm(l), X = E.balX, m = /^([2-5])X$/.exec(f);
+  // Point 298 : limite « (N MAX) » : X ne dépasse jamais N pour l'équilibrage.
+  var mx = l && l._sm && Number(l._sm.max) > 0 ? Number(l._sm.max) : 0;
+  if (mx) X = Math.min(X, mx);
+  if (m) return Number(m[1]) * X;   // point 297 : 2X à 5X
   if (f === "X+2") return X + 2;
   return X;
 }
@@ -238,6 +241,8 @@ E.balanceInput = function () {
   if (r.vpPer) scal.unshift({ items: [{ key: "vp", qty: 1, label: "PV" }], per: r.vpPer.per, label: r.vpPer.label, unit: r.vpPer.perUnit, unitName: r.vpPer.unitName, count: r.vpPer.count, why: r.vpPer.why });
   scal.forEach(function (sc, i) {
     var pu = sc.unit !== undefined ? sc.unit : itemsValue(sc.items), cnt = sc.count !== undefined ? sc.count : perCountDefault(sc.per, sc.instant);
+    // Point 298 : « (N MAX) » sur l'élément compté : le nombre conseillé ne dépasse pas N.
+    var mxs = 0; (sc.per || []).forEach(function (q) { mxs = Math.max(mxs, maxOf(q)); }); if (mxs) cnt = Math.min(cnt, mxs);
     if (!r.scaling) r.scaling = { label: sc.label, unit: sc.unitName || perUnitName(sc.per), perUnit: pu, count: cnt, ids: sc.per.map(idOf), why: sc.why || perCountInfo(sc.per, sc.instant).why,
       vp: sc.items.length === 1 && sc.items[0].key === "vp" };
     else r.items.push({ key: "other", qty: 1, label: sc.label, estimate: pu * cnt, id: idOf(sc.per[0]) });

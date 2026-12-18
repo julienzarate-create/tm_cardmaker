@@ -87,7 +87,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 214
+     "y": 218
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -412,6 +412,7 @@
   ],
   "equilibrage": {
    "calcul": {
+    "big": 0,
     "cost": 2,
     "count": 0,
     "ecart": -7,
@@ -451,6 +452,7 @@
     "netPlus": -6,
     "paid": 12,
     "price": 12,
+    "redBig": 0,
     "redReq": 0,
     "req": {
      "detail": "",

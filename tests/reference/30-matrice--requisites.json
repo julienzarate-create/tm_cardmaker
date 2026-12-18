@@ -7,10 +7,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 185,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -18,7 +17,7 @@
      "type": "block",
      "width": 200,
      "x": 185,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [
@@ -42,14 +41,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 6,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -57,10 +56,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 465,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -68,7 +66,7 @@
      "type": "block",
      "width": 200,
      "x": 465,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [
@@ -92,14 +90,14 @@
      ],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -271,10 +269,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 236,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -282,7 +279,7 @@
      "type": "block",
      "width": 200,
      "x": 236,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [
@@ -306,14 +303,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 3,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -321,10 +318,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 426,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -332,7 +328,7 @@
      "type": "block",
      "width": 200,
      "x": 426,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [],
@@ -354,14 +350,14 @@
      ],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -481,10 +477,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 553,
-     "_py": 916,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -510,14 +505,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
      "valeur": 5,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -525,10 +520,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 179,
-     "_py": 92,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -555,7 +549,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
+    "nbCalques": 10,
     "prerequisTexte": null
    },
    "prerequisMin": {
@@ -563,10 +557,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 154,
-     "_py": 92,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -586,14 +579,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
+    "nbCalques": 10,
     "prerequisTexte": null
    },
    "production": {
@@ -601,10 +594,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 312,
-     "_py": 756,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -624,14 +616,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -639,10 +631,9 @@
     "calque": {
      "_appliedPreset": "Max",
      "_hidePresetMenu": true,
-     "_px": 312,
-     "_py": 693,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -662,14 +653,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "max",
+      "kind": "none",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -717,10 +708,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 211,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -728,7 +718,7 @@
      "type": "block",
      "width": 147,
      "x": 211,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [
@@ -756,10 +746,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
@@ -767,10 +757,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 491,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -778,7 +767,7 @@
      "type": "block",
      "width": 147,
      "x": 491,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [
@@ -809,7 +798,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -981,10 +970,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 262,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -992,7 +980,7 @@
      "type": "block",
      "width": 147,
      "x": 262,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [
@@ -1020,10 +1008,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
@@ -1031,10 +1019,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 452,
-     "_py": 263,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -1042,7 +1029,7 @@
      "type": "block",
      "width": 147,
      "x": 452,
-     "y": 263
+     "y": 261
     },
     "description": "",
     "effets": [],
@@ -1071,7 +1058,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -1191,10 +1178,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 579,
-     "_py": 916,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -1227,7 +1213,7 @@
      "valeur": 5,
      "zeros": []
     },
-    "nbCalques": 11,
+    "nbCalques": 12,
     "prerequisTexte": null
    },
    "prerequisMax": {
@@ -1235,10 +1221,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 205,
-     "_py": 92,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -1258,14 +1243,14 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
+      "kind": "max",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
+    "nbCalques": 10,
     "prerequisTexte": null
    },
    "prerequisMin": {
@@ -1273,10 +1258,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 180,
-     "_py": 92,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -1303,7 +1287,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
+    "nbCalques": 10,
     "prerequisTexte": null
    },
    "production": {
@@ -1311,10 +1295,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 338,
-     "_py": 756,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -1341,7 +1324,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
@@ -1349,10 +1332,9 @@
     "calque": {
      "_appliedPreset": "Min",
      "_hidePresetMenu": true,
-     "_px": 338,
-     "_py": 693,
+     "_reqLibre": true,
      "height": 60,
-     "locked": true,
+     "locked": false,
      "lockedHeight": true,
      "lockedRatio": false,
      "name": "",
@@ -1379,7 +1361,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -1462,7 +1444,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 12,
@@ -1707,7 +1689,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 12,

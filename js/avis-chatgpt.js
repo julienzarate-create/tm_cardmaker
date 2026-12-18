@@ -75,7 +75,7 @@
       .then(function (r) {
         if (!r.res.ok) {
           var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
-          throw new Error(r.res.status === 401 ? 'Clé OpenAI refusée.' : r.res.status === 429 ? 'Limite ou crédit OpenAI atteint.' : 'OpenAI a refusé la demande (erreur ' + r.res.status + ' : ' + m + ').');
+          throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299 (m reste pour les anciens journaux)
         }
         var u = r.d.usage || {}, cout = ((u.prompt_tokens || 0) * PRIX.entree + (u.completion_tokens || 0) * PRIX.sortie) / 1e6;
         if (window.TMCost) TMCost.noter('avis_chatgpt', cout);

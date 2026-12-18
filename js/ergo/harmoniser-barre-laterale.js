@@ -14,7 +14,9 @@ function officialSize0(l) {
   if (c === "tiles") return { w: s === "greenery" ? 169 : 142, h: (s === "colony" || s === "trade") ? 120 : 142 };
   if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 166, h: 123 }; return { w: 92, h: 92 }; }
   if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return l._venusLarge ? { w: 220, h: 123 } : { w: VENUS_W, h: VENUS_H }; return { w: 141, h: 141 }; }
-  if (c === "parties") return { w: 187, h: 135 };
+  // Point 296 (18 décembre) : emblème de parti dans le corps = l’ancienne taille réglée à 70 % (à hauteur des autres icônes).
+  // L’encadré du prérequis a ses propres tailles (reqHF), inchangées.
+  if (c === "parties") return { w: 131, h: 95 };
   if (c === "misc") {
     var m = { megacredit: [92, 92], arrow: [116, 55], bar: [34, 92], chairman: [77, 99], colon: [11, 55], delegate: [77, 99], influence: [117, 123], party_leader: [77, 99] }[s];
     if (m) return { w: m[0], h: m[1] };
@@ -157,7 +159,8 @@ function majVerrouModele() {
 E.majVerrouModele = majVerrouModele;
 E.autoTemplate = function (upOnly) {
   var b = aLayers.dragdropdiv0, tpl = E.templateName();
-  if (!vertical() || (b && (b._tplManual || b._tplVerrou)) || typeof swapTemplate !== "function") return false;
+  // Point 284 : hauteur de l'image réglée à la main = le modèle ne change plus tout seul.
+  if (!vertical() || (b && (b._tplManual || b._tplVerrou || b._imgH)) || typeof swapTemplate !== "function") return false;
   var fam = tpl.split("_")[0], list = TPL_FAM[fam]; if (!list) return false;
   var pick = null;
   if (fam === "blue") pick = bluePick(upOnly);
@@ -277,7 +280,7 @@ function centerFrameAt(t2, cx, cy) {
   t2.x = Math.round(cx);
   var tb = E.textBounds(t2), top = cy - fh / 2, pad = Math.max(0, (fh - tb.h) / 2), textTop = top + pad;
   t2.y = Math.round(t2.y + (textTop - tb.y));
-  if (t2._frame) t2._frame.dy = -Math.round(pad);   // le cadre commence au-dessus du texte : texte centré en hauteur
+  if (t2._frame) { t2._frame.dy = -Math.round(pad); delete t2._frame.ty; }   // le cadre commence au-dessus du texte : texte centré en hauteur
 }
 function harmoDescription(d, id) {
   if (!d || !d._frame) { E.autoDescription(id, true); return; }

@@ -112,6 +112,27 @@ const CONSTRUIRE = {
       TMNum.changeSerie('D'); TMNum.changeNumero(1);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Points 281 à 299 (18 décembre) : format version 4 : hauteur de l'image réglée (base._imgH, deux poignées sur une
+  // bleue), X → 2X avec limite « (5 MAX) » (_sm.max), prérequis libre glissé (_reqLibre), texte en partie en gras et en
+  // italique (_fmt).
+  'format-4-image-max-texte': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal');
+      const a = T.ancre('arrow');
+      const h = T.gaucheDe(a, 'resources/heat'), m = T.droiteDe(a, 'misc/megacredit');
+      TMErgo.setSm(h, 'x', 'X'); TMErgo.setSm(m, 'x', '2X'); TMErgo.setSm(h, 'max', 5);
+      T.deselectionner();
+      T.deposer('requisites/max_big', 420, 900); T.deselectionner();
+      TMErgo.setImgH('b', 40); TMErgo.setImgH('t', -30);
+      T.habiller(14, 'Four solaire', 'La chaleur se vend bien');
+      const f = Object.keys(aLayers).filter(k => aLayers[k].type === 'text' && /Four solaire|FOUR SOLAIRE/i.test(aLayers[k].data))[0];
+      const d = Object.keys(aLayers).filter(k => aLayers[k].type === 'text' && /^\(Action/.test(aLayers[k].data || ''))[0];
+      if (d) aLayers[d]._fmt = { t: aLayers[d].data, r: [[1, 7, 'b'], [10, 18, 'i']] };
+      void f;
+      TMNum.changeSerie('E'); TMNum.changeNumero(2);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

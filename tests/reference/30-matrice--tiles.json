@@ -124,7 +124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -430,7 +430,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -493,7 +493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -699,7 +699,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile en votre possession.)",
+    "description": "(1 PV par tuile que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -707,7 +707,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile en votre possession",
+      "label": "1 PV par tuile que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -852,7 +852,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile en votre possession.)",
+    "description": "(Augmentez votre production pour chaque tuile que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -860,7 +860,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile en votre possession",
+      "label": "production pour chaque tuile que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -913,7 +913,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile en votre possession.)",
+    "description": "(Diminuez votre production pour chaque tuile que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -921,7 +921,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile en votre possession",
+      "label": "production pour chaque tuile que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -1124,7 +1124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 60,
+     "valeur": 57,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1430,7 +1430,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1493,7 +1493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 64,
+     "valeur": 60.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1699,7 +1699,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile Cité en votre possession.)",
+    "description": "(1 PV par tuile Cité que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1707,7 +1707,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile Cité en votre possession",
+      "label": "1 PV par tuile Cité que vous possédez",
       "perUnit": 5,
       "unit": "cités",
       "vp": true,
@@ -1852,7 +1852,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile Cité en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile Cité que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1860,7 +1860,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile Cité en jeu",
+      "label": "production pour chaque tuile Cité que vous possédez",
       "perUnit": 0,
       "unit": "cités",
       "vp": false,
@@ -1913,7 +1913,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile Cité en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile Cité que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -1921,7 +1921,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile Cité en jeu",
+      "label": "production pour chaque tuile Cité que vous possédez",
       "perUnit": 0,
       "unit": "cités",
       "vp": false,
@@ -2124,7 +2124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2430,7 +2430,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2493,7 +2493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -2699,7 +2699,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale ou Cité en votre possession.)",
+    "description": "(1 PV par tuile spéciale ou Cité que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2707,7 +2707,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale ou Cité en votre possession",
+      "label": "1 PV par tuile spéciale ou Cité que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -2852,7 +2852,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale ou Cité en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale ou Cité que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2860,7 +2860,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale ou Cité en jeu",
+      "label": "production pour chaque tuile spéciale ou Cité que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -2913,7 +2913,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale ou Cité en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale ou Cité que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -2921,7 +2921,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale ou Cité en jeu",
+      "label": "production pour chaque tuile spéciale ou Cité que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -3124,7 +3124,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 48,
+     "valeur": 45.599999999999994,
      "zeros": []
     },
     "nbCalques": 14,
@@ -3430,7 +3430,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -3493,7 +3493,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 52,
+     "valeur": 49.4,
      "zeros": []
     },
     "nbCalques": 14,
@@ -3699,7 +3699,7 @@
      "x": 639,
      "y": 901
     },
-    "description": "(1 PV par colonie en votre possession.)",
+    "description": "(1 PV par colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3707,7 +3707,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par colonie en votre possession",
+      "label": "1 PV par colonie que vous possédez",
       "perUnit": 5,
       "unit": "colonies",
       "vp": true,
@@ -3853,7 +3853,7 @@
      "x": 381,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque colonie en votre possession.)",
+    "description": "(Augmentez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3861,7 +3861,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque colonie en votre possession",
+      "label": "production pour chaque colonie que vous possédez",
       "perUnit": 0,
       "unit": "colonies",
       "vp": false,
@@ -3914,7 +3914,7 @@
      "x": 404,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque colonie en votre possession.)",
+    "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -3922,7 +3922,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque colonie en votre possession",
+      "label": "production pour chaque colonie que vous possédez",
       "perUnit": 0,
       "unit": "colonies",
       "vp": false,
@@ -4121,7 +4121,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7,
+     "valeur": 6.6499999999999995,
      "zeros": []
     },
     "nbCalques": 14,
@@ -4419,7 +4419,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -4480,7 +4480,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 11,
+     "valeur": 10.45,
      "zeros": []
     },
     "nbCalques": 14,
@@ -4678,7 +4678,7 @@
      "x": 634,
      "y": 917
     },
-    "description": "(1 PV par colonie en votre possession.)",
+    "description": "(1 PV par colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4686,7 +4686,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par colonie en votre possession",
+      "label": "1 PV par colonie que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -4825,7 +4825,7 @@
      "x": 343,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque colonie en votre possession.)",
+    "description": "(Augmentez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4833,7 +4833,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque colonie en votre possession",
+      "label": "production pour chaque colonie que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -4884,7 +4884,7 @@
      "x": 366,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque colonie en votre possession.)",
+    "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -4892,7 +4892,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque colonie en votre possession",
+      "label": "production pour chaque colonie que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -5089,7 +5089,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 48,
+     "valeur": 45.599999999999994,
      "zeros": []
     },
     "nbCalques": 14,
@@ -5387,7 +5387,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -5448,7 +5448,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 52,
+     "valeur": 49.4,
      "zeros": []
     },
     "nbCalques": 14,
@@ -5646,7 +5646,7 @@
      "x": 634,
      "y": 917
     },
-    "description": "(1 PV par colonie en votre possession.)",
+    "description": "(1 PV par colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5654,7 +5654,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par colonie en votre possession",
+      "label": "1 PV par colonie que vous possédez",
       "perUnit": 5,
       "unit": "colonies",
       "vp": true,
@@ -5794,7 +5794,7 @@
      "x": 343,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque colonie en votre possession.)",
+    "description": "(Augmentez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5802,7 +5802,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque colonie en votre possession",
+      "label": "production pour chaque colonie que vous possédez",
       "perUnit": 0,
       "unit": "colonies",
       "vp": false,
@@ -5853,7 +5853,7 @@
      "x": 366,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque colonie en votre possession.)",
+    "description": "(Diminuez votre production pour chaque colonie que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -5861,7 +5861,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque colonie en votre possession",
+      "label": "production pour chaque colonie que vous possédez",
       "perUnit": 0,
       "unit": "colonies",
       "vp": false,
@@ -5997,7 +5997,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6372,7 +6372,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -6647,7 +6647,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile en votre possession.)",
+    "description": "(1 PV par tuile que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -6655,7 +6655,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile en votre possession",
+      "label": "1 PV par tuile que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -7072,7 +7072,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 72,
+     "valeur": 68.39999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7378,7 +7378,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7441,7 +7441,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 76,
+     "valeur": 72.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -7647,7 +7647,7 @@
      "x": 644,
      "y": 901
     },
-    "description": "(1 PV par tuile Forêt en votre possession.)",
+    "description": "(1 PV par tuile Forêt que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7655,7 +7655,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile Forêt en votre possession",
+      "label": "1 PV par tuile Forêt que vous possédez",
       "perUnit": 5,
       "unit": "forêts",
       "vp": true,
@@ -7800,7 +7800,7 @@
      "x": 386,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile Forêt en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7808,7 +7808,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile Forêt en jeu",
+      "label": "production pour chaque tuile Forêt que vous possédez",
       "perUnit": 0,
       "unit": "forêts",
       "vp": false,
@@ -7861,7 +7861,7 @@
      "x": 409,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile Forêt en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -7869,7 +7869,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile Forêt en jeu",
+      "label": "production pour chaque tuile Forêt que vous possédez",
       "perUnit": 0,
       "unit": "forêts",
       "vp": false,
@@ -8073,7 +8073,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 32,
+     "valeur": 30.4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8402,7 +8402,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8466,7 +8466,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 36,
+     "valeur": 34.199999999999996,
      "zeros": []
     },
     "nbCalques": 13,
@@ -8686,7 +8686,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile Forêt en votre possession.)",
+    "description": "(1 PV par tuile Forêt que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8694,7 +8694,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile Forêt en votre possession",
+      "label": "1 PV par tuile Forêt que vous possédez",
       "perUnit": 5,
       "unit": "forêts",
       "vp": true,
@@ -8839,7 +8839,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile Forêt en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8847,7 +8847,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile Forêt en jeu",
+      "label": "production pour chaque tuile Forêt que vous possédez",
       "perUnit": 0,
       "unit": "forêts",
       "vp": false,
@@ -8900,7 +8900,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile Forêt en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile Forêt que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -8908,7 +8908,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile Forêt en jeu",
+      "label": "production pour chaque tuile Forêt que vous possédez",
       "perUnit": 0,
       "unit": "forêts",
       "vp": false,
@@ -9053,7 +9053,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9398,7 +9398,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -9645,7 +9645,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9653,7 +9653,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -9798,7 +9798,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9806,7 +9806,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -9859,7 +9859,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -9867,7 +9867,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -9997,7 +9997,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -10332,7 +10332,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -10569,7 +10569,7 @@
      "x": 646,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10577,7 +10577,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -10716,7 +10716,7 @@
      "x": 388,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10724,7 +10724,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -10775,7 +10775,7 @@
      "x": 411,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -10783,7 +10783,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -10974,7 +10974,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 14,
@@ -11272,7 +11272,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -11333,7 +11333,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20,
+     "valeur": 19,
      "zeros": []
     },
     "nbCalques": 14,
@@ -11531,7 +11531,7 @@
      "x": 645,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11539,7 +11539,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -11678,7 +11678,7 @@
      "x": 387,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11686,7 +11686,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -11737,7 +11737,7 @@
      "x": 410,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -11745,7 +11745,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -11946,7 +11946,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 52,
+     "valeur": 49.4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12252,7 +12252,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12315,7 +12315,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 56,
+     "valeur": 53.199999999999996,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12521,7 +12521,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile Océan en votre possession.)",
+    "description": "(1 PV par tuile Océan en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -12529,7 +12529,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile Océan en votre possession",
+      "label": "1 PV par tuile Océan en jeu",
       "perUnit": 5,
       "unit": "océans",
       "vp": true,
@@ -12947,7 +12947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -13253,7 +13253,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -13316,7 +13316,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -13522,7 +13522,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13530,7 +13530,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -13675,7 +13675,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13683,7 +13683,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -13736,7 +13736,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -13744,7 +13744,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -13947,7 +13947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14253,7 +14253,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14316,7 +14316,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -14522,7 +14522,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14530,7 +14530,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -14675,7 +14675,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14683,7 +14683,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -14736,7 +14736,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -14744,7 +14744,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -14947,7 +14947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15253,7 +15253,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15316,7 +15316,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -15522,7 +15522,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15530,7 +15530,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -15675,7 +15675,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15683,7 +15683,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -15736,7 +15736,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -15744,7 +15744,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -15947,7 +15947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16253,7 +16253,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16316,7 +16316,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -16522,7 +16522,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16530,7 +16530,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -16675,7 +16675,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16683,7 +16683,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -16736,7 +16736,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -16744,7 +16744,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -16947,7 +16947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17253,7 +17253,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17316,7 +17316,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -17522,7 +17522,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17530,7 +17530,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -17675,7 +17675,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17683,7 +17683,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -17736,7 +17736,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -17744,7 +17744,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -17947,7 +17947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18253,7 +18253,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18316,7 +18316,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18522,7 +18522,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -18530,7 +18530,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -18675,7 +18675,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -18683,7 +18683,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -18736,7 +18736,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -18744,7 +18744,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -18947,7 +18947,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -19261,7 +19261,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -19324,7 +19324,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -19534,7 +19534,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -19542,7 +19542,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -19687,7 +19687,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -19695,7 +19695,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -19748,7 +19748,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -19756,7 +19756,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -19961,7 +19961,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -20267,7 +20267,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -20330,7 +20330,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -20536,7 +20536,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -20544,7 +20544,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -20689,7 +20689,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -20697,7 +20697,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -20750,7 +20750,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -20758,7 +20758,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -20961,7 +20961,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -21267,7 +21267,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -21330,7 +21330,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -21536,7 +21536,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -21544,7 +21544,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -21689,7 +21689,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -21697,7 +21697,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -21750,7 +21750,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -21758,7 +21758,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -21961,7 +21961,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -22267,7 +22267,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -22330,7 +22330,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -22536,7 +22536,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -22544,7 +22544,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -22689,7 +22689,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -22697,7 +22697,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -22750,7 +22750,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -22758,7 +22758,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -22961,7 +22961,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23267,7 +23267,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23330,7 +23330,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23536,7 +23536,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -23544,7 +23544,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -23689,7 +23689,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -23697,7 +23697,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -23750,7 +23750,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -23758,7 +23758,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -23961,7 +23961,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -24275,7 +24275,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -24338,7 +24338,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -24548,7 +24548,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -24556,7 +24556,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -24701,7 +24701,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -24709,7 +24709,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -24762,7 +24762,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -24770,7 +24770,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -24975,7 +24975,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -25281,7 +25281,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -25344,7 +25344,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -25550,7 +25550,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -25558,7 +25558,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -25703,7 +25703,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -25711,7 +25711,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -25764,7 +25764,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -25772,7 +25772,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -25975,7 +25975,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -26289,7 +26289,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -26352,7 +26352,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -26562,7 +26562,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -26570,7 +26570,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -26715,7 +26715,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -26723,7 +26723,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -26776,7 +26776,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -26784,7 +26784,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -26989,7 +26989,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -27295,7 +27295,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -27358,7 +27358,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -27564,7 +27564,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -27572,7 +27572,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -27717,7 +27717,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -27725,7 +27725,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -27778,7 +27778,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -27786,7 +27786,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -27989,7 +27989,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -28303,7 +28303,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -28366,7 +28366,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -28576,7 +28576,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -28584,7 +28584,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -28729,7 +28729,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -28737,7 +28737,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -28790,7 +28790,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -28798,7 +28798,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -29003,7 +29003,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -29317,7 +29317,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -29380,7 +29380,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -29590,7 +29590,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -29598,7 +29598,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -29743,7 +29743,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -29751,7 +29751,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -29804,7 +29804,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -29812,7 +29812,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -30017,7 +30017,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -30331,7 +30331,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -30394,7 +30394,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -30604,7 +30604,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -30612,7 +30612,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -30757,7 +30757,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -30765,7 +30765,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -30818,7 +30818,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -30826,7 +30826,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -31031,7 +31031,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -31337,7 +31337,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -31400,7 +31400,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -31606,7 +31606,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -31614,7 +31614,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -31759,7 +31759,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -31767,7 +31767,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -31820,7 +31820,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -31828,7 +31828,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -32031,7 +32031,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -32345,7 +32345,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -32408,7 +32408,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -32618,7 +32618,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -32626,7 +32626,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -32771,7 +32771,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -32779,7 +32779,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -32832,7 +32832,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -32840,7 +32840,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -33045,7 +33045,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -33359,7 +33359,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -33422,7 +33422,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -33632,7 +33632,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -33640,7 +33640,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -33785,7 +33785,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -33793,7 +33793,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -33846,7 +33846,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -33854,7 +33854,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -34059,7 +34059,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34373,7 +34373,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34436,7 +34436,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -34646,7 +34646,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -34654,7 +34654,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -34799,7 +34799,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -34807,7 +34807,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -34860,7 +34860,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -34868,7 +34868,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -35073,7 +35073,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -35379,7 +35379,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -35442,7 +35442,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -35648,7 +35648,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -35656,7 +35656,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -35801,7 +35801,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -35809,7 +35809,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -35862,7 +35862,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -35870,7 +35870,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -36073,7 +36073,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -36379,7 +36379,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -36442,7 +36442,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -36648,7 +36648,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -36656,7 +36656,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -36801,7 +36801,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -36809,7 +36809,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -36862,7 +36862,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -36870,7 +36870,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -37073,7 +37073,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37379,7 +37379,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37442,7 +37442,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -37648,7 +37648,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -37656,7 +37656,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -37801,7 +37801,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -37809,7 +37809,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -37862,7 +37862,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -37870,7 +37870,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -38073,7 +38073,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12,
+     "valeur": 11.399999999999999,
      "zeros": []
     },
     "nbCalques": 13,
@@ -38379,7 +38379,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -38442,7 +38442,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 16,
+     "valeur": 15.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -38648,7 +38648,7 @@
      "x": 651,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -38656,7 +38656,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -38801,7 +38801,7 @@
      "x": 394,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -38809,7 +38809,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -38862,7 +38862,7 @@
      "x": 417,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -38870,7 +38870,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -39073,7 +39073,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 24,
+     "valeur": 22.799999999999997,
      "zeros": []
     },
     "nbCalques": 14,
@@ -39379,7 +39379,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -39442,7 +39442,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 28,
+     "valeur": 26.599999999999998,
      "zeros": []
     },
     "nbCalques": 14,
@@ -39648,7 +39648,7 @@
      "x": 638,
      "y": 901
     },
-    "description": "(1 PV par tuile spéciale en votre possession.)",
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -39656,7 +39656,7 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par tuile spéciale en votre possession",
+      "label": "1 PV par tuile spéciale que vous possédez",
       "perUnit": 5,
       "unit": "tuiles",
       "vp": true,
@@ -39801,7 +39801,7 @@
      "x": 381,
      "y": 718
     },
-    "description": "(Augmentez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -39809,7 +39809,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,
@@ -39862,7 +39862,7 @@
      "x": 404,
      "y": 718
     },
-    "description": "(Diminuez votre production pour chaque tuile spéciale en jeu.)",
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -39870,7 +39870,7 @@
       "ids": [
        "dragdropdiv10"
       ],
-      "label": "production pour chaque tuile spéciale en jeu",
+      "label": "production pour chaque tuile spéciale que vous possédez",
       "perUnit": 0,
       "unit": "tuiles",
       "vp": false,

@@ -87,7 +87,7 @@
      "weight": "normal",
      "width": 665,
      "x": 413,
-     "y": 214
+     "y": 218
     },
     "id": "dragdropdiv4",
     "nom": "Titre"
@@ -373,15 +373,16 @@
   ],
   "equilibrage": {
    "calcul": {
-    "cost": 17,
+    "big": 0.05,
+    "cost": 16,
     "count": 0,
-    "ecart": 6,
+    "ecart": 5,
     "gain": 12,
     "gain1": 2,
-    "gainNeeded": 0.5,
+    "gainNeeded": 0.6842105263157898,
     "gainUses": 8,
     "gained": 20,
-    "headline": "Avec 4 utilisations : valeur 20 M€ · prix réel 14 M€ · écart +6 M€. Rentable au bout de 1 utilisation.",
+    "headline": "Avec 4 utilisations : valeur 19 M€ · prix réel 14 M€ · écart +5 M€. Rentable au bout de 2 utilisations.",
     "lines": [
      {
       "adj": null,
@@ -412,11 +413,12 @@
     ],
     "loss": 0,
     "mode": "engine",
-    "net": 6,
-    "netMinus": 2,
-    "netPlus": 10,
+    "net": 5,
+    "netMinus": 1.1999999999999993,
+    "netPlus": 8.799999999999997,
     "paid": 14,
     "price": 14,
+    "redBig": 1,
     "redReq": 0,
     "req": {
      "detail": "",
@@ -433,9 +435,9 @@
     "unknown": [],
     "uses": 4,
     "usesDef": 4,
-    "usesRange": true,
+    "usesRange": false,
     "usesTest": false,
-    "value": 20,
+    "value": 19,
     "valueRaw": 20,
     "variance": false,
     "verdict": [
@@ -445,7 +447,7 @@
     "vp": 0,
     "vpDef": 5,
     "vpUnit": 5,
-    "x": 1
+    "x": 2
    },
    "entree": {
     "notes": [],

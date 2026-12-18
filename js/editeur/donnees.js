@@ -29,7 +29,7 @@ var blockDefaults = {
   ],
   text: [
     {label:"Card Cost",    x:118, y:147,  height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
-    {label:"Card Name",    x:413, y:214,  height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
+    {label:"Card Name",    x:413, y:218,  height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Prérequis",    x:253, y:133,  height:38, width:120, left:200, color:"#000000", font:"Prototype", style:"normal", weight:"normal", justify:"center"},
     {label:"Description",  height:27, lineSpace:4, color:"#000000", font:"Pagella", style:"normal", weight:"normal", justify:"center"},
     {label:"Flavor Text",  x:413, y:1037, height:26, lineSpace:4, color:"#000000", font:"Pagella", style:"italic",  weight:"bold",   justify:"center"},
@@ -82,7 +82,7 @@ var blockDefaults = {
     {label:"Tag Holder 2",x:794, y:103, width:257, height:89},
     {label:"Tag Holder 3",x:678, y:103, width:452, height:89}
   ],
-  parties: [{label:"Party", x:413, y:643, width:187, height:135}],
+  parties: [{label:"Party", x:413, y:643, width:131, height:95}],   // point 296 : 70 % de 187 × 135
   production: [
     {label:"1x height",   height:143},
     {label:"2x height",   height:235},
@@ -100,13 +100,15 @@ var blockDefaults = {
   ]
 };
 
+// Point 292 (18 décembre) : titre des cartes verticales à Y = 218 (avant 214) pour les nouvelles cartes ; une carte déjà
+// enregistrée garde la position de son titre.
 var megaTemplates = {
   green_normal: { layers: [
     {type:"base",  color:"#ffffff", height:1126, width:826, params:"color"},
     {type:"block", iNum:N("templates/green_normal"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",        x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),   x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),   x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",    x:413, y:612,  width:150, height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:770, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
@@ -117,7 +119,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/green_big_bottom"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",        x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),   x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),   x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",    x:413, y:562,  width:150, height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:770, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
@@ -128,7 +130,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/green_small_bottom"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",        x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),   x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),   x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",    x:413, y:664,  width:150, height:24, color:"#24770d", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:110, y:770, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
@@ -139,7 +141,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/blue_normal"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",              x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),         x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),         x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",          x:413, y:798,  width:150, height:24, color:"#0c5e84", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:860, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("misc/arrow"), x:355, y:265, width:116, height:55, params:"allimages allpreset"},
@@ -152,7 +154,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/blue_big_bottom"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",              x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),         x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),         x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",          x:413, y:753,  width:150, height:24, color:"#0c5e84", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:860, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("misc/arrow"), x:355, y:265, width:116, height:55, params:"allimages allpreset"},
@@ -165,7 +167,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/blue_big_top"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",              x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),         x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),         x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",          x:413, y:849,  width:150, height:24, color:"#0c5e84", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:891, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("misc/arrow"), x:355, y:265, width:116, height:55, params:"allimages allpreset"},
@@ -178,7 +180,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/red_normal"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",        x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),   x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),   x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",    x:413, y:685,  width:150, height:24, color:"#c36a17", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:810, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},
@@ -189,7 +191,7 @@ var megaTemplates = {
     {type:"block", iNum:N("templates/red_small_bottom"), x:0,   y:0,   width:826, height:1126, params:"allimages"},
     {type:"text",  data:"10",        x:118, y:147,  width:100, height:66, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"block", iNum:N("requisites/normal"), x:180, y:92,  width:21,  height:60,  params:"allimages allpreset", locked:true},
-    {type:"text",  data:t("default_card_name"),   x:413, y:214,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
+    {type:"text",  data:t("default_card_name"),   x:413, y:218,  width:665, height:46, color:"#000000", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset", locked:true},
     {type:"text",  data:"FAN MADE",    x:413, y:718,  width:150, height:24, color:"#c36a17", font:"Prototype", style:"normal", weight:"normal", lineSpace:4, justify:"center",  params:"allimages color alltext allpreset"},
     {type:"text",  data:t("default_description"), x:100, y:810, width:550, height:27, color:"#000000", font:"Pagella", style:"normal", weight:"normal", lineSpace:4, justify:"left", params:"allimages color alltext allpreset"},
     {type:"line",  x:254, y:1012, width:2, angle:0, len:333, color:"#000000", params:"allangle alllen allpreset color", locked:true},

@@ -1,0 +1,256 @@
+"use strict";
+// ============================================================
+// Point 290 (18 décembre) : MODIFIER UN TEXTE DIRECTEMENT SUR LA CARTE, comme dans Word.
+// Double-clic sur un texte : une zone d'écriture s'ouvre à sa place, curseur à l'endroit cliqué. On peut sélectionner une
+// partie du texte ; une petite barre flottante propose Gras, Italique et la casse (MAJUSCULES / minuscules / Première
+// Lettre). Ctrl+B et Ctrl+I marchent aussi. On sort par Échap ou par un clic en dehors : le texte est gardé.
+// Le champ « Contenu » du panneau reste là, comme avant.
+// Sauvegarde : le texte reste dans `data` (inchangé) ; la mise en forme partielle est un champ facultatif
+//   _fmt = { t: <texte au moment du réglage>, r: [[début, fin, "b" | "i" | "bi" | ""], …] }
+// (positions dans `data`, fin exclue ; "" = ni gras ni italique). Ancien fichier : pas de champ, rien ne change.
+// ============================================================
+(function () {
+  var E = window.TMErgo;
+  // ---------- Mise en forme partielle : lecture ----------
+  function baseFlags(l) { return (/bold|[6-9]00/.test(String(l.weight || "")) ? "b" : "") + (/italic|oblique/.test(String(l.style || "")) ? "i" : ""); }
+  // Le texte a changé ailleurs (champ « Contenu », description automatique) : les plages suivent (début et fin communs).
+  function remap(l) {
+    var f = l._fmt, d = String(l.data == null ? "" : l.data);
+    if (!f || !f.r || !f.r.length) return null;
+    if (f.t === d) return f.r;
+    var o = String(f.t || ""), p = 0, s = 0;
+    while (p < o.length && p < d.length && o[p] === d[p]) p++;
+    while (s < o.length - p && s < d.length - p && o[o.length - 1 - s] === d[d.length - 1 - s]) s++;
+    var delta = d.length - o.length, oe = o.length - s;
+    function mp(x) { return x <= p ? x : x >= oe ? x + delta : p; }
+    var r = f.r.map(function (q) { return [mp(q[0]), mp(q[1]), q[2]]; }).filter(function (q) { return q[1] > q[0]; });
+    l._fmt = r.length ? { t: d, r: r } : undefined;
+    if (!r.length) delete l._fmt;
+    return r.length ? r : null;
+  }
+  // Drapeaux de chaque caractère du texte (null = pas de mise en forme partielle).
+  function charFlags(l) {
+    var r = remap(l); if (!r) return null;
+    var d = String(l.data || ""), base = baseFlags(l), out = new Array(d.length);
+    for (var i = 0; i < d.length; i++) out[i] = base;
+    r.forEach(function (q) { for (var j = Math.max(0, q[0]); j < Math.min(d.length, q[1]); j++) out[j] = q[2] || ""; });
+    return out;
+  }
+  E.fmtFlags = charFlags;
+  function fontFor(l, fl) {
+    var it = fl.indexOf("i") >= 0, b = fl.indexOf("b") >= 0;
+    return (it ? "italic" : "normal") + " " + (b ? "bold" : "normal") + " " + l.height + "px " + l.font;
+  }
+  // Retrouve, pour chaque ligne affichée, la position de ses caractères dans le texte (espaces multiples tolérés).
+  function mapLines(text, lines) {
+    var p = 0, out = [];
+    lines.forEach(function (ln) {
+      var idx = [];
+      while (p < text.length && /\s/.test(text[p]) && ln.length && !/\s/.test(ln[0])) p++;
+      for (var k = 0; k < ln.length; k++) {
+        var ch = ln[k];
+        if (/\s/.test(ch)) { idx.push(p < text.length && /\s/.test(text[p]) ? p : Math.max(0, p - 1)); while (p < text.length && /\s/.test(text[p])) p++; continue; }
+        while (p < text.length && text[p] !== ch && /\s/.test(text[p])) p++;
+        idx.push(p); p++;
+      }
+      out.push(idx);
+    });
+    return out;
+  }
+  function segments(l, ln, idx, flags) {
+    var segs = [], cur = null;
+    for (var k = 0; k < ln.length; k++) {
+      var f = flags[idx[k]] !== undefined ? flags[idx[k]] : baseFlags(l);
+      if (!cur || cur.f !== f) { cur = { f: f, s: "" }; segs.push(cur); }
+      cur.s += ln[k];
+    }
+    return segs;
+  }
+  function drawLine(ctx, l, segs, x, y, align) {
+    var w = 0;
+    segs.forEach(function (sg) { ctx.font = fontFor(l, sg.f); sg.w = ctx.measureText(sg.s).width; w += sg.w; });
+    var x0 = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    ctx.textAlign = "left";
+    segs.forEach(function (sg) { ctx.font = fontFor(l, sg.f); ctx.fillText(sg.s, x0, y); x0 += sg.w; });
+  }
+  var editId = null;
+  // Appelé par drawProject pour chaque texte : true = déjà dessiné ici (texte mis en forme, ou caché pendant l'édition).
+  E.drawFmtText = function (ctx, l) {
+    if (editId && aLayers[editId] === l && !window.TM_CLEAN) return true;   // la zone d'écriture est par-dessus
+    var flags = charFlags(l); if (!flags) return false;
+    var text = capsText(l, l.data);
+    ctx.fillStyle = l.color;
+    var fl = E.flowLines ? E.flowLines(l) : null;
+    if (fl) {
+      var m = mapLines(text, fl.map(function (q) { return q.t; }));
+      fl.forEach(function (q, i) { drawLine(ctx, l, segments(l, q.t, m[i], flags), q.cx, q.by, "center"); });
+      return true;
+    }
+    ctx.font = fontFor(l, baseFlags(l));
+    var lines = [];
+    text.split("\n").forEach(function (line) {
+      var spl = line.split(" ");
+      while (spl.length) {
+        var o = spl.shift();
+        while (spl.length && ctx.measureText(o + " " + spl[0]).width < l.width) o += " " + spl.shift();
+        lines.push(o);
+      }
+    });
+    var mm = mapLines(text, lines);
+    lines.forEach(function (ln, i) { drawLine(ctx, l, segments(l, ln, mm[i], flags), l.x, l.y + (Number(l.height) + Number(l.lineSpace || 0)) * i, l.justify || "left"); });
+    return true;
+  };
+
+  // ---------- Zone d'écriture sur la carte ----------
+  var ed = null, barre = null;
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function htmlOf(l) {
+    var d = String(l.data || ""), flags = charFlags(l), base = baseFlags(l), h = "", cur = null, buf = "";
+    function flush() {
+      if (!buf) return;
+      var st = cur === base ? "" : "font-weight:" + (cur.indexOf("b") >= 0 ? "bold" : "normal") + ";font-style:" + (cur.indexOf("i") >= 0 ? "italic" : "normal");
+      h += st ? '<span style="' + st + '">' + esc(buf) + "</span>" : esc(buf); buf = "";
+    }
+    for (var i = 0; i < d.length; i++) { var f = flags ? flags[i] : base; if (f !== cur) { flush(); cur = f; } buf += d[i]; }
+    flush();
+    return h;
+  }
+  // Lit la zone d'écriture : texte brut + plages de mise en forme (d'après le style réellement affiché).
+  function lire(root, base) {
+    var txt = "", fl = [];
+    (function walk(n) {
+      if (n.nodeType === 3) {
+        var cs = getComputedStyle(n.parentNode), f = (Number(cs.fontWeight) >= 600 || cs.fontWeight === "bold" ? "b" : "") + (cs.fontStyle === "italic" ? "i" : "");
+        for (var k = 0; k < n.data.length; k++) { txt += n.data[k]; fl.push(f); }
+        return;
+      }
+      if (n.nodeName === "BR") { txt += "\n"; fl.push(base); return; }
+      var blk = n !== root && /^(DIV|P)$/.test(n.nodeName);
+      if (blk && txt.length && txt[txt.length - 1] !== "\n") { txt += "\n"; fl.push(base); }
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+    })(root);
+    txt = txt.replace(/\u00a0/g, " ");
+    // Pas de retour à la ligne de trop à la fin.
+    while (txt.length && txt[txt.length - 1] === "\n") { txt = txt.slice(0, -1); fl.pop(); }
+    var r = [], a = -1;
+    for (var i = 0; i <= txt.length; i++) {
+      var f = i < txt.length ? fl[i] : base;
+      if (a >= 0 && (f === base || f !== fl[a])) { r.push([a, i, fl[a]]); a = -1; }
+      if (a < 0 && i < txt.length && f !== base) a = i;
+    }
+    return { t: txt, r: r };
+  }
+  function echelle() { var cv = $("cmcanvas"); return cv ? (cv.offsetWidth || 826) / 826 : 1; }
+  function poser(l) {
+    var cv = $("cmcanvas"), sc = echelle(), b = E.textBounds(l), fl = E.flowLines ? E.flowLines(l) : null;
+    var w = fl ? Math.max(b.w + 30, 200) : Math.max(Number(l.width) || 0, b.w) + 8, x;
+    if (fl) x = b.x + b.w / 2 - w / 2;
+    else x = l.justify === "center" ? l.x - w / 2 : l.justify === "right" ? l.x - w : l.x - 4;
+    var lh = Number(l.height) + Number(l.lineSpace || 0);
+    ed.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
+    ed.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc) + "px";
+    ed.style.width = Math.round(w * sc) + "px";
+    ed.style.minHeight = Math.round((b.h + 8) * sc) + "px";
+    ed.style.font = (l.style || "normal") + " " + (l.weight || "normal") + " " + Math.round(Number(l.height) * sc * 10) / 10 + "px " + l.font;
+    ed.style.lineHeight = Math.round(lh * sc * 10) / 10 + "px";
+    ed.style.color = l.color || "#000";
+    ed.style.textAlign = fl ? "center" : (l.justify || "left");
+    ed.style.textTransform = (l.caps || (E.isTitle && E.isTitle(l))) ? "uppercase" : "none";
+    if (barre) {
+      barre.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
+      barre.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc - 40) + "px";
+    }
+  }
+  function creer() {
+    var wrap = $("canvas-main-wrap") || document.body;
+    if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
+    ed = document.createElement("div"); ed.id = "tx-edit"; ed.contentEditable = "true"; ed.spellcheck = true; ed.setAttribute("lang", "fr");
+    ed.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); fermer(true); return; }
+      if (e.key === "Enter") { e.preventDefault(); document.execCommand("insertText", false, "\n"); }
+    });
+    ["mousedown", "click", "dblclick", "mouseup", "wheel"].forEach(function (k) { ed.addEventListener(k, function (e) { e.stopPropagation(); }); });
+    // Coller : texte brut seulement.
+    ed.addEventListener("paste", function (e) { e.preventDefault(); var t = (e.clipboardData || window.clipboardData).getData("text"); document.execCommand("insertText", false, t); });
+    wrap.appendChild(ed);
+    barre = document.createElement("div"); barre.id = "tx-barre";
+    function bt(txt, title, fn, css) {
+      var b = document.createElement("button"); b.type = "button"; b.innerHTML = txt; b.title = title; if (css) b.style.cssText = css;
+      b.addEventListener("mousedown", function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
+      barre.appendChild(b); return b;
+    }
+    bt("<b>G</b>", "Gras (Ctrl+B) sur le texte sélectionné", function () { document.execCommand("bold"); });
+    bt("<i>I</i>", "Italique (Ctrl+I) sur le texte sélectionné", function () { document.execCommand("italic"); });
+    bt("Aa", "Casse du texte sélectionné : MAJUSCULES, minuscules, Première Lettre De Chaque Mot (un clic de plus pour la suivante)", casse);
+    bt("✓", "Terminer (ou Échap, ou clic en dehors)", function () { fermer(true); }, "margin-left:6px");
+    ["mousedown", "click", "dblclick"].forEach(function (k) { barre.addEventListener(k, function (e) { e.stopPropagation(); }); });
+    wrap.appendChild(barre);
+    // Clic en dehors : on garde le texte et on sort.
+    document.addEventListener("mousedown", function (e) {
+      if (!editId) return;
+      if (ed.contains(e.target) || barre.contains(e.target)) return;
+      fermer(true);
+    }, true);
+  }
+  // Casse façon Word : MAJUSCULES -> minuscules -> Première Lettre -> MAJUSCULES… (mise en forme gardée).
+  function casse() {
+    var sel = window.getSelection(); if (!sel.rangeCount) return;
+    var rg = sel.getRangeAt(0); if (rg.collapsed || !ed.contains(rg.commonAncestorContainer)) return;
+    var nodes = [], w = document.createTreeWalker(ed, 4, null)   // 4 = textes seulement;
+    for (var n = w.nextNode(); n; n = w.nextNode()) if (rg.intersectsNode(n)) nodes.push(n);
+    var parts = nodes.map(function (n) {
+      var a = n === rg.startContainer ? rg.startOffset : 0, b = n === rg.endContainer ? rg.endOffset : n.data.length;
+      return { n: n, a: a, b: b, s: n.data.slice(a, b) };
+    });
+    var all = parts.map(function (p) { return p.s; }).join(""), up = all.toLocaleUpperCase("fr-FR"), lo = all.toLocaleLowerCase("fr-FR"), nv;
+    if (all === up && all !== lo) nv = lo;
+    else if (all === lo) nv = lo.replace(/(^|[\s\-'’«(])(\S)/g, function (m, a, c) { return a + c.toLocaleUpperCase("fr-FR"); });
+    else nv = up;
+    if (nv.length !== all.length) nv = up.length === all.length ? up : all;
+    var k = 0;
+    parts.forEach(function (p) { var s2 = nv.slice(k, k + p.s.length); k += p.s.length; p.n.data = p.n.data.slice(0, p.a) + s2 + p.n.data.slice(p.b); });
+    var r2 = document.createRange(); r2.setStart(parts[0].n, parts[0].a); var lp = parts[parts.length - 1]; r2.setEnd(lp.n, lp.b);
+    sel.removeAllRanges(); sel.addRange(r2);
+  }
+  // Ouvre la zone d'écriture sur le texte (curseur à l'endroit du double-clic).
+  E.ouvrirTexteSurCarte = function (id, clientX, clientY) {
+    var l = aLayers[id]; if (!l || l.type !== "text") return false;
+    if (editId) fermer(true);
+    if (!ed) creer();
+    editId = id;
+    ed.innerHTML = htmlOf(l);
+    poser(l);
+    ed.style.display = "block"; barre.style.display = "flex";
+    drawProject();
+    ed.focus();
+    var sel = window.getSelection(), rg = null;
+    if (clientX !== undefined && document.caretRangeFromPoint) rg = document.caretRangeFromPoint(clientX, clientY);
+    else if (clientX !== undefined && document.caretPositionFromPoint) { var cp = document.caretPositionFromPoint(clientX, clientY); if (cp) { rg = document.createRange(); rg.setStart(cp.offsetNode, cp.offset); } }
+    if (!rg || !ed.contains(rg.startContainer)) { rg = document.createRange(); rg.selectNodeContents(ed); rg.collapse(false); }
+    sel.removeAllRanges(); sel.addRange(rg);
+    return true;
+  };
+  function fermer(garder) {
+    if (!editId) return;
+    var id = editId, l = aLayers[id];
+    editId = null;
+    ed.style.display = "none"; barre.style.display = "none";
+    if (!l || !garder) { drawProject(); return; }
+    var res = lire(ed, baseFlags(l)), avant = String(l.data || ""), fmtAvant = JSON.stringify(l._fmt || null);
+    ed.innerHTML = "";
+    if (res.t !== avant) {
+      // Même chemin que le champ « Contenu » : le texte est « tapé à la main » (il n'est plus réécrit tout seul).
+      var ta = selectedLayerId === id ? $("inputdata") : null;
+      if (ta) { ta.value = res.t; try { updateValue(ta); } catch (e) { l.data = res.t; console.warn("[TM]", e); } }
+      else l.data = res.t;
+    }
+    if (res.r.length) l._fmt = { t: String(l.data || ""), r: res.r }; else delete l._fmt;
+    if (res.t !== avant || JSON.stringify(l._fmt || null) !== fmtAvant) {
+      drawProject();
+      try { saveToHistory(); } catch (e) { console.warn("[TM]", e); }
+    } else drawProject();
+  }
+  E.fermerTexteSurCarte = function () { fermer(true); };
+  E.texteEnEdition = function () { return editId; };
+})();

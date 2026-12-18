@@ -181,7 +181,7 @@ function panneauCalque(id, layer) {
   // Point 232 : « Corps de carte » / « Prérequis » (et Positif / Négatif) : même style que les autres boutons,
   // celui qui est actif est allumé.
   majModes(id);
-  // L'alignement de la description et des textes d'action est déjà en haut du panneau (à côté de « Réglage auto ») :
+  // L'alignement de la description et des textes d'action est déjà en haut du panneau (à côté de « Écriture auto ») :
   // pas de doublon dans la rangée Word.
   var w = document.getElementById("pr-word"), ergoAlign = document.querySelector("#ergo-auto-btns .align-btns");
   if (w) w.classList.toggle("sans-align", !!ergoAlign);

@@ -47,7 +47,9 @@ function drawProject() {
           fetchBlock(layer.iNum);
         } else if (blockList[layer.iNum].obj.complete) {   // point 202 : imageTuile = logo blanc éventuel
           var _bimg = imageTuile(layer, blockList[layer.iNum].obj), _bsrc = blockList[layer.iNum].src;
-          if ((_bsrc === "min_medium" || _bsrc === "max_big") && _bimg.naturalWidth) {
+          if (window.TMErgo && TMErgo.drawTemplate && TMErgo.drawTemplate(ctx, layer, _bimg)) {
+            // Point 284 : modèle redessiné en tranches (hauteur de l'image réglée à la main).
+          } else if ((_bsrc === "min_medium" || _bsrc === "max_big") && _bimg.naturalWidth) {
             // Case de prérequis : les deux bouts gardent leur forme, seul le milieu s'allonge (ou rétrécit).
             var _s = layer.height / _bimg.naturalHeight, _lc = 70, _rc = 40;
             var _lw = Math.min(_lc * _s, layer.width / 2), _rw = Math.min(_rc * _s, layer.width / 2);
@@ -73,6 +75,8 @@ function drawProject() {
         break;
 
       case "text":
+        // Point 290 : texte mis en forme en partie (gras, italique), ou en cours de modification sur la carte.
+        if (window.TMErgo && TMErgo.drawFmtText && TMErgo.drawFmtText(ctx, layer)) break;
         ctx.textAlign = layer.justify;
         if (!layer.style) layer.style = "normal";
         ctx.font = layer.style + " " + layer.weight + " " + layer.height + "px " + layer.font;

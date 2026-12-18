@@ -122,7 +122,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 214
+      "y": 218
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -195,7 +195,8 @@
       },
       "_frame": {
        "dy": -50.25,
-       "h": 234
+       "h": 234,
+       "ty": -69
       },
       "_overflow": false,
       "color": "#000000",
@@ -556,15 +557,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "cost": 13,
+     "big": 0.05,
+     "cost": 12,
      "count": 0,
-     "ecart": 3,
+     "ecart": 2,
      "gain": 1,
      "gain1": 5,
-     "gainNeeded": 4.154761904761904,
+     "gainNeeded": 4.382832080200501,
      "gainUses": 15,
      "gained": 16,
-     "headline": "Avec 3 utilisations : valeur 16 M€ · prix réel 13 M€ · écart +3 M€. Rentable au bout de 3 utilisations.",
+     "headline": "Avec 3 utilisations : valeur 15 M€ · prix réel 13 M€ · écart +2 M€. Rentable au bout de 3 utilisations.",
      "lines": [
       {
        "detail": "",
@@ -574,23 +576,24 @@
      ],
      "loss": 0,
      "mode": "engine",
-     "net": 2.5357142857142865,
-     "netMinus": -7.464285714285714,
-     "netPlus": 12.535714285714285,
+     "net": 1.7589285714285712,
+     "netMinus": -7.741071428571429,
+     "netPlus": 11.25892857142857,
      "paid": 13,
      "price": 13,
+     "redBig": 0.7767857142857144,
      "redReq": 0.4642857142857143,
      "req": {
       "detail": "13 % d’oxygène : avancement 92,86 % (piste de 0 à 14) × coefficient 50 %",
       "rate": 0.4642857142857143
      },
      "reqCost": {
-      "cost": 13,
+      "cost": 12,
       "eur": 0.4642857142857143,
       "extra": "décote sur la partie immédiate seulement, action comptée 3 fois",
       "rate": 0.4642857142857143,
       "value0": 16,
-      "value1": 15.535714285714286,
+      "value1": 14.758928571428571,
       "vp": 0
      },
      "reqLabel": "oxygène minimum : coefficient",
@@ -606,7 +609,7 @@
      "usesDef": 3,
      "usesRange": false,
      "usesTest": false,
-     "value": 15.535714285714286,
+     "value": 14.758928571428571,
      "valueRaw": 16,
      "variance": true,
      "verdict": [

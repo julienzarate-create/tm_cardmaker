@@ -111,7 +111,27 @@ function smImg(putUnder, s) {
   var b = blockList[i]; if (!b.obj && typeof fetchBlock === "function") fetchBlock(i);
   return b.obj && b.obj.complete && b.obj.naturalWidth ? b.obj : null;
 }
-var MC_X = ["X", "2X", "X+2", "?", "-X"];
+// Point 297 (18 décembre) : multiplicateurs de 2X à 5X. Les anciennes valeurs restent lues telles quelles.
+var MC_X = ["X", "2X", "3X", "4X", "5X", "X+2", "?", "-X"];
+// Point 298 : limite « (N MAX) » intégrée à l'icône (_sm.max, champ facultatif) : sur un X, ou sur l'élément compté après
+// un « / » (par badge, par Cité, par tuile…). Jamais dans l'encadré de prérequis ni dans la pastille PV.
+var MAX_DEF = 5, MAX_MIN = 1, MAX_MAX = 30;
+function maxOf(l) { var m = l && l.type === "block" && l._sm && !l._inReq && !l._inVP ? Number(l._sm.max) : 0; return m > 0 ? Math.round(m) : 0; }
+// Icône qui suit un « / » (boîte de production, corps, rangée d'action / d'effet) : elle est comptée.
+function afterSlash(l) {
+  if (!l || l.type !== "block") return false;
+  if (boxOf(l)) return perItem(l);
+  if (l._sm && l._sm.ov) return true;
+  var cy = l.y + (Number(l.height) || 0) / 2;
+  return ids().map(L).some(function (b) { return b && b !== l && b.type === "block" && cat(b) === "misc" && src(b) === "bar" && !boxOf(b) && Math.abs(b.y + b.height / 2 - cy) < (Number(l.height) || 60) * 0.6 && b.x + b.width <= l.x + 4 && l.x - (b.x + b.width) < 400; });
+}
+function maxOk(l) {
+  if (!l || l.type !== "block" || !canSmart(l) || l._inReq || l._inVP || !vertical()) return false;
+  var k = smKind(l); if (k !== "mc" && k !== "icon") return false;
+  return !!(l._sm && l._sm.x && /X/.test(l._sm.x)) || afterSlash(l) || maxOf(l) > 0;
+}
+// La limite se colle au X : à gauche de l'icône quand elle est du côté coût (à gauche de la flèche), sinon à droite.
+function maxOnLeft(l) { var rw = typeof topRowOf === "function" ? topRowOf(l) : null; return !!(rw && rw.left.indexOf(l) >= 0); }
 // Signes « − » / « + » : dessinés comme les images officielles (barre de 1/6 de leur largeur), 40 % d'une ressource (point 42).
 var SIGN_F = 0.4, SIGN_GAP = 0.16;
 // Point 165 (15 décembre) : le signe a une taille NATIVE unique, celle des cartes officielles (12 px pour une ressource
@@ -136,7 +156,9 @@ function drawSign(ctx, s, x, cy, w) {
   if (s === "+") ctx.fillRect(x + w / 2 - t / 2, cy - w / 2, t, w);
   ctx.restore();
 }
-function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : String(Math.max(1, sm.n | 0)); }
+// Point 289 : dans une boîte de production posée dans la pastille PV (« 1 / N [production de M€] »), ◀ n ▶ ne règle que le
+// N écrit à gauche de la boîte : la pièce reste à 1 (une unité de production).
+function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : String(Math.max(1, sm.n | 0)); }
 // Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
 // Session 2, point 59 : place officielle du symbole (jeu en ligne, cards_v2.less .card-icon : 20×20 px, right −9 px,
 // top −8 px) : tuile de 40 px -> taille 0,5 L, gauche 0,725 L, haut −0,2 L ; carte de 30 px -> 0,67 L, 0,63 L, −0,27 L.
@@ -210,6 +232,18 @@ function drawGenPill(ctx, x, y, w, h, label, fsF) {
   ctx.restore();
 }
 function smParts(l, h) {
+  var P = smParts0(l, h), mx = maxOf(l);
+  if (!mx) return P;
+  // Point 298 : « (5 MAX) » à côté de l'icône, chiffres à 40 % de la hauteur d'une icône.
+  var lab = "(" + mx + " MAX)", fs = (src(l) === "card" ? h * 0.8 : h) * 0.4, lw = protoW(lab, fs), g = h * 0.1;
+  if (maxOnLeft(l)) {
+    P.parts.forEach(function (p) { p.x += lw + g; });
+    P.parts.unshift({ k: "txt", s: lab, x: 0, w: lw, size: fs, max: true });
+    P.w += lw + g;
+  } else { P.parts.push({ k: "txt", s: lab, x: P.w + g, w: lw, size: fs, max: true }); P.w += lw + g; }
+  return P;
+}
+function smParts0(l, h) {
   var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
   if (k === "gen") { var gw = genWidth(l, h); return { w: gw, parts: [{ k: "gen", s: genLabel(l), x: 0, w: gw, inReq: !!l._inReq }] }; }
   // « ± N » (session 4, point 112) : le symbole puis le chiffre.
@@ -301,6 +335,7 @@ function cardInHand(l) { return !!l && cat(l) === "resources" && src(l) === "car
 function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
 function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
+  if (maxOf(l)) return true;   // point 298
   var sm = l._sm;
   return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
@@ -1099,7 +1134,10 @@ E.setSm = function (id, key, val) {
   if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
   // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
   if (key === "own" && val) astsOf(l).forEach(function (a) { if (a._ast && a._ast.h78 && !a._ast.rule) removeLayer(idOf(a)); });
-  reflow(l); if (!boxOf(l) && !l._inReq && topRowOf(l)) E.layoutTopRows();
+  // Point 298 : la limite « (N MAX) » s'ajoute sur le côté : l'icône ne bouge pas.
+  var mx0 = key === "max" && !boxOf(l) && !l._inReq && !stillAuto(l) ? { x: l.x, w: Number(l.width) || 0, left: maxOnLeft(l) } : null;
+  reflow(l);
+  if (mx0) l.x = Math.round(mx0.left ? mx0.x + mx0.w - l.width : mx0.x); if (!boxOf(l) && !l._inReq && topRowOf(l)) E.layoutTopRows();
   E.refreshTexts(); fixDescription(); followAsterisks();
   drawProject(); saveToHistory();
 };
@@ -1228,11 +1266,21 @@ E.updateStepper = function () {
     if (canSmart(l) && k !== "one" && !trFixed) {
       btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
       var lab = document.createElement("span"); lab.className = "sm-n";
-      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
+      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
       // Valeurs en lettres du M€ (point 32)
       if ((k === "mc" || k === "icon") && l._sm && l._sm.x && l._sm.x !== "0" && !l._inReq) sel(MC_X.map(function (v) { return [v, v === "-X" ? "−X" : v]; }), l._sm.x, "Valeur en lettres", function (v) { E.setSm(id, "x", v); });
+    }
+    // Point 298 : limite « (N MAX) » : bouton MAX, puis ◀ N ▶ pour la valeur.
+    if (maxOk(l)) {
+      var mxOn = maxOf(l) > 0;
+      btn("MAX", mxOn ? "Retirer la limite (N MAX)" : "Ajouter une limite (N MAX) : le texte dit « jusqu’à N » ou « (maximum N) »", function () { E.setSm(id, "max", mxOn ? 0 : MAX_DEF); }, mxOn);
+      if (mxOn) {
+        btn("◀", "Limite plus basse", function () { E.setSm(id, "max", Math.max(MAX_MIN, maxOf(l) - 1)); });
+        var mlab = document.createElement("span"); mlab.className = "sm-n sm-max"; mlab.textContent = maxOf(l) + " MAX"; el.appendChild(mlab);
+        btn("▶", "Limite plus haute", function () { E.setSm(id, "max", Math.min(MAX_MAX, maxOf(l) + 1)); });
+      }
     }
     // Session 8, point 253 : NT de l'encadré de prérequis comparé aux autres joueurs.
     if (l._inReq && src(l) === "TR") sel(TR_REFS.map(function (o) { return [o[0], "Comparer à : " + o[1]]; }), (l._sm && l._sm.trRef) || "", "NT comparé à un nombre ou aux autres joueurs", function (v) { E.setSm(id, "trRef", v); });

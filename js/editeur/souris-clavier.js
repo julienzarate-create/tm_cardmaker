@@ -754,8 +754,11 @@ elem.addEventListener("dblclick", function(event) {
         if (!layerDivs[i].classList.contains("selected")) {
           insideDiv.onclick.call(insideDiv);
         }
-        // Mettre le focus sur le champ "Contenu" dans le panneau de droite
+        // Point 290 (18 décembre) : le texte se modifie directement sur la carte (curseur à l'endroit cliqué), comme dans
+        // Word. Le champ « Contenu » du panneau reste disponible.
+        var _lid = layerDivs[i].id, _cx = event.clientX, _cy = event.clientY;
         setTimeout(function() {
+          if (window.TMErgo && TMErgo.ouvrirTexteSurCarte && TMErgo.ouvrirTexteSurCarte(_lid, _cx, _cy)) return;
           var ta = document.getElementById("inputdata");
           if (ta) { focusInLayerPanel(ta); ta.select(); }
         }, 50);
