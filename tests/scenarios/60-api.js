@@ -118,7 +118,7 @@ module.exports = [
     const requetes = await fausseApi(page, [erreur(401, 'invalid x-api-key'), erreur(400, 'schema too complex for output_config'), claude(BILAN)]);
     await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMBalance.open(); });
     await page.setInputFiles('#eq-file', CARTE_TEST);
-    await page.waitForFunction(() => /Clé API refusée/.test(document.getElementById('eq-status').textContent), null, { timeout: 8000 });
+    await page.waitForFunction(() => /Clé (API|Claude) refusée/.test(document.getElementById('eq-status').textContent), null, { timeout: 8000 });
     const statut1 = await texte(page, '#eq-status');
     await page.setInputFiles('#eq-file', CARTE_TEST);
     await attendreFin(page, '#eq-result');

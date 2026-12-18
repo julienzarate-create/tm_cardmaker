@@ -66,7 +66,7 @@ var TMErreurApi = {
       trop = true;
       fr = 'Trop de demandes envoyées à ' + nom + ' en peu de temps : réessaie dans une minute.';
     } else if (status === 401) fr = 'Clé ' + (oai ? 'OpenAI' : 'Claude') + ' refusée : vérifie-la dans ⚙️ Paramètres → Clés API.';
-    else if (status === 403) fr = 'Accès refusé par ' + nom + ' (droits de la clé ou du compte).';
+    else if (status === 403) fr = 'Accès refusé par ' + nom + ' : droits de la clé ou du compte insuffisants.';
     else if (status === 529 || status === 503 || status === 502) fr = nom + ' est surchargé : réessaie dans un instant.';
     else if (status >= 500) fr = nom + ' a eu un problème de son côté : réessaie dans un instant.';
     else fr = nom + ' a refusé la demande.';

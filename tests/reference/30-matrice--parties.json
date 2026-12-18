@@ -20,13 +20,13 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -54,7 +54,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -78,13 +78,13 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -124,10 +124,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -136,15 +136,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -175,20 +175,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -225,23 +225,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -280,23 +280,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -337,13 +336,13 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -371,7 +370,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -395,13 +394,13 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -439,23 +438,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -484,8 +482,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -494,13 +492,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -528,10 +526,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -540,13 +538,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -644,7 +641,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Bureaucrates doit être au pouvoir.)",
+    "description": "(Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -655,7 +652,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Bureaucrates doit être au pouvoir",
+      "label": "Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -685,7 +682,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Bureaucrates doit être au pouvoir.)",
+    "description": "(Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -696,7 +693,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Bureaucrates doit être au pouvoir",
+      "label": "Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -710,23 +707,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -754,8 +751,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -764,13 +761,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -835,13 +832,13 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -869,7 +866,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -893,13 +890,13 @@
       "k": "umxj3eicezt1nn",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -939,10 +936,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -951,15 +948,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -990,20 +987,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -1040,23 +1037,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -1095,23 +1092,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -1152,13 +1148,13 @@
       "k": "umxj3eiczupr0y",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -1186,7 +1182,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -1210,13 +1206,13 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -1254,23 +1250,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -1299,8 +1294,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -1309,13 +1304,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -1343,10 +1338,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -1355,13 +1350,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -1459,7 +1453,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Centristes doit être au pouvoir.)",
+    "description": "(Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1470,7 +1464,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Centristes doit être au pouvoir",
+      "label": "Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -1500,7 +1494,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Centristes doit être au pouvoir.)",
+    "description": "(Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1511,7 +1505,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Centristes doit être au pouvoir",
+      "label": "Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -1525,23 +1519,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -1569,8 +1563,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -1579,13 +1573,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -1650,13 +1644,13 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -1684,7 +1678,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -1708,13 +1702,13 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -1754,10 +1748,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -1766,15 +1760,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -1805,20 +1799,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -1855,23 +1849,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -1910,23 +1904,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -1967,13 +1960,13 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -2001,7 +1994,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -2025,13 +2018,13 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -2069,23 +2062,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -2114,8 +2106,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -2124,13 +2116,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -2158,10 +2150,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -2170,13 +2162,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -2274,7 +2265,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Émancipateurs doit être au pouvoir.)",
+    "description": "(Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2285,7 +2276,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Émancipateurs doit être au pouvoir",
+      "label": "Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -2315,7 +2306,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Émancipateurs doit être au pouvoir.)",
+    "description": "(Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2326,7 +2317,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Émancipateurs doit être au pouvoir",
+      "label": "Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -2340,23 +2331,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -2384,8 +2375,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -2394,13 +2385,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -2465,13 +2456,13 @@
       "k": "umxj3eio9jtgin",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -2499,7 +2490,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -2523,13 +2514,13 @@
       "k": "umxj3eiou6hy6h",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -2569,10 +2560,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -2581,15 +2572,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -2620,20 +2611,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -2670,23 +2661,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -2725,23 +2716,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -2782,13 +2772,13 @@
       "k": "umxj3eipfjswsd",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -2816,7 +2806,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -2840,13 +2830,13 @@
       "k": "umxj3eiq09bmcr",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -2884,23 +2874,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -2929,8 +2918,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -2939,13 +2928,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -2973,10 +2962,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -2985,13 +2974,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -3089,7 +3077,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Verts doit être au pouvoir.)",
+    "description": "(Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3100,7 +3088,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Verts doit être au pouvoir",
+      "label": "Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -3130,7 +3118,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Verts doit être au pouvoir.)",
+    "description": "(Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3141,7 +3129,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Verts doit être au pouvoir",
+      "label": "Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -3155,23 +3143,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -3199,8 +3187,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -3209,13 +3197,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -3280,13 +3268,13 @@
       "k": "umxj3eiuh5l9e4",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -3314,7 +3302,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -3338,13 +3326,13 @@
       "k": "umxj3eiv2tuw8m",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -3384,10 +3372,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -3396,15 +3384,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -3435,20 +3423,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -3485,23 +3473,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -3540,23 +3528,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -3597,13 +3584,13 @@
       "k": "umxj3eivngt4q5",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -3631,7 +3618,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -3655,13 +3642,13 @@
       "k": "umxj3eiw826o8v",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -3699,23 +3686,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -3744,8 +3730,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -3754,13 +3740,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -3788,10 +3774,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -3800,13 +3786,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -3904,7 +3889,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Kelvinistes doit être au pouvoir.)",
+    "description": "(Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3915,7 +3900,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Kelvinistes doit être au pouvoir",
+      "label": "Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -3945,7 +3930,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Kelvinistes doit être au pouvoir.)",
+    "description": "(Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3956,7 +3941,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Kelvinistes doit être au pouvoir",
+      "label": "Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -3970,23 +3955,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -4014,8 +3999,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -4024,13 +4009,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -4095,13 +4080,13 @@
       "k": "umxj3ej0ptvmmj",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -4129,7 +4114,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -4153,13 +4138,13 @@
       "k": "umxj3ej1aufjtc",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -4199,10 +4184,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -4211,15 +4196,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -4250,20 +4235,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -4300,23 +4285,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -4355,23 +4340,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -4412,13 +4396,13 @@
       "k": "umxj3ej1voigwv",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -4446,7 +4430,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -4470,13 +4454,13 @@
       "k": "umxj3ej2gdpgnd",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -4514,23 +4498,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -4559,8 +4542,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -4569,13 +4552,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -4603,10 +4586,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -4615,13 +4598,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -4719,7 +4701,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Priorité Mars doit être au pouvoir.)",
+    "description": "(Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4730,7 +4712,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Priorité Mars doit être au pouvoir",
+      "label": "Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -4760,7 +4742,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Priorité Mars doit être au pouvoir.)",
+    "description": "(Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4771,7 +4753,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Priorité Mars doit être au pouvoir",
+      "label": "Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -4785,23 +4767,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -4829,8 +4811,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -4839,13 +4821,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -4910,13 +4892,13 @@
       "k": "umxj3ej6xplxgp",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -4944,7 +4926,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -4968,13 +4950,13 @@
       "k": "umxj3ej7ipvbuf",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -5014,10 +4996,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -5026,15 +5008,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -5065,20 +5047,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -5115,23 +5097,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -5170,23 +5152,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -5227,13 +5208,13 @@
       "k": "umxj3ej83zneun",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -5261,7 +5242,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -5285,13 +5266,13 @@
       "k": "umxj3ej8og6vo2",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -5329,23 +5310,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -5374,8 +5354,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -5384,13 +5364,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -5418,10 +5398,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -5430,13 +5410,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -5534,7 +5513,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Populistes doit être au pouvoir.)",
+    "description": "(Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5545,7 +5524,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Populistes doit être au pouvoir",
+      "label": "Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -5575,7 +5554,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Populistes doit être au pouvoir.)",
+    "description": "(Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5586,7 +5565,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Populistes doit être au pouvoir",
+      "label": "Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -5600,23 +5579,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -5644,8 +5623,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -5654,13 +5633,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -5725,13 +5704,13 @@
       "k": "umxj3ejd5g3swa",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -5759,7 +5738,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -5783,13 +5762,13 @@
       "k": "umxj3ejdq4kld3",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -5829,10 +5808,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -5841,15 +5820,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -5880,20 +5859,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -5930,23 +5909,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -5985,23 +5964,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -6042,13 +6020,13 @@
       "k": "umxj3ejebrobhs",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -6076,7 +6054,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -6100,13 +6078,13 @@
       "k": "umxj3ejewldgme",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -6144,23 +6122,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -6189,8 +6166,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -6199,13 +6176,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -6233,10 +6210,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -6245,13 +6222,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -6349,7 +6325,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Rouges doit être au pouvoir.)",
+    "description": "(Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6360,7 +6336,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Rouges doit être au pouvoir",
+      "label": "Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -6390,7 +6366,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Rouges doit être au pouvoir.)",
+    "description": "(Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6401,7 +6377,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Rouges doit être au pouvoir",
+      "label": "Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -6415,23 +6391,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -6459,8 +6435,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -6469,13 +6445,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -6540,13 +6516,13 @@
       "k": "umxj3ejjd7rmx7",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -6574,7 +6550,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -6598,13 +6574,13 @@
       "k": "umxj3ejjy9sl7f",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -6644,10 +6620,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -6656,15 +6632,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -6695,20 +6671,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -6745,23 +6721,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -6800,23 +6776,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -6857,13 +6832,13 @@
       "k": "umxj3ejkj0oqf1",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -6891,7 +6866,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -6915,13 +6890,13 @@
       "k": "umxj3ejl4a091y",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -6959,23 +6934,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -7004,8 +6978,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -7014,13 +6988,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -7048,10 +7022,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -7060,13 +7034,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -7164,7 +7137,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Scientifiques doit être au pouvoir.)",
+    "description": "(Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7175,7 +7148,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Scientifiques doit être au pouvoir",
+      "label": "Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -7205,7 +7178,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Scientifiques doit être au pouvoir.)",
+    "description": "(Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7216,7 +7189,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Scientifiques doit être au pouvoir",
+      "label": "Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -7230,23 +7203,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -7274,8 +7247,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -7284,13 +7257,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -7355,13 +7328,13 @@
       "k": "umxj3ejplyetg4",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -7389,7 +7362,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -7413,13 +7386,13 @@
       "k": "umxj3ejq66xqjn",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -7459,10 +7432,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -7471,15 +7444,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -7510,20 +7483,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -7560,23 +7533,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -7615,23 +7588,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -7672,13 +7644,13 @@
       "k": "umxj3ejqrvd7f5",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -7706,7 +7678,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -7730,13 +7702,13 @@
       "k": "umxj3ejrckyoux",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -7774,23 +7746,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -7819,8 +7790,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -7829,13 +7800,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -7863,10 +7834,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -7875,13 +7846,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -7979,7 +7949,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Spome doit être au pouvoir.)",
+    "description": "(Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7990,7 +7960,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Spome doit être au pouvoir",
+      "label": "Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -8020,7 +7990,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Spome doit être au pouvoir.)",
+    "description": "(Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8031,7 +8001,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Spome doit être au pouvoir",
+      "label": "Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -8045,23 +8015,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -8089,8 +8059,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -8099,13 +8069,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -8170,13 +8140,13 @@
       "k": "umxj3ejvt4nndw",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -8204,7 +8174,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -8228,13 +8198,13 @@
       "k": "umxj3ejweza1hl",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -8274,10 +8244,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -8286,15 +8256,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -8325,20 +8295,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -8375,23 +8345,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -8430,23 +8400,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -8487,13 +8456,13 @@
       "k": "umxj3ejwz3pgan",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -8521,7 +8490,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -8545,13 +8514,13 @@
       "k": "umxj3ejxkx6a54",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -8589,23 +8558,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -8634,8 +8602,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -8644,13 +8612,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -8678,10 +8646,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -8690,13 +8658,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -8794,7 +8761,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Transhumanistes doit être au pouvoir.)",
+    "description": "(Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8805,7 +8772,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Transhumanistes doit être au pouvoir",
+      "label": "Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -8835,7 +8802,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Transhumanistes doit être au pouvoir.)",
+    "description": "(Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8846,7 +8813,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Transhumanistes doit être au pouvoir",
+      "label": "Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -8860,23 +8827,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -8904,8 +8871,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -8914,13 +8881,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],
@@ -8985,13 +8952,13 @@
       "k": "umxj3ek21pk8kl",
       "s": "L"
      },
-     "height": 114,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 232,
-     "y": 271
+     "width": 112,
+     "x": 255,
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -9019,7 +8986,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 14,
@@ -9043,13 +9010,13 @@
       "k": "umxj3ek2mb1fqr",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 439,
-     "y": 270
+     "width": 103,
+     "x": 460,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -9089,10 +9056,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 733,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -9101,15 +9068,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 156,
+     "height": 81,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 733
     },
     "description": "",
@@ -9140,20 +9107,20 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 180,
      "y": 679
     },
@@ -9190,23 +9157,23 @@
      "_ar": 1.3873873873873874,
      "_auto": true,
      "_ax": 207,
-     "_ay": 682,
-     "_defH": 115,
-     "_defW": 159,
+     "_ay": 699,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "_sw": 112,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
+     "width": 112,
      "x": 207,
-     "y": 682
+     "y": 699
     },
     "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
@@ -9245,23 +9212,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -9302,13 +9268,13 @@
       "k": "umxj3ek3749p2y",
       "s": "L"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 274,
-     "y": 270
+     "width": 103,
+     "x": 306,
+     "y": 256
     },
     "description": "",
     "effets": [
@@ -9336,7 +9302,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 4,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 14,
@@ -9360,13 +9326,13 @@
       "k": "umxj3ek3sibysq",
       "s": "R"
      },
-     "height": 114,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 158,
-     "x": 395,
-     "y": 270
+     "width": 103,
+     "x": 419,
+     "y": 256
     },
     "description": "",
     "effets": [],
@@ -9404,23 +9370,22 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 334,
+     "_ax": 358,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 3,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 334,
+     "width": 112,
+     "x": 358,
      "y": 679
     },
     "description": "",
@@ -9449,8 +9414,8 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": false,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_hz": "body",
      "_hzo": 10,
      "_partySrc": true,
@@ -9459,13 +9424,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 160,
-     "x": 483,
-     "y": 530
+     "width": 112,
+     "x": 507,
+     "y": 547
     },
     "description": "",
     "effets": [],
@@ -9493,10 +9458,10 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 313,
+     "_ax": 336,
      "_ay": 679,
-     "_defH": 115,
-     "_defW": 159,
+     "_defH": 81,
+     "_defW": 111,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -9505,13 +9470,12 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 160,
-     "height": 115,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 203,
-     "x": 313,
+     "width": 156,
+     "x": 336,
      "y": 679
     },
     "description": "",
@@ -9609,7 +9573,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Le parti Unité doit être au pouvoir.)",
+    "description": "(Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9620,7 +9584,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Le parti Unité doit être au pouvoir",
+      "label": "Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -9650,7 +9614,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Le parti Unité doit être au pouvoir.)",
+    "description": "(Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9661,7 +9625,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Le parti Unité doit être au pouvoir",
+      "label": "Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -9675,23 +9639,23 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 338,
+     "_ax": 362,
      "_ay": 820,
-     "_defH": 135,
-     "_defW": 187,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "_sw": 187,
-     "height": 135,
+     "_sw": 132,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 187,
-     "x": 338,
+     "width": 132,
+     "x": 362,
      "y": 820
     },
     "description": "",
@@ -9719,8 +9683,8 @@
     "calque": {
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
-     "_ax": 299,
-     "_ay": 561,
+     "_ax": 346,
+     "_ay": 599,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -9729,13 +9693,13 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 135,
+     "height": 95,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 239,
-     "x": 273,
-     "y": 561
+     "width": 183,
+     "x": 321,
+     "y": 599
     },
     "description": "",
     "effets": [],

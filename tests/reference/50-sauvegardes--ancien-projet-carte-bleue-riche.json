@@ -670,6 +670,7 @@
    ],
    "equilibrage": {
     "calcul": {
+     "big": 0,
      "cost": 25,
      "count": 0,
      "ecart": 16,
@@ -752,6 +753,7 @@
      "netPlus": 16.75,
      "paid": 19,
      "price": 12,
+     "redBig": 0,
      "redReq": 8.75,
      "req": {
       "detail": "7 % d’oxygène : avancement 50 % (piste de 0 à 14) × coefficient 50 %",
@@ -1552,6 +1554,7 @@
    ],
    "equilibrage": {
     "calcul": {
+     "big": 0,
      "cost": 25,
      "count": 0,
      "ecart": 16,
@@ -1634,6 +1637,7 @@
      "netPlus": 16.75,
      "paid": 19,
      "price": 12,
+     "redBig": 0,
      "redReq": 8.75,
      "req": {
       "detail": "7 % d’oxygène : avancement 50 % (piste de 0 à 14) × coefficient 50 %",

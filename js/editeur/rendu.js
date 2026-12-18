@@ -75,6 +75,8 @@ function drawProject() {
         break;
 
       case "text":
+        // Point 290 : texte mis en forme en partie (gras, italique), ou en cours de modification sur la carte.
+        if (window.TMErgo && TMErgo.drawFmtText && TMErgo.drawFmtText(ctx, layer)) break;
         ctx.textAlign = layer.justify;
         if (!layer.style) layer.style = "normal";
         ctx.font = layer.style + " " + layer.weight + " " + layer.height + "px " + layer.font;

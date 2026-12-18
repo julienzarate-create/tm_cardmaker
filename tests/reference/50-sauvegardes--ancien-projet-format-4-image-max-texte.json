@@ -1,0 +1,824 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "allerRetour": {
+   "calques": [
+    {
+     "calque": {
+      "_imgH": {
+       "b": 40,
+       "t": -30,
+       "tpl": "blue_mid_top"
+      },
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_mid_top",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Bleue Haut moyen",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Bleue Haut moyen"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Max",
+      "_hidePresetMenu": true,
+      "_reqLibre": true,
+      "element": "requisites/max_big",
+      "height": 60,
+      "locked": false,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 200,
+      "x": 319,
+      "y": 889
+     },
+     "id": "dragdropdiv2",
+     "nom": "Prérequis maximum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "14",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "FOUR SOLAIRE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 218
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 854
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Description de carte (effet immédiat éventuel).",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 414,
+      "y": 942
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "_uid": "umxj3ei32931ez",
+      "element": "misc/arrow",
+      "height": 47,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 98,
+      "x": 443,
+      "y": 274
+     },
+     "id": "dragdropdiv7",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_autoText": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)",
+      "_fmt": {
+       "r": [
+        [
+         1,
+         7,
+         "b"
+        ],
+        [
+         10,
+         18,
+         "i"
+        ]
+       ],
+       "t": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)"
+      },
+      "color": "#000000",
+      "data": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 413,
+      "y": 365
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv9",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "La chaleur se vend bien",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "heat",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "max": 5,
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos",
+       "x": "X"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "L"
+      },
+      "element": "resources/heat",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 235,
+      "x": 191,
+      "y": 259
+     },
+     "id": "dragdropdiv11",
+     "nom": "Chaleur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_miscReqSrc": "megacredit",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos",
+       "x": "2X"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
+      "element": "misc/megacredit",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 558,
+      "y": 259
+     },
+     "id": "dragdropdiv12",
+     "nom": "M€"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "big": 0.05,
+     "cost": 8,
+     "count": 0,
+     "ecart": -6,
+     "gain": 0,
+     "gain1": 3,
+     "gainNeeded": 4.473684210526316,
+     "gainUses": 12,
+     "gained": 12,
+     "headline": "Avec 4 utilisations : valeur 11 M€ · prix réel 17 M€ · écart -6 M€. Rentable au bout de 6 utilisations.",
+     "lines": [],
+     "loss": 0,
+     "mode": "engine",
+     "net": -5.600000000000001,
+     "netMinus": -11.3,
+     "netPlus": 0.09999999999999787,
+     "paid": 17,
+     "price": 17,
+     "redBig": 0.6000000000000001,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      2,
+      4,
+      6
+     ],
+     "uncounted": [],
+     "unknown": [],
+     "uses": 4,
+     "usesDef": 4,
+     "usesRange": false,
+     "usesTest": false,
+     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
+     "value": 11.399999999999999,
+     "valueRaw": 12,
+     "variance": false,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5,
+     "x": 6
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 14,
+      "costId": "dragdropdiv3",
+      "engine": {
+       "confident": true,
+       "gain": 3,
+       "keys": [
+        "megacredits"
+       ],
+       "kind": "action",
+       "label": "action : X chaleurs (X = 3) → 2X M€ (X = 3)",
+       "reasoning": "",
+       "uses": 4
+      },
+      "hasX": 3,
+      "items": [],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "14",
+    "description": "",
+    "effects": [
+     "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)"
+    ],
+    "flavor": "La chaleur se vend bien",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [],
+    "template": "blue_mid_top",
+    "title": "FOUR SOLAIRE",
+    "titleId": "dragdropdiv4"
+   }
+  },
+  "numero": {
+   "caseDuNumero": "E02",
+   "modeleVerrouille": false,
+   "nomDeFichier": "CARTE_E02_FourSolaire"
+  },
+  "ouvert": {
+   "calques": [
+    {
+     "calque": {
+      "_imgH": {
+       "b": 40,
+       "t": -30,
+       "tpl": "blue_mid_top"
+      },
+      "color": "#ffffff",
+      "height": 1126,
+      "params": "color",
+      "type": "base",
+      "width": 826
+     },
+     "id": "dragdropdiv0",
+     "nom": "Base"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/blue_mid_top",
+      "height": 1126,
+      "locked": true,
+      "name": "Cadre : Bleue Haut moyen",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 826,
+      "x": 0,
+      "y": 0
+     },
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Bleue Haut moyen"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Max",
+      "_hidePresetMenu": true,
+      "_reqLibre": true,
+      "element": "requisites/max_big",
+      "height": 60,
+      "locked": false,
+      "lockedHeight": true,
+      "lockedRatio": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 200,
+      "x": 319,
+      "y": 889
+     },
+     "id": "dragdropdiv13",
+     "nom": "Prérequis maximum"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "14",
+      "font": "Prototype",
+      "height": 66,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Coût",
+      "params": "allimages color alltext allpreset",
+      "role": "cost",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 100,
+      "x": 118,
+      "y": 147
+     },
+     "id": "dragdropdiv3",
+     "nom": "Coût"
+    },
+    {
+     "calque": {
+      "_titleH": 46,
+      "color": "#000000",
+      "data": "FOUR SOLAIRE",
+      "font": "Prototype",
+      "height": 46,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Titre",
+      "params": "allimages color alltext allpreset",
+      "role": "title",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 665,
+      "x": 413,
+      "y": 218
+     },
+     "id": "dragdropdiv4",
+     "nom": "Titre"
+    },
+    {
+     "calque": {
+      "color": "#0c5e84",
+      "data": "FAN MADE",
+      "font": "Prototype",
+      "height": 24,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Fan made",
+      "params": "allimages color alltext allpreset",
+      "role": "fanmade",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 150,
+      "x": 413,
+      "y": 854
+     },
+     "id": "dragdropdiv5",
+     "nom": "Fan made"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "Description de carte (effet immédiat éventuel).",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Description",
+      "params": "allimages color alltext allpreset",
+      "role": "description",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 414,
+      "y": 942
+     },
+     "id": "dragdropdiv6",
+     "nom": "Description"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Arrow",
+      "_uid": "umxj3ei32931ez",
+      "element": "misc/arrow",
+      "height": 47,
+      "locked": false,
+      "name": "",
+      "params": "allimages allpreset",
+      "type": "block",
+      "width": 98,
+      "x": 443,
+      "y": 274
+     },
+     "id": "dragdropdiv7",
+     "nom": "Action"
+    },
+    {
+     "calque": {
+      "_autoText": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)",
+      "_fmt": {
+       "r": [
+        [
+         1,
+         7,
+         "b"
+        ],
+        [
+         10,
+         18,
+         "i"
+        ]
+       ],
+       "t": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)"
+      },
+      "color": "#000000",
+      "data": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": false,
+      "name": "Texte d’effet",
+      "params": "allimages color alltext allpreset",
+      "role": "effect",
+      "style": "normal",
+      "type": "text",
+      "weight": "normal",
+      "width": 664,
+      "x": 413,
+      "y": 365
+     },
+     "id": "dragdropdiv8",
+     "nom": "Texte d’effet"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "Flavor 1 ligne",
+      "angle": 0,
+      "color": "#000000",
+      "len": 333,
+      "locked": true,
+      "name": "Ligne d’ambiance",
+      "opacity": 1,
+      "params": "allangle alllen allpreset color",
+      "type": "line",
+      "width": 2,
+      "x": 254,
+      "y": 1012
+     },
+     "id": "dragdropdiv9",
+     "nom": "Ligne d’ambiance"
+    },
+    {
+     "calque": {
+      "color": "#000000",
+      "data": "La chaleur se vend bien",
+      "font": "Pagella",
+      "height": 27,
+      "justify": "center",
+      "lineSpace": 4,
+      "locked": true,
+      "name": "Texte d’ambiance",
+      "params": "allimages color alltext allpreset",
+      "role": "flavor",
+      "style": "italic",
+      "type": "text",
+      "weight": "bold",
+      "width": 664,
+      "x": 413,
+      "y": 1037
+     },
+     "id": "dragdropdiv10",
+     "nom": "Texte d’ambiance"
+    },
+    {
+     "calque": {
+      "_appliedPreset": null,
+      "_ar": 1,
+      "_auto": false,
+      "_hidePresetMenu": true,
+      "_resSrc": "heat",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "max": 5,
+       "n": 1,
+       "o": 1797000000007001,
+       "row": "pos",
+       "x": "X"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "L"
+      },
+      "element": "resources/heat",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages res_otherbg allpreset",
+      "type": "block",
+      "width": 235,
+      "x": 191,
+      "y": 259
+     },
+     "id": "dragdropdiv11",
+     "nom": "Chaleur"
+    },
+    {
+     "calque": {
+      "_appliedPreset": "MC",
+      "_ar": 1,
+      "_auto": false,
+      "_miscReqSrc": "megacredit",
+      "_rowA": "umxj3ei32931ez",
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000021002,
+       "row": "pos",
+       "x": "2X"
+      },
+      "_top": true,
+      "_zone": {
+       "k": "umxj3ei32931ez",
+       "s": "R"
+      },
+      "element": "misc/megacredit",
+      "height": 78,
+      "name": "",
+      "obg": false,
+      "obgSize": 6,
+      "params": "allimages mc_otherbg allpreset",
+      "type": "block",
+      "width": 78,
+      "x": 558,
+      "y": 259
+     },
+     "id": "dragdropdiv12",
+     "nom": "M€"
+    }
+   ],
+   "equilibrage": {
+    "calcul": {
+     "big": 0.05,
+     "cost": 8,
+     "count": 0,
+     "ecart": -6,
+     "gain": 0,
+     "gain1": 3,
+     "gainNeeded": 4.473684210526316,
+     "gainUses": 12,
+     "gained": 12,
+     "headline": "Avec 4 utilisations : valeur 11 M€ · prix réel 17 M€ · écart -6 M€. Rentable au bout de 6 utilisations.",
+     "lines": [],
+     "loss": 0,
+     "mode": "engine",
+     "net": -5.600000000000001,
+     "netMinus": -11.3,
+     "netPlus": 0.09999999999999787,
+     "paid": 17,
+     "price": 17,
+     "redBig": 0.6000000000000001,
+     "redReq": 0,
+     "req": {
+      "detail": "",
+      "rate": 0
+     },
+     "reqLabel": "aucun",
+     "scaling": null,
+     "target": [
+      2,
+      4,
+      6
+     ],
+     "uncounted": [],
+     "unknown": [],
+     "uses": 4,
+     "usesDef": 4,
+     "usesRange": false,
+     "usesTest": false,
+     "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
+     "value": 11.399999999999999,
+     "valueRaw": 12,
+     "variance": false,
+     "verdict": [
+      "bad",
+      "Trop chère"
+     ],
+     "vp": 0,
+     "vpDef": 5,
+     "vpUnit": 5,
+     "x": 6
+    },
+    "entree": {
+     "notes": [],
+     "r": {
+      "cost": 14,
+      "costId": "dragdropdiv3",
+      "engine": {
+       "confident": true,
+       "gain": 3,
+       "keys": [
+        "megacredits"
+       ],
+       "kind": "action",
+       "label": "action : X chaleurs (X = 3) → 2X M€ (X = 3)",
+       "reasoning": "",
+       "uses": 4
+      },
+      "hasX": 3,
+      "items": [],
+      "kind": "active",
+      "requirement": {
+       "amount": null,
+       "kind": "none",
+       "label": "",
+       "tag": null
+      },
+      "scaling": null,
+      "tags": []
+     }
+    },
+    "erreur": null,
+    "zeros": []
+   },
+   "modele": "green_normal",
+   "textes": {
+    "cost": "14",
+    "description": "",
+    "effects": [
+     "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)"
+    ],
+    "flavor": "La chaleur se vend bien",
+    "flavorId": "dragdropdiv10",
+    "kind": "active",
+    "tags": [],
+    "template": "blue_mid_top",
+    "title": "FOUR SOLAIRE",
+    "titleId": "dragdropdiv4"
+   }
+  }
+ }
+}

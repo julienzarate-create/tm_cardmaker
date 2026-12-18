@@ -107,6 +107,7 @@ function userImageLoaded() {
               base.width = newLayers[0].width; base.height = newLayers[0].height; base.color = newLayers[0].color;
               if (newLayers[0]._tplVerrou) base._tplVerrou = true; else delete base._tplVerrou;   // audit G1 : cadenas du modèle
               if (Array.isArray(newLayers[0]._ajouts) && newLayers[0]._ajouts.length) base._ajouts = newLayers[0]._ajouts; else delete base._ajouts;   // point 185
+              if (newLayers[0]._imgH && typeof newLayers[0]._imgH === "object") base._imgH = newLayers[0]._imgH; else delete base._imgH;   // point 284
               newLayers.shift(); jj = 0; if (!newLayers.length) break;
             }
             if ((newLayers[jj].type === "userFile") || (newLayers[jj].type === "embedded")) {

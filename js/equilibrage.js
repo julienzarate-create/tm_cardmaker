@@ -1026,7 +1026,7 @@ function panelHtml(r, c, opt) {
   var reds = [];
   if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.fixed ? null : c.req.rate, c.redReq, c.req.detail]);
   // Session 6, point 197 : petite ligne grise avec la fourchette de coût du palier appliqué.
-  if (c.redBig) reds.push(['Grosse carte', c.big, c.redBig, bigTierLabel(c.big)]);
+  if (c.redBig >= 0.5) reds.push(['Grosse carte', c.big, c.redBig, bigTierLabel(c.big)]);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
     reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + (x[1] === null ? 'fixe → ' : Math.round(x[1] * 100) + ' % → ') + '−' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });

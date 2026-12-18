@@ -46,6 +46,8 @@ l'ordre de ce tableau.
 | `ergo/extensions.js` | icônes d'extension : rangées en colonne le long du bord gauche (3 au plus), bascule, variantes exclusives, icône automatique Vénus / Colonies / Turmoil |
 | `ergo/insertion.js` | glisser une icône pour l’insérer entre deux autres (barre dorée) ou l’inverser avec une autre, dans le corps, les lignes action / effet et la boîte de production (audit G2) |
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
+| `ergo/hauteur-image.js` | ↕ hauteur de l’illustration réglable (point 284) : bouton « Régler la hauteur de l’image », poignées (éléments de la page, jamais exportées), modèle redessiné en tranches (bandes sans motif étirées), géométrie `ART` / `BODY_TOP` / `BLUE_TOP` recalculée à chaque dessin |
+| `ergo/texte-sur-carte.js` | ✏️ texte modifié directement sur la carte au double-clic (point 290) : zone d’écriture à la place du texte, barre Gras / Italique / Casse, sortie par Échap ou clic dehors ; dessin des textes mis en forme en partie (`_fmt`) |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) ; liste des styles d’illustration (`STYLES`, ~140, 6e champ = famille ; identifiants jamais renommés) et vignettes d’exemple (fichiers `custom_assets/styles/<id>.jpg` listés dans `VIGNETTES_SITE`, sinon créées dans le navigateur, IndexedDB `tm_vignettes`) |
 | `vignettes-scenes.js` | points 265 à 267 : `TM_VIGNETTES`, une scène par style (clé = identifiant du style), règles de palette communes, scènes de secours en cas de refus d’OpenAI, numéro de version des scènes (une vignette plus ancienne compte comme « manquante »). Jamais de nom de jeu, d’artiste ni de personnage dans ces textes (vérifié par le test `atelier-vignettes-par-style`) |
 | `atelier-images.js` | 🖼️ Atelier d'images (grande fenêtre « ⚙️ Peaufiner ») : refonte des points 251 à 264 : en haut « Mettre sur la carte » et « Générer la variation » ; à gauche UN champ de message écrit ou dicté (première image et modification de l’image affichée), idées d’après la carte, « Générer » (une image par style coché, jamais grisé d’office), trois « Surprends-moi » ; au centre cadrage en direct (souris sur l’image seulement, fond en damier), « Remplir les zones vides » (image verrouillée, pastille qui tourne), retouche par zone, « Améliorer la résolution » (ESRGAN chargée à la demande depuis jsDelivr) ; à droite la grille continue des styles par famille, bande des styles cochés, boutons provisoires des vignettes ; en bas la bande des images (nouvelles en premier) ; mode logo inchangé ; utilise `TMAssist.img` |
@@ -104,6 +106,13 @@ Champs ajoutés sans changer de version (facultatifs, règle 3) : `_ajouts` sur 
 l’équilibrage : `[{ l: libellé, v: M€ }]`), `_evitBord` sur un texte (point 193, évitement des bords de carte, 0 par
 défaut). Point 194 : Vénus reprend les proportions de son image (775 × 432) à 79 % de l’ancienne taille ; seules les
 cartes de version 1 ou 2 gardent 220 × 123 (`_venusLarge`).
+
+**Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
+comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement
+pour le modèle `tpl` ; `b` = décalage du bas de l'image, `t` = du haut, cartes bleues) ; `_fmt = { t, r }` sur un texte
+(point 290, mise en forme partielle : `r` = `[début, fin, "b" | "i" | "bi" | ""]` dans `data`, `t` = texte au moment
+du réglage ; si `data` a changé, les plages suivent) ; `_sm.max` (point 298, limite « (N MAX) ») ; `_reqLibre` sur un
+encadré de prérequis glissé depuis la barre de gauche (point 282, calque libre) ; `_frame.ty` sur un texte (point 286).
 
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 
