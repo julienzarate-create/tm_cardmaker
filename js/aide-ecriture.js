@@ -1091,7 +1091,7 @@ function vignetteCout(n) { var usd = vignettePrix() * n; return { usd: usd, eur:
 function fmtEur(v) { var x = Number(v) || 0; return (x < 0.1 ? x.toFixed(3) : x.toFixed(2)).replace('.', ',') + ' €'; }
 function fmtCoutVg(c) { return fmtUsd(c.usd) + ' (≈ ' + fmtEur(c.eur) + ')'; }
 // Le plafond de la clé (crédit épuisé, limite de dépense) arrête la série : inutile d'insister sur les suivantes.
-function estPlafond(e) { return !!(e && (e.plafond || /limite ou crédit|quota|billing|hard limit|insufficient/i.test(e.message || ''))); }
+function estPlafond(e) { return !!(e && !e.trop && (e.plafond || /limite ou crédit|plus de crédit|quota|billing|hard limit|insufficient/i.test(e.message || ''))); }
 // Crée des vignettes avec la clé OpenAI, une par style, réduites à 384 px (JPEG) et gardées dans ce navigateur.
 // liste = styles à (re)faire ; par défaut, les manquantes. onStep(fait, total, erreur, style).
 // opts.budgetEur = dépense maximale (par défaut le plafond de 2 €) : la série s'arrête avant de le dépasser.
@@ -1129,8 +1129,9 @@ function creerVignettes(onStep, liste, opts) {
         }).then(function () { done++; if (onStep) onStep(done, todo.length, null, st); }, function (e) {
           done++;
           if (e && e.refus) B.refusees.push({ id: st[2], nom: st[0], raison: e.message });
-          else if (e && e.stopSerie && !estPlafond(e)) stop = e.message;
-          else if (estPlafond(e)) stop = 'limite ou crédit de ta clé OpenAI atteint : change de clé ou relève ta limite de dépense, puis « Ne recréer que les manquantes »';
+          else if (e && e.stopSerie && !estPlafond(e) && !e.trop) stop = e.message;
+          else if (estPlafond(e)) stop = 'plus de crédit sur ta clé OpenAI, ou plafond de dépense atteint : change de clé ou relève ta limite de dépense, puis « Ne recréer que les manquantes »' + (e.brut ? ' (message d’origine : « ' + e.brut + ' », code ' + e.code + ')' : '');
+          else if (e && e.trop) stop = 'trop de demandes envoyées à OpenAI en peu de temps : attends une minute, puis « Ne recréer que les manquantes »';
           else B.echecs.push({ id: st[2], nom: st[0], raison: (e && e.message) || String(e) });
           if (onStep) onStep(done, todo.length, e, st);
         });
@@ -1630,11 +1631,12 @@ function drawOne0(key, prompt, size, opts) {
   }).then(function (r) {
     if (!r.res.ok) {
       var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
-      if (r.res.status === 401) m = 'clé OpenAI refusée';
+      if (r.res.status === 401) throw TMErreurApi.erreur('openai', 401, r.d);   // point 299
       else if (r.res.status === 404 || /model/i.test(m) && /not|exist|found/i.test(m)) m = 'modèle « ' + model + ' » inconnu (change-le dans ⚙️ Paramètres → Clés API)';
-      else if (r.res.status === 429 || /insufficient_quota|billing_hard_limit|billing/i.test(JSON.stringify(r.d))) { var pe = new Error('limite ou crédit OpenAI atteint'); pe.plafond = pe.stopSerie = true; throw pe; }
+      // Point 299 : 429 « plus de crédit / plafond » (série arrêtée) distinct de 429 « trop de demandes » (réessayer dans une minute).
+      else if (r.res.status === 429 || /insufficient_quota|billing_hard_limit|billing/i.test(JSON.stringify(r.d))) { var pe = TMErreurApi.erreur('openai', r.res.status, r.d); if (pe.trop) pe.stopSerie = true; throw pe; }
       else if (isSafetyMsg(m) || (r.d && r.d.error && isSafetyMsg(r.d.error.code))) { var se = new Error(SAFETY_FR); se.safety = true; throw se; }
-      else m = 'OpenAI a refusé la demande (erreur ' + r.res.status + ' : ' + m + ')';
+      else throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299
       throw new Error(m);
     }
     var d0 = (r.d.data || [])[0] || {};
@@ -1643,7 +1645,7 @@ function drawOne0(key, prompt, size, opts) {
     if (!u) throw new Error('réponse sans image');
     return opts && opts.transparent ? detourer(u) : u;
   }).catch(function (e) {
-    if (e && (e.safety || e.stopSerie)) throw e;
+    if (e && (e.safety || e.stopSerie || e.status)) throw e;   // point 299 : erreur d’API déjà en français, code gardé
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'connexion impossible à OpenAI';
     throw new Error(m);

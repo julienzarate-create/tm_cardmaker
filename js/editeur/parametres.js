@@ -479,8 +479,13 @@ function addBlock(th) {
   }
   if (blockDefaults[thisBlock.putUnder]) layer.params += " allpreset";
 
+  // Point 282 (18 décembre) : un encadré Minimum / Maximum GLISSÉ depuis la barre de gauche est un calque libre (déplaçable,
+  // redimensionnable, partout sur la carte : zone Effet d'une carte bleue…). Il ne remplace pas le prérequis du haut,
+  // qui reste le calque automatique verrouillé (cliqué). Champ facultatif _reqLibre (anciens RAW : absent = comme avant).
+  var reqLibre = thisBlock.putUnder === "requisites" && (thisBlock.src === "max_big" || thisBlock.src === "min_medium") && window.TMErgo && TMErgo.dropping;
+  if (reqLibre) { layer._reqLibre = true; layer.locked = false; layer.lockedRatio = false; layer.lockedHeight = true; }
   // Point 8 : Exclusivité pour les prérequis (un seul à la fois)
-  if (thisBlock.putUnder === "requisites") {
+  else if (thisBlock.putUnder === "requisites") {
     var layerDivs2 = document.getElementsByClassName("divRec");
     for (var ri = layerDivs2.length - 1; ri >= 0; ri--) {
       var rl = aLayers[layerDivs2[ri].id];
@@ -551,7 +556,10 @@ function addBlock(th) {
   }
 
   // Presets auto pour prérequis
-  if (thisBlock.putUnder === "requisites") {
+  if (thisBlock.putUnder === "requisites" && reqLibre) {
+    var lp = blockDefaults.requisites[thisBlock.src === "max_big" ? 0 : 1];
+    layer.width = lp.width; layer.height = lp.height; layer._appliedPreset = thisBlock.src === "max_big" ? "Max" : "Min";
+  } else if (thisBlock.putUnder === "requisites") {
     if (thisBlock.src === "max_big") {
       var mp = blockDefaults.requisites[0];
       layer.x = mp.x; layer.y = mp.y; layer.width = mp.width; layer.height = mp.height;

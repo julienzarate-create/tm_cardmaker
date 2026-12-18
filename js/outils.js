@@ -47,6 +47,40 @@ var TMClaude = {
   }
 };
 
+// ---------- Point 299 : messages d'erreur des API (OpenAI et Claude) ----------
+// Une phrase claire en français, puis le message exact d'origine et le code, pour pouvoir chercher la cause.
+// Un 429 n'a pas toujours la même cause : plus de crédit / plafond de dépense (inutile de réessayer) ou trop de demandes
+// en peu de temps (réessayer dans une minute). TMErreurApi.lire(fournisseur, status, données) → { texte, plafond, trop, code }.
+// TMErreurApi.erreur(...) → objet Error prêt à lancer (status, plafond, trop, stopSerie gardés dessus).
+var TMErreurApi = {
+  lire: function (fournisseur, status, d) {
+    var oai = fournisseur === 'openai', nom = oai ? 'OpenAI' : 'Claude (Anthropic)';
+    var er = (d && d.error) || {}, brut = String(er.message || (typeof d === 'string' ? d : '') || '').trim();
+    var code = [status, er.code || er.type || ''].filter(Boolean).join(' ');
+    var tout = JSON.stringify(d || {}), plafond = false, trop = false, fr;
+    if (/insufficient_quota|billing_hard_limit|billing|exceeded your current quota|credit balance|spend(ing)? limit|hard limit/i.test(tout)) {
+      plafond = true;
+      fr = oai ? 'Plus de crédit sur ta clé OpenAI, ou plafond de dépense atteint : recharge ton compte ou relève ta limite sur le site d’OpenAI.'
+        : 'Plus de crédit sur ta clé Claude, ou plafond de dépense atteint : recharge ton compte sur le site d’Anthropic.';
+    } else if (status === 429) {
+      trop = true;
+      fr = 'Trop de demandes envoyées à ' + nom + ' en peu de temps : réessaie dans une minute.';
+    } else if (status === 401) fr = 'Clé ' + (oai ? 'OpenAI' : 'Claude') + ' refusée : vérifie-la dans ⚙️ Paramètres → Clés API.';
+    else if (status === 403) fr = 'Accès refusé par ' + nom + ' (droits de la clé ou du compte).';
+    else if (status === 529 || status === 503 || status === 502) fr = nom + ' est surchargé : réessaie dans un instant.';
+    else if (status >= 500) fr = nom + ' a eu un problème de son côté : réessaie dans un instant.';
+    else fr = nom + ' a refusé la demande.';
+    var texte = fr + (brut ? ' Message d’origine : « ' + brut + ' »' : '') + ' (code ' + (code || '?') + ').';
+    return { texte: texte, phrase: fr, brut: brut, plafond: plafond, trop: trop, code: code };
+  },
+  erreur: function (fournisseur, status, d) {
+    var x = TMErreurApi.lire(fournisseur, status, d), e = new Error(x.texte);
+    e.status = status; e.plafond = x.plafond; e.trop = x.trop; e.code = x.code; e.brut = x.brut;
+    if (x.plafond) e.stopSerie = true;
+    return e;
+  }
+};
+
 // ---------- Dépenses d'API (session 5, points 162 et 164) ----------
 // Chaque appel payant (Claude ou OpenAI) est noté ici avec son coût ESTIMÉ (jetons utilisés × prix connus, ou prix d'une image).
 // Le montant réel facturé reste celui des sites d'Anthropic et d'OpenAI. Gardé dans ce navigateur.

@@ -100,7 +100,7 @@ E.afterAddBlock = function (id, layer, b) {
     if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
   }
   // Prérequis : clic sur une icône juste après avoir choisi un prérequis (ou une de ses icônes), ou mode « Prérequis » du panneau.
-  if (canReq(layer) && vertical() && !E.dropping && (clickMode(b.putUnder) === "req" || (zn && zn.k === "req") || (prevSel && (prevSel._inReq || (cat(prevSel) === "requisites" && src(prevSel) !== "normal") || prevSel.role === "req")))) {
+  if (canReq(layer) && vertical() && !E.dropping && (clickMode(b.putUnder) === "req" || (zn && zn.k === "req") || (prevSel && (prevSel._inReq || (cat(prevSel) === "requisites" && src(prevSel) !== "normal" && !prevSel._reqLibre) || prevSel.role === "req")))) {
     if (!reqBoxLayer()) { E.quiet = true; addBlock(idxOf("requisites", "min_medium")); E.quiet = false; E.afterAddBlockCore(lastLayerIdCore(), L(lastLayerIdCore()), blockList[idxOf("requisites", "min_medium")]); }
     if (canSmart(layer)) ensureSm(layer);
     putInReq(id); E.refreshTexts(); fixDescription(); return;
@@ -159,6 +159,7 @@ E.afterAddBlockCore = function (id, layer, b) {
   var c = b.putUnder;
   // Point 95 : le dégradé perso se pose verrouillé (cadenas), calé sur la fenêtre de l'illustration.
   if (b.caGradient) { fitGradient(layer); layer.locked = true; var gdv = $(id), glk = gdv ? gdv.querySelector(".layer-lock") : null; if (glk) { glk.innerText = "🔒"; glk.title = "Déverrouiller"; } orderGradients(); return; }
+  if (c === "requisites" && layer._reqLibre) return;   // point 282 : encadré libre, posé là où on le lâche
   if (c === "requisites" && vertical() && (b.src === "max_big" || b.src === "min_medium")) {
     arrangeReq(); return;
   }
@@ -211,6 +212,7 @@ function clearReq() {
 E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
   if (cat(layer) === "icons_extensions") return;   // points 96-98 : une icône d'extension lâchée reste là où on la lâche
+  if (layer._reqLibre) return;   // point 282 : encadré Minimum / Maximum libre, il reste là où on le lâche
   if (!vertical() && hzFam() && E.hzAfterDrop(id, layer, x, y)) return;
   // Point 22 (13 décembre) : une icône déposée n'importe où (zone d'image comprise) garde les proportions de son image :
   // les 6 bords d'une tuile hexagonale restent égaux (avant, sur la zone d'image, la tuile restait carrée, donc écrasée).
@@ -380,7 +382,7 @@ function settleIcon(id) {
   // Rangée d'action / d'effet (flèche ou deux-points à la même hauteur) : gérée par la mise en page des rangées.
   if (ids().some(function (aid) { var a = L(aid); if (!a || a.type !== "block" || cat(a) !== "misc" || !/^(arrow|colon)$/.test(src(a))) return false; var ay = a.y + a.height / 2; return ay >= r0.y - 10 && ay <= r0.y + r0.h + 10; })) return false;   // bandeau des prérequis / zone PV et ambiance : placement libre
   var pre = l.type === "production" ? preW(l) : 0;
-  var obs = iconObstacles(l).map(rectOf).filter(Boolean);
+  var obs = iconObstacles(l).map(rectOf).filter(Boolean).concat(edgeRects(0));   // point 291 : logos d'extension du bord
   function ok(x, y) {
     if (x - pre < z.x0 || x + r0.w > z.x1 || y < z.y0 || y + r0.h > z.y1) return false;
     var rr = { x: x - pre, y: y, w: r0.w + pre, h: r0.h };
@@ -475,10 +477,12 @@ E.onSelect = function (id, layer) {
   // Point 23 (13 décembre) : alignement en trois boutons, juste à côté du réglage auto (avant : menu déroulant en bas du panneau).
   function alignBtns() {
     var grp = document.createElement("div"); grp.className = "align-btns"; grp.style.cssText = "display:flex;gap:4px;";
+    // Point 287 : icônes d'alignement façon Word (traits alignés), les mêmes que dans la rangée « Mise en forme ».
     [["left", "⯇", "Aligner à gauche"], ["center", "≡", "Centrer"], ["right", "⯈", "Aligner à droite"]].forEach(function (a) {
       var x = document.createElement("button"); x.type = "button";
       x.className = "btn " + ((layer.justify || "center") === a[0] ? "btn-p" : "btn-g"); x.dataset.align = a[0];
-      x.innerText = a[1]; x.title = a[2]; x.style.cssText = "min-width:34px;padding:4px 8px;font-size:15px;";
+      if (typeof SVG_ALIGN !== "undefined" && SVG_ALIGN[a[0]]) x.innerHTML = SVG_ALIGN[a[0]]; else x.innerText = a[1];
+      x.title = a[2]; x.style.cssText = "min-width:34px;padding:4px 8px;font-size:15px;display:inline-flex;align-items:center;justify-content:center;";
       x.onclick = function (ev) {
         ev.stopPropagation();
         var sel = $("inputjustify"); if (sel) { sel.value = a[0]; updateValue(sel); } else { layer.justify = a[0]; drawProject(); saveToHistory(); }
@@ -535,7 +539,7 @@ E.onSelect = function (id, layer) {
   if (role !== "description" && role !== "flavor" && role !== "req") { div.appendChild(alignBtns()); put(); return; }
   var b = document.createElement("button");
   b.className = "btn btn-p"; b.style.flex = "1";
-  b.innerText = "✨ Réglage auto";
+  b.innerText = "✨ Écriture auto";   // point 288 : ancien nom « Réglage auto »
   b.title = role === "description" ? "Place la description dans l’espace libre, sans toucher les icônes ni la pastille PV"
     : role === "flavor" ? "Recentre le texte d’ambiance et sa ligne (décalés à gauche s’il y a des PV)" : "Range le texte et les icônes dans la case du prérequis";
   b.onclick = function (ev) {

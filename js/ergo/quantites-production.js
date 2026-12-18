@@ -136,7 +136,9 @@ function drawSign(ctx, s, x, cy, w) {
   if (s === "+") ctx.fillRect(x + w / 2 - t / 2, cy - w / 2, t, w);
   ctx.restore();
 }
-function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : String(Math.max(1, sm.n | 0)); }
+// Point 289 : dans une boîte de production posée dans la pastille PV (« 1 / N [production de M€] »), ◀ n ▶ ne règle que le
+// N écrit à gauche de la boîte : la pièce reste à 1 (une unité de production).
+function mcLabel(l) { var sm = l._sm || {}; return sm.x ? sm.x : l._vpOne ? "1" : String(Math.max(1, sm.n | 0)); }
 // Petits symboles posés sur une icône : en haut à droite (badge, carte bleue…), coût minimal en haut à gauche.
 // Session 2, point 59 : place officielle du symbole (jeu en ligne, cards_v2.less .card-icon : 20×20 px, right −9 px,
 // top −8 px) : tuile de 40 px -> taille 0,5 L, gauche 0,725 L, haut −0,2 L ; carte de 30 px -> 0,67 L, 0,63 L, −0,27 L.
@@ -1228,7 +1230,7 @@ E.updateStepper = function () {
     if (canSmart(l) && k !== "one" && !trFixed) {
       btn("◀", gpReq || vpReq || k === "gen" ? "Baisser la valeur" : k === "mc" ? "Une de moins (sous 1 : valeur X)" : "Une de moins (à 0, l’icône disparaît)", function () { E.changeN(id, -1); });
       var lab = document.createElement("span"); lab.className = "sm-n";
-      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
+      lab.textContent = k === "gen" ? (genValue(l) ? (l._inReq ? "Gen " : "") + genValue(l) : "chaque") : gpReq ? gpLabel(l) : vpReq ? vpLabel(l) + " PV" : k === "mc" && !l._vpOne ? mcLabel(l) : (l._sm && l._sm.x && !l._inReq) ? l._sm.x.replace("-", "−") : String((l._sm && l._sm.n) || 1);
       el.appendChild(lab);
       btn("▶", gpReq || vpReq ? "Monter la valeur" : "Une de plus", function () { E.changeN(id, 1); });
       // Valeurs en lettres du M€ (point 32)

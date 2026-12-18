@@ -828,10 +828,9 @@
   function lire(r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); }
   function erreurOai(r) {
     var m = (r.d && r.d.error && r.d.error.message) || ('erreur ' + r.res.status);
-    if (r.res.status === 401) m = 'clé OpenAI refusée'; else if (r.res.status === 429) m = 'limite ou crédit OpenAI atteint';
-    else if (A().isSafetyMsg && A().isSafetyMsg(m)) m = A().SAFETY_FR;   // point 121 : message en français
-    else m = 'OpenAI a refusé la demande (erreur ' + r.res.status + ' : ' + m + ')';
-    var e = new Error(m); e.status = r.res.status; return e;
+    // Point 299 : phrase claire + message d'origine + code ; 429 « plus de crédit » distinct de 429 « trop de demandes ».
+    if (r.res.status !== 401 && r.res.status !== 429 && A().isSafetyMsg && A().isSafetyMsg(m)) { var se = new Error(A().SAFETY_FR); se.status = r.res.status; return se; }   // point 121
+    return TMErreurApi.erreur('openai', r.res.status, r.d);
   }
   // opt.image / opt.mask (point 142) : image et masque préparés (zones transparentes du masque = à redessiner).
   function editer(key, it, consigneRet, opt) {

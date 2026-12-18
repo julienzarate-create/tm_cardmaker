@@ -105,6 +105,8 @@ function relayoutAuto() {
     var sp = span(rw.y, rw.h), y = rw.y;
     var x = HMo.align === "left" ? sp[0] + 6 : HMo.align === "right" ? Math.round(sp[1] - rw.w - 6) : Math.round((sp[0] + sp[1]) / 2 - rw.w / 2);
     if (hOff) x += hOff.dx;
+    // Point 291 : la rangée ne touche jamais un logo d'extension posé sur le bord gauche.
+    var ex = edgeMinX(y, rw.h); if (x < ex) x = Math.round(ex);
     rw.ids.forEach(function (id, k) {
       var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
       if (k) x += gapBetween(L(rw.ids[k - 1]), l);
@@ -254,7 +256,7 @@ function vpSentence() {
   else if (c === "tags") ph = (n > 1 ? "par groupe de " + n + " badges " : "par badge ") + tagName(s) + " " + own;
   else if (c === "tiles") {
     var one = tileWord(s, 1);
-    ph = (n > 1 ? "par groupe de " + n + " " + tilePlural(l) : "par " + one) + " " + own;
+    ph = (n > 1 ? "par groupe de " + n + " " + tilePlural(l) : "par " + one) + " " + (red ? "en jeu" : s === "ocean" ? "en jeu" : "que vous possédez");   // point 293
   } else if (c === "globalparameters") ph = n > 1 ? "par groupe de " + n + " " + motRes(s)[1] : "par " + motRes(s)[0];
   else if (s === "chairman") ph = "si vous êtes Président";
   else if (c === "parties") ph = (n > 1 ? "par groupe de " + n + " délégués" : "par délégué") + " que vous avez dans le parti " + (PARTY_FR[s] || s);

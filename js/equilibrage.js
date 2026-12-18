@@ -42,13 +42,15 @@ var TAG_DEFAULT = { science: [5, 'badge Science'], jovian: [2, 'badge Jovien'], 
 // - Pistes (température, océans, oxygène, Vénus, NT, cités, colonies) : coefficient × avancement du prérequis sur sa piste
 //   (0 % = début de partie, 100 % = fin). Coefficients mesurés sur les cartes officielles (partie hors PV).
 // - Badges : selon le nombre de cartes à jouer pour les avoir (nombre demandé ÷ part des cartes qui portent ce badge).
-// - Parti au pouvoir, prérequis maximum, autre : pourcentage fixe.
+// - Prérequis maximum, autre : pourcentage fixe.
+// - Point 294 (Julien, 18 décembre 2026) : parti au pouvoir = MONTANT FIXE en M€ (4 M€, la médiane des cartes officielles
+//   Turmoil et Prélude 2 mesurées : 2 à 5 M€), jamais plus de 5 M€ (le prix d'un délégué). Avant : 31 % de la valeur.
 var REQ_DEFAULT = { none: [0, 'aucun'],
   temperature_min: [0.66, 'température minimum : coefficient'], ocean_min: [0.80, 'océans minimum : coefficient'],
   oxygen_min: [0.50, 'oxygène minimum : coefficient'], venus_min: [0.40, 'Vénus minimum : coefficient'],
   tr_min: [0.66, 'NT minimum : coefficient'], cities_own_min: [0.66, 'tes cités : coefficient'], cities_all_min: [0.66, 'cités en jeu : coefficient'],
   colonies_own_min: [0.66, 'tes colonies : coefficient'], colonies_all_min: [0.66, 'colonies en jeu : coefficient'],
-  tag_min: [0, 'badges minimum'], party: [0.31, 'parti Turmoil au pouvoir (fixe)'], other_min: [0.20, 'autre prérequis minimum (fixe)'],
+  tag_min: [0, 'badges minimum'], party: [4, 'parti Turmoil au pouvoir : montant fixe (M€)'], other_min: [0.20, 'autre prérequis minimum (fixe)'],
   // Point 141 : Diversity Support (9 types, coût 1 + 3 pour 1 NT) = 60 % ; en dégradé selon le nombre de types demandés.
   types_min: [0.60, 'types de ressources différents : décote à 9 types (en dégradé)'],
   max: [0.20, 'prérequis maximum, à jouer tôt (fixe)'] };
@@ -106,8 +108,12 @@ function reqReduction(q) {
     // Session 6, point 196 : on montre la part des cartes qui portent ce badge (en %), pas le nombre de cartes à jouer.
     return { rate: rate, detail: plural(n, 'badge') + ' ' + (TAG_FR[q.tag] || '') + ' : environ ' + Math.round(share * 100) + ' % des cartes ont ce badge (1 sur ' + Math.max(1, Math.round(1 / share)) + ')' + (rate >= TAGREQ.cap[0] ? ' (décote maximum)' : '') };
   }
+  if (k === 'party') { var fx = Math.max(0, Math.min(PARTY_CAP, REQ.party[0])); return { rate: 0, fixed: fx, detail: 'montant fixe : ' + fr(fx) + ' M€ (un délégué coûte ' + PARTY_CAP + ' M€ au plus)' }; }
   return { rate: REQ[k][0], detail: 'réduction fixe' };
 }
+var PARTY_CAP = 5;
+// Point 294 : part fixe (M€) d'une décote de prérequis, jamais plus que la valeur sur laquelle elle s'applique.
+function reqFixed(rq, base) { return rq && rq.fixed ? Math.max(0, Math.min(rq.fixed, base)) : 0; }
 // Session 5, point 173 : prérequis plus durs que toutes les cartes officielles (extensions en boîte).
 var REQ_LIMITS = {
   tag: { science: [7, 'Technologie Anti-Gravité'], earth: [4, 'Nation partenaire'], power: [3, 'Bouclier Magnétique'], venus: [3, 'Envoyés de Vénus'], jovian: [2, 'Essaim de Météorites'] },
@@ -241,7 +247,7 @@ function buildSystemPrompt() {
     'CALCUL QUE FERA LE SITE (pour que tes propositions soient cohérentes)',
     '- Carte verte ou rouge : coût conseillé = (PV + reste de la valeur × (1 - réduction du prérequis)) × (1 - réduction grosse carte) - 3 (achat de la carte), arrondi à la fin. La réduction du prérequis ne s’applique pas aux PV.',
     '  Réduction des grosses cartes : ' + pct(BIG.b10[0]) + ' de 10 à 19 M€, ' + pct(BIG.b20[0]) + ' de 20 à 29 M€, ' + pct(BIG.b30[0]) + ' à 30 M€ et plus.',
-    '  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : ' + pct(REQ.temperature_min[0]) + ' × avancement entre -30 °C et +8 °C ; océans : ' + pct(REQ.ocean_min[0]) + ' × avancement de 0 à 9). Badges : ' + pct(TAGREQ.base[0]) + ' + ' + pct(TAGREQ.perCard[0]) + ' par carte à jouer pour les avoir (nombre demandé ÷ part des cartes qui portent ce badge), au plus ' + pct(TAGREQ.cap[0]) + '. Maximum : ' + pct(REQ.max[0]) + '.',
+    '  Réduction du prérequis : coefficient × avancement du prérequis sur sa piste (ex. température : ' + pct(REQ.temperature_min[0]) + ' × avancement entre -30 °C et +8 °C ; océans : ' + pct(REQ.ocean_min[0]) + ' × avancement de 0 à 9). Badges : ' + pct(TAGREQ.base[0]) + ' + ' + pct(TAGREQ.perCard[0]) + ' par carte à jouer pour les avoir (nombre demandé ÷ part des cartes qui portent ce badge), au plus ' + pct(TAGREQ.cap[0]) + '. Maximum : ' + pct(REQ.max[0]) + '. Parti au pouvoir (Turmoil) : montant fixe de ' + fr(REQ.party[0]) + ' M€ (jamais plus de ' + PARTY_CAP + ' M€, le prix d’un délégué), pas un pourcentage.',
     '- Carte bleue avec action ou effet : « rentable au bout de X utilisations » = (coût + 3 - valeur immédiate) ÷ gain par utilisation. Cible : ' + tMid + ' utilisations sans prérequis, ' + fr(TARGET.usesReq[0]) + ' avec un prérequis (la décote du prérequis ne touche que la partie immédiate hors PV, jamais l’action). Les cartes officielles sont rentables entre 2 et 6 utilisations. Référence officielle : Pompage de l’Aquifère (coût 18, 8 M€ → 1 tuile Océan) = 4 utilisations.',
     '- Prélude : valeur totale visée ' + fr(TARGET.prelude[0]) + ' M€ (Préludes officiels entre ' + PRELUDE_MIN + ' et ' + PRELUDE_MAX + ' M€ ; en dehors, le Prélude est beaucoup trop faible ou trop fort). Sur un Prélude, 1 PV vaut ' + fr(PRELUDE_VP) + ' M€, y compris la part PV d’un NT ou d’un cran de paramètre global (NT ou cran : ' + fr(B.tr[0] - B.vp[0] + PRELUDE_VP) + ' M€). Effet ou action d’un Prélude : gain × ' + 8 + ' utilisations.',
     '- Corporation : tout compris (M€ de départ, ressources, productions, badges, effet ou action = gain × ' + 8 + ' utilisations) ≈ ' + fr(TARGET.corporation[0]) + ' M€.',
@@ -689,19 +695,25 @@ function compute(r, usesOverride, countOverride, adjOverride) {
     uses = finite(usesOverride) !== null ? usesOverride : tMid;
     c.uses = uses; c.usesTest = uses !== tMid; c.usesDef = tMid;
     // La décote du prérequis ne touche que la partie immédiate hors PV, jamais l'action (sinon elle compte deux fois).
-    var red = (val - vpNet) * rq.rate, valNow = val - red;
+    var red = (val - vpNet) * rq.rate + reqFixed(rq, Math.max(0, val - vpNet + eng.gain * tMid)), valNow = val - red;
     c.redReq = red;
-    function valueAt(u) { return valNow + g * Math.max(0, u); }
+    // Point 285 (18 décembre) : la décote « grosses cartes » (0 / 5 / 10 / 12 %) manquait sur les cartes bleues à action.
+    // Elle s'applique aussi ici, à toute la valeur (partie immédiate + action), selon le coût imprimé (ou, sans coût lu,
+    // selon le coût conseillé au nombre d'utilisations visé).
+    var bigB = printed !== null ? bigDiscount(printed) : bigDiscount(Math.round(valNow + g * tMid) - 3);
+    if (printed === null && bigB && bigDiscount(Math.round((valNow + g * tMid) * (1 - bigB)) - 3) < bigB) bigB = bigDiscount(Math.round((valNow + g * tMid) * (1 - bigB)) - 3);
+    function valueAt(u) { return (valNow + g * Math.max(0, u)) * (1 - bigB); }
     c.valueAt = valueAt;
     // Session 7, point 231 : valeur, écart, jauge et verdict suivent le nombre d'utilisations choisi (4 par défaut, « ↺ 4 »).
     c.value = valueAt(uses); c.valueRaw = val + g * uses; c.gainUses = g * uses;
+    c.big = bigB; c.redBig = (valNow + g * Math.max(0, uses)) * bigB;
     c.cost = Math.max(0, Math.round(c.value - 3));
     if (withReq) c.reqCost = { value0: val + g * uses, vp: vpNet, rate: rq.rate, eur: red, value1: c.value, cost: c.cost, extra: 'décote sur la partie immédiate seulement, action comptée ' + uses + ' fois' };
-    c.gainNeeded = Math.max(0, ((printed !== null ? printed + 3 : 0) - valNow) / tMid);
+    c.gainNeeded = Math.max(0, ((printed !== null ? printed + 3 : 0) / (1 - bigB) - valNow) / tMid);
     if (printed !== null) {
       var price = printed + 3;
       c.price = price;
-      c.x = Math.max(0, Math.ceil(Math.max(0, price - valNow) / g));
+      c.x = Math.max(0, Math.ceil(Math.max(0, price / (1 - bigB) - valNow) / g - 1e-9));
       c.ecart = Math.round(c.value - price);
       c.verdict = ecartVerdict(c.ecart);
       c.headline = 'Avec ' + plural(uses, 'utilisation') + ' : valeur ' + Math.round(c.value) + ' M€ · prix réel ' + price + ' M€ · écart ' + fmtSigned(c.ecart) + ' M€. Rentable au bout de ' + plural(c.x, 'utilisation') + '.';
@@ -720,10 +732,10 @@ function compute(r, usesOverride, countOverride, adjOverride) {
   // Carte verte, rouge, ou bleue sans action chiffrable.
   // Valeur ajustée = (PV + reste × (1 - réduction du prérequis)) × (1 - réduction grosse carte).
   function adjusted(v) {
-    var nonVp = v - vpNet, afterReq = vpNet + nonVp * (1 - rq.rate);
+    var fxR = reqFixed(rq, Math.max(0, v - vpNet)), nonVp = v - vpNet, afterReq = vpNet + nonVp * (1 - rq.rate) - fxR;
     var b = bigDiscount(afterReq - 3), a = afterReq * (1 - b);
     if (bigDiscount(a - 3) < b) { b = bigDiscount(a - 3); a = afterReq * (1 - b); }
-    return { afterReq: afterReq, big: b, adj: a, redReq: nonVp * rq.rate, redBig: afterReq * b };
+    return { afterReq: afterReq, big: b, adj: a, redReq: nonVp * rq.rate + fxR, redBig: afterReq * b };
   }
   var A = adjusted(val);
   c.big = A.big; c.redReq = A.redReq; c.redBig = A.redBig; c.adjusted = A.adj;
@@ -1012,12 +1024,12 @@ function panelHtml(r, c, opt) {
   if (opt.x != null && !lineX) h.push(stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X.</span>'));
   // Réductions (point 148 : % et M€).
   var reds = [];
-  if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.rate, c.redReq, c.req.detail]);
+  if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.fixed ? null : c.req.rate, c.redReq, c.req.detail]);
   // Session 6, point 197 : petite ligne grise avec la fourchette de coût du palier appliqué.
   if (c.redBig) reds.push(['Grosse carte', c.big, c.redBig, bigTierLabel(c.big)]);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
-    reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + Math.round(x[1] * 100) + ' % → −' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });
+    reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + (x[1] === null ? 'fixe → ' : Math.round(x[1] * 100) + ' % → ') + '−' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });
     if (c.vp && c.redReq) h.push('<div class="eqp-d">Les PV ne subissent pas la décote du prérequis.</div>');
   }
   if (c.usesWarn) h.push('<div class="eqp-note w">' + esc(c.usesWarn) + '</div>');
@@ -1218,7 +1230,8 @@ function renderBareme() {
     h.push('<div class="eq-lab" style="margin-top:8px">' + esc(g[1]) + '</div><div class="eq-bar-grid">');
     Object.keys(tbl).forEach(function (k) {
       if (g[0] === 'REQ' && (k === 'none' || k === 'tag_min')) return;
-      h.push('<label class="eq-locked"><span>' + esc(tbl[k][1]) + '</span><input type="number" disabled value="' + Math.round(tbl[k][0] * mul * 1000) / 1000 + '"></label>');
+      var mk = g[0] === 'REQ' && k === 'party' ? 1 : mul;   // point 294 : le parti au pouvoir est en M€, pas en %
+      h.push('<label class="eq-locked"><span>' + esc(tbl[k][1]) + '</span><input type="number" disabled value="' + Math.round(tbl[k][0] * mk * 1000) / 1000 + '"></label>');
     });
     h.push('</div>');
   });

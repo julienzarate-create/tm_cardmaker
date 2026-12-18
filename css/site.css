@@ -383,6 +383,9 @@ input[type=checkbox].pc { accent-color: var(--rust); width: 14px; height: 14px; 
   display: flex; align-items: center; justify-content: center;
 }
 .overlay.hidden { display: none; }
+/* Point 283 : les fenêtres du site (confirmer, alerte, demander) passent devant toutes les grandes fenêtres (« Mes cartes »,
+   import, équilibrage… sont à 1100) : avant, la confirmation de suppression s'ouvrait derrière et rien ne semblait se passer. */
+.overlay.tm-dialogue { z-index: 3000; }
 .modal {
   background: var(--navy); border: 1px solid var(--rust); border-radius: 10px;
   padding: 28px 34px; box-shadow: 0 8px 48px rgba(0,0,0,0.8); min-width: 290px;

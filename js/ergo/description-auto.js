@@ -11,6 +11,13 @@ var RES_FEM = Catalogue.table("fem", ["resources"]);            // mots féminin
 var TAG_FR = Catalogue.table("mot", ["tags"]);                  // { building: "Construction", … }
 var TILE_FR = Catalogue.table("mot", ["tiles"]);                // { city: "Cité", … }
 var PARTY_FR = Catalogue.table("mot", ["parties"]);             // { reds: "Rouges", … }
+// Point 295 : « les Scientifiques gouvernent », « l’Unité gouverne », « Priorité Mars gouverne ».
+function partiGouverne(s) {
+  var nm = PARTY_FR[s] || cap(s);
+  if (s === "unity") return "l’Unité gouverne";
+  if (s === "mars_first" || s === "spome") return nm + " gouverne";
+  return "les " + nm + " gouvernent";
+}
 // Audit F12-F22 (15 décembre) : jamais de nom interne anglais (oxygen, ocean, chairman…) dans une description.
 // motRes(s) = [singulier, pluriel] ; prodDe(s) = « d’acier », « d’oxygène »… (production de …).
 var FR_NOM = Catalogue.table("fr", ["resources", "misc", "globalparameters", "tiles"]);
@@ -400,7 +407,9 @@ function reqSentence() {
     }
     // Pastille « Gen N » (point 126).
     if (s === "generation") { extra.push("Nécessite que la partie soit à la génération " + genValue(l) + " ou " + (isMax ? "moins" : "plus")); return; }
-    if (c === "parties") { extra.push("Le parti " + (PARTY_FR[s] || cap(s)) + " doit être au pouvoir"); return; }
+    // Point 295 : tournure des cartes françaises (« Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués
+    // dans ce parti. »), avec l'accord du parti (l'Unité / Priorité Mars gouverne).
+    if (c === "parties") { extra.push("Nécessite que " + partiGouverne(s) + " ou que vous ayez 2 délégués dans ce parti"); return; }
     if (s === "chairman") { extra.push("Vous devez être Président"); return; }
     // Session 7, point 228 : maximum d'une chose qui se compte = « Nécessite N X ou moins » (comme les Océans).
     if (isMax && (s === "party_leader" || s === "delegate")) { extra.push("Nécessite " + n + " " + (s === "delegate" ? (n > 1 ? "délégués" : "délégué") : (n > 1 ? "chefs de parti" : "chef de parti")) + " ou moins"); return; }
@@ -980,18 +989,19 @@ function perPhrase(per) {
   // Les Océans n'appartiennent à personne : ils se comptent toujours « en jeu ».
   if (s0 === "ocean") return k > 1 ? " pour chaque groupe de " + k + " tuiles Océan en jeu" : " pour chaque tuile Océan en jeu";
   // « / tuile vide » : Hermetic Order of Mars ; « / tuile ? » : chacune de vos tuiles (points 61 et 64).
-  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles en votre possession" : " pour chaque tuile en votre possession";
+  // Point 293 : une tuile sans cadre rouge = « que vous possédez » ; « en jeu » seulement avec le cadre rouge (autre joueur).
+  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles que vous possédez" : " pour chaque tuile que vous possédez";
   if (s0 === "empty") return red ? " pour chaque ZONE VIDE ADJACENTE À UNE TUILE" : " pour chaque ZONE VIDE ADJACENTE À VOS TUILES";
-  if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "en votre possession") : " pour chaque tuile " + (red ? "en jeu" : "en votre possession");
+  if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "que vous possédez") : " pour chaque tuile " + (red ? "en jeu" : "que vous possédez");
   var one = tileWord(s0, 1);
   var many = tilePlural(t0);
-  // Point 211 : « pour chaque tuile X en jeu » (une colonie reste « en votre possession », sauf fond rouge).
-  var owner = red || one !== "colonie" ? "en jeu" : "en votre possession";
+  // Point 293 (remplace le point 211) : « que vous possédez » sans cadre rouge, « en jeu » avec le cadre rouge (autre joueur).
+  var owner = red ? "en jeu" : "que vous possédez";
   return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
 }
 // Session 6, point 213 : deux productions « par … » de la même ressource et du même propriétaire se disent en une phrase :
 // « Augmentez votre production de M€ de 1 pour chaque badge Espace et de 1 pour chaque badge Microbe en votre possession. »
-var PER_RX = /^(Augmentez|Diminuez) (votre production .+?) de (\d+|X) ((?:pour chaque|par groupe de) .+?) (en votre possession|en jeu|que vous avez|dans votre main)$/;
+var PER_RX = /^(Augmentez|Diminuez) (votre production .+?) de (\d+|X) ((?:pour chaque|par groupe de) .+?) (en votre possession|en jeu|que vous avez|que vous possédez|dans votre main)$/;
 function mergePerSentences(text) {
   var ss = text.replace(/\.$/, "").split(/\. (?=[A-ZÉÈÀ(«])/), out = [];
   ss.forEach(function (s0) {

@@ -456,14 +456,8 @@ function callClaude(key, model, imageB64, signal) {
         : 'Lis cette carte et renvoie son inventaire, uniquement en JSON conforme à ce schéma : ' + JSON.stringify(importSchema()) }
     ]; } });
 }
-function apiErrorMessage(res, data) {
-  var msg = (data && data.error && data.error.message) || '';
-  if (res.status === 401) return 'Clé API refusée. Vérifie-la dans les réglages de l’import.';
-  if (res.status === 403) return 'Accès refusé par l’API (403). ' + msg;
-  if (res.status === 429) return 'Trop de requêtes ou crédit épuisé (429). ' + msg;
-  if (res.status === 529 || res.status === 503) return 'Le service est surchargé, réessaie dans un instant.';
-  return 'Erreur de l’API (' + res.status + '). ' + msg;
-}
+// Point 299 : phrase claire + message d'origine + code (outils.js, TMErreurApi) ; 429 « plus de crédit » ≠ « trop de demandes ».
+function apiErrorMessage(res, data) { return TMErreurApi.lire('claude', res.status, data).texte; }
 function analyze() {
   var key = ($('imp-key').value || '').trim();
   if (!key) { status('Ajoute ta clé API Anthropic dans les réglages ci-dessus.', true); showStep('pick'); $('imp-settings').open = true; return; }

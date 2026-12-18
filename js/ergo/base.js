@@ -11,7 +11,7 @@ E.quiet = false;      // vrai pendant l'import d'une carte (qui fait sa propre m
 E.dropping = false;   // vrai pendant un glisser-déposer depuis la barre latérale
 // Session 2, point 73 : bouton « 🧲 Aimant ». Coupé, plus RIEN n'est automatique (placement, aimantation, tailles, boîtes,
 // prérequis, PV, textes écrits tout seuls, astérisques d'office, réarrangement au changement de modèle) : seuls les
-// boutons cliqués exprès agissent (Harmoniser, ◀ ▶, − / +, « Réglage auto », la barre sous une icône).
+// boutons cliqués exprès agissent (Harmoniser, ◀ ▶, − / +, « Écriture auto », la barre sous une icône).
 // Le réglage est gardé avec le projet (calque de fond, comme la version d'Harmoniser).
 E._explicit = 0;
 function magnetOff() { var b = aLayers.dragdropdiv0; return !!(b && b._magOff) && !E._explicit; }
@@ -122,11 +122,17 @@ E.textBounds = function (layer) {
 };
 // Encadré d'un texte (session 2, point 1) : la zone d'écriture (largeur de retour à la ligne × hauteur choisie).
 // Sans encadré réglé à la main, c'est la largeur de retour à la ligne et la hauteur du texte.
-E.frameRect = function (layer) {
+// Point 286 : « exact » = sans arrondi. Le recalcul du cadre (alignement, « Écriture auto ») part de la position exacte :
+// avec l'arrondi, le cadre glissait d'un pixel à chaque clic.
+E.frameRect = function (layer, exact) {
   var tb = E.textBounds(layer), w = Number(layer.width) || tb.w, x = layer.x;
   if (layer.justify === "center") x = layer.x - w / 2; else if (layer.justify === "right") x = layer.x - w;
   var h = layer._frame && layer._frame.h ? layer._frame.h : tb.h, dy = layer._frame && layer._frame.dy ? layer._frame.dy : 0;
-  return { x: Math.round(x), y: Math.round(tb.y + dy), w: Math.round(w), h: Math.round(h) };
+  // Point 286 : haut du cadre repéré par rapport à la ligne de base du texte (_frame.ty, champ facultatif) : il ne dépend plus
+  // de la mesure du texte, qui variait d'un quart de pixel d'un calcul à l'autre (le cadre montait à chaque clic).
+  var y = layer._frame && isFinite(Number(layer._frame.ty)) && layer._frame.ty !== undefined ? Number(layer.y) + Number(layer._frame.ty) : tb.y + dy;
+  if (exact) return { x: x, y: y, w: w, h: h };
+  return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
 };
 // Poignées sur les textes « longs » : description, textes d'action et d'effet, texte d'ambiance, textes libres en Pagella.
 E.textHasHandles = function (layer) {
@@ -189,7 +195,7 @@ function roles() {
     if (l.type === "line") { if (!r.line) r.line = id; return; }
     if (cat(l) === "misc" && src(l) === "arrow" && !r.arrow) r.arrow = id;
     if (cat(l) === "misc" && src(l) === "colon" && !r.colon) r.colon = id;
-    if (cat(l) === "requisites" && (src(l) === "max_big" || src(l) === "min_medium")) r.reqBox = id;
+    if (cat(l) === "requisites" && (src(l) === "max_big" || src(l) === "min_medium") && !l._reqLibre) r.reqBox = id;   // point 282 : encadré libre exclu
     if (isFrame(l)) r.frame = id;
     var g = guessRole(l);
     if (g && !r[g]) r[g] = id;
@@ -326,6 +332,21 @@ function bodyZone() {
   var ln = r.line ? L(r.line) : null, fl = r.flavor ? L(r.flavor) : null;
   var lim = ln ? ln.y - 12 : fl ? E.textBounds(fl).y - 10 : 1040;
   return { top: bt + 12, topCenter: bt + 42, bottom: lim, left: SIDE_L, right: SIDE_R, vp: vpBox() };
+}
+// Point 291 (18 décembre) : icônes posées sur le bord gauche de la carte (logos d'extension) : rien du corps ne doit les
+// toucher (boîte de production, icônes, description). Rectangles agrandis de la marge m.
+var EDGE_GAP = 10;
+function edgeRects(m) {
+  if (!vertical()) return [];
+  m = m === undefined ? EDGE_GAP : m;
+  return ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "icons_extensions" && l.x < SIDE_L + 20 && l.y > 250; })
+    .map(function (l) { var w = Number(l.width) || 38, h = Number(l.height) || 38; return { x: l.x - m, y: l.y - m, w: w + 2 * m, h: h + 2 * m }; });
+}
+// Abscisse minimale d'un élément du corps entre yy et yy + hh (à droite des icônes de bord qui le touchent).
+function edgeMinX(yy, hh) {
+  var out = -1e9;
+  edgeRects().forEach(function (r) { if (yy < r.y + r.h && yy + hh > r.y) out = Math.max(out, r.x + r.w); });
+  return out;
 }
 function topFor(z, x0, x1) { return (x1 > TAB_L && x0 < TAB_R) ? z.topCenter : z.top; }
 
