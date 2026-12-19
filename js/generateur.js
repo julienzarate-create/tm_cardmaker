@@ -36,20 +36,38 @@ function openGen() {
   sel.innerHTML = Object.keys(sh.models).map(function (k) { return '<option value="' + k + '">' + esc(sh.models[k].label) + '</option>'; }).join('');
   sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
   renderStats(); status(''); renderList();
-  var has = window.TMBalance.hasCardInProgress();
-  $('gen-from-current').disabled = !has;
-  $('gen-from-info').textContent = has ? 'Astuce : pose d’abord dans l’éditeur ce que tu veux imposer (type de carte, badges, coût, prérequis, une icône…).'
-    : 'Aucune carte ouverte : le générateur part de zéro. Pour bloquer des éléments, commence une carte dans l’éditeur puis rouvre le générateur.';
+  majSeries();
   $('gen-overlay').classList.remove('hidden');
+}
+// Point 53 (habillage 4) : « Dans quelle série ? » avant de générer (séries de Mes cartes + Hors série).
+function majSeries() {
+  var sel = $('gen-serie'); if (!sel) return;
+  var actif = '';
+  try { actif = window.TMNum ? (TMNum.etat().compteurs.serie || '') : ''; } catch (e) { actif = ''; }
+  var garde = sel.dataset.choisi !== undefined ? sel.dataset.choisi : actif;
+  function remplir(series) {
+    if (garde && !series.some(function (x) { return String(x.code).toUpperCase() === String(garde).toUpperCase(); })) series.push({ code: garde, nom: garde.length === 1 ? 'Série ' + garde.toUpperCase() : garde });
+    sel.innerHTML = '<option value="">Hors série</option>' + series.map(function (x) { return '<option value="' + esc(x.code) + '">' + esc(x.nom && x.nom !== x.code ? x.nom + ' (' + x.code + ')' : x.code) + '</option>'; }).join('');
+    sel.value = garde; if (sel.value !== garde) sel.value = '';
+  }
+  remplir([]);
+  if (window.TMCartes && TMCartes.series) TMCartes.series().then(function (l) { l.sort(function (a, b) { return (a.cree || 0) - (b.cree || 0); }); remplir(l); }).catch(function (e) { console.warn('[TM]', e); });
 }
 function closeGen() { if (st.abort) st.abort.abort(); if (mic.r) micStop(); $('gen-overlay').classList.add('hidden'); }
 
 // ---------- Demande à Claude ----------
 // Session 6, point 188 : une seule version à la fois (plus de simple / moyenne / complexe).
 var LEVEL_FR = { simple: 'Simple', moyenne: 'Moyenne', complexe: 'Complexe' };
+var SCHEMA_CLARTE = { type: 'object', additionalProperties: false, required: ['texteComplet', 'effets', 'description', 'prerequisTexte', 'replis', 'questions'], properties: {
+  texteComplet: { type: 'boolean', description: 'vrai si les icônes ne disent pas tout : le site pose alors tes textes au lieu de la description automatique.' },
+  effets: { type: 'array', items: { type: 'string' }, description: 'Textes des cadres EFFET / ACTION (« Effet : … », « Action : … »), dans l’ordre ; vide si aucun.' },
+  description: { type: 'string', description: 'Texte complet de la description, sans parenthèses autour ; vide si texteComplet est faux.' },
+  prerequisTexte: { type: 'string', description: 'Prérequis atypique écrit en texte libre (zone Prérequis), sinon vide.' },
+  replis: { type: 'array', items: { type: 'string' }, description: 'Ce qui a été fait en texte faute d’icône, une phrase française par élément.' },
+  questions: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['question', 'proposition'], properties: { question: { type: 'string' }, proposition: { type: 'string' } } } } } };
 function buildSchema() {
   var imp = window.TMImport.buildSchema(), bal = window.TMBalance.buildSchema();
-  return { type: 'object', additionalProperties: false, required: ['fiche', 'balance'], properties: { fiche: imp, balance: bal } };
+  return { type: 'object', additionalProperties: false, required: ['fiche', 'balance', 'clarte'], properties: { fiche: imp, balance: bal, clarte: SCHEMA_CLARTE } };
 }
 function buildSystemPrompt() {
   return [
@@ -66,7 +84,15 @@ function buildSystemPrompt() {
     '  description.source = description.fr et flavor.source = flavor.fr (en français) ; artBox = null ; ignored = [] ; uncertain = [] ; cardFound = true.',
     '- "artPrompt" : un prompt en anglais pour l’illustration (point 193) : UNE scène précise qui montre l’effet principal de la carte et colle au titre, plan large, sujet principal au centre (environ 70 % de l’image), bords occupés seulement par le décor, fond plein (paysage martien, ciel, intérieur de station…), jamais de texte ni de logo, style science-fiction réaliste de Terraforming Mars.',
     '- Mets un coût cohérent avec le barème (le site le recalculera de toute façon) et le même coût dans fiche.cost et balance.cost (null pour un Prélude).',
-    '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, description). Si on te donne une carte en cours avec des éléments déjà posés, ces éléments sont BLOQUÉS : garde-les tels quels (type de carte, coût imprimé s’il n’est pas la valeur par défaut, titre, badges, prérequis, textes, icônes) et construis la carte autour. Les textes par défaut du site (ex. « NOM DE LA CARTE », « Description de carte… », « Texte d’ambiance ! ») ne sont pas bloqués : remplace-les.',
+    '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, description).',
+    '',
+    'FIDÉLITÉ TOTALE À LA DESCRIPTION DE L’AUTEUR (points 52 et 54)',
+    '- TOUS les éléments décrits par l’auteur se retrouvent sur la carte, sans exception : rien n’est abandonné, simplifié ni remplacé en silence.',
+    '- Un effet inédit (que les icônes ne savent pas dire en entier) s’écrit EN TOUTES LETTRES : mets alors clarte.texteComplet = true et écris dans clarte.effets (cadres EFFET / ACTION) et clarte.description le texte COMPLET de la carte, dans la formulation officielle la plus courte et la plus claire (ex. « Tous les joueurs piochent 3 cartes, puis donnent 1 carte à leur voisin de gauche. »). Sinon texteComplet = false (la description est écrite toute seule d’après les icônes).',
+    '- Ce que le site ne sait pas faire avec ses icônes se fait EN TEXTE (solution de repli) : par exemple un prérequis atypique (« le joueur le plus méchant ») va tel quel dans clarte.prerequisTexte (texte libre de la zone Prérequis ; requirement = null dans la fiche). Chaque repli est listé, en une phrase française, dans clarte.replis.',
+    '- Si la description de l’auteur peut se lire de plusieurs façons sur un point de RÈGLE (cas vraiment ambigu), prends la lecture la plus probable et pose la question dans clarte.questions avec ta proposition (comme pour la relecture « Clarté du texte ») ; aucun question pour un cas simple.',
+    '',
+    window.TMClarte ? window.TMClarte.REGLES : '',
     '',
     '========== PARTIE A : FORMAT DE LA FICHE (même format que l’import de carte ; ici tu décris la carte que tu inventes au lieu de lire une image) ==========',
     window.TMImport.buildSystemPrompt(),
@@ -75,44 +101,19 @@ function buildSystemPrompt() {
     window.TMBalance.buildSystemPrompt()
   ].join('\n');
 }
-var DEFAULT_TEXTS = null;
-function defaultTexts() {
-  if (DEFAULT_TEXTS) return DEFAULT_TEXTS;
-  var set = {};
-  try {
-    ['fr'].forEach(function (l) { var d = (typeof I18N !== 'undefined' && I18N[l]) || {}; Object.keys(d).forEach(function (k) { if (/^default_/.test(k)) set[String(d[k])] = 1; }); });
-    if (typeof DEFAULT_CARD_TEXTS !== 'undefined') Object.keys(DEFAULT_CARD_TEXTS).forEach(function (k) { [].concat(DEFAULT_CARD_TEXTS[k]).forEach(function (v) { set[String(v)] = 1; }); });
-  } catch (e) { console.warn("[TM]", e); }
-  set['FAN MADE'] = 1;
-  DEFAULT_TEXTS = set; return set;
-}
-function useCurrent() { return $('gen-from-current').checked && window.TMBalance.hasCardInProgress(); }
-function currentCardForGen() {
-  var defs = defaultTexts();
-  var lines = window.TMBalance.currentCardText().split('\n').map(function (l) {
-    var m = l.match(/^- Texte « ([\s\S]*) »/);
-    if (m && defs[m[1]]) return l + ' [texte par défaut du site : NON bloqué, à remplacer]';
-    if (m && m[1] === '10') return l + ' [10 est le coût par défaut du site : NON bloqué]';
-    if (/requisites\/normal/.test(l)) return l + ' [case de prérequis vide par défaut : NON bloquée]';
-    return l;
-  });
-  var tpl = (typeof currentTemplateName !== 'undefined' && currentTemplateName) ? 'Modèle de carte choisi : ' + currentTemplateName + '\n' : '';
-  return 'CARTE EN COURS (éléments BLOQUÉS) :\n' + tpl + lines.join('\n');
-}
 function constraintsText() {
   var t = $('gen-type').value, t1 = $('gen-tag1').value, t2 = $('gen-tag2').value, mx = $('gen-maxcost').value, ex = $('gen-exp').value, th = ($('gen-theme').value || '').trim();
   var lines = ['Invente une nouvelle carte.'];
   if (th) lines.push('Description de la carte voulue (à suivre de près) : ' + th);
-  if (useCurrent()) lines.push(currentCardForGen());
   lines.push('Contraintes :');
-  lines.push('- Type : ' + (t ? TYPE_FR[t] + ' (cardType "' + t + '")' : (useCurrent() ? 'celui de la carte en cours' : 'au choix, varie les types')));
+  lines.push('- Type : ' + (t ? TYPE_FR[t] + ' (cardType "' + t + '")' : 'au choix, varie les types'));
   var tags = [t1, t2].filter(function (x) { return x && x !== 'none'; });
   if (t1 === 'none' && t2 === 'none') lines.push('- Badges : aucun badge');
   else if (tags.length) lines.push('- Badges imposés : ' + tags.map(function (x) { return TAG_FR[x] + ' (' + x + ')'; }).join(' et ') + (t1 === 'none' || t2 === 'none' ? ', et aucun autre' : ', tu peux en ajouter un autre si c’est logique'));
   else lines.push('- Badges : au choix');
   if (mx !== '') lines.push('- Coût maximum : ' + Number(mx) + ' M€ (ne le dépasse pas)');
   lines.push('- Extension : ' + (ex || 'au choix (toutes les extensions sont permises)'));
-  if (!th && !useCurrent()) lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
+  if (!th) lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
   var prev = hist().slice(0, 25).map(function (c) { return c.fiche && c.fiche.title && c.fiche.title.fr; }).filter(Boolean);
   if (prev.length) lines.push('Cartes déjà générées, à ne pas refaire : ' + prev.join(' ; '));
   lines.push('Graine de variété : ' + Math.floor(Math.random() * 1e6));
@@ -120,7 +121,6 @@ function constraintsText() {
 }
 function userContent(useSchema) {
   var content = [];
-  if (useCurrent()) { try { content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: window.TMBalance.currentCardB64() } }); } catch (e) { console.warn("[TM]", e); } }
   content.push({ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) });
   return content;
 }
@@ -168,21 +168,51 @@ function generate() {
     var out;
     try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + '). Réessaie.'); }
     var gid = Date.now() + '-' + Math.floor(Math.random() * 1e4);
-    var prompt = ($('gen-theme').value || '').trim(), fromCur = useCurrent();
-    var one = makeItem(out); one.group = gid; one.prompt = prompt; one.fromCurrent = fromCur;
+    var prompt = ($('gen-theme').value || '').trim();
+    var one = makeItem(out); one.group = gid; one.prompt = prompt;
     var items = [one];
     var h = hist(); h.unshift(one);
     while (h.length > MAX_HIST) { var i = -1; for (var j = h.length - 1; j >= 0; j--) if (!h[j].kept) { i = j; break; } if (i < 0) break; h.splice(i, 1); }
     saveHist(h); renderList();
     var mx = $('gen-maxcost').value;
     var over = mx !== '' && items.some(function (it) { return it.fiche.cost !== null && it.fiche.cost > Number(mx); });
-    status('Carte générée (' + sh.fmtUsd(cost) + '). Clique sur « Créer cette carte » pour la construire dans l’éditeur.' + (over ? ' ⚠️ Le coût calculé dépasse ton coût maximum.' : ''));
+    status('Carte générée (' + sh.fmtUsd(cost) + ').' + (over ? ' ⚠️ Le coût calculé dépasse ton coût maximum.' : ''));
+    // Point 53 (habillage 4) : la carte se construit tout de suite et entre dans Mes cartes (série choisie), repère « Générée ».
+    construire(one, ($('gen-serie') || {}).value || '', over);
   }).catch(function (e) {
     if (e && e.name === 'AbortError') { status('Génération annulée.'); return; }
     var m = (e && e.message) || String(e);
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) m = 'Connexion impossible à l’API Anthropic (réseau ou blocage du navigateur).';
     status(m, true);
   }).then(function () { st.busy = false; st.abort = null; $('gen-go').disabled = false; $('gen-cancel').style.display = 'none'; });
+}
+// Construit la carte générée dans l'éditeur : série choisie, textes complets (effets inédits), prérequis en texte libre,
+// repère « Générée » dans Mes cartes, puis message des replis en texte et questions de clarté (points 52 à 54).
+function construire(item, serie, over) {
+  closeGen();
+  if (window.TMNum && TMNum.choisirSerie) TMNum.choisirSerie(serie);
+  var fiche = JSON.parse(JSON.stringify(item.fiche)), cl = item.clarte || null;
+  if (cl && cl.prerequisTexte) fiche.requirement = null;
+  return window.TMGenBuild.create(fiche).then(function () {
+    var E = window.TMErgo;
+    if (cl && E) {
+      try {
+        if (cl.texteComplet && window.TMClarte) TMClarte.poserTextes({ effets: cl.effets || [], description: cl.description || '' });
+        if (cl.prerequisTexte && E.addReadyText) {
+          E.addReadyText('req');
+          var rq = E.roles().req, l = rq && aLayers[rq];
+          if (l) { l.data = cl.prerequisTexte; delete l._autoText; l._appliedPreset = 'Prérequis'; drawProject(); saveToHistory(); }
+        }
+      } catch (e) { console.warn('[TM]', e); }
+    }
+    if (window.TMCartes && TMCartes.marquer) TMCartes.marquer({ genere: true });
+    var replis = cl ? (cl.replis || []).filter(Boolean) : [], q = cl ? (cl.questions || []).filter(function (x) { return x && x.question; }) : [];
+    if (replis.length || over) {
+      var msg = (replis.length ? 'Fait en texte (le site n’a pas d’icône pour ça) :\n• ' + replis.join('\n• ') : '') + (over ? (replis.length ? '\n\n' : '') + 'Le coût calculé dépasse ton coût maximum.' : '');
+      if (window.TMDialogue) TMDialogue.alerte(msg); else if (typeof toast === 'function') toast(msg);
+    }
+    if (q.length && window.TMClarte) setTimeout(function () { TMClarte.ouvrirAvec('claude', q); }, replis.length || over ? 400 : 0);
+  });
 }
 function makeItem(out) {
   out = out && typeof out === 'object' ? out : {};
@@ -191,7 +221,10 @@ function makeItem(out) {
   var bal = window.TMBalance.sanitize(out.balance || {});
   if (!bal.name) bal.name = fiche.title && fiche.title.fr || '';
   var calc = settleCost(fiche, bal);
-  return { id: Date.now() + '-' + Math.floor(Math.random() * 1e6), date: new Date().toISOString(), kept: false, fiche: fiche, balance: bal,
+  var cl = out.clarte && typeof out.clarte === 'object' ? out.clarte : null;
+  if (cl) cl = { texteComplet: !!cl.texteComplet, effets: (cl.effets || []).map(String).filter(function (t) { return t.trim(); }), description: String(cl.description || '').trim().replace(/^\(([\s\S]*)\)$/, '$1'),
+    prerequisTexte: String(cl.prerequisTexte || '').trim(), replis: (cl.replis || []).map(String).filter(Boolean), questions: (cl.questions || []).filter(function (x) { return x && x.question; }) };
+  return { id: Date.now() + '-' + Math.floor(Math.random() * 1e6), date: new Date().toISOString(), kept: false, fiche: fiche, balance: bal, clarte: cl,
     verdict: calc.verdict || null, headline: calc.headline || '' };
 }
 
@@ -252,8 +285,7 @@ function onListClick(ev) {
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { status('Prompt Midjourney copié.'); }, function () { window.prompt('Copie le prompt :', txt); });
   } else if (act === 'create') {
     // Session 6, point 192 : plus d'écran intermédiaire, la carte se construit directement dans l'éditeur.
-    closeGen();
-    window.TMGenBuild.create(JSON.parse(JSON.stringify(h[i].fiche)));
+    construire(h[i], ($('gen-serie') || {}).value || '');
   }
 }
 
@@ -266,6 +298,7 @@ function init() {
   $('gen-cancel').onclick = function () { if (st.abort) st.abort.abort(); };
   $('gen-close').onclick = closeGen;
   $('gen-only-kept').onchange = renderList;
+  var gs = $('gen-serie'); if (gs) gs.onchange = function () { gs.dataset.choisi = gs.value; };
   $('gen-clear').onclick = function () {
     TMDialogue.confirmer('Supprimer toutes les cartes générées sauf celles gardées (⭐) ?', { oui: 'Supprimer', non: 'Annuler' }).then(function (ok) {
       if (ok) { saveHist(hist().filter(function (c) { return c.kept; })); renderList(); }

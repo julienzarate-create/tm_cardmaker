@@ -745,12 +745,13 @@ var PRESETS = [
     { tpl: "red_normal", name: "Standard", sub: "événement" },
     { tpl: "red_normal", name: "Avec PV", sub: "pastille + ambiance décalée", vp: true },
     { tpl: "red_small_bottom", name: "Grande image", sub: "petit texte" } ] },
-  { group: "Autres", items: [
-    // Lot B, points 61 et 62 : 4 Préludes et 3 corporations.
+  // Lot B, points 61 et 62 : 4 Préludes et 3 corporations. Point 50 (habillage 4) : « Autres » divisé en deux rubriques.
+  { group: "Prélude", items: [
     { tpl: "prelude", name: "Prélude", sub: "simple", horiz: true },
     { tpl: "prelude_effet", name: "Prélude", sub: "cadre EFFET", horiz: true },
     { tpl: "prelude_action", name: "Prélude", sub: "cadre ACTION", horiz: true },
-    { tpl: "prelude_double", name: "Prélude", sub: "EFFET + ACTION", horiz: true },
+    { tpl: "prelude_double", name: "Prélude", sub: "EFFET + ACTION", horiz: true } ] },
+  { group: "Corporation", items: [
     { tpl: "corporation", name: "Corporation", sub: "cadre EFFET", horiz: true },
     { tpl: "corporation_action", name: "Corporation", sub: "cadre ACTION", horiz: true },
     { tpl: "corporation_double", name: "Corporation", sub: "EFFET + ACTION", horiz: true } ] }
@@ -871,7 +872,11 @@ E.renderHome = function () {
     g.items.forEach(function (p) {
       var card = document.createElement("div"); card.className = "tpl-card";
       // Point 10 (13 décembre) : une carte partie de zéro a le coût automatique (case « Auto » cochée) ; une carte importée non.
-      card.onclick = function () { E.startPreset(p); var b0 = aLayers.dragdropdiv0; if (b0) { b0._autoCost = true; undoHistory = []; undoIndex = -1; saveToHistory(); drawProject(); } };
+      // Points 45 et 50 (habillage 4) : la série choisie au-dessus des types est appliquée, puis passage « vitesse lumière ».
+      card.onclick = function () {
+        function go() { E.startPreset(p); var b0 = aLayers.dragdropdiv0; if (b0) { b0._autoCost = true; undoHistory = []; undoIndex = -1; saveToHistory(); drawProject(); } }
+        if (window.TMAccueil) TMAccueil.choisirType(go); else go();
+      };
       var th = document.createElement("div"); th.className = "tpl-thumb" + (p.horiz ? " horiz" : "");
       var cv = document.createElement("canvas"); cv.width = p.horiz ? 170 : 124; cv.height = p.horiz ? 124 : 170;
       th.appendChild(cv); drawThumb(cv, p);

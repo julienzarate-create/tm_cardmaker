@@ -1,0 +1,191 @@
+/* ============================================================
+   Points 48 à 51 (habillage 4, 19 décembre) : ACCUEIL
+   Décor (js/interface/accueil-anime.js) : ciel étoilé dessiné, Soleil à halo qui scintille, Lune derrière Mars, Mars
+   dessinée en relief qui tourne lentement. Menu en familles de boutons (jaune = Créer une carte seulement, orange =
+   boutons payants avec prix, gris acier = le reste), puis « Choisir un type de carte » qui tient sur un écran.
+   Affichage seulement.
+   ============================================================ */
+body #start-screen { background: radial-gradient(ellipse at 30% 110%, #2a0f0a 0, #08060c 55%, #000 100%); padding: 24px 30px; }
+body #start-screen > :first-child, body #start-screen > :last-child { margin: 0; }
+body #start-screen > .ac-menu, body #start-screen > .ac-types { position: relative; z-index: 1; margin: auto; width: 100%; display: flex; flex-direction: column; align-items: center; }
+body #start-screen .ac-types { display: none; }
+body #start-screen.ac-vue-types .ac-menu { display: none; }
+body #start-screen.ac-vue-types .ac-types { display: flex; }
+
+/* ---------- Menu ---------- */
+body .ac-menu .start-logo { gap: 22px; }
+body .ac-menu .start-sub { margin: 10px 0 30px; }
+body .ac-menu .start-actions { display: flex; flex-direction: column; align-items: center; gap: 22px; margin: 0; max-width: 1180px; }
+body .ac-famille { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+body .ac-famille + .ac-famille { padding-top: 0; }
+body .ac-f-creer { gap: 16px; align-items: center; }
+body .ac-f-creer #start-creer { font-size: 24px; padding: 15px 40px; }
+body #start-back { display: inline-flex; margin: 0; }
+body #start-back:disabled { opacity: .38; cursor: default; filter: grayscale(1); }
+body #start-back:disabled:hover { background: var(--tm-btn-bg); }
+
+/* ---------- Choisir un type de carte (tient sur un écran, sans défilement) ---------- */
+body .ac-types-tete { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 1180px; margin-bottom: 1.2vh; }
+body .ac-types-tete .tpl-label { flex: 1; margin: 0; max-width: none; border-radius: 6px; text-align: center; }
+body .ac-serie-choix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 0 0 1.2vh; max-width: 1180px; }
+body .ac-serie-choix:empty { display: none; }
+body .ac-serie-q { font-weight: 700; color: #E9E4DA; margin-right: 4px; }
+body .ac-serie-btn { border: 0; border-radius: 14px; padding: 5px 14px; font: 600 13px Barlow, sans-serif; color: #F3F1EC; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); cursor: pointer; }
+body .ac-serie-btn small { opacity: .7; font-weight: 400; margin-left: 4px; }
+body .ac-serie-btn.on { background: var(--tm-on-bg, #6a3fb3); color: #fff; box-shadow: 0 0 0 2px var(--gold, #e8b43c); }
+body .ac-types .tpl-groups { max-width: 1180px; width: 100%; padding: 1.2vh 14px; border-radius: 8px; gap: 1vh; }
+body .ac-types .tpl-group { align-items: center; }
+body .ac-types .tpl-group-cards { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 8px; }
+body .ac-types .tpl-group .tpl-card { padding: 4px 5px; gap: 2px; flex: 0 1 112px; min-width: 0; }
+body .ac-types .tpl-group .tpl-thumb { height: clamp(58px, 10.5vh, 112px); width: auto; aspect-ratio: 826 / 1126; }
+body .ac-types .tpl-group .tpl-thumb.horiz { height: clamp(44px, 8vh, 84px); width: auto; aspect-ratio: 1126 / 826; }
+body .ac-types .tpl-group .tpl-card:has(.horiz) { flex-basis: 132px; }
+body .ac-types .tpl-group-name { width: 116px; font-size: 17px; }
+body .ac-types .tpl-name { font-size: 12px; }
+body .ac-types .tpl-sub { font-size: 10.5px; }
+
+/* ---------- Décor ---------- */
+body .ac-ciel { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+body .ac-ciel > * { position: absolute; }
+body .ac-etoiles-cv { inset: 0; width: 100%; height: 100%; }
+body .ac-soleil { top: -17vmin; right: -15vmin; width: 46vmin; height: 46vmin; }
+body .ac-soleil > div { position: absolute; inset: 0; border-radius: 50%; }
+body .ac-soleil-halo { inset: -30%; background: radial-gradient(circle, #FFE9A8aa 0, #FFB54766 18%, #FF7A2A2a 34%, #FF5A1a0c 50%, transparent 66%);
+  animation: ac-halo 4.2s ease-in-out infinite alternate; }
+body .ac-soleil-rayons { inset: -12%; background: repeating-conic-gradient(from 0deg, #FFD98a26 0 2deg, transparent 2deg 9deg, #FFE7B01a 9deg 10deg, transparent 10deg 17deg);
+  -webkit-mask: radial-gradient(circle, transparent 30%, #000 36%, transparent 70%); mask: radial-gradient(circle, transparent 30%, #000 36%, transparent 70%);
+  animation: ac-tourne 90s linear infinite; }
+body .ac-soleil-coeur { inset: 29%; background: radial-gradient(circle at 46% 44%, #FFFFFA 0, #FFF6C8 22%, #FFD36A 52%, #FFA236 78%, #F2741A 94%, #E2560Ccc 100%),
+    repeating-radial-gradient(circle at 40% 40%, #ffffff10 0 3px, transparent 3px 7px);
+  box-shadow: 0 0 6vmin 2vmin #FFC2546e, 0 0 16vmin 6vmin #FF8A2A33; animation: ac-palpite 2.6s ease-in-out infinite alternate; }
+body .ac-lune { right: 41vmin; bottom: 27vmin; width: 9vmin; height: 9vmin; filter: drop-shadow(0 0 1.2vmin #ffffff22); }
+body .ac-mars-boite { right: -9vmin; bottom: -14vmin; width: 54vmin; height: 54vmin; }
+body .ac-mars { inset: 0; width: 100%; height: 100%; }
+body .ac-mars-atmo { position: absolute; inset: -2.2%; border-radius: 50%; background: radial-gradient(circle at 36% 34%, transparent 64%, #FF8A5240 69%, #FF6A2A18 74%, transparent 78%); }
+body .ac-ast { top: 0; left: 0; width: 20px; height: 15px; border-radius: 46% 54% 42% 58% / 55% 45% 58% 42%; opacity: 0;
+  background: radial-gradient(circle at 35% 30%, #B9AFA6, #6E655D 55%, #2C2622); box-shadow: inset -3px -3px 5px #000b; }
+body .ac-ast::after { content: ""; position: absolute; top: 50%; right: 70%; width: 140px; height: 2px; transform: translateY(-50%); border-radius: 2px; background: linear-gradient(90deg, transparent, #FFD9A855); }
+body .ac-ast-1 { animation: ac-passe-1 23s linear 7s infinite; }
+body .ac-ast-2 { width: 13px; height: 10px; animation: ac-passe-2 31s linear 17s infinite; }
+body .ac-ast-2::after { width: 86px; }
+@keyframes ac-halo { 0% { opacity: .72; transform: scale(.98); } 40% { opacity: .92; } 55% { opacity: .8; } 100% { opacity: 1; transform: scale(1.04); } }
+@keyframes ac-palpite { from { filter: brightness(1); } to { filter: brightness(1.12); } }
+@keyframes ac-tourne { to { transform: rotate(360deg); } }
+@keyframes ac-passe-1 { 0% { opacity: 0; transform: translate(-8vw, 12vh); } 1.5% { opacity: .9; } 10% { opacity: .9; } 12% { opacity: 0; transform: translate(108vw, 44vh); } 100% { opacity: 0; transform: translate(108vw, 44vh); } }
+@keyframes ac-passe-2 { 0% { opacity: 0; transform: translate(105vw, 8vh) scaleX(-1); } 2% { opacity: .75; } 9% { opacity: .75; } 11% { opacity: 0; transform: translate(-6vw, 30vh) scaleX(-1); } 100% { opacity: 0; transform: translate(-6vw, 30vh) scaleX(-1); } }
+
+/* ---------- Arrivée (~3 s) : ciel, Soleil, Lune et Mars, puis logo et titre, puis les boutons un à un ---------- */
+body #start-screen.ac-intro { overflow: hidden; }
+body .ac-intro .ac-etoiles-cv { animation: ac-allume 1s ease-out both; }
+body .ac-intro .ac-soleil { animation: ac-soleil-in 1.5s ease-out .2s both; }
+body .ac-intro .ac-mars-boite { animation: ac-mars-in 1.7s cubic-bezier(.2,.7,.2,1) .3s both; }
+body .ac-intro .ac-lune { animation: ac-lune-in 1.6s cubic-bezier(.2,.7,.2,1) .55s both; }
+body .ac-intro .ac-menu .start-logo { animation: ac-logo-in .7s cubic-bezier(.2,.8,.2,1.15) 1.15s both; }
+body .ac-intro .ac-menu .start-sub { animation: ac-contenu-in .5s ease-out 1.5s both; }
+body .ac-intro .ac-menu .start-actions .sbtn { animation: ac-bouton-in .42s cubic-bezier(.2,.8,.2,1.2) var(--ac-delai, 1.8s) both; }
+@keyframes ac-allume { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ac-soleil-in { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes ac-mars-in { from { opacity: 0; transform: translate(10vw, 28vh) scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes ac-lune-in { from { opacity: 0; transform: translate(-6vw, 10vh) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes ac-logo-in { from { opacity: 0; transform: scale(.7); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ac-contenu-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ac-bouton-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+
+/* ---------- Voyage menu ↔ types (≈ 0,5 s) et « vitesse lumière » vers l'éditeur (≈ 1 s) ---------- */
+body #start-screen.ac-voyage .ac-menu, body #start-screen.ac-voyage .ac-types { animation: ac-voyage-in .5s cubic-bezier(.2,.7,.2,1) both; }
+body #start-screen.ac-voyage .ac-mars-boite { animation: ac-recule .5s ease-in-out both; }
+@keyframes ac-voyage-in { from { opacity: 0; transform: scale(.86); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes ac-recule { 50% { transform: scale(.93) translate(2vw, 2vh); } }
+body #start-screen.ac-warp .ac-types, body #start-screen.ac-warp .ac-menu { animation: ac-warp-out .5s ease-in both; }
+body #start-screen.ac-warp .ac-mars-boite, body #start-screen.ac-warp .ac-lune, body #start-screen.ac-warp .ac-soleil { animation: ac-warp-astres .8s ease-in both; }
+body #start-screen.ac-warp::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle, #ffffff 0, #cfe2ff88 30%, transparent 70%); animation: ac-flash .82s ease-in both; }
+@keyframes ac-warp-out { to { opacity: 0; transform: scale(1.35); filter: blur(4px); } }
+@keyframes ac-warp-astres { to { opacity: 0; transform: scale(1.8); } }
+@keyframes ac-flash { 0%, 55% { opacity: 0; } 100% { opacity: .95; } }
+/* Les panneaux de l'éditeur arrivent en mouvement. */
+body.ac-arrivee #mySidebar { animation: ac-arrive-g .75s cubic-bezier(.2,.8,.2,1) both; }
+body.ac-arrivee #canvas-stage { animation: ac-arrive-c .8s cubic-bezier(.2,.8,.2,1) both; }
+body.ac-arrivee #layer-panel, body.ac-arrivee #assist-panel { animation: ac-arrive-d .75s cubic-bezier(.2,.8,.2,1) .08s both; }
+body.ac-arrivee::after { content: ""; position: fixed; inset: 0; z-index: 3000; pointer-events: none; background: #fff; animation: ac-eclair .5s ease-out both; }
+@keyframes ac-arrive-g { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes ac-arrive-d { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+@keyframes ac-arrive-c { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes ac-eclair { from { opacity: .85; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body .ac-ciel *, body .ac-intro *, body.ac-arrivee *, body #start-screen.ac-voyage *, body #start-screen.ac-warp * { animation: none !important; }
+  body .ac-ast { display: none; }
+}
+
+/* ============================================================
+   Points 42 à 47 (habillage 4) : bandeau de série, bande des cartes, avancement de l'import, fenêtre « Créer / éditer
+   une série » (js/series.js). Affichage seulement.
+   ============================================================ */
+body #serie-zone { margin: 0 0 6px; }
+body #serie-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 30px; padding: 2px 0; }
+body .sb-serie { font: 600 14px Barlow, sans-serif; color: #E9E4DA; padding: 4px 12px; border-radius: 14px; background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff22; }
+body .sb-serie b { color: var(--gold, #e8b43c); }
+body .sb-serie.hors { color: #B7BED6; }
+body #serie-bandeau .sb-b { border: 0; border-radius: 5px; padding: 4px 11px; font: 600 12.5px Barlow, sans-serif; color: #F3F1EC; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); cursor: pointer; }
+body #serie-bandeau .sb-b:hover { background: var(--tm-btn-bg-hover); }
+body #serie-bandeau .sb-b.on { background: #2f7d3a; box-shadow: inset 0 0 0 1px #8fe39a88; }
+body #serie-bandeau .sb-b.att { background: #b4561a; }
+body #lot-bande { border-radius: 6px; background: #0b0d12d9; box-shadow: inset 0 0 0 1px #ffffff1c; margin-top: 4px; }
+body #lot-bande.vide { display: none; }
+body .lb-defile { display: flex; gap: 6px; overflow-x: auto; padding: 6px; scrollbar-width: thin; }
+body .lb-v { flex: 0 0 auto; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border: 0; border-radius: 5px; background: #ffffff0a; color: #E9E4DA; cursor: pointer; font: 500 10.5px Barlow, sans-serif; text-align: center; }
+body .lb-v:hover { background: #ffffff1a; }
+body .lb-v.en-cours { box-shadow: 0 0 0 2px var(--gold, #e8b43c); background: #e8b43c1f; }
+body .lb-v.place { cursor: default; opacity: .6; }
+body .lb-v.place.erreur { opacity: .9; }
+body .lb-img { position: relative; height: 72px; width: 84px; display: flex; align-items: center; justify-content: center; }
+body .lb-img img { max-width: 100%; max-height: 100%; border-radius: 3px; display: block; }
+body .lb-img .as-spin { position: absolute; }
+body .lb-ok { position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%; background: #2f9d43; color: #fff; font-size: 12px; line-height: 18px; box-shadow: 0 0 0 2px #000; }
+body .lb-att { position: absolute; left: -2px; top: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: #e07020; color: #fff; font-size: 11px; line-height: 18px; box-shadow: 0 0 0 2px #000; }
+body .lb-ouvrir, body .lb-err { position: absolute; left: 0; right: 0; bottom: 2px; font-size: 10px; background: #000b; color: #ffd27a; border-radius: 3px; }
+body .lb-err { color: #ff8a7a; }
+body .lb-v.attente .lb-img img { filter: saturate(.5) brightness(.8); }
+body .lb-nom { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .lb-nom b { color: var(--gold, #e8b43c); }
+body .lb-p { display: flex; gap: 2px; }
+body .lb-p i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+body .lb-p i.ok { background: #49c15c; } body .lb-p i.ko { background: #d9483b; } body .lb-p i.na { background: #5b6170; }
+
+body #lot-avance { position: fixed; right: 18px; bottom: 18px; z-index: 1500; width: 360px; padding: 12px 14px; border-radius: 8px; background: var(--tm-metal, #2a2f38); box-shadow: 0 0 0 2px #000, 0 12px 40px #000c; color: #E9E4DA; font: 500 13px Barlow, sans-serif; }
+body #lot-avance.cache { display: none; }
+body #lot-avance .la-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+body #lot-avance .la-x { border: 0; background: none; color: #ccc; cursor: pointer; font-size: 14px; }
+body #la-texte.err { color: #ff9a8a; }
+body #lot-avance .la-barre { height: 9px; border-radius: 5px; background: #0006; margin: 8px 0; overflow: hidden; box-shadow: inset 0 0 0 1px #ffffff1a; }
+body #lot-avance .la-barre i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #e8b43c, #f08a2a); transition: width .35s; }
+body #la-erreurs { font-size: 11.5px; color: #ff9a8a; }
+body #lot-avance .la-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+
+body .lot-modal { width: min(820px, 96vw); max-height: 92vh; overflow-y: auto; }
+body .lot-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+body .lot-gros { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 14px; border: 0; border-radius: 8px; cursor: pointer; color: #E9E4DA; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); font: 500 13px Barlow, sans-serif; }
+body .lot-gros b { font: 400 18px Prototype, sans-serif; color: #fff; }
+body .lot-gros:hover { background: var(--tm-btn-bg-hover); }
+body .lot-gros:disabled { opacity: .45; cursor: default; }
+body .lot-fil { margin-bottom: 8px; }
+body .lot-fil a { color: var(--gold, #e8b43c); }
+body .lot-aide { color: #B7BED6; font-size: 13px; margin: 0 0 10px; }
+body .lot-form { display: flex; flex-direction: column; gap: 10px; }
+body .lot-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+body .lot-form input[type=text] { padding: 7px 9px; border-radius: 5px; border: 1px solid #ffffff2a; background: #0007; color: #fff; font: 500 14px Barlow, sans-serif; }
+body .lot-form > button, body .lot-boutons { align-self: flex-start; }
+body .lot-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+body .mc-ic-grille { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+body .mc-ic { width: 46px; height: 46px; padding: 4px; border: 0; border-radius: 6px; background: #ffffff10; cursor: pointer; box-shadow: inset 0 0 0 1px #ffffff1c; }
+body .mc-ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+body .mc-ic.on { background: #e8b43c33; box-shadow: 0 0 0 2px var(--gold, #e8b43c); }
+body .mc-f-icones { flex-basis: 100%; }
+body .lot-liste { display: flex; flex-direction: column; gap: 6px; }
+body .lot-ligne { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 6px; background: var(--tm-btn-bg); color: #E9E4DA; cursor: pointer; font: 500 14px Barlow, sans-serif; text-align: left; }
+body .lot-ligne img { width: 24px; height: 24px; object-fit: contain; }
+body .lot-ligne span { color: #B7BED6; }
+body .mc-reperes { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
+body .mc-rep { font-size: 10.5px; padding: 1px 6px; border-radius: 8px; background: #ffffff14; }
+body .mc-rep.ok { background: #2f7d3a; color: #fff; } body .mc-rep.gen { background: #4a3a8a; color: #fff; } body .mc-rep.att { background: #b4561a; color: #fff; }
+@media (max-width: 760px) { body .lot-choix { grid-template-columns: 1fr; } }

@@ -1,0 +1,62 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "avancement": "Série « Série de test »\n✕\n2 cartes lues. Elles sont dans « Mes cartes », série B.",
+  "bande": "B02 Sans titre\nà ouvrir\nB12 B12 - Bleue",
+  "bandeau": "Série : Série de test · B02\nValider la carte\nQuitter la série\nReplier la bande ▴",
+  "lot": [
+   {
+    "etat": "lue",
+    "genre": "raw",
+    "nom": "B2 - Prelude.png",
+    "num": 2
+   },
+   {
+    "etat": "lue",
+    "genre": "raw",
+    "nom": "B12 - Bleue.png",
+    "num": 12
+   }
+  ],
+  "mesCartes": [
+   {
+    "attente": false,
+    "num": 2,
+    "serie": "B"
+   },
+   {
+    "attente": true,
+    "num": 12,
+    "serie": "B"
+   }
+  ],
+  "numeros": [
+   [
+    "B1.png",
+    1
+   ],
+   [
+    "carte B07 - Titre.png",
+    7
+   ],
+   [
+    "CardB12_X.png",
+    12
+   ],
+   [
+    "Titre sans numéro.png",
+    null
+   ],
+   [
+    "b3.png",
+    3
+   ]
+  ],
+  "ordre": [
+   "B1.png",
+   "B2.png",
+   "B10.png"
+  ],
+  "vignettes": 2
+ }
+}

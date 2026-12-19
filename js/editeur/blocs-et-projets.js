@@ -362,7 +362,7 @@ function allLoadingDone(loadautosave) {
       loadFrom(sauve, true);
       // Une carte en cours a été rechargée (F5, réouverture du site) : l'écran d'accueil propose d'y revenir.
       var back = document.getElementById("start-back");
-      if (back && Object.keys(aLayers).length > 1) back.style.display = "inline-block";
+      if (back) back.disabled = !(Object.keys(aLayers).length > 1);
     } else {
       drawProject();
     }

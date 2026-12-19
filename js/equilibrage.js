@@ -349,6 +349,7 @@ function openBalance(opt) {
   else showStep('pick');
   var cur = $('eq-current'); if (cur) cur.style.display = hasCardInProgress() ? '' : 'none';
   $('eq-overlay').classList.remove('hidden');
+  if (window.TMClarte) TMClarte.onglet('eq-overlay', opt.clarte ? 'clarte' : 'avis');   // point 41 : onglet « Clarté du texte »
 }
 // Point 166 : fermer la fenêtre n'arrête plus l'analyse (seul « Annuler » l'arrête).
 function closeBalance() { $('eq-overlay').classList.add('hidden'); notify(); }

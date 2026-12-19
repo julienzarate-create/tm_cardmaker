@@ -114,6 +114,7 @@
     document.head.appendChild(css);
     $('gpt-close').onclick = function () { o.classList.add('hidden'); };
     $('gpt-redo').onclick = function () { o.classList.add('hidden'); lancer(); };
+    if (window.TMClarte) TMClarte.brancher(o, 'gpt');   // point 41 : onglet « Clarté du texte »
   }
   var STYLE_FR = { atypique: ['Atypique', 'good'], originale: ['Originale', 'good'], classique: ['Classique', 'mid'], banale: ['Banale', 'low'] };
   function para(t, lab) { return t ? '<p>' + (lab ? '<b>' + lab + ' :</b> ' : '') + esc(t) + '</p>' : ''; }
@@ -150,8 +151,36 @@
     $('gpt-redo').innerHTML = '🔄 Nouvel avis' + (window.TMCost ? ' ' + TMCost.indice('avis_chatgpt') : '');
     $('gpt-redo').style.display = st.sig !== sig() ? '' : 'none';   // point 244 : seulement si la carte a changé
     $('gpt-overlay').classList.remove('hidden');
+    if (window.TMClarte) TMClarte.onglet('gpt-overlay', 'avis');
     if (!st.vu) { st.vu = true; notify(); }   // point 246 : « Revoir » seulement après une première consultation
   }
 
-  window.TMAvisGPT = { lancer: lancer, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE };
+  // Point 41 (habillage 4) : un appel ChatGPT à réponse JSON imposée (onglet « Clarté du texte », js/clarte-texte.js).
+  // contenu = contenu du message (texte, images) ; renvoie l'objet lu. genre = rubrique des dépenses (TMCost).
+  function appelerJson(consigneTxt, contenu, schema, nom, genre, signal) {
+    var a = IMG(), key = a && a.keyOai();
+    if (!key) { if (a) a.openKeys(); return Promise.reject(new Error('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.')); }
+    var corps = { model: MODELE, messages: [{ role: 'system', content: consigneTxt }, { role: 'user', content: contenu }],
+      response_format: { type: 'json_schema', json_schema: { name: nom, strict: true, schema: schema } } };
+    return fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
+      .then(function (r) {
+        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);
+        var u = r.d.usage || {}, cout = ((u.prompt_tokens || 0) * PRIX.entree + (u.completion_tokens || 0) * PRIX.sortie) / 1e6;
+        if (window.TMCost) TMCost.noter(genre || 'autre', cout);
+        var msg = ((r.d.choices || [])[0] || {}).message || {};
+        if (msg.refusal) throw new Error('ChatGPT a refusé de répondre.');
+        try { return JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
+      });
+  }
+  // Point 41 : la fenêtre s'ouvre aussi sans avis (pour l'onglet « Clarté du texte »).
+  function fenetre() {
+    bati();
+    if (st.res) { montrer(); return; }
+    $('gpt-body').innerHTML = '<p class="eq-muted">Pas encore d’avis de ChatGPT sur cette carte : clique sur « Avis ChatGPT » dans la colonne de droite.</p>';
+    $('gpt-layout').classList.add('no-prev'); $('gpt-redo').style.display = 'none';
+    $('gpt-overlay').classList.remove('hidden');
+  }
+
+  window.TMAvisGPT = { lancer: lancer, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
 })();

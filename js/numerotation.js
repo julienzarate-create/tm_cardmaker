@@ -83,7 +83,7 @@
     carte.serie = c.serie;
     carte.enregistre = false;
     // Numérotation active seulement quand une série a été choisie (ou un numéro tapé sans série et enregistré).
-    if (c.serie || c.prochain[''] !== undefined) { carte.num = c.prochain[c.serie] || 1; carte.auto = true; }
+    if (c.serie || (c.prochain[''] !== undefined && !c.horsSerie)) { carte.num = c.prochain[c.serie] || 1; carte.auto = true; }
     else { carte.num = null; carte.auto = false; }
     if (reserver === true) reserve();
     majChamps();
@@ -159,7 +159,24 @@
     // Nouvelle série = 001 (ou B01) ; une série déjà utilisée reprend à son numéro suivant.
     carte.num = c.prochain[s] || 1; carte.auto = true; carte.enregistre = false;
     c.serie = s; if (c.prochain[s] === undefined) c.prochain[s] = carte.num;
+    if (s) delete c.horsSerie; else c.horsSerie = true;
     ecrireCompteurs(c);
+    redessiner();
+  }
+  // Série des PROCHAINES cartes (choix « Dans quelle série ? » au-dessus des types de carte) ; '' = hors série.
+  // La carte en cours ne change pas : la nouvelle carte lit ce choix (nouvelleCarte).
+  function choisirSerie(v) {
+    var s = nettoieSerie(v), c = lireCompteurs();
+    c.serie = s; if (s) delete c.horsSerie; else c.horsSerie = true;
+    if (s && c.prochain[s] === undefined) c.prochain[s] = 1;
+    ecrireCompteurs(c);
+  }
+  // Point 45 (habillage 4) : « Hors série » / « Quitter la série » : la carte en cours et les suivantes n'ont plus de série
+  // ni de numéro, jusqu'au prochain choix d'une série. Les compteurs des séries sont gardés.
+  function quitterSerie() {
+    var c = lireCompteurs();
+    c.serie = ''; c.horsSerie = true; ecrireCompteurs(c);
+    carte.serie = ''; carte.num = null; carte.auto = false; carte.enregistre = false;
     redessiner();
   }
   function changeNumero(v) {
@@ -367,7 +384,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMNum = { nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
-    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero,
+    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
     activerOption: activerOption, majChamps: majChamps };
 })();

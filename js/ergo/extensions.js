@@ -100,6 +100,11 @@ function extPut(key) {
   extRules(nid, nl); nl._extAuto = true;
   return nl;
 }
+// Point 44 (habillage 4) : icône d'extension reconnue à l'import d'une image : posée comme un clic (variantes exclusives,
+// 3 au plus), à l'emplacement des règles du site (pas à la position dessinée sur l'image d'origine).
+E.extPoser = function (key) { var nl = extPut(key); if (nl) { delete nl._extAuto; extLayout(); } return nl; };
+// Emplacement de la k-ième icône d'extension en plus de celles déjà posées (icône inconnue découpée, rangée comme les autres).
+E.extSlotSuivant = function (k) { var n = extIcons().filter(function (l) { return !l._extFree; }).length; var s = extSlot(n + (k || 0)); return { x: s.x, y: s.y, w: EXT_SIZE, h: EXT_SIZE }; };
 var _extBusy = false, _extMem = { base: null, seen: null };   // éléments déjà vus (en mémoire, pas dans le projet)
 // Appelé juste avant chaque photo de l'historique : ajoute ou retire l'icône d'extension automatique.
 E.extAuto = function () {

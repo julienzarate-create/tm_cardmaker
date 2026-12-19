@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "clarteOnglet": [
+   "Claude vérifie que le texte de la carte ne laisse aucune ambiguïté de règle. Il pose ses questions ; tu réponds (ou tu laisses vide : il tranche lui-même) ; puis il écrit le texte complet, le plus court et le plus clair possible.",
+   "Questions laissées par le générateur : le texte de ta description pouvait se lire de plusieurs façons.",
+   "1. Les cartes données sont-elles choisies avant de voir celles reçues ?",
+   "Écrire le texte complet",
+   "≈ 0,045 €",
+   "Nouvelle relecture",
+   "≈ 0,045 €",
+   "Demander plutôt à ChatGPT"
+  ],
+  "mesCartes": [
+   {
+    "genere": true,
+    "num": 1,
+    "serie": "B"
+   }
+  ],
+  "message": "✕\nInformation\n\nFait en texte (le site n’a pas d’icône pour ça) :\n• Prérequis « le joueur le plus méchant » écrit en texte libre dans la zone Prérequis.\n\nOK",
+  "nbRequetes": 1,
+  "serieChoisie": "B",
+  "textes": {
+   "description": "(Tous les joueurs piochent 3 cartes, puis donnent 1 carte à leur voisin de gauche.)",
+   "prerequis": "Le joueur le plus méchant"
+  }
+ }
+}

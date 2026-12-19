@@ -1,32 +1,185 @@
 "use strict";
 // ============================================================
-// Point 39 (habillage 3, 19 décembre) : ÉCRAN D'ACCUEIL ANIMÉ.
-// À chaque chargement de la page (arrivée sur le site ou F5) : environ 2 secondes d'animation d'entrée (le ciel étoilé
-// s'allume, le Soleil, Vénus et Mars arrivent, un astéroïde traverse), puis les boutons apparaissent.
-// Ensuite le fond reste vivant, discrètement : un astéroïde passe de temps en temps, Mars et Vénus bougent lentement,
-// le Soleil respire. Le bouton « Accueil » depuis le créateur ramène à l'accueil SANS l'animation d'entrée.
-// Un clic (ou une touche) pendant l'entrée la saute. Tout est en CSS (css/habillage.css, section « POINT 39 »), léger.
-// Pas d'animation d'entrée pour les tests automatiques ni si le système demande moins d'animations.
-// Ce fichier est chargé juste après l'écran d'accueil (avant le reste du site) : rien ne clignote au premier affichage.
+// Points 39 (habillage 3) puis 48 à 51 (habillage 4, 19 décembre) : ÉCRAN D'ACCUEIL ANIMÉ.
+//  - Point 48 : rien de l'accueil ne s'affiche avant que tout soit prêt (styles, polices, pictogrammes) : la page cache
+//    l'accueil (petite règle dans le <head>) jusqu'à la classe « tm-pret » posée ici. Plus d'icônes « brutes ».
+//  - Arrivée d'environ 3 secondes à chaque chargement (F5) : ciel étoilé (certaines étoiles scintillent), Soleil détaillé
+//    dont le halo brille, Lune derrière Mars, Mars détaillée qui tourne lentement sur elle-même (dessinée ici, en relief,
+//    sans image), puis le logo et « Créateur de cartes TM », puis les boutons l'un après l'autre. Un clic ou une touche la
+//    saute. Le bouton « Accueil » du créateur ramène au menu SANS cette arrivée.
+//  - Points 49 et 50 : « Créer une carte » → petit voyage dans l'espace vers « Choisir un type de carte » ; un type de
+//    carte → passage en « vitesse lumière » (environ 1 s) vers l'éditeur, dont les panneaux arrivent en mouvement.
+// Pas d'animation pour les tests automatiques (navigator.webdriver) ni si le système demande moins d'animations : tout
+// s'affiche tout de suite, le décor est dessiné une fois, immobile.
+// Affichage seulement : ne touche ni aux cartes, ni aux RAW.
 // ============================================================
 (function () {
   var ecran = document.getElementById('start-screen');
   if (!ecran || ecran.querySelector('.ac-ciel')) return;
-  // Le décor (derrière le contenu de l'accueil, ne capte jamais la souris).
+  var racine = document.documentElement;
+
+  var moinsDAnim = false;
+  try { moinsDAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { console.warn('[TM]', e); }
+  var calme = !!(navigator.webdriver || moinsDAnim);
+
+  // ---------- Le décor ----------
   var ciel = document.createElement('div');
   ciel.className = 'ac-ciel';
   ciel.setAttribute('aria-hidden', 'true');
-  ciel.innerHTML = '<div class="ac-etoiles ac-e1"></div><div class="ac-etoiles ac-e2"></div>' +
-    '<div class="ac-soleil"></div><div class="ac-venus"></div><div class="ac-mars"></div>' +
-    '<div class="ac-ast ac-ast-entree"></div><div class="ac-ast ac-ast-1"></div><div class="ac-ast ac-ast-2"></div>';
+  ciel.innerHTML = '<canvas class="ac-etoiles-cv"></canvas>' +
+    '<div class="ac-soleil"><div class="ac-soleil-halo"></div><div class="ac-soleil-rayons"></div><div class="ac-soleil-coeur"></div></div>' +
+    '<canvas class="ac-lune" width="160" height="160"></canvas>' +
+    '<div class="ac-mars-boite"><div class="ac-mars-atmo"></div><canvas class="ac-mars" width="440" height="440"></canvas></div>' +
+    '<div class="ac-ast ac-ast-1"></div><div class="ac-ast ac-ast-2"></div>';
   ecran.insertBefore(ciel, ecran.firstChild);
+  var cvE = ciel.querySelector('.ac-etoiles-cv'), cvM = ciel.querySelector('.ac-mars'), cvL = ciel.querySelector('.ac-lune');
 
-  var moinsDAnim = false;
-  try { moinsDAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { console.warn("[TM]", e); }
-  if (navigator.webdriver || moinsDAnim) return;
+  // Bruit « fractal » 3D (valeurs aléatoires lissées) : sert à peindre Mars et la Lune sans image.
+  function bruit3(graine) {
+    var P = new Uint8Array(512), a = [], s = graine >>> 0, i;
+    function alea() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    for (i = 0; i < 256; i++) a.push(i);
+    for (i = 255; i > 0; i--) { var j = Math.floor(alea() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    for (i = 0; i < 512; i++) P[i] = a[i & 255];
+    var V = new Float32Array(256); for (i = 0; i < 256; i++) V[i] = alea();
+    function f(t) { return t * t * (3 - 2 * t); }
+    function n(x, y, z) {
+      var X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), u = f(x - X), v = f(y - Y), w = f(z - Z);
+      X &= 255; Y &= 255; Z &= 255;
+      function h(a2, b2, c2) { return V[P[P[P[(X + a2) & 255] + ((Y + b2) & 255)] + ((Z + c2) & 255)]]; }
+      var x1 = h(0, 0, 0) + (h(1, 0, 0) - h(0, 0, 0)) * u, x2 = h(0, 1, 0) + (h(1, 1, 0) - h(0, 1, 0)) * u;
+      var x3 = h(0, 0, 1) + (h(1, 0, 1) - h(0, 0, 1)) * u, x4 = h(0, 1, 1) + (h(1, 1, 1) - h(0, 1, 1)) * u;
+      var y1 = x1 + (x2 - x1) * v, y2 = x3 + (x4 - x3) * v;
+      return y1 + (y2 - y1) * w;
+    }
+    return function (x, y, z, oct) {
+      var t = 0, amp = 0.5, fr = 1, k;
+      for (k = 0; k < (oct || 5); k++) { t += amp * n(x * fr, y * fr, z * fr); amp *= 0.5; fr *= 2.03; }
+      return t;
+    };
+  }
+  // Carte « équirectangulaire » (longitude × latitude) d'une planète, qui se raccorde d'un bord à l'autre.
+  function carte(L, H, peindre) {
+    var px = new Uint8ClampedArray(L * H * 3), x, y;
+    for (y = 0; y < H; y++) {
+      var lat = (0.5 - (y + 0.5) / H) * Math.PI;
+      for (x = 0; x < L; x++) {
+        var lon = (x / L) * Math.PI * 2, c = peindre(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon), lat), o = (y * L + x) * 3;
+        px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2];
+      }
+    }
+    return { L: L, H: H, px: px };
+  }
+  var nM = bruit3(4242), nL = bruit3(77);
+  function melange(a, b, t) { t = Math.max(0, Math.min(1, t)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  // Mars : sol rouille, grandes régions sombres, poussière claire, canyon, cratères, calottes polaires.
+  var texMars = carte(512, 256, function (X, Y, Z, lat) {
+    var k = 2.2, g = nM(X * k + 5, Y * k + 5, Z * k + 5, 6), fin = nM(X * 9 + 1, Y * 9, Z * 9, 4), sombre = nM(X * 1.3 + 9, Y * 1.3, Z * 1.3 + 3, 4);
+    var c = melange([196, 98, 52], [226, 146, 88], g * 1.6 - 0.35);
+    c = melange(c, [104, 50, 32], (sombre - 0.5) * 3.2);
+    c = melange(c, [150, 70, 40], (fin - 0.45) * 0.9);
+    // Canyon (une longue cicatrice sombre près de l'équateur).
+    var vm = Math.abs(Y + 0.05 + 0.06 * (nM(X * 3, 1, Z * 3, 2) - 0.5)), lonC = Math.atan2(Z, X);
+    var bout = Math.max(0, Math.min(1, Math.min(lonC + 1.3, 0.3 - lonC) / 0.45)), larg = 0.012 + 0.022 * bout;
+    if (vm < larg && bout > 0) c = melange(c, [96, 42, 28], (larg - vm) / larg * bout * 0.85);
+    // Cratères (petites taches sombres cerclées de clair).
+    var cr = nM(X * 22, Y * 22, Z * 22, 2);
+    if (cr > 0.72) c = melange(c, [120, 58, 34], (cr - 0.72) * 4);
+    else if (cr > 0.66) c = melange(c, [232, 160, 108], (cr - 0.66) * 4);
+    // Calottes polaires, à bord irrégulier.
+    var pol = Math.abs(lat) / (Math.PI / 2) + (nM(X * 6, Y * 6, Z * 6, 3) - 0.5) * 0.12;
+    if (pol > 0.86) c = melange(c, [246, 240, 232], (pol - 0.86) * 9);
+    return c;
+  });
+  var texLune = carte(256, 128, function (X, Y, Z) {
+    var g = nL(X * 2.5, Y * 2.5, Z * 2.5, 6), m = nL(X * 1.2 + 4, Y * 1.2, Z * 1.2, 3), cr = nL(X * 16, Y * 16, Z * 16, 2);
+    var c = melange([150, 148, 144], [204, 202, 196], g * 1.5 - 0.3);
+    c = melange(c, [92, 92, 96], (m - 0.52) * 3);
+    if (cr > 0.7) c = melange(c, [110, 108, 106], (cr - 0.7) * 4);
+    return c;
+  });
+  // Sphère éclairée : tables de longitude / latitude / lumière calculées une fois, puis seule la rotation change.
+  function sphere(cv, tex, lumiere) {
+    var N = cv.width, R = N / 2, g = cv.getContext('2d'), img = g.createImageData(N, N), d = img.data;
+    var lonT = new Float32Array(N * N), latT = new Int32Array(N * N), luT = new Float32Array(N * N), dedans = new Uint8Array(N * N);
+    var lx = lumiere[0], ly = lumiere[1], lz = lumiere[2], ll = Math.hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var i = y * N + x, nx = (x + 0.5 - R) / R, ny = (R - y - 0.5) / R, r2 = nx * nx + ny * ny;
+      if (r2 > 1) continue;
+      var nz = Math.sqrt(1 - r2);
+      dedans[i] = r2 > 0.985 ? 2 : 1;
+      lonT[i] = Math.atan2(nx, nz) / (Math.PI * 2);
+      latT[i] = Math.min(tex.H - 1, Math.max(0, Math.round((0.5 - Math.asin(ny) / Math.PI) * (tex.H - 1))));
+      var lam = nx * lx + ny * ly + nz * lz;
+      luT[i] = Math.max(0.035, Math.min(1.12, 0.06 + 1.1 * Math.max(0, lam) + 0.12 * Math.pow(Math.max(0, lam), 8))) * (0.82 + 0.18 * nz);
+    }
+    return function (rot) {
+      for (var i = 0; i < N * N; i++) {
+        var o = i * 4;
+        if (!dedans[i]) { d[o + 3] = 0; continue; }
+        var u = lonT[i] + rot; u -= Math.floor(u);
+        var t = (latT[i] * tex.L + Math.floor(u * tex.L)) * 3, lu = luT[i];
+        d[o] = tex.px[t] * lu; d[o + 1] = tex.px[t + 1] * lu; d[o + 2] = tex.px[t + 2] * lu; d[o + 3] = dedans[i] === 2 ? 170 : 255;
+      }
+      g.putImageData(img, 0, 0);
+    };
+  }
+  var dessinMars = sphere(cvM, texMars, [0.55, 0.5, 0.67]), dessinLune = sphere(cvL, texLune, [0.6, 0.45, 0.66]);
+  var rotMars = 0.12;
+  dessinMars(rotMars); dessinLune(0.3);
 
-  var DUREE = 2300, fini = false, minuteur = null;
-  ecran.classList.add('ac-intro');
+  // Étoiles : un ciel fixe, une partie scintille. Les mêmes étoiles servent au voyage (elles filent vers les bords).
+  var etoiles = [];
+  (function () { var s = 99; function a() { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }
+    for (var i = 0; i < 420; i++) etoiles.push({ x: a(), y: a(), r: a() < 0.08 ? 1.4 + a() : 0.4 + a() * 0.9, b: 0.35 + a() * 0.65, sc: a() < 0.22, ph: a() * 6.28, v: 0.6 + a() * 2.2, teinte: a() < 0.15 ? '#ffd9b0' : a() < 0.3 ? '#cfe0ff' : '#ffffff' }); })();
+  var vitesse = 0;   // 0 = ciel calme ; > 0 = voyage (traînées)
+  function dessinerEtoiles(t) {
+    var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cvE.width !== Math.round(W * dpr) || cvE.height !== Math.round(H * dpr)) { cvE.width = Math.round(W * dpr); cvE.height = Math.round(H * dpr); }
+    var g = cvE.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2;
+    etoiles.forEach(function (e) {
+      var a = e.b * (e.sc && !calme ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t / 1000 * e.v + e.ph)) : 1);
+      var x = e.x * W, y = e.y * H;
+      g.globalAlpha = Math.min(1, a);
+      if (vitesse > 0.02) {
+        var dx = x - cx, dy = y - cy, k = vitesse * 0.9;
+        g.strokeStyle = e.teinte; g.lineWidth = e.r; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * k, y + dy * k); g.stroke();
+      } else {
+        g.fillStyle = e.teinte; g.beginPath(); g.arc(x, y, e.r, 0, 6.2832); g.fill();
+        if (e.r > 1.4 && e.sc && !calme) { g.globalAlpha = a * 0.35; g.fillRect(x - e.r * 3, y - 0.3, e.r * 6, 0.6); g.fillRect(x - 0.3, y - e.r * 3, 0.6, e.r * 6); }
+      }
+    });
+    g.globalAlpha = 1;
+  }
+  var derniere = 0;
+  function boucle(t) {
+    if (ecran.style.display !== 'none') {
+      dessinerEtoiles(t);
+      if (t - derniere > 50) { derniere = t; rotMars += 0.00022; dessinMars(rotMars); }
+    }
+    requestAnimationFrame(boucle);
+  }
+  if (calme) { dessinerEtoiles(0); window.addEventListener('resize', function () { dessinerEtoiles(0); }); window.addEventListener('load', function () { dessinerEtoiles(0); }); }
+  else requestAnimationFrame(boucle);
+
+  // ---------- Point 48 : tout prêt → on montre ----------
+  var montre = false;
+  function pret() {
+    if (montre) return; montre = true;
+    racine.classList.add('tm-pret');
+    if (!calme) intro();
+  }
+  function quandPret() {
+    var attentes = [new Promise(function (ok) { if (document.readyState === 'complete') ok(); else window.addEventListener('load', ok); })];
+    try { if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready); } catch (e) { console.warn('[TM]', e); }
+    Promise.all(attentes).then(pret, pret);
+    setTimeout(pret, 4000);   // jamais bloqué plus de 4 secondes
+  }
+  quandPret();
+
+  // ---------- Arrivée (~3 s) ----------
+  var DUREE = 3100, fini = true, minuteur = null;
   function finir() {
     if (fini) return; fini = true;
     clearTimeout(minuteur);
@@ -35,15 +188,52 @@
     document.removeEventListener('pointerdown', clic, true);
     document.removeEventListener('keydown', finir, true);
   }
-  // Un clic pendant l'entrée la saute seulement (il n'appuie pas sur un bouton encore invisible).
+  // Un clic pendant l'arrivée la saute seulement (il n'appuie pas sur un bouton encore invisible).
   function clic(e) {
     if (fini || !ecran.contains(e.target)) return;
     e.preventDefault(); e.stopPropagation();
     if (e.type === 'click') finir();
   }
-  document.addEventListener('pointerdown', clic, true);
-  document.addEventListener('click', clic, true);
-  document.addEventListener('keydown', finir, true);
-  minuteur = setTimeout(finir, DUREE);
-  window.TMAccueilAnime = { finir: finir };
+  function intro() {
+    if (ecran.style.display === 'none') return;
+    fini = false;
+    // Boutons l'un après l'autre (après le logo et le titre).
+    var k = 0;
+    ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (1.75 + 0.11 * k++).toFixed(2) + 's'); });
+    ecran.classList.add('ac-intro');
+    document.addEventListener('pointerdown', clic, true);
+    document.addEventListener('click', clic, true);
+    document.addEventListener('keydown', finir, true);
+    minuteur = setTimeout(finir, DUREE);
+  }
+
+  // ---------- Points 49 et 50 : menu ↔ choix du type de carte ↔ éditeur ----------
+  function vue(nom, anime) {
+    var types = nom === 'types';
+    if (anime && !calme) {
+      ecran.classList.remove('ac-voyage'); void ecran.offsetWidth; ecran.classList.add('ac-voyage');
+      var t0 = performance.now();
+      (function pas(t) { var p = Math.min(1, (t - t0) / 520); vitesse = Math.sin(p * Math.PI) * 0.12; if (p < 1) requestAnimationFrame(pas); else { vitesse = 0; ecran.classList.remove('ac-voyage'); } })(t0);
+    }
+    ecran.classList.toggle('ac-vue-types', types);
+    if (types && window.TMAccueil && TMAccueil.majSeries) TMAccueil.majSeries();
+  }
+  // Passage en « vitesse lumière » puis l'éditeur : fn construit la carte (elle cache l'accueil).
+  function partir(fn) {
+    if (calme) { fn(); return; }
+    ecran.classList.add('ac-warp');
+    var t0 = performance.now();
+    (function pas(t) {
+      var p = Math.min(1, (t - t0) / 820);
+      vitesse = p * p * 1.6;
+      if (p < 1) { requestAnimationFrame(pas); return; }
+      vitesse = 0;
+      try { fn(); } finally {
+        ecran.classList.remove('ac-warp');
+        document.body.classList.remove('ac-arrivee'); void document.body.offsetWidth; document.body.classList.add('ac-arrivee');
+        setTimeout(function () { document.body.classList.remove('ac-arrivee'); }, 950);
+      }
+    })(t0);
+  }
+  window.TMAccueilAnime = { finir: finir, vue: vue, partir: partir, calme: calme };
 })();

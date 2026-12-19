@@ -185,11 +185,13 @@ function cancelOverlay()     { closeOverlay("overlay"); }
 // ============================================================
 // SIDEBAR
 // ============================================================
-function showStart() {
-  // Le bouton « Revenir à la carte en cours » n'apparaît que si une carte est ouverte.
+// Points 49 et 50 (habillage 4) : l'accueil a deux vues, le menu et « Choisir un type de carte » (vue = "types").
+// « Revenir à la carte en cours » est toujours là, grisé quand aucune carte n'est ouverte.
+function showStart(vue) {
   var back = document.getElementById("start-back");
-  if (back) back.style.display = (typeof aLayers !== "undefined" && Object.keys(aLayers).length > 0) ? "inline-block" : "none";
+  if (back) back.disabled = !(typeof aLayers !== "undefined" && Object.keys(aLayers).length > 1);
   document.getElementById("start-screen").style.display = "flex";
+  if (window.TMAccueilAnime) TMAccueilAnime.vue(vue === "types" ? "types" : "menu");
   var ie = document.getElementById("imp-ecarts"); if (ie) ie.remove();   // écarts de texte de la carte importée précédente
 }
 function hideStart() { document.getElementById("start-screen").style.display = "none"; }

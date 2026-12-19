@@ -603,7 +603,7 @@
    }
   },
   "champActif": "inputdata",
-  "contraintes": "Invente une nouvelle carte.\nDescription de la carte voulue (à suivre de près) : un chantier naval\nContraintes :\n- Type : au choix, varie les types\n- Badges : au choix\n- Extension : au choix (toutes les extensions sont permises)\nCartes déjà générées, à ne pas refaire : Chantier naval\nGraine de variété : (hasard)",
+  "contraintes": "Invente une nouvelle carte.\nDescription de la carte voulue (à suivre de près) : un chantier naval\nContraintes :\n- Type : au choix, varie les types\n- Badges : au choix\n- Extension : au choix (toutes les extensions sont permises)\nGraine de variété : (hasard)",
   "fenetreImportOuverte": false,
   "historique": [
    {
@@ -617,25 +617,11 @@
    }
   ],
   "liste": [
-   "11/12/2026 15:40 · « un chantier naval »",
-   "21",
-   "CHANTIER NAVAL",
-   "Verte · Construction",
-   "Équilibre parfait",
-   "Valeur 24 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart 0 M€.",
-   "Prérequis : 5% oxygen",
-   "Piochez 2 cartes Construction et gagnez 2 aciers.",
-   "On recrute.",
-   "Carte proche de la valeur attendue.",
-   "🎨 a comet",
-   "Créer cette carte",
-   "☆ Garder",
-   "Copier le prompt",
-   "🗑"
+   "11/12/2026 15:40 · « un chantier naval »21CHANTIER NAVALVerte · ConstructionÉquilibre parfaitValeur 24 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart 0 M€.Prérequis : 5% oxygenPiochez 2 cartes Construction et gagnez 2 aciers.On recrute.Carte proche de la valeur attendue.🎨 a cometCréer cette carte☆ GarderCopier le prompt🗑"
   ],
   "nbRequetes": 1,
   "statut": [
-   "Carte générée (0,073 €). Clique sur « Créer cette carte » pour la construire dans l’éditeur."
+   "Carte générée (0,073 €)."
   ]
  }
 }

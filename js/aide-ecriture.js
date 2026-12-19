@@ -369,6 +369,8 @@ function deepHtml() {
     else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
   }
+  // Point 41 (habillage 4) : la relecture de la clarté du texte (questions, puis texte complet), dans la fenêtre de l'avis.
+  if (window.TMClarte) h += '<button class="as-btn alt" id="as-clarte" style="width:100%;margin-top:4px" title="Claude (ou ChatGPT) liste les ambiguïtés du texte sous forme de questions, puis écrit le texte complet le plus court et le plus clair">Clarté du texte</button>';
   if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
   _nouveauAvant = _nouveauMaintenant; _nouveauMaintenant = {};
   return h;
@@ -382,6 +384,7 @@ function wireDeep() {
   if (gg) gg.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.lancer(); lastSig = ''; tick(); };
   if (gs) gs.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.montrer(); };
   if (gc) gc.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.annuler(); };
+  var cl = $('as-clarte'); if (cl) cl.onclick = function () { TMClarte.ouvrir('claude'); };
 }
 document.addEventListener('tm-balance-state', function () { lastSig = ''; tick(); });
 // Point 146 : jauge. Écart 0 = curseur dans la zone vert foncé du centre (« Équilibre parfait »).
