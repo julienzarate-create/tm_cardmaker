@@ -9,6 +9,14 @@
 //    saute. Le bouton « Accueil » du créateur ramène au menu SANS cette arrivée.
 //  - Points 49 et 50 : « Créer une carte » → petit voyage dans l'espace vers « Choisir un type de carte » ; un type de
 //    carte → passage en « vitesse lumière » (environ 1 s) vers l'éditeur, dont les panneaux arrivent en mouvement.
+// Points 55 et 80 (habillage 5, 19 décembre) :
+//  - 55 : choisir un type de carte ouvre l'éditeur TOUT DE SUITE (plus de passage « vitesse lumière » ni d'éclair).
+//  - 80 : l'arrivée n'a lieu qu'à la PREMIÈRE visite (mémorisée dans le navigateur) et suit une logique optique : on arrive
+//    « en vitesse lumière » (les étoiles filent vers nous, de plus en plus lentement), puis arrêt ; au moment de l'arrêt le
+//    logo et les boutons « pop ». Le Soleil, Mars et la Lune arrivent DEVANT nous depuis le point de fuite (centre de
+//    l'écran), avec parallaxe : le plus proche (Mars) vient de plus loin et arrive en dernier. Les étoiles filantes ont leur
+//    traînée dans le sens de leur déplacement. La Lune tourne très lentement autour de Mars : elle passe devant, puis
+//    derrière (cachée par Mars), avec une taille presque constante (légère variation due à la distance).
 // Pas d'animation pour les tests automatiques (navigator.webdriver) ni si le système demande moins d'animations : tout
 // s'affiche tout de suite, le décor est dessiné une fois, immobile.
 // Affichage seulement : ne touche ni aux cartes, ni aux RAW.
@@ -30,7 +38,7 @@
     '<div class="ac-soleil"><div class="ac-soleil-halo"></div><div class="ac-soleil-rayons"></div><div class="ac-soleil-coeur"></div></div>' +
     '<canvas class="ac-lune" width="160" height="160"></canvas>' +
     '<div class="ac-mars-boite"><div class="ac-mars-atmo"></div><canvas class="ac-mars" width="440" height="440"></canvas></div>' +
-    '<div class="ac-ast ac-ast-1"></div><div class="ac-ast ac-ast-2"></div>';
+    '';
   ecran.insertBefore(ciel, ecran.firstChild);
   var cvE = ciel.querySelector('.ac-etoiles-cv'), cvM = ciel.querySelector('.ac-mars'), cvL = ciel.querySelector('.ac-lune');
 
@@ -152,15 +160,56 @@
     });
     g.globalAlpha = 1;
   }
+  // Point 80 : étoiles filantes, dessinées sur le ciel ; la traînée suit la direction du déplacement (tête brillante).
+  var filantes = [], prochaineFilante = 0;
+  function dessinerFilantes(t) {
+    var W = window.innerWidth, H = window.innerHeight, g = cvE.getContext('2d');
+    if (!prochaineFilante) prochaineFilante = t + 4000 + Math.random() * 4000;
+    if (t > prochaineFilante && vitesse < 0.02) {
+      prochaineFilante = t + 7000 + Math.random() * 9000;
+      var ang = (Math.random() < 0.5 ? 0.18 : Math.PI - 0.18) + (Math.random() - 0.5) * 0.5, v = (0.55 + Math.random() * 0.4) * Math.max(W, H) / 1000;
+      filantes.push({ x: W * (0.1 + Math.random() * 0.8), y: H * (0.05 + Math.random() * 0.35), vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, t0: t, vie: 900 + Math.random() * 500, L: 90 + Math.random() * 90 });
+    }
+    filantes = filantes.filter(function (f) { return t - f.t0 < f.vie; });
+    filantes.forEach(function (f) {
+      var dt = t - f.t0, p = dt / f.vie, x = f.x + f.vx * dt, y = f.y + f.vy * dt, n = Math.hypot(f.vx, f.vy) || 1;
+      var a = Math.sin(Math.PI * Math.min(1, p)) * 0.95, tx = x - f.vx / n * f.L, ty = y - f.vy / n * f.L;
+      var gr = g.createLinearGradient(tx, ty, x, y); gr.addColorStop(0, 'rgba(255,217,168,0)'); gr.addColorStop(1, 'rgba(255,240,220,' + a.toFixed(3) + ')');
+      g.strokeStyle = gr; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(tx, ty); g.lineTo(x, y); g.stroke();
+      g.globalAlpha = a; g.fillStyle = '#fff6e6'; g.beginPath(); g.arc(x, y, 1.7, 0, 6.2832); g.fill(); g.globalAlpha = 1;
+    });
+  }
+  // Point 80 : la Lune sur une orbite inclinée autour de Mars (vue presque par la tranche) : devant Mars quand elle est en bas
+  // de l'ellipse, derrière (cachée) quand elle est en haut. Un tour en 6 minutes environ.
+  var boiteMars = ciel.querySelector('.ac-mars-boite'), angleLune = 3.55, tLune = 0;
+  function placerLune(dt) {
+    var vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
+    angleLune += dt * (Math.PI * 2 / 360000);
+    var r = boiteMars.getBoundingClientRect();
+    if (!r.width) return;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = 47 * vmin, b = 8 * vmin, inc = -0.2;
+    var ox = a * Math.cos(angleLune), oy = b * Math.sin(angleLune), prof = Math.sin(angleLune);
+    var x = cx + ox * Math.cos(inc) - oy * Math.sin(inc), y = cy + ox * Math.sin(inc) + oy * Math.cos(inc);
+    var k = 1 + 0.05 * prof, taille = 9 * vmin;
+    cvL.style.left = Math.round(x - taille / 2) + 'px'; cvL.style.top = Math.round(y - taille / 2) + 'px';
+    cvL.style.right = 'auto'; cvL.style.bottom = 'auto';
+    cvL.style.setProperty('--ac-lune-k', k.toFixed(4));
+    cvL.style.zIndex = prof > 0 ? '3' : '1';
+  }
   var derniere = 0;
   function boucle(t) {
     if (ecran.style.display !== 'none') {
       dessinerEtoiles(t);
+      dessinerFilantes(t);
+      placerLune(tLune ? t - tLune : 0); tLune = t;
       if (t - derniere > 50) { derniere = t; rotMars += 0.00022; dessinMars(rotMars); }
-    }
+    } else tLune = 0;
     requestAnimationFrame(boucle);
   }
-  if (calme) { dessinerEtoiles(0); window.addEventListener('resize', function () { dessinerEtoiles(0); }); window.addEventListener('load', function () { dessinerEtoiles(0); }); }
+  if (calme) {
+    var fixe = function () { dessinerEtoiles(0); placerLune(0); };
+    fixe(); window.addEventListener('resize', fixe); window.addEventListener('load', fixe);
+  }
   else requestAnimationFrame(boucle);
 
   // ---------- Point 48 : tout prêt → on montre ----------
@@ -178,11 +227,13 @@
   }
   quandPret();
 
-  // ---------- Arrivée (~3 s) ----------
-  var DUREE = 3100, fini = true, minuteur = null;
+  // ---------- Point 80 : arrivée (~2,6 s), seulement à la première visite ----------
+  var LS_VU = 'tm_accueil_vu', DUREE = 2700, fini = true, minuteur = null;
+  function premiereVisite() { try { return !localStorage.getItem(LS_VU); } catch (e) { return false; } }
   function finir() {
     if (fini) return; fini = true;
     clearTimeout(minuteur);
+    vitesse = 0;
     ecran.classList.remove('ac-intro');
     document.removeEventListener('click', clic, true);
     document.removeEventListener('pointerdown', clic, true);
@@ -194,13 +245,32 @@
     e.preventDefault(); e.stopPropagation();
     if (e.type === 'click') finir();
   }
+  // Chaque astre part du point de fuite (centre de l'écran) : décalage vers le centre et petite taille au départ ; le plus
+  // proche (Mars) vient de plus loin et arrive en dernier (parallaxe).
+  function depart(el, k, s0) {
+    var r = el.getBoundingClientRect(), cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    el.style.setProperty('--ac-dx', Math.round((cx - (r.left + r.width / 2)) * k) + 'px');
+    el.style.setProperty('--ac-dy', Math.round((cy - (r.top + r.height / 2)) * k) + 'px');
+    el.style.setProperty('--ac-s0', String(s0));
+  }
   function intro() {
-    if (ecran.style.display === 'none') return;
+    if (ecran.style.display === 'none' || !premiereVisite()) return;
+    try { localStorage.setItem(LS_VU, '1'); } catch (e) { console.warn('[TM]', e); }
     fini = false;
-    // Boutons l'un après l'autre (après le logo et le titre).
+    depart(ciel.querySelector('.ac-soleil'), 0.82, 0.06);
+    depart(cvL, 0.9, 0.04);
+    depart(boiteMars, 0.95, 0.03);
     var k = 0;
-    ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (1.75 + 0.11 * k++).toFixed(2) + 's'); });
+    ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (1.62 + 0.035 * k++).toFixed(3) + 's'); });
     ecran.classList.add('ac-intro');
+    // Vitesse lumière : très rapide au départ, freinage progressif, arrêt à ~1,55 s.
+    var t0 = performance.now();
+    (function pas(t) {
+      if (fini) return;
+      var p = Math.min(1, (t - t0) / 1550);
+      vitesse = 1.5 * Math.pow(1 - p, 2.2);
+      if (p < 1) requestAnimationFrame(pas); else vitesse = 0;
+    })(t0);
     document.addEventListener('pointerdown', clic, true);
     document.addEventListener('click', clic, true);
     document.addEventListener('keydown', finir, true);
@@ -218,22 +288,7 @@
     ecran.classList.toggle('ac-vue-types', types);
     if (types && window.TMAccueil && TMAccueil.majSeries) TMAccueil.majSeries();
   }
-  // Passage en « vitesse lumière » puis l'éditeur : fn construit la carte (elle cache l'accueil).
-  function partir(fn) {
-    if (calme) { fn(); return; }
-    ecran.classList.add('ac-warp');
-    var t0 = performance.now();
-    (function pas(t) {
-      var p = Math.min(1, (t - t0) / 820);
-      vitesse = p * p * 1.6;
-      if (p < 1) { requestAnimationFrame(pas); return; }
-      vitesse = 0;
-      try { fn(); } finally {
-        ecran.classList.remove('ac-warp');
-        document.body.classList.remove('ac-arrivee'); void document.body.offsetWidth; document.body.classList.add('ac-arrivee');
-        setTimeout(function () { document.body.classList.remove('ac-arrivee'); }, 950);
-      }
-    })(t0);
-  }
+  // Point 55 (habillage 5) : un type de carte ouvre l'éditeur tout de suite, sans animation.
+  function partir(fn) { fn(); }
   window.TMAccueilAnime = { finir: finir, vue: vue, partir: partir, calme: calme };
 })();

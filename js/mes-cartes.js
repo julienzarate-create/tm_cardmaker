@@ -485,7 +485,7 @@
         var nom = window.TMNum ? TMNum.nomPour('RAW', r.serie, r.num, r.titre) + '.png' : (r.titre || r.id);
         return { name: nom, couches: JSON.parse(r.json) };
       });
-      $('mc-overlay').classList.add('hidden');
+      if ($('mc-overlay')) $('mc-overlay').classList.add('hidden');
       TMSerie.ouvrir();
       return TMSerie.chargerCalques(liste);
     }).catch(function (e) { toast('Analyse impossible : ' + (e && e.message || e)); });
@@ -544,11 +544,13 @@
     return pages;
   }
   function canvasVersOctets(c) { return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/png'); }).then(versOctets).then(function (o) { return pngAvecDpi(o, 300); }); }
-  function exporterCartes(ids, nomZip, avecPlanche) {
+  // Point 61 (habillage 5) : opts.deuxZip = deux fichiers ZIP (NOM_RAW.zip avec les RAW, NOM_IMAGES.zip avec les images).
+  function exporterCartes(ids, nomZip, avecPlanche, opts) {
+    opts = opts || {};
     if (!ids.length) return Promise.resolve();
-    var retour = courant, fichiers = [], images = [], ok = 0;
+    var retour = courant, fichiers = [], images = [], ok = 0, raws = [], imgs = [];
     if (window.TMSeries && TMSeries.enLot()) { toast('Attends la fin de l’ouverture de la carte en cours.'); return Promise.resolve(); }
-    $('mc-overlay').classList.add('hidden');
+    if ($('mc-overlay')) $('mc-overlay').classList.add('hidden');
     toast('Export de ' + ids.length + ' carte' + (ids.length > 1 ? 's' : '') + ' en cours…');
     return enregistrer(true).then(function () {
       return ids.reduce(function (p, id) {
@@ -558,6 +560,7 @@
             var nom = TMNum.nomFichier('CARTE'), nomRaw = TMNum.nomFichier('RAW'), img = TMExport.imageBlob(), raw = TMExport.rawBlob();
             return Promise.all([versOctets(img), versOctets(raw)]).then(function (o) {
               fichiers.push({ nom: nom + '.png', octets: o[0] }, { nom: nomRaw + '.png', octets: o[1] });
+              imgs.push({ nom: nom + '.png', octets: o[0] }); raws.push({ nom: nomRaw + '.png', octets: o[1] });
               ok++;
               if (avecPlanche !== false) return new Promise(function (r) { var im = new Image(); im.onload = function () { images.push(im); r(); }; im.onerror = function () { r(); }; im.src = URL.createObjectURL(img); });
             });
@@ -567,11 +570,14 @@
     }).then(function () {
       return Promise.all(planches(images).map(function (c, i) { return canvasVersOctets(c).then(function (o) { fichiers.push({ nom: 'PLANCHE_A4_' + (i + 1) + '.png', octets: o }); }); }));
     }).then(function () {
-      var b = zip(fichiers);
-      telecharger(b, (nomZip || 'MES_CARTES') + '.zip');
+      if (opts.deuxZip) {
+        telecharger(zip(raws), (nomZip || 'MES_CARTES') + '_RAW.zip');
+        setTimeout(function () { telecharger(zip(imgs), (nomZip || 'MES_CARTES') + '_IMAGES.zip'); }, 400);
+      } else telecharger(zip(fichiers), (nomZip || 'MES_CARTES') + '.zip');
       return ouvrirCarte(retour, { garderCourante: true });
     }).then(function () {
-      toast(ok + ' carte' + (ok > 1 ? 's' : '') + ' exportée' + (ok > 1 ? 's' : '') + ' (images CARTE_…, projets RAW_… et planche A4 dans un seul fichier ZIP).');
+      if (opts.deuxZip) toast(ok + ' carte' + (ok > 1 ? 's' : '') + ' exportée' + (ok > 1 ? 's' : '') + ' : ' + (nomZip || 'MES_CARTES') + '_RAW.zip (les RAW) et ' + (nomZip || 'MES_CARTES') + '_IMAGES.zip (les images 600 DPI).');
+      else toast(ok + ' carte' + (ok > 1 ? 's' : '') + ' exportée' + (ok > 1 ? 's' : '') + ' (images CARTE_…, projets RAW_… et planche A4 dans un seul fichier ZIP).');
     }).catch(function (e) { suspendu = 0; toast('Export impossible : ' + (e && e.message || e)); });
   }
 

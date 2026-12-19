@@ -56,6 +56,8 @@
   }
   // Point 275 : une seule icône (canvas découpé à l'import), téléchargée en PNG.
   function telechargerUne(canvas, info) {
+    // Point 74 (habillage 5) : une image <img> (carte rouverte) n'a pas toBlob : elle est recopiée sur une toile.
+    if (canvas && typeof canvas.toBlob !== 'function' && window.TMImport && TMImport.enCanevas) canvas = TMImport.enCanevas(canvas);
     try { canvas.toBlob(function (b) { if (b) telecharger(b, nomPng(info)); }, 'image/png'); toast('Icône téléchargée : dépose le fichier dans le fil pour qu’on l’ajoute au site.'); }
     catch (e) { toast('Téléchargement impossible : ' + ((e && e.message) || e)); }
   }

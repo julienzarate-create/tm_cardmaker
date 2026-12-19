@@ -108,6 +108,7 @@ function userImageLoaded() {
               if (newLayers[0]._tplVerrou) base._tplVerrou = true; else delete base._tplVerrou;   // audit G1 : cadenas du modèle
               if (Array.isArray(newLayers[0]._ajouts) && newLayers[0]._ajouts.length) base._ajouts = newLayers[0]._ajouts; else delete base._ajouts;   // point 185
               if (newLayers[0]._imgH && typeof newLayers[0]._imgH === "object") base._imgH = newLayers[0]._imgH; else delete base._imgH;   // point 284
+              if (typeof newLayers[0]._prixCible === "number" && isFinite(newLayers[0]._prixCible)) { base._prixCible = newLayers[0]._prixCible; base._autoCost = false; } else delete base._prixCible;   // point 79 (habillage 5)
               newLayers.shift(); jj = 0; if (!newLayers.length) break;
             }
             if ((newLayers[jj].type === "userFile") || (newLayers[jj].type === "embedded")) {

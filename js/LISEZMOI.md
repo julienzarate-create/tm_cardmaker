@@ -138,6 +138,14 @@ l'Atelier, pour que ses réglages suivent). Sans changement de fichier : le titr
 (points 301 et 303, la taille enregistrée reste la taille d'origine) ; `vis` dans une fiche du catalogue (point 311,
 partie utile d'une image décentrée, ex. le chasseur) ; le numéro de carte avance tout seul (point 308, déjà dans `num`).
 
+**Habillage 5 (19 décembre 2026, points 55 à 80), sans changement de version** : champ facultatif `_prixCible`
+(nombre) sur la base : prix cible d'une carte préparée par « Analyser la série » (point 79) ; présent = le coût n'est
+plus recalculé tout seul et « PRIX CIBLE n M€ » est dessiné en rouge sur l'écran (jamais dans l'image exportée).
+Le titre d'une carte projet suit maintenant le Y de son calque (points 64 et 64 bis : Y 218 = centre du bandeau) et ne
+bouge plus selon sa longueur : un ancien titre long, qui descendait tout seul sous la case du coût, s'ouvre centré dans le
+bandeau en police plus petite (descendre son Y pour l'agrandir). `_tplVerrou` reste lu et écrit : il est posé par « Régler la hauteur de l'image » (point 73, plus de bouton
+« Modèle libre / verrouillé »). Témoin : `tests/fichiers/projet-habillage-5-prix-cible-titre-y.png`.
+
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 
 ## Après chaque modification d'un fichier `css/` ou `js/`

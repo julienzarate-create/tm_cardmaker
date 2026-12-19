@@ -173,11 +173,32 @@ function majModes(id) {
     }
   });
 }
+// Point 71 (habillage 5) : calque d'une IMAGE (illustration, image déposée) : panneau réduit à l'essentiel.
+// Gardés : curseur d'opacité, X, Y et le bouton « Ajuster à la fenêtre » (venu de la barre au-dessus de la carte).
+// Retirés de la vue : « Ratio fixe » (toujours fixe), « Taille » (réglée à la molette / aux poignées), le champ « Opacité % »
+// (doublon du curseur) et le recadrage « Source X / Y / L / H » (réglé à la molette et en glissant). Valeurs du calque et RAW
+// inchangés.
+function majPanneauImage(l) {
+  var img = !!l && (l.type === "userFile" || l.type === "webFile" || l.type === "embedded");
+  ["lar", "inputheight", "inputwidth", "inputlockedHeight"].forEach(function (k) { var e = document.getElementById(k), r = e && e.closest(".pr"); if (r) r.classList.toggle("cache-img", img); });
+  var clip = document.getElementById("clipimages"); if (clip) clip.classList.toggle("cache-img", img);
+  var y = document.getElementById("inputy"), ry = y && y.closest(".pr"), row = document.getElementById("img-ajuster-row");
+  if (!row && ry) {
+    row = document.createElement("div"); row.className = "pr"; row.id = "img-ajuster-row";
+    var bt = document.createElement("button"); bt.type = "button"; bt.id = "img-ajuster"; bt.className = "btn-bascule"; bt.textContent = "Ajuster à la fenêtre";
+    bt.title = "Ajuster l’illustration à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)";
+    bt.onclick = function (e) { e.stopPropagation(); if (window.TMErgo && TMErgo.ajusterImage) TMErgo.ajusterImage(_calqueVu); };
+    row.appendChild(bt);
+  }
+  if (row && ry && row.previousSibling !== ry) ry.parentNode.insertBefore(row, ry.nextSibling);
+  if (row) row.style.display = img ? "" : "none";
+}
 // Appelé à chaque sélection d'un calque (editeur/calques.js, selectLayer).
 function panneauCalque(id, layer) {
   _calqueVu = id;
   creerBascules(); creerRangeeMots();
   majTaille();
+  majPanneauImage(aLayers[id]);
   // Point 232 : « Corps de carte » / « Prérequis » (et Positif / Négatif) : même style que les autres boutons,
   // celui qui est actif est allumé.
   majModes(id);

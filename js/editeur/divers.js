@@ -125,15 +125,8 @@ function updateTemplateList() {
   if (stplSection) stplSection.style.display = '';
 
   stpl.innerHTML = "";
-  // Audit G1 : le cadenas du modèle, aussi dans la barre au-dessus de la carte.
-  if (!isHoriz) {
-    var vr = document.createElement("a"); vr.href = "#"; vr.className = "sb-item tpl-verrou";
-    vr.textContent = "Modèle libre";
-    vr.title = "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.";
-    vr.onclick = function () { if (window.TMErgo && TMErgo.basculerVerrouModele) TMErgo.basculerVerrouModele(); return false; };
-    stpl.appendChild(vr);
-    if (window.TMErgo && TMErgo.majVerrouModele) TMErgo.majVerrouModele();
-  }
+  // Point 73 (habillage 5) : plus de bouton « Modèle libre / verrouillé » ici : « Régler la hauteur de l’image » verrouille
+  // le modèle tout seul (base._tplVerrou, toujours dans le RAW).
   for (var i = 0; i < ALL_TEMPLATES.length; i++) {
     var tpl = ALL_TEMPLATES[i];
     if (tpl.horiz !== isHoriz) continue;

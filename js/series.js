@@ -14,6 +14,16 @@
 //  - Bandeau au-dessus de la carte : « Série : nom · B07 » ou « Hors série », « Valider la carte », « Quitter la série ».
 //  - Point 44 bis : une icône découpée (inconnue) devenue un élément du site est remplacée à l'ouverture d'une carte
 //    (RAW, « Mes cartes »), même place et même taille ; le fichier d'origine n'est jamais modifié.
+// Points 56 à 63, 67, 77 à 79 (habillage 5, 19 décembre) :
+//  - 62 : plus de pastilles rouges/vertes sur les vignettes ; un seul repère, le V vert « validée » ; « Valider la carte »
+//    est un bouton jaune bien visible, au début du bandeau.
+//  - 67 : la place de la bande est réservée dès qu'une série est active (hauteur fixe) : plus de saut de la zone de travail.
+//  - 63 : la carte est réduite si besoin pour tenir sous la bande (la colonne de la carte ne défile pas pour rien).
+//  - 78 : flèches gauche / droite = carte précédente / suivante de la bande (rien de sélectionné sur la carte, pas en train
+//    d'écrire) ; la carte en cours est enregistrée avant de changer. Un clic sur une vignette désélectionne tout.
+//  - 61 : « Enregistrer toutes les cartes de la série » (rubrique Fichier) : deux fichiers ZIP, les RAW et les images.
+//  - 77 : « Analyser la série » dans la bande : l'analyse de série, sur les cartes de la bande, en panneau à droite (js/analyse-serie.js).
+//  - 60 : les décisions prises sur une icône inconnue (même logo) s'appliquent aussi à l'ouverture des autres cartes.
 // Ne change pas le format des RAW (règle « RAW ouvrables à vie »).
 // ============================================================
 (function () {
@@ -201,7 +211,7 @@
   }
   function construire(id) {
     return C().lire(id).then(function (rec) {
-      if (!rec || !rec.attente) return C().ouvrirCarte(id);
+      if (!rec || !rec.attente) return C().ouvrirCarte(id).then(function (r) { apresOuverture(); return r; });
       _enLot++;
       var c = rec.contenu || {};
       C().enregistrer();
@@ -229,12 +239,29 @@
         // Série et numéro repris du nom du fichier (sinon ceux du fichier du site).
         if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num }); TMNum.reserve(); }
         convertirInconnues();
+        try { if (window.TMImport && TMImport.appliquerDecisions) TMImport.appliquerDecisions(); } catch (e) { console.warn('[TM]', e); }   // point 60
         if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
         return C().marquer({ attente: null, contenu: null, src: null, fichier: rec.fichier || null });
-      }).then(function () { _enLot--; majBande(); }, function (e) { _enLot--; console.warn(e); toast('Carte non ouverte : ' + (e && e.message || e)); });
+      }).then(function () { _enLot--; majBande(); ajusterZoom(); }, function (e) { _enLot--; console.warn(e); toast('Carte non ouverte : ' + (e && e.message || e)); });
     });
   }
 
+  // Point 60 : une carte déjà construite, rouverte depuis la bande, reçoit les décisions prises sur les mêmes logos.
+  function apresOuverture() {
+    try { convertirInconnues(); if (window.TMImport && TMImport.appliquerDecisions) TMImport.appliquerDecisions(); } catch (e) { console.warn('[TM]', e); }
+    majBande(); ajusterZoom();
+  }
+  // Point 63 : la carte tient sous la bande (réduite si besoin, jamais agrandie au-delà du zoom choisi).
+  var zoomVoulu = null, zoomMis = null;
+  function ajusterZoom() {
+    var w = $('canvas-main-wrap'); if (!w || typeof zoomAjuste !== 'function') return;
+    var s = $('start-screen'); if (s && s.style.display !== 'none') return;
+    var z = w.style.zoom;
+    if (zoomMis === null || z !== zoomMis) zoomVoulu = Number(z) || 1;   // zoom réglé par la personne (ou par le site au départ)
+    var nz = zoomAjuste(w, zoomVoulu);
+    zoomMis = w.style.zoom = nz;
+    if (typeof _syncZoomSlider === 'function') _syncZoomSlider();
+  }
   // ---------- Point 44 bis : icône découpée devenue un élément du site ----------
   // Une fiche du catalogue peut lister les empreintes des icônes découpées qu'elle remplace (champ « inconnues ») ;
   // sinon, une icône d'extension découpée est comparée aux icônes d'extension du site (empreinte presque identique).
@@ -336,7 +363,9 @@
       var valide = !!(rec && rec.valide);
       var actif = !!(num.compteurs && num.compteurs.serie);
       var h = '<span class="sb-serie' + (code ? '' : ' hors') + '">' + (code ? 'Série : <b>' + esc(fiche ? (fiche.nom || fiche.code) : code) + '</b>' + (nCarte ? ' · ' + esc(nCarte) : '') : 'Hors série') + '</span>' +
-        '<button type="button" class="sb-b' + (valide ? ' on' : '') + '" data-a="valider" title="' + (valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Marquer la carte comme finie (aussi fait tout seul à l’export)') + '">' + (valide ? 'Carte validée ✓' : 'Valider la carte') + '</button>' +
+        // Point 62 : bouton jaune bien visible (vert une fois la carte validée).
+        '<button type="button" class="sb-b sb-valider' + (valide ? ' on' : '') + '" data-a="valider" title="' + (valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette') + '">' + (valide ? 'Carte validée ✓' : 'Valider la carte') + '</button>' +
+        (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils) dans un panneau à droite de la carte : chaque conseil ouvre la carte concernée, les chiffres suivent tes modifications en direct">Analyser la série</button>' : '') +
         (aConf ? '<button type="button" class="sb-b att" data-a="inconnues" title="Clique pour voir la première : Valider ou « Elle existe déjà »">' + aConf + ' icône' + (aConf > 1 ? 's' : '') + ' à confirmer</button>' : '') +
         (code || actif ? '<button type="button" class="sb-b" data-a="quitter" title="Les prochaines cartes seront hors série ; la carte en cours garde son numéro">Quitter la série</button>' : '') +
         (fiche ? '<button type="button" class="sb-b" data-a="plier" title="Replier ou déplier la bande des cartes de la série">' + (lsGet(LS_PLIE) === '1' ? 'Afficher la bande ▾' : 'Replier la bande ▴') + '</button>' : '');
@@ -346,6 +375,7 @@
       var lotSansSerie = lot && !lot.code && lot.items.length > 1;
       if (lotSansSerie && lsGet(LS_PLIE) !== '1') montrer = true;
       bande.classList.toggle('vide', !montrer);
+      reserver();
       if (!montrer) { bande.innerHTML = ''; return; }
       var liste;
       if (fiche) liste = cartes.filter(function (c) { return majus(c.serie) === majus(fiche.code); });
@@ -362,15 +392,11 @@
     }).catch(function (e) { console.warn('[TM]', e); });
   }
   function code(rec) { return window.TMNum && typeof rec.num === 'number' ? TMNum.codePour(rec.serie, rec.num) : ''; }
-  function pastilles(p) {
-    p = p || {};
-    return '<span class="lb-p">' + (C().NOMS_P || []).map(function (n) { var v = p[n[0]], c = v === true ? 'ok' : v === false ? 'ko' : 'na'; return '<i class="' + c + '" title="' + esc(n[1]) + (v === true ? ' : oui' : v === false ? ' : non' : ' : sans objet') + '"></i>'; }).join('') + '</span>';
-  }
   function vignetteHtml(rec) {
     var en = rec.id === vue.courant;
     return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.attente ? ' (lue, clic pour l’ouvrir)' : '') + '">' +
       '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + (rec.valide ? '<b class="lb-ok" title="Carte validée">✓</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<b class="lb-ouvrir">à ouvrir</b>' : '') + '</span>' +
-      '<span class="lb-nom">' + (code(rec) ? '<b>' + esc(code(rec)) + '</b> ' : '') + esc(rec.titre || 'Sans titre') + '</span>' + (rec.attente ? '' : pastilles(rec.p)) + '</button>';
+      '<span class="lb-nom">' + (code(rec) ? '<b>' + esc(code(rec)) + '</b> ' : '') + esc(rec.titre || 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
   }
   function placeHtml(it) {
     var c = window.TMNum && typeof it.num === 'number' ? TMNum.codePour(lot.code, it.num) : '';
@@ -379,7 +405,10 @@
   }
   function clicZone(ev) {
     var v = ev.target.closest('.lb-v[data-id]');
-    if (v) { var id = v.getAttribute('data-id'); if (id !== C().courante()) { if (lot) lot.dernierAuto = null; construire(id); } return; }
+    if (v) {
+      if (window.TMErgo && TMErgo.deselectAll) TMErgo.deselectAll();   // point 78 : les flèches passent ensuite d'une carte à l'autre
+      var id = v.getAttribute('data-id'); if (id !== C().courante()) { if (lot) lot.dernierAuto = null; construire(id).then(function () { if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); } }); } return;
+    }
     var b = ev.target.closest('[data-a]'); if (!b) return;
     var a = b.getAttribute('data-a');
     if (a === 'valider') { C().lire(C().courante()).then(function (r) { return C().marquer({ valide: r && r.valide ? null : true }); }).then(majBande); }
@@ -389,7 +418,8 @@
       toast('Série quittée : les prochaines cartes seront hors série. La carte en cours garde son numéro.');
       majBande();
     }
-    else if (a === 'plier') { lsSet(LS_PLIE, lsGet(LS_PLIE) === '1' ? null : '1'); majBande(); }
+    else if (a === 'plier') { lsSet(LS_PLIE, lsGet(LS_PLIE) === '1' ? null : '1'); reserver(); majBande(); }
+    else if (a === 'analyser') analyserSerie();
     else if (a === 'inconnues') { var p = TMImport.pendingUnknowns(); if (p.length && window.TMErgo) { TMErgo.deselectAll(); TMErgo.selectId(p[0]); } }
   }
   // Ouvrir la bande d'une série (fenêtre « éditer une série ») : sa dernière carte s'ouvre.
@@ -403,6 +433,100 @@
     }).then(majBande);
   }
 
+  // ---------- Point 67 : place de la bande réservée (hauteur fixe) dès qu'une série est active ----------
+  function reserver() {
+    var b = $('lot-bande'); if (!b) return;
+    var code = window.TMNum ? TMNum.etat().serie : '';
+    var on = !!code && lsGet(LS_PLIE) !== '1' && lsGet(LS_FERMEE) !== majus(code);
+    b.classList.toggle('reserve', on || !b.classList.contains('vide'));
+  }
+
+  // ---------- Point 78 : flèches gauche / droite = carte précédente / suivante de la bande ----------
+  function ordreBande() { return Array.prototype.map.call(document.querySelectorAll('#lot-bande .lb-v[data-id]'), function (v) { return v.getAttribute('data-id'); }); }
+  function rienDeSelectionne() {
+    if (typeof selectedLayerId !== 'undefined' && selectedLayerId) return false;
+    if (typeof keyFocusLayer !== 'undefined' && keyFocusLayer) return false;
+    if (typeof groupSelection !== 'undefined' && groupSelection && groupSelection.length) return false;
+    if (document.querySelector('#layerlist .groupcheck:checked')) return false;
+    return true;
+  }
+  function voisine(sens) {
+    var l = ordreBande(), i = l.indexOf(C() ? C().courante() : null);
+    if (!l.length || i < 0) return null;
+    var j = i + sens; return j >= 0 && j < l.length ? l[j] : null;
+  }
+  function changerDeCarte(sens) {
+    var id = voisine(sens); if (!id) return false;
+    if (lot) lot.dernierAuto = null;
+    Promise.resolve(C().enregistrer ? C().enregistrer(true) : null).then(function () { return construire(id); }).then(function () {
+      // La carte ouverte n'a rien de sélectionné : les flèches continuent de passer d'une carte à l'autre.
+      if (window.TMErgo && TMErgo.deselectAll) { TMErgo.deselectAll(); drawProject(); }
+    });
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+    var t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    if (window.TMErgo && TMErgo.texteEnEdition && TMErgo.texteEnEdition()) return;
+    if (document.querySelector('.overlay:not(.hidden)')) return;
+    var b = $('lot-bande'); if (!b || b.classList.contains('vide') || !b.querySelector('.lb-v[data-id]')) return;
+    if (!rienDeSelectionne() || enLot()) return;
+    if (changerDeCarte(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  // ---------- Point 61 : enregistrer toutes les cartes de la série (2 ZIP : RAW et images) ----------
+  function cartesDeLaSerie(codeS) {
+    return C().liste().then(function (cartes) {
+      return cartes.filter(function (c) { return majus(c.serie) === majus(codeS); })
+        .sort(function (a, b) { return (a.num == null ? 1e9 : a.num) - (b.num == null ? 1e9 : b.num) || (a.cree || 0) - (b.cree || 0); });
+    });
+  }
+  function enregistrerToute() {
+    var codeS = window.TMNum ? TMNum.etat().serie : '';
+    if (!codeS) { toast('Aucune série en cours : ouvre d’abord une carte de la série.'); return Promise.resolve(); }
+    if (enLot() || (lot && !lot.fini)) { toast('Attends la fin de la lecture des cartes.'); return Promise.resolve(); }
+    return C().enregistrer(true).then(function () { return cartesDeLaSerie(codeS); }).then(function (l) {
+      if (!l.length) { toast('La série ' + codeS + ' n’a pas encore de carte.'); return; }
+      var nonValidees = l.filter(function (c) { return !c.valide; });
+      var go = Promise.resolve(true);
+      if (nonValidees.length) {
+        var noms = nonValidees.slice(0, 6).map(function (c) { return (code(c) || '') + (c.titre ? ' « ' + c.titre + ' »' : ''); }).join(', ') + (nonValidees.length > 6 ? '…' : '');
+        go = TMDialogue.confirmer((nonValidees.length === 1 ? 'La carte ' + noms + ' n’est pas validée.' : nonValidees.length + ' cartes ne sont pas validées : ' + noms + '.') + '\nSûr de vouloir tout exporter ?', { oui: 'Tout exporter', non: 'Annuler' });
+      }
+      return go.then(function (ok) {
+        if (!ok) return;
+        // Cartes lues mais pas encore ouvertes : construites d'abord (sinon elles n'ont ni image ni RAW).
+        var att = l.filter(function (c) { return c.attente; });
+        return att.reduce(function (p, c) { return p.then(function () { return construire(c.id); }); }, Promise.resolve()).then(function () {
+          return C().exporter(l.map(function (c) { return c.id; }), 'SERIE_' + codeS, false, { deuxZip: true });
+        });
+      });
+    });
+  }
+  function brancherFichier() {
+    var ref = $('btn-export-raw'); if (!ref || $('btn-export-serie')) return !!ref;
+    var d = document.createElement('div'); d.className = 'num-export'; d.id = 'ligne-export-serie'; d.style.display = 'none';
+    d.innerHTML = '<a href="#" class="sb-item" id="btn-export-serie" title="Toutes les cartes de la série en cours, d’un coup : un fichier ZIP avec les RAW, un autre avec les images (600 DPI)">Enregistrer toutes les cartes de la série</a>';
+    var ligne = ref.closest('.num-export'); ligne.parentNode.insertBefore(d, ligne.nextSibling);
+    $('btn-export-serie').onclick = function (e) { e.preventDefault(); enregistrerToute(); };
+    return true;
+  }
+  function majFichier() {
+    if (!brancherFichier()) return;
+    var d = $('ligne-export-serie'); if (d) d.style.display = window.TMNum && TMNum.etat().serie ? '' : 'none';
+  }
+
+  // ---------- Point 77 : « Analyser la série » depuis la bande ----------
+  function analyserSerie() {
+    if (!window.TMSerie || !vue.serie) return;
+    var codeS = vue.serie.code;
+    C().enregistrer(true).then(function () { return cartesDeLaSerie(codeS); }).then(function (l) {
+      var ids = l.filter(function (c) { return !c.attente; }).map(function (c) { return c.id; });
+      if (!ids.length) { toast('Ouvre d’abord au moins une carte de la série.'); return; }
+      if (TMSerie.ouvrirDansBande) TMSerie.ouvrirDansBande(codeS, ids);
+    });
+  }
   // ---------- Fenêtre « Créer / éditer une série » (point 42) ----------
   var F = { vue: 'choix', serie: null };
   function fenetre() {
@@ -519,12 +643,17 @@
       if (!C()) return;
       var c = C().courante(), n = window.TMNum ? JSON.stringify([TMNum.etat().serie, TMNum.etat().num, TMNum.etat().compteurs.serie]) : '', p = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0;
       var cle = c + '|' + n + '|' + p;
-      if (cle !== dernier) { dernier = cle; majBande(); }
+      if (cle !== dernier) { dernier = cle; majBande(); reserver(); majFichier(); }
     }, 700);
-    majBande();
+    majBande(); reserver(); majFichier();
+    // Point 63 : la hauteur de la bande change (ouverte, repliée, fenêtre) : la carte est réajustée.
+    var z = zone();
+    if (z && window.ResizeObserver) { var h0 = z.offsetHeight; new window.ResizeObserver(function () { if (z.offsetHeight !== h0) { h0 = z.offsetHeight; ajusterZoom(); } }).observe(z); }
+    window.addEventListener('resize', function () { clearTimeout(ajusterZoom._t); ajusterZoom._t = setTimeout(ajusterZoom, 200); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMSeries = { importerFichiers: importerFichiers, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
-    numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande };
+    numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande,
+    enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie };
 })();

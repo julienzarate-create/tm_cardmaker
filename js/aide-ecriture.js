@@ -198,7 +198,8 @@ function renderBalance(inp) {
   var price = r.kind === 'corporation' && E.corpStartId && E.corpStartId() ? '<div class="as-step as-price">M€ de départ : <button class="as-btn alt" data-start="-1" title="1 M€ de moins">−</button><b class="as-piece" title="' + (r.cost || 0) + ' M€">' + (r.cost || 0) + '</b><button class="as-btn alt" data-start="1" title="1 M€ de plus">+</button>' +
     '<label class="as-auto" title="Cochée : les M€ de départ suivent l’équilibre (65 M€ au total) à chaque ajout d’élément. Elle se décoche si tu changes le montant à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label></div>'
     : r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b class="as-piece" title="' + (r.costX ? 'X' : (r.cost != null ? r.cost : 0)) + ' M€">' + (r.costX ? 'X' : (r.cost != null ? r.cost : 0)) + '</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button>' +
-    (canAuto ? '<label class="as-auto" title="Cochée : le coût de la carte suit le prix conseillé à chaque ajout d’élément (équilibre parfait). Elle se décoche si tu changes le coût à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label>' : '') + '</div>' : '';
+    (canAuto && b0 && b0._prixCible != null ? '<span class="as-auto" title="Carte préparée par l’analyse de la série : le prix cible ne bouge pas tout seul. Tu peux toujours le changer avec − et +.">Prix cible verrouillé</span>'
+      : canAuto ? '<label class="as-auto" title="Cochée : le coût de la carte suit le prix conseillé à chaque ajout d’élément (équilibre parfait). Elle se décoche si tu changes le coût à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label>' : '') + '</div>' : '';
   if (nothing) {
     h += '<div class="eqp-v none">Carte vide</div>' + price;
     h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
@@ -318,6 +319,7 @@ function simsHtml(r) {
 // cohérent. Un coût changé à la main (boutons −/+, jauge, texte du coût) décoche la case.
 function autoCost() {
   var b = window.aLayers && aLayers.dragdropdiv0; if (!b || !b._autoCost || !E || !E.balanceInput || !TB()) return false;
+  if (b._prixCible != null) { b._autoCost = false; return false; }   // point 79 (habillage 5) : prix cible verrouillé
   if (autoCost.busy) return false;
   autoCost.busy = true;
   try {
