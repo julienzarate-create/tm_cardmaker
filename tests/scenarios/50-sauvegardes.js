@@ -153,6 +153,20 @@ const CONSTRUIRE = {
       aLayers[id]._lum = { l: 30, c: -20 };
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Habillage 5 (19 décembre, points 64, 73 et 79) : titre descendu à la main (Y du calque), modèle verrouillé par
+  // « Régler la hauteur de l'image », prix cible d'une carte préparée par l'analyse de la série (base._prixCible).
+  'habillage-5-prix-cible-titre-y': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal');
+      T.clic('resources/power'); T.deselectionner(); T.clic('tags/power');
+      T.habiller(14, 'Générateur atmosphérique', 'Le vent de Mars ne dort jamais');
+      const t = Object.keys(aLayers).filter(k => TMErgo.isTitle(aLayers[k]))[0]; aLayers[t].y = 226;
+      TMErgo.basculerHauteurImage(); TMErgo.basculerHauteurImage();
+      aLayers.dragdropdiv0._prixCible = 14; aLayers.dragdropdiv0._autoCost = false;
+      TMNum.changeSerie('H'); TMNum.changeNumero(5);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);
@@ -170,7 +184,7 @@ const S = NOMS.map(n => ({ nom: 'ancien-projet-' + n, image: true, noeud: async 
   fs.unlinkSync(tmp);
   const pareil = JSON.stringify(ouvert) === JSON.stringify(rouvert);
   // Point 156 : série et numéro gardés (ou lus dans le nom du fichier) ; un ancien RAW sans numéro n'en reçoit pas.
-  const numero = await page.evaluate(() => ({ caseDuNumero: TMNum.caseTexte(), nomDeFichier: TMNum.nomFichier(), modeleVerrouille: TMErgo.modeleVerrouille() }));
+  const numero = await page.evaluate(() => ({ caseDuNumero: TMNum.caseTexte(), nomDeFichier: TMNum.nomFichier(), modeleVerrouille: TMErgo.modeleVerrouille(), prixCible: aLayers.dragdropdiv0 ? aLayers.dragdropdiv0._prixCible : undefined }));
   return { ouvert: ouvert, numero: numero, allerRetour: pareil ? 'identique' : rouvert };
 } }));
 

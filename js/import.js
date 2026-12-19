@@ -257,8 +257,8 @@ var IMPORT_POSITIONS = [
   '- description.box: the whole block of rules text (null if there is none).',
   '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
   'EXPANSION ICONS (extensions): the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (stacked on the frame; on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set. One entry per icon: icon = its id in the EXPANSION LIST below when it matches, else "" (an icon of its own: it will be cut out of the image), what = a short French description of what is drawn, box = its rectangle. Do not put them in ignored or in unknowns. Empty list if there is none.',
-  'EXPANSION LIST (id : meaning): ' + EXT_IDS.map(function (k) { var i = blockIndex('icons_extensions/' + k); return k + (i >= 0 && blockList[i].text ? ' : ' + blockList[i].text : ''); }).join(' ; '),
-  'UNKNOWN ICONS (unknowns): every icon, symbol or tile drawn on the card (tags, requirement box, action/effect zone, icon rows, VP circle) that has NO matching id in the closed list below. what = a short French description of what is drawn (e.g. "bouclier rouge avec un éclair blanc"), zone = where it is, box = its rectangle. Never force an icon onto a wrong id: an unknown icon goes ONLY in unknowns, not in body, tags or requirement. If an icon clearly matches a listed id, use the id instead. Do not list logos, the card number or decorations of the frame.'
+  'EXPANSION LIST (id : meaning): ' + EXT_IDS.map(function (k) { var i = blockIndex('icons_extensions/' + k); return k + (i >= 0 && blockList[i].text ? ' : ' + blockList[i].text + (blockList[i].ia ? ' (' + blockList[i].ia + ')' : '') : ''); }).join(' ; '),
+  'UNKNOWN ICONS (unknowns): every icon, symbol or tile drawn on the card (tags, requirement box, action/effect zone, icon rows, VP circle) that has NO matching id in the closed list below. what = a short French description of what is drawn (e.g. "bouclier rouge avec un éclair blanc"), zone = where it is, box = its rectangle. Never force an icon onto a wrong id: an unknown icon goes ONLY in unknowns, not in body, tags or requirement. If an icon clearly matches a listed id, use the id instead. Do not list logos, the card number or decorations of the frame. The small empty YELLOW banner just right of the cost (top left) on cards without requirement is part of the frame: never list it.'
 ];
 function buildSystemPrompt(opts) {
   var lines = basePromptLines();
@@ -571,6 +571,9 @@ function sanitize(f, opts) {
   });
   (Array.isArray(f.unknowns) ? f.unknowns : []).forEach(function (u) {
     var b = normBox(u && u.box); if (!b) return;
+    // Point 58 (habillage 5) : le petit bandeau jaune « sans prérequis » à côté du coût fait partie du modèle du site
+    // (élément « Sans prérequis ») : jamais une icône inconnue.
+    if (bandeauSansPrerequis(u, b, f)) { out.ignored.push({ what: String(u.what || 'bandeau jaune'), why: 'élément du modèle (Sans prérequis)' }); return; }
     out.unknowns.push({ what: String(u.what || 'icône inconnue').trim() || 'icône inconnue', zone: UNKNOWN_ZONES.indexOf(u.zone) >= 0 ? u.zone : 'other', box: b });
   });
   (Array.isArray(f.tags) ? f.tags : []).forEach(function (t) {
@@ -819,11 +822,152 @@ function fitDescription() {
   TMErgo.fitFrame(d);
   return true;
 }
+// ---------- Point 58 (habillage 5) : éléments natifs jamais « inconnus » ----------
+// Bandeau jaune « sans prérequis » (petite languette jaune vide à droite du coût, en haut à gauche de la carte).
+function bandeauSansPrerequis(u, b, f) {
+  var w = String((u && u.what) || '');
+  var mot = /sans\s+pr[ée]requis|aucun\s+pr[ée]requis|pr[ée]requis\s+vide|no\s+requirement|empty\s+requirement/i.test(w);
+  var jaune = /(bandeau|ruban|banni[èe]re|languette|bande|étiquette|cartouche|barre|rectangle|cadre|encadr[ée]|banner|ribbon|tab|label)/i.test(w) && /(jaune|or[ée]?|dor[ée]|yellow|gold)/i.test(w);
+  var hautGauche = b.left < 420 && b.top < 230;
+  if (mot && hautGauche) return true;
+  if (jaune && hautGauche && (!f.requirement || u.zone === 'requirement')) return true;
+  return false;
+}
+// Icône d'extension découpée : comparée aux icônes d'extension du site (formes et couleurs). Renvoie la clé du site
+// (ex. « 6_violette ») si l'une est nettement la plus proche, sinon null.
+var _sigExt = null;
+function bordMoyen(g, w, h) {
+  var d = g.getImageData(0, 0, w, h).data, r = 0, v = 0, bl = 0, n = 0;
+  function px(x, y) { var i = (y * w + x) * 4; r += d[i]; v += d[i + 1]; bl += d[i + 2]; n++; }
+  for (var x = 0; x < w; x++) { px(x, 0); px(x, h - 1); }
+  for (var y = 1; y < h - 1; y++) { px(0, y); px(w - 1, y); }
+  return [r / n, v / n, bl / n];
+}
+// Signature : l'icône recadrée sur ce qui n'est pas le fond, ramenée à 12 × 12, couleurs (0-255).
+function signature(src, fond) {
+  var W = 64, c = document.createElement('canvas'); c.width = W; c.height = W;
+  var g = c.getContext('2d');
+  var sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, k = Math.min(W / sw, W / sh);
+  var dw = Math.max(1, Math.round(sw * k)), dh = Math.max(1, Math.round(sh * k));
+  g.fillStyle = 'rgb(' + fond.map(Math.round).join(',') + ')'; g.fillRect(0, 0, W, W);
+  g.drawImage(src, (W - dw) / 2, (W - dh) / 2, dw, dh);
+  var d = g.getImageData(0, 0, W, W).data, x0 = W, y0 = W, x1 = -1, y1 = -1;
+  for (var y = 0; y < W; y++) for (var x = 0; x < W; x++) {
+    var i = (y * W + x) * 4, e = Math.abs(d[i] - fond[0]) + Math.abs(d[i + 1] - fond[1]) + Math.abs(d[i + 2] - fond[2]);
+    if (e > 90) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < x0 + 4 || y1 < y0 + 4) return null;
+  var cote = Math.max(x1 - x0, y1 - y0) + 1, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  var s = document.createElement('canvas'); s.width = 12; s.height = 12;
+  var gs = s.getContext('2d'); gs.imageSmoothingQuality = 'high';
+  gs.fillStyle = 'rgb(' + fond.map(Math.round).join(',') + ')'; gs.fillRect(0, 0, 12, 12);
+  gs.drawImage(c, cx - cote / 2, cy - cote / 2, cote, cote, 0, 0, 12, 12);
+  return Array.prototype.slice.call(gs.getImageData(0, 0, 12, 12).data).filter(function (v, i) { return i % 4 !== 3; });
+}
+function ecartSig(a, b) { if (!a || !b || a.length !== b.length) return 1; var t = 0; for (var i = 0; i < a.length; i += 3) t += Math.hypot(a[i] - b[i], a[i + 1] - b[i + 1], a[i + 2] - b[i + 2]); return t / (a.length / 3) / 441.7; }
+function extensionProche(cv) {
+  if (typeof blockList === 'undefined') return null;
+  var g, fond;
+  try { g = cv.getContext('2d'); fond = bordMoyen(g, cv.width, cv.height); } catch (e) { return null; }
+  var sig = signature(cv, fond); if (!sig) return null;
+  var best = null, second = null;
+  blockList.forEach(function (b) {
+    if (b.hidden || b.putUnder !== 'icons_extensions' || !b.obj || !b.obj.complete || !b.obj.naturalWidth) return;
+    var s2; try { s2 = signature(b.obj, fond); } catch (e) { return; }
+    var d = ecartSig(sig, s2);
+    if (!best || d < best.d) { second = best; best = { d: d, src: b.src }; } else if (!second || d < second.d) second = { d: d, src: b.src };
+  });
+  if (best && best.d < 0.085 && (!second || best.d < second.d * 0.66)) return best.src;
+  return null;
+}
+
+// ---------- Point 60 (habillage 5) : une décision sur une icône inconnue vaut pour le même logo ailleurs ----------
+// « Valider : nouvelle icône », « Elle existe déjà » (élément du site choisi) : la décision est gardée dans ce navigateur
+// (empreinte + signature de l'icône découpée) et appliquée toute seule aux autres cartes où le même logo est découpé
+// (cartes suivantes de la série lues ensuite, cartes déjà lues quand on les ouvre, et autres icônes de la carte en cours).
+var LS_DECISIONS = 'tm_decisions_icones';
+function decisions() { try { var l = JSON.parse(lsGet(LS_DECISIONS) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function sigDe(cv) { try { var g = cv.getContext('2d'); return signature(cv, bordMoyen(g, cv.width, cv.height)); } catch (e) { return null; } }
+function noterDecision(cv, emp, d, cle) {
+  if (!cv) return;
+  var sig = sigDe(cv); if (!sig) return;
+  var l = decisions().filter(function (x) { return !(x.emp === emp && emp); });
+  l.unshift({ emp: emp || '', sig: sig.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''), d: d, cle: cle || '' });
+  lsSet(LS_DECISIONS, JSON.stringify(l.slice(0, 200)));
+}
+function distanceEmp(a, b) { if (!a || !b || a.length !== b.length) return 99; var d = 0; for (var i = 0; i < a.length; i++) { var x = parseInt(a[i], 16) ^ parseInt(b[i], 16); while (x) { d += x & 1; x >>= 1; } } return d; }
+function decisionPour(cv, emp) {
+  var l = decisions(); if (!l.length) return null;
+  var sig = sigDe(cv), best = null;
+  l.forEach(function (x) {
+    var s2 = []; for (var i = 0; i < x.sig.length; i += 2) s2.push(parseInt(x.sig.substr(i, 2), 16));
+    var d = ecartSig(sig, s2), de = distanceEmp(emp, x.emp);
+    if ((de <= 4 || (d < 0.12 && de <= 14)) && (!best || d < best.d)) best = { d: d, x: x };
+  });
+  return best ? best.x : null;
+}
+// Toile (canvas) d'une image du calque : une carte rouverte garde ses images en <img>, sans toBlob ni toDataURL (points 59, 74).
+function enCanevas(src) {
+  if (!src) return null;
+  if (typeof src.toBlob === 'function' && typeof src.getContext === 'function') return src;
+  var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height; if (!w || !h) return null;
+  var c = document.createElement('canvas'); c.width = w; c.height = h;
+  try { c.getContext('2d').drawImage(src, 0, 0); } catch (e) { return null; }
+  return c;
+}
+// Pose l'élément du site iNum à la place d'une icône découpée (même centre, même hauteur, case de badge pour un badge).
+function poserALaPlace(iNum, geo, zone) {
+  var b = blockList[iNum], l = null;
+  if (!b) return null;
+  if (b.putUnder === 'icons_extensions' && window.TMErgo && TMErgo.extPoser) return TMErgo.extPoser(b.src) || null;
+  var tagSlot = zone === 'tags' && b.putUnder === 'tags' && window.TMErgo;
+  if (tagSlot) { TMErgo.zone = { k: 'tags' }; try { l = addBlock(iNum); } finally { TMErgo.zone = null; } }
+  else l = addBlock(iNum);
+  if (l && !tagSlot) {
+    var ratio = (l.width && l.height) ? l.width / l.height : 1, h = Math.round(geo.h * 0.88);
+    l.height = h; l.width = Math.round(h * ratio);
+    l.x = Math.round(geo.x + (geo.w - l.width) / 2); l.y = Math.round(geo.y + (geo.h - l.height) / 2); l._auto = false;
+  }
+  return l;
+}
+// Applique les décisions gardées aux icônes inconnues de la carte en cours. Renvoie le nombre d'icônes traitées.
+function appliquerDecisions(sauf) {
+  if (typeof aLayers === 'undefined') return 0;
+  var n = 0;
+  Object.keys(aLayers).forEach(function (id) {
+    var l = aLayers[id]; if (!l || !l._inconnu || l._inconnu.ok || id === sauf) return;
+    var cv = enCanevas(userImageList[l.iNum]); if (!cv) return;
+    var dec = decisionPour(cv, l._inconnu.emp || empreinteImage(cv)); if (!dec) return;
+    if (dec.d === 'nouvelle') { marquerNouvelle(id, false); n++; return; }
+    if (dec.d === 'existe' && dec.cle) {
+      var iNum = blockIndex(dec.cle); if (iNum < 0) return;
+      var nl; try { nl = poserALaPlace(iNum, { x: l.x, y: l.y, w: l.width, h: l.height }, l._inconnu.zone); } catch (e) { console.warn('[TM]', e); }
+      if (!nl) return;
+      if (window.TMIconesInconnues) TMIconesInconnues.retirer(l._inconnu.imp + '-' + l._inconnu.n);
+      removeLayerById(id); n++;
+    }
+  });
+  if (n) { drawProject(); saveToHistory(); refreshPanel(); }
+  return n;
+}
 // Icônes inconnues : le morceau découpé est posé à sa place, au-dessus de tout, et ciblé (cadre rouge clignotant).
 function placeUnknowns(f) {
   var size = cardSize(templateKey(f)), out = [], kExt = 0;
   (f.unknowns || []).forEach(function (u, k) {
     var cr = cropBox(u.box, 0.06); if (!cr) return;
+    // Point 58 (habillage 5) : une icône d'extension qui ressemble nettement à une icône d'extension du site est posée
+    // comme un élément du site (jamais « inconnue »).
+    if (u.zone === 'extension' && window.TMErgo && TMErgo.extPoser) {
+      var proche = extensionProche(cr.canvas);
+      if (proche) {
+        try {
+          TMErgo.extPoser(proche);
+          var bi = blockIndex('icons_extensions/' + proche);
+          if (TMErgo.toast) setTimeout(function () { TMErgo.toast('Icône d’extension reconnue : « ' + (bi >= 0 ? blockList[bi].text : proche) + ' » (élément du site). Si ce n’est pas la bonne, remplace-la dans la barre de gauche.'); }, 400);
+          return;
+        } catch (e) { console.warn('[TM]', e); }
+      }
+    }
     var c = toCard(cr.box, f, size), geo = { x: c.x0, y: c.y0, w: c.x1 - c.x0, h: c.y1 - c.y0 };
     // Point 44 : une icône d'extension inconnue prend l'emplacement des icônes d'extension du site (bord gauche, en colonne).
     if (u.zone === 'extension' && window.TMErgo && TMErgo.extSlotSuivant) {
@@ -920,11 +1064,13 @@ function finishCreate(f) {
   // Point 44 ter (habillage 4) : une icône inconnue n'entre dans « Icônes à ajouter au site » qu'après « Valider »
   // (confirmUnknown) ; « Elle existe déjà » (clic sur le bon élément) la remplace sans rien ajouter.
   unknown.forEach(function (x) { if (aLayers[x.id] && aLayers[x.id]._inconnu) aLayers[x.id]._inconnu.carte = f.title.fr || f.title.source || ''; });
+  try { appliquerDecisions(); } catch (err) { console.warn('[TM]', err); }   // point 60
   st.report = report;
   closeImport();
   refreshPanel(true);
   startMarks();
-  try { findEcarts(); renderEcarts(); } catch (err) { console.warn('Écarts de texte :', err); }
+  // Point 57 (habillage 5) : plus de fenêtre « écart de texte avec les tournures officielles » après l'import (elle surgissait
+  // pendant l'import d'une série, sur une autre carte). Le texte lu est gardé tel quel ; pour le réécrire : « Écrire les textes ».
   return report;
 }
 
@@ -949,20 +1095,29 @@ function startMarks() {
     if (!window.TM_CLEAN) drawProject();
   }, 500);
 }
-function confirmUnknown(id) {
+function marquerNouvelle(id, ajouterALaListe) {
   var l = aLayers[id]; if (!l || !l._inconnu) return;
   l._inconnu.ok = true;
   l.filename = 'Icône à ajouter : ' + l._inconnu.quoi;
   var tb = $(id) && $(id).querySelector('.inside'); if (tb && window.TMErgo) TMErgo.refreshNames();
   renameLayerDiv(id, '🆕 Icône à ajouter : ' + l._inconnu.quoi);
   if (window.TMJournal) TMJournal.note('confirmee', { importId: l._inconnu.imp, n: l._inconnu.n, quoi: l._inconnu.quoi });
-  if (window.TMIconesInconnues) {
-    var png = '', cv = userImageList[l.iNum]; try { png = cv.toDataURL('image/png'); } catch (e) { console.warn('[TM]', e); }
+  if (ajouterALaListe && window.TMIconesInconnues) {
+    // Point 59 (habillage 5) : une carte rouverte garde ses images en <img> (pas de toDataURL) : l'icône n'entrait pas dans
+    // la liste « Icônes à ajouter au site ». Elle est d'abord recopiée sur une toile.
+    var png = '', cv = enCanevas(userImageList[l.iNum]); try { if (cv) png = cv.toDataURL('image/png'); } catch (e) { console.warn('[TM]', e); }
     TMIconesInconnues.ajouter({ id: l._inconnu.imp + '-' + l._inconnu.n, n: l._inconnu.n, quoi: l._inconnu.quoi, zone: ZONE_FR[l._inconnu.zone] || l._inconnu.zone,
       carte: l._inconnu.carte || (window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts().title : '') || '', date: Date.now(), img: png, emp: l._inconnu.emp || '', ok: true });
   }
+}
+function confirmUnknown(id) {
+  var l = aLayers[id]; if (!l || !l._inconnu) return;
+  marquerNouvelle(id, true);
+  noterDecision(enCanevas(userImageList[l.iNum]), l._inconnu.emp, 'nouvelle');   // point 60
   drawProject(); saveToHistory(); refreshPanel();
   var box = $('imp-unknown-box'); if (box) box.remove();
+  var n = appliquerDecisions(id);
+  if (n && window.TMErgo && TMErgo.toast) TMErgo.toast('Même logo ailleurs sur la carte : ' + n + ' icône' + (n > 1 ? 's' : '') + ' traitée' + (n > 1 ? 's' : '') + ' de la même façon. Les autres cartes de la série suivront à leur ouverture.');
 }
 function renameLayerDiv(id, name) {
   var div = $(id); if (!div) return;
@@ -982,22 +1137,16 @@ function interceptAdd(iNum) {
     if (window.TMErgo) TMErgo.deselectAll();
     selectedLayerId = null;
     var before = ddcount, nid = null, l;
-    if (u._inconnu.zone === 'tags' && blockList[iNum].putUnder === 'tags' && window.TMErgo) { TMErgo.zone = { k: 'tags' }; try { l = addBlock(iNum); } finally { TMErgo.zone = null; } }
-    else l = addBlock(iNum);
-    for (var n = before; n < ddcount; n++) if (aLayers['dragdropdiv' + n] === l) nid = 'dragdropdiv' + n;
     var b = blockList[iNum];
-    // Un badge à la place d'une icône inconnue du coin des badges : il prend la case de badge du site (comme un clic).
-    var tagSlot = u._inconnu.zone === 'tags' && b.putUnder === 'tags';
-    if (l && !tagSlot) {
-      var ratio = (l.width && l.height) ? l.width / l.height : 1, h = Math.round(u.height * 0.88);
-      l.height = h; l.width = Math.round(h * ratio);
-      l.x = Math.round(u.x + (u.width - l.width) / 2); l.y = Math.round(u.y + (u.height - l.height) / 2); l._auto = false;
-    }
+    noterDecision(enCanevas(userImageList[u.iNum]), u._inconnu.emp, 'existe', b.putUnder + '/' + b.src);   // point 60
+    l = poserALaPlace(iNum, { x: u.x, y: u.y, w: u.width, h: u.height }, u._inconnu.zone);
+    for (var n = before; n < ddcount; n++) if (aLayers['dragdropdiv' + n] === l) nid = 'dragdropdiv' + n;
     if (window.TMJournal) TMJournal.note('correction', { importId: u._inconnu.imp, n: u._inconnu.n, quoi: u._inconnu.quoi, devient: b.text || b.src, cle: b.putUnder + '/' + b.src });
     if (window.TMIconesInconnues) TMIconesInconnues.retirer(u._inconnu.imp + '-' + u._inconnu.n);   // point 276 : elle n'était pas inconnue
     removeLayerById(uid);
     drawProject(); saveToHistory(); refreshPanel();
     if (nid && window.TMErgo) TMErgo.selectId(nid);
+    try { appliquerDecisions(); } catch (e) { console.warn('[TM]', e); }   // point 60 : même logo ailleurs sur la carte
     return l || null;
   } finally { st.replacing = false; }
 }
@@ -1032,7 +1181,7 @@ function onSelect(id, layer) {
   };
   var dl = $('imp-unknown-dl'); if (dl) dl.onclick = function (ev) {
     ev.stopPropagation();
-    var cv = userImageList[layer.iNum];
+    var cv = enCanevas(userImageList[layer.iNum]);   // point 74 : image d'une carte rouverte = <img>, recopiée sur une toile
     if (cv && window.TMIconesInconnues) TMIconesInconnues.telechargerUne(cv, { quoi: info.quoi });
   };
 }
@@ -1165,7 +1314,7 @@ window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { find
   creerLue: function (fiche, image, cout) { st.sendCanvas = image || null; st.cost = cout || 0; st.fiche = fiche; return createCard(fiche); },
   ouvrirAvec: function (file) { openImport(); loadFile(file); }, cle: function () { return (lsGet(LS_KEY) || '').trim(); }, ouvrir: function () { openImport(); },
   interceptAdd: interceptAdd, onSelect: onSelect, drawMarks: drawMarks, toggleReference: toggleReference, confirmUnknown: confirmUnknown,
-  pendingUnknowns: pendingUnknowns,
+  pendingUnknowns: pendingUnknowns, appliquerDecisions: appliquerDecisions, extensionProche: extensionProche, enCanevas: enCanevas, bandeauSansPrerequis: bandeauSansPrerequis,
   // Partagé avec le bouton « Équilibrage de la carte » (même clé, même modèle, même compteur de coût).
   shared: { models: MODELS, lsKey: LS_KEY, lsModel: LS_MODEL,
     usageCost: usageCost, addStats: addStats, getStats: getStats, fmtUsd: fmtUsd, apiErrorMessage: apiErrorMessage, extractJson: extractJson } };

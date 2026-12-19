@@ -180,6 +180,22 @@
       drawProject(); poser(l);
     }, 90);
   }
+  // Distance entre le haut de la zone d'écriture et la ligne de base de sa 1re ligne, mesurée par le navigateur avec la même
+  // police et la même hauteur de ligne (zone de mesure invisible, jamais dans la zone d'écriture : le curseur ne bouge pas).
+  var _mesure = null, _sonde = null;
+  function baseDansZone(police, hl) {
+    if (!_mesure) {
+      _mesure = document.createElement("div");
+      _mesure.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;padding:0;border:0;margin:0";
+      _mesure.appendChild(document.createTextNode("ÉHg"));
+      _sonde = document.createElement("span");
+      _sonde.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      _mesure.appendChild(_sonde);
+      document.body.appendChild(_mesure);
+    }
+    _mesure.style.font = police; _mesure.style.lineHeight = hl + "px";
+    return _sonde.offsetTop;
+  }
   function poser(l, txt) {
     var l0 = l;
     l = genre === "titre" ? texteVue(l, txt) : E.titreVue ? E.titreVue(l) : l;   // points 301 et 303 : la zone d'écriture prend la taille et la place du titre dessiné
@@ -191,19 +207,25 @@
     ed.classList.toggle("tx-titre", genre === "titre");
     majAlerte(l0, l);
     var lh = Number(l.height) + Number(l.lineSpace || 0);
+    var police = (l.style || "normal") + " " + (l.weight || "normal") + " " + Math.round(Number(l.height) * sc * 10) / 10 + "px " + l.font;
+    var hl = Math.round(lh * sc * 10) / 10;
+    // Point 65 (habillage 5) : la ligne de base du texte tapé tombe EXACTEMENT sur celle du texte dessiné (plus de petit
+    // saut au double-clic). Base du dessin : y du titre (vue), sinon haut du cadre + 0,75 × taille (même règle que textBounds).
+    var baseCarte = genre === "titre" ? Number(l.y) : b.y + Number(l.height) * 0.75;
+    var top = cv.offsetTop + baseCarte * sc - baseDansZone(police, hl);
     ed.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
-    ed.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc) + "px";
+    ed.style.top = Math.round(top * 10) / 10 + "px";
     ed.style.width = Math.round(w * sc) + "px";
     ed.style.minHeight = Math.round((b.h + 8) * sc) + "px";
-    ed.style.font = (l.style || "normal") + " " + (l.weight || "normal") + " " + Math.round(Number(l.height) * sc * 10) / 10 + "px " + l.font;
-    ed.style.lineHeight = Math.round(lh * sc * 10) / 10 + "px";
+    ed.style.font = police;
+    ed.style.lineHeight = hl + "px";
     ed.style.color = l.color || "#000";
     ed.style.textAlign = fl ? "center" : (l.justify || "left");
     ed.style.textTransform = (capsVoulu || (E.isTitle && E.isTitle(l))) ? "uppercase" : "none";
     if (genre === "titre") ed.style.textAlign = "center";
     if (barre) {
       barre.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
-      barre.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc - 40) + "px";
+      barre.style.top = Math.round(Math.min(top, cv.offsetTop + (b.y - 4) * sc) - 40) + "px";
     }
   }
   function creer() {

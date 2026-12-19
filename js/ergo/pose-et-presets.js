@@ -204,8 +204,15 @@ E.afterAddBlockCore = function (id, layer, b) {
   fixDescription();
 };
 function clearReq() {
+  // Point 68 (habillage 5) : une icône marquée « dans le prérequis » mais qui n'est plus dans la case (badge glissé ailleurs,
+  // ancien projet) perd seulement la marque : « Sans prérequis » ne supprime que ce qui est vraiment dans la case.
+  var box = reqBoxLayer();
   ids().forEach(function (id) {
     var l = L(id); if (!l) return;
+    if (l._inReq && box && l.type !== "production" && !(l._sm && l._sm.g)) {
+      var r0 = rectOf(l);
+      if (!inBox(box, r0.x + r0.w / 2, r0.y + r0.h / 2)) { l._inReq = false; return; }
+    }
     if (l._inReq || l.role === "req") {
       if (l.type === "production") members(l).forEach(function (m) { removeLayer(m); });
       astsOf(l).forEach(function (a) { removeLayer(idOf(a)); });
@@ -289,7 +296,12 @@ E.afterMove = function (id) {
   if (E.extAfterMove(id)) return;
   if (E.vpValueMoved(l)) return;   // point 70
   if (!vertical() && hzFam() && E.hzAfterMove(id)) return;
-  if (magnetOff()) { E.hover = null; if (l._auto) l._auto = false; followAsterisks(); return; }
+  if (magnetOff()) {
+    E.hover = null; if (l._auto) l._auto = false;
+    // Point 68 : sortie de la case du prérequis à la main (aimant coupé) : elle n'en fait plus partie.
+    if (l._inReq && l.type !== "production") { var rq = reqBoxLayer(), r1 = rectOf(l); if (!inBox(rq, r1.x + r1.w / 2, r1.y + r1.h / 2)) l._inReq = false; }
+    followAsterisks(); return;
+  }
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
   if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
     var fR = bodyF(); l._defW = Math.round(l.width / fR); l._defH = Math.round(l.height / fR); delete l._natW; delete l._natH;
@@ -341,7 +353,7 @@ E.afterMove = function (id) {
   } else if (pb) { joinProd(id, pb, rowAt(pb, cy)); perFromDrop(pb, l, r); arrangeProd(pb); }
   else if (boxOf(l)) leaveProd(l);
   else if (canReq(l) && inReqDrop(rb, cx, cy)) putInReq(id);
-  else if (cat(l) === "tags" && inTagZone(cx, cy)) dropTopTag(id, cx);
+  else if (cat(l) === "tags" && inTagZone(cx, cy)) { if (l._inReq) { l._inReq = false; arrangeReq(); } dropTopTag(id, cx); }   // point 68 : il ne fait plus partie du prérequis
   else if (l._inReq) { l._inReq = false; arrangeReq(); }
   if (cat(l) === "VPs") { E.layoutFlavor(); }
   if (!(typeof resizeHandle !== "undefined" && resizeHandle) && !boxOf(l) && !l._inReq) settleIcon(id);   // point 28

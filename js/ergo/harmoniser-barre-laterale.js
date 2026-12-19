@@ -265,8 +265,8 @@ E.harmoVersion = function (dir) {
 function updateHarmoLabel() {
   updateMagnetBtn();
   var lab = $("harmo-ver"); if (!lab) return;
-  if (!vertical() && hzFam()) { lab.textContent = "Disposition " + E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
-  lab.textContent = "Disposition " + hmIndex() + "/" + HM_N; lab.title = "Disposition (variante de mise en page) : " + hm().n;
+  if (!vertical() && hzFam()) { lab.textContent = E.hzModeIndex() + "/" + E.hzModeCount; lab.title = "Variante de disposition : " + E.hzModeName(); return; }
+  lab.textContent = hmIndex() + "/" + HM_N; lab.title = "Disposition (variante de mise en page) : " + hm().n;
   majVerrouModele();
 }
 E.updateHarmoLabel = updateHarmoLabel;
@@ -336,27 +336,41 @@ E.zoomImage = zoomImage; E.fitImage = fitImage;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
 })();
+// Point 72 (habillage 5) : petites icônes dessinées (pas d'émoji).
+var ICO_ECRIRE = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 7l4 4" stroke="currentColor" stroke-width="2"/></svg>';
+var ICO_AIMANT = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 3v9a7 7 0 0 0 14 0V3h-4.5v9a2.5 2.5 0 0 1-5 0V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 7.5h4.5M14.5 7.5H19" stroke="currentColor" stroke-width="2"/></svg>';
+// Point 71 (habillage 5) : « Ajuster » (illustration ajustée à la fenêtre de la carte), appelé depuis le calque de l'image.
+E.ajusterImage = function (id) {
+  var img = id ? L(id) : selectedImage();
+  if (!img || !isImage(img)) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return false; }
+  if (img.locked) { toast("L’illustration est verrouillée (cadenas) : déverrouille-la d’abord."); return false; }
+  if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); return true; }
+  toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue."); return false;
+};
 function buildHarmoBar() {
   if ($("harmo-bar")) return;
   var bar = document.createElement("div"); bar.id = "harmo-bar";
   bar.addEventListener("mousedown", function (e) { e.stopPropagation(); });
   function b(txt, title, fn) { var x = document.createElement("button"); x.type = "button"; x.textContent = txt; x.title = title; x.onclick = function (e) { e.stopPropagation(); fn(); }; bar.appendChild(x); return x; }
-  var hg = b("Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); }); hg.id = "harmo-go";
-  // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
-  b("Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
-  var vm = b("Modèle libre", "", function () { E.basculerVerrouModele(); }); vm.id = "harmo-verrou"; vm.className = "tpl-verrou";
-  // Points 17 et 18 (habillage) : boutons plus petits (deux rangées au lieu de trois) ; « ◀ Disposition n/4 ▶ » groupés, jamais coupés.
+  // Points 70 à 73 (habillage 5) : barre la plus petite possible.
+  //  - 70 : UN seul bloc « ◀ Harmoniser n/4 ▶ » : clic au centre = Harmoniser, flèches = autre disposition.
+  //  - 71 : « Ajuster » est dans le calque de l'image (bouton « Ajuster à la fenêtre »), plus ici.
+  //  - 72 : « Écrire les textes », « Régler la hauteur de l'image » (⇕, js/ergo/hauteur-image.js) et « Aimant » = petites icônes
+  //         avec une bulle d'aide.
+  //  - 73 : plus de bouton « Modèle libre / verrouillé » : régler la hauteur de l'image verrouille le modèle tout seul
+  //         (base._tplVerrou, toujours lu et écrit dans le RAW).
   var disp = document.createElement("span"); disp.className = "harmo-disp"; disp.id = "harmo-disp"; bar.appendChild(disp);
   disp.appendChild(b("◀", "Disposition précédente (variante de mise en page)", function () { E.harmoVersion(-1); })); disp.lastChild.id = "harmo-prev";
+  var hg = b("Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27. Les flèches ◀ ▶ changent de disposition.", function () { E.harmonize(0); }); hg.id = "harmo-go";
+  disp.appendChild(hg);
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; disp.appendChild(lab);
   disp.appendChild(b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); })); disp.lastChild.id = "harmo-next";
+  // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
+  var ec = b("", "Écrire les textes : crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); });
+  ec.id = "harmo-write"; ec.className = "harmo-ico"; ec.innerHTML = ICO_ECRIRE; ec.setAttribute("aria-label", "Écrire les textes");
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
-  b("Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
-    var img = selectedImage(); if (!img) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return; }
-    if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); } else toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue.");
-  });
-  var mg = b("Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
-  updateMagnetBtn(); majVerrouModele();
+  var mg = b("", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn"; mg.classList.add("harmo-ico");
+  updateMagnetBtn();
   var zb = document.querySelector(".zoom-sidebar-bar");
   // Point 109 : le curseur est le PREMIER élément de la barre (à gauche) : il ne bouge jamais quand la carte change de taille.
   if (zb) { zb.classList.add("in-harmo"); zb.addEventListener("mousedown", function (e) { e.stopPropagation(); }); bar.insertBefore(zb, bar.firstChild); }
@@ -466,10 +480,10 @@ E.toggleMagnet = function () {
 function updateMagnetBtn() {
   var x = $("magnet-btn"); if (!x) return;
   var off = !!(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._magOff);
-  x.textContent = off ? "Aimant coupé" : "Aimant";
+  x.innerHTML = ICO_AIMANT; x.setAttribute("aria-label", off ? "Aimant coupé" : "Aimant");   // point 72 : icône d'aimant
   // Redesign (19 décembre) : aimant actif = violet énergie, aimant coupé = rouge (couleurs dans css/habillage.css).
   x.classList.toggle("on", !off); x.classList.toggle("tm-danger", off);
-  x.title = off ? "Aimant coupé : rien n’est automatique. Clique pour remettre le placement et les textes automatiques." : "Coupe tout ce qui est automatique (placement, aimantation, tailles, textes écrits tout seuls…) pour reprendre la main";
+  x.title = off ? "Aimant (coupé) : rien n’est automatique. Clique pour remettre le placement et les textes automatiques." : "Aimant : clic pour couper tout ce qui est automatique (placement, aimantation, tailles, textes écrits tout seuls…) pour reprendre la main";
 }
 E.updateMagnetBtn = updateMagnetBtn;
 function init() {

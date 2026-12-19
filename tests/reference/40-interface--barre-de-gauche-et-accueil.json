@@ -11,7 +11,6 @@
    "Importer une carte (RAW ou image)",
    "Créer / éditer une série",
    "Générer une carte",
-   "≈ 0,090 €",
    "Analyser une série",
    "Icônes à ajouter au site",
    "Tutoriel"
@@ -36,6 +35,13 @@
     "a#btn-export-raw.sb-item",
     "Export RAW",
     "Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)",
+    ""
+   ],
+   [
+    "sf",
+    "a#btn-export-serie.sb-item",
+    "Enregistrer toutes les cartes de la série",
+    "Toutes les cartes de la série en cours, d’un coup : un fichier ZIP avec les RAW, un autre avec les images (600 DPI)",
     ""
    ],
    [
@@ -1937,13 +1943,6 @@
    ],
    [
     "stpl",
-    "a.sb-item.tpl-verrou",
-    "Modèle libre",
-    "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.",
-    ""
-   ],
-   [
-    "stpl",
     "a.sb-item",
     "🟢 Verte Standard",
     "",
@@ -2320,15 +2319,11 @@
    "Valider la carte",
    "Zoom",
    "102%",
-   "Harmoniser",
-   "Écrire les textes",
-   "Modèle libre",
-   "Régler la hauteur de l’image",
    "◀",
-   "Disposition 1/4",
+   "Harmoniser",
+   "1/4",
    "▶",
-   "Ajuster",
-   "Aimant",
+   "⇕",
    "◀",
    "1",
    "▶",

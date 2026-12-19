@@ -3,7 +3,7 @@
  "resultat": {
   "avancement": "Série « Série de test »\n✕\n2 cartes lues. Elles sont dans « Mes cartes », série B.",
   "bande": "B02 Sans titre\nà ouvrir\nB12 B12 - Bleue",
-  "bandeau": "Série : Série de test · B02\nValider la carte\nQuitter la série\nReplier la bande ▴",
+  "bandeau": "Série : Série de test · B02\nValider la carte\nAnalyser la série\nQuitter la série\nReplier la bande ▴",
   "lot": [
    {
     "etat": "lue",

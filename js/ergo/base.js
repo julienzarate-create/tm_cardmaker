@@ -195,11 +195,12 @@ E.isTitle = function (l) {
 //  - Cartes projet (verticales) : le titre est centré dans le bandeau (en hauteur et en largeur), et il ne touche jamais
 //    la case jaune du coût : au moins 1 px de vide sous elle (haut du texte) ou à sa droite (début du texte).
 //  - Prélude, corporation : même réduction sur une ligne, centre gardé à sa place.
+//  - Points 64 et 64 bis (habillage 5) : cartes projet aussi, la hauteur suit le Y du calque (plus de descente automatique).
 //  - Taille minimale lisible : 20 px ; un titre trop long même à 20 px est signalé (message), jamais coupé.
 // Rien n'est changé dans le calque (ni le RAW) : seul le dessin (et le cadre de sélection) utilise cette « vue ».
 // ============================================================
 var TITRE_BANDE = { y0: 164, y1: 226, x0: 78, x1: 750, coutX: 169, coutY: 181, marge: 6, margeX: 26 };   // mesuré sur les modèles (826 × 1126)
-var TITRE_PRELUDE = { x0: 92, x1: 1035 }, TITRE_MIN = 20, _titreSignale = {};
+var TITRE_PRELUDE = { x0: 92, x1: 1035 }, TITRE_MIN = 20, TITRE_Y_DEFAUT = 218, TITRE_YC_DEFAUT = (164 + 226) / 2, _titreSignale = {};
 E.titreVue = function (l) {
   if (!l || l.type !== "text" || !E.isTitle(l)) return l;
   var data = String(l.data == null ? "" : l.data).replace(/\n/g, " ");
@@ -215,14 +216,16 @@ E.titreVue = function (l) {
   var cx = Number(l.x), s, yc;
   if (Math.abs(cx - 413) < 30) {
     var B = TITRE_BANDE;
-    yc = (B.y0 + B.y1) / 2;
+    // Points 64 et 64 bis (habillage 5) : plus de placement automatique en hauteur. Le centre du titre suit le Y du calque
+    // (Y 218 par défaut = centre du bandeau) et ne bouge JAMAIS selon la longueur du titre (avant, un titre long descendait
+    // sous la case du coût) : Julien règle Y à la main (champ Y du calque), en direct. Seule la taille de la police s'adapte
+    // (plus grande si on descend le titre sous la case du coût).
+    yc = TITRE_YC_DEFAUT + (Number(l.y) - TITRE_Y_DEFAUT);
     var sLarg = 2 * (Math.min(cx - B.x0, B.x1 - cx) - B.margeX) / kW;   // bords du bandeau arrondis : marge plus large
-    var sHaut = (B.y1 - B.y0 - 4) / (kA + kD);
+    var sHaut = 2 * Math.max(1, Math.min(yc - B.y0 - 2, B.y1 - 2 - yc)) / (kA + kD);   // le texte reste dans le bandeau
     var sGauche = 2 * (cx - (B.coutX + 2)) / kW;            // début du texte à droite de la case du coût (1 px de vide)
-    var sDessous = (B.y1 - 2 - (B.coutY + 2)) / (kA + kD);   // texte entier sous la case du coût (1 px de vide), descendu si besoin
+    var sDessous = 2 * (yc - (B.coutY + 2)) / (kA + kD);     // texte entier sous la case du coût (1 px de vide), sans le déplacer
     s = Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous));
-    // Titre plus large que la place à droite du coût : il passe sous la case, centré dans la partie libre du bandeau.
-    if (s > sGauche + 0.05) yc = Math.max(yc, B.coutY + 2 + (kA + kD) * s / 2);
   } else {
     var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
     yc = Number(l.y) - (kA - kD) * nat / 2;

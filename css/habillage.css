@@ -749,3 +749,43 @@ body .sbtn-primary:not(.tm-paye), body .btn-p:not(.tm-paye), body .atl-btn.gros:
 }
 
 /* Point 39 puis points 48 à 51 (habillage 4) : écran d'accueil animé → css/accueil.css (chargé juste après ce fichier). */
+
+/* ============================================================
+   Points 63 et 67 (habillage 5, 19 décembre) : colonnes INDÉPENDANTES (écran large). La page ne défile plus : la bande
+   de la série reste en haut, la colonne de la carte ne défile que si la carte ne tient pas (elle est d'abord réduite pour
+   tenir dans la hauteur restante, js/series.js), les Calques et le panneau de droite défilent chacun de leur côté.
+   ============================================================ */
+@media (min-width: 901px) {
+  body #main-content { height: 100vh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+  body #main-content > #serie-zone { flex: 0 0 auto; }
+  body #main-content > #canvas-area { flex: 1 1 auto; min-height: 0; }
+  body #canvas-area > #canvas-stage { max-height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+  body #canvas-area > #layer-panel { position: relative; top: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  body #canvas-area > #assist-panel { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+
+/* Points 70 et 72 (habillage 5) : barre au-dessus de la carte la plus petite possible.
+   « ◀ Harmoniser n/4 ▶ » = un seul bloc ; « Écrire les textes », « Régler la hauteur de l'image » (pastille orange ⇕, comme
+   sur la carte) et « Aimant » = petites icônes avec bulle d'aide. */
+body #harmo-bar { gap: 4px 5px; min-width: 0; }
+body #harmo-bar .harmo-disp { gap: 0; border-radius: 7px; box-shadow: 0 0 0 1px #0008; }
+body #harmo-bar .harmo-disp > #harmo-prev { border-radius: 6px 0 0 6px; }
+body #harmo-bar .harmo-disp > #harmo-next { border-radius: 0 6px 6px 0; }
+body #harmo-bar .harmo-disp > #harmo-go { border-radius: 0; padding: 3px 8px 3px 12px; }
+body #harmo-bar .harmo-disp > #harmo-ver { color: #1b1b1b; background: var(--tm-coin-bg, #f2c230); align-self: stretch; display: inline-flex; align-items: center;
+  padding: 0 7px 0 2px; font: 700 11px Barlow, sans-serif; text-shadow: none; min-width: 0; }
+body #harmo-bar .harmo-ico { width: 26px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+body #harmo-bar .harmo-ico svg { display: block; }
+body #harmo-bar #harmo-imgh { width: 24px; border-radius: 50%; background: #ff8a3d; color: #1b1b1b; border: 1px solid #000; font: 700 15px Barlow, sans-serif; }
+body #harmo-bar #harmo-imgh.on { background: #ffb37a; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #b4520f; color: #000; }
+
+/* Point 69 (habillage 5) : colonne de GAUCHE compactée (moins de défilement) : en-têtes de section plus fins, icônes plus
+   serrées et un peu plus petites, moins d'espace entre les sections. */
+body .sb-sec { margin-bottom: 5px; padding: 0 8px; }
+body .sb-sec-btn { padding: 4px 10px 3px; font-size: 16px; }
+body .sb-icon-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 3px; padding: 4px 0; }
+body .sb-icon { padding: 3px 2px 2px; gap: 1px; }
+body .sb-icon img { width: 32px; height: 32px; }
+body .sb-icon span { font-size: 9px; line-height: 1.1; }
+body .tag-mode-bar { padding: 3px 4px 0; }
+body .sb-item { padding-top: 4px; padding-bottom: 4px; }

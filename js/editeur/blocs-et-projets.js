@@ -517,6 +517,9 @@ function autoSaveImmediately() {
 // production à leurs proportions ; les fichiers plus anciens s'ouvrent avec leurs tailles d'origine (_venusLarge, _prodAncien).
 // Version 5 (18 décembre 2026, points 300 à 313) : réglages Luminosité / Contraste d'une illustration (_lum), lien avec
 // l'image de l'Atelier (_atlId) ; facultatifs, un RAW plus ancien s'ouvre comme avant.
+// Habillage 5 (19 décembre 2026, points 64 et 79) : champ facultatif base._prixCible (prix cible d'une carte préparée par
+// l'analyse de la série) ; le titre d'une carte projet suit le Y de son calque (Y 218 = centre du bandeau).
+// Pas de nouvelle version : un RAW plus ancien s'ouvre comme avant (un titre long n'est plus descendu tout seul sous le coût).
 var FORMAT_RAW = 5;
 // Point 155 : image exportée en 600 DPI. La carte (826 × 1126) mesure 88 mm de haut : 600 DPI → 2079 px de haut.
 var EXPORT_DPI = 600, EXPORT_K = 2079 / 1126;

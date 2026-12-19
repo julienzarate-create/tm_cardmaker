@@ -199,17 +199,20 @@
   E.placerPoigneesImage = placer;
   E.basculerHauteurImage = function () {
     if (!BANDES[tplName()]) { toast("Ce modèle de carte n’a pas de hauteur d’image réglable."); return; }
-    actif = !actif; placer();
+    actif = !actif;
+    // Point 73 (habillage 5) : régler la hauteur de l'image verrouille le modèle (il ne change plus tout seul).
+    var f0 = fond(); if (actif && f0 && !f0._tplVerrou) { f0._tplVerrou = true; if (typeof saveToHistory === "function") saveToHistory(); }
+    placer();
     if (actif) toast(BANDES[tplName()].T ? "Glisse les poignées ⇕ pour régler le haut et le bas de l’image (double-clic : hauteur d’origine)." : "Glisse la poignée ⇕ pour régler le bas de l’image (double-clic : hauteur d’origine).");
   };
   function brancher() {
     var bar = $("harmo-bar");
     if (!bar) { setTimeout(brancher, 300); return; }
     if ($("harmo-imgh")) return;
-    var b = document.createElement("button"); b.type = "button"; b.id = "harmo-imgh"; b.textContent = "Régler la hauteur de l’image";
-    b.title = "Montre (ou cache) la poignée qui règle la hauteur de l’illustration : le bandeau FAN MADE et le texte suivent. Les poignées ne sont jamais dans l’image exportée.";
+    var b = document.createElement("button"); b.type = "button"; b.id = "harmo-imgh"; b.textContent = "⇕"; b.className = "harmo-ico"; b.setAttribute("aria-label", "Régler la hauteur de l’image");   // point 72
+    b.title = "Régler la hauteur de l’image : montre (ou cache) la poignée ⇕ qui règle la hauteur de l’illustration ; le bandeau FAN MADE et le texte suivent. Le modèle de carte est alors verrouillé (il ne change plus tout seul). Les poignées ne sont jamais dans l’image exportée.";
     b.onclick = function (e) { e.stopPropagation(); E.basculerHauteurImage(); };
-    var ref = $("harmo-disp") || $("harmo-prev"); bar.insertBefore(b, ref && ref.parentNode === bar ? ref : null);
+    var ref = $("magnet-btn"); bar.insertBefore(b, ref && ref.parentNode === bar ? ref : null);   // point 72 : entre « Écrire les textes » et l'aimant
     placer();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();

@@ -259,6 +259,8 @@ function drawProject() {
   if (window.TMErgo && !window.TM_CLEAN) TMErgo.drawLasso(ctx);
   // Refonte de l'import (point 8) : icônes inconnues entourées d'un cadre rouge clignotant (jamais dans l'export).
   if (window.TMImport && TMImport.drawMarks && !window.TM_CLEAN) { try { TMImport.drawMarks(ctx); } catch (e) { console.warn("[TM]", e); } }
+  // Point 79 (habillage 5) : « PRIX CIBLE » d'une carte préparée par l'analyse de série (jamais dans l'export).
+  if (window.TMSerie && TMSerie.dessinerPrixCible && !window.TM_CLEAN) { try { TMSerie.dessinerPrixCible(ctx); } catch (e) { console.warn("[TM]", e); } }
   // Points 217, 241, 242 : liste des calques (mode Allégé, tuiles compactes, surbrillance de la sélection).
   if (!window.TM_CLEAN && !layerToDrag && typeof majVueCalques === "function") { try { majVueCalques(); } catch (e) { console.warn("[TM]", e); } }
 }

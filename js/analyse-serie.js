@@ -23,6 +23,17 @@
 //   - tolérance proportionnelle (verdictTol) : vert ≤ max(6 % de l'officiel, 1 pt), orange ≤ max(15 %, 2,5 pts), rouge au-delà,
 //     pour tous les pourcentages (badges, couleurs, profils…) et les moyennes / médianes ;
 //   - la statistique de valeur est le COÛT AFFICHÉ (moyenne, médiane, min, max) ; la valeur au barème reste « en plus ».
+// Points 77 et 79 (habillage 5, 19 décembre) : « Analyser la série » depuis la bande de la série (js/series.js) :
+//   - même analyse, sur les cartes de la bande (rangées dans « Mes cartes »), sans rien réimporter ;
+//   - en PANNEAU à droite de la carte (classe sr-dock) : la carte et la bande restent visibles et modifiables ;
+//   - chaque conseil nomme ses cartes : un clic ouvre la carte concernée dans l'éditeur ;
+//   - à chaque modification d'une carte de la série, les statistiques sont recalculées en direct, avec la hausse (▲) ou la
+//     baisse (▼) de chaque ratio depuis le calcul précédent ;
+//   - point 79 : un conseil « créer des cartes » propose « Préparer N cartes à compléter » (GRATUIT : squelette = couleur,
+//     badges obligatoires et PRIX CIBLE, rangées dans la série) ou « Carte complète » (bouton orange PAYANT : le générateur
+//     existant reçoit les besoins de la série). Le prix cible est inscrit sur la carte (dans l'éditeur seulement, jamais à
+//     l'export) et verrouillé : le prix ne bouge plus tout seul quand on remplit la carte (case « Auto » bloquée).
+//     Champ facultatif du fond de carte : _prixCible (nombre). Ancien RAW : pas de champ, rien ne change.
 // Fichier fermé : n'expose que TMSerie.
 (function () {
   'use strict';
@@ -191,27 +202,28 @@
   }
   function recalculer(rec) {
     var cv = convertir(TMReco.calques(rec.reco, rec.corr)), ev = evaluerSur(cv.couches);
-    var garde = { fichier: rec.fichier, source: rec.source, serie: rec.serie, num: rec.num, reco: rec.reco, corr: rec.corr, cle: rec.cle };
+    var garde = { fichier: rec.fichier, source: rec.source, serie: rec.serie, num: rec.num, reco: rec.reco, corr: rec.corr, cle: rec.cle, idCarte: rec.idCarte };
     Object.keys(rec).forEach(function (k) { delete rec[k]; });
     Object.keys(garde).forEach(function (k) { rec[k] = garde[k]; });
     Object.keys(ev).forEach(function (k) { rec[k] = ev[k]; });
     appliquerReco(rec);
   }
-  function charger(fichiers) {
+  function charger(fichiers, silencieux) {
     var L = Array.prototype.slice.call(fichiers || []);
     if (!L.length) return Promise.resolve();
-    S.msg = 'Lecture de ' + L.length + ' fichier' + (L.length > 1 ? 's' : '') + '…'; rendre();
+    if (!silencieux) { S.msg = 'Lecture de ' + L.length + ' fichier' + (L.length > 1 ? 's' : '') + '…'; rendre(); }
     var remplacees = 0, lues = 0;
     return L.reduce(function (p, fi) {
       return p.then(function () {
         return lireCarte(fi).then(function (lu) {
           var cv = convertir(lu.couches), ev = evaluerSur(cv.couches);
           var rec = { fichier: fi.name, source: lu.source, serie: cv.tete.serie || '', num: typeof cv.tete.num === 'number' ? cv.tete.num : null, perdus: cv.perdus };
+          if (fi.id) rec.idCarte = fi.id;   // point 77 : carte de « Mes cartes » (ouvrable depuis l'analyse)
           if (lu.reco) { rec.reco = lu.reco; rec.corr = {}; }
           if (rec.num === null && window.TMNum && TMNum.depuisNom) { var dn = TMNum.depuisNom(fi.name); if (dn) { rec.serie = dn.serie; rec.num = dn.num; } }
           Object.keys(ev).forEach(function (k) { rec[k] = ev[k]; });
           if (rec.reco) appliquerReco(rec);
-          rec.cle = cleDe(rec);
+          rec.cle = rec.idCarte ? 'id:' + rec.idCarte : cleDe(rec);
           var i0 = -1; S.cartes.forEach(function (c, i) { if (c.cle === rec.cle) i0 = i; });
           if (i0 >= 0) { S.cartes[i0] = rec; remplacees++; } else S.cartes.push(rec);
           lues++;
@@ -221,8 +233,9 @@
         });
       });
     }, Promise.resolve()).then(function () {
-      S.msg = lues + ' carte' + (lues > 1 ? 's' : '') + ' lue' + (lues > 1 ? 's' : '') + (remplacees ? ' (' + remplacees + ' remplacée' + (remplacees > 1 ? 's' : '') + ' par la nouvelle version)' : '') + '.';
-      S.ia.res = null; rendre();
+      if (!silencieux) S.msg = lues + ' carte' + (lues > 1 ? 's' : '') + ' lue' + (lues > 1 ? 's' : '') + (remplacees ? ' (' + remplacees + ' remplacée' + (remplacees > 1 ? 's' : '') + ' par la nouvelle version)' : '') + '.';
+      if (!silencieux) S.ia.res = null;
+      rendre();
     });
   }
 
@@ -310,7 +323,7 @@
     // 1. Créer des cartes du badge le plus en manque.
     if (manque[0]) {
       var b = manque[0];
-      out.push({ t: 'Créer ' + b.plus + ' carte' + (b.plus > 1 ? 's' : '') + ' ' + b.nom, effort: b.plus, cat: 'creer',
+      out.push({ t: 'Créer ' + b.plus + ' carte' + (b.plus > 1 ? 's' : '') + ' ' + b.nom, effort: b.plus, cat: 'creer', prep: { n: b.plus, badges: [b.k], cout: Math.round(medRef), couleur: b.k === 'event' ? 'rouge' : '' },
         x: 'Nouvelles cartes avec le badge ' + b.nom + (profilBas ? ', effet de type « ' + profilBas.nom + ' » (le moins représenté)' : '') + ', coût autour de ' + fr1(medRef) + ' M€ (médiane officielle).',
         r: apres(b, b.cnt + b.plus, N + b.plus) + '.' });
     }
@@ -349,7 +362,7 @@
     // 6. Deuxième badge en manque, combiné avec le premier sur les mêmes nouvelles cartes.
     if (manque.length >= 2) {
       var m1 = manque[0], m2 = manque[1], k6 = Math.max(1, Math.min(m1.plus, m2.plus));
-      out.push({ t: 'Créer ' + k6 + ' carte' + (k6 > 1 ? 's' : '') + ' ' + m1.nom + ' + ' + m2.nom, effort: k6, cat: 'combiner',
+      out.push({ t: 'Créer ' + k6 + ' carte' + (k6 > 1 ? 's' : '') + ' ' + m1.nom + ' + ' + m2.nom, effort: k6, cat: 'combiner', prep: { n: k6, badges: [m1.k, m2.k], cout: Math.round(medRef), couleur: m1.k === 'event' || m2.k === 'event' ? 'rouge' : '' },
         x: 'Chaque nouvelle carte porte les deux badges : deux écarts corrigés avec moins de cartes (ex. ' + (m1.k === 'animal' || m2.k === 'animal' ? 'ressource Animal sur une carte Plante' : 'un thème qui réunit ' + m1.nom + ' et ' + m2.nom) + ').',
         r: m1.nom + ' ' + fr1(m1.serie) + ' % → ' + fr1(pc(m1.cnt + k6, N + k6)) + ' % ; ' + m2.nom + ' ' + fr1(m2.serie) + ' % → ' + fr1(pc(m2.cnt + k6, N + k6)) + ' %.' });
     }
@@ -357,7 +370,7 @@
     var coulE = o.couleur.slice().sort(function (a, b) { return (a.serie - a.ref) - (b.serie - b.ref); })[0];
     if (coulE && coulE.serie < coulE.ref && verdictTol(coulE.serie, coulE.ref) !== 'ok') {
       var k7 = Math.max(1, aAjouter(coulE.cnt, N, coulE.ref / 100));
-      out.push({ t: 'Créer ' + k7 + ' carte' + (k7 > 1 ? 's' : '') + ' ' + coulE.nom.toLowerCase() + (k7 > 1 ? 's' : ''), effort: k7, cat: 'couleur',
+      out.push({ t: 'Créer ' + k7 + ' carte' + (k7 > 1 ? 's' : '') + ' ' + coulE.nom.toLowerCase() + (k7 > 1 ? 's' : ''), effort: k7, cat: 'couleur', prep: { n: k7, badges: coulE.k === 'rouge' ? ['event'] : [], cout: Math.round(medRef), couleur: coulE.k },
         x: 'La série manque de cartes ' + coulE.nom.toLowerCase() + 's' + (coulE.k === 'rouge' ? ' (événements : effet immédiat, badge Événement)' : coulE.k === 'bleu' ? ' (action ou effet permanent)' : ' (effet immédiat, souvent de la production)') + '.',
         r: 'Cartes ' + coulE.nom.toLowerCase() + 's : ' + fr1(coulE.serie) + ' % → ' + fr1(pc(coulE.cnt + k7, N + k7)) + ' % (officiel ' + fr1(coulE.ref) + ' %).' });
     }
@@ -389,7 +402,7 @@
     // 11. Coût : médiane trop haute ou trop basse.
     if (o.cout.n && o.cout.vMed !== 'ok') {
       var haut = o.cout.med > medRef, k11 = Math.max(1, Math.round(o.cout.n * 0.2));
-      out.push({ t: 'Créer ' + k11 + ' carte' + (k11 > 1 ? 's' : '') + (haut ? ' bon marché (moins de 10 M€)' : ' chères (20 M€ et plus)'), effort: k11, cat: 'cout',
+      out.push({ t: 'Créer ' + k11 + ' carte' + (k11 > 1 ? 's' : '') + (haut ? ' bon marché (moins de 10 M€)' : ' chères (20 M€ et plus)'), effort: k11, cat: 'cout', prep: { n: k11, badges: [], cout: haut ? 6 : 24, couleur: '' },
         x: 'Médiane du coût affiché : ' + fr1(o.cout.med) + ' M€ contre ' + fr1(medRef) + ' M€ officiels. ' + (haut ? 'Petites cartes à effet simple (1 badge, 1 effet).' : 'Grosses cartes de fin de partie (PV, plusieurs crans).'),
         r: 'Médiane attendue après : environ ' + fr1((o.cout.med * o.cout.n + (haut ? 6 : 24) * k11) / (o.cout.n + k11)) + ' M€ (officiel ' + fr1(medRef) + ' M€).' });
     }
@@ -418,11 +431,19 @@
 
   // ---------- Affichage ----------
   var VCL = { ok: 'sr-ok', warn: 'sr-warn', bad: 'sr-bad' }, VTX = { ok: '✔', warn: '≈', bad: '✘' };
+  // Point 77 : hausse ▲ / baisse ▼ d'un ratio depuis le calcul précédent (mise à jour en direct dans le panneau).
+  function delta(cle, v) {
+    if (!S.avant || S.avant[cle] === undefined) return '';
+    var d = Math.round((v - S.avant[cle]) * 10) / 10; if (!d) return '';
+    return ' <span class="sr-delta ' + (d > 0 ? 'up' : 'down') + '" title="Depuis la dernière modification">' + (d > 0 ? '▲ +' : '▼ −') + fr1(Math.abs(d)) + '</span>';
+  }
   function ligne(nom, serie, ref, N, cnt, filtre, extra, verdict) {
+    if (S.vals) S.vals[(filtre || '') + '|' + nom] = serie;
+    var dl = delta((filtre || '') + '|' + nom, serie);
     var v = verdict || verdictPct(serie, ref, N), on = S.filtre && filtre && S.filtre === filtre, tl = tolerance(ref);
     var aide = 'Tolérance : vert si l’écart ≤ ' + fr1(tl.vert) + ' pts, orange jusqu’à ' + fr1(tl.orange) + ' pts' + (filtre ? '. Cliquer pour voir ces cartes' : '');
     return '<tr class="' + VCL[v] + (filtre ? ' sr-clic' : '') + (on ? ' sr-on' : '') + '"' + (filtre ? ' data-sr-f="' + esc(filtre) + '"' : '') + ' title="' + esc(aide) + '">' +
-      '<td>' + VTX[v] + ' ' + esc(nom) + '</td><td>' + (cnt !== undefined && cnt !== null ? cnt : '') + '</td><td>' + fr1(serie) + ' %</td><td>' + fr1(ref) + ' %</td><td>' + sgn(serie - ref, ' pts') + '</td>' + (extra !== undefined ? '<td>' + extra + '</td>' : '') + '</tr>';
+      '<td>' + VTX[v] + ' ' + esc(nom) + '</td><td>' + (cnt !== undefined && cnt !== null ? cnt : '') + '</td><td>' + fr1(serie) + ' %' + dl + '</td><td>' + fr1(ref) + ' %</td><td>' + sgn(serie - ref, ' pts') + '</td>' + (extra !== undefined ? '<td>' + extra + '</td>' : '') + '</tr>';
   }
   function tableau(titre, tete, lignes) { return '<div class="sr-bloc"><div class="sr-h">' + titre + '</div><table class="sr-t"><tr>' + tete.map(function (t) { return '<th>' + t + '</th>'; }).join('') + '</tr>' + lignes.join('') + '</table></div>'; }
   var FILTRES = {};
@@ -442,7 +463,7 @@
     })));
     // Coût.
     // Point 182 : la statistique de « valeur » est le COÛT AFFICHÉ de la carte (en haut à gauche), comparé aux cartes officielles.
-    function kvT(nom, v, ref, vd) { var tl = tolerance(ref); return '<span class="' + VCL[vd] + 'txt" title="Tolérance : vert ±' + fr1(tl.vert) + ', orange ±' + fr1(tl.orange) + '">' + VTX[vd] + ' ' + nom + ' <b>' + fr1(v) + ' M€</b> (officiel ' + fr1(ref) + ')</span>'; }
+    function kvT(nom, v, ref, vd) { var tl = tolerance(ref); if (S.vals) S.vals['cout|' + nom] = v; return '<span class="' + VCL[vd] + 'txt" title="Tolérance : vert ±' + fr1(tl.vert) + ', orange ±' + fr1(tl.orange) + '">' + VTX[vd] + ' ' + nom + ' <b>' + fr1(v) + ' M€</b>' + delta('cout|' + nom, v) + ' (officiel ' + fr1(ref) + ')</span>'; }
     var cout = '<div class="sr-bloc"><div class="sr-h">💰 Coût affiché (en haut à gauche de la carte) — ' + o.cout.n + ' carte' + (o.cout.n > 1 ? 's' : '') + '</div><div class="sr-kv sr-kv-g">' +
       (o.cout.n ? kvT('Moyenne', o.cout.moy, R.cout.moy, o.cout.vMoy) + kvT('Médiane', o.cout.med, R.cout.med, o.cout.vMed) : '<span class="sr-muted">Aucune carte avec un coût.</span>') +
       '<span>Min <b>' + (o.cout.min !== null ? o.cout.min + ' M€' : '—') + '</b> (officiel ' + R.cout.min + ')</span><span>Max <b>' + (o.cout.max !== null ? o.cout.max + ' M€' : '—') + '</b> (officiel ' + R.cout.max + ')</span></div>' +
@@ -483,7 +504,7 @@
     var t = (c.tags || []).map(function (x) { return BADGE_FR[x] || x; }).join(', ') || 'sans badge';
     var e = c.ecart !== null && c.ecart !== undefined && evaluee(c) ? '<span class="sr-e ' + (Math.abs(c.ecart) <= 1 ? 'sr-ok' : Math.abs(c.ecart) <= 3 ? 'sr-warn' : 'sr-bad') + '">' + sgn(c.ecart, ' M€') + '</span>' : '';
     var src = c.source === 'vue' ? ' <span class="sr-src" title="Image reconnue à l’œil (sans IA) : à vérifier en haut">🔎 image</span>' : c.source === 'image' ? ' <span class="sr-src" title="Image exportée par le site : lue exactement">🖼️ image</span>' : '';
-    return '<div class="sr-carte"><b>' + esc(c.titre || c.fichier) + '</b>' + (codeDe(c) ? ' <span class="sr-muted">' + esc(codeDe(c)) + '</span>' : '') + src +
+    return '<div class="sr-carte"><b>' + (c.idCarte ? '<a href="#" class="sr-ouvrir" data-sr-ouvrir="' + esc(c.idCarte) + '" title="Ouvrir cette carte dans l’éditeur">' + esc(c.titre || c.fichier) + '</a>' : esc(c.titre || c.fichier)) + '</b>' + (codeDe(c) ? ' <span class="sr-muted">' + esc(codeDe(c)) + '</span>' : '') + src +
       ' · ' + (c.cout !== null && c.cout !== undefined ? c.cout + ' M€' : 'sans coût') + ' · ' + esc(t) + ' ' + e +
       (c.horsBareme && c.horsBareme.length && groupe(c) === 'projet' ? '<div class="sr-muted">Hors barème : ' + esc(c.horsBareme.join(', ')) + '</div>' : '') +
       (c.erreur ? '<div class="sr-muted">' + esc(c.fichier) + ' : ' + esc(c.erreur) + '</div>' : '') + '</div>';
@@ -592,13 +613,27 @@
     else if (quoi === 'el') { k.el = k.el || {}; if (v === '?') delete k.el[j]; else k.el[j] = v; }
     recalculer(rec); S.ia.res = null; rendre();
   }
+  // Point 77 : les cartes d'un conseil, cliquables (ouvrent la carte dans l'éditeur).
+  function liensCartes(s) {
+    var l = (s.cartes || []).filter(function (c) { return c && c.idCarte; });
+    if (!l.length) return '';
+    return '<div class="sr-liens">→ ' + l.map(function (c) { return '<a href="#" class="sr-ouvrir" data-sr-ouvrir="' + esc(c.idCarte) + '" title="Ouvrir cette carte dans l’éditeur">' + esc((codeDe(c) ? codeDe(c) + ' ' : '') + (c.titre || c.fichier)) + '</a>'; }).join(' · ') + '</div>';
+  }
+  // Point 79 : cartes préparées par le site, dans la série en cours.
+  function boutonsPrep(s, i) {
+    if (!S.dock || !s.prep || !(s.prep.n > 0)) return '';
+    var n = Math.min(10, s.prep.n);
+    return '<div class="sr-prep"><button type="button" class="btn btn-g sr-mini" data-sr-prep="' + i + '" title="Crée ' + n + ' carte' + (n > 1 ? 's' : '') + ' dans la série : couleur, badges obligatoires et PRIX CIBLE (' + s.prep.cout + ' M€, verrouillé). Tu remplis le reste. Gratuit.">Préparer ' + n + ' carte' + (n > 1 ? 's' : '') + ' à compléter (gratuit)</button>' +
+      '<button type="button" class="btn btn-g sr-mini" data-sr-gen="' + i + '" title="Ouvre le générateur de cartes avec les besoins de la série (badges, coût, couleur) : une carte complète, à vérifier.">Carte complète' + (window.TMCost ? ' ' + TMCost.indice('generateur') : '') + '</button></div>';
+  }
   function htmlSolutions(o) {
     var L = solutions(o);
+    S.solus = L;
     var h = ['<div class="sr-bloc"><div class="sr-h">🛠️ Solutions pour revenir aux statistiques officielles (classées par effort)</div>'];
     if (!L.length) h.push('<p class="sr-muted">Rien à corriger : la série suit les cartes officielles.</p>');
     L.forEach(function (s, i) {
       h.push('<div class="sr-solu"><div><b>' + (i + 1) + '. ' + esc(s.t) + '</b> <span class="sr-effort">' + (s.effort ? s.effort + ' carte' + (s.effort > 1 ? 's' : '') + ' touchée' + (s.effort > 1 ? 's' : '') : 'aucune carte à toucher') + '</span></div>' +
-        '<div>' + esc(s.x) + '</div><div class="sr-res">📈 ' + esc(s.r) + '</div></div>');
+        '<div>' + esc(s.x) + '</div><div class="sr-res">📈 ' + esc(s.r) + '</div>' + liensCartes(s) + boutonsPrep(s, i) + '</div>');
     });
     h.push('<div class="sr-ia"><button class="btn btn-g" type="button" id="sr-ia"' + (S.ia.busy ? ' disabled' : '') + '>🤖 Proposer des pistes' + (window.TMCost ? ' ' + TMCost.indice('serie') : '') + '</button>' +
       (S.ia.busy ? ' <span class="sr-muted">Claude réfléchit… <button class="btn btn-g sr-mini" type="button" id="sr-ia-stop">Annuler</button></span>' : '') +
@@ -614,12 +649,14 @@
   }
   function rendre() {
     bati();
+    S.vals = {};
     var o = stats(), h = [];
+    if (S.dock) h.push('<div class="sr-dock-tete">Série <b>' + esc(S.dock.code) + '</b> : ' + S.cartes.length + ' carte' + (S.cartes.length > 1 ? 's' : '') + ' de la bande. Les chiffres suivent tes modifications en direct (▲ hausse, ▼ baisse). Clique sur le nom d’une carte pour l’ouvrir.</div>');
     h.push('<div class="sr-top"><label>Référence : <select id="sr-ref">' + Object.keys(REFS).map(function (k) { return '<option value="' + k + '"' + (S.ref === k ? ' selected' : '') + '>' + REFS[k] + '</option>'; }).join('') + '</select></label>' +
-      '<button class="btn btn-p" type="button" id="sr-add">📂 Ajouter des fichiers (RAW ou images)</button>' +
-      (S.cartes.length ? '<button class="btn btn-g" type="button" id="sr-vider">🗑 Tout retirer</button>' : '') +
+      (S.dock ? '' : '<button class="btn btn-p" type="button" id="sr-add">📂 Ajouter des fichiers (RAW ou images)</button>' +
+      (S.cartes.length ? '<button class="btn btn-g" type="button" id="sr-vider">🗑 Tout retirer</button>' : '')) +
       '<input type="file" id="sr-files" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple style="display:none"></div>');
-    h.push('<p class="sr-muted">Calcul 100 % local et gratuit, sans IA. RAW et images de cartes (exportées par le site), mélangés si besoin. Glisse aussi des fichiers dans cette fenêtre. Recharger une carte modifiée (même série et numéro, ou même nom de fichier) remplace l’ancienne version. La carte en cours n’est pas touchée.</p>');
+    if (!S.dock) h.push('<p class="sr-muted">Calcul 100 % local et gratuit, sans IA. RAW et images de cartes (exportées par le site), mélangés si besoin. Glisse aussi des fichiers dans cette fenêtre. Recharger une carte modifiée (même série et numéro, ou même nom de fichier) remplace l’ancienne version. La carte en cours n’est pas touchée.</p>');
     if (S.msg) h.push('<p class="sr-msg">' + esc(S.msg) + '</p>');
     if (!S.cartes.length) { h.push('<div class="sr-vide">Charge les fichiers de ta série (ou de toutes tes cartes), RAW ou images : « 📂 Ajouter des fichiers (RAW ou images) ».</div>'); }
     else if (!o.R) h.push('<p class="sr-badtxt">Référence officielle absente (fichier equilibrage/reference-serie.js).</p>');
@@ -636,11 +673,12 @@
     }
     $('sr-body').innerHTML = h.join('');
     brancher();
+    S.derniers = S.vals;
   }
   function brancher() {
     var b = $('sr-body');
     $('sr-ref').onchange = function () { S.ref = this.value; S.ia.res = null; rendre(); };
-    $('sr-add').onclick = function () { $('sr-files').click(); };
+    if ($('sr-add')) $('sr-add').onclick = function () { $('sr-files').click(); };
     $('sr-files').onchange = function () { var f = this.files; charger(f).then(function () { $('sr-files') && ($('sr-files').value = ''); }); };
     if ($('sr-vider')) $('sr-vider').onclick = function () { S.cartes = []; S.filtre = null; S.ia.res = null; S.msg = ''; rendre(); };
     b.querySelectorAll('[data-sr-f]').forEach(function (el) { el.onclick = function () { var k = el.getAttribute('data-sr-f'); S.filtre = S.filtre === k ? null : k; rendre(); }; });
@@ -648,9 +686,122 @@
     if ($('sr-sansfiltre')) $('sr-sansfiltre').onclick = function () { S.filtre = null; rendre(); };
     b.querySelectorAll('[data-sr-c]').forEach(function (el) { el.onchange = function () { corriger(el); }; });
     if ($('sr-ia')) $('sr-ia').onclick = pistesIA;
+    b.querySelectorAll('[data-sr-ouvrir]').forEach(function (el) { el.onclick = function (ev) { ev.preventDefault(); ouvrirCarteSerie(el.getAttribute('data-sr-ouvrir')); }; });
+    b.querySelectorAll('[data-sr-prep]').forEach(function (el) { el.onclick = function () { var so = (S.solus || [])[Number(el.getAttribute('data-sr-prep'))]; if (so) preparer(so.prep); }; });
+    b.querySelectorAll('[data-sr-gen]').forEach(function (el) { el.onclick = function () { var so = (S.solus || [])[Number(el.getAttribute('data-sr-gen'))]; if (so) carteComplete(so.prep); }; });
     if ($('sr-ia-stop')) $('sr-ia-stop').onclick = function () { if (S.ia.abort) S.ia.abort.abort(); };
   }
 
+  // ---------- Points 77 et 79 : analyse de la série en cours, dans un panneau à droite de la carte ----------
+  function lireCartesSerie(ids) {
+    return Promise.all(ids.map(function (id) { return TMCartes.lire(id); })).then(function (recs) {
+      return recs.filter(function (r) { return r && !r.attente && r.json; }).map(function (r) {
+        var nom = window.TMNum ? TMNum.nomPour('RAW', r.serie, r.num, r.titre) + '.png' : (r.titre || r.id);
+        return { name: nom, couches: JSON.parse(r.json), id: r.id };
+      });
+    });
+  }
+  function placerDock() {
+    var o = $('serie-overlay'); if (!o || !S.dock) return;
+    var z = $('serie-zone'), r = z ? z.getBoundingClientRect() : null;
+    o.style.top = Math.max(0, Math.round(r ? r.bottom : 0)) + 'px';
+  }
+  function ouvrirDansBande(code, ids) {
+    bati();
+    S.dock = { code: code, ids: ids.slice() }; S.cartes = []; S.filtre = null; S.ia.res = null; S.msg = ''; S.avant = null;
+    var o = $('serie-overlay'); o.classList.add('sr-dock'); o.classList.remove('hidden'); placerDock();
+    return lireCartesSerie(ids).then(function (l) { return charger(l, true); });
+  }
+  function fermerDock() {
+    var o = $('serie-overlay'); if (o) { o.classList.remove('sr-dock'); o.style.top = ''; }
+    S.dock = null; S.avant = null;
+  }
+  function ouvrirCarteSerie(id) {
+    if (!window.TMSeries || !window.TMCartes) return;
+    if (!S.dock) $('serie-overlay').classList.add('hidden');
+    if (id === TMCartes.courante()) { if (typeof hideStart === 'function') hideStart(); return; }
+    Promise.resolve(TMCartes.enregistrer(true)).then(function () { return TMSeries.construire(id); });
+  }
+  // Mise à jour en direct : une carte de la série a changé (enregistrement dans « Mes cartes »).
+  var _vivT = null, _vivSig = '';
+  function enDirect() {
+    if (!S.dock || !ouverte()) return;
+    clearTimeout(_vivT);
+    _vivT = setTimeout(function () {
+      if (!S.dock || !window.TMSeries) return;
+      TMSeries.cartesDeLaSerie(S.dock.code).then(function (l) {
+        var prets = l.filter(function (c) { return !c.attente && c.json; });
+        var sig = prets.map(function (c) { return c.id + ':' + (c.modifie || 0); }).join('|');
+        if (sig === _vivSig) return;
+        _vivSig = sig;
+        S.avant = S.derniers || null;
+        var ids = prets.map(function (c) { return c.id; });
+        S.dock.ids = ids;
+        // Cartes retirées de la série : retirées de l'analyse.
+        S.cartes = S.cartes.filter(function (c) { return !c.idCarte || ids.indexOf(c.idCarte) >= 0; });
+        return lireCartesSerie(ids).then(function (L) { return charger(L, true); });
+      }).catch(function (e) { console.warn('[TM]', e); });
+    }, 500);
+  }
+  document.addEventListener('tm-mes-cartes', enDirect);
+  window.addEventListener('resize', placerDock);
+
+  // Point 79 : squelettes gratuits (couleur, badges, prix cible) rangés dans la série.
+  var TPL_COUL = { vert: 'green_normal', bleu: 'blue_normal', rouge: 'red_normal' };
+  function preparer(p) {
+    if (!S.dock || !p || !window.TMErgo || !window.TMCartes) return;
+    var n = Math.min(10, p.n), code = S.dock.code, retour = TMCartes.courante(), faites = 0;
+    var tpl = TPL_COUL[p.couleur] || (p.badges.indexOf('event') >= 0 ? 'red_normal' : 'green_normal');
+    var suite = Promise.resolve(TMCartes.enregistrer(true));
+    for (var k = 0; k < n; k++) suite = suite.then(function () {
+      if (window.TMNum) TMNum.choisirSerie(code);
+      TMErgo.startPreset({ tpl: tpl });
+      var b0 = aLayers.dragdropdiv0;
+      p.badges.forEach(function (t) {
+        var i = window.Catalogue ? Catalogue.numero('tags/' + t) : -1; if (i < 0) return;
+        TMErgo.zone = { k: 'tags' }; try { addBlock(i); } catch (e) { console.warn('[TM]', e); } finally { TMErgo.zone = null; }
+      });
+      try { TMErgo.applyCost(p.cout); } catch (e) { console.warn('[TM]', e); }
+      if (b0) { b0._autoCost = false; delete b0._autoLast; b0._prixCible = p.cout; }
+      drawProject(); saveToHistory();
+      if (TMCartes.commencee) TMCartes.commencee();
+      faites++;
+      return TMCartes.enregistrer(true);
+    });
+    return suite.then(function () {
+      if (retour && window.TMSeries) return TMSeries.construire(retour);
+    }).then(function () {
+      if (window.TMSeries) TMSeries.majBande();
+      if (TMErgo.toast) TMErgo.toast(faites + ' carte' + (faites > 1 ? 's' : '') + ' préparée' + (faites > 1 ? 's' : '') + ' dans la série ' + code + ' (badges et prix cible ' + p.cout + ' M€) : clique sur leur vignette pour les compléter.');
+      enDirect();
+    }).catch(function (e) { console.warn(e); if (TMErgo.toast) TMErgo.toast('Préparation impossible : ' + (e && e.message || e)); });
+  }
+  // Point 79 : carte complète = le générateur existant (payant), avec les besoins de la série.
+  function carteComplete(p) {
+    if (!p) return;
+    var coul = { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[p.couleur] || '';
+    var besoin = 'Carte ' + (coul ? coul + ' ' : '') + 'pour la série ' + (S.dock ? S.dock.code : '') + (p.badges.length ? ', badge' + (p.badges.length > 1 ? 's ' : ' ') + p.badges.map(function (t) { return BADGE_FR[t] || t; }).join(' + ') : '') + ', coût ' + p.cout + ' M€ (prix cible), équilibrée au barème.';
+    if (!window.TMGenerator || !TMGenerator.open) return;
+    TMGenerator.open();
+    var th = $('gen-theme'); if (th) th.value = besoin;
+    var ty = $('gen-type'); if (ty) ty.value = { vert: 'green', bleu: 'blue', rouge: 'red' }[p.couleur] || (p.badges.indexOf('event') >= 0 ? 'red' : '');
+    var t1 = $('gen-tag1'), t2 = $('gen-tag2');
+    if (t1) t1.value = p.badges[0] || ''; if (t2) t2.value = p.badges[1] || '';
+    var mc = $('gen-maxcost'); if (mc) mc.value = String(p.cout + 2);
+    var gs = $('gen-serie'); if (gs && S.dock) { Array.prototype.forEach.call(gs.options, function (o) { if (String(o.value).toUpperCase() === String(S.dock.code).toUpperCase()) { gs.value = o.value; gs.dataset.choisi = o.value; } }); }
+    var more = $('gen-more'); if (more) more.open = true;
+  }
+  // Point 79 : « PRIX CIBLE » inscrit sur la carte dans l'éditeur (jamais dans l'export).
+  function dessinerPrixCible(ctx) {
+    var b = window.aLayers && aLayers.dragdropdiv0; if (!b || b._prixCible == null) return;
+    var t = 'PRIX CIBLE ' + b._prixCible + ' M€';
+    ctx.save();
+    ctx.font = 'bold 22px Roboto, sans-serif'; var w = ctx.measureText(t).width + 18;
+    var x = 196, y = 16;
+    ctx.fillStyle = 'rgba(176, 40, 20, 0.88)'; ctx.fillRect(x, y, w, 32);
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(t, x + 9, y + 17);
+    ctx.restore();
+  }
   // ---------- Bouton facultatif « Proposer des pistes » (Claude reçoit les chiffres calculés ici) ----------
   var SCHEMA_IA = { type: 'object', additionalProperties: false, required: ['pistes'], properties: { pistes: { type: 'array', items: { type: 'object', additionalProperties: false,
     required: ['titre', 'idee', 'cartes', 'resultat'], properties: { titre: { type: 'string' }, idee: { type: 'string' }, cartes: { type: 'string' }, resultat: { type: 'string' } } } } } };
@@ -694,13 +845,13 @@
   function bati() {
     var o = $('serie-overlay'); if (!o || o._ok) return;
     o._ok = true;
-    $('serie-close').onclick = function () { o.classList.add('hidden'); };
+    $('serie-close').onclick = function () { o.classList.add('hidden'); fermerDock(); };
     var m = o.querySelector('.modal');
     m.addEventListener('dragover', function (ev) { if (ev.dataTransfer && Array.prototype.indexOf.call(ev.dataTransfer.types || [], 'Files') >= 0) { ev.preventDefault(); m.classList.add('sr-drop'); } });
     m.addEventListener('dragleave', function () { m.classList.remove('sr-drop'); });
     m.addEventListener('drop', function (ev) { if (!ev.dataTransfer || !ev.dataTransfer.files || !ev.dataTransfer.files.length) return; ev.preventDefault(); ev.stopPropagation(); m.classList.remove('sr-drop'); charger(ev.dataTransfer.files); });
   }
-  function ouvrir() { bati(); $('serie-overlay').classList.remove('hidden'); rendre(); }
+  function ouvrir() { bati(); if (S.dock) { fermerDock(); S.cartes = []; } $('serie-overlay').classList.remove('hidden'); rendre(); }
   document.addEventListener('click', function (ev) { var t = ev.target && ev.target.closest ? ev.target.closest('.serie-open') : null; if (t) ouvrir(); });
 
   var css = document.createElement('style');
@@ -726,8 +877,14 @@
     '.sr-img { border-top: 1px solid rgba(255,255,255,0.08); padding: 6px 0; } .sr-img.ko { border-left: 3px solid #e5533d; padding-left: 6px; } .sr-imgh { font-size: 12.5px; margin-bottom: 4px; }' +
     '.sr-imgf { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; align-items: center; } .sr-imgf label { display: inline-flex; align-items: center; gap: 4px; margin: 0; } #serie-overlay .sr-imgf input.sr-cout { width: 52px; padding: 2px 5px; display: inline-block; } .sr-imgf select, .sr-chip select { font-size: 11.5px; max-width: 170px; }' +
     '.sr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; } .sr-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; }' +
+    '#serie-overlay.sr-dock { inset: auto 0 0 auto; width: min(620px, 44vw); background: none; display: block; padding: 0; } #serie-overlay.sr-dock.hidden { display: none; }' +
+    '#serie-overlay.sr-dock .modal { width: 100%; height: 100%; max-height: none; border-radius: 10px 0 0 0; padding: 14px 16px; box-shadow: -8px 0 30px #000a; }' +
+    '#serie-overlay.sr-dock .sr-cols { grid-template-columns: 1fr; } .sr-dock-tete { font-size: 12.5px; margin: 0 0 8px; color: #E9E4DA; }' +
+    '.sr-delta { font-size: 10.5px; font-weight: 700; margin-left: 4px; } .sr-delta.up { color: #7fdc84; } .sr-delta.down { color: #ff9a7a; }' +
+    'a.sr-ouvrir { color: var(--gold, #f0c040); text-decoration: underline dotted; cursor: pointer; } .sr-liens { font-size: 12px; margin-top: 2px; }' +
+    '.sr-prep { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .sr-prep .btn { margin: 0; }' +
     '.sr-chip.ko { border-color: #e5533d; background: rgba(229,83,61,0.12); } .sr-chip img { height: 30px; width: auto; max-width: 50px; background: #ccc; border-radius: 3px; } .sr-n { font-size: 11px; color: var(--muted); }';
   document.head.appendChild(css);
 
-  window.TMSerie = { ouvrir: ouvrir, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
+  window.TMSerie = { ouvrir: ouvrir, ouvrirDansBande: ouvrirDansBande, fermerDock: fermerDock, dessinerPrixCible: dessinerPrixCible, preparer: preparer, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
 })();

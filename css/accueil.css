@@ -21,6 +21,11 @@ body .ac-famille + .ac-famille { padding-top: 0; }
 body .ac-f-creer { gap: 16px; align-items: center; }
 body .ac-f-creer #start-creer { font-size: 24px; padding: 15px 40px; }
 body #start-back { display: inline-flex; margin: 0; }
+/* Point 75 (habillage 5) : grille régulière, centrée, de boutons gris de même largeur sous « Créer une carte ». */
+body .ac-grille { display: grid; grid-template-columns: repeat(4, 250px); gap: 12px; justify-content: center; }
+body .ac-grille .sbtn { width: 100%; margin: 0; justify-content: center; text-align: center; min-height: 46px; }
+@media (max-width: 1120px) { body .ac-grille { grid-template-columns: repeat(2, 250px); } }
+@media (max-width: 580px) { body .ac-grille { grid-template-columns: minmax(0, 300px); } }
 body #start-back:disabled { opacity: .38; cursor: default; filter: grayscale(1); }
 body #start-back:disabled:hover { background: var(--tm-btn-bg); }
 
@@ -58,69 +63,49 @@ body .ac-soleil-rayons { inset: -12%; background: repeating-conic-gradient(from 
 body .ac-soleil-coeur { inset: 29%; background: radial-gradient(circle at 46% 44%, #FFFFFA 0, #FFF6C8 22%, #FFD36A 52%, #FFA236 78%, #F2741A 94%, #E2560Ccc 100%),
     repeating-radial-gradient(circle at 40% 40%, #ffffff10 0 3px, transparent 3px 7px);
   box-shadow: 0 0 6vmin 2vmin #FFC2546e, 0 0 16vmin 6vmin #FF8A2A33; animation: ac-palpite 2.6s ease-in-out infinite alternate; }
-body .ac-lune { right: 41vmin; bottom: 27vmin; width: 9vmin; height: 9vmin; filter: drop-shadow(0 0 1.2vmin #ffffff22); }
+body .ac-lune { right: 41vmin; bottom: 27vmin; width: 9vmin; height: 9vmin; filter: drop-shadow(0 0 1.2vmin #ffffff22); transform: scale(var(--ac-lune-k, 1)); z-index: 1; }
+/* Point 80 : Mars entre la Lune « derrière » (z 1) et la Lune « devant » (z 3). */
+body .ac-mars-boite { z-index: 2; }
 body .ac-mars-boite { right: -9vmin; bottom: -14vmin; width: 54vmin; height: 54vmin; }
 body .ac-mars { inset: 0; width: 100%; height: 100%; }
 body .ac-mars-atmo { position: absolute; inset: -2.2%; border-radius: 50%; background: radial-gradient(circle at 36% 34%, transparent 64%, #FF8A5240 69%, #FF6A2A18 74%, transparent 78%); }
-body .ac-ast { top: 0; left: 0; width: 20px; height: 15px; border-radius: 46% 54% 42% 58% / 55% 45% 58% 42%; opacity: 0;
-  background: radial-gradient(circle at 35% 30%, #B9AFA6, #6E655D 55%, #2C2622); box-shadow: inset -3px -3px 5px #000b; }
-body .ac-ast::after { content: ""; position: absolute; top: 50%; right: 70%; width: 140px; height: 2px; transform: translateY(-50%); border-radius: 2px; background: linear-gradient(90deg, transparent, #FFD9A855); }
-body .ac-ast-1 { animation: ac-passe-1 23s linear 7s infinite; }
-body .ac-ast-2 { width: 13px; height: 10px; animation: ac-passe-2 31s linear 17s infinite; }
-body .ac-ast-2::after { width: 86px; }
 @keyframes ac-halo { 0% { opacity: .72; transform: scale(.98); } 40% { opacity: .92; } 55% { opacity: .8; } 100% { opacity: 1; transform: scale(1.04); } }
 @keyframes ac-palpite { from { filter: brightness(1); } to { filter: brightness(1.12); } }
 @keyframes ac-tourne { to { transform: rotate(360deg); } }
-@keyframes ac-passe-1 { 0% { opacity: 0; transform: translate(-8vw, 12vh); } 1.5% { opacity: .9; } 10% { opacity: .9; } 12% { opacity: 0; transform: translate(108vw, 44vh); } 100% { opacity: 0; transform: translate(108vw, 44vh); } }
-@keyframes ac-passe-2 { 0% { opacity: 0; transform: translate(105vw, 8vh) scaleX(-1); } 2% { opacity: .75; } 9% { opacity: .75; } 11% { opacity: 0; transform: translate(-6vw, 30vh) scaleX(-1); } 100% { opacity: 0; transform: translate(-6vw, 30vh) scaleX(-1); } }
 
-/* ---------- Arrivée (~3 s) : ciel, Soleil, Lune et Mars, puis logo et titre, puis les boutons un à un ---------- */
+/* ---------- Point 80 (habillage 5) : arrivée à la première visite seulement (~2,6 s) ----------
+   Vitesse lumière (étoiles en traînées, dessinées par le script) qui freine jusqu'à l'arrêt vers 1,55 s ; les astres arrivent
+   depuis le point de fuite (--ac-dx, --ac-dy, --ac-s0 posés par le script), le plus proche en dernier ; à l'arrêt, le logo
+   et les boutons « pop ». */
 body #start-screen.ac-intro { overflow: hidden; }
-body .ac-intro .ac-etoiles-cv { animation: ac-allume 1s ease-out both; }
-body .ac-intro .ac-soleil { animation: ac-soleil-in 1.5s ease-out .2s both; }
-body .ac-intro .ac-mars-boite { animation: ac-mars-in 1.7s cubic-bezier(.2,.7,.2,1) .3s both; }
-body .ac-intro .ac-lune { animation: ac-lune-in 1.6s cubic-bezier(.2,.7,.2,1) .55s both; }
-body .ac-intro .ac-menu .start-logo { animation: ac-logo-in .7s cubic-bezier(.2,.8,.2,1.15) 1.15s both; }
-body .ac-intro .ac-menu .start-sub { animation: ac-contenu-in .5s ease-out 1.5s both; }
-body .ac-intro .ac-menu .start-actions .sbtn { animation: ac-bouton-in .42s cubic-bezier(.2,.8,.2,1.2) var(--ac-delai, 1.8s) both; }
-@keyframes ac-allume { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ac-soleil-in { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
-@keyframes ac-mars-in { from { opacity: 0; transform: translate(10vw, 28vh) scale(.82); } to { opacity: 1; transform: none; } }
-@keyframes ac-lune-in { from { opacity: 0; transform: translate(-6vw, 10vh) scale(.6); } to { opacity: 1; transform: none; } }
-@keyframes ac-logo-in { from { opacity: 0; transform: scale(.7); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes ac-contenu-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes ac-bouton-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+body .ac-intro .ac-soleil { animation: ac-astre-in 1.3s cubic-bezier(.3,.55,.3,1) both; }
+body .ac-intro .ac-lune { animation: ac-lune-in 1.45s cubic-bezier(.3,.55,.3,1) both; }
+body .ac-intro .ac-mars-boite { animation: ac-astre-in 1.6s cubic-bezier(.3,.5,.25,1) both; }
+body .ac-intro .ac-menu .start-logo { animation: ac-pop .42s cubic-bezier(.2,.9,.25,1.35) 1.5s both; }
+body .ac-intro .ac-menu .start-sub { animation: ac-pop .36s cubic-bezier(.2,.9,.25,1.3) 1.58s both; }
+body .ac-intro .ac-menu .start-actions .sbtn { animation: ac-pop .34s cubic-bezier(.2,.9,.25,1.45) var(--ac-delai, 1.62s) both; }
+@keyframes ac-astre-in { from { opacity: 0; transform: translate(var(--ac-dx, 0), var(--ac-dy, 0)) scale(var(--ac-s0, .1)); } 18% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ac-lune-in { from { opacity: 0; transform: translate(var(--ac-dx, 0), var(--ac-dy, 0)) scale(var(--ac-s0, .1)); } 18% { opacity: 1; } to { opacity: 1; transform: scale(var(--ac-lune-k, 1)); } }
+@keyframes ac-pop { from { opacity: 0; transform: scale(.55); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
 
 /* ---------- Voyage menu ↔ types (≈ 0,5 s) et « vitesse lumière » vers l'éditeur (≈ 1 s) ---------- */
 body #start-screen.ac-voyage .ac-menu, body #start-screen.ac-voyage .ac-types { animation: ac-voyage-in .5s cubic-bezier(.2,.7,.2,1) both; }
 body #start-screen.ac-voyage .ac-mars-boite { animation: ac-recule .5s ease-in-out both; }
 @keyframes ac-voyage-in { from { opacity: 0; transform: scale(.86); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes ac-recule { 50% { transform: scale(.93) translate(2vw, 2vh); } }
-body #start-screen.ac-warp .ac-types, body #start-screen.ac-warp .ac-menu { animation: ac-warp-out .5s ease-in both; }
-body #start-screen.ac-warp .ac-mars-boite, body #start-screen.ac-warp .ac-lune, body #start-screen.ac-warp .ac-soleil { animation: ac-warp-astres .8s ease-in both; }
-body #start-screen.ac-warp::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle, #ffffff 0, #cfe2ff88 30%, transparent 70%); animation: ac-flash .82s ease-in both; }
-@keyframes ac-warp-out { to { opacity: 0; transform: scale(1.35); filter: blur(4px); } }
-@keyframes ac-warp-astres { to { opacity: 0; transform: scale(1.8); } }
-@keyframes ac-flash { 0%, 55% { opacity: 0; } 100% { opacity: .95; } }
-/* Les panneaux de l'éditeur arrivent en mouvement. */
-body.ac-arrivee #mySidebar { animation: ac-arrive-g .75s cubic-bezier(.2,.8,.2,1) both; }
-body.ac-arrivee #canvas-stage { animation: ac-arrive-c .8s cubic-bezier(.2,.8,.2,1) both; }
-body.ac-arrivee #layer-panel, body.ac-arrivee #assist-panel { animation: ac-arrive-d .75s cubic-bezier(.2,.8,.2,1) .08s both; }
-body.ac-arrivee::after { content: ""; position: fixed; inset: 0; z-index: 3000; pointer-events: none; background: #fff; animation: ac-eclair .5s ease-out both; }
-@keyframes ac-arrive-g { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
-@keyframes ac-arrive-d { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
-@keyframes ac-arrive-c { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
-@keyframes ac-eclair { from { opacity: .85; } to { opacity: 0; } }
+/* Point 55 (habillage 5) : plus de passage « vitesse lumière » ni d'arrivée animée vers l'éditeur. */
 
 @media (prefers-reduced-motion: reduce) {
   body .ac-ciel *, body .ac-intro *, body.ac-arrivee *, body #start-screen.ac-voyage *, body #start-screen.ac-warp * { animation: none !important; }
-  body .ac-ast { display: none; }
 }
 
 /* ============================================================
    Points 42 à 47 (habillage 4) : bandeau de série, bande des cartes, avancement de l'import, fenêtre « Créer / éditer
    une série » (js/series.js). Affichage seulement.
    ============================================================ */
+/* Point 56 (habillage 5) : la fenêtre « Créer / éditer une série » (et « Analyser une série ») passe DEVANT l'écran d'accueil
+   (z-index 1000) : avant, elle s'ouvrait derrière et n'apparaissait qu'en quittant l'accueil. */
+body #lot-overlay, body #serie-overlay { z-index: 1100; }
 body #serie-zone { margin: 0 0 6px; }
 body #serie-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 30px; padding: 2px 0; }
 body .sb-serie { font: 600 14px Barlow, sans-serif; color: #E9E4DA; padding: 4px 12px; border-radius: 14px; background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff22; }
@@ -131,7 +116,14 @@ body #serie-bandeau .sb-b:hover { background: var(--tm-btn-bg-hover); }
 body #serie-bandeau .sb-b.on { background: #2f7d3a; box-shadow: inset 0 0 0 1px #8fe39a88; }
 body #serie-bandeau .sb-b.att { background: #b4561a; }
 body #lot-bande { border-radius: 6px; background: #0b0d12d9; box-shadow: inset 0 0 0 1px #ffffff1c; margin-top: 4px; }
-body #lot-bande.vide { display: none; }
+body #lot-bande.vide:not(.reserve) { display: none; }
+/* Point 67 (habillage 5) : hauteur fixe, réservée dès qu'une série est active : la zone de travail ne saute plus. */
+body #lot-bande.reserve { height: 114px; box-sizing: border-box; overflow: hidden; }
+body #lot-bande.reserve .lb-defile { height: 100%; box-sizing: border-box; overflow-y: hidden; }
+/* Point 62 : « Valider la carte » en jaune, bien visible (vert une fois validée). */
+body #serie-bandeau .sb-b.sb-valider { background: var(--tm-coin-bg, linear-gradient(#ffd85a, #e8a81c)); color: #1a1408; font-weight: 700; padding: 5px 14px; box-shadow: 0 0 0 1px #00000088, 0 2px 0 #7a5a10; }
+body #serie-bandeau .sb-b.sb-valider:hover { filter: brightness(1.08); }
+body #serie-bandeau .sb-b.sb-valider.on { background: #2f7d3a; color: #fff; box-shadow: inset 0 0 0 1px #8fe39a88; }
 body .lb-defile { display: flex; gap: 6px; overflow-x: auto; padding: 6px; scrollbar-width: thin; }
 body .lb-v { flex: 0 0 auto; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border: 0; border-radius: 5px; background: #ffffff0a; color: #E9E4DA; cursor: pointer; font: 500 10.5px Barlow, sans-serif; text-align: center; }
 body .lb-v:hover { background: #ffffff1a; }
@@ -148,9 +140,6 @@ body .lb-err { color: #ff8a7a; }
 body .lb-v.attente .lb-img img { filter: saturate(.5) brightness(.8); }
 body .lb-nom { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body .lb-nom b { color: var(--gold, #e8b43c); }
-body .lb-p { display: flex; gap: 2px; }
-body .lb-p i { width: 8px; height: 8px; border-radius: 50%; display: block; }
-body .lb-p i.ok { background: #49c15c; } body .lb-p i.ko { background: #d9483b; } body .lb-p i.na { background: #5b6170; }
 
 body #lot-avance { position: fixed; right: 18px; bottom: 18px; z-index: 1500; width: 360px; padding: 12px 14px; border-radius: 8px; background: var(--tm-metal, #2a2f38); box-shadow: 0 0 0 2px #000, 0 12px 40px #000c; color: #E9E4DA; font: 500 13px Barlow, sans-serif; }
 body #lot-avance.cache { display: none; }
