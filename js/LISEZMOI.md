@@ -10,6 +10,12 @@ en pièce M€, mode actif violet, action qui efface en rouge, sélection dorée
 Barlow (`fonts/Barlow-*.woff2`, licence SIL OFL). Il ne change ni les cartes, ni leur export, ni les RAW ; la carte garde
 exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon les glisser-déposer des tests se décalent).
 
+**Pictogrammes de l'interface** (point 26 de « habillage 2 ») : `icones_interface/*.svg`, au trait, acier clair, un par action
+(Mes cartes, Charger un fichier RAW, Importer une carte, Avis Claude / ChatGPT, Générer, Analyser une série, Comparer…). Ils
+servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont PAS des éléments de carte (rien dans
+`catalogue.js`, rien dans les RAW). Une icône du jeu n'est gardée dans un bouton que si elle a un vrai sens (ex. l'outil de
+« Peaufiner »). Jamais d'émoji. Les boutons payants (orange Data, `tm-paye`) n'ont aucune icône : texte + prix.
+
 | Fichier | Rôle |
 |---|---|
 | `ajustement-images.js` | rangement des images de l'utilisateur dans un projet exporté |
@@ -34,7 +40,7 @@ exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon
 | `interface/recherche.js` | champ de recherche au-dessus de la barre de gauche |
 | `interface/copier-zoom-comparer.js` | copier / coller un calque, zoom, comparaison avec une image |
 | `interface/fenetres.js` | fermeture commune de toutes les fenêtres : croix ✕, clic sur le fond, touche Échap |
-| `interface/tutoriel.js` | « Tutoriel » de l’écran d’accueil (point 22 de l’habillage) : bulles non bloquantes avec flèche, chaque étape avance seule dès que l’action est faite (badges, coût M€, prérequis, texte, 1 PV par quelque chose, puis onglet Écriture : titre, ambiance, illustration) ; ne touche ni la carte ni le RAW |
+| `interface/tutoriel.js` | guide très court (point 31 de « habillage 2 ») : petit encadré fixe en haut à gauche, une consigne à la fois qui avance seule dès que l’action est faite (modèle, badges, prérequis, ressources / production, PV, titre, ambiance, illustration), « Suivant » et petite croix ; s’ouvre seul à la toute première visite (LS `tm_guide_vu`), relancé par « Tutoriel » sur l’accueil ; ne touche ni la carte ni le RAW |
 | `import.js` | 📷 import d'une carte : Claude fait l'inventaire (avec positions), la carte est construite comme des clics du panneau de gauche, éléments placés à leur position d'origine, icônes inconnues ciblées, original en calque « Référence » |
 | `journal.js` | 📓 journal : icônes inconnues, corrections et actions dans l'éditeur, téléchargeable (⚙ Paramètres) |
 | `equilibrage.js` | ⚖️ barème et calcul d'équilibrage |

@@ -294,12 +294,13 @@ function initResizeHandles() {
     if (mainContent) mainContent.style.paddingLeft = newPad + "px";
   });
 
-  // Dragger far-right (à droite du panneau calques) : réduit le panneau calques par la droite
+  // Point 30 (habillage 2) : poignée à GAUCHE du panneau Calques (entre la carte et les Calques) : vers la gauche = plus large.
+  // Le bord droit des Calques reste fixe (la carte rétrécit d'autant), donc la poignée suit la souris.
   makeDragger(document.getElementById("resize-far-right"), function(x) {
     var layerPanel = document.getElementById("layer-panel");
     if (!layerPanel) return;
     var lpRect = layerPanel.getBoundingClientRect();
-    var newW = Math.max(180, Math.min(500, x - lpRect.left));
+    var newW = Math.max(180, Math.min(500, lpRect.right - x));
     layerPanel.style.minWidth = newW + "px";
     layerPanel.style.maxWidth = newW + "px";
     layerPanel.style.width    = newW + "px";

@@ -74,8 +74,8 @@ panel.innerHTML = '<div class="as-tabs"><button class="as-tab on" data-t="bal">�
   '<div id="as-bal"></div><div id="as-wri" style="display:none"></div>';
 function mount() {
   var area = $('canvas-area'); if (!area || $('assist-panel')) return;
-  var far = $('resize-far-right');
-  if (far && far.parentNode === area) area.insertBefore(panel, far.nextSibling); else area.appendChild(panel);
+  var lp = $('layer-panel');
+  if (lp && lp.parentNode === area) area.insertBefore(panel, lp.nextSibling); else area.appendChild(panel);
   poigneeColonne(area);
   panel.querySelectorAll('.as-tab').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-t')); }; });
   setTab(lsGet('tm_assist_tab') === 'wri' ? 'wri' : 'bal');
@@ -86,7 +86,9 @@ function mount() {
 var ASSIST_W = 330;
 function majColonnes() {
   var lp = $('layer-panel'), lw = lp ? parseFloat(lp.style.width) || 0 : 0, aw = parseFloat(panel.style.width) || ASSIST_W;
-  var extra = Math.max(0, lw - 290) + (aw - ASSIST_W);
+  // Point 24 (habillage 2) : une colonne plus ÉTROITE que d'habitude ne change pas la carte (elle ne grandit pas) ; seule une
+  // colonne plus LARGE lui prend de la place. Rien ne passe en bas (css/habillage.css, #canvas-area sans retour à la ligne).
+  var extra = Math.max(0, lw - 290) + Math.max(0, aw - ASSIST_W);
   if (extra) document.documentElement.style.setProperty('--tm-cols', Math.round(660 + extra) + 'px'); else document.documentElement.style.removeProperty('--tm-cols');
 }
 window.TMMajColonnes = majColonnes;
@@ -121,19 +123,35 @@ function setTab(t) {
 // ============================================================
 var lastSig = '', bal = { uses: null, count: null, adj: {}, input: null, calc: null };
 // Point 8 (habillage, 19 décembre) : pastille de notification sur l'onglet « Équilibrage », comme sur une application.
-// Pendant l'avis de Claude ou de ChatGPT, elle tourne ; quand un avis est prêt et pas encore lu, c'est un point violet qui
+// Pendant l'avis de Claude ou de ChatGPT, elle tourne ; quand un avis est prêt et pas encore lu, c'est un point orange (NT) qui
 // attire l'œil. Elle s'efface dès qu'on ouvre l'onglet (et ne revient que pour un nouvel avis). Affichage seulement.
-var _pastilleVue = '';
-function majPastille() {
-  var t = panel.querySelector('.as-tab[data-t="bal"]'); if (!t || !TB() || !TB().bgState) return;
-  var b = TB().bgState() || {}, g = window.TMAvisGPT ? TMAvisGPT.etat() || {} : {};
-  var busy = !!(b.busy || g.busy), cle = (b.has && !b.vu ? 'c' + b.when : '') + (g.has && !g.vu ? 'g' + g.when : '');
-  if (tab === 'bal') _pastilleVue = cle;
-  var etat = tab === 'bal' ? '' : busy ? 'tourne' : cle && cle !== _pastilleVue ? 'pret' : '';
+var _pastilleVue = '', _wriOccupe = false, _wriNouveau = false;
+// Point 27 (habillage 2) : la même pastille sur l'onglet « Écriture » : elle tourne pendant qu'un titre, un texte d'ambiance,
+// une vérification, une illustration ou un logo se prépare, puis signale « nouveau » si ça s'est terminé pendant qu'on était
+// sur l'onglet Équilibrage. Couleur orange du Niveau de Terraformation (css/habillage.css).
+function ecritureOccupee() {
+  for (var k in busy) if (busy[k]) return true;
+  return !!((typeof IMG !== 'undefined' && IMG.busy) || (typeof LOGO !== 'undefined' && LOGO.busy));
+}
+function poserPastille(t, etat, titres) {
   var p = t.querySelector('.as-pastille');
   if (!etat) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('span'); p.className = 'as-pastille'; t.appendChild(p); }
-  if (p.getAttribute('data-e') !== etat) { p.setAttribute('data-e', etat); p.className = 'as-pastille ' + etat; p.title = etat === 'tourne' ? 'Avis en cours…' : 'Nouvel avis prêt : ouvre l’onglet Équilibrage'; }
+  if (p.getAttribute('data-e') !== etat) { p.setAttribute('data-e', etat); p.className = 'as-pastille ' + etat; p.title = titres[etat === 'tourne' ? 0 : 1]; }
+}
+function majPastille() {
+  var tw = panel.querySelector('.as-tab[data-t="wri"]');
+  if (tw) {
+    var occ = ecritureOccupee();
+    if (_wriOccupe && !occ && tab !== 'wri') _wriNouveau = true;
+    _wriOccupe = occ; if (tab === 'wri') _wriNouveau = false;
+    poserPastille(tw, tab === 'wri' ? '' : occ ? 'tourne' : _wriNouveau ? 'pret' : '', ['Écriture en cours…', 'Nouveau résultat prêt : ouvre l’onglet Écriture']);
+  }
+  var t = panel.querySelector('.as-tab[data-t="bal"]'); if (!t || !TB() || !TB().bgState) return;
+  var b = TB().bgState() || {}, g = window.TMAvisGPT ? TMAvisGPT.etat() || {} : {};
+  var occB = !!(b.busy || g.busy), cle = (b.has && !b.vu ? 'c' + b.when : '') + (g.has && !g.vu ? 'g' + g.when : '');
+  if (tab === 'bal') _pastilleVue = cle;
+  poserPastille(t, tab === 'bal' ? '' : occB ? 'tourne' : cle && cle !== _pastilleVue ? 'pret' : '', ['Avis en cours…', 'Nouvel avis prêt : ouvre l’onglet Équilibrage']);
 }
 function tick() {
   if (!E || !E.balanceInput || !TB()) return;
@@ -331,8 +349,8 @@ function deepHtml() {
     '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
   // Points 243 à 246 (16 décembre) : « Voir l'avis » tant qu'il n'a jamais été ouvert (avec un signal « prêt »),
   // « Revoir » ensuite ; « Nouveau » seulement si la carte a changé depuis l'avis (un pixel suffit).
-  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? ic('tags/science.png') + 'Revoir l’avis Claude' : ic('tags/science.png') + 'Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
-    (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">' + ic('misc/swap_arrows.png') + 'Nouveau' + prix + '</button>' : '') + '</div>' +
+  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? ic('icones_interface/avis-claude.svg', 1) + 'Revoir l’avis Claude' : ic('icones_interface/avis-claude.svg', 1) + 'Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
+    (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">' + 'Nouveau' + prix + '</button>' : '') + '</div>' +
     (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
   else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
@@ -341,8 +359,8 @@ function deepHtml() {
     var avecC = b.has && !b.stale;
     if (g.busy) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-wait"><span class="as-spin"></span>Avis de ChatGPT en cours…</button>' +
       '<button class="as-btn alt" id="as-gpt-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('tags/event.png') + 'Revoir l’avis ChatGPT' : ic('tags/event.png') + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
-      (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">' + ic('misc/swap_arrows.png') + 'Nouveau' + pg + '</button>' : '') + '</div>' +
+    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('icones_interface/avis-chatgpt.svg', 1) + 'Revoir l’avis ChatGPT' : ic('icones_interface/avis-chatgpt.svg', 1) + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
+      (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">' + 'Nouveau' + pg + '</button>' : '') + '</div>' +
       (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
     else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
@@ -520,21 +538,21 @@ function renderWriting() {
   h += hintHtml('t');
   // Point 188 : après une série, le bouton garde « 10 » dans son nom (« 🔄 10 autres titres ») : on voit qu'il existe toujours.
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? ic('misc/swap_arrows.png') + '10 autres noms' : ic('misc/swap_arrows.png') + '10 autres titres') : (isCorp() ? ic('resources/card.png') + 'Proposer 10 noms' : ic('resources/card.png') + 'Proposer 10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? ic('resources/power.png') + 'Proposer 1 nom' : ic('resources/power.png') + 'Proposer 1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '10 autres noms' : '10 autres titres') : (isCorp() ? '10 noms' : '10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
   h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? ic('misc/swap_arrows.png') + '10 autres textes' : ic('resources/card.png') + 'Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : ic('resources/power.png') + 'Proposer 1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '10 autres textes d’ambiance' : '10 textes d’ambiance') + (busy.f ? '' : cout('ambiance')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
   h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
-    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : ic('tags/science.png') + 'Vérifier titre, texte et effets' + cout('verification')) + '</button>';
+    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : 'Vérifier titre, texte et effets' + cout('verification')) + '</button>';
     if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
   }
   // Lot B, point 62 : Créateur de logo (corporations). Point 88 : le bloc « Textes par zone » est supprimé (doublon de la carte).
@@ -1254,25 +1272,26 @@ function imagesHtml() {
   h += hintHtml('i');
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
-  else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-one">' + (IMG.items.length ? ic('resources/science.png') + '1 autre idée' : ic('tags/mars.png') + 'Proposer 1 illustration') + coutImg(1, true) + '</button>' +
-    '<button class="as-btn" id="as-img-new">' + (IMG.items.length ? ic('resources/science.png') + '4 autres idées' : ic('tags/mars.png') + 'Proposer 4 illustrations') + coutImg(4, true) + '</button></div>';
+  // Point 34 (habillage 2) : même ordre que les titres et les textes d'ambiance : le gros lot à gauche, le choix unique à droite.
+  else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-new">' + (IMG.items.length ? '4 autres illustrations' : '4 illustrations') + coutImg(4, true) + '</button>' +
+    '<button class="as-btn alt" id="as-img-one">' + (IMG.items.length ? '1 autre illustration' : '1 illustration') + coutImg(1, true) + '</button></div>';
   h += '<button class="as-btn alt" id="as-atelier" title="Grande fenêtre : assistant en étapes, retouches cumulables, historique">' + ic('tags/galactic.png') + 'Atelier d’images</button>';
-  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>' + ic('tags/wild.png') + 'Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
+  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>' + 'Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
-        (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
+        (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
-  if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('tags/galactic.png') + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
+  if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('icones_interface/images.svg', 1) + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
       '<b>' + esc(styleName(it.style)) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
-      '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
+      '<br><button class="as-btn alt as-refine as-compact" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
 }
@@ -1283,7 +1302,8 @@ var SPIN = '<span class="as-spin"></span>';
 // Prix d'un seul titre / texte : environ 40 % d'une série de 10 (la consigne et la fiche de la carte restent envoyées).
 function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 : null; }
 // Point 1 (habillage) : icône du jeu à la place d'un émoji dans un bouton.
-function ic(src) { return '<img class="tm-ico" src="' + src + '" alt="">'; }
+// Point 26 (habillage 2) : ic(src, 1) = pictogramme dessiné pour l'interface (icones_interface/), quand aucune icône du jeu n'a de sens.
+function ic(src, picto) { return '<img class="tm-ico' + (picto ? ' tm-picto' : '') + '" src="' + src + '" alt="">'; }
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { return TMCost.format(v); }   // audit C3
@@ -1449,16 +1469,16 @@ function logoHtml() {
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…">' + esc(LOGO.want) + '</textarea>' + mic('logo-want') + '</div>';
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…">' + esc(LOGO.avoid) + '</textarea>' + mic('logo-avoid') + '</div>';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
-  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + ic('resources/card_corp.png') + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
+  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
     return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
       (it.p ? '<span class="as-muted">' + esc(it.lien ? it.lien + ' · ' : '') + esc(logoLib(it.p)) + '</span>' : '') +
-      (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
+      (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
   }).join('') + '</div>';
   // Point 151 : tous les logos déjà générés (100 derniers), gardés dans ce navigateur.
   if (LOGO_HIST.list.length) h += '<details' + (LOGO.histOpen ? ' open' : '') + ' id="as-logo-hist"><summary>🏷️ Tous mes logos (' + LOGO_HIST.list.length + ')</summary><div class="as-imgs">' + LOGO_HIST.list.map(function (it) {
     return '<div class="as-img as-logo"><img src="' + it.thumb + '" data-lh="' + it.id + '" title="Mettre ce logo sur la carte">' + (it.name ? '<span class="as-muted">' + esc(it.name) + '</span>' : '') +
-      '<br><button class="as-btn alt as-refine" data-lh-ref="' + it.id + '" title="Ouvrir ce logo dans l’Atelier">' + ic('resources/tool.png') + 'Peaufiner</button><button class="as-btn alt" data-lh-del="' + it.id + '" title="Retirer de l’historique">✕</button></div>';
+      '<br><button class="as-btn alt as-refine as-compact" data-lh-ref="' + it.id + '" title="Ouvrir ce logo dans l’Atelier">' + ic('resources/tool.png') + 'Peaufiner</button><button class="as-btn alt" data-lh-del="' + it.id + '" title="Retirer de l’historique">✕</button></div>';
   }).join('') + '</div></details>';
   return h;
 }

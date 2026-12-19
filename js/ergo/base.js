@@ -230,12 +230,21 @@ E.titreVue = function (l) {
   }
   if (s < TITRE_MIN) {
     s = TITRE_MIN;
-    if (!_titreSignale[txt] && E.toast) { _titreSignale[txt] = 1; setTimeout(function () { E.toast("Titre trop long : même à " + TITRE_MIN + " px, il dépasse du bandeau. Raccourcis-le."); }, 0); }
+    if (!l._sansMessage && !_titreSignale[txt] && E.toast) { _titreSignale[txt] = 1; setTimeout(function () { E.toast("Titre trop long : même à " + TITRE_MIN + " px, il dépasse du bandeau. Raccourcis-le."); }, 0); }
   }
   s = Math.floor(s * 10) / 10;
   var v = Object.create(l);
   v.data = data; v.height = s; v.y = Math.round((yc + (kA - kD) * s / 2) * 10) / 10; v.width = 100000; v.lineSpace = 0; v._titreVue = true;
   return v;
+};
+// Point 32 (habillage 2) : bornes gauche / droite du bandeau du titre (mêmes mesures que titreVue) : la zone d'écriture du
+// titre sur la carte reste dans ce cadre. Renvoie aussi la taille native (taille maximale du titre).
+E.titreZone = function (l) {
+  var cx = Number(l.x), nat = Number(l.height) || 46;
+  if (l._titleH && nat < l._titleH) nat = Number(l._titleH);
+  if (Math.abs(cx - 413) < 30) return { x0: TITRE_BANDE.x0 + TITRE_BANDE.margeX, x1: TITRE_BANDE.x1 - TITRE_BANDE.margeX, nat: nat, min: TITRE_MIN };
+  var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
+  return { x0: cx - half, x1: cx + half, nat: nat, min: TITRE_MIN };
 };
 function roles() {
   var r = {};

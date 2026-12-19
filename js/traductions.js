@@ -114,7 +114,9 @@ var I18N = {
     // Textes par défaut des calques (dans les templates)
     default_card_name: "NOM DE LA CARTE",
     // Point 34 (13 décembre) : le texte d'exemple est entre parenthèses, comme les textes d'effet.
-    default_description: "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+    // Point 33 (habillage 2) : petit mode d'emploi, entre parenthèses comme dans le jeu. Seulement la valeur de départ d'une
+    // NOUVELLE carte : l'ancien texte reste reconnu ci-dessous (DEFAULT_CARD_TEXTS), donc les anciens RAW s'ouvrent pareil.
+    default_description: "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
     default_flavor: "Texte d'ambiance !",
     default_effect_action: "Texte d'effet ou d'action !",
     default_replace: "Remplacez ce texte !",
@@ -144,6 +146,7 @@ var DEFAULT_CARD_TEXTS = {
     "Card description. Multiple lines and they can be much, much, much longer 'V space' controls the spacing between lines",
     "Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes",
     "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+    "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
     // Lot B : textes d'attente des Préludes et des corporations encore vides.
     "(Effet immédiat du Prélude.)",
     "(Vous commencez avec … M€.)"
