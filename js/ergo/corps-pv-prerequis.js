@@ -136,10 +136,10 @@ function inVPCircle(x, y) { var v = vpCircle(); return !!(v && x >= v.x + v.widt
 // Tailles des chiffres inchangées (Julien) : seules les positions bougent. Unités : 1/926 de la largeur du rond.
 var VP_GLYPH = { "1": [382, 523, 457], "2": [292, 631, 449], "3": [292, 652, 457], "4": [267, 661, 457], "5": [284, 661, 457], "1_for": [178, 447, 451], "2_for": [121, 508, 451] };
 var VP_MINUS = [150, 354, 487], VP_USE = 760, VP_GAP_SIGN = 40, VP_GAP_ICON = 30;
-function vpValueLayer() { var out = null; ids().map(L).forEach(function (l) { if (l && cat(l) === "VPs" && !l._inReq && VP_GLYPH[src(l)]) out = l; }); return out; }
+function vpValueLayer() { var out = null; ids().map(L).forEach(function (l) { if (l && cat(l) === "VPs" && !l._inReq && !l._pvLibre && VP_GLYPH[src(l)]) out = l; }); return out; }
 // Ce qui décide de la place de l'icône (chiffre, « / », signe) : quand ça change, l'icône se recale.
 function vpSig() { var a = vpValueLayer(), b = vpSignLayer(); return (a ? src(a) : "") + (b ? "-" : ""); }
-function vpSignLayer() { var out = null; ids().map(L).forEach(function (l) { if (l && cat(l) === "VPs" && !l._inReq && src(l) === "VPnegative") out = l; }); return out; }
+function vpSignLayer() { var out = null; ids().map(L).forEach(function (l) { if (l && cat(l) === "VPs" && !l._inReq && !l._pvLibre && src(l) === "VPnegative") out = l; }); return out; }
 // iconW : largeur (px) de ce qui suit le « / » (icône ou boîte), ou 0.
 function vpLayout(iconW) {
   var v = vpCircle(), val = vpValueLayer(); if (!v || !val) return null;
@@ -155,7 +155,7 @@ function vpLayout(iconW) {
 }
 // Rectangle où dessiner l'image d'un calque de PV de la pastille (chiffre ou signe « − ») ; null = à sa place.
 E.vpDrawRect = function (layer) {
-  if (!layer || layer._inReq || cat(layer) !== "VPs" || !vertical()) return null;
+  if (!layer || layer._inReq || layer._pvLibre || cat(layer) !== "VPs" || !vertical()) return null;
   var s0 = src(layer); if (!VP_GLYPH[s0] && s0 !== "VPnegative") return null;
   var icon = vpIcons()[0], lay = vpLayout(icon ? (icon.type === "production" ? icon.width + (icon._vpDw || 0) : icon.width) : 0); if (!lay) return null;
   var v = lay.v, u = lay.u;
@@ -170,7 +170,7 @@ E.vpDrawRect = function (layer) {
 };
 // Point 70 : chiffre de la pastille glissé à la main : on garde son décalage par rapport au rond (±30 % du rond).
 E.vpValueMoved = function (l) {
-  var v = vpCircle(); if (!v || !l || v === l || l._inReq || cat(l) !== "VPs" || !VP_GLYPH[src(l)] || !vertical()) return false;
+  var v = vpCircle(); if (!v || !l || v === l || l._inReq || l._pvLibre || cat(l) !== "VPs" || !VP_GLYPH[src(l)] || !vertical()) return false;
   var m = v.width * 0.3, dx = l.x - v.x, dy = l.y - v.y;
   if (!dx && !dy) return false;
   l._vpDx = Math.max(-m, Math.min(m, (l._vpDx || 0) + dx)); l._vpDy = Math.max(-m, Math.min(m, (l._vpDy || 0) + dy));
@@ -195,7 +195,7 @@ function fitVP(l) {
 // (sinon le chiffre de l'icône se dessine sur le grand chiffre de la pastille).
 function ensureVPFor() {
   ids().map(L).forEach(function (l) {
-    if (!l || cat(l) !== "VPs" || l._inReq || (src(l) !== "1" && src(l) !== "2")) return;
+    if (!l || cat(l) !== "VPs" || l._inReq || l._pvLibre || (src(l) !== "1" && src(l) !== "2")) return;
     var i = idxOf("VPs", src(l) + "_for"); if (i < 0) return;
     l.iNum = i; l._vpSrc = src(l);
     if (!blockList[i].obj && typeof fetchBlock === "function") fetchBlock(i);
@@ -281,7 +281,7 @@ E.vpSentence = function () { return vpSentence(); };
 // ---------- Points 44 à 48 (après PR 43) : boutons de la rubrique « Points de victoire » ----------
 // Une seule pastille : un nouveau choix remplace l'ancien. Le signe « − » est une bascule. Une valeur fixe remplace tout
 // le contenu « par X » (chiffre, « / », icône). Une valeur cliquée sur une carte sans pastille pose aussi le fond.
-function vpCircleLayers() { return ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs" && !l._inReq; }); }
+function vpCircleLayers() { return ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs" && !l._inReq && !l._pvLibre; }); }
 function dropVPIcons() {
   vpIcons().forEach(function (l) {
     if (l.type === "production") members(l).forEach(function (m) { removeLayer(m); });
@@ -289,16 +289,21 @@ function dropVPIcons() {
     removeLayer(idOf(l));
   });
 }
+function surPastilleNative(x, y) { var v = vpLayer(); return !!(v && x >= v.x && x <= v.x + v.width && y >= v.y && y <= v.y + v.height); }
 // Appelé par addBlock AVANT de poser un élément de la rubrique PV. Renvoie "off" quand le clic a retiré l'élément (bascule).
 E.vpBeforeAdd = function (s, loading) {
   var ex = vpCircleLayers();
   if (loading) {   // ouverture d'un projet : comme avant, un seul élément par groupe (chiffre, fond, signe), rien d'autre
+    if (E._chargePvLibre) return null;   // point 120 : icône PV libre, indépendante du PV natif
     var grp = function (x) { return VP_VALUES.indexOf(x) >= 0 ? "v" : x; };
-    var all = ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs"; });
+    var all = ids().map(L).filter(function (l) { return l && l.type === "block" && cat(l) === "VPs" && !l._pvLibre; });
     var old0 = all.filter(function (l) { return grp(src(l)) === grp(s); }).pop();
     if (old0 && (grp(s) === "v" || s === "blank" || s === "VPnegative" || s === "n_for")) removeLayer(idOf(old0));
     return null;
   }
+  // Points 120 et 121 (habillage 7) : élément PV GLISSÉ sur la carte (hors case de prérequis) = nouvelle icône PV libre.
+  // Lâché SUR la pastille PV native : comme un clic (la pastille change), pas de deuxième PV par-dessus.
+  if (E.dropping && E.dropXY && vertical() && !inReqDrop(reqBoxLayer(), E.dropXY.x, E.dropXY.y) && s !== "vp_bg" && !surPastilleNative(E.dropXY.x, E.dropXY.y)) return "libre";
   if (s === "VPnegative") {
     var sg = ex.filter(function (l) { return src(l) === "VPnegative"; });
     if (sg.length) { sg.forEach(function (l) { removeLayer(idOf(l)); }); E.vpChanged(); return "off"; }

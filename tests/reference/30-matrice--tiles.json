@@ -755,7 +755,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -766,7 +766,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -1755,7 +1755,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile Cité ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1766,7 +1766,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile Cité ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile Cité",
       "tag": null
      },
      "valeur": 0,
@@ -2755,7 +2755,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou Cité ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale ou Cité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2766,7 +2766,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou Cité ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale ou Cité",
       "tag": null
      },
      "valeur": 0,
@@ -3755,7 +3755,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 colonie ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 colonie.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3766,7 +3766,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Nécessite 1 colonie ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 colonie",
       "param": "colony",
       "tag": null
      },
@@ -4732,7 +4732,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4743,7 +4743,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -5700,7 +5700,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 colonie ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 colonie.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5711,7 +5711,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Nécessite 1 colonie ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 colonie",
       "param": "colony",
       "tag": null
      },
@@ -7703,7 +7703,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile Forêt ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile Forêt.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7714,7 +7714,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile Forêt ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile Forêt",
       "tag": null
      },
      "valeur": 0,
@@ -8742,7 +8742,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile Forêt ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile Forêt.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8753,7 +8753,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile Forêt ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile Forêt",
       "tag": null
      },
      "valeur": 0,
@@ -9698,7 +9698,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9709,7 +9709,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -10619,7 +10619,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10630,7 +10630,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -11581,7 +11581,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11592,7 +11592,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -12573,7 +12573,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile Océan ou moins.)",
+    "description": "(Nécessite au maximum 1 tuile Océan en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12584,7 +12584,7 @@
      "prerequis": {
       "amount": 1,
       "kind": "max",
-      "label": "Nécessite 1 tuile Océan ou moins",
+      "label": "Nécessite au maximum 1 tuile Océan en jeu",
       "param": "ocean",
       "tag": null
      },
@@ -13574,7 +13574,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13585,7 +13585,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -14574,7 +14574,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14585,7 +14585,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -15574,7 +15574,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15585,7 +15585,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -16574,7 +16574,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16585,7 +16585,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -17574,7 +17574,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17585,7 +17585,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -18574,7 +18574,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18585,7 +18585,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -19586,7 +19586,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19597,7 +19597,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -20588,7 +20588,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20599,7 +20599,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -21588,7 +21588,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21599,7 +21599,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -22588,7 +22588,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22599,7 +22599,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -23588,7 +23588,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23599,7 +23599,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -24600,7 +24600,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24611,7 +24611,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -25602,7 +25602,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25613,7 +25613,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -26614,7 +26614,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26625,7 +26625,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -27616,7 +27616,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27627,7 +27627,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -28628,7 +28628,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28639,7 +28639,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -29642,7 +29642,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29653,7 +29653,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -30656,7 +30656,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30667,7 +30667,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -31658,7 +31658,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31669,7 +31669,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -32670,7 +32670,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32681,7 +32681,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -33684,7 +33684,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33695,7 +33695,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -34698,7 +34698,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34709,7 +34709,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -35700,7 +35700,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -35711,7 +35711,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -36700,7 +36700,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -36711,7 +36711,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -37700,7 +37700,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37711,7 +37711,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -38700,7 +38700,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38711,7 +38711,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,
@@ -39700,7 +39700,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite 1 tuile spéciale ou moins.)",
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39711,7 +39711,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 tuile spéciale ou moins",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
       "tag": null
      },
      "valeur": 0,

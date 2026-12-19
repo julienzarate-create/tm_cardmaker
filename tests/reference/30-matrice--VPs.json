@@ -5,17 +5,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -23,13 +30,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -49,26 +50,33 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12.35,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -76,13 +84,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -102,10 +104,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -290,17 +292,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -308,13 +317,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -334,38 +337,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8.549999999999999,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -385,10 +389,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -577,7 +581,7 @@
      "x": 238,
      "y": 136
     },
-    "description": "(Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 1 PV fixe au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -588,7 +592,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 1 PV fixe au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -619,7 +623,7 @@
      "x": 235,
      "y": 136
     },
-    "description": "(Nécessite au moins 1 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 1 PV fixe au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -630,7 +634,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins 1 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 1 PV fixe au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -642,29 +646,30 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -674,38 +679,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -715,10 +721,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -767,17 +773,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -808,23 +821,30 @@
      "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -855,7 +875,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -1023,17 +1043,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -1064,23 +1091,30 @@
      "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
@@ -1109,7 +1143,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -1325,17 +1359,24 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
@@ -1354,23 +1395,30 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "1_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
@@ -1389,7 +1437,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -1432,17 +1480,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -1450,13 +1505,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       2,
-       "2 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -1476,26 +1525,33 @@
       "label": "",
       "tag": null
      },
-     "valeur": 17.099999999999998,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -1503,13 +1559,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       2,
-       "2 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -1529,10 +1579,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -1717,17 +1767,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -1735,13 +1792,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       2,
-       "2 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -1761,38 +1812,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 13.299999999999999,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       2,
-       "2 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -1812,10 +1864,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -2004,7 +2056,7 @@
      "x": 238,
      "y": 136
     },
-    "description": "(Nécessite d’avoir 2 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 2 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2015,7 +2067,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir 2 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 2 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -2046,7 +2098,7 @@
      "x": 235,
      "y": 136
     },
-    "description": "(Nécessite au moins 2 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 2 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2057,7 +2109,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins 2 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 2 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -2069,29 +2121,30 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       2,
-       "2 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2101,38 +2154,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       2,
-       "2 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -2142,10 +2196,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 10,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -2194,17 +2248,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -2235,23 +2296,30 @@
      "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -2282,7 +2350,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -2450,17 +2518,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -2491,23 +2566,30 @@
      "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
@@ -2536,7 +2618,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -2752,17 +2834,24 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
@@ -2781,23 +2870,30 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "2_for",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": true,
+      "v": 2
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
@@ -2816,7 +2912,7 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -2859,17 +2955,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "3",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 3
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -2877,13 +2980,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       3,
-       "3 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -2903,26 +3000,33 @@
       "label": "",
       "tag": null
      },
-     "valeur": 21.849999999999998,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "3",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 3
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -2930,13 +3034,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       3,
-       "3 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -2956,10 +3054,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 14.25,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -3144,17 +3242,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "3",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 3
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -3162,13 +3267,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       3,
-       "3 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -3188,38 +3287,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 18.05,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "3",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 3
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       3,
-       "3 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -3239,10 +3339,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 14.25,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -3431,7 +3531,7 @@
      "x": 238,
      "y": 136
     },
-    "description": "(Nécessite d’avoir 3 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 3 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3442,7 +3542,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir 3 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 3 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -3473,7 +3573,7 @@
      "x": 235,
      "y": 136
     },
-    "description": "(Nécessite au moins 3 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 3 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3484,7 +3584,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins 3 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 3 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -3496,29 +3596,30 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "3",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 3
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       3,
-       "3 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3528,38 +3629,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 14.25,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "3",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 3
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       3,
-       "3 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -3569,10 +3671,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 14.25,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -3621,17 +3723,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "4",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 4
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -3639,13 +3748,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       4,
-       "4 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -3665,26 +3768,33 @@
       "label": "",
       "tag": null
      },
-     "valeur": 26.599999999999998,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "4",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 4
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -3692,13 +3802,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       4,
-       "4 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -3718,10 +3822,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -3906,17 +4010,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "4",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 4
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -3924,13 +4035,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       4,
-       "4 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -3950,38 +4055,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 22.799999999999997,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "4",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 4
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       4,
-       "4 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -4001,10 +4107,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -4193,7 +4299,7 @@
      "x": 238,
      "y": 136
     },
-    "description": "(Nécessite d’avoir 4 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 4 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4204,7 +4310,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir 4 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 4 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -4235,7 +4341,7 @@
      "x": 235,
      "y": 136
     },
-    "description": "(Nécessite au moins 4 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 4 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4246,7 +4352,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins 4 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 4 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -4258,29 +4364,30 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "4",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 4
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       4,
-       "4 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4290,38 +4397,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "4",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 4
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       4,
-       "4 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -4331,10 +4439,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 19,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -4383,17 +4491,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "5",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 5
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -4401,13 +4516,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       5,
-       "5 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -4427,26 +4536,33 @@
       "label": "",
       "tag": null
      },
-     "valeur": 31.349999999999998,
+     "valeur": 7.6,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "5",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 5
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -4454,13 +4570,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       5,
-       "5 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -4480,10 +4590,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 23.75,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "adversaire": {
@@ -4668,17 +4778,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "5",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 5
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -4686,13 +4803,7 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       5,
-       "5 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -4712,38 +4823,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 27.549999999999997,
+     "valeur": 3.8,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "5",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 5
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       5,
-       "5 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
@@ -4763,10 +4875,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 23.75,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 14,
+    "nbCalques": 13,
     "prerequisTexte": null
    },
    "fois3": {
@@ -4955,7 +5067,7 @@
      "x": 238,
      "y": 136
     },
-    "description": "(Nécessite d’avoir 5 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 5 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4966,7 +5078,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir 5 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 5 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -4997,7 +5109,7 @@
      "x": 235,
      "y": 136
     },
-    "description": "(Nécessite au moins 5 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 5 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5008,7 +5120,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins 5 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 5 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -5020,29 +5132,30 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "5",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 5
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       5,
-       "5 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5052,38 +5165,39 @@
       "label": "",
       "tag": null
      },
-     "valeur": 23.75,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Positif",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "_vpSrc": "5",
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 5
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [
-      [
-       "vp",
-       5,
-       "5 PV"
-      ]
-     ],
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -5093,10 +5207,10 @@
       "label": "",
       "tag": null
      },
-     "valeur": 23.75,
+     "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 12,
+    "nbCalques": 11,
     "prerequisTexte": null
    },
    "x": {
@@ -5145,16 +5259,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": -1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -5191,16 +5313,24 @@
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": -1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -5390,16 +5520,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": -1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -5436,16 +5574,24 @@
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": -1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
@@ -5641,7 +5787,7 @@
      "x": 238,
      "y": 136
     },
-    "description": "(Nécessite d’avoir -1 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 1 PV négatif fixe au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5652,7 +5798,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir -1 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 1 PV négatif fixe au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -5683,7 +5829,7 @@
      "x": 235,
      "y": 136
     },
-    "description": "(Nécessite au moins -1 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 1 PV négatif fixe au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5694,7 +5840,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins -1 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 1 PV négatif fixe au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -5706,16 +5852,24 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": -1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
@@ -5740,16 +5894,24 @@
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": -1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
-     "params": "allimages allpreset",
+     "obg": false,
+     "obgSize": 2,
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],
@@ -5810,18 +5972,24 @@
    "actionCout": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
      "obg": false,
      "obgSize": 2,
-     "params": "allimages vp_otherbg allpreset",
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 173,
-     "y": 179
+     "width": 120,
+     "x": 225,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -5858,18 +6026,24 @@
    "actionGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
      "obg": false,
      "obgSize": 2,
-     "params": "allimages vp_otherbg allpreset",
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 453,
-     "y": 179
+     "width": 120,
+     "x": 505,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -6072,18 +6246,24 @@
    "effetDeclencheur": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
      "obg": false,
      "obgSize": 2,
-     "params": "allimages vp_otherbg allpreset",
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 224,
-     "y": 179
+     "width": 120,
+     "x": 276,
+     "y": 231
     },
     "description": "",
     "effets": [
@@ -6120,18 +6300,24 @@
    "effetGain": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
      "obg": false,
      "obgSize": 2,
-     "params": "allimages vp_otherbg allpreset",
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 414,
-     "y": 179
+     "width": 120,
+     "x": 466,
+     "y": 231
     },
     "description": "",
     "effets": [],
@@ -6338,7 +6524,7 @@
      "x": 280,
      "y": 89
     },
-    "description": "(Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées.)",
+    "description": "(Nécessite au maximum 1 PV fixe au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6349,7 +6535,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite d’avoir 1 PV FIXES ou moins sur vos cartes jouées",
+      "label": "Nécessite au maximum 1 PV fixe au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -6383,7 +6569,7 @@
      "x": 202,
      "y": 89
     },
-    "description": "(Nécessite au moins 2 PV FIXES sur vos cartes jouées.)",
+    "description": "(Nécessite au moins 2 PV fixes au total sur vos cartes jouées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6394,7 +6580,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite au moins 2 PV FIXES sur vos cartes jouées",
+      "label": "Nécessite au moins 2 PV fixes au total sur vos cartes jouées",
       "tag": null
      },
      "valeur": 0,
@@ -6406,18 +6592,24 @@
    "production": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
      "obg": false,
      "obgSize": 2,
-     "params": "allimages vp_otherbg allpreset",
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 674
+     "width": 120,
+     "x": 352,
+     "y": 726
     },
     "description": "",
     "effets": [],
@@ -6442,18 +6634,24 @@
    "productionBaisse": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Standard",
+     "_appliedPreset": "PV libre",
      "_hidePresetMenu": true,
-     "height": 223,
-     "locked": true,
+     "_pvLibre": {
+      "icone": "",
+      "per": false,
+      "v": 1
+     },
+     "height": 120,
+     "locked": false,
+     "lockedRatio": true,
      "name": "",
      "obg": false,
      "obgSize": 2,
-     "params": "allimages vp_otherbg allpreset",
+     "params": "allimages vp_otherbg",
      "type": "block",
-     "width": 223,
-     "x": 300,
-     "y": 611
+     "width": 120,
+     "x": 352,
+     "y": 663
     },
     "description": "",
     "effets": [],

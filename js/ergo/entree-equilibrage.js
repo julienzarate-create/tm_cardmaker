@@ -30,7 +30,7 @@ function balItems(l, ctx, opt) {
 function fixedVPValue() {
   var v = 0, neg = false;
   ids().map(L).forEach(function (l) {
-    if (!l || cat(l) !== "VPs" || l._inReq) return;
+    if (!l || cat(l) !== "VPs" || l._inReq || l._pvLibre) return;
     if (/^\d+$/.test(src(l))) v = Math.max(v, Number(src(l)));
     else if (src(l) === "VPnegative") neg = true;
   });

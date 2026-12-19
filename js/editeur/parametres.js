@@ -504,10 +504,12 @@ function addBlock(th) {
   // Point 15 : Logique VP. Points 44 à 48 (après PR 43) : une seule pastille, le signe « − » est une bascule,
   // une valeur fixe remplace le « par X », une valeur posée sans fond apporte le fond (voir TMErgo.vpBeforeAdd).
   if (thisBlock.putUnder === "VPs") {
-    if (window.TMErgo && TMErgo.vpBeforeAdd) {
-      if (TMErgo.vpBeforeAdd(thisBlock.src, reloading) === "off") return null;
-    }
-    layer.locked = true;
+    var _vpAv = window.TMErgo && TMErgo.vpBeforeAdd ? TMErgo.vpBeforeAdd(thisBlock.src, reloading) : null;
+    if (_vpAv === "off") return null;
+    // Points 120 et 121 (habillage 7) : élément PV GLISSÉ sur la carte = nouvelle icône PV libre (fond PV + _pvLibre),
+    // calque non verrouillé ; le PV natif n'est pas touché (voir js/ergo/pv-libre.js).
+    if (_vpAv === "libre" && TMErgo.pvLibreNouveau) { TMErgo.pvLibreNouveau(layer, thisBlock.src); thisBlock = blockList[layer.iNum]; }
+    else layer.locked = true;
   }
 
   // Point 6 & 8 & 10 & 14 : masquer le menu preset pour ressources, tuiles, globalparameters, VPs
@@ -518,7 +520,7 @@ function addBlock(th) {
   }
 
   // Flag VP pour boutons Positif/Négatif
-  if (thisBlock.putUnder === "VPs") {
+  if (thisBlock.putUnder === "VPs" && !layer._pvLibre) {
     var isVPValueBlock = ["1_for","1","2_for","2","3","4","5"].indexOf(thisBlock.src) !== -1;
     if (isVPValueBlock) {
       layer._vpSrc = thisBlock.src;
@@ -644,6 +646,7 @@ function addBlock(th) {
     layer._bodyHeight = layer.height;
   }
 
+  if (layer._pvLibre && window.TMErgo && TMErgo.pvLibreTaille) TMErgo.pvLibreTaille(layer);   // point 120
   var newLayer = addLayer(thisBlock.text, layer);
   var newLayerId = lastLayerIdCore();   // l'ergonomie peut créer d'autres calques (texte du prérequis…) : on garde le bon
   if (!reloading && window.TMErgo) TMErgo.afterAddBlock(newLayerId, newLayer, thisBlock);

@@ -371,6 +371,14 @@ function trRefSentence(r, n, isMax) {
   if (r === "gapBottom") return isMax ? "Nécessite au plus " + N + " de plus que le joueur au plus faible NT" : "Nécessite au moins " + N + " de plus que le joueur au plus faible NT";
   return isMax ? "Nécessite " + N + " de moins que chaque autre joueur" : "Nécessite " + N + " de plus que chaque autre joueur";
 }
+// Point 123 (habillage 7) : « 1 tuile Cité » / « 2 tuiles Cité » / « aucune tuile Cité » (accord singulier / pluriel).
+function maxTuile(s, n, enJeu) {
+  var mots = TILE_FR[s] ? ["tuile " + TILE_FR[s], "tuiles " + TILE_FR[s]] : (s === "colony" || s === "colony_tile") ? ["colonie", "colonies"]
+    : s === "city_or_special" ? ["tuile spéciale ou Cité", "tuiles spéciales ou Cités"] : ["tuile spéciale", "tuiles spéciales"];
+  var zero = n === 0, qte = zero ? "aucune " + mots[0] : (n === 1 ? "1 " + mots[0] : n + " " + mots[1]);
+  if (enJeu) return zero ? "Nécessite qu’il n’y ait " + qte + " en jeu" : "Nécessite au maximum " + qte + " en jeu";
+  return zero ? "Nécessite que vous n’ayez " + qte : "Nécessite que vous ayez au maximum " + qte;
+}
 function reqSentence() {
   var box = reqBoxLayer(); if (!box) return "";
   var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], own = [], extra = [];
@@ -393,7 +401,12 @@ function reqSentence() {
       return;
     }
     // Prérequis en PV (session 2, point 10) : seuls les PV fixes comptent.
-    if (c === "VPs") { extra.push(isMax ? "Nécessite d’avoir " + vpValue(l) + " PV FIXES ou moins sur vos cartes jouées" : "Nécessite au moins " + vpValue(l) + " PV FIXES sur vos cartes jouées"); return; }
+    // Point 122 (habillage 7) : PV fixes CUMULÉS sur toutes les cartes jouées (pas une seule carte) ; négatif : « PV négatifs ».
+    if (c === "VPs") {
+      var pv = Number(vpValue(l)) || 0, pa = Math.abs(pv), un = pa <= 1;
+      var quoi = pa + " PV " + (pv < 0 ? (un ? "négatif fixe" : "négatifs fixes") : (un ? "fixe" : "fixes")) + " au total sur vos cartes jouées";
+      extra.push("Nécessite " + (isMax ? "au maximum " : "au moins ") + quoi); return;
+    }
     if (l.type === "production") {
       var m = members(l).map(L).filter(function (x) { return cat(x) !== "tags" && !isOrL(x); })[0];
       if (m) extra.push("Nécessite une production " + prodDe(src(m)) + " de " + reqN(m) + (isMax ? " ou moins" : ""));   // points 105 et 108
@@ -416,6 +429,10 @@ function reqSentence() {
     if (isMax && (s === "party_leader" || s === "delegate")) { extra.push("Nécessite " + n + " " + (s === "delegate" ? (n > 1 ? "délégués" : "délégué") : (n > 1 ? "chefs de parti" : "chef de parti")) + " ou moins"); return; }
     if (s === "party_leader") { need.push(n !== 1 ? n + " chefs de parti" : "un chef de parti"); return; }
     if (s === "delegate") { need.push(n !== 1 ? n + " délégués" : "un délégué"); return; }
+    // Point 123 (habillage 7) : prérequis MAXIMUM d'une tuile (Cité, Forêt, Océan, spéciales…). Sans fond rouge sur l'icône :
+    // vos tuiles (« Nécessite que vous ayez au maximum 1 tuile Cité ») ; avec fond rouge : tous les joueurs (« … en jeu »).
+    // Les Océans n'appartiennent à personne : toujours « en jeu ».
+    if (c === "tiles" && isMax && s !== "empty") { extra.push(maxTuile(s, n, red || s === "ocean")); return; }
     if (c === "tiles") {
       // Océans : on les compte tous, sans propriétaire (« Nécessite 3 tuiles Océan », « … ou moins »).
       if (s === "ocean") { extra.push(isMax ? "Nécessite " + n + (n > 1 ? " tuiles Océan" : " tuile Océan") + " ou moins" : "Nécessite " + (n !== 1 ? n + " tuiles Océan" : "une tuile Océan")); return; }
@@ -1078,6 +1095,18 @@ function mergePerSentences(text) {
   });
   return out.map(function (o) { return o.txt; }).join(". ") + ".";
 }
+// Point 117 (habillage 7) : PV à FOND ROUGE (PV négatifs « à donner »). Événement : phrase de la pile Événements, à la fin.
+// Carte verte ou bleue (uniquement) : phrase EN GRAS et EN PREMIER (avant tout effet), pour qu'on ne croie pas que les effets
+// sont pour soi. Pas de menu dans l'éditeur. Le gras est appliqué au dessin (js/ergo/texte-sur-carte.js, E.grasAuto).
+var PV_ROUGE_EVENEMENT = "Placez cette carte face cachée dans la pile Événements de n’importe quel joueur";
+var PV_ROUGE_DONNER = "Payez son coût, puis jouez cette carte devant n’importe quel joueur, qui en reçoit tous les effets";
+E.PV_ROUGE_DONNER = PV_ROUGE_DONNER;
+function pvRougeGenre() {
+  if (!vertical() || !vpLayer() || !vpCircleLayers().some(function (l) { return l.obg; })) return "";
+  var t = String(E.templateName() || "");
+  return /^red/.test(t) ? "evenement" : /^(green|blue)/.test(t) ? "donner" : "";
+}
+E.pvRougeGenre = pvRougeGenre;
 var PAPILLON_RULE = "Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur";
 E.generateDescription = function () {
   var rows = topRows(), parts = reqSentence() || [];
@@ -1099,6 +1128,9 @@ E.generateDescription = function () {
   // Point 200 : Effet papillon posé sur la carte : sa règle s'écrit toute seule.
   if (ids().some(function (id) { var l = L(id); return l && l.type === "block" && cat(l) === "misc" && src(l) === "effet_papillon"; })) parts.push(PAPILLON_RULE);
   var vs = vpSentence(); if (vs) parts.push(vs);
+  var pvr = pvRougeGenre();   // point 117 (habillage 7)
+  if (pvr === "evenement") parts.push(PV_ROUGE_EVENEMENT);
+  else if (pvr === "donner") parts.unshift(PV_ROUGE_DONNER);
   // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
   if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);
   return parts.length ? mergePerSentences(finMax(parts.join(". ") + ".")) : "";

@@ -198,6 +198,12 @@ var TMDialogue = (function () {
       var oui = o.oui || 'Continuer', danger = o.danger || /^(Supprimer|Effacer|Oublier|Retirer|Vider)\b/i.test(oui);
       return fenetre(o.titre || 'Confirmation', texte, null, [{ texte: oui, principal: true, valeur: true, prix: o.prix, danger: danger }, { texte: o.non || 'Annuler', valeur: false }]);
     },
+    // Point 115 (habillage 7) : choix entre plusieurs boutons → promesse de la valeur du bouton (null si Annuler / fermé).
+    choisir: function (texte, choix, titre) {
+      var b = (choix || []).map(function (c, i) { return { texte: c.texte, valeur: c.valeur, principal: i === 0 }; });
+      b.push({ texte: 'Annuler', valeur: null });
+      return fenetre(titre || 'Choisir', texte, null, b);
+    },
     demander: function (texte, valeur, titre) { return fenetre(titre || 'À remplir', texte, { valeur: valeur }, [{ texte: 'Valider', principal: true, valeur: 'champ' }, { texte: 'Annuler', valeur: null }]); }
   };
 })();

@@ -125,8 +125,9 @@
     panneau();
     majPanneau('Préparation des fichiers…');
     var existants = {};
+    var maxNum = 0;
     return (C() ? C().liste() : Promise.resolve([])).then(function (cartes) {
-      if (code) cartes.forEach(function (c) { if (majus(c.serie) === majus(code) && (!c.serieId || !serie.id || c.serieId === serie.id) && typeof c.num === 'number') existants[c.num] = c.id; });
+      if (code) cartes.forEach(function (c) { if (majus(c.serie) === majus(code) && (!c.serieId || !serie.id || c.serieId === serie.id) && typeof c.num === 'number') { existants[c.num] = c.id; if (c.num > maxNum) maxNum = c.num; } });
       // Classement de chaque fichier, dans l'ordre (gratuit : rien n'est envoyé).
       return lot.items.reduce(function (p, it, k) {
         return p.then(function () {
@@ -140,7 +141,10 @@
     }).then(function () {
       // Numéros : repris du nom du fichier ; sans numéro lisible, le suivant dans l'ordre des fichiers.
       var prec = 0;
-      lot.items.forEach(function (it) {
+      // Point 115 (habillage 7) : « Ajouter une carte » (bouton ou glisser-déposer sur la bande) : la carte va en BOUT de
+      // série, numéro = plus grand numéro de la série + 1 (comme « Dupliquer »), quel que soit le nom du fichier.
+      if (opts.aLaSuite && code) lot.items.forEach(function (it) { if (it.etat !== 'erreur') it.num = ++maxNum; });
+      else lot.items.forEach(function (it) {
         var n = numeroDe(it.nom, code && code.length === 1 ? code : '');
         if (n === null && code) n = prec + 1;
         it.num = n; if (typeof n === 'number') prec = n;
@@ -168,7 +172,7 @@
       var go = claude ? TMDialogue.confirmer(txt, { oui: 'Lancer la lecture', non: 'Annuler', prix: window.TMCost ? prix * claude : null }) : Promise.resolve(true);
       return go.then(function (ok) {
         if (!ok) { lot.fini = true; fermerPanneau(); lot = null; majBande(); return; }
-        if (code && window.TMNum) TMNum.choisirSerie(code);
+        if (code && window.TMNum) { TMNum.choisirSerie(code); if (opts.aLaSuite && maxNum && TMNum.auMoins) TMNum.auMoins(code, maxNum); }
         if (serie && serie.id && C().activerSerie) C().activerSerie(serie.id);
         // Point 84 : écran d'édition tout de suite, petit logo qui tourne tant que la 1re carte n'est pas prête.
         if (typeof hideStart === 'function') { try { hideStart(); } catch (e) { console.warn('[TM]', e); } }
@@ -371,6 +375,7 @@
       z.innerHTML = '<div id="serie-bandeau"></div><div id="lot-bande"></div>';
       main.insertBefore(z, main.firstChild);
       z.addEventListener('click', clicZone);
+      brancherDepot(z);
     }
     return z;
   }
@@ -400,6 +405,8 @@
       var h = '<span class="sb-serie' + (code ? '' : ' hors') + '">' + (code ? 'Série : <b>' + esc(fiche ? (fiche.nom || fiche.code) : code) + '</b>' + (nCarte ? ' · ' + esc(nCarte) : '') : 'Hors série') + '</span>' +
         // Point 62 : bouton jaune bien visible (vert une fois la carte validée).
         '<button type="button" class="sb-b sb-valider' + (valide ? ' on' : '') + '" data-a="valider" title="' + (valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette') + '">' + (valide ? 'Carte validée ✓' : 'Valider la carte') + '</button>' +
+        // Point 115 (habillage 7) : ajouter une carte existante (image de carte ou fichier RAW) en bout de série.
+        (fiche ? '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.">Ajouter une carte</button>' : '') +
         (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils) dans un panneau à droite de la carte (20 cartes au moins)">Analyser la série</button>' : '') +
         // Point 111 : une carte qui comble ce qui manque à la série (payant : bouton orange, prix en bas à droite).
         (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen tm-paye" data-a="generer" title="Une carte complète (illustration comprise), créée en arrière-plan à la fin de la bande, qui comble ce qui manque à la série (badges, nombre de badges, prérequis, PV, coût, couleur) : jamais l’inverse">Générer une carte aléatoire' + TMSerieGen.prixHtml(1) + '</button>' : '') +
@@ -481,10 +488,36 @@
     if (a === 'valider') { C().lire(C().courante()).then(function (r) { return C().marquer({ valide: r && r.valide ? null : true }); }).then(majBande); }
     else if (a === 'plier') { lsSet(LS_PLIE, lsGet(LS_PLIE) === '1' ? null : '1'); reserver(); majBande(); }
     else if (a === 'analyser') analyserSerie();
+    else if (a === 'ajouter') ajouterUneCarte();
     else if (a === 'supprimer') supprimerCarte();
     else if (a === 'generer') { if (window.TMSerieGen && vue.serie) TMSerieGen.genererUne(vue.serie); }
     else if (a === 'gen-stop') { if (window.TMSerieGen) TMSerieGen.arreter(); }
     else if (a === 'inconnues') { var p = TMImport.pendingUnknowns(); if (p.length && window.TMErgo) { TMErgo.deselectAll(); TMErgo.selectId(p[0]); } }
+  }
+  // Point 115 (habillage 7) : « Ajouter une carte » : choix image de carte OU fichier RAW, puis le sélecteur de fichiers.
+  function ajouterUneCarte() {
+    if (!vue.serie) { toast('Ouvre d’abord une série.'); return; }
+    var s = vue.serie;
+    TMDialogue.choisir('Que veux-tu ajouter à la série « ' + (s.nom || s.code) + ' » ? La carte prend le dernier numéro + 1.',
+      [{ texte: 'Une image de carte', valeur: 'image' }, { texte: 'Un fichier RAW', valeur: 'raw' }], 'Ajouter une carte').then(function (v) {
+      if (!v) return;
+      var fi = document.createElement('input'); fi.type = 'file'; fi.multiple = true; fi.style.display = 'none';
+      fi.accept = v === 'raw' ? 'image/png,.png' : 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
+      fi.onchange = function () { var l = Array.prototype.slice.call(fi.files || []); fi.remove(); if (l.length && vue.serie) importerFichiers(l, { serie: vue.serie, aLaSuite: true }); };
+      document.body.appendChild(fi); fi.click();
+    });
+  }
+  function avecFichiers(ev) { var tp = ev.dataTransfer && ev.dataTransfer.types; return !!(tp && Array.prototype.indexOf.call(tp, 'Files') >= 0); }
+  function brancherDepot(z) {
+    z.addEventListener('dragover', function (ev) { if (!vue.serie || !avecFichiers(ev)) return; ev.preventDefault(); ev.stopPropagation(); z.classList.add('sb-depot'); });
+    z.addEventListener('dragleave', function (ev) { if (!z.contains(ev.relatedTarget)) z.classList.remove('sb-depot'); });
+    z.addEventListener('drop', function (ev) {
+      z.classList.remove('sb-depot');
+      if (!vue.serie || !avecFichiers(ev)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var l = Array.prototype.slice.call(ev.dataTransfer.files || []);
+      if (l.length) importerFichiers(l, { serie: vue.serie, aLaSuite: true });
+    });
   }
   // Point 98 : ouvrir la bande d'une série (clic dans « Éditer une série ») : sa première carte s'ouvre, puis toutes les
   // autres s'ouvrent en arrière-plan (point 96).
@@ -939,5 +972,5 @@
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
     ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommer, surligner: surligner, trous: trous,
-    serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
+    ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
 })();

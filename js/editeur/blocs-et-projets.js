@@ -401,7 +401,9 @@ function loadFrom(saved, autoload, origine) {
       switch (layer.type) {
         case "block":
           if (!blockList[layer.iNum]) continue;   // élément inconnu du catalogue : calque ignoré
-          newLayer = addBlock(layer.iNum);
+          // Point 120 (habillage 7) : une icône PV libre (clé VPs/blank + _pvLibre) ne remplace pas le PV natif au chargement.
+          if (window.TMErgo) TMErgo._chargePvLibre = !!layer._pvLibre;
+          try { newLayer = addBlock(layer.iNum); } finally { if (window.TMErgo) TMErgo._chargePvLibre = false; }
           ignore.push("iNum");
           for (var key in layer) {
             if (ignore.indexOf(key) !== -1) continue;

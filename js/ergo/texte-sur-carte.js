@@ -28,12 +28,22 @@
     if (!r.length) delete l._fmt;
     return r.length ? r : null;
   }
+  // Point 117 (habillage 7) : la phrase « Payez son coût, puis jouez cette carte devant n'importe quel joueur… » (PV à fond
+  // rouge sur une carte verte ou bleue) est toujours en GRAS dans la description, point final compris. null = absente.
+  function grasAuto(l) {
+    var ph = E.PV_ROUGE_DONNER; if (!ph || !l || l.type !== "text") return null;
+    var d = String(l.data || ""), i = d.indexOf(ph); if (i < 0) return null;
+    var f = i + ph.length; if (d.charAt(f) === ".") f++;
+    return [i, f];
+  }
+  E.grasAuto = grasAuto;
   // Drapeaux de chaque caractère du texte (null = pas de mise en forme partielle).
   function charFlags(l) {
-    var r = remap(l); if (!r) return null;
+    var r = remap(l), g = grasAuto(l); if (!r && !g) return null;
     var d = String(l.data || ""), base = baseFlags(l), out = new Array(d.length);
     for (var i = 0; i < d.length; i++) out[i] = base;
-    r.forEach(function (q) { for (var j = Math.max(0, q[0]); j < Math.min(d.length, q[1]); j++) out[j] = q[2] || ""; });
+    (r || []).forEach(function (q) { for (var j = Math.max(0, q[0]); j < Math.min(d.length, q[1]); j++) out[j] = q[2] || ""; });
+    if (g) for (var k = g[0]; k < g[1]; k++) if (out[k].indexOf("b") < 0) out[k] = "b" + out[k];
     return out;
   }
   E.fmtFlags = charFlags;

@@ -82,7 +82,25 @@ var TMZoomAuto = (function () {
   }
   function majBouton() { var b = document.getElementById('zoom-auto'); if (b) { var on = actif(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
   function regler(on) { try { localStorage.setItem(LS, on ? '1' : '0'); } catch (e) { console.warn('[TM]', e); } majBouton(); if (on) calculer(); }
-  // Recherche du plus grand zoom (0,30 à 2,00) pour lequel la carte tient entière dans sa colonne.
+  // Point 118 (habillage 7) : la carte occupe AU MIEUX l'espace libre du centre (entre la colonne de gauche et les panneaux
+  // de droite), sans déborder, et se réajuste en continu (elle grandit ET rétrécit) quand la colonne de gauche, un panneau
+  // de droite ou la fenêtre change. Avant, la largeur était mesurée sur la colonne de la carte elle-même (qui suit la
+  // carte) : seule la hauteur comptait et la carte pouvait rapetisser sans raison.
+  function espaceLibre(st) {
+    var area = document.getElementById('canvas-area'); if (!area) return null;
+    var ar = area.getBoundingClientRect(), autres = 0;
+    Array.prototype.forEach.call(area.children, function (el) {
+      if (el === st) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') return;
+      autres += el.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
+    });
+    var sc = getComputedStyle(st), ac = getComputedStyle(area);
+    var larg = ar.width - (parseFloat(ac.paddingLeft) || 0) - (parseFloat(ac.paddingRight) || 0) - autres - (parseFloat(sc.paddingLeft) || 0) - (parseFloat(sc.paddingRight) || 0) - 14;
+    var bas = Math.min(window.innerHeight, ar.bottom > ar.top + 100 ? ar.bottom : window.innerHeight);
+    var haut = bas - Math.max(ar.top, st.getBoundingClientRect().top) - (parseFloat(sc.paddingTop) || 0) - (parseFloat(sc.paddingBottom) || 0) - 8;
+    return { l: larg, h: haut };
+  }
   function calculer() {
     if (!actif() || enCours) return false;
     var w = document.getElementById('canvas-main-wrap'), st = document.getElementById('canvas-stage') || (w && w.parentNode);
@@ -91,14 +109,14 @@ var TMZoomAuto = (function () {
     enCours = true;
     try {
       st.scrollTop = 0;
-      var sr = st.getBoundingClientRect();
-      if (!(sr.width > 50)) return false;
-      var bas = Math.min(window.innerHeight, sr.bottom) - 8, droite = sr.right - 4;
-      var tient = function (z) { w.style.zoom = String(z); var r = w.getBoundingClientRect(); return r.height > 50 && r.bottom <= bas && r.right <= droite + 0.5; };
-      var lo = 0.3, hi = 2;
-      if (tient(hi)) lo = hi;
-      else for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; if (tient(m)) lo = m; else hi = m; }
-      var z = Math.floor(lo * 100) / 100;
+      var e = espaceLibre(st);   // mesuré AVANT de toucher au zoom (les panneaux gardent leur largeur)
+      if (!e || !(e.l > 50) || !(e.h > 50)) return false;
+      var avant = w.style.zoom;
+      w.style.zoom = '1';
+      var r1 = w.getBoundingClientRect();
+      if (!(r1.width > 20) || !(r1.height > 20)) { w.style.zoom = avant; return false; }
+      var z = Math.min(e.l / r1.width, e.h / r1.height);
+      z = Math.max(0.3, Math.min(2, Math.floor(z * 100) / 100));
       w.style.zoom = String(z);
       _syncZoomSlider();
       if (window._saveLayoutFn) window._saveLayoutFn();
@@ -113,7 +131,19 @@ var TMZoomAuto = (function () {
     majBouton();
     window.addEventListener('resize', plusTard);
     var ar = document.getElementById('canvas-area');
-    if (ar && window.ResizeObserver) { var t0 = ''; new window.ResizeObserver(function () { var k = ar.clientWidth + 'x' + ar.clientHeight; if (k !== t0) { t0 = k; plusTard(); } }).observe(ar); }
+    if (ar && window.ResizeObserver) {
+      var t0 = ''; new window.ResizeObserver(function () { var k = ar.clientWidth + 'x' + ar.clientHeight; if (k !== t0) { t0 = k; plusTard(); } }).observe(ar);
+      // Point 118 : un panneau de droite (Calques, Écriture / Équilibrage, Analyse…) élargi, ouvert ou fermé : la carte suit.
+      var largeurs = new WeakMap();
+      var ro = new window.ResizeObserver(function (lst) {
+        var bouge = false;
+        lst.forEach(function (en) { var el = en.target, k = Math.round(el.getBoundingClientRect().width); if (largeurs.get(el) !== k) { largeurs.set(el, k); bouge = true; } });
+        if (bouge) plusTard();
+      });
+      var suivre = function () { Array.prototype.forEach.call(ar.children, function (el) { if (el.id !== 'canvas-stage' && !el._tmZoomSuivi) { el._tmZoomSuivi = true; ro.observe(el); } }); };
+      suivre();
+      if (window.MutationObserver) new window.MutationObserver(function () { suivre(); plusTard(); }).observe(ar, { childList: true, attributes: true, subtree: false, attributeFilter: ['class', 'style', 'hidden'] });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   return { actif: actif, regler: regler, calculer: calculer, plusTard: plusTard };

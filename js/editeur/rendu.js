@@ -68,6 +68,7 @@ function drawProject() {
             if (_bsrc === "wild_standard") drawWildStandard(ctx, _bimg, layer.x, layer.y, layer.width, layer.height);
             else if (_vr) ctx.drawImage(_bimg, _vr.x, _vr.y, _vr.w, _vr.h);
             else dessineVis(ctx, _bimg, blockList[layer.iNum], layer.x, layer.y, layer.width, layer.height);   // point 311
+            if (layer._pvLibre && window.TMErgo && TMErgo.drawPvLibre) TMErgo.drawPvLibre(ctx, layer);   // point 120 : icône PV libre
           }
           if (layer.barre) drawBarre(ctx, layer);
           if (fondJauneActif(layer)) drawFondJauneBonus(ctx, layer);
@@ -280,6 +281,8 @@ function drawOtherBg(ctx, layer, bx, by, bw, bh) {
         var brdr = layer.obgSize !== undefined ? Number(layer.obgSize) : 6;
         // Correction offset intrinsèque pour vp_bg (blank) : l'image a une marge intégrée trop large
         if (blockList[layer.iNum] && blockList[layer.iNum].src === "blank") brdr = brdr - 8;
+        // Point 120 (habillage 7) : icône PV libre (plus petite que la pastille native de 223 px) : même proportion.
+        if (layer._pvLibre && layer.width) brdr = brdr * layer.width / 223;
         // Offset spécifique pour colony/trade (forme triangulaire) : décaler 3px vers le haut
         var bgOffsetY = 0;
         if (tileSrc === "colony" || tileSrc === "trade") bgOffsetY = -3;

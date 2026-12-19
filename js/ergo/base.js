@@ -382,7 +382,7 @@ function vpLayer() {
   var best = null;
   ids().forEach(function (id) {
     var l = L(id);
-    if (cat(l) === "VPs" && !l._inReq && (src(l) === "blank" || VP_VALUES.indexOf(src(l)) >= 0)) { if (!best || l.width > best.width) best = l; }
+    if (cat(l) === "VPs" && !l._inReq && !l._pvLibre && (src(l) === "blank" || VP_VALUES.indexOf(src(l)) >= 0)) { if (!best || l.width > best.width) best = l; }
   });
   return best;
 }

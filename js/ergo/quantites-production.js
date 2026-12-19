@@ -1225,7 +1225,7 @@ function astBtnOk(l) {
   if (!l || !vertical() || l._inReq || isAst(l)) return false;
   if (l.type === "production") return !l._inReq;
   if (l.type !== "block") return false;
-  if (cat(l) === "VPs") return src(l) !== "vp_bg";
+  if (cat(l) === "VPs") return src(l) !== "vp_bg" && !l._pvLibre;
   return canSmart(l);
 }
 E.updateStepper = function () {
@@ -1237,11 +1237,12 @@ E.updateStepper = function () {
   // Pas de pastille sur un badge posé dans les emplacements en haut à droite (seulement dans le corps, la case de prérequis ou une boîte de production).
   var topTag = l && cat(l) === "tags" && !l._inReq && !boxOf(l) && inTagZone(l.x + l.width / 2, l.y + l.height / 2);
   var smartOk = l && canSmart(l) && !(smKind(l) === "one" && !(blockList[l.iNum] && blockList[l.iNum].otherbg) && !astBtnOk(l));
-  if (!l || topTag || dragging || (!smartOk && !astBtnOk(l)) || (!vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
+  var pvL = !!(l && l._pvLibre && E.pvLibreBarre);   // point 120 : petite barre de l'icône PV libre
+  if (!l || topTag || dragging || (!pvL && !smartOk && !astBtnOk(l)) || (!pvL && !vertical() && !l._sm)) { if (el) el.style.display = "none"; return; }
   el = stepperEl(); el.classList.remove("sm-cost");
   var isBox = l.type === "production";
   if (el._subFor !== id) el._subOpen = false;
-  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + !!l.obg + "|" + !!l._inReq + "|" + astsOf(l).length + "|" + (l._sign || "") + "|" + !!el._subOpen;
+  var key = id + "|" + JSON.stringify(l._sm || {}) + "|" + JSON.stringify(l._pvLibre || 0) + "|" + !!l.obg + "|" + !!l._inReq + "|" + astsOf(l).length + "|" + (l._sign || "") + "|" + !!el._subOpen;
   if (el._key !== key) {
     el._key = key; el.innerHTML = ""; el._subFor = id;
     var host = el;
@@ -1259,7 +1260,9 @@ E.updateStepper = function () {
       s2.addEventListener("click", function (e) { e.stopPropagation(); });
       host.appendChild(s2); return s2;
     }
+    if (pvL) E.pvLibreBarre(el, id, l, btn);
     var k = isBox ? "box" : canSmart(l) ? smKind(l) : "plain";
+    if (pvL) k = "pvlibre";
     var gpReq = k === "gp" && l._inReq, vpReq = k === "vp";
     var trFixed = !!(l._inReq && l._sm && (l._sm.trRef === "top" || l._sm.trRef === "bottom"));   // point 253 : pas de nombre
     if (canSmart(l) && k !== "one" && !trFixed) {
