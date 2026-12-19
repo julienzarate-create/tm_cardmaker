@@ -419,7 +419,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv16",
        "key": "vp",
        "label": "1 PV",
@@ -435,7 +435,7 @@
       },
       {
        "adj": null,
-       "detail": "-1 × 10",
+       "detail": "-1 × 10 M€",
        "id": "dragdropdiv15",
        "key": "prod_titanium",
        "label": "baisse de production de titane de 1",
@@ -452,6 +452,7 @@
       {
        "detail": "",
        "label": "Badge Jovien",
+       "tag": "jovian",
        "v": 2
       }
      ],

@@ -380,7 +380,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 5",
+      "detail": "1 × 5 M€",
       "id": "dragdropdiv9",
       "key": "vp",
       "label": "1 PV",
@@ -396,7 +396,7 @@
      },
      {
       "adj": null,
-      "detail": "4 × 2,38",
+      "detail": "4 × 2,38 M€",
       "id": "dragdropdiv14",
       "key": "plants",
       "label": "4 plantes",
@@ -412,7 +412,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 19",
+      "detail": "1 × 19 M€",
       "id": "dragdropdiv15",
       "key": "greenery",
       "label": "1 tuile Forêt",
@@ -429,6 +429,7 @@
      {
       "detail": "",
       "label": "Badge Plante",
+      "tag": "plant",
       "v": 1
      }
     ],

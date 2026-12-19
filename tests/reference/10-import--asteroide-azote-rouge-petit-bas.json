@@ -483,7 +483,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv14",
        "key": "prod_plants",
        "label": "production de plantes de 1",
@@ -499,7 +499,7 @@
       },
       {
        "adj": null,
-       "detail": "4 × 10",
+       "detail": "4 × 10 M€",
        "id": "dragdropdiv18",
        "key": "prod_plants",
        "label": "production de plantes de 4",
@@ -516,16 +516,19 @@
       {
        "detail": "",
        "label": "Badge Événement",
+       "tag": "event",
        "v": 0
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],

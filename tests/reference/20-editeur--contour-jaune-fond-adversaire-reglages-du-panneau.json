@@ -263,7 +263,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv9",
       "key": "special_tile",
       "label": "1 tuile special",
@@ -279,7 +279,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 5",
+      "detail": "1 × 5 M€",
       "id": "dragdropdiv10",
       "key": "animal",
       "label": "1 animal",

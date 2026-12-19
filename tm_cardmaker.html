@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
-<link rel="stylesheet" href="css/site.css?v=029decb823">
-<link rel="stylesheet" href="css/import.css?v=029decb823">
-<link rel="stylesheet" href="css/equilibrage.css?v=029decb823">
-<link rel="stylesheet" href="css/generateur.css?v=029decb823">
+<link rel="stylesheet" href="css/site.css?v=85f18e3762">
+<link rel="stylesheet" href="css/import.css?v=85f18e3762">
+<link rel="stylesheet" href="css/equilibrage.css?v=85f18e3762">
+<link rel="stylesheet" href="css/generateur.css?v=85f18e3762">
 </head>
 
 <body>
@@ -149,6 +149,7 @@
     <button class="sbtn sbtn-ghost gen-open"><img class="tm-ico" src="tags/event.png" alt="">Générer une carte</button>
     <button class="sbtn sbtn-ghost serie-open"><img class="tm-ico" src="tags/space.png" alt="">Analyser une série</button>
     <button class="sbtn sbtn-ghost ii-open" title="Icônes que l’import de carte n’a pas reconnues, gardées dans ce navigateur : à télécharger et à envoyer pour qu’elles soient ajoutées au site"><img class="tm-ico" src="tags/jovian.png" alt="">Icônes à ajouter au site</button>
+    <button class="sbtn sbtn-ghost tuto-open" title="Crée une carte verte pas à pas : des bulles te montrent quoi faire, sans rien bloquer (tu peux quitter à tout moment)"><img class="tm-ico" src="misc/first_player.png" alt="">Tutoriel</button>
   </div>
   <div class="tpl-label">Choisir un type de carte</div>
   <!-- Presets par couleur (rempli par TMErgo.renderHome) : un clic = carte prête, avec ou sans PV, action ou effet… -->
@@ -227,7 +228,7 @@
       <a href="#" class="sb-item imp-open"><img class="tm-ico" src="tags/earth.png" alt="">Importer une carte (image)</a>
       <a href="#" class="sb-item eq-open"><img class="tm-ico" src="tags/science.png" alt="">Avis Claude</a>
       <a href="#" class="sb-item gen-open"><img class="tm-ico" src="tags/event.png" alt="">Générateur de cartes</a>
-      <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn">🔀 Comparer avec…</a>
+      <a onclick="openCompareMode()" href="#" class="sb-item" id="compare-btn"><img class="tm-ico" src="misc/swap_arrows.png" alt="">Comparer avec…</a>
     </div>
   </div>
   <!-- Une seule colonne, par ordre d'utilisation (Julien) : badges, ressources, symboles… extensions en dernier.
@@ -358,7 +359,7 @@
         <label for="groupmode">Mode groupe</label>
       </div>
     </div>
-    <div id="resize-far-right" class="resize-handle"></div>
+    <div id="resize-far-right" class="resize-handle" title="Glisse pour élargir ou rétrécir la colonne Calques"></div>
   </div>
   <div id="xcanvases" style="width:100%;"></div>
 
@@ -454,36 +455,36 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=029decb823"></script>
+<script src="js/ajustement-images.js?v=85f18e3762"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=029decb823"></script>
+<script src="js/traductions.js?v=85f18e3762"></script>
 
-<script src="js/outils.js?v=029decb823"></script>
-<script src="js/journal.js?v=029decb823"></script>
-<script src="js/catalogue.js?v=029decb823"></script>
-<script src="js/editeur/etat.js?v=029decb823"></script>
-<script src="js/editeur/donnees.js?v=029decb823"></script>
-<script src="js/editeur/calques.js?v=029decb823"></script>
-<script src="js/editeur/rendu.js?v=029decb823"></script>
-<script src="js/editeur/blocs-et-projets.js?v=029decb823"></script>
-<script src="js/editeur/parametres.js?v=029decb823"></script>
-<script src="js/editeur/images-polices.js?v=029decb823"></script>
-<script src="js/editeur/souris-clavier.js?v=029decb823"></script>
-<script src="js/editeur/modeles.js?v=029decb823"></script>
-<script src="js/editeur/divers.js?v=029decb823"></script>
-<script src="js/numerotation.js?v=029decb823"></script>
-<script src="js/mes-cartes.js?v=029decb823"></script>
-<script src="js/editeur/demarrage.js?v=029decb823"></script>
+<script src="js/outils.js?v=85f18e3762"></script>
+<script src="js/journal.js?v=85f18e3762"></script>
+<script src="js/catalogue.js?v=85f18e3762"></script>
+<script src="js/editeur/etat.js?v=85f18e3762"></script>
+<script src="js/editeur/donnees.js?v=85f18e3762"></script>
+<script src="js/editeur/calques.js?v=85f18e3762"></script>
+<script src="js/editeur/rendu.js?v=85f18e3762"></script>
+<script src="js/editeur/blocs-et-projets.js?v=85f18e3762"></script>
+<script src="js/editeur/parametres.js?v=85f18e3762"></script>
+<script src="js/editeur/images-polices.js?v=85f18e3762"></script>
+<script src="js/editeur/souris-clavier.js?v=85f18e3762"></script>
+<script src="js/editeur/modeles.js?v=85f18e3762"></script>
+<script src="js/editeur/divers.js?v=85f18e3762"></script>
+<script src="js/numerotation.js?v=85f18e3762"></script>
+<script src="js/mes-cartes.js?v=85f18e3762"></script>
+<script src="js/editeur/demarrage.js?v=85f18e3762"></script>
 
-<script src="js/interface/langue.js?v=029decb823"></script>
-<script src="js/interface/reglages.js?v=029decb823"></script>
-<script src="js/interface/ressenti.js?v=029decb823"></script>
-<script src="js/interface/calques-vue.js?v=029decb823"></script>
-<script src="js/interface/recherche.js?v=029decb823"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=029decb823"></script>
+<script src="js/interface/langue.js?v=85f18e3762"></script>
+<script src="js/interface/reglages.js?v=85f18e3762"></script>
+<script src="js/interface/ressenti.js?v=85f18e3762"></script>
+<script src="js/interface/calques-vue.js?v=85f18e3762"></script>
+<script src="js/interface/recherche.js?v=85f18e3762"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=85f18e3762"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -526,7 +527,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=029decb823"></script>
+<script src="js/import.js?v=85f18e3762"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -568,9 +569,9 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=029decb823"></script>
-<script src="equilibrage/reference-serie.js?v=029decb823"></script>
-<script src="js/equilibrage.js?v=029decb823"></script>
+<script src="equilibrage/cartes_officielles.js?v=85f18e3762"></script>
+<script src="equilibrage/reference-serie.js?v=85f18e3762"></script>
+<script src="js/equilibrage.js?v=85f18e3762"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -619,36 +620,37 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=029decb823"></script>
-<script src="js/generateur-construction.js?v=029decb823"></script>
-<script src="js/interface/fenetres.js?v=029decb823"></script>
+<script src="js/generateur.js?v=85f18e3762"></script>
+<script src="js/generateur-construction.js?v=85f18e3762"></script>
+<script src="js/interface/fenetres.js?v=85f18e3762"></script>
+<script src="js/interface/tutoriel.js?v=85f18e3762"></script>
 
-<script src="js/ergo/base.js?v=029decb823"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=029decb823"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=029decb823"></script>
-<script src="js/ergo/pose-et-presets.js?v=029decb823"></script>
-<script src="js/ergo/quantites-production.js?v=029decb823"></script>
-<script src="js/ergo/description-auto.js?v=029decb823"></script>
-<script src="js/ergo/entree-equilibrage.js?v=029decb823"></script>
-<script src="js/ergo/asterisque-modes.js?v=029decb823"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=029decb823"></script>
-<script src="js/ergo/horizontales.js?v=029decb823"></script>
-<script src="js/ergo/extensions.js?v=029decb823"></script>
-<script src="js/ergo/illustration.js?v=029decb823"></script>
-<script src="js/ergo/hauteur-image.js?v=029decb823"></script>
-<script src="js/ergo/texte-sur-carte.js?v=029decb823"></script>
-<script src="js/ergo/insertion.js?v=029decb823"></script>
+<script src="js/ergo/base.js?v=85f18e3762"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=85f18e3762"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=85f18e3762"></script>
+<script src="js/ergo/pose-et-presets.js?v=85f18e3762"></script>
+<script src="js/ergo/quantites-production.js?v=85f18e3762"></script>
+<script src="js/ergo/description-auto.js?v=85f18e3762"></script>
+<script src="js/ergo/entree-equilibrage.js?v=85f18e3762"></script>
+<script src="js/ergo/asterisque-modes.js?v=85f18e3762"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=85f18e3762"></script>
+<script src="js/ergo/horizontales.js?v=85f18e3762"></script>
+<script src="js/ergo/extensions.js?v=85f18e3762"></script>
+<script src="js/ergo/illustration.js?v=85f18e3762"></script>
+<script src="js/ergo/hauteur-image.js?v=85f18e3762"></script>
+<script src="js/ergo/texte-sur-carte.js?v=85f18e3762"></script>
+<script src="js/ergo/insertion.js?v=85f18e3762"></script>
 
-<script src="js/vignettes-scenes.js?v=029decb823"></script>
-<script src="js/aide-ecriture.js?v=029decb823"></script>
-<script src="js/atelier-images.js?v=029decb823"></script>
-<script src="js/avis-synthese.js?v=029decb823"></script>
-<script src="js/icone-proposee.js?v=029decb823"></script>
-<script src="js/avis-chatgpt.js?v=029decb823"></script>
-<script src="js/reconnaissance-image.js?v=029decb823"></script>
-<script src="js/analyse-serie.js?v=029decb823"></script>
-<script src="js/icones-inconnues.js?v=029decb823"></script>
+<script src="js/vignettes-scenes.js?v=85f18e3762"></script>
+<script src="js/aide-ecriture.js?v=85f18e3762"></script>
+<script src="js/atelier-images.js?v=85f18e3762"></script>
+<script src="js/avis-synthese.js?v=85f18e3762"></script>
+<script src="js/icone-proposee.js?v=85f18e3762"></script>
+<script src="js/avis-chatgpt.js?v=85f18e3762"></script>
+<script src="js/reconnaissance-image.js?v=85f18e3762"></script>
+<script src="js/analyse-serie.js?v=85f18e3762"></script>
+<script src="js/icones-inconnues.js?v=85f18e3762"></script>
 <!-- Habillage de l’interface (redesign du 19 décembre) : chargé en dernier pour passer devant les styles ajoutés par le code. -->
-<link rel="stylesheet" href="css/habillage.css?v=029decb823">
+<link rel="stylesheet" href="css/habillage.css?v=85f18e3762">
 </body>
 </html>

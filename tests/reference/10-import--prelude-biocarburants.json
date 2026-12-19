@@ -304,7 +304,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 7",
+       "detail": "1 × 7 M€",
        "id": "dragdropdiv9",
        "key": "prod_energy",
        "label": "production d’énergie de 1",
@@ -320,7 +320,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv10",
        "key": "prod_plants",
        "label": "production de plantes de 1",
@@ -336,7 +336,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2,38",
+       "detail": "2 × 2,38 M€",
        "id": "dragdropdiv11",
        "key": "plants",
        "label": "2 plantes",
@@ -353,6 +353,7 @@
       {
        "detail": "",
        "label": "Badge Microbe",
+       "tag": "microbe",
        "v": 1
       }
      ],

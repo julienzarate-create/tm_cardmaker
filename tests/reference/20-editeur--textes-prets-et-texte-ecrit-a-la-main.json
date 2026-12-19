@@ -381,7 +381,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 2,38",
+      "detail": "1 × 2,38 M€",
       "id": "dragdropdiv11",
       "key": "plants",
       "label": "1 plante",
@@ -397,7 +397,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 2",
+      "detail": "1 × 2 M€",
       "id": "dragdropdiv12",
       "key": "steel",
       "label": "1 acier",

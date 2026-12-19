@@ -450,7 +450,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 8",
+       "detail": "1 × 8 M€",
        "id": "dragdropdiv15",
        "key": "prod_steel",
        "label": "production d’acier de 1",
@@ -466,7 +466,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2",
+       "detail": "1 × 2 M€",
        "id": "dragdropdiv17",
        "key": "card",
        "label": "1 carte",
@@ -483,11 +483,13 @@
       {
        "detail": "",
        "label": "Badge Terre",
+       "tag": "earth",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       }
      ],
@@ -944,15 +946,17 @@
       {
        "detail": "",
        "label": "Badge Terre",
+       "tag": "earth",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       },
       {
-       "detail": "13 × 3 cartes",
+       "detail": "13 M€ × 3 cartes",
        "label": "production pour chaque carte dans votre main",
        "scaling": true,
        "v": 39,

@@ -14,7 +14,7 @@ var css = document.createElement('style');
 css.textContent = [
   '#assist-panel { background: var(--navy); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px; width: 330px; flex: 0 0 330px; margin-left: 8px;',
   '  max-height: calc(100vh - 40px); overflow-y: auto; position: sticky; top: 18px; font-size: 12.5px; color: var(--text); word-break: break-word; }',
-  '#cmcanvas { max-width: calc(100vw - var(--sidebar) - 660px) !important; }',
+  '#cmcanvas { max-width: calc(100vw - var(--sidebar) - var(--tm-cols, 660px)) !important; }',
   '@media (max-width: 900px) { #assist-panel { width: 100%; flex: 1 1 100%; position: static; margin: 10px 0 0; max-height: none; } #cmcanvas { max-width: 100% !important; } }',
   '.as-tabs { display: flex; gap: 4px; margin: 0 36px 9px 0; border-bottom: 1px solid var(--border); padding-bottom: 7px; }',
   '.as-tab { flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 6px 4px; cursor: pointer; font-weight: 700; font-size: 12px; }',
@@ -76,9 +76,35 @@ function mount() {
   var area = $('canvas-area'); if (!area || $('assist-panel')) return;
   var far = $('resize-far-right');
   if (far && far.parentNode === area) area.insertBefore(panel, far.nextSibling); else area.appendChild(panel);
+  poigneeColonne(area);
   panel.querySelectorAll('.as-tab').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-t')); }; });
   setTab(lsGet('tm_assist_tab') === 'wri' ? 'wri' : 'bal');
   setInterval(tick, 800);
+}
+// Point 3 (habillage, 19 décembre) : largeur de la colonne Équilibrage / Écriture réglable (poignée à sa droite, comme la
+// colonne de gauche ; la poignée entre Calques et cette colonne règle la largeur des Calques). Gardée dans ce navigateur.
+var ASSIST_W = 330;
+function majColonnes() {
+  var lp = $('layer-panel'), lw = lp ? parseFloat(lp.style.width) || 0 : 0, aw = parseFloat(panel.style.width) || ASSIST_W;
+  var extra = Math.max(0, lw - 290) + (aw - ASSIST_W);
+  if (extra) document.documentElement.style.setProperty('--tm-cols', Math.round(660 + extra) + 'px'); else document.documentElement.style.removeProperty('--tm-cols');
+}
+window.TMMajColonnes = majColonnes;
+function largeurAssist(w) {
+  w = Math.max(260, Math.min(760, Math.round(w)));
+  if (w === ASSIST_W) { panel.style.width = ''; panel.style.flexBasis = ''; } else { panel.style.width = w + 'px'; panel.style.flexBasis = w + 'px'; }
+  majColonnes();
+  return w;
+}
+function poigneeColonne(area) {
+  if ($('resize-assist')) return;
+  var h = document.createElement('div'); h.id = 'resize-assist'; h.className = 'resize-handle'; h.title = 'Glisse pour élargir ou rétrécir la colonne Équilibrage / Écriture';
+  area.insertBefore(h, panel.nextSibling);
+  var w0 = Number(lsGet('tm_assist_w')); if (w0 > 0) largeurAssist(w0);
+  var glisse = false;
+  h.addEventListener('mousedown', function (e) { glisse = true; e.preventDefault(); h.classList.add('dragging'); });
+  document.addEventListener('mousemove', function (e) { if (glisse) lsSet('tm_assist_w', String(largeurAssist(e.clientX - panel.getBoundingClientRect().left))); });
+  document.addEventListener('mouseup', function () { if (glisse) { glisse = false; h.classList.remove('dragging'); } });
 }
 var tab = 'bal';
 function setTab(t) {
@@ -87,14 +113,31 @@ function setTab(t) {
   $('as-bal').style.display = t === 'bal' ? '' : 'none';
   $('as-wri').style.display = t === 'wri' ? '' : 'none';
   if (t === 'bal') { lastSig = ''; tick(); } else renderWriting();
+  try { majPastille(); } catch (e) { console.warn("[TM]", e); }
 }
 
 // ============================================================
 // ⚖️ Équilibrage en direct
 // ============================================================
 var lastSig = '', bal = { uses: null, count: null, adj: {}, input: null, calc: null };
+// Point 8 (habillage, 19 décembre) : pastille de notification sur l'onglet « Équilibrage », comme sur une application.
+// Pendant l'avis de Claude ou de ChatGPT, elle tourne ; quand un avis est prêt et pas encore lu, c'est un point violet qui
+// attire l'œil. Elle s'efface dès qu'on ouvre l'onglet (et ne revient que pour un nouvel avis). Affichage seulement.
+var _pastilleVue = '';
+function majPastille() {
+  var t = panel.querySelector('.as-tab[data-t="bal"]'); if (!t || !TB() || !TB().bgState) return;
+  var b = TB().bgState() || {}, g = window.TMAvisGPT ? TMAvisGPT.etat() || {} : {};
+  var busy = !!(b.busy || g.busy), cle = (b.has && !b.vu ? 'c' + b.when : '') + (g.has && !g.vu ? 'g' + g.when : '');
+  if (tab === 'bal') _pastilleVue = cle;
+  var etat = tab === 'bal' ? '' : busy ? 'tourne' : cle && cle !== _pastilleVue ? 'pret' : '';
+  var p = t.querySelector('.as-pastille');
+  if (!etat) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement('span'); p.className = 'as-pastille'; t.appendChild(p); }
+  if (p.getAttribute('data-e') !== etat) { p.setAttribute('data-e', etat); p.className = 'as-pastille ' + etat; p.title = etat === 'tourne' ? 'Avis en cours…' : 'Nouvel avis prêt : ouvre l’onglet Équilibrage'; }
+}
 function tick() {
   if (!E || !E.balanceInput || !TB()) return;
+  try { majPastille(); } catch (e) { console.warn("[TM]", e); }
   // Point 6 (13 décembre) : la valeur d'un PV revient à 5 quand on change de carte (nouvelle carte, projet ouvert…).
   var base = window.aLayers && aLayers.dragdropdiv0;
   if (base && bal.base !== base && !(bal.base && bal.cid && base._cid === bal.cid)) { bal.base = base; bal.cid = base._cid; delete bal.adj.vp; bal.count = null; }
@@ -103,7 +146,7 @@ function tick() {
   var inp;
   try { inp = E.balanceInput(); } catch (e) { $('as-bal').innerHTML = '<div class="as-status err">Lecture de la carte impossible : ' + esc(e.message || e) + '</div>'; return; }
   var bg = (TB().bgState ? JSON.stringify(TB().bgState()) : '') + (window.TMAvisGPT ? JSON.stringify(TMAvisGPT.etat()) : '');
-  var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + JSON.stringify(bal.adj) + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
+  var sig = JSON.stringify(inp) + '|' + bg + '|' + bal.uses + '|' + bal.count + '|' + JSON.stringify(bal.adj) + '|' + (lsGet('tm_eq_valeurs_perso') || '') + '|' + (lsGet('tm_eq_expert') || '') + (lsGet('tm_eq_unites_perso') || '') + '|' + (lsGet('tm_depenses_api') || '').length;
   if (sig === lastSig) return;
   lastSig = sig;
   renderBalance(inp);
@@ -130,15 +173,15 @@ function renderBalance(inp) {
   // Point 10 (13 décembre) : case « Auto » : le coût imprimé suit le prix conseillé à chaque changement de la carte.
   var b0 = window.aLayers && aLayers.dragdropdiv0, autoOn = !!(b0 && b0._autoCost), canAuto = c.mode === 'project' || c.mode === 'engine';
   if (r.kind === 'corporation' && E.corpStartId && E.corpStartId()) canAuto = true;
-  var price = r.kind === 'corporation' && E.corpStartId && E.corpStartId() ? '<div class="as-step as-price">M€ de départ : <button class="as-btn alt" data-start="-1" title="1 M€ de moins">−</button><b>' + (r.cost || 0) + ' M€</b><button class="as-btn alt" data-start="1" title="1 M€ de plus">+</button>' +
+  var price = r.kind === 'corporation' && E.corpStartId && E.corpStartId() ? '<div class="as-step as-price">M€ de départ : <button class="as-btn alt" data-start="-1" title="1 M€ de moins">−</button><b class="as-piece" title="' + (r.cost || 0) + ' M€">' + (r.cost || 0) + '</b><button class="as-btn alt" data-start="1" title="1 M€ de plus">+</button>' +
     '<label class="as-auto" title="Cochée : les M€ de départ suivent l’équilibre (65 M€ au total) à chaque ajout d’élément. Elle se décoche si tu changes le montant à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label></div>'
-    : r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b>' + (r.costX ? 'X' : (r.cost != null ? r.cost : 0) + ' M€') + '</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button>' +
+    : r.costId ? '<div class="as-step as-price">Prix de la carte : <button class="as-btn alt" data-cost="-1" title="1 M€ de moins">−</button><b class="as-piece" title="' + (r.costX ? 'X' : (r.cost != null ? r.cost : 0)) + ' M€">' + (r.costX ? 'X' : (r.cost != null ? r.cost : 0)) + '</b><button class="as-btn alt" data-cost="1" title="1 M€ de plus">+</button>' +
     (canAuto ? '<label class="as-auto" title="Cochée : le coût de la carte suit le prix conseillé à chaque ajout d’élément (équilibre parfait). Elle se décoche si tu changes le coût à la main."><input type="checkbox" id="as-autocost"' + (autoOn ? ' checked' : '') + '> Auto</label>' : '') + '</div>' : '';
   if (nothing) {
     h += '<div class="eqp-v none">Carte vide</div>' + price;
     h += '<div class="as-status">Pose des icônes sur la carte : la valeur se calcule en direct, sans IA et sans frais.</div>';
   } else {
-    h += TB().panelHtml(r, c, { live: true, price: price, gauge: gaugeHtml(r, c), askMention: true, x: r.hasX != null ? E.balX : null, ajoutForm: ajoutsHtml() });
+    h += TB().panelHtml(r, c, { live: true, expert: expertOn(), price: price, gauge: gaugeHtml(r, c), askMention: true, x: r.hasX != null ? E.balX : null, ajoutForm: ajoutsHtml() });
     var sg = suggestions(r, c);
     if (sg.length) {
       h += '<div class="as-sec">Micro-ajustements</div>';
@@ -150,6 +193,7 @@ function renderBalance(inp) {
   }
   if (nothing) h += ajoutsHtml();
   if (!nothing) h += simsHtml(r);
+  h += expertHtml();
   var box = $('as-bal');
   box.innerHTML = h;
   box.querySelectorAll('[data-sg]').forEach(function (b) { b.onclick = function () { applySug(bal.sugs[Number(b.getAttribute('data-sg'))]); }; });
@@ -169,6 +213,8 @@ function renderBalance(inp) {
       else if (k === 'eff-reset') delete bal.adj.eff;
       else if (k === 'astv') { var au = b.getAttribute('data-mk'), al2 = (bal.calc.lines || []).filter(function (x) { return x.ast && x.ast.uid === au; })[0]; if (al2) E.setAstValue(au, al2.ast.v + d); }
       else if (k === 'astv-reset') E.setAstValue(b.getAttribute('data-mk'), null);
+      else if (k === 'unite') { var uk = b.getAttribute('data-mk'), ul = (bal.calc.lines || []).filter(function (x) { return uk === (x.tag ? 'tag:' + x.tag : x.key); })[0], uv = TB().expertStore()[uk]; TB().expertSet(uk, (uv != null ? uv : ul ? (ul.tag ? ul.v : ul.unit) : 0) + d); }
+      else if (k === 'unite-reset') TB().expertSet(b.getAttribute('data-mk'), null);
       else if (k === 'man') { var mk = b.getAttribute('data-mk'), cur = TB().manualStore()[mk] || 0; TB().manualSet(mk, Math.max(-99, Math.min(99, cur + d))); }
       // Point 10 : avec « Auto », le coût suit aussi les curseurs (PV, nombre de cités, utilisations…).
       if (aLayers.dragdropdiv0 && aLayers.dragdropdiv0._autoCost && autoCost()) { drawProject(); saveToHistory(); }
@@ -194,18 +240,28 @@ function renderBalance(inp) {
     drawProject(); saveToHistory(); lastSig = ''; tick();
   };
   wireDeep();
+  var ex = $('as-expert'); if (ex) ex.onclick = function () { lsSet(TB().LS_EXPERT, expertOn() ? null : '1'); lastSig = ''; tick(); };
   wireGauge(r, c);
   wireAjouts();
 }
 // Point 185 : ajouts MANUELS (libellé + valeur en M€, positive ou négative) : comptés dans le prix et l'équilibre de la
 // carte, envoyés à « Avis Claude » et « Avis ChatGPT », enregistrés dans la carte (RAW, Mes cartes, Annuler / Refaire).
+// Point 7 (habillage, 19 décembre) : « Mode expert », désactivé par défaut, en bas de l'onglet. Activé, chaque ligne de
+// « Ce que rapporte la carte » / « Ce qu'elle fait perdre » montre la valeur d'une unité (ou du badge), réglable.
+function expertOn() { return !!(TB() && TB().expertActif && TB().expertActif()); }
+function expertHtml() {
+  if (!TB() || !TB().expertActif) return '';
+  var on = expertOn(), n = Object.keys(TB().expertStore()).length;
+  return '<div class="as-expert-row"><button type="button" class="as-btn alt' + (on ? ' on' : '') + '" id="as-expert" title="Activé : la valeur de chaque élément et de chaque badge se règle à la main sous sa ligne (gardée dans ce navigateur). Désactivé : barème officiel.">Mode expert' + (on ? ' : activé' : '') + '</button>' +
+    (on ? '<span class="as-muted">Règle la valeur sous chaque ligne' + (n ? ' · ' + n + ' valeur' + (n > 1 ? 's' : '') + ' à toi' : '') + '. Désactive pour revenir au barème.</span>' : '<span class="as-muted">Pour régler à la main la valeur de chaque élément.</span>') + '</div>';
+}
 function ajoutsHtml() {
   // Point 247 (16 décembre) : plus de section « Ajouts manuels » en double. Chaque ajout est sur sa ligne dans « Ce que
   // rapporte la carte » ou « Ce qu'elle fait perdre » (js/equilibrage.js) ; il reste ici le formulaire d'ajout.
   return '<div class="as-ajout-form" title="Pour un effet que les icônes ne montrent pas : valeur positive = bonus, négative = malus. Gardé dans la carte.">' +
     '<input type="text" id="as-aj-l" maxlength="80" placeholder="Ajout manuel (libellé)">' +
     '<input type="number" id="as-aj-v" step="0.5" min="-99" max="99" placeholder="M€" title="Valeur en M€ : positive (bonus) ou négative (malus)">' +
-    '<button type="button" class="as-btn" id="as-aj-ok">➕ Ajouter</button></div>';
+    '<button type="button" class="as-btn" id="as-aj-ok">Ajouter</button></div>';
 }
 function wireAjouts() {
   var box = $('as-bal'); if (!box || !E || !E.setAjouts) return;
@@ -275,8 +331,8 @@ function deepHtml() {
     '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
   // Points 243 à 246 (16 décembre) : « Voir l'avis » tant qu'il n'a jamais été ouvert (avec un signal « prêt »),
   // « Revoir » ensuite ; « Nouveau » seulement si la carte a changé depuis l'avis (un pixel suffit).
-  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? '📋 Revoir l’avis Claude' : '📋 Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
-    (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">🔄 Nouveau' + prix + '</button>' : '') + '</div>' +
+  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? ic('tags/science.png') + 'Revoir l’avis Claude' : ic('tags/science.png') + 'Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
+    (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">' + ic('misc/swap_arrows.png') + 'Nouveau' + prix + '</button>' : '') + '</div>' +
     (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
   else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
@@ -285,8 +341,8 @@ function deepHtml() {
     var avecC = b.has && !b.stale;
     if (g.busy) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-wait"><span class="as-spin"></span>Avis de ChatGPT en cours…</button>' +
       '<button class="as-btn alt" id="as-gpt-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? '📋 Revoir l’avis ChatGPT' : '📋 Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
-      (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">🔄 Nouveau' + pg + '</button>' : '') + '</div>' +
+    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('tags/event.png') + 'Revoir l’avis ChatGPT' : ic('tags/event.png') + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
+      (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">' + ic('misc/swap_arrows.png') + 'Nouveau' + pg + '</button>' : '') + '</div>' +
       (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
     else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
@@ -464,21 +520,21 @@ function renderWriting() {
   h += hintHtml('t');
   // Point 188 : après une série, le bouton garde « 10 » dans son nom (« 🔄 10 autres titres ») : on voit qu'il existe toujours.
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '🔄 10 autres noms' : '🔄 10 autres titres') : (isCorp() ? '✨ Proposer 10 noms' : '✨ Proposer 10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '⚡ Proposer 1 nom' : '⚡ Proposer 1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? ic('misc/swap_arrows.png') + '10 autres noms' : ic('misc/swap_arrows.png') + '10 autres titres') : (isCorp() ? ic('resources/card.png') + 'Proposer 10 noms' : ic('resources/card.png') + 'Proposer 10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? ic('resources/power.png') + 'Proposer 1 nom' : ic('resources/power.png') + 'Proposer 1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
   h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
-  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '🔄 10 autres textes' : '✨ Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>' +
-    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '⚡ Proposer 1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
+  h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? ic('misc/swap_arrows.png') + '10 autres textes' : ic('resources/card.png') + 'Proposer 10 textes') + (busy.f ? '' : cout('ambiance')) + '</button>' +
+    '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : ic('resources/power.png') + 'Proposer 1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
   h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
-    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : '🔍 Vérifier titre, texte et effets' + cout('verification')) + '</button>';
+    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : ic('tags/science.png') + 'Vérifier titre, texte et effets' + cout('verification')) + '</button>';
     if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
   }
   // Lot B, point 62 : Créateur de logo (corporations). Point 88 : le bloc « Textes par zone » est supprimé (doublon de la carte).
@@ -1198,25 +1254,25 @@ function imagesHtml() {
   h += hintHtml('i');
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
-  else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-one">' + (IMG.items.length ? '💡 1 autre idée' : '🎨 Proposer 1 illustration') + coutImg(1, true) + '</button>' +
-    '<button class="as-btn" id="as-img-new">' + (IMG.items.length ? '💡 4 autres idées' : '🎨 Proposer 4 illustrations') + coutImg(4, true) + '</button></div>';
-  h += '<button class="as-btn alt" id="as-atelier" title="Grande fenêtre : assistant en étapes, retouches cumulables, historique">🖼️ Atelier d’images</button>';
-  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>🖌️ Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
+  else h += '<div class="as-deep-row"><button class="as-btn" id="as-img-one">' + (IMG.items.length ? ic('resources/science.png') + '1 autre idée' : ic('tags/mars.png') + 'Proposer 1 illustration') + coutImg(1, true) + '</button>' +
+    '<button class="as-btn" id="as-img-new">' + (IMG.items.length ? ic('resources/science.png') + '4 autres idées' : ic('tags/mars.png') + 'Proposer 4 illustrations') + coutImg(4, true) + '</button></div>';
+  h += '<button class="as-btn alt" id="as-atelier" title="Grande fenêtre : assistant en étapes, retouches cumulables, historique">' + ic('tags/galactic.png') + 'Atelier d’images</button>';
+  if (IMG.ideas) h += '<button class="as-btn alt" id="as-img-styles"' + (IMG.busy ? ' disabled' : '') + '>' + ic('tags/wild.png') + 'Autres styles' + coutImg(IMG_LAST_N, false) + '</button>';
   if (p != null) h += '<div class="as-muted">Environ ' + esc(fmtUsd(p)) + ' par image + quelques centimes de Claude pour les idées.</div>';
   if (IMG.items.length) {
     h += '<div class="as-imgs">' + IMG.items.map(function (it, i) {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
-        (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="' + REFINE_TIP + '">⚙️ Peaufiner</button>' : '') + '</div>';
+        (it.url ? '<br><button class="as-btn alt as-refine" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
     }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
-  if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>🖼️ Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
+  if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('tags/galactic.png') + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
     var d = new Date(it.t);
     return '<div class="as-img as-gal"><img src="' + it.thumb + '" data-gal="' + esc(it.id) + '" title="Remettre sur la carte"><button class="del" data-gal-del="' + esc(it.id) + '" title="Supprimer cette image">✕</button>' +
       '<b>' + esc(styleName(it.style)) + '</b> · ' + esc(d.toLocaleDateString('fr-FR')) + '<br>' + esc(it.fr || '') +
       // Point 125 : les mêmes boutons que les images du moment.
-      '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">⚙️ Peaufiner</button></div>';
+      '<br><button class="as-btn alt as-refine" data-gal-ref="' + esc(it.id) + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button></div>';
   }).join('') + '</div><div class="as-muted">Clic sur une image = elle revient sur la carte. Les ' + GAL_MAX + ' dernières sont gardées.</div></details>';
   return h;
 }
@@ -1226,6 +1282,8 @@ var REFINE_TIP = 'Ouvrir cette image dans l’Atelier d’images : retouches pr�
 var SPIN = '<span class="as-spin"></span>';
 // Prix d'un seul titre / texte : environ 40 % d'une série de 10 (la consigne et la fiche de la carte restent envoyées).
 function TMCostOne(genre) { return window.TMCost ? TMCost.moyenne(genre) * 0.4 : null; }
+// Point 1 (habillage) : icône du jeu à la place d'un émoji dans un bouton.
+function ic(src) { return '<img class="tm-ico" src="' + src + '" alt="">'; }
 function cout(genre, n, u) { return window.TMCost ? ' ' + TMCost.indice(genre, n, u) : ''; }
 function coutImg(n, withIdeas) { var p = priceOne(); if (!window.TMCost) return ''; var u = (p != null ? p : TMCost.moyenne('images')) * n + (withIdeas ? TMCost.moyenne('idees') : 0); return ' ' + TMCost.indice('images', 1, u); }
 function fmtUsd(v) { return TMCost.format(v); }   // audit C3
@@ -1391,16 +1449,16 @@ function logoHtml() {
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…">' + esc(LOGO.want) + '</textarea>' + mic('logo-want') + '</div>';
   h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…">' + esc(LOGO.avoid) + '</textarea>' + mic('logo-avoid') + '</div>';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
-  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>🏷️ ' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
+  h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>' + ic('resources/card_corp.png') + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
     return '<div class="as-img as-logo">' + (it.url ? '<img src="' + it.url + '" data-logo="' + i + '" title="Mettre ce logo sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
       (it.p ? '<span class="as-muted">' + esc(it.lien ? it.lien + ' · ' : '') + esc(logoLib(it.p)) + '</span>' : '') +
-      (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">⚙️ Peaufiner</button>' : '') + '</div>';
+      (it.url ? '<br><button class="as-btn alt as-refine" data-logo-ref="' + i + '" title="Ouvrir ce logo dans l’Atelier : discussion comme avec un graphiste, versions, retour arrière">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
   }).join('') + '</div>';
   // Point 151 : tous les logos déjà générés (100 derniers), gardés dans ce navigateur.
   if (LOGO_HIST.list.length) h += '<details' + (LOGO.histOpen ? ' open' : '') + ' id="as-logo-hist"><summary>🏷️ Tous mes logos (' + LOGO_HIST.list.length + ')</summary><div class="as-imgs">' + LOGO_HIST.list.map(function (it) {
     return '<div class="as-img as-logo"><img src="' + it.thumb + '" data-lh="' + it.id + '" title="Mettre ce logo sur la carte">' + (it.name ? '<span class="as-muted">' + esc(it.name) + '</span>' : '') +
-      '<br><button class="as-btn alt as-refine" data-lh-ref="' + it.id + '" title="Ouvrir ce logo dans l’Atelier">⚙️ Peaufiner</button><button class="as-btn alt" data-lh-del="' + it.id + '" title="Retirer de l’historique">✕</button></div>';
+      '<br><button class="as-btn alt as-refine" data-lh-ref="' + it.id + '" title="Ouvrir ce logo dans l’Atelier">' + ic('resources/tool.png') + 'Peaufiner</button><button class="as-btn alt" data-lh-del="' + it.id + '" title="Retirer de l’historique">✕</button></div>';
   }).join('') + '</div></details>';
   return h;
 }

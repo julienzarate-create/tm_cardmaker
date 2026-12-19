@@ -220,9 +220,9 @@ module.exports = [
     const bande = await texte(page, '#atl-band');
     const haut = await texte(page, '#atl-top');
     await page.click('#atl-go'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
-    // Point 259 : le même message modifie l'image affichée.
-    await page.fill('#atl-own', 'ajoute un rover au loin');
-    await page.click('#atl-edit'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    // Points 14-15 (habillage) : le champ sous l'image modifie l'image affichée, une image par style coché.
+    await page.fill('#atl-modif', 'ajoute un rover au loin');
+    await page.click('#atl-modif-go'); await page.waitForFunction(() => /prêtes?/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
     await page.waitForTimeout(300);
     const apres = { historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), bandeDuBas: await texte(page, '#atl-hist') };
     await page.click('#atl-use'); await page.waitForTimeout(600);
@@ -336,7 +336,7 @@ module.exports = [
     const b = await page.evaluate(() => { const r = document.getElementById('atl-canvas').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
     await page.mouse.move(b.x + b.w * 0.3, b.y + b.h * 0.3); await page.mouse.down(); await page.mouse.move(b.x + b.w * 0.6, b.y + b.h * 0.6, { steps: 4 }); await page.mouse.up();
     await page.click('[data-zact="enlever"]');
-    await page.click('#atl-edit'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    await page.click('#atl-modif-go'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
     // Variation forte (en haut), 2 images.
     await page.click('[data-vari="forte"]'); await page.click('[data-nb="2"]');
     const haut = await texte(page, '#atl-top');

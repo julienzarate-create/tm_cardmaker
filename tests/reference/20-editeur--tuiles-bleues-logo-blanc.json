@@ -436,7 +436,7 @@
         "uid": "dragdropdiv9",
         "v": 4
        },
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv9",
        "key": "special_tile",
        "label": "1 tuile ocean farm *",
@@ -458,7 +458,7 @@
         "uid": "dragdropdiv11",
         "v": 4
        },
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv11",
        "key": "special_tile",
        "label": "1 tuile oceanic city *",
@@ -480,7 +480,7 @@
         "uid": "dragdropdiv13",
         "v": 4
        },
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv13",
        "key": "special_tile",
        "label": "1 tuile ocean sanctuary *",
@@ -502,7 +502,7 @@
         "uid": "dragdropdiv15",
         "v": 4
        },
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv15",
        "key": "special_tile",
        "label": "1 tuile mining area *",

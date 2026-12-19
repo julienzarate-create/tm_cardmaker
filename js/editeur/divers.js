@@ -269,6 +269,7 @@ function initResizeHandles() {
       if (d.layerW && d.layerW > 0) {
         var lp = document.getElementById('layer-panel');
         if (lp) { lp.style.minWidth = d.layerW + "px"; lp.style.maxWidth = d.layerW + "px"; lp.style.width = d.layerW + "px"; }
+        if (window.TMMajColonnes) window.TMMajColonnes();
       }
     } catch(e) {}
   }
@@ -302,6 +303,7 @@ function initResizeHandles() {
     layerPanel.style.minWidth = newW + "px";
     layerPanel.style.maxWidth = newW + "px";
     layerPanel.style.width    = newW + "px";
+    if (window.TMMajColonnes) window.TMMajColonnes();   // point 3 (habillage) : la carte laisse la place à la colonne élargie
     _saveLayout();
   });
 }

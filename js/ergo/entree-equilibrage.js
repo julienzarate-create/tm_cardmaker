@@ -419,6 +419,12 @@ E.cardTexts = function () {
   return { title: real(ro.title, "card_name"), flavor: real(ro.flavor, "flavor"), description: desc || auto, effects: eff, tags: tags,
     cost: ro.cost ? String(L(ro.cost).data || "").trim() : "", template: E.templateName(), kind: balKind(), titleId: ro.title || null, flavorId: ro.flavor || null };
 };
+// Point 22 (habillage, tutoriel) : la carte a-t-elle un vrai texte de description (écrit, pas celui par défaut) ?
+E.texteEcrit = function () {
+  var ro = roles(); if (!ro.description) return false;
+  var d = String(L(ro.description).data || "").trim();
+  return !!d && knownTexts("description").indexOf(d) < 0 && DESC_PLACEHOLDERS.indexOf(d) < 0;
+};
 // Point 144 : valeur à la main d'une tuile à astérisque (null = retour au barème).
 E.setAstValue = function (id, v) {
   var l = L(id); if (!l) return false;

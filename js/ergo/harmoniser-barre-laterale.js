@@ -345,9 +345,11 @@ function buildHarmoBar() {
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
   b("Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
   var vm = b("Modèle libre", "", function () { E.basculerVerrouModele(); }); vm.id = "harmo-verrou"; vm.className = "tpl-verrou";
-  b("◀", "Disposition précédente (variante de mise en page)", function () { E.harmoVersion(-1); }).id = "harmo-prev";
-  var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; bar.appendChild(lab);
-  b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";
+  // Points 17 et 18 (habillage) : boutons plus petits (deux rangées au lieu de trois) ; « ◀ Disposition n/4 ▶ » groupés, jamais coupés.
+  var disp = document.createElement("span"); disp.className = "harmo-disp"; disp.id = "harmo-disp"; bar.appendChild(disp);
+  disp.appendChild(b("◀", "Disposition précédente (variante de mise en page)", function () { E.harmoVersion(-1); })); disp.lastChild.id = "harmo-prev";
+  var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; disp.appendChild(lab);
+  disp.appendChild(b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); })); disp.lastChild.id = "harmo-next";
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
   b("Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
     var img = selectedImage(); if (!img) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return; }

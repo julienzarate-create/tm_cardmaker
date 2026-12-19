@@ -437,7 +437,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv9",
       "key": "special_tile",
       "label": "1 tuile capital",
@@ -459,7 +459,7 @@
        "uid": "dragdropdiv10",
        "v": 4
       },
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv10",
       "key": "special_tile",
       "label": "1 tuile mining area *",
@@ -475,7 +475,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv12",
       "key": "special_tile",
       "label": "1 tuile great dam",
@@ -491,7 +491,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv13",
       "key": "special_tile",
       "label": "1 tuile nuclear zone",
@@ -513,7 +513,7 @@
        "uid": "dragdropdiv14",
        "v": 4
       },
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv14",
       "key": "special_tile",
       "label": "1 tuile oceanic city *",

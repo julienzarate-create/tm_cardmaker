@@ -524,7 +524,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv20",
        "key": "vp",
        "label": "1 PV",
@@ -540,7 +540,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv14",
        "key": "special_tile",
        "label": "1 tuile special antenna",
@@ -556,7 +556,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2",
+       "detail": "1 × 2 M€",
        "id": "dragdropdiv15",
        "key": "steel",
        "label": "1 acier",
@@ -572,7 +572,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 14",
+       "detail": "1 × 14 M€",
        "id": "dragdropdiv16",
        "key": "ocean",
        "label": "1 tuile Océan",
@@ -588,7 +588,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2,5",
+       "detail": "1 × 2,5 M€",
        "id": "dragdropdiv18",
        "key": "card_targeted",
        "label": "1 carte avec un badge Espace",
@@ -604,7 +604,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2",
+       "detail": "1 × 2 M€",
        "id": "dragdropdiv19",
        "key": "microbe",
        "label": "1 microbe",
@@ -621,11 +621,13 @@
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       }
      ],

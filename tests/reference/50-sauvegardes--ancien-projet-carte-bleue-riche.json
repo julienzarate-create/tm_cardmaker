@@ -689,7 +689,7 @@
         "uid": "dragdropdiv22",
         "v": 16
        },
-       "detail": "1 × 16",
+       "detail": "1 × 16 M€",
        "id": "dragdropdiv22",
        "key": "city",
        "label": "1 tuile Cité *",
@@ -705,7 +705,7 @@
       },
       {
        "adj": null,
-       "detail": "-1 × 7",
+       "detail": "-1 × 7 M€",
        "id": "dragdropdiv20",
        "key": "prod_energy",
        "label": "baisse de production d’énergie de 1",
@@ -721,7 +721,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": "dragdropdiv21",
        "key": "prod_plants",
        "label": "production de plantes de 2",
@@ -738,11 +738,13 @@
       {
        "detail": "",
        "label": "Badge Microbe",
+       "tag": "microbe",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       }
      ],
@@ -1573,7 +1575,7 @@
         "uid": "dragdropdiv22",
         "v": 16
        },
-       "detail": "1 × 16",
+       "detail": "1 × 16 M€",
        "id": "dragdropdiv22",
        "key": "city",
        "label": "1 tuile Cité *",
@@ -1589,7 +1591,7 @@
       },
       {
        "adj": null,
-       "detail": "-1 × 7",
+       "detail": "-1 × 7 M€",
        "id": "dragdropdiv20",
        "key": "prod_energy",
        "label": "baisse de production d’énergie de 1",
@@ -1605,7 +1607,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": "dragdropdiv21",
        "key": "prod_plants",
        "label": "production de plantes de 2",
@@ -1622,11 +1624,13 @@
       {
        "detail": "",
        "label": "Badge Microbe",
+       "tag": "microbe",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       }
      ],

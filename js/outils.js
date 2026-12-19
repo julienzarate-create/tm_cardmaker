@@ -131,6 +131,24 @@ TMCost.majBoutons = function () {
   document.querySelectorAll('.tm-cout-slot[data-cout]').forEach(function (el) { el.innerHTML = TMCost.indice(el.getAttribute('data-cout')); });
 };
 document.addEventListener('tm-depense', TMCost.majBoutons);
+// Point 9 (habillage, 19 décembre) : tout bouton qui fait payer (IA : jetons, argent) prend les couleurs de la ressource
+// « Data » (classe tm-paye, css/habillage.css). Repéré tout seul : un bouton qui contient un prix « ≈ … $ » (tm-cout).
+// Le prix approximatif est aussi rappelé au survol. Affichage seulement.
+TMCost.marquerPayants = function (root) {
+  (root || document).querySelectorAll('.tm-cout, .tm-cout-slot').forEach(function (el) {
+    var b = el.closest('button, label.btn, a.btn'); if (!b) return;
+    if (!b.classList.contains('tm-paye')) b.classList.add('tm-paye');
+    var p = (el.textContent || '').trim(); if (!p) return;
+    var t = b.getAttribute('title') || '', lg = 'Coût estimé de ce clic : ' + p + ' (ta clé API).';
+    if (t.indexOf(lg) < 0) b.setAttribute('title', (t.replace(/\n?Coût estimé de ce clic : [^\n]*$/, '') + (t ? '\n' : '') + lg).trim());
+  });
+};
+(function () {
+  var prevu = false;
+  function plus_tard() { if (prevu) return; prevu = true; (window.requestAnimationFrame || setTimeout)(function () { prevu = false; try { TMCost.marquerPayants(); } catch (e) { console.warn("[TM]", e); } }); }
+  function brancher() { if (!document.body || !window.MutationObserver) return; new MutationObserver(plus_tard).observe(document.body, { childList: true, subtree: true }); plus_tard(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancher); else brancher();
+})();
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', TMCost.majBoutons); else TMCost.majBoutons();
 
 // ---------- Fenêtres du site à la place des fenêtres grises du navigateur (alert, confirm, prompt) ----------

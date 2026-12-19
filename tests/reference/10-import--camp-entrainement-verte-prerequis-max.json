@@ -326,7 +326,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": "dragdropdiv14",
        "key": "vp",
        "label": "2 PV",
@@ -343,11 +343,13 @@
       {
        "detail": "",
        "label": "Badge Construction",
+       "tag": "building",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Jovien",
+       "tag": "jovian",
        "v": 2
       }
      ],

@@ -376,7 +376,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 2,38",
+      "detail": "1 × 2,38 M€",
       "id": "dragdropdiv14",
       "key": "plants",
       "label": "1 plante",
@@ -391,7 +391,7 @@
       "vp": false
      },
      {
-      "detail": "1 × 3 badges Science",
+      "detail": "1 M€ × 3 badges Science",
       "label": "1 M€ par groupe de 3 badges Science en votre possession",
       "scaling": true,
       "v": 3,

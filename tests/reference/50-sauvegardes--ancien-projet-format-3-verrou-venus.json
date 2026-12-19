@@ -376,7 +376,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv12",
        "key": "prod_plants",
        "label": "production de plantes de 1",
@@ -392,7 +392,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv9",
        "key": "venus",
        "label": "1 cran de Vénus",
@@ -408,7 +408,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv14",
        "key": "temperature",
        "label": "1 cran de température",
@@ -424,7 +424,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2",
+       "detail": "1 × 2 M€",
        "id": "dragdropdiv13",
        "key": "card",
        "label": "1 carte",
