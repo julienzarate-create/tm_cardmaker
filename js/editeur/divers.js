@@ -295,7 +295,8 @@ function initResizeHandles() {
   });
 
   // Point 30 (habillage 2) : poignée à GAUCHE du panneau Calques (entre la carte et les Calques) : vers la gauche = plus large.
-  // Le bord droit des Calques reste fixe (la carte rétrécit d'autant), donc la poignée suit la souris.
+  // Point 35 (habillage 3) : les colonnes de droite sont calées sur le bord droit de l'écran (css/habillage.css) : le bord droit
+  // des Calques ne bouge plus pendant le glissement, donc la poignée suit la souris (vers la droite = Calques plus étroits).
   makeDragger(document.getElementById("resize-far-right"), function(x) {
     var layerPanel = document.getElementById("layer-panel");
     if (!layerPanel) return;

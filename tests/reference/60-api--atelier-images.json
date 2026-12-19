@@ -376,16 +376,18 @@
    "💡 Message 2",
    "💡 Message 3",
    "💡 Message 4",
-   "Autres idées ≈ 0,081 $",
+   "Autres idées",
+   "≈ 0,073 €",
    "2. Générer",
    "Images par style :124",
-   "Générer 2 images (une par style) ≈ 0,040 $",
+   "Générer 2 images (une par style)",
+   "≈ 0,036 €",
    "Styles : Charte officielle (photo réaliste), Animation 3D façon Pixar.",
    "3. Surprends-moi",
    "Même style, autre image",
    "Même image, autre style",
    "Tout changer",
-   "Une image à chaque clic ≈ 0,020 $, elle arrive dans la bande du bas.",
+   "Une image à chaque clic ≈ 0,018 €, elle arrive dans la bande du bas.",
    "Référence de style (facultatif)",
    "📎 Choisir une image",
    "Consigne envoyée : Message 2 · marge de 15 à 20 % sur chaque bord"
@@ -394,8 +396,10 @@
    "Variation :",
    "Subtile",
    "Forte",
-   "Générer la variation ≈ 0,020 $",
-   "Variante de cette idée ≈ 0,020 $"
+   "Générer la variation",
+   "≈ 0,018 €",
+   "Variante de cette idée",
+   "≈ 0,018 €"
   ],
   "requetes": [
    {

@@ -104,8 +104,11 @@ var TMCost = {
     if (!l.length) return TMCost.DEFAUT[genre] || 0.05;
     return l.reduce(function (s, e) { return s + e.usd / (e.n || 1); }, 0) / l.length;
   },
-  format: function (usd) { var v = Number(usd) || 0; return (v < 0.1 ? v.toFixed(3) : v.toFixed(2)).replace('.', ',') + ' $'; },
-  // Petit texte « ≈ 0,05 $ » à côté d'un bouton payant. n = nombre d'unités (ex. 4 images).
+  // Point 36 (habillage 3) : prix affichés en EUROS. Les montants restent notés en dollars (prix des API) et sont convertis
+  // à l'affichage avec un taux fixe approximatif (le même que pour les vignettes de l'Atelier).
+  EUR: 0.9,
+  format: function (usd) { var v = (Number(usd) || 0) * TMCost.EUR; return (v < 0.1 ? v.toFixed(3) : v.toFixed(2)).replace('.', ',') + ' €'; },
+  // Petit texte « ≈ 0,05 € » en bas à droite d'un bouton payant. n = nombre d'unités (ex. 4 images).
   indice: function (genre, n, prixUnite) {
     var u = prixUnite != null ? prixUnite : TMCost.moyenne(genre);
     return '<span class="tm-cout" title="Estimation du coût de ce clic (ta clé API). Détail dans ⚙️ Paramètres → Dépenses d’API.">≈ ' + TMCost.format(u * (n || 1)) + '</span>';
@@ -132,7 +135,7 @@ TMCost.majBoutons = function () {
 };
 document.addEventListener('tm-depense', TMCost.majBoutons);
 // Point 9 (habillage, 19 décembre) : tout bouton qui fait payer (IA : jetons, argent) prend les couleurs de la ressource
-// « Data » (classe tm-paye, css/habillage.css). Repéré tout seul : un bouton qui contient un prix « ≈ … $ » (tm-cout).
+// « Data » (classe tm-paye, css/habillage.css). Repéré tout seul : un bouton qui contient un prix « ≈ … € » (tm-cout).
 // Le prix approximatif est aussi rappelé au survol. Affichage seulement.
 TMCost.marquerPayants = function (root) {
   (root || document).querySelectorAll('.tm-cout, .tm-cout-slot').forEach(function (el) {
@@ -145,7 +148,9 @@ TMCost.marquerPayants = function (root) {
 };
 (function () {
   var prevu = false;
-  function plus_tard() { if (prevu) return; prevu = true; (window.requestAnimationFrame || setTimeout)(function () { prevu = false; try { TMCost.marquerPayants(); } catch (e) { console.warn("[TM]", e); } }); }
+  // Point 36 (habillage 3) : marqué tout de suite (l'observateur regroupe déjà les changements) : le prix est placé dans le coin
+  // du bouton dès son affichage, sans image intermédiaire où il serait à côté du nom.
+  function plus_tard() { if (prevu) return; prevu = true; try { TMCost.marquerPayants(); } catch (e) { console.warn("[TM]", e); } prevu = false; }
   function brancher() { if (!document.body || !window.MutationObserver) return; new MutationObserver(plus_tard).observe(document.body, { childList: true, subtree: true }); plus_tard(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancher); else brancher();
 })();

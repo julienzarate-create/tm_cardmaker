@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "bandeau": "Carte importée (0,081 $).",
+  "bandeau": "Carte importée (0,073 €).",
   "etat": {
    "calques": [
     {
@@ -1416,10 +1416,10 @@
    }
   ],
   "stats": [
-   "1 analyse(s), 0,081 $ au total. Coût moyen estimé : 0,081 $ par analyse, soit 0,81 $ pour 10, 8,10 $ pour 100 et 81,00 $ pour 1 000."
+   "1 analyse(s), 0,073 € au total. Coût moyen estimé : 0,073 € par analyse, soit 0,73 € pour 10, 7,29 € pour 100 et 72,90 € pour 1 000."
   ],
   "statut": [
-   "Analyse terminée (0,081 $). Création de la carte…"
+   "Analyse terminée (0,073 €). Création de la carte…"
   ]
  }
 }

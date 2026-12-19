@@ -81,8 +81,9 @@ function mount() {
   setTab(lsGet('tm_assist_tab') === 'wri' ? 'wri' : 'bal');
   setInterval(tick, 800);
 }
-// Point 3 (habillage, 19 décembre) : largeur de la colonne Équilibrage / Écriture réglable (poignée à sa droite, comme la
-// colonne de gauche ; la poignée entre Calques et cette colonne règle la largeur des Calques). Gardée dans ce navigateur.
+// Point 3 (habillage, 19 décembre) : largeur de la colonne Équilibrage / Écriture réglable. Gardée dans ce navigateur.
+// Point 35 (habillage 3) : chaque poignée est à GAUCHE de sa colonne (Calques : entre la carte et les Calques ;
+// Équilibrage / Écriture : entre les Calques et elle) ; tirée vers la droite, la colonne rétrécit.
 var ASSIST_W = 330;
 function majColonnes() {
   var lp = $('layer-panel'), lw = lp ? parseFloat(lp.style.width) || 0 : 0, aw = parseFloat(panel.style.width) || ASSIST_W;
@@ -101,11 +102,14 @@ function largeurAssist(w) {
 function poigneeColonne(area) {
   if ($('resize-assist')) return;
   var h = document.createElement('div'); h.id = 'resize-assist'; h.className = 'resize-handle'; h.title = 'Glisse pour élargir ou rétrécir la colonne Équilibrage / Écriture';
-  area.insertBefore(h, panel.nextSibling);
+  // Point 35 (habillage 3) : la poignée est ENTRE les Calques et cette colonne (à sa gauche), comme une frontière : tirée vers
+  // la droite, la colonne Équilibrage / Écriture rétrécit ; vers la gauche, elle s'élargit. Les deux colonnes de droite sont
+  // calées sur le bord droit de l'écran (css/habillage.css), donc la poignée suit la souris.
+  area.insertBefore(h, panel);
   var w0 = Number(lsGet('tm_assist_w')); if (w0 > 0) largeurAssist(w0);
   var glisse = false;
   h.addEventListener('mousedown', function (e) { glisse = true; e.preventDefault(); h.classList.add('dragging'); });
-  document.addEventListener('mousemove', function (e) { if (glisse) lsSet('tm_assist_w', String(largeurAssist(e.clientX - panel.getBoundingClientRect().left))); });
+  document.addEventListener('mousemove', function (e) { if (glisse) lsSet('tm_assist_w', String(largeurAssist(panel.getBoundingClientRect().right - e.clientX))); });
   document.addEventListener('mouseup', function () { if (glisse) { glisse = false; h.classList.remove('dragging'); } });
 }
 var tab = 'bal';
@@ -1179,7 +1183,7 @@ var VG_QUALITE = 'low', VG_TAILLE = '1024x1024', VG_PLAFOND_EUR = 2, USD_EUR = 0
 function vignettePrix() { var p = OAI_PRICE[oaiModel()]; return p ? p.low : 0.013; }
 function vignetteCout(n) { var usd = vignettePrix() * n; return { usd: usd, eur: usd * USD_EUR }; }
 function fmtEur(v) { var x = Number(v) || 0; return (x < 0.1 ? x.toFixed(3) : x.toFixed(2)).replace('.', ',') + ' €'; }
-function fmtCoutVg(c) { return fmtUsd(c.usd) + ' (≈ ' + fmtEur(c.eur) + ')'; }
+function fmtCoutVg(c) { return fmtEur(c.eur); }   // point 36 (habillage 3) : prix en euros seulement
 // Le plafond de la clé (crédit épuisé, limite de dépense) arrête la série : inutile d'insister sur les suivantes.
 function estPlafond(e) { return !!(e && !e.trop && (e.plafond || /limite ou crédit|plus de crédit|quota|billing|hard limit|insufficient/i.test(e.message || ''))); }
 // Crée des vignettes avec la clé OpenAI, une par style, réduites à 384 px (JPEG) et gardées dans ce navigateur.

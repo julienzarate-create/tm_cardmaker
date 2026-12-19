@@ -1505,7 +1505,7 @@
    "Calcul du barème pour cette image"
   ],
   "statut": [
-   "Analyse terminée (0,081 $)."
+   "Analyse terminée (0,073 €)."
   ],
   "statut1": [
    "Clé Claude refusée : vérifie-la dans ⚙️ Paramètres → Clés API. Message d’origine : « invalid x-api-key » (code 401 x)."
