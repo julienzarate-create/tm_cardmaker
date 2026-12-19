@@ -1,0 +1,53 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "alerte": "✕\nInformation\n\nAttention : cette carte a été créée parce qu’il manquait le badge Construction, une carte verte, un coût de 10 M€, un prérequis à la série.\n\nTu viens de changer : Badges. La carte ne répond plus à ce besoin : la série ne sera pas parfaite.\n\nTu peux quand même le faire (Ctrl+Z pour revenir en arrière).\n\nOK",
+  "bande": [
+   "G01 PREMIÈRE",
+   "G02 FONDERIE"
+  ],
+  "bandeau": [
+   "À ne pas toucher",
+   "BadgesCoûtPVProductionPrérequisCouleur"
+  ],
+  "carte": {
+   "cost": 10,
+   "kind": "automated",
+   "req": "oxygen_min",
+   "tags": [
+    "building",
+    "space"
+   ]
+  },
+  "contraintes": [
+   "Contraintes :",
+   "- Type : Verte (cardType \\\"green\\\")",
+   "- Badges imposés : Construction (building), et aucun autre",
+   "- Extension : au choix (toutes les extensions sont permises)",
+   "- Coût affiché visé : 12 M€ (entre 9 et 15 M€) : ajuste la puissance des effets pour que le barème donne ce coût",
+   "- Prérequis OBLIGATOIRE, de type « Paramètre global ou NT »",
+   "- La carte ne donne pas de PV",
+   "- La carte augmente au moins une production",
+   "- Cette carte est créée pour équilibrer la série « Série générée » : la couleur, les badges, le coût, le prérequis et les PV ci-dessus sont imposés. Tout le reste (thème, titre, effets précis, texte d’ambiance, illustration) est libre et doit être original et varié.",
+   "Graine"
+  ],
+  "nbRequetes": 1,
+  "rangee": {
+   "attente": true,
+   "num": 2,
+   "plan": {
+    "badges": [
+     "building"
+    ],
+    "couleur": "vert",
+    "cout": 12,
+    "plan": true,
+    "prod": true,
+    "pv": false,
+    "req": "parametre"
+   },
+   "serie": "G",
+   "titre": "Fonderie"
+  }
+ }
+}

@@ -73,6 +73,12 @@ function applyCanvasZoom() {
   var canvasWrap = document.getElementById('canvas-main-wrap');
   // Ne pas écraser un zoom déjà positionné par restoreLayout
   var currentZoom = canvasWrap ? (parseFloat(canvasWrap.style.zoom) || 0) : 0;
+  // Point 95 (habillage 6) : zoom « Auto » actif : toute la carte visible (recalculé quand la carte finit de se dessiner).
+  if (canvasWrap && window.TMZoomAuto && TMZoomAuto.actif()) {
+    TMZoomAuto.calculer();
+    [300, 1000].forEach(function (ms) { setTimeout(function () { TMZoomAuto.calculer(); }, ms); });
+    return;
+  }
   if (canvasWrap && !currentZoom) {
     var zMax = isHoriz ? 0.72 : 1.02, zMis = canvasWrap.style.zoom = zoomAjuste(canvasWrap, zMax);
     // La carte finit de se dessiner un peu plus tard : on réajuste tant que personne n'a touché au zoom.
@@ -254,7 +260,7 @@ function initResizeHandles() {
         var h = document.getElementById("sidebar-resize-handle");
         if (h) h.style.left = (d.sidebarW - 3) + "px";
       }
-      if (d.canvasZoom) {
+      if (d.canvasZoom && !(window.TMZoomAuto && TMZoomAuto.actif())) {
         var canvasWrap = document.getElementById('canvas-main-wrap');
         if (canvasWrap) canvasWrap.style.zoom = d.canvasZoom;
         _syncZoomSlider();

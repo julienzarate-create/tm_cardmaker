@@ -69,7 +69,60 @@ function pasteLayer() {
 // ============================================================
 // ZOOM SLIDER — dans la sidebar gauche
 // ============================================================
+// Point 95 (habillage 6) : bouton « Auto » à côté du curseur : zoom idéal où TOUTE la carte est visible, sans défilement
+// de la colonne et sans être plus petite que nécessaire. Il reste actif en permanence (fenêtre, colonnes, bande de série,
+// modèle) ; toucher au curseur le coupe, un clic sur « Auto » le remet. Choix gardé dans le navigateur (tm_zoom_auto).
+// Affichage seulement : rien dans la carte ni dans le RAW. Désactivé d'office sous les tests automatiques (positions fixes).
+var TMZoomAuto = (function () {
+  var LS = 'tm_zoom_auto', enCours = false, prevu = 0;
+  function actif() {
+    var v = null; try { v = localStorage.getItem(LS); } catch (e) { v = null; }
+    if (v === null) return !navigator.webdriver;
+    return v === '1';
+  }
+  function majBouton() { var b = document.getElementById('zoom-auto'); if (b) { var on = actif(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+  function regler(on) { try { localStorage.setItem(LS, on ? '1' : '0'); } catch (e) { console.warn('[TM]', e); } majBouton(); if (on) calculer(); }
+  // Recherche du plus grand zoom (0,30 à 2,00) pour lequel la carte tient entière dans sa colonne.
+  function calculer() {
+    if (!actif() || enCours) return false;
+    var w = document.getElementById('canvas-main-wrap'), st = document.getElementById('canvas-stage') || (w && w.parentNode);
+    var ecran = document.getElementById('start-screen');
+    if (!w || !st || (ecran && ecran.style.display !== 'none')) return false;
+    enCours = true;
+    try {
+      st.scrollTop = 0;
+      var sr = st.getBoundingClientRect();
+      if (!(sr.width > 50)) return false;
+      var bas = Math.min(window.innerHeight, sr.bottom) - 8, droite = sr.right - 4;
+      var tient = function (z) { w.style.zoom = String(z); var r = w.getBoundingClientRect(); return r.height > 50 && r.bottom <= bas && r.right <= droite + 0.5; };
+      var lo = 0.3, hi = 2;
+      if (tient(hi)) lo = hi;
+      else for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; if (tient(m)) lo = m; else hi = m; }
+      var z = Math.floor(lo * 100) / 100;
+      w.style.zoom = String(z);
+      _syncZoomSlider();
+      if (window._saveLayoutFn) window._saveLayoutFn();
+      return true;
+    } catch (e) { console.warn('[TM]', e); return false; }
+    finally { enCours = false; }
+  }
+  function plusTard() { if (!actif() || prevu) return; prevu = requestAnimationFrame(function () { prevu = 0; calculer(); }); }
+  function init() {
+    var b = document.getElementById('zoom-auto');
+    if (b) { b.addEventListener('mousedown', function (e) { e.stopPropagation(); }); b.onclick = function () { regler(!actif()); }; }
+    majBouton();
+    window.addEventListener('resize', plusTard);
+    var ar = document.getElementById('canvas-area');
+    if (ar && window.ResizeObserver) { var t0 = ''; new window.ResizeObserver(function () { var k = ar.clientWidth + 'x' + ar.clientHeight; if (k !== t0) { t0 = k; plusTard(); } }).observe(ar); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  return { actif: actif, regler: regler, calculer: calculer, plusTard: plusTard };
+})();
+window.TMZoomAuto = TMZoomAuto;
+
 function applyZoomSlider(val) {
+  // Point 95 : la personne règle le zoom elle-même : le zoom « Auto » se coupe.
+  if (TMZoomAuto.actif()) TMZoomAuto.regler(false);
   var pct = parseInt(val, 10);
   document.getElementById("zoom-label").textContent = pct + "%";
   var canvasWrap = document.getElementById("canvas-main-wrap");
@@ -88,77 +141,8 @@ function _syncZoomSlider() {
   if (label)  label.textContent = pct + "%";
 }
 
-// ============================================================
-// MODE COMPARAISON — calque normal
-// ============================================================
-function openCompareMode() {
-  document.getElementById("compare-fileselection").click();
-}
-
-function loadCompareImage(input) {
-  if (!input.files || !input.files[0]) return;
-  var file = input.files[0];
-  mostRecentFile = { name: file.name };
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var img = new Image();
-    img.onload = function() {
-      // Supprimer l'ancien calque référence s'il existe
-      var layerDivs = document.getElementsByClassName("divRec");
-      for (var ri = layerDivs.length - 1; ri >= 0; ri--) {
-        var rl = aLayers[layerDivs[ri].id];
-        if (rl && rl._isReference) {
-          if (domParams.parentNode === layerDivs[ri]) layerDivs[ri].removeChild(domParams);
-          delete aLayers[layerDivs[ri].id];
-          layerDivs[ri].parentNode.removeChild(layerDivs[ri]);
-          break;
-        }
-      }
-      // Créer le calque référence comme un userFile normal
-      var iNum = userImageList.length;
-      userImageList.push(img);
-      var layer = {
-        type: "userFile", iNum: iNum,
-        x: 0, y: 0,
-        width: img.width, height: img.height,
-        alpha: 50,  // opacité 50% par défaut
-        sx: 0, sy: 0, swidth: img.width, sheight: img.height,
-        params: "allimages clipimages",
-        filename: file.name,
-        _isReference: true,
-        name: "Référence"
-      };
-      // Insérer en deuxième position (juste après Base)
-      var layerlist = document.getElementById("layerlist");
-      var baseDiv   = document.getElementById("dragdropdiv0");
-      var toAdd = document.createElement("div");
-      toAdd.id = "dragdropdiv" + ddcount;
-      toAdd.classList.add("divRec");
-      toAdd.draggable = true;
-      var cb = document.createElement("input");
-      cb.type = "checkbox"; cb.classList.add("groupcheck"); cb.classList.add("vis-hidden");
-      toAdd.appendChild(cb);
-      var childAdd = document.createElement("div");
-      childAdd.classList.add("inside");
-      childAdd.onclick = selectLayer;
-      childAdd.appendChild(createLayerThumb(layer));
-      childAdd.appendChild(createTextbox("Référence"));
-      childAdd.appendChild(createLockIcon(layer));
-      childAdd.appendChild(deleteButton());
-      toAdd.appendChild(childAdd);
-      aLayers[toAdd.id] = layer;
-      ddcount++;
-      // Insérer en DERNIÈRE position (tout en bas)
-      layerlist.appendChild(toAdd);
-      sortable(layerlist, function() {});
-      drawProject();
-      saveToHistory();
-      input.value = "";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+// Point 91 (habillage 6) : « Comparer avec… » (image posée à 50 % d'opacité sur la carte) est retiré du site : bouton
+// et code. Le calque « Référence » de l'import (_isReference) n'en dépend pas et reste.
 
 // ============================================================
 // INIT SETTINGS AU DÉMARRAGE

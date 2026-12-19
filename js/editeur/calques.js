@@ -194,7 +194,7 @@ function showStart(vue) {
   if (window.TMAccueilAnime) TMAccueilAnime.vue(vue === "types" ? "types" : "menu");
   var ie = document.getElementById("imp-ecarts"); if (ie) ie.remove();   // écarts de texte de la carte importée précédente
 }
-function hideStart() { document.getElementById("start-screen").style.display = "none"; }
+function hideStart() { document.getElementById("start-screen").style.display = "none"; if (window.TMZoomAuto) TMZoomAuto.plusTard(); }   // point 95 : zoom « Auto »
 
 function startTemplate(name) {
   hideStart();

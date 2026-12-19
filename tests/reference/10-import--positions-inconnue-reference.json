@@ -2,8 +2,8 @@
  "erreursJs": [],
  "resultat": {
   "apres": {
-   "aCibler": 1,
-   "bandeau": "Carte importée. ❓ 1 icône inconnue entourée en rouge : clique dessus, puis « Valider : nouvelle icône » ou « Elle existe déjà ».",
+   "aCibler": 0,
+   "bandeau": "Carte importée.",
    "calques": [
     "Base | NaN,NaN 826×1126",
     "Local:illustration de la carte d’origine | 76,234 677×419 alpha 100",
@@ -19,11 +19,10 @@
     "Température | 336,720 29×96",
     "Océan | 399,719 84×97",
     "Plante | 322,840 260×62",
-    "❓ Icône inconnue : badge noir avec une étoile jaune | 524,61 123×122 alpha 100",
     "Référence : carte d’origine | 0,0 826×1126 alpha 0 verrouillé"
    ]
   },
-  "encadre": "❓ Icône inconnue\nClaude a vu : badge noir avec une étoile jaune (badges en haut à droite)\nNouvelle icône détectée. Valide-la si le site ne l’a vraiment pas ; sinon, « Elle existe déjà » puis clique sur le bon élément dans la barre de gauche : il la remplacera ici, et rien n’est ajouté à la liste.\nValider : nouvelle icôneElle existe déjà💾 Télécharger l’icône🆕 Toutes les icônes à ajouter",
+  "encadre": null,
   "etat": {
    "calques": [
     {
@@ -264,7 +263,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 29,
-      "x": 337,
+      "x": 336,
       "y": 720
      },
      "id": "dragdropdiv10",
@@ -298,7 +297,7 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 84,
-      "x": 400,
+      "x": 399,
       "y": 719
      },
      "id": "dragdropdiv11",
@@ -344,7 +343,7 @@
       "alpha": 0,
       "filename": "Référence : carte d’origine",
       "height": 1126,
-      "iNum": 2,
+      "iNum": 1,
       "locked": true,
       "name": "Référence",
       "params": "allimages clipimages",
@@ -357,13 +356,20 @@
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv14",
      "nom": "Référence : carte d’origine"
     },
     {
      "calque": {
       "_appliedPreset": "Second Tag",
+      "_ar": 1,
       "_auto": false,
+      "_sm": {
+       "g": "",
+       "n": 1,
+       "o": 1797000000035004,
+       "row": "pos"
+      },
       "_tagSrc": true,
       "element": "tags/space",
       "height": 110,
@@ -376,7 +382,7 @@
       "x": 531,
       "y": 67
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv15",
      "nom": "Espace"
     }
    ],
@@ -526,14 +532,12 @@
    }
   },
   "journal": [
-   "import | Comète | carte",
-   "inconnue | badge noir avec une étoile jaune | image",
-   "correction | badge noir avec une étoile jaune | Espace | tags/space",
+   "import | Comète",
    "action | carte d’origine",
    "action | carte d’origine"
   ],
   "journalHtml": {
-   "decision": true,
+   "decision": false,
    "donnees": true,
    "titre": true
   },

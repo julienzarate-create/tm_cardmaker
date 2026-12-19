@@ -166,7 +166,12 @@ var TMDialogue = (function () {
       var o = document.createElement('div'); o.className = 'overlay tm-dialogue';
       var h = '<div class="modal" style="width:min(480px,94vw)"><h3>' + esc(titre) + '</h3><p style="white-space:pre-line">' + esc(texte) + '</p>' +
         (champ ? '<input type="text" class="tm-dlg-champ" autocomplete="off" spellcheck="false">' : '') + '<div class="mact">';
-      boutons.forEach(function (b, i) { h += '<button type="button" class="btn ' + (b.principal ? 'btn-p' : 'btn-g') + '" data-i="' + i + '">' + esc(b.texte) + '</button>'; });
+      // Point 82 (habillage 6) : bouton payant = prix « ≈ … € » en bas à droite du bouton (orange : tm-paye). Point 89 : bouton
+      // qui supprime = rouge (tm-danger).
+      boutons.forEach(function (b, i) {
+        var prix = b.prix != null && window.TMCost ? TMCost.indice('autre', 1, b.prix) : '';
+        h += '<button type="button" class="btn ' + (b.principal ? 'btn-p' : 'btn-g') + (b.danger ? ' tm-danger' : '') + (prix ? ' tm-paye' : '') + '" data-i="' + i + '">' + esc(b.texte) + prix + '</button>';
+      });
       o.innerHTML = h + '</div></div>';
       var fini = false;
       function fin(v) { if (fini) return; fini = true; o.remove(); ok(v); }
@@ -186,7 +191,13 @@ var TMDialogue = (function () {
   }
   return {
     alerte: function (texte, titre) { return fenetre(titre || 'Information', texte, null, [{ texte: 'OK', principal: true, valeur: true }]); },
-    confirmer: function (texte, o) { o = o || {}; return fenetre(o.titre || 'Confirmation', texte, null, [{ texte: o.oui || 'Continuer', principal: true, valeur: true }, { texte: o.non || 'Annuler', valeur: false }]); },
+    // o.prix (en $, converti en €) : bouton payant ; o.danger : bouton rouge. Un bouton « Supprimer… », « Effacer… »,
+    // « Oublier… » ou « Retirer… » est rouge tout seul (point 89).
+    confirmer: function (texte, o) {
+      o = o || {};
+      var oui = o.oui || 'Continuer', danger = o.danger || /^(Supprimer|Effacer|Oublier|Retirer|Vider)\b/i.test(oui);
+      return fenetre(o.titre || 'Confirmation', texte, null, [{ texte: oui, principal: true, valeur: true, prix: o.prix, danger: danger }, { texte: o.non || 'Annuler', valeur: false }]);
+    },
     demander: function (texte, valeur, titre) { return fenetre(titre || 'À remplir', texte, { valeur: valeur }, [{ texte: 'Valider', principal: true, valeur: 'champ' }, { texte: 'Annuler', valeur: null }]); }
   };
 })();

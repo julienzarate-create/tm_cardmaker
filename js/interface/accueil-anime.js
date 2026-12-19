@@ -227,9 +227,11 @@
   }
   quandPret();
 
-  // ---------- Point 80 : arrivée (~2,6 s), seulement à la première visite ----------
+  // ---------- Point 80 : arrivée (~2,6 s) ----------
+  // Point 88 (habillage 6) : l'arrivée rejoue à CHAQUE chargement de la page (F5 compris) ; la règle « première visite
+  // seulement » du point 80 est annulée. La clé tm_accueil_vu n'est plus lue (elle reste écrite, sans effet).
   var LS_VU = 'tm_accueil_vu', DUREE = 2700, fini = true, minuteur = null;
-  function premiereVisite() { try { return !localStorage.getItem(LS_VU); } catch (e) { return false; } }
+  function premiereVisite() { return true; }
   function finir() {
     if (fini) return; fini = true;
     clearTimeout(minuteur);

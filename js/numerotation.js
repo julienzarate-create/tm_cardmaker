@@ -179,6 +179,20 @@
     carte.serie = ''; carte.num = null; carte.auto = false; carte.enregistre = false;
     redessiner();
   }
+  // Points 92 et 113 (habillage 6) : prochain numéro d'une série = dernier numéro + 1 (après une suppression ou une
+  // renumérotation). force = true : peut aussi descendre (renumérotation) ; sinon, seulement quand la carte supprimée était la dernière.
+  // Point 109 (habillage 6) : une carte ajoutée en arrière-plan (générée) porte le numéro n : la prochaine carte prend au moins n + 1.
+  function auMoins(serie, n) {
+    var s = nettoieSerie(serie), c = lireCompteurs();
+    if (!s || !(n >= 1)) return;
+    if (!(c.prochain[s] > n)) { c.prochain[s] = n + 1; ecrireCompteurs(c); }
+  }
+  function fixerProchain(serie, n, force) {
+    var s = nettoieSerie(serie), c = lireCompteurs();
+    if (!s || !(n >= 1)) return;
+    c.prochain[s] = force ? n : Math.min(c.prochain[s] || n, Math.max(n, 1));
+    ecrireCompteurs(c);
+  }
   function changeNumero(v) {
     var n = parseInt(String(v).replace(/\D/g, ''), 10);
     carte.num = isFinite(n) ? n : null; carte.auto = false;
@@ -195,7 +209,6 @@
       '<div class="num-export"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)">Export RAW</a><span class="num-nom" id="nom-export-raw"></span></div>' +
       '<div class="num-export" id="ligne-export-deux" style="display:none"><a href="#" class="sb-item" id="btn-export-deux" title="Écrit l’image et le RAW dans le dossier choisi">Enregistrer les deux</a><span class="num-nom" id="nom-export-deux"></span></div>' +
       '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW"><img class="tm-ico tm-picto" src="icones_interface/dossier.svg" alt="">Choisir le dossier d’arrivée</a>' +
-      '<a href="#" class="sb-item mc-open" title="Toutes tes cartes, gardées dans ce navigateur"><img class="tm-ico tm-picto" src="icones_interface/mes-cartes.svg" alt="">Mes cartes</a>' +
       '<a href="#" class="sb-item" id="btn-dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire"><img class="tm-ico tm-picto" src="icones_interface/dupliquer.svg" alt="">Dupliquer pour la carte suivante</a></div>';
     sf.insertBefore(d, sf.firstChild);
     var s = $('num-serie'), n = $('num-numero');
@@ -384,7 +397,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.TMNum = { nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
-    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie,
+    nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero, quitterSerie: quitterSerie, choisirSerie: choisirSerie, fixerProchain: fixerProchain, auMoins: auMoins,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
     activerOption: activerOption, majChamps: majChamps };
 })();

@@ -85,6 +85,8 @@ function buildSystemPrompt() {
     '- "artPrompt" : un prompt en anglais pour l’illustration (point 193) : UNE scène précise qui montre l’effet principal de la carte et colle au titre, plan large, sujet principal au centre (environ 70 % de l’image), bords occupés seulement par le décor, fond plein (paysage martien, ciel, intérieur de station…), jamais de texte ni de logo, style science-fiction réaliste de Terraforming Mars.',
     '- Mets un coût cohérent avec le barème (le site le recalculera de toute façon) et le même coût dans fiche.cost et balance.cost (null pour un Prélude).',
     '- Respecte strictement les contraintes données (type, badges, coût maximum, extension, description).',
+    // Point 109 (habillage 6) : règle copyright et personnes réelles.
+    '- Personnes réelles (thème « personnages politiques », scientifiques…) : leur NOM et des effets inspirés de leur rôle sont permis, avec respect (pas d’insulte ni de diffamation). L’illustration ("artPrompt") ne reproduit JAMAIS un visage ni une ressemblance : scène symbolique, silhouette de dos ou lointaine, objets, lieux, foule anonyme. Jamais de personnage de fiction protégé (héros de film, de BD, de jeu, mascotte) : invente un personnage original.',
     '',
     'FIDÉLITÉ TOTALE À LA DESCRIPTION DE L’AUTEUR (points 52 et 54)',
     '- TOUS les éléments décrits par l’auteur se retrouvent sur la carte, sans exception : rien n’est abandonné, simplifié ni remplacé en silence.',
@@ -101,8 +103,14 @@ function buildSystemPrompt() {
     window.TMBalance.buildSystemPrompt()
   ].join('\n');
 }
-function constraintsText() {
-  var t = $('gen-type').value, t1 = $('gen-tag1').value, t2 = $('gen-tag2').value, mx = $('gen-maxcost').value, ex = $('gen-exp').value, th = ($('gen-theme').value || '').trim();
+// Point 109 (habillage 6) : les contraintes viennent de l'écran « Générateur de cartes » (o absent) ou d'un objet donné par
+// la génération de série (TMSerieGen) : { type, tag1, tag2, maxCost, exp, theme, besoins: [lignes imposées], deja: [titres] }.
+function lireChamps() {
+  return { type: $('gen-type').value, tag1: $('gen-tag1').value, tag2: $('gen-tag2').value, maxCost: $('gen-maxcost').value, exp: $('gen-exp').value, theme: ($('gen-theme').value || '').trim() };
+}
+function constraintsText(o) {
+  o = o || lireChamps();
+  var t = o.type || '', t1 = o.tag1 || '', t2 = o.tag2 || '', mx = o.maxCost === undefined || o.maxCost === null ? '' : String(o.maxCost), ex = o.exp || '', th = String(o.theme || '').trim();
   var lines = ['Invente une nouvelle carte.'];
   if (th) lines.push('Description de la carte voulue (à suivre de près) : ' + th);
   lines.push('Contraintes :');
@@ -113,19 +121,38 @@ function constraintsText() {
   else lines.push('- Badges : au choix');
   if (mx !== '') lines.push('- Coût maximum : ' + Number(mx) + ' M€ (ne le dépasse pas)');
   lines.push('- Extension : ' + (ex || 'au choix (toutes les extensions sont permises)'));
+  (o.besoins || []).forEach(function (b) { lines.push('- ' + b); });
   if (!th) lines.push('- Piste d’inspiration tirée au hasard (libre de t’en écarter) : ' + SPARKS[Math.floor(Math.random() * SPARKS.length)]);
-  var prev = hist().slice(0, 25).map(function (c) { return c.fiche && c.fiche.title && c.fiche.title.fr; }).filter(Boolean);
+  var prev = (o.deja || []).concat(hist().slice(0, 25).map(function (c) { return c.fiche && c.fiche.title && c.fiche.title.fr; })).filter(Boolean).slice(0, 60);
   if (prev.length) lines.push('Cartes déjà générées, à ne pas refaire : ' + prev.join(' ; '));
   lines.push('Graine de variété : ' + Math.floor(Math.random() * 1e6));
   return lines.join('\n');
 }
-function userContent(useSchema) {
+function userContent(useSchema, o) {
   var content = [];
-  content.push({ type: 'text', text: constraintsText() + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) });
+  content.push({ type: 'text', text: constraintsText(o) + (useSchema ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(buildSchema())) });
   return content;
 }
-function callClaude(key, model, signal) {
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 16000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema, content: userContent });
+function callClaude(key, model, signal, o) {
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 16000, effort: 'medium', signal: signal, system: buildSystemPrompt, schema: buildSchema,
+    content: o ? function (useSchema) { return userContent(useSchema, o); } : userContent });
+}
+// Point 109 (habillage 6) : une carte inventée sans passer par l'écran (génération de série en arrière-plan).
+// Clé et modèle = ceux retenus par le site. Renvoie { item, cout } ; l'item n'entre pas dans l'historique du générateur.
+function genererFiche(o, signal) {
+  var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import absent.'));
+  var key = (lsGet(sh.lsKey) || '').trim();
+  if (!key) return Promise.reject(new Error('Ajoute ta clé API Anthropic (⚙️ Paramètres → Clés API).'));
+  var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+  return callClaude(key, model, signal, o || {}).then(function (r) {
+    if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
+    var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost); if (window.TMCost) TMCost.noter('generateur', cost);
+    if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de générer cette carte.');
+    var text = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    var out;
+    try { out = sh.extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (r.data.stop_reason || 'inconnue') + ').'); }
+    return { item: makeItem(out), cout: cost };
+  });
 }
 
 // ---------- Coût fixé par le barème ----------
@@ -188,12 +215,15 @@ function generate() {
 }
 // Construit la carte générée dans l'éditeur : série choisie, textes complets (effets inédits), prérequis en texte libre,
 // repère « Générée » dans Mes cartes, puis message des replis en texte et questions de clarté (points 52 à 54).
-function construire(item, serie, over) {
+// opts (point 109, habillage 6) : { sansImage: true, silence: true } pour une carte de série générée en arrière-plan
+// (son illustration est déjà dessinée ; pas de message ni de fenêtre de questions).
+function construire(item, serie, over, opts) {
+  opts = opts || {};
   closeGen();
-  if (window.TMNum && TMNum.choisirSerie) TMNum.choisirSerie(serie);
+  if (window.TMNum && TMNum.choisirSerie && serie !== null) TMNum.choisirSerie(serie);
   var fiche = JSON.parse(JSON.stringify(item.fiche)), cl = item.clarte || null;
   if (cl && cl.prerequisTexte) fiche.requirement = null;
-  return window.TMGenBuild.create(fiche).then(function () {
+  return window.TMGenBuild.create(fiche, { sansImage: !!opts.sansImage, sansEnregistrer: !!opts.sansEnregistrer }).then(function () {
     var E = window.TMErgo;
     if (cl && E) {
       try {
@@ -206,6 +236,7 @@ function construire(item, serie, over) {
       } catch (e) { console.warn('[TM]', e); }
     }
     if (window.TMCartes && TMCartes.marquer) TMCartes.marquer({ genere: true });
+    if (opts.silence) return;
     var replis = cl ? (cl.replis || []).filter(Boolean) : [], q = cl ? (cl.questions || []).filter(function (x) { return x && x.question; }) : [];
     if (replis.length || over) {
       var msg = (replis.length ? 'Fait en texte (le site n’a pas d’icône pour ça) :\n• ' + replis.join('\n• ') : '') + (over ? (replis.length ? '\n\n' : '') + 'Le coût calculé dépasse ton coût maximum.' : '');
@@ -343,5 +374,5 @@ function dictate(btn) {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-window.TMGenerator = { makeItem: makeItem, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt, constraintsText: constraintsText, open: openGen };
+window.TMGenerator = { makeItem: makeItem, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt, constraintsText: constraintsText, open: openGen, genererFiche: genererFiche, construire: construire, TAG_FR: TAG_FR, TYPE_FR: TYPE_FR };
 })();

@@ -353,9 +353,11 @@ function effectTextLayers() {
 }
 function idOfLayer(l) { for (var k in aLayers) if (aLayers[k] === l) return k; return null; }
 function wantImage() { var v = lsGet(LS_IMG); return v === null || v === undefined || v === '' ? true : v === '1'; }
-function create(fiche) {
+function create(fiche, opts) {
+  opts = opts || {};
   // La carte en cours n'est plus perdue : elle reste dans « 🗂️ Mes cartes » (plus de question).
-  if (window.TMCartes) TMCartes.enregistrer();
+  // Point 109 (habillage 6) : une carte de série générée en arrière-plan est construite par TMSeries (déjà enregistrée).
+  if (window.TMCartes && !opts.sansEnregistrer) TMCartes.enregistrer();
   var fontsReady = (document.fonts && document.fonts.load)
     ? Promise.all(['40px Prototype', 'italic bold 26px Pagella', '27px Pagella'].map(function (f) { return document.fonts.load(f).catch(function () {}); }))
     : Promise.resolve();
@@ -365,7 +367,7 @@ function create(fiche) {
     try { report = window.TMJournal ? TMJournal.silence(function () { return build(fiche); }) : build(fiche); } catch (err) { console.error(err); report = ['Erreur inattendue : ' + (err && err.message || err)]; }
     if (report.length && typeof toast === 'function') toast('Carte générée. ' + report.join(' · '));
     // Point 194 : une illustration générée et posée tout de suite (case cochée par défaut).
-    if (wantImage() && window.TMAssist && TMAssist.hasImageKey && TMAssist.hasImageKey()) { try { TMAssist.autoImage(); } catch (e) { console.warn(e); } }
+    if (!opts.sansImage && wantImage() && window.TMAssist && TMAssist.hasImageKey && TMAssist.hasImageKey()) { try { TMAssist.autoImage(); } catch (e) { console.warn(e); } }
     return report;
   });
 }
