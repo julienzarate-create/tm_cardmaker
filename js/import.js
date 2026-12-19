@@ -63,7 +63,7 @@ function frFix(t) {
 }
 var NAME_INDEX = {};
 Object.keys(DATA.names).forEach(function (k) { NAME_INDEX[norm(k)] = DATA.names[k]; });
-function fmtUsd(v) { return TMCost.format(v); }   // audit C3 : toujours avec une virgule (0,020 $)
+function fmtUsd(v) { return TMCost.format(v); }   // audit C3 : toujours avec une virgule ; point 36 (habillage 3) : en euros (0,018 €)
 
 // ---------- Schéma de la fiche de contenu (commun avec le générateur) ----------
 function nullable(s) { return { anyOf: [s, { type: 'null' }] }; }

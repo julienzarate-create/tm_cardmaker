@@ -66,6 +66,8 @@
   function status(m, err) { var e = $('atl-status'); if (e) { e.textContent = m || ''; e.className = 'atl-status' + (err ? ' err' : ST.busy ? ' busy' : ''); } }
   function prix(n) { var a = A(), p = a.priceOne(); return p != null ? '≈ ' + a.fmtUsd(p * n) : ''; }
   function prixIdees() { var v = window.TMCost ? TMCost.moyenne('idees') : 0; return v > 0 ? '≈ ' + A().fmtUsd(v) : ''; }
+  // Point 36 (habillage 3) : dans un bouton payant, le prix va en petit dans le coin en bas à droite (classe tm-cout).
+  function pb(t) { return t ? '<span class="tm-cout">' + esc(t) + '</span>' : ''; }
 
   // ---------- Fenêtre ----------
   function bati() {
@@ -274,9 +276,9 @@
     if (logo()) { T.innerHTML = ''; return; }
     var b = ST.busy;
     T.innerHTML = '<span class="atl-prev" style="margin:0">Variation :</span>' + VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.vari === o[0] ? ' on' : '') + '" data-vari="' + o[0] + '" title="' + (o[0] === 'forte' ? 'Même idée et même style, composition nouvelle' : 'Mêmes sujet et composition, petits détails changés') + '">' + esc(o[1]) + '</button>'; }).join('') +
-      '<button type="button" class="btn btn-g tm-paye" id="atl-var"' + (b ? ' disabled' : '') + ' title="Nouvelle version de l’image affichée au centre (elle reste dans la bande du bas)">Générer la variation ' + esc(prix(ST.nb)) + '</button>' +
+      '<button type="button" class="btn btn-g tm-paye" id="atl-var"' + (b ? ' disabled' : '') + ' title="Nouvelle version de l’image affichée au centre (elle reste dans la bande du bas)">Générer la variation ' + pb(prix(ST.nb)) + '</button>' +
       // Point 270 : même style graphique, image complètement différente (autre sujet, autre scène).
-      '<button type="button" class="btn btn-g tm-paye" id="atl-videe"' + (b ? ' disabled' : '') + ' title="Garde seulement le style graphique de l’image affichée au centre et dessine une image complètement différente (autre sujet, autre scène), toujours sur le thème de la carte. Marche aussi avec une image importée (📎 en bas).">Variante de cette idée ' + esc(prix(1)) + '</button>';
+      '<button type="button" class="btn btn-g tm-paye" id="atl-videe"' + (b ? ' disabled' : '') + ' title="Garde seulement le style graphique de l’image affichée au centre et dessine une image complètement différente (autre sujet, autre scène), toujours sur le thème de la carte. Marche aussi avec une image importée (📎 en bas).">Variante de cette idée ' + pb(prix(1)) + '</button>';
     T.querySelectorAll('[data-vari]').forEach(function (x) { x.onclick = function () { ST.vari = x.getAttribute('data-vari'); rendreHaut(); }; });
     $('atl-var').onclick = function () { varier(ST.nb); };
     $('atl-videe').onclick = function () { varianteIdee(); };
@@ -291,7 +293,7 @@
     h += '<div class="atl-step"><h4>1. Ce que tu veux voir</h4>' +
       '<div class="atl-mic"><textarea id="atl-own" class="as-grand" rows="4" placeholder="Écris ou dicte ce que tu veux voir, ex. « une serre géante sous un dôme, au coucher du soleil ». Pour modifier l’image affichée, utilise le champ sous l’image.">' + esc(ST.own) + '</textarea>' + micHtml('atl-own') + '</div>';
     ST.msgs.forEach(function (m, i) { h += '<button type="button" class="atl-chip atl-msg' + (ST.msg === i ? ' on' : '') + '" data-msg="' + i + '" title="Mettre cette idée dans le message">💡 ' + esc(m.fr) + '</button>'; });
-    h += '<button type="button" class="atl-mini tm-paye" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + esc(prixIdees()) + '</button></div>';
+    h += '<button type="button" class="atl-mini tm-paye" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + pb(prixIdees()) + '</button></div>';
     h += '<div class="atl-step"><h4>2. Générer</h4><div class="atl-row"><span>Images par style :</span>' + NB.map(function (n) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
       '<button type="button" class="atl-btn gros tm-paye" id="atl-go"' + (b ? ' disabled' : '') + '></button><div class="atl-prev" id="atl-go-aide"></div></div>';
     // Point 264 : trois « Surprends-moi ».
@@ -341,7 +343,7 @@
     var k = lots(ST.nb).length, l = stylesCoches();
     // Point 268 : pendant le travail, le bouton montre une pastille qui tourne.
     if (ST.busy) g.innerHTML = '<span class="atl-spin mini"></span>' + (ST.attente > 1 ? ST.attente + ' images en cours…' : 'Génération en cours…');
-    else g.textContent = 'Générer ' + (k > 1 ? k + ' images' : '1 image') + (l.length > 1 && !ST.s.mix ? ' (' + (ST.nb > 1 ? ST.nb + ' par style' : 'une par style') + (ST.s.libre ? ', une idée par image' : '') + ')' : '') + ' ' + prix(k);
+    else g.innerHTML = esc('Générer ' + (k > 1 ? k + ' images' : '1 image') + (l.length > 1 && !ST.s.mix ? ' (' + (ST.nb > 1 ? ST.nb + ' par style' : 'une par style') + (ST.s.libre ? ', une idée par image' : '') + ')' : '')) + ' ' + pb(prix(k));
     g.disabled = ST.busy || attendRecoche();
     var aide = [];
     if (attendRecoche()) { var e0 = $('atl-go-aide'); if (e0) e0.textContent = 'Images générées : les vignettes ont été décochées. Coche un ou plusieurs styles (ou change le message) pour générer à nouveau.'; return; }
@@ -371,14 +373,14 @@
       var c = cad(ST.cur);
       h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm"' + (b ? ' disabled' : '') + ' title="Dézoomer">−</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
         '<button type="button" class="atl-mini" id="atl-zp"' + (b ? ' disabled' : '') + ' title="Zoomer">+</button><button type="button" class="atl-mini" id="atl-z0"' + (b ? ' disabled' : '') + ' title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
-        '<button type="button" class="atl-mini atl-fill tm-paye" id="atl-fill"' + (b ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans la bande du bas)">Remplir les zones vides ' + esc(prix(1)) + '</button></div>' +
+        '<button type="button" class="atl-mini atl-fill tm-paye" id="atl-fill"' + (b ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans la bande du bas)">Remplir les zones vides ' + pb(prix(1)) + '</button></div>' +
         // Point 148 : qualité d'impression de l'image cadrée et agrandissement par IA (dans le navigateur, gratuit).
         '<div class="atl-tools">' +
         '<button type="button" class="atl-mini atl-up" id="atl-up"' + (b ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans la bande du bas.">Améliorer la résolution (400 dpi)</button>' +
         // Point 20 (habillage) : « Redessiner la partie visible » : OpenAI recrée la partie cadrée en haute définition.
         '<span class="atl-fid" title="Subtile : la même image, seulement plus nette et plus détaillée. Forte : l’IA peut réinterpréter les petits détails et les textures.">Fidélité :' +
         VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.fid === o[0] ? ' on' : '') + '" data-fid="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</span>' +
-        '<button type="button" class="atl-mini tm-paye" id="atl-hd"' + (b ? ' disabled' : '') + ' title="OpenAI redessine la partie de l’image visible dans le cadre, en haute définition (détails recréés, pas seulement agrandis). Le résultat arrive dans la bande du bas, avec un curseur avant / après ; l’originale reste.">Redessiner la partie visible ' + esc(prix(1)) + '</button>' +
+        '<button type="button" class="atl-mini tm-paye" id="atl-hd"' + (b ? ' disabled' : '') + ' title="OpenAI redessine la partie de l’image visible dans le cadre, en haute définition (détails recréés, pas seulement agrandis). Le résultat arrive dans la bande du bas, avec un curseur avant / après ; l’originale reste.">Redessiner la partie visible ' + pb(prix(1)) + '</button>' +
         (ST.cur.agr || ST.cur.av ? '<button type="button" class="atl-chip' + (ST.cmp ? ' on' : '') + '" id="atl-cmp" title="Curseur avant / après sur l’image">↔ Avant / après</button>' +
           (ST.cmp ? '<input type="range" id="atl-split" min="0" max="100" value="' + ST.split + '" title="Glisse : à gauche l’originale, à droite l’agrandie">' : '') +
           '<button type="button" class="atl-mini" id="atl-orig" title="Revenir à l’image d’origine (elle est dans la bande du bas)">↩ Originale</button>' : '') + '</div>';
@@ -502,36 +504,46 @@
     var cv = $('atl-canvas'), it = ST.cur; if (!cv || !it) return;
     var tpl = window.TMErgo ? TMErgo.templateName() : '', W = !logo() && A().artFrameRect ? A().artFrameRect() : null, fr = window.aLayers && aLayers.dragdropdiv0;
     var avecCadre = !logo() && ST.vue === 'carte' && W && fr, corp = /^corporation/.test(tpl);
-    Promise.all([charger(it.url), avecCadre ? charger('templates/' + tpl + '.png').catch(function () { return /^(corporation|prelude)./.test(tpl) ? charger('templates/' + (corp ? 'corporation' : 'prelude') + '.png') : null; }).catch(function () { return null; }) : Promise.resolve(null)]).then(function (r) {
+    // Point 38 (habillage 3) : le cadre affiché est EXACTEMENT celui de la carte du plan de travail (même image de modèle,
+    // même hauteur d'image réglée à la main, mêmes proportions) ; le fichier du modèle ne sert qu'en secours.
+    var bl = avecCadre && typeof blockList !== 'undefined' && blockList[fr.iNum], cadreCarte = bl && bl.obj && bl.obj.complete && bl.obj.naturalWidth ? bl.obj : null;
+    Promise.all([charger(it.url), avecCadre ? (cadreCarte ? Promise.resolve(cadreCarte) : charger('templates/' + tpl + '.png')).catch(function () { return /^(corporation|prelude)./.test(tpl) ? charger('templates/' + (corp ? 'corporation' : 'prelude') + '.png') : null; }).catch(function () { return null; }) : Promise.resolve(null)]).then(function (r) {
       if (ST.cur !== it || !$('atl-canvas')) return;
       var im = r[0], cadre = r[1], x = cv.getContext('2d');
       if (avecCadre && cadre) {
         // Comme sur la carte : l'image cadrée (point 142.1), le cadre par-dessus ; les zones vides montrent le damier (point 255).
-        var H = fr.height, top = Math.max(0, W.y - 120), bot = Math.min(H, W.y + W.h + 160);
-        if (cv.width !== fr.width || cv.height !== bot - top) { cv.width = fr.width; cv.height = bot - top; }
+        // Point 37 (habillage 3) : aperçu recadré SERRÉ sur la fenêtre d'illustration (cadre vert), avec une petite marge :
+        // la zone grise du texte n'est plus montrée, l'image est plus grande. (ox, oy) = coin du recadrage, en pixels de carte.
+        var H = fr.height, mg = Math.round(Math.max(W.w, W.h) * 0.06), fx0 = fr.x || 0, fy0 = fr.y || 0;
+        var ox = Math.max(fx0, W.x - mg), oy = Math.max(fy0, W.y - mg), cw = Math.round(Math.min(fx0 + fr.width, W.x + W.w + mg) - ox), ch = Math.round(Math.min(fy0 + H, W.y + W.h + mg) - oy);
+        if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+        tailleApercu(cv);
         x.clearRect(0, 0, cv.width, cv.height);
         var R = A().cadRect(im.naturalWidth, im.naturalHeight, cad(it), W);
         // Point 255 : partie de l'image visible dans la fenêtre d'illustration = seule zone où la souris zoome et déplace.
         var ax = Math.max(R.x, W.x), ay = Math.max(R.y, W.y), aw = Math.min(R.x + R.w, W.x + W.w) - ax, ah = Math.min(R.y + R.h, W.y + W.h) - ay;
-        cv._actif = aw > 0 && ah > 0 ? { x: ax, y: ay - top, w: aw, h: ah } : null;
+        cv._actif = aw > 0 && ah > 0 ? { x: ax - ox, y: ay - oy, w: aw, h: ah } : null;
         var fl = filtreDe(it); if (fl) x.filter = fl;
-        x.drawImage(im, R.x, R.y - top, R.w, R.h);
+        x.drawImage(im, R.x - ox, R.y - oy, R.w, R.h);
         x.filter = 'none';
-        majDpi(it, im, R, cv, W.x + 10, W.y - top + 10);
+        majDpi(it, im, R, cv, W.x - ox + 10, W.y - oy + 10);
         // Point 148 : avant / après : à gauche du curseur, l'image d'origine à la même place.
         var o0 = (it.agr || it.av) && ST.cmp ? byId((it.agr || it.av).src) : null, im0 = o0 && _cache[o0.url];
         if (im0) {
-          var g = it.agr, sx = W.x + W.w * ST.split / 100;
+          var g = it.agr, sx = W.x - ox + W.w * ST.split / 100;
           x.save(); x.beginPath(); x.rect(0, 0, sx, cv.height); x.clip();
           x.clearRect(0, 0, sx, cv.height);
-          if (g) { var k0 = R.w / g.cw; x.drawImage(im0, R.x - g.cx * k0, R.y - top - g.cy * k0, im0.naturalWidth * k0, im0.naturalHeight * k0); }
-          else { var R0 = A().cadRect(im0.naturalWidth, im0.naturalHeight, cad(o0), W); var f0 = filtreDe(o0); if (f0) x.filter = f0; x.drawImage(im0, R0.x, R0.y - top, R0.w, R0.h); x.filter = 'none'; }
+          if (g) { var k0 = R.w / g.cw; x.drawImage(im0, R.x - ox - g.cx * k0, R.y - oy - g.cy * k0, im0.naturalWidth * k0, im0.naturalHeight * k0); }
+          else { var R0 = A().cadRect(im0.naturalWidth, im0.naturalHeight, cad(o0), W); var f0 = filtreDe(o0); if (f0) x.filter = f0; x.drawImage(im0, R0.x - ox, R0.y - oy, R0.w, R0.h); x.filter = 'none'; }
           x.restore();
           x.save(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx, cv.height); x.stroke();
           x.font = 'bold 22px Roboto, sans-serif'; x.fillStyle = '#fff'; x.shadowColor = '#000'; x.shadowBlur = 4;
-          x.textAlign = 'right'; x.fillText('AVANT', sx - 10, W.y - top + 30); x.textAlign = 'left'; x.fillText('APRÈS (IA)', sx + 10, W.y - top + 30); x.restore();
+          x.textAlign = 'right'; x.fillText('AVANT', sx - 10, W.y - oy + 30); x.textAlign = 'left'; x.fillText('APRÈS (IA)', sx + 10, W.y - oy + 30); x.restore();
         } else if (o0) charger(o0.url).then(function () { dessiner(); });
-        x.save(); if (corp) x.globalAlpha = 0.7; x.drawImage(cadre, 0, -top, fr.width, H); x.restore();
+        // Le cadre comme sur la carte : modèle redessiné en tranches si la hauteur de l'image a été réglée (point 284).
+        x.save(); if (corp) x.globalAlpha = 0.7; x.translate(-ox, -oy);
+        if (!(cadre === cadreCarte && window.TMErgo && TMErgo.drawTemplate && TMErgo.drawTemplate(x, fr, cadre))) x.drawImage(cadre, fx0, fy0, fr.width, H);
+        x.restore();
       } else if (logo()) {
         cv.width = im.naturalWidth; cv.height = im.naturalHeight; x.drawImage(im, 0, 0);
       } else {
@@ -550,6 +562,14 @@
         }
       }
     }).catch(function () { status('Image illisible.', true); });
+  }
+  // Point 37 (habillage 3) : l'aperçu « Dans la carte » prend toute la place libre du centre (largeur de la colonne, hauteur
+  // limitée comme avant), même s'il faut l'agrandir à l'écran ; ses proportions ne changent jamais.
+  function tailleApercu(cv) {
+    var mid = cv.closest('.atl-mid'); if (!mid || !cv.width || !cv.height) return;
+    var lw = mid.clientWidth - 4, lh = Math.max(160, window.innerHeight * 0.94 - 318);
+    var w = Math.floor(Math.min(lw, lh * cv.width / cv.height));
+    if (w > 0) { cv.style.width = w + 'px'; cv.style.height = Math.floor(w * cv.height / cv.width) + 'px'; cv.style.maxHeight = 'none'; }
   }
   // ---------- Point 148 : dpi de l'image cadrée et agrandissement par IA ----------
   var DPI_CIBLE = 400;
@@ -723,7 +743,7 @@
     var lib = q === 'retouche' ? 'Retoucher ce logo' + s : n > 1 ? 'Générer ' + n + ' logos (univers différents)' : 'Générer 1 logo';
     var aide = q === 'retouche' ? k + ' demande' + (k > 1 ? 's' : '') + ' : le logo affiché est retouché (l’ancienne version reste dans l’historique).' : 'Rien n’est coché à droite : nouveau logo d’après tes choix de gauche.';
     B.innerHTML = '<div class="atl-row"><span>Nombre :</span>' + NB.map(function (m) { return '<button type="button" class="atl-chip' + (ST.nb === m ? ' on' : '') + '" data-nb="' + m + '">' + m + ' ' + (m > 1 ? 'logos' : 'logo') + '</button>'; }).join('') + '</div>' +
-      '<button type="button" class="atl-btn tm-paye" id="atl-go"' + (ST.busy ? ' disabled' : '') + '>' + esc(lib) + ' ' + esc(prix(ST.nb)) + '</button><div class="atl-prev">' + esc(aide) + '</div>';
+      '<button type="button" class="atl-btn tm-paye" id="atl-go"' + (ST.busy ? ' disabled' : '') + '>' + esc(lib) + ' ' + pb(prix(ST.nb)) + '</button><div class="atl-prev">' + esc(aide) + '</div>';
     B.querySelectorAll('[data-nb]').forEach(function (x) { x.onclick = function () { ST.nb = Number(x.getAttribute('data-nb')); rendreBas(); }; });
     $('atl-go').onclick = function () { lancer(); };
   }
@@ -977,7 +997,7 @@
     return '<details class="atl-discu"' + (ST.discuPlie ? '' : ' open') + '><summary class="atl-discu-t">Modifier cette image</summary>' +
       (ST.discu.length ? '<div class="atl-discu-hist">Déjà demandé : ' + ST.discu.slice(-4).map(function (t) { return '« ' + esc(t) + ' »'; }).join(' · ') + '</div>' : '') +
       '<div class="atl-discu-ligne"><div class="atl-mic"><textarea id="atl-modif" rows="1" title="' + esc(aide + ' L’image d’avant reste dans la bande du bas.') + '" placeholder="Ce qu’il faut changer : « ajoute un rover au loin », « enlève le nuage »… (Entrée pour envoyer)">' + esc(ST.modif) + '</textarea>' + micHtml('atl-modif') + '</div>' +
-      '<button type="button" class="atl-btn tm-paye" id="atl-modif-go"' + (b ? ' disabled' : '') + ' title="' + esc(aide) + '">Modifier l’image' + (k > 1 ? ' (' + k + ' images)' : '') + ' ' + esc(prix(k)) + '</button></div></details>';
+      '<button type="button" class="atl-btn tm-paye" id="atl-modif-go"' + (b ? ' disabled' : '') + ' title="' + esc(aide) + '">Modifier l’image' + (k > 1 ? ' (' + k + ' images)' : '') + ' ' + pb(prix(k)) + '</button></div></details>';
   }
   function brancherDiscu(M) {
     var dt = M.querySelector('details.atl-discu'); if (dt) dt.addEventListener('toggle', function () { ST.discuPlie = !dt.open; });
