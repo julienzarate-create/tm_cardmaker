@@ -14,7 +14,7 @@
    {
     "cout": 9,
     "crans": 0,
-    "ecart": 21,
+    "ecart": 13,
     "f": {
      "moteur": true,
      "parametres": false,
@@ -34,12 +34,12 @@
      "science"
     ],
     "titre": "FOURMILIÈRE GÉANTE",
-    "valeur": 33.32
+    "valeur": 25.2
    },
    {
     "cout": 9,
     "crans": 0,
-    "ecart": 21,
+    "ecart": 13,
     "elements": [
      "misc/megacredit ×2",
      "misc/arrow",
@@ -67,7 +67,7 @@
      "science"
     ],
     "titre": "fourmiliere-sans-donnees",
-    "valeur": 33.32
+    "valeur": 25.2
    },
    {
     "cout": 31,

@@ -1,0 +1,74 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fin": {},
+  "mesures": {
+   "bleueHautAgrandi": {
+    "chasseur": [
+     294,
+     78
+    ],
+    "texte": [
+     400,
+     27
+    ]
+   },
+   "bleueHautReduit": {
+    "chasseur": [
+     269,
+     62
+    ],
+    "texte": [
+     355,
+     21.6
+    ]
+   },
+   "bleueNatif": {
+    "chasseur": [
+     274,
+     78
+    ],
+    "texte": [
+     380,
+     27
+    ]
+   },
+   "natif": {
+    "icones": [
+     78,
+     78,
+     78,
+     78
+    ],
+    "texte": 27
+   },
+   "retour": {
+    "icones": [
+     78,
+     78,
+     78,
+     78
+    ],
+    "texte": 27
+   },
+   "zoneReduite": {
+    "icones": [
+     74,
+     74,
+     74,
+     74
+    ],
+    "texte": 25.7
+   },
+   "zoneTresReduite": {
+    "icones": [
+     43,
+     43,
+     43,
+     43
+    ],
+    "texte": 14.9
+   }
+  }
+ }
+}

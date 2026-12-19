@@ -57,7 +57,7 @@ function natRatio(l) {
   // Point 194 : Vénus aux proportions de son image (VENUS_W / VENUS_H) ; anciennes cartes : 220 / 123.
   if (cat(l) === "globalparameters" && s === "venus") return l._venusLarge ? 220 / 123 : VENUS_W / VENUS_H;
   var b = bl(l), o = b && b.obj;
-  if (o && o.naturalWidth && o.naturalHeight) return (l._ar = o.naturalWidth / o.naturalHeight);
+  if (o && o.naturalWidth && o.naturalHeight) return (l._ar = ratioImg(b, o));   // point 311 : partie visible (fiche « vis »)
   // Image pas encore chargée (première utilisation de l'icône) : proportions mémorisées, sinon carrée.
   // Ne jamais les déduire de la taille courante, qu'on vient peut-être de changer (badge étiré, point 2).
   return l._ar || 1;
@@ -69,7 +69,7 @@ E.onBlockLoad = function (idx) {
   ids().forEach(function (id) {
     var l = L(id); if (!l || l.type !== "block" || l.iNum !== idx || !l._sm) return;
     var o = bl(l).obj; if (!o || !o.naturalWidth) return;
-    var r = o.naturalWidth / o.naturalHeight; if (l._ar === r) return;
+    var r = ratioImg(bl(l), o); if (l._ar === r) return;
     l._ar = r; hit = true; reflow(l);
   });
   if (hit) { followAll(); }
@@ -92,7 +92,7 @@ function ensureSm(l) {
   if (!l || l._sm || !canSmart(l)) return l && l._sm;
   l._sm = { n: 1, g: "", row: "pos", o: nextO() };
   // Proportions de départ (taille du preset), tant que l'image n'est pas chargée.
-  if (!l._ar && l.width && l.height) { var o0 = bl(l) && bl(l).obj; l._ar = (o0 && o0.naturalWidth) ? o0.naturalWidth / o0.naturalHeight : l.width / l.height; }
+  if (!l._ar && l.width && l.height) { var o0 = bl(l) && bl(l).obj; l._ar = (o0 && o0.naturalWidth) ? ratioImg(bl(l), o0) : l.width / l.height; }
   if (smKind(l) === "mc") { var ov = overlayNumber(l, true); if (ov) { l._sm.n = Math.max(1, ov.n); l._sm.neg = ov.neg; } }
   return l._sm;
 }
@@ -234,13 +234,12 @@ function drawGenPill(ctx, x, y, w, h, label, fsF) {
 function smParts(l, h) {
   var P = smParts0(l, h), mx = maxOf(l);
   if (!mx) return P;
-  // Point 298 : « (5 MAX) » à côté de l'icône, chiffres à 40 % de la hauteur d'une icône.
-  var lab = "(" + mx + " MAX)", fs = (src(l) === "card" ? h * 0.8 : h) * 0.4, lw = protoW(lab, fs), g = h * 0.1;
-  if (maxOnLeft(l)) {
-    P.parts.forEach(function (p) { p.x += lw + g; });
-    P.parts.unshift({ k: "txt", s: lab, x: 0, w: lw, size: fs, max: true });
-    P.w += lw + g;
-  } else { P.parts.push({ k: "txt", s: lab, x: P.w + g, w: lw, size: fs, max: true }); P.w += lw + g; }
+  // Point 304 (18 décembre) : « MAX 5 » en petit EXPOSANT, en haut à droite de l'icône comptée (badge, ressource, tuile…),
+  // et plus au milieu de la ligne : on comprend que le plafond porte sur l'élément compté, pas sur le gain total.
+  // (Point 298 : « (5 MAX) » à côté de l'icône, au milieu de la ligne.) Même donnée _sm.max, rien ne change dans le RAW.
+  var lab = "MAX " + mx, fs = (src(l) === "card" ? h * 0.8 : h) * 0.3, lw = protoW(lab, fs), g = h * 0.03;
+  P.parts.push({ k: "txt", s: lab, x: P.w + g, w: lw, size: fs, ty: fs * 0.55, max: true });
+  P.w += lw + g;
   return P;
 }
 function smParts0(l, h) {
@@ -417,7 +416,7 @@ E.drawSmart = function (ctx, l, img) {
     if (p.k === "img") {
       if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
       if (src(l) === "wild_standard") drawWildStandard(ctx, img, x, y0, w, hh);
-      else ctx.drawImage(img, x, y0, w, hh);
+      else dessineVis(ctx, img, bl(l), x, y0, w, hh);   // point 311
     } else if (p.k === "res") {
       var ri = smImg("resources", p.src); if (ri) ctx.drawImage(ri, x, y0 + p.y * s, w, p.h * s);
     } else if (p.k === "sgn") {

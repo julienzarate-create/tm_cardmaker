@@ -298,9 +298,21 @@ E.fitFrame = function (layer, R) { var g = layer && (layer.role || guessRole(lay
 // Session 2, point 55 : ordre validé. Tailles officielles, texte en 28 et interligne 4, tout centré ;
 // puis icônes jusqu'à 75 % ; puis interligne 4 -> 0 ; puis texte jusqu'à 22 avec les icônes jusqu'à 60 %.
 // Le texte qui contourne les icônes (point 57) est essayé avant de réduire le texte ou l'interligne.
+// Points 305 et 306 (18 décembre) : hauteur de l'image réglée à la main (zone de texte plus petite ou plus grande) :
+//  1. icônes et texte à leur taille NATIVE, toutes les dispositions essayées (icônes à gauche, à droite, au-dessus,
+//     texte qui contourne les icônes…) ;
+//  2. en dernier recours seulement, icônes ET texte réduits ensemble, avec le même coefficient (pas de taille minimale) ;
+//  3. la mise en page repart toujours de la taille native : dès que la place revient, tout reprend sa taille.
+function imgReglee() { var d = E.imgDecal ? E.imgDecal() : null; return !!(d && (d.b || d.t)); }
+var PROP_F = [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35, 0.3, 0.25, 0.2];
 function descSteps(M, full, short) {
   var t0 = short || full, st = [{ f: 1, ls: 4, h: DESC_H, t: full }];
   if (short) st.push({ f: 1, ls: 4, h: DESC_H, t: short });
+  if (imgReglee()) {
+    st.push({ f: 1, ls: 4, h: DESC_H, t: t0, flow: 1 });
+    PROP_F.forEach(function (f) { st.push({ f: f, ls: Math.round(4 * f * 10) / 10, h: Math.round(DESC_H * f * 10) / 10, t: t0, flow: 1, prop: 1 }); });
+    return st;
+  }
   if (M.big) {
     st.push({ f: 1, ls: 4, h: DESC_H, t: t0, flow: 1 }); st.push({ f: 1, ls: 2, h: DESC_H, t: t0, flow: 1 }); st.push({ f: 1, ls: 0, h: DESC_H, t: t0, flow: 1 });
     [26, 25, 24, 23, 22].forEach(function (h) { st.push({ f: 1, ls: 0, h: h, t: t0, flow: 1 }); });
@@ -425,7 +437,8 @@ E.autoDescription = function (id, silent) {
     placed = tryAll(!!st.flow) && layoutViable(id);
   }
   // Point 81 : chaque version doit rester viable coûte que coûte : on continue de réduire les icônes, puis le texte.
-  if (!placed) {
+  // (Point 305 : avec la hauteur de l'image réglée, la réduction proportionnelle ci-dessus va déjà jusqu'au bout.)
+  if (!placed && !imgReglee()) {
     var RESCUE = [[0.55, 22], [0.5, 22], [0.45, 22], [0.4, 21], [0.38, 20], [0.35, 19], [0.32, 18], [0.3, 17], [0.27, 16], [0.24, 15], [0.2, 14], [0.17, 13], [0.14, 12]];
     var last = steps[steps.length - 1] || { f: 1 };
     for (var q = 0; q < RESCUE.length && !placed; q++) {

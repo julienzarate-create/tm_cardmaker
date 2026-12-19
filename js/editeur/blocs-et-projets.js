@@ -515,7 +515,9 @@ function autoSaveImmediately() {
 //   v absent = fichier d'avant le 14 décembre 2026 (version 1). Les champs nouveaux sont toujours facultatifs.
 // Version 3 (15 décembre 2026) : cadenas du modèle (base._tplVerrou), Vénus au rapport 1,5 et icônes de la boîte de
 // production à leurs proportions ; les fichiers plus anciens s'ouvrent avec leurs tailles d'origine (_venusLarge, _prodAncien).
-var FORMAT_RAW = 4;
+// Version 5 (18 décembre 2026, points 300 à 313) : réglages Luminosité / Contraste d'une illustration (_lum), lien avec
+// l'image de l'Atelier (_atlId) ; facultatifs, un RAW plus ancien s'ouvre comme avant.
+var FORMAT_RAW = 5;
 // Point 155 : image exportée en 600 DPI. La carte (826 × 1126) mesure 88 mm de haut : 600 DPI → 2079 px de haut.
 var EXPORT_DPI = 600, EXPORT_K = 2079 / 1126;
 

@@ -96,6 +96,7 @@ function countLines(layer) { return wrapLines(layer).length; }
 
 // Cadre réel d'un texte : toutes ses lignes, largeur de la plus longue (point 6).
 E.textBounds = function (layer) {
+  layer = E.titreVue(layer);   // points 301 et 303
   var fl = E.flowLines ? E.flowLines(layer) : null;
   if (fl && fl.length) {
     // Texte qui contourne les icônes (point 57) : chaque ligne a son centre et sa largeur.
@@ -187,6 +188,54 @@ E.isTitle = function (l) {
   if (l.font !== "Prototype" || !(l.height >= 24) || l.y < 170 || l.y > 260) return false;
   if (/^(F A N|FAN MADE|P R E L U D E|C O R P)/.test(String(l.data || ""))) return false;
   return Math.abs(l.x - 413) < 30 || Math.abs(l.x - 563) < 30;
+};
+// ============================================================
+// Points 301 et 303 (18 décembre) : TITRE DE LA CARTE sur UNE seule ligne, centré dans le bandeau, jamais contre le coût.
+//  - Jamais de retour à la ligne : un titre long prend une police plus petite (taille du calque = taille maximale).
+//  - Cartes projet (verticales) : le titre est centré dans le bandeau (en hauteur et en largeur), et il ne touche jamais
+//    la case jaune du coût : au moins 1 px de vide sous elle (haut du texte) ou à sa droite (début du texte).
+//  - Prélude, corporation : même réduction sur une ligne, centre gardé à sa place.
+//  - Taille minimale lisible : 20 px ; un titre trop long même à 20 px est signalé (message), jamais coupé.
+// Rien n'est changé dans le calque (ni le RAW) : seul le dessin (et le cadre de sélection) utilise cette « vue ».
+// ============================================================
+var TITRE_BANDE = { y0: 164, y1: 226, x0: 78, x1: 750, coutX: 169, coutY: 181, marge: 6, margeX: 26 };   // mesuré sur les modèles (826 × 1126)
+var TITRE_PRELUDE = { x0: 92, x1: 1035 }, TITRE_MIN = 20, _titreSignale = {};
+E.titreVue = function (l) {
+  if (!l || l.type !== "text" || !E.isTitle(l)) return l;
+  var data = String(l.data == null ? "" : l.data).replace(/\n/g, " ");
+  var txt = capsText(l, data).trim();
+  if (!txt) return l;
+  var nat = Number(l.height) || 46;
+  // Ancien titre réduit dans le calque (« Mettre sur la carte » avant le point 301) : sa taille native revient (_titleH).
+  if (l._titleH && nat < l._titleH) nat = Number(l._titleH);
+  _mctx.font = (l.style || "normal") + " " + (l.weight || "normal") + " " + nat + "px " + l.font;
+  var m = _mctx.measureText(txt);
+  var kW = m.width / nat, kA = (m.actualBoundingBoxAscent || nat * 0.73) / nat, kD = Math.max(0, m.actualBoundingBoxDescent || 0) / nat;
+  if (!(kW > 0)) return l;
+  var cx = Number(l.x), s, yc;
+  if (Math.abs(cx - 413) < 30) {
+    var B = TITRE_BANDE;
+    yc = (B.y0 + B.y1) / 2;
+    var sLarg = 2 * (Math.min(cx - B.x0, B.x1 - cx) - B.margeX) / kW;   // bords du bandeau arrondis : marge plus large
+    var sHaut = (B.y1 - B.y0 - 4) / (kA + kD);
+    var sGauche = 2 * (cx - (B.coutX + 2)) / kW;            // début du texte à droite de la case du coût (1 px de vide)
+    var sDessous = (B.y1 - 2 - (B.coutY + 2)) / (kA + kD);   // texte entier sous la case du coût (1 px de vide), descendu si besoin
+    s = Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous));
+    // Titre plus large que la place à droite du coût : il passe sous la case, centré dans la partie libre du bandeau.
+    if (s > sGauche + 0.05) yc = Math.max(yc, B.coutY + 2 + (kA + kD) * s / 2);
+  } else {
+    var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
+    yc = Number(l.y) - (kA - kD) * nat / 2;
+    s = Math.min(nat, 2 * half / kW);
+  }
+  if (s < TITRE_MIN) {
+    s = TITRE_MIN;
+    if (!_titreSignale[txt] && E.toast) { _titreSignale[txt] = 1; setTimeout(function () { E.toast("Titre trop long : même à " + TITRE_MIN + " px, il dépasse du bandeau. Raccourcis-le."); }, 0); }
+  }
+  s = Math.floor(s * 10) / 10;
+  var v = Object.create(l);
+  v.data = data; v.height = s; v.y = Math.round((yc + (kA - kD) * s / 2) * 10) / 10; v.width = 100000; v.lineSpace = 0; v._titreVue = true;
+  return v;
 };
 function roles() {
   var r = {};

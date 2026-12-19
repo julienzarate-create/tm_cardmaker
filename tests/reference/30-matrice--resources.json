@@ -16206,7 +16206,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
@@ -16227,8 +16227,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
-     "x": 275,
+     "width": 78,
+     "x": 272,
      "y": 274
     },
     "description": "",
@@ -16269,7 +16269,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
@@ -16290,8 +16290,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
-     "x": 482,
+     "width": 78,
+     "x": 479,
      "y": 274
     },
     "description": "",
@@ -16330,7 +16330,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 88,
      "_ay": 733,
@@ -16345,14 +16345,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 117,
+     "_sw": 122,
      "height": 78,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 117,
+     "width": 122,
      "x": 88,
      "y": 733
     },
@@ -16388,7 +16388,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
@@ -16401,14 +16401,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 73,
+     "_sw": 78,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
+     "width": 78,
      "x": 180,
      "y": 679
     },
@@ -16447,7 +16447,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 207,
      "_ay": 701,
@@ -16460,14 +16460,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 73,
+     "_sw": 78,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
+     "width": 78,
      "x": 207,
      "y": 701
     },
@@ -16511,7 +16511,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
@@ -16524,14 +16524,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 73,
+     "_sw": 78,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
+     "width": 78,
      "x": 82,
      "y": 679
     },
@@ -16565,7 +16565,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
@@ -16586,8 +16586,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
-     "x": 317,
+     "width": 78,
+     "x": 314,
      "y": 254
     },
     "description": "",
@@ -16626,7 +16626,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
@@ -16647,8 +16647,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
-     "x": 438,
+     "width": 78,
+     "x": 435,
      "y": 274
     },
     "description": "",
@@ -16687,7 +16687,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
@@ -16700,14 +16700,14 @@
       "n": 3,
       "row": "pos"
      },
-     "_sw": 238,
+     "_sw": 253,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 238,
+     "width": 253,
      "x": 82,
      "y": 679
     },
@@ -16741,7 +16741,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_defH": 78,
      "_defW": 78,
@@ -16760,8 +16760,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 73,
-     "x": 527,
+     "width": 78,
+     "x": 524,
      "y": 549
     },
     "description": "Ajoutez 1 chasseur sur cette carte.",
@@ -16794,7 +16794,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
@@ -16809,14 +16809,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 117,
+     "_sw": 122,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 117,
+     "width": 122,
      "x": 82,
      "y": 679
     },
@@ -16850,7 +16850,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_inVP": true,
@@ -16869,8 +16869,8 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 65,
-     "x": 657,
+     "width": 69,
+     "x": 655,
      "y": 911
     },
     "description": "(1 PV par chasseur sur cette carte.)",
@@ -16897,7 +16897,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_inReq": true,
@@ -16913,7 +16913,7 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 54,
+     "width": 58,
      "x": 280,
      "y": 93
     },
@@ -16941,7 +16941,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Prérequis",
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": false,
      "_hidePresetMenu": true,
      "_inReq": true,
@@ -16957,7 +16957,7 @@
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 116,
+     "width": 123,
      "x": 202,
      "y": 93
     },
@@ -16985,11 +16985,11 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
-     "_ax": 369,
+     "_ar": 1,
+     "_ax": 366,
      "_ay": 820,
      "_defH": 92,
-     "_defW": 86,
+     "_defW": 92,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
      "_sm": {
@@ -16997,15 +16997,15 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 86,
+     "_sw": 92,
      "height": 92,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 86,
-     "x": 369,
+     "width": 92,
+     "x": 366,
      "y": 820
     },
     "description": "(Ajoutez 1 chasseur sur cette carte.)",
@@ -17038,11 +17038,11 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
-     "_ax": 369,
+     "_ar": 1,
+     "_ax": 366,
      "_ay": 605,
      "_defH": 92,
-     "_defW": 86,
+     "_defW": 92,
      "_hidePresetMenu": true,
      "_resSrc": "fighter",
      "_sm": {
@@ -17052,15 +17052,15 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 111,
+     "_sw": 115,
      "height": 74,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 111,
-     "x": 360,
+     "width": 115,
+     "x": 359,
      "y": 618
     },
     "description": "(Retirez 1 chasseur de cette carte.)",
@@ -17093,7 +17093,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_ar": 0.93646408839779,
+     "_ar": 1,
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
@@ -17107,14 +17107,14 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 111,
+     "_sw": 116,
      "height": 78,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 111,
+     "width": 116,
      "x": 82,
      "y": 679
     },
@@ -22889,7 +22889,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1.33,
+      "gain": 0,
       "keys": [
        "card"
       ],
@@ -22952,7 +22952,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2.33,
+      "gain": 1,
       "keys": [
        "microbe"
       ],
@@ -22968,7 +22968,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 8.854,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23085,7 +23085,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5.33,
+     "valeur": 4,
      "zeros": []
     },
     "nbCalques": 11,
@@ -23149,7 +23149,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 20.619749999999996,
+     "valeur": 19.35625,
      "zeros": []
     },
     "nbCalques": 12,
@@ -23203,7 +23203,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.33,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 10,
@@ -23309,7 +23309,7 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 3.33,
+      "gain": 2,
       "keys": [
        "microbe"
       ],
@@ -23325,7 +23325,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 12.654,
+     "valeur": 7.6,
      "zeros": []
     },
     "nbCalques": 13,
@@ -23379,7 +23379,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 9.99,
+     "valeur": 6,
      "zeros": []
     },
     "nbCalques": 10,
@@ -23432,7 +23432,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.33,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 8,
@@ -23488,7 +23488,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": -3.33,
+     "valeur": -2,
      "zeros": []
     },
     "nbCalques": 10,
@@ -23676,7 +23676,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 3.33,
+     "valeur": 2,
      "zeros": []
     },
     "nbCalques": 11,
@@ -23731,7 +23731,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": -3.33,
+     "valeur": -2,
      "zeros": []
     },
     "nbCalques": 11,
@@ -23786,7 +23786,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 9.99,
+     "valeur": 6,
      "zeros": []
     },
     "nbCalques": 10,

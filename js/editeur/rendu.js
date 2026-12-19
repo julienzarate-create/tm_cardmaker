@@ -67,7 +67,7 @@ function drawProject() {
             var _vr = window.TMErgo && TMErgo.vpDrawRect ? TMErgo.vpDrawRect(layer) : null;
             if (_bsrc === "wild_standard") drawWildStandard(ctx, _bimg, layer.x, layer.y, layer.width, layer.height);
             else if (_vr) ctx.drawImage(_bimg, _vr.x, _vr.y, _vr.w, _vr.h);
-            else ctx.drawImage(_bimg, layer.x, layer.y, layer.width, layer.height);
+            else dessineVis(ctx, _bimg, blockList[layer.iNum], layer.x, layer.y, layer.width, layer.height);   // point 311
           }
           if (layer.barre) drawBarre(ctx, layer);
           if (fondJauneActif(layer)) drawFondJauneBonus(ctx, layer);
@@ -77,6 +77,8 @@ function drawProject() {
       case "text":
         // Point 290 : texte mis en forme en partie (gras, italique), ou en cours de modification sur la carte.
         if (window.TMErgo && TMErgo.drawFmtText && TMErgo.drawFmtText(ctx, layer)) break;
+        // Points 301 et 303 : le titre de la carte est dessiné sur une ligne, centré dans le bandeau (vue, calque inchangé).
+        if (window.TMErgo && TMErgo.titreVue) layer = TMErgo.titreVue(layer);
         ctx.textAlign = layer.justify;
         if (!layer.style) layer.style = "normal";
         ctx.font = layer.style + " " + layer.weight + " " + layer.height + "px " + layer.font;
@@ -114,7 +116,12 @@ function drawProject() {
         if (layer.iNum !== -1) {
           if (layer.alpha === undefined) layer.alpha = 100;
           ctx.globalAlpha = Number(layer.alpha) / 100;
+          // Point 312 : luminosité et contraste réglés dans l'Atelier (champ facultatif _lum = { l, c }, -100 à +100) :
+          // appliqués au dessin seulement, l'image d'origine reste intacte.
+          var _lf = typeof lumFiltre === "function" ? lumFiltre(layer._lum) : "";
+          if (_lf) ctx.filter = _lf;
           ctx.drawImage(userImageList[layer.iNum], layer.sx, layer.sy, layer.swidth, layer.sheight, layer.x, layer.y, layer.width, layer.height);
+          if (_lf) ctx.filter = "none";
           ctx.globalAlpha = 1;
         }
         break;
@@ -368,4 +375,19 @@ function drawEffectTitle(ctx, layer) {
 var WILD_STD_K = 83 / 331;
 function drawWildStandard(ctx, img, x, y, w, h) {
   ctx.drawImage(img, x, y - h * WILD_STD_K, w * (1 + WILD_STD_K), h * (1 + WILD_STD_K));
+}
+
+// Point 311 (18 décembre) : une image d'élément dont la partie visible n'est pas centrée (fiche « vis » du catalogue, ex. le
+// Chasseur : tuile carrée en haut à gauche, halo en bas) est dessinée par sa seule partie visible, centrée dans le calque
+// sans déformation : même taille et même axe que les autres ressources (titane) sur une ligne.
+function ratioImg(b, img) {
+  if (b && b.vis && b.vis[2] > 0 && b.vis[3] > 0) return b.vis[2] / b.vis[3];
+  return img && img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
+}
+function dessineVis(ctx, img, b, x, y, w, h) {
+  var v = b && b.vis;
+  if (!v || !(v[2] > 0) || !(v[3] > 0)) { ctx.drawImage(img, x, y, w, h); return; }
+  var r = v[2] / v[3], dw = w, dh = h;
+  if (w / h > r) dw = h * r; else dh = w / r;
+  ctx.drawImage(img, v[0], v[1], v[2], v[3], x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }

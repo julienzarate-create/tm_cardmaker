@@ -786,3 +786,4 @@ body.imgh-glisse, body.imgh-glisse * { cursor: ns-resize !important; }
   box-shadow: 0 3px 10px rgba(0,0,0,.45); user-select: none; }
 #tx-barre button { min-width: 30px; height: 26px; border: none; border-radius: 12px; background: #444b55; color: #fff; cursor: pointer; font: 14px Roboto, sans-serif; padding: 0 8px; }
 #tx-barre button:hover { background: #5a6472; }
+#tx-barre button.on { background: #e8b33a; color: #1b1b1b; box-shadow: inset 0 2px 4px rgba(0,0,0,.45); font-weight: bold; }   /* point 302 : « AA » enfoncé */

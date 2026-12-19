@@ -78,6 +78,7 @@
   E.drawFmtText = function (ctx, l) {
     if (editId && aLayers[editId] === l && !window.TM_CLEAN) return true;   // la zone d'écriture est par-dessus
     var flags = charFlags(l); if (!flags) return false;
+    if (E.titreVue) l = E.titreVue(l);   // points 301 et 303
     var text = capsText(l, l.data);
     ctx.fillStyle = l.color;
     var fl = E.flowLines ? E.flowLines(l) : null;
@@ -142,6 +143,7 @@
   }
   function echelle() { var cv = $("cmcanvas"); return cv ? (cv.offsetWidth || 826) / 826 : 1; }
   function poser(l) {
+    if (E.titreVue) l = E.titreVue(l);   // points 301 et 303 : la zone d'écriture prend la taille et la place du titre dessiné
     var cv = $("cmcanvas"), sc = echelle(), b = E.textBounds(l), fl = E.flowLines ? E.flowLines(l) : null;
     var w = fl ? Math.max(b.w + 30, 200) : Math.max(Number(l.width) || 0, b.w) + 8, x;
     if (fl) x = b.x + b.w / 2 - w / 2;
@@ -155,7 +157,7 @@
     ed.style.lineHeight = Math.round(lh * sc * 10) / 10 + "px";
     ed.style.color = l.color || "#000";
     ed.style.textAlign = fl ? "center" : (l.justify || "left");
-    ed.style.textTransform = (l.caps || (E.isTitle && E.isTitle(l))) ? "uppercase" : "none";
+    ed.style.textTransform = (capsVoulu || (E.isTitle && E.isTitle(l))) ? "uppercase" : "none";
     if (barre) {
       barre.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
       barre.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc - 40) + "px";
@@ -170,6 +172,12 @@
       if (e.key === "Escape") { e.preventDefault(); fermer(true); return; }
       if (e.key === "Enter") { e.preventDefault(); document.execCommand("insertText", false, "\n"); }
     });
+    // Point 302 : « AA » actif = ce qui est tapé sort en MAJUSCULES.
+    ed.addEventListener("beforeinput", function (e) {
+      if (!majOn || e.inputType !== "insertText" || !e.data) return;
+      var up = e.data.toLocaleUpperCase("fr-FR"); if (up === e.data) return;
+      e.preventDefault(); document.execCommand("insertText", false, up);
+    });
     ["mousedown", "click", "dblclick", "mouseup", "wheel"].forEach(function (k) { ed.addEventListener(k, function (e) { e.stopPropagation(); }); });
     // Coller : texte brut seulement.
     ed.addEventListener("paste", function (e) { e.preventDefault(); var t = (e.clipboardData || window.clipboardData).getData("text"); document.execCommand("insertText", false, t); });
@@ -182,7 +190,8 @@
     }
     bt("<b>G</b>", "Gras (Ctrl+B) sur le texte sélectionné", function () { document.execCommand("bold"); });
     bt("<i>I</i>", "Italique (Ctrl+I) sur le texte sélectionné", function () { document.execCommand("italic"); });
-    bt("Aa", "Casse du texte sélectionné : MAJUSCULES, minuscules, Première Lettre De Chaque Mot (un clic de plus pour la suivante)", casse);
+    btCasse = bt("aa", "", casse);
+    btCasse.id = "tx-casse";
     bt("✓", "Terminer (ou Échap, ou clic en dehors)", function () { fermer(true); }, "margin-left:6px");
     ["mousedown", "click", "dblclick"].forEach(function (k) { barre.addEventListener(k, function (e) { e.stopPropagation(); }); });
     wrap.appendChild(barre);
@@ -193,8 +202,32 @@
       fermer(true);
     }, true);
   }
-  // Casse façon Word : MAJUSCULES -> minuscules -> Première Lettre -> MAJUSCULES… (mise en forme gardée).
+  // Point 302 (18 décembre) : « Aa » devient un interrupteur dont on voit l'état.
+  //  - Actif : bouton enfoncé, « AA » ; ce qui est tapé sort en majuscules ; le texte sélectionné passe en majuscules.
+  //  - Inactif : « aa » ; frappe normale ; le texte sélectionné passe en minuscules.
+  //  - Texte réglé « tout en majuscules » (case du calque) : l'interrupteur la reflète et la change à la sortie.
+  //  - Titre de carte : toujours en majuscules (règle de la PR 51), l'interrupteur reste actif.
+  // Avant, le bouton ne faisait rien sans sélection, et sur un texte affiché en majuscules on ne voyait aucun changement.
+  var majOn = false, capsVoulu = false, btCasse = null, estTitre = false;
+  function majEtat() {
+    if (!btCasse) return;
+    btCasse.innerHTML = majOn ? "AA" : "aa";
+    btCasse.classList.toggle("on", majOn);
+    btCasse.setAttribute("aria-pressed", majOn ? "true" : "false");
+    btCasse.title = estTitre ? "Le titre de la carte est toujours en MAJUSCULES"
+      : majOn ? "MAJUSCULES activées : ce que tu tapes (et le texte sélectionné) passe en majuscules. Clic : minuscules"
+        : "Minuscules : frappe normale (le texte sélectionné passe en minuscules). Clic : MAJUSCULES";
+  }
   function casse() {
+    if (estTitre) { majOn = true; majEtat(); if (E.toast) E.toast("Le titre de la carte est toujours en majuscules."); return; }
+    majOn = !majOn;
+    var l = aLayers[editId];
+    if (l && (l.caps || capsVoulu !== !!l.caps)) { capsVoulu = majOn; ed.style.textTransform = majOn ? "uppercase" : "none"; }
+    majEtat();
+    changerSelection(majOn);
+  }
+  // Le texte sélectionné passe en majuscules (haut = true) ou en minuscules (mise en forme gardée).
+  function changerSelection(haut) {
     var sel = window.getSelection(); if (!sel.rangeCount) return;
     var rg = sel.getRangeAt(0); if (rg.collapsed || !ed.contains(rg.commonAncestorContainer)) return;
     var nodes = [], w = document.createTreeWalker(ed, 4, null)   // 4 = textes seulement;
@@ -203,11 +236,9 @@
       var a = n === rg.startContainer ? rg.startOffset : 0, b = n === rg.endContainer ? rg.endOffset : n.data.length;
       return { n: n, a: a, b: b, s: n.data.slice(a, b) };
     });
-    var all = parts.map(function (p) { return p.s; }).join(""), up = all.toLocaleUpperCase("fr-FR"), lo = all.toLocaleLowerCase("fr-FR"), nv;
-    if (all === up && all !== lo) nv = lo;
-    else if (all === lo) nv = lo.replace(/(^|[\s\-'’«(])(\S)/g, function (m, a, c) { return a + c.toLocaleUpperCase("fr-FR"); });
-    else nv = up;
-    if (nv.length !== all.length) nv = up.length === all.length ? up : all;
+    var all = parts.map(function (p) { return p.s; }).join(""), up = all.toLocaleUpperCase("fr-FR"), lo = all.toLocaleLowerCase("fr-FR");
+    var nv = haut ? up : lo;
+    if (nv.length !== all.length) nv = all;
     var k = 0;
     parts.forEach(function (p) { var s2 = nv.slice(k, k + p.s.length); k += p.s.length; p.n.data = p.n.data.slice(0, p.a) + s2 + p.n.data.slice(p.b); });
     var r2 = document.createRange(); r2.setStart(parts[0].n, parts[0].a); var lp = parts[parts.length - 1]; r2.setEnd(lp.n, lp.b);
@@ -219,9 +250,11 @@
     if (editId) fermer(true);
     if (!ed) creer();
     editId = id;
+    estTitre = !!(E.isTitle && E.isTitle(l));
+    capsVoulu = !!l.caps; majOn = estTitre || capsVoulu;
     ed.innerHTML = htmlOf(l);
     poser(l);
-    ed.style.display = "block"; barre.style.display = "flex";
+    ed.style.display = "block"; barre.style.display = "flex"; majEtat();
     drawProject();
     ed.focus();
     var sel = window.getSelection(), rg = null;
@@ -246,7 +279,9 @@
       else l.data = res.t;
     }
     if (res.r.length) l._fmt = { t: String(l.data || ""), r: res.r }; else delete l._fmt;
-    if (res.t !== avant || JSON.stringify(l._fmt || null) !== fmtAvant) {
+    var capsChange = !estTitre && capsVoulu !== !!l.caps;
+    if (capsChange) { if (typeof setCaps === "function") setCaps(l, capsVoulu); else l.caps = capsVoulu; if (selectedLayerId === id && typeof syncCapsBtn === "function") syncCapsBtn(l); }
+    if (capsChange || res.t !== avant || JSON.stringify(l._fmt || null) !== fmtAvant) {
       drawProject();
       try { saveToHistory(); } catch (e) { console.warn("[TM]", e); }
     } else drawProject();

@@ -258,7 +258,7 @@
         if (t.titleId && aLayers[t.titleId]) aLayers[t.titleId].data = (n && n('card_name')[0]) || 'NOM DE LA CARTE';
         if (t.flavorId && aLayers[t.flavorId]) aLayers[t.flavorId].data = (n && n('flavor')[0]) || 'Texte d’ambiance !';
       } catch (e) { console.warn(e); }
-      if (window.TMNum && typeof num.num === 'number') { TMNum.depuisSauvegarde({ serie: tete.serie || num.serie, num: num.num + 1 }); }
+      if (window.TMNum && typeof num.num === 'number') { TMNum.depuisSauvegarde({ serie: tete.serie || num.serie, num: num.num + 1 }); if (TMNum.reserve) TMNum.reserve(); }
       drawProject(); if (typeof saveToHistory === 'function') saveToHistory();
       toast('Carte suivante prête' + (window.TMNum && TMNum.caseTexte() ? ' (' + TMNum.caseTexte() + ')' : '') + ' : même mise en page, titre, ambiance et illustration à refaire.');
     });

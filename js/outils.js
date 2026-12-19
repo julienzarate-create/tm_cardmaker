@@ -114,6 +114,13 @@ var TMCost = {
 // Point 69 (14 décembre) : texte affiché en MAJUSCULES (É, È, À compris) sans toucher au texte saisi.
 // Point 146 : le titre d'une carte (projet, Prélude, corporation) est TOUJOURS affiché en majuscules, accents gardés
 // (é → É), même tapé en minuscules ; le champ de saisie garde le texte tapé.
+// Point 312 : filtre « luminosité / contraste » d'une image ({ l, c } de -100 à +100 ; 0 = inchangé). "" = rien à faire.
+function lumFiltre(r) {
+  if (!r || typeof r !== "object") return "";
+  var l = Math.max(-100, Math.min(100, Number(r.l) || 0)), c = Math.max(-100, Math.min(100, Number(r.c) || 0));
+  if (!l && !c) return "";
+  return "brightness(" + Math.round(100 + l) + "%) contrast(" + Math.round(100 + c) + "%)";
+}
 function capsText(layer, s) {
   s = String(s == null ? "" : s);
   var up = layer && (layer.caps || (window.TMErgo && TMErgo.isTitle && TMErgo.isTitle(layer)));

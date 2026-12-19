@@ -3,7 +3,7 @@
 // une icône QUE pour une phrase de la carte qui n'a aucune iconographie (ex. « Vos plantes ne peuvent pas être retirées »,
 // « On ne peut pas retirer vos animaux de cette carte »). Jamais en remplacement d'une icône déjà présente (Titanogenèse :
 // la boîte de production existe déjà, donc rien). L'icône proposée est UNIQUE, d'un seul tenant (« one shot »), elle contient
-// tout le sens de la phrase et respecte la charte visuelle du jeu officiel (consigne de style détaillée dans promptOf).
+// tout le sens de la phrase et respecte la charte visuelle du jeu officiel.
 // Rien à proposer : la section est masquée (anciens avis compris, s'ils ne proposaient pas d'icône à créer).
 // Bouton « 🖌️ Proposer une icône » : l'icône est dessinée par OpenAI (PNG à fond transparent, même clé, même prix qu'une
 // illustration, affiché sur le bouton). « 🔄 Autre icône » la redessine ; « 📌 Poser sur la carte » l'ajoute en calque image
@@ -11,7 +11,12 @@
 // Point 273 (16 décembre) : quand l'avis ne propose rien, la section reste visible avec « 🔣 Forcer une iconographie » :
 // ChatGPT (même clé OpenAI) propose quand même UNE icône d'après l'action de la carte, très fidèle à la charte du jeu
 // (comme si elle avait existé dans la boîte de base, jamais un dessin au hasard), puis elle se dessine comme les autres.
-// Fichier fermé : n'expose que TMIcone. Aucune nouvelle clé d'élément : l'icône posée est un calque image ordinaire.
+// Point 309 (18 décembre) : ChatGPT NE DESSINE PLUS. Il reçoit la liste des éléments du site (le catalogue) et renvoie une
+// « recette » : quels éléments, dans quel ordre, combien, quelle taille relative, lesquels se posent par-dessus le précédent
+// (croix rouge…). Le site assemble l'aperçu avec ses vrais éléments, puis « Poser sur la carte » ajoute ces éléments comme
+// des calques ordinaires (un groupe que l'on peut déplacer ou modifier). Si aucun élément ne convient : pas d'icône, et
+// ChatGPT dit quel élément manque au site (jamais de dessin généré en dernier recours).
+// Fichier fermé : n'expose que TMIcone. Aucune nouvelle clé d'élément.
 (function () {
   'use strict';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -35,7 +40,7 @@
       '"iconography.avis" : une puce très courte (3 à 12 mots) qui dit pourquoi une icône aiderait ; vide si évident ;',
       '"iconography.proposition" : où poser l’icône sur la carte, en quelques mots (ex. « devant la phrase, dans la zone grise ») ;',
       '"iconography.icone" : l’icône UNIQUE proposée, d’un seul tenant, qui contient TOUT le sens de la phrase, décrite en quelques mots en français. Réutilise les symboles officiels du jeu quand ils existent (ressource plante, animal, acier, titane, énergie, chaleur, M€, badges, flèches…) et combine-les en UNE seule icône (ex. « une ressource plante protégée par un bouclier ») ;',
-      '"iconography.dessin" : la même icône EN ANGLAIS pour la dessiner : les symboles officiels à combiner et comment (ex. "a green plant resource token with a small blue shield in front of it"), sans texte ni chiffre, design original (aucun personnage, logo ou marque existants).'
+      '"iconography.dessin" : la même icône EN ANGLAIS : les symboles officiels du jeu à combiner et comment (ex. "a green plant resource token with a small black shield in front of it"). Elle sera ASSEMBLÉE avec les vrais éléments du site (ressources, tuiles, badges, flèche, « / », croix rouge, bouclier…), jamais dessinée : ne propose que des symboles qui existent dans le jeu.'
     ].join('\n');
   }
   function nettoyer(x) {
@@ -44,26 +49,147 @@
       icone: String(x.icone || ''), dessin: String(x.dessin || '') };
   }
 
-  // ---------- Icônes dessinées (une par proposition, gardées le temps de la session) ----------
+  // ---------- Icônes composées avec les éléments du site (une par proposition, gardées le temps de la session) ----------
   var ITEMS = [];
   function itemFor(ic, qui) {
     var k = qui + '|' + ic.icone + '|' + ic.dessin + '|' + ic.proposition;
     for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].k === k) return i;
-    ITEMS.push({ k: k, ic: ic, busy: false, url: null, err: null, posee: false });
+    ITEMS.push({ k: k, ic: ic, busy: false, recette: null, err: null, posee: false });
     return ITEMS.length - 1;
   }
-  function prix() { var a = IMG(); try { return a && a.coutImg ? a.coutImg(1) : ''; } catch (e) { return ''; } }
   function zoneHtml(i) {
-    var it = ITEMS[i], h = '';
-    if (it.url) h += '<div class="ic-img atl-damier"><img src="' + esc(it.url) + '" alt="Icône proposée"></div>';
-    if (it.busy) h += '<div class="eq-muted">Dessin de l’icône en cours…</div>';
+    var it = ITEMS[i], h = '', r = it.recette;
+    if (r && r.elements.length) h += '<canvas class="ic-img atl-damier" width="360" height="150" data-ic-vue="' + i + '" title="Aperçu assemblé avec les éléments du site"></canvas>' +
+      '<div class="eq-muted">' + esc(r.elements.map(function (e) { return (e.dessus ? 'par-dessus : ' : '') + nomDe(e.cle) + (e.nombre > 1 ? ' ×' + e.nombre : ''); }).join(' · ')) + '</div>';
+    if (r && !r.elements.length) h += '<div class="ic-err">Aucun élément du site ne convient pour cette icône' + (r.manque ? ' : il manque « ' + esc(r.manque) + ' » (élément à ajouter au site)' : '') + '.</div>';
+    if (it.busy) h += '<div class="eq-muted">ChatGPT compose l’icône avec les éléments du site…</div>';
     if (it.err) h += '<div class="ic-err">⚠️ ' + esc(it.err) + '</div>';
-    if (it.posee) h += '<div class="eq-muted">✓ Icône posée sur la carte : déplace-la ou redimensionne-la comme un calque (Ctrl+Z pour annuler).</div>';
+    if (it.posee) h += '<div class="eq-muted">✓ Éléments posés sur la carte (groupe sélectionné) : déplace-les ou modifie-les comme les autres calques (Ctrl+Z pour annuler).</div>';
     h += '<div class="ic-act">';
-    if (!it.url) h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🖌️ Proposer une icône' + prix() + '</button>';
-    else h += '<button class="btn btn-g" type="button" data-ic-pose="' + i + '"' + (it.busy ? ' disabled' : '') + '>📌 Poser sur la carte</button>' +
-      '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🔄 Autre icône' + prix() + '</button>';
+    if (!r) h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + ' title="ChatGPT compose l’icône avec les vrais éléments du site (aucun dessin)">🧩 Composer l’icône</button>';
+    else {
+      if (r.elements.length) h += '<button class="btn btn-g" type="button" data-ic-pose="' + i + '"' + (it.busy ? ' disabled' : '') + '>📌 Poser sur la carte</button>';
+      h += '<button class="btn btn-g" type="button" data-ic-go="' + i + '"' + (it.busy ? ' disabled' : '') + '>🔄 Autre composition</button>';
+    }
     return h + '</div>';
+  }
+  // ---------- Catalogue envoyé à ChatGPT (clé = « dossier/image », nom français) ----------
+  var RUBRIQUES = { resources: 1, tiles: 1, tags: 1, misc: 1, globalparameters: 1, parties: 1 };
+  function elementsSite() {
+    var bl = window.blockList || [], out = [];
+    bl.forEach(function (b) {
+      if (!b || !RUBRIQUES[b.putUnder] || b.hidden || b.noMenu) return;
+      var nom = b.fr || b.text || b.src; if (b.putUnder === 'tags') nom = 'badge ' + nom;
+      out.push({ cle: b.putUnder + '/' + b.src, nom: nom });
+    });
+    return out;
+  }
+  function nomDe(cle) { var e = elementsSite().filter(function (x) { return x.cle === cle; })[0]; return e ? e.nom : cle; }
+  function idxDe(cle) { var p = String(cle || '').split('/'), bl = window.blockList || []; for (var i = 0; i < bl.length; i++) if (bl[i].putUnder === p[0] && bl[i].src === p[1]) return i; return -1; }
+  function schemaRecette() {
+    var cles = elementsSite().map(function (e) { return e.cle; });
+    return { type: 'object', additionalProperties: false, required: ['possible', 'manque', 'elements'], properties: {
+      possible: { type: 'boolean' }, manque: { type: 'string' },
+      elements: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['cle', 'nombre', 'dessus', 'taille'], properties: {
+        cle: { type: 'string', enum: cles }, nombre: { type: 'integer' }, dessus: { type: 'boolean' }, taille: { type: 'number' } } } } } };
+  }
+  function consigneRecette() {
+    return ['Tu es le graphiste officiel d’un jeu de société de terraformation de Mars. Tu NE DESSINES PAS : tu composes une icône UNIQUEMENT avec les éléments du site listés ci-dessous (clé = nom).',
+      'Renvoie une RECETTE : "elements" = les éléments dans l’ordre de lecture (de gauche à droite), 1 à 6 éléments.',
+      '"nombre" = combien de fois l’élément (1 à 5 ; pour le M€, le montant écrit dessus) ; "taille" = taille relative (1 = une ressource standard, 0,6 = petit, 1,3 = grand) ;',
+      '"dessus" = true si l’élément se pose PAR-DESSUS le précédent, centré sur lui (ex. misc/red_cross sur une ressource = « retirée », « interdite », « ne peut pas » ; misc/shield devant une ressource = « protégée »).',
+      'Règles de lecture du jeu : misc/arrow = action (on paie à gauche, on gagne à droite) ; misc/colon = effet déclenché ; misc/bar = « par » (/) ; un cadre rouge = adversaire.',
+      'Fais simple et lisible en petit, dans le style des cartes officielles. Si AUCUNE composition avec ces éléments ne rend le sens : "possible" = false, "elements" = [] et',
+      '"manque" = l’élément qu’il faudrait ajouter au site, en quelques mots en français. Sinon "manque" = "".',
+      'ÉLÉMENTS DU SITE : ' + elementsSite().map(function (e) { return e.cle + ' (' + e.nom + ')'; }).join(', ')].join('\n');
+  }
+  function nettoyerRecette(o) {
+    o = o && typeof o === 'object' ? o : {};
+    var els = (Array.isArray(o.elements) ? o.elements : []).filter(function (e) { return e && idxDe(e.cle) >= 0; }).slice(0, 6).map(function (e, k) {
+      return { cle: String(e.cle), nombre: Math.max(1, Math.min(5, Math.round(Number(e.nombre) || 1))), dessus: !!e.dessus && k > 0, taille: Math.max(0.4, Math.min(1.6, Number(e.taille) || 1)) };
+    });
+    if (o.possible === false) els = [];
+    return { elements: els, manque: String(o.manque || '') };
+  }
+  function appelGPT(key, sys, user, nom, sch) {
+    var corps = { model: (window.TMAvisGPT && TMAvisGPT.modele) || 'chat-latest', messages: [{ role: 'system', content: sys }, { role: 'user', content: user }],
+      response_format: { type: 'json_schema', json_schema: { name: nom, strict: true, schema: sch } } };
+    return fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
+      .then(function (r) {
+        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299
+        var msg = ((r.d.choices || [])[0] || {}).message || {};
+        try { return JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
+      });
+  }
+  function cleOai(it, qui) {
+    var a = IMG(), key = a && a.keyOai();
+    if (!key) { var m = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; if (it) { it.err = m; } else FERR[qui] = m; if (a) a.openKeys(); return null; }
+    return key;
+  }
+  // « Composer l'icône » : ChatGPT renvoie la recette pour l'idée d'icône de l'avis.
+  function composer(i) {
+    var it = ITEMS[i]; if (!it || it.busy) return;
+    var key = cleOai(it); if (!key) { majZones(i); return; }
+    it.busy = true; it.err = null; it.posee = false; majZones(i);
+    var user = 'Carte :\n' + (carteSig() || '(carte en cours)') + '\n\nPhrase à illustrer : ' + (it.ic.texte || '') + '\nIdée d’icône : ' + (it.ic.icone || '') + (it.ic.dessin ? ' (' + it.ic.dessin + ')' : '');
+    appelGPT(key, consigneRecette(), user, 'recette_icone', schemaRecette())
+      .then(function (o) { it.recette = nettoyerRecette(o); }, function (e) { it.err = 'Composition impossible : ' + ((e && e.message) || String(e)) + '.'; })
+      .then(function () { it.busy = false; majZones(i); });
+  }
+  // ---------- Aperçu : les vrais éléments du site assemblés selon la recette ----------
+  function imgDe(cle, apres) {
+    var n = idxDe(cle), b = n >= 0 ? window.blockList[n] : null; if (!b) return null;
+    if (b.obj && b.obj.complete && b.obj.naturalWidth) return b.obj;
+    if (!b._icVue) { b._icVue = new Image(); b._icVue.onload = apres; b._icVue.src = b.putUnder + '/' + b.src + '.png'; }
+    return b._icVue.complete && b._icVue.naturalWidth ? b._icVue : null;
+  }
+  function dessinerVue(cv, r) {
+    if (!cv || !r) return;
+    var x = cv.getContext('2d'), H = 92, gap = 14, rects = [], cur = 0, manque = false;
+    function redo() { dessinerVue(cv, r); }
+    r.elements.forEach(function (e) {
+      var im = imgDe(e.cle, redo); if (!im) { manque = true; return; }
+      var n = idxDe(e.cle), b = window.blockList[n], ratio = typeof ratioImg === 'function' ? ratioImg(b, im) : im.naturalWidth / im.naturalHeight;
+      var h = H * e.taille * (b.putUnder === 'tags' ? 0.85 : 1), w = h * ratio, rep = e.cle === 'misc/megacredit' ? 1 : e.nombre;
+      if (e.dessus && rects.length) {
+        var p = rects[rects.length - 1], hh = Math.min(H * e.taille, p.h), ww = hh * ratio;
+        rects.push({ im: im, b: b, x: p.x + (p.w - ww) / 2, y: p.y + (p.h - hh) / 2, w: ww, h: hh, e: e, dessus: true });
+        return;
+      }
+      for (var k = 0; k < rep; k++) { if (rects.length) cur += gap; rects.push({ im: im, b: b, x: cur, y: -h / 2, w: w, h: h, e: e }); cur += w; }
+    });
+    x.clearRect(0, 0, cv.width, cv.height);
+    if (!rects.length) return;
+    var x0 = Math.min.apply(null, rects.map(function (q) { return q.x; })), x1 = Math.max.apply(null, rects.map(function (q) { return q.x + q.w; }));
+    var y0 = Math.min.apply(null, rects.map(function (q) { return q.y; })), y1 = Math.max.apply(null, rects.map(function (q) { return q.y + q.h; }));
+    var k = Math.min((cv.width - 20) / Math.max(1, x1 - x0), (cv.height - 20) / Math.max(1, y1 - y0), 1.2);
+    var ox = (cv.width - (x1 - x0) * k) / 2 - x0 * k, oy = (cv.height - (y1 - y0) * k) / 2 - y0 * k;
+    rects.forEach(function (q) {
+      var X = ox + q.x * k, Y = oy + q.y * k, W = q.w * k, Hh = q.h * k;
+      if (typeof dessineVis === 'function') dessineVis(x, q.im, q.b, X, Y, W, Hh); else x.drawImage(q.im, X, Y, W, Hh);
+      if (q.e.cle === 'misc/megacredit' && q.e.nombre > 1) {
+        x.save(); x.font = 'normal normal ' + Math.round(Hh * 0.55) + 'px Prototype'; x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText(String(q.e.nombre), X + W / 2, Y + Hh / 2 + Hh * 0.04); x.restore();
+      }
+    });
+    void manque;
+  }
+  function vues(box) { (box || document).querySelectorAll('[data-ic-vue]').forEach(function (cv) { var it = ITEMS[Number(cv.getAttribute('data-ic-vue'))]; if (it) dessinerVue(cv, it.recette); }); }
+  // « Poser sur la carte » : les éléments de la recette deviennent des calques ordinaires (rangés par le site comme si on
+  // avait cliqué leurs boutons), sélectionnés ensemble.
+  function poser(i) {
+    var it = ITEMS[i], r = it && it.recette; if (!r || !r.elements.length) return;
+    var E2 = window.TMErgo;
+    if (!(window.aLayers && aLayers.dragdropdiv0) || !E2 || !E2.addForBalance) { it.err = 'Aucune carte en cours.'; majZones(i); return; }
+    var avant = Object.keys(aLayers), ok = 0;
+    r.elements.forEach(function (e) { if (E2.addForBalance(e.cle, e.dessus ? 1 : e.nombre)) ok++; });
+    var nouveaux = Object.keys(aLayers).filter(function (id) { return avant.indexOf(id) < 0; });
+    if (!ok) { it.err = 'Impossible de poser ces éléments.'; majZones(i); return; }
+    try { if (typeof groupSelection !== 'undefined') { groupSelection.length = 0; nouveaux.forEach(function (id) { groupSelection.push(id); }); } } catch (e) { console.warn("[TM]", e); }
+    if (typeof drawProject === 'function') drawProject();
+    if (typeof saveToHistory === 'function') saveToHistory();
+    it.posee = true; it.err = null; majZones(i);
   }
   var VCL = { 'cohérente': 'good', 'à améliorer': 'low', 'rien à dire': 'mid' };
   // Point 273 : icône « forcée » par carte (signature = texte de la carte) et par avis.
@@ -94,34 +220,33 @@
     return h + '<div class="ic-zone" data-ic-zone="' + i + '">' + zoneHtml(i) + '</div></div>';
   }
   // Point 273 : ChatGPT choisit l'icône d'après l'action de la carte, puis elle est dessinée tout de suite.
-  var FORCE_SCHEMA = { type: 'object', additionalProperties: false, required: ['texte', 'icone', 'dessin', 'proposition'],
-    properties: { texte: { type: 'string' }, icone: { type: 'string' }, dessin: { type: 'string' }, proposition: { type: 'string' } } };
+  // Point 309 : la même réponse contient la recette (éléments du site), plus de dessin.
+  function forceSchema() {
+    var r = schemaRecette();
+    return { type: 'object', additionalProperties: false, required: ['texte', 'icone', 'dessin', 'proposition', 'possible', 'manque', 'elements'],
+      properties: { texte: { type: 'string' }, icone: { type: 'string' }, dessin: { type: 'string' }, proposition: { type: 'string' }, possible: r.properties.possible, manque: r.properties.manque, elements: r.properties.elements } };
+  }
   function consigneForce() {
     return ['Tu es le graphiste officiel d’un jeu de société de terraformation de Mars. On te donne une carte créée par un fan.',
       'Propose UNE icône (une seule, d’un seul tenant) qui résume l’action ou l’effet principal de la carte, même si la carte a déjà ses icônes.',
       'EXIGENCE ABSOLUE : l’icône doit être si fidèle à l’iconographie officielle du jeu qu’on croirait qu’elle existait déjà dans la boîte de base. Pas de création libre ni « au hasard » :',
       'tu COMBINES les symboles officiels existants (ressources : plante, animal, microbe, acier, titane, énergie, chaleur, M€, carte ; tuiles : cité, forêt, océan ; badges ronds ; flèche rouge d’action ; boîte de production marron ; NT ; paramètres globaux) selon les règles de composition du jeu (flèche = convertir, boîte marron = production, fond rouge = autres joueurs, astérisque = règle spéciale).',
       '"texte" = la phrase ou l’action de la carte que l’icône représente ; "icone" = l’icône en quelques mots en français ; "proposition" = où la poser sur la carte, en quelques mots ;',
-      '"dessin" = la même icône EN ANGLAIS pour la dessiner : quels symboles officiels, leur forme, leurs couleurs et leur assemblage exact, sans texte ni chiffre.'].join('\n');
+      '"dessin" = la même icône EN ANGLAIS : quels symboles officiels et leur assemblage exact, sans texte ni chiffre.',
+      'Puis la RECETTE de cette icône avec les éléments du site ("possible", "manque", "elements") :', consigneRecette()].join('\n');
   }
   function forcer(qui) {
-    var a = IMG(); if (!a || FBUSY[qui]) return;
-    var key = a.keyOai();
-    if (!key) { FERR[qui] = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; majForce(qui); a.openKeys(); return; }
+    if (FBUSY[qui]) return;
+    var key = cleOai(null, qui); if (!key) { majForce(qui); return; }
     var txt = carteSig(); if (!txt) { FERR[qui] = 'Aucune carte en cours.'; majForce(qui); return; }
     FBUSY[qui] = true; FERR[qui] = ''; majForce(qui);
-    var corps = { model: (window.TMAvisGPT && TMAvisGPT.modele) || 'chat-latest', messages: [{ role: 'system', content: consigneForce() }, { role: 'user', content: 'Voici la carte :\n\n' + txt }],
-      response_format: { type: 'json_schema', json_schema: { name: 'icone_forcee', strict: true, schema: FORCE_SCHEMA } } };
-    fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
-      .then(function (r) {
-        if (!r.res.ok) throw TMErreurApi.erreur('openai', r.res.status, r.d);   // point 299
-        var msg = ((r.d.choices || [])[0] || {}).message || {}, o;
-        try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
+    appelGPT(key, consigneForce(), 'Voici la carte :\n\n' + txt, 'icone_forcee', forceSchema())
+      .then(function (o) {
         var ic = nettoyer({ verdict: 'à améliorer', texte: o.texte, icone: o.icone || o.dessin, dessin: o.dessin || o.icone, proposition: o.proposition });
         if (!ic.icone.trim()) throw new Error('ChatGPT n’a pas proposé d’icône, réessaie.');
-        FORCE[qui] = { sig: carteSig(), ic: ic }; FBUSY[qui] = false; majForce(qui);
-        dessiner(itemFor(ic, qui));
+        FORCE[qui] = { sig: carteSig(), ic: ic }; FBUSY[qui] = false;
+        ITEMS[itemFor(ic, qui)].recette = nettoyerRecette(o);
+        majForce(qui);
       })
       .catch(function (e) { FBUSY[qui] = false; FERR[qui] = (e && e.message) || String(e); majForce(qui); });
   }
@@ -136,57 +261,16 @@
   }
   function brancher(box) {
     if (!box) return;
-    box.querySelectorAll('[data-ic-go]').forEach(function (b) { b.onclick = function () { dessiner(Number(b.getAttribute('data-ic-go'))); }; });
+    box.querySelectorAll('[data-ic-go]').forEach(function (b) { b.onclick = function () { composer(Number(b.getAttribute('data-ic-go'))); }; });
     box.querySelectorAll('[data-ic-pose]').forEach(function (b) { b.onclick = function () { poser(Number(b.getAttribute('data-ic-pose'))); }; });
     box.querySelectorAll('[data-ic-force]').forEach(function (b) { b.onclick = function () { forcer(b.getAttribute('data-ic-force')); }; });
+    vues(box);
   }
-  // Point 251 : charte visuelle du jeu officiel, décrite (sans nom de jeu ni de marque) pour que l'icône s'y fonde.
-  var CHARTE = 'Match the official iconography of this board game exactly: glossy, slightly bevelled tokens that look a little 3D, with a thick dark outline, ' +
-    'soft white highlights on top and saturated colors. Resources are small rounded squares: green leaf for plants, brown metal beam for steel, black tile with a yellow star for titanium, ' +
-    'purple tile with a white lightning bolt for energy, orange-red tile with a flame for heat, golden coin for money, small animal paw for animals, microbe for microbes. ' +
-    'Tags are round badges with a dark rim and a white symbol. Arrows are thick and simple. ' +
-    // Point 273 : jamais un dessin au hasard : on doit croire que l'icône était déjà dans la boîte de base.
-    'It must look as if it had always been printed in the original base game: same proportions, line weight, palette and finish as the official symbols, no new art style, no random decorative element. ';
-  function promptOf(ic) {
-    var sujet = ic.dessin || ic.icone || ic.proposition;
-    return 'One single compact composite icon for a fan-made card of a science-fiction terraforming board game, meaning: ' + sujet + '. ' + CHARTE +
-      'Combine the needed official symbols into ONE icon that says the whole effect at a glance (one shot, nothing else around it). Simple bold shapes, readable at a very small size. ' +
-      'Original design: no existing character, mascot, logo or brand. No text, no letters, no numbers, no frame, no card. ' +
-      'Transparent background: only the icon itself, isolated, no background color, no backdrop, no shadow on a surface. Small empty margin around it.';
-  }
-  function dessiner(i) {
-    var it = ITEMS[i], a = IMG(); if (!it || it.busy || !a) return;
-    var key = a.keyOai();
-    if (!key) { it.err = 'Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API (la même que pour les illustrations).'; majZones(i); a.openKeys(); return; }
-    it.busy = true; it.err = null; it.posee = false; majZones(i);
-    a.drawOne(key, promptOf(it.ic), '1024x1024', { transparent: true })
-      .then(function (url) { it.url = url; }, function (e) { it.err = 'Dessin impossible : ' + ((e && e.message) || String(e)) + '.'; })
-      .then(function () { it.busy = false; majZones(i); });
-  }
-  function poser(i) {
-    var it = ITEMS[i]; if (!it || !it.url) return;
-    if (!(window.aLayers && aLayers.dragdropdiv0) || !window.TMImport) { it.err = 'Aucune carte en cours.'; majZones(i); return; }
-    var im = new Image(); im.crossOrigin = 'anonymous';
-    im.onload = function () {
-      var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
-      c.getContext('2d').drawImage(im, 0, 0);
-      var hz = /^(prelude|corporation)/.test(window.E && E.templateName ? E.templateName() : ''), W = hz ? 1126 : 826, H = hz ? 826 : 1126, T = 120;
-      var id = TMImport.addImageLayer(c, 'icône proposée', { x: Math.round((W - T) / 2), y: Math.round(H * (hz ? 0.55 : 0.66) - T / 2), w: T, h: T }, true);
-      if (!id) { it.err = 'Impossible de poser l’icône.'; majZones(i); return; }
-      if (window.E && E.selectId) { try { E.selectId(id); } catch (e) { console.warn("[TM]", e); } }
-      if (typeof drawProject === 'function') drawProject();
-      if (typeof saveToHistory === 'function') saveToHistory();
-      it.posee = true; it.err = null; majZones(i);
-    };
-    im.onerror = function () { it.err = 'Image illisible.'; majZones(i); };
-    im.src = it.url;
-  }
-
   var css = document.createElement('style');
   css.textContent = '.ic-zone { margin-top: 6px; } .ic-act { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }' +
-    '.ic-img { width: 120px; height: 120px; border-radius: 6px; border: 1px solid var(--border); overflow: hidden; } .ic-img img { width: 100%; height: 100%; object-fit: contain; display: block; }' +
+    '.ic-img { width: 360px; max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); display: block; }' +
     '.ic-err { color: #ff9a92; font-size: 12px; margin: 4px 0; }';
   document.head.appendChild(css);
 
-  window.TMIcone = { schema: schema, consigne: consigne, nettoyer: nettoyer, section: section, brancher: brancher, promptOf: promptOf, etat: function () { return ITEMS; } };
+  window.TMIcone = { schema: schema, consigne: consigne, nettoyer: nettoyer, section: section, brancher: brancher, recette: nettoyerRecette, elementsSite: elementsSite, etat: function () { return ITEMS; } };
 })();

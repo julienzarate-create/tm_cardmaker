@@ -209,7 +209,7 @@ function startTemplate(name) {
   var baseW = isHorizontal ? 1126 : 826;
   var baseH = isHorizontal ? 826 : 1126;
   addLayer(t("layer_base"), {type:"base", color:"#ffffff", height:baseH, width:baseW, params:"color"});
-  if (window.TMNum) TMNum.nouvelleCarte();   // point 156 : numéro suivant de la série
+  if (window.TMNum) TMNum.nouvelleCarte(true);   // points 156 et 308 : numéro suivant de la série, réservé tout de suite
   if (window.TMCartes) TMCartes.nouvelle();   // 🗂️ Mes cartes : l'ancienne carte reste gardée, celle-ci est nouvelle
   loadFrom(megaTemplates[name].layers, false, "modele");
   applyCanvasZoom();

@@ -56,7 +56,7 @@
   ],
   "compteurs": {
    "prochain": {
-    "B": 3,
+    "B": 4,
     "Souscroute": 1
    },
    "serie": "B"
@@ -96,7 +96,7 @@
    "CARTE_B07_FourmiliereGeante"
   ],
   "reEnregistrerNeSautePas": "B03",
-  "retourSerieB": "B03",
+  "retourSerieB": "B04",
   "sansSerie": [
    "",
    "CARTE_SansTitre"
