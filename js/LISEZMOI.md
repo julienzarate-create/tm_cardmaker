@@ -114,6 +114,13 @@ pour le modèle `tpl` ; `b` = décalage du bas de l'image, `t` = du haut, cartes
 du réglage ; si `data` a changé, les plages suivent) ; `_sm.max` (point 298, limite « (N MAX) ») ; `_reqLibre` sur un
 encadré de prérequis glissé depuis la barre de gauche (point 282, calque libre) ; `_frame.ty` sur un texte (point 286).
 
+**Version 5 (18 décembre 2026, points 300 à 313)** : champs facultatifs nouveaux (un RAW de version 1 à 4 s'ouvre
+comme avant) : `_lum = { l, c }` sur une image (point 312, Luminosité et Contraste de -100 à +100, appliqués au dessin
+seulement, l'image d'origine reste intacte ; absent = 0 / 0) ; `_atlId` sur l'illustration (identifiant de l'image de
+l'Atelier, pour que ses réglages suivent). Sans changement de fichier : le titre est mis à l'échelle et centré au dessin
+(points 301 et 303, la taille enregistrée reste la taille d'origine) ; `vis` dans une fiche du catalogue (point 311,
+partie utile d'une image décentrée, ex. le chasseur) ; le numéro de carte avance tout seul (point 308, déjà dans `num`).
+
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 
 ## Après chaque modification d'un fichier `css/` ou `js/`

@@ -31,6 +31,9 @@
 //   adj             tuile spéciale : bonus d’adjacence fixe posé sous la tuile avec « Fond jaune » (point 197).
 //                   "plant", "heat*2" (2 icônes), "megacredit:2" (M€ chiffré), "plant+microbe" (et), "steel/titanium" (ou)
 //   coin            1 = ressource qui peut porter un badge en coin (Jovien, Vénus), bouton ◉ de sa barre (session 4, point 117)
+//   vis             [x, y, l, h] partie visible de l'image (en pixels de l'image) quand elle n'est pas centrée ou a des
+//                   marges : seule cette partie est dessinée, centrée, comme une ressource standard (point 311, Chasseur).
+//                   L'image et la clé ne changent pas : les anciens RAW s'ouvrent sans déformation.
 //
 // L'ordre des fiches est l'ordre des boutons dans chaque rubrique de la barre de gauche.
 // Sous-dossiers ouverts par un bouton texte (session 7, points 237, 242, 243) : clé du dossier -> rubrique de la barre de gauche.
@@ -93,7 +96,7 @@ var CATALOGUE = [
   {putUnder:"resources", src:"floater", fr:"Flotteur", ia:"ressource flotteur", mot:["flotteur", "flotteurs"], surCarte:1, bareme:"floater", otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"science", fr:"Science", bareme:"res_science", ia:"ressource science", mot:["ressource Science", "ressources Science"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"asteroid", fr:"Astéroïde", bareme:"asteroid", ia:"ressource astéroïde", mot:["astéroïde", "astéroïdes"], surCarte:1, otherbg:"res_otherbg", coin:1},
-  {putUnder:"resources", src:"fighter", fr:"Chasseur", bareme:"fighter", ia:"ressource chasseur", mot:["chasseur", "chasseurs"], surCarte:1, otherbg:"res_otherbg", coin:1},
+  {putUnder:"resources", src:"fighter", fr:"Chasseur", bareme:"fighter", ia:"ressource chasseur", mot:["chasseur", "chasseurs"], surCarte:1, otherbg:"res_otherbg", coin:1, vis:[19, 0, 312, 312]},
   // Point 280 (16 décembre) : le Joker entre aussi dans une boîte de production (« Augmentez une production de votre choix. »).
   // Session 8, point 250 : Joker (« ? » seul) = n'importe quelle ressource, standard ou spéciale ; « Ressource standard »
   // (« ? » + rond à 6 couleurs centré sur le coin haut droit) = une des 6 ressources du plateau (M€, acier, titane, plante, énergie, chaleur).

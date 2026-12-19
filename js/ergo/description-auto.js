@@ -308,7 +308,8 @@ function prodSentenceOf(box, mem) {
     return { fixed: grouped(fixed, own, false), per: joinFr(groups.map(function (g) { return (grouped(g.per, own, true) || "votre production") + perOf(g.tg.filter(function (m) { return list.indexOf(m) >= 0; })); })) };
   }
   // Session 7, point 224 : productions de même valeur regroupées, comme les cartes officielles :
-  // « vos productions de plantes et d’énergie de 1 chacune », « vos productions de M€, d’acier et de titane de 1 ».
+  // « vos productions de plantes et d’énergie de 1 chacune », « vos productions de M€, d’acier et de titane de 1 chacune »
+  // (point 307 : « chacune » dès 2 productions de même valeur, quel que soit leur nombre).
   function grouped(list, own, hasPer) {
     var plain = function (l) { return !astRule(l) && !(l.obg && !own) && !xOf(l) && src(l) !== "wild"; };   // point 280 : Joker jamais regroupé
     var out = [], byN = {};
@@ -322,7 +323,7 @@ function prodSentenceOf(box, mem) {
       if (g.one) return prodOf(g.one, own);
       if (g.ls.length < 2) return prodOf(g.ls[0], own);
       var ofs = g.ls.map(function (l) { var s0 = src(l); return prodDe(s0); });
-      return "vos productions " + joinFr(ofs) + " de " + g.n + (g.ls.length === 2 && !hasPer ? " chacune" : "");
+      return "vos productions " + joinFr(ofs) + " de " + g.n + (g.ls.length >= 2 && !hasPer ? " chacune" : "");
     }));
   }
   // Session 4, point 113 : chaque icône porte son signe (− = baisse) ; les badges / tuiles du « / » suivent la ligne de leur ressource.
@@ -772,7 +773,8 @@ function xSpend(cost, gain) {
   var mult = m[1] && m[1] !== "1" ? X_MULT[m[1]] + " en " + gw : "autant " + (/^[aeéèiouyh]/i.test(gw) ? "d’" : "de ") + gw;
   return "Dépensez " + what + " pour gagner " + mult;
 }
-function rowText(rw) {
+function rowText(rw) { return finMax(rowText0(rw)); }   // point 304
+function rowText0(rw) {
   // Point 281 (18 décembre) : « / » dans la rangée, à droite de la flèche ou des deux-points : ce qui suit est le « par … »
   // (« Gagnez 1 M€ pour chaque badge Science que vous avez »), comme dans le corps de la carte.
   var rBar = -1; rw.right.some(function (l, i) { if (isBarG(l)) { rBar = i; return true; } return false; });
@@ -990,12 +992,44 @@ function bodyClauses(rows, skip0) {
   });
   return out;
 }
+// Point 304 (18 décembre, variante 3 validée) : limite « MAX N » sur l'élément compté = une phrase à part, juste après
+// la phrase qui compte : « Gagnez 2 M€ pour chaque badge Science que vous possédez. Maximum 5 badges comptés. »
+// (remplace « …, jusqu’à N fois » du point 298). Pluriel accordé (« Maximum 1 badge compté »).
+// perPhrase laisse une marque invisible (MAXM N|mot MAXM) ; finMax la retire et place la phrase en fin de phrase.
+var MAXM = "\u0001";
+function maxNom(per, mx) {
+  var t0 = per[0], c = cat(t0), s0 = src(t0), pl = mx > 1;
+  if (c === "tags") return pl ? "badges comptés" : "badge compté";
+  if (c === "tiles") return pl ? "tuiles comptées" : "tuile comptée";
+  if (c === "globalparameters") return pl ? "paliers comptés" : "palier compté";
+  if (s0 === "card") return pl ? "cartes comptées" : "carte comptée";
+  if (s0 === "TR") return pl ? "niveaux de NT comptés" : "niveau de NT compté";
+  if (s0 === "generation") return pl ? "générations comptées" : "génération comptée";
+  if (typeof boxOf === "function" && boxOf(t0)) return pl ? "points de production comptés" : "point de production compté";
+  return pl ? "ressources comptées" : "ressource comptée";
+}
 function perPhrase(per) {
-  // Point 298 : limite « (N MAX) » sur l'élément compté : « …, jusqu’à N fois » à la fin.
   var mx = 0; per.forEach(function (l) { mx = Math.max(mx, maxOf(l)); });
   var t = perPhrase0(per);
-  return mx && t ? t + ", jusqu’à " + mx + " fois" : t;
+  if (!mx || !t) return t;
+  return t.replace(/ en votre possession\b/, " que vous possédez") + MAXM + mx + "|" + maxNom(per, mx) + MAXM;
 }
+// Place « Maximum N … comptés » après la phrase qui contient la marque (avant son point, ou à la fin du texte).
+function finMax(t) {
+  t = String(t == null ? "" : t);
+  var re = /\u0001(\d+)\|([^\u0001]*)\u0001/, m, n = 0;
+  while ((m = re.exec(t)) && n++ < 20) {
+    var avant = t.slice(0, m.index), apres = t.slice(m.index + m[0].length), ph = "Maximum " + m[1] + " " + m[2];
+    var fin = apres.search(/\.(\s|\)|$)/);
+    if (fin < 0) apres = apres + ". " + ph;
+    else apres = apres.slice(0, fin) + ". " + ph + apres.slice(fin);
+    t = avant + apres;
+  }
+  return t;
+}
+// Libellé court (équilibrage) : la marque devient « (maximum N) ».
+function sansMax(t) { return String(t == null ? "" : t).replace(/\u0001(\d+)\|[^\u0001]*\u0001/g, " (maximum $1)"); }
+E.finMax = finMax;
 function perPhrase0(per) {
   var tg = per.filter(function (l) { return cat(l) === "tags"; });
   if (tg.length) return tagPerPhrase(tg);
@@ -1067,5 +1101,5 @@ E.generateDescription = function () {
   var vs = vpSentence(); if (vs) parts.push(vs);
   // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
   if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);
-  return parts.length ? mergePerSentences(parts.join(". ") + ".") : "";
+  return parts.length ? mergePerSentences(finMax(parts.join(". ") + ".")) : "";
 };

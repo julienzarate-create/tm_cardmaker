@@ -1,0 +1,18 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "chacune": {
+   "2": "(Augmentez vos productions d’acier et de M€ de 1 chacune.)",
+   "3": "(Augmentez vos productions d’acier, de titane et de M€ de 1 chacune.)",
+   "5": "(Augmentez vos productions d’acier, d’énergie, de titane, de chaleur et de M€ de 1 chacune.)"
+  },
+  "fin": {},
+  "maxCinq": "(Gagnez 1 M€ pour chaque badge Science que vous possédez. Maximum 5 badges comptés.)",
+  "maxUn": "(Gagnez 1 M€ pour chaque badge Science que vous possédez. Maximum 1 badge compté.)",
+  "titre": {
+   "calqueInchange": 46,
+   "taille": 27.2,
+   "y": 207.8
+  }
+ }
+}

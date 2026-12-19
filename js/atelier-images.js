@@ -118,6 +118,8 @@
       '.atl-th.cur img { border-color: var(--rust); } .atl-th.pin img { box-shadow: 0 0 0 2px var(--gold); }',
       '.atl-th .atl-neuf { position: absolute; left: 2px; bottom: 2px; font-size: 9px; padding: 0 4px; border-radius: 3px; background: var(--gold); color: #1a1a1a; font-weight: bold; }',
       '.atl-mic { display: flex; gap: 4px; align-items: stretch; } .atl-mic > input, .atl-mic > textarea { flex: 1; min-width: 0; }',
+      '.atl-col textarea.as-grand { resize: vertical; max-height: 50vh; overflow-y: auto; }',   // point 300
+      '.atl-regs { gap: 14px; } .atl-reg { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text); } .atl-reg input[type=range] { width: 120px; } .atl-reg b { min-width: 30px; display: inline-block; text-align: right; }',   // point 312
       '.atl-chat { max-height: 160px; overflow-y: auto; margin: 4px 0; } .atl-chat div { margin: 3px 0; padding: 3px 7px; border-radius: 8px; }',
       '.atl-chat .toi { background: #3a2a0a; color: var(--gold); margin-left: 24px; } .atl-chat .gra { background: #0a1828; border: 1px solid var(--border); margin-right: 24px; }',
       '.atl-go { flex: 0 0 auto; text-align: center; } .atl-go:empty { display: none; } .atl-go:not(:empty) { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }',
@@ -214,7 +216,7 @@
     if (logo()) return rendreGaucheLogo();
     var b = ST.busy, h = '';
     h += '<div class="atl-step"><h4>1. Ce que tu veux voir</h4>' +
-      '<div class="atl-mic"><textarea id="atl-own" rows="4" placeholder="Écris ou dicte ce que tu veux voir, ex. « une serre géante sous un dôme, au coucher du soleil ». Avec une image au centre, ce message sert aussi à la modifier (ex. « ajoute un rover au loin »).">' + esc(ST.own) + '</textarea>' + micHtml('atl-own') + '</div>';
+      '<div class="atl-mic"><textarea id="atl-own" class="as-grand" rows="4" placeholder="Écris ou dicte ce que tu veux voir, ex. « une serre géante sous un dôme, au coucher du soleil ». Avec une image au centre, ce message sert aussi à la modifier (ex. « ajoute un rover au loin »).">' + esc(ST.own) + '</textarea>' + micHtml('atl-own') + '</div>';
     ST.msgs.forEach(function (m, i) { h += '<button type="button" class="atl-chip atl-msg' + (ST.msg === i ? ' on' : '') + '" data-msg="' + i + '" title="Mettre cette idée dans le message">💡 ' + esc(m.fr) + '</button>'; });
     h += '<button type="button" class="atl-mini" id="atl-msgs"' + (b ? ' disabled' : '') + ' title="Claude propose 4 idées de scènes d’après la carte (titre, effets)">💡 ' + (ST.msgs.length ? 'Autres idées' : 'Idées d’après la carte') + ' ' + esc(prixIdees()) + '</button></div>';
     h += '<div class="atl-step"><h4>2. Générer</h4><div class="atl-row"><span>Images par style :</span>' + NB.map(function (n) { return '<button type="button" class="atl-chip' + (ST.nb === n ? ' on' : '') + '" data-nb="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
@@ -310,6 +312,7 @@
       // Point 142.3 : que faire de la zone sélectionnée ; le message de gauche dit comment (bouton « Modifier l'image affichée »).
       if (ST.zone) h += '<div class="atl-tools">' + ZONE_ACT.map(function (o) { return '<button type="button" class="atl-chip' + (ST.zAct === o[0] ? ' on' : '') + '" data-zact="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
     }
+    h += reglagesHtml();   // point 312
     h += '<div class="atl-cvbox"><canvas id="atl-canvas" class="atl-damier' + (ST.vue !== 'carte' && ST.zSel ? ' atl-cross' : '') + '"></canvas>' +
       (ST.remplit ? '<div class="atl-lock" id="atl-lock"><div class="atl-spin"></div><div>OpenAI remplit les zones vides… image verrouillée</div></div>' : '') + '</div>';
     h += '<div class="atl-prev">' + (ST.vue === 'carte' ? 'Souris sur l’image : glisse pour la déplacer, molette pour zoomer ; « Mettre sur la carte » garde ce cadrage. ' : ST.zSel ? 'Trace un rectangle autour de l’élément. ' : ST.zone ? 'Choisis quoi faire de la zone, écris à gauche ce que tu veux, puis « Modifier l’image affichée ». ' : '') + esc(ST.cur.fr || '') + '</div>';
@@ -317,6 +320,7 @@
     M.querySelectorAll('[data-vue]').forEach(function (x) { x.onclick = function () { ST.vue = x.getAttribute('data-vue'); rendreCentre(); }; });
     M.querySelectorAll('[data-zact]').forEach(function (x) { x.onclick = function () { ST.zAct = x.getAttribute('data-zact'); rendreCentre(); }; });
     var cv = $('atl-canvas');
+    brancherReglages();
     if (ST.vue === 'carte') {
       var zoom = function (f) { if (ST.busy) return; var c2 = cad(ST.cur); c2.z = Math.max(0.3, Math.min(5, Math.round(c2.z * f * 1000) / 1000)); majZoom(); };
       $('atl-zm').onclick = function () { zoom(1 / 1.1); };
@@ -338,6 +342,37 @@
     }
     dessiner();
   }
+  // ---------- Point 312 : luminosité et contraste (curseurs -100 à +100, aperçu en direct, image d'origine intacte) ----------
+  function lumDe(it) { if (!it.lum) it.lum = { l: 0, c: 0 }; return it.lum; }
+  function reglagesHtml() {
+    var r = lumDe(ST.cur), b = ST.busy ? ' disabled' : '';
+    function curseur(k, nom, ic) {
+      return '<label class="atl-reg" title="' + nom + ' de l’image (de -100 à +100 ; 0 = image d’origine)">' + ic + ' ' + nom +
+        ' <input type="range" id="atl-' + k + '" min="-100" max="100" step="1" value="' + r[k] + '"' + b + '> <b id="atl-' + k + 'v">' + (r[k] > 0 ? '+' : '') + r[k] + '</b></label>';
+    }
+    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '☀️') + curseur('c', 'Contraste', '◐') +
+      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité et contraste remis à 0">↺ Remettre à zéro</button></div>';
+  }
+  function brancherReglages() {
+    if (!ST.cur || logo()) return;
+    ['l', 'c'].forEach(function (k) {
+      var e = $('atl-' + k); if (!e) return;
+      e.oninput = function () { var r = lumDe(ST.cur); r[k] = Number(e.value) || 0; var v = $('atl-' + k + 'v'); if (v) v.textContent = (r[k] > 0 ? '+' : '') + r[k]; dessiner(); surCarte(); };
+    });
+    var z = $('atl-lum0'); if (z) z.onclick = function () { ST.cur.lum = { l: 0, c: 0 }; rendreCentre(); surCarte(); };
+  }
+  // L'image affichée est déjà sur la carte : le réglage s'y voit tout de suite (enregistré dans l'historique au relâché).
+  var _lumT = null;
+  function surCarte() {
+    var it = ST.cur; if (!it || !window.aLayers) return;
+    Object.keys(aLayers).forEach(function (id) {
+      var l = aLayers[id]; if (!l || l._atlId !== it.id) return;
+      if (it.lum && (it.lum.l || it.lum.c)) l._lum = { l: it.lum.l, c: it.lum.c }; else delete l._lum;
+      if (typeof drawProject === 'function') drawProject();
+      clearTimeout(_lumT); _lumT = setTimeout(function () { if (typeof saveToHistory === 'function') saveToHistory(); }, 400);
+    });
+  }
+  function filtreDe(it) { return (typeof lumFiltre === 'function' && it && !logo()) ? lumFiltre(it.lum) : ''; }
   function majZoom() { var e = $('atl-zv'); if (e && ST.cur) e.textContent = Math.round(cad(ST.cur).z * 100) + ' %'; dessiner(); }
   // Point 255 : la souris est-elle sur l'image (partie visible dans la fenêtre d'illustration, jamais sur le bord de la carte) ?
   function surImage(cv, ev) {
@@ -398,7 +433,9 @@
         // Point 255 : partie de l'image visible dans la fenêtre d'illustration = seule zone où la souris zoome et déplace.
         var ax = Math.max(R.x, W.x), ay = Math.max(R.y, W.y), aw = Math.min(R.x + R.w, W.x + W.w) - ax, ah = Math.min(R.y + R.h, W.y + W.h) - ay;
         cv._actif = aw > 0 && ah > 0 ? { x: ax, y: ay - top, w: aw, h: ah } : null;
+        var fl = filtreDe(it); if (fl) x.filter = fl;
         x.drawImage(im, R.x, R.y - top, R.w, R.h);
+        x.filter = 'none';
         majDpi(it, im, R);
         // Point 148 : avant / après : à gauche du curseur, l'image d'origine à la même place.
         var o0 = it.agr && ST.cmp ? byId(it.agr.src) : null, im0 = o0 && _cache[o0.url];
@@ -416,7 +453,9 @@
         cv.width = im.naturalWidth; cv.height = im.naturalHeight; x.drawImage(im, 0, 0);
       } else {
         if (cv.width !== im.naturalWidth || cv.height !== im.naturalHeight) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
+        var fl2 = filtreDe(it); if (fl2) x.filter = fl2;
         x.drawImage(im, 0, 0);
+        x.filter = 'none';
         x.save(); x.setLineDash([14, 10]); x.lineWidth = Math.max(2, im.naturalWidth / 300); x.strokeStyle = 'rgba(255,215,90,0.9)';
         var mx = im.naturalWidth * 0.17, my = im.naturalHeight * 0.17;
         x.strokeRect(mx, my, im.naturalWidth - 2 * mx, im.naturalHeight - 2 * my); x.restore();
@@ -559,7 +598,7 @@
       var bloque = r[3] && LR.some(function (o) { return o[0] !== r[0] && o[3] === r[3] && ST.ret[o[0]]; });
       h += '<label class="' + (bloque ? 'off' : '') + '" title="' + (bloque ? 'Opposée à une demande déjà cochée' : '') + '"><input type="checkbox" data-ret="' + r[0] + '"' + (ST.ret[r[0]] ? ' checked' : '') + (bloque || !ST.cur ? ' disabled' : '') + '> ' + esc(r[1]) + '</label>';
     });
-    h += '<div class="atl-mic"><textarea id="atl-free" rows="2" placeholder="Dis au graphiste ce que tu veux (ex. « sans le dôme », « plus sobre »)"' + (ST.cur ? '' : ' disabled') + '>' + esc(ST.free) + '</textarea>' + micHtml('atl-free') + '</div>';
+    h += '<div class="atl-mic"><textarea id="atl-free" class="as-grand" rows="2" placeholder="Dis au graphiste ce que tu veux (ex. « sans le dôme », « plus sobre »)"' + (ST.cur ? '' : ' disabled') + '>' + esc(ST.free) + '</textarea>' + micHtml('atl-free') + '</div>';
     h += '<div class="atl-prev">Coche tes demandes puis « Retoucher ce logo » en bas : le graphiste refait le logo avec toutes tes demandes. Chaque version reste dans l’historique.</div></div>';
     R.innerHTML = h;
     var ch = $('atl-chat'); if (ch) ch.scrollTop = ch.scrollHeight;

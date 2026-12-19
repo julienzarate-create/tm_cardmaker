@@ -140,7 +140,7 @@ function perCountInfo(per, instant) {
   return { n: Math.max(1, Math.round((red ? 6 : 3) / k)), why: "estimation par défaut" };
 }
 function perCountDefault(per, instant) { return perCountInfo(per, instant).n; }
-function perLabel(per) { return perPhrase(per); }
+function perLabel(per) { return sansMax(perPhrase(per)); }
 // Point 92 (Julien, 14 décembre) : déclenchements conseillés d'un effet de corporation selon son badge
 // (fréquence du badge dans les cartes officielles × 25 cartes jouées). Sans badge (tuile posée…) : 8, comme une action.
 var EFF_TRIGGERS = { earth: 3, science: 4, space: 6, building: 6, plant: 2, microbe: 2, power: 2, venus: 3, jovian: 2, animal: 1, city: 2, event: 5, wild: 1 };
@@ -214,7 +214,7 @@ E.balanceInput = function () {
         var tg = g.tg, per = g.per;
         if (!tg.length) return;
         scal.push({ items: per.map(function (m) { var k = src(m) === "wild" ? "titanium" : BAL_RES[src(m)]; return { key: k && B_HAS("prod_" + k) ? "prod_" + k : "other", qty: (prodNeg(m) ? -1 : 1) * nOf(m), label: "production " + prodDe(src(m)) + " de " + nOf(m), id: idOf(m) }; }),
-          per: tg, label: "production" + perPhrase(tg) });
+          per: tg, label: "production" + sansMax(perPhrase(tg)) });
         l._balSkip = (l._balSkip || []).concat(per.map(idOf));
       });
     });
@@ -429,10 +429,8 @@ E.applyTitle = function (txt) {
   var ro = roles(); if (!ro.title) return false;
   var l = L(ro.title), up = String(txt || "").toLocaleUpperCase("fr-FR");
   if (!l._titleH) l._titleH = l.width > 700 ? 48 : 46;
+  // Points 301 et 303 : le calque garde sa taille native ; un titre long est réduit au dessin (E.titreVue), sur une ligne.
   l.data = up; l.height = l._titleH;
-  _mctx.font = "normal normal " + l.height + "px " + (l.font || "Prototype");
-  var w = _mctx.measureText(up).width, maxW = l.width > 700 ? l.width : 600;
-  if (w > maxW) l.height = Math.max(24, Math.floor(l.height * maxW / w));
   drawProject(); saveToHistory(); return true;
 };
 E.applyFlavor = function (txt) {

@@ -133,6 +133,26 @@ const CONSTRUIRE = {
       TMNum.changeSerie('E'); TMNum.changeNumero(2);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Points 300 à 313 (18 décembre) : format version 5 : illustration éclaircie et plus contrastée (_lum), titre très
+  // long (réduit et centré au dessin), « MAX 5 » en exposant, deux productions « chacune », image réduite (verte).
+  'format-5-lumiere-titre-max': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal', { vp: true });
+      const b = T.deposerBoite('production', 250, 900); T.dansBoite(b, 'resources/plant'); T.dansBoite(b, 'resources/heat');
+      T.deselectionner(); const s = T.clic('misc/megacredit'); TMErgo.setSm(s, 'max', 5);
+      T.deselectionner(); T.clic('tags/science');
+      T.habiller(12, 'Centrale de recherche orbitale avancée', 'La lumière de Mars change tout');
+      TMErgo.setImgH('b', -60);
+      TMNum.changeSerie('F'); TMNum.changeNumero(3);
+    });
+    await page.setInputFiles('#fileselection', PHOTO);   // illustration locale
+    await page.waitForFunction(() => Object.values(aLayers).some(l => l.type === 'userFile'), null, { timeout: 8000 });
+    await page.evaluate(() => {
+      const id = Object.keys(aLayers).filter(k => aLayers[k].type === 'userFile')[0];
+      aLayers[id]._lum = { l: 30, c: -20 };
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

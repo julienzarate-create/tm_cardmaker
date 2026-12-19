@@ -1,0 +1,21 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "centres": {
+   "chasseur": 313,
+   "fleche": 312.5,
+   "titane": 313
+  },
+  "fin": {},
+  "tailles": {
+   "chasseur": [
+    78,
+    78
+   ],
+   "titane": [
+    78,
+    78
+   ]
+  }
+ }
+}

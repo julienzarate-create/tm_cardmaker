@@ -43,7 +43,9 @@ css.textContent = [
   '.as-auto { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font-size: 11.5px; color: var(--muted); cursor: pointer; } .as-auto input { margin: 0; }',
   '.as-prop { display: flex; gap: 5px; align-items: flex-start; padding: 4px 3px; border-bottom: 1px solid rgba(255,255,255,0.06); }',
   '.as-prop .t { flex: 1; cursor: pointer; } .as-prop .t:hover { color: var(--gold); }',
-  '.as-hint { display: flex; gap: 4px; margin: 2px 0 6px; } .as-hint .as-in { flex: 1; min-width: 0; font-size: 12px; }',
+  '.as-hint { display: flex; gap: 4px; margin: 2px 0 6px; align-items: flex-start; } .as-hint .as-in { flex: 1; min-width: 0; font-size: 12px; }',
+  // Point 300 : champs d'idée sur plusieurs lignes, tout le texte visible, poignée en bas à droite pour agrandir / réduire.
+  'textarea.as-in.as-grand { resize: vertical; min-height: 2.6em; max-height: 60vh; line-height: 1.35; font-family: inherit; overflow-y: auto; white-space: pre-wrap; box-sizing: border-box; }',
   '.as-mic { background: #2a2f40; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: 0 7px; font-size: 14px; } .as-mic.on { background: #c0392b; }',
   '.as-flen { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 6px; font-size: 12px; color: var(--muted); } .as-flen .as-btn { width: auto; margin: 0; padding: 3px 8px; font-size: 11.5px; } .as-flen .as-btn.on { border-color: var(--gold); color: var(--gold); }',
   '.as-angle { color: var(--gold); font-weight: 600; }',
@@ -438,9 +440,17 @@ function charsPerLine() {
   var sample = 'Chaque découverte publiée fait germer une nouvelle récolte sur Mars';
   return Math.max(20, Math.floor(fb.width / (c.measureText(sample).width / sample.length)));
 }
+// Point 300 : un champ d'idée grandit tout seul quand le texte est long (jamais plus petit que la taille choisie à la poignée).
+function grandir(el) {
+  if (!el || el.tagName !== 'TEXTAREA') return;
+  var max = Math.round(window.innerHeight * 0.6);
+  if (el.scrollHeight > el.clientHeight + 1) el.style.height = Math.min(max, el.scrollHeight + 2) + 'px';
+}
+function grandirTout(box) { (box || document).querySelectorAll('textarea.as-grand').forEach(grandir); }
+document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('as-grand')) grandir(e.target); }, true);
 function hintHtml(k) {
   var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic' + (recog && dic.k === k ? ' on' : '') + '" data-mic="' + k + '" title="Dicter ton idée : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '';
-  return '<div class="as-hint"><input class="as-in" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence…" value="' + esc(W.hint[k] || '') + '">' + mic + '</div>';
+  return '<div class="as-hint"><textarea class="as-in as-grand" rows="2" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence…">' + esc(W.hint[k] || '') + '</textarea>' + mic + '</div>';
 }
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
 function renderWriting() {
@@ -500,6 +510,7 @@ function wire(box, hs) {
   var gf1 = $('as-gen-f1'); if (gf1) gf1.onclick = function () { generate('f', null, true); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
   box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { W.hint[inp.getAttribute('data-hint')] = inp.value; saveW(); }; });
+  grandirTout(box);
   box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
   box.querySelectorAll('[data-flen]').forEach(function (b) { b.onclick = function () { W.flen = b.getAttribute('data-flen'); saveW(); renderWritingKeep(); }; });
   box.querySelectorAll('[data-lk]').forEach(function (b) {
@@ -561,7 +572,7 @@ function dictate(k, btn, opts) {
       t = t.trim(); if (!t) return;
       if (opts.onText) { opts.onText(t); return; }
       W.hint[k] = (W.hint[k] ? W.hint[k] + ' ' : '') + t; saveW();
-      var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) inp.value = W.hint[k];
+      var inp = document.querySelector('[data-hint="' + k + '"]'); if (inp) { inp.value = W.hint[k]; grandir(inp); }
     };
     r.onerror = function (e) {
       if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { stopDictation(); wst('Micro refusé : autorise-le dans le navigateur.', true); }
@@ -652,7 +663,12 @@ function titleAngles() { return isCorp() ? CORP_ANGLES : TITLE_ANGLES; }
 var REF_RULE_FR = 'RÉFÉRENCES PROTÉGÉES : si l’auteur cite un personnage, une créature, une mascotte ou une œuvre de marque (ex. un Pokémon, un héros de dessin animé), ' +
   'ne la nomme JAMAIS dans "prompt" et ne reproduis pas son apparence exacte ni ses signes distinctifs (couleurs exactes, marques sur les joues, forme de queue, costume, logo). ' +
   'Invente à la place une créature ou un personnage ORIGINAL qui en garde l’esprit, décrit en détail : animal réel d’inspiration (ex. écureuil, chinchilla), morphologie, ' +
-  'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor.';
+  'couleurs du pelage ou de la peau, forme des oreilles, yeux, queue, attitude, effets (ex. petites étincelles bleutées), style du dessin et décor. ' +
+  // Point 310 (18 décembre) : une PERSONNE RÉELLE nommée par l'auteur garde son nom (le générateur d'images décide ; en cas de refus,
+  // le site relance une fois sans le nom). Les personnages de fiction protégés restent remplacés (règle ci-dessus).
+  'PERSONNES RÉELLES : si l’idée de l’auteur nomme une personne réelle (ex. une personnalité publique), garde son NOM tel quel dans CHAQUE idée, en français dans "fr" ' +
+  'et en anglais dans "prompt" (ex. « Barack Obama giving a speech under a dome »), sans le remplacer par « un dirigeant » ou « un orateur ». ' +
+  'Cette exception ne vaut que pour les personnes réelles, jamais pour un personnage de fiction, une mascotte ou une marque.';
 var SYS = [
   'Tu aides un fan de Terraforming Mars à écrire ses propres cartes, en français, avec le lexique officiel français du jeu',
   '(M€, NT, badge, production, tuile Océan, Forêt, Cité, PV…). Ne recopie jamais le texte d’une carte officielle de Terraforming Mars.',
@@ -1372,8 +1388,8 @@ function logoHtml() {
   h += '<input id="as-logo-name" class="as-input" style="width:100%;box-sizing:border-box;margin:4px 0;" placeholder="Nom de la corporation (sinon : le titre de la carte)" value="' + esc(LOGO.name) + '">';
   // Point 150 : ce que je veux / ce que je ne veux pas dans le logo (écrit ou dicté), transmis à l'IA.
   var mic = function (k) { return (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" data-mic="' + k + '" title="Dicter : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : ''; };
-  h += '<div class="as-hint"><input class="as-in" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…" value="' + esc(LOGO.want) + '">' + mic('logo-want') + '</div>';
-  h += '<div class="as-hint"><input class="as-in" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…" value="' + esc(LOGO.avoid) + '">' + mic('logo-avoid') + '</div>';
+  h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-want" placeholder="Je veux (facultatif) : une fusée, des tons bleus…">' + esc(LOGO.want) + '</textarea>' + mic('logo-want') + '</div>';
+  h += '<div class="as-hint"><textarea class="as-in as-grand" rows="2" id="as-logo-avoid" placeholder="Je ne veux pas (facultatif) : pas de planète, pas de rouge…">' + esc(LOGO.avoid) + '</textarea>' + mic('logo-avoid') + '</div>';
   h += '<label class="as-muted" style="display:block;margin-bottom:4px;"><input type="checkbox" id="as-logo-txt"' + (LOGO.withName ? ' checked' : '') + '> Nom écrit dans le logo</label>';
   h += LOGO.busy ? '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>' : '<button class="as-btn" id="as-logo-go"' + (key ? '' : ' disabled') + '>🏷️ ' + (LOGO.items.length ? '2 autres logos' : 'Créer 2 logos') + coutImg(2, false) + '</button>';
   if (LOGO.items.length) h += '<div class="as-imgs">' + LOGO.items.map(function (it, i) {
@@ -1580,7 +1596,7 @@ function ideas(ct, styles) {
       'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(styleName).join(', ') + '. ') +
     iconicRule(nb) +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
-    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image.';
+    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste (une personne réelle nommée par l’auteur garde son nom), sans texte écrit dans l’image.';
   return callClaude('i', ask('i', ct, txt)).then(function (o) {
     // (l'idée de l'auteur pour les illustrations est ajoutée par ask() quand la case est remplie)
     var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
@@ -1594,10 +1610,11 @@ function ideas(ct, styles) {
 // message clair en français, et UNE seule relance par image, avec une description réécrite par Claude encore plus
 // éloignée de la référence (jamais de boucle).
 function isSafetyMsg(m) { return /safety|moderation|content[_ ]?policy|rejected|not allowed|inappropriate|violat/i.test(String(m || '')); }
-var SAFETY_FR = 'image refusée par le filtre de sécurité d’OpenAI (sans doute une référence trop proche d’un personnage ou d’une marque protégés)';
+var SAFETY_FR = 'image refusée par le filtre de sécurité d’OpenAI (sans doute une personne réelle, ou une référence trop proche d’un personnage ou d’une marque protégés ; OpenAI ne garantit pas la ressemblance d’une personne réelle)';
 function rewriteSafe(prompt) {
-  var txt = 'Le générateur d’images a REFUSÉ cette description (filtre de sécurité), sans doute parce qu’elle évoque un personnage, une créature ou une marque protégés : « ' + prompt + ' ». ' +
-    'Réécris-la pour qu’elle passe : garde le même sujet, le même décor, le même style et les mêmes consignes de cadrage, mais remplace toute référence par une créature ou un personnage ' +
+  var txt = 'Le générateur d’images a REFUSÉ cette description (filtre de sécurité), sans doute parce qu’elle évoque une personne réelle, un personnage, une créature ou une marque protégés : « ' + prompt + ' ». ' +
+    'Réécris-la pour qu’elle passe : garde le même sujet, le même décor, le même style et les mêmes consignes de cadrage, mais retire TOUT nom de personne réelle ' +
+    '(remplacé par une personne anonyme décrite par son rôle, sa tenue et son attitude, sans chercher de ressemblance) et remplace toute référence de fiction par une créature ou un personnage ' +
     'entièrement ORIGINAL décrit en détail (animal réel d’inspiration, morphologie, couleurs, yeux, oreilles, queue, attitude, effets), encore plus éloigné de la référence, ' +
     'sans aucun nom propre ni signe distinctif. Donne exactement 1 idée : "fr" = l’idée en 6 à 12 mots en français, "prompt" = la description complète EN ANGLAIS.';
   return callClaude('i', txt).then(function (o) {
@@ -1609,7 +1626,7 @@ function drawOne(key, prompt, size, opts) {
   return drawOne0(key, prompt, size, opts).catch(function (e) {
     if (!(e && e.safety) || (opts && opts.noRetry)) throw e;
     var o2 = {}; for (var k in (opts || {})) o2[k] = opts[k]; o2.noRetry = true;
-    if (typeof wst === 'function') wst('Image refusée par le filtre d’OpenAI : nouvel essai avec une description plus originale…');
+    if (typeof wst === 'function') wst('Image refusée par OpenAI (personne réelle ou référence protégée) : nouvel essai sans le nom, avec une description plus originale…');
     return rewriteSafe(prompt).then(function (p2) { return drawOne0(key, p2, size, o2); }, function () { throw e; })
       .catch(function (e2) { throw (e2 && e2.safety) ? new Error(SAFETY_FR + ', même après un nouvel essai : reformule l’idée') : e2; });
   });
@@ -1671,6 +1688,9 @@ function useImage(it) {
     if (aLayers[ok] && it.cad && (it.cad.z !== 1 || it.cad.dx || it.cad.dy)) cadApply(aLayers[ok], it.cad);
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
     if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
+    // Point 312 : luminosité et contraste de l'Atelier, gardés dans le RAW (l'image d'origine reste intacte).
+    if (aLayers[ok] && it.lum && (it.lum.l || it.lum.c)) aLayers[ok]._lum = { l: it.lum.l || 0, c: it.lum.c || 0 };
+    if (aLayers[ok] && it.id) aLayers[ok]._atlId = it.id;
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
     wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');

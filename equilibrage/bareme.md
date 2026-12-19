@@ -91,7 +91,7 @@ Exception : le délégué (le lobby n'est pas un vrai projet standard), fixé à
    Ex. 3 actions « +1 microbe » puis 1 action « retirez 3 microbes : +1 température » = 10 ÷ 4 = 2,5 par utilisation.
 3. **La ressource est ajoutée sur une AUTRE carte** : valeur du meilleur usage officiel, ramenée par action.
    - Animal : 5 (Oiseaux, Poissons, Bétail : 1 PV par animal)
-   - Microbe : 3,33 (Bactéries Productrices de GES : 3 actions pour +1 température, 10 ÷ 3)
+   - Microbe : 2 (valeur fixée par Julien le 18/12/2026, point 313 : entre le meilleur usage officiel, 3,33, et 1 PV pour 3 microbes, 1,67)
    - Flotteur : 3,5 (Deuterium Export : 2 actions pour +1 production d'énergie, 7 ÷ 2)
 
 ## 3. Prix conseillé d'une carte verte ou rouge

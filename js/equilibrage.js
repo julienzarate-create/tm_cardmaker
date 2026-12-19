@@ -16,7 +16,7 @@ var B_DEFAULT = {
   temperature: [10, 'cran de température'], oxygen: [10, 'cran d’oxygène'], venus: [10, 'cran de Vénus'], tr: [10, 'NT'],
   ocean: [14, 'tuile Océan'], greenery: [19, 'tuile Forêt'], city: [16, 'tuile Cité'], space_city: [3, 'Cité dans l’espace'],
   special_tile: [4, 'tuile spéciale'], vp: [5, 'PV'],
-  animal: [5, 'animal ajouté sur une autre carte'], microbe: [3.33, 'microbe ajouté sur une autre carte'], floater: [3.5, 'flotteur ajouté sur une autre carte'],
+  animal: [5, 'animal ajouté sur une autre carte'], microbe: [2, 'microbe ajouté sur une autre carte'], floater: [3.5, 'flotteur ajouté sur une autre carte'],
   colony: [13, 'colonie'], trade_fleet: [5, 'flotte marchande'], free_trade: [7, 'commerce gratuit'], delegate: [4, 'délégué'],
   vp_per_jovian: [15, '1 PV par badge Jovien'],
   // Session 4, points 133-134 : effets permanents mesurés sur des cartes officielles SANS prérequis (prix + 3 − reste de la carte).

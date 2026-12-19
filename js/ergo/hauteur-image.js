@@ -132,6 +132,18 @@
       });
     } else {
       // Carte bleue, limite haute : les rangées d'action / d'effet restent dans la zone grise du haut (rangées recentrées).
+      // Point 306 : tout ce qui est dans la zone du haut (même placé à la main) suit la nouvelle limite, positions relatives
+      // gardées ; les rangées automatiques sont ensuite reposées (taille native d'abord, puis réduction proportionnelle).
+      var bt = geo.BLUE_TOP[tpl];
+      if (bt) {
+        var z0 = bt[0], z1 = bt[1], z2 = z1 + dv;
+        suiveurs(z0, z1 + 8).forEach(function (l) {
+          var hh2 = l.type === "text" ? 0 : (Number(l.height) || 0) / 2, cy2 = Number(l.y) + hh2;
+          l.y = Math.round(z0 + (cy2 - z0) * (z2 - z0) / Math.max(1, z1 - z0) - hh2);
+          if (l._ay !== undefined) { l._ax = l.x; l._ay = l.y; }
+          if (l.type === "production" && typeof followBox === "function") followBox(l);
+        });
+      }
     }
     var art = E.artLayer && E.artLayer();
     f._imgH = { tpl: tpl, b: which === "b" ? v : d.b, t: which === "t" ? v : d.t };

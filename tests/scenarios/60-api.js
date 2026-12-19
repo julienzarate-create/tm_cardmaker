@@ -352,7 +352,8 @@ module.exports = [
     return { requetes, zoomBord, zoomImage, zoom, verrou, verrouParti, haut, historique: await page.evaluate(() => TMAtelier.state.hist.map(h => h.fr)), etat: await page.evaluate(() => T.etat()) };
   } },
   // Point 141 (14 décembre) : « Avis ChatGPT » (joueur pro à la table). Point 162 : avis indépendant (il ne reçoit plus
-  // l'avis de Claude). Point 163 : section « Iconographie », « Proposer une solution » (icône dessinée), « Poser sur la carte ».
+  // l'avis de Claude). Point 163 : section « Iconographie », « Poser sur la carte ». Point 309 : plus de dessin, ChatGPT
+  // renvoie une recette (éléments du site) ; le site assemble l'aperçu et pose les vrais éléments sur la carte.
   { nom: 'avis-chatgpt', noeud: async (page) => {
     // Point 157 : mêmes sections que l'« Avis Claude ».
     // Points 166 à 168 : avis synthétique en 4 sections (✔ / ✘, 3 puces, solution, Détails repliés).
@@ -366,8 +367,8 @@ module.exports = [
           { controles: [{ element: 'titre', statut: 'oui', note: 'colle aux effets' }, { element: 'illustration', statut: 'non', note: 'pas de plante visible' }, { element: 'prerequis', statut: 'absent', note: '' }] }) },
       iconography: { verdict: 'à améliorer', texte: 'Vos plantes ne peuvent pas être retirées.', avis: 'Aucune icône ne dit cette protection.', proposition: 'devant la phrase, dans la zone grise', icone: 'Une ressource plante protégée par un bouclier', dessin: 'a green plant resource token with a small blue shield in front of it' },
       proposals: [{ label: 'Ajouter un badge Plante', why: 'Pour les combos.' }] };
-    const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 200; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#3a9a40'; x.beginPath(); x.arc(100, 100, 60, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
-    const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }, { body: { data: [{ b64_json: png }] } }]);
+    const recette = { possible: true, manque: '', elements: [{ cle: 'resources/plant', nombre: 1, dessus: false, taille: 1 }, { cle: 'misc/shield', nombre: 1, dessus: true, taille: 0.7 }, { cle: 'resources/inexistant', nombre: 1, dessus: false, taille: 1 }] };
+    const requetes = await fausseApi(page, [claude(BILAN), { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(avis) } }], usage: { prompt_tokens: 3000, completion_tokens: 600 } } }, { body: { choices: [{ message: { role: 'assistant', content: JSON.stringify(recette) } }], usage: { prompt_tokens: 2000, completion_tokens: 100 } } }]);
     await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMAssist.setTab('bal'); });
     await page.waitForTimeout(900);
     await page.click('#as-deep'); await page.waitForFunction(() => document.getElementById('as-deep-see') && /Voir l’avis Claude|Revoir/.test(document.getElementById('as-deep-see').textContent), null, { timeout: 8000 });
@@ -382,10 +383,11 @@ module.exports = [
     const apresDessin = await texte(page, '#gpt-body .ic-sec');
     const avant = await page.evaluate(() => T.ids().length);
     await page.click('#gpt-body [data-ic-pose]'); await page.waitForTimeout(400);
-    const posee = await page.evaluate((n) => { const id = T.ids().slice(n)[0], l = id && aLayers[id]; return l ? [l.type, l.filename, l.x, l.y, l.width, l.height] : null; }, avant);
+    const posee = await page.evaluate((n) => T.ids().slice(n).map(id => [aLayers[id].type, Catalogue.cle(blockList[aLayers[id].iNum]), groupSelection.indexOf(id) >= 0]), avant);
+    const apresPose = await texte(page, '#gpt-body .ic-sec');
     await page.click('#gpt-overlay .fen-x'); await page.waitForTimeout(900);
     const boutons = await texte(page, '#as-bal .as-deep-row');
-    return { requetes: requetes.slice(1), pret, fenetre, apresDessin, posee, boutons };
+    return { requetes: requetes.slice(1).map(r => [r.adresse, r.corps && r.corps.response_format ? r.corps.response_format.json_schema.name : '', r.corps && r.corps.messages ? r.corps.messages[1].content : '']), pret, fenetre, apresDessin, posee, apresPose, boutons };
   } },
   // Points 84, 86, 87, 89 et 93 (14 décembre) : Créateur de logo (fond transparent demandé à OpenAI, détourage de secours,
   // seul texte = le nom), « ✏️ Peaufiner » qui ouvre l'Atelier en mode logo, demande au graphiste, version précédente.

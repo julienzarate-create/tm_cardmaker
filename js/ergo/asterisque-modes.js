@@ -375,6 +375,10 @@ E.layoutTopRows = function () {
   var txts = topTextFor(rows), dual = rows.length > 1, baseH = BODY_H;   // ressource = 78 = taille native (point 55 après PR 43)
   // Session 2, point 70 : les 10 versions d'« Harmoniser » changent aussi les rangées du haut des cartes bleues.
   var MV = hm(), STEPS = MV.big ? TOP_STEPS_BIG : TOP_STEPS;
+  // Point 306 (18 décembre) : hauteur de l'image réglée à la main : taille native d'abord (sur une ligne, puis la partie
+  // droite sur deux lignes), puis icônes ET texte réduits ensemble, même coefficient (comme la zone du bas, point 305).
+  var prop = typeof imgReglee === "function" && imgReglee();
+  if (prop) STEPS = [[1, 27, 4]].concat(PROP_F.map(function (f) { return [f, Math.round(27 * f * 10) / 10, Math.round(4 * f * 10) / 10]; }));
   // Points 40 et 55 (après PR 43) : toutes les versions gardent les icônes à leur taille NATIVE (100 %, flèche comprise) ;
   // seul le manque de place les fait rapetisser.
   var modeF = 1;
@@ -427,7 +431,7 @@ E.layoutTopRows = function () {
   }
   // Une ligne si elle tient à l'une des tailles prévues ; sinon seulement, la partie droite passe sur deux lignes.
   var oneLine = false;
-  for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && !oneLine; k0++) {
+  for (var k0 = 0; k0 < STEPS.length && (STEPS[k0][0] >= 0.7 || MV.single) && (!prop || k0 === 0) && !oneLine; k0++) {
     var H0 = Math.round(baseH * STEPS[k0][0] * uf); sizeAll(H0);
     oneLine = plan(H0, true).every(function (q) { return q.Lw + q.rw.a.width + q.Rw <= 660; });
   }

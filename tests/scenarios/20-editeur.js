@@ -469,6 +469,67 @@ const S = [
     }
     return out;
   } }
+  ,
+  // Points 300 à 313 (18 décembre) : « MAX 5 » en exposant sur le badge compté et phrase « Maximum 5 badges comptés. »
+  // (304), « chacune » dès 2 productions de même valeur, même à 5 (307), titre long sur une seule ligne, plus petit,
+  // centré dans le bandeau et loin de la case du coût (301, 303).
+  { nom: 'max-exposant-chacune-titre-long', page: async () => {
+    await T.demarrer('green_normal');
+    T.deselectionner(); T.deposer('misc/megacredit', 300, 800); T.deposer('misc/bar', 380, 800);
+    const sc = T.deposer('tags/science', 450, 800); TMErgo.setSm(sc, 'max', 5); T.deselectionner();
+    const desc1 = T.textes().description;
+    TMErgo.setSm(sc, 'max', 1); const desc2 = T.textes().description; TMErgo.setSm(sc, 'max', 5);
+    T.habiller(20, 'Un titre vraiment très très long pour voir', 'Tout compte');
+    const tl = TMErgo.cardTexts().titleId, v = TMErgo.titreVue(aLayers[tl]);
+    const fin = T.etat();
+    const chacune = {};
+    for (const n of [2, 3, 5]) {
+      await T.demarrer('green_normal');
+      const b = T.deposerBoite('production', 300, 760);
+      ['misc/megacredit', 'resources/steel', 'resources/titanium', 'resources/power', 'resources/heat'].slice(0, n).forEach(function (k) { const e = T.dansBoite(b, k, false); TMErgo.toggleSm(e, 'pos'); });
+      T.deselectionner();
+      chacune[n] = T.textes().description;
+    }
+    return { maxUn: desc2, maxCinq: desc1, chacune: chacune, titre: { taille: v.height, y: v.y, calqueInchange: aLayers[tl].height }, fin: fin };
+  } },
+  // Point 311 (18 décembre) : ressource Chasseur à droite de la flèche, titane à gauche : même taille visible, centres alignés.
+  { nom: 'chasseur-aligne-sur-titane', page: async () => {
+    await T.demarrer('blue_normal');
+    const a = T.ancre('arrow');
+    const ti = T.gaucheDe(a, 'resources/titanium'), ch = T.droiteDe(a, 'resources/fighter');
+    T.deselectionner(); T.habiller(12, 'Flotte de sûreté', 'Toujours prêts');
+    const L = id => aLayers[id], c = l => Math.round((l.y + l.height / 2) * 10) / 10;
+    return { centres: { titane: c(L(ti)), fleche: c(a), chasseur: c(L(ch)) }, tailles: { titane: [L(ti).width, L(ti).height], chasseur: [L(ch).width, L(ch).height] }, fin: T.etat() };
+  } }
+  ,
+  // Points 305 et 306 (18 décembre) : hauteur de l'image réglée : taille native tant que ça tient (autre disposition au
+  // besoin), puis icônes ET texte réduits ensemble (même coefficient), et retour à la taille native quand la place revient.
+  { nom: 'hauteur-image-reduction-proportionnelle', page: async () => {
+    const mesure = function () {
+      const d = Object.keys(aLayers).map(k => aLayers[k]).filter(l => l.type === 'text' && /^\(/.test(l.data || ''))[0];
+      const ic = Object.keys(aLayers).map(k => aLayers[k]).filter(l => l.type === 'block' && l.iNum >= 0 && blockList[l.iNum].putUnder === 'resources');
+      return { texte: d ? d.height : null, icones: ic.map(l => l.height) };
+    };
+    const out = {};
+    await T.demarrer('green_normal');
+    const b = T.deposerBoite('production', 300, 760);
+    ['misc/megacredit', 'resources/steel', 'resources/titanium'].forEach(function (k) { const e = T.dansBoite(b, k, false); TMErgo.toggleSm(e, 'pos'); });
+    T.deselectionner(); T.clic('resources/plant'); T.deselectionner(); T.clic('resources/heat'); T.deselectionner();
+    T.habiller(20, 'Usine', 'Tout tourne');
+    out.natif = mesure();
+    TMErgo.setImgH('b', 150); out.zoneReduite = mesure();
+    TMErgo.setImgH('b', 260); out.zoneTresReduite = mesure();
+    TMErgo.setImgH('b', 0); out.retour = mesure();
+    await T.demarrer('blue_normal');
+    const a = T.ancre('arrow');
+    T.gaucheDe(a, 'resources/titanium'); T.droiteDe(a, 'resources/fighter');
+    T.deselectionner(); T.habiller(12, 'Flotte', 'Toujours prêts');
+    const haut = () => { const f = Object.keys(aLayers).map(k => aLayers[k]).filter(l => l.type === 'block' && l.iNum >= 0 && blockList[l.iNum].src === 'fighter')[0]; const t = Object.keys(aLayers).map(k => aLayers[k]).filter(l => l.type === 'text' && /^\(Action/.test(l.data || ''))[0]; return { chasseur: [f.y, f.height], texte: t ? [t.y, t.height] : null }; };
+    out.bleueNatif = haut();
+    TMErgo.setImgH('t', -60); out.bleueHautReduit = haut();
+    TMErgo.setImgH('t', 40); out.bleueHautAgrandi = haut();
+    return { mesures: out, fin: T.etat() };
+  } }
 ];
 
 // Les scénarios qui finissent par T.etat() (ou { fin: T.etat() }) ont aussi leur image de référence.

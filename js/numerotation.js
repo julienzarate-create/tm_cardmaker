@@ -75,14 +75,26 @@
   function nomFichier(genre) { return nomPour(genre === 'RAW' ? 'RAW' : 'CARTE', carte.serie, carte.num, titre()); }
 
   // ---------- Nouvelle carte / carte ouverte ----------
-  function nouvelleCarte() {
+  // Point 308 (18 décembre) : chaque NOUVELLE carte (choix d'un modèle sur l'écran d'accueil, reserver = true) prend le
+  // numéro suivant et le réserve tout de suite (A151, puis A152 à la carte d'après), même sans export. Une remise à zéro
+  // sans nouvelle carte (démarrage, reprise automatique) propose le numéro sans le réserver.
+  function nouvelleCarte(reserver) {
     var c = lireCompteurs();
     carte.serie = c.serie;
     carte.enregistre = false;
     // Numérotation active seulement quand une série a été choisie (ou un numéro tapé sans série et enregistré).
     if (c.serie || c.prochain[''] !== undefined) { carte.num = c.prochain[c.serie] || 1; carte.auto = true; }
     else { carte.num = null; carte.auto = false; }
+    if (reserver === true) reserve();
     majChamps();
+  }
+  // Le numéro de la carte en cours est pris : le compteur de sa série passe au suivant.
+  function reserve() {
+    if (carte.num === null) return;
+    var c = lireCompteurs(), k = carte.serie;
+    if (k !== c.serie && c.prochain[k] === undefined) return;
+    c.prochain[k] = Math.max(c.prochain[k] || 1, carte.num + 1);
+    ecrireCompteurs(c);
   }
   // Numéro lu dans un nom de fichier : CARTE_B07_Titre, RAW_B07_Titre, RAW_Souscroute001_Titre ; anciens noms
   // CardB07_Titre, CardSouscroute001_Titre, Card007_Titre (et « (1) » ajouté par le navigateur).
@@ -354,7 +366,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMNum = { nouvelleCarte: nouvelleCarte, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
+  window.TMNum = { nouvelleCarte: nouvelleCarte, reserve: reserve, depuisSauvegarde: depuisSauvegarde, depuisNom: depuisNom, tete: tete, enregistre: enregistre,
     nomFichier: nomFichier, nomPour: nomPour, codePour: codePour, nettoieSerie: nettoieSerie, oublis: oublis, verifierAvant: verifierAvant, camel: camel, caseTexte: caseTexte, caseRect: caseRect, dessiner: dessiner, changeSerie: changeSerie, changeNumero: changeNumero,
     etat: function () { return { serie: carte.serie, num: carte.num, auto: carte.auto, enregistre: carte.enregistre, compteurs: lireCompteurs() }; },
     activerOption: activerOption, majChamps: majChamps };
