@@ -425,7 +425,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 2",
+      "detail": "1 × 2 M€",
       "id": "dragdropdiv18",
       "key": "card",
       "label": "1 carte",
@@ -442,6 +442,7 @@
      {
       "detail": "",
       "label": "Badge Microbe",
+      "tag": "microbe",
       "v": 1
      }
     ],

@@ -343,10 +343,11 @@
      {
       "detail": "",
       "label": "Badge Plante",
+      "tag": "plant",
       "v": 1
      },
      {
-      "detail": "2,5 × 2 groupes de 2 productions de plantes",
+      "detail": "2,5 M€ × 2 groupes de 2 productions de plantes",
       "label": "1 PV par groupe de 2 productions de plantes que vous avez",
       "scaling": true,
       "v": 5,

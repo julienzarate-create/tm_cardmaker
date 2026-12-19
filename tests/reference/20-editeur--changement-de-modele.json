@@ -2487,7 +2487,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv9",
        "key": "vp",
        "label": "1 PV",
@@ -2503,7 +2503,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 6",
+       "detail": "1 × 6 M€",
        "id": "dragdropdiv12",
        "key": "prod_heat",
        "label": "production de chaleur de 1",
@@ -2519,7 +2519,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
+       "detail": "1 × 2,38 M€",
        "id": "dragdropdiv13",
        "key": "plants",
        "label": "1 plante",
@@ -2536,6 +2536,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],

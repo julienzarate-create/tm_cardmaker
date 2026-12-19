@@ -444,7 +444,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv17",
        "key": "vp",
        "label": "1 PV",
@@ -460,7 +460,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": "dragdropdiv14",
        "key": "prod_megacredits",
        "label": "production de M€ de 2",
@@ -476,7 +476,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 10",
+       "detail": "3 × 10 M€",
        "id": "dragdropdiv15",
        "key": "prod_plants",
        "label": "production de plantes de 3",
@@ -492,7 +492,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2,38",
+       "detail": "2 × 2,38 M€",
        "id": "dragdropdiv16",
        "key": "plants",
        "label": "2 plantes",
@@ -509,6 +509,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],

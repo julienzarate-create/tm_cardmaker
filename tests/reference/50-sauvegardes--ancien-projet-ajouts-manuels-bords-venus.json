@@ -354,7 +354,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv9",
        "key": "vp",
        "label": "1 PV",
@@ -370,7 +370,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": "dragdropdiv11",
        "key": "venus",
        "label": "2 crans de Vénus",
@@ -386,7 +386,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
+       "detail": "1 × 2,38 M€",
        "id": "dragdropdiv13",
        "key": "plants",
        "label": "1 plante",
@@ -437,6 +437,7 @@
       {
        "detail": "",
        "label": "Badge Vénus",
+       "tag": "venus",
        "v": 1
       }
      ],

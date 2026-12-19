@@ -324,7 +324,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv13",
       "key": "special_tile",
       "label": "1 tuile capital",
@@ -339,7 +339,7 @@
       "vp": false
      },
      {
-      "detail": "5 × 2 tuiles Océan adjacentes",
+      "detail": "5 M€ × 2 tuiles Océan adjacentes",
       "label": "+1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ",
       "scaling": true,
       "v": 10,

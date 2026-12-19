@@ -452,7 +452,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 2,5",
+       "detail": "2 × 2,5 M€",
        "id": "dragdropdiv13",
        "key": "card_targeted",
        "label": "2 cartes avec un badge Construction",
@@ -468,7 +468,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": "dragdropdiv14",
        "key": "steel",
        "label": "2 aciers",
@@ -485,10 +485,11 @@
       {
        "detail": "",
        "label": "Badge Construction",
+       "tag": "building",
        "v": 1
       },
       {
-       "detail": "5 × 3 cartes",
+       "detail": "5 M€ × 3 cartes",
        "label": "production pour chaque carte dans votre main",
        "scaling": true,
        "v": 15,

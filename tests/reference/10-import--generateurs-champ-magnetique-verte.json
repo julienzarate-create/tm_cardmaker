@@ -381,7 +381,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "-4 × 7",
+       "detail": "-4 × 7 M€",
        "id": "dragdropdiv11",
        "key": "prod_energy",
        "label": "baisse de production d’énergie de 4",
@@ -397,7 +397,7 @@
       },
       {
        "adj": null,
-       "detail": "-2 × 10",
+       "detail": "-2 × 10 M€",
        "id": "dragdropdiv12",
        "key": "prod_plants",
        "label": "baisse de production de plantes de 2",
@@ -413,7 +413,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 10",
+       "detail": "3 × 10 M€",
        "id": "dragdropdiv14",
        "key": "tr",
        "label": "3 NT",
@@ -430,6 +430,7 @@
       {
        "detail": "",
        "label": "Badge Construction",
+       "tag": "building",
        "v": 1
       }
      ],

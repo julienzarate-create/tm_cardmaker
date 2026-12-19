@@ -34,6 +34,7 @@ exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon
 | `interface/recherche.js` | champ de recherche au-dessus de la barre de gauche |
 | `interface/copier-zoom-comparer.js` | copier / coller un calque, zoom, comparaison avec une image |
 | `interface/fenetres.js` | fermeture commune de toutes les fenêtres : croix ✕, clic sur le fond, touche Échap |
+| `interface/tutoriel.js` | « Tutoriel » de l’écran d’accueil (point 22 de l’habillage) : bulles non bloquantes avec flèche, chaque étape avance seule dès que l’action est faite (badges, coût M€, prérequis, texte, 1 PV par quelque chose, puis onglet Écriture : titre, ambiance, illustration) ; ne touche ni la carte ni le RAW |
 | `import.js` | 📷 import d'une carte : Claude fait l'inventaire (avec positions), la carte est construite comme des clics du panneau de gauche, éléments placés à leur position d'origine, icônes inconnues ciblées, original en calque « Référence » |
 | `journal.js` | 📓 journal : icônes inconnues, corrections et actions dans l'éditeur, téléchargeable (⚙ Paramètres) |
 | `equilibrage.js` | ⚖️ barème et calcul d'équilibrage |

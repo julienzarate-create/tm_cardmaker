@@ -86,7 +86,16 @@ function loadBareme() {
   });
 }
 loadBareme();
-function tagValue(t) { return (TAG_V[t] || TAG_V.other)[0]; }
+function tagValue(t) { var o = expertValeur('tag:' + t); return o !== null ? o : (TAG_V[t] || TAG_V.other)[0]; }
+// Point 7 (habillage, 19 décembre) : « Mode expert » de l'onglet Équilibrage, désactivé par défaut. Activé, la valeur de
+// chaque élément (une unité) et de chaque badge se règle à la main ; ces valeurs sont gardées dans ce navigateur (jamais
+// dans le RAW) et ne comptent que tant que le mode expert est activé : désactivé, le barème officiel revient.
+var LS_EXPERT = 'tm_eq_expert', LS_UNITES = 'tm_eq_unites_perso';
+function expertActif() { return lsGet(LS_EXPERT) === '1'; }
+function expertStore() { try { var o = JSON.parse(lsGet(LS_UNITES) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function expertValeur(k) { if (!expertActif()) return null; var v = expertStore()[k]; return typeof v === 'number' && isFinite(v) ? v : null; }
+function expertSet(k, v) { var o = expertStore(); if (v === null) delete o[k]; else o[k] = Math.max(-50, Math.min(50, Math.round(v * 2) / 2)); lsSet(LS_UNITES, JSON.stringify(o)); }
+function baremeUnite(key) { var o = expertValeur(key); return o !== null ? o : B[key][0]; }
 // Réduction due au prérequis (fraction, appliquée à la partie hors PV) et son explication.
 function reqReduction(q) {
   var k = q.kind;
@@ -607,7 +616,7 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       detail = fr(it.qty * aj[2]) + ' M€ × ' + fr(an) + ' ' + aj[1];
       var adj = { k: ak, count: an, def: aj[0], unit: aj[1] };
     } else {
-      var unitV = it.key === 'vp' ? vpU : B[it.key][0];
+      var unitV = it.key === 'vp' ? vpU : baremeUnite(it.key);
       // Point 144 : tuile à astérisque dont la valeur a été réglée à la main.
       var astMod = !!(it.ast && finite(it.astV) !== null && Math.abs(it.astV - unitV) > 1e-9);
       if (it.ast && finite(it.astV) !== null) unitV = it.astV;
@@ -616,23 +625,23 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       var preNote = '';
       if (r.kind === 'prelude' && (it.key === 'vp' || PRELUDE_TR_KEYS[it.key])) { unitV -= B.vp[0] - PRELUDE_VP; preNote = ' (PV à ' + fr(PRELUDE_VP) + ' M€ sur un Prélude)'; }
       v = it.qty * unitV;
-      detail = fr(it.qty) + ' × ' + fr(unitV) + preNote + (astMod ? ' (modifiée, barème ' + fr(B[it.key][0]) + ')' : '');
+      detail = fr(it.qty) + ' × ' + fr(unitV) + ' M€' + preNote + (astMod ? ' (modifiée, barème ' + fr(B[it.key][0]) + ' M€)' : '');
       // Point 164 (Julien, 15 décembre) : faire baisser l'oxygène, la température ou Vénus vaut 0 M€ (une hausse reste à 10).
       // Exception : la forêt « sans augmenter l'oxygène » garde sa déduction (moinsReel).
       if (it.qty < 0 && BAISSE_GRATUITE[it.key] && !it.moinsReel) { v = 0; detail = 'baisse d’un paramètre global : 0 M€ (barème)'; }
       astL = it.ast && it.id ? { uid: it.id, v: unitV, def: B[it.key][0], mod: astMod } : null;
     }
     add({ label: it.label || (it.key === 'other' ? 'élément inconnu' : B[it.key][1]), v: v, detail: detail, unknown: unk, uncounted: unc, manual: !!it.manual, adj: adj || null,
-      vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : B[it.key][0], id: it.id || null, nm: it.nm || null, mk: it.mk || null,
+      vp: it.key === 'vp', key: it.key, qty: it.qty, unit: it.key === 'other' ? null : it.key === 'vp' ? vpU : ADJ[it.key] ? B[it.key][0] : baremeUnite(it.key), id: it.id || null, nm: it.nm || null, mk: it.mk || null,
       ajout: it.ajout !== undefined ? it.ajout : undefined });
     if (astL) lines[lines.length - 1].ast = astL;
   });
-  r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '' }); });
+  r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '', tag: t }); });
   var sc = r.scaling, count = 0;
   if (sc) {
     count = finite(countOverride) !== null ? countOverride : sc.count;
     var pu = sc.vp ? sc.perUnit * vpU / B.vp[0] : sc.perUnit;
-    add({ label: sc.label || ('par ' + sc.unit), v: pu * count, detail: fr(pu) + ' × ' + fr(count) + ' ' + sc.unit, scaling: true, vp: !!sc.vp });
+    add({ label: sc.label || ('par ' + sc.unit), v: pu * count, detail: fr(pu) + ' M€ × ' + fr(count) + ' ' + sc.unit, scaling: true, vp: !!sc.vp });
   }
   var val = gain - loss;
   var rq = reqReduction(r.requirement);
@@ -890,9 +899,9 @@ function displayLines(lines) {
   return res.map(function (e) {
     if (e.g.length === 1) return e.g[0];
     var v = e.g.reduce(function (s, x) { return s + x.v; }, 0), f = e.g[0];
-    if (/^Badge /.test(f.label)) return { label: e.g.length + ' × ' + f.label, v: v, detail: '' };
+    if (/^Badge /.test(f.label)) return { label: e.g.length + ' × ' + f.label, v: v, detail: '', tag: f.tag };
     var q = e.g.reduce(function (s, x) { return s + (x.qty || 0); }, 0);
-    return { label: mergedLabel(e.g, q), v: v, detail: fr(Math.abs(q)) + ' × ' + fr(f.unit), key: f.key };
+    return { label: mergedLabel(e.g, q), v: v, detail: fr(Math.abs(q)) + ' × ' + fr(f.unit) + ' M€', key: f.key, unit: f.unit, qty: q };
   });
 }
 function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -900,10 +909,12 @@ function stepHtml(lab, kind, val, d, extra) {
   return '<div class="eqp-step">' + lab + ' <button type="button" data-eqs="' + kind + '" data-d="-' + d + '" title="Moins">◀</button><b>' + esc(fr(val)) + '</b>' +
     '<button type="button" data-eqs="' + kind + '" data-d="' + d + '" title="Plus">▶</button>' + (extra || '') + '</div>';
 }
+// Point 5 (habillage) : dans les explications, « 3 × 2 M€ » : la petite pièce M€ du jeu suit le nombre.
+function detailMC(d) { return esc(d).replace(/(\d) M€/g, '$1<i class="tm-mc" title="M€">M€</i>'); }
 function lineHtml2(l, sign) {
   var cls = l.uncounted ? ' unc' : '', vv = l.uncounted ? 'non compté' : sgn0(l.v);
   return '<div class="eqp-row' + cls + '"><span class="l">' + (l.uncounted ? '⚠️ ' : l.unknown ? '≈ ' : l.manual || (l.ast && l.ast.mod) ? '✎ ' : '') + esc(l.label) + '</span><span class="n ' + (l.uncounted ? '' : sign) + '">' + vv + '</span></div>' +
-    (l.detail && !l.uncounted && !/^1 × [\d,.]+$/.test(l.detail) ? '<div class="eqp-d">' + esc(l.detail) + '</div>' : '');
+    (l.detail && !l.uncounted && !/^1 × [\d,.]+( M€)?$/.test(l.detail) ? '<div class="eqp-d">' + detailMC(l.detail) + '</div>' : '');
 }
 // opt : { live: true (onglet en direct), ask: html du bouton Claude, gauge: html de la jauge, x: valeur de X }
 function panelHtml(r, c, opt) {
@@ -965,6 +976,15 @@ function panelHtml(r, c, opt) {
     if (l.ast && opt.live) s += stepHtml('Valeur d’une tuile :', 'astv', l.ast.v, 1, ' M€' + (l.ast.mod ? ' <button type="button" data-eqs="astv-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.ast.def)) + '</button> <span class="eqp-why">✎ modifiée</span>'
       : ' <span class="eqp-why">Barème : ' + esc(fr(l.ast.def)) + ' (tuile à astérisque : règle sa valeur selon sa contrainte)</span>')).replace(/data-eqs="astv(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.ast.uid) + '"'; });
     if (opt.x != null && /\(X = /.test(l.label)) s += stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X : règle-la selon la carte.</span>');
+    // Point 7 (habillage) : mode expert : la valeur d'une unité de l'élément (ou du badge) se règle sous sa ligne.
+    if (opt.live && opt.expert && !l.adj && !l.scaling && !l.ast && l.ajout === undefined) {
+      var ek = l.tag ? 'tag:' + l.tag : l.key && l.key !== 'vp' && l.key !== 'other' && B[l.key] ? l.key : null;
+      if (ek) {
+        var def = l.tag ? (TAG_V[l.tag] || TAG_V.other)[0] : B[l.key][0], cur = l.tag ? tagValue(l.tag) : baremeUnite(l.key), mod = Math.abs(cur - def) > 1e-9;
+        s += stepHtml(l.tag ? 'Valeur du badge :' : 'Valeur d’une unité :', 'unite', cur, 0.5, ' M€' + (mod ? ' <button type="button" data-eqs="unite-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(def)) + '</button> <span class="eqp-why">✎ ta valeur</span>'
+          : ' <span class="eqp-why">Barème : ' + esc(fr(def)) + ' M€</span>')).replace(/data-eqs="unite(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(ek) + '"'; });
+      }
+    }
     // Session 7, point 231 : réductions de coût, valeur du titane / de l'acier, bonus des projets standards.
     if (l.adj) s += stepHtml(esc(cap1(l.adj.unit)) + ' :', 'adj', l.adj.count, l.adj.def % 1 ? 0.5 : 1, (Math.abs(l.adj.count - l.adj.def) > 1e-9 ? ' <button type="button" data-eqs="adj-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(l.adj.def)) + '</button>' : '') +
       ' <span class="eqp-why">Barème : ' + esc(fr(l.adj.def)) + '</span>').replace(/data-eqs="adj(-reset)?"/g, function (m0) { return m0 + ' data-mk="' + esc(l.adj.k) + '"'; });
@@ -1038,7 +1058,8 @@ function panelHtml(r, c, opt) {
   // Point 247 : formulaire d'ajout manuel juste avant le solde ; « Valeur de la carte » = solde final, dernière ligne.
   if (opt.ajoutForm) h.push(opt.ajoutForm);
   var fv = c.mode === 'prelude' ? c.value : c.mode === 'corporation' ? c.total : c.value !== undefined ? c.value : c.adjusted;
-  if (fv !== undefined) h.push('<div class="eqp-final"><span>Valeur de la carte</span><span>' + eur(fv) + '</span></div>');
+  // Point 6 (habillage) : dans l'onglet en direct, la valeur est déjà en haut : plus de cadre « Valeur de la carte » en bas.
+  if (fv !== undefined && !(opt.live && top.length)) h.push('<div class="eqp-final"><span>Valeur de la carte</span><span>' + eur(fv) + '</span></div>');
   h.push('</div>');
   return h.join('');
 }
@@ -1305,6 +1326,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

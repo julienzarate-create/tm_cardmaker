@@ -209,7 +209,7 @@
     var b = document.createElement("button"); b.type = "button"; b.id = "harmo-imgh"; b.textContent = "Régler la hauteur de l’image";
     b.title = "Montre (ou cache) la poignée qui règle la hauteur de l’illustration : le bandeau FAN MADE et le texte suivent. Les poignées ne sont jamais dans l’image exportée.";
     b.onclick = function (e) { e.stopPropagation(); E.basculerHauteurImage(); };
-    var ref = $("harmo-prev"); bar.insertBefore(b, ref || null);
+    var ref = $("harmo-disp") || $("harmo-prev"); bar.insertBefore(b, ref && ref.parentNode === bar ? ref : null);
     placer();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();

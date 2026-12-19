@@ -414,7 +414,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "2 × 3",
+      "detail": "2 × 3 M€",
       "id": "dragdropdiv12",
       "key": "wild_res",
       "label": "2 ressources standard",
@@ -430,7 +430,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 3",
+      "detail": "1 × 3 M€",
       "id": "dragdropdiv13",
       "key": "wild_res",
       "label": "1 ressource de votre choix",

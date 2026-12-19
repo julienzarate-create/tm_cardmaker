@@ -338,7 +338,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": "dragdropdiv11",
        "key": "temperature",
        "label": "1 cran de température",
@@ -354,7 +354,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 14",
+       "detail": "1 × 14 M€",
        "id": "dragdropdiv12",
        "key": "ocean",
        "label": "1 tuile Océan",
@@ -371,11 +371,13 @@
       {
        "detail": "",
        "label": "Badge Événement",
+       "tag": "event",
        "v": 0
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       }
      ],

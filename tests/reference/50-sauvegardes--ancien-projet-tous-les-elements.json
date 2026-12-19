@@ -2908,7 +2908,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": "dragdropdiv159",
        "key": "vp",
        "label": "2 PV",
@@ -2924,7 +2924,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 65",
+       "detail": "1 × 65 M€",
        "id": "dragdropdiv121",
        "key": "corp_card",
        "label": "1 carte Corporation",
@@ -2940,7 +2940,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 23",
+       "detail": "1 × 23 M€",
        "id": "dragdropdiv122",
        "key": "prelude_card",
        "label": "1 carte Prélude",
@@ -2956,7 +2956,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 8",
+       "detail": "1 × 8 M€",
        "id": "dragdropdiv124",
        "key": "milestone",
        "label": "1 milestone",
@@ -2972,7 +2972,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv127",
        "key": "special_tile",
        "label": "1 tuile bio fertilizer",
@@ -2988,7 +2988,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv128",
        "key": "special_tile",
        "label": "1 tuile capital",
@@ -3004,7 +3004,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv129",
        "key": "special_tile",
        "label": "1 tuile commercial district",
@@ -3020,7 +3020,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv130",
        "key": "special_tile",
        "label": "1 tuile ecological zone",
@@ -3036,7 +3036,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv131",
        "key": "special_tile",
        "label": "1 tuile industrial center",
@@ -3052,7 +3052,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv132",
        "key": "special_tile",
        "label": "1 tuile lava flows",
@@ -3068,7 +3068,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv133",
        "key": "special_tile",
        "label": "1 tuile natural preserve",
@@ -3084,7 +3084,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv134",
        "key": "special_tile",
        "label": "1 tuile crater",
@@ -3100,7 +3100,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv135",
        "key": "special_tile",
        "label": "1 tuile mining area",
@@ -3116,7 +3116,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv136",
        "key": "special_tile",
        "label": "1 tuile mohole area",
@@ -3132,7 +3132,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv137",
        "key": "special_tile",
        "label": "1 tuile nuclear zone",
@@ -3148,7 +3148,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv138",
        "key": "special_tile",
        "label": "1 tuile ocean farm",
@@ -3164,7 +3164,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv139",
        "key": "special_tile",
        "label": "1 tuile ocean sanctuary",
@@ -3180,7 +3180,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv140",
        "key": "special_tile",
        "label": "1 tuile oceanic city",
@@ -3196,7 +3196,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv141",
        "key": "special_tile",
        "label": "1 tuile solar farm",
@@ -3212,7 +3212,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv142",
        "key": "special_tile",
        "label": "1 tuile restricted area",
@@ -3228,7 +3228,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv143",
        "key": "special_tile",
        "label": "1 tuile erosion",
@@ -3244,7 +3244,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv144",
        "key": "special_tile",
        "label": "1 tuile dust storm",
@@ -3260,7 +3260,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 13",
+       "detail": "1 × 13 M€",
        "id": "dragdropdiv145",
        "key": "colony",
        "label": "1 colonie",
@@ -3276,7 +3276,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 1",
+       "detail": "1 × 1 M€",
        "id": "dragdropdiv147",
        "key": "card_swap",
        "label": "1 swap_arrows",
@@ -3292,7 +3292,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv148",
        "key": "disease",
        "label": "1 maladie",
@@ -3308,7 +3308,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv149",
        "key": "graphene",
        "label": "1 graphène",
@@ -3324,7 +3324,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 1,5",
+       "detail": "1 × 1,5 M€",
        "id": "dragdropdiv150",
        "key": "energy",
        "label": "1 énergie ou chaleur",
@@ -3356,7 +3356,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv152",
        "key": "hydroelectric",
        "label": "1 ressource hydroélectrique",
@@ -3372,7 +3372,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": "dragdropdiv153",
        "key": "special_tile",
        "label": "1 tuile city or special",

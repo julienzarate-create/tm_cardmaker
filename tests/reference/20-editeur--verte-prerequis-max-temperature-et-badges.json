@@ -308,7 +308,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 1",
+       "detail": "1 × 1 M€",
        "id": "dragdropdiv12",
        "key": "heat",
        "label": "1 chaleur",
@@ -325,6 +325,7 @@
       {
        "detail": "",
        "label": "Badge Énergie",
+       "tag": "power",
        "v": 1
       }
      ],
@@ -719,7 +720,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 1",
+       "detail": "1 × 1 M€",
        "id": "dragdropdiv12",
        "key": "heat",
        "label": "1 chaleur",
@@ -736,6 +737,7 @@
       {
        "detail": "",
        "label": "Badge Énergie",
+       "tag": "power",
        "v": 1
       }
      ],

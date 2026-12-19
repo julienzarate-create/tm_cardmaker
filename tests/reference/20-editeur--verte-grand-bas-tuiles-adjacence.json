@@ -440,7 +440,7 @@
        "uid": "dragdropdiv9",
        "v": 16
       },
-      "detail": "1 × 16",
+      "detail": "1 × 16 M€",
       "id": "dragdropdiv9",
       "key": "city",
       "label": "1 tuile Cité *",
@@ -462,7 +462,7 @@
        "uid": "dragdropdiv11",
        "v": 4
       },
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv11",
       "key": "special_tile",
       "label": "1 tuile mining area *",
@@ -478,7 +478,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 2",
+      "detail": "1 × 2 M€",
       "id": "dragdropdiv13",
       "key": "steel",
       "label": "1 acier",
@@ -494,7 +494,7 @@
      },
      {
       "adj": null,
-      "detail": "2 × 14",
+      "detail": "2 × 14 M€",
       "id": "dragdropdiv14",
       "key": "ocean",
       "label": "2 tuiles Océan",
@@ -516,7 +516,7 @@
        "uid": "dragdropdiv15",
        "v": 19
       },
-      "detail": "1 × 19",
+      "detail": "1 × 19 M€",
       "id": "dragdropdiv15",
       "key": "greenery",
       "label": "1 tuile Forêt *",
@@ -532,7 +532,7 @@
      },
      {
       "adj": null,
-      "detail": "-1 × 10",
+      "detail": "-1 × 10 M€",
       "id": "dragdropdiv15",
       "key": "oxygen",
       "label": "sans augmenter l’oxygène",

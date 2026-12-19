@@ -286,7 +286,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "1 × 2,38",
+      "detail": "1 × 2,38 M€",
       "id": "dragdropdiv9",
       "key": "plants",
       "label": "1 plante",
@@ -302,7 +302,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 14",
+      "detail": "1 × 14 M€",
       "id": "dragdropdiv10",
       "key": "ocean",
       "label": "1 tuile Océan",
@@ -319,6 +319,7 @@
      {
       "detail": "",
       "label": "Badge Science",
+      "tag": "science",
       "v": 5
      }
     ],

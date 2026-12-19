@@ -448,7 +448,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": "dragdropdiv11",
        "key": "prod_plants",
        "label": "production de plantes de 2",
@@ -464,7 +464,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 2,38",
+       "detail": "3 × 2,38 M€",
        "id": "dragdropdiv12",
        "key": "plants",
        "label": "3 plantes",
@@ -481,6 +481,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],

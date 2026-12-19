@@ -177,9 +177,9 @@
       '<div class="num-boutons"><div class="num-export"><a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">Export image</a><span class="num-nom" id="nom-export-image"></span></div>' +
       '<div class="num-export"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)">Export RAW</a><span class="num-nom" id="nom-export-raw"></span></div>' +
       '<div class="num-export" id="ligne-export-deux" style="display:none"><a href="#" class="sb-item" id="btn-export-deux" title="Écrit l’image et le RAW dans le dossier choisi">Enregistrer les deux</a><span class="num-nom" id="nom-export-deux"></span></div>' +
-      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW">📁 Choisir le dossier d’arrivée</a>' +
-      '<a href="#" class="sb-item mc-open" title="Toutes tes cartes, gardées dans ce navigateur">🗂️ Mes cartes</a>' +
-      '<a href="#" class="sb-item" id="btn-dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire">➕ Dupliquer pour la carte suivante</a></div>';
+      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW"><img class="tm-ico" src="tags/building.png" alt="">Choisir le dossier d’arrivée</a>' +
+      '<a href="#" class="sb-item mc-open" title="Toutes tes cartes, gardées dans ce navigateur"><img class="tm-ico" src="resources/card.png" alt="">Mes cartes</a>' +
+      '<a href="#" class="sb-item" id="btn-dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire"><img class="tm-ico" src="resources/clone.png" alt="">Dupliquer pour la carte suivante</a></div>';
     sf.insertBefore(d, sf.firstChild);
     var s = $('num-serie'), n = $('num-numero');
     s.addEventListener('change', function () { changeSerie(s.value); });
@@ -231,7 +231,7 @@
   function majDossiers() {
     var on = optionActive(), b2 = $('ligne-export-deux'), bd = $('btn-dossiers');
     if (b2) b2.style.display = on ? '' : 'none';
-    if (bd) { bd.style.display = on ? '' : 'none'; bd.textContent = dossiers.raw ? '📁 Dossier : ' + dossiers.raw.name : '📁 Choisir le dossier d’arrivée'; }
+    if (bd) { bd.style.display = on ? '' : 'none'; bd.innerHTML = '<img class="tm-ico" src="tags/building.png" alt="">' + (dossiers.raw ? 'Dossier : ' + esc(dossiers.raw.name) : 'Choisir le dossier d’arrivée'); }
     var cb = $('cb-dossiers'); if (cb) cb.checked = on;
   }
   function base() {

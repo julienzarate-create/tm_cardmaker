@@ -508,7 +508,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": null,
        "key": "oxygen",
        "label": "oxygen",
@@ -524,7 +524,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2,38",
+       "detail": "2 × 2,38 M€",
        "id": null,
        "key": "plants",
        "label": "plants",
@@ -648,7 +648,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": null,
        "key": "microbe",
        "label": "microbe",
@@ -665,6 +665,7 @@
       {
        "detail": "",
        "label": "Badge Microbe",
+       "tag": "microbe",
        "v": 1
       }
      ],
@@ -783,7 +784,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": null,
        "key": "microbe",
        "label": "microbe",
@@ -800,6 +801,7 @@
       {
        "detail": "",
        "label": "Badge Microbe",
+       "tag": "microbe",
        "v": 1
       }
      ],
@@ -935,11 +937,13 @@
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       }
      ],
@@ -1170,7 +1174,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "-1 × 10",
+       "detail": "-1 × 10 M€",
        "id": null,
        "key": "prod_plants",
        "label": "prod_plants",
@@ -1187,6 +1191,7 @@
       {
        "detail": "",
        "label": "Badge Animal",
+       "tag": "animal",
        "v": 1
       }
      ],
@@ -1319,7 +1324,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "36 × 1",
+       "detail": "36 × 1 M€",
        "id": null,
        "key": "megacredits",
        "label": "megacredits",
@@ -1335,7 +1340,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": null,
        "key": "prod_plants",
        "label": "prod_plants",
@@ -1351,7 +1356,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 2,38",
+       "detail": "3 × 2,38 M€",
        "id": null,
        "key": "plants",
        "label": "plants",
@@ -1368,6 +1373,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],
@@ -1488,7 +1494,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 13",
+       "detail": "1 × 13 M€",
        "id": null,
        "key": "colony",
        "label": "colony",
@@ -1504,7 +1510,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": null,
        "key": "trade_fleet",
        "label": "trade_fleet",
@@ -1520,7 +1526,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 4",
+       "detail": "2 × 4 M€",
        "id": null,
        "key": "delegate",
        "label": "delegate",
@@ -1536,7 +1542,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": null,
        "key": "venus",
        "label": "venus",
@@ -1552,7 +1558,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 3,5",
+       "detail": "3 × 3,5 M€",
        "id": null,
        "key": "floater",
        "label": "floater",
@@ -1568,7 +1574,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": null,
        "key": "special_tile",
        "label": "special_tile",
@@ -1584,7 +1590,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 3",
+       "detail": "1 × 3 M€",
        "id": null,
        "key": "space_city",
        "label": "space_city",
@@ -1600,7 +1606,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 7",
+       "detail": "1 × 7 M€",
        "id": null,
        "key": "free_trade",
        "label": "free_trade",
@@ -1632,7 +1638,7 @@
       },
       {
        "adj": null,
-       "detail": "4 × 1",
+       "detail": "4 × 1 M€",
        "id": null,
        "key": "heat",
        "label": "heat",
@@ -1648,7 +1654,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 2",
+       "detail": "3 × 2 M€",
        "id": null,
        "key": "steel",
        "label": "steel",
@@ -1664,7 +1670,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 1,5",
+       "detail": "2 × 1,5 M€",
        "id": null,
        "key": "energy",
        "label": "energy",
@@ -1681,16 +1687,19 @@
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Terre",
+       "tag": "earth",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Vénus",
+       "tag": "venus",
        "v": 1
       }
      ],
@@ -1809,10 +1818,11 @@
       {
        "detail": "",
        "label": "Badge Terre",
+       "tag": "earth",
        "v": 1
       },
       {
-       "detail": "5 × 4 badges Terre",
+       "detail": "5 M€ × 4 badges Terre",
        "label": "1 M€ de production par badge Terre",
        "scaling": true,
        "v": 20,
@@ -1990,7 +2000,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": null,
        "key": "req_adjust",
        "label": "req_adjust",
@@ -2069,7 +2079,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": null,
        "key": "vp",
        "label": "vp",
@@ -2086,6 +2096,7 @@
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       }
      ],
@@ -2196,7 +2207,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": null,
        "key": "prod_titanium",
        "label": "prod_titanium",
@@ -2212,7 +2223,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 6",
+       "detail": "2 × 6 M€",
        "id": null,
        "key": "prod_heat",
        "label": "prod_heat",
@@ -2228,7 +2239,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": null,
        "key": "vp",
        "label": "vp",
@@ -2266,6 +2277,7 @@
       {
        "detail": "",
        "label": "Badge Construction",
+       "tag": "building",
        "v": 1
       }
      ],
@@ -2396,7 +2408,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "-6 × 1",
+       "detail": "-6 × 1 M€",
        "id": null,
        "key": "megacredits",
        "label": "megacredits",
@@ -2412,7 +2424,7 @@
       },
       {
        "adj": null,
-       "detail": "-2 × 6",
+       "detail": "-2 × 6 M€",
        "id": null,
        "key": "prod_heat",
        "label": "prod_heat",
@@ -2428,7 +2440,7 @@
       },
       {
        "adj": null,
-       "detail": "-1 × 5",
+       "detail": "-1 × 5 M€",
        "id": null,
        "key": "vp",
        "label": "vp",
@@ -2444,7 +2456,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": null,
        "key": "tr",
        "label": "tr",
@@ -2566,7 +2578,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 2,5",
+       "detail": "2 × 2,5 M€",
        "id": null,
        "key": "card_targeted",
        "label": "card_targeted",
@@ -2582,7 +2594,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 4",
+       "detail": "1 × 4 M€",
        "id": null,
        "key": "card_choice",
        "label": "card_choice",
@@ -2684,7 +2696,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "21 × 1",
+       "detail": "21 × 1 M€",
        "id": null,
        "key": "megacredits",
        "label": "megacredits",
@@ -2701,6 +2713,7 @@
       {
        "detail": "",
        "label": "Badge Terre",
+       "tag": "earth",
        "v": 1
       }
      ],
@@ -2807,7 +2820,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 8",
+       "detail": "1 × 8 M€",
        "id": null,
        "key": "prod_steel",
        "label": "prod_steel",
@@ -2823,7 +2836,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": null,
        "key": "prod_titanium",
        "label": "prod_titanium",
@@ -2839,7 +2852,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": null,
        "key": "steel",
        "label": "steel",
@@ -2961,7 +2974,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": null,
        "key": "tr",
        "label": "tr",
@@ -2977,7 +2990,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": null,
        "key": "card",
        "label": "card",
@@ -2994,6 +3007,7 @@
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       }
      ],
@@ -3105,7 +3119,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": null,
        "key": "prod_megacredits",
        "label": "prod_megacredits",
@@ -3121,7 +3135,7 @@
       },
       {
        "adj": null,
-       "detail": "3 × 10",
+       "detail": "3 × 10 M€",
        "id": null,
        "key": "prod_plants",
        "label": "prod_plants",
@@ -3137,7 +3151,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2,38",
+       "detail": "2 × 2,38 M€",
        "id": null,
        "key": "plants",
        "label": "plants",
@@ -3153,7 +3167,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": null,
        "key": "vp",
        "label": "vp",
@@ -3170,6 +3184,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],
@@ -3299,7 +3314,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": null,
        "key": "animal",
        "label": "animal",
@@ -3315,7 +3330,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": null,
        "key": "vp",
        "label": "vp",
@@ -3445,7 +3460,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 10",
+       "detail": "2 × 10 M€",
        "id": null,
        "key": "prod_plants",
        "label": "prod_plants",
@@ -3567,7 +3582,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": null,
        "key": "temperature",
        "label": "temperature",
@@ -3583,7 +3598,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 14",
+       "detail": "1 × 14 M€",
        "id": null,
        "key": "ocean",
        "label": "ocean",
@@ -3599,7 +3614,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 3",
+       "detail": "2 × 3 M€",
        "id": null,
        "key": "titanium",
        "label": "titanium",
@@ -3616,11 +3631,13 @@
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Événement",
+       "tag": "event",
        "v": 0
       }
      ],
@@ -3730,7 +3747,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 16",
+       "detail": "1 × 16 M€",
        "id": null,
        "key": "city",
        "label": "city",
@@ -3844,7 +3861,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 7",
+       "detail": "2 × 7 M€",
        "id": null,
        "key": "prod_energy",
        "label": "prod_energy",
@@ -3860,7 +3877,7 @@
       },
       {
        "adj": null,
-       "detail": "-1 × 5",
+       "detail": "-1 × 5 M€",
        "id": null,
        "key": "prod_megacredits",
        "label": "prod_megacredits",
@@ -3876,7 +3893,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 10",
+       "detail": "1 × 10 M€",
        "id": null,
        "key": "tr",
        "label": "tr",
@@ -3893,11 +3910,13 @@
       {
        "detail": "",
        "label": "Badge Construction",
+       "tag": "building",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Énergie",
+       "tag": "power",
        "v": 1
       }
      ],
@@ -4012,7 +4031,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": null,
        "key": "vp",
        "label": "vp",
@@ -4028,7 +4047,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": null,
        "key": "card",
        "label": "card",
@@ -4077,11 +4096,13 @@
       {
        "detail": "",
        "label": "Badge Science",
+       "tag": "science",
        "v": 5
       },
       {
        "detail": "",
        "label": "Badge Jovien",
+       "tag": "jovian",
        "v": 2
       }
      ],
@@ -4198,7 +4219,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "3 × 2,38",
+       "detail": "3 × 2,38 M€",
        "id": null,
        "key": "plants",
        "label": "plants",
@@ -4214,7 +4235,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 19",
+       "detail": "1 × 19 M€",
        "id": null,
        "key": "greenery",
        "label": "greenery",
@@ -4231,6 +4252,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],

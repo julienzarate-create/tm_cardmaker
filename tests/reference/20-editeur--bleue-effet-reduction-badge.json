@@ -386,7 +386,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "2 × 3",
+      "detail": "2 × 3 M€",
       "id": "dragdropdiv17",
       "key": "titanium",
       "label": "2 titanes",
@@ -403,11 +403,13 @@
      {
       "detail": "",
       "label": "Badge Espace",
+      "tag": "space",
       "v": 1
      },
      {
       "detail": "",
       "label": "Badge Science",
+      "tag": "science",
       "v": 5
      }
     ],

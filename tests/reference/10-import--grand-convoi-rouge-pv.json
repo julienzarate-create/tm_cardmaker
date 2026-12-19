@@ -464,7 +464,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "2 × 5",
+       "detail": "2 × 5 M€",
        "id": "dragdropdiv18",
        "key": "vp",
        "label": "2 PV",
@@ -480,7 +480,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 14",
+       "detail": "1 × 14 M€",
        "id": "dragdropdiv12",
        "key": "ocean",
        "label": "1 tuile Océan",
@@ -496,7 +496,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 2",
+       "detail": "2 × 2 M€",
        "id": "dragdropdiv13",
        "key": "card",
        "label": "2 cartes",
@@ -512,7 +512,7 @@
       },
       {
        "adj": null,
-       "detail": "5 × 2,38",
+       "detail": "5 × 2,38 M€",
        "id": "dragdropdiv14",
        "key": "plants",
        "label": "5 plantes",
@@ -529,16 +529,19 @@
       {
        "detail": "",
        "label": "Badge Événement",
+       "tag": "event",
        "v": 0
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "tag": "space",
        "v": 1
       },
       {
        "detail": "",
        "label": "Badge Terre",
+       "tag": "earth",
        "v": 1
       }
      ],

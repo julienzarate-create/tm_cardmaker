@@ -261,7 +261,7 @@
     "lines": [
      {
       "adj": null,
-      "detail": "2 × 2,5",
+      "detail": "2 × 2,5 M€",
       "id": "dragdropdiv9",
       "key": "card_targeted",
       "label": "2 cartes avec un badge Espace",
@@ -277,7 +277,7 @@
      },
      {
       "adj": null,
-      "detail": "1 × 4",
+      "detail": "1 × 4 M€",
       "id": "dragdropdiv10",
       "key": "card_choice",
       "label": "1 carte (badge au choix)",

@@ -309,7 +309,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv10",
        "key": "vp",
        "label": "1 PV",
@@ -325,7 +325,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
+       "detail": "1 × 2,38 M€",
        "id": "dragdropdiv12",
        "key": "plants",
        "label": "1 plante",
@@ -342,6 +342,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],
@@ -735,7 +736,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv10",
        "key": "vp",
        "label": "1 PV",
@@ -751,7 +752,7 @@
       },
       {
        "adj": null,
-       "detail": "1 × 2,38",
+       "detail": "1 × 2,38 M€",
        "id": "dragdropdiv12",
        "key": "plants",
        "label": "1 plante",
@@ -768,6 +769,7 @@
       {
        "detail": "",
        "label": "Badge Plante",
+       "tag": "plant",
        "v": 1
       }
      ],

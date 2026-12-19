@@ -15,7 +15,7 @@
    "lines": [
     {
      "adj": null,
-     "detail": "3 × 2,38",
+     "detail": "3 × 2,38 M€",
      "id": null,
      "key": "plants",
      "label": "plants",
@@ -31,7 +31,7 @@
     },
     {
      "adj": null,
-     "detail": "1 × 19",
+     "detail": "1 × 19 M€",
      "id": null,
      "key": "greenery",
      "label": "greenery",
@@ -48,6 +48,7 @@
     {
      "detail": "",
      "label": "Badge Plante",
+     "tag": "plant",
      "v": 1
     }
    ],

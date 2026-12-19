@@ -12,6 +12,7 @@
    "Générer une carte",
    "Analyser une série",
    "Icônes à ajouter au site",
+   "Tutoriel",
    "Choisir un type de carte",
    "Verte",
    "Standard",
@@ -92,21 +93,21 @@
    [
     "sf",
     "a#btn-dossiers.sb-item",
-    "📁 Choisir le dossier d’arrivée",
+    "Choisir le dossier d’arrivée",
     "Choisir le dossier où arrivent l’image et le RAW",
     "caché"
    ],
    [
     "sf",
     "a.sb-item.mc-open",
-    "🗂️ Mes cartes",
+    "Mes cartes",
     "Toutes tes cartes, gardées dans ce navigateur",
     ""
    ],
    [
     "sf",
     "a#btn-dupliquer.sb-item",
-    "➕ Dupliquer pour la carte suivante",
+    "Dupliquer pour la carte suivante",
     "Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire",
     ""
    ],
@@ -141,7 +142,7 @@
    [
     "sf",
     "a#compare-btn.sb-item",
-    "🔀 Comparer avec…",
+    "Comparer avec…",
     "",
     ""
    ],
@@ -2406,7 +2407,7 @@
    "Trop chère",
    "Prix de la carte :",
    "−",
-   "10 M€",
+   "10",
    "+",
    "Auto",
    "Trop forte",
@@ -2423,9 +2424,7 @@
    "+2",
    "Total",
    "2",
-   "➕ Ajouter",
-   "Valeur de la carte",
-   "2 M€",
+   "Ajouter",
    "Micro-ajustements",
    "Mettre le prix à 0 M€",
    "→ Équilibrée",
@@ -2435,7 +2434,9 @@
    "Algues 10 M€ Base",
    "Buissons 10 M€ Base",
    "Herbe 11 M€ Base",
-   "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0)."
+   "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
+   "Mode expert",
+   "Pour régler à la main la valeur de chaque élément."
   ]
  }
 }

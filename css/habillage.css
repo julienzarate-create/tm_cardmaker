@@ -493,3 +493,137 @@ body #ergo-toast { background: #15181Cee !important; box-shadow: 0 0 0 1.5px #00
 
 /* Sous-titre discret dans un titre de fenêtre (ex. « Avis ChatGPT  joueur pro à la table ») */
 body .modal h3 .tm-sous-titre { font-family: Barlow, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); text-shadow: none; margin-left: 8px; letter-spacing: 0; }
+
+/* ============================================================
+   RETOURS SUR L'HABILLAGE, POINTS 1 À 22 (19 décembre 2026)
+   ============================================================ */
+/* Point 1 : micro de dictée = petit micro dessiné (plus d'émoji) ; le texte du bouton reste dans la page. */
+body .as-mic { font-size: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 30px; }
+body .as-mic::before { content: ""; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='8.5' y='2' width='7' height='13' rx='3.5' fill='%23fff'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; filter: drop-shadow(0 1px 1px #000); }
+
+/* Point 2 : « Icônes à ajouter au site » s'ouvre par-dessus l'écran d'accueil (avant : derrière lui). */
+body #ii-overlay { z-index: 1100; }
+
+/* Point 3 : poignées de largeur des colonnes Calques et Équilibrage / Écriture, sur toute la hauteur, repère visible. */
+body #canvas-area > .resize-handle { align-self: stretch; min-height: 120px; }
+body #canvas-area > .resize-handle::after { opacity: .35; background: #C9CED4; height: 46px; }
+body #canvas-area > .resize-handle:hover::after, body #canvas-area > .resize-handle.dragging::after { opacity: .9; background: var(--gold); }
+
+/* Point 4 : le prix de la carte = le nombre seul, DANS la pièce M€ */
+body .as-price { align-items: center; gap: 4px; }
+body .as-price > b.as-piece { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0; width: 38px; height: 38px; margin: 0 4px;
+  background: url(../misc/megacredit.png) center/contain no-repeat; filter: drop-shadow(0 1px 2px #000);
+  font-family: Prototype, sans-serif; font-weight: 400; font-size: 17px; line-height: 1; color: #1E1200; text-shadow: 0 1px 0 #fff8; }
+body .as-price > b.as-piece::before { content: none; }
+
+/* Point 5 : petite pièce M€ en ligne dans les explications de l'équilibrage (« 3 × 2 [pièce] ») */
+body .tm-mc { display: inline-block; width: 13px; height: 13px; margin: 0 1px 0 3px; vertical-align: -2px; font-size: 0; color: transparent; overflow: hidden;
+  background: url(../misc/megacredit.png) center/contain no-repeat; filter: drop-shadow(0 1px 1px #000a); font-style: normal; }
+
+/* Point 7 : Mode expert (en bas de l'onglet Équilibrage) */
+body .as-expert-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #00000088; box-shadow: 0 -1px 0 #ffffff0d; }
+body .as-expert-row .as-btn { margin: 0; }
+body .as-expert-row .as-muted { font-size: 11.5px; }
+body #as-expert.on { background: var(--tm-on-bg); color: #fff; }
+
+/* Point 8 : pastille de notification sur l'onglet « Équilibrage » (tourne pendant l'avis ; point violet quand il est prêt) */
+body .as-tab { position: relative; }
+body .as-pastille { position: absolute; top: -5px; right: -5px; width: 16px; height: 16px; border-radius: 50%; pointer-events: auto; }
+body .as-pastille.tourne { border: 3px solid #ffffff40; border-top-color: var(--gold); animation: atl-tourne .9s linear infinite; box-sizing: border-box; }
+body .as-pastille.pret { background: radial-gradient(circle at 35% 30%, #F3C6F7, var(--tm-violet1) 45%, var(--tm-violet3)); box-shadow: 0 0 0 2px #000, 0 0 10px #D27BDC; animation: tm-pastille 1.6s ease-in-out infinite; }
+@keyframes tm-pastille { 50% { transform: scale(1.18); box-shadow: 0 0 0 2px #000, 0 0 16px #E59CEE; } }
+@keyframes atl-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body .as-pastille.tourne, body .as-pastille.pret { animation: none; } }
+
+/* Point 9 : boutons payants (IA) = couleurs de la ressource « Data » (orange vif, plus lumineux que le cuivre des titres),
+   petit symbole Data devant le texte ; le prix approximatif est rappelé au survol. */
+:root {
+  --tm-data-bg: linear-gradient(180deg, #ffffff45 0 46%, transparent 46%), linear-gradient(180deg, #FFBE8C, #FF953F 52%, #EC6A12);
+  --tm-data-bg-hover: linear-gradient(180deg, #ffffff55 0 46%, transparent 46%), linear-gradient(180deg, #FFCBA0, #FFA250 52%, #F47818);
+}
+body .tm-paye.tm-paye, body button.tm-paye.tm-paye, body label.tm-paye.tm-paye {
+  clip-path: none; border: 0; border-radius: 5px; background: var(--tm-data-bg); color: #3A1700; text-shadow: 0 1px 0 #ffffff66;
+  font-family: Barlow, sans-serif; font-weight: 700; letter-spacing: 0;
+  box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #FFE3CC99, inset 0 -3px 5px #B8460044, 0 3px 4px #0008;
+}
+body .tm-paye.tm-paye:hover:not(:disabled) { background: var(--tm-data-bg-hover); color: #2A1000; filter: none; }
+body .tm-paye.tm-paye:disabled { filter: grayscale(.55) brightness(.85); opacity: .7; }
+body .tm-paye.tm-paye::before { content: ""; position: static; display: inline-block; width: 16px; height: 16px; margin: 0 6px 0 0; vertical-align: -3px; border: 0; border-radius: 2px;
+  background: url(../resources/data.png) center/contain no-repeat; filter: drop-shadow(0 1px 0 #0006); left: auto; right: auto; top: auto; bottom: auto; }
+body .tm-paye.tm-paye::after { content: none; display: none; }
+body .tm-paye .tm-cout, body .tm-paye .tm-cout-slot, body .tm-paye .tm-cout-slot .tm-cout { color: #5A2600 !important; opacity: .9; text-shadow: none; font-weight: 600; }
+body .tm-paye .tm-ico { filter: drop-shadow(0 1px 0 #0005); }
+
+/* Point 10 : menus et onglets inactifs en acier ; seul l'onglet actif reste en cuivre */
+body .sb-sec-btn, body .sb-sec-btn.open, body #layer-panel h2, body .sb-sec-btn:hover, body .sb-sec-btn:not(.open):hover {
+  background: linear-gradient(180deg, #ffffff22 0 48%, transparent 48%), linear-gradient(180deg, #7C838C, #555B63 55%, #41464D);
+}
+body .sb-sec-btn:hover { filter: brightness(1.12); }
+body .as-tab:not(.on), body .smod-tab:not(.active), body .mc-onglet:not(.on) {
+  color: #E6E8EB; text-shadow: 0 1px 0 #000, 0 0 2px #000;
+  background: linear-gradient(180deg, #ffffff1a 0 48%, transparent 48%), linear-gradient(180deg, #6A7079, #4A4F56 55%, #3A3E44);
+  box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff1c;
+}
+body .as-tab:not(.on):hover, body .smod-tab:not(.active):hover, body .mc-onglet:not(.on):hover { color: #fff; filter: brightness(1.12); }
+
+/* Point 11 : la roue des Paramètres ne recouvre plus la croix d'une fenêtre ouverte (Atelier d'images…) */
+body:has(.overlay:not(.hidden)) #settings-btn { display: none; }
+
+/* Points 17 et 18 : barre au-dessus de la carte plus compacte, sur deux rangées ; « ◀ Disposition n/4 ▶ » toujours ensemble */
+body #harmo-bar { gap: 5px 6px; align-items: center; }
+body #harmo-bar button { font-size: 11.5px; padding: 3px 8px; }
+body #harmo-bar #harmo-go { font-size: 13px; padding: 3px 12px; }
+body #harmo-bar .harmo-disp { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; flex: none; }
+body #harmo-bar #harmo-prev, body #harmo-bar #harmo-next { padding: 3px 7px; }
+body #harmo-bar #harmo-ver { font-size: 11.5px; padding: 3px 2px; }
+body .zoom-sidebar-bar.in-harmo { min-width: 0; padding: 0 4px 0 0; }
+body .zoom-sidebar-bar.in-harmo label { font-size: 11.5px; }
+body .zoom-sidebar-bar.in-harmo input[type=range] { width: 72px; }
+
+/* Point 21 : pastille dpi de l'Atelier, comme sur la carte (coin en haut à gauche de l'image) */
+body .atl-dpi-pastille { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 6px; border-radius: 12px; border: 2px solid #fff;
+  color: #fff; font: 700 12px Roboto, sans-serif; line-height: 16px; pointer-events: auto; box-shadow: 0 1px 4px #000a; white-space: nowrap; }
+body .atl-dpi-pastille::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+
+/* Point 14 : champ de discussion sous l'image affichée dans l'Atelier */
+body .atl-discu { margin: 8px auto 0; max-width: 760px; text-align: left; padding: 8px 10px; border-radius: 6px; background: var(--tm-well); box-shadow: var(--tm-well-sh); }
+body .atl-discu-t { font-family: Prototype, sans-serif; font-size: 13px; color: var(--tm-copper-txt); margin-bottom: 4px; }
+body .atl-discu .atl-mic textarea { min-height: 44px; font-size: 13px; }
+body .atl-discu-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+body .atl-discu-act .atl-btn { width: auto; display: inline-block; margin: 0; }
+body .atl-discu-hist { font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
+
+/* Point 16 : styles favoris (étoile sur chaque vignette, filtre « Favoris ») */
+body .atl-vg .atl-fav { position: absolute; top: 3px; right: 3px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: #000000a0; color: #ffffffb0; font-size: 15px; line-height: 24px; text-align: center; box-shadow: 0 0 0 1px #0008; }
+body .atl-vg .atl-fav:hover { color: var(--gold); background: #000000d0; }
+body .atl-vg .atl-fav.on { color: var(--gold); text-shadow: 0 0 6px #F6CF1E99; }
+body .atl-filtres { display: flex; gap: 5px; align-items: center; margin: 2px 0 6px; flex-wrap: wrap; }
+body .atl-filtres .atl-chip { margin: 0; }
+body .atl-fav-vide { color: var(--muted); font-size: 12px; padding: 14px 6px; }
+
+/* Point 20 : fidélité de « Redessiner la partie visible » */
+body .atl-fid { display: inline-flex; gap: 3px; align-items: center; font-size: 11px; color: var(--muted); }
+body .atl-fid .atl-chip { margin: 0; }
+
+/* Point 22 : tutoriel interactif, jamais bloquant (aucun voile : la page reste utilisable) */
+body .tuto-bulle { position: fixed; z-index: 2500; width: 320px; max-width: calc(100vw - 24px); padding: 12px 14px 10px; border-radius: 8px; color: var(--text); font-size: 13.5px; line-height: 1.45;
+  background: var(--tm-metal); box-shadow: 0 0 0 2px #000, inset 0 0 0 1px #ffffff26, 0 0 0 4px var(--gold), 0 12px 30px #000c; pointer-events: auto; }
+body .tuto-bulle .tuto-etape { font-family: Prototype, sans-serif; color: var(--tm-copper-txt); font-size: 13px; margin-bottom: 3px; text-shadow: 0 1px 0 #000; }
+body .tuto-bulle .tuto-titre { font-family: Prototype, sans-serif; font-size: 18px; color: #fff; text-shadow: 0 1px 0 #000, 0 0 2px #000; margin-bottom: 6px; }
+body .tuto-bulle p { margin: 0 0 6px; color: var(--text); }
+body .tuto-bulle .tuto-cout { color: #FFB27A; font-size: 12.5px; }
+body .tuto-bulle .tuto-act { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+body .tuto-bulle .tuto-act button { font-size: 12px; padding: 4px 9px; }
+body .tuto-bulle .tuto-liens { display: flex; gap: 6px; }
+body .tuto-bulle .tuto-points { display: flex; gap: 3px; }
+body .tuto-bulle .tuto-points i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff30; }
+body .tuto-bulle .tuto-points i.fait { background: var(--tm-ok); }
+body .tuto-bulle .tuto-points i.ici { background: var(--gold); }
+body .tuto-fleche { position: absolute; width: 16px; height: 16px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 2px #000; z-index: -1; }
+body .tuto-cible { outline: 3px solid var(--gold) !important; outline-offset: 3px; border-radius: 4px; animation: tuto-pulse 1.4s ease-in-out infinite; }
+@keyframes tuto-pulse { 50% { outline-color: #F6CF1E55; } }
+@media (prefers-reduced-motion: reduce) { body .tuto-cible { animation: none; } }
+/* Point 14 : l'image du centre laisse la place au champ de discussion */
+body .atl-mid canvas { max-height: calc(94vh - 480px); }
+body .atl-cvbox { position: relative; }

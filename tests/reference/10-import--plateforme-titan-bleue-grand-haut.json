@@ -502,7 +502,7 @@
      "lines": [
       {
        "adj": null,
-       "detail": "1 × 5",
+       "detail": "1 × 5 M€",
        "id": "dragdropdiv20",
        "key": "vp",
        "label": "1 PV",
@@ -518,7 +518,7 @@
       },
       {
        "adj": null,
-       "detail": "2 × 3,5",
+       "detail": "2 × 3,5 M€",
        "id": "dragdropdiv19",
        "key": "floater",
        "label": "2 flotteurs",
@@ -535,6 +535,7 @@
       {
        "detail": "",
        "label": "Badge Jovien",
+       "tag": "jovian",
        "v": 2
       }
      ],
