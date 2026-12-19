@@ -181,6 +181,7 @@ E.afterAddBlockCore = function (id, layer, b) {
     }
     return;
   }
+  if (layer._pvLibre) return;   // point 120 : icône PV libre, rien d'automatique
   if (c === "VPs") { handleVPChange(true); return; }
   if (E.dropping) return;   // la position est choisie au moment du dépôt (afterDrop)
   if (c === "tags") {
@@ -224,6 +225,9 @@ E.afterDrop = function (id, layer, x, y) {
   if (E.quiet || !layer) return;
   if (cat(layer) === "icons_extensions") return;   // points 96-98 : une icône d'extension lâchée reste là où on la lâche
   if (layer._reqLibre) return;   // point 282 : encadré Minimum / Maximum libre, il reste là où on le lâche
+  // Points 120 et 121 (habillage 7) : icône lâchée sur une icône PV libre (elle va dedans) ; icône PV libre : là où on la lâche.
+  if (E.pvLibreDepot && E.pvLibreDepot(id, layer, x, y)) { drawProject(); return; }
+  if (layer._pvLibre) { E.hover = null; return; }
   if (!vertical() && hzFam() && E.hzAfterDrop(id, layer, x, y)) return;
   // Point 22 (13 décembre) : une icône déposée n'importe où (zone d'image comprise) garde les proportions de son image :
   // les 6 bords d'une tuile hexagonale restent égaux (avant, sur la zone d'image, la tuile restait carrée, donc écrasée).
@@ -294,6 +298,7 @@ E.astOwner = function (id) { var a = L(id); if (!isAst(a)) return null; var t = 
 E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
   if (E.extAfterMove(id)) return;
+  if (l._pvLibre) { E.hover = null; return; }   // point 121 : icône PV libre, aucune consigne de ligne ni d'alignement
   if (E.vpValueMoved(l)) return;   // point 70
   if (!vertical() && hzFam() && E.hzAfterMove(id)) return;
   if (magnetOff()) {

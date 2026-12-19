@@ -78,14 +78,11 @@ body .ac-mars-atmo { position: absolute; inset: -2.2%; border-radius: 50%; backg
    depuis le point de fuite (--ac-dx, --ac-dy, --ac-s0 posés par le script), le plus proche en dernier ; à l'arrêt, le logo
    et les boutons « pop ». */
 body #start-screen.ac-intro { overflow: hidden; }
-body .ac-intro .ac-soleil { animation: ac-astre-in 1.3s cubic-bezier(.3,.55,.3,1) both; }
-body .ac-intro .ac-lune { animation: ac-lune-in 1.45s cubic-bezier(.3,.55,.3,1) both; }
-body .ac-intro .ac-mars-boite { animation: ac-astre-in 1.6s cubic-bezier(.3,.5,.25,1) both; }
-body .ac-intro .ac-menu .start-logo { animation: ac-pop .42s cubic-bezier(.2,.9,.25,1.35) 1.5s both; }
-body .ac-intro .ac-menu .start-sub { animation: ac-pop .36s cubic-bezier(.2,.9,.25,1.3) 1.58s both; }
-body .ac-intro .ac-menu .start-actions .sbtn { animation: ac-pop .34s cubic-bezier(.2,.9,.25,1.45) var(--ac-delai, 1.62s) both; }
-@keyframes ac-astre-in { from { opacity: 0; transform: translate(var(--ac-dx, 0), var(--ac-dy, 0)) scale(var(--ac-s0, .1)); } 18% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes ac-lune-in { from { opacity: 0; transform: translate(var(--ac-dx, 0), var(--ac-dy, 0)) scale(var(--ac-s0, .1)); } 18% { opacity: 1; } to { opacity: 1; transform: scale(var(--ac-lune-k, 1)); } }
+/* Point 114 (habillage 7) : le Soleil, Mars et la Lune sont déplacés par le script (perspective depuis le point de fuite),
+   APRÈS la vitesse lumière et le freinage ; le logo et les boutons apparaissent quand les astres sont presque en place. */
+body .ac-intro .ac-menu .start-logo { animation: ac-pop .42s cubic-bezier(.2,.9,.25,1.35) var(--ac-menu-t, 3.25s) both; }
+body .ac-intro .ac-menu .start-sub { animation: ac-pop .36s cubic-bezier(.2,.9,.25,1.3) calc(var(--ac-menu-t, 3.25s) + .08s) both; }
+body .ac-intro .ac-menu .start-actions .sbtn { animation: ac-pop .34s cubic-bezier(.2,.9,.25,1.45) var(--ac-delai, 3.4s) both; }
 @keyframes ac-pop { from { opacity: 0; transform: scale(.55); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
 
 /* ---------- Voyage menu ↔ types (≈ 0,5 s) et « vitesse lumière » vers l'éditeur (≈ 1 s) ---------- */
@@ -242,4 +239,7 @@ body #harmo-bar button.zoom-auto { padding: 1px 7px; font: 700 11px Barlow, sans
 body #harmo-bar button.zoom-auto.on { background: #3c9a4a; color: #fff; border-color: #1d5a27; box-shadow: 0 0 0 1px #7fdc84 inset; }
 /* Point 95 : le bouton « Auto » prend sa place sans faire passer l'Aimant à la ligne. */
 body #harmo-bar .zoom-sidebar-bar.in-harmo { min-width: 0; gap: 4px; }
-body #harmo-bar .zoom-sidebar-bar.in-harmo input[type=range] { width: 70px; flex: 0 1 70px; }
+body #harmo-bar .zoom-sidebar-bar.in-harmo input[type=range] { width: 130px; flex: 0 1 130px; }   /* point 119 */
+
+/* Point 115 (habillage 7) : des cartes glissées sur la bande de série = ajout en bout de série. */
+body #serie-zone.sb-depot #lot-bande, body #serie-zone.sb-depot #serie-bandeau { box-shadow: inset 0 0 0 2px var(--gold, #e8b43c); background: #2a220c; }

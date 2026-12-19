@@ -122,6 +122,17 @@ function flowIn(d, R, obs, top, minSpan, side, snap) {
   var h = Number(d.height) || DESC_H, lh = h + (Number(d.lineSpace) || 0), asc = h * 0.75, out = [], y = top !== undefined ? top : R.y;
   var paras = capsText(d, d.data).split("\n").map(function (p0) { return p0.split(" ").filter(function (w) { return w !== ""; }); });
   var pi = 0, words = paras[0] || [], guard = 0;
+  // Point 117 (habillage 7) : début de texte en gras (phrase des PV à fond rouge) : ses mots sont mesurés en gras.
+  var g0 = E.grasAuto ? E.grasAuto(d) : null, nGras = 0, pris = 0;
+  if (g0) { var avant = String(d.data).slice(0, g0[0]); if (avant.indexOf("\n") < 0) nGras = String(d.data).slice(0, g0[1]).split(" ").filter(function (w) { return w !== ""; }).length; }
+  var fN = _mctx.font, fB = fN.replace(/^(\S+) \S+ /, "$1 bold ");
+  function larg(ws) {
+    if (pi > 0 || pris >= nGras) return _mctx.measureText(ws.join(" ")).width;
+    var nb = Math.max(0, Math.min(ws.length, nGras - pris)), w = 0;
+    if (nb) { _mctx.font = fB; w += _mctx.measureText(ws.slice(0, nb).join(" ") + (nb < ws.length ? " " : "")).width; _mctx.font = fN; }
+    if (nb < ws.length) w += _mctx.measureText(ws.slice(nb).join(" ")).width;
+    return w;
+  }
   while (pi < paras.length && guard++ < 400) {
     if (!words.length) { pi++; words = paras[pi] || []; if (pi < paras.length && !words.length) y += lh; continue; }
     if (y + h > R.y + R.h + 0.5) break;
@@ -130,12 +141,13 @@ function flowIn(d, R, obs, top, minSpan, side, snap) {
     if (!best || best[1] - best[0] < (minSpan || 110)) { var st0 = Math.max(6, Math.round(lh / 3)); y += snap ? Math.max(1, Math.min(st0, Math.ceil(nextFree(y, y + h * 1.02, obs) - y))) : st0; continue; }
     var line = [];
     while (words.length) {
-      var tr = line.concat([words[0]]).join(" ");
-      if (_mctx.measureText(tr).width <= best[1] - best[0] - 4 || !line.length && _mctx.measureText(words[0]).width > best[1] - best[0] - 4 && best[1] - best[0] >= R.w * 0.9) line.push(words.shift());
+      var tr = line.concat([words[0]]);
+      if (larg(tr) <= best[1] - best[0] - 4 || !line.length && larg([words[0]]) > best[1] - best[0] - 4 && best[1] - best[0] >= R.w * 0.9) line.push(words.shift());
       else break;
     }
     if (!line.length) { y += Math.max(6, Math.round(lh / 3)); continue; }
-    var lt = line.join(" "), lw = _mctx.measureText(lt).width;
+    var lt = line.join(" "), lw = larg(line);
+    if (pi === 0) pris += line.length;
     out.push({ t: lt, cx: Math.round(al === "left" ? best[0] + 2 + lw / 2 : al === "right" ? best[1] - 2 - lw / 2 : (best[0] + best[1]) / 2), by: Math.round(y + asc) });
     y += lh;
   }
@@ -204,7 +216,7 @@ function fitFrame(d, id, R) {
     if (oid === id) return;
     var l = L(oid); if (!l || l.type === "text" || l.type === "base" || l.type === "line" || isImage(l) || isGradient(l) || isFrame(l)) return;
     var c = cat(l); if (c === "templates" || c === "icons_extensions") return;
-    if (c === "VPs" && l !== vpLayer()) return;
+    if (c === "VPs" && l !== vpLayer() && !l._pvLibre) return;   // point 120 : une icône PV libre est un obstacle du texte
     var r = rectOf(l); if (!r || !inter(r, R)) return;
     if (r.w > R.w * 1.5 && r.h > R.h * 1.5) return;   // grand fond derrière tout le cadre
     obs.push({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m });

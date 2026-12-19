@@ -383,6 +383,42 @@ const S = [
     TMErgo.removeVP(); const e5 = await T.etat();
     return { fondAuto: e1, negatif: e2, signeRetire: e3, valeurFixe: e4, supprime: e5 };
   } },
+  // Points 117, 120 à 123 (habillage 7) : icône PV libre (glisser-déposer : le PV natif reste), icône dedans, signe, fond
+  // rouge, aller-retour sauvegarde ; textes du PV à fond rouge (vert/bleu en gras en premier, événement) ; prérequis PV et
+  // MAXIMUM de tuile.
+  { nom: 'pv-libre-fond-rouge-prerequis', page: async () => {
+    const out = {};
+    const desc = function () { return TMErgo.generateDescription(); };
+    await T.demarrer('green_normal');
+    T.clic('VPs/2'); T.deselectionner();
+    const lib = T.deposer('VPs/3', 250, 760); const L0 = aLayers[lib];
+    out.libre = { pv: JSON.parse(JSON.stringify(L0._pvLibre)), verrou: !!L0.locked, taille: [L0.width, L0.height], natif: T.calques().map(function (c) { return c.calque.element; }).filter(function (e) { return /^VPs\//.test(e || ''); }) };
+    T.deposer('tags/space', L0.x + L0.width / 2, L0.y + L0.height / 2);
+    TMErgo.pvLibreRegle(lib, 'signe'); TMErgo.pvLibreRegle(lib, 'obg');
+    out.avecIcone = JSON.parse(JSON.stringify(aLayers[lib]._pvLibre));
+    // Déplacement libre (point 121) : la position reste celle qu'on donne.
+    aLayers[lib].x = 333; aLayers[lib].y = 701; TMErgo.afterMove(lib); out.deplace = [aLayers[lib].x, aLayers[lib].y];
+    // Aller-retour sauvegarde : le PV natif et le PV libre reviennent tous les deux.
+    const sauve = JSON.parse(JSON.stringify(layersForSaving(T.ids().map(function (k) { return aLayers[k]; }))));
+    resetProject(false); loadFrom(sauve, false, 'natif'); hideStart(); await T.pause(50);
+    out.rouvert = T.calques().filter(function (c) { return /^VPs\//.test(c.calque.element || ''); }).map(function (c) { return [c.calque.element, !!c.calque._pvLibre]; });
+    // Fond rouge du PV natif (point 117).
+    await T.demarrer('green_normal'); T.clic('VPs/1'); aLayers[T.trouver('VPs/blank')].obg = true; T.clic('resources/plant');
+    out.verteRouge = desc();
+    await T.demarrer('red_normal'); T.clic('VPs/1'); aLayers[T.trouver('VPs/blank')].obg = true;
+    out.evenementRouge = desc();
+    // Prérequis PV (point 122) et MAXIMUM de tuile (point 123).
+    await T.demarrer('green_normal'); let q = T.clic('requisites/min_medium'), c = T.centre(q);
+    T.deposer('VPs/3', c.x, c.y); out.prerequisPV = desc();
+    await T.demarrer('green_normal'); q = T.clic('requisites/max_big'); c = T.centre(q);
+    T.deposer('tiles/city', c.x, c.y); const t = T.trouver('tiles/city');
+    out.maxCite = desc(); TMErgo.changeN(t, 1); out.maxCites = desc();
+    aLayers[t].obg = true; out.maxCitesEnJeu = desc(); aLayers[t]._sm.x = '0'; out.aucuneEnJeu = desc();
+    delete aLayers[t]._sm.x;
+    // Le fond rouge se charge au premier dessin : on attend qu'il soit là pour l'image de référence.
+    drawProject(); await T.pause(300); drawProject(); await T.attendreImages(); drawProject();
+    return out;
+  } },
   // Point 39 (après PR 43) : versions d'Harmoniser dans l'ordre 1, 2, 3, 4 puis retour à 1 (et l'inverse).
   { nom: 'harmoniser-versions-regulieres', page: async () => {
     await T.demarrer('green_normal');

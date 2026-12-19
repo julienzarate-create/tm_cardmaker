@@ -185,9 +185,9 @@
   function placerLune(dt) {
     var vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
     angleLune += dt * (Math.PI * 2 / 360000);
-    var r = boiteMars.getBoundingClientRect();
-    if (!r.width) return;
-    var cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = 47 * vmin, b = 8 * vmin, inc = -0.2;
+    // Point 114 : position de Mars SANS sa transformation d'arrivée (sinon la Lune suivait Mars minuscule au centre).
+    if (!boiteMars.offsetWidth) return;
+    var cx = boiteMars.offsetLeft + boiteMars.offsetWidth / 2, cy = boiteMars.offsetTop + boiteMars.offsetHeight / 2, a = 47 * vmin, b = 8 * vmin, inc = -0.2;
     var ox = a * Math.cos(angleLune), oy = b * Math.sin(angleLune), prof = Math.sin(angleLune);
     var x = cx + ox * Math.cos(inc) - oy * Math.sin(inc), y = cy + ox * Math.sin(inc) + oy * Math.cos(inc);
     var k = 1 + 0.05 * prof, taille = 9 * vmin;
@@ -230,12 +230,40 @@
   // ---------- Point 80 : arrivée (~2,6 s) ----------
   // Point 88 (habillage 6) : l'arrivée rejoue à CHAQUE chargement de la page (F5 compris) ; la règle « première visite
   // seulement » du point 80 est annulée. La clé tm_accueil_vu n'est plus lue (elle reste écrite, sans effet).
-  var LS_VU = 'tm_accueil_vu', DUREE = 2700, fini = true, minuteur = null;
+  var LS_VU = 'tm_accueil_vu', DUREE = 4000, fini = true, minuteur = null;
   function premiereVisite() { return true; }
+  // Point 114 (habillage 7) : ordre réaliste. 1) Vitesse lumière seule : longues traînées, AUCUN astre visible (tout est
+  // « dans » le point de fuite). 2) Décélération : les traînées raccourcissent. 3) À la fin du freinage seulement, le Soleil,
+  // Mars et la Lune sortent du point de fuite central : minuscules au centre, ils grossissent et s'écartent jusqu'à leur
+  // place. Calcul en perspective (caméra qui avance puis s'arrête) : un astre à la distance D est vu à l'échelle
+  // D / (D + reste) ; le plus proche (Mars) grossit le plus vite à la fin, le plus lointain (Soleil) est en place le premier
+  // (parallaxe). La Lune suit la même loi (plus d'entrée par le côté), sur sa position d'orbite du moment.
+  var T_WARP = 900, T_FREIN = 1150, T_ASTRES = 1500, RESTE0 = 260;
+  var ASTRES = [
+    { el: function () { return ciel.querySelector('.ac-soleil'); }, D: 9, lune: false },
+    { el: function () { return cvL; }, D: 1.6, lune: true },
+    { el: function () { return boiteMars; }, D: 1, lune: false }
+  ];
+  function poserAstres(reste, alpha) {
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    ASTRES.forEach(function (A) {
+      var el = A.el(); if (!el) return;
+      var f = A.D / (A.D + reste);
+      // Position SANS transformation (offset*) : le ciel couvre tout l'écran, donc offset = position à l'écran.
+      var ex = el.offsetLeft + el.offsetWidth / 2, ey = el.offsetTop + el.offsetHeight / 2;
+      var k = A.lune ? parseFloat(el.style.getPropertyValue('--ac-lune-k') || '1') || 1 : 1;
+      el.style.transform = 'translate(' + ((cx - ex) * (1 - f)).toFixed(1) + 'px,' + ((cy - ey) * (1 - f)).toFixed(1) + 'px) scale(' + (f * k).toFixed(4) + ')';
+      el.style.opacity = alpha.toFixed(3);
+    });
+  }
+  function libererAstres() {
+    ASTRES.forEach(function (A) { var el = A.el(); if (el) { el.style.transform = ''; el.style.opacity = ''; } });
+  }
   function finir() {
     if (fini) return; fini = true;
     clearTimeout(minuteur);
     vitesse = 0;
+    libererAstres();
     ecran.classList.remove('ac-intro');
     document.removeEventListener('click', clic, true);
     document.removeEventListener('pointerdown', clic, true);
@@ -247,31 +275,30 @@
     e.preventDefault(); e.stopPropagation();
     if (e.type === 'click') finir();
   }
-  // Chaque astre part du point de fuite (centre de l'écran) : décalage vers le centre et petite taille au départ ; le plus
-  // proche (Mars) vient de plus loin et arrive en dernier (parallaxe).
-  function depart(el, k, s0) {
-    var r = el.getBoundingClientRect(), cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-    el.style.setProperty('--ac-dx', Math.round((cx - (r.left + r.width / 2)) * k) + 'px');
-    el.style.setProperty('--ac-dy', Math.round((cy - (r.top + r.height / 2)) * k) + 'px');
-    el.style.setProperty('--ac-s0', String(s0));
-  }
   function intro() {
     if (ecran.style.display === 'none' || !premiereVisite()) return;
     try { localStorage.setItem(LS_VU, '1'); } catch (e) { console.warn('[TM]', e); }
     fini = false;
-    depart(ciel.querySelector('.ac-soleil'), 0.82, 0.06);
-    depart(cvL, 0.9, 0.04);
-    depart(boiteMars, 0.95, 0.03);
-    var k = 0;
-    ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (1.62 + 0.035 * k++).toFixed(3) + 's'); });
+    var tMenu = (T_WARP + T_FREIN + T_ASTRES * 0.8) / 1000, k = 0;
+    ecran.style.setProperty('--ac-menu-t', tMenu.toFixed(2) + 's');
+    ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (tMenu + 0.12 + 0.035 * k++).toFixed(3) + 's'); });
+    poserAstres(RESTE0, 0);
     ecran.classList.add('ac-intro');
-    // Vitesse lumière : très rapide au départ, freinage progressif, arrêt à ~1,55 s.
-    var t0 = performance.now();
+    var t0 = performance.now(), tA = T_WARP + T_FREIN - 120;
     (function pas(t) {
       if (fini) return;
-      var p = Math.min(1, (t - t0) / 1550);
-      vitesse = 1.5 * Math.pow(1 - p, 2.2);
-      if (p < 1) requestAnimationFrame(pas); else vitesse = 0;
+      var dt = t - t0;
+      // Étoiles : pleine vitesse, puis freinage jusqu'à l'arrêt complet.
+      if (dt < T_WARP) vitesse = 1.6;
+      else { var pf = Math.min(1, (dt - T_WARP) / T_FREIN); vitesse = 1.6 * Math.pow(1 - pf, 1.7); }
+      // Astres : seulement à la fin du freinage, depuis le point de fuite.
+      if (dt < tA) poserAstres(RESTE0, 0);
+      else {
+        var pa = Math.min(1, (dt - tA) / T_ASTRES), reste = RESTE0 * Math.pow(1 - pa, 3);
+        poserAstres(reste, Math.min(1, pa * 5));
+      }
+      if (dt < tA + T_ASTRES) requestAnimationFrame(pas);
+      else { vitesse = 0; libererAstres(); }
     })(t0);
     document.addEventListener('pointerdown', clic, true);
     document.addEventListener('click', clic, true);

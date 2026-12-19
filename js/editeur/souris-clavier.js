@@ -43,9 +43,9 @@ var _sbDragType = null; // type de drag depuis sidebar ('production','effect')
 
     if (_sbDragIdx !== null) {
       // Ajouter le bloc à la position du drop (centré sur le curseur)
-      if (window.TMErgo) TMErgo.dropping = true;
+      if (window.TMErgo) { TMErgo.dropping = true; TMErgo.dropXY = { x: dropX, y: dropY }; }
       var newLayer = addBlock(_sbDragIdx);
-      if (window.TMErgo) TMErgo.dropping = false;
+      if (window.TMErgo) { TMErgo.dropping = false; TMErgo.dropXY = null; }
       if (newLayer) {
         // Centrer l'élément sur le point de drop
         var halfW = Math.round((newLayer.width  || 0) / 2);

@@ -1,0 +1,52 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "aucuneEnJeu": "Nécessite qu’il n’y ait aucune tuile Cité en jeu.",
+  "avecIcone": {
+   "icone": "tags/space",
+   "per": true,
+   "v": -2
+  },
+  "deplace": [
+   333,
+   701
+  ],
+  "evenementRouge": "Placez cette carte face cachée dans la pile Événements de n’importe quel joueur.",
+  "libre": {
+   "natif": [
+    "VPs/blank",
+    "VPs/2",
+    "VPs/blank"
+   ],
+   "pv": {
+    "icone": "",
+    "per": false,
+    "v": 3
+   },
+   "taille": [
+    120,
+    120
+   ],
+   "verrou": false
+  },
+  "maxCite": "Nécessite que vous ayez au maximum 1 tuile Cité.",
+  "maxCites": "Nécessite que vous ayez au maximum 2 tuiles Cité.",
+  "maxCitesEnJeu": "Nécessite au maximum 2 tuiles Cité en jeu.",
+  "prerequisPV": "Nécessite au moins 3 PV fixes au total sur vos cartes jouées.",
+  "rouvert": [
+   [
+    "VPs/blank",
+    false
+   ],
+   [
+    "VPs/2",
+    false
+   ],
+   [
+    "VPs/blank",
+    true
+   ]
+  ],
+  "verteRouge": "Payez son coût, puis jouez cette carte devant n’importe quel joueur, qui en reçoit tous les effets. Gagnez 1 plante."
+ }
+}
