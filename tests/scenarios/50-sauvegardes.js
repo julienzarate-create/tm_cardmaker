@@ -285,6 +285,31 @@ S.push({ nom: 'serie-numero-et-nom-de-fichier', image: true, noeud: async page =
   return o;
 } });
 
+// Points 42 à 47 (habillage 4) : cartes d'une série importées en une fois (ici deux RAW : lecture gratuite), numéros repris
+// du nom de fichier, ordre des fichiers, cartes rangées tout de suite dans Mes cartes, bande des cartes en haut.
+S.push({ nom: 'serie-import-de-cartes-raw-et-bande', noeud: async page => {
+  await preparer(page);
+  const b64 = n => fs.readFileSync(path.join(DOSSIER, n)).toString('base64');
+  const fichiers = [['B12 - Bleue.png', b64('projet-carte-bleue-riche.png')], ['B2 - Prelude.png', b64('projet-prelude.png')]];
+  const o = {};
+  o.numeros = await page.evaluate(() => ['B1.png', 'carte B07 - Titre.png', 'CardB12_X.png', 'Titre sans numéro.png', 'b3.png'].map(n => [n, TMSeries.numeroDe(n, 'B')]));
+  o.ordre = await page.evaluate(() => TMSeries.trier(['B10.png', 'B2.png', 'B1.png'].map(n => ({ name: n }))).map(f => f.name));
+  await page.evaluate(async l => {
+    const fs = l.map(([n, d]) => { const bin = atob(d), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], n, { type: 'image/png' }); });
+    const s = await TMCartes.ajouterSerie({ code: 'B', nom: 'Série de test' });
+    await TMSeries.importerFichiers(fs, { serie: s });
+  }, fichiers);
+  await page.waitForFunction(() => TMSeries.lot() && TMSeries.lot().fini, null, { timeout: 20000 });
+  await page.waitForTimeout(1200);
+  o.lot = await page.evaluate(() => TMSeries.lot().items.map(it => ({ nom: it.nom, num: it.num, genre: it.genre, etat: it.etat })));
+  o.avancement = await page.evaluate(() => { const e = document.getElementById('lot-avance'); return e ? e.innerText : null; });
+  o.mesCartes = await page.evaluate(() => TMCartes.liste().then(l => l.map(r => ({ serie: r.serie, num: r.num, attente: !!r.attente })).sort((a, b) => a.num - b.num)));
+  o.bande = await page.evaluate(() => { const e = document.getElementById('lot-bande'); return e ? e.innerText : null; });
+  o.vignettes = await page.evaluate(() => document.querySelectorAll('#lot-bande .lb-v').length);
+  o.bandeau = await page.evaluate(() => { const e = document.getElementById('serie-bandeau'); return e ? e.innerText : null; });
+  return o;
+} });
+
 // Point 155 : « Export image » = la même carte en 600 DPI (2079 px de haut), résolution écrite dans le PNG.
 S.push({ nom: 'export-image-600-dpi', noeud: async page => {
   await preparer(page);

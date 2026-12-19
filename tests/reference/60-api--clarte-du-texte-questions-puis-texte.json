@@ -1,0 +1,240 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "debut": [
+   "Claude vérifie que le texte de la carte ne laisse aucune ambiguïté de règle. Il pose ses questions ; tu réponds (ou tu laisses vide : il tranche lui-même) ; puis il écrit le texte complet, le plus court et le plus clair possible.",
+   "Vérifier la clarté du texte",
+   "≈ 0,045 €",
+   "Demander plutôt à ChatGPT"
+  ],
+  "description": "(Diminuez l’oxygène de 1, même au maximum. La fin de partie reste amorcée. Le bonus de piste ne se regagne pas.)",
+  "propose": [
+   "Claude vérifie que le texte de la carte ne laisse aucune ambiguïté de règle. Il pose ses questions ; tu réponds (ou tu laisses vide : il tranche lui-même) ; puis il écrit le texte complet, le plus court et le plus clair possible.",
+   "Des zones d’ombre. Le texte ne dit pas ce qui se passe au maximum.",
+   "1. Peut-on la jouer quand l’oxygène est au maximum ?",
+   "2. Regagne-t-on le bonus de piste ?",
+   "Réécrire le texte avec mes réponses",
+   "≈ 0,073 €",
+   "Nouvelle relecture",
+   "≈ 0,073 €",
+   "Texte complet proposé",
+   "(Diminuez l’oxygène de 1, même au maximum. La fin de partie reste amorcée. Le bonus de piste ne se regagne pas.)",
+   "Ce que Claude a choisi pour toi",
+   "Regagne-t-on le bonus de piste ? Non.",
+   "Copier",
+   "Mettre sur la carte",
+   "Demander plutôt à ChatGPT"
+  ],
+  "questions": [
+   "Claude vérifie que le texte de la carte ne laisse aucune ambiguïté de règle. Il pose ses questions ; tu réponds (ou tu laisses vide : il tranche lui-même) ; puis il écrit le texte complet, le plus court et le plus clair possible.",
+   "Des zones d’ombre. Le texte ne dit pas ce qui se passe au maximum.",
+   "1. Peut-on la jouer quand l’oxygène est au maximum ?",
+   "2. Regagne-t-on le bonus de piste ?",
+   "Écrire le texte complet",
+   "≈ 0,073 €",
+   "Nouvelle relecture",
+   "≈ 0,073 €",
+   "Demander plutôt à ChatGPT"
+  ],
+  "requetes": [
+   {
+    "adresse": "https://api.anthropic.com/v1/messages",
+    "corps": {
+     "max_tokens": 6000,
+     "messages": [
+      {
+       "content": [
+        {
+         "source": {
+          "data": "(image 111456 car., sha256 33af153d9731efad)",
+          "media_type": "image/jpeg",
+          "type": "base64"
+         },
+         "type": "image"
+        },
+        {
+         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 10 » à x=118, y=147 (taille 66)\n- Texte « GÉNÉRATEUR ATMOSPHÉRIQUE » à x=413, y=218 (taille 46)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez l’oxygène de 1.) » à x=224, y=799 (taille 27)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 27)\n- Icône globalparameters/oxygen à x=82, y=733, 120×120, quantité 1",
+         "type": "text"
+        },
+        {
+         "text": "Liste les ambiguïtés du texte de cette carte.",
+         "type": "text"
+        }
+       ],
+       "role": "user"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "output_config": {
+      "effort": "medium",
+      "format": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "questions": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "proposition": {
+             "description": "Ta réponse conseillée, courte (la plus probable et la plus équilibrée selon les règles officielles).",
+             "type": "string"
+            },
+            "question": {
+             "description": "Une question précise de règle que le texte actuel ne tranche pas.",
+             "type": "string"
+            }
+           },
+           "required": [
+            "question",
+            "proposition"
+           ],
+           "type": "object"
+          },
+          "type": "array"
+         },
+         "resume": {
+          "description": "Une ou deux phrases : le texte actuel est-il clair, et où sont les zones d’ombre.",
+          "type": "string"
+         },
+         "verdict": {
+          "enum": [
+           "clair",
+           "ambigu"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "verdict",
+         "resume",
+         "questions"
+        ],
+        "type": "object"
+       },
+       "type": "json_schema"
+      }
+     },
+     "system": [
+      {
+       "cache_control": {
+        "type": "ephemeral"
+       },
+       "text": "Tu es relecteur des règles de Terraforming Mars. On te donne une carte (image et liste de ses calques). Ta tâche : vérifier que son texte (surtout les effets atypiques, non officiels) est limpide et ne laisse AUCUNE ambiguïté de règle. Liste chaque ambiguïté sous forme de QUESTION précise (exemple pour « Diminuez l’oxygène de 1 » : « Peut-on la jouer quand l’oxygène est déjà au maximum ? », « La fin de partie, déjà amorcée, peut-elle être annulée ? », « Regagne-t-on le bonus de piste en remontant ? »). Ne pose pas de question que les règles officielles tranchent déjà clairement. Pour chaque question, donne ta réponse conseillée. Si le texte est déjà parfaitement clair : verdict « clair » et aucune question. Réponds en français.",
+       "type": "text"
+      }
+     ]
+    },
+    "entetes": {
+     "anthropic-dangerous-direct-browser-access": "true",
+     "anthropic-version": "2026-10-21",
+     "content-type": "application/json",
+     "x-api-key": "cle-de-test-claude"
+    },
+    "methode": "POST"
+   },
+   {
+    "adresse": "https://api.anthropic.com/v1/messages",
+    "corps": {
+     "max_tokens": 6000,
+     "messages": [
+      {
+       "content": [
+        {
+         "source": {
+          "data": "(image 111456 car., sha256 33af153d9731efad)",
+          "media_type": "image/jpeg",
+          "type": "base64"
+         },
+         "type": "image"
+        },
+        {
+         "text": "Carte en cours de création dans le site (coordonnées sur une carte de 826 × 1126 px). Calques, du fond vers le dessus :\n- Modèle de carte templates/red_normal à x=0, y=0, 826×1126\n- Icône requisites/normal à x=180, y=92, 21×60\n- Texte « 10 » à x=118, y=147 (taille 66)\n- Texte « GÉNÉRATEUR ATMOSPHÉRIQUE » à x=413, y=218 (taille 46)\n- Texte « FAN MADE » à x=413, y=685 (taille 24)\n- Texte « (Augmentez l’oxygène de 1.) » à x=224, y=799 (taille 27)\n- Texte « Texte d'ambiance ! » à x=413, y=1037 (taille 27)\n- Icône globalparameters/oxygen à x=82, y=733, 120×120, quantité 1",
+         "type": "text"
+        },
+        {
+         "text": "Questions et réponses du créateur :\n1. Peut-on la jouer quand l’oxygène est au maximum ?\n   Réponse du créateur : Oui, mais la fin de partie reste amorcée.\n2. Regagne-t-on le bonus de piste ?\n   Réponse du créateur : (vide : tranche toi-même ; ta proposition était « Non. »)\n\nÉcris maintenant le texte complet de la carte.",
+         "type": "text"
+        }
+       ],
+       "role": "user"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "output_config": {
+      "effort": "medium",
+      "format": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "choix": {
+          "items": {
+           "additionalProperties": false,
+           "properties": {
+            "parIA": {
+             "description": "vrai si Julien n’a pas répondu et que tu as tranché toi-même.",
+             "type": "boolean"
+            },
+            "question": {
+             "type": "string"
+            },
+            "reponse": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "question",
+            "reponse",
+            "parIA"
+           ],
+           "type": "object"
+          },
+          "type": "array"
+         },
+         "description": {
+          "description": "Le texte COMPLET de la description de la carte (zone sous les icônes), sans parenthèses autour.",
+          "type": "string"
+         },
+         "effets": {
+          "description": "Textes des cadres bleus EFFET / ACTION, dans l’ordre, chacun commençant par « Effet : » ou « Action : ». Vide si la carte n’en a pas.",
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         "remarque": {
+          "description": "Une phrase si besoin (ce qui a été raccourci, ou ce qui ne peut pas être dit en icônes), sinon vide.",
+          "type": "string"
+         }
+        },
+        "required": [
+         "effets",
+         "description",
+         "choix",
+         "remarque"
+        ],
+        "type": "object"
+       },
+       "type": "json_schema"
+      }
+     },
+     "system": [
+      {
+       "cache_control": {
+        "type": "ephemeral"
+       },
+       "text": "Tu es rédacteur officiel des cartes Terraforming Mars en français. On te donne une carte (image et liste de ses calques) et une liste de questions de règle avec les réponses de son créateur. Écris le texte COMPLET de la carte : tous les textes des cadres EFFET / ACTION et toute la description (y compris les parties déjà claires et ce que montrent les icônes, comme sur les cartes officielles), de façon à trancher chaque question. Quand une réponse du créateur est vide, choisis toi-même la réponse la plus logique et la plus équilibrée, et dis-le dans « choix » (parIA vrai). Ne mentionne pas ce qui va de soi dans les règles officielles. Ne change pas l’effet de la carte.\n\nFRANÇAIS OFFICIEL de Terraforming Mars (règles Intrafin et cartes françaises), jamais une traduction littérale :\n- Impératif en « vous » : Augmentez, Diminuez, Gagnez, Perdez, Piochez, Placez, Ajoutez, Retirez, Dépensez, Défaussez, Volez.\n- « Augmentez votre production de X de N », « Augmentez votre NT de N », « Augmentez la température / l’oxygène / Vénus de N ». Jamais « crans » ni « niveaux ».\n- Prérequis : « Nécessite 3 tuiles Océan. », « Nécessite au moins 4% d’oxygène. », « Nécessite 3 badges Science. », « La température doit être de -12°C ou moins. »\n- Termes : badge (jamais symbole/indicateur), Construction, Espace, Énergie, Événement, Forêt, Cité, Océan, NT, M€ (« 2 M€ »), PV, « sur cette carte », N’IMPORTE QUEL(LE), CHAQUE ADVERSAIRE, ressource standard.\n- Jamais : verdure, indicateur, symbole, Bâtiment, Spatial, crans, VP, MC.\n- Badges : « badge Plante », « 3 badges Science » (nom au singulier). Pourcentages et degrés collés : « 6% », « -10°C ».\n- Ressources au pluriel : « 2 titanes », « 4 aciers », « 3 chaleurs », « 2 énergies », « 2 plantes ».\n- « Lorsque vous jouez un badge X », « Retirez N ressources de cette carte ». Espace avant « : » (« Effet : », « Action : »).\n- Texte le plus COURT possible avec la meilleure clarté, dans le style des cartes officielles ; un effet inédit s’écrit en entier, jamais résumé ni supprimé.",
+       "type": "text"
+      }
+     ]
+    },
+    "entetes": {
+     "anthropic-dangerous-direct-browser-access": "true",
+     "anthropic-version": "2026-10-21",
+     "content-type": "application/json",
+     "x-api-key": "cle-de-test-claude"
+    },
+    "methode": "POST"
+   }
+  ]
+ }
+}

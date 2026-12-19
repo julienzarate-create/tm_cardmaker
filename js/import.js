@@ -219,9 +219,11 @@ var st = { img: null, quad: null, sendCanvas: null, fiche: null, usage: null, co
 // Le générateur (js/generateur.js) garde la fiche de base (baseSchema / basePromptLines) ; l'import y ajoute les
 // positions (champs box), le cadre de la carte dans l'image (cardBox) et les icônes inconnues (unknowns), et demande
 // des textes fidèles (pas de titre court, pas de texte d'ambiance raccourci).
-var UNKNOWN_ZONES = ['tags', 'requirement', 'effect', 'body', 'vp', 'other'];
+var UNKNOWN_ZONES = ['tags', 'requirement', 'effect', 'body', 'vp', 'extension', 'other'];
+// Point 44 (habillage 4) : icônes d'extension (bord gauche de la carte, un peu en bas), placées ensuite selon les règles du site.
+var EXT_IDS = catalog(['icons_extensions']).map(function (k) { return k.split('/')[1]; });
 var ZONE_FR = { tags: 'badges en haut à droite', requirement: 'encadré de prérequis', effect: 'zone d’action / d’effet', body: 'zone de description',
-  vp: 'pastille PV', other: 'ailleurs sur la carte' };
+  vp: 'pastille PV', extension: 'icône d’extension (bord gauche)', other: 'ailleurs sur la carte' };
 function boxSchema() {
   return { type: 'object', additionalProperties: false, required: ['left', 'top', 'right', 'bottom'],
     properties: { left: { type: 'integer' }, top: { type: 'integer' }, right: { type: 'integer' }, bottom: { type: 'integer' } } };
@@ -238,20 +240,24 @@ function buildSchema(opts) {
   P.cardBox = boxSchema();
   P.unknowns = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['what', 'zone', 'box'],
     properties: { what: { type: 'string' }, zone: { type: 'string', enum: UNKNOWN_ZONES }, box: boxSchema() } } };
-  s.required = s.required.concat(['cardBox', 'unknowns']);
+  P.extensions = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['icon', 'what', 'box'],
+    properties: { icon: { type: 'string', enum: EXT_IDS.concat(['']) }, what: { type: 'string' }, box: boxSchema() } } };
+  s.required = s.required.concat(['cardBox', 'unknowns', 'extensions']);
   return s;
 }
 var IMPORT_INTRO = 'You read ONE Terraforming Mars card from an image (a photo or a digital card, official or fan-made) and return an INVENTORY of everything on it as JSON matching the schema. A web app then rebuilds the same card with its own elements and puts each element where it is on the original card, so the result must be as FAITHFUL as possible to the original: same type, same cost, same tags, same requirement, same icons in the same order and rows, same texts. Positions go only in the box fields; never describe sizes, fonts or colours.';
 var IMPORT_TITLE = '- title: source = title as printed; fr = the official French title if this is an official card you know, else a FAITHFUL French translation of the printed title, same meaning (never a shorter, invented or "better" title). If the card is already in French, fr = the printed title. Do NOT uppercase, the app does it.';
 var IMPORT_DESC = '- description: translate FAITHFULLY and completely (every rule, every number, same order); never shorten, summarise or add anything. If the card is in French, copy the printed text (only fix vocabulary to the lexicon below).';
 var IMPORT_FLAVOR = '- flavor: the italic lore text. fr = a FAITHFUL French translation, same meaning, same tone and about the same length; never shorten or rephrase it to fit (if the card is in French, copy it as printed). Fix only obvious typos. Like on the printed cards, the flavor text never ends with a final period (keep ! ? or … if present).';
-var IMPORT_IGNORED = '- ignored: everything visible that is NOT an icon and that you did not map to a field (set/expansion logos, card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE"), each with a short reason in French. Unknown ICONS go in unknowns, not here.';
+var IMPORT_IGNORED = '- ignored: everything visible that is NOT an icon and that you did not map to a field (card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE"), each with a short reason in French. Unknown ICONS go in unknowns, not here.';
 var IMPORT_POSITIONS = [
   'POSITIONS (box fields): a rectangle {left, top, right, bottom} in thousandths of the IMAGE width and height (0 = left/top edge of the image, 1000 = right/bottom edge), tight around what it describes.',
   '- cardBox: the rectangle of the card in the image. When the image is a digital card file (the whole image is the card, even with a white margin around the coloured frame), use {0, 0, 1000, 1000}. On a photo, the edge of the card.',
   '- body items: box = the drawn item itself (the icon, the number, the symbol). null only if you really cannot locate it.',
   '- description.box: the whole block of rules text (null if there is none).',
   '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
+  'EXPANSION ICONS (extensions): the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (stacked on the frame; on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set. One entry per icon: icon = its id in the EXPANSION LIST below when it matches, else "" (an icon of its own: it will be cut out of the image), what = a short French description of what is drawn, box = its rectangle. Do not put them in ignored or in unknowns. Empty list if there is none.',
+  'EXPANSION LIST (id : meaning): ' + EXT_IDS.map(function (k) { var i = blockIndex('icons_extensions/' + k); return k + (i >= 0 && blockList[i].text ? ' : ' + blockList[i].text : ''); }).join(' ; '),
   'UNKNOWN ICONS (unknowns): every icon, symbol or tile drawn on the card (tags, requirement box, action/effect zone, icon rows, VP circle) that has NO matching id in the closed list below. what = a short French description of what is drawn (e.g. "bouclier rouge avec un éclair blanc"), zone = where it is, box = its rectangle. Never force an icon onto a wrong id: an unknown icon goes ONLY in unknowns, not in body, tags or requirement. If an icon clearly matches a listed id, use the id instead. Do not list logos, the card number or decorations of the frame.'
 ];
 function buildSystemPrompt(opts) {
@@ -490,6 +496,31 @@ function analyze() {
   });
 }
 
+// Points 42 et 43 (habillage 4) : lecture d'une image SANS la fenêtre d'import (import de plusieurs cartes, d'une série).
+// canvas = l'image de la carte ; renvoie { fiche (nettoyée), cout } ou une erreur en français.
+function analyserImage(canvas, signal) {
+  var key = (lsGet(LS_KEY) || '').trim();
+  if (!key) return Promise.reject(new Error('Ajoute ta clé API Anthropic (fenêtre « Importer une carte », réglages).'));
+  var model = MODELS[lsGet(LS_MODEL)] ? lsGet(LS_MODEL) : 'claude-opus-5-5';
+  var b64 = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+  return callClaude(key, model, b64, signal).then(function (r) {
+    if (!r.res.ok) throw TMErreurApi.erreur('claude', r.res.status, r.data);
+    var data = r.data, cost = usageCost(model, data.usage);
+    addStats(cost); if (window.TMCost) TMCost.noter('import', cost);
+    if (data.stop_reason === 'refusal') throw new Error('Claude a refusé d’analyser cette image.');
+    var text = (data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
+    var fiche;
+    try { fiche = extractJson(text); } catch (e) { throw new Error('Réponse illisible (' + (data.stop_reason || 'inconnue') + ').'); }
+    fiche = sanitize(fiche, { import: true });
+    if (!fiche.cardFound) throw new Error('Aucune carte Terraforming Mars trouvée sur l’image.');
+    return { fiche: fiche, cout: cost };
+  });
+}
+// Image chargée → canevas envoyé à Claude (une image au format d'une carte est envoyée entière, sinon l'image entière aussi :
+// pas de recadrage possible dans un import de plusieurs cartes).
+function canevasPour(im) { return scaledCanvas(im, 1600); }
+function estFormatCarte(im) { var r = im.width / im.height; return Math.abs(r - CARD_RATIO) / CARD_RATIO < 0.04 || Math.abs(r - 1 / CARD_RATIO) / (1 / CARD_RATIO) < 0.04; }
+
 // ---------- Garde-fous : toute valeur inattendue est ramenée à une valeur sûre ----------
 function normBox(b) {
   if (!b || typeof b !== 'object') return null;
@@ -524,8 +555,15 @@ function sanitize(f, opts) {
       return n && n.right - n.left >= 80 && n.bottom - n.top >= 60 ? n : null;
     })(f.artBox),
     cardBox: normBox(f.cardBox) || { left: 0, top: 0, right: 1000, bottom: 1000 },
-    ignored: [], unknowns: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
+    ignored: [], unknowns: [], extensions: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
   };
+  // Point 44 : icônes d'extension connues (posées selon les règles du site) ; une icône à elle = icône inconnue découpée.
+  (Array.isArray(f.extensions) ? f.extensions : []).forEach(function (x) {
+    if (!x || typeof x !== 'object') return;
+    if (EXT_IDS.indexOf(x.icon) >= 0) { if (out.extensions.indexOf(x.icon) < 0) out.extensions.push(x.icon); return; }
+    var b = normBox(x.box); if (!b) return;
+    out.unknowns.push({ what: String(x.what || 'icône d’extension').trim() || 'icône d’extension', zone: 'extension', box: b });
+  });
   out.description.box = normBox(f.description && f.description.box);
   out.description.align = f.description && /^(left|center|right)$/.test(f.description.align) ? f.description.align : 'center';
   (Array.isArray(f.ignored) ? f.ignored : []).forEach(function (i) {
@@ -783,12 +821,17 @@ function fitDescription() {
 }
 // Icônes inconnues : le morceau découpé est posé à sa place, au-dessus de tout, et ciblé (cadre rouge clignotant).
 function placeUnknowns(f) {
-  var size = cardSize(templateKey(f)), out = [];
+  var size = cardSize(templateKey(f)), out = [], kExt = 0;
   (f.unknowns || []).forEach(function (u, k) {
     var cr = cropBox(u.box, 0.06); if (!cr) return;
-    var c = toCard(cr.box, f, size);
-    var id = addImageLayer(cr.canvas, '❓ Icône inconnue : ' + u.what, { x: c.x0, y: c.y0, w: c.x1 - c.x0, h: c.y1 - c.y0 }, true);
-    aLayers[id]._inconnu = { quoi: u.what, zone: u.zone, n: k + 1, imp: st.importId };
+    var c = toCard(cr.box, f, size), geo = { x: c.x0, y: c.y0, w: c.x1 - c.x0, h: c.y1 - c.y0 };
+    // Point 44 : une icône d'extension inconnue prend l'emplacement des icônes d'extension du site (bord gauche, en colonne).
+    if (u.zone === 'extension' && window.TMErgo && TMErgo.extSlotSuivant) {
+      var sl = TMErgo.extSlotSuivant(kExt++), r = geo.w / Math.max(1, geo.h);
+      geo = r >= 1 ? { x: sl.x, y: sl.y + (sl.h - sl.w / r) / 2, w: sl.w, h: sl.w / r } : { x: sl.x + (sl.w - sl.h * r) / 2, y: sl.y, w: sl.h * r, h: sl.h };
+    }
+    var id = addImageLayer(cr.canvas, '❓ Icône inconnue : ' + u.what, geo, true);
+    aLayers[id]._inconnu = { quoi: u.what, zone: u.zone, n: k + 1, imp: st.importId, emp: empreinteImage(cr.canvas) };
     out.push({ id: id, u: u, canvas: cr.canvas, n: k + 1 });
   });
   return out;
@@ -812,6 +855,18 @@ function toggleReference() {
   drawProject(); refreshPanel();
   if (window.TMJournal) TMJournal.action('carte d’origine', l.alpha > 0 ? 'affichée' : 'masquée');
   return l.alpha > 0;
+}
+// Point 44 bis : empreinte d'une image (« dHash » 64 bits, 16 caractères) : la même icône découpée donne la même
+// empreinte ; sert à reconnaître une icône inconnue devenue un élément du site (fiche du catalogue, champ « inconnues »).
+function empreinteImage(cv) {
+  try {
+    var c = document.createElement('canvas'); c.width = 9; c.height = 8;
+    var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 9, 8); g.drawImage(cv, 0, 0, 9, 8);
+    var d = g.getImageData(0, 0, 9, 8).data, bits = '', h = '';
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) { var i = (y * 9 + x) * 4, j = i + 4; bits += (d[i] + d[i + 1] + d[i + 2]) > (d[j] + d[j + 1] + d[j + 2]) ? '1' : '0'; }
+    for (var k = 0; k < 64; k += 4) h += parseInt(bits.slice(k, k + 4), 2).toString(16);
+    return h;
+  } catch (e) { return ''; }
 }
 function smallJpeg(canvas, maxSide, q) {
   try { var c = scaledCanvas(canvas, maxSide); return c.toDataURL('image/jpeg', q || 0.7); } catch (e) { return ''; }
@@ -843,6 +898,8 @@ function finishCreate(f) {
       if (art) placeArt(art, templateKey(f), 'illustration de la carte d’origine');
       else report.push('Illustration : non reprise');
     }
+    // Point 44 : icônes d'extension reconnues, posées selon les règles du site.
+    (f.extensions || []).forEach(function (k) { try { if (window.TMErgo && TMErgo.extPoser) TMErgo.extPoser(k); } catch (e) { console.warn('[TM]', e); } });
     unknown = placeUnknowns(f);
     addReference(f);
     if (window.TMErgo) { TMErgo.deselectAll(); TMErgo.refreshNames(); }
@@ -860,11 +917,9 @@ function finishCreate(f) {
       rapport: report.slice(), ignores: f.ignored.map(function (i) { return i.what; }), carte: unknown.length && st.sendCanvas ? smallJpeg(st.sendCanvas, 700, 0.72) : undefined });
     unknown.forEach(function (x) { TMJournal.note('inconnue', { importId: st.importId, n: x.n, quoi: x.u.what, zone: ZONE_FR[x.u.zone] || x.u.zone, img: smallPng(x.canvas, 160) }); });
   }
-  // Point 276 : chaque icône inconnue est aussi gardée dans la liste « 🆕 Icônes à ajouter au site » (image en taille réelle).
-  if (window.TMIconesInconnues) unknown.forEach(function (x) {
-    var png = ''; try { png = x.canvas.toDataURL('image/png'); } catch (e) { console.warn('[TM]', e); }
-    TMIconesInconnues.ajouter({ id: st.importId + '-' + x.n, n: x.n, quoi: x.u.what, zone: ZONE_FR[x.u.zone] || x.u.zone, carte: f.title.fr || f.title.source || '', date: Date.now(), img: png });
-  });
+  // Point 44 ter (habillage 4) : une icône inconnue n'entre dans « Icônes à ajouter au site » qu'après « Valider »
+  // (confirmUnknown) ; « Elle existe déjà » (clic sur le bon élément) la remplace sans rien ajouter.
+  unknown.forEach(function (x) { if (aLayers[x.id] && aLayers[x.id]._inconnu) aLayers[x.id]._inconnu.carte = f.title.fr || f.title.source || ''; });
   st.report = report;
   closeImport();
   refreshPanel(true);
@@ -901,7 +956,11 @@ function confirmUnknown(id) {
   var tb = $(id) && $(id).querySelector('.inside'); if (tb && window.TMErgo) TMErgo.refreshNames();
   renameLayerDiv(id, '🆕 Icône à ajouter : ' + l._inconnu.quoi);
   if (window.TMJournal) TMJournal.note('confirmee', { importId: l._inconnu.imp, n: l._inconnu.n, quoi: l._inconnu.quoi });
-  if (window.TMIconesInconnues) TMIconesInconnues.confirmer(l._inconnu.imp + '-' + l._inconnu.n);
+  if (window.TMIconesInconnues) {
+    var png = '', cv = userImageList[l.iNum]; try { png = cv.toDataURL('image/png'); } catch (e) { console.warn('[TM]', e); }
+    TMIconesInconnues.ajouter({ id: l._inconnu.imp + '-' + l._inconnu.n, n: l._inconnu.n, quoi: l._inconnu.quoi, zone: ZONE_FR[l._inconnu.zone] || l._inconnu.zone,
+      carte: l._inconnu.carte || (window.TMErgo && TMErgo.cardTexts ? TMErgo.cardTexts().title : '') || '', date: Date.now(), img: png, emp: l._inconnu.emp || '', ok: true });
+  }
   drawProject(); saveToHistory(); refreshPanel();
   var box = $('imp-unknown-box'); if (box) box.remove();
 }
@@ -956,14 +1015,21 @@ function onSelect(id, layer) {
   var info = layer._inconnu;
   div.innerHTML = '<div class="iu-title">' + (info.ok ? '🆕 Icône à ajouter au site' : '❓ Icône inconnue') + '</div>' +
     '<div class="iu-what">Claude a vu : <b>' + esc(info.quoi) + '</b> (' + esc(ZONE_FR[info.zone] || info.zone) + ')</div>' +
-    (info.ok ? '<div class="iu-help">Elle est gardée dans la liste « 🆕 Icônes à ajouter au site » : télécharge-la (ou toute la liste) et dépose le fichier dans le fil pour qu’on l’ajoute au site.</div>'
-      : '<div class="iu-help">Elle existe déjà sur le site ? Clique sur le bon élément dans le panneau de gauche : il la remplacera ici.</div>' +
-        '<button type="button" class="btn btn-p" id="imp-unknown-ok">✓ Elle est vraiment inconnue</button>') +
+    (info.ok ? '<div class="iu-help">Elle est gardée dans la liste « Icônes à ajouter au site » : télécharge-la (ou toute la liste) et dépose le fichier dans le fil pour qu’on l’ajoute au site.</div>'
+      // Point 44 ter (habillage 4) : Valider (vraie nouvelle icône) ou « Elle existe déjà » (faux positif : le bon élément la remplace).
+      : '<div class="iu-help">Nouvelle icône détectée. Valide-la si le site ne l’a vraiment pas ; sinon, « Elle existe déjà » puis clique sur le bon élément dans la barre de gauche : il la remplacera ici, et rien n’est ajouté à la liste.</div>' +
+        '<button type="button" class="btn btn-p" id="imp-unknown-ok">Valider : nouvelle icône</button>' +
+        '<button type="button" class="btn btn-g" id="imp-unknown-existe">Elle existe déjà</button>') +
     // Points 275 et 276 : télécharger cette icône, ou ouvrir la liste de toutes les icônes inconnues gardées.
     '<button type="button" class="btn btn-g" id="imp-unknown-dl" title="Le morceau découpé de la carte d’origine, en PNG, nommé d’après ce que Claude a vu">💾 Télécharger l’icône</button>' +
     '<button type="button" class="btn btn-g ii-open" title="Toutes les icônes inconnues détectées à l’import, gardées dans ce navigateur : cases à cocher, ZIP, suppression">🆕 Toutes les icônes à ajouter</button>';
   domParams.insertBefore(div, domParams.firstChild);
   var ok = $('imp-unknown-ok'); if (ok) ok.onclick = function (ev) { ev.stopPropagation(); confirmUnknown(id); };
+  var ex = $('imp-unknown-existe'); if (ex) ex.onclick = function (ev) {
+    ev.stopPropagation();
+    var h = div.querySelector('.iu-help'); if (h) h.innerHTML = '<b>Clique maintenant sur le bon élément dans la barre de gauche</b> (ou cherche-le avec « Rechercher un élément ») : il remplacera l’icône découpée, à la même place.';
+    var r = $('sb-search'); if (r) r.focus();
+  };
   var dl = $('imp-unknown-dl'); if (dl) dl.onclick = function (ev) {
     ev.stopPropagation();
     var cv = userImageList[layer.iNum];
@@ -978,7 +1044,7 @@ function refreshPanel(show) {
   var p = pendingUnknowns(), ref = referenceId(), refOn = ref && Number(aLayers[ref].alpha) > 0;
   var h = ['<b>Carte importée' + (st.cost ? ' (' + esc(fmtUsd(st.cost)) + ')' : '') + '.</b>'];
   if (p.length) h.push('<span class="ib-warn">❓ ' + p.length + ' icône' + (p.length > 1 ? 's inconnues entourées' : ' inconnue entourée') +
-    ' en rouge : clique dessus, puis sur le bon élément du panneau de gauche, ou valide-la avec « ✓ Elle est vraiment inconnue ».</span>');
+    ' en rouge : clique dessus, puis « Valider : nouvelle icône » ou « Elle existe déjà ».</span>');
   if (st.report && st.report.length) h.push('<span class="ib-rep">' + esc(st.report.join(' · ')) + '</span>');
   b.querySelector('span').innerHTML = h.join(' ');
   var tg = $('imp-ref-toggle');
@@ -1060,11 +1126,13 @@ function init() {
   $('imp-key-save').onclick = function () { lsSet(LS_KEY, ($('imp-key').value || '').trim() || null); status('Clé enregistrée dans ce navigateur.'); };
   $('imp-key-forget').onclick = function () { lsSet(LS_KEY, null); $('imp-key').value = ''; status('Clé effacée de ce navigateur.'); };
   $('imp-stats-reset').onclick = function () { lsSet(LS_STATS, null); renderStats(); };
-  $('imp-file').onchange = function () { loadFile(this.files[0]); this.value = ''; };
+  // Point 43 (habillage 4) : plusieurs images à la fois → lues l'une après l'autre, avec l'avancement (js/series.js).
+  function plusieurs(l) { if (l.length > 1 && window.TMSeries) { closeImport(); TMSeries.importerFichiers(l, {}); return true; } return false; }
+  $('imp-file').onchange = function () { var l = Array.prototype.slice.call(this.files || []); this.value = ''; if (!plusieurs(l)) loadFile(l[0]); };
   var drop = $('imp-drop');
   drop.addEventListener('dragover', function (ev) { ev.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
-  drop.addEventListener('drop', function (ev) { ev.preventDefault(); drop.classList.remove('over'); loadFile(ev.dataTransfer.files[0]); });
+  drop.addEventListener('drop', function (ev) { ev.preventDefault(); drop.classList.remove('over'); var l = Array.prototype.slice.call(ev.dataTransfer.files || []); if (!plusieurs(l)) loadFile(l[0]); });
   var cv = $('imp-crop');
   cv.addEventListener('pointerdown', function (ev) {
     var p = cropPointer(ev), best = -1, bd = 30 / st.view;
@@ -1092,6 +1160,10 @@ window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { find
   placeArt: placeArt, addImageLayer: addImageLayer, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt, buildSchema: buildSchema,
   // Crée la carte à partir d'une fiche (comme après l'analyse). image : canevas de la carte d'origine (facultatif).
   creer: function (f, image) { if (image) st.sendCanvas = image; st.cost = 0; st.fiche = sanitize(f, { import: true }); return createCard(st.fiche); },
+  // Points 42 et 43 : import de plusieurs cartes (js/series.js). creerLue : fiche déjà nettoyée, coût déjà noté.
+  analyserImage: analyserImage, canevasPour: canevasPour, estFormatCarte: estFormatCarte, empreinteImage: empreinteImage,
+  creerLue: function (fiche, image, cout) { st.sendCanvas = image || null; st.cost = cout || 0; st.fiche = fiche; return createCard(fiche); },
+  ouvrirAvec: function (file) { openImport(); loadFile(file); }, cle: function () { return (lsGet(LS_KEY) || '').trim(); }, ouvrir: function () { openImport(); },
   interceptAdd: interceptAdd, onSelect: onSelect, drawMarks: drawMarks, toggleReference: toggleReference, confirmUnknown: confirmUnknown,
   pendingUnknowns: pendingUnknowns,
   // Partagé avec le bouton « Équilibrage de la carte » (même clé, même modèle, même compteur de coût).

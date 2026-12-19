@@ -125,8 +125,8 @@ module.exports = [
     return { requetes, statut1, resultat: await texte(page, '#eq-result'), statut: await texte(page, '#eq-status') };
   } },
   { nom: 'generateur-une-carte-puis-creation', image: true, noeud: async (page) => {
-    // Session 6, points 188 à 194 : une seule version ; « Créer cette carte » la construit directement dans l'éditeur,
-    // avec les compteurs (2 cartes + badge Construction en coin, 2 aciers) et la description écrite d'après les icônes.
+    // Session 6, points 188 à 194 : une seule version, construite directement dans l'éditeur (point 53, habillage 4 :
+    // dès la génération, sans clic sur « Créer cette carte »), avec les compteurs (2 cartes + badge Construction en coin, 2 aciers) et la description écrite d'après les icônes.
     const ico = (icon, extra) => Object.assign({ type: 'icon', icon: icon, value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, extra || {});
     const num = v => ({ type: 'number', value: v });
     const fiche = Object.assign({}, FICHE, { cardType: 'green', cost: 12, tags: ['building'], title: Object.assign({}, FICHE.title, { fr: 'Chantier naval', source: 'Chantier naval', short: 'Chantier naval' }),
@@ -134,31 +134,75 @@ module.exports = [
       requirement: { mode: 'min', icons: ['globalparameters/oxygen'], valueText: '5%' },
       body: [{ zone: 'body', items: [num('2'), ico('resources/card', { marker: 'building' }), num('2'), ico('resources/steel')] },
         { zone: 'body', items: [ico('misc/megacredit', { value: '1', production: true }), { type: 'symbol', value: '/', production: true }, ico('resources/card', { production: true })] }] });
-    const requetes = await fausseApi(page, [claude({ fiche: fiche, balance: Object.assign({}, BILAN, { name: 'Chantier naval', cost: 12, kind: 'automated' }) })]);
+    const clarte = { texteComplet: false, effets: [], description: '', prerequisTexte: '', replis: [], questions: [] };
+    const requetes = await fausseApi(page, [claude({ fiche: fiche, balance: Object.assign({}, BILAN, { name: 'Chantier naval', cost: 12, kind: 'automated' }), clarte })]);
     await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMGenerator.open(); document.getElementById('gen-theme').value = 'un chantier naval'; });
+    const contraintes = await page.evaluate(() => TMGenerator.constraintsText().replace(/Graine de variété : \d+/, 'Graine de variété : (hasard)').replace(/Piste d’inspiration[^\n]*\n/, ''));
     await page.click('#gen-go');
-    await page.waitForFunction(() => /Carte générée/.test(document.getElementById('gen-status').textContent), null, { timeout: 8000 });
+    await page.waitForFunction(() => document.getElementById('gen-overlay').classList.contains('hidden') && Object.keys(aLayers).length > 5, null, { timeout: 8000 });
     const liste = await texte(page, '#gen-list'), statut = await texte(page, '#gen-status');
     const hist = await page.evaluate(() => JSON.parse(localStorage.getItem('tm_gen_history')).map(h => ({ titre: h.fiche.title.fr, cout: h.fiche.cost, verdict: h.verdict, demande: h.prompt })));
-    const contraintes = await page.evaluate(() => TMGenerator.constraintsText().replace(/Graine de variété : \d+/, 'Graine de variété : (hasard)'));
-    page.once('dialog', d => d.accept());
-    await page.click('#gen-list [data-act="create"]');
-    await page.waitForFunction(() => document.getElementById('gen-overlay').classList.contains('hidden') && Object.keys(aLayers).length > 5, null, { timeout: 8000 });
     await page.waitForTimeout(400);
     const fenetreImport = await page.evaluate(() => !document.getElementById('imp-overlay').classList.contains('hidden'));
     const focus = await page.evaluate(() => document.activeElement && document.activeElement.id);
     return { nbRequetes: requetes.length, liste, statut, historique: hist, contraintes, fenetreImportOuverte: fenetreImport, champActif: focus, carte: await page.evaluate(() => T.etat()) };
   } },
-  { nom: 'generateur-depuis-la-carte-en-cours', noeud: async (page) => {
+  { nom: 'generateur-ignore-la-carte-en-cours', noeud: async (page) => {
+    // Point 52 (habillage 4) : plus d'option « partir de la carte en cours » : la demande ne contient ni l'image ni les calques.
     const requetes = await fausseApi(page, [erreur(429, 'credit')]);
     await page.evaluate(async () => {
       await T.demarrer('green_normal'); T.clic('resources/plant'); T.deselectionner(); T.clic('tags/plant'); TMErgo.applyTitle('Serre');
       localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMGenerator.open();
-      const c = document.getElementById('gen-from-current'); if (c && !c.checked) c.click();
     });
     await page.click('#gen-go');
     await page.waitForFunction(() => /429/.test(document.getElementById('gen-status').textContent), null, { timeout: 8000 });
-    return { requetes, statut: await texte(page, '#gen-status') };
+    return { requetes, statut: await texte(page, '#gen-status'), caseCarteEnCours: await page.evaluate(() => !!document.getElementById('gen-from-current')) };
+  } },
+  { nom: 'generateur-texte-complet-repli-et-serie', noeud: async (page) => {
+    // Points 52 à 54 (habillage 4) : effet inédit écrit en toutes lettres, prérequis atypique en texte libre, série choisie,
+    // repère « Générée » dans Mes cartes, message des replis, questions de clarté ouvertes dans l'« Avis Claude ».
+    const fiche = Object.assign({}, FICHE, { cardType: 'red', cost: 9, tags: ['event'], title: Object.assign({}, FICHE.title, { fr: 'Grand partage', source: 'Grand partage', short: 'Grand partage' }),
+      description: { source: '', fr: '' }, flavor: { source: '', fr: 'Partager, c’est survivre.' }, requirement: null,
+      body: [{ zone: 'body', items: [{ type: 'number', value: '3' }, { type: 'icon', icon: 'resources/card', value: '', otherPlayer: true, marker: '', production: false, yellowOutline: false }] }] });
+    const clarte = { texteComplet: true, effets: [], description: 'Tous les joueurs piochent 3 cartes, puis donnent 1 carte à leur voisin de gauche.',
+      prerequisTexte: 'Le joueur le plus méchant', replis: ['Prérequis « le joueur le plus méchant » écrit en texte libre dans la zone Prérequis.'],
+      questions: [{ question: 'Les cartes données sont-elles choisies avant de voir celles reçues ?', proposition: 'Oui, tout le monde choisit en même temps.' }] };
+    const requetes = await fausseApi(page, [claude({ fiche, balance: Object.assign({}, BILAN, { name: 'Grand partage', cost: 9, kind: 'event' }), clarte })]);
+    await page.evaluate(() => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMNum.choisirSerie('B'); TMGenerator.open(); document.getElementById('gen-theme').value = 'tout le monde pioche 3 cartes puis passe une carte à gauche ; prérequis : le joueur le plus méchant'; });
+    const serieChoisie = await page.evaluate(() => document.getElementById('gen-serie').value);
+    await page.click('#gen-go');
+    await page.waitForFunction(() => document.getElementById('gen-overlay').classList.contains('hidden') && Object.keys(aLayers).length > 5, null, { timeout: 8000 });
+    await page.waitForFunction(() => !document.getElementById('eq-overlay').classList.contains('hidden'), null, { timeout: 8000 });
+    await page.waitForTimeout(300);
+    const message = await page.evaluate(() => { const d = document.querySelector('.tm-dialogue'); return d ? d.innerText : (window.TM_DERNIER_MESSAGE || ''); });
+    const textes = await page.evaluate(() => { const r = TMErgo.roles(); return { description: r.description && aLayers[r.description].data, prerequis: r.req && aLayers[r.req].data }; });
+    const clarteOnglet = await texte(page, '#cl-claude');
+    const fiches = await page.evaluate(() => new Promise(res => setTimeout(() => TMCartes.liste().then(l => res(l.map(r => ({ genere: !!r.genere, serie: r.serie || null, num: r.num || null })))).catch(e => res(String(e))), 600)));
+    return { nbRequetes: requetes.length, serieChoisie, message, textes, clarteOnglet, numero: await page.evaluate(() => TMNum.etat().carte), mesCartes: fiches };
+  } },
+  { nom: 'clarte-du-texte-questions-puis-texte', noeud: async (page) => {
+    // Point 41 (habillage 4) : questions, réponse de Julien (une vide), texte complet, « Mettre sur la carte ».
+    const Q = { verdict: 'ambigu', resume: 'Le texte ne dit pas ce qui se passe au maximum.', questions: [
+      { question: 'Peut-on la jouer quand l’oxygène est au maximum ?', proposition: 'Oui.' },
+      { question: 'Regagne-t-on le bonus de piste ?', proposition: 'Non.' }] };
+    const TX = { effets: [], description: 'Diminuez l’oxygène de 1, même au maximum. La fin de partie reste amorcée. Le bonus de piste ne se regagne pas.',
+      choix: [{ question: 'Regagne-t-on le bonus de piste ?', reponse: 'Non.', parIA: true }], remarque: '' };
+    const requetes = await fausseApi(page, [claude(Q), claude(TX)]);
+    await page.evaluate(async () => {
+      await T.demarrer('red_normal'); T.clic('globalparameters/oxygen'); TMErgo.applyTitle('Générateur atmosphérique');
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMClarte.ouvrir('claude');
+    });
+    const debut = await texte(page, '#cl-claude');
+    await page.click('#cl-claude [data-cl="q"]');
+    await page.waitForSelector('#cl-claude textarea[data-q="0"]', { timeout: 8000 });
+    const questions = await texte(page, '#cl-claude');
+    await page.fill('#cl-claude textarea[data-q="0"]', 'Oui, mais la fin de partie reste amorcée.');
+    await page.click('#cl-claude [data-cl="t"]');
+    await page.waitForSelector('#cl-claude [data-cl="poser"]', { timeout: 8000 });
+    const propose = await texte(page, '#cl-claude');
+    await page.click('#cl-claude [data-cl="poser"]');
+    const description = await page.evaluate(() => { const r = TMErgo.roles(); return r.description && aLayers[r.description].data; });
+    return { requetes, debut, questions, propose, description };
   } },
   { nom: 'ecriture-titres-ambiance-coherence', noeud: async (page) => {
     const titres = { titles: Array.from({ length: 10 }, (_, i) => ({ title: 'Titre proposé ' + (i + 1), idea: 'idée ' + (i + 1) })) };

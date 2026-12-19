@@ -117,6 +117,7 @@ function userImageLoaded() {
             }
           }
           loadFrom(newLayers, false, _isNativeFork ? "natif" : undefined);
+          if (window.TMSeries) TMSeries.convertirInconnues();   // point 44 bis : icône découpée devenue un élément du site
           if (window.TMCartes) TMCartes.commencee();
           projectLoad = false;
           setTimeout(drawProject, 100);

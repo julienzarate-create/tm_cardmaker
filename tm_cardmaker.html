@@ -5,10 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
-<link rel="stylesheet" href="css/site.css?v=c38d42921c">
-<link rel="stylesheet" href="css/import.css?v=c38d42921c">
-<link rel="stylesheet" href="css/equilibrage.css?v=c38d42921c">
-<link rel="stylesheet" href="css/generateur.css?v=c38d42921c">
+<link rel="stylesheet" href="css/site.css?v=38491717b3">
+<link rel="stylesheet" href="css/import.css?v=38491717b3">
+<link rel="stylesheet" href="css/equilibrage.css?v=38491717b3">
+<link rel="stylesheet" href="css/generateur.css?v=38491717b3">
+<!-- Point 48 (habillage 4) : rien de l'accueil ne s'affiche avant que les styles, les polices et les pictogrammes soient prêts
+     (plus d'icônes « brutes » une fraction de seconde). La classe tm-pret est posée par js/interface/accueil-anime.js. -->
+<style>html:not(.tm-pret) #start-screen > *{visibility:hidden!important}html:not(.tm-pret) #start-screen{background:#000}</style>
 </head>
 
 <body>
@@ -135,28 +138,47 @@
      ÉCRAN DE DÉMARRAGE
      ============================================================ -->
 <div id="start-screen">
-  <div class="start-logo">
-    <div class="start-planet"></div>
-    <div class="start-title">Créateur de cartes TM<span>Terraforming Mars — outil fan made</span></div>
+  <!-- Points 48 à 51 (habillage 4) : menu d'accueil (familles de boutons), puis écran « Choisir un type de carte ». -->
+  <div class="ac-menu" id="ac-menu">
+    <div class="start-logo">
+      <div class="start-planet"></div>
+      <div class="start-title">Créateur de cartes TM<span>Terraforming Mars — outil fan made</span></div>
+    </div>
+    <p class="start-sub">Crée tes propres cartes pour Terraforming Mars</p>
+    <div class="start-actions">
+      <div class="ac-famille ac-f-creer">
+        <button class="sbtn sbtn-primary" id="start-creer" type="button">Créer une carte</button>
+        <button class="sbtn sbtn-ghost" id="start-back" type="button" disabled onclick="hideStart()" title="Reprendre la carte ouverte dans l’éditeur">Revenir à la carte en cours</button>
+      </div>
+      <div class="ac-famille">
+        <button class="sbtn sbtn-ghost mc-open" type="button"><img class="tm-ico tm-picto" src="icones_interface/mes-cartes.svg" alt="">Mes cartes</button>
+        <button class="sbtn sbtn-ghost ac-importer" type="button" title="Un fichier RAW, une image exportée par le site ou n’importe quelle image de carte (plusieurs fichiers possibles)"><img class="tm-ico tm-picto" src="icones_interface/importer-image.svg" alt="">Importer une carte (RAW ou image)</button>
+        <button class="sbtn sbtn-ghost lot-open" type="button" title="Série neuve, série à partir de cartes PNG existantes, ou éditer une série"><img class="tm-ico tm-picto" src="icones_interface/mes-cartes.svg" alt="">Créer / éditer une série</button>
+      </div>
+      <div class="ac-famille">
+        <button class="sbtn sbtn-ghost gen-open" type="button">Générer une carte <span class="tm-cout-slot" data-cout="generateur"></span></button>
+        <button class="sbtn sbtn-ghost serie-open" type="button"><img class="tm-ico tm-picto" src="icones_interface/analyser-serie.svg" alt="">Analyser une série</button>
+      </div>
+      <div class="ac-famille">
+        <button class="sbtn sbtn-ghost ii-open" type="button" title="Icônes que l’import de carte n’a pas reconnues, gardées dans ce navigateur : à télécharger et à envoyer pour qu’elles soient ajoutées au site"><img class="tm-ico tm-picto" src="icones_interface/icones-ajouter.svg" alt="">Icônes à ajouter au site</button>
+        <button class="sbtn sbtn-ghost tuto-open" type="button" title="Un petit guide en haut à gauche : une consigne à la fois pour créer ta première carte, sans rien bloquer (petite croix pour le fermer)"><img class="tm-ico tm-picto" src="icones_interface/guide.svg" alt="">Tutoriel</button>
+      </div>
+    </div>
+    <input type="file" id="ac-importer-fichiers" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple style="display:none">
   </div>
-  <p class="start-sub">Crée tes propres cartes pour Terraforming Mars</p>
-  <button class="sbtn sbtn-primary" id="start-back" onclick="hideStart()">Revenir à la carte en cours</button>
-  <div class="start-actions">
-    <button class="sbtn sbtn-ghost mc-open"><img class="tm-ico tm-picto" src="icones_interface/mes-cartes.svg" alt="">Mes cartes</button>
-    <button class="sbtn sbtn-ghost" onclick="startLoad()" title="Rouvrir une carte enregistrée avec « 📦 Export RAW »"><img class="tm-ico tm-picto" src="icones_interface/charger-raw.svg" alt="">Charger un fichier RAW</button>
-    <button class="sbtn sbtn-ghost imp-open" title="Reconstruire une carte à partir de son image (PNG, JPEG)"><img class="tm-ico tm-picto" src="icones_interface/importer-image.svg" alt="">Importer une carte (image)</button>
-    <button class="sbtn sbtn-ghost eq-open" title="Claude lit une image de carte (ou la carte en cours) et donne son avis sur l’équilibrage"><img class="tm-ico tm-picto" src="icones_interface/avis-claude.svg" alt="">Avis Claude sur une image de carte</button>
-    <button class="sbtn sbtn-ghost gen-open"><img class="tm-ico tm-picto" src="icones_interface/generer.svg" alt="">Générer une carte</button>
-    <button class="sbtn sbtn-ghost serie-open"><img class="tm-ico tm-picto" src="icones_interface/analyser-serie.svg" alt="">Analyser une série</button>
-    <button class="sbtn sbtn-ghost ii-open" title="Icônes que l’import de carte n’a pas reconnues, gardées dans ce navigateur : à télécharger et à envoyer pour qu’elles soient ajoutées au site"><img class="tm-ico tm-picto" src="icones_interface/icones-ajouter.svg" alt="">Icônes à ajouter au site</button>
-    <button class="sbtn sbtn-ghost tuto-open" title="Un petit guide en haut à gauche : une consigne à la fois pour créer ta première carte, sans rien bloquer (petite croix pour le fermer)"><img class="tm-ico tm-picto" src="icones_interface/guide.svg" alt="">Tutoriel</button>
+  <div class="ac-types" id="ac-types">
+    <div class="ac-types-tete">
+      <button class="sbtn sbtn-ghost" id="ac-types-retour" type="button">◀ Accueil</button>
+      <div class="tpl-label">Choisir un type de carte</div>
+    </div>
+    <!-- Point 45 : « Dans quelle série ? » (Hors série en premier), seulement quand une série existe. -->
+    <div class="ac-serie-choix" id="ac-serie-choix"></div>
+    <!-- Presets par couleur (rempli par TMErgo.renderHome) : un clic = carte prête, avec ou sans PV, action ou effet… -->
+    <div class="tpl-groups" id="tpl-presets"></div>
   </div>
-  <div class="tpl-label">Choisir un type de carte</div>
-  <!-- Presets par couleur (rempli par TMErgo.renderHome) : un clic = carte prête, avec ou sans PV, action ou effet… -->
-  <div class="tpl-groups" id="tpl-presets"></div>
 </div>
 <!-- Point 39 (habillage 3) : accueil animé, chargé tout de suite après l'écran d'accueil (pas de clignotement). -->
-<script src="js/interface/accueil-anime.js?v=c38d42921c"></script>
+<script src="js/interface/accueil-anime.js?v=38491717b3"></script>
 
 <!-- ============================================================
      OVERLAYS
@@ -459,36 +481,38 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=c38d42921c"></script>
+<script src="js/ajustement-images.js?v=38491717b3"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=c38d42921c"></script>
+<script src="js/traductions.js?v=38491717b3"></script>
 
-<script src="js/outils.js?v=c38d42921c"></script>
-<script src="js/journal.js?v=c38d42921c"></script>
-<script src="js/catalogue.js?v=c38d42921c"></script>
-<script src="js/editeur/etat.js?v=c38d42921c"></script>
-<script src="js/editeur/donnees.js?v=c38d42921c"></script>
-<script src="js/editeur/calques.js?v=c38d42921c"></script>
-<script src="js/editeur/rendu.js?v=c38d42921c"></script>
-<script src="js/editeur/blocs-et-projets.js?v=c38d42921c"></script>
-<script src="js/editeur/parametres.js?v=c38d42921c"></script>
-<script src="js/editeur/images-polices.js?v=c38d42921c"></script>
-<script src="js/editeur/souris-clavier.js?v=c38d42921c"></script>
-<script src="js/editeur/modeles.js?v=c38d42921c"></script>
-<script src="js/editeur/divers.js?v=c38d42921c"></script>
-<script src="js/numerotation.js?v=c38d42921c"></script>
-<script src="js/mes-cartes.js?v=c38d42921c"></script>
-<script src="js/editeur/demarrage.js?v=c38d42921c"></script>
+<script src="js/outils.js?v=38491717b3"></script>
+<script src="js/journal.js?v=38491717b3"></script>
+<script src="js/catalogue.js?v=38491717b3"></script>
+<script src="js/editeur/etat.js?v=38491717b3"></script>
+<script src="js/editeur/donnees.js?v=38491717b3"></script>
+<script src="js/editeur/calques.js?v=38491717b3"></script>
+<script src="js/editeur/rendu.js?v=38491717b3"></script>
+<script src="js/editeur/blocs-et-projets.js?v=38491717b3"></script>
+<script src="js/editeur/parametres.js?v=38491717b3"></script>
+<script src="js/editeur/images-polices.js?v=38491717b3"></script>
+<script src="js/editeur/souris-clavier.js?v=38491717b3"></script>
+<script src="js/editeur/modeles.js?v=38491717b3"></script>
+<script src="js/editeur/divers.js?v=38491717b3"></script>
+<script src="js/numerotation.js?v=38491717b3"></script>
+<script src="js/mes-cartes.js?v=38491717b3"></script>
+<script src="js/series.js?v=38491717b3"></script>
+<script src="js/editeur/demarrage.js?v=38491717b3"></script>
 
-<script src="js/interface/langue.js?v=c38d42921c"></script>
-<script src="js/interface/reglages.js?v=c38d42921c"></script>
-<script src="js/interface/ressenti.js?v=c38d42921c"></script>
-<script src="js/interface/calques-vue.js?v=c38d42921c"></script>
-<script src="js/interface/recherche.js?v=c38d42921c"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=c38d42921c"></script>
+<script src="js/interface/langue.js?v=38491717b3"></script>
+<script src="js/interface/reglages.js?v=38491717b3"></script>
+<script src="js/interface/ressenti.js?v=38491717b3"></script>
+<script src="js/interface/calques-vue.js?v=38491717b3"></script>
+<script src="js/interface/recherche.js?v=38491717b3"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=38491717b3"></script>
+<script src="js/interface/accueil.js?v=38491717b3"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -510,8 +534,8 @@
       <p class="imp-small" style="margin-top:8px"><span id="imp-stats"></span> <a href="#" id="imp-stats-reset" style="color:var(--muted)">Remettre à zéro</a></p>
     </details>
     <div id="imp-step-pick">
-      <label id="imp-drop">Glisse une photo ou une image de carte ici, ou clique pour choisir un fichier (PNG, JPEG, WebP).
-        <input id="imp-file" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
+      <label id="imp-drop">Glisse une photo ou une image de carte ici, ou clique pour choisir un ou plusieurs fichiers (PNG, JPEG, WebP).
+        <input id="imp-file" type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none">
       </label>
     </div>
     <div id="imp-step-crop" style="display:none">
@@ -531,7 +555,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=c38d42921c"></script>
+<script src="js/import.js?v=38491717b3"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -573,9 +597,9 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=c38d42921c"></script>
-<script src="equilibrage/reference-serie.js?v=c38d42921c"></script>
-<script src="js/equilibrage.js?v=c38d42921c"></script>
+<script src="equilibrage/cartes_officielles.js?v=38491717b3"></script>
+<script src="equilibrage/reference-serie.js?v=38491717b3"></script>
+<script src="js/equilibrage.js?v=38491717b3"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -593,10 +617,8 @@
       <select id="gen-model"></select>
       <p class="eq-muted" id="gen-stats" style="margin-top:6px"></p>
     </details>
-    <div class="gen-from" id="gen-from-box">
-      <label><input type="checkbox" id="gen-from-current" checked> 🔒 Partir de la carte en cours : tout ce que tu as déjà posé (type de carte, badges, coût, textes, icônes…) est gardé, Claude complète le reste.</label>
-      <div class="eq-muted" id="gen-from-info"></div>
-    </div>
+    <div class="gen-serie"><label for="gen-serie">Dans quelle série ?</label> <select id="gen-serie"></select>
+      <span class="eq-muted">La carte générée se construit tout de suite et entre dans « Mes cartes » (repère « Générée »).</span></div>
     <label for="gen-theme" class="gen-lab">Décris la carte que tu veux (facultatif)</label>
     <div class="gen-theme-row"><textarea id="gen-theme" rows="3" placeholder="ex. Une carte bleue sur les volcans de Tharsis : une action qui transforme la chaleur en plantes, avec un prérequis de température, et un petit bonus si on a des badges Plante…"></textarea><button class="as-mic" type="button" id="gen-mic" title="Dicter la description : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button></div>
     <details id="gen-more">
@@ -624,37 +646,40 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=c38d42921c"></script>
-<script src="js/generateur-construction.js?v=c38d42921c"></script>
-<script src="js/interface/fenetres.js?v=c38d42921c"></script>
-<script src="js/interface/tutoriel.js?v=c38d42921c"></script>
+<script src="js/generateur.js?v=38491717b3"></script>
+<script src="js/generateur-construction.js?v=38491717b3"></script>
+<script src="js/interface/fenetres.js?v=38491717b3"></script>
+<script src="js/interface/tutoriel.js?v=38491717b3"></script>
 
-<script src="js/ergo/base.js?v=c38d42921c"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=c38d42921c"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=c38d42921c"></script>
-<script src="js/ergo/pose-et-presets.js?v=c38d42921c"></script>
-<script src="js/ergo/quantites-production.js?v=c38d42921c"></script>
-<script src="js/ergo/description-auto.js?v=c38d42921c"></script>
-<script src="js/ergo/entree-equilibrage.js?v=c38d42921c"></script>
-<script src="js/ergo/asterisque-modes.js?v=c38d42921c"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=c38d42921c"></script>
-<script src="js/ergo/horizontales.js?v=c38d42921c"></script>
-<script src="js/ergo/extensions.js?v=c38d42921c"></script>
-<script src="js/ergo/illustration.js?v=c38d42921c"></script>
-<script src="js/ergo/hauteur-image.js?v=c38d42921c"></script>
-<script src="js/ergo/texte-sur-carte.js?v=c38d42921c"></script>
-<script src="js/ergo/insertion.js?v=c38d42921c"></script>
+<script src="js/ergo/base.js?v=38491717b3"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=38491717b3"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=38491717b3"></script>
+<script src="js/ergo/pose-et-presets.js?v=38491717b3"></script>
+<script src="js/ergo/quantites-production.js?v=38491717b3"></script>
+<script src="js/ergo/description-auto.js?v=38491717b3"></script>
+<script src="js/ergo/entree-equilibrage.js?v=38491717b3"></script>
+<script src="js/ergo/asterisque-modes.js?v=38491717b3"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=38491717b3"></script>
+<script src="js/ergo/horizontales.js?v=38491717b3"></script>
+<script src="js/ergo/extensions.js?v=38491717b3"></script>
+<script src="js/ergo/illustration.js?v=38491717b3"></script>
+<script src="js/ergo/hauteur-image.js?v=38491717b3"></script>
+<script src="js/ergo/texte-sur-carte.js?v=38491717b3"></script>
+<script src="js/ergo/insertion.js?v=38491717b3"></script>
 
-<script src="js/vignettes-scenes.js?v=c38d42921c"></script>
-<script src="js/aide-ecriture.js?v=c38d42921c"></script>
-<script src="js/atelier-images.js?v=c38d42921c"></script>
-<script src="js/avis-synthese.js?v=c38d42921c"></script>
-<script src="js/icone-proposee.js?v=c38d42921c"></script>
-<script src="js/avis-chatgpt.js?v=c38d42921c"></script>
-<script src="js/reconnaissance-image.js?v=c38d42921c"></script>
-<script src="js/analyse-serie.js?v=c38d42921c"></script>
-<script src="js/icones-inconnues.js?v=c38d42921c"></script>
+<script src="js/vignettes-scenes.js?v=38491717b3"></script>
+<script src="js/aide-ecriture.js?v=38491717b3"></script>
+<script src="js/atelier-images.js?v=38491717b3"></script>
+<script src="js/avis-synthese.js?v=38491717b3"></script>
+<script src="js/icone-proposee.js?v=38491717b3"></script>
+<script src="js/avis-chatgpt.js?v=38491717b3"></script>
+<script src="js/clarte-texte.js?v=38491717b3"></script>
+<script src="js/reconnaissance-image.js?v=38491717b3"></script>
+<script src="js/analyse-serie.js?v=38491717b3"></script>
+<script src="js/icones-inconnues.js?v=38491717b3"></script>
 <!-- Habillage de l’interface (redesign du 19 décembre) : chargé en dernier pour passer devant les styles ajoutés par le code. -->
-<link rel="stylesheet" href="css/habillage.css?v=c38d42921c">
+<link rel="stylesheet" href="css/habillage.css?v=38491717b3">
+<!-- Points 48 à 51 (habillage 4) : accueil animé, boutons de l’accueil, choix du type de carte, bandeau de série, bande des cartes. -->
+<link rel="stylesheet" href="css/accueil.css?v=38491717b3">
 </body>
 </html>
