@@ -70,7 +70,7 @@ document.head.appendChild(css);
 // ---------- Colonne ----------
 var panel = document.createElement('div');
 panel.id = 'assist-panel';
-panel.innerHTML = '<div class="as-tabs"><button class="as-tab on" data-t="bal">⚖️ Équilibrage</button><button class="as-tab" data-t="wri">✍️ Écriture</button></div>' +
+panel.innerHTML = '<div class="as-tabs"><button class="as-tab on" data-t="bal">Équilibrage</button><button class="as-tab" data-t="wri">Écriture</button></div>' +
   '<div id="as-bal"></div><div id="as-wri" style="display:none"></div>';
 function mount() {
   var area = $('canvas-area'); if (!area || $('assist-panel')) return;
@@ -278,7 +278,7 @@ function deepHtml() {
   else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? '📋 Revoir l’avis Claude' : '📋 Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
     (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">🔄 Nouveau' + prix + '</button>' : '') + '</div>' +
     (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
-  else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">🧮 Avis Claude' + prix + '</button>' +
+  else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
   var g = window.TMAvisGPT ? TMAvisGPT.etat() : null, pg = window.TMCost ? TMCost.indice('avis_chatgpt') : '';
   if (g) {
@@ -288,7 +288,7 @@ function deepHtml() {
     else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? '📋 Revoir l’avis ChatGPT' : '📋 Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
       (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">🔄 Nouveau' + pg + '</button>' : '') + '</div>' +
       (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
-    else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">🎲 Avis ChatGPT' + pg + '</button>' +
+    else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
   }
   if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';

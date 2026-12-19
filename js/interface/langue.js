@@ -10,8 +10,7 @@ function applyLang() {
   // Écran de démarrage
   var startSub = document.querySelector('.start-sub');
   if (startSub) startSub.textContent = t('start_subtitle');
-  var startLoad = document.querySelector('.start-actions .sbtn-ghost[onclick^="startLoad"]');
-  if (startLoad) startLoad.textContent = t('start_load');
+  // Redesign (19 décembre) : « Charger un fichier RAW » garde son icône du jeu écrite dans tm_cardmaker.html.
   var tplLabel = document.querySelector('.tpl-label');
   if (tplLabel) tplLabel.textContent = t('start_choose');
 
@@ -31,8 +30,7 @@ function applyLang() {
 
   // Items fichier
   // Point 156 : les liens sont repérés par leur action (le bloc Série / Numéro / Export est ajouté en tête de la rubrique).
-  var openItem = document.querySelector('#sf .sb-item[onclick^="clickLoadNewProject"]');
-  if (openItem) openItem.textContent = t('file_open');
+  // Redesign (19 décembre) : « Charger un fichier RAW » garde son icône du jeu écrite dans tm_cardmaker.html.
   var imgItem = document.getElementById('btn-export-image'), rawItem = document.getElementById('btn-export-raw');
   if (imgItem) imgItem.textContent = t('file_save');
   if (rawItem) rawItem.textContent = t('file_export');

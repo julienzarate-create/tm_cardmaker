@@ -102,7 +102,7 @@
     if ($('gpt-overlay')) return;
     var o = document.createElement('div');
     o.id = 'gpt-overlay'; o.className = 'overlay hidden';
-    o.innerHTML = '<div class="modal"><h3>🎲 AVIS DE CHATGPT (JOUEUR PRO À LA TABLE)</h3>' +
+    o.innerHTML = '<div class="modal"><h3>Avis ChatGPT <small class="tm-sous-titre">joueur pro à la table</small></h3>' +
       '<div class="eq-layout no-prev" id="gpt-layout"><div id="gpt-preview"></div><div id="gpt-body"></div></div>' +
       '<div class="mact"><button class="btn btn-g" type="button" id="gpt-redo"></button><button class="btn btn-p" type="button" id="gpt-close">Fermer</button></div></div>';
     document.body.appendChild(o);

@@ -128,7 +128,7 @@ function updateTemplateList() {
   // Audit G1 : le cadenas du modèle, aussi dans la barre au-dessus de la carte.
   if (!isHoriz) {
     var vr = document.createElement("a"); vr.href = "#"; vr.className = "sb-item tpl-verrou";
-    vr.textContent = "🔓 Modèle libre";
+    vr.textContent = "Modèle libre";
     vr.title = "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.";
     vr.onclick = function () { if (window.TMErgo && TMErgo.basculerVerrouModele) TMErgo.basculerVerrouModele(); return false; };
     stpl.appendChild(vr);

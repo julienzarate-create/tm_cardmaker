@@ -174,9 +174,9 @@
     d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B → case « B07 ») ou un mot (case « 001 »)">' +
       '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
-      '<div class="num-boutons"><div class="num-export"><a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">🖼️ Export image</a><span class="num-nom" id="nom-export-image"></span></div>' +
-      '<div class="num-export"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)">📦 Export RAW</a><span class="num-nom" id="nom-export-raw"></span></div>' +
-      '<div class="num-export" id="ligne-export-deux" style="display:none"><a href="#" class="sb-item" id="btn-export-deux" title="Écrit l’image et le RAW dans le dossier choisi">💾 Enregistrer les deux</a><span class="num-nom" id="nom-export-deux"></span></div>' +
+      '<div class="num-boutons"><div class="num-export"><a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">Export image</a><span class="num-nom" id="nom-export-image"></span></div>' +
+      '<div class="num-export"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)">Export RAW</a><span class="num-nom" id="nom-export-raw"></span></div>' +
+      '<div class="num-export" id="ligne-export-deux" style="display:none"><a href="#" class="sb-item" id="btn-export-deux" title="Écrit l’image et le RAW dans le dossier choisi">Enregistrer les deux</a><span class="num-nom" id="nom-export-deux"></span></div>' +
       '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW">📁 Choisir le dossier d’arrivée</a>' +
       '<a href="#" class="sb-item mc-open" title="Toutes tes cartes, gardées dans ce navigateur">🗂️ Mes cartes</a>' +
       '<a href="#" class="sb-item" id="btn-dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire">➕ Dupliquer pour la carte suivante</a></div>';

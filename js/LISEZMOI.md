@@ -4,6 +4,12 @@ Le site s'ouvre toujours par `tm_cardmaker.html`, sans rien installer ni fabriqu
 structure (barre de gauche, fenêtres) ; le style est dans `css/`, le code dans `js/`. Les fichiers sont chargés dans
 l'ordre de ce tableau.
 
+**Habillage de l'interface** (redesign « plateau de corporation », 19 décembre 2026) : `css/habillage.css`, chargé tout en bas
+de la page (après les styles ajoutés par le code, qu'il remplace). Métal brossé, boutons « ressource titane », bouton principal
+en pièce M€, mode actif violet, action qui efface en rouge, sélection dorée, plaques cuivrées en police Prototype, texte en
+Barlow (`fonts/Barlow-*.woff2`, licence SIL OFL). Il ne change ni les cartes, ni leur export, ni les RAW ; la carte garde
+exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon les glisser-déposer des tests se décalent).
+
 | Fichier | Rôle |
 |---|---|
 | `ajustement-images.js` | rangement des images de l'utilisateur dans un projet exporté |

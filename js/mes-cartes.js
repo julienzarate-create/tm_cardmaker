@@ -298,7 +298,7 @@
   function bati() {
     if ($('mc-overlay')) return;
     var o = document.createElement('div'); o.className = 'overlay hidden'; o.id = 'mc-overlay';
-    o.innerHTML = '<div class="modal mc-modal"><h3>🗂️ MES CARTES</h3>' +
+    o.innerHTML = '<div class="modal mc-modal"><h3>Mes cartes</h3>' +
       '<div class="mc-onglets"><button type="button" class="mc-onglet" data-o="historique">Historique</button><button type="button" class="mc-onglet" data-o="series">Séries</button></div>' +
       '<div id="mc-corps"></div><button type="button" id="mc-close" style="display:none"></button></div>';
     document.body.appendChild(o);
@@ -360,10 +360,10 @@
   function barre(liste, s) {
     var n = Object.keys(V.choix).filter(function (k) { return V.choix[k]; }).length;
     return '<div class="mc-barre">' +
-      (s ? '<button type="button" class="btn btn-p" id="mc-serie-carte">➕ Nouvelle carte de la série</button><button type="button" class="btn btn-g" id="mc-serie-export"' + (liste.length ? '' : ' disabled') + '>📦 Exporter la série</button><button type="button" class="btn btn-g" id="mc-serie-analyse"' + (liste.length ? '' : ' disabled') + '>📊 Analyser la série</button>' : '') +
+      (s ? '<button type="button" class="btn btn-p" id="mc-serie-carte">Nouvelle carte de la série</button><button type="button" class="btn btn-g" id="mc-serie-export"' + (liste.length ? '' : ' disabled') + '>Exporter la série</button><button type="button" class="btn btn-g" id="mc-serie-analyse"' + (liste.length ? '' : ' disabled') + '>Analyser la série</button>' : '') +
       '<span class="mc-sep"></span><label class="mc-tout"><input type="checkbox" id="mc-tout"' + (liste.length && n === liste.length ? ' checked' : '') + '> Tout choisir</label>' +
-      '<button type="button" class="btn btn-g" id="mc-suppr-choix"' + (n ? '' : ' disabled') + '>🗑️ Supprimer (' + n + ')</button>' +
-      (s ? '' : '<button type="button" class="btn btn-g" id="mc-analyse-choix"' + (n ? '' : ' disabled') + '>📊 Analyser (' + n + ')</button><button type="button" class="btn btn-g" id="mc-export-choix"' + (n ? '' : ' disabled') + '>📦 Exporter (' + n + ')</button>') +
+      '<button type="button" class="btn btn-g" id="mc-suppr-choix"' + (n ? '' : ' disabled') + '>Supprimer (' + n + ')</button>' +
+      (s ? '' : '<button type="button" class="btn btn-g" id="mc-analyse-choix"' + (n ? '' : ' disabled') + '>Analyser (' + n + ')</button><button type="button" class="btn btn-p" id="mc-export-choix"' + (n ? '' : ' disabled') + '>Exporter (' + n + ')</button>') +
       '</div>';
   }
   function optionsIcones(choisi) {

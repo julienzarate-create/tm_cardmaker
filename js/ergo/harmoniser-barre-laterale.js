@@ -151,7 +151,7 @@ E.basculerVerrouModele = function () {
 function majVerrouModele() {
   var on = E.modeleVerrouille();
   document.querySelectorAll(".tpl-verrou").forEach(function (x) {
-    x.textContent = on ? "🔒 Modèle verrouillé" : "🔓 Modèle libre";
+    x.textContent = on ? "Modèle verrouillé" : "Modèle libre";
     x.classList.toggle("on", on);
     x.title = on ? "Le modèle de carte ne change plus tout seul. Clic : laisser Harmoniser choisir le modèle." : "Harmoniser peut changer de modèle (taille des zones). Clic : garder le modèle actuel.";
   });
@@ -341,19 +341,19 @@ function buildHarmoBar() {
   var bar = document.createElement("div"); bar.id = "harmo-bar";
   bar.addEventListener("mousedown", function (e) { e.stopPropagation(); });
   function b(txt, title, fn) { var x = document.createElement("button"); x.type = "button"; x.textContent = txt; x.title = title; x.onclick = function (e) { e.stopPropagation(); fn(); }; bar.appendChild(x); return x; }
-  b("✨ Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); });
+  var hg = b("Harmoniser", "Remet les icônes à leur taille officielle (proportions du jeu d’origine) et les range en rangées centrées : la sélection, ou toute la carte si rien n’est sélectionné. La description revient en 27.", function () { E.harmonize(0); }); hg.id = "harmo-go";
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
-  b("✍️ Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
-  var vm = b("🔓 Modèle libre", "", function () { E.basculerVerrouModele(); }); vm.id = "harmo-verrou"; vm.className = "tpl-verrou";
+  b("Écrire les textes", "Crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); }).id = "harmo-write";
+  var vm = b("Modèle libre", "", function () { E.basculerVerrouModele(); }); vm.id = "harmo-verrou"; vm.className = "tpl-verrou";
   b("◀", "Disposition précédente (variante de mise en page)", function () { E.harmoVersion(-1); }).id = "harmo-prev";
-  var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; lab.style.cssText = "color:#fff;background:#1c2233e6;border:1px solid var(--gold);border-radius:6px;font:600 12px Roboto,sans-serif;padding:5px 6px;min-width:34px;text-align:center;"; bar.appendChild(lab);
+  var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; bar.appendChild(lab);
   b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); }).id = "harmo-next";
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
-  b("⤢ Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
+  b("Ajuster", "Ajuster l’illustration sélectionnée à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)", function () {
     var img = selectedImage(); if (!img) { toast("Sélectionne d’abord l’illustration (clic dessus)."); return; }
     if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); } else toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue.");
   });
-  var mg = b("🧲 Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
+  var mg = b("Aimant", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn";
   updateMagnetBtn(); majVerrouModele();
   var zb = document.querySelector(".zoom-sidebar-bar");
   // Point 109 : le curseur est le PREMIER élément de la barre (à gauche) : il ne bouge jamais quand la carte change de taille.
@@ -464,8 +464,9 @@ E.toggleMagnet = function () {
 function updateMagnetBtn() {
   var x = $("magnet-btn"); if (!x) return;
   var off = !!(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._magOff);
-  x.textContent = off ? "🧲 Aimant coupé" : "🧲 Aimant";
-  x.style.background = off ? "#c62828" : ""; x.style.color = off ? "#fff" : "";
+  x.textContent = off ? "Aimant coupé" : "Aimant";
+  // Redesign (19 décembre) : aimant actif = violet énergie, aimant coupé = rouge (couleurs dans css/habillage.css).
+  x.classList.toggle("on", !off); x.classList.toggle("tm-danger", off);
   x.title = off ? "Aimant coupé : rien n’est automatique. Clique pour remettre le placement et les textes automatiques." : "Coupe tout ce qui est automatique (placement, aimantation, tailles, textes écrits tout seuls…) pour reprendre la main";
 }
 E.updateMagnetBtn = updateMagnetBtn;

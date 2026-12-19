@@ -1,0 +1,495 @@
+/* ============================================================
+   HABILLAGE « PLATEAU DE CORPORATION » (redesign du 19 décembre 2026)
+   ------------------------------------------------------------
+   Maquettes validées par Julien : D-plateau-v3 (éditeur), E1 à E4 (accueil, Paramètres, avis, Mes cartes).
+   Ce fichier ne touche QUE l'interface : jamais les cartes, leur rendu ni leur export, ni les fichiers RAW.
+   Il est chargé EN DERNIER (en bas de la page, après les styles ajoutés par le code) : il l'emporte sur eux.
+   Pour revenir à l'ancien habillage, il suffit de retirer la ligne <link … habillage.css> de tm_cardmaker.html.
+
+   Vocabulaire :
+   - fond         = métal gris brossé ;
+   - bouton       = « ressource titane » (carré brillant, cadre clair, reflet, contour noir) ;
+   - bouton principal = pièce méga-crédit (octogone jaune / orange texturé) ;
+   - mode actif   = violet énergie ; action qui efface = rouge ;
+   - sélection    = cadre doré ; titre de section = plaque cuivrée en police du jeu (Prototype) ;
+   - champs et tuiles = creux sombres ; derrière la carte = noir avec petites étoiles discrètes.
+   ============================================================ */
+
+/* ---------- Police du texte : Barlow (SIL OFL, fichiers dans fonts/) ---------- */
+@font-face { font-family: Barlow; src: url(../fonts/Barlow-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: Barlow; src: url(../fonts/Barlow-Medium.woff2) format("woff2"); font-weight: 500; font-style: normal; }
+@font-face { font-family: Barlow; src: url(../fonts/Barlow-SemiBold.woff2) format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: Barlow; src: url(../fonts/Barlow-Bold.woff2) format("woff2"); font-weight: 700 900; font-style: normal; }
+
+/* ---------- Palette et matières ---------- */
+:root {
+  /* Anciennes variables du site, redirigées vers la nouvelle palette (environ 230 usages). */
+  --space: #1B1E23;
+  --navy: #2F343C;
+  --panel: #181B20;
+  --border: rgba(0,0,0,0.55);
+  --text: #EEEAE3;
+  --muted: #A3AAB3;
+  --gold: #F6CF1E;
+  --mars: #8A2E92;        /* ancien orange des états actifs → violet énergie */
+  --rust: #B060B8;
+
+  --tm-ok: #86D16F;
+  --tm-bad: #F07A62;
+  --tm-copper1: #B07A55;
+  --tm-copper2: #7A4B30;
+  --tm-copper-txt: #E3B48E;
+  --tm-violet1: #B060B8;
+  --tm-violet2: #8A2E92;
+  --tm-violet3: #6A1E72;
+  --tm-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .04' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tm-metal: var(--tm-noise), linear-gradient(180deg, #4A515B 0%, #3A4049 40%, #2F343C 100%);
+  --tm-well: linear-gradient(180deg, #14171B, #1C2025);
+  /* Petites étoiles discrètes (motif répété) */
+  --tm-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='34' cy='36' r='.7' opacity='.7'/%3E%3Ccircle cx='92' cy='120' r='.6' opacity='.5'/%3E%3Ccircle cx='147' cy='24' r='.9' opacity='.75'/%3E%3Ccircle cx='63' cy='210' r='.6' opacity='.55'/%3E%3Ccircle cx='370' cy='54' r='.7' opacity='.7'/%3E%3Ccircle cx='319' cy='135' r='.6' opacity='.5'/%3E%3Ccircle cx='386' cy='186' r='.9' opacity='.6'/%3E%3Ccircle cx='268' cy='18' r='.6' opacity='.55'/%3E%3Ccircle cx='21' cy='150' r='.5' opacity='.5'/%3E%3Ccircle cx='403' cy='264' r='.6' opacity='.45'/%3E%3Ccircle cx='118' cy='276' r='.6' opacity='.4'/%3E%3Ccircle cx='344' cy='234' r='.7' opacity='.5'/%3E%3Ccircle cx='197' cy='165' r='.5' opacity='.35'/%3E%3Ccircle cx='244' cy='246' r='.6' opacity='.4'/%3E%3Ccircle cx='226' cy='84' r='.5' opacity='.45'/%3E%3Ccircle cx='175' cy='222' r='.8' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --tm-band: var(--tm-stars), linear-gradient(180deg, #0A0F24, #121A3A);
+  /* Recettes partagées */
+  --tm-btn-bg: linear-gradient(180deg, #ffffff1f 0 46%, transparent 46%), linear-gradient(180deg, #6A6A6A, #3A3A3A 55%, #2A2A2A);
+  --tm-btn-bg-hover: linear-gradient(180deg, #ffffff28 0 46%, transparent 46%), linear-gradient(180deg, #7A7A7A, #474747 55%, #333);
+  --tm-btn-sh: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff26, inset 0 0 0 3px #00000040, 0 3px 4px #0008;
+  --tm-on-bg: linear-gradient(180deg, #ffffff2a 0 46%, transparent 46%), linear-gradient(180deg, var(--tm-violet1), var(--tm-violet2) 55%, var(--tm-violet3));
+  --tm-danger-bg: linear-gradient(180deg, #ffffff24 0 46%, transparent 46%), linear-gradient(180deg, #D85A3C, #A8321C 55%, #7E2010);
+  --tm-plate-bg: linear-gradient(180deg, #ffffff26 0 48%, transparent 48%), linear-gradient(180deg, var(--tm-copper1), #8E5C3E 55%, var(--tm-copper2));
+  --tm-plate-grey: linear-gradient(180deg, #ffffff1a 0 48%, transparent 48%), linear-gradient(180deg, #5D636B, #3E434A);
+  --tm-plate-sh: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff30, 0 3px 4px #0007;
+  --tm-outline: 0 0 2px #000, 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000;
+  --tm-well-sh: inset 0 2px 6px #000, 0 1px 0 #ffffff14;
+  --tm-sel: inset 0 2px 6px #000, 0 0 0 2px #000, 0 0 0 4px var(--gold), 0 0 14px #F6CF1E55;
+  --tm-coin-bg: linear-gradient(180deg, #ffffff55 0 3px, transparent 3px), linear-gradient(180deg, #FFF37A, #F8DC1E 40%, #F5C21B 70%, #EE8E16);
+  --tm-coin-clip: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+
+/* ---------- Base ---------- */
+html { background: #1B1E23; }
+body { font-family: Barlow, "Roboto", sans-serif; background: var(--tm-metal); background-attachment: fixed; color: var(--text); max-width: none; }
+button, input, select, textarea { font-family: Barlow, "Roboto", sans-serif; }
+
+/* Textes de titre : police officielle du jeu, contour noir */
+body .tm-titre-jeu { font-family: Prototype, sans-serif; font-weight: 400; color: #fff; text-shadow: var(--tm-outline); letter-spacing: .02em; }
+
+/* ============================================================
+   BOUTONS
+   ============================================================ */
+/* Bouton ordinaire « ressource titane » */
+body .sbtn, body .sbtn-ghost, body .undo-btn, body .home-btn, body .btn, body .btn-g, body .smod-btn, body .as-btn, body .as-btn.alt,
+body #harmo-bar button, body .calques-mode, body .tag-mode-btn, body .btn-bascule, body .atl-btn, body .atl-btn.alt, body .atl-mini,
+body .sb-ready, body #settings-btn, body .modal .fen-x, body .smod-close, body .eqp-step button, body .as-mic, body .eqp-ajout .eqp-aj button,
+body .eq-hist-item, body .btn-mot, body .inside button, body .mc-suppr, body #num-bloc #num-verrou, body .eq-stale button, body .sr-mini {
+  border: 0; border-radius: 5px; color: #F3F1EC; font-family: Barlow, sans-serif; font-weight: 600;
+  background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); text-shadow: 0 1px 1px #000; letter-spacing: 0; text-transform: none;
+}
+body .sbtn:hover, body .sbtn-ghost:hover, body .undo-btn:hover:not(:disabled), body .home-btn:hover, body .btn:hover, body .btn-g:hover,
+body .smod-btn:hover, body .as-btn:hover, body .as-btn.alt:hover, body #harmo-bar button:hover, body .calques-mode:hover, body .tag-mode-btn:hover,
+body .btn-bascule:hover, body .atl-btn:hover, body .atl-btn.alt:hover, body .atl-mini:hover, body .sb-ready:hover, body #settings-btn:hover,
+body .modal .fen-x:hover, body .smod-close:hover, body .eqp-step button:hover, body .as-mic:hover, body .eqp-ajout .eqp-aj button:hover,
+body .eq-hist-item:hover, body .btn-mot:hover, body .inside button:hover, body #num-bloc #num-verrou:hover, body .eq-stale button:hover, body .sr-mini:hover {
+  background: var(--tm-btn-bg-hover); color: #fff; border: 0; filter: none;
+}
+body .btn:disabled, body .as-btn:disabled, body .atl-btn:disabled, body .atl-mini:disabled, body .undo-btn:disabled, body .smod-btn:disabled { opacity: .45; cursor: default; }
+body .sbtn, body .sbtn-ghost { padding: 9px 16px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+body .btn, body .btn-g { padding: 7px 14px; font-size: 13px; }
+body .undo-btn { font-size: 14px; padding: 8px 4px; }
+body .home-btn { font-size: 14px; padding: 8px 10px; }
+body .smod-btn { font-size: 13px; padding: 7px 14px; }
+body .as-btn { font-size: 13px; padding: 6px 10px; margin: 3px 2px 3px 0; }
+body .calques-mode, body .tag-mode-btn { font-size: 12px; padding: 3px 10px; border-radius: 4px; }
+body .btn-bascule { font-size: 12px; padding: 5px 11px; }
+body .btn-mot { font-family: "Times New Roman", serif; font-weight: 400; }
+body .sb-ready { font-size: 12.5px; padding: 7px 9px; }
+body .sb-ready:hover { color: #fff; }
+
+/* Bouton principal : pièce méga-crédit (octogone, dégradé jaune → orange, encoches) */
+body .sbtn-primary, body .btn-p, body .new-btn, body #harmo-bar #harmo-go, body .atl-btn.gros, body .atl-go .atl-btn,
+body #num-bloc #btn-export-image, body #key-save, body #num-bloc #btn-export-deux {
+  position: relative; border: 0; border-radius: 0; clip-path: var(--tm-coin-clip);
+  font-family: Prototype, sans-serif; font-weight: 400; letter-spacing: .02em; text-transform: none;
+  color: #2A1600; text-shadow: 0 1px 0 #fff6; background: var(--tm-coin-bg);
+  box-shadow: inset 0 0 0 2px #00000099, inset 0 0 0 4px #FFF59A88, inset 0 -6px 8px #C8600044;
+}
+body .sbtn-primary:hover, body .btn-p:hover, body .new-btn:hover, body #harmo-bar #harmo-go:hover, body .atl-btn.gros:hover, body .atl-go .atl-btn:hover,
+body #num-bloc #btn-export-image:hover, body #key-save:hover, body #num-bloc #btn-export-deux:hover {
+  background: var(--tm-coin-bg); filter: brightness(1.08) saturate(1.05); color: #2A1600; border: 0;
+}
+body .sbtn-primary::before, body .sbtn-primary::after, body .btn-p::before, body .btn-p::after, body #harmo-bar #harmo-go::before, body #harmo-bar #harmo-go::after,
+body #num-bloc #btn-export-image::before, body #num-bloc #btn-export-image::after, body .atl-btn.gros::before, body .atl-btn.gros::after,
+body .atl-go .atl-btn::before, body .atl-go .atl-btn::after {
+  content: ""; position: absolute; left: 32%; right: 32%; height: 4px; border: 2px solid #FFF7A0aa; pointer-events: none;
+}
+body .sbtn-primary::before, body .btn-p::before, body #harmo-bar #harmo-go::before, body #num-bloc #btn-export-image::before, body .atl-btn.gros::before, body .atl-go .atl-btn::before { top: 3px; border-top: 0; border-radius: 0 0 5px 5px; }
+body .sbtn-primary::after, body .btn-p::after, body #harmo-bar #harmo-go::after, body #num-bloc #btn-export-image::after, body .atl-btn.gros::after, body .atl-go .atl-btn::after { bottom: 3px; border-bottom: 0; border-radius: 5px 5px 0 0; border-color: #C2650099; }
+body .btn-p, body #key-save { font-size: 15px; padding: 8px 18px; }
+body .sbtn-primary { font-size: 20px; padding: 12px 26px; }
+body .btn-p:disabled { filter: grayscale(.7) brightness(.8); opacity: .7; }
+/* Petits textes (prix d'un clic) dans une pièce : texte normal, lisible */
+body .btn-p .tm-cout, body .btn-p .tm-cout-slot, body .sbtn-primary .tm-cout-slot, body .atl-btn.gros .tm-cout, body .atl-go .atl-btn .tm-cout {
+  font-family: Barlow, sans-serif; font-weight: 600; color: #5a3a00 !important; opacity: 1; text-shadow: none;
+}
+
+/* Mode actif : violet énergie */
+body .tag-mode-btn.on, body .btn-bascule.on, body .btn-mot.on, body .calques-mode.on, body #harmo-bar #magnet-btn.on, body .caps-btn.on,
+body #harmo-bar #harmo-imgh.on, body .as-flen .as-btn.on, body .atl-chip.on, body #sm-stepper button.on, body #tx-barre button.on, body .as-mic.on {
+  background: var(--tm-on-bg); color: #fff; border: 0; box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff30, 0 3px 4px #0008; text-shadow: 0 1px 1px #000;
+}
+body #sm-stepper button.on svg { fill: #fff; }
+/* Modèle verrouillé : même violet (c'est un mode qu'on a choisi) */
+body #harmo-bar button.tpl-verrou.on, body .sb-item.tpl-verrou.on { background: var(--tm-on-bg); color: #fff; border: 0; }
+
+/* Actions qui effacent : rouge */
+body .tm-danger, body #harmo-bar #magnet-btn.tm-danger, body #key-forget, body #journal-clear, body #sr-vider, body #ii-del, body #mc-suppr-choix,
+body #mc-f-suppr, body #gen-clear, body .gen-actions [data-act=del] {
+  background: var(--tm-danger-bg); color: #fff; border: 0; box-shadow: var(--tm-btn-sh);
+}
+body .tm-danger:hover, body #key-forget:hover, body #journal-clear:hover, body #sr-vider:hover, body #ii-del:hover:not(:disabled),
+body #mc-suppr-choix:hover:not(:disabled), body #mc-f-suppr:hover, body #gen-clear:hover, body .gen-actions [data-act=del]:hover, body .mc-suppr:hover {
+  background: var(--tm-danger-bg); filter: brightness(1.12); color: #fff;
+}
+
+/* Icônes du jeu dans les boutons (à la place des émojis) */
+.tm-ico { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; flex: none; filter: drop-shadow(0 1px 1px #000a); }
+.sb-item .tm-ico { width: 18px; height: 18px; margin: -2px 7px 0 0; }
+
+/* ============================================================
+   PLAQUES CUIVRÉES ET TITRES
+   ============================================================ */
+body .sb-sec-btn, body #layer-panel h2, body .tpl-label {
+  font-family: Prototype, sans-serif; font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: .03em; text-transform: none; color: #fff;
+  text-shadow: var(--tm-outline); border-radius: 4px; background: var(--tm-plate-bg); box-shadow: var(--tm-plate-sh); border: 0;
+}
+body .sb-sec-btn { padding: 7px 12px 6px; margin: 0; width: 100%; }
+body .sb-sec-btn:not(.open) { background: var(--tm-plate-grey); }
+body .sb-sec-btn:hover { background: var(--tm-plate-bg); filter: brightness(1.1); }
+body .sb-sec-btn:not(.open):hover { background: var(--tm-plate-grey); }
+body .sb-sec-btn .arr { color: #fff; font-size: 11px; font-family: Barlow, sans-serif; transform: rotate(-90deg); }
+body .sb-sec-btn.open .arr { transform: none; }
+body #layer-panel h2 { padding: 6px 10px 5px; margin-bottom: 10px; border-bottom: 0; }
+body #layer-panel h2 .calques-mode { font-family: Barlow, sans-serif; text-shadow: none; background: #00000055; box-shadow: none; color: #EEE; }
+body #layer-panel h2 .calques-mode.on { background: var(--tm-on-bg); box-shadow: 0 0 0 1px #000; }
+body .tpl-label { padding: 8px 14px 7px; font-size: 22px; text-align: left; margin-bottom: 14px; }
+
+/* Titres de fenêtres : police du jeu */
+body .modal h3, body .smod-title {
+  font-family: Prototype, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: .02em; text-transform: none;
+  color: #fff; text-shadow: 0 2px 0 #000, 0 0 2px #000;
+}
+/* Sous-titres dans les fenêtres et les panneaux : police du jeu, couleur cuivre */
+body .smod-section-title, body .tos-section-title, body .pt, body .eq-lab, body .imp-lab, body .atl-step h4, body .eqp-sec, body .as-sec,
+body .gen-lab, body .gen-locks label, body .eqp-pro h4, body #eq-overlay summary, body #imp-overlay summary, body #gen-overlay summary, body .atl-fam,
+body .sb-ready-title, body .sb-folder-title, body .sr-h, body .mc-fiche label {
+  font-family: Prototype, sans-serif; font-weight: 400; letter-spacing: .02em; text-transform: none; color: var(--tm-copper-txt); text-shadow: 0 1px 0 #000;
+}
+body .smod-section-title, body .tos-section-title, body .pt { font-size: 17px; border-bottom: 1px solid #00000088; box-shadow: 0 1px 0 #ffffff12; padding-bottom: 5px; }
+body .eqp-sec, body .as-sec { font-size: 14px; margin-top: 12px; }
+body .eq-lab, body .imp-lab, body .gen-lab, body .gen-locks label, body .atl-step h4 { font-size: 14px; }
+body .sb-ready-title, body .sb-folder-title { font-size: 13px; }
+body .atl-fam { font-size: 15px; border-bottom-color: #00000088; }
+
+/* ============================================================
+   CREUX SOMBRES : tuiles, champs, lignes
+   ============================================================ */
+body .sb-icon, body .tpl-card, body .divRec, body .mc-carte, body .mc-serie, body .mc-fiche, body .eq-prop, body .eq-sim, body .eqp-step,
+body .atl-step, body .atl-band, body .gen-from, body .imp-src, body .eq-v-none, body .eqp-v.none, body .as-img, body .ii-row, body .sr-chip,
+body #loadprogress, body .gen-card, body .eqp-fiche, body .atl-vg, body #imp-drop, body .atl-empty, body .sr-vide, body .sr-imgs,
+body #eq-overlay details, body #imp-overlay details, body #gen-overlay details {
+  background: var(--tm-well); border: 0; box-shadow: var(--tm-well-sh);
+}
+body #imp-drop, body .atl-empty, body .sr-vide { box-shadow: var(--tm-well-sh), inset 0 0 0 2px #ffffff14; }
+body #imp-drop.over { box-shadow: var(--tm-well-sh), inset 0 0 0 2px var(--gold); }
+
+/* Champs de saisie */
+body input[type=text], body input[type=search], body input[type=url], body input[type=number], body input[type=password], body input:not([type]),
+body select, body textarea, body .pi, body .as-in, body #sb-search {
+  background: var(--tm-well) !important; color: var(--text); border: 0 !important; border-radius: 5px;
+  box-shadow: inset 0 2px 5px #000, 0 1px 0 #ffffff14;
+}
+body input[type=text]:focus, body input[type=search]:focus, body input[type=url]:focus, body input[type=number]:focus, body input[type=password]:focus,
+body input:not([type]):focus, body select:focus, body textarea:focus, body .pi:focus, body #sb-search:focus {
+  outline: none; border: 0; box-shadow: inset 0 2px 5px #000, 0 0 0 2px var(--tm-violet1);
+}
+body select option { background: #22262C; color: var(--text); }
+body ::placeholder { color: #7F8790; }
+/* Les noms des calques restent écrits « à même » la ligne */
+body .inside input[type=text] { background: transparent !important; box-shadow: none; }
+body .inside input[type=text]:focus { color: var(--gold); box-shadow: none; }
+
+/* Cases à cocher : violet énergie */
+body input[type=checkbox] {
+  -webkit-appearance: none; appearance: none; width: 16px !important; height: 16px !important; min-width: 16px; flex: none; border-radius: 4px; margin: 0 4px 0 0; cursor: pointer;
+  background: var(--tm-well); box-shadow: inset 0 1px 3px #000, 0 0 0 1px #000; vertical-align: middle; display: inline-block; position: relative; padding: 0;
+}
+body input[type=checkbox]:checked {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat,
+    linear-gradient(180deg, #ffffff2a 0 46%, transparent 46%), linear-gradient(180deg, var(--tm-violet1), #7A2482);
+}
+body input[type=checkbox]:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+body input[type=radio] { accent-color: var(--tm-violet1); }
+
+/* Curseurs : rail en creux, poignée en pièce M€ */
+body input[type=range] { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; background: var(--tm-well); box-shadow: inset 0 1px 3px #000, 0 1px 0 #ffffff14; cursor: pointer; }
+body input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border: 0; background: url(../misc/megacredit.png) center/contain no-repeat; filter: drop-shadow(0 1px 2px #000); }
+body input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; background: url(../misc/megacredit.png) center/contain no-repeat; }
+body input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--tm-well); }
+
+/* ============================================================
+   SÉLECTION : cadre doré
+   ============================================================ */
+body div.selected, body .divRec.selected { border: 0 !important; background: var(--tm-well); box-shadow: inset 0 1px 4px #000, 0 0 0 2px #000, 0 0 0 4px var(--gold) !important; color: #fff; }
+body #layerlist .divRec.grp-sel { border: 0; background: #F6CF1E14; box-shadow: inset 0 1px 4px #000, 0 0 0 2px var(--gold); }
+body .mc-carte.mc-choisie, body .gen-card.kept, body .ii-row.on, body .eq-prop.on { box-shadow: var(--tm-sel); outline: 0; }
+body .mc-carte.mc-en-cours { box-shadow: var(--tm-well-sh), inset 0 0 0 2px #F6CF1E88; }
+body .atl-vg { outline: 0; border: 3px solid transparent; }
+body .atl-vg.on { border-color: transparent; box-shadow: var(--tm-sel); outline: 0; }
+body .atl-th.cur img { border-color: var(--gold); }
+body .sb-icon.folder-open { box-shadow: var(--tm-well-sh), 0 0 0 2px var(--gold); }
+
+/* ============================================================
+   ÉCRAN D'ACCUEIL
+   ============================================================ */
+body #start-screen { background: var(--tm-stars), #000; }
+body .start-logo { gap: 22px; margin-bottom: 0; }
+body .start-planet { width: 104px; height: 104px; border: 0; border-radius: 0; background: url(../tags/mars.png) center/contain no-repeat; box-shadow: none; filter: drop-shadow(0 0 26px #ff6a2a77); }
+body .start-title { font-family: Prototype, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: .01em; text-transform: none; color: #fff; text-shadow: 0 3px 0 #000, 0 0 2px #000; }
+body .start-title span { font-family: Barlow, sans-serif; font-size: 16px; letter-spacing: 0; text-transform: none; color: #B7BED6; margin-top: 8px; text-shadow: none; }
+body .start-sub { color: #8F96AE; font-size: 14px; margin: 10px 0 26px; }
+body #start-back { margin-bottom: 22px; }
+body .start-actions { gap: 12px; margin-bottom: 34px; max-width: 1280px; }
+/* Les types de carte sont posés sur un panneau métal sous la plaque « Choisir un type de carte » */
+body .tpl-label { width: 100%; max-width: 1010px; margin: 0 auto -1px; border-radius: 6px 6px 0 0; }
+body .tpl-groups { max-width: 1010px; padding: 14px; border-radius: 0 0 8px 8px; background: var(--tm-metal); box-shadow: 0 0 0 2px #000, inset 0 0 0 1px #ffffff1c, 0 20px 60px #000; }
+body .tpl-group-name { font-family: Prototype, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .01em; text-transform: none; color: #E9E4DA; text-shadow: 0 1px 0 #000; }
+body .tpl-card { border-radius: 6px; }
+body .tpl-card:hover { transform: translateY(-2px); box-shadow: var(--tm-sel); }
+body .tpl-card:hover .tpl-name { color: var(--gold); }
+body .tpl-name { font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; }
+body .tpl-group .tpl-name { font-size: 12.5px; }
+body .tpl-sub { font-size: 11px; color: var(--muted); }
+body .tpl-thumb { border: 0; filter: drop-shadow(0 3px 4px #000); }
+
+/* ============================================================
+   BARRE DE GAUCHE
+   ============================================================ */
+body #mySidebar { background: var(--tm-metal); border-right: 2px solid #0B0D10; box-shadow: inset -1px 0 0 #ffffff14; }
+body .sb-head { position: relative; padding: 12px 14px; gap: 12px; background: var(--tm-band); border-bottom: 2px solid #000; }
+body .sb-planet { width: 50px; height: 50px; border: 0; border-radius: 0; background: url(../tags/mars.png) center/contain no-repeat; filter: drop-shadow(0 0 10px #ff6a2a88); }
+body .sb-title { font-family: Prototype, sans-serif; font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: .02em; text-transform: none; color: #fff; text-shadow: 0 2px 0 #000, 0 0 1px #000; }
+body .sb-title span { font-family: Barlow, sans-serif; font-size: 12.5px; color: #AAB3D0; margin-top: 4px; text-shadow: none; }
+body #mySidebar .sb-head #journal-chip { background: #ffffff14; border: 0; box-shadow: 0 0 0 1px #ffffff22; color: #C7CEE6; border-radius: 4px; padding: 5px 10px; font-size: 12px; opacity: 1; }
+body #mySidebar .sb-head #journal-chip:hover { background: #ffffff22; }
+body .undo-bar { gap: 9px; padding: 12px 12px 4px; border-bottom: 0; background: transparent; }
+body .home-row { margin: 8px 12px; }
+body .sb-search { margin: 0 12px 12px; }
+body #sb-search { padding: 10px 30px 10px 12px; font-size: 13.5px; }
+body #sb-search-clear:hover { background: var(--tm-danger-bg); }
+body .sb-sec { border-bottom: 0; padding: 0 12px; margin-bottom: 10px; }
+body .sb-content { background: transparent; padding-top: 4px; }
+body .sb-icon-grid { gap: 6px; padding: 6px 0; }
+body .sb-icon { padding: 6px 3px 4px; border-radius: 5px; }
+body .sb-icon img { filter: drop-shadow(0 2px 2px #000a); }
+body .sb-icon:hover { background: linear-gradient(180deg, #1E2228, #262B32); border: 0; box-shadow: var(--tm-well-sh), 0 0 0 1px #F6CF1E66; }
+body .sb-icon span { font-size: 9.5px; color: #B3BAC2; }
+body .sb-icon:hover span { color: var(--gold); }
+body .sb-icon.sb-text-owner { background: var(--tm-well); }
+body .sb-icon.sb-text-owner b { font-size: 11px; }
+body .sb-icon .sb-sub-btn { background: var(--tm-on-bg); box-shadow: 0 0 0 1px #000; border-radius: 4px; }
+body .sb-folder { border: 0; border-radius: 6px; background: #0000002e; box-shadow: inset 0 0 0 1px #F6CF1E55; }
+body .tag-mode-bar { font-size: 12px; padding: 8px 0 2px; gap: 6px; }
+body .tag-mode-btn { background: var(--tm-well); box-shadow: inset 0 1px 3px #000; text-shadow: none; color: var(--text); font-weight: 500; }
+body .tag-mode-btn:hover { background: var(--tm-well); color: #fff; box-shadow: inset 0 1px 3px #000, 0 0 0 1px #ffffff30; }
+body .sb-ready-grid { padding: 4px 0 8px; gap: 6px; }
+body .sb-item { color: var(--text); font-size: 13px; border-radius: 4px; }
+body .sb-item:hover { background: #ffffff10; color: var(--gold); }
+body #num-bloc { border-bottom: 1px solid #00000088; padding: 8px 4px 6px; }
+body #num-bloc .num-ligne { font-size: 12px; }
+body #num-bloc input { background-image: var(--tm-well); border: 0; }
+body #num-bloc .num-apercu, body #num-bloc .num-nom { color: var(--muted); }
+/* Export image = grosse pièce M€, Export RAW = bouton ressource */
+body #num-bloc .num-export { margin: 4px 0 6px; }
+body #num-bloc #btn-export-image, body #num-bloc #btn-export-raw, body #num-bloc #btn-export-deux { display: block; text-align: center; padding: 10px 12px; margin: 0 0 4px; }
+body #num-bloc #btn-export-image { font-size: 19px; }
+body #num-bloc #btn-export-deux { font-size: 16px; }
+body #num-bloc #btn-export-raw { font-size: 15px; border-radius: 5px; color: #F3F1EC; background: var(--tm-btn-bg); box-shadow: var(--tm-btn-sh); text-shadow: 0 1px 1px #000; font-weight: 600; }
+body #num-bloc #btn-export-raw:hover { background: var(--tm-btn-bg-hover); }
+body #num-bloc .num-nom { padding: 0 4px 4px; text-align: center; margin-top: 0; }
+body #sidebar-resize-handle:hover, body #sidebar-resize-handle.dragging { background: #F6CF1E40; }
+
+/* Barre mobile */
+body #topbar { background: var(--tm-band); border-bottom: 2px solid #000; }
+body #topbar .mtitle { font-family: Prototype, sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .02em; text-transform: none; color: #fff; }
+
+/* ============================================================
+   ZONE DE LA CARTE : noir pur avec petites étoiles discrètes (pas de planète)
+   ============================================================ */
+body #main-content { background: var(--tm-stars), #000; }
+body #cmcanvas { border-color: #000; box-shadow: 0 16px 30px #000; }   /* même épaisseur de bord qu’avant : la carte garde exactement sa place et sa taille à l’écran */
+body .resize-handle:hover, body .resize-handle.dragging { background: #F6CF1E40; }
+body .resize-handle::after { background: var(--gold); }
+
+/* Barre au-dessus de la carte (Zoom, Harmoniser, Écrire les textes, Aimant…) */
+body #harmo-bar { gap: 8px; }
+body #harmo-bar button { font-size: 13.5px; padding: 7px 12px; }
+body #harmo-bar #harmo-go { font-size: 17px; padding: 7px 18px; }
+body #harmo-bar #harmo-prev, body #harmo-bar #harmo-next { padding: 7px 10px; }
+body #harmo-bar #harmo-ver { color: #fff; font: 600 13.5px Barlow, sans-serif; background: transparent; border: 0; padding: 7px 4px; min-width: 34px; text-align: center; text-shadow: 0 1px 1px #000; }
+body .zoom-sidebar-bar { border-bottom: 0; background: transparent; }
+body .zoom-sidebar-bar.in-harmo { border: 0; border-radius: 5px; background: transparent; padding: 2px 6px 2px 2px; min-width: 210px; }
+body .zoom-sidebar-bar label { font-family: Barlow, sans-serif; font-size: 13.5px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); }
+body .zoom-sidebar-bar.in-harmo label { font-size: 13.5px; }
+body .zoom-sidebar-bar span { font-family: Barlow, sans-serif; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+body .zoom-sidebar-bar input[type=range] { accent-color: auto; }
+
+/* Petite barre ◀ n ▶ sous une icône, barre Gras / Italique sur la carte : même vocabulaire */
+body #sm-stepper, body #tx-barre { background: var(--tm-metal); border: 0; border-radius: 7px; box-shadow: 0 0 0 1.5px #000, inset 0 0 0 1px #ffffff22, 0 4px 12px #000a; font-family: Barlow, sans-serif; }
+body #sm-stepper button, body #tx-barre button, body #sm-stepper select { border: 0; border-radius: 5px; color: #fff; background: var(--tm-btn-bg); box-shadow: 0 0 0 1px #000, inset 0 0 0 2px #ffffff22; }
+body #sm-stepper button:hover, body #tx-barre button:hover { background: var(--tm-btn-bg-hover); }
+body #sm-stepper .sm-n { font-family: Prototype, sans-serif; font-weight: 400; font-size: 15px; color: var(--gold); text-shadow: 0 1px 0 #000; }
+body #sm-stepper .sm-sep { background: #00000088; }
+body #sm-stepper .sm-row { border-top-color: #00000088; }
+body #sm-stepper.sm-cost { background: transparent; box-shadow: none; }
+body #sm-stepper.sm-cost button { background: var(--tm-btn-bg); }
+body #ast-menu select { background-image: var(--tm-well); border: 0; box-shadow: 0 0 0 1.5px #000; }
+
+/* ============================================================
+   PANNEAU « CALQUES » ET RÉGLAGES D'UN CALQUE
+   ============================================================ */
+body #layer-panel, body #params, body #assist-panel {
+  background: var(--tm-metal); border: 0; border-radius: 6px; box-shadow: 0 0 0 2px #0B0D10, inset 0 0 0 1px #ffffff18, 0 10px 30px #000a;
+}
+body .divRec { border-radius: 5px; margin-bottom: 5px; font-size: 13.5px; box-shadow: inset 0 1px 4px #000; }
+body .divRec:hover { border: 0; box-shadow: inset 0 1px 4px #000, 0 0 0 1px #ffffff26; }
+body .inside { padding: 6px 9px; }
+body .inside input[type=text] { font-size: 13.5px; }
+body .group-row { border-top-color: #00000088; }
+body .pl { color: var(--muted); }
+body .pbar { border-bottom-color: #00000088; }
+body .mots-sep { background: #00000088; }
+
+/* ============================================================
+   COLONNE DE DROITE : Équilibrage / Écriture
+   ============================================================ */
+body .as-tabs { border-bottom: 0; gap: 8px; padding-bottom: 4px; margin-bottom: 12px; }
+body .as-tab { font-family: Prototype, sans-serif; font-weight: 400; font-size: 16px; padding: 8px 4px; color: #8F969E; border: 0; border-radius: 5px; background: var(--tm-well); box-shadow: inset 0 1px 3px #000; }
+body .as-tab:hover { color: #C9CED4; }
+body .as-tab.on { color: #fff; background: var(--tm-plate-bg); box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff30; text-shadow: 0 1px 0 #000, 0 0 2px #000; }
+/* Le prix de la carte dans la pièce M€ */
+body .as-price { font-size: 13px; color: var(--muted); padding: 8px 10px; border-radius: 6px; background: var(--tm-well); box-shadow: var(--tm-well-sh); display: flex; flex-wrap: wrap; }
+body .as-price > b { display: inline-flex; align-items: center; gap: 6px; font-family: Prototype, sans-serif; font-weight: 400; font-size: 19px; color: #fff; text-shadow: 0 1px 0 #000; }
+body .as-price > b::before { content: ""; width: 30px; height: 30px; flex: none; background: url(../misc/megacredit.png) center/contain no-repeat; filter: drop-shadow(0 1px 2px #000); }
+body .as-price .as-btn { padding: 2px 9px; }
+body .as-auto { color: var(--muted); }
+/* Valeurs chiffrées : police du jeu (les couleurs vert / rouge restent celles du statut) */
+body .eqp-top b, body .eqp-row .n, body .eqp-tot > :last-child, body .eqp-final > :last-child, body .eqp-step b, body .as-big b, body .eq-tab td.n {
+  font-family: Prototype, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .01em;
+}
+body .eqp-top b, body .eqp-step b, body .as-big b, body .eq-tab td.n { color: var(--gold); }
+body .eqp-row { border-bottom: 1px solid #00000066; box-shadow: 0 1px 0 #ffffff0d; padding: 4px 1px; }
+body .eqp-tot { border-top: 2px solid #00000088; }
+body .eqp-final { background: #F6CF1E12; border: 0; box-shadow: inset 0 0 0 1px #F6CF1E55; }
+body .eqp-step { box-shadow: inset 0 1px 3px #000; }
+body .eqp-step button { padding: 0 7px; line-height: 20px; }
+body .eqp-row.eqp-ajout { background: #F6CF1E14; border-left-color: var(--gold); }
+body .as-ajout-form input { background-image: var(--tm-well); border: 0; }
+body .as-sim a, body .mc-fil a, body .tos-text a, body .eqp-fiche a { color: var(--gold); }
+body .as-chip, body .eqp-fiche-tag, body .sy-chip, body .sr-effort, body .sr-src { border-color: #ffffff30; }
+/* Avis Claude / Avis ChatGPT dans la colonne : boutons ressource, pleine largeur */
+body #as-deep, body #as-gpt { padding: 9px 10px; font-size: 14px; }
+body .as-btn .tm-cout, body .btn .tm-cout { color: #C9CED4; opacity: .8; }
+
+/* ============================================================
+   FENÊTRES (Mes cartes, Importer, Avis, Générer, Série, Atelier, Icônes à ajouter, Paramètres…)
+   ============================================================ */
+body .overlay, body #settings-overlay { background: rgba(0,0,0,0.78); }
+body .modal, body #settings-modal {
+  background: var(--tm-metal); border: 0; border-radius: 8px; box-shadow: 0 0 0 2px #000, inset 0 0 0 1px #ffffff22, 0 30px 80px #000;
+}
+body .modal p { color: var(--muted); }
+body .modal input { border: 0; }
+body .modal .fen-x { width: 32px; height: 32px; border-radius: 5px; font-size: 15px; }
+/* Paramètres : bandeau étoilé, onglet actif cuivré */
+body #settings-modal { overflow: hidden; }
+body .smod-header { padding: 12px 16px; background: var(--tm-band); border-bottom: 2px solid #000; }
+body .smod-title { font-size: 26px; }
+body .smod-close { width: 32px; height: 32px; font-size: 15px; padding: 0; }
+body .smod-tabs { gap: 8px; padding: 12px 18px 0; border-bottom: 2px solid #000; }
+body .smod-tab { font-family: Prototype, sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .01em; padding: 9px 18px; margin-bottom: 0; color: #8F969E;
+  border: 0; border-radius: 5px 5px 0 0; background: var(--tm-well); box-shadow: inset 0 1px 3px #000; }
+body .smod-tab:hover { color: #C9CED4; }
+body .smod-tab.active { color: #fff; text-shadow: 0 1px 0 #000, 0 0 2px #000; background: var(--tm-plate-bg); box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff30; border: 0; }
+body .smod-label { color: var(--text); font-size: 13.5px; }
+body .dep-detail summary { color: var(--gold); }
+body .shortcuts-table th { font-family: Prototype, sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--tm-copper-txt); border-bottom-color: #00000088; }
+body .shortcuts-table td { color: var(--text); border-bottom-color: #00000055; font-size: 12.5px; }
+body .shortcuts-table td:first-child { color: var(--gold); font-family: Barlow, sans-serif; font-weight: 600; }
+body .guide-step { border-bottom-color: #00000055; }
+body .guide-step-num { background: url(../misc/megacredit.png) center/contain no-repeat; color: #1a1000; font-family: Prototype, sans-serif; font-weight: 400; font-size: 12px; width: 24px; height: 24px; border-radius: 0; }
+body .guide-step-text, body .tos-text { color: var(--text); font-size: 13px; }
+
+/* Onglets de Mes cartes : actif cuivré */
+body .mc-onglet { font-family: Prototype, sans-serif; font-size: 16px; padding: 7px 16px; border: 0; border-radius: 5px; color: #8F969E; background: var(--tm-well); box-shadow: inset 0 1px 3px #000; }
+body .mc-onglet.on { color: #fff; background: var(--tm-plate-bg); box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff30; text-shadow: 0 1px 0 #000, 0 0 2px #000; }
+body .mc-carte { padding: 10px; border-radius: 6px; }
+body .mc-vignette { background: var(--tm-stars), #000; border-radius: 4px; box-shadow: inset 0 1px 4px #000; }
+body .mc-vignette img { filter: drop-shadow(0 6px 10px #000); }
+body .mc-nom { font-family: Prototype, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .01em; }
+body .mc-case { background: transparent; padding: 0; }
+body .mc-suppr { width: 26px; height: 26px; border-radius: 5px; }
+body .mc-code { color: var(--gold); }
+/* Pastilles vert / rouge (mêmes couleurs de statut, forme du jeu) */
+body .mc-p { border-radius: 3px; font-size: 10px; padding: 1px 6px; font-weight: 600; }
+body .mc-p.ok { background: #1F3B1A; color: var(--tm-ok); box-shadow: inset 0 0 0 1px #86D16F55; }
+body .mc-p.ko { background: #3E1812; color: var(--tm-bad); box-shadow: inset 0 0 0 1px #F07A6255; }
+body .mc-p.na { background: #2A2E34; color: #A3AAB3; box-shadow: inset 0 0 0 1px #ffffff1a; }
+body .mc-serie:hover { box-shadow: var(--tm-well-sh), 0 0 0 1px #F6CF1E88; }
+
+/* Avis Claude / Avis ChatGPT : la carte sur fond étoilé, sections avec un liseré cuivré */
+body #eq-preview canvas, body #eq-preview img, body #gpt-preview img { box-shadow: 0 8px 16px #000; }
+body #eq-preview, body #gpt-preview { padding: 12px; border-radius: 6px; background: var(--tm-stars), #000; box-shadow: inset 0 2px 8px #000, 0 0 0 1px #000; }
+body .eq-sec { border-top-color: #00000088; }
+body .sy-sec { border-radius: 0 5px 5px 0; background: #00000026; padding: 6px 8px 6px 10px; }
+body .sy-sol { color: var(--gold); background: #F6CF1E14; border-left: 3px solid var(--gold); padding: 5px 8px; border-radius: 0 4px 4px 0; }
+body .sy-head { font-family: Prototype, sans-serif; font-weight: 400; font-size: 15px; color: #fff; text-shadow: 0 1px 0 #000; }
+body .eq-claude-head { font-family: Prototype, sans-serif; font-weight: 400; font-size: 17px; }
+
+/* Générateur : vignettes en creux */
+body .gen-card { border-radius: 8px; }
+body .gen-actions { border-top-color: #00000088; }
+body .gen-cost { background: url(../misc/megacredit.png) center/contain no-repeat; color: #1a1000; font-family: Prototype, sans-serif; font-weight: 400; }
+body .gen-title { font-family: Prototype, sans-serif; font-weight: 400; font-size: 15px; text-shadow: 0 1px 0 #000; }
+body .gen-group { border-top-color: #00000088; }
+
+/* Import */
+body .imp-row { border-top-color: #00000088; }
+body #imp-banner, body #imp-ecarts { background: var(--tm-metal); border: 0; box-shadow: 0 0 0 2px #000, 0 10px 30px #000; }
+
+/* Atelier d'images : même vocabulaire */
+body .atl-top, body .atl-hist, body .atl-gardes, body .atl-go:not(:empty) { border-color: #00000088; }
+body .atl-step { border-radius: 6px; }
+body .atl-btn { display: block; width: 100%; margin: 4px 0; padding: 7px 9px; font-size: 13px; }
+body .atl-chip { border: 0; background: var(--tm-well); box-shadow: inset 0 1px 3px #000; color: var(--text); }
+body .atl-chip:hover { box-shadow: inset 0 1px 3px #000, 0 0 0 1px #ffffff30; }
+body .atl-mini { padding: 2px 8px; }
+body .atl-band { background: var(--tm-well); }
+body .atl-vg { background: var(--tm-well); }
+body .atl-vg .atl-coche { background: var(--gold); }
+body .atl-chat .toi { background: #F6CF1E1c; }
+body .atl-chat .gra { background: var(--tm-well); border: 0; box-shadow: inset 0 1px 3px #000; }
+body .atl-fill, body .atl-up { box-shadow: var(--tm-btn-sh), inset 0 0 0 1px var(--tm-violet1); }
+
+/* Bandeaux et petits messages */
+body #ergo-toast { background: #15181Cee !important; box-shadow: 0 0 0 1.5px #000, 0 6px 18px #000a; font-family: Barlow, sans-serif !important; }
+
+/* ============================================================
+   BARRES DE DÉFILEMENT
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #15181C; }
+::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #6A6A6A, #3A3A3A); border-radius: 4px; box-shadow: inset 0 0 0 1px #000; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #7A7A7A, #4A4A4A); }
+
+/* Moins d'animations demandées par le système : pas de reflet animé (rien de plus à couper ici). */
+
+/* Sous-titre discret dans un titre de fenêtre (ex. « Avis ChatGPT  joueur pro à la table ») */
+body .modal h3 .tm-sous-titre { font-family: Barlow, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); text-shadow: none; margin-left: 8px; letter-spacing: 0; }
