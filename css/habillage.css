@@ -606,24 +606,101 @@ body .atl-fav-vide { color: var(--muted); font-size: 12px; padding: 14px 6px; }
 body .atl-fid { display: inline-flex; gap: 3px; align-items: center; font-size: 11px; color: var(--muted); }
 body .atl-fid .atl-chip { margin: 0; }
 
-/* Point 22 : tutoriel interactif, jamais bloquant (aucun voile : la page reste utilisable) */
-body .tuto-bulle { position: fixed; z-index: 2500; width: 320px; max-width: calc(100vw - 24px); padding: 12px 14px 10px; border-radius: 8px; color: var(--text); font-size: 13.5px; line-height: 1.45;
-  background: var(--tm-metal); box-shadow: 0 0 0 2px #000, inset 0 0 0 1px #ffffff26, 0 0 0 4px var(--gold), 0 12px 30px #000c; pointer-events: auto; }
-body .tuto-bulle .tuto-etape { font-family: Prototype, sans-serif; color: var(--tm-copper-txt); font-size: 13px; margin-bottom: 3px; text-shadow: 0 1px 0 #000; }
-body .tuto-bulle .tuto-titre { font-family: Prototype, sans-serif; font-size: 18px; color: #fff; text-shadow: 0 1px 0 #000, 0 0 2px #000; margin-bottom: 6px; }
-body .tuto-bulle p { margin: 0 0 6px; color: var(--text); }
-body .tuto-bulle .tuto-cout { color: #FFB27A; font-size: 12.5px; }
-body .tuto-bulle .tuto-act { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
-body .tuto-bulle .tuto-act button { font-size: 12px; padding: 4px 9px; }
-body .tuto-bulle .tuto-liens { display: flex; gap: 6px; }
-body .tuto-bulle .tuto-points { display: flex; gap: 3px; }
-body .tuto-bulle .tuto-points i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff30; }
-body .tuto-bulle .tuto-points i.fait { background: var(--tm-ok); }
-body .tuto-bulle .tuto-points i.ici { background: var(--gold); }
-body .tuto-fleche { position: absolute; width: 16px; height: 16px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 2px #000; z-index: -1; }
+/* Point 22 : élément visé par le guide (point 31 : guide très court, plus de bulles) */
 body .tuto-cible { outline: 3px solid var(--gold) !important; outline-offset: 3px; border-radius: 4px; animation: tuto-pulse 1.4s ease-in-out infinite; }
 @keyframes tuto-pulse { 50% { outline-color: #F6CF1E55; } }
 @media (prefers-reduced-motion: reduce) { body .tuto-cible { animation: none; } }
 /* Point 14 : l'image du centre laisse la place au champ de discussion */
 body .atl-mid canvas { max-height: calc(94vh - 480px); }
 body .atl-cvbox { position: relative; }
+
+/* ============================================================
+   RETOURS SUR L'HABILLAGE 2, POINTS 23 À 34 (19 décembre 2026)
+   ============================================================ */
+/* Points 23 et 25 : boutons payants = couleur de la ressource Data, SANS aucune icône du jeu dedans (ni symbole Data devant le
+   texte, ni petite icône) : texte + prix seulement. Un motif discret de 1 et de 0 (comme sur l'icône Data) est en fond.
+   Vaut pour tout le site, Atelier d'images compris (tous les boutons .tm-paye). */
+:root {
+  --tm-data-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='22'%3E%3Cg font-family='Consolas,Menlo,monospace' font-size='8.5' font-weight='700' fill='%23862F00' fill-opacity='.16'%3E%3Ctext x='1' y='8'%3E1 0 1 1 0 1%3C/text%3E%3Ctext x='4' y='19'%3E0 1 1 0 1 0%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+body .tm-paye.tm-paye, body button.tm-paye.tm-paye, body label.tm-paye.tm-paye { background: var(--tm-data-motif), var(--tm-data-bg); }
+body .tm-paye.tm-paye:hover:not(:disabled) { background: var(--tm-data-motif), var(--tm-data-bg-hover); }
+body .tm-paye.tm-paye::before { content: none; display: none; }
+body .tm-paye .tm-ico, body .tm-paye img { display: none; }
+
+/* Point 26 : pictogrammes propres à l'interface (icones_interface/*.svg), au trait, acier clair ; jamais d'émoji. */
+body .tm-ico.tm-picto { filter: drop-shadow(0 1px 1px #000c); opacity: .95; }
+body .sb-item .tm-ico.tm-picto { width: 17px; height: 17px; }
+
+/* Point 27 : pastille d'activité des onglets Équilibrage ET Écriture : orange du Niveau de Terraformation (pas l'orange Data). */
+body .as-pastille.tourne { border-color: #FB815C40; border-top-color: #F95726; }
+body .as-pastille.pret { background: radial-gradient(circle at 35% 30%, #FDC0AE, #F95726 48%, #AA4400); box-shadow: 0 0 0 2px #000, 0 0 10px #F95726; animation: tm-pastille-nt 1.6s ease-in-out infinite; }
+@keyframes tm-pastille-nt { 50% { transform: scale(1.18); box-shadow: 0 0 0 2px #000, 0 0 16px #FB815C; } }
+@media (prefers-reduced-motion: reduce) { body .as-pastille.pret { animation: none; } }
+
+/* Point 29 : « Peaufiner » (acier, avec son outil) en format compact. */
+body .as-btn.as-compact { font-size: 11.5px; padding: 2px 8px 2px 6px; margin: 4px 0 1px; line-height: 1.3; }
+body .as-btn.as-compact .tm-ico { width: 14px; height: 14px; margin: -1px 4px 0 0; }
+
+/* Point 24 : la colonne Équilibrage / Écriture rétrécit seule : rien ne passe en bas, la carte garde sa taille ;
+   le contenu de la colonne s'adapte (retour à la ligne, boutons rangés sur deux lignes, rien ne déborde). */
+@media (min-width: 901px) { body #canvas-area { flex-wrap: nowrap; } }
+body #assist-panel { min-width: 260px; flex-shrink: 0; overflow-x: hidden; }
+body #assist-panel .as-row2, body #assist-panel .as-deep-row { flex-wrap: wrap; }
+body #assist-panel .as-row2 .as-btn, body #assist-panel .as-deep-row .as-btn { flex: 1 1 110px; min-width: 0; }
+body #assist-panel .as-btn { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+body #assist-panel .as-tabs { flex-wrap: wrap; }
+body #assist-panel .as-tab { min-width: 0; }
+body #assist-panel img, body #assist-panel textarea, body #assist-panel input { max-width: 100%; }
+body #assist-panel .as-imgs { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+
+/* Point 30 : trois poignées de largeur, une par colonne, toujours repérables : à droite de la colonne de gauche, à gauche
+   des Calques (entre la carte et les Calques), à droite de la colonne Équilibrage / Écriture. L'ancienne poignée qui
+   décalait la carte (marge à gauche) n'est plus proposée : elle se confondait avec celle de la colonne de gauche. */
+body #resize-left { visibility: hidden; pointer-events: none; }
+body #sidebar-resize-handle::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2px; height: 46px; border-radius: 2px; background: #C9CED4; opacity: .35; }
+body #sidebar-resize-handle:hover::after, body #sidebar-resize-handle.dragging::after { opacity: .9; background: var(--gold); }
+body #canvas-area > #resize-far-right { margin: 0 2px 0 6px; }
+
+/* Point 32 : zone d'écriture du titre limitée au bandeau du titre, sur une seule ligne ; alerte de taille de police. */
+body #tx-edit.tx-titre { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+body #tx-barre #tx-alerte { align-self: center; margin-left: 8px; padding: 2px 8px; border-radius: 10px; font: 700 12px Barlow, sans-serif; white-space: nowrap; box-shadow: 0 0 0 1px #000; }
+body #tx-barre #tx-alerte.ok { background: #2E7D45; color: #E9FFF0; }
+body #tx-barre #tx-alerte.reduit { background: #E8821E; color: #2A1000; }
+
+/* Point 31 : guide très court, encadré FIXE en haut à gauche par-dessus le logo Mars et « Créateur de cartes TM » ;
+   une consigne à la fois, petite croix pour le fermer, jamais bloquant (aucun voile). */
+body .guide-mini { position: fixed; z-index: 2500; top: 6px; left: 6px; width: min(calc(var(--sidebar, 500px) - 12px), 420px); box-sizing: border-box;
+  padding: 7px 30px 7px 11px; border-radius: 7px; color: var(--text); font: 500 13.5px/1.35 Barlow, sans-serif;
+  background: var(--tm-metal); box-shadow: 0 0 0 1.5px #000, inset 0 0 0 1px #ffffff26, 0 0 0 3px var(--gold), 0 8px 20px #000b; }
+body .guide-mini .guide-n { font-family: Prototype, sans-serif; font-size: 12px; color: var(--tm-copper-txt); text-shadow: 0 1px 0 #000; }
+body .guide-mini .guide-t { color: #fff; font-weight: 600; text-shadow: 0 1px 0 #000; }
+body .guide-mini .guide-cout { color: #FFB27A; font-size: 12px; margin-top: 1px; }
+body .guide-mini .guide-x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: #00000070; color: #E6E8EB; font-size: 12px; line-height: 22px; text-align: center; box-shadow: 0 0 0 1px #000; }
+body .guide-mini .guide-x:hover { background: #000000b0; color: #fff; }
+body .guide-mini .guide-suiv { position: absolute; right: 6px; bottom: 5px; border: 0; background: none; padding: 0 2px; cursor: pointer; color: #C9CED4; font: 600 11.5px Barlow, sans-serif; text-decoration: underline; }
+body .guide-mini .guide-suiv:hover { color: var(--gold); }
+body .guide-mini:has(.guide-suiv) { padding-bottom: 18px; }
+
+/* Point 28 : Atelier d'images, l'image du centre d'abord : réglages du haut sur une barre compacte, « Modifier cette image »
+   sur une ligne repliable, bande du bas plus fine (colonnes plus étroites et poignées : js/atelier-images.js). */
+body .atl-mid .atl-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin: 0 0 6px; }
+body .atl-mid .atl-barre .atl-tools { display: contents; }
+body .atl-mid .atl-barre .atl-vues { display: inline-flex; gap: 3px; margin: 0 4px 0 0; }
+body .atl-mid .atl-barre .atl-chip, body .atl-mid .atl-barre .atl-mini { margin: 0; font-size: 11px; padding: 2px 7px; }
+body .atl-mid .atl-barre .atl-zoom { min-width: 34px; font-size: 11px; }
+body .atl-mid .atl-barre .atl-reg { font-size: 11px; gap: 3px; }
+body .atl-mid .atl-barre .atl-reg input[type=range] { width: 64px; }
+body .atl-mid .atl-barre .atl-reg b { min-width: 22px; }
+body .atl-mid .atl-barre .atl-fid { margin: 0 2px; }
+body .atl-mid canvas { max-height: calc(94vh - 318px); }
+body .atl-mid > .atl-prev { margin: 3px 0; }
+body .atl-discu { margin: 4px auto 0; padding: 4px 8px; }
+body .atl-discu > summary.atl-discu-t { cursor: pointer; margin: 0; list-style-position: inside; font-size: 12.5px; }
+body .atl-discu[open] > summary.atl-discu-t { margin-bottom: 3px; }
+body .atl-discu .atl-discu-ligne { display: flex; align-items: stretch; gap: 6px; }
+body .atl-discu .atl-discu-ligne .atl-mic { flex: 1 1 auto; min-width: 0; }
+body .atl-discu .atl-mic textarea { min-height: 32px; height: 32px; resize: vertical; font-size: 12.5px; }
+body .atl-discu .atl-discu-ligne .atl-btn { flex: 0 0 auto; width: auto; margin: 0; white-space: nowrap; }
+body #atl-overlay .atl-hist-lab { width: 78px; font-size: 10.5px; }

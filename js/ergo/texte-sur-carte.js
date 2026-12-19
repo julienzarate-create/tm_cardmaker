@@ -142,12 +142,54 @@
     return { t: txt, r: r };
   }
   function echelle() { var cv = $("cmcanvas"); return cv ? (cv.offsetWidth || 826) / 826 : 1; }
-  function poser(l) {
-    if (E.titreVue) l = E.titreVue(l);   // points 301 et 303 : la zone d'écriture prend la taille et la place du titre dessiné
-    var cv = $("cmcanvas"), sc = echelle(), b = E.textBounds(l), fl = E.flowLines ? E.flowLines(l) : null;
+  // ---------- Point 32 (habillage 2) : la zone d'écriture reste dans le cadre du texte, la police suit en direct ----------
+  // Titre : la zone a la largeur du bandeau du titre (avant : une bande sur toute la largeur de l'écran) ; à chaque lettre,
+  // la taille est recalculée avec le MÊME calcul que le dessin de la carte (E.titreVue), donc ce qu'on voit est ce qui sera
+  // exporté. Texte de la carte et texte d'ambiance : la mise en page automatique habituelle tourne pendant la frappe (comme
+  // quand on écrit dans le champ « Contenu »), la zone suit la taille et la place obtenues.
+  // Une petite alerte au-dessus du texte donne la taille de la police : verte à la taille normale, orange si elle est réduite.
+  var genre = null, dataAvant = null, _vivT = null, alerte = null;
+  function texteVue(l, txt) {
+    if (genre !== "titre" || !E.titreVue) return l;
+    var tmp = Object.create(l); if (txt !== undefined) tmp.data = txt; tmp._sansMessage = true;
+    return E.titreVue(tmp);
+  }
+  function majAlerte(l, v) {
+    if (!alerte) return;
+    if (!genre) { alerte.style.display = "none"; return; }
+    var nat = genre === "titre" ? E.titreZone(l).nat : genre === "ambiance" && !vertical() && l._hzH0 ? Number(l._hzH0) : 27;
+    var t = Math.round(Number(v.height) * 10) / 10, reduit = t < nat - 0.05;
+    alerte.style.display = "";
+    alerte.className = reduit ? "reduit" : "ok";
+    alerte.textContent = reduit ? "Police réduite : " + String(t).replace(".", ",") + " px" : "Taille normale : " + String(t).replace(".", ",") + " px";
+    alerte.title = reduit ? "Le texte est trop long pour tenir à sa taille normale (" + nat + " px) : la police est réduite, comme sur la carte exportée."
+      : "Le texte tient à sa taille normale.";
+  }
+  function enDirect() {
+    var l = aLayers[editId]; if (!l || !genre) return;
+    var txt = lire(ed, baseFlags(l)).t;
+    if (genre === "titre") { poser(l, txt); return; }
+    clearTimeout(_vivT);
+    _vivT = setTimeout(function () {
+      var l2 = aLayers[editId]; if (!l2 || l2 !== l) return;
+      l.data = txt;
+      try {
+        if (genre === "description" && E.autoDescription) E.autoDescription(editId, true);
+        else if (genre === "ambiance") { if (vertical()) E.layoutFlavor(); else if (E.hzFlavorFit && E.hzFlavorFit()) E.hzLayoutAll(); }
+      } catch (e) { console.warn("[TM]", e); }
+      drawProject(); poser(l);
+    }, 90);
+  }
+  function poser(l, txt) {
+    var l0 = l;
+    l = genre === "titre" ? texteVue(l, txt) : E.titreVue ? E.titreVue(l) : l;   // points 301 et 303 : la zone d'écriture prend la taille et la place du titre dessiné
+    var cv = $("cmcanvas"), sc = echelle(), b = E.textBounds(l), fl = genre === "titre" ? null : E.flowLines ? E.flowLines(l) : null;
     var w = fl ? Math.max(b.w + 30, 200) : Math.max(Number(l.width) || 0, b.w) + 8, x;
-    if (fl) x = b.x + b.w / 2 - w / 2;
+    if (genre === "titre") { var z = E.titreZone(l0); x = z.x0; w = z.x1 - z.x0; }
+    else if (fl) x = b.x + b.w / 2 - w / 2;
     else x = l.justify === "center" ? l.x - w / 2 : l.justify === "right" ? l.x - w : l.x - 4;
+    ed.classList.toggle("tx-titre", genre === "titre");
+    majAlerte(l0, l);
     var lh = Number(l.height) + Number(l.lineSpace || 0);
     ed.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
     ed.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc) + "px";
@@ -158,6 +200,7 @@
     ed.style.color = l.color || "#000";
     ed.style.textAlign = fl ? "center" : (l.justify || "left");
     ed.style.textTransform = (capsVoulu || (E.isTitle && E.isTitle(l))) ? "uppercase" : "none";
+    if (genre === "titre") ed.style.textAlign = "center";
     if (barre) {
       barre.style.left = Math.round(cv.offsetLeft + x * sc) + "px";
       barre.style.top = Math.round(cv.offsetTop + (b.y - 4) * sc - 40) + "px";
@@ -193,6 +236,8 @@
     btCasse = bt("aa", "", casse);
     btCasse.id = "tx-casse";
     bt("✓", "Terminer (ou Échap, ou clic en dehors)", function () { fermer(true); }, "margin-left:6px");
+    alerte = document.createElement("span"); alerte.id = "tx-alerte"; alerte.style.display = "none"; barre.appendChild(alerte);   // point 32
+    ed.addEventListener("input", enDirect);
     ["mousedown", "click", "dblclick"].forEach(function (k) { barre.addEventListener(k, function (e) { e.stopPropagation(); }); });
     wrap.appendChild(barre);
     // Clic en dehors : on garde le texte et on sort.
@@ -251,6 +296,9 @@
     if (!ed) creer();
     editId = id;
     estTitre = !!(E.isTitle && E.isTitle(l));
+    var rr = E.roles ? E.roles() : {};
+    genre = estTitre ? "titre" : id === rr.description ? "description" : id === rr.flavor ? "ambiance" : null;
+    dataAvant = l.data;
     capsVoulu = !!l.caps; majOn = estTitre || capsVoulu;
     ed.innerHTML = htmlOf(l);
     poser(l);
@@ -267,9 +315,17 @@
   function fermer(garder) {
     if (!editId) return;
     var id = editId, l = aLayers[id];
-    editId = null;
+    editId = null; clearTimeout(_vivT);
     ed.style.display = "none"; barre.style.display = "none";
-    if (!l || !garder) { drawProject(); return; }
+    // Point 32 : la mise en page en direct a pu écrire le texte en cours dans le calque : on repart du texte d'avant, puis le
+    // chemin habituel (champ « Contenu ») enregistre le nouveau texte et refait la mise en page.
+    var vivant = l && genre && genre !== "titre" && l.data !== dataAvant;
+    if (l && genre && genre !== "titre") l.data = dataAvant;
+    genre = null;
+    if (!l || !garder) {
+      if (vivant) try { var r0 = E.roles(); if (id === r0.description && E.autoDescription) E.autoDescription(id, true); else if (vertical()) E.layoutFlavor(); } catch (e) { console.warn("[TM]", e); }
+      drawProject(); return;
+    }
     var res = lire(ed, baseFlags(l)), avant = String(l.data || ""), fmtAvant = JSON.stringify(l._fmt || null);
     ed.innerHTML = "";
     if (res.t !== avant) {

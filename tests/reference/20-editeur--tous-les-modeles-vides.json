@@ -2471,7 +2471,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -2485,7 +2485,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 789
+     "y": 805
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -2647,7 +2647,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -2661,7 +2661,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 814
+     "y": 830
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -2823,7 +2823,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -2837,7 +2837,7 @@
      "weight": "normal",
      "width": 448,
      "x": 306,
-     "y": 814
+     "y": 830
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3036,7 +3036,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -3050,7 +3050,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 841
+     "y": 856
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3212,7 +3212,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -3226,7 +3226,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 871
+     "y": 886
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3388,7 +3388,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -3402,7 +3402,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 756
+     "y": 771
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3704,7 +3704,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -3718,7 +3718,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 841
+     "y": 857
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -3880,7 +3880,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -3894,7 +3894,7 @@
      "weight": "normal",
      "width": 448,
      "x": 306,
-     "y": 841
+     "y": 857
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4093,7 +4093,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -4107,7 +4107,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 857
+     "y": 873
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4269,7 +4269,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -4283,7 +4283,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 886
+     "y": 901
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -4445,7 +4445,7 @@
    {
     "calque": {
      "color": "#000000",
-     "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+     "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -4459,7 +4459,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 796
+     "y": 811
     },
     "id": "dragdropdiv6",
     "nom": "Description"

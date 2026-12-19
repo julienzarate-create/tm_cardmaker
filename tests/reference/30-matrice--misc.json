@@ -2849,7 +2849,6 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 68,
      "height": 84,
      "name": "",
      "obg": true,
@@ -10885,7 +10884,7 @@
     "calque": {
      "_appliedPreset": "Influence",
      "_auto": true,
-     "_ax": 365,
+     "_ax": 82,
      "_ay": 733,
      "_defH": 105,
      "_defW": 99,
@@ -10895,7 +10894,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 99,
-     "x": 365,
+     "x": 82,
      "y": 733
     },
     "description": "",
@@ -14028,7 +14027,6 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 65,
      "height": 84,
      "name": "",
      "obg": true,
@@ -17682,14 +17680,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 159,
-     "height": 74,
+     "_sw": 176,
+     "height": 82,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 159,
-     "x": 333,
-     "y": 825
+     "width": 176,
+     "x": 324,
+     "y": 821
     },
     "description": "",
     "effets": [],

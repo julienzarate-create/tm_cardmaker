@@ -164,7 +164,7 @@
     {
      "calque": {
       "color": "#000000",
-      "data": "(Description de carte. Plusieurs lignes et elles peuvent être beaucoup, beaucoup plus longues 'Interligne' contrôle l'espacement entre les lignes.)",
+      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -178,7 +178,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 814
+      "y": 830
      },
      "id": "dragdropdiv6",
      "nom": "Description"

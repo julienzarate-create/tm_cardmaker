@@ -74,8 +74,12 @@
     o.id = 'atl-overlay'; o.className = 'overlay hidden';
     o.innerHTML = '<div class="modal atl-modal">' +
       '<div class="atl-top"><h3 id="atl-titre">Atelier d’images</h3><div class="atl-top-act" id="atl-top"></div>' +
-      '<button class="btn btn-p" type="button" id="atl-use">✅ Mettre sur la carte</button><button class="btn btn-g" type="button" id="atl-close">Fermer</button></div>' +
-      '<div class="atl-grid"><div class="atl-col" id="atl-left"></div><div class="atl-mid" id="atl-mid"></div><div class="atl-col" id="atl-right"></div></div>' +
+      '<button class="btn btn-p" type="button" id="atl-use">Mettre sur la carte</button><button class="btn btn-g" type="button" id="atl-close">Fermer</button></div>' +
+      '<div class="atl-grid"><div class="atl-col" id="atl-left"></div>' +
+        '<div class="atl-poignee" id="atl-pg" title="Glisse pour élargir ou rétrécir la colonne des étapes"><button type="button" class="atl-plier" data-plier="g" title="Masquer / afficher la colonne des étapes"></button></div>' +
+        '<div class="atl-mid" id="atl-mid"></div>' +
+        '<div class="atl-poignee" id="atl-pd" title="Glisse pour élargir ou rétrécir la colonne des styles"><button type="button" class="atl-plier" data-plier="d" title="Masquer / afficher la colonne des styles"></button></div>' +
+        '<div class="atl-col" id="atl-right"></div></div>' +
       '<div class="atl-go" id="atl-go-bar"></div><div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div></div>';
     document.body.appendChild(o);
     var css = document.createElement('style');
@@ -86,8 +90,16 @@
       '.atl-top { padding-right: 40px; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; flex-wrap: wrap; }',
       '.atl-top h3 { margin: 0; flex: 0 0 auto; } .atl-top-act { flex: 1 1 auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }',
       '.atl-top .btn { margin: 0; }',
-      '.atl-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr) 470px; gap: 14px; align-items: stretch; flex: 1 1 auto; min-height: 0; }',
-      '.atl-modal.atl-logo .atl-grid { grid-template-columns: 300px minmax(0, 1fr) 280px; }',
+      // Point 28 (habillage 2) : colonnes plus étroites, réglables à la souris (poignées), repliables ; l'image du centre a la place.
+      '.atl-grid { display: grid; grid-template-columns: var(--atl-g, 270px) 12px minmax(0, 1fr) 12px var(--atl-d, 360px); gap: 6px; align-items: stretch; flex: 1 1 auto; min-height: 0; }',
+      '.atl-modal.atl-logo .atl-grid { grid-template-columns: var(--atl-g, 300px) 12px minmax(0, 1fr) 12px var(--atl-d, 280px); }',
+      '.atl-modal.atl-plie-g .atl-grid { --atl-g: 0px !important; } .atl-modal.atl-plie-d .atl-grid { --atl-d: 0px !important; }',
+      '.atl-modal.atl-plie-g #atl-left, .atl-modal.atl-plie-d #atl-right { visibility: hidden; overflow: hidden; padding: 0; }',
+      '.atl-poignee { position: relative; cursor: col-resize; border-radius: 4px; } .atl-poignee:hover, .atl-poignee.glisse { background: #F6CF1E30; }',
+      '.atl-poignee::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; transform: translate(-50%, -50%); border-radius: 2px; background: #C9CED4; opacity: .35; pointer-events: none; }',
+      '.atl-poignee:hover::after, .atl-poignee.glisse::after { opacity: .9; background: var(--gold); }',
+      '.atl-plier { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 14px; height: 26px; padding: 0; border: 0; border-radius: 4px; cursor: pointer; background: #00000070; color: #E6E8EB; font-size: 10px; line-height: 26px; box-shadow: 0 0 0 1px #000; z-index: 1; }',
+      '.atl-plier:hover { background: #000000b0; color: var(--gold); }',
       '.atl-col, .atl-mid { min-height: 0; overflow-y: auto; } .atl-col { font-size: 12px; color: var(--text); padding-right: 4px; }',
       '.atl-step { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }',
       '.atl-step h4 { font-size: 12px; color: var(--gold); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }',
@@ -105,16 +117,16 @@
       '.atl-btn.gros { font-size: 14px; padding: 9px 10px; font-weight: bold; }',
       '.atl-btn:disabled { opacity: .5; cursor: default; }',
       '.atl-surp { display: grid; grid-template-columns: 1fr; gap: 4px; } .atl-surp .atl-btn { margin: 0; text-align: left; }',
-      '.atl-mid { text-align: center; position: relative; } .atl-mid canvas, .atl-mid img { max-width: 100%; max-height: calc(94vh - 330px); border-radius: 6px; }',
+      '.atl-mid { text-align: center; position: relative; } .atl-mid canvas, .atl-mid img { max-width: 100%; max-height: calc(94vh - 318px); border-radius: 6px; }',
       // Point 255 : fond en damier (zones vides visibles) au lieu du noir.
       '.atl-damier { background-color: #fff; background-image: linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%), linear-gradient(45deg, #d6d6d6 25%, transparent 25%, transparent 75%, #d6d6d6 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }',
       '.atl-vues { margin-bottom: 6px; } .atl-empty { color: var(--muted); padding: 80px 10px; border: 1px dashed var(--border); border-radius: 8px; }',
       '.atl-ret label { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; } .atl-ret label.off { opacity: .45; }',
       '#atl-overlay .atl-ret input[type=checkbox] { width: auto; margin: 0; accent-color: var(--rust); }',
       '.atl-status { min-height: 18px; margin: 6px 0 2px; font-size: 12px; color: var(--muted); flex: 0 0 auto; } .atl-status.err { color: #e36a4f; }',
-      '.atl-hist { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; flex: 0 0 auto; min-height: 84px; align-items: center; border-top: 1px solid var(--border); }',
+      '.atl-hist { display: flex; gap: 8px; overflow-x: auto; padding: 3px 0 1px; flex: 0 0 auto; min-height: 60px; align-items: center; border-top: 1px solid var(--border); }',
       '.atl-hist-lab { flex: 0 0 auto; font-size: 11px; color: var(--muted); width: 92px; text-align: left; line-height: 1.3; }',
-      '.atl-th { position: relative; flex: 0 0 auto; } .atl-th img { height: 74px; border-radius: 4px; border: 2px solid transparent; cursor: pointer; display: block; }',
+      '.atl-th { position: relative; flex: 0 0 auto; } .atl-th img { height: 54px; border-radius: 4px; border: 2px solid transparent; cursor: pointer; display: block; }',
       '.atl-th.cur img { border-color: var(--rust); } .atl-th.pin img { box-shadow: 0 0 0 2px var(--gold); }',
       '.atl-th .atl-neuf { position: absolute; left: 2px; bottom: 2px; font-size: 9px; padding: 0 4px; border-radius: 3px; background: var(--gold); color: #1a1a1a; font-weight: bold; }',
       '.atl-mic { display: flex; gap: 4px; align-items: stretch; } .atl-mic > input, .atl-mic > textarea { flex: 1; min-width: 0; }',
@@ -152,7 +164,7 @@
       '.atl-th .atl-sty { position: absolute; left: 2px; right: 2px; bottom: 2px; font-size: 9px; line-height: 12px; padding: 0 3px; border-radius: 3px; background: rgba(0,0,0,.55); color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }',
       '.atl-th .atl-neuf { bottom: auto; top: 2px; }',
       // Point 268 : une case « en cours » par image attendue, pastille qui tourne sur le bouton et devant la ligne d'état.
-      '.atl-th.atl-wait { width: 74px; height: 74px; border-radius: 4px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; }',
+      '.atl-th.atl-wait { width: 54px; height: 54px; border-radius: 4px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; }',
       '.atl-th.atl-wait .atl-spin { width: 26px; height: 26px; border-width: 3px; }',
       '.atl-spin.mini { display: inline-block; width: 14px; height: 14px; border-width: 2px; vertical-align: -2px; margin-right: 6px; }',
       '.atl-status.busy::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 2px solid rgba(255,255,255,.3); border-top-color: var(--gold); border-radius: 50%; animation: atl-tourne 0.9s linear infinite; }',
@@ -161,6 +173,7 @@
       '.atl-libre { display: flex; gap: 4px; margin-top: 3px; } .atl-libre .atl-chip { margin: 0; }'
     ].join('\n');
     document.head.appendChild(css);
+    poignees(o);
     $('atl-close').onclick = function () { o.classList.add('hidden'); };
     $('atl-use').onclick = function () {
       if (!ST.cur) { status('Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.', true); return; }
@@ -169,6 +182,39 @@
       // Point 12 (habillage) : c'est l'action finale : l'Atelier se ferme tout seul.
       o.classList.add('hidden');
     };
+  }
+  // Point 28 (habillage 2) : poignées entre les colonnes (largeurs gardées dans ce navigateur) et petits boutons pour replier
+  // la colonne des étapes ou celle des styles (l'image prend alors toute la place).
+  function poignees(o) {
+    var md = o.querySelector('.atl-modal'), grille = o.querySelector('.atl-grid');
+    function lsG(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsS(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* rien */ } }
+    function poser(cote, w) {
+      w = Math.round(Math.max(cote === 'g' ? 200 : 230, Math.min(cote === 'g' ? 520 : 720, w)));
+      grille.style.setProperty('--atl-' + cote, w + 'px'); return w;
+    }
+    ['g', 'd'].forEach(function (cote) {
+      var w0 = Number(lsG('tm_atl_' + cote)); if (w0 > 0) poser(cote, w0);
+      if (lsG('tm_atl_plie_' + cote) === '1') md.classList.add('atl-plie-' + cote);
+      var p = $('atl-p' + cote), glisse = false;
+      p.addEventListener('mousedown', function (e) { if (e.target.closest('.atl-plier') || md.classList.contains('atl-plie-' + cote)) return; glisse = true; e.preventDefault(); p.classList.add('glisse'); });
+      document.addEventListener('mousemove', function (e) {
+        if (!glisse) return;
+        var r = grille.getBoundingClientRect();
+        lsS('tm_atl_' + cote, String(poser(cote, cote === 'g' ? e.clientX - r.left - 6 : r.right - e.clientX - 6)));
+      });
+      document.addEventListener('mouseup', function () { if (glisse) { glisse = false; p.classList.remove('glisse'); } });
+    });
+    function majPlier() {
+      o.querySelectorAll('.atl-plier').forEach(function (b) {
+        var c = b.getAttribute('data-plier'), plie = md.classList.contains('atl-plie-' + c);
+        b.textContent = (c === 'g') === plie ? '›' : '‹';
+      });
+    }
+    o.querySelectorAll('.atl-plier').forEach(function (b) {
+      b.onclick = function () { var c = b.getAttribute('data-plier'); md.classList.toggle('atl-plie-' + c); lsS('tm_atl_plie_' + c, md.classList.contains('atl-plie-' + c) ? '1' : '0'); majPlier(); };
+    });
+    majPlier();
   }
   function open(it, mode) {
     if (!A()) return;
@@ -317,17 +363,18 @@
       dessiner(); return;
     }
     var b = ST.busy;
-    var h = '<div class="atl-vues"><button type="button" class="atl-chip' + (ST.vue === 'carte' ? ' on' : '') + '" data-vue="carte">Aperçu dans le cadre de la carte</button>' +
-      '<button type="button" class="atl-chip' + (ST.vue === 'image' ? ' on' : '') + '" data-vue="image">Image seule (marges de 15-20 % en pointillés)</button></div>';
+    // Point 28 (habillage 2) : tous les réglages du haut dans UNE barre compacte (elle ne passe à la ligne que si la place manque).
+    var h = '<div class="atl-barre"><span class="atl-vues"><button type="button" class="atl-chip' + (ST.vue === 'carte' ? ' on' : '') + '" data-vue="carte" title="Aperçu dans le cadre de la carte">Dans la carte</button>' +
+      '<button type="button" class="atl-chip' + (ST.vue === 'image' ? ' on' : '') + '" data-vue="image" title="Image seule (marges de 15-20 % en pointillés)">Image seule</button></span>';
     if (ST.vue === 'carte') {
       // Point 142.1 et 142.2 : cadrage en direct et « Remplir les zones vides ».
       var c = cad(ST.cur);
-      h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm"' + (b ? ' disabled' : '') + ' title="Dézoomer">🔍 −</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
-        '<button type="button" class="atl-mini" id="atl-zp"' + (b ? ' disabled' : '') + ' title="Zoomer">🔍 +</button><button type="button" class="atl-mini" id="atl-z0"' + (b ? ' disabled' : '') + ' title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
+      h += '<div class="atl-tools"><button type="button" class="atl-mini" id="atl-zm"' + (b ? ' disabled' : '') + ' title="Dézoomer">−</button><span class="atl-zoom" id="atl-zv">' + Math.round(c.z * 100) + ' %</span>' +
+        '<button type="button" class="atl-mini" id="atl-zp"' + (b ? ' disabled' : '') + ' title="Zoomer">+</button><button type="button" class="atl-mini" id="atl-z0"' + (b ? ' disabled' : '') + ' title="L’image couvre juste le cadre, centrée">↺ Recentrer</button>' +
         '<button type="button" class="atl-mini atl-fill tm-paye" id="atl-fill"' + (b ? ' disabled' : '') + ' title="OpenAI prolonge l’image dans les zones vides du cadre (l’originale reste dans la bande du bas)">Remplir les zones vides ' + esc(prix(1)) + '</button></div>' +
         // Point 148 : qualité d'impression de l'image cadrée et agrandissement par IA (dans le navigateur, gratuit).
         '<div class="atl-tools">' +
-        '<button type="button" class="atl-mini atl-up" id="atl-up"' + (b ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans la bande du bas.">🔬 Améliorer la résolution (400 dpi)</button>' +
+        '<button type="button" class="atl-mini atl-up" id="atl-up"' + (b ? ' disabled' : '') + ' title="Une IA d’agrandissement (ESRGAN) tourne dans ton navigateur : même image, cadrage gardé, détails fins reconstitués, jusqu’à 400 dpi. Gratuit, sans clé ; le modèle se télécharge la 1re fois. L’originale reste dans la bande du bas.">Améliorer la résolution (400 dpi)</button>' +
         // Point 20 (habillage) : « Redessiner la partie visible » : OpenAI recrée la partie cadrée en haute définition.
         '<span class="atl-fid" title="Subtile : la même image, seulement plus nette et plus détaillée. Forte : l’IA peut réinterpréter les petits détails et les textures.">Fidélité :' +
         VARI.map(function (o) { return '<button type="button" class="atl-chip' + (ST.fid === o[0] ? ' on' : '') + '" data-fid="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</span>' +
@@ -336,12 +383,12 @@
           (ST.cmp ? '<input type="range" id="atl-split" min="0" max="100" value="' + ST.split + '" title="Glisse : à gauche l’originale, à droite l’agrandie">' : '') +
           '<button type="button" class="atl-mini" id="atl-orig" title="Revenir à l’image d’origine (elle est dans la bande du bas)">↩ Originale</button>' : '') + '</div>';
     } else {
-      h += '<div class="atl-tools"><button type="button" class="atl-chip' + (ST.zSel ? ' on' : '') + '" id="atl-zsel" title="Trace un rectangle sur l’image à la souris">✂️ Sélectionner une zone</button>' +
+      h += '<div class="atl-tools"><button type="button" class="atl-chip' + (ST.zSel ? ' on' : '') + '" id="atl-zsel" title="Trace un rectangle sur l’image à la souris">Sélectionner une zone</button>' +
         (ST.zone ? '<button type="button" class="atl-mini" id="atl-zdel">✕ Effacer la zone</button>' : '') + '</div>';
       // Point 142.3 : que faire de la zone sélectionnée ; le message de gauche dit comment (bouton « Modifier l'image affichée »).
       if (ST.zone) h += '<div class="atl-tools">' + ZONE_ACT.map(function (o) { return '<button type="button" class="atl-chip' + (ST.zAct === o[0] ? ' on' : '') + '" data-zact="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
     }
-    h += reglagesHtml();   // point 312
+    h += reglagesHtml() + '</div>';   // point 312 ; fin de la barre compacte (point 28)
     h += '<div class="atl-cvbox"><canvas id="atl-canvas" class="atl-damier' + (ST.vue !== 'carte' && ST.zSel ? ' atl-cross' : '') + '"></canvas>' +
       (ST.vue === 'carte' ? '<span class="atl-dpi-pastille" id="atl-dpi" style="display:none"></span>' : '') +
       (ST.remplit ? '<div class="atl-lock" id="atl-lock"><div class="atl-spin"></div><div>OpenAI remplit les zones vides… image verrouillée</div></div>' : '') + '</div>';
@@ -381,11 +428,11 @@
   function reglagesHtml() {
     var r = lumDe(ST.cur), b = ST.busy ? ' disabled' : '';
     function curseur(k, nom, ic) {
-      return '<label class="atl-reg" title="' + nom + ' de l’image (de -100 à +100 ; 0 = image d’origine)">' + ic + ' ' + nom +
+      return '<label class="atl-reg" title="' + nom + ' de l’image (de -100 à +100 ; 0 = image d’origine)">' + (ic ? ic + ' ' : '') + nom +
         ' <input type="range" id="atl-' + k + '" min="-100" max="100" step="1" value="' + r[k] + '"' + b + '> <b id="atl-' + k + 'v">' + (r[k] > 0 ? '+' : '') + r[k] + '</b></label>';
     }
-    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '☀️') + curseur('c', 'Contraste', '◐') +
-      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité et contraste remis à 0">↺ Remettre à zéro</button></div>';
+    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '') + curseur('c', 'Contraste', '') +
+      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité et contraste remis à 0">↺ Zéro</button></div>';
   }
   function brancherReglages() {
     if (!ST.cur || logo()) return;
@@ -926,12 +973,14 @@
     if (logo() || !ST.cur) return '';
     var k = ST.zone ? ST.nb : lotsModif().length, l = ST.s.styles, b = ST.busy;
     var aide = ST.zone ? 'Seule la zone sélectionnée change.' : l.length ? (l.length > 1 && !ST.s.mix ? 'Une image par style coché (' + l.map(A().styleName).join(', ') + ').' : 'Style coché : ' + l.map(A().styleName).join(' + ') + '.') : 'Le style de l’image est gardé (coche des styles à droite pour la redessiner dans d’autres styles).';
-    return '<div class="atl-discu"><div class="atl-discu-t">Modifier cette image</div>' +
+    // Point 28 (habillage 2) : sur une seule ligne (champ + bouton), repliable ; l'aide passe au survol.
+    return '<details class="atl-discu"' + (ST.discuPlie ? '' : ' open') + '><summary class="atl-discu-t">Modifier cette image</summary>' +
       (ST.discu.length ? '<div class="atl-discu-hist">Déjà demandé : ' + ST.discu.slice(-4).map(function (t) { return '« ' + esc(t) + ' »'; }).join(' · ') + '</div>' : '') +
-      '<div class="atl-mic"><textarea id="atl-modif" rows="2" placeholder="Dis ce qu’il faut changer sur cette image : « ajoute un rover au loin », « enlève le nuage », « plus de lumière »… (Entrée pour envoyer)">' + esc(ST.modif) + '</textarea>' + micHtml('atl-modif') + '</div>' +
-      '<div class="atl-discu-act"><button type="button" class="atl-btn tm-paye" id="atl-modif-go"' + (b ? ' disabled' : '') + '>Modifier l’image' + (k > 1 ? ' (' + k + ' images)' : '') + ' ' + esc(prix(k)) + '</button><span class="atl-prev" style="margin:0">' + esc(aide) + ' L’image d’avant reste dans la bande du bas.</span></div></div>';
+      '<div class="atl-discu-ligne"><div class="atl-mic"><textarea id="atl-modif" rows="1" title="' + esc(aide + ' L’image d’avant reste dans la bande du bas.') + '" placeholder="Ce qu’il faut changer : « ajoute un rover au loin », « enlève le nuage »… (Entrée pour envoyer)">' + esc(ST.modif) + '</textarea>' + micHtml('atl-modif') + '</div>' +
+      '<button type="button" class="atl-btn tm-paye" id="atl-modif-go"' + (b ? ' disabled' : '') + ' title="' + esc(aide) + '">Modifier l’image' + (k > 1 ? ' (' + k + ' images)' : '') + ' ' + esc(prix(k)) + '</button></div></details>';
   }
   function brancherDiscu(M) {
+    var dt = M.querySelector('details.atl-discu'); if (dt) dt.addEventListener('toggle', function () { ST.discuPlie = !dt.open; });
     var f = M.querySelector('#atl-modif'); if (!f) return;
     f.oninput = function () { ST.modif = f.value; };
     f.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); modifier(); } });
