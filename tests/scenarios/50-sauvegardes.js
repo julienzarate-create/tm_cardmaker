@@ -315,6 +315,9 @@ S.push({ nom: 'serie-import-de-cartes-raw-et-bande', noeud: async page => {
   }, fichiers);
   await page.waitForFunction(() => TMSeries.lot() && TMSeries.lot().fini, null, { timeout: 20000 });
   await page.waitForTimeout(1200);
+  // Habillage 6, point 96 : les cartes lues s'ouvrent toutes seules ; on attend la fin de cette ouverture.
+  await page.evaluate(async () => { for (let i = 0; i < 150; i++) { if (!TMSeries.ouvertureEnCours() && !(await TMCartes.liste()).some(r => r.attente)) return; await new Promise(ok => setTimeout(ok, 100)); } });
+  await page.waitForTimeout(300);
   o.lot = await page.evaluate(() => TMSeries.lot().items.map(it => ({ nom: it.nom, num: it.num, genre: it.genre, etat: it.etat })));
   o.avancement = await page.evaluate(() => { const e = document.getElementById('lot-avance'); return e ? e.innerText : null; });
   o.mesCartes = await page.evaluate(() => TMCartes.liste().then(l => l.map(r => ({ serie: r.serie, num: r.num, attente: !!r.attente })).sort((a, b) => a.num - b.num)));
@@ -398,6 +401,14 @@ S.push({ nom: 'analyse-de-serie', noeud: async page => {
   await page.waitForTimeout(300);
   const lire = () => page.evaluate(() => document.getElementById('sr-body').innerText.replace(/\n{2,}/g, '\n').split('\n').map(x => x.trim()).filter(Boolean));
   out.cartes = await page.evaluate(() => TMSerie.etat().cartes.map(c => { const o = {}; ['fichier', 'titre', 'serie', 'num', 'kind', 'tags', 'cout', 'req', 'pvK', 'f', 'famille', 'crans', 'horsBareme', 'valeur', 'prix', 'ecart', 'erreur'].forEach(k => { o[k] = c[k]; }); return o; }));
+  // Points 99 et 100 (habillage 6) : moins de 20 cartes = analyse refusée ; version simple (jauges) par défaut.
+  out.refusPetiteSerie = (await lire()).filter(x => /au moins/.test(x));
+  await page.evaluate(() => { window.TM_TEST_MIN_SERIE = 1; TMSerie.choisirReference('bp'); });
+  await page.waitForTimeout(100);
+  out.versionSimple = await lire();
+  out.planTroisCartes = await page.evaluate(() => TMSerie.planifier(TMSerie.etat().cartes, 3));
+  await page.evaluate(() => { TMSerie.setExpert(true); TMSerie.choisirReference('bp'); });
+  await page.waitForTimeout(100);
   out.basePrelude = await lire();
   out.carteEnCoursIntacte = JSON.stringify(await etat(page)) === JSON.stringify(avant);
   await page.selectOption('#sr-ref', 'tous'); await page.waitForTimeout(100);
@@ -419,6 +430,7 @@ module.exports = S;
 S.push({ nom: 'analyse-de-serie-images', noeud: async page => {
   await preparer(page);
   const out = {};
+  await page.evaluate(() => { window.TM_TEST_MIN_SERIE = 1; TMSerie.setExpert(true); });   // habillage 6 : vue détaillée, petit lot accepté
   // Deux cartes construites dans l'éditeur, exportées en image (Export image).
   const exporter = () => page.evaluate(async () => { T.deselectionner(); drawProject(); const b = TMExport.imageBlob(); return await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); });
   const lire = () => page.evaluate(() => { const r = TMErgo.balanceInput().r; return { kind: r.kind, cost: r.cost, tags: r.tags }; });

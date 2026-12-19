@@ -37,7 +37,9 @@
 //
 // L'ordre des fiches est l'ordre des boutons dans chaque rubrique de la barre de gauche.
 // Sous-dossiers ouverts par un bouton texte (session 7, points 237, 242, 243) : clé du dossier -> rubrique de la barre de gauche.
-var DOSSIERS_TEXTE = { res_special: "resources", tags_special: "tags", colonies: "extensions", turmoil: "extensions", ext_autres: "icons_extensions" };
+// Point 94 (habillage 6) : les icônes d'extension sont toutes dans UNE seule grille (plus de sous-dossier « Autres extensions »),
+// dans le même ordre qu'avant (ordre des fiches ci-dessous).
+var DOSSIERS_TEXTE = { res_special: "resources", tags_special: "tags", colonies: "extensions", turmoil: "extensions" };
 var CATALOGUE = [
   // ---------- MODÈLES DE CARTE ----------
   {putUnder:"templates", src:"green_normal", fr:"Carte Verte"},
@@ -292,35 +294,35 @@ var CATALOGUE = [
   {putUnder:"icons_extensions", src:"20_turmoil", text:"Turmoil 1"},
   {putUnder:"icons_extensions", src:"3T", text:"T vert (non officielle)"},
   {putUnder:"icons_extensions", src:"8_corpera", text:"Corp Era"},
-  {putUnder:"icons_extensions", src:"1A", text:"Base", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"19_colony2", text:"Colonie 2", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus", ia:"rond violet avec un triangle noir pointant à gauche", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"promo", text:"Promo", extPos:{x:56, y:869, w:35}, folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"4N", text:"Némésis", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"9_moon", text:"Moon", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_themoon", text:"La Lune (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"17_ares ", text:"Arès", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_ares", text:"Arès (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"6_violette", text:"Violette", ia:"rond violet foncé avec une spirale (tourbillon) sombre", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"15_violet2", text:"Violet 2", ia:"rond violet vif avec une spirale (tourbillon) blanche", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"10_H", text:"Hydrogène", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia", ia:"losange violet avec un S blanc", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"12_O", text:"Oxygène", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1040, w:40}, folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}, folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_ceo", text:"PDG (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_community", text:"Communauté (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_deltaProject", text:"Delta Project (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_escapeVelocity", text:"Vitesse de libération (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_extras", text:"Extras (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_pathfinders", text:"Pathfinders (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_starwars", text:"Star Wars (officielle)", folder:"ext_autres"},
-  {putUnder:"icons_extensions", src:"off_underworld", text:"Underworld (officielle)", folder:"ext_autres"}
+  {putUnder:"icons_extensions", src:"1A", text:"Base"},
+  {putUnder:"icons_extensions", src:"19_colony2", text:"Colonie 2"},
+  {putUnder:"icons_extensions", src:"7_venus 2", text:"Vénus 2"},
+  {putUnder:"icons_extensions", src:"14_venus3", text:"Vénus 3"},
+  {putUnder:"icons_extensions", src:"18_violetvenus", text:"Violet Vénus", ia:"rond violet avec un triangle noir pointant à gauche"},
+  {putUnder:"icons_extensions", src:"promo", text:"Promo", extPos:{x:56, y:869, w:35}},
+  {putUnder:"icons_extensions", src:"4N", text:"Némésis"},
+  {putUnder:"icons_extensions", src:"9_moon", text:"Moon"},
+  {putUnder:"icons_extensions", src:"off_themoon", text:"La Lune (officielle)"},
+  {putUnder:"icons_extensions", src:"17_ares ", text:"Arès"},
+  {putUnder:"icons_extensions", src:"off_ares", text:"Arès (officielle)"},
+  {putUnder:"icons_extensions", src:"6_violette", text:"Violette", ia:"rond violet foncé avec une spirale (tourbillon) sombre"},
+  {putUnder:"icons_extensions", src:"15_violet2", text:"Violet 2", ia:"rond violet vif avec une spirale (tourbillon) blanche"},
+  {putUnder:"icons_extensions", src:"10_H", text:"Hydrogène"},
+  {putUnder:"icons_extensions", src:"11_silesia", text:"Silésia", ia:"losange violet avec un S blanc"},
+  {putUnder:"icons_extensions", src:"12_O", text:"Oxygène"},
+  {putUnder:"icons_extensions", src:"13_nuclear", text:"Nucléaire"},
+  {putUnder:"icons_extensions", src:"21_epic", text:"Épique", extPos:{x:393, y:1040, w:40}},
+  {putUnder:"icons_extensions", src:"22_fighter", text:"Fighter"},
+  {putUnder:"icons_extensions", src:"23_B", text:"B", extPos:{x:28, y:1028, w:40}},
+  {putUnder:"icons_extensions", src:"off_agendas", text:"Agendas (officielle)"},
+  {putUnder:"icons_extensions", src:"off_ceo", text:"PDG (officielle)"},
+  {putUnder:"icons_extensions", src:"off_community", text:"Communauté (officielle)"},
+  {putUnder:"icons_extensions", src:"off_deltaProject", text:"Delta Project (officielle)"},
+  {putUnder:"icons_extensions", src:"off_escapeVelocity", text:"Vitesse de libération (officielle)"},
+  {putUnder:"icons_extensions", src:"off_extras", text:"Extras (officielle)"},
+  {putUnder:"icons_extensions", src:"off_pathfinders", text:"Pathfinders (officielle)"},
+  {putUnder:"icons_extensions", src:"off_starwars", text:"Star Wars (officielle)"},
+  {putUnder:"icons_extensions", src:"off_underworld", text:"Underworld (officielle)"}
 ];
 
 // ---------- Lecture du catalogue ----------

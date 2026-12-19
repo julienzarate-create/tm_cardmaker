@@ -147,6 +147,39 @@ module.exports = [
     const focus = await page.evaluate(() => document.activeElement && document.activeElement.id);
     return { nbRequetes: requetes.length, liste, statut, historique: hist, contraintes, fenetreImportOuverte: fenetreImport, champActif: focus, carte: await page.evaluate(() => T.etat()) };
   } },
+  { nom: 'serie-carte-generee-en-arriere-plan', noeud: async (page) => {
+    // Habillage 6, points 106 à 111 : carte de série créée en arrière-plan (sans écran ni confirmation), rangée « à ouvrir » à
+    // la fin de la bande avec le numéro suivant, puis construite ; point 108 : bandeau « À ne pas toucher » et alerte non bloquante.
+    const ico = (icon, extra) => Object.assign({ type: 'icon', icon: icon, value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, extra || {});
+    const fiche = Object.assign({}, FICHE, { cardType: 'green', cost: 12, tags: ['building'], title: Object.assign({}, FICHE.title, { fr: 'Fonderie', source: 'Fonderie', short: 'Fonderie' }),
+      description: { source: '', fr: 'Augmentez votre production d’acier de 2.' }, flavor: { source: '', fr: 'Ça chauffe' }, requirement: { mode: 'min', icons: ['globalparameters/oxygen'], valueText: '5%' },
+      body: [{ zone: 'body', items: [ico('resources/steel', { production: true }), { type: 'number', value: '2', production: true }] }] });
+    const clarte = { texteComplet: false, effets: [], description: '', prerequisTexte: '', replis: [], questions: [] };
+    const requetes = await fausseApi(page, [claude({ fiche: fiche, balance: Object.assign({}, BILAN, { name: 'Fonderie', cost: 12, kind: 'automated', tags: ['building'], items: [{ key: 'prod_steel', qty: 2, label: '2 productions d’acier', estimate: null }], requirement: { kind: 'oxygen_min', label: '5 % d’oxygène', amount: 5, tag: null } }), clarte })]);
+    await page.evaluate(async () => {
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude');
+      const s = await TMCartes.ajouterSerie({ code: 'G', nom: 'Série générée' });
+      TMCartes.activerSerie(s.id); TMNum.choisirSerie('G');
+      await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Première'); T.deselectionner();
+      await TMCartes.enregistrer(true);
+      TMSeries.majBande();
+      await TMSerieGen.creer('G', [{ couleur: 'vert', type: 'green', badges: ['building'], cout: 12, req: 'parametre', reqNom: 'Paramètre global ou NT', pv: false, prod: true }]);
+    });
+    await page.evaluate(async () => { for (let i = 0; i < 80; i++) { if ((await TMCartes.liste()).some(r => r.genere && r.attente)) return; await new Promise(ok => setTimeout(ok, 100)); } });
+    const rangee = await page.evaluate(async () => { const r = (await TMCartes.liste()).filter(x => x.genere)[0]; return { serie: r.serie, num: r.num, titre: r.titre, attente: r.attente, plan: r.protege }; });
+    const demande = requetes[0] && JSON.stringify(requetes[0].corps).match(/Contraintes :[\s\S]*?Graine/);
+    await page.evaluate(() => TMSeries.ouvrirEnAttente('G'));
+    const id = await page.evaluate(async () => { const r = (await TMCartes.liste()).filter(x => x.genere)[0]; r.protege.quand = 1; await TMCartes.ecrireCarte(r); return r.id; });
+    await page.evaluate(id => TMSeries.construire(id), id);
+    await page.waitForTimeout(1600);
+    const bandeau = await texte(page, '#protege-bandeau');
+    await page.evaluate(() => { T.deselectionner(); T.clic('tags/space'); T.deselectionner(); });
+    await page.waitForFunction(() => document.querySelector('.tm-dialogue'), null, { timeout: 5000 });
+    const alerte = await page.evaluate(() => document.querySelector('.tm-dialogue .modal').innerText);
+    await page.evaluate(() => document.querySelector('.tm-dialogue .btn').click());
+    const bande = await texte(page, '#lot-bande');
+    return { nbRequetes: requetes.length, contraintes: demande ? demande[0].split('\\n').filter(l => !/Piste d’inspiration/.test(l)) : null, rangee, bandeau, alerte, bande, carte: await page.evaluate(() => { const r = TMErgo.balanceInput().r; return { kind: r.kind, cost: r.cost, tags: r.tags, req: r.requirement && r.requirement.kind }; }) };
+  } },
   { nom: 'generateur-ignore-la-carte-en-cours', noeud: async (page) => {
     // Point 52 (habillage 4) : plus d'option « partir de la carte en cours » : la demande ne contient ni l'image ni les calques.
     const requetes = await fausseApi(page, [erreur(429, 'credit')]);

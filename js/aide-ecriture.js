@@ -1589,8 +1589,10 @@ function wireImages(box) {
   box.querySelectorAll('[data-gal-ref]').forEach(function (b) { b.onclick = function () { galGet(b.getAttribute('data-gal-ref')).then(function (rec) { if (rec && window.TMAtelier) TMAtelier.open(rec); else if (!rec) wst('Image introuvable.', true); }); }; });
   var at = $('as-atelier'); if (at) at.onclick = function () { if (window.TMAtelier) TMAtelier.open(null); };
 }
-function artSize() {
-  var t = E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
+// Point 112 (habillage 6) : les fonctions de cadrage acceptent un modèle de carte (tpl) pour dessiner l'illustration d'une
+// carte de série générée en arrière-plan, avant qu'elle ne soit ouverte (sinon : modèle de la carte à l'écran).
+function artSize(tpl) {
+  var t = tpl || E.templateName() || '', w = (window.TMImport && window.TMImport.artWindow || {})[t];
   if (!w) return '1536x1024';
   var r = (w[2] - w[0]) / (w[3] - w[1]);
   return r > 1.25 ? '1536x1024' : r < 0.8 ? '1024x1536' : '1024x1024';
@@ -1598,14 +1600,14 @@ function artSize() {
 // Point 111 (14 décembre) : l'image remplit EXACTEMENT la zone blanche de la carte. OpenAI ne dessine qu'en 3 formats
 // (carré, paysage 3:2, portrait 2:3) : on demande le plus proche, la consigne de cadrage donne le ratio exact de la zone,
 // puis l'image est recadrée au centre à ce ratio en arrivant sur la carte (useImage, mode « cover »).
-function artRatio() {
-  var t = E.templateName() || '';
+function artRatio(tpl) {
+  var t = tpl || E.templateName() || '';
   if (/^corporation/.test(t)) return 956 / 646;   // fond de la corporation (sous le cadre)
   var w = (window.TMImport && window.TMImport.artWindow || {})[t];
   return w ? (w[2] - w[0]) / (w[3] - w[1]) : 1.5;
 }
-function artCompo() {
-  var r = artRatio(), sz = artSize().split('x'), r0 = Number(sz[0]) / Number(sz[1]);
+function artCompo(tpl) {
+  var r = artRatio(tpl), sz = artSize(tpl).split('x'), r0 = Number(sz[0]) / Number(sz[1]);
   var cut = r > r0 ? 'the top and bottom' : r < r0 ? 'the left and right sides' : '';
   var keep = r > r0 ? Math.round(100 * r0 / r) + '% of the height' : r < r0 ? Math.round(100 * r / r0) + '% of the width' : '';
   return 'Framing: the final card illustration has an aspect ratio of exactly ' + r.toFixed(2) + ':1 ' + (r > 2.5 ? '(a very wide panoramic band) ' : '') +
@@ -1613,7 +1615,7 @@ function artCompo() {
     'Group the whole main subject in the middle of that ' + r.toFixed(2) + ':1 area, small enough to fill only its central half, with plain background scenery all around it: ' +
     'the image will often be zoomed in about 2x, so nothing important may be placed outside the central half. ';
 }
-function artRules() { return (ART_RULES + ' ' + artCompo()).trim(); }
+function artRules(tpl) { return (ART_RULES + ' ' + artCompo(tpl)).trim(); }
 function images(newIdeas, n, autoUse) {
   var key = lsGet(LS_OAI);
   if (!key) { wst('Ajoute ta clé API OpenAI dans ⚙️ Paramètres → Clés API.', true); openKeys(); return Promise.resolve(false); }
@@ -1955,7 +1957,7 @@ function renderDepenses() {
 function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHistLoad().then(function () { if (tab === 'wri') renderWritingKeep(); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
-var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
+var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
   priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {

@@ -59,6 +59,11 @@
   var CRANS_PARTIE = 42, CRANS_VENUS = 15;
 
   var S = { ref: 'bp', cartes: [], filtre: null, tri: 'nom', ia: { busy: false, res: null, err: null, abort: null }, msg: '' };
+  // Points 99 à 107 (habillage 6) : minimum de cartes, version simple par défaut (« Version expert » retenue), lignes cliquables.
+  var MIN_CARTES = 20, LS_EXPERT = 'tm_serie_expert';
+  function minCartes() { return window.TM_TEST_MIN_SERIE || MIN_CARTES; }   // les essais automatiques baissent le seuil
+  function expert() { try { return localStorage.getItem(LS_EXPERT) === '1'; } catch (e) { return false; } }
+  function setExpert(v) { try { localStorage.setItem(LS_EXPERT, v ? '1' : '0'); } catch (e) { console.warn('[TM]', e); } }
   function REF() { return (window.TM_REFERENCE_SERIE || {})[S.ref] || null; }
   function avecVenus() { return S.ref === 'bv' || S.ref === 'tous'; }
 
@@ -613,28 +618,133 @@
     else if (quoi === 'el') { k.el = k.el || {}; if (v === '?') delete k.el[j]; else k.el[j] = v; }
     recalculer(rec); S.ia.res = null; rendre();
   }
-  // Point 77 : les cartes d'un conseil, cliquables (ouvrent la carte dans l'éditeur).
-  function liensCartes(s) {
-    var l = (s.cartes || []).filter(function (c) { return c && c.idCarte; });
-    if (!l.length) return '';
-    return '<div class="sr-liens">→ ' + l.map(function (c) { return '<a href="#" class="sr-ouvrir" data-sr-ouvrir="' + esc(c.idCarte) + '" title="Ouvrir cette carte dans l’éditeur">' + esc((codeDe(c) ? codeDe(c) + ' ' : '') + (c.titre || c.fichier)) + '</a>'; }).join(' · ') + '</div>';
+  // ---------- Point 104 (habillage 6) : version simple = jauges « trop / pas assez » ----------
+  // Une barre par statistique : repère blanc = officiel (au milieu), pastille = la série. Vert au centre (dans la tolérance),
+  // orange puis rouge vers les bords. Le texte dit tout de suite le sens : « Trop » ou « Pas assez », avec l'écart.
+  function posJauge(d, ref) {
+    var t = tolerance(ref), a = Math.abs(d), x;
+    if (a <= t.vert) x = 10 * a / t.vert; else if (a <= t.orange) x = 10 + 18 * (a - t.vert) / (t.orange - t.vert); else x = Math.min(48, 28 + 20 * (a - t.orange) / (2 * t.orange));
+    return 50 + (d < 0 ? -x : x);
   }
+  function jauge(nom, serie, ref, filtre, cnt, conseil) {
+    var d = serie - ref, v = verdictTol(serie, ref), on = S.filtre && S.filtre === filtre;
+    var txt = v === 'ok' ? '<span class="sr-j-txt ok">OK</span>' : d > 0 ? '<span class="sr-j-txt trop">Trop : ' + sgn(d, ' pts') + '</span>' : '<span class="sr-j-txt peu">Pas assez : ' + sgn(d, ' pts') + '</span>';
+    var aide = nom + ' : série ' + fr1(serie) + ' % (' + cnt + ' carte' + (cnt > 1 ? 's' : '') + '), officiel ' + fr1(ref) + ' %' + (conseil ? '. ' + conseil : '') + '. Cliquer pour voir ces cartes.';
+    return '<div class="sr-j' + (on ? ' sr-j-on' : '') + '" data-sr-j="' + esc(filtre) + '" title="' + esc(aide) + '"><span>' + esc(nom) + '</span>' +
+      '<span class="sr-j-barre"><span class="sr-j-ref"></span><span class="sr-j-pt" style="left:' + posJauge(d, ref).toFixed(1) + '%"></span></span>' + txt + '</div>';
+  }
+  function blocJauges(titre, lignes) { return '<div class="sr-bloc"><div class="sr-h">' + titre + '</div><div class="sr-jauges">' + lignes.join('') + '</div></div>'; }
+  function htmlJauges(o) {
+    FILTRES = {};
+    var h = ['<p class="sr-muted">Repère blanc = cartes officielles ; pastille = ta série. Au centre (vert), c’est bon ; vers la droite, il y en a trop ; vers la gauche, pas assez. Clique sur une ligne pour voir les cartes concernées' + (S.dock ? ' dans la bande' : '') + '.</p>'];
+    h.push(blocJauges('Couleur des cartes', o.couleur.map(function (c) { return jauge('Cartes ' + c.nom.toLowerCase() + 's', c.serie, c.ref, filtreDe('k:' + c.k, function (x) { return KIND_COUL[x.kind] === c.k; }), c.cnt); })));
+    h.push(blocJauges('Nombre de badges par carte', o.parCarte.map(function (p) {
+      return jauge(p.k === 3 ? '3 badges ou plus' : p.k === 0 ? 'Sans badge' : p.k + ' badge' + (p.k > 1 ? 's' : ''), p.serie, p.ref, filtreDe('n:' + p.k, function (c) { var l = badgesDe(c).length; return p.k < 3 ? l === p.k : l >= 3; }), p.cnt);
+    })));
+    h.push(blocJauges('Badges', o.badges.filter(function (b) { return b.k !== 'none'; }).map(function (b) {
+      return jauge(b.nom, b.serie, b.ref, filtreDe('b:' + b.k, function (c) { return aBadge(c, b.k); }), b.cnt, b.plus ? 'Il faudrait ' + b.plus + ' carte' + (b.plus > 1 ? 's' : '') + ' de plus' : b.moins ? 'Il faudrait ' + b.moins + ' carte' + (b.moins > 1 ? 's' : '') + ' de moins' : '');
+    })));
+    h.push(blocJauges('Prérequis et PV', [jauge('Avec un prérequis', o.req.serie, o.req.ref, filtreDe('r:tous', function (c) { return !!c.req; }), o.req.cnt),
+      jauge('Qui donnent des PV', o.pv.serie, o.pv.ref, filtreDe('v:tous', function (c) { return !!c.pvK; }), o.pv.cnt)]));
+    var T = ['0 à 9 M€', '10 à 19 M€', '20 à 29 M€', '30 M€ et plus'], B = [[0, 9], [10, 19], [20, 29], [30, 999]];
+    h.push(blocJauges('Coût affiché (médiane ' + fr1(o.cout.med) + ' M€, officiel ' + fr1(o.R.cout.med) + ')', o.cout.tranches.map(function (t, i) {
+      return jauge('Coût ' + T[i], t.serie, t.ref, filtreDe('c:' + i, function (c) { return c.cout !== null && c.cout !== undefined && c.cout >= B[i][0] && c.cout <= B[i][1]; }), t.cnt);
+    })));
+    var f = S.filtre && FILTRES[S.filtre];
+    if (f && !S.dock) {
+      var L = o.P.filter(f);
+      h.push('<div class="sr-bloc"><div class="sr-h">Cartes concernées (' + L.length + ')</div>' + (L.map(puceCarte).join('') || '<p class="sr-muted">Aucune.</p>') + '</div>');
+    }
+    return h.join('');
+  }
+  // Point 103 : la ligne choisie surligne ses cartes dans la bande de la série.
+  function surlignerBande() {
+    if (!S.dock || !window.TMSeries || !TMSeries.surligner) return;
+    var f = S.filtre && FILTRES[S.filtre];
+    TMSeries.surligner(f ? S.cartes.filter(function (c) { return c.idCarte && groupe(c) === 'projet' && f(c); }).map(function (c) { return c.idCarte; }) : null);
+  }
+
+  // ---------- Points 106, 107, 109 et 111 (habillage 6) : planificateur des cartes à créer ----------
+  // À partir des cartes déjà là (évaluées), choisit pour chaque nouvelle carte ce qui manque le plus par rapport aux cartes
+  // officielles : couleur, nombre de badges, badges, tranche de coût, prérequis, PV, production. Une carte à la fois, en
+  // tenant compte des précédentes : l'ensemble suit les ratios officiels et n'aggrave jamais un écart.
+  // force (facultatif) : { badges: [...], cout, couleur } imposés par une solution (le reste est choisi tout seul).
+  var COUT_TRANCHE = [6, 14, 24, 33], COUL_TYPE = { vert: 'green', bleu: 'blue', rouge: 'red' };
+  function planifier(evals, n, force) {
+    var R = REF() || (window.TM_REFERENCE_SERIE || {}).bp; if (!R) return [];
+    var RB = R.badges, P = (evals || []).filter(function (c) { return groupe(c) === 'projet'; });
+    var cnt = { coul: {}, nb: [0, 0, 0, 0], badge: {}, tranche: [0, 0, 0, 0], req: 0, pv: 0, prod: 0 }, N = 0;
+    function compter(c) {
+      var k = c.couleur || KIND_COUL[c.kind]; if (k) cnt.coul[k] = (cnt.coul[k] || 0) + 1;
+      var b = (c.badges || badgesDe(c)).filter(function (t) { return t !== 'wild'; }); cnt.nb[Math.min(3, b.length)]++;
+      b.forEach(function (t) { cnt.badge[t] = (cnt.badge[t] || 0) + 1; });
+      var co = c.cout; if (typeof co === 'number') cnt.tranche[co <= 9 ? 0 : co <= 19 ? 1 : co <= 29 ? 2 : 3]++;
+      if (c.req) cnt.req++; if (c.pvK || c.pv) cnt.pv++; if ((c.f && c.f.production) || c.prod) cnt.prod++;
+      N++;
+    }
+    P.forEach(compter);
+    function manque(pct, c) { return pct / 100 * (N + 1) - c; }
+    function meilleur(l) { return l.slice().sort(function (a, b) { return b[1] - a[1]; })[0][0]; }
+    var possibles = BADGES.map(function (b) { return b[0]; }).filter(function (b) { return b !== 'none' && b !== 'event' && (b !== 'venus' || avecVenus()); });
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var f = force || {};
+      var couleur = f.couleur || meilleur(COUL.map(function (k) { return [k[0], manque(R.couleur[k[0]] || 0, cnt.coul[k[0]] || 0)]; }));
+      var badges = (f.badges || []).filter(function (t) { return t !== 'none'; }).slice();
+      if (couleur === 'rouge' && badges.indexOf('event') < 0) badges.unshift('event');
+      if (couleur !== 'rouge') badges = badges.filter(function (t) { return t !== 'event'; });
+      var nb = f.badges && f.badges.length ? badges.length : meilleur([0, 1, 2, 3].map(function (j) { return [j, manque(R.badgesParCarte[j] || 0, cnt.nb[j])]; }));
+      if (couleur === 'rouge' && nb < 1) nb = 1;
+      var cands = possibles.filter(function (t) { return badges.indexOf(t) < 0; }).map(function (t) { return [t, manque(pc(RB[t] || 0, RB.n), cnt.badge[t] || 0)]; }).sort(function (a, b) { return b[1] - a[1]; });
+      while (badges.length < nb && cands.length) badges.push(cands.shift()[0]);
+      var tr = meilleur([0, 1, 2, 3].map(function (j) { return [j, manque(R.cout.tranches[j] || 0, cnt.tranche[j])]; }));
+      var cout = typeof f.cout === 'number' ? f.cout : COUT_TRANCHE[tr];
+      var req = manque(R.prerequis.pct, cnt.req) > 0.5 ? meilleur(['parametre', 'badges', 'maximum', 'tuiles'].map(function (t) { return [t, R.prerequis.types[t] || 0]; })) : '';
+      var pv = couleur !== 'rouge' && manque(R.pv.pct, cnt.pv) > 0.5;
+      var prod = couleur !== 'rouge' && manque((R.profil || {}).production || 0, cnt.prod) > 0.5;
+      var spec = { couleur: couleur, type: COUL_TYPE[couleur], badges: badges, cout: cout, req: req, reqNom: req ? REQ_FR[req] : '', pv: pv, prod: prod };
+      out.push(spec); compter(spec);
+    }
+    return out;
+  }
+  // Évaluation des cartes de « Mes cartes » (ids), sans toucher à l'analyse ouverte (pour le générateur de série).
+  function evaluerIds(ids) {
+    return lireCartesSerie(ids || []).then(function (L) {
+      return L.map(function (fi) { try { var cv = convertir(fi.couches); return evaluerSur(cv.couches); } catch (e) { console.warn('[TM]', e); return null; } }).filter(Boolean);
+    });
+  }
+
   // Point 79 : cartes préparées par le site, dans la série en cours.
   function boutonsPrep(s, i) {
     if (!S.dock || !s.prep || !(s.prep.n > 0)) return '';
     var n = Math.min(10, s.prep.n);
     return '<div class="sr-prep"><button type="button" class="btn btn-g sr-mini" data-sr-prep="' + i + '" title="Crée ' + n + ' carte' + (n > 1 ? 's' : '') + ' dans la série : couleur, badges obligatoires et PRIX CIBLE (' + s.prep.cout + ' M€, verrouillé). Tu remplis le reste. Gratuit.">Préparer ' + n + ' carte' + (n > 1 ? 's' : '') + ' à compléter (gratuit)</button>' +
-      '<button type="button" class="btn btn-g sr-mini" data-sr-gen="' + i + '" title="Ouvre le générateur de cartes avec les besoins de la série (badges, coût, couleur) : une carte complète, à vérifier.">Carte complète' + (window.TMCost ? ' ' + TMCost.indice('generateur') : '') + '</button></div>';
+      (window.TMSerieGen ? '<button type="button" class="btn sr-mini tm-paye" data-sr-gen="' + i + '" title="Crée directement ' + n + ' carte' + (n > 1 ? 's' : '') + ' complète' + (n > 1 ? 's' : '') + ' (illustration comprise), en arrière-plan, à la fin de la bande : elles comblent ce qui manque à la série. Tu peux travailler sur une autre carte pendant ce temps.">Carte' + (n > 1 ? 's' : '') + ' complète' + (n > 1 ? 's' : '') + ' (' + n + ')' + TMSerieGen.prixHtml(n) + '</button>' : '') + '</div>';
   }
+  // Point 105 (habillage 6) : le nom d'une carte cité dans une solution est un lien jaune qui ouvre la carte (plus de ligne « → … »).
+  function avecLiens(txt, o) {
+    var h = esc(txt);
+    (o.P || []).forEach(function (c) {
+      if (!c.idCarte) return;
+      var t = esc(nomCarte(c)); if (h.indexOf(t) < 0) return;
+      h = h.split(t).join('<a href="#" class="sr-carte-lien sr-ouvrir" data-sr-ouvrir="' + esc(c.idCarte) + '" title="Ouvrir cette carte">' + t + '</a>');
+    });
+    return h;
+  }
+  // Point 107 : nombre de cartes de « Créer toutes les cartes manquantes » = le plus grand besoin (une carte peut en couvrir plusieurs).
+  var CAT_CREER = { creer: 1, combiner: 1, couleur: 1, cout: 1 };
+  function nbManquantes(L) { var n = 0; (L || []).forEach(function (s) { if (CAT_CREER[s.cat] && s.prep && s.prep.n > n) n = s.prep.n; }); return Math.min(30, n); }
   function htmlSolutions(o) {
     var L = solutions(o);
     S.solus = L;
     var h = ['<div class="sr-bloc"><div class="sr-h">🛠️ Solutions pour revenir aux statistiques officielles (classées par effort)</div>'];
     if (!L.length) h.push('<p class="sr-muted">Rien à corriger : la série suit les cartes officielles.</p>');
     L.forEach(function (s, i) {
-      h.push('<div class="sr-solu"><div><b>' + (i + 1) + '. ' + esc(s.t) + '</b> <span class="sr-effort">' + (s.effort ? s.effort + ' carte' + (s.effort > 1 ? 's' : '') + ' touchée' + (s.effort > 1 ? 's' : '') : 'aucune carte à toucher') + '</span></div>' +
-        '<div>' + esc(s.x) + '</div><div class="sr-res">📈 ' + esc(s.r) + '</div>' + liensCartes(s) + boutonsPrep(s, i) + '</div>');
+      h.push('<div class="sr-solu"><div><b>' + (i + 1) + '. ' + avecLiens(s.t, o) + '</b> <span class="sr-effort">' + (s.effort ? s.effort + ' carte' + (s.effort > 1 ? 's' : '') + ' touchée' + (s.effort > 1 ? 's' : '') : 'aucune carte à toucher') + '</span></div>' +
+        '<div>' + avecLiens(s.x, o) + '</div><div class="sr-res">📈 ' + avecLiens(s.r, o) + '</div>' + boutonsPrep(s, i) + '</div>');
     });
+    var nm = nbManquantes(L);
+    if (S.dock && nm && window.TMSerieGen) h.push('<div class="sr-tout-creer"><button type="button" class="btn sr-mini tm-paye" id="sr-tout-creer" title="Le moins de cartes possible qui répondent à TOUS les besoins de création ci-dessus (une carte bon marché peut aussi porter les badges qui manquent). Créées en arrière-plan, illustrations comprises, à la fin de la bande.">Créer toutes les cartes manquantes (' + nm + ')' + TMSerieGen.prixHtml(nm) + '</button></div>');
     h.push('<div class="sr-ia"><button class="btn btn-g" type="button" id="sr-ia"' + (S.ia.busy ? ' disabled' : '') + '>🤖 Proposer des pistes' + (window.TMCost ? ' ' + TMCost.indice('serie') : '') + '</button>' +
       (S.ia.busy ? ' <span class="sr-muted">Claude réfléchit… <button class="btn btn-g sr-mini" type="button" id="sr-ia-stop">Annuler</button></span>' : '') +
       ' <span class="sr-muted">Facultatif : idées de cartes précises, carte à retoucher, rédaction. Claude reçoit les chiffres déjà calculés ci-dessus.</span></div>');
@@ -666,10 +776,18 @@
         (o.preludes.length ? ' · ' + o.preludes.length + ' prélude' + (o.preludes.length > 1 ? 's' : '') : '') + (o.corpos.length ? ' · ' + o.corpos.length + ' corporation' + (o.corpos.length > 1 ? 's' : '') : '') +
         (o.illisibles.length ? ' · ' + o.illisibles.length + ' fichier' + (o.illisibles.length > 1 ? 's' : '') + ' illisible' + (o.illisibles.length > 1 ? 's' : '') : '') + '</div>');
       h.push(htmlImages());
-      if (o.N) {
+      var ex = expert();
+      h.push('<div class="sr-vue"><button type="button" class="btn btn-g sr-mini" id="sr-expert" title="' + (ex ? 'Revenir à la version simple (jauges et solutions)' : 'Tout le détail : tableaux, tolérances, profil des effets, accélération, valeur au barème') + '">' + (ex ? 'Version simple' : 'Version expert') + '</button></div>');
+      if (o.N < minCartes()) {
+        // Point 99 : sur moins de 20 cartes, les statistiques ne veulent rien dire.
+        h.push('<div class="sr-band bad">Il faut au moins ' + MIN_CARTES + ' cartes projet pour analyser une série (ici ' + o.N + '). Sur si peu de cartes, les statistiques ne servent à rien.</div>');
+        h.push(htmlCartes(o));
+      } else if (!ex) {
+        h.push('<div class="sr-cols"><div class="sr-col">' + htmlJauges(o) + '</div><div class="sr-col">' + htmlSolutions(o) + '</div></div>');
+      } else {
         var stH = htmlStats(o);
         h.push('<div class="sr-cols"><div class="sr-col">' + stH + '</div><div class="sr-col">' + htmlSolutions(o) + htmlCartes(o) + '</div></div>');
-      } else h.push(htmlCartes(o));
+      }
     }
     $('sr-body').innerHTML = h.join('');
     brancher();
@@ -689,6 +807,10 @@
     b.querySelectorAll('[data-sr-ouvrir]').forEach(function (el) { el.onclick = function (ev) { ev.preventDefault(); ouvrirCarteSerie(el.getAttribute('data-sr-ouvrir')); }; });
     b.querySelectorAll('[data-sr-prep]').forEach(function (el) { el.onclick = function () { var so = (S.solus || [])[Number(el.getAttribute('data-sr-prep'))]; if (so) preparer(so.prep); }; });
     b.querySelectorAll('[data-sr-gen]').forEach(function (el) { el.onclick = function () { var so = (S.solus || [])[Number(el.getAttribute('data-sr-gen'))]; if (so) carteComplete(so.prep); }; });
+    if ($('sr-tout-creer')) $('sr-tout-creer').onclick = toutCreer;
+    if ($('sr-expert')) $('sr-expert').onclick = function () { setExpert(!expert()); rendre(); };
+    b.querySelectorAll('[data-sr-j]').forEach(function (el) { el.onclick = function () { var k = el.getAttribute('data-sr-j'); S.filtre = S.filtre === k ? null : k; rendre(); }; });
+    surlignerBande();
     if ($('sr-ia-stop')) $('sr-ia-stop').onclick = function () { if (S.ia.abort) S.ia.abort.abort(); };
   }
 
@@ -715,6 +837,7 @@
   function fermerDock() {
     var o = $('serie-overlay'); if (o) { o.classList.remove('sr-dock'); o.style.top = ''; }
     S.dock = null; S.avant = null;
+    if (window.TMSeries && TMSeries.surligner) TMSeries.surligner(null);
   }
   function ouvrirCarteSerie(id) {
     if (!window.TMSeries || !window.TMCartes) return;
@@ -776,20 +899,18 @@
       enDirect();
     }).catch(function (e) { console.warn(e); if (TMErgo.toast) TMErgo.toast('Préparation impossible : ' + (e && e.message || e)); });
   }
-  // Point 79 : carte complète = le générateur existant (payant), avec les besoins de la série.
+  // Point 106 (habillage 6) : « Carte complète » crée DIRECTEMENT les cartes (plus d'écran « Générateur de cartes ») :
+  // le planificateur part des besoins de la solution (badges, coût, couleur) et complète avec ce qui manque encore à la série.
   function carteComplete(p) {
-    if (!p) return;
-    var coul = { vert: 'verte', bleu: 'bleue', rouge: 'rouge' }[p.couleur] || '';
-    var besoin = 'Carte ' + (coul ? coul + ' ' : '') + 'pour la série ' + (S.dock ? S.dock.code : '') + (p.badges.length ? ', badge' + (p.badges.length > 1 ? 's ' : ' ') + p.badges.map(function (t) { return BADGE_FR[t] || t; }).join(' + ') : '') + ', coût ' + p.cout + ' M€ (prix cible), équilibrée au barème.';
-    if (!window.TMGenerator || !TMGenerator.open) return;
-    TMGenerator.open();
-    var th = $('gen-theme'); if (th) th.value = besoin;
-    var ty = $('gen-type'); if (ty) ty.value = { vert: 'green', bleu: 'blue', rouge: 'red' }[p.couleur] || (p.badges.indexOf('event') >= 0 ? 'red' : '');
-    var t1 = $('gen-tag1'), t2 = $('gen-tag2');
-    if (t1) t1.value = p.badges[0] || ''; if (t2) t2.value = p.badges[1] || '';
-    var mc = $('gen-maxcost'); if (mc) mc.value = String(p.cout + 2);
-    var gs = $('gen-serie'); if (gs && S.dock) { Array.prototype.forEach.call(gs.options, function (o) { if (String(o.value).toUpperCase() === String(S.dock.code).toUpperCase()) { gs.value = o.value; gs.dataset.choisi = o.value; } }); }
-    var more = $('gen-more'); if (more) more.open = true;
+    if (!p || !S.dock || !window.TMSerieGen) return;
+    var n = Math.min(10, p.n), specs = planifier(S.cartes, n, { badges: p.badges, cout: p.cout, couleur: p.couleur });
+    TMSerieGen.creer(S.dock.code, specs);
+  }
+  // Point 107 : toutes les cartes manquantes, en une fois.
+  function toutCreer() {
+    if (!S.dock || !window.TMSerieGen) return;
+    var n = nbManquantes(S.solus); if (!n) return;
+    TMSerieGen.creer(S.dock.code, planifier(S.cartes, n));
   }
   // Point 79 : « PRIX CIBLE » inscrit sur la carte dans l'éditeur (jamais dans l'export).
   function dessinerPrixCible(ctx) {
@@ -886,5 +1007,5 @@
     '.sr-chip.ko { border-color: #e5533d; background: rgba(229,83,61,0.12); } .sr-chip img { height: 30px; width: auto; max-width: 50px; background: #ccc; border-radius: 3px; } .sr-n { font-size: 11px; color: var(--muted); }';
   document.head.appendChild(css);
 
-  window.TMSerie = { ouvrir: ouvrir, ouvrirDansBande: ouvrirDansBande, fermerDock: fermerDock, dessinerPrixCible: dessinerPrixCible, preparer: preparer, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
+  window.TMSerie = { ouvrir: ouvrir, ouvrirDansBande: ouvrirDansBande, fermerDock: fermerDock, dessinerPrixCible: dessinerPrixCible, preparer: preparer, charger: charger, chargerCalques: function (l) { return charger(l); }, stats: stats, solutions: solutions, planifier: planifier, evaluerIds: evaluerIds, MIN_CARTES: MIN_CARTES, expert: expert, setExpert: setExpert, verdict: verdictTol, tolerance: tolerance, etat: function () { return S; }, choisirReference: function (k) { if (REFS[k]) { S.ref = k; if (ouverte()) rendre(); } } };
 })();

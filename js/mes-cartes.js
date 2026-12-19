@@ -161,6 +161,10 @@
         var rec = ancienne || { id: id, cree: maintenant() };
         rec.modifie = maintenant(); rec.json = json; rec.h = h; rec.images = images;
         rec.titre = t.title || ''; rec.modele = t.template || ''; rec.serie = num.serie || ''; rec.num = typeof num.num === 'number' ? num.num : null;
+        // Point 83 (habillage 6) : la carte est rattachée à la FICHE de sa série (identifiant), plus seulement à sa lettre :
+        // une ancienne carte de même lettre (fiche supprimée puis recréée) ne se mélange plus à la bande d'une nouvelle série.
+        var sc = serieCourante();
+        if (sc && codeDe(sc.code) === codeDe(rec.serie)) rec.serieId = sc.id; else if (!rec.serie) delete rec.serieId;
         rec.vignette = vignette();
         rec.p = pastilles(h, ancienne);
         // Point 44 ter (habillage 4) : icônes encore à confirmer (signal sur la vignette de la bande et de « Mes cartes »).
@@ -264,9 +268,23 @@
   }
 
   // ---------- D5 : dupliquer pour la carte suivante ----------
+  // Point 92 (habillage 6) : la copie va en BOUT de série : numéro = plus grand numéro de la série + 1 (jamais le numéro
+  // de la carte d'origine + 1, qui pouvait déjà exister).
+  function dernierNumero(code, serieId) {
+    return tout('cartes').then(function (l) {
+      var m = 0;
+      l.forEach(function (c) {
+        if (typeof c.num !== 'number' || codeDe(c.serie) !== codeDe(code)) return;
+        if (serieId && c.serieId && c.serieId !== serieId) return;
+        if (c.num > m) m = c.num;
+      });
+      return m;
+    });
+  }
   function dupliquerCourante() {
     var cal = calquesCourants(); if (!cal) return Promise.resolve();
-    return enregistrer(true).then(function () {
+    var num0 = window.TMNum ? TMNum.etat() : {}, sc0 = serieCourante(), dernier = 0;
+    return enregistrer(true).then(function () { return dernierNumero(num0.serie || '', sc0 && sc0.id); }).then(function (m) { dernier = m; }).then(function () {
       var num = window.TMNum ? TMNum.etat() : {}, tete = cal[0] || {};
       var garde = cal.filter(function (l, i) { return i === 0 || !estImage(l); });
       resetProject(false);
@@ -277,7 +295,7 @@
         if (t.titleId && aLayers[t.titleId]) aLayers[t.titleId].data = (n && n('card_name')[0]) || 'NOM DE LA CARTE';
         if (t.flavorId && aLayers[t.flavorId]) aLayers[t.flavorId].data = (n && n('flavor')[0]) || 'Texte d’ambiance !';
       } catch (e) { console.warn(e); }
-      if (window.TMNum && typeof num.num === 'number') { TMNum.depuisSauvegarde({ serie: tete.serie || num.serie, num: num.num + 1 }); if (TMNum.reserve) TMNum.reserve(); }
+      if (window.TMNum && typeof num.num === 'number') { TMNum.depuisSauvegarde({ serie: tete.serie || num.serie, num: Math.max(dernier, num.num) + 1 }); if (TMNum.reserve) TMNum.reserve(); }
       drawProject(); if (typeof saveToHistory === 'function') saveToHistory();
       toast('Carte suivante prête' + (window.TMNum && TMNum.caseTexte() ? ' (' + TMNum.caseTexte() + ')' : '') + ' : même mise en page, titre, ambiance et illustration à refaire.');
     });
@@ -285,15 +303,29 @@
 
   // ---------- Fiches « Série » (D6) ----------
   function codeDe(s) { return String(s || '').toUpperCase(); }
-  function serieDeCarte(rec, series) { var c = codeDe(rec.serie); if (!c) return null; for (var i = 0; i < series.length; i++) if (codeDe(series[i].code) === c) return series[i]; return null; }
+  // Point 83 (habillage 6) : une carte rattachée à une fiche (serieId) n'appartient qu'à elle ; une ancienne carte sans
+  // serieId appartient à la fiche de même lettre (la série active d'abord, si deux fiches ont la même lettre).
+  var LS_ACTIVE = 'tm_serie_active';
+  function serieDeCarte(rec, series) {
+    var c = codeDe(rec.serie); if (!c) return null;
+    var i;
+    if (rec.serieId) { for (i = 0; i < series.length; i++) if (series[i].id === rec.serieId) return codeDe(series[i].code) === c ? series[i] : null; return null; }
+    return ficheDeCode(series, c);
+  }
+  function ficheDeCode(series, code) {
+    var c = codeDe(code); if (!c) return null;
+    var act = lsGet(LS_ACTIVE), i, prem = null;
+    for (i = 0; i < series.length; i++) if (codeDe(series[i].code) === c) { if (series[i].id === act) return series[i]; if (!prem) prem = series[i]; }
+    return prem;
+  }
+  function activerSerie(id) { lsSet(LS_ACTIVE, id || null); }
   var _seriesCache = [];
   function chargerSeries() { return tout('series').then(function (l) { _seriesCache = l; return l; }); }
   // Série de la carte en cours (fiche), ou null.
   function serieCourante() {
     var s = window.TMNum ? codeDe(TMNum.etat().serie) : '';
     if (!s) return null;
-    for (var i = 0; i < _seriesCache.length; i++) if (codeDe(_seriesCache[i].code) === s) return _seriesCache[i];
-    return null;
+    return ficheDeCode(_seriesCache, s);
   }
   // Carte faite par l'import ou le générateur : elle compte tout de suite comme commencée.
   function commencee() { if (!existe) depart = 'commencee'; planifier(); }
@@ -465,6 +497,32 @@
       }).then(rendre);
     });
   }
+  // Point 92 (habillage 6) : supprimer UNE carte (bande de la série, rubrique Fichier) : fiche retirée de « Mes cartes »,
+  // AUCUNE renumérotation (le trou reste). Les fichiers déjà exportés ne sont pas touchés.
+  function effacerCarte(id) {
+    return effacer('cartes', id).then(function () {
+      if (id === courant) { existe = false; depart = null; dernier = null; }
+      return nettoyerImages();
+    }).then(function () { notifier(); if (ouverte()) rendre(); });
+  }
+  // Point 92 : « Renuméroter la série » (à la demande) : 1, 2, 3… dans l'ordre actuel des numéros (puis de création).
+  // Le numéro est réécrit dans la fiche et dans la tête de la carte gardée ({ _jz, v, serie, num }) ; rien d'autre ne change.
+  function renumeroter(ids) {
+    return Promise.all(ids.map(function (id) { return lire('cartes', id); })).then(function (recs) {
+      var n = 0, changees = 0;
+      return recs.reduce(function (p, r) {
+        return p.then(function () {
+          if (!r) return;
+          n++;
+          if (r.num === n) return;
+          r.num = n; changees++;
+          if (r.json) { try { var cal = JSON.parse(r.json); if (cal[0] && cal[0]._jz) { cal[0].num = n; r.json = JSON.stringify(cal); } } catch (e) { console.warn('[TM]', e); } }
+          if (r.contenu && r.contenu.couches && r.contenu.couches[0] && r.contenu.couches[0]._jz) r.contenu.couches[0].num = n;
+          return ecrire('cartes', r);
+        });
+      }, Promise.resolve()).then(function () { notifier(); return changees; });
+    });
+  }
   // Images qui ne servent plus à aucune carte : retirées de la base.
   function nettoyerImages() {
     return tout('cartes').then(function (cartes) {
@@ -598,5 +656,7 @@
     // La prochaine carte construite (nouvelle()) reprend cette fiche au lieu d'en créer une.
     preparer: function (id) { ouverture = id; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
-    serieDeCarte: serieDeCarte, pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
+    serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, renumeroter: renumeroter, dernierNumero: dernierNumero,
+    ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); },
+    pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

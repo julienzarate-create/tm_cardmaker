@@ -1,0 +1,303 @@
+// Points 106 à 112 (habillage 6, 19 décembre) : cartes de série créées EN ARRIÈRE-PLAN, sans confirmation (point 110).
+//   - « Générer une carte aléatoire » (bande de la série, point 111) : une carte qui comble ce qui manque à la série ;
+//   - « Carte complète » et « Créer toutes les cartes manquantes » (analyse de la série, points 106 et 107) ;
+//   - générateur de série (point 109) : « crée-moi 30 cartes » aux proportions des cartes officielles (badges, nombre de
+//     badges, prérequis, PV, coût, couleur), thème facultatif ; bouton ORANGE avec le prix, illustrations TOUJOURS comprises
+//     (point 112).
+// Le planificateur (TMSerie.planifier, js/analyse-serie.js) choisit pour chaque carte ce qui manque le plus ; Claude invente la
+// carte avec ces contraintes (TMGenerator.genererFiche), OpenAI dessine l'illustration (modèle de la carte, style « charte
+// officielle »). La carte est rangée « à ouvrir » à la fin de la bande (dernier numéro + 1), puis ouverte toute seule quand
+// l'éditeur est libre (js/series.js). Elle garde la liste de ce qui ne doit pas bouger (champ « protege » de Mes cartes) :
+// bandeau « À ne pas toucher » au-dessus des Calques et alerte forte, non bloquante, si on le change (point 108).
+// Personnes réelles : nom et effets possibles, illustration jamais ressemblante ; jamais de personnage protégé (règle du site).
+// Fichier fermé : n'expose que TMSerieGen.
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function C() { return window.TMCartes; }
+  function majus(s) { return String(s || '').toUpperCase(); }
+  var PARALLELE = 3, MAX_N = 60;
+  var BADGE_FR = { building: 'Construction', space: 'Espace', science: 'Science', power: 'Énergie', earth: 'Terre', jovian: 'Jovien', venus: 'Vénus',
+    plant: 'Plante', microbe: 'Microbe', animal: 'Animal', city: 'Cité', event: 'Événement', wild: 'Joker', moon: 'Lune', mars: 'Mars' };
+  var COUL_FR = { vert: 'verte', bleu: 'bleue', rouge: 'rouge' };
+
+  // ---------- File d'attente ----------
+  var F = { jobs: [], enCours: 0, total: 0, faites: 0, erreurs: [], code: '', abort: null, sauve: Promise.resolve(), sansImage: false };
+  function etat() {
+    var reste = F.jobs.length + F.enCours;
+    return { total: reste ? F.total : 0, enCours: F.enCours + F.jobs.length, code: F.code,
+      texte: reste ? 'Génération : ' + F.faites + ' / ' + F.total + ' carte' + (F.total > 1 ? 's' : '') + '…' : '' };
+  }
+  function prixUnite() { return window.TMCost ? TMCost.moyenne('generateur') + TMCost.moyenne('images') : 0; }
+  function prixHtml(n) { return window.TMCost ? TMCost.indice('autre', n || 1, prixUnite()) : ''; }
+  function maj() { if (window.TMSeries && TMSeries.majBande) TMSeries.majBande(); }
+  function toast2(t) { if (typeof toast === 'function') toast(t); else if (window.TMErgo && TMErgo.toast) TMErgo.toast(t); }
+
+  function clesOk() {
+    var sh = window.TMImport && TMImport.shared;
+    if (!sh || !lsGet(sh.lsKey)) { TMDialogue.alerte('Ajoute d’abord ta clé API Anthropic (⚙️ Paramètres → Clés API) : c’est Claude qui invente les cartes.'); return false; }
+    return true;
+  }
+  function ficheDe(code) {
+    return C().series().then(function (l) { return C().ficheDeCode(l, code) || { code: code, nom: code }; });
+  }
+  // Contraintes données à Claude pour une carte planifiée.
+  function contraintes(spec, fiche, theme) {
+    var b = spec.badges || [], o = { type: spec.type || '', theme: theme || fiche.theme || '', besoins: [] };
+    if (!b.length) { o.tag1 = 'none'; o.tag2 = 'none'; }
+    else if (b.length === 1) { o.tag1 = b[0]; o.tag2 = 'none'; }
+    else if (b.length === 2) { o.tag1 = b[0]; o.tag2 = b[1]; }
+    else o.besoins.push('Badges imposés, exactement : ' + b.map(function (t) { return BADGE_FR[t] + ' (' + t + ')'; }).join(', ') + ', et aucun autre');
+    o.besoins.push('Coût affiché visé : ' + spec.cout + ' M€ (entre ' + Math.max(0, spec.cout - 3) + ' et ' + (spec.cout + 3) + ' M€) : ajuste la puissance des effets pour que le barème donne ce coût');
+    o.besoins.push(spec.req ? 'Prérequis OBLIGATOIRE, de type « ' + spec.reqNom + ' »' : 'Pas de prérequis');
+    o.besoins.push(spec.pv ? 'La carte donne des PV' : 'La carte ne donne pas de PV');
+    if (spec.prod) o.besoins.push('La carte augmente au moins une production');
+    o.besoins.push('Cette carte est créée pour équilibrer la série « ' + (fiche.nom || fiche.code) + ' » : la couleur, les badges, le coût, le prérequis et les PV ci-dessus sont imposés. Tout le reste (thème, titre, effets précis, texte d’ambiance, illustration) est libre et doit être original et varié.');
+    return o;
+  }
+  function ajouter(fiche, specs, theme) {
+    if (!specs || !specs.length) return;
+    if (F.code && majus(F.code) !== majus(fiche.code) && (F.jobs.length || F.enCours)) { TMDialogue.alerte('Une génération est déjà en cours pour la série ' + F.code + ' : attends qu’elle finisse (ou « Arrêter »).'); return; }
+    if (!F.jobs.length && !F.enCours) { F.total = 0; F.faites = 0; F.erreurs = []; F.abort = new AbortController(); }
+    F.code = fiche.code;
+    specs.slice(0, MAX_N).forEach(function (s) { F.jobs.push({ fiche: fiche, spec: s, theme: theme || '' }); F.total++; });
+    F.sansImage = !(window.TMAssist && TMAssist.hasImageKey && TMAssist.hasImageKey());
+    if (F.sansImage) toast2('Pas de clé OpenAI : les cartes seront créées sans illustration (ajoute la clé dans ⚙️ Paramètres → Clés API).');
+    toast2(specs.length + ' carte' + (specs.length > 1 ? 's' : '') + ' en cours de création pour la série ' + fiche.code + ', en arrière-plan : tu peux continuer à travailler.');
+    pomper(); maj();
+  }
+  function pomper() {
+    while (F.enCours < PARALLELE && F.jobs.length) lancer(F.jobs.shift());
+    if (!F.enCours && !F.jobs.length) fin();
+  }
+  function fin() {
+    if (!F.total) return;
+    var ok = F.faites - F.erreurs.length;
+    if (F.erreurs.length) TMDialogue.alerte(ok + ' carte' + (ok > 1 ? 's' : '') + ' créée' + (ok > 1 ? 's' : '') + ', ' + F.erreurs.length + ' en échec :\n• ' + F.erreurs.slice(0, 6).join('\n• '));
+    else toast2(ok + ' carte' + (ok > 1 ? 's' : '') + ' créée' + (ok > 1 ? 's' : '') + ' dans la série ' + F.code + ' : elles s’ouvrent toutes seules dans la bande.');
+    F.total = 0; F.faites = 0; F.erreurs = [];
+    maj();
+  }
+  function lancer(job) {
+    F.enCours++;
+    var signal = F.abort ? F.abort.signal : undefined, item = null;
+    window.TMGenerator.genererFiche(contraintes(job.spec, job.fiche, job.theme), signal).then(function (r) {
+      item = r.item;
+      return F.sansImage ? null : dessiner(item, signal).catch(function (e) { if (e && e.name === 'AbortError') throw e; console.warn('[TM] illustration', e); return null; });
+    }).then(function (image) {
+      return ranger(job, item, image);
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') return;
+      F.erreurs.push((e && e.message) || String(e));
+    }).then(function () { F.enCours--; F.faites++; maj(); pomper(); });
+  }
+  // Illustration OpenAI : idée de Claude (artPrompt), style « charte officielle », cadrage du modèle de la carte.
+  function dessiner(item, signal) {
+    var A = window.TMAssist && TMAssist.img; if (!A || !item || !item.fiche) return Promise.resolve(null);
+    if (signal && signal.aborted) return Promise.reject(Object.assign(new Error('arrêt'), { name: 'AbortError' }));
+    var key = lsGet('tm_openai_key');   // même clé que l'onglet Écriture (js/aide-ecriture.js, LS_OAI)
+    if (!key) return Promise.resolve(null);
+    var tpl = window.TMImport && TMImport.templateKey ? TMImport.templateKey(item.fiche) : '';
+    var style = A.STYLES && A.STYLES[0] ? A.styleText(A.STYLES[0][2]) : '';
+    var idee = item.fiche.artPrompt || ((item.fiche.title && item.fiche.title.fr) || 'science-fiction scene on Mars');
+    var prompt = idee + '. Art style: ' + style + '. ' + (A.artRules ? A.artRules(tpl) : A.ART_RULES) +
+      ' Never draw the face or the likeness of a real person, never a protected character: anonymous figures, symbolic scenes or objects only.';
+    return A.drawOne(key, prompt, A.artSize ? A.artSize(tpl) : undefined);
+  }
+  // Rangée à la fin de la bande (dernier numéro + 1), « à ouvrir ». Les enregistrements passent un par un (numéros uniques).
+  function ranger(job, item, image) {
+    var fiche = job.fiche, spec = job.spec;
+    F.sauve = F.sauve.then(function () {
+      return C().dernierNumero(fiche.code, fiche.id).then(function (m) {
+        var num = m + 1, titre = (item.fiche.title && (item.fiche.title.short || item.fiche.title.fr)) || 'Carte générée';
+        if (window.TMNum && TMNum.auMoins) TMNum.auMoins(fiche.code, num);
+        return C().ajouterAttente({ attente: true, contenu: { genre: 'genere', item: item, image: image || null }, serie: fiche.code, serieId: fiche.id || undefined, num: num,
+          titre: titre, genere: true, protege: { badges: (spec.badges || []).slice(), cout: spec.cout, pv: !!spec.pv, req: spec.req || '', couleur: spec.couleur, prod: !!spec.prod, plan: true } });
+      }).then(function () {
+        if (F.ouvrirApres && (F.ouvrirApres === fiche.id || F.ouvrirApres === fiche.code)) { F.ouvrirApres = null; if (window.TMSeries && TMSeries.ouvrirBande) TMSeries.ouvrirBande(fiche); }
+      });
+    }).catch(function (e) { F.erreurs.push((e && e.message) || String(e)); });
+    return F.sauve;
+  }
+  function arreter() {
+    if (F.abort) F.abort.abort();
+    var n = F.jobs.length; F.jobs = []; F.total -= n;
+    toast2('Génération arrêtée' + (F.enCours ? ' (les cartes déjà commencées s’arrêtent aussi)' : '') + '.');
+    maj();
+  }
+
+  // ---------- Entrées ----------
+  function idsSerie(code) { return window.TMSeries ? TMSeries.cartesDeLaSerie(code) : Promise.resolve([]); }
+  // Point 111 : une carte qui comble ce qui manque à la série.
+  function genererUne(fiche) {
+    if (!fiche || !clesOk()) return;
+    return idsSerie(fiche.code).then(function (l) {
+      return TMSerie.evaluerIds(l.filter(function (c) { return !c.attente; }).map(function (c) { return c.id; })).then(function (ev) {
+        // Les cartes encore « à ouvrir » générées comptent avec leur plan (sinon la carte suivante viserait le même manque).
+        l.filter(function (c) { return c.attente && c.protege; }).forEach(function (c) { ev.push(depuisPlan(c.protege)); });
+        F.jobs.concat([]).forEach(function (j) { if (majus(j.fiche.code) === majus(fiche.code)) ev.push(depuisPlan(j.spec)); });
+        ajouter(fiche, TMSerie.planifier(ev, 1));
+      });
+    }).catch(function (e) { TMDialogue.alerte('Génération impossible : ' + ((e && e.message) || e)); });
+  }
+  function depuisPlan(p) { return { kind: { vert: 'automated', bleu: 'active', rouge: 'event' }[p.couleur] || 'automated', tags: (p.badges || []).slice(), cout: p.cout, req: p.req ? 'parametre' : '', pvK: p.pv ? '1' : '', f: { production: !!p.prod } }; }
+  // Points 106 et 107 : cartes demandées par l'analyse (déjà planifiées).
+  function creer(code, specs) {
+    if (!clesOk()) return;
+    return ficheDe(code).then(function (fiche) { ajouter(fiche, specs); });
+  }
+  // Point 109 : N cartes pour la série (en plus de celles qui existent), aux proportions officielles.
+  function genererSerie(fiche, n, theme) {
+    if (!fiche || !(n >= 1) || !clesOk()) return Promise.resolve();
+    n = Math.min(MAX_N, Math.round(n));
+    if (theme !== undefined) { fiche.theme = String(theme || '').trim(); if (fiche.id) C().ecrireSerie(fiche).catch(function (e) { console.warn('[TM]', e); }); }
+    return idsSerie(fiche.code).then(function (l) {
+      return TMSerie.evaluerIds(l.filter(function (c) { return !c.attente; }).map(function (c) { return c.id; }));
+    }).then(function (ev) { ajouter(fiche, TMSerie.planifier(ev, n), fiche.theme || ''); });
+  }
+
+  // ---------- Formulaire « Générer des cartes pour la série » (fenêtre de série et menu Fichier) ----------
+  function formulaireHtml() {
+    return '<div class="sg-form"><h4>Générateur de cartes de la série</h4>' +
+      '<p class="lot-aide">Le site crée toutes les cartes d’un coup, en arrière-plan, sans rien te demander : ensemble, elles suivent les proportions des cartes officielles (couleurs, badges, nombre de badges, prérequis, PV, coût). Illustrations comprises. Tu les retouches ensuite une par une.</p>' +
+      '<label class="sg-l">Nombre de cartes <input type="number" id="sg-n" min="1" max="' + MAX_N + '" value="30" style="width:80px"></label>' +
+      '<label class="sg-l">Thème (facultatif) <textarea id="sg-theme" rows="2" placeholder="Ex. : personnages politiques français ; chaque carte = un personnage avec un effet qui lui ressemble"></textarea></label>' +
+      '<p class="lot-aide">Personnes réelles : leur nom et des effets inspirés de leur rôle sont possibles ; l’illustration ne reproduit jamais un visage. Jamais de personnage de film, de BD ou de jeu protégé.</p>' +
+      '<div class="lot-boutons"><button type="button" class="btn tm-paye" id="sg-go">Générer <span id="sg-n2">30</span> cartes<span id="sg-prix">' + prixHtml(30) + '</span></button></div></div>';
+  }
+  function brancherFormulaire(corps, fiche, fermer) {
+    var n = corps.querySelector('#sg-n'), go = corps.querySelector('#sg-go'), th = corps.querySelector('#sg-theme');
+    if (!n || !go) return;
+    if (th && fiche && fiche.theme) th.value = fiche.theme;
+    function majPrix() { var v = Math.max(1, Math.min(MAX_N, parseInt(n.value, 10) || 1)); corps.querySelector('#sg-n2').textContent = v; corps.querySelector('#sg-prix').innerHTML = prixHtml(v); }
+    n.oninput = majPrix; majPrix();
+    go.onclick = function () {
+      var v = Math.max(1, Math.min(MAX_N, parseInt(n.value, 10) || 0)); if (!v) return;
+      if (!clesOk()) return;
+      if (fermer) fermer();
+      // Série qui a déjà des cartes : sa bande s'ouvre tout de suite ; série vide : elle s'ouvre à la première carte créée.
+      idsSerie(fiche.code).then(function (l) {
+        if (l.length && window.TMSeries && TMSeries.ouvrirBande && fiche.id) TMSeries.ouvrirBande(fiche);
+        else F.ouvrirApres = fiche.id || fiche.code;
+      });
+      genererSerie(fiche, v, th ? th.value : '');
+    };
+  }
+  function ouvrir(fiche) {
+    if (!fiche) { TMDialogue.alerte('Ouvre d’abord une carte de la série.'); return; }
+    var o = document.createElement('div'); o.className = 'overlay tm-dialogue';
+    o.innerHTML = '<div class="modal" style="width:min(560px,94vw)"><h3>Générer des cartes pour la série « ' + esc(fiche.nom || fiche.code) + ' »</h3><div class="sg-corps">' + formulaireHtml() + '</div>' +
+      '<div class="mact"><button type="button" class="btn btn-g" id="sg-fermer">Fermer</button></div></div>';
+    document.body.appendChild(o);
+    function fermer() { o.remove(); }
+    o.querySelector('#sg-fermer').onclick = fermer;
+    o.addEventListener('click', function (e) { if (e.target === o) fermer(); });
+    brancherFormulaire(o, fiche, fermer);
+  }
+
+  // ---------- Construction d'une carte générée (appelée par TMSeries.construire) ----------
+  function construireCarte(rec) {
+    var c = rec.contenu || {}, item = c.item;
+    if (!item || !window.TMGenerator || !TMGenerator.construire) return Promise.reject(new Error('carte générée illisible'));
+    return TMGenerator.construire(item, null, false, { sansImage: true, silence: true, sansEnregistrer: true }).then(function () {
+      return c.image ? poserImage(c.image, item) : null;
+    }).then(function () { return poserIcones(rec); }).then(function () {
+      // Ce qui ne doit pas bouger = ce que la carte porte vraiment une fois construite.
+      var p = instantane(); if (p) { p.plan = rec.protege || {}; p.quand = Date.now(); return C().marquer({ protege: p, genere: true }); }
+    });
+  }
+  function poserImage(url, item) {
+    return new Promise(function (ok) {
+      var im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        try {
+          var cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0);
+          var id = TMImport.placeArt(cv, TMErgo.templateName(), 'illustration générée', 'entiere');
+          if (id && aLayers[id]) aLayers[id]._artPrompt = (item.fiche && item.fiche.artPrompt) || '';
+          drawProject(); saveToHistory();
+        } catch (e) { console.warn('[TM]', e); }
+        ok();
+      };
+      im.onerror = function () { ok(); };
+      im.src = url;
+    });
+  }
+  function poserIcones(rec) {
+    return C().series().then(function (l) {
+      var f = l.filter(function (s) { return s.id === rec.serieId; })[0] || C().ficheDeCode(l, rec.serie);
+      var cles = C().iconesDe(f); if (!cles.length) return;
+      var pose = false;
+      cles.forEach(function (cle) {
+        var p = cle.split('/'), deja = false;
+        for (var k in aLayers) { var x = aLayers[k]; if (x && x.type === 'block' && blockList[x.iNum] && blockList[x.iNum].src === p[1]) deja = true; }
+        if (!deja && p[0] === 'icons_extensions' && TMErgo.extPoser && TMErgo.extPoser(p[1])) pose = true;
+      });
+      if (pose) { drawProject(); saveToHistory(); }
+    });
+  }
+
+  // ---------- Point 108 : « À ne pas toucher » ----------
+  function instantane() {
+    if (!window.TMErgo || !TMErgo.balanceInput) return null;
+    try {
+      var r = TMErgo.balanceInput().r || {}, it = r.items || [];
+      return { badges: (r.tags || []).slice().sort(), cout: typeof r.cost === 'number' ? r.cost : null, couleur: r.kind || '', req: !!r.requirement,
+        pv: it.some(function (x) { return x.key === 'vp' && Number(x.qty); }) || !!r.vpPerRes || !!(r.scaling && r.scaling.vp),
+        prod: it.filter(function (x) { return /^prod_/.test(x.key) && Number(x.qty) > 0; }).map(function (x) { return x.key; }).sort() };
+    } catch (e) { console.warn('[TM]', e); return null; }
+  }
+  var ELEMENTS = [['badges', 'Badges'], ['cout', 'Coût'], ['pv', 'PV'], ['prod', 'Production'], ['req', 'Prérequis'], ['couleur', 'Couleur']];
+  var KIND_FR = { automated: 'verte', active: 'bleue', event: 'rouge' };
+  var P = { id: null, prot: null, alerte: {}, relire: false };
+  function lireProt(id) {
+    return C().lire(id).then(function (r) { if (P.id !== id) return; var p = r && !r.attente && r.protege; P.prot = p && typeof p.plan === 'object' ? p : null; bandeau(); }).catch(function (e) { console.warn('[TM]', e); });
+  }
+  function bandeau() {
+    var b = $('protege-bandeau'); if (!b) return;
+    if (!P.prot) { b.classList.add('cache'); b.innerHTML = ''; return; }
+    b.innerHTML = '<b class="pb-t">À ne pas toucher</b>' + ELEMENTS.filter(function (e) { return e[0] !== 'prod' || (P.prot.prod && P.prot.prod.length); })
+      .map(function (e) { return '<span class="pb-p">' + e[1] + '</span>'; }).join('');
+    b.classList.remove('cache');
+  }
+  function egal(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function verifier() {
+    var C0 = C(); if (!C0) return;
+    var id = C0.courante(), s = $('start-screen');
+    if (s && s.style.display !== 'none') id = null;
+    if (window.TMSeries && TMSeries.enLot && TMSeries.enLot()) return;
+    if (id !== P.id) {
+      P.id = id; P.prot = null; P.alerte = {}; P.relire = false; bandeau();
+      if (id) lireProt(id);
+      return;
+    }
+    if (P.relire && id) { P.relire = false; lireProt(id); }
+    if (!P.prot || document.querySelector('.tm-dialogue')) return;
+    var n = instantane(); if (!n) return;
+    // Les premières secondes, le site finit de régler la carte (coût automatique…) : on reprend ses valeurs sans alerte.
+    if (P.prot.quand && Date.now() - P.prot.quand < 8000) { ELEMENTS.forEach(function (e) { P.prot[e[0]] = n[e[0]]; }); return; }
+    var change = ELEMENTS.filter(function (e) { return !egal(n[e[0]], P.prot[e[0]]); }).map(function (e) { return e[0]; });
+    var nouveaux = change.filter(function (k) { return !P.alerte[k]; });
+    Object.keys(P.alerte).forEach(function (k) { if (change.indexOf(k) < 0) delete P.alerte[k]; });
+    if (!nouveaux.length) return;
+    nouveaux.forEach(function (k) { P.alerte[k] = 1; });
+    var noms = nouveaux.map(function (k) { return ELEMENTS.filter(function (e) { return e[0] === k; })[0][1]; });
+    TMDialogue.alerte('Attention : cette carte a été créée parce qu’il manquait ' + besoin(P.prot) + ' à la série.\n\n' +
+      'Tu viens de changer : ' + noms.join(', ') + '. La carte ne répond plus à ce besoin : la série ne sera pas parfaite.\n\nTu peux quand même le faire (Ctrl+Z pour revenir en arrière).');
+  }
+  function besoin(p) {
+    var l = [];
+    if (p.badges && p.badges.length) l.push((p.badges.length > 1 ? 'les badges ' : 'le badge ') + p.badges.map(function (t) { return BADGE_FR[t] || t; }).join(' + '));
+    else l.push('une carte sans badge');
+    if (p.couleur) l.push('une carte ' + (KIND_FR[p.couleur] || COUL_FR[p.couleur] || p.couleur));
+    if (typeof p.cout === 'number') l.push('un coût de ' + p.cout + ' M€');
+    if (p.req) l.push('un prérequis');
+    if (p.pv) l.push('des PV');
+    return l.join(', ');
+  }
+  setInterval(verifier, 1200);
+  document.addEventListener('tm-mes-cartes', function () { P.relire = true; });
+
+  window.TMSerieGen = { etat: etat, prixHtml: prixHtml, genererUne: genererUne, genererSerie: genererSerie, creer: creer, arreter: arreter, ouvrir: ouvrir,
+    formulaireHtml: formulaireHtml, brancherFormulaire: brancherFormulaire, construireCarte: construireCarte, instantane: instantane, contraintes: contraintes };
+})();

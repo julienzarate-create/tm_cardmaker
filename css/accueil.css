@@ -178,3 +178,68 @@ body .mc-reperes { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
 body .mc-rep { font-size: 10.5px; padding: 1px 6px; border-radius: 8px; background: #ffffff14; }
 body .mc-rep.ok { background: #2f7d3a; color: #fff; } body .mc-rep.gen { background: #4a3a8a; color: #fff; } body .mc-rep.att { background: #b4561a; color: #fff; }
 @media (max-width: 760px) { body .lot-choix { grid-template-columns: 1fr; } }
+
+/* ===== Habillage 6 (points 81 à 113) ===== */
+/* 84 : voile d'attente sur la carte (logo qui tourne) tant que la 1re carte lue n'est pas construite. */
+body #canvas-stage { position: relative; }
+body #serie-voile { position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-start; justify-content: center; padding-top: 160px;
+  background: #14100cd9; backdrop-filter: blur(2px); }
+body #serie-voile.cache { display: none; }
+body #serie-voile .sv-boite { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #F3E9D2; font: 600 15px Barlow, sans-serif; text-align: center; max-width: 320px; }
+body #serie-voile .as-spin { width: 46px; height: 46px; border-width: 4px; margin: 0; border-color: #e8b43c33; border-top-color: #e8b43c; }
+/* 96 : cartes lues en cours d'ouverture : petit logo qui tourne au lieu de « à ouvrir ». */
+body .lb-v .lb-img { position: relative; }
+body .lb-v .lb-img > .as-spin { position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -8px; width: 12px; height: 12px; }
+/* 103 : cartes choisies depuis l'analyse. */
+body .lb-v.sr-choisie { box-shadow: 0 0 0 3px #ffd23c, 0 0 12px #ffd23c99; background: #ffd23c2e; }
+/* 113 : trous dans les numéros. */
+body .sb-trou { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #e8621a; color: #fff; font: 700 12px Barlow, sans-serif; }
+/* 111 : génération en cours. */
+body .sb-gen-etat { display: inline-flex; align-items: center; gap: 6px; color: #F3E9D2; font: 600 12px Barlow, sans-serif; }
+/* 89 et 98 : liste des séries (clic = ouvrir la bande ; « Supprimer » rouge). */
+body .lot-ligne-l { display: flex; align-items: stretch; gap: 6px; margin-bottom: 6px; }
+body .lot-ligne-l > .lot-ligne { flex: 1; margin: 0; }
+body .lot-ligne-l > .lot-suppr { flex: 0 0 auto; }
+/* 87 : « Appliquer à toutes les cartes de la série » sous les icônes d'extension. */
+body #ext-serie-ligne { padding: 4px 0 6px; }
+body #ext-serie-ligne .sb-item { font-weight: 700; color: #ffd23c; }
+/* 95 : bouton « Auto » du zoom. */
+body .zoom-sidebar-bar .zoom-auto, body .zoom-auto { padding: 1px 7px; border-radius: 5px; border: 1px solid #0008; background: #ffffff14; color: #E9E4DA; font: 700 11px Barlow, sans-serif; cursor: pointer; }
+body .zoom-sidebar-bar .zoom-auto.on, body .zoom-auto.on { background: #3c9a4a; color: #fff; border-color: #1d5a27; box-shadow: 0 0 0 1px #7fdc84 inset; }
+/* 89 : TOUS les boutons de suppression / oubli en rouge (fenêtres, Mes cartes, Atelier, calques…). */
+body .modal .btn.tm-danger, body .btn.tm-danger, body .sb-b.tm-danger, body #imp-key-forget, body #atl-zdel, body #vp-remove,
+body [data-gal-del], body [data-lh-del], body [data-man-del], body .aj-suppr {
+  background: var(--tm-danger-bg); color: #fff; border: 0; box-shadow: var(--tm-btn-sh);
+}
+body .modal .btn.tm-danger:hover, body .btn.tm-danger:hover, body .sb-b.tm-danger:hover, body #imp-key-forget:hover, body #atl-zdel:hover, body #vp-remove:hover,
+body [data-gal-del]:hover, body [data-lh-del]:hover, body [data-man-del]:hover, body .aj-suppr:hover { background: var(--tm-danger-bg); filter: brightness(1.12); color: #fff; }
+body .layer-del, body .mc-suppr { color: #ff6a4d; }
+body .layer-del:hover { color: #fff; background: var(--tm-danger-bg); }
+body a.tm-danger-txt, body .sb-item.tm-danger-txt { color: #ff6a4d; }
+/* 108 : bandeau « À ne pas toucher » des cartes générées (au-dessus de « Calques »). */
+body #protege-bandeau { margin: 0 0 8px; padding: 7px 9px; border-radius: 6px; background: #4a1608; border: 2px solid #e8621a; color: #fff; font: 600 12px Barlow, sans-serif; }
+body #protege-bandeau.cache { display: none; }
+body #protege-bandeau b.pb-t { display: block; font-size: 14px; letter-spacing: .3px; color: #ffd23c; margin-bottom: 4px; }
+body #protege-bandeau .pb-p { display: inline-block; margin: 2px 3px 0 0; padding: 1px 7px; border-radius: 10px; background: #e8621a; color: #fff; font-weight: 700; font-size: 11.5px; }
+/* 99 à 105 : analyse simplifiée (jauges trop / pas assez). */
+body .sr-jauges { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 10px; }
+body .sr-j { display: grid; grid-template-columns: 150px 1fr 112px; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 5px; cursor: pointer; font: 500 12.5px Barlow, sans-serif; }
+body .sr-j:hover { background: #ffffff12; }
+body .sr-j.sr-j-on { background: #ffd23c26; box-shadow: inset 0 0 0 1px #ffd23c88; }
+body .sr-j-barre { position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #c0392b 0, #e8621a 22%, #3c9a4a 40%, #3c9a4a 60%, #e8621a 78%, #c0392b 100%); opacity: .85; }
+body .sr-j-ref { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #fff; }
+body .sr-j-pt { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 3px solid #1b1b1b; }
+body .sr-j-txt { font-weight: 700; text-align: right; white-space: nowrap; }
+body .sr-j-txt.ok { color: #6fd27c; } body .sr-j-txt.trop { color: #ff8a5c; } body .sr-j-txt.peu { color: #7fc4ff; }
+body .sr-carte-lien { color: #ffd23c; text-decoration: underline; cursor: pointer; font-weight: 700; }
+body .sr-tout-creer { margin-top: 10px; }
+/* Habillage 6 : mêmes règles, plus fortes que les boutons de la bande (#serie-bandeau .sb-b) et de la barre (#harmo-bar button). */
+body #serie-bandeau .sb-b.tm-danger { background: var(--tm-danger-bg); color: #fff; }
+body #serie-bandeau .sb-b.tm-danger:hover { background: var(--tm-danger-bg); filter: brightness(1.12); }
+body #serie-bandeau .sb-b.tm-paye { background: var(--tm-data-bg); color: #2A1000; font-weight: 700; padding: 4px 12px 11px; position: relative; }
+body #serie-bandeau .sb-b.tm-paye:hover { background: var(--tm-data-bg-hover); }
+body #harmo-bar button.zoom-auto { padding: 1px 7px; font: 700 11px Barlow, sans-serif; background: #ffffff14; color: #E9E4DA; border: 1px solid #0008; }
+body #harmo-bar button.zoom-auto.on { background: #3c9a4a; color: #fff; border-color: #1d5a27; box-shadow: 0 0 0 1px #7fdc84 inset; }
+/* Point 95 : le bouton « Auto » prend sa place sans faire passer l'Aimant à la ligne. */
+body #harmo-bar .zoom-sidebar-bar.in-harmo { min-width: 0; gap: 4px; }
+body #harmo-bar .zoom-sidebar-bar.in-harmo input[type=range] { width: 70px; flex: 0 1 70px; }

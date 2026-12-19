@@ -238,27 +238,23 @@ function buildSchema(opts) {
   var item = P.body.items.properties.items.items;
   item.required = item.required.concat(['box']); item.properties.box = nullable(boxSchema());
   P.cardBox = boxSchema();
-  P.unknowns = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['what', 'zone', 'box'],
-    properties: { what: { type: 'string' }, zone: { type: 'string', enum: UNKNOWN_ZONES }, box: boxSchema() } } };
-  P.extensions = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['icon', 'what', 'box'],
-    properties: { icon: { type: 'string', enum: EXT_IDS.concat(['']) }, what: { type: 'string' }, box: boxSchema() } } };
-  s.required = s.required.concat(['cardBox', 'unknowns', 'extensions']);
+  // Points 85 et 86 (habillage 6) : plus de champs « unknowns » ni « extensions » (icônes inconnues et d'extension non lues).
+  s.required = s.required.concat(['cardBox']);
   return s;
 }
 var IMPORT_INTRO = 'You read ONE Terraforming Mars card from an image (a photo or a digital card, official or fan-made) and return an INVENTORY of everything on it as JSON matching the schema. A web app then rebuilds the same card with its own elements and puts each element where it is on the original card, so the result must be as FAITHFUL as possible to the original: same type, same cost, same tags, same requirement, same icons in the same order and rows, same texts. Positions go only in the box fields; never describe sizes, fonts or colours.';
 var IMPORT_TITLE = '- title: source = title as printed; fr = the official French title if this is an official card you know, else a FAITHFUL French translation of the printed title, same meaning (never a shorter, invented or "better" title). If the card is already in French, fr = the printed title. Do NOT uppercase, the app does it.';
 var IMPORT_DESC = '- description: translate FAITHFULLY and completely (every rule, every number, same order); never shorten, summarise or add anything. If the card is in French, copy the printed text (only fix vocabulary to the lexicon below).';
 var IMPORT_FLAVOR = '- flavor: the italic lore text. fr = a FAITHFUL French translation, same meaning, same tone and about the same length; never shorten or rephrase it to fit (if the card is in French, copy it as printed). Fix only obvious typos. Like on the printed cards, the flavor text never ends with a final period (keep ! ? or … if present).';
-var IMPORT_IGNORED = '- ignored: everything visible that is NOT an icon and that you did not map to a field (card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE"), each with a short reason in French. Unknown ICONS go in unknowns, not here.';
+var IMPORT_IGNORED = '- ignored: everything visible that you did not map to a field (card number, artist name, "FAN MADE"/"FANMADE CONTENT"/"NOT FOR COMMERCIAL USE", icons with no matching id), each with a short reason in French.';
 var IMPORT_POSITIONS = [
   'POSITIONS (box fields): a rectangle {left, top, right, bottom} in thousandths of the IMAGE width and height (0 = left/top edge of the image, 1000 = right/bottom edge), tight around what it describes.',
   '- cardBox: the rectangle of the card in the image. When the image is a digital card file (the whole image is the card, even with a white margin around the coloured frame), use {0, 0, 1000, 1000}. On a photo, the edge of the card.',
   '- body items: box = the drawn item itself (the icon, the number, the symbol). null only if you really cannot locate it.',
   '- description.box: the whole block of rules text (null if there is none).',
   '- description.align: how the printed lines of the rules text are aligned: left (every line starts at the same x, e.g. text to the right of an icon or a production box), right, or center (lines centered on the same axis).',
-  'EXPANSION ICONS (extensions): the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (stacked on the frame; on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set. One entry per icon: icon = its id in the EXPANSION LIST below when it matches, else "" (an icon of its own: it will be cut out of the image), what = a short French description of what is drawn, box = its rectangle. Do not put them in ignored or in unknowns. Empty list if there is none.',
-  'EXPANSION LIST (id : meaning): ' + EXT_IDS.map(function (k) { var i = blockIndex('icons_extensions/' + k); return k + (i >= 0 && blockList[i].text ? ' : ' + blockList[i].text + (blockList[i].ia ? ' (' + blockList[i].ia + ')' : '') : ''); }).join(' ; '),
-  'UNKNOWN ICONS (unknowns): every icon, symbol or tile drawn on the card (tags, requirement box, action/effect zone, icon rows, VP circle) that has NO matching id in the closed list below. what = a short French description of what is drawn (e.g. "bouclier rouge avec un éclair blanc"), zone = where it is, box = its rectangle. Never force an icon onto a wrong id: an unknown icon goes ONLY in unknowns, not in body, tags or requirement. If an icon clearly matches a listed id, use the id instead. Do not list logos, the card number or decorations of the frame. The small empty YELLOW banner just right of the cost (top left) on cards without requirement is part of the frame: never list it.'
+  'EXPANSION ICONS: the small expansion / set icons printed along the LEFT EDGE of the card, a little below the middle (on preludes and corporations in the bottom-left corner), e.g. the Venus, Colonies, Turmoil or Prelude symbols, or the logo of a fan-made set: IGNORE them completely. They are NEVER tags (tags are only in the top-right corner) and never body icons; do not list them anywhere.',
+  'ICONS WITHOUT ID: an icon, symbol or tile that has NO matching id in the closed list below is left out: never force it onto a wrong id (not in body, tags or requirement); just mention it in ignored. If an icon clearly matches a listed id, use the id. The small empty YELLOW banner just right of the cost (top left) on cards without requirement is part of the frame: never list it.'
 ];
 function buildSystemPrompt(opts) {
   var lines = basePromptLines();
@@ -557,12 +553,12 @@ function sanitize(f, opts) {
     cardBox: normBox(f.cardBox) || { left: 0, top: 0, right: 1000, bottom: 1000 },
     ignored: [], unknowns: [], extensions: [], uncertain: Array.isArray(f.uncertain) ? f.uncertain.map(String) : []
   };
-  // Point 44 : icônes d'extension connues (posées selon les règles du site) ; une icône à elle = icône inconnue découpée.
+  // Points 85, 86 et 101 (habillage 6) : à l'import d'une IMAGE, les icônes d'extension (bas gauche), le petit bandeau jaune
+  // « sans prérequis » et les icônes non reconnues ne sont plus lus ni signalés : écartés en silence (plus de liste d'icônes
+  // inconnues ni de proposition de les ajouter). Une icône d'extension n'est donc jamais comptée comme badge. Les réponses
+  // qui en contiennent encore (anciennes consignes) sont ignorées ici. Un fichier RAW, lui, garde TOUT (calques exacts).
   (Array.isArray(f.extensions) ? f.extensions : []).forEach(function (x) {
-    if (!x || typeof x !== 'object') return;
-    if (EXT_IDS.indexOf(x.icon) >= 0) { if (out.extensions.indexOf(x.icon) < 0) out.extensions.push(x.icon); return; }
-    var b = normBox(x.box); if (!b) return;
-    out.unknowns.push({ what: String(x.what || 'icône d’extension').trim() || 'icône d’extension', zone: 'extension', box: b });
+    if (x && typeof x === 'object') out.ignored.push({ what: String(x.what || x.icon || 'icône d’extension'), why: 'icône d’extension : non lue (point 85)' });
   });
   out.description.box = normBox(f.description && f.description.box);
   out.description.align = f.description && /^(left|center|right)$/.test(f.description.align) ? f.description.align : 'center';
@@ -570,11 +566,7 @@ function sanitize(f, opts) {
     if (i && (i.what || i.why)) out.ignored.push({ what: String(i.what || ''), why: String(i.why || '') });
   });
   (Array.isArray(f.unknowns) ? f.unknowns : []).forEach(function (u) {
-    var b = normBox(u && u.box); if (!b) return;
-    // Point 58 (habillage 5) : le petit bandeau jaune « sans prérequis » à côté du coût fait partie du modèle du site
-    // (élément « Sans prérequis ») : jamais une icône inconnue.
-    if (bandeauSansPrerequis(u, b, f)) { out.ignored.push({ what: String(u.what || 'bandeau jaune'), why: 'élément du modèle (Sans prérequis)' }); return; }
-    out.unknowns.push({ what: String(u.what || 'icône inconnue').trim() || 'icône inconnue', zone: UNKNOWN_ZONES.indexOf(u.zone) >= 0 ? u.zone : 'other', box: b });
+    if (u && typeof u === 'object') out.ignored.push({ what: String(u.what || 'icône inconnue'), why: 'icône non reconnue : écartée (point 86)' });
   });
   (Array.isArray(f.tags) ? f.tags : []).forEach(function (t) {
     if (TAGS.indexOf(t) >= 0) out.tags.push(t); else out.ignored.push({ what: 'badge ' + t, why: 'absent du catalogue du site' });
@@ -604,9 +596,8 @@ function sanitize(f, opts) {
       var type = ['icon', 'symbol', 'number'].indexOf(it.type) >= 0 ? it.type : null;
       var value = String(it.value == null ? '' : it.value).trim(), box = normBox(it.box);
       if (type === 'icon' && BODY_ICONS.indexOf(it.icon) < 0) {
-        // Icône hors catalogue glissée dans une rangée : elle devient une icône inconnue (découpée et ciblée) si on sait où elle est.
-        if (box) out.unknowns.push({ what: 'icône ' + (it.icon || 'inconnue'), zone: row.zone === 'effect' ? 'effect' : 'body', box: box });
-        else out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' });
+        // Point 86 : icône hors catalogue glissée dans une rangée : écartée en silence.
+        out.ignored.push({ what: 'icône ' + (it.icon || '?'), why: 'absente du catalogue du site' });
         return;
       }
       if (type === 'symbol' && SYMBOLS.indexOf(value.toUpperCase() === 'OR' ? 'OR' : value) < 0) { out.ignored.push({ what: 'symbole ' + value, why: 'non géré' }); return; }
