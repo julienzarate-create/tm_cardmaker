@@ -73,7 +73,7 @@
     var o = document.createElement('div');
     o.id = 'atl-overlay'; o.className = 'overlay hidden';
     o.innerHTML = '<div class="modal atl-modal">' +
-      '<div class="atl-top"><h3 id="atl-titre">🖼️ Atelier d’images</h3><div class="atl-top-act" id="atl-top"></div>' +
+      '<div class="atl-top"><h3 id="atl-titre">Atelier d’images</h3><div class="atl-top-act" id="atl-top"></div>' +
       '<button class="btn btn-p" type="button" id="atl-use">✅ Mettre sur la carte</button><button class="btn btn-g" type="button" id="atl-close">Fermer</button></div>' +
       '<div class="atl-grid"><div class="atl-col" id="atl-left"></div><div class="atl-mid" id="atl-mid"></div><div class="atl-col" id="atl-right"></div></div>' +
       '<div class="atl-go" id="atl-go-bar"></div><div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div></div>';
@@ -172,7 +172,7 @@
     if (!A()) return;
     bati();
     ST = (mode === 'logo' || (it && it.logo)) ? ST_LOGO : ST_IMG;
-    $('atl-titre').textContent = logo() ? '🏷️ Atelier d’images : logo de la corporation' : '🖼️ Atelier d’images';
+    $('atl-titre').textContent = logo() ? 'Atelier d’images : logo de la corporation' : 'Atelier d’images';
     document.querySelector('#atl-overlay .atl-modal').classList.toggle('atl-logo', logo());
     if (logo()) return ouvrirLogo(it);
     // Une autre carte qu'à la dernière ouverture : on repart de zéro (l'historique est lié à la carte).

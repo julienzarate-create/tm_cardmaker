@@ -65,7 +65,7 @@
   function bati() {
     if ($('ii-overlay')) return;
     var o = document.createElement('div'); o.id = 'ii-overlay'; o.className = 'overlay hidden';
-    o.innerHTML = '<div class="modal"><h3>🆕 ICÔNES À AJOUTER AU SITE</h3><div id="ii-body"></div>' +
+    o.innerHTML = '<div class="modal"><h3>Icônes à ajouter au site</h3><div id="ii-body"></div>' +
       '<div class="mact"><button class="btn btn-p" type="button" id="ii-close">Fermer</button></div></div>';
     document.body.appendChild(o);
     var css = document.createElement('style');
