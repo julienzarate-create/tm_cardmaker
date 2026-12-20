@@ -191,7 +191,15 @@ function majPanneauImage(l) {
     bt.title = "Ajuster l’illustration à la fenêtre d’illustration de la carte (elle la remplit, sans bande vide)";
     bt.onclick = function (e) { e.stopPropagation(); if (window.TMErgo && TMErgo.ajusterImage) TMErgo.ajusterImage(_calqueVu); };
     row.appendChild(bt);
+    // Point 159 (habillage 10) : « Peaufiner » ouvre cette image dans l'Atelier d'images, exactement comme sur la carte
+    // (zoom, cadrage, position) ; « Mettre sur la carte » l'y remet au même endroit.
+    var pf = document.createElement("button"); pf.type = "button"; pf.id = "img-peaufiner"; pf.className = "btn-bascule as-refine";
+    pf.innerHTML = '<img class="tm-ico" src="resources/tool.png" alt="">Peaufiner';
+    pf.title = "Ouvrir cette image dans l’Atelier d’images, avec le même cadrage que sur la carte (luminosité, contraste, vignettage, retouches)";
+    pf.onclick = function (e) { e.stopPropagation(); if (window.TMAtelier && TMAtelier.ouvrirCouche) TMAtelier.ouvrirCouche(_calqueVu); };
+    row.appendChild(pf);
   }
+  var pf2 = document.getElementById("img-peaufiner"); if (pf2) pf2.style.display = img && !l._hzLogo ? "" : "none";
   if (row && ry && row.previousSibling !== ry) ry.parentNode.insertBefore(row, ry.nextSibling);
   if (row) row.style.display = img ? "" : "none";
 }

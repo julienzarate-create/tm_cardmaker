@@ -126,7 +126,7 @@
     if (st.sig !== sig()) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cet avis' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') + ' : il porte sur l’ancienne version.</div>');
     h.push('<div class="eq-claude">');
     if (r.synthese && window.TMSynthese) {
-      h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu,
+      h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu, appliquer: true, source: 'gpt',
         extra: { jouer: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
         apres: window.TMIcone ? TMIcone.section(r.iconography, 'gpt') : '' }));
     } else {
@@ -150,6 +150,8 @@
     if (st.apercu) { var im = new Image(); im.src = st.apercu; im.alt = 'Carte analysée'; pv.appendChild(im); lay.classList.remove('no-prev'); } else lay.classList.add('no-prev');
     $('gpt-redo').innerHTML = '🔄 Nouvel avis' + (window.TMCost ? ' ' + TMCost.indice('avis_chatgpt') : '');
     $('gpt-redo').style.display = st.sig !== sig() ? '' : 'none';   // point 244 : seulement si la carte a changé
+    // Point 166 (habillage 10) : fenêtre rangée sur le côté, la carte reste visible et suit en direct.
+    $('gpt-overlay').classList.add('tm-cote');
     $('gpt-overlay').classList.remove('hidden');
     if (window.TMClarte) TMClarte.onglet('gpt-overlay', 'avis');
     if (!st.vu) { st.vu = true; notify(); }   // point 246 : « Revoir » seulement après une première consultation
@@ -182,5 +184,11 @@
     $('gpt-overlay').classList.remove('hidden');
   }
 
+  // Point 166 : changement fait par un bouton « Appliquer » de cet avis : l'avis reste valable.
+  document.addEventListener('tm-avis-applique', function (ev) {
+    if (!ev.detail || ev.detail.source !== 'gpt' || !st.res) return;
+    st.sig = sig();
+    var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
+  });
   window.TMAvisGPT = { lancer: lancer, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
 })();

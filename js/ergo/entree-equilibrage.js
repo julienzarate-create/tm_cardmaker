@@ -438,7 +438,8 @@ E.applyTitle = function (txt) {
   var l = L(ro.title), up = String(txt || "").toLocaleUpperCase("fr-FR");
   if (!l._titleH) l._titleH = l.width > 700 ? 48 : 46;
   // Points 301 et 303 : le calque garde sa taille native ; un titre long est réduit au dessin (E.titreVue), sur une ligne.
-  l.data = up; l.height = l._titleH;
+  // Point 158 : sans « Taille automatique du titre », la taille choisie à la main est gardée.
+  l.data = up; if (E.titreAuto && E.titreAuto()) l.height = l._titleH;
   drawProject(); saveToHistory(); return true;
 };
 E.applyFlavor = function (txt) {

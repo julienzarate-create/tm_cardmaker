@@ -80,6 +80,8 @@
     else { courant = nouvelId(); existe = false; depart = null; }
     dernier = null; _seuilVierge = 0;
     lsSet(LS_COURANTE, courant);
+    // Point 164 (habillage 10) : les propositions d'écriture de cette carte reviennent (colonne de droite).
+    try { if (window.TMAssist && TMAssist.carteChangee) TMAssist.carteChangee(); } catch (e) { console.warn('[TM]', e); }
   }
   // Appelée par la sauvegarde automatique (autoSave) : enregistrement une seconde après la dernière modification.
   function planifier() {

@@ -62,7 +62,9 @@
 
   function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
   function cardSig() { var b = window.aLayers && aLayers.dragdropdiv0; return b || null; }
-  function uid() { ST.n++; return 'a' + ST.n; }
+  // Point 159 : identifiant unique même d'une ouverture à l'autre (il est gardé dans le calque, _atlId) : avant, « a1 »,
+  // « a2 »… recommençaient à chaque carte et un réglage pouvait suivre la mauvaise image.
+  function uid() { ST.n++; return typeof idSuite === 'function' ? idSuite('a') : 'a' + ST.n; }
   function status(m, err) { var e = $('atl-status'); if (e) { e.textContent = m || ''; e.className = 'atl-status' + (err ? ' err' : ST.busy ? ' busy' : ''); } }
   function prix(n) { var a = A(), p = a.priceOne(); return p != null ? '≈ ' + a.fmtUsd(p * n) : ''; }
   function prixIdees() { var v = window.TMCost ? TMCost.moyenne('idees') : 0; return v > 0 ? '≈ ' + A().fmtUsd(v) : ''; }
@@ -172,7 +174,13 @@
       '.atl-status.busy::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 2px solid rgba(255,255,255,.3); border-top-color: var(--gold); border-radius: 50%; animation: atl-tourne 0.9s linear infinite; }',
       '.atl-imp { flex: 0 0 auto; font-size: 11px; cursor: pointer; }',
       // Point 271 : interrupteur à deux positions sous la bande des styles cochés.
-      '.atl-libre { display: flex; gap: 4px; margin-top: 3px; } .atl-libre .atl-chip { margin: 0; }'
+      '.atl-libre { display: flex; gap: 4px; margin-top: 3px; } .atl-libre .atl-chip { margin: 0; }',
+      // Points 161 et 163 (habillage 10) : bouton « Alertes » orange au-delà du seuil ; champ « Rechercher un style ».
+      '.atl-chip.atl-alerte-haut, .atl-chip.atl-alerte-haut.on { background: #e8651a !important; color: #fff !important; border-color: #ffb27a !important; }',
+      '.atl-alv { font-size: 11px; opacity: .85; white-space: nowrap; } .atl-alv.haut { color: #ffb27a; font-weight: bold; opacity: 1; }',
+      '.atl-cherche { position: relative; display: flex; align-items: center; margin: 4px 0 6px; } .atl-cherche input { flex: 1; min-width: 0; padding: 5px 26px 5px 8px; font-size: 13px; border-radius: 6px; }',
+      '.atl-cherche button { position: absolute; right: 4px; border: 0; background: none; color: inherit; cursor: pointer; font-size: 14px; padding: 2px 5px; }',
+      '.atl-rien { padding: 10px 4px; font-size: 12px; opacity: .8; }'
     ].join('\n');
     document.head.appendChild(css);
     poignees(o);
@@ -180,10 +188,24 @@
     $('atl-use').onclick = function () {
       if (!ST.cur) { status('Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.', true); return; }
       if (logo()) { A().useLogo(ST.cur); status('Logo mis sur la carte (Ctrl+Z pour annuler).'); }
+      else if (remettreSurCouche(ST.cur)) status('Image remise sur la carte (Ctrl+Z pour annuler).');
       else { A().useImage(ST.cur); status('Image mise sur la carte (Ctrl+Z pour annuler).'); }
       // Point 12 (habillage) : c'est l'action finale : l'Atelier se ferme tout seul.
       o.classList.add('hidden');
     };
+  }
+  // Point 159 (habillage 10) : l'image affichée est déjà sur la carte (même calque) : elle y est remise EXACTEMENT avec le
+  // cadrage et les réglages de l'Atelier, sans créer de nouveau calque (une image importée reste importée, à sa place).
+  function remettreSurCouche(it) {
+    var l = coucheDe(it), im = l && typeof userImageList !== 'undefined' ? userImageList[l.iNum] : null;
+    if (!l || !im || !A().cadApply) return false;
+    var c = cad(it), avant = { x: l.x, y: l.y, w: l.width, h: l.height };
+    A().cadApply(l, c);
+    if (!(l.width > 0) || !(l.height > 0)) { l.x = avant.x; l.y = avant.y; l.width = avant.w; l.height = avant.h; return false; }
+    var r = lumCouche(it.lum); if (r) l._lum = r; else delete l._lum;
+    if (typeof drawProject === 'function') drawProject();
+    if (typeof saveToHistory === 'function') saveToHistory();
+    return true;
   }
   // Point 28 (habillage 2) : poignées entre les colonnes (largeurs gardées dans ce navigateur) et petits boutons pour replier
   // la colonne des étapes ou celle des styles (l'image prend alors toute la place).
@@ -226,13 +248,23 @@
     document.querySelector('#atl-overlay .atl-modal').classList.toggle('atl-logo', logo());
     if (logo()) return ouvrirLogo(it);
     // Une autre carte qu'à la dernière ouverture : on repart de zéro (l'historique est lié à la carte).
-    if (ST.sig !== cardSig()) { var m0 = neuf('image'); Object.keys(m0).forEach(function (k) { ST[k] = m0[k]; }); ST.sig = cardSig(); }
+    if (ST.sig !== cardSig()) {
+      var m0 = neuf('image'); Object.keys(m0).forEach(function (k) { ST[k] = m0[k]; }); ST.sig = cardSig();
+      // Point 164 (habillage 10) : les idées (💡) déjà proposées pour cette carte reviennent.
+      var id0 = window.TMAssist && TMAssist.ideesAtelier ? TMAssist.ideesAtelier() : null;
+      if (Array.isArray(id0)) ST.msgs = id0.filter(function (x) { return x && x.prompt; }).slice(0, 4);
+    }
     // Point 19 (habillage) : ouvert sans image choisie : l'illustration actuelle de la carte s'affiche d'office au centre.
-    if (!it || !it.url) it = imageDeLaCarte() || it;
+    // Point 159 (habillage 10) : bouton « Peaufiner » du calque d'une image : { couche: id }.
+    if (!it || !it.url) it = imageDeLaCarte(it && it.couche && window.aLayers ? aLayers[it.couche] : null) || (it && it.url ? it : null);
     if (it && it.url) {
       var dej = ST.hist.filter(function (h) { return h.url === it.url; })[0];
-      if (!dej) { dej = { id: uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', style: it.style != null ? it.style : 'charte', styles: it.styles, agr: it.agr, src0: it.src0 }; ST.hist.push(dej); }
+      if (!dej) { dej = { id: it.id && !byId(it.id) ? it.id : uid(), url: it.url, fr: it.fr || '', prompt: it.prompt || '', style: it.style != null ? it.style : 'charte', styles: it.styles, agr: it.agr, src0: it.src0 }; ST.hist.push(dej); }
       ST.cur = dej;
+      // Point 159 : cette image est déjà sur la carte (« Peaufiner » d'une image de la colonne de droite) : l'aperçu reprend
+      // EXACTEMENT son état sur la carte (zoom, cadrage, position, réglages), pas le cadrage d'origine de l'image.
+      var lc = coucheDe(dej) || coucheDe(it);
+      if (lc) { etatDepuisCouche(dej, lc); if (lc._atlId !== dej.id) lc._atlId = dej.id; }
       // Point 143 : les styles de l'image ouverte sont cochés (s'ils existent encore dans la liste).
       var ids0 = stylesDe(dej);
       if (ids0.length) ST.s.styles = ids0;
@@ -242,13 +274,36 @@
     // Points 252 et 260 : les vignettes de la nouvelle scène sont lues dans le navigateur (IndexedDB), puis la grille est redessinée.
     if (A().vignettesCharger) A().vignettesCharger().then(function () { if (!logo() && !$('atl-overlay').classList.contains('hidden')) rendreDroite(); });
   }
-  // L'illustration posée sur la carte, comme une image de l'Atelier (cadrage repris de la carte). null s'il n'y en a pas.
-  function imageDeLaCarte() {
+  // Point 159 (habillage 10) : calque image de la carte lié à une image de l'Atelier (_atlId), ou null.
+  function estImage(l) { return !!l && (l.type === 'userFile' || l.type === 'webFile' || l.type === 'embedded') && l.iNum !== -1; }
+  function coucheDe(it) {
+    if (!it || !it.id || !window.aLayers) return null;
+    var ids = Object.keys(aLayers);
+    for (var i = 0; i < ids.length; i++) { var l = aLayers[ids[i]]; if (estImage(l) && l._atlId === it.id) return l; }
+    return null;
+  }
+  // Cadrage (zoom, décalage) et réglages d'un calque image, mesurés par rapport à la fenêtre d'illustration : l'aperçu de
+  // l'Atelier montre l'image exactement comme sur la carte ; « Mettre sur la carte » la remet au même endroit.
+  function cadDeCouche(l) {
+    var W = A().artFrameRect ? A().artFrameRect() : null, sw = Number(l.swidth), sh = Number(l.sheight);
+    if (!W || !(sw > 0) || !(sh > 0) || !(l.width > 0)) return null;
+    var k = Math.max(W.w / sw, W.h / sh), z = l.width / (sw * k);
+    return { z: Math.round(z * 10000) / 10000, dx: Math.round((Number(l.x) + l.width / 2 - (W.x + W.w / 2)) * 10) / 10, dy: Math.round((Number(l.y) + l.height / 2 - (W.y + W.h / 2)) * 10) / 10 };
+  }
+  function etatDepuisCouche(it, l) {
+    var c = cadDeCouche(l); if (c) it.cad = c;
+    it.lum = l._lum ? { l: l._lum.l || 0, c: l._lum.c || 0, v: l._lum.v || 0 } : { l: 0, c: 0, v: 0 };
+  }
+  // L'illustration posée sur la carte (ou le calque image donné, point 159), comme une image de l'Atelier (cadrage repris
+  // de la carte). null s'il n'y en a pas.
+  function imageDeLaCarte(lc) {
     try {
-      var E = window.TMErgo, l = E && E.artLayer ? E.artLayer() : null, W = A().artFrameRect ? A().artFrameRect() : null;
+      var E = window.TMErgo, l = lc && estImage(lc) ? lc : E && E.artLayer ? E.artLayer() : null, W = A().artFrameRect ? A().artFrameRect() : null;
       var im = l && typeof userImageList !== 'undefined' ? userImageList[l.iNum] : null;
       if (!l || !im || !W) return null;
-      var dej = l._atlId ? byId(l._atlId) : null; if (dej) return dej;
+      // Point 159 : image déjà connue de l'Atelier : son cadrage est remis à l'état ACTUEL de la carte (elle a pu être
+      // déplacée ou zoomée sur la carte depuis).
+      var dej = l._atlId ? byId(l._atlId) : null; if (dej) { etatDepuisCouche(dej, l); return dej; }
       var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, sw = Number(l.swidth) || iw, sh = Number(l.sheight) || ih, sx = Number(l.sx) || 0, sy = Number(l.sy) || 0;
       if (!iw || !ih || !(l.width > 0) || !(l.height > 0)) return null;
       var url = im.src;
@@ -256,10 +311,8 @@
         var c = document.createElement('canvas'); c.width = Math.round(sw); c.height = Math.round(sh);
         c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height); url = c.toDataURL('image/png');
       }
-      var k = Math.max(W.w / sw, W.h / sh), z = l.width / (sw * k);
-      var cadre = { z: Math.round(z * 10000) / 10000, dx: Math.round(l.x + l.width / 2 - (W.x + W.w / 2)), dy: Math.round(l.y + l.height / 2 - (W.y + W.h / 2)) };
-      var it = { id: uid(), url: url, fr: l._artIdea || 'Illustration actuelle de la carte', prompt: l._artPrompt || '', style: null, styles: [], importe: !l._artPrompt, styleLib: l._artPrompt ? '' : 'Image de la carte', cad: cadre };
-      if (l._lum) it.lum = { l: l._lum.l || 0, c: l._lum.c || 0 };
+      var it = { id: uid(), url: url, fr: l._artIdea || 'Illustration actuelle de la carte', prompt: l._artPrompt || '', style: null, styles: [], importe: !l._artPrompt, styleLib: l._artPrompt ? '' : 'Image de la carte' };
+      etatDepuisCouche(it, l);
       l._atlId = it.id;
       ST.hist.push(it);
       return it;
@@ -426,23 +479,82 @@
     dessiner();
   }
   // ---------- Point 312 : luminosité et contraste (curseurs -100 à +100, aperçu en direct, image d'origine intacte) ----------
-  function lumDe(it) { if (!it.lum) it.lum = { l: 0, c: 0 }; return it.lum; }
+  // Point 160 (habillage 10) : + Vignettage (v, 0 à 100, 0 = rien), dessiné par le site, qui suit l'image.
+  function lumDe(it) { if (!it.lum) it.lum = { l: 0, c: 0, v: 0 }; if (it.lum.v == null) it.lum.v = 0; return it.lum; }
   function reglagesHtml() {
     var r = lumDe(ST.cur), b = ST.busy ? ' disabled' : '';
     function curseur(k, nom, ic) {
-      return '<label class="atl-reg" title="' + nom + ' de l’image (de -100 à +100 ; 0 = image d’origine)">' + (ic ? ic + ' ' : '') + nom +
-        ' <input type="range" id="atl-' + k + '" min="-100" max="100" step="1" value="' + r[k] + '"' + b + '> <b id="atl-' + k + 'v">' + (r[k] > 0 ? '+' : '') + r[k] + '</b></label>';
+      var vg = k === 'v';
+      return '<label class="atl-reg" title="' + (vg ? 'Vignettage : bords assombris, centre clair (0 = rien, 100 = très fort)' : nom + ' de l’image (de -100 à +100 ; 0 = image d’origine)') + '">' + (ic ? ic + ' ' : '') + nom +
+        ' <input type="range" id="atl-' + k + '" min="' + (vg ? 0 : -100) + '" max="100" step="1" value="' + r[k] + '"' + b + '> <b id="atl-' + k + 'v">' + (r[k] > 0 && !vg ? '+' : '') + r[k] + '</b></label>';
     }
-    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '') + curseur('c', 'Contraste', '') +
-      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité et contraste remis à 0">↺ Zéro</button></div>';
+    // Point 161 (habillage 10) : « Alertes » = zébrures rouges (blancs cramés) et bleues (noirs bouchés), à l'écran seulement.
+    return '<div class="atl-tools atl-regs">' + curseur('l', 'Luminosité', '') + curseur('c', 'Contraste', '') + curseur('v', 'Vignettage', '') +
+      '<button type="button" class="atl-mini" id="atl-lum0"' + b + ' title="Luminosité, contraste et vignettage remis à 0">↺ Zéro</button>' +
+      '<button type="button" class="atl-chip' + (ST_ALERTES.on ? ' on' : '') + '" id="atl-alertes" title="Zébrures rouges = blancs cramés (plus aucun détail), bleues = noirs bouchés. Seulement à l’écran : jamais sur l’image ni sur la carte. Le bouton devient orange quand trop de zones sont touchées, même éteint.">Alertes</button>' +
+      '<span class="atl-alv" id="atl-alv"></span></div>';
   }
   function brancherReglages() {
     if (!ST.cur || logo()) return;
-    ['l', 'c'].forEach(function (k) {
+    ['l', 'c', 'v'].forEach(function (k) {
       var e = $('atl-' + k); if (!e) return;
-      e.oninput = function () { var r = lumDe(ST.cur); r[k] = Number(e.value) || 0; var v = $('atl-' + k + 'v'); if (v) v.textContent = (r[k] > 0 ? '+' : '') + r[k]; dessiner(); surCarte(); };
+      e.oninput = function () { var r = lumDe(ST.cur); r[k] = Number(e.value) || 0; var v = $('atl-' + k + 'v'); if (v) v.textContent = (r[k] > 0 && k !== 'v' ? '+' : '') + r[k]; dessiner(); surCarte(); };
     });
-    var z = $('atl-lum0'); if (z) z.onclick = function () { ST.cur.lum = { l: 0, c: 0 }; rendreCentre(); surCarte(); };
+    var z = $('atl-lum0'); if (z) z.onclick = function () { ST.cur.lum = { l: 0, c: 0, v: 0 }; rendreCentre(); surCarte(); };
+    var al = $('atl-alertes'); if (al) al.onclick = function () {
+      ST_ALERTES.on = !ST_ALERTES.on;
+      try { localStorage.setItem('tm_atl_alertes', ST_ALERTES.on ? '1' : '0'); } catch (e) { /* rien */ }
+      al.classList.toggle('on', ST_ALERTES.on); dessiner();
+    };
+    majAlertes();
+  }
+  // ---------- Point 161 (habillage 10) : alertes blancs cramés / noirs bouchés ----------
+  // Calcul sur une copie réduite (320 px au plus) de la partie visible de l'image, avec luminosité, contraste et vignettage :
+  // cramé = les trois couleurs à 250 ou plus, bouché = les trois à 5 ou moins. Les zébrures ne sont dessinées que sur
+  // l'aperçu de l'Atelier (jamais dans l'image, jamais sur la carte ni à l'export).
+  var ST_ALERTES = { on: (function () { try { return localStorage.getItem('tm_atl_alertes') === '1'; } catch (e) { return false; } })(), res: null }, ALERTE_SEUIL = 2;
+  function analyseAlertes(im, R, clip, it) {
+    try {
+      var s = Math.min(1, 320 / Math.max(clip.w, clip.h)), w = Math.max(1, Math.round(clip.w * s)), h = Math.max(1, Math.round(clip.h * s));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d');
+      g.scale(s, s); g.translate(-clip.x, -clip.y);
+      var fl = filtreDe(it); if (fl) g.filter = fl;
+      g.drawImage(im, R.x, R.y, R.w, R.h); g.filter = 'none';
+      if (typeof vignetteDessin === 'function') vignetteDessin(g, R.x, R.y, R.w, R.h, it.lum);
+      var p = g.getImageData(0, 0, w, h).data, mk = document.createElement('canvas'); mk.width = w; mk.height = h;
+      var mg = mk.getContext('2d'), md = mg.createImageData(w, h), q = md.data, n = 0, hi = 0, lo = 0;
+      for (var j = 0, i = 0; j < w * h; j++, i += 4) {
+        if (p[i + 3] < 128) continue;
+        n++;
+        var rr = p[i], gg = p[i + 1], bb = p[i + 2], raie = (((j % w) + Math.floor(j / w)) % 8) < 4;
+        if (rr >= 250 && gg >= 250 && bb >= 250) { hi++; if (raie) { q[i] = 235; q[i + 1] = 20; q[i + 2] = 20; q[i + 3] = 235; } }
+        else if (rr <= 5 && gg <= 5 && bb <= 5) { lo++; if (raie) { q[i] = 40; q[i + 1] = 110; q[i + 2] = 255; q[i + 3] = 235; } }
+      }
+      mg.putImageData(md, 0, 0);
+      return { hi: n ? hi / n * 100 : 0, lo: n ? lo / n * 100 : 0, mask: mk };
+    } catch (e) { return null; }   // image d'un autre site non lisible : pas d'alerte
+  }
+  function pct(v) { return v > 0 && v < 0.5 ? 'moins de 1 %' : Math.round(v) + ' %'; }
+  function majAlertes() {
+    var r = ST_ALERTES.res, b = $('atl-alertes'), t = $('atl-alv'); if (!b) return;
+    var haut = !!r && (r.hi > ALERTE_SEUIL || r.lo > ALERTE_SEUIL);
+    b.classList.toggle('atl-alerte-haut', haut);
+    if (t) {
+      var m = [];
+      if (r && r.hi >= 0.05) m.push(pct(r.hi) + ' cramé');
+      if (r && r.lo >= 0.05) m.push(pct(r.lo) + ' bouché');
+      t.textContent = r ? (m.length ? m.join(' · ') : 'Rien de cramé ni de bouché') : '';
+      t.className = 'atl-alv' + (haut ? ' haut' : '');
+    }
+  }
+  function dessinerAlertes(x, im, R, clip, it, ox, oy) {
+    ST_ALERTES.res = clip && clip.w > 0 && clip.h > 0 ? analyseAlertes(im, R, clip, it) : null;
+    majAlertes();
+    if (!ST_ALERTES.on || !ST_ALERTES.res) return;
+    x.save(); x.imageSmoothingEnabled = false;
+    x.drawImage(ST_ALERTES.res.mask, clip.x - ox, clip.y - oy, clip.w, clip.h);
+    x.restore();
   }
   // L'image affichée est déjà sur la carte : le réglage s'y voit tout de suite (enregistré dans l'historique au relâché).
   var _lumT = null;
@@ -450,10 +562,15 @@
     var it = ST.cur; if (!it || !window.aLayers) return;
     Object.keys(aLayers).forEach(function (id) {
       var l = aLayers[id]; if (!l || l._atlId !== it.id) return;
-      if (it.lum && (it.lum.l || it.lum.c)) l._lum = { l: it.lum.l, c: it.lum.c }; else delete l._lum;
+      l._lum = lumCouche(it.lum); if (!l._lum) delete l._lum;
       if (typeof drawProject === 'function') drawProject();
       clearTimeout(_lumT); _lumT = setTimeout(function () { if (typeof saveToHistory === 'function') saveToHistory(); }, 400);
     });
+  }
+  // Réglages rangés dans le calque (RAW) : { l, c } et v seulement s'il y a du vignettage (point 160) ; null = rien.
+  function lumCouche(r) {
+    if (!r || !(r.l || r.c || r.v)) return null;
+    var o = { l: r.l || 0, c: r.c || 0 }; if (r.v) o.v = r.v; return o;
   }
   function filtreDe(it) { return (typeof lumFiltre === 'function' && it && !logo()) ? lumFiltre(it.lum) : ''; }
   function majZoom() { var e = $('atl-zv'); if (e && ST.cur) e.textContent = Math.round(cad(ST.cur).z * 100) + ' %'; dessiner(); }
@@ -526,6 +643,8 @@
         var fl = filtreDe(it); if (fl) x.filter = fl;
         x.drawImage(im, R.x - ox, R.y - oy, R.w, R.h);
         x.filter = 'none';
+        if (typeof vignetteDessin === 'function') vignetteDessin(x, R.x - ox, R.y - oy, R.w, R.h, it.lum);   // point 160
+        dessinerAlertes(x, im, R, aw > 0 && ah > 0 ? { x: ax, y: ay, w: aw, h: ah } : null, it, ox, oy);   // point 161
         majDpi(it, im, R, cv, W.x - ox + 10, W.y - oy + 10);
         // Point 148 : avant / après : à gauche du curseur, l'image d'origine à la même place.
         var o0 = (it.agr || it.av) && ST.cmp ? byId((it.agr || it.av).src) : null, im0 = o0 && _cache[o0.url];
@@ -551,6 +670,9 @@
         var fl2 = filtreDe(it); if (fl2) x.filter = fl2;
         x.drawImage(im, 0, 0);
         x.filter = 'none';
+        var R2 = { x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight };
+        if (typeof vignetteDessin === 'function') vignetteDessin(x, 0, 0, R2.w, R2.h, it.lum);   // point 160
+        dessinerAlertes(x, im, R2, R2, it, 0, 0);   // point 161
         x.save(); x.setLineDash([14, 10]); x.lineWidth = Math.max(2, im.naturalWidth / 300); x.strokeStyle = 'rgba(255,215,90,0.9)';
         var mx = im.naturalWidth * 0.17, my = im.naturalHeight * 0.17;
         x.strokeRect(mx, my, im.naturalWidth - 2 * mx, im.naturalHeight - 2 * my); x.restore();
@@ -660,10 +782,15 @@
     // Point 16 (habillage) : styles favoris : étoile sur chaque vignette, filtre « Favoris » (gardé dans ce navigateur).
     var fv = favoris();
     h += '<div class="atl-filtres"><button type="button" class="atl-chip' + (!FAV_SEUL ? ' on' : '') + '" data-ffav="0">Tous les styles</button>' +
-      '<button type="button" class="atl-chip' + (FAV_SEUL ? ' on' : '') + '" data-ffav="1" title="Seulement tes styles favoris (étoile sur une vignette)">★ Favoris (' + fv.length + ')</button></div>';
+      '<button type="button" class="atl-chip' + (FAV_SEUL ? ' on' : '') + '" data-ffav="1" title="Seulement tes styles favoris (étoile sur une vignette)">★ Favoris (' + fv.length + ')</button></div>' +
+      // Point 163 (habillage 10) : « Rechercher un style » : filtre en tapant (nom et famille, sans accents ni majuscules).
+      '<div class="atl-cherche"><input type="search" id="atl-cherche" placeholder="Rechercher un style" autocomplete="off" value="' + esc(CHERCHE) + '" title="Tape une partie du nom du style ou de sa famille (accents et majuscules ignorés)">' +
+      '<button type="button" id="atl-cherche-x" title="Effacer la recherche"' + (CHERCHE ? '' : ' style="display:none"') + '>✕</button></div>' +
+      '<div class="atl-rien" id="atl-rien" style="display:none">Aucun style ne correspond à cette recherche.</div>';
+    var famDe = {}; a.stylesParFamille().forEach(function (g) { g.styles.forEach(function (st) { famDe[st[2]] = g.nom; }); });
     var vg = function (st) {
       var on = ST.s.styles.indexOf(st[2]) >= 0, f = fv.indexOf(st[2]) >= 0;
-      return '<div class="atl-vg' + (on ? ' on' : '') + '" data-sty="' + st[2] + '" title="' + esc(st[0]) + '" role="checkbox" aria-checked="' + on + '">' + a.vignetteHtml(st) +
+      return '<div class="atl-vg' + (on ? ' on' : '') + '" data-sty="' + st[2] + '" data-cherche="' + esc(sansAccents(st[0] + ' ' + (famDe[st[2]] || ''))) + '" title="' + esc(st[0]) + '" role="checkbox" aria-checked="' + on + '">' + a.vignetteHtml(st) +
         '<span class="atl-coche">✓</span><button type="button" class="atl-fav' + (f ? ' on' : '') + '" data-fav="' + st[2] + '" title="' + (f ? 'Retirer des favoris' : 'Ajouter aux favoris') + '">' + (f ? '★' : '☆') + '</button><span class="atl-vg-n">' + esc(st[0]) + '</span></div>';
     };
     if (FAV_SEUL) {
@@ -676,6 +803,31 @@
     R.querySelectorAll('[data-sty]').forEach(function (x) { x.onclick = function () { basculerStyle(x.getAttribute('data-sty')); }; });
     R.querySelectorAll('[data-fav]').forEach(function (x) { x.onclick = function (e) { e.stopPropagation(); basculerFavori(x.getAttribute('data-fav')); }; });
     R.querySelectorAll('[data-ffav]').forEach(function (x) { x.onclick = function () { FAV_SEUL = x.getAttribute('data-ffav') === '1'; R.scrollTop = 0; rendreDroite(); }; });
+    var ci = $('atl-cherche'), cx = $('atl-cherche-x');
+    if (ci) {
+      ci.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape' && ci.value) { e.preventDefault(); ci.value = ''; CHERCHE = ''; filtrerStyles(); } });
+      ci.oninput = function () { CHERCHE = ci.value; filtrerStyles(); };
+    }
+    if (cx) cx.onclick = function () { CHERCHE = ''; if (ci) { ci.value = ''; ci.focus(); } filtrerStyles(); };
+    filtrerStyles();
+  }
+  // Point 163 : filtre des vignettes (affichage seulement : les cases cochées ne changent pas, la liste n'est pas redessinée).
+  var CHERCHE = '';
+  function sansAccents(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function filtrerStyles() {
+    var R = $('atl-right'); if (!R) return;
+    var mots = sansAccents(CHERCHE).split(/\s+/).filter(Boolean), n = 0;
+    R.querySelectorAll('.atl-vgs .atl-vg').forEach(function (v) {
+      var t = v.getAttribute('data-cherche') || '', ok = mots.every(function (m) { return t.indexOf(m) >= 0; });
+      v.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    R.querySelectorAll('.atl-vgs').forEach(function (g) {
+      var vis = Array.prototype.some.call(g.querySelectorAll('.atl-vg'), function (v) { return v.style.display !== 'none'; });
+      g.style.display = vis ? '' : 'none';
+      var t = g.previousElementSibling; if (t && t.classList.contains('atl-fam')) t.style.display = vis ? '' : 'none';
+    });
+    var r = $('atl-rien'); if (r) r.style.display = mots.length && !n ? '' : 'none';
+    var x = $('atl-cherche-x'); if (x) x.style.display = CHERCHE ? '' : 'none';
   }
   var LS_FAV = 'tm_styles_favoris', FAV_SEUL = false;
   function favoris() { try { var l = JSON.parse(lsGet(LS_FAV) || '[]'); return Array.isArray(l) ? l.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } }
@@ -824,6 +976,7 @@
       var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; }).slice(0, 4);
       if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
       ST.msgs = l; ST.msg = -1; ST.used = {};
+      if (window.TMAssist && TMAssist.ideesAtelier) TMAssist.ideesAtelier(l);   // point 164 : gardées avec la carte
       if (!silencieux) occupe(false, 'Clique une idée pour la mettre dans le message (tu peux la modifier).');
       else rendreGauche();
       return true;
@@ -1304,7 +1457,9 @@
     });
   }
 
-  window.TMAtelier = { open: open, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
+  // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
+  function ouvrirCouche(id) { open({ couche: id }); }
+  window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
     remplir: remplir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

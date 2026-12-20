@@ -70,3 +70,13 @@ function appliquerModeExpert(on) {
   appliquerModeExpert(modeExpert());
   if (cb) cb.addEventListener('change', function () { appliquerModeExpert(cb.checked); });
 })();
+
+// ---------- Point 158 (habillage 10) : « Taille automatique du titre », éteinte par défaut ----------
+(function () {
+  var cb = document.getElementById('cb-titre-auto'); if (!cb) return;
+  cb.checked = lsGet('tm_titre_auto') === '1';
+  cb.addEventListener('change', function () {
+    lsSet('tm_titre_auto', cb.checked ? '1' : null);
+    if (typeof drawProject === 'function') try { drawProject(); } catch (e) {}
+  });
+})();

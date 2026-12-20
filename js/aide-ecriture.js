@@ -377,7 +377,8 @@ function deepHtml() {
   }
   h += '</div></div>';
   // Point 41 (habillage 4) : la relecture de la clarté du texte (questions, puis texte complet), dans la fenêtre de l'avis.
-  if (window.TMClarte) h += '<button class="as-btn alt" id="as-clarte" style="width:100%;margin-top:4px" title="Claude (ou ChatGPT) liste les ambiguïtés du texte sous forme de questions, puis écrit le texte complet le plus court et le plus clair">Clarté du texte</button>';
+  // Point 165 (habillage 10) : plus de bouton « Clarté du texte » ici (doublon) : la clarté est un onglet des fenêtres
+  // « Avis Claude » et « Avis ChatGPT » (TMClarte).
   if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
   _nouveauAvant = _nouveauMaintenant; _nouveauMaintenant = {};
   return h;
@@ -513,11 +514,51 @@ if (!W.hint) W.hint = { t: '', f: '', i: '' };
 if (!W.flen) W.flen = 'mix';
 // Point 137 (14 décembre) : plus de cadenas sur les titres (un titre qui ne plaît pas ne plaît pas) : liste toujours vide.
 W.lockT = [];
-function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: [], lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen })); }
+function saveW() { lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: [], lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen })); propsGarder(); }
+// ---------- Point 164 (habillage 10) : propositions gardées PAR CARTE ----------
+// Titres, textes d'ambiance, pistes d'effets et idées d'images (et les propositions précédentes) sont rangés dans ce
+// navigateur pour chaque carte de « Mes cartes » (identifiant TMCartes.courante()) : ils survivent à F5 et au passage à une
+// autre carte de la série. Jamais dans le RAW. Une nouvelle série de 10 remplace la précédente, gardée pour « Revoir les
+// propositions précédentes ». Les 300 cartes les plus récentes sont gardées.
+var LS_PROPS = 'tm_propositions_cartes', PROPS_MAX = 300;
+function carteId() { try { return window.TMCartes && TMCartes.courante ? TMCartes.courante() : null; } catch (e) { return null; } }
+function propsTout() { var o = jget(LS_PROPS, {}); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+function propsGarder() {
+  var id = W._carte; if (!id || id !== carteId()) return;
+  var o = propsTout();
+  var e = { t: W.titles || [], f: W.flavors || [], lf: W.lockF || [], e: W.ideas || null, i: IMG.ideas || null, pt: W.prevT || null, pf: W.prevF || null, ai: W.idAtl || null, d: Math.round(performance.timeOrigin + performance.now()) };
+  if (!e.t.length && !e.f.length && !e.e && !e.i && !e.pt && !e.pf && !e.ai) delete o[id]; else o[id] = e;
+  var ks = Object.keys(o);
+  if (ks.length > PROPS_MAX) ks.sort(function (a, b) { return (o[a].d || 0) - (o[b].d || 0); }).slice(0, ks.length - PROPS_MAX).forEach(function (k) { delete o[k]; });
+  if (!lsSet(LS_PROPS, JSON.stringify(o))) {   // stockage plein : on garde la moitié la plus récente
+    ks = Object.keys(o).sort(function (a, b) { return (o[b].d || 0) - (o[a].d || 0); });
+    ks.slice(Math.ceil(ks.length / 2)).forEach(function (k) { if (k !== id) delete o[k]; });
+    lsSet(LS_PROPS, JSON.stringify(o));
+  }
+}
+function propsCharger(id) {
+  var e = propsTout()[id] || {};
+  W._carte = id;
+  W.titles = Array.isArray(e.t) ? e.t : []; W.flavors = Array.isArray(e.f) ? e.f : []; W.lockF = Array.isArray(e.lf) ? e.lf : [];
+  W.ideas = e.e || null; W.prevT = e.pt || null; W.prevF = e.pf || null; W.idAtl = e.ai || null;
+  IMG.ideas = e.i || null; IMG.styles = null;
+  lsSet(LS_W, JSON.stringify({ titles: W.titles, flavors: W.flavors, lockT: [], lockF: W.lockF, check: W.check, hint: W.hint, flen: W.flen }));
+}
+// La carte en cours a changé (ou première ouverture) : ses propositions reviennent. Au tout premier passage après la mise
+// à jour, une carte sans fiche garde les propositions déjà affichées (celles de la carte reprise après F5).
+function propsSuivre() {
+  var cid = carteId(); if (!cid || cid === W._carte) return false;
+  if (W._carte === undefined && !propsTout()[cid]) { W._carte = cid; propsGarder(); return false; }
+  propsCharger(cid); return true;
+}
+function carteChangee() { if (propsSuivre()) { try { if (tab === 'wri') renderWriting(); } catch (e) { console.warn('[TM]', e); } } }
 // Session 3, point 89 : nouvelle carte (modèle, import, projet ouvert) = propositions, cadenas, idées d'images et vérification remises à zéro.
 // L'historique, lui, est gardé.
 function resetCard() {
-  W.titles = []; W.flavors = []; W.lockT = []; W.lockF = []; W.check = null; W.ideas = null; W.hint = { t: '', f: '', i: '' };
+  // Point 164 : les propositions de la carte quittée restent rangées sous son identifiant ; celles de la carte suivante
+  // reviennent dès qu'elle est connue (propsSuivre).
+  W._carte = null;
+  W.titles = []; W.flavors = []; W.lockT = []; W.lockF = []; W.check = null; W.ideas = null; W.prevT = null; W.prevF = null; W.idAtl = null; W.hint = { t: '', f: '', i: '' };
   saveW();
   if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
   IMG.ideas = null; IMG.styles = null; IMG.items = [];
@@ -571,6 +612,7 @@ function hintHtml(k) {
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
 function renderWriting() {
   var box = $('as-wri'); if (!box) return;
+  propsSuivre();   // point 164
   var ct = E.cardTexts(), si = situation(ct), sh = S();
   var h = '<div class="as-status">' + esc(si.txt) + '</div>';
   var key = sh ? lsGet(sh.lsKey) : '';
@@ -583,13 +625,13 @@ function renderWriting() {
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '10 autres noms' : '10 autres titres') : (isCorp() ? '10 noms' : '10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-t1"' + (busy.t || busy.t1 ? ' disabled' : '') + ' title="Un seul titre, plus rapide, posé directement sur la carte">' + (busy.t1 ? SPIN + 'Recherche…' : (isCorp() ? '1 nom' : '1 titre')) + (busy.t1 ? '' : cout('titres', 1, TMCostOne('titres'))) + '</button></div>';
   // Point 145 : la liste des titres seule (ni explication ni angle).
-  h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
+  h += revoirHtml('t') + propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '10 autres textes d’ambiance' : '10 textes d’ambiance') + (busy.f ? '' : cout('ambiance')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
-  h += propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
+  h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
   // Cohérence
   if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
@@ -608,6 +650,12 @@ function renderWriting() {
   box.innerHTML = h;
   wire(box, hs);
 }
+// Point 164 : « Revoir les propositions précédentes » : échange la liste affichée et la précédente (un nouveau clic revient).
+function revoirHtml(k) {
+  var p = k === 't' ? W.prevT : W.prevF;
+  if (!p || !p.length) return '';
+  return '<button class="as-btn alt as-compact as-revoir" data-revoir="' + k + '" title="Remettre la série de propositions d’avant (un nouveau clic revient à celle-ci)">Revoir les propositions précédentes (' + p.length + ')</button>';
+}
 // locks = null : pas de cadenas (titres, point 137).
 function propList(k, list, locks, fmt) {
   if (!list.length) return '';
@@ -624,6 +672,13 @@ function wire(box, hs) {
   var gt1 = $('as-gen-t1'); if (gt1) gt1.onclick = function () { generate('t', null, true); };
   var gf1 = $('as-gen-f1'); if (gf1) gf1.onclick = function () { generate('f', null, true); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
+  box.querySelectorAll('[data-revoir]').forEach(function (b) {
+    b.onclick = function () {
+      if (b.getAttribute('data-revoir') === 't') { var t0 = W.titles; W.titles = W.prevT || []; W.prevT = t0.length ? t0 : null; }
+      else { var f0 = W.flavors; W.flavors = W.prevF || []; W.prevF = f0.length ? f0 : null; }
+      saveW(); renderWritingKeep();
+    };
+  });
   box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { var k0 = inp.getAttribute('data-hint'); W.hint[k0] = inp.value; if (k0 === 't') { W.hint.f = ''; W.hint.i = ''; } saveW(); }; });   // point 138 : une seule idée
   grandirTout(box);
   box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
@@ -909,6 +964,7 @@ function generate(kind, around, one) {
       var fresh = (o.j.titles || []).map(function (x, i) { return { t: String(x.title || '').trim().replace(/\.$/, ''), idea: String(x.idea || ''), angle: String(x.angle || ''),
         variant: !!around }; })
         .filter(function (x) { return x.t && !locked.some(function (y) { return y.t.toLowerCase() === x.t.toLowerCase(); }); }).slice(0, 10);
+      if (W.titles.length) W.prevT = W.titles.slice();   // point 164
       W.titles = locked.concat(fresh); hist('t', fresh.map(function (x) { return x.t; }));
     } else if (kind === 'f') {
       if (around && W.lockF.indexOf(around.t) < 0) W.lockF.push(around.t);
@@ -916,6 +972,7 @@ function generate(kind, around, one) {
       if (around) lockedF = [around].concat(lockedF.filter(function (x) { return x.t !== around.t; }));
       var freshF = (o.j.flavors || []).map(function (x) { return { t: String(x.text || '').trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '').replace(/\.\s*$/, ''), tone: x.tone || '', angle: String(x.angle || ''), variant: !!around }; })
         .filter(function (x) { return x.t; }).slice(0, 10);
+      if (W.flavors.length) W.prevF = W.flavors.slice();   // point 164
       W.flavors = lockedF.concat(freshF); W.ideas = (o.j.effectIdeas || []).slice(0, 3); hist('f', freshF.map(function (x) { return x.t; }));
     } else W.check = { ok: !!o.j.ok, comment: String(o.j.comment || '') };
     saveW(); renderWriting();
@@ -1291,13 +1348,26 @@ var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_opena
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
 // Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
 var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 }, 'gpt-image-2.6-sunburst': { low: 0.013, medium: 0.053, high: 0.21 } };
-var IMG = { ideas: null, styles: null, items: [], busy: false };
+var IMG = { ideas: null, styles: null, items: [], busy: false, vus: { carte: null, styles: [], idees: [] } };
 function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
 function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
 function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || oaiQuality()] : null; }
 // Point 143 : les styles sont repérés par leur identifiant (« charte », « magic »…).
-function pickStyles() {
+// Point 162 (habillage 10) : varie = true (nouvel appui sur « 4 illustrations » pour la même carte) : AUCUN style déjà
+// utilisé pour cette carte depuis l'ouverture de la page, première image comprise (plus de « Charte officielle » d'office).
+// Quand il n'y a plus de style neuf, on repart de tous les styles sauf ceux du lot précédent (les idées, elles, changent).
+function pickStyles(varie) {
   var recent = jget(LS_RECENT, []).filter(function (x) { return typeof x === 'string'; }), pool = [];
+  if (varie) {
+    var vus = IMG.vus.styles, der = IMG.styles || [];
+    for (var a = 0; a < STYLES.length; a++) if (vus.indexOf(STYLES[a][2]) < 0 && recent.indexOf(STYLES[a][2]) < 0) pool.push(STYLES[a][2]);
+    if (pool.length < 4) { pool = []; for (var b = 0; b < STYLES.length; b++) if (vus.indexOf(STYLES[b][2]) < 0) pool.push(STYLES[b][2]); }
+    if (pool.length < 4) { pool = []; for (var c = 0; c < STYLES.length; c++) if (der.indexOf(STYLES[c][2]) < 0) pool.push(STYLES[c][2]); IMG.vus.styles = der.slice(); }
+    var o2 = [];
+    while (o2.length < 4 && pool.length) o2.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    lsSet(LS_RECENT, JSON.stringify(recent.concat(o2).slice(-9)));
+    return o2;
+  }
   for (var i = 1; i < STYLES.length; i++) if (recent.indexOf(STYLES[i][2]) < 0) pool.push(STYLES[i][2]);
   if (pool.length < 3) { pool = []; for (var j = 1; j < STYLES.length; j++) pool.push(STYLES[j][2]); recent = []; }
   var out = [STYLES[0][2]];
@@ -1656,14 +1726,21 @@ function images(newIdeas, n, autoUse) {
   n = n === 1 ? 1 : 4; IMG_LAST_N = n;
   IMG.busy = true;
   if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
-  // La première est toujours dans le style « Charte officielle » ; avec 4 images, 3 autres styles tirés au hasard.
-  var styles = pickStyles().slice(0, n);
-  var step = newIdeas || !IMG.ideas ? ideas(ct, styles) : Promise.resolve(IMG.ideas);
+  // La première est dans le style « Charte officielle » ; avec 4 images, 3 autres styles tirés au hasard.
+  // Point 162 (habillage 10) : à chaque nouvel appui pour la même carte, styles ET idées différents de tout ce qui a déjà
+  // servi (mémoire de la session, par carte), première image comprise.
+  var cid = carteId() || '';
+  if (IMG.vus.carte !== cid) IMG.vus = { carte: cid, styles: [], idees: [] };
+  var varie = newIdeas && IMG.vus.styles.length > 0;
+  var styles = pickStyles(varie).slice(0, n);
+  IMG.vus.styles = IMG.vus.styles.concat(styles.filter(function (x) { return IMG.vus.styles.indexOf(x) < 0; }));
+  var step = newIdeas || !IMG.ideas ? ideas(ct, styles, IMG.vus.idees) : Promise.resolve(IMG.ideas);
   IMG.items = styles.map(function (s) { return { style: s, fr: '', url: null, err: '' }; });
   var mot = n === 1 ? 'une idée d’image' : n + ' idées d’images';
   renderWritingKeep(); wst(newIdeas || !IMG.ideas ? 'Claude imagine ' + mot + '…' : 'Dessin de ' + n + ' nouveaux styles…');
   return step.then(function (ids) {
-    IMG.ideas = ids; IMG.styles = styles;
+    IMG.ideas = ids; IMG.styles = styles; propsGarder();
+    ids.forEach(function (x) { if (x && x.fr && IMG.vus.idees.indexOf(x.fr) < 0) IMG.vus.idees.push(x.fr); });   // point 164 : idées d'images gardées avec la carte
     IMG.items.forEach(function (it, i) { it.fr = (ids[i] || ids[0]).fr; it.prompt = (ids[i] || ids[0]).prompt; });
     renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it, i) {
@@ -1708,14 +1785,17 @@ function iconicRule(nb) {
     'Le DÉCOR et la PALETTE suivent le sujet de la carte (Terre, campagne, mer, ville, intérieur, espace, lune…) : la planète Mars et ses tons rouille seulement si le sujet l’appelle. ' +
     REF_RULE_FR + ' ';
 }
-function ideas(ct, styles) {
+function ideas(ct, styles, eviter) {
   var nb = styles.length;
+  // Point 162 : idées déjà proposées pour cette carte : à ne pas reprendre (ni la même scène, ni le même sujet).
+  var dej = (eviter || []).filter(Boolean).slice(-16);
+  var pasCa = dej.length ? 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dej.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ' : '';
   var txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte, à partir du titre, du texte d’ambiance et des effets. Elle doit être ICONIQUE (règles ci-dessous). ' +
       'Elle sera dessinée dans ce style : ' + styleName(styles[0]) + '. '
     : 'Imagine ' + nb + ' illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
       'Chacune doit être ICONIQUE (règles ci-dessous). ' +
       'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(styleName).join(', ') + '. ') +
-    iconicRule(nb) +
+    pasCa + iconicRule(nb) +
     '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
     '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste (une personne réelle nommée par l’auteur garde son nom), sans texte écrit dans l’image.';
   return callClaude('i', ask('i', ct, txt)).then(function (o) {
@@ -1810,8 +1890,11 @@ function useImage(it) {
     // Point 148 : image agrandie par IA : la pastille dpi de la carte le dit (jamais confondue avec une vraie haute résolution).
     if (aLayers[ok] && it.agr) aLayers[ok]._agr = { f: Math.round(it.agr.f * 100) / 100 };
     // Point 312 : luminosité et contraste de l'Atelier, gardés dans le RAW (l'image d'origine reste intacte).
-    if (aLayers[ok] && it.lum && (it.lum.l || it.lum.c)) aLayers[ok]._lum = { l: it.lum.l || 0, c: it.lum.c || 0 };
-    if (aLayers[ok] && it.id) aLayers[ok]._atlId = it.id;
+    // Point 160 (habillage 10) : + vignettage (v), seulement s'il y en a.
+    if (aLayers[ok] && it.lum && (it.lum.l || it.lum.c || it.lum.v)) { aLayers[ok]._lum = { l: it.lum.l || 0, c: it.lum.c || 0 }; if (it.lum.v) aLayers[ok]._lum.v = it.lum.v; }
+    // Point 159 : chaque image posée garde un identifiant, pour que « Peaufiner » la retrouve sur la carte.
+    if (!it.id) it.id = idSuite('i');
+    if (aLayers[ok]) aLayers[ok]._atlId = it.id;
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
     wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');
@@ -1990,11 +2073,13 @@ function boot() { mount(); keysSection(); depensesSection(); galLoad(); logoHist
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 // Point 15 : outils partagés avec l'Atelier d'images (js/atelier-images.js).
 var IMG_API = { LOGO_CAT: LOGO_CAT, LOGO_KEYS: LOGO_KEYS, logoDraw: logoDraw, logoLib: logoLib, logoPrompt: logoPrompt, logoConcepts: logoConcepts, logoHistAdd: logoHistAdd, logoHistLoad: logoHistLoad, logoHistGet: logoHistGet, logoState: LOGO, logoHist: LOGO_HIST, logoName: logoName, useLogo: useLogo, detourer: detourer, dictate: dictate, stopDictation: stopDictation, STYLES: STYLES, styleOf: styleOf, styleName: styleName, styleText: styleText, stylesText: stylesText, vignetteHtml: vignetteHtml, vignettesManquantes: vignettesManquantes, creerVignettes: creerVignettes, vignettesCharger: vignettesCharger, vignettesCreees: vignettesCreees, vignettesZip: vignettesZip, vignettePrompt: vignettePrompt, vignetteCout: vignetteCout, fmtCoutVg: fmtCoutVg, fmtEur: fmtEur, VG_PLAFOND_EUR: VG_PLAFOND_EUR, USD_EUR: USD_EUR, FAMILLES: FAMILLES, stylesParFamille: stylesParFamille, ART_RULES: ART_RULES, artRules: artRules, REF_RULE_FR: REF_RULE_FR, iconicRule: iconicRule, drawOne: drawOne, useImage: useImage, galAdd: galAdd, galGet: galGet, callClaude: callClaude, ask: ask,
-  priceOne: priceOne, artFrameRect: artFrameRect, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
+  priceOne: priceOne, artFrameRect: artFrameRect, cadApply: cadApply, cadRect: cadRect, oaiModel: oaiModel, oaiQuality: oaiQuality, artSize: artSize, coutImg: coutImg, fmtUsd: fmtUsd, keyOai: function () { return lsGet(LS_OAI); }, openKeys: function () { openKeys(); }, wst: wst, SPIN: SPIN, isSafetyMsg: isSafetyMsg, SAFETY_FR: SAFETY_FR };
 // 🗂️ Mes cartes et vérification avant export : verdict de l'équilibrage en direct ('ok', 'warn', 'bad' ou null).
 function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
   catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
 }
-window.TMAssist = { dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+window.TMAssist = { dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
+  // Point 164 : idées de l'Atelier d'images (💡) gardées avec la carte.
+  ideesAtelier: function (l) { if (l === undefined) { propsSuivre(); return W.idAtl || null; } propsSuivre(); W.idAtl = l && l.length ? l : null; propsGarder(); return W.idAtl; }, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

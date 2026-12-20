@@ -25,9 +25,13 @@
   var STYLES = ['atypique', 'originale', 'classique', 'banale'];
   var STYLE_FR = { atypique: ['Atypique', 'good'], originale: ['Originale', 'good'], classique: ['Classique', 'mid'], banale: ['Banale', 'low'] };
 
+  // Point 166 (habillage 10) : changements que le site sait faire d'un clic (bouton « Appliquer » à côté de la solution).
+  var QUOI = ['titre', 'cout', 'ambiance'];
+  var QUOI_FR = { titre: 'titre', cout: 'coût', ambiance: 'texte d’ambiance' };
   function sec(extra) {
     var s = { type: 'string' };
-    var p = { ok: { type: 'boolean' }, puces: { type: 'array', items: s }, solution: s, details: s }, req = ['ok', 'puces', 'solution', 'details'];
+    var app = { type: 'array', items: { type: 'object', additionalProperties: false, required: ['quoi', 'valeur'], properties: { quoi: { type: 'string', enum: QUOI }, valeur: s } } };
+    var p = { ok: { type: 'boolean' }, puces: { type: 'array', items: s }, solution: s, details: s, appliquer: app }, req = ['ok', 'puces', 'solution', 'details', 'appliquer'];
     if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; req.push(k); });
     return { type: 'object', additionalProperties: false, required: req, properties: p };
   }
@@ -44,6 +48,7 @@
       '"synthese.verdict" : ton verdict d’ensemble en UNE ligne (12 mots au plus). "synthese.style" : atypique, originale, classique ou banale.',
       'Quatre sections, chacune avec : "ok" = true (✔ rien d’important à corriger) ou false (✘ un vrai problème) ; "puces" = 1 à 3 puces d’une ligne, les plus importantes d’abord (jamais plus de 3) ;',
       '"solution" = TOUJOURS une solution concrète en une ligne qui commence par « Je mettrais » (ou « Je garderais tel quel, sauf… » si tout va bien) : quoi changer exactement (coût, icône, badge, prérequis, titre, texte, illustration) ;',
+      '"appliquer" = 0 à 2 changements de ta solution que le site fait d’un clic : quoi = "titre" (valeur = le titre proposé seul, sans guillemets), "cout" (valeur = le nouveau coût en M€, un nombre entier) ou "ambiance" (valeur = le texte d’ambiance complet proposé, sans guillemets). Liste vide si la solution n’est aucun de ces changements (ex. « reformuler l’effet »).',
       '"details" = le développement pour qui veut creuser : 2 à 5 puces qui commencent par « - », séparées par des retours à la ligne (affiché replié).',
       '- "equilibrage" : par rapport au RÉSULTAT DU SITE donné avec la carte (barème du site, déjà affiché : ne recopie pas ses chiffres) : d’accord ou non, et ce que le barème ne voit pas (moment de la partie, combos, nombre de joueurs). Une carte officielle proche (nom français si tu le connais).',
       '- "jouer" : quand la jouer (génération), combinaisons avec des cartes ou corporations OFFICIELLES nommées, forces, faiblesses, risques ou abus.',
@@ -56,10 +61,22 @@
   function nettoyerSec(x, avecCtl) {
     x = x && typeof x === 'object' ? x : {};
     var o = { ok: x.ok !== false, puces: (Array.isArray(x.puces) ? x.puces : []).map(function (p) { return String(p || '').trim(); }).filter(Boolean).slice(0, 3),
-      solution: String(x.solution || '').trim(), details: String(x.details || '').trim() };
+      solution: String(x.solution || '').trim(), details: String(x.details || '').trim(), appliquer: nettoyerApp(x.appliquer) };
     if (avecCtl) o.controles = (Array.isArray(x.controles) ? x.controles : []).filter(function (c) { return c && ELEMENTS.indexOf(c.element) >= 0; })
       .map(function (c) { return { element: c.element, statut: STATUTS.indexOf(c.statut) >= 0 ? c.statut : 'oui', note: String(c.note || '') }; });
     return o;
+  }
+  function nettoyerApp(l) {
+    var vu = {};
+    return (Array.isArray(l) ? l : []).map(function (a) {
+      if (!a || QUOI.indexOf(a.quoi) < 0) return null;
+      var v = String(a.valeur == null ? '' : a.valeur).trim().replace(/^[«"“\s]+|[»"”\s]+$/g, '');
+      if (a.quoi === 'cout') { if (!/\d/.test(v)) return null; var n = Math.round(Number(String(v).replace(/[^\d.,-]/g, '').replace(',', '.'))); if (!isFinite(n) || n < 0 || n > 99) return null; v = String(n); }
+      else if (a.quoi === 'titre') { v = v.replace(/\.\s*$/, ''); if (!v || v.length > 60) return null; }
+      else { v = v.replace(/\.\s*$/, ''); if (!v || v.length > 300) return null; }
+      var k = a.quoi + '|' + v; if (vu[k]) return null; vu[k] = 1;
+      return { quoi: a.quoi, valeur: v };
+    }).filter(Boolean).slice(0, 2);
   }
   function nettoyer(s) {
     if (!s || typeof s !== 'object') return null;
@@ -91,6 +108,7 @@
         }).join('') + '</div>');
       }
       if (x.solution) h.push('<div class="sy-sol">→ ' + esc(x.solution) + '</div>');
+      if (opt.appliquer && x.appliquer && x.appliquer.length) h.push('<div class="sy-apps">' + x.appliquer.map(function (a) { return boutonApp(a, opt.source); }).join('') + '</div>');
       h.push(detailsHtml(x.details, (opt.extra || {})[d[0]]));
       h.push('</div>');
       if (d[0] === 'coherence' && opt.apres) h.push(opt.apres);
@@ -99,6 +117,38 @@
     h.push('</div>');
     return h.join('');
   }
+
+  // ---------- Point 166 (habillage 10) : boutons « Appliquer » ----------
+  // Un clic modifie la carte tout de suite (visible en direct à côté de la fenêtre), Ctrl+Z annule, un petit message confirme.
+  // Pas de « Tout appliquer » : chaque proposition reste un choix.
+  var FAITS = {};
+  function libApp(a) { return a.quoi === 'cout' ? 'coût ' + a.valeur + ' M€' : QUOI_FR[a.quoi] + ' « ' + (a.valeur.length > 70 ? a.valeur.slice(0, 68) + '…' : a.valeur) + ' »'; }
+  function boutonApp(a, source) {
+    var fait = !!FAITS[a.quoi + '|' + a.valeur];
+    return '<button type="button" class="btn btn-g sy-app' + (fait ? ' on' : '') + '" data-sy-app="' + a.quoi + '" data-sy-val="' + esc(a.valeur) + '" data-sy-src="' + esc(source || '') + '" title="Modifier la carte tout de suite (Ctrl+Z pour annuler)">' +
+      (fait ? '✓ Appliqué : ' : 'Appliquer : ') + esc(libApp(a)) + '</button>';
+  }
+  function appliquer(quoi, v) {
+    var E = window.TMErgo; if (!E) return false;
+    if (quoi === 'titre') return !!(E.applyTitle && E.applyTitle(v));
+    if (quoi === 'cout') return !!(E.applyCost && E.applyCost(Number(v)));
+    if (quoi === 'ambiance') return !!(E.applyFlavor && E.applyFlavor(v));
+    return false;
+  }
+  function message(m) { try { if (window.TMErgo && TMErgo.toast) TMErgo.toast(m); else if (typeof toast === 'function') toast(m); } catch (e) { console.warn('[TM]', e); } }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('.sy-app'); if (!b) return;
+    ev.preventDefault();
+    var quoi = b.getAttribute('data-sy-app'), v = b.getAttribute('data-sy-val') || '', a = { quoi: quoi, valeur: v };
+    var ok = false; try { ok = appliquer(quoi, v); } catch (e) { console.warn('[TM]', e); }
+    if (!ok) { message('Impossible d’appliquer : ' + (QUOI_FR[quoi] || quoi) + ' introuvable sur la carte.'); return; }
+    FAITS[quoi + '|' + v] = 1;
+    b.classList.add('on'); b.textContent = '✓ Appliqué : ' + libApp(a);
+    message('Appliqué sur la carte : ' + libApp(a) + ' (Ctrl+Z pour annuler).');
+    // Les avis savent que ce changement vient d'eux (pas d'alerte « la carte a changé »).
+    try { document.dispatchEvent(new CustomEvent('tm-avis-applique', { detail: { source: b.getAttribute('data-sy-src'), quoi: quoi, valeur: v } })); } catch (e) { console.warn('[TM]', e); }
+    try { if (window.TMAssist && TMAssist.tick) TMAssist.tick(); } catch (e) { console.warn('[TM]', e); }
+  });
 
   var css = document.createElement('style');
   css.textContent = '.sy-verdict { font-weight: 600; margin: 2px 0 8px; }' +
@@ -109,8 +159,9 @@
     '.sy-sol { color: var(--gold, #f0c040); margin: 3px 0; } .sy-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }' +
     '.sy-det summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-top: 2px; } .sy-det ul { margin: 3px 0 3px 18px; padding: 0; font-size: 12.5px; }' +
     '.sy-ctl { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; } .sy-chip { font-size: 11.5px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border); }' +
-    '.sy-chip.ok { color: #7fdc84; } .sy-chip.ko { color: #ff8a7a; border-color: #a5433a; } .sy-chip.na { color: var(--muted); }';
+    '.sy-chip.ok { color: #7fdc84; } .sy-chip.ko { color: #ff8a7a; border-color: #a5433a; } .sy-chip.na { color: var(--muted); }' +
+    '.sy-apps { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; } .sy-app { font-size: 12px; padding: 3px 9px; text-align: left; white-space: normal; } .sy-app.on { opacity: .75; }';
   document.head.appendChild(css);
 
-  window.TMSynthese = { schema: schema, consigne: consigne, nettoyer: nettoyer, html: html, sections: SECTIONS, elements: ELEMENTS };
+  window.TMSynthese = { schema: schema, consigne: consigne, nettoyer: nettoyer, html: html, sections: SECTIONS, elements: ELEMENTS, appliquer: appliquer, QUOI: QUOI };
 })();

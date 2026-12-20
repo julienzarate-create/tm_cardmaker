@@ -314,6 +314,8 @@ function showPreview() {
 function status(msg, isErr) { var el = $('eq-status'); if (!el) return; el.textContent = msg || ''; el.style.color = isErr ? '#ff8a7a' : ''; }
 function showStep(name) {
   ['pick', 'busy', 'result'].forEach(function (n) { var el = $('eq-step-' + n); if (el) el.style.display = (n === name) ? '' : 'none'; });
+  // Point 166 (habillage 10) : l'avis sur la carte en cours se range sur le côté : la carte reste visible et suit en direct.
+  var ov = $('eq-overlay'); if (ov) ov.classList.toggle('tm-cote', name === 'result' && !!st.fromCurrent);
   $('eq-again').style.display = name === 'result' ? '' : 'none';
 }
 function renderStats() {
@@ -1140,6 +1142,14 @@ function applyChecked() {
     n ? plural(n, 'proposition') + ' appliquée' + (n > 1 ? 's' : '') + ' sur la carte. Calcul du site : ' + ecartTxt(now) + '.' : 'Carte revenue comme avant les propositions.', !!fails.length);
   try { window.TMAssist && TMAssist.tick && TMAssist.tick(); } catch (e) { console.warn("[TM]", e); }
 }
+// Point 166 (habillage 10) : un bouton « Appliquer » de cet avis a changé la carte : ce n'est pas un changement « à la main »,
+// l'avis reste valable (pas d'alerte « la carte a changé »), l'aperçu suit.
+document.addEventListener('tm-avis-applique', function (ev) {
+  if (!ev.detail || ev.detail.source !== 'claude' || !st.result || !st.fromCurrent) return;
+  st.sigOk = cardSig();
+  try { st.preview = snapshotCurrent(); } catch (e) { console.warn("[TM]", e); }
+  if (overlayOpen()) try { renderResult(st.result, st.calc, true); } catch (e) { console.warn("[TM]", e); }
+});
 function toggleProp(i, on) {
   if (st.base === null || st.base === undefined) { st.base = stateJson(); st.ecart0 = localEcart(); }
   if (on) st.on[i] = 1; else delete st.on[i];
@@ -1163,7 +1173,7 @@ function renderResult(r, c, keepScroll) {
   h.push('<div class="eq-claude' + old + '">');
   // Points 166 à 168 : nouvel avis synthétique (anciennes analyses de l'historique : présentation d'avant, plus bas).
   if (r.synthese && window.TMSynthese) {
-    h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview,
+    h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview, appliquer: !!st.fromCurrent && hasCardInProgress(), source: 'claude',
       extra: { equilibrage: r.engine && r.engine.reasoning ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine.reasoning) + '</p>' : '' },
       apres: window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '' }));
   } else {

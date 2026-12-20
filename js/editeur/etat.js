@@ -200,7 +200,8 @@ function debounceSaveHistory() {
 
 // Point 191 : un champ où l'on écrit (texte, zone de texte) garde son propre Ctrl+Z ; partout ailleurs (curseur du zoom,
 // case à cocher, bouton, liste…), Ctrl+Z / Ctrl+Y annulent et rétablissent sur la carte. Majuscules (verr. maj.),
-// Cmd sur Mac et Ctrl+Maj+Z (rétablir) compris.
+// Cmd sur Mac et Ctrl+Maj+Z (rétablir) compris. Point 166 (habillage 10) : une fenêtre d'avis rangée sur le côté
+// (.tm-cote) laisse Ctrl+Z annuler sur la carte (boutons « Appliquer »).
 function champDeSaisie(el) {
   if (!el || !el.tagName) return false;
   if (el.isContentEditable || el.tagName === "TEXTAREA") return true;
@@ -209,14 +210,20 @@ function champDeSaisie(el) {
 }
 document.addEventListener("keydown", function(e) {
   var k = String(e.key || "").toLowerCase(), mod = e.ctrlKey || e.metaKey;
-  if (mod && !e.altKey && (k === "z" || k === "y") && !champDeSaisie(e.target) && !document.querySelector(".overlay:not(.hidden)")) {
+  if (mod && !e.altKey && (k === "z" || k === "y") && !champDeSaisie(e.target) && !document.querySelector(".overlay:not(.hidden):not(.tm-cote)")) {
     e.preventDefault();
     if (k === "y" || e.shiftKey) redo(); else undo();
     return;
   }
   if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
   // Copier le calque sélectionné
-  if (e.ctrlKey && e.key === "c") { e.preventDefault(); copySelectedLayer(); }
+  // Point 166 (habillage 10) : un texte sélectionné à la souris (ex. un titre proposé dans « Avis Claude ») se copie
+  // normalement : avant, Ctrl+C copiait le calque et bloquait la copie du texte (le collage donnait du vide).
+  if (e.ctrlKey && k === "c") {
+    var sel = window.getSelection ? String(window.getSelection() || "") : "";
+    if (sel.trim()) return;
+    e.preventDefault(); copySelectedLayer();
+  }
   // Coller le calque copié
   // Point 138 : pas de preventDefault, pour que le navigateur envoie l'événement « paste » (une image collée devient
   // l'illustration, voir ergo/illustration.js) ; sans événement « paste », le calque copié est collé quand même.

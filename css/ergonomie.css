@@ -111,3 +111,17 @@ body .mc-apercu img { display: block; max-height: calc(92vh - 50px); max-width: 
 body .mc-apercu .mc-nom { margin-top: 8px; font-size: 16px; }
 body .mc-apercu-x { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #000c; color: #fff; font-size: 18px; cursor: pointer; z-index: 2; }
 body .lb-ok.non::before { content: '✓'; }
+
+/* Point 159 (habillage 10) : « Peaufiner » à côté de « Ajuster à la fenêtre » dans le calque d'une image. */
+#img-ajuster-row { display: flex; gap: 6px; flex-wrap: wrap; }
+#img-peaufiner { display: inline-flex; align-items: center; gap: 5px; }
+#img-peaufiner .tm-ico { width: 16px; height: 16px; }
+
+/* Point 166 (habillage 10) : « Avis Claude » / « Avis ChatGPT » sur la carte en cours rangés sur le côté droit : pas de fond
+   sombre, la carte reste visible (et cliquable) à gauche, les boutons « Appliquer » la modifient en direct. */
+body .overlay.tm-cote { background: transparent !important; pointer-events: none; justify-content: flex-end; align-items: stretch; padding: 8px; animation: none; }
+body .overlay.tm-cote > .modal { pointer-events: auto; width: min(620px, 40vw); max-width: none; max-height: none; margin: 0; overflow-y: auto;
+  box-shadow: -8px 0 28px rgba(0,0,0,.65); }
+body .overlay.tm-cote .eq-layout { grid-template-columns: 1fr; }
+body .overlay.tm-cote #eq-preview, body .overlay.tm-cote #gpt-preview { display: none; }
+@media (max-width: 900px) { body .overlay.tm-cote > .modal { width: 96vw; } }

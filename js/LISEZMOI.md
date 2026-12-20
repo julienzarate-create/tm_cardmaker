@@ -17,6 +17,15 @@ Dans le texte / Prérequis / Points de victoire, `tagMode` "vp" en plus), bouton
 Le texte du prérequis existe dès que l'encadré est posé (vide, ou « max ») et se tape en cliquant le prérequis sur la carte.
 Rien ne change dans les RAW.
 
+**Habillage 10** (points 158 à 166, 20 décembre 2026) : titre dessiné à la taille de son calque (case « Taille automatique
+du titre » dans ⚙️ Paramètres, éteinte, `E.titreAuto`) ; « Peaufiner » dans le calque d'une image (`TMAtelier.ouvrirCouche`),
+l'Atelier reprend exactement le cadrage de la carte et « Mettre sur la carte » remet l'image dans le même calque ;
+Vignettage (`vignetteDessin`, `_lum.v`) et « Alertes » (blancs cramés / noirs bouchés, à l'écran seulement) dans Peaufiner ;
+« 4 illustrations » ne reprend ni les styles ni les idées déjà vus pour la carte ; « Rechercher un style » dans l'Atelier ;
+propositions d'écriture gardées par carte dans le navigateur (`tm_propositions_cartes`, jamais dans le RAW) ; avis Claude /
+ChatGPT rangés sur le côté (`.tm-cote`) avec boutons « Appliquer » (titre, coût, texte d'ambiance ; `appliquer` dans le
+schéma de `avis-synthese.js`) ; Ctrl+C sur un texte sélectionné copie le texte (plus le calque).
+
 **Pictogrammes de l'interface** (point 26 de « habillage 2 ») : `icones_interface/*.svg`, au trait, acier clair, un par action
 (Mes cartes, Charger un fichier RAW, Importer une carte, Avis Claude / ChatGPT, Générer, Analyser une série, Comparer…). Ils
 servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont PAS des éléments de carte (rien dans
@@ -146,6 +155,13 @@ seulement, l'image d'origine reste intacte ; absent = 0 / 0) ; `_atlId` sur l'il
 l'Atelier, pour que ses réglages suivent). Sans changement de fichier : le titre est mis à l'échelle et centré au dessin
 (points 301 et 303, la taille enregistrée reste la taille d'origine) ; `vis` dans une fiche du catalogue (point 311,
 partie utile d'une image décentrée, ex. le chasseur) ; le numéro de carte avance tout seul (point 308, déjà dans `num`).
+
+**Version 6 (20 décembre 2026, habillage 10, points 158 à 166)** : champ facultatif nouveau `_lum.v` sur une image
+(point 160, Vignettage de 0 à 100 réglé dans Peaufiner, dessiné par-dessus l'image et qui la suit ; absent = 0). Un RAW de
+version 1 à 5 s'ouvre comme avant. L'asset perso « Gradient » (`custom_assets/picture_gradient`) est caché de la barre
+de gauche (`hidden`), sa fiche reste : une ancienne carte qui l'utilise s'ouvre normalement. Sans changement de fichier :
+point 158, le titre est dessiné à la taille de son calque (la réduction automatique des points 301 et 303 n'agit plus que
+si la case « Taille automatique du titre » de ⚙️ Paramètres est cochée, éteinte par défaut).
 
 **Habillage 5 (19 décembre 2026, points 55 à 80), sans changement de version** : champ facultatif `_prixCible`
 (nombre) sur la base : prix cible d'une carte préparée par « Analyser la série » (point 79) ; présent = le coût n'est

@@ -124,6 +124,29 @@ function lumFiltre(r) {
   if (!l && !c) return "";
   return "brightness(" + Math.round(100 + l) + "%) contrast(" + Math.round(100 + c) + "%)";
 }
+// Point 160 (habillage 10) : vignettage d'une illustration (champ facultatif _lum.v, 0 à 100 ; 0 ou absent = rien).
+// Sombre sur les bords, clair au centre : ellipse qui SUIT l'image (centrée sur elle, à ses proportions), dessinée par-dessus
+// l'image seulement (l'image d'origine reste intacte). Même dessin sur la carte, à l'export et dans l'Atelier.
+// Point 159 (habillage 10) : numéro qui ne revient jamais deux fois dans ce navigateur (compteur gardé), pour relier une
+// image de la carte à l'Atelier d'images (_atlId). Reproductible dans les essais (pas de hasard ni d'horloge).
+function idSuite(prefixe) {
+  var n = (Number(lsGet("tm_id_suite")) || 0) + 1;
+  lsSet("tm_id_suite", String(n));
+  return (prefixe || "") + n;
+}
+function vignetteForce(r) { var v = r && typeof r === "object" ? Number(r.v) || 0 : 0; return Math.max(0, Math.min(100, v)); }
+function vignetteDessin(ctx, x, y, w, h, r) {
+  var v = vignetteForce(r); if (!v || !(w > 0) || !(h > 0)) return;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.translate(x + w / 2, y + h / 2); ctx.scale(w / 2, h / 2);
+  var g = ctx.createRadialGradient(0, 0, 0.25, 0, 0, Math.SQRT2);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(0.45, "rgba(0,0,0," + (v / 100 * 0.18).toFixed(3) + ")");
+  g.addColorStop(1, "rgba(0,0,0," + (v / 100 * 0.92).toFixed(3) + ")");
+  ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
+}
 function capsText(layer, s) {
   s = String(s == null ? "" : s);
   var up = layer && (layer.caps || (window.TMErgo && TMErgo.isTitle && TMErgo.isTitle(layer)));

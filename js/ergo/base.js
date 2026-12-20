@@ -202,14 +202,17 @@ E.isTitle = function (l) {
 // ============================================================
 var TITRE_BANDE = { y0: 164, y1: 226, x0: 78, x1: 750, coutX: 169, coutY: 181, marge: 6, margeX: 26 };   // mesuré sur les modèles (826 × 1126)
 var TITRE_PRELUDE = { x0: 92, x1: 1035 }, TITRE_MIN = 20, TITRE_Y_DEFAUT = 218, TITRE_YC_DEFAUT = (164 + 226) / 2, _titreSignale = {};
+// Point 158 (habillage 10) : la réduction automatique est ÉTEINTE par défaut (taille unique, un titre trop long déborde du
+// bandeau, Julien l'ajuste lui-même). Case « Taille automatique du titre » dans ⚙️ Paramètres (retenue dans ce navigateur).
+E.titreAuto = function () { try { return localStorage.getItem("tm_titre_auto") === "1"; } catch (e) { return false; } };
 E.titreVue = function (l) {
   if (!l || l.type !== "text" || !E.isTitle(l)) return l;
   var data = String(l.data == null ? "" : l.data).replace(/\n/g, " ");
   var txt = capsText(l, data).trim();
   if (!txt) return l;
+  // Point 158 (habillage 10) : la taille du calque (réglée à la main : champ « Taille », double-clic) est TOUJOURS respectée.
+  // Avant, un ancien titre réduit (_titleH) reprenait sa taille native et la taille choisie à la main était ignorée.
   var nat = Number(l.height) || 46;
-  // Ancien titre réduit dans le calque (« Mettre sur la carte » avant le point 301) : sa taille native revient (_titleH).
-  if (l._titleH && nat < l._titleH) nat = Number(l._titleH);
   _mctx.font = (l.style || "normal") + " " + (l.weight || "normal") + " " + nat + "px " + l.font;
   var m = _mctx.measureText(txt);
   var kW = m.width / nat, kA = (m.actualBoundingBoxAscent || nat * 0.73) / nat, kD = Math.max(0, m.actualBoundingBoxDescent || 0) / nat;
@@ -226,13 +229,13 @@ E.titreVue = function (l) {
     var sHaut = 2 * Math.max(1, Math.min(yc - B.y0 - 2, B.y1 - 2 - yc)) / (kA + kD);   // le texte reste dans le bandeau
     var sGauche = 2 * (cx - (B.coutX + 2)) / kW;            // début du texte à droite de la case du coût (1 px de vide)
     var sDessous = 2 * (yc - (B.coutY + 2)) / (kA + kD);     // texte entier sous la case du coût (1 px de vide), sans le déplacer
-    s = Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous));
+    s = E.titreAuto() ? Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous)) : nat;
   } else {
     var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
     yc = Number(l.y) - (kA - kD) * nat / 2;
-    s = Math.min(nat, 2 * half / kW);
+    s = E.titreAuto() ? Math.min(nat, 2 * half / kW) : nat;
   }
-  if (s < TITRE_MIN) {
+  if (s < TITRE_MIN && E.titreAuto()) {
     s = TITRE_MIN;
     if (!l._sansMessage && !_titreSignale[txt] && E.toast) { _titreSignale[txt] = 1; setTimeout(function () { E.toast("Titre trop long : même à " + TITRE_MIN + " px, il dépasse du bandeau. Raccourcis-le."); }, 0); }
   }
@@ -244,8 +247,7 @@ E.titreVue = function (l) {
 // Point 32 (habillage 2) : bornes gauche / droite du bandeau du titre (mêmes mesures que titreVue) : la zone d'écriture du
 // titre sur la carte reste dans ce cadre. Renvoie aussi la taille native (taille maximale du titre).
 E.titreZone = function (l) {
-  var cx = Number(l.x), nat = Number(l.height) || 46;
-  if (l._titleH && nat < l._titleH) nat = Number(l._titleH);
+  var cx = Number(l.x), nat = Number(l.height) || 46;   // point 158 : la taille du calque, sans retour à _titleH
   if (Math.abs(cx - 413) < 30) return { x0: TITRE_BANDE.x0 + TITRE_BANDE.margeX, x1: TITRE_BANDE.x1 - TITRE_BANDE.margeX, nat: nat, min: TITRE_MIN };
   var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
   return { x0: cx - half, x1: cx + half, nat: nat, min: TITRE_MIN };

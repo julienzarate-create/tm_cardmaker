@@ -262,7 +262,9 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_argent_metal", text:"Cube Argent", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube transparent", caW:100, caH:100},
   {putUnder:"custom_assets", src:"dome1", text:"Dôme", caW:130, caH:130},
-  {putUnder:"custom_assets", src:"picture_gradient", text:"Gradient", caGradient:true},
+  // Point 160 (habillage 10) : « Gradient » caché de la barre de gauche, remplacé par le curseur « Vignettage » de Peaufiner
+  // (Atelier d'images). Clé gardée : une ancienne carte qui l'utilise s'ouvre toujours.
+  {putUnder:"custom_assets", src:"picture_gradient", text:"Gradient", caGradient:true, hidden:true},
   {putUnder:"custom_assets", src:"prelude_back", text:"Dos Prélude", caW:83, caH:58},
   {putUnder:"custom_assets", src:"projet_standars", text:"Proj. Standard", caW:300, caH:81},
   {putUnder:"custom_assets", src:"sanctuaire", text:"Sanctuaire", caW:130, caH:142, hidden:true},

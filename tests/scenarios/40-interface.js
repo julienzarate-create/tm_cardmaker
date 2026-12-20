@@ -110,6 +110,37 @@ const S = [
     out.complet = { bouton: document.getElementById('calques-mode').textContent, calques: visibles() };
     return out;
   } },
+  // Habillage 10 : 158 taille du titre respectée (réduction automatique éteinte par défaut), 160 vignettage, 166 boutons
+  // « Appliquer » des avis et Ctrl+C sur un texte sélectionné.
+  { nom: 'habillage-10-titre-vignettage-appliquer', page: async () => {
+    const out = {}, E = TMErgo;
+    await T.demarrer('green_normal');
+    E.applyTitle('Générateurs de champ magnétique géants');
+    const tid = E.cardTexts().titleId, l = aLayers[tid];
+    out.titre = { calque: l.height, dessin: E.titreVue(l).height };
+    l.height = 40; out.titre.tailleMain = E.titreVue(l).height;
+    localStorage.setItem('tm_titre_auto', '1'); out.titre.auto = E.titreVue(l).height; localStorage.removeItem('tm_titre_auto');
+    // 160 : vignettage dessiné par-dessus (bord sombre, centre intact).
+    const c = document.createElement('canvas'); c.width = 100; c.height = 60; const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 100, 60); vignetteDessin(x, 0, 0, 100, 60, { l: 0, c: 0, v: 80 });
+    out.vignette = { coin: x.getImageData(1, 1, 1, 1).data[0], centre: x.getImageData(50, 30, 1, 1).data[0], sansV: vignetteForce({ l: 10, c: 0 }) };
+    // 166 b : boutons « Appliquer » (titre et coût), la carte change tout de suite.
+    const vide = { ok: true, puces: [], solution: '', details: '', appliquer: [] };
+    const html = TMSynthese.html({ style: 'classique', verdict: 'v', equilibrage: Object.assign({}, vide, { solution: 'Je mettrais 15 M€', appliquer: [{ quoi: 'cout', valeur: '15 M€' }, { quoi: 'cout', valeur: '' }] }),
+      jouer: vide, composition: vide, coherence: Object.assign({}, vide, { controles: [], appliquer: [{ quoi: 'titre', valeur: '« Forge solaire »' }, { quoi: 'pv', valeur: '2' }] }) }, { appliquer: true, source: 'essai' });
+    const d = document.createElement('div'); d.innerHTML = html; document.body.appendChild(d);
+    out.boutons = [...d.querySelectorAll('.sy-app')].map(b => b.textContent);
+    d.querySelectorAll('.sy-app').forEach(b => b.click()); await T.pause(30);
+    out.apres = { titre: aLayers[tid].data, cout: Object.keys(aLayers).map(k => aLayers[k]).filter(m => m && m.type === 'text' && m.data === '15').length, boutons: [...d.querySelectorAll('.sy-app')].map(b => b.textContent) };
+    d.remove();
+    // 166 a : Ctrl+C sur un texte sélectionné n'est plus bloqué (copie normale du navigateur).
+    const p = document.createElement('p'); p.textContent = 'FORGE SOLAIRE'; document.body.appendChild(p);
+    const r = document.createRange(); r.selectNodeContents(p); getSelection().removeAllRanges(); getSelection().addRange(r);
+    const ev = new KeyboardEvent('keydown', { key: 'c', ctrlKey: true, bubbles: true, cancelable: true }); document.body.dispatchEvent(ev);
+    out.copieTexteLibre = !ev.defaultPrevented;
+    getSelection().removeAllRanges(); p.remove();
+    return out;
+  } },
   { nom: 'equilibrage-en-direct-colonne-de-droite', page: async () => {
     const out = {};
     async function voir(nom) { TMAssist.setTab('bal'); TMAssist.tick(); await T.pause(30); out[nom] = T.lignes('#as-bal'); }
