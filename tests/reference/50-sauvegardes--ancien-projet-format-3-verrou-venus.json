@@ -221,14 +221,14 @@
       "_extAuto": true,
       "_extOrd": 1,
       "element": "icons_extensions/5_Venus",
-      "height": 38,
+      "height": 27,
       "lockedRatio": true,
       "name": "",
       "params": "allimages",
       "type": "block",
-      "width": 38,
-      "x": 54,
-      "y": 930
+      "width": 27,
+      "x": 60.2,
+      "y": 936
      },
      "id": "dragdropdiv10",
      "nom": "Vénus"

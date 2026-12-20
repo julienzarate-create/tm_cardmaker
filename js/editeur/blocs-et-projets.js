@@ -490,6 +490,8 @@ function loadFrom(saved, autoload, origine) {
   _imagesReprises = false;
   reloading = false;
   _versionLue = FORMAT_RAW;
+  // Habillage 10 : icônes d'extension d'une carte verticale redessinées à la nouvelle taille (le RAW ne change pas).
+  try { if (window.TMErgo && TMErgo.extTailleActuelle) TMErgo.extTailleActuelle(); } catch (e) { console.warn("[TM]", e); }
   drawProject();
   if (origine !== "modele") messageOuverture(); else { _ignores = 0; _formatRecent = false; }
 }
@@ -540,12 +542,39 @@ var FORMAT_RAW = 5;
 // Point 155 : image exportée en 600 DPI.
 // Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :
 // image de 1632 × 2220 px (816 × 1110 à 300 DPI, doublé), ligne de coupe à 72 px des bords (zone 1488 × 2076).
-// La carte est agrandie pour remplir la ligne de coupe : son cadre de couleur s'arrête à 1,6 mm de la coupe (côté le plus
-// juste), comme le bord blanc d'une vraie carte ; le reste est blanc. Rien n'est déplacé sur la carte. Le RAW ne change pas.
-var EXPORT_DPI = 600, MPC = { court: 1632, long: 2220, fond: 72, coupeCourt: 1488, coupeLong: 2076, bord: 4.2 / 25.4 * 600 };
+// Correctif « icônes d'extension » (habillage 10, 20 décembre) : taille UNIQUE par orientation, la plus grande possible
+// sans dépasser la ligne rose de Make Playing Cards (Safe Area, 3,2 mm de la coupe) :
+//   - cartes verticales : le point le plus extérieur est le badge du coût (M€), à gauche. Il affleure la ligne rose au
+//     pixel près (cadre de couleur à ~3,9 mm de la coupe). Les icônes d'extension (réduites, js/ergo/extensions.js) ne
+//     dépassent jamais le bord gauche du badge ;
+//   - cartes horizontales (Prélude, corporation) : le point le plus extérieur est le logo Épique, en bas ; il affleure la
+//     ligne rose. Rien n'est déplacé sur la carte. Le RAW ne change pas.
+var EXPORT_DPI = 600, MPC = { court: 1632, long: 2220, fond: 72, coupeCourt: 1488, coupeLong: 2076, surete: 3.2 / 25.4 * 600 };
 // Cadre de couleur de chaque famille de modèle, en unités du canevas (mesuré sur templates/*.png) : [x0, y0, x1, y1].
 var CADRES_MODELES = { green: [68.9, 75.3, 761.5, 1057.5], blue: [66.4, 73.3, 760.5, 1058], red: [69.4, 74.3, 761.5, 1057.1],
   prelude: [74, 74, 1055, 752], corporation: [72, 84, 1055, 754] };
+// Bord gauche du badge du coût de chaque modèle vertical (mesuré sur templates/*.png, unités du canevas).
+var BADGE_COUT = { green: 59.66, blue: 60.14, red: 58.69, blue_big_bottom: 58.69, blue_big_top: 59.66, blue_xl_top: 59.66,
+  green_small_bottom: 59.17, green_xl_art: 59.17 };
+var EPIQUE_BAS = { v: 1080, h: 765 };   // bas du logo Épique posé à sa place (js/ergo/extensions.js, extEpicPos)
+function _badgeCout(tpl, fam) { return BADGE_COUT[tpl] || BADGE_COUT[fam] || BADGE_COUT.green; }
+// Échelle unique : la plus petite de toutes les familles de l'orientation (cadre centré, élément le plus extérieur sur
+// la ligne rose).
+function _echelleUnique(horiz) {
+  var demi = MPC.coupeCourt / 2 - MPC.surete, k = Infinity;   // largeur (vertical) ou hauteur (horizontal)
+  if (!horiz) {
+    Object.keys(BADGE_COUT).forEach(function (t) {
+      var f = CADRES_MODELES[t.split("_")[0]];
+      k = Math.min(k, demi / ((f[2] - f[0]) / 2 + f[0] - BADGE_COUT[t]));
+    });
+  } else {
+    ["prelude", "corporation"].forEach(function (n) {
+      var f = CADRES_MODELES[n];
+      k = Math.min(k, demi / ((f[3] - f[1]) / 2 + EPIQUE_BAS.h - f[3]), (MPC.coupeLong / 2 - MPC.surete) / ((f[2] - f[0]) / 2 + f[0] - 64));
+    });
+  }
+  return k;
+}
 // famForce / horizForce : pour relire une image exportée (js/reconnaissance-image.js) sans carte ouverte.
 function cadreExport(famForce, horizForce) {
   var b = aLayers.dragdropdiv0 || { width: 826, height: 1126 }, horiz = horizForce != null ? horizForce : Number(b.width) > Number(b.height);
@@ -553,9 +582,12 @@ function cadreExport(famForce, horizForce) {
   var fam = CADRES_MODELES[famForce] ? famForce : /^corporation/.test(tpl) ? "corporation" : /^prelude/.test(tpl) ? "prelude" : /^(green|blue|red)/.test(tpl) ? tpl.split("_")[0] : (horiz ? "prelude" : "green");
   var f = CADRES_MODELES[fam], fw = f[2] - f[0], fh = f[3] - f[1];
   var cw = horiz ? MPC.coupeLong : MPC.coupeCourt, ch = horiz ? MPC.coupeCourt : MPC.coupeLong;
-  var k = Math.min((cw - 2 * MPC.bord) / fw, (ch - 2 * MPC.bord) / fh);
-  return { W: horiz ? MPC.long : MPC.court, H: horiz ? MPC.court : MPC.long, k: k,
-    ox: MPC.fond + (cw - fw * k) / 2 - f[0] * k, oy: MPC.fond + (ch - fh * k) / 2 - f[1] * k };
+  var k = _echelleUnique(horiz), bas = MPC.fond + ch - MPC.surete;
+  // Vertical : badge du coût sur la ligne rose de gauche (au pixel près). Horizontal : carte centrée.
+  var ox = horiz ? MPC.fond + (cw - fw * k) / 2 - f[0] * k : MPC.fond + MPC.surete - (famForce ? BADGE_COUT[fam] : _badgeCout(tpl, fam)) * k;
+  // Centrée en hauteur, remontée si besoin pour que le logo Épique (à sa place) ne passe pas la ligne rose du bas.
+  var oy = Math.min(MPC.fond + (ch - fh * k) / 2 - f[1] * k, bas - EPIQUE_BAS[horiz ? "h" : "v"] * k);
+  return { W: horiz ? MPC.long : MPC.court, H: horiz ? MPC.court : MPC.long, k: k, ox: ox, oy: oy };
 }
 
 function telecharger(blob, nom) {

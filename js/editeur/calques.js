@@ -155,7 +155,7 @@ function applyDefaultPreset(layer, putUnder, srcName) {
     // sauf celles qui ont leur propre place (Épique : en bas au milieu ; B : coin bas gauche).
     var ep = ownDef && ownDef.extPos;
     if (ep) preset = { x: ep.x, y: ep.y, width: ep.w, height: ep.w, lockedRatio: true };
-    else preset = { x: 54, y: 867, width: 38, height: 38, lockedRatio: true };
+    else preset = { x: 60, y: 873, width: 27, height: 27, lockedRatio: true };   // habillage 10 : icône réduite (38 -> 27), même centre
   } else {
     preset = blockDefaults[putUnder][0];
   }

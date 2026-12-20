@@ -13,6 +13,12 @@ var EXT_GROUP = { "2prelude": "prelude", "off_prelude2": "prelude", "5_Venus": "
   "17_ares ": "ares", "off_ares": "ares" };
 var EXT_DEFAULT = { venus: "5_Venus", colonies: "16_colony", turmoil: "20_turmoil" };   // point 114 : le T vert n'est pas Turmoil
 var EXT_MAX = 3, EXT_SIZE = 38, EXT_STEP = 44, EXT_STEP_HZ = 41;
+// Correctif habillage 10 (20 décembre) : sur les cartes VERTICALES, icônes réduites de 29 % (38 -> 27), toujours centrées
+// au même endroit sur le bord de la carte (centre X ~73,7, la pointe du triangle de Colonies dans le prolongement du bord).
+// Règle de Julien : le bord gauche d'une icône d'extension ne dépasse jamais le bord gauche du badge du coût (M€, x 58,7 à
+// 60,1 selon le modèle). Les Préludes et corporations gardent 38.
+var EXT_SIZE_V = 27, EXT_X_V = 60.2, EXT_STEP_V = 33;
+function extSize() { return vertical() ? EXT_SIZE_V : EXT_SIZE; }
 var EXT_EPIC = "21_epic";
 
 function isExtL(l) { return !!(l && l.type === "block" && cat(l) === "icons_extensions"); }
@@ -25,7 +31,7 @@ function extIcons() {
 // Point 131 (14 décembre) : Préludes et corporations : pile verticale collée au bord gauche, dans le coin bas-gauche,
 // juste au-dessus de la courbe du cadre, un peu sur le liseré gris (la courbe commence plus haut sur un Prélude).
 function extSlot(k) {
-  if (vertical()) return { x: 54, y: 930 - k * EXT_STEP };
+  if (vertical()) return { x: EXT_X_V, y: 936 - k * EXT_STEP_V };   // même centre vertical que l'ancienne pile (38 px à y 930)
   // Point 139 : X = 64 pour toutes les icônes de la pile (juste à l'intérieur du cadre, plus de débordement à gauche).
   if (hzFam() === "prelude") return { x: 64, y: 642 - k * EXT_STEP_HZ };
   return { x: 64, y: 652 - k * EXT_STEP_HZ };
@@ -37,7 +43,7 @@ function extLayout() {
   var k = 0;
   extIcons().forEach(function (l) {
     if (l._extFree) return;
-    var s = extSlot(k++); l.x = s.x; l.y = s.y; l.width = EXT_SIZE; l.height = EXT_SIZE; l.lockedRatio = true;
+    var s = extSlot(k++), t = extSize(); l.x = s.x; l.y = s.y; l.width = t; l.height = t; l.lockedRatio = true;
   });
   if (!vertical() && E.hzFlavorFit) E.hzFlavorFit();   // point 131 : le texte d'ambiance laisse la place aux icônes
   if (vertical() && !E.quiet && !magnetOff() && typeof avoidEdges === "function" && avoidEdges() && roles().description) E.autoDescription(null, true);   // point 291
@@ -95,7 +101,7 @@ function extTriggers() {
 function extPut(key) {
   var n = Catalogue.numero("icons_extensions/" + key); if (n < 0) return null;
   var bl = blockList[n];
-  var layer = { type: "block", name: "", iNum: n, x: 0, y: 0, width: EXT_SIZE, height: EXT_SIZE, params: "allimages", lockedRatio: true };
+  var t = extSize(), layer = { type: "block", name: "", iNum: n, x: 0, y: 0, width: t, height: t, params: "allimages", lockedRatio: true };
   var nl = addLayer(bl.text, layer), nid = lastLayerIdCore();
   extRules(nid, nl); nl._extAuto = true;
   return nl;
@@ -104,7 +110,24 @@ function extPut(key) {
 // 3 au plus), à l'emplacement des règles du site (pas à la position dessinée sur l'image d'origine).
 E.extPoser = function (key) { var nl = extPut(key); if (nl) { delete nl._extAuto; extLayout(); } return nl; };
 // Emplacement de la k-ième icône d'extension en plus de celles déjà posées (icône inconnue découpée, rangée comme les autres).
-E.extSlotSuivant = function (k) { var n = extIcons().filter(function (l) { return !l._extFree; }).length; var s = extSlot(n + (k || 0)); return { x: s.x, y: s.y, w: EXT_SIZE, h: EXT_SIZE }; };
+E.extSlotSuivant = function (k) { var n = extIcons().filter(function (l) { return !l._extFree; }).length; var s = extSlot(n + (k || 0)), t = extSize(); return { x: s.x, y: s.y, w: t, h: t }; };
+// Carte rouverte (RAW, sauvegarde, modèle) : sur une carte verticale, chaque icône d'extension de l'ancienne taille (38)
+// est redessinée à la nouvelle : à l'une des 3 places de l'ancienne pile (x 54, y 930 / 886 / 842) elle prend la place
+// correspondante de la nouvelle pile ; ailleurs, elle rétrécit autour de son centre. Rien d'autre ne bouge ; le format du
+// RAW ne change pas (seules les cotes du calque changent, comme après un déplacement).
+E.extTailleActuelle = function () {
+  if (!vertical()) return false;
+  var ch = false;
+  extIcons().forEach(function (l) {
+    var x = Number(l.x), y = Number(l.y), w = Number(l.width), h = Number(l.height);
+    if (Math.round(w) !== EXT_SIZE || Math.round(h) !== EXT_SIZE) return;
+    var k = (930 - Math.round(y)) / EXT_STEP;
+    if (Math.round(x) === 54 && k >= 0 && k < EXT_MAX && k === Math.floor(k)) { var s = extSlot(k); l.x = s.x; l.y = s.y; l.width = l.height = EXT_SIZE_V; }
+    else { var r = EXT_SIZE_V / EXT_SIZE; l.x = x + w * (1 - r) / 2; l.y = y + h * (1 - r) / 2; l.width = w * r; l.height = h * r; }
+    ch = true;
+  });
+  return ch;
+};
 var _extBusy = false, _extMem = { base: null, seen: null };   // éléments déjà vus (en mémoire, pas dans le projet)
 // Appelé juste avant chaque photo de l'historique : ajoute ou retire l'icône d'extension automatique.
 E.extAuto = function () {
