@@ -509,5 +509,63 @@ module.exports = [
     const reglages = await texte(page, '#settings-overlay');
     const champs = await page.evaluate(() => Array.from(document.querySelectorAll('#settings-overlay input, #settings-overlay select')).filter(e => e.offsetParent !== null).map(e => [e.id, e.type, e.value]));
     return { nbRequetes: requetes.length, sansCle, reglages, champs };
+  } },
+  // Points 167 et 168 (habillage 11) : « Importer une carte » du menu principal, comme Julien : image lue par Claude (réponse
+  // simulée) puis carte construite. La carte importée ne doit JAMAIS rester vide (« Sans titre », coût 10, texte par défaut).
+  // Série ouverte : petite fenêtre « Inclure dans la série en cours » / « Hors série » / « Annuler » d'abord.
+  { nom: 'import-menu-principal-carte-remplie-et-serie', noeud: async (page) => {
+    await fausseApi(page, [claude(Object.assign({}, FICHE, { title: Object.assign({}, FICHE.title, { source: 'Titanium Comet', fr: 'Comète de titane' }) }))]);
+    await page.evaluate(() => localStorage.setItem('tm_import_key', 'cle-de-test-claude'));
+    const dialogue = () => page.evaluate(() => { const d = document.querySelector('.tm-dialogue'); return d ? { texte: d.querySelector('p').textContent, boutons: Array.from(d.querySelectorAll('button[data-i]')).map(b => b.textContent) } : null; });
+    const cliquer = t => page.evaluate(t => { const b = Array.from(document.querySelectorAll('.tm-dialogue button[data-i]')).find(x => x.textContent.indexOf(t) === 0); if (!b) throw new Error('Bouton absent : ' + t); b.click(); }, t);
+    const attendreDialogue = () => page.waitForSelector('.tm-dialogue', { timeout: 8000 });
+    async function importer(choix) {
+      await page.evaluate(() => showStart());
+      await page.setInputFiles('#ac-importer-fichiers', CARTE_TEST);
+      let question = null;
+      if (choix) { await attendreDialogue(); question = await dialogue(); await cliquer(choix); if (choix === 'Annuler') { await page.waitForTimeout(300); return { question, annule: true, dialogue: await dialogue() }; } }
+      await page.waitForFunction(() => { const d = document.querySelector('.tm-dialogue'); return d && /Lancer la lecture/.test(d.textContent); }, null, { timeout: 8000 });
+      await cliquer('Lancer la lecture');
+      await page.waitForFunction(() => TMSeries.lot() && TMSeries.lot().fini && !TMSeries.ouvertureEnCours(), null, { timeout: 15000 });
+      await page.waitForTimeout(600);
+      return { question, carte: await page.evaluate(() => {
+        const r = TMErgo.roles(), d = id => id && aLayers[id] ? aLayers[id].data : null;
+        const n = TMNum.etat();
+        return { titre: d(r.title), cout: d(r.cost), description: d(r.description), serie: n.serie, num: n.num,
+          erreur: Array.from(document.querySelectorAll('#toast, .toast, .tm-toast')).map(e => e.textContent).filter(t => /Erreur/.test(t)) };
+      }) };
+    }
+    const o = {};
+    o.sansSerie = await importer(null);
+    await page.evaluate(async () => { await TMCartes.ajouterSerie({ code: 'B', nom: 'base game' }); TMNum.choisirSerie('B'); });
+    await page.evaluate(() => T.demarrer('red_normal'));
+    await page.waitForTimeout(300);
+    o.serieDeLaCarteOuverte = await page.evaluate(() => TMNum.etat().serie);
+    o.annuler = await importer('Annuler');
+    o.horsSerie = await importer('Hors série');
+    await page.evaluate(() => { TMNum.choisirSerie('B'); });
+    await page.evaluate(() => T.demarrer('red_normal'));
+    await page.waitForTimeout(300);
+    o.inclure = await importer('Inclure dans la série en cours');
+    return o;
+  } },
+  // Point 167 : un fichier du site raté au chargement (ici, celui des modèles de carte) : le site le retélécharge et se
+  // recharge une fois tout seul ; s'il manque encore, un bandeau « Recharger le site » s'affiche au lieu de casser l'import.
+  { nom: 'fichier-du-site-rate-au-chargement', noeud: async (page) => {
+    let n = 0, chargements = 0;
+    page.on('load', () => { chargements++; });
+    await page.route(/\/js\/editeur\/modeles\.js/, r => { n++; if (n === 1) r.fulfill({ status: 404, body: 'introuvable' }); else r.continue(); });
+    await page.reload();
+    for (let k = 0; k < 100 && chargements < 2; k++) await new Promise(ok => setTimeout(ok, 100));
+    await page.waitForFunction(() => typeof applyTemplateLocks === 'function', null, { timeout: 8000 });
+    const apres = await page.evaluate(() => ({ modelesCharges: typeof applyTemplateLocks, bandeau: !!document.getElementById('tm-chargement-rate'), rates: window.TM_FICHIERS_RATES.length }));
+    // Toujours manquant après le rechargement automatique (moins d'une minute plus tard) : le bandeau.
+    await page.unroute(/\/js\/editeur\/modeles\.js/);
+    await page.route(/\/js\/editeur\/modeles\.js/, r => r.fulfill({ status: 404, body: 'introuvable' }));
+    await page.evaluate(() => sessionStorage.setItem('tm_recharge_auto', String(Date.now())));
+    await page.reload();
+    await page.waitForSelector('#tm-chargement-rate', { timeout: 8000 });
+    const bandeau = await page.evaluate(() => ({ texte: document.getElementById('tm-chargement-rate').innerText, modelesCharges: typeof applyTemplateLocks }));
+    return { rechargementAuto: chargements >= 2, apresRechargementAuto: apres, toujoursManquant: bandeau };
   } }
 ];

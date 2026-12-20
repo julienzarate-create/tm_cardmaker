@@ -1,0 +1,65 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "annuler": {
+   "annule": true,
+   "dialogue": null,
+   "question": {
+    "boutons": [
+     "Inclure dans la série en cours",
+     "Hors série",
+     "Annuler"
+    ],
+    "texte": "La série « base game » est ouverte. Où ranger cette carte ?\n• Inclure dans la série en cours : au bout de la série, numéro suivant.\n• Hors série : sans série ni numéro."
+   }
+  },
+  "horsSerie": {
+   "carte": {
+    "cout": "21",
+    "description": "Augmentez la température de 1 et placez une tuile Océan.",
+    "erreur": [],
+    "num": null,
+    "serie": "",
+    "titre": "COMÈTE DE TITANE"
+   },
+   "question": {
+    "boutons": [
+     "Inclure dans la série en cours",
+     "Hors série",
+     "Annuler"
+    ],
+    "texte": "La série « base game » est ouverte. Où ranger cette carte ?\n• Inclure dans la série en cours : au bout de la série, numéro suivant.\n• Hors série : sans série ni numéro."
+   }
+  },
+  "inclure": {
+   "carte": {
+    "cout": "21",
+    "description": "Augmentez la température de 1 et placez une tuile Océan.",
+    "erreur": [],
+    "num": 1,
+    "serie": "B",
+    "titre": "COMÈTE DE TITANE"
+   },
+   "question": {
+    "boutons": [
+     "Inclure dans la série en cours",
+     "Hors série",
+     "Annuler"
+    ],
+    "texte": "La série « base game » est ouverte. Où ranger cette carte ?\n• Inclure dans la série en cours : au bout de la série, numéro suivant.\n• Hors série : sans série ni numéro."
+   }
+  },
+  "sansSerie": {
+   "carte": {
+    "cout": "21",
+    "description": "Augmentez la température de 1 et placez une tuile Océan.",
+    "erreur": [],
+    "num": null,
+    "serie": "",
+    "titre": "COMÈTE DE TITANE"
+   },
+   "question": null
+  },
+  "serieDeLaCarteOuverte": "B"
+ }
+}

@@ -121,7 +121,7 @@
     var serie = opts.serie || null, code = serie ? serie.code : '';
     // Une seule image, hors série, qui n'est pas au format d'une carte : la fenêtre d'import (recadrage des 4 coins).
     var liste = trier(fichiers);
-    lot = { serie: serie, code: code, items: liste.map(function (f) { return { f: f, nom: f.name, num: null, etat: 'attente' }; }), i: 0, stop: false, cout: 0, premier: true, fini: false, ids: [], erreurs: [] };
+    lot = { serie: serie, code: code, horsSerie: opts.horsSerie || '', items: liste.map(function (f) { return { f: f, nom: f.name, num: null, etat: 'attente' }; }), i: 0, stop: false, cout: 0, premier: true, fini: false, ids: [], erreurs: [] };
     panneau();
     majPanneau('Préparation des fichiers…');
     var existants = {};
@@ -181,6 +181,23 @@
       });
     }).catch(function (e) { console.warn(e); if (lot) { lot.fini = true; majPanneau('Import impossible : ' + (e && e.message || e), 0, true); } });
   }
+  // Point 168 (habillage 11) : « Importer une carte » du menu principal. Quand une série est ouverte, une petite fenêtre
+  // demande d'abord si la carte va dans cette série (au bout, numéro suivant) ou hors série ; sans série : rien ne change.
+  function importerDepuisMenu(fichiers) {
+    fichiers = (fichiers || []).slice();
+    if (!fichiers.length) return Promise.resolve();
+    var s = C() && C().serieCourante ? C().serieCourante() : null;
+    if (!s) return importerFichiers(fichiers, {});
+    var n = fichiers.length, nom = s.nom || s.code;
+    return TMDialogue.choisir('La série « ' + nom + ' » est ouverte. Où ranger ' + (n > 1 ? 'ces ' + n + ' cartes' : 'cette carte') + ' ?\n' +
+      '• Inclure dans la série en cours : au bout de la série, numéro suivant.\n• Hors série : sans série ni numéro.',
+      [{ texte: 'Inclure dans la série en cours', valeur: 'serie' }, { texte: 'Hors série', valeur: 'hors' }], 'Importer une carte').then(function (v) {
+      if (!v) return;
+      if (v === 'serie') return importerFichiers(fichiers, { serie: s, aLaSuite: true });
+      if (window.TMNum) TMNum.choisirSerie('');
+      return importerFichiers(fichiers, { horsSerie: s.code });
+    });
+  }
   function arreter() { if (!lot) return; lot.stop = true; if (lot.abort) lot.abort.abort(); majPanneau('Arrêt demandé…'); }
   function reprendre() { if (!lot || !lot.stop) return; lot.stop = false; lot.fini = false; suite(); }
   function suite() {
@@ -228,6 +245,7 @@
   function garderEnAttente(it, contenu) {
     var code = lot.code, rec = { attente: true, contenu: contenu, src: it.src, vignette: it.vignette, titre: titreDe(contenu, it), serie: code || '', num: typeof it.num === 'number' ? it.num : null, fichier: it.nom, p: {} };
     if (lot.serie && lot.serie.id) rec.serieId = lot.serie.id;   // point 83
+    if (lot.horsSerie) rec.horsSerie = lot.horsSerie;   // point 168 : « Hors série » choisi à l'import
     return C().ajouterAttente(rec);
   }
   function titreDe(contenu, it) {
@@ -270,6 +288,8 @@
       return fait.then(function () {
         // Série et numéro repris du nom du fichier (sinon ceux du fichier du site).
         if (window.TMNum && rec.serie && typeof rec.num === 'number') { TMNum.depuisSauvegarde({ serie: rec.serie, num: rec.num }); TMNum.reserve(); }
+        // Point 168 : « Hors série » : la carte ne garde pas la série qui était ouverte (un RAW de cette série compris).
+        if (window.TMNum && rec.horsSerie && String(TMNum.etat().serie || '').toUpperCase() === String(rec.horsSerie).toUpperCase()) TMNum.quitterSerie();
         convertirInconnues();
         try { if (window.TMImport && TMImport.appliquerDecisions) TMImport.appliquerDecisions(); } catch (e) { console.warn('[TM]', e); }   // point 60
         if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
@@ -1003,7 +1023,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.TMSeries = { importerFichiers: importerFichiers, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
+  window.TMSeries = { importerFichiers: importerFichiers, importerDepuisMenu: importerDepuisMenu, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
     ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, surligner: surligner, trous: trous,

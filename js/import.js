@@ -1045,7 +1045,7 @@ function finishCreate(f) {
     if (window.TMCartes) TMCartes.commencee();
   }
   try { if (window.TMJournal) TMJournal.silence(run); else run(); }
-  catch (err) { console.error(err); report.push('Erreur inattendue : ' + (err && err.message || err)); }
+  catch (err) { console.error(err); report.push('Erreur inattendue : ' + (err && err.message || err) + (err instanceof ReferenceError || (window.TM_FICHIERS_RATES || []).length ? ' (un fichier du site manque : recharge la page avec Ctrl + F5)' : '')); }
   if (f.vp && f.vp.kind === 'other') report.push('PV : ce type de points de victoire n’est pas encore géré');
   if (window.TMJournal) {
     TMJournal.note('import', { id: st.importId, titre: f.title.fr || f.title.source, titreOrigine: f.title.source, modele: templateKey(f), langue: f.language,

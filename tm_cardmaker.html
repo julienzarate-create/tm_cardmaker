@@ -5,13 +5,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
-<link rel="stylesheet" href="css/site.css?v=ab7aff628c">
-<link rel="stylesheet" href="css/import.css?v=ab7aff628c">
-<link rel="stylesheet" href="css/equilibrage.css?v=ab7aff628c">
-<link rel="stylesheet" href="css/generateur.css?v=ab7aff628c">
+<link rel="stylesheet" href="css/site.css?v=0f2b35a1d3">
+<link rel="stylesheet" href="css/import.css?v=0f2b35a1d3">
+<link rel="stylesheet" href="css/equilibrage.css?v=0f2b35a1d3">
+<link rel="stylesheet" href="css/generateur.css?v=0f2b35a1d3">
 <!-- Point 48 (habillage 4) : rien de l'accueil ne s'affiche avant que les styles, les polices et les pictogrammes soient prêts
      (plus d'icônes « brutes » une fraction de seconde). La classe tm-pret est posée par js/interface/accueil-anime.js. -->
 <style>html:not(.tm-pret) #start-screen > *{visibility:hidden!important}html:not(.tm-pret) #start-screen{background:#000}</style>
+<!-- Point 167 (habillage 11) : un fichier du site raté au chargement (mise en ligne en cours, fichier gardé en mémoire par le
+     navigateur…) cassait l'import (« applyTemplateLocks is not defined »). Le site le voit, retélécharge le fichier et se
+     recharge une fois tout seul ; si ça ne suffit pas, un bandeau propose « Recharger le site ». -->
+<script>
+(function () {
+  var rates = window.TM_FICHIERS_RATES = [];
+  function noter(src) { if (src && rates.indexOf(src) < 0) rates.push(src); }
+  window.addEventListener('error', function (e) {
+    var t = e && e.target;
+    if (t && t !== window && t.tagName === 'SCRIPT') noter(t.getAttribute('src'));
+    else if (e && e.error instanceof SyntaxError && /\/js\//.test(e.filename || '')) noter(e.filename);
+  }, true);
+  function recharger() {
+    var l = rates.map(function (s) { return fetch(s, { cache: 'reload' }).catch(function () {}); });
+    Promise.all(l).then(function () { location.reload(); });
+  }
+  window.TMRechargerSite = recharger;
+  window.addEventListener('load', function () {
+    if (!rates.length) { try { sessionStorage.removeItem('tm_recharge_auto'); } catch (e) {} return; }
+    var deja = 0; try { deja = +sessionStorage.getItem('tm_recharge_auto') || 0; } catch (e) {}
+    if (Date.now() - deja > 60000) { try { sessionStorage.setItem('tm_recharge_auto', String(Date.now())); } catch (e) {} recharger(); return; }
+    var b = document.createElement('div');
+    b.id = 'tm-chargement-rate';
+    b.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100000;background:#7a1f12;color:#fff;font:15px Roboto,Arial,sans-serif;padding:12px 16px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.5);display:flex;gap:14px;align-items:center;max-width:90vw';
+    b.innerHTML = '<span>Le site n’est pas complètement chargé (fichier manquant : ' + rates.map(function (s) { return String(s).split('?')[0].split('/').pop(); }).join(', ') + '). Certaines fonctions, comme l’import, ne marcheront pas.</span>';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Recharger le site';
+    btn.style.cssText = 'font:600 15px Roboto,Arial,sans-serif;padding:6px 12px;border-radius:6px;border:0;background:#ffd34d;color:#222;cursor:pointer';
+    btn.onclick = recharger; b.appendChild(btn); document.body.appendChild(b);
+  });
+})();
+</script>
 </head>
 
 <body>
@@ -180,7 +211,7 @@
   </div>
 </div>
 <!-- Point 39 (habillage 3) : accueil animé, chargé tout de suite après l'écran d'accueil (pas de clignotement). -->
-<script src="js/interface/accueil-anime.js?v=ab7aff628c"></script>
+<script src="js/interface/accueil-anime.js?v=0f2b35a1d3"></script>
 
 <!-- ============================================================
      OVERLAYS
@@ -487,38 +518,38 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=ab7aff628c"></script>
+<script src="js/ajustement-images.js?v=0f2b35a1d3"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=ab7aff628c"></script>
+<script src="js/traductions.js?v=0f2b35a1d3"></script>
 
-<script src="js/outils.js?v=ab7aff628c"></script>
-<script src="js/journal.js?v=ab7aff628c"></script>
-<script src="js/catalogue.js?v=ab7aff628c"></script>
-<script src="js/editeur/etat.js?v=ab7aff628c"></script>
-<script src="js/editeur/donnees.js?v=ab7aff628c"></script>
-<script src="js/editeur/calques.js?v=ab7aff628c"></script>
-<script src="js/editeur/rendu.js?v=ab7aff628c"></script>
-<script src="js/editeur/blocs-et-projets.js?v=ab7aff628c"></script>
-<script src="js/editeur/parametres.js?v=ab7aff628c"></script>
-<script src="js/editeur/images-polices.js?v=ab7aff628c"></script>
-<script src="js/editeur/souris-clavier.js?v=ab7aff628c"></script>
-<script src="js/editeur/modeles.js?v=ab7aff628c"></script>
-<script src="js/editeur/divers.js?v=ab7aff628c"></script>
-<script src="js/numerotation.js?v=ab7aff628c"></script>
-<script src="js/mes-cartes.js?v=ab7aff628c"></script>
-<script src="js/series.js?v=ab7aff628c"></script>
-<script src="js/editeur/demarrage.js?v=ab7aff628c"></script>
+<script src="js/outils.js?v=0f2b35a1d3"></script>
+<script src="js/journal.js?v=0f2b35a1d3"></script>
+<script src="js/catalogue.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/etat.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/donnees.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/calques.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/rendu.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/blocs-et-projets.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/parametres.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/images-polices.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/souris-clavier.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/modeles.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/divers.js?v=0f2b35a1d3"></script>
+<script src="js/numerotation.js?v=0f2b35a1d3"></script>
+<script src="js/mes-cartes.js?v=0f2b35a1d3"></script>
+<script src="js/series.js?v=0f2b35a1d3"></script>
+<script src="js/editeur/demarrage.js?v=0f2b35a1d3"></script>
 
-<script src="js/interface/langue.js?v=ab7aff628c"></script>
-<script src="js/interface/reglages.js?v=ab7aff628c"></script>
-<script src="js/interface/ressenti.js?v=ab7aff628c"></script>
-<script src="js/interface/calques-vue.js?v=ab7aff628c"></script>
-<script src="js/interface/recherche.js?v=ab7aff628c"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=ab7aff628c"></script>
-<script src="js/interface/accueil.js?v=ab7aff628c"></script>
+<script src="js/interface/langue.js?v=0f2b35a1d3"></script>
+<script src="js/interface/reglages.js?v=0f2b35a1d3"></script>
+<script src="js/interface/ressenti.js?v=0f2b35a1d3"></script>
+<script src="js/interface/calques-vue.js?v=0f2b35a1d3"></script>
+<script src="js/interface/recherche.js?v=0f2b35a1d3"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=0f2b35a1d3"></script>
+<script src="js/interface/accueil.js?v=0f2b35a1d3"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -561,7 +592,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=ab7aff628c"></script>
+<script src="js/import.js?v=0f2b35a1d3"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -603,9 +634,9 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=ab7aff628c"></script>
-<script src="equilibrage/reference-serie.js?v=ab7aff628c"></script>
-<script src="js/equilibrage.js?v=ab7aff628c"></script>
+<script src="equilibrage/cartes_officielles.js?v=0f2b35a1d3"></script>
+<script src="equilibrage/reference-serie.js?v=0f2b35a1d3"></script>
+<script src="js/equilibrage.js?v=0f2b35a1d3"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -653,44 +684,44 @@
     <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=ab7aff628c"></script>
-<script src="js/generateur-construction.js?v=ab7aff628c"></script>
-<script src="js/interface/fenetres.js?v=ab7aff628c"></script>
-<script src="js/interface/tutoriel.js?v=ab7aff628c"></script>
+<script src="js/generateur.js?v=0f2b35a1d3"></script>
+<script src="js/generateur-construction.js?v=0f2b35a1d3"></script>
+<script src="js/interface/fenetres.js?v=0f2b35a1d3"></script>
+<script src="js/interface/tutoriel.js?v=0f2b35a1d3"></script>
 
-<script src="js/ergo/base.js?v=ab7aff628c"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=ab7aff628c"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=ab7aff628c"></script>
-<script src="js/ergo/pose-et-presets.js?v=ab7aff628c"></script>
-<script src="js/ergo/quantites-production.js?v=ab7aff628c"></script>
-<script src="js/ergo/description-auto.js?v=ab7aff628c"></script>
-<script src="js/ergo/entree-equilibrage.js?v=ab7aff628c"></script>
-<script src="js/ergo/asterisque-modes.js?v=ab7aff628c"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=ab7aff628c"></script>
-<script src="js/ergo/horizontales.js?v=ab7aff628c"></script>
-<script src="js/ergo/extensions.js?v=ab7aff628c"></script>
-<script src="js/ergo/illustration.js?v=ab7aff628c"></script>
-<script src="js/ergo/hauteur-image.js?v=ab7aff628c"></script>
-<script src="js/ergo/texte-sur-carte.js?v=ab7aff628c"></script>
-<script src="js/ergo/insertion.js?v=ab7aff628c"></script>
-<script src="js/ergo/pv-libre.js?v=ab7aff628c"></script>
+<script src="js/ergo/base.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/pose-et-presets.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/quantites-production.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/description-auto.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/entree-equilibrage.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/asterisque-modes.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/horizontales.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/extensions.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/illustration.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/hauteur-image.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/texte-sur-carte.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/insertion.js?v=0f2b35a1d3"></script>
+<script src="js/ergo/pv-libre.js?v=0f2b35a1d3"></script>
 
-<script src="js/vignettes-scenes.js?v=ab7aff628c"></script>
-<script src="js/aide-ecriture.js?v=ab7aff628c"></script>
-<script src="js/atelier-images.js?v=ab7aff628c"></script>
-<script src="js/avis-synthese.js?v=ab7aff628c"></script>
-<script src="js/icone-proposee.js?v=ab7aff628c"></script>
-<script src="js/avis-chatgpt.js?v=ab7aff628c"></script>
-<script src="js/clarte-texte.js?v=ab7aff628c"></script>
-<script src="js/reconnaissance-image.js?v=ab7aff628c"></script>
-<script src="js/analyse-serie.js?v=ab7aff628c"></script>
-<script src="js/serie-generation.js?v=ab7aff628c"></script>
-<script src="js/icones-inconnues.js?v=ab7aff628c"></script>
+<script src="js/vignettes-scenes.js?v=0f2b35a1d3"></script>
+<script src="js/aide-ecriture.js?v=0f2b35a1d3"></script>
+<script src="js/atelier-images.js?v=0f2b35a1d3"></script>
+<script src="js/avis-synthese.js?v=0f2b35a1d3"></script>
+<script src="js/icone-proposee.js?v=0f2b35a1d3"></script>
+<script src="js/avis-chatgpt.js?v=0f2b35a1d3"></script>
+<script src="js/clarte-texte.js?v=0f2b35a1d3"></script>
+<script src="js/reconnaissance-image.js?v=0f2b35a1d3"></script>
+<script src="js/analyse-serie.js?v=0f2b35a1d3"></script>
+<script src="js/serie-generation.js?v=0f2b35a1d3"></script>
+<script src="js/icones-inconnues.js?v=0f2b35a1d3"></script>
 <!-- Habillage de l’interface (redesign du 19 décembre) : chargé en dernier pour passer devant les styles ajoutés par le code. -->
-<link rel="stylesheet" href="css/habillage.css?v=ab7aff628c">
+<link rel="stylesheet" href="css/habillage.css?v=0f2b35a1d3">
 <!-- Points 48 à 51 (habillage 4) : accueil animé, boutons de l’accueil, choix du type de carte, bandeau de série, bande des cartes. -->
-<link rel="stylesheet" href="css/accueil.css?v=ab7aff628c">
+<link rel="stylesheet" href="css/accueil.css?v=0f2b35a1d3">
 <!-- Habillage 9 (audit ergonomique, points 133 à 156) : chargé en tout dernier. -->
-<link rel="stylesheet" href="css/ergonomie.css?v=ab7aff628c">
+<link rel="stylesheet" href="css/ergonomie.css?v=0f2b35a1d3">
 </body>
 </html>

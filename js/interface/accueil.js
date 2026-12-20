@@ -48,13 +48,14 @@ var TMAccueil = (function () {
     var imp = document.querySelector('.ac-importer'), f = el('ac-importer-fichiers');
     if (imp && f) {
       imp.onclick = function () { f.click(); };
-      f.onchange = function () { var l = Array.prototype.slice.call(f.files || []); f.value = ''; if (l.length && window.TMSeries) TMSeries.importerFichiers(l, {}); };
+      // Point 168 (habillage 11) : série ouverte → « Inclure dans la série en cours » ou « Hors série » d'abord.
+      f.onchange = function () { var l = Array.prototype.slice.call(f.files || []); f.value = ''; if (l.length && window.TMSeries) TMSeries.importerDepuisMenu(l); };
       // Fichiers glissés sur le bouton : même chose.
       imp.addEventListener('dragover', function (ev) { var tp = ev.dataTransfer && ev.dataTransfer.types; if (!tp || Array.prototype.indexOf.call(tp, 'Files') < 0) return; ev.preventDefault(); imp.classList.add('eq-dropping'); });
       imp.addEventListener('dragleave', function () { imp.classList.remove('eq-dropping'); });
       imp.addEventListener('drop', function (ev) {
         var l = Array.prototype.slice.call((ev.dataTransfer && ev.dataTransfer.files) || []); if (!l.length) return;
-        ev.preventDefault(); ev.stopPropagation(); imp.classList.remove('eq-dropping'); if (window.TMSeries) TMSeries.importerFichiers(l, {});
+        ev.preventDefault(); ev.stopPropagation(); imp.classList.remove('eq-dropping'); if (window.TMSeries) TMSeries.importerDepuisMenu(l);
       });
     }
   }

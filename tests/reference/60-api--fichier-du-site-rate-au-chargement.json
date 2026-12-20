@@ -1,0 +1,15 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresRechargementAuto": {
+   "bandeau": false,
+   "modelesCharges": "function",
+   "rates": 0
+  },
+  "rechargementAuto": true,
+  "toujoursManquant": {
+   "modelesCharges": "undefined",
+   "texte": "Le site n’est pas complètement chargé (fichier manquant : modeles.js). Certaines fonctions, comme l’import, ne marcheront pas.\nRecharger le site"
+  }
+ }
+}
