@@ -73,10 +73,29 @@
   function vignette(src, r) { var c = toile(G, G); c.getContext('2d').imageSmoothingQuality = 'high'; c.getContext('2d').drawImage(src, r.x, r.y, r.w, r.h, 0, 0, G, G); return px(c); }
 
   // ---------- Lecture ----------
+  // Image exportée au gabarit Make Playing Cards (1632 × 2220 ou 2220 × 1632) : la carte n'occupe pas toute l'image.
+  // On retrouve sa boîte (tout ce qui n'est pas blanc), on devine le type de carte par ses proportions, puis on
+  // remet la carte à sa place dans le cadre habituel (826 × 1126).
+  var BOITES = [[59, 66, 703, 992], [74, 74, 981, 678], [72, 84, 983, 670]];   // x, y, largeur, hauteur de la carte dans son cadre
+  function recaleMpc(img, B) {
+    var w = img.width, h = img.height;
+    if (!((w === 1632 && h === 2220) || (w === 2220 && h === 1632))) return null;
+    var c = toile(w, h), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0);
+    var d = g.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) { var i = (y * w + x) * 4; if (d[i + 3] > 20 && (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 < 0) return null;
+    var bw = x1 - x0 + 1, bh = y1 - y0 + 1, best = null;
+    BOITES.forEach(function (b) { var e = Math.abs(b[2] / b[3] - bw / bh); if ((b[2] > b[3]) === (w > h) && (!best || e < best.e)) best = { b: b, e: e }; });
+    if (!best) return null;
+    var k = bw / best.b[2], ox = x0 - best.b[0] * k, oy = y0 - best.b[1] * k;
+    var out = toile(B.w, B.h), o = out.getContext('2d'); o.fillStyle = '#ffffff'; o.fillRect(0, 0, B.w, B.h); o.imageSmoothingQuality = 'high';
+    o.drawImage(img, -ox / k, -oy / k, w / k, h / k);
+    return out;
+  }
   function lire(img, nom) {
     var hz = img.width > img.height, B = hz ? HZ : V;
-    var carte = toile(B.w, B.h), cx = carte.getContext('2d');
-    cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, B.w, B.h); cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, B.w, B.h);
+    var carte = recaleMpc(img, B), cx;
+    if (!carte) { carte = toile(B.w, B.h); cx = carte.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, B.w, B.h); cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, B.w, B.h); }
     var D = px(carte);
     var mods = [];
     blockList.forEach(function (b) { if (b.putUnder === 'templates' && (hz === /prelude|corporation/.test(b.src))) mods.push(b); });

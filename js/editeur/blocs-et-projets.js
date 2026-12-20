@@ -590,10 +590,37 @@ function calquesPourImage() {
 }
 // Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes, même cadre blanc), redessiné à
 // l'échelle : textes nets, images des modèles et icônes prises dans leur résolution d'origine.
+// Gabarit Make Playing Cards (poker) en 600 DPI : carte rognée 63 × 88 mm = 1488 × 2077 px, fond perdu de 72 px
+// de chaque côté => image 1632 × 2220 px. Le contour de la carte est recalé pile sur la ligne de coupe.
+var MPC_W = 1632, MPC_H = 2220, MPC_FOND_PERDU = 72, MPC_ROGNE_W = 1488, MPC_ROGNE_L = 2077;   // carte rognée : 63 mm × 88 mm
+// Rectangle (en pixels du canevas) occupé par la carte : tout ce qui n'est pas blanc.
+function boiteCarte(c) {
+  var w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+    var i = (y * w + x) * 4;
+    if (d[i + 3] > 20 && (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
 function imageBlob() {
-  var c = document.getElementById("cmcanvas"), url;
-  window.TM_CLEAN = true; window.TM_SCALE = EXPORT_K;
-  try { drawProject(); url = c.toDataURL("image/png"); }
+  var c = document.getElementById("cmcanvas"), url, K = EXPORT_K, boite = null, hori = false;
+  window.TM_CLEAN = true;
+  try {
+    window.TM_SCALE = 1; drawProject(); boite = boiteCarte(c);   // mesure de la carte à l'échelle de l'écran
+    hori = !!boite && boite.w > boite.h;   // Prélude et cartes horizontales : gabarit tourné
+    var OW = hori ? MPC_H : MPC_W, OH = hori ? MPC_W : MPC_H;
+    // « Couvrir » la zone rognée : la carte la remplit entièrement (le léger surplus tombe dans le fond perdu).
+    var TW = hori ? MPC_ROGNE_L : MPC_ROGNE_W, TH = hori ? MPC_ROGNE_W : MPC_ROGNE_L;
+    if (boite) K = Math.max(TW / boite.w, TH / boite.h);
+    window.TM_SCALE = K; drawProject();
+    var bx = 0, by = 0, bw = c.width, bh = c.height;
+    if (boite) { var b2 = boiteCarte(c); if (b2) { bx = b2.x; by = b2.y; bw = b2.w; bh = b2.h; } }
+    var out = document.createElement("canvas"); out.width = OW; out.height = OH;
+    var g = out.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, OW, OH);
+    // La carte est centrée sur la zone rognée ; ce qui dépasse de la ligne de coupe tombe dans le fond perdu.
+    g.drawImage(c, bx, by, bw, bh, Math.round((OW - bw) / 2), Math.round((OH - bh) / 2), bw, bh);
+    url = out.toDataURL("image/png");
+  }
   finally { window.TM_SCALE = 1; window.TM_CLEAN = false; drawProject(); }
   var o = pngAvecDpi(dataUrlVersOctets(url), EXPORT_DPI);
   try { o = pngAvecTexte(o, "tm_cardmaker", calquesPourImage()); } catch (e) { console.warn("Calques non joints à l'image :", e); }

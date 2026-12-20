@@ -39,11 +39,12 @@
    {
     "cout": 9,
     "crans": 0,
-    "ecart": 13,
+    "ecart": 10,
     "elements": [
      "misc/megacredit ×2",
      "misc/arrow",
      "resources/microbe",
+     "? custom_assets/2_ressource_blanc",
      "resources/plant (production)",
      "resources/power (production)"
     ],
@@ -51,15 +52,15 @@
      "moteur": true,
      "parametres": false,
      "production": true,
-     "pv": true,
+     "pv": false,
      "ressources": false,
      "tuiles": false
     },
     "fichier": "fourmiliere-sans-donnees.png",
     "horsBareme": [],
     "kind": "active",
-    "nonReconnus": 0,
-    "pvK": "1",
+    "nonReconnus": 1,
+    "pvK": "",
     "req": "",
     "source": "vue",
     "tags": [
@@ -67,13 +68,14 @@
      "science"
     ],
     "titre": "fourmiliere-sans-donnees",
-    "valeur": 25.2
+    "valeur": 21.849999999999998
    },
    {
     "cout": 31,
     "crans": 3,
-    "ecart": -2,
+    "ecart": -8,
     "elements": [
+     "? tags/building",
      "globalparameters/temperature",
      "globalparameters/temperature",
      "tiles/ocean"
@@ -89,22 +91,24 @@
     "fichier": "comete.jpg",
     "horsBareme": [],
     "kind": "event",
-    "nonReconnus": 0,
+    "nonReconnus": 1,
     "pvK": "",
-    "req": "",
+    "req": "tuiles",
     "source": "vue",
     "tags": [
      "space",
      "event"
     ],
     "titre": "comete",
-    "valeur": 31.5
+    "valeur": 26.3025
    },
    {
     "cout": 6,
     "crans": 0,
     "ecart": 4,
     "elements": [
+     "? tags/building",
+     "? misc/swap_arrows",
      "resources/steel (production)",
      "resources/steel (production)"
     ],
@@ -119,7 +123,7 @@
     "fichier": "mine-profonde.jpg",
     "horsBareme": [],
     "kind": "automated",
-    "nonReconnus": 0,
+    "nonReconnus": 2,
     "pvK": "",
     "req": "parametre",
     "source": "vue",
@@ -157,9 +161,10 @@
   ],
   "corrigee": {
    "cout": 30,
-   "crans": 2,
-   "ecart": -10,
+   "crans": 3,
+   "ecart": -6,
    "elements": [
+    "? tags/building",
     "globalparameters/temperature",
     "globalparameters/temperature",
     "tiles/ocean"
@@ -177,17 +182,17 @@
    "kind": "event",
    "nonReconnus": 0,
    "pvK": "",
-   "req": "",
+   "req": "tuiles",
    "source": "vue",
    "tags": [
     "jovian",
     "event"
    ],
    "titre": "comete",
-   "valeur": 23.400000000000002
+   "valeur": 27.054
   },
-  "memeValeurExacteEtVue": true,
-  "panneau": "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA)",
+  "memeValeurExacteEtVue": false,
+  "panneau": "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA), dont 3 avec des éléments non reconnus",
   "rougeEditeur": {
    "cost": 31,
    "kind": "event",
@@ -196,12 +201,12 @@
    ]
   },
   "texte": [
-   "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA)",
+   "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA), dont 2 avec des éléments non reconnus",
    "Une image exportée par le site (« 🖼️ Export image ») contient les calques de la carte : elle est lue exactement. Les autres images sont reconnues pixel par pixel : vérifie et corrige ici (type, coût, badges, PV, éléments). Chaque correction recalcule tout ; rien ne bloque l’analyse.",
    "🖼️ Lues exactement : FOURMILIÈRE GÉANTE",
-   "fourmiliere-sans-donnees fourmiliere-sans-donnees.png ✔ tout est reconnu",
+   "fourmiliere-sans-donnees fourmiliere-sans-donnees.png ❓ 1 élément non reconnu",
    "comete comete.jpg ✔ tout est reconnu",
-   "mine-profonde mine-profonde.jpg ✔ tout est reconnu",
+   "mine-profonde mine-profonde.jpg ❓ 2 éléments non reconnus",
    "Tolérance (points 180 et 181) : ✔ vert si l’écart à l’officiel ≤ 6 % de la valeur officielle (au moins 1 point), ≈ orange jusqu’à 15 % (au moins 2,5 points), ✘ rouge au-delà. Survoler une ligne pour voir sa fourchette.",
    "💰 Coût affiché (en haut à gauche de la carte) — 5 cartes",
    "≈ Moyenne 13,2 M€ (officiel 11,9)",
@@ -210,7 +215,9 @@
    "✘ Bleue\t2\t40 %\t27,9 %\t+12,1 pts",
    "✘ Rouge\t2\t40 %\t17,7 %\t+22,3 pts",
    "Médiane du coût affiché : 9 M€ contre 11 M€ officiels. Grosses cartes de fin de partie (PV, plusieurs crans).",
-   "📈 Médiane attendue après : environ 11,5 M€ (officiel 11 M€)."
+   "📈 Médiane attendue après : environ 11,5 M€ (officiel 11 M€).",
+   "Images à vérifier (élément non reconnu) : 2",
+   "→ Solution : choisir l’élément dans « 🔎 Images de cartes lues » (en haut), ou « ignorer ». Elles comptent déjà dans les badges, le coût et la couleur."
   ],
   "tolerance": [
    [
