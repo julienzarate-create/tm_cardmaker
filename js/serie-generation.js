@@ -49,10 +49,13 @@
     else if (b.length === 1) { o.tag1 = b[0]; o.tag2 = 'none'; }
     else if (b.length === 2) { o.tag1 = b[0]; o.tag2 = b[1]; }
     else o.besoins.push('Badges imposés, exactement : ' + b.map(function (t) { return BADGE_FR[t] + ' (' + t + ')'; }).join(', ') + ', et aucun autre');
-    o.besoins.push('Coût affiché visé : ' + spec.cout + ' M€ (entre ' + Math.max(0, spec.cout - 3) + ' et ' + (spec.cout + 3) + ' M€) : ajuste la puissance des effets pour que le barème donne ce coût');
-    o.besoins.push(spec.req ? 'Prérequis OBLIGATOIRE, de type « ' + spec.reqNom + ' »' : 'Pas de prérequis');
-    o.besoins.push(spec.pv ? 'La carte donne des PV' : 'La carte ne donne pas de PV');
+    var horsProjet = spec.type === 'prelude' || spec.type === 'corporation';
+    if (typeof spec.coutMin === 'number' && typeof spec.coutMax === 'number') o.besoins.push('Coût affiché imposé : entre ' + spec.coutMin + ' et ' + spec.coutMax + ' M€ : ajuste la puissance des effets pour que le barème donne ce coût');
+    else if (!horsProjet && typeof spec.cout === 'number') o.besoins.push('Coût affiché visé : ' + spec.cout + ' M€ (entre ' + Math.max(0, spec.cout - 3) + ' et ' + (spec.cout + 3) + ' M€) : ajuste la puissance des effets pour que le barème donne ce coût');
+    if (!horsProjet) o.besoins.push(spec.req ? 'Prérequis OBLIGATOIRE, de type « ' + spec.reqNom + ' »' : 'Pas de prérequis');
+    if (!horsProjet) o.besoins.push(spec.pv ? 'La carte donne des PV' : 'La carte ne donne pas de PV');
     if (spec.prod) o.besoins.push('La carte augmente au moins une production');
+    if (spec.libre) o.besoins.push('Réglages choisis par l’utilisateur dans la fenêtre « Générer une carte aléatoire » : ils sont prioritaires.');
     o.besoins.push('Cette carte est créée pour équilibrer la série « ' + (fiche.nom || fiche.code) + ' » : la couleur, les badges, le coût, le prérequis et les PV ci-dessus sont imposés. Tout le reste (thème, titre, effets précis, texte d’ambiance, illustration) est libre et doit être original et varié.');
     return o;
   }
@@ -130,16 +133,81 @@
   // ---------- Entrées ----------
   function idsSerie(code) { return window.TMSeries ? TMSeries.cartesDeLaSerie(code) : Promise.resolve([]); }
   // Point 111 : une carte qui comble ce qui manque à la série.
-  function genererUne(fiche) {
-    if (!fiche || !clesOk()) return;
+  // Point 125 (habillage 8) : réglages facultatifs de la fenêtre (type, badges imposés, fourchette de coût, thème).
+  function evalSerie(fiche) {
     return idsSerie(fiche.code).then(function (l) {
       return TMSerie.evaluerIds(l.filter(function (c) { return !c.attente; }).map(function (c) { return c.id; })).then(function (ev) {
         // Les cartes encore « à ouvrir » générées comptent avec leur plan (sinon la carte suivante viserait le même manque).
         l.filter(function (c) { return c.attente && c.protege; }).forEach(function (c) { ev.push(depuisPlan(c.protege)); });
         F.jobs.concat([]).forEach(function (j) { if (majus(j.fiche.code) === majus(fiche.code)) ev.push(depuisPlan(j.spec)); });
-        ajouter(fiche, TMSerie.planifier(ev, 1));
+        return ev;
       });
+    });
+  }
+  function genererUne(fiche, reglages) {
+    if (!fiche || !clesOk()) return;
+    var R0 = reglages || {};
+    return evalSerie(fiche).then(function (ev) {
+      var force = {};
+      if (R0.couleur) force.couleur = R0.couleur;
+      if (R0.badges && R0.badges.length) force.badges = R0.badges.slice();
+      if (typeof R0.coutMin === 'number' && typeof R0.coutMax === 'number') force.cout = Math.round((R0.coutMin + R0.coutMax) / 2);
+      var spec = TMSerie.planifier(ev, 1, force)[0];
+      if (!spec) return;
+      if (typeof R0.coutMin === 'number' && typeof R0.coutMax === 'number') { spec.coutMin = R0.coutMin; spec.coutMax = R0.coutMax; }
+      if (R0.type === 'prelude' || R0.type === 'corporation') { spec.type = R0.type; spec.couleur = ''; spec.cout = null; spec.req = ''; spec.reqNom = ''; spec.pv = false; spec.badges = (R0.badges || []).slice(); }
+      if (reglages) spec.libre = true;
+      ajouter(fiche, [spec], R0.theme || '');
     }).catch(function (e) { TMDialogue.alerte('Génération impossible : ' + ((e && e.message) || e)); });
+  }
+  // Point 125 : le bouton de la bande ouvre cette fenêtre ; le bouton orange (avec son prix) est DANS la fenêtre.
+  var TYPES_GEN = [['', 'Automatique'], ['vert', 'Verte'], ['bleu', 'Bleue'], ['rouge', 'Événement'], ['prelude', 'Prélude'], ['corporation', 'Corporation']];
+  function fenetreUne(fiche) {
+    if (!fiche) { TMDialogue.alerte('Ouvre d’abord une carte de la série.'); return; }
+    var o = document.createElement('div'); o.className = 'overlay tm-dialogue';
+    var badges = Object.keys(BADGE_FR).filter(function (t) { return t !== 'event' && t !== 'wild'; });
+    o.innerHTML = '<div class="modal sg-une" style="width:min(600px,94vw)"><h3>Générer une carte aléatoire</h3>' +
+      '<p class="lot-aide">Une carte complète (illustration comprise), créée en arrière-plan à la fin de la bande de la série « ' + esc(fiche.nom || fiche.code) + ' ». Tout est facultatif : ce que tu laisses sur « Automatique » comble ce qui manque à la série.</p>' +
+      '<div class="sg-l">Type de carte<div class="sg-choix" id="sgu-type">' + TYPES_GEN.map(function (t, i) { return '<button type="button" class="btn btn-g' + (i ? '' : ' on') + '" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="sg-l">Badges imposés (2 au plus) <span class="sg-propose" id="sgu-propose"></span><div class="sg-choix" id="sgu-badges">' + badges.map(function (t) { return '<button type="button" class="btn btn-g sg-badge" data-v="' + t + '" title="' + esc(BADGE_FR[t]) + '"><img src="tags/' + t + '.png" alt=""> ' + esc(BADGE_FR[t]) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="sg-l">Coût<div class="sg-choix"><button type="button" class="btn btn-g on" id="sgu-cout-auto">Automatique</button><button type="button" class="btn btn-g" id="sgu-cout-four">Fourchette</button>' +
+      '<span id="sgu-four" style="display:none"> de <input type="number" id="sgu-min" min="0" max="60" value="10" style="width:64px"> à <input type="number" id="sgu-max" min="0" max="60" value="20" style="width:64px"> M€</span></div></div>' +
+      '<label class="sg-l">Thème (facultatif) <textarea id="sgu-theme" rows="2" placeholder="Ex. : une carte d’animaux marins ; un effet lié aux Océans"></textarea></label>' +
+      '<div class="mact"><button type="button" class="btn btn-g" id="sgu-fermer">Fermer</button><button type="button" class="btn tm-paye" id="sgu-go">Générer la carte' + prixHtml(1) + '</button></div></div>';
+    document.body.appendChild(o);
+    function fermer() { o.remove(); }
+    o.querySelector('#sgu-fermer').onclick = fermer;
+    o.addEventListener('click', function (e) { if (e.target === o) fermer(); });
+    var type = '', choisis = [], four = false;
+    o.querySelectorAll('#sgu-type button').forEach(function (b) { b.onclick = function () { type = b.getAttribute('data-v'); o.querySelectorAll('#sgu-type button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+    o.querySelectorAll('#sgu-badges button').forEach(function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-v'), i = choisis.indexOf(v);
+        if (i >= 0) choisis.splice(i, 1); else { choisis.push(v); if (choisis.length > 2) choisis.shift(); }
+        o.querySelectorAll('#sgu-badges button').forEach(function (x) { x.classList.toggle('on', choisis.indexOf(x.getAttribute('data-v')) >= 0); });
+      };
+    });
+    o.querySelector('#sgu-cout-auto').onclick = function () { four = false; this.classList.add('on'); o.querySelector('#sgu-cout-four').classList.remove('on'); o.querySelector('#sgu-four').style.display = 'none'; };
+    o.querySelector('#sgu-cout-four').onclick = function () { four = true; this.classList.add('on'); o.querySelector('#sgu-cout-auto').classList.remove('on'); o.querySelector('#sgu-four').style.display = ''; };
+    if (fiche.theme) o.querySelector('#sgu-theme').value = fiche.theme;
+    // Badges les moins présents de la série (au regard des cartes officielles) : proposés, entourés.
+    evalSerie(fiche).then(function (ev) {
+      var sp = TMSerie.planifier(ev, 1)[0], pr = sp ? (sp.badges || []).filter(function (t) { return BADGE_FR[t] && t !== 'event'; }) : [];
+      if (!pr.length || !document.body.contains(o)) return;
+      o.querySelector('#sgu-propose').textContent = '· proposés (les moins présents dans la série) : ' + pr.map(function (t) { return BADGE_FR[t]; }).join(', ');
+      o.querySelectorAll('#sgu-badges button').forEach(function (x) { x.classList.toggle('propose', pr.indexOf(x.getAttribute('data-v')) >= 0); });
+    }).catch(function (e) { console.warn('[TM]', e); });
+    o.querySelector('#sgu-go').onclick = function () {
+      var R0 = { theme: o.querySelector('#sgu-theme').value.trim(), badges: choisis.slice() };
+      if (type === 'prelude' || type === 'corporation') R0.type = type; else if (type) R0.couleur = type;
+      if (four) {
+        var a = parseInt(o.querySelector('#sgu-min').value, 10), b = parseInt(o.querySelector('#sgu-max').value, 10);
+        if (isNaN(a) || isNaN(b)) { TMDialogue.alerte('Indique les deux bornes du coût.'); return; }
+        R0.coutMin = Math.max(0, Math.min(a, b)); R0.coutMax = Math.max(a, b);
+      }
+      fermer();
+      genererUne(fiche, R0);
+    };
   }
   function depuisPlan(p) { return { kind: { vert: 'automated', bleu: 'active', rouge: 'event' }[p.couleur] || 'automated', tags: (p.badges || []).slice(), cout: p.cout, req: p.req ? 'parametre' : '', pvK: p.pv ? '1' : '', f: { production: !!p.prod } }; }
   // Points 106 et 107 : cartes demandées par l'analyse (déjà planifiées).
@@ -298,6 +366,6 @@
   setInterval(verifier, 1200);
   document.addEventListener('tm-mes-cartes', function () { P.relire = true; });
 
-  window.TMSerieGen = { etat: etat, prixHtml: prixHtml, genererUne: genererUne, genererSerie: genererSerie, creer: creer, arreter: arreter, ouvrir: ouvrir,
+  window.TMSerieGen = { etat: etat, prixHtml: prixHtml, genererUne: genererUne, fenetreUne: fenetreUne, genererSerie: genererSerie, creer: creer, arreter: arreter, ouvrir: ouvrir,
     formulaireHtml: formulaireHtml, brancherFormulaire: brancherFormulaire, construireCarte: construireCarte, instantane: instantane, contraintes: contraintes };
 })();

@@ -1331,17 +1331,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 46,
+     "_ar": 4.133333333333334,
+     "_auto": false,
+     "_rowA": "umxj3ejxdf257l",
+     "_top": true,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 190,
-     "y": 270
+     "width": 161,
+     "x": 231,
+     "y": 308
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 récompense pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1349,54 +1353,12 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": -18,
       "keys": [
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 7.6,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "actionGain": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "height": 46,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 190,
-     "x": 470,
-     "y": 270
-    },
-    "description": "",
-    "effets": [
-     "(Action : Dépensez 1 M€.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": -1,
-      "keys": [],
-      "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 récompense → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -1410,6 +1372,54 @@
       "tag": null
      },
      "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 4.133333333333334,
+     "_auto": false,
+     "_rowA": "umxj3ejxyxp1p2",
+     "_top": true,
+     "height": 39,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 161,
+     "x": 438,
+     "y": 292
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€ pour financer une récompense.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 19,
+      "keys": [
+       "award"
+      ],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 récompense",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 72.2,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1432,7 +1442,7 @@
      "x": 82,
      "y": 733
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1440,7 +1450,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1463,7 +1473,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 382,
+     "_ax": 180,
      "_ay": 699,
      "_defH": 39,
      "_defW": 162,
@@ -1472,10 +1482,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 162,
-     "x": 382,
+     "x": 180,
      "y": 699
     },
-    "description": "(Gagnez 1 acier. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Gagnez 1 acier. Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1488,7 +1498,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1523,7 +1533,7 @@
      "x": 347,
      "y": 720
     },
-    "description": "(Placez une tuile Cité. Financez une récompense encore libre, même si 3 récompenses ont déjà été financées. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Financez une récompense, même si les 3 sont déjà financées. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1536,7 +1546,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ],
       [
        "plants",
@@ -1576,7 +1586,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1584,7 +1594,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1606,17 +1616,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 46,
+     "_ar": 4.133333333333334,
+     "_auto": false,
+     "_rowA": "umxj3ejy58h3lc",
+     "_top": true,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 241,
-     "y": 270
+     "width": 161,
+     "x": 273,
+     "y": 293
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 récompense, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1650,39 +1664,45 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 46,
+     "_ar": 4.133333333333334,
+     "_auto": false,
+     "_rowA": "umxj3ejyqx5e4x",
+     "_top": true,
+     "height": 39,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 190,
-     "x": 431,
-     "y": 270
+     "width": 161,
+     "x": 394,
+     "y": 292
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, financez une récompense, même si les 3 sont déjà financées.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 0,
-      "keys": [],
+      "gain": 20,
+      "keys": [
+       "award"
+      ],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 récompense",
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 76,
      "zeros": []
     },
     "nbCalques": 13,
@@ -1705,7 +1725,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1713,7 +1733,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1748,7 +1768,7 @@
      "x": 482,
      "y": 568
     },
-    "description": "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.",
+    "description": "Financez une récompense, même si les 3 sont déjà financées.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1756,7 +1776,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1791,7 +1811,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1799,7 +1819,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1829,7 +1849,7 @@
      "x": 558,
      "y": 923
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1842,7 +1862,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1938,7 +1958,7 @@
      "x": 317,
      "y": 819
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1946,7 +1966,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -1978,7 +1998,7 @@
      "x": 307,
      "y": 649
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1986,7 +2006,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -2021,7 +2041,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Financez une récompense encore libre, même si 3 récompenses ont déjà été financées.)",
+    "description": "(Financez une récompense, même si les 3 sont déjà financées.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2029,7 +2049,7 @@
       [
        "award",
        1,
-       "1 award"
+       "1 récompense"
       ]
      ],
      "erreur": null,
@@ -2733,11 +2753,11 @@
      "type": "block",
      "width": 68,
      "x": 277,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Retirez votre Président pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2750,7 +2770,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 chairman → 1 carte",
+      "label": "action : 1 président → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -2795,7 +2815,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour devenir Président.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2803,7 +2823,7 @@
       [
        "other",
        0,
-       "action : 1 chairman"
+       "action : 1 président"
       ]
      ],
      "erreur": null,
@@ -2812,7 +2832,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 chairman",
+      "label": "action : 1 M€ → 1 président",
       "reasoning": "",
       "uses": 4
      },
@@ -2837,7 +2857,7 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 84,
      "_defW": 65,
@@ -2849,6 +2869,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 84,
      "name": "",
      "obg": true,
@@ -2856,10 +2877,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2867,7 +2888,7 @@
       [
        "other",
        0,
-       "− 1 chairman"
+       "− 1 président"
       ]
      ],
      "erreur": null,
@@ -2910,7 +2931,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2923,7 +2944,7 @@
       [
        "other",
        0,
-       "1 chairman"
+       "1 président"
       ]
      ],
      "erreur": null,
@@ -2966,7 +2987,7 @@
      "x": 207,
      "y": 698
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Devenez Président. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2979,7 +3000,7 @@
       [
        "other",
        0,
-       "1 chairman"
+       "1 président"
       ],
       [
        "plants",
@@ -3008,7 +3029,7 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -3018,15 +3039,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 68,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 68,
-     "x": 380,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3034,7 +3056,7 @@
       [
        "other",
        0,
-       "1 chairman"
+       "1 président"
       ]
      ],
      "erreur": null,
@@ -3134,17 +3156,19 @@
      "type": "block",
      "width": 68,
      "x": 440,
-     "y": 285
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, devenez Président.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [
       [
        "other",
        0,
-       "effet : 1 chairman"
+       "effet : 1 président"
       ]
      ],
      "erreur": null,
@@ -3153,7 +3177,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 chairman",
+      "label": "effet : 1 président",
       "reasoning": "",
       "uses": 4
      },
@@ -3178,7 +3202,7 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 380,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -3188,15 +3212,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 68,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 68,
-     "x": 380,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3204,7 +3229,7 @@
       [
        "other",
        0,
-       "3 chairman"
+       "3 président"
       ]
      ],
      "erreur": null,
@@ -3246,7 +3271,7 @@
      "x": 529,
      "y": 546
     },
-    "description": "",
+    "description": "Devenez Président.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3254,7 +3279,7 @@
       [
        "other",
        0,
-       "1 chairman"
+       "1 président"
       ]
      ],
      "erreur": null,
@@ -3278,7 +3303,7 @@
      "_appliedPreset": "Chairman",
      "_ar": 0.8092909535452323,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -3290,15 +3315,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3306,7 +3332,7 @@
       [
        "other",
        0,
-       "− 1 chairman"
+       "− 1 président"
       ]
      ],
      "erreur": null,
@@ -3399,7 +3425,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Vous devez être Président.)",
+    "description": "(Nécessite que vous ne soyez pas Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3410,7 +3436,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Vous devez être Président",
+      "label": "Nécessite que vous ne soyez pas Président",
       "tag": null
      },
      "valeur": 0,
@@ -3440,7 +3466,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Vous devez être Président.)",
+    "description": "(Nécessite que vous soyez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3451,7 +3477,7 @@
      "prerequis": {
       "amount": null,
       "kind": "party",
-      "label": "Vous devez être Président",
+      "label": "Nécessite que vous soyez Président",
       "tag": null
      },
      "valeur": 0,
@@ -3484,7 +3510,7 @@
      "x": 372,
      "y": 820
     },
-    "description": "",
+    "description": "(Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3492,7 +3518,7 @@
       [
        "other",
        0,
-       "1 chairman"
+       "1 président"
       ]
      ],
      "erreur": null,
@@ -3517,6 +3543,8 @@
      "_ar": 0.8092909535452323,
      "_ax": 372,
      "_ay": 597,
+     "_defH": 99,
+     "_defW": 80,
      "_miscReqSrc": "chairman",
      "_sm": {
       "g": "",
@@ -3525,15 +3553,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 99,
+     "_sw": 94,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
-     "x": 346,
-     "y": 597
+     "width": 94,
+     "x": 369,
+     "y": 615
     },
-    "description": "",
+    "description": "(Devenez Président.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3541,7 +3570,7 @@
       [
        "other",
        0,
-       "− 1 chairman"
+       "− 1 président"
       ]
      ],
      "erreur": null,
@@ -3588,17 +3617,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 56,
+     "_ar": 1.3264248704663213,
+     "_auto": false,
+     "_rowA": "umxj3ekby1sei1",
+     "_top": true,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 70,
-     "x": 250,
-     "y": 265
+     "width": 62,
+     "x": 280,
+     "y": 304
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 coche pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3611,7 +3644,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
+      "label": "action : 1 coche → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -3632,13 +3665,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 56,
+     "_ar": 1.3264248704663213,
+     "_auto": false,
+     "_rowA": "umxj3ekcjc7ogz",
+     "_top": true,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 70,
-     "x": 530,
-     "y": 265
+     "width": 62,
+     "x": 487,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -3646,14 +3683,20 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 coche"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 M€ → 1 coche",
       "reasoning": "",
       "uses": 4
      },
@@ -3697,7 +3740,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -3745,7 +3788,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -3793,7 +3836,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ],
       [
        "plants",
@@ -3841,7 +3884,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -3863,17 +3906,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 56,
+     "_ar": 1.3264248704663213,
+     "_auto": false,
+     "_rowA": "umxj3ekcqgjix0",
+     "_top": true,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 70,
-     "x": 301,
-     "y": 265
+     "width": 62,
+     "x": 322,
+     "y": 269
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 coche, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3907,26 +3954,36 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 56,
+     "_ar": 1.3264248704663213,
+     "_auto": false,
+     "_rowA": "umxj3ekdbrl6no",
+     "_top": true,
+     "height": 47,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 70,
-     "x": 491,
-     "y": 265
+     "width": 62,
+     "x": 443,
+     "y": 269
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 coche"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 coche",
       "reasoning": "",
       "uses": 4
      },
@@ -3970,7 +4027,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4013,7 +4070,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4056,7 +4113,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4099,7 +4156,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4120,14 +4177,17 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 56,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.3264248704663213,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 70,
-     "x": 244,
-     "y": 94
+     "width": 66,
+     "x": 280,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -4146,20 +4206,23 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 56,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.3264248704663213,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 70,
-     "x": 219,
-     "y": 94
+     "width": 66,
+     "x": 202,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -4171,15 +4234,15 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
+      "kind": "other_min",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -4203,7 +4266,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4243,7 +4306,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4286,7 +4349,7 @@
       [
        "other",
        0,
-       "1 checkmark"
+       "1 coche"
       ]
      ],
      "erreur": null,
@@ -4310,17 +4373,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 64,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekr4eo4r2",
+     "_top": true,
+     "height": 54,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 253,
-     "y": 261
+     "width": 54,
+     "x": 284,
+     "y": 286
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 coche cerclée pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4333,7 +4400,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
+      "label": "action : 1 coche cerclée → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -4354,13 +4421,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 64,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekrpl83j7",
+     "_top": true,
+     "height": 54,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 533,
-     "y": 261
+     "width": 54,
+     "x": 491,
+     "y": 266
     },
     "description": "",
     "effets": [
@@ -4368,14 +4439,20 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 coche cerclée"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 M€ → 1 coche cerclée",
       "reasoning": "",
       "uses": 4
      },
@@ -4419,7 +4496,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4467,7 +4544,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4515,7 +4592,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ],
       [
        "plants",
@@ -4563,7 +4640,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4585,17 +4662,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 64,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekrw2i52j",
+     "_top": true,
+     "height": 54,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 304,
-     "y": 261
+     "width": 54,
+     "x": 326,
+     "y": 286
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 coche cerclée, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4629,26 +4710,36 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 64,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3eksh524dj",
+     "_top": true,
+     "height": 54,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 494,
-     "y": 261
+     "width": 54,
+     "x": 447,
+     "y": 266
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 coche cerclée"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 coche cerclée",
       "reasoning": "",
       "uses": 4
      },
@@ -4692,7 +4783,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4735,7 +4826,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4778,7 +4869,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4821,7 +4912,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4842,14 +4933,17 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 64,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 247,
-     "y": 90
+     "width": 50,
+     "x": 280,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -4868,20 +4962,23 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 64,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 222,
-     "y": 90
+     "width": 50,
+     "x": 202,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -4893,15 +4990,15 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
+      "kind": "other_min",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -4925,7 +5022,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -4965,7 +5062,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -5008,7 +5105,7 @@
       [
        "other",
        0,
-       "1 circle_checkmark"
+       "1 coche cerclée"
       ]
      ],
      "erreur": null,
@@ -7938,7 +8035,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -7986,7 +8083,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8034,7 +8131,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ],
       [
        "plants",
@@ -8082,7 +8179,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8211,7 +8308,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8254,7 +8351,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8297,7 +8394,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8342,7 +8439,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8446,7 +8543,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8486,7 +8583,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -8529,7 +8626,7 @@
       [
        "other",
        0,
-       "1 effet_papillon"
+       "1 effet papillon"
       ]
      ],
      "erreur": null,
@@ -9214,17 +9311,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 60,
+     "_ar": 1.5,
+     "_auto": false,
+     "_rowA": "umxj3ekolxuvj5",
+     "_top": true,
+     "height": 51,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 90,
-     "x": 240,
-     "y": 263
+     "width": 77,
+     "x": 273,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 premier joueur pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9237,7 +9338,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
+      "label": "action : 1 premier joueur → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -9258,28 +9359,38 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 60,
+     "_ar": 1.5,
+     "_auto": false,
+     "_rowA": "umxj3ekp6g4p5y",
+     "_top": true,
+     "height": 51,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 90,
-     "x": 520,
-     "y": 263
+     "width": 77,
+     "x": 480,
+     "y": 286
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour devenir le premier joueur à la génération suivante.)"
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 premier joueur"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 M€ → 1 premier joueur",
       "reasoning": "",
       "uses": 4
      },
@@ -9303,7 +9414,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 376,
+     "_ax": 82,
      "_ay": 733,
      "_defH": 51,
      "_defW": 77,
@@ -9312,10 +9423,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 77,
-     "x": 376,
+     "x": 82,
      "y": 733
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9323,7 +9434,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9358,7 +9469,7 @@
      "x": 180,
      "y": 693
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9371,7 +9482,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9394,7 +9505,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 714,
      "_defH": 51,
      "_defW": 77,
@@ -9403,10 +9514,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 77,
-     "x": 207,
+     "x": 389,
      "y": 714
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Devenez le premier joueur à la génération suivante. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9419,7 +9530,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ],
       [
        "plants",
@@ -9447,7 +9558,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 376,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 51,
      "_defW": 77,
@@ -9456,10 +9567,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 77,
-     "x": 376,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9467,7 +9578,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9489,17 +9600,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 60,
+     "_ar": 1.5,
+     "_auto": false,
+     "_rowA": "umxj3ekpdcp165",
+     "_top": true,
+     "height": 51,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 90,
-     "x": 291,
-     "y": 263
+     "width": 77,
+     "x": 315,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 premier joueur, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9533,26 +9648,38 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 60,
+     "_ar": 1.5,
+     "_auto": false,
+     "_rowA": "umxj3ekpykpkw3",
+     "_top": true,
+     "height": 51,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 90,
-     "x": 481,
-     "y": 263
+     "width": 77,
+     "x": 436,
+     "y": 286
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, devenez le premier joueur à la génération suivante.)"
+    ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 premier joueur"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 premier joueur",
       "reasoning": "",
       "uses": 4
      },
@@ -9576,7 +9703,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 376,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 51,
      "_defW": 77,
@@ -9585,10 +9712,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 77,
-     "x": 376,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9596,7 +9723,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9631,7 +9758,7 @@
      "x": 525,
      "y": 562
     },
-    "description": "",
+    "description": "Devenez le premier joueur à la génération suivante.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9639,7 +9766,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9662,7 +9789,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 376,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 51,
      "_defW": 77,
@@ -9671,10 +9798,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 77,
-     "x": 376,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9682,7 +9809,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9712,7 +9839,7 @@
      "x": 608,
      "y": 916
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9725,7 +9852,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9821,7 +9948,7 @@
      "x": 367,
      "y": 820
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9829,7 +9956,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9861,7 +9988,7 @@
      "x": 367,
      "y": 637
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9869,7 +9996,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9892,7 +10019,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 376,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 51,
      "_defW": 77,
@@ -9901,10 +10028,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 77,
-     "x": 376,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez le premier joueur à la génération suivante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9912,7 +10039,7 @@
       [
        "other",
        0,
-       "1 first_player"
+       "1 premier joueur"
       ]
      ],
      "erreur": null,
@@ -9938,7 +10065,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ek4rz9z4f",
+     "_rowA": "umxj3ek82z9z4f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9947,7 +10074,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek4rz9z4f",
+      "k": "umxj3ek82z9z4f",
       "s": "L"
      },
      "height": 59,
@@ -9996,7 +10123,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ek5cph2n8",
+     "_rowA": "umxj3ek8nph2n8",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10005,7 +10132,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek5cph2n8",
+      "k": "umxj3ek8nph2n8",
       "s": "R"
      },
      "height": 59,
@@ -10253,7 +10380,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ek5xtdnmq",
+     "_rowA": "umxj3ek98tdnmq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10262,7 +10389,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek5xtdnmq",
+      "k": "umxj3ek98tdnmq",
       "s": "L"
      },
      "height": 59,
@@ -10311,7 +10438,7 @@
      "_appliedPreset": null,
      "_ar": 3,
      "_auto": false,
-     "_rowA": "umxj3ek6ib47sk",
+     "_rowA": "umxj3ek9tb47sk",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10320,7 +10447,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek6ib47sk",
+      "k": "umxj3ek9tb47sk",
       "s": "R"
      },
      "height": 59,
@@ -10641,7 +10768,7 @@
      "_rx": 57,
      "_ry": 29,
      "_sm": {
-      "g": "pbmxj3ek30i2v4",
+      "g": "pbmxj3ek6bi2v4",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10697,7 +10824,7 @@
      "_rx": 101,
      "_ry": 29,
      "_sm": {
-      "g": "pbmxj3ek3lya3z",
+      "g": "pbmxj3ek6wya3z",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10793,14 +10920,27 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
+     "_auto": false,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_rowA": "umxj3ej0bvd7f5",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ej0bvd7f5",
+      "s": "L"
+     },
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 226,
-     "y": 231
+     "width": 99,
+     "x": 262,
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -10817,7 +10957,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
+      "label": "action : 1 influence → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -10838,29 +10978,48 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
+     "_auto": false,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_rowA": "umxj3ej0wkyoux",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ej0wkyoux",
+      "s": "R"
+     },
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 506,
-     "y": 231
+     "width": 99,
+     "x": 469,
+     "y": 275
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour gagner 1 influence.)"
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 influence"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 M€ → 1 influence",
       "reasoning": "",
       "uses": 4
      },
@@ -10883,21 +11042,32 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
-     "_ax": 82,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 144,
      "height": 105,
      "name": "",
+     "obg": true,
+     "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
-     "x": 82,
+     "width": 144,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Gagnez 1 influence.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10905,7 +11075,7 @@
       [
        "other",
        0,
-       "1 influence"
+       "− 1 influence"
       ]
      ],
      "erreur": null,
@@ -10927,21 +11097,28 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 100,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
+     "width": 100,
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier et 1 influence.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10976,21 +11153,28 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
      "_ax": 207,
      "_ay": 687,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 100,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
+     "width": 100,
      "x": 207,
      "y": 687
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 influence et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11030,21 +11214,28 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 100,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
-     "x": 365,
+     "width": 100,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Gagnez 1 influence.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11074,14 +11265,27 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
+     "_auto": false,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_rowA": "umxj3ej1hc4c6x",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ej1hc4c6x",
+      "s": "L"
+     },
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 277,
-     "y": 231
+     "width": 99,
+     "x": 304,
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -11119,27 +11323,48 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
+     "_auto": false,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_rowA": "umxj3ej22bbd9e",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ej22bbd9e",
+      "s": "R"
+     },
+     "height": 104,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 467,
-     "y": 231
+     "width": 99,
+     "x": 425,
+     "y": 261
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 influence.)"
+    ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 influence"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 influence",
       "reasoning": "",
       "uses": 4
      },
@@ -11162,21 +11387,28 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 325,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
-     "x": 365,
+     "width": 325,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Gagnez 3 influences.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11184,7 +11416,7 @@
       [
        "other",
        0,
-       "1 influence"
+       "3 influence"
       ]
      ],
      "erreur": null,
@@ -11206,21 +11438,27 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": false,
      "_defH": 105,
      "_defW": 99,
      "_hz": "body",
      "_hzo": 10,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
-     "x": 514,
+     "width": 100,
+     "x": 513,
      "y": 535
     },
-    "description": "",
+    "description": "Gagnez 1 influence.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11250,21 +11488,30 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 144,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
-     "x": 365,
+     "width": 144,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Gagnez 1 influence.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11272,7 +11519,7 @@
       [
        "other",
        0,
-       "1 influence"
+       "− 1 influence"
       ]
      ],
      "erreur": null,
@@ -11294,33 +11541,41 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
-     "_ax": 594,
-     "_ay": 881,
+     "_ar": 0.9507042253521126,
+     "_auto": false,
+     "_inVP": true,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 93,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 594,
-     "y": 881
+     "width": 88,
+     "x": 646,
+     "y": 899
     },
-    "description": "",
+    "description": "(1 PV par point d’influence que vous avez.)",
     "effets": [],
     "equilibrage": {
-     "echelle": null,
-     "elements": [
-      [
-       "vp",
-       1,
-       "1 PV"
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
       ],
-      [
-       "other",
-       0,
-       "1 influence"
-      ]
-     ],
+      "label": "1 PV par point d’influence que vous avez",
+      "perUnit": 5,
+      "unit": "influence",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
      "erreur": null,
      "moteur": null,
      "notes": [],
@@ -11330,7 +11585,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 14.25,
      "zeros": []
     },
     "nbCalques": 13,
@@ -11339,17 +11594,25 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Influence",
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9507042253521126,
+     "_auto": false,
+     "_inReq": true,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "height": 66,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 220,
-     "y": 60
+     "width": 63,
+     "x": 280,
+     "y": 89
     },
-    "description": "",
+    "description": "(Nécessite une influence de 1 ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11360,29 +11623,37 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "",
+      "label": "Nécessite une influence de 1 ou moins",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
-    "prerequisTexte": null
+    "nbCalques": 12,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "Influence",
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9507042253521126,
+     "_auto": false,
+     "_inReq": true,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "height": 66,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 195,
-     "y": 60
+     "width": 133,
+     "x": 202,
+     "y": 89
     },
-    "description": "",
+    "description": "(Nécessite une influence d’au moins 2.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11392,23 +11663,32 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
-      "label": "",
+      "kind": "other_min",
+      "label": "Nécessite une influence d’au moins 2",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 11,
-    "prerequisTexte": null
+    "nbCalques": 12,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_ax": 353,
      "_ay": 820,
+     "_defH": 123,
+     "_defW": 117,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 117,
      "height": 123,
      "name": "",
      "params": "allimages allpreset",
@@ -11417,7 +11697,7 @@
      "x": 353,
      "y": 820
     },
-    "description": "",
+    "description": "(Gagnez 1 influence.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11447,18 +11727,29 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_ax": 353,
      "_ay": 573,
+     "_defH": 123,
+     "_defW": 117,
      "_miscReqSrc": "influence",
-     "height": 123,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 67,
+     "height": 49,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 117,
-     "x": 353,
-     "y": 573
+     "width": 67,
+     "x": 386,
+     "y": 616
     },
-    "description": "",
+    "description": "(Gagnez 1 influence.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11466,7 +11757,7 @@
       [
        "other",
        0,
-       "1 influence"
+       "− 1 influence"
       ]
      ],
      "erreur": null,
@@ -11488,21 +11779,29 @@
     "badges": [],
     "calque": {
      "_appliedPreset": "Influence",
+     "_ar": 0.9507042253521126,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 105,
      "_defW": 99,
      "_miscReqSrc": "influence",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "_sw": 152,
      "height": 105,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 99,
-     "x": 365,
+     "width": 152,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Gagnez X influences.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11510,7 +11809,7 @@
       [
        "other",
        0,
-       "1 influence"
+       "X influence (X = 3)"
       ]
      ],
      "erreur": null,
@@ -12222,25 +12521,27 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "MC",
+     "_appliedPreset": "Prérequis",
      "_ar": 1,
+     "_auto": false,
+     "_inReq": true,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
       "n": 1,
       "row": "pos"
      },
-     "height": 92,
+     "height": 58,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 233,
-     "y": 76
+     "width": 58,
+     "x": 280,
+     "y": 93
     },
-    "description": "",
+    "description": "(Nécessite d’avoir 1 M€ ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12251,37 +12552,39 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "",
+      "label": "Nécessite d’avoir 1 M€ ou moins",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": "MC",
+     "_appliedPreset": "Prérequis",
      "_ar": 1,
+     "_auto": false,
+     "_inReq": true,
      "_miscReqSrc": "megacredit",
      "_sm": {
       "g": "",
       "n": 2,
       "row": "pos"
      },
-     "height": 92,
+     "height": 58,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages mc_otherbg allpreset",
      "type": "block",
-     "width": 92,
-     "x": 208,
-     "y": 76
+     "width": 58,
+     "x": 202,
+     "y": 93
     },
-    "description": "",
+    "description": "(Nécessite d’avoir 2 M€.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12291,15 +12594,15 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
-      "label": "",
+      "kind": "other_min",
+      "label": "Nécessite d’avoir 2 M€",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -12467,17 +12770,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 93,
+     "_ar": 2.4615384615384617,
+     "_auto": false,
+     "_rowA": "umxj3ejkxngkf4",
+     "_top": true,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 170,
-     "y": 246
+     "width": 194,
+     "x": 214,
+     "y": 288
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 objectif pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12485,54 +12792,12 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": -6,
       "keys": [
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
-      "reasoning": "",
-      "uses": 4
-     },
-     "notes": [],
-     "prerequis": {
-      "amount": null,
-      "kind": "none",
-      "label": "",
-      "tag": null
-     },
-     "valeur": 7.6,
-     "zeros": []
-    },
-    "nbCalques": 13,
-    "prerequisTexte": null
-   },
-   "actionGain": {
-    "badges": [],
-    "calque": {
-     "_appliedPreset": null,
-     "height": 93,
-     "name": "",
-     "params": "allimages allpreset",
-     "type": "block",
-     "width": 230,
-     "x": 450,
-     "y": 246
-    },
-    "description": "",
-    "effets": [
-     "(Action : Dépensez 1 M€.)"
-    ],
-    "equilibrage": {
-     "echelle": null,
-     "elements": [],
-     "erreur": null,
-     "moteur": {
-      "confident": true,
-      "gain": -1,
-      "keys": [],
-      "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 objectif → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -12546,6 +12811,54 @@
       "tag": null
      },
      "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": null,
+     "_ar": 2.4615384615384617,
+     "_auto": false,
+     "_rowA": "umxj3ejlizk7re",
+     "_top": true,
+     "height": 79,
+     "name": "",
+     "params": "allimages allpreset",
+     "type": "block",
+     "width": 194,
+     "x": 421,
+     "y": 253
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€ pour valider un objectif.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 7,
+      "keys": [
+       "milestone"
+      ],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 objectif",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 26.599999999999998,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12568,7 +12881,7 @@
      "x": 82,
      "y": 733
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12576,7 +12889,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -12599,7 +12912,7 @@
     "calque": {
      "_appliedPreset": null,
      "_auto": true,
-     "_ax": 365,
+     "_ax": 180,
      "_ay": 679,
      "_defH": 79,
      "_defW": 196,
@@ -12608,10 +12921,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 196,
-     "x": 365,
+     "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Gagnez 1 acier. Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12624,7 +12937,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -12659,7 +12972,7 @@
      "x": 330,
      "y": 700
     },
-    "description": "(Placez une tuile Cité. Validez un objectif encore libre, même si 3 objectifs ont déjà été validés. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Validez un objectif, même si les 3 sont déjà validés. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12672,7 +12985,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ],
       [
        "plants",
@@ -12712,7 +13025,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12720,7 +13033,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -12742,17 +13055,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 93,
+     "_ar": 2.4615384615384617,
+     "_auto": false,
+     "_rowA": "umxj3ejlpfc1pp",
+     "_top": true,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 221,
-     "y": 246
+     "width": 194,
+     "x": 256,
+     "y": 253
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 objectif, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -12786,39 +13103,45 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 93,
+     "_ar": 2.4615384615384617,
+     "_auto": false,
+     "_rowA": "umxj3ejmaqw5rq",
+     "_top": true,
+     "height": 79,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 230,
-     "x": 411,
-     "y": 246
+     "width": 194,
+     "x": 377,
+     "y": 272
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, validez un objectif, même si les 3 sont déjà validés.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 0,
-      "keys": [],
+      "gain": 8,
+      "keys": [
+       "milestone"
+      ],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 objectif",
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 30.4,
      "zeros": []
     },
     "nbCalques": 13,
@@ -12841,7 +13164,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12849,7 +13172,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -12884,7 +13207,7 @@
      "x": 465,
      "y": 548
     },
-    "description": "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.",
+    "description": "Validez un objectif, même si les 3 sont déjà validés.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12892,7 +13215,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -12927,7 +13250,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12935,7 +13258,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -12965,7 +13288,7 @@
      "x": 538,
      "y": 899
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12978,7 +13301,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -13074,7 +13397,7 @@
      "x": 297,
      "y": 819
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13082,7 +13405,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -13114,7 +13437,7 @@
      "x": 297,
      "y": 604
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13122,7 +13445,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -13157,7 +13480,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Validez un objectif encore libre, même si 3 objectifs ont déjà été validés.)",
+    "description": "(Validez un objectif, même si les 3 sont déjà validés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13165,7 +13488,7 @@
       [
        "milestone",
        1,
-       "1 milestone"
+       "1 objectif"
       ]
      ],
      "erreur": null,
@@ -13191,7 +13514,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejofbdkmh",
+     "_rowA": "umxj3ejrqbdkmh",
      "_top": true,
      "height": 35,
      "name": "",
@@ -13239,7 +13562,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejp0j2x9r",
+     "_rowA": "umxj3ejsbj2x9r",
      "_top": true,
      "height": 35,
      "name": "",
@@ -13290,7 +13613,7 @@
      "_ay": 733,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejn2u9vwm",
+     "_uid": "umxj3ejqdu9vwm",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13329,7 +13652,7 @@
      "_defH": 41,
      "_defW": 66,
      "_sw": 66,
-     "_uid": "umxj3ejqdnbs5s",
+     "_uid": "umxj3ejtonbs5s",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13374,7 +13697,7 @@
      "_defH": 41,
      "_defW": 66,
      "_sw": 66,
-     "_uid": "umxj3ejqrd77vt",
+     "_uid": "umxj3eju2d77vt",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13420,7 +13743,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejma62kl9",
+     "_uid": "umxj3ejpl62kl9",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13455,7 +13778,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejp79i9mm",
+     "_rowA": "umxj3ejsi9i9mm",
      "_top": true,
      "height": 35,
      "name": "",
@@ -13503,7 +13826,7 @@
      "_appliedPreset": null,
      "_ar": 1.608433734939759,
      "_auto": false,
-     "_rowA": "umxj3ejpsejemg",
+     "_rowA": "umxj3ejt3ejemg",
      "_top": true,
      "height": 35,
      "name": "",
@@ -13552,7 +13875,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejmhdx0z5",
+     "_uid": "umxj3ejpsdx0z5",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13627,7 +13950,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejmvhmw9i",
+     "_uid": "umxj3ejq6hmw9i",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13660,7 +13983,7 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "_uid": "umxj3ejpz0g3wz",
+     "_uid": "umxj3ejta0g3wz",
      "height": 38,
      "name": "",
      "params": "allimages allpreset",
@@ -13769,7 +14092,7 @@
      "_rx": 16,
      "_ry": 43,
      "_sm": {
-      "g": "pbmxj3ejn9ww8r",
+      "g": "pbmxj3ejqkww8r",
       "n": 1,
       "neg": false,
       "psg": "",
@@ -13813,7 +14136,7 @@
      "_rx": 16,
      "_ry": 43,
      "_sm": {
-      "g": "pbmxj3ejnu742a",
+      "g": "pbmxj3ejr5742a",
       "n": 1,
       "neg": false,
       "psg": "-",
@@ -13856,7 +14179,7 @@
      "_ay": 679,
      "_defH": 41,
      "_defW": 66,
-     "_uid": "umxj3ejmoa6zol",
+     "_uid": "umxj3ejpza6zol",
      "height": 41,
      "name": "",
      "params": "allimages allpreset",
@@ -13894,7 +14217,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej2u3pgan",
+     "_rowA": "umxj3ej653pgan",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13902,7 +14225,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej2u3pgan",
+      "k": "umxj3ej653pgan",
       "s": "L"
      },
      "height": 84,
@@ -13911,11 +14234,11 @@
      "type": "block",
      "width": 65,
      "x": 279,
-     "y": 287
+     "y": 290
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Retirez le chef d’un parti (le joueur qui a alors la majorité dans ce parti en devient aussitôt le chef) pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13928,7 +14251,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 party_leader → 1 carte",
+      "label": "action : 1 chef de parti → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -13952,7 +14275,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej3fx6a54",
+     "_rowA": "umxj3ej6qx6a54",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13960,7 +14283,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej3fx6a54",
+      "k": "umxj3ej6qx6a54",
       "s": "R"
      },
      "height": 84,
@@ -13973,7 +14296,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour devenir chef d’un parti.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -13981,7 +14304,7 @@
       [
        "other",
        0,
-       "action : 1 party_leader"
+       "action : 1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -13990,7 +14313,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 party_leader",
+      "label": "action : 1 M€ → 1 chef de parti",
       "reasoning": "",
       "uses": 4
      },
@@ -14015,7 +14338,7 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 360,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 84,
      "_defW": 65,
@@ -14027,6 +14350,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 109,
      "height": 84,
      "name": "",
      "obg": true,
@@ -14034,10 +14358,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 109,
-     "x": 360,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14045,7 +14369,7 @@
       [
        "other",
        0,
-       "− 1 party_leader"
+       "− 1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14088,7 +14412,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14101,7 +14425,7 @@
       [
        "other",
        0,
-       "1 party_leader"
+       "1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14144,7 +14468,7 @@
      "x": 207,
      "y": 698
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Devenez chef d’un parti. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14157,7 +14481,7 @@
       [
        "other",
        0,
-       "1 party_leader"
+       "1 chef de parti"
       ],
       [
        "plants",
@@ -14186,7 +14510,7 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 382,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -14196,15 +14520,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 65,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 65,
-     "x": 382,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14212,7 +14537,7 @@
       [
        "other",
        0,
-       "1 party_leader"
+       "1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14237,7 +14562,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej40t08dj",
+     "_rowA": "umxj3ej7bt08dj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14245,7 +14570,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej40t08dj",
+      "k": "umxj3ej7bt08dj",
       "s": "L"
      },
      "height": 84,
@@ -14295,7 +14620,7 @@
      "_ar": 0.7718309859154929,
      "_auto": false,
      "_miscReqSrc": "party_leader",
-     "_rowA": "umxj3ej4lfl407",
+     "_rowA": "umxj3ej7wfl407",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14303,7 +14628,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ej4lfl407",
+      "k": "umxj3ej7wfl407",
       "s": "R"
      },
      "height": 84,
@@ -14312,17 +14637,19 @@
      "type": "block",
      "width": 65,
      "x": 442,
-     "y": 285
+     "y": 270
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, devenez chef d’un parti.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [
       [
        "other",
        0,
-       "effet : 1 party_leader"
+       "effet : 1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14331,7 +14658,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 party_leader",
+      "label": "effet : 1 chef de parti",
       "reasoning": "",
       "uses": 4
      },
@@ -14356,7 +14683,7 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 307,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -14366,15 +14693,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 215,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 215,
-     "x": 307,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14382,7 +14710,7 @@
       [
        "other",
        0,
-       "3 party_leader"
+       "3 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14424,7 +14752,7 @@
      "x": 531,
      "y": 546
     },
-    "description": "",
+    "description": "Devenez chef d’un parti.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14432,7 +14760,7 @@
       [
        "other",
        0,
-       "1 party_leader"
+       "1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14456,7 +14784,7 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 360,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -14468,15 +14796,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 109,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 109,
-     "x": 360,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14484,7 +14813,7 @@
       [
        "other",
        0,
-       "− 1 party_leader"
+       "− 1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14618,7 +14947,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite 2 chefs de parti.)",
+    "description": "(Nécessite que vous soyez Chef de 2 partis.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14629,7 +14958,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite 2 chefs de parti",
+      "label": "Nécessite que vous soyez Chef de 2 partis",
       "tag": null
      },
      "valeur": 0,
@@ -14662,7 +14991,7 @@
      "x": 374,
      "y": 820
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14670,7 +14999,7 @@
       [
        "other",
        0,
-       "1 party_leader"
+       "1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14695,6 +15024,8 @@
      "_ar": 0.7718309859154929,
      "_ax": 374,
      "_ay": 597,
+     "_defH": 99,
+     "_defW": 76,
      "_miscReqSrc": "party_leader",
      "_sm": {
       "g": "",
@@ -14703,15 +15034,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 99,
+     "_sw": 92,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 128,
-     "x": 348,
-     "y": 597
+     "width": 92,
+     "x": 369,
+     "y": 615
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14719,7 +15051,7 @@
       [
        "other",
        0,
-       "− 1 party_leader"
+       "− 1 chef de parti"
       ]
      ],
      "erreur": null,
@@ -14743,7 +15075,7 @@
      "_appliedPreset": "Party Leader",
      "_ar": 0.7718309859154929,
      "_auto": true,
-     "_ax": 361,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 84,
      "_defW": 65,
@@ -14754,15 +15086,16 @@
       "row": "pos",
       "x": "X"
      },
+     "_sw": 106,
      "height": 84,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 106,
-     "x": 361,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Devenez chef d’un parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14770,7 +15103,7 @@
       [
        "other",
        0,
-       "X party_leader (X = 3)"
+       "X chef de parti (X = 3)"
       ]
      ],
      "erreur": null,
@@ -14796,7 +15129,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejdqp3j4l",
+     "_rowA": "umxj3ejh1p3j4l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14804,7 +15137,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejdqp3j4l",
+      "k": "umxj3ejh1p3j4l",
       "s": "L"
      },
      "height": 47,
@@ -14853,7 +15186,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejebu7ymp",
+     "_rowA": "umxj3ejhmu7ymp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14861,7 +15194,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejebu7ymp",
+      "k": "umxj3ejhmu7ymp",
       "s": "R"
      },
      "height": 47,
@@ -15105,7 +15438,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejewegiy2",
+     "_rowA": "umxj3eji7egiy2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15113,7 +15446,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejewegiy2",
+      "k": "umxj3eji7egiy2",
       "s": "L"
      },
      "height": 47,
@@ -15162,7 +15495,7 @@
      "_appliedPreset": null,
      "_ar": 0.8,
      "_auto": false,
-     "_rowA": "umxj3ejfh5ihp6",
+     "_rowA": "umxj3ejis5ihp6",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15170,7 +15503,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejfh5ihp6",
+      "k": "umxj3ejis5ihp6",
       "s": "R"
      },
      "height": 47,
@@ -15608,17 +15941,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekh0pykbl",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 245,
-     "y": 253
+     "width": 68,
+     "x": 277,
+     "y": 294
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 croix rouge pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15652,13 +15989,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekhli7vbx",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 525,
-     "y": 253
+     "width": 68,
+     "x": 484,
+     "y": 259
     },
     "description": "",
     "effets": [
@@ -15861,17 +16202,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekhs18etr",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 296,
-     "y": 253
+     "width": 68,
+     "x": 319,
+     "y": 279
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 croix rouge, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -15905,13 +16250,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1,
+     "_auto": false,
+     "_rowA": "umxj3ekiduefgc",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 486,
-     "y": 253
+     "width": 68,
+     "x": 440,
+     "y": 259
     },
     "description": "",
     "effets": [],
@@ -16095,14 +16444,17 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 80,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 239,
-     "y": 82
+     "width": 50,
+     "x": 280,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -16121,20 +16473,23 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 80,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 80,
-     "x": 214,
-     "y": 82
+     "width": 50,
+     "x": 202,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -16146,15 +16501,15 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
+      "kind": "other_min",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -16267,17 +16622,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 70,
+     "_ar": 0.9090909090909091,
+     "_auto": false,
+     "_rowA": "umxj3ekm21yqjz",
+     "_top": true,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 253,
-     "y": 258
+     "width": 54,
+     "x": 284,
+     "y": 298
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 bouclier pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16290,7 +16649,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
+      "label": "action : 1 bouclier → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -16311,13 +16670,17 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 70,
+     "_ar": 0.9090909090909091,
+     "_auto": false,
+     "_rowA": "umxj3ekmnjkiew",
+     "_top": true,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 533,
-     "y": 258
+     "width": 54,
+     "x": 491,
+     "y": 263
     },
     "description": "",
     "effets": [
@@ -16325,14 +16688,20 @@
     ],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "action : 1 bouclier"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 M€ → 1 bouclier",
       "reasoning": "",
       "uses": 4
      },
@@ -16376,7 +16745,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16424,7 +16793,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16472,7 +16841,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ],
       [
        "plants",
@@ -16520,7 +16889,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16542,17 +16911,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 70,
+     "_ar": 0.9090909090909091,
+     "_auto": false,
+     "_rowA": "umxj3ekmum659v",
+     "_top": true,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 304,
-     "y": 258
+     "width": 54,
+     "x": 326,
+     "y": 263
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 bouclier, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16586,26 +16959,36 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 70,
+     "_ar": 0.9090909090909091,
+     "_auto": false,
+     "_rowA": "umxj3eknf8zdv3",
+     "_top": true,
+     "height": 59,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 494,
-     "y": 258
+     "width": 54,
+     "x": 447,
+     "y": 263
     },
     "description": "",
     "effets": [],
     "equilibrage": {
      "echelle": null,
-     "elements": [],
+     "elements": [
+      [
+       "other",
+       0,
+       "effet : 1 bouclier"
+      ]
+     ],
      "erreur": null,
      "moteur": {
       "confident": true,
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 bouclier",
       "reasoning": "",
       "uses": 4
      },
@@ -16649,7 +17032,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16692,7 +17075,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16735,7 +17118,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16778,7 +17161,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16799,14 +17182,17 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 70,
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9090909090909091,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 247,
-     "y": 87
+     "width": 45,
+     "x": 280,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -16825,20 +17211,23 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 70,
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.9090909090909091,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 64,
-     "x": 222,
-     "y": 87
+     "width": 45,
+     "x": 202,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -16850,15 +17239,15 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
+      "kind": "other_min",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -16882,7 +17271,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16922,7 +17311,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16965,7 +17354,7 @@
       [
        "other",
        0,
-       "1 shield"
+       "1 bouclier"
       ]
      ],
      "erreur": null,
@@ -16991,7 +17380,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ejyjxaltp",
+     "_rowA": "umxj3ek1uxaltp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16999,7 +17388,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejyjxaltp",
+      "k": "umxj3ek1uxaltp",
       "s": "L"
      },
      "height": 70,
@@ -17048,7 +17437,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ejz40wv4p",
+     "_rowA": "umxj3ek2f0wv4p",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17056,7 +17445,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejz40wv4p",
+      "k": "umxj3ek2f0wv4p",
       "s": "R"
      },
      "height": 70,
@@ -17065,11 +17454,11 @@
      "type": "block",
      "width": 150,
      "x": 443,
-     "y": 258
+     "y": 261
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour réaliser un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -17116,6 +17505,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 150,
      "height": 70,
      "name": "",
      "obg": true,
@@ -17126,7 +17516,7 @@
      "x": 317,
      "y": 733
     },
-    "description": "",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17170,7 +17560,7 @@
      "x": 180,
      "y": 683
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets, et gagnez 1 acier.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17202,7 +17592,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 353,
      "_ay": 705,
      "_defH": 70,
      "_defW": 150,
@@ -17217,10 +17607,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 150,
-     "x": 207,
+     "x": 353,
      "y": 705
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire). Placez une tuile Cité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17266,6 +17656,7 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 150,
      "height": 70,
      "name": "",
      "params": "allimages allpreset",
@@ -17274,7 +17665,7 @@
      "x": 339,
      "y": 679
     },
-    "description": "",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17300,7 +17691,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ejzp96r1o",
+     "_rowA": "umxj3ek3096r1o",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17308,7 +17699,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ejzp96r1o",
+      "k": "umxj3ek3096r1o",
       "s": "L"
      },
      "height": 70,
@@ -17357,7 +17748,7 @@
      "_appliedPreset": null,
      "_ar": 2.1463414634146343,
      "_auto": false,
-     "_rowA": "umxj3ek0ajh7fb",
+     "_rowA": "umxj3ek3ljh7fb",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17365,7 +17756,7 @@
      },
      "_top": true,
      "_zone": {
-      "k": "umxj3ek0ajh7fb",
+      "k": "umxj3ek3ljh7fb",
       "s": "R"
      },
      "height": 70,
@@ -17374,10 +17765,12 @@
      "type": "block",
      "width": 150,
      "x": 399,
-     "y": 258
+     "y": 261
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -17421,6 +17814,7 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 150,
      "height": 70,
      "name": "",
      "params": "allimages allpreset",
@@ -17429,7 +17823,7 @@
      "x": 339,
      "y": 679
     },
-    "description": "",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17472,7 +17866,7 @@
      "x": 488,
      "y": 553
     },
-    "description": "",
+    "description": "Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17509,6 +17903,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 150,
      "height": 70,
      "name": "",
      "params": "allimages allpreset",
@@ -17517,7 +17912,7 @@
      "x": 317,
      "y": 679
     },
-    "description": "",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17689,7 +18084,7 @@
      "x": 324,
      "y": 821
     },
-    "description": "",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17716,6 +18111,8 @@
      "_ar": 2.1463414634146343,
      "_ax": 324,
      "_ay": 614,
+     "_defH": 82,
+     "_defW": 176,
      "_sm": {
       "g": "",
       "n": 1,
@@ -17723,15 +18120,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 82,
+     "_sw": 205,
+     "height": 74,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 227,
-     "x": 299,
-     "y": 614
+     "width": 205,
+     "x": 311,
+     "y": 618
     },
-    "description": "",
+    "description": "(Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17782,7 +18180,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ejrjld5qs",
+     "_rowA": "umxj3ejuuld5qs",
      "_top": true,
      "height": 61,
      "name": "",
@@ -17830,7 +18228,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ejs4p8591",
+     "_rowA": "umxj3ejvfp8591",
      "_top": true,
      "height": 61,
      "name": "",
@@ -18071,7 +18469,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ejsbjwezi",
+     "_rowA": "umxj3ejvmjwezi",
      "_top": true,
      "height": 61,
      "name": "",
@@ -18119,7 +18517,7 @@
      "_appliedPreset": null,
      "_ar": 3.8012048192771086,
      "_auto": false,
-     "_rowA": "umxj3ejswlq7la",
+     "_rowA": "umxj3ejw7lq7la",
      "_top": true,
      "height": 61,
      "name": "",
@@ -18530,17 +18928,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1.2,
+     "_auto": false,
+     "_rowA": "umxj3ekjjql8no",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 237,
-     "y": 253
+     "width": 82,
+     "x": 270,
+     "y": 294
     },
     "description": "",
     "effets": [
-     "(Action : Piochez 1 carte.)"
+     "(Action : Dépensez 1 échange pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18548,12 +18950,12 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 2,
+      "gain": 1,
       "keys": [
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 carte",
+      "label": "action : 1 échange → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -18564,7 +18966,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7.6,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18574,17 +18976,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1.2,
+     "_auto": false,
+     "_rowA": "umxj3ekk4jbuqh",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 517,
-     "y": 253
+     "width": 82,
+     "x": 477,
+     "y": 278
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour ne rien faire (cela ne compte pas comme passer).)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18592,10 +18998,12 @@
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": -1,
-      "keys": [],
+      "gain": 0,
+      "keys": [
+       "card_swap"
+      ],
       "kind": "action",
-      "label": "action : 1 M€ → ",
+      "label": "action : 1 M€ → 1 échange",
       "reasoning": "",
       "uses": 4
      },
@@ -18631,7 +19039,7 @@
      "x": 82,
      "y": 733
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18639,7 +19047,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -18674,7 +19082,7 @@
      "x": 180,
      "y": 684
     },
-    "description": "(Gagnez 1 acier. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Gagnez 1 acier. Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18687,7 +19095,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -18722,7 +19130,7 @@
      "x": 387,
      "y": 706
     },
-    "description": "(Placez une tuile Cité. Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour). Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ne faites rien (cela ne compte pas comme passer). Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18735,7 +19143,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ],
       [
        "plants",
@@ -18775,7 +19183,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18783,7 +19191,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -18805,17 +19213,21 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1.2,
+     "_auto": false,
+     "_rowA": "umxj3ekkbzvgfu",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 288,
-     "y": 253
+     "width": 82,
+     "x": 312,
+     "y": 259
     },
     "description": "",
     "effets": [
-     "(Effet : Gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 échange, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18849,39 +19261,45 @@
     "badges": [],
     "calque": {
      "_appliedPreset": null,
-     "height": 80,
+     "_ar": 1.2,
+     "_auto": false,
+     "_rowA": "umxj3ekkwzdplu",
+     "_top": true,
+     "height": 68,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 478,
-     "y": 253
+     "width": 82,
+     "x": 433,
+     "y": 278
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, ne faites rien (cela ne compte pas comme passer).)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
      "erreur": null,
      "moteur": {
       "confident": true,
-      "gain": 0,
-      "keys": [],
+      "gain": 1,
+      "keys": [
+       "card_swap"
+      ],
       "kind": "effect",
-      "label": "effet : ",
+      "label": "effet : 1 échange",
       "reasoning": "",
       "uses": 4
      },
-     "notes": [
-      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
-     ],
+     "notes": [],
      "prerequis": {
       "amount": null,
       "kind": "none",
       "label": "",
       "tag": null
      },
-     "valeur": 0,
+     "valeur": 3.8,
      "zeros": []
     },
     "nbCalques": 13,
@@ -18904,7 +19322,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18912,7 +19330,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -18947,7 +19365,7 @@
      "x": 522,
      "y": 554
     },
-    "description": "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).",
+    "description": "Ne faites rien (cela ne compte pas comme passer).",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18955,7 +19373,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -18990,7 +19408,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18998,7 +19416,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -19028,7 +19446,7 @@
      "x": 605,
      "y": 906
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19041,7 +19459,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -19062,14 +19480,17 @@
    "prerequisMax": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 80,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.2,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 231,
-     "y": 82
+     "width": 60,
+     "x": 280,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -19088,20 +19509,23 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
     "calque": {
-     "_appliedPreset": null,
-     "height": 80,
+     "_appliedPreset": "Prérequis",
+     "_ar": 1.2,
+     "_auto": false,
+     "_inReq": true,
+     "height": 50,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 96,
-     "x": 206,
-     "y": 82
+     "width": 60,
+     "x": 202,
+     "y": 97
     },
     "description": "",
     "effets": [],
@@ -19113,15 +19537,15 @@
      "notes": [],
      "prerequis": {
       "amount": null,
-      "kind": "none",
+      "kind": "other_min",
       "label": "",
       "tag": null
      },
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -19137,7 +19561,7 @@
      "x": 364,
      "y": 822
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19145,7 +19569,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -19177,7 +19601,7 @@
      "x": 364,
      "y": 615
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19185,7 +19609,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,
@@ -19220,7 +19644,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour).)",
+    "description": "(Ne faites rien (cela ne compte pas comme passer).)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19228,7 +19652,7 @@
       [
        "card_swap",
        1,
-       "1 swap_arrows"
+       "1 échange"
       ]
      ],
      "erreur": null,

@@ -46,7 +46,7 @@
        "name": "",
        "params": "allimages allpreset",
        "type": "block",
-       "width": 95,
+       "width": 90,
        "x": 180,
        "y": 92
       },
@@ -70,15 +70,15 @@
        },
        "_tileSrc": "ocean",
        "element": "tiles/ocean",
-       "height": 66,
+       "height": 60,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
-       "width": 57,
+       "width": 52,
        "x": 202,
-       "y": 89
+       "y": 92
       },
       "id": "dragdropdiv16",
       "nom": "Océan"
@@ -393,8 +393,8 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 61,
-       "x": 231,
+       "width": 56,
+       "x": 228,
        "y": 136
       },
       "id": "dragdropdiv17",
@@ -460,7 +460,7 @@
        "name": "",
        "params": "allimages allpreset",
        "type": "block",
-       "width": 95,
+       "width": 90,
        "x": 180,
        "y": 92
       },
@@ -484,15 +484,15 @@
        },
        "_tileSrc": "ocean",
        "element": "tiles/ocean",
-       "height": 66,
+       "height": 60,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
-       "width": 57,
+       "width": 52,
        "x": 202,
-       "y": 89
+       "y": 92
       },
       "id": "dragdropdiv16",
       "nom": "Océan"
@@ -807,8 +807,8 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 61,
-       "x": 231,
+       "width": 56,
+       "x": 228,
        "y": 136
       },
       "id": "dragdropdiv17",
@@ -874,7 +874,7 @@
        "name": "",
        "params": "allimages allpreset",
        "type": "block",
-       "width": 95,
+       "width": 90,
        "x": 180,
        "y": 92
       },
@@ -898,15 +898,15 @@
        },
        "_tileSrc": "ocean",
        "element": "tiles/ocean",
-       "height": 66,
+       "height": 60,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
-       "width": 57,
+       "width": 52,
        "x": 202,
-       "y": 89
+       "y": 92
       },
       "id": "dragdropdiv16",
       "nom": "Océan"
@@ -1221,8 +1221,8 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 61,
-       "x": 231,
+       "width": 56,
+       "x": 228,
        "y": 136
       },
       "id": "dragdropdiv17",
@@ -1288,7 +1288,7 @@
        "name": "",
        "params": "allimages allpreset",
        "type": "block",
-       "width": 95,
+       "width": 90,
        "x": 180,
        "y": 92
       },
@@ -1312,15 +1312,15 @@
        },
        "_tileSrc": "ocean",
        "element": "tiles/ocean",
-       "height": 66,
+       "height": 60,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
-       "width": 57,
+       "width": 52,
        "x": 202,
-       "y": 89
+       "y": 92
       },
       "id": "dragdropdiv16",
       "nom": "Océan"
@@ -1635,8 +1635,8 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 61,
-       "x": 231,
+       "width": 56,
+       "x": 228,
        "y": 136
       },
       "id": "dragdropdiv17",
@@ -1702,7 +1702,7 @@
        "name": "",
        "params": "allimages allpreset",
        "type": "block",
-       "width": 95,
+       "width": 90,
        "x": 180,
        "y": 92
       },
@@ -1726,15 +1726,15 @@
        },
        "_tileSrc": "ocean",
        "element": "tiles/ocean",
-       "height": 66,
+       "height": 60,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages tiles_otherbg allpreset",
        "type": "block",
-       "width": 57,
+       "width": 52,
        "x": 202,
-       "y": 89
+       "y": 92
       },
       "id": "dragdropdiv16",
       "nom": "Océan"
@@ -2049,8 +2049,8 @@
        "style": "normal",
        "type": "text",
        "weight": "normal",
-       "width": 61,
-       "x": 231,
+       "width": 56,
+       "x": 228,
        "y": 136
       },
       "id": "dragdropdiv17",
@@ -2117,7 +2117,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 95,
+      "width": 90,
       "x": 180,
       "y": 92
      },
@@ -2141,15 +2141,15 @@
       },
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 66,
+      "height": 60,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 57,
+      "width": 52,
       "x": 202,
-      "y": 89
+      "y": 92
      },
      "id": "dragdropdiv16",
      "nom": "Océan"
@@ -2464,8 +2464,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 61,
-      "x": 231,
+      "width": 56,
+      "x": 228,
       "y": 136
      },
      "id": "dragdropdiv17",

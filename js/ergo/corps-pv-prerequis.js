@@ -26,6 +26,7 @@ function relayoutAuto() {
     // chacun décalé des 2/3 de sa largeur (correction après les tests de la PR 31).
     if (b && b._ovPrev && a && !a.obg && !b.obg) return -Math.round((Number(a.width) || 92) / 3);
     if (isBarL(a) || isBarL(b)) return GAP_SLASH;
+    if (b && isTriTile(b) && a && cat(a) === "tiles") return -wOf(b);   // audit des textes 16 : la 3ᵉ tuile du triangle va dessous
     if (b && b._sm && b._sm.adj && cat(a) === "tiles" && cat(b) === "tiles") return 0;   // tuiles collées = adjacence (point 61)
     return cat(a) === "tiles" && cat(b) === "tiles" ? GAP_TILES : GAP;
   }
@@ -96,10 +97,11 @@ function relayoutAuto() {
     // Versions d'« Harmoniser » (point 56) : une seule ligne, ou une colonne d'icônes à gauche / à droite.
     if (HMo.single) maxW = 1e9; else if (HMo.col) maxW = Math.min(maxW, Math.max(wOf(L(u[0])) + 4, (z.right - z.left) * HMo.col));
     if (!row || row.w + g + w > maxW) {
-      var ny = row ? row.y + row.h + Math.round(14 * gF) : y;
+      var ny = row ? row.y + row.h + (row.extra || 0) + Math.round(14 * gF) : y;
       row = { ids: [], w: 0, h: 0, y: ny }; rows.push(row); g = 0;
     }
     row.ids = row.ids.concat(u); row.w += g + w; row.h = Math.max(row.h, h);
+    if (u.length === 1 && isTriTile(L(u[0]))) row.extra = Math.max(row.extra || 0, Math.round(h * 0.75));
   });
   rows.forEach(function (rw) {
     var sp = span(rw.y, rw.h), y = rw.y;
@@ -111,6 +113,9 @@ function relayoutAuto() {
       var l = L(id), op = l.obg && l.type === "block" ? Number(l.obgSize) || 6 : 0;
       if (k) x += gapBetween(L(rw.ids[k - 1]), l);
       l.x = x + op + preW(l); l.y = Math.round(y + (rw.h - l.height) / 2);
+      // Audit des textes 16 : trio en triangle : la 3ᵉ tuile se pose sous la jonction des deux premières (hexagones accolés).
+      var ta = k >= 2 ? L(rw.ids[k - 2]) : null, tb = k >= 1 ? L(rw.ids[k - 1]) : null;
+      if (isTriTile(l) && ta && tb && cat(ta) === "tiles" && cat(tb) === "tiles") { l.x = Math.round(tb.x - l.width / 2); l.y = Math.round(ta.y + ta.height * 0.75); }
       l._ax = l.x; l._ay = l.y;
       if (l.type === "production") followBox(l);
       x += wOf(l);
@@ -183,7 +188,8 @@ function fitVP(l) {
   ensureSm(l);
   // Point 29 (13 décembre) : badge un peu plus grand, ressource carrée plus petite (elle touchait le « / »),
   // tuile avec un vrai espace après le « / ». Point 5 : toute ressource.
-  var hf = src(l) === "card" ? 0.42 : cat(l) === "tiles" ? 0.4 : cat(l) === "tags" ? 0.4 : 0.31;
+  var hf = src(l) === "card" ? 0.42 : src(l) === "influence" ? 0.417 :   // audit des icônes P9 : Influence à 93 px dans la pastille PV
+    cat(l) === "tiles" ? 0.4 : cat(l) === "tags" ? 0.4 : 0.31;
   l.height = Math.round(v.height * hf); l.width = smartWidth(l);
   var lay0 = vpLayout(l.width), room = lay0 ? lay0.room : v.width * 0.43;
   if (l.width > room) { l.height = Math.max(12, Math.round(l.height * room / l.width)); l.width = smartWidth(l); }
@@ -260,10 +266,10 @@ function vpSentence() {
   } else if (c === "globalparameters") ph = n > 1 ? "par groupe de " + n + " " + motRes(s)[1] : "par " + motRes(s)[0];
   else if (s === "chairman") ph = "si vous êtes Président";
   else if (c === "parties") ph = (n > 1 ? "par groupe de " + n + " délégués" : "par délégué") + " que vous avez dans le parti " + (PARTY_FR[s] || s);
-  else if (s === "generation") ph = n > 1 ? "par groupe de " + n + " générations jouées" : "par génération jouée";
+  else if (s === "generation") { var gk = Math.max(n, Number(genValue(l)) || 0); ph = gk > 1 ? "par tranche de " + gk + " générations jouées" : "par génération jouée"; }   // audit des textes 3
   else if (CARD_RES[s]) { var f = motRes(s); ph = (n > 1 ? "par groupe de " + n + " " + f[1] : "par " + f[0]) + " sur cette carte"; }
   else { var f2 = motRes(s), own2 = MOTS_EN_PLUS[s] || s === "plus_minus" ? "que vous avez" : own; ph = n > 1 ? "par groupe de " + n + " " + f2[1] + " " + own2 : "par " + f2[0] + " " + own2; }
-  var r = astRule(l); if (r && r.rule && (r.m || "after") === "after") ph += " " + r.rule;
+  var r = astRule(l); if (r && r.rule && (r.m || "after") === "after") ph += (/^(Y COMPRIS|SAUF)\b/i.test(r.rule) ? ", " : " ") + r.rule;   // audit des textes 10
   return vpLead() + ph;
 }
 // Points 43 et 50 (après PR 43) : la phrase suit le signe de la pastille. « − 1 / donnée » =
@@ -485,12 +491,17 @@ function reqDefaultText(box, icons) {
   return isMax ? "max" : "";
 }
 // Hauteur des icônes dans la case (proportions du jeu officiel : un badge 30 px, une tuile ou un paramètre 34 px).
+var DIVERS_REQ = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1, swap_arrows: 1 };
 function reqHF(l) {
   if (l.type === "production") return 0.85;
   var c = cat(l), s = src(l);
   if (c === "VPs") return 1.08;
   if (s === "generation") return 1.0;   // pastille Gen N : toute la hauteur de l'encadré, elle dépasse un peu comme les badges
-  if (c === "tiles" || c === "globalparameters" || c === "parties" || s === "TR") return s === "venus" ? 1.0 : 1.1;
+  // Audit des icônes P7 (20 décembre) : grandes icônes (tuiles, oxygène, température, NT, parti) à 60 px dans un encadré de 60.
+  if (c === "tiles" || c === "globalparameters" || c === "parties" || s === "TR") return 1.0;
+  if (s === "megacredit") return 58 / 60;   // P4 : M€ à 58 px (comme l'acier de prérequis)
+  if (s === "influence") return 1.1;        // P5 : Influence 62 x 66
+  if (DIVERS_REQ[s]) return 50 / 60;        // P6 : croix rouge et autres symboles Divers à 50 px
   return 0.97;
 }
 function arrangeReq() {

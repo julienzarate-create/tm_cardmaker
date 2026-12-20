@@ -78,17 +78,17 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Bureaucrates.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -124,7 +124,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -136,6 +136,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -143,10 +144,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -191,7 +192,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -223,7 +224,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -239,10 +240,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Bureaucrates. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -279,7 +280,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -289,15 +290,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -393,16 +395,18 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Bureaucrates.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -437,7 +441,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -447,15 +451,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -499,7 +504,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Bureaucrates.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -525,7 +530,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -537,15 +542,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -632,15 +638,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Bureaucrates ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -651,7 +657,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Bureaucrates ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -673,13 +679,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Bureaucrates gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -725,7 +731,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -752,6 +758,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -760,15 +768,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Bureaucrates.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -889,17 +898,17 @@
       "k": "umxj3eicezt1nn",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Centristes.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -935,7 +944,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -947,6 +956,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -954,10 +964,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1002,7 +1012,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1034,7 +1044,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -1050,10 +1060,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Centristes. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1090,7 +1100,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -1100,15 +1110,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1204,16 +1215,18 @@
       "k": "umxj3eidkhzkx0",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Centristes.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -1248,7 +1261,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -1258,15 +1271,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1310,7 +1324,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Centristes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1336,7 +1350,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -1348,15 +1362,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1443,15 +1458,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Centristes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1462,7 +1477,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Centristes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -1484,13 +1499,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Centristes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -1536,7 +1551,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1563,6 +1578,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -1571,15 +1588,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Centristes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1700,17 +1718,17 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Émancipateurs.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1746,7 +1764,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -1758,6 +1776,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -1765,10 +1784,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1813,7 +1832,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1845,7 +1864,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -1861,10 +1880,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Émancipateurs. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1901,7 +1920,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -1911,15 +1930,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2015,16 +2035,18 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Émancipateurs.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -2059,7 +2081,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -2069,15 +2091,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2121,7 +2144,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Émancipateurs.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2147,7 +2170,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -2159,15 +2182,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2254,15 +2278,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Émancipateurs ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2273,7 +2297,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Émancipateurs ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -2295,13 +2319,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Émancipateurs gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -2347,7 +2371,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2374,6 +2398,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -2382,15 +2408,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Émancipateurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2511,17 +2538,17 @@
       "k": "umxj3eiou6hy6h",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Verts.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2557,7 +2584,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -2569,6 +2596,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -2576,10 +2604,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2624,7 +2652,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2675,7 +2703,7 @@
      "x": 207,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Verts. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2712,7 +2740,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -2722,15 +2750,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2826,16 +2855,18 @@
       "k": "umxj3eiq09bmcr",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Verts.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -2870,7 +2901,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -2880,15 +2911,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2932,7 +2964,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Verts.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2958,7 +2990,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -2970,15 +3002,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3065,15 +3098,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Verts ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3084,7 +3117,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Verts ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -3106,13 +3139,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Verts gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -3158,7 +3191,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3185,6 +3218,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -3193,15 +3228,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Verts.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3322,17 +3358,17 @@
       "k": "umxj3eiv2tuw8m",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Kelvinistes.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -3368,7 +3404,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -3380,6 +3416,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -3387,10 +3424,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3435,7 +3472,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3467,7 +3504,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -3483,10 +3520,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Kelvinistes. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3523,7 +3560,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -3533,15 +3570,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3637,16 +3675,18 @@
       "k": "umxj3eiw826o8v",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Kelvinistes.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -3681,7 +3721,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -3691,15 +3731,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3743,7 +3784,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Kelvinistes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3769,7 +3810,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -3781,15 +3822,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3876,15 +3918,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Kelvinistes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3895,7 +3937,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Kelvinistes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -3917,13 +3959,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -3969,7 +4011,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -3996,6 +4038,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -4004,15 +4048,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Kelvinistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4133,17 +4178,17 @@
       "k": "umxj3ej1aufjtc",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti Priorité Mars.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4179,7 +4224,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -4191,6 +4236,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -4198,10 +4244,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4246,7 +4292,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4278,7 +4324,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -4294,10 +4340,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti Priorité Mars. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4334,7 +4380,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -4344,15 +4390,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4448,16 +4495,18 @@
       "k": "umxj3ej2gdpgnd",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti Priorité Mars.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -4492,7 +4541,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -4502,15 +4551,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4554,7 +4604,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti Priorité Mars.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4580,7 +4630,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -4592,15 +4642,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4687,15 +4738,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que Priorité Mars ne gouverne pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4706,7 +4757,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que Priorité Mars ne gouverne pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -4728,13 +4779,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que Priorité Mars gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -4780,7 +4831,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4807,6 +4858,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -4815,15 +4868,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Priorité Mars.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -4944,17 +4998,17 @@
       "k": "umxj3ej7ipvbuf",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Populistes.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -4990,7 +5044,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -5002,6 +5056,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -5009,10 +5064,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5057,7 +5112,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5089,7 +5144,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -5105,10 +5160,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Populistes. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5145,7 +5200,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -5155,15 +5210,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5259,16 +5315,18 @@
       "k": "umxj3ej8og6vo2",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Populistes.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -5303,7 +5361,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -5313,15 +5371,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5365,7 +5424,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Populistes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5391,7 +5450,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -5403,15 +5462,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5498,15 +5558,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Populistes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5517,7 +5577,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Populistes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -5539,13 +5599,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Populistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -5591,7 +5651,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5618,6 +5678,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -5626,15 +5688,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Populistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5755,17 +5818,17 @@
       "k": "umxj3ejdq4kld3",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Rouges.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -5801,7 +5864,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -5813,6 +5876,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -5820,10 +5884,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5868,7 +5932,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5900,7 +5964,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -5916,10 +5980,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Rouges. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -5956,7 +6020,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -5966,15 +6030,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6070,16 +6135,18 @@
       "k": "umxj3ejewldgme",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Rouges.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -6114,7 +6181,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -6124,15 +6191,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6176,7 +6244,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Rouges.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6202,7 +6270,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -6214,15 +6282,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6309,15 +6378,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Rouges ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6328,7 +6397,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Rouges ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -6350,13 +6419,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Rouges gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -6402,7 +6471,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6429,6 +6498,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -6437,15 +6508,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Rouges.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6566,17 +6638,17 @@
       "k": "umxj3ejjy9sl7f",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Scientifiques.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -6612,7 +6684,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -6624,6 +6696,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -6631,10 +6704,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6679,7 +6752,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6711,7 +6784,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -6727,10 +6800,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Scientifiques. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6767,7 +6840,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -6777,15 +6850,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6881,16 +6955,18 @@
       "k": "umxj3ejl4a091y",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Scientifiques.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -6925,7 +7001,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -6935,15 +7011,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -6987,7 +7064,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Scientifiques.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7013,7 +7090,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -7025,15 +7102,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7120,15 +7198,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Scientifiques ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7139,7 +7217,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Scientifiques ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -7161,13 +7239,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Scientifiques gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -7213,7 +7291,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7240,6 +7318,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -7248,15 +7328,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Scientifiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7377,17 +7458,17 @@
       "k": "umxj3ejq66xqjn",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti Spome.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -7423,7 +7504,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -7435,6 +7516,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -7442,10 +7524,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7490,7 +7572,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7541,7 +7623,7 @@
      "x": 207,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti Spome. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7578,7 +7660,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -7588,15 +7670,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7692,16 +7775,18 @@
       "k": "umxj3ejrckyoux",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti Spome.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -7736,7 +7821,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -7746,15 +7831,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7798,7 +7884,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti Spome.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7824,7 +7910,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -7836,15 +7922,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7931,15 +8018,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que Spome ne gouverne pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -7950,7 +8037,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que Spome ne gouverne pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -7972,13 +8059,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que Spome gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -8024,7 +8111,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8051,6 +8138,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -8059,15 +8148,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti Spome.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8188,17 +8278,17 @@
       "k": "umxj3ejweza1hl",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti des Transhumanistes.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -8234,7 +8324,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -8246,6 +8336,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -8253,10 +8344,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8301,7 +8392,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8333,7 +8424,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 372,
      "_ay": 699,
      "_defH": 81,
      "_defW": 111,
@@ -8349,10 +8440,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 207,
+     "x": 372,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti des Transhumanistes. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8389,7 +8480,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -8399,15 +8490,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8503,16 +8595,18 @@
       "k": "umxj3ejxkx6a54",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti des Transhumanistes.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -8547,7 +8641,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -8557,15 +8651,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8609,7 +8704,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti des Transhumanistes.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8635,7 +8730,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -8647,15 +8742,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8742,15 +8838,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que les Transhumanistes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8761,7 +8857,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que les Transhumanistes ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -8783,13 +8879,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que les Transhumanistes gouvernent ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -8835,7 +8931,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8862,6 +8958,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -8870,15 +8968,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti des Transhumanistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -8999,17 +9098,17 @@
       "k": "umxj3ek2mb1fqr",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 460,
-     "y": 256
+     "width": 112,
+     "x": 462,
+     "y": 271
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€.)"
+     "(Action : Dépensez 1 M€ pour placer 1 délégué dans le parti de l’Unité.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -9045,7 +9144,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 81,
      "_defW": 111,
@@ -9057,6 +9156,7 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "obg": true,
@@ -9064,10 +9164,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 88,
      "y": 733
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9112,7 +9212,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier.)",
+    "description": "(Gagnez 1 acier. Placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9163,7 +9263,7 @@
      "x": 207,
      "y": 699
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité et 1 délégué dans le parti de l’Unité. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9200,7 +9300,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -9210,15 +9310,16 @@
       "n": 1,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9314,16 +9415,18 @@
       "k": "umxj3ek3sibysq",
       "s": "R"
      },
-     "height": 74,
+     "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 103,
-     "x": 419,
-     "y": 256
+     "width": 112,
+     "x": 418,
+     "y": 271
     },
     "description": "",
-    "effets": [],
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez 1 délégué dans le parti de l’Unité.)"
+    ],
     "equilibrage": {
      "echelle": null,
      "elements": [],
@@ -9358,7 +9461,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 358,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -9368,15 +9471,16 @@
       "n": 3,
       "row": "pos"
      },
+     "_sw": 112,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 112,
-     "x": 358,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 3 délégués dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9420,7 +9524,7 @@
      "x": 507,
      "y": 547
     },
-    "description": "",
+    "description": "Placez 1 délégué dans le parti de l’Unité.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9446,7 +9550,7 @@
      "_appliedPreset": null,
      "_ar": 1.3873873873873874,
      "_auto": true,
-     "_ax": 336,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 81,
      "_defW": 111,
@@ -9458,15 +9562,16 @@
       "pos": false,
       "row": "pos"
      },
+     "_sw": 156,
      "height": 81,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 336,
+     "x": 82,
      "y": 679
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9553,15 +9658,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 280,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti.)",
+    "description": "(Nécessite que l’Unité ne gouverne pas et que vous n’ayez aucun délégué dans ce parti.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9572,7 +9677,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti",
+      "label": "Nécessite que l’Unité ne gouverne pas et que vous n’ayez aucun délégué dans ce parti",
       "tag": null
      },
      "valeur": 0,
@@ -9594,13 +9699,13 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 92,
+     "width": 83,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que l’Unité gouverne ou que vous ayez 2 délégués dans ce parti.)",
     "effets": [],
@@ -9646,7 +9751,7 @@
      "x": 362,
      "y": 820
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -9673,6 +9778,8 @@
      "_ar": 1.3873873873873874,
      "_ax": 346,
      "_ay": 599,
+     "_defH": 95,
+     "_defW": 132,
      "_partySrc": true,
      "_sm": {
       "g": "",
@@ -9681,15 +9788,16 @@
       "pos": false,
       "row": "pos"
      },
-     "height": 95,
+     "_sw": 137,
+     "height": 71,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 183,
-     "x": 321,
-     "y": 599
+     "width": 137,
+     "x": 348,
+     "y": 616
     },
-    "description": "",
+    "description": "(Placez 1 délégué dans le parti de l’Unité.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

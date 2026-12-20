@@ -243,3 +243,12 @@ body #harmo-bar .zoom-sidebar-bar.in-harmo input[type=range] { width: 130px; fle
 
 /* Point 115 (habillage 7) : des cartes glissées sur la bande de série = ajout en bout de série. */
 body #serie-zone.sb-depot #lot-bande, body #serie-zone.sb-depot #serie-bandeau { box-shadow: inset 0 0 0 2px var(--gold, #e8b43c); background: #2a220c; }
+/* Point 125 (habillage 8) : fenêtre « Générer une carte aléatoire » (réglages, puis bouton orange). */
+body .sg-une .sg-l { display: block; margin: 10px 0 4px; font: 600 13px Barlow, sans-serif; }
+body .sg-une .sg-choix { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+body .sg-une .sg-choix .btn { padding: 4px 10px; display: inline-flex; align-items: center; gap: 4px; }
+body .sg-une .sg-choix .btn img { width: 18px; height: 18px; }
+body .sg-une .sg-choix .btn.on { background: var(--gold, #e8b43c); color: #1b1408; border-color: var(--gold, #e8b43c); }
+body .sg-une .sg-choix .btn.propose:not(.on) { box-shadow: 0 0 0 2px var(--gold, #e8b43c); }
+body .sg-une .sg-propose { font-weight: 400; opacity: .8; }
+body .sg-une textarea { width: 100%; box-sizing: border-box; margin-top: 4px; }

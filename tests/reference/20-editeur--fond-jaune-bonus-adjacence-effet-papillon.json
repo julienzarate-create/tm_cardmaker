@@ -532,10 +532,10 @@
       "detail": "non compté",
       "id": "dragdropdiv16",
       "key": "other",
-      "label": "1 effet_papillon",
+      "label": "1 effet papillon",
       "manual": false,
       "mk": null,
-      "nm": "effet_papillon",
+      "nm": "effet papillon",
       "qty": 0,
       "uncounted": true,
       "unit": null,
@@ -558,7 +558,7 @@
     "reqLabel": "aucun",
     "scaling": null,
     "uncounted": [
-     "1 effet_papillon"
+     "1 effet papillon"
     ],
     "unknown": [],
     "uses": 0,
@@ -613,8 +613,8 @@
       {
        "id": "dragdropdiv16",
        "key": "other",
-       "label": "1 effet_papillon",
-       "nm": "effet_papillon",
+       "label": "1 effet papillon",
+       "nm": "effet papillon",
        "qty": 0
       }
      ],

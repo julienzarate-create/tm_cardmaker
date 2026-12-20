@@ -46,7 +46,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 169,
+      "width": 163,
       "x": 180,
       "y": 92
      },
@@ -69,14 +69,14 @@
        "v": 4
       },
       "element": "globalparameters/oxygen",
-      "height": 66,
+      "height": 60,
       "name": "",
       "obg": false,
       "params": "allimages allpreset",
       "type": "block",
-      "width": 66,
+      "width": 60,
       "x": 267,
-      "y": 89
+      "y": 92
      },
      "id": "dragdropdiv13",
      "nom": "Oxygène"
@@ -507,7 +507,7 @@
       "requirement": {
        "amount": 4,
        "kind": "oxygen_min",
-       "label": "Nécessite au moins 4% d’oxygène",
+       "label": "Nécessite un niveau d’oxygène d’au moins 4%",
        "tag": null
       },
       "scaling": null,

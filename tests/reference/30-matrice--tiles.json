@@ -457,15 +457,15 @@
       "k": "umxj3eoz63ak92",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -745,15 +745,15 @@
       "row": "pos"
      },
      "_tileSrc": "any_tile",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -791,15 +791,15 @@
       "row": "pos"
      },
      "_tileSrc": "any_tile",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],
@@ -1394,15 +1394,15 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 309,
-     "y": 257
+     "width": 104,
+     "x": 301,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -1457,15 +1457,15 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -1745,15 +1745,15 @@
       "row": "pos"
      },
      "_tileSrc": "city",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile Cité.)",
     "effets": [],
@@ -1791,15 +1791,15 @@
       "row": "pos"
      },
      "_tileSrc": "city",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 tuiles Cité.)",
     "effets": [],
@@ -2023,15 +2023,15 @@
       "k": "umxj3eor7x5wiq",
       "s": "L"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 271,
-     "y": 257
+     "width": 104,
+     "x": 259,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -2088,15 +2088,15 @@
       "k": "umxj3eorssyo1c",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 463,
-     "y": 257
+     "width": 104,
+     "x": 466,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -2745,15 +2745,15 @@
       "row": "pos"
      },
      "_tileSrc": "city_or_special",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale ou Cité.)",
     "effets": [],
@@ -2791,15 +2791,15 @@
       "row": "pos"
      },
      "_tileSrc": "city_or_special",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 tuiles spéciales ou Cités.)",
     "effets": [],
@@ -3745,15 +3745,15 @@
       "row": "pos"
      },
      "_tileSrc": "colony",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 76,
+     "width": 69,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 colonie.)",
     "effets": [],
@@ -3792,15 +3792,15 @@
       "row": "pos"
      },
      "_tileSrc": "colony",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 160,
+     "width": 145,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 colonies.)",
     "effets": [],
@@ -4724,13 +4724,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_plus1",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
+     "width": 120,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -4768,13 +4768,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_plus1",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 272,
+     "width": 247,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],
@@ -5692,13 +5692,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_tile",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 132,
+     "width": 120,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 colonie.)",
     "effets": [],
@@ -5737,13 +5737,13 @@
       "row": "pos"
      },
      "_tileSrc": "colony_tile",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 272,
+     "width": 247,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 colonies.)",
     "effets": [],
@@ -6399,15 +6399,15 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -6693,15 +6693,15 @@
       "row": "pos"
      },
      "_tileSrc": "empty",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "",
     "effets": [],
@@ -6739,15 +6739,15 @@
       "row": "pos"
      },
      "_tileSrc": "empty",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "",
     "effets": [],
@@ -7342,15 +7342,15 @@
       "k": "umxj3eix0dpgnd",
       "s": "L"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 114,
-     "x": 300,
-     "y": 257
+     "width": 124,
+     "x": 291,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -7405,15 +7405,15 @@
       "k": "umxj3eixll30el",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 114,
-     "x": 413,
-     "y": 257
+     "width": 124,
+     "x": 412,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -7693,15 +7693,15 @@
       "row": "pos"
      },
      "_tileSrc": "greenery",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 68,
+     "width": 62,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile Forêt.)",
     "effets": [],
@@ -7739,15 +7739,15 @@
       "row": "pos"
      },
      "_tileSrc": "greenery",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 144,
+     "width": 131,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 tuiles Forêt.)",
     "effets": [],
@@ -8366,15 +8366,15 @@
       "k": "umxj3eiqetuw8m",
       "s": "L"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 309,
-     "y": 257
+     "width": 104,
+     "x": 301,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -8429,15 +8429,15 @@
       "k": "umxj3eiqzgt4q5",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -8732,15 +8732,15 @@
       "row": "pos"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile Forêt.)",
     "effets": [],
@@ -8778,15 +8778,15 @@
       "row": "pos"
      },
      "_tileSrc": "greenery_no_O2",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 tuiles Forêt.)",
     "effets": [],
@@ -9688,15 +9688,15 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -9734,15 +9734,15 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],
@@ -10611,13 +10611,13 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 66,
+     "width": 60,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -10655,13 +10655,13 @@
       "row": "pos"
      },
      "_tileSrc": "mars_space_group3",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 139,
+     "width": 126,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],
@@ -11573,13 +11573,13 @@
       "row": "pos"
      },
      "_tileSrc": "merchant_fleet",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 67,
+     "width": 61,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -11617,13 +11617,13 @@
       "row": "pos"
      },
      "_tileSrc": "merchant_fleet",
-     "height": 66,
+     "height": 60,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 142,
+     "width": 129,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],
@@ -12212,15 +12212,15 @@
       "k": "umxj3ej38g6vo2",
       "s": "L"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
-     "x": 309,
-     "y": 257
+     "width": 104,
+     "x": 301,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -12275,15 +12275,15 @@
       "k": "umxj3ej3t3iwur",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -12563,15 +12563,15 @@
       "row": "pos"
      },
      "_tileSrc": "ocean",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite au maximum 1 tuile Océan en jeu.)",
     "effets": [],
@@ -12610,15 +12610,15 @@
       "row": "pos"
      },
      "_tileSrc": "ocean",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite 2 tuiles Océan.)",
     "effets": [],
@@ -13276,15 +13276,15 @@
       "k": "umxj3elgsrl6no",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -13564,15 +13564,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -13610,17 +13610,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_bio_fertilizer",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Usine de bio-engrais soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -13631,7 +13631,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Usine de bio-engrais soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -14276,15 +14276,15 @@
       "k": "umxj3ejmhc4c6x",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -14564,15 +14564,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_capital",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -14610,17 +14610,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_capital",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Capitale soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14631,7 +14631,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Capitale soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -15276,15 +15276,15 @@
       "k": "umxj3eln0o1nza",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -15564,15 +15564,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -15610,17 +15610,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_commercial_district",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Quartier commercial soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15631,7 +15631,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Quartier commercial soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -16276,15 +16276,15 @@
       "k": "umxj3en1dtt6kf",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -16564,15 +16564,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_crater",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -16610,17 +16610,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_crater",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Astéroïde métallique soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16631,7 +16631,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Astéroïde métallique soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -17276,15 +17276,15 @@
       "k": "umxj3el4cjh7fb",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -17564,15 +17564,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_deimos_down",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -17610,17 +17610,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_deimos_down",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Destruction de Deimos soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17631,7 +17631,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Destruction de Deimos soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -18276,15 +18276,15 @@
       "k": "umxj3eky4x5e4x",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -18564,15 +18564,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -18610,17 +18610,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_dust_storm",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Tempête soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18631,7 +18631,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Tempête soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -19284,15 +19284,15 @@
       "k": "umxj3elu7zvgfu",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -19576,15 +19576,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -19622,17 +19622,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ecological_zone",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Zone écologique soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19643,7 +19643,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Zone écologique soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -20290,15 +20290,15 @@
       "k": "umxj3ekrwlq7la",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -20578,15 +20578,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_erosion",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -20624,17 +20624,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_erosion",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Érosion soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -20645,7 +20645,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Érosion soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -21290,15 +21290,15 @@
       "k": "umxj3enxu501ay",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -21578,15 +21578,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_floater_office",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -21624,17 +21624,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_floater_office",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Bureau du projet de flotteurs soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -21645,7 +21645,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Bureau du projet de flotteurs soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -22290,15 +22290,15 @@
       "k": "umxj3enlekqlob",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -22578,15 +22578,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_giant_dome",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -22624,17 +22624,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_giant_dome",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Dôme géant soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22645,7 +22645,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Dôme géant soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -23290,15 +23290,15 @@
       "k": "umxj3eo42tcl8z",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -23578,15 +23578,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_great_dam",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -23624,17 +23624,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_great_dam",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Grand barrage soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -23645,7 +23645,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Grand barrage soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -24298,15 +24298,15 @@
       "k": "umxj3em1skpkw3",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -24590,15 +24590,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -24636,17 +24636,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_industrial_center",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Centre industriel soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24657,7 +24657,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Centre industriel soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -25304,15 +25304,15 @@
       "k": "umxj3ek0aozsh2",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -25592,15 +25592,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_invak",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -25638,17 +25638,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_invak",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Cité d’Invak soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25659,7 +25659,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Cité d’Invak soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -26312,15 +26312,15 @@
       "k": "umxj3emn6ts6ju",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -26604,15 +26604,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -26650,17 +26650,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_lava_flows",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Fleuves de lave soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26671,7 +26671,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Fleuves de lave soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -27318,15 +27318,15 @@
       "k": "umxj3enrm8ko4i",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -27606,15 +27606,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mars_wonders",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -27652,17 +27652,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mars_wonders",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Merveilles naturelles de Mars soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27673,7 +27673,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Merveilles naturelles de Mars soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -28326,15 +28326,15 @@
       "k": "umxj3emflvr9ku",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -28618,15 +28618,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -28664,17 +28664,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mining_area",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Carrière soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -28685,7 +28685,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Carrière soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -29340,15 +29340,15 @@
       "k": "umxj3en8k5iy46",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -29632,15 +29632,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -29678,17 +29678,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_mohole_area",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Zone de Mohole soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29699,7 +29699,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Zone de Mohole soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -30354,15 +30354,15 @@
       "k": "umxj3emurvppkb",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -30646,15 +30646,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -30692,17 +30692,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_natural_preserve",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Préservation de la nature soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30713,7 +30713,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Préservation de la nature soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -31360,15 +31360,15 @@
       "k": "umxj3eklod77vt",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -31648,15 +31648,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -31694,17 +31694,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_nuclear_zone",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Zone nucléaire soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -31715,7 +31715,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Zone nucléaire soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -32368,15 +32368,15 @@
       "k": "umxj3ek7hfc1pp",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -32660,15 +32660,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -32706,17 +32706,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_farm",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Ferme océanique soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32727,7 +32727,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Ferme océanique soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -33382,15 +33382,15 @@
       "k": "umxj3ekf2ww8rm",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -33674,15 +33674,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -33720,17 +33720,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_ocean_sanctuary",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Sanctuaire océanique soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33741,7 +33741,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Sanctuaire océanique soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -34396,15 +34396,15 @@
       "k": "umxj3ejtoibysq",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -34688,15 +34688,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -34734,17 +34734,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_oceanic_city",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Cité océanique soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34755,7 +34755,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Cité océanique soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -35402,15 +35402,15 @@
       "k": "umxj3enf6vg8yu",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -35690,15 +35690,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -35736,17 +35736,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_restricted_area",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Zone interdite soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -35757,7 +35757,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Zone interdite soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -36402,15 +36402,15 @@
       "k": "umxj3em8e98aqf",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -36690,15 +36690,15 @@
       "row": "pos"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -36736,17 +36736,17 @@
       "row": "pos"
      },
      "_tileSrc": "sp_solar_farm",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Ferme solaire soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -36757,7 +36757,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Ferme solaire soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -37402,15 +37402,15 @@
       "k": "umxj3eja1syth1",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -37690,15 +37690,15 @@
       "row": "pos"
      },
      "_tileSrc": "special",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -37736,15 +37736,15 @@
       "row": "pos"
      },
      "_tileSrc": "special",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],
@@ -38402,15 +38402,15 @@
       "k": "umxj3elakb47sk",
       "s": "R"
      },
-     "height": 111,
+     "height": 120,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 96,
+     "width": 104,
      "x": 422,
-     "y": 257
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -38690,15 +38690,15 @@
       "row": "pos"
      },
      "_tileSrc": "special_antenna",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 57,
+     "width": 52,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -38736,17 +38736,17 @@
       "row": "pos"
      },
      "_tileSrc": "special_antenna",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
-     "width": 122,
+     "width": 111,
      "x": 202,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
+    "description": "(Nécessite que la tuile Antenne soit en jeu.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38757,7 +38757,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 de ces tuiles",
+      "label": "Nécessite que la tuile Antenne soit en jeu",
       "tag": null
      },
      "valeur": 0,
@@ -39690,15 +39690,15 @@
       "row": "pos"
      },
      "_tileSrc": "trade",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 76,
+     "width": 69,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
     "effets": [],
@@ -39736,15 +39736,15 @@
       "row": "pos"
      },
      "_tileSrc": "trade",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tiles_colony_otherbg allpreset",
      "type": "block",
-     "width": 160,
+     "width": 146,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite que vous possédiez 2 de ces tuiles.)",
     "effets": [],

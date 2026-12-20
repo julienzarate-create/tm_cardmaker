@@ -6,7 +6,7 @@
    "VPs/3"
   ],
   "negatif": {
-   "description": "(Vous perdez 1 PV par donnée sur cette carte.)",
+   "description": "(Vous perdez 1 PV par ressource donnée sur cette carte.)",
    "equilibrage": {
     "calcul": {
      "adjusted": 0,
@@ -78,7 +78,7 @@
    ]
   },
   "signeRetire": {
-   "description": "(1 PV par donnée sur cette carte.)",
+   "description": "(1 PV par ressource donnée sur cette carte.)",
    "pv": [
     "VPs/blank",
     "resources/data",

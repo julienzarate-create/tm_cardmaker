@@ -141,6 +141,12 @@
   (function () { var s = 99; function a() { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }
     for (var i = 0; i < 420; i++) etoiles.push({ x: a(), y: a(), r: a() < 0.08 ? 1.4 + a() : 0.4 + a() * 0.9, b: 0.35 + a() * 0.65, sc: a() < 0.22, ph: a() * 6.28, v: 0.6 + a() * 2.2, teinte: a() < 0.15 ? '#ffd9b0' : a() < 0.3 ? '#cfe0ff' : '#ffffff' }); })();
   var vitesse = 0;   // 0 = ciel calme ; > 0 = voyage (traînées)
+  // Point 126 (habillage 8) : pendant l'arrivée, les étoiles AVANCENT vers nous : chacune part du centre (point de fuite) et
+  // file vers sa place dans le ciel ; sa traînée est derrière elle, côté centre (tête vers le bord). Au freinage, les traînées
+  // raccourcissent dans le même sens et chaque étoile s'arrête pile à sa place du ciel calme (aucun saut).
+  // warpR = distance qui reste à parcourir (0 à l'arrêt) ; warpV = vitesse du moment ; voile = fondu d'entrée (0 = noir).
+  var warpR = null, warpV = 0, voile = 1;
+  etoiles.forEach(function (e, i) { e.zmax = 0.55 + ((i * 7919) % 1000) / 1000 * 1.6; });
   function dessinerEtoiles(t) {
     var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cvE.width !== Math.round(W * dpr) || cvE.height !== Math.round(H * dpr)) { cvE.width = Math.round(W * dpr); cvE.height = Math.round(H * dpr); }
@@ -149,7 +155,16 @@
     etoiles.forEach(function (e) {
       var a = e.b * (e.sc && !calme ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t / 1000 * e.v + e.ph)) : 1);
       var x = e.x * W, y = e.y * H;
-      g.globalAlpha = Math.min(1, a);
+      g.globalAlpha = Math.min(1, a) * voile;
+      if (warpR !== null) {
+        // z = 1 : l'étoile est à sa place ; z grand : près du centre. Quand elle a fini son trajet, elle repart du centre.
+        // Pendant la pleine vitesse, le champ d'étoiles déborde de l'écran (pas de « cadre » visible) ; à l'arrêt, facteur 1.
+        var ev = 1 + 1.2 * Math.min(1, warpR / WARP_K), z = 1 + (warpR % e.zmax), dz = Math.max(0.004, warpV * 0.5), x0 = (x - cx) * ev, y0 = (y - cy) * ev;
+        var hx = cx + x0 / z, hy = cy + y0 / z, qx = cx + x0 / (z + dz), qy = cy + y0 / (z + dz);
+        g.strokeStyle = e.teinte; g.lineWidth = e.r * (0.7 + 0.6 / z); g.lineCap = 'round';
+        g.beginPath(); g.moveTo(qx, qy); g.lineTo(hx, hy); g.stroke();
+        return;
+      }
       if (vitesse > 0.02) {
         var dx = x - cx, dy = y - cy, k = vitesse * 0.9;
         g.strokeStyle = e.teinte; g.lineWidth = e.r; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * k, y + dy * k); g.stroke();
@@ -256,13 +271,19 @@
       el.style.opacity = alpha.toFixed(3);
     });
   }
+  // Distance encore à parcourir par les étoiles à l'instant dt (intégrale de la vitesse jusqu'à l'arrêt), en « profondeur ».
+  var WARP_K = 3.2;
+  function resteWarp(dt) {
+    var r = dt < T_WARP ? (T_WARP - dt) / 1000 : 0, pf = Math.min(1, Math.max(0, (dt - T_WARP) / T_FREIN));
+    return WARP_K * (r + (T_FREIN / 1000) * Math.pow(1 - pf, 2.7) / 2.7);
+  }
   function libererAstres() {
     ASTRES.forEach(function (A) { var el = A.el(); if (el) { el.style.transform = ''; el.style.opacity = ''; } });
   }
   function finir() {
     if (fini) return; fini = true;
     clearTimeout(minuteur);
-    vitesse = 0;
+    vitesse = 0; warpR = null; voile = 1;
     libererAstres();
     ecran.classList.remove('ac-intro');
     document.removeEventListener('click', clic, true);
@@ -284,13 +305,17 @@
     ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (tMenu + 0.12 + 0.035 * k++).toFixed(3) + 's'); });
     poserAstres(RESTE0, 0);
     ecran.classList.add('ac-intro');
+    // Point 126 : première image NOIRE, puis les traînées apparaissent en fondu très court, déjà en mouvement.
+    voile = 0; warpR = resteWarp(0); warpV = 1;
     var t0 = performance.now(), tA = T_WARP + T_FREIN - 120;
     (function pas(t) {
       if (fini) return;
       var dt = t - t0;
-      // Étoiles : pleine vitesse, puis freinage jusqu'à l'arrêt complet.
+      voile = Math.min(1, dt / 180);
+      // Étoiles : pleine vitesse, puis freinage jusqu'à l'arrêt complet (elles avancent vers nous du début à la fin).
       if (dt < T_WARP) vitesse = 1.6;
       else { var pf = Math.min(1, (dt - T_WARP) / T_FREIN); vitesse = 1.6 * Math.pow(1 - pf, 1.7); }
+      warpV = vitesse / 1.6; warpR = dt < T_WARP + T_FREIN ? resteWarp(dt) : null;
       // Astres : seulement à la fin du freinage, depuis le point de fuite.
       if (dt < tA) poserAstres(RESTE0, 0);
       else {
@@ -298,7 +323,7 @@
         poserAstres(reste, Math.min(1, pa * 5));
       }
       if (dt < tA + T_ASTRES) requestAnimationFrame(pas);
-      else { vitesse = 0; libererAstres(); }
+      else { vitesse = 0; warpR = null; libererAstres(); }
     })(t0);
     document.addEventListener('pointerdown', clic, true);
     document.addEventListener('click', clic, true);

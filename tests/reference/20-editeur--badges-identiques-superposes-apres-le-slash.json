@@ -116,10 +116,10 @@
    },
    {
     "calque": {
-     "_autoFull": "(Gagnez 1 M€ par groupe de 3 badges Science en votre possession et 1 plante.)",
-     "_autoText": "(Gagnez 1 M€ par groupe de 3 badges Science en votre possession et 1 plante.)",
+     "_autoFull": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
+     "_autoText": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
      "color": "#000000",
-     "data": "(Gagnez 1 M€ par groupe de 3 badges Science en votre possession et 1 plante.)",
+     "data": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -392,7 +392,7 @@
      },
      {
       "detail": "1 M€ × 3 badges Science",
-      "label": "1 M€ par groupe de 3 badges Science en votre possession",
+      "label": "1 M€ pour chaque groupe de 3 badges Science en votre possession",
       "scaling": true,
       "v": 3,
       "vp": false
@@ -417,7 +417,7 @@
       "dragdropdiv12",
       "dragdropdiv13"
      ],
-     "label": "1 M€ par groupe de 3 badges Science en votre possession",
+     "label": "1 M€ pour chaque groupe de 3 badges Science en votre possession",
      "perUnit": 1,
      "unit": "badges Science",
      "vp": false,
@@ -466,7 +466,7 @@
        "dragdropdiv12",
        "dragdropdiv13"
       ],
-      "label": "1 M€ par groupe de 3 badges Science en votre possession",
+      "label": "1 M€ pour chaque groupe de 3 badges Science en votre possession",
       "perUnit": 1,
       "unit": "badges Science",
       "vp": false,
@@ -481,7 +481,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "10",
-   "description": "(Gagnez 1 M€ par groupe de 3 badges Science en votre possession et 1 plante.)",
+   "description": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
    "effects": [],
    "flavor": "",
    "flavorId": "dragdropdiv8",

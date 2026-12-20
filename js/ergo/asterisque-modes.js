@@ -61,6 +61,48 @@ var AST_RULES = {
   other: []
 };
 var AST_VP_CAPITALE = "ADJACENTE À CETTE TUILE CITÉ";
+// Audit des textes 16 (20 décembre) : tuile collée à sa voisine (adjacente) : elle porte d'office une astérisque, et la phrase
+// dit « ADJACENTES L’UNE À L’AUTRE » / « CHACUNE ADJACENTE À LA PRÉCÉDENTE » ; le trio en triangle : « CHACUNE ADJACENTE AUX 2 AUTRES ».
+var AST_ADJ = "ADJACENTE À LA TUILE DE GAUCHE", AST_ADJ_TRI = "CHACUNE ADJACENTE AUX 2 AUTRES";
+["city", "greenery", "ocean", "tile"].forEach(function (k) {
+  AST_RULES[k] = AST_RULES[k].concat([{ t: AST_ADJ, m: "adj", label: "Collée à la tuile de gauche (adjacente)" },
+    { t: AST_ADJ_TRI, m: "adj", label: "Placez 3 tuiles, chacune adjacente aux 2 autres (triangle)" }]);
+});
+function isAdjRule(r) { return !!(r && r.m === "adj"); }
+// Tuile du corps de carte (hors rangées d'action / d'effet, boîtes, prérequis, pastille PV).
+function tuileDuCorps(l) { return !!(l && l.type === "block" && cat(l) === "tiles" && !l._inReq && !l._inVP && !boxOf(l) && !(typeof topRowOf === "function" && topRowOf(l))); }
+function isTriTile(l) { var r = l && l._sm && l._sm.adj === true ? astRule(l) : null; return !!(r && r.rule === AST_ADJ_TRI && tuileDuCorps(l)); }
+// Bouton ⬡⬡ : l'astérisque « collée » suit l'état de la tuile (posée quand elle est collée, retirée sinon).
+function syncAdjAst(l) {
+  if (!tuileDuCorps(l) || !vertical()) return;
+  var on = !!(l._sm && l._sm.adj === true), a = astsOf(l)[0];
+  if (on && !a) addAstWithRule(l, AST_ADJ, "adj");
+  else if (!on && a && a._ast && isAdjRule(a._ast)) removeLayer(idOf(a));
+}
+// Trio en triangle (aimant) : une tuile lâchée sous deux tuiles collées s'accole aux deux (règle « CHACUNE ADJACENTE AUX 2 AUTRES »).
+E.triSnap = function (id) {
+  var l = L(id); if (!tuileDuCorps(l) || !vertical() || magnetOff() || isTriTile(l)) return false;
+  var r = rectOf(l), cx = r.x + r.w / 2, cy = r.y + r.h / 2, best = null;
+  ids().map(L).forEach(function (b) {
+    if (!b || b === l || !tuileDuCorps(b) || !(b._sm && b._sm.adj === true) || isTriTile(b)) return;
+    ids().map(L).forEach(function (a) {
+      if (!a || a === l || a === b || !tuileDuCorps(a) || Math.abs(a.x + a.width - b.x) > 12 || Math.abs(a.y - b.y) > 12) return;
+      var tx = b.x, ty = a.y + a.height / 2 + a.height * 0.75, d = Math.hypot(cx - tx, cy - ty);
+      if (d < l.height * 0.6 && (!best || d < best.d)) best = { a: a, b: b, d: d };
+    });
+  });
+  if (!best) return false;
+  ensureSm(l); l._sm.adj = true;
+  astsOf(l).forEach(function (a0) { removeLayer(idOf(a0)); });
+  addAstWithRule(l, AST_ADJ_TRI, "adj");
+  // Ordre de la rangée : la tuile vient juste après la seconde tuile collée.
+  var autos = ids().filter(function (k) { return stillAuto(L(k)); }).map(L);
+  autos.forEach(function (o, i) { if (o._ord === undefined) o._ord = 1000 + i; });
+  l._ord = (best.b._ord !== undefined ? best.b._ord : 1000) + 0.5;
+  l._auto = true; l._ax = l.x; l._ay = l.y;
+  relayoutAuto(); followAsterisks();
+  return true;
+};
 // Une tuile Capitale est posée sur la carte (hors prérequis).
 function capitaleSurCarte() { return ids().map(L).some(function (l) { return l && l.type === "block" && cat(l) === "tiles" && src(l) === "sp_capital" && !l._inReq; }); }
 function astKind(t) {
@@ -94,7 +136,8 @@ function astTarget(a) {
 function astsOf(t) { if (!t || !t._uid) return []; return ids().map(L).filter(function (l) { return isAst(l) && l._ast && l._ast.t === t._uid; }); }
 function astRule(t) { var a = astsOf(t)[0]; return a && a._ast.rule ? a._ast : null; }
 // Largeur occupée par l'astérisque d'une icône (pour que la rangée lui garde sa place).
-function astW(t) { return astsOf(t)[0] && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
+// Audit des textes 16 : l'astérisque d'une tuile collée se loge dans le coin vide de l'hexagone voisin (aucune place réservée).
+function astW(t) { var a = astsOf(t)[0]; if (a && a._ast && a._ast.m === "adj" && cat(t) === "tiles") return 0; return a && cat(t) !== "VPs" ? AST_GAP + AST_GLYPH_PX + 6 : 0; }
 function isIcon(l) { return !!(l && !isAst(l) && (l.type === "production" || canSmart(l))); }
 function nearestIcon(x, y, exceptId) {
   var best = null;
@@ -205,7 +248,10 @@ function syncAstIcon(a, oldRule) {
     else if (rule !== AST_CARD_OPP && oldRule === AST_CARD_OPP && t.obg) t.obg = false;
   }
   t._astRule = rule;
+  // Audit des textes 16 : règle « collée » choisie dans le menu : la tuile se colle (et le triangle se range).
+  if (c === "tiles" && a._ast && isAdjRule(a._ast)) { ensureSm(t); t._sm.adj = true; }
   if (typeof reflow === "function") reflow(t);
+  if (c === "tiles" && (isAdjRule(a._ast) || oldRule === AST_ADJ_TRI) && typeof relayoutAuto === "function") relayoutAuto();
 }
 // Astérisque supprimée : l'icône reprend sa forme normale.
 function astRemoved(t, rule) {
@@ -261,6 +307,7 @@ function autoAsteriskFor(id) {
 function applyAst(l, c) {
   var r = astRule(l); if (!r || !c) return c;
   var t = r.rule, m = r.m || "after";
+  if (m === "adj") return c;   // tuiles collées : la phrase du groupe est écrite à part (audit des textes 16)
   // La phrase dit déjà la même chose (Cité dans l'espace, cartes des adversaires…) : pas de doublon.
   var key = t.toUpperCase().split(" ").slice(0, 4).join(" ");
   if (c.imp && c.imp.toUpperCase().indexOf(key) >= 0) return c;
@@ -272,7 +319,9 @@ function applyAst(l, c) {
   }
   if (m === "sentence") return { imp: c.imp + ". " + t, inf: c.inf + ", " + t };
   if (m === "comma") return { imp: c.imp + ", " + t, inf: c.inf + ", " + t };
-  return { imp: c.imp + " " + t, inf: c.inf + " " + t };
+  // Audit des textes 10 (20 décembre) : virgule devant « Y COMPRIS … » / « SAUF CELUI-CI » (officiel).
+  var sep = /^(Y COMPRIS|SAUF)\b/i.test(t) ? ", " : " ";
+  return { imp: c.imp + sep + t, inf: c.inf + sep + t };
 }
 // Menu de l'astérisque sélectionnée : sous l'astérisque, comme la pastille ◀ n ▶.
 function astMenuEl() {
@@ -364,6 +413,7 @@ function hasPlus(l) { return !!(l && ((l._sm && l._sm.pos) || (l.type === "produ
 // les rangées du haut, et toutes les tuiles d'une carte ont la même taille (plafond _tileStd posé par « Harmoniser »).
 var TILE_STD = 142 / 92;
 function tileOfficialF(l) { var o = typeof officialSize0 === "function" ? officialSize0(l) : null; return o ? o.h / 142 : 1; }
+function grandeIconeHaut(l) { return !!(l && l.type === "block" && !l._man && (cat(l) === "tiles" || (cat(l) === "globalparameters" && src(l) !== "venus"))); }
 function topTileH(l, H) {
   var b = aLayers.dragdropdiv0, std = H * TILE_STD;
   if (b && b._tileStd) std = Math.min(std, b._tileStd);
@@ -379,6 +429,10 @@ E.layoutTopRows = function () {
   // droite sur deux lignes), puis icônes ET texte réduits ensemble, même coefficient (comme la zone du bas, point 305).
   var prop = typeof imgReglee === "function" && imgReglee();
   if (prop) STEPS = [[1, 27, 4]].concat(PROP_F.map(function (f) { return [f, Math.round(27 * f * 10) / 10, Math.round(4 * f * 10) / 10]; }));
+  // Audit des tailles P10 et P11 (20 décembre) : une grande icône (tuile, oxygène, température) garde sa taille (120) et ne fait
+  // pas rétrécir ses voisines : le texte d'action / d'effet se resserre d'abord (interligne, puis taille jusqu'à 22).
+  else if (rows.some(function (rw) { return rw.left.concat(rw.right).some(grandeIconeHaut); }) && !MV.big)
+    STEPS = [[1, 27, 4], [1, 27, 2], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0]].concat(TOP_STEPS.slice(1));
   // Points 40 et 55 (après PR 43) : toutes les versions gardent les icônes à leur taille NATIVE (100 %, flèche comprise) ;
   // seul le manque de place les fait rapetisser.
   var modeF = 1;
