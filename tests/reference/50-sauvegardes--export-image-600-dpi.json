@@ -7,10 +7,10 @@
    826
   ],
   "coupe": {
-   "cadreBas": 38,
-   "cadreDroite": 39,
-   "cadreGauche": 39,
-   "cadreHaut": 38
+   "cadreBas": 124,
+   "cadreDroite": 99,
+   "cadreGauche": 99,
+   "cadreHaut": 124
   },
   "dpi": 600,
   "ecran": [
