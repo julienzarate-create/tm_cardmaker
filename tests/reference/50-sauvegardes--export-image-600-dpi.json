@@ -7,10 +7,10 @@
    826
   ],
   "coupe": {
-   "cadreBas": 124,
-   "cadreDroite": 99,
-   "cadreGauche": 99,
-   "cadreHaut": 124
+   "cadreBas": 118,
+   "cadreDroite": 97,
+   "cadreGauche": 93,
+   "cadreHaut": 118
   },
   "dpi": 600,
   "ecran": [
@@ -22,6 +22,26 @@
    2220
   ],
   "pixelsTresDifferents": "moins de 1 %",
+  "plusExterieur": {
+   "badgeSeul": {
+    "bas": 118,
+    "droite": 95,
+    "gauche": 76,
+    "haut": 99
+   },
+   "preludeEpique": {
+    "bas": 77,
+    "droite": 106,
+    "gauche": 106,
+    "haut": 100
+   },
+   "verteIcones": {
+    "bas": 117,
+    "droite": 97,
+    "gauche": 75,
+    "haut": 100
+   }
+  },
   "preludeHorizontale": [
    2220,
    1632

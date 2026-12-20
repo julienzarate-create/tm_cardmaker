@@ -332,6 +332,19 @@ S.push({ nom: 'serie-import-de-cartes-raw-et-bande', noeud: async page => {
 S.push({ nom: 'export-image-600-dpi', noeud: async page => {
   await preparer(page);
   return page.evaluate(async () => {
+    // Habillage 10 : point le plus extérieur d'une image exportée (pixels non blancs), en px depuis la ligne de coupe.
+    const bords = async bl => {
+      const im = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, im.width, im.height).data;
+      let g = im.width, h = im.height, dr = 0, ba = 0;
+      for (let y = 0; y < im.height; y++) for (let i = 0; i < im.width; i++) { const k = (y * im.width + i) * 4; if (d[k] + d[k + 1] + d[k + 2] < 690) { if (i < g) g = i; if (i > dr) dr = i; if (y < h) h = y; if (y > ba) ba = y; } }
+      return { gauche: g - 72, haut: h - 72, droite: im.width - 73 - dr, bas: im.height - 73 - ba };
+    };
+    // Carte verte avec 3 icônes d'extension : le badge du coût reste le point le plus à gauche, sur la ligne rose (76 px).
+    await T.demarrer('green_normal'); T.clic('icons_extensions/16_colony'); T.clic('icons_extensions/5_Venus'); T.clic('icons_extensions/20_turmoil'); T.deselectionner(); drawProject();
+    const verteIcones = await bords(TMExport.imageBlob());
+    const badgeSeul = await (async () => { await T.demarrer('red_normal'); return bords(TMExport.imageBlob()); })();
+    const preludeEpique = await (async () => { await T.demarrer('prelude'); T.clic('icons_extensions/21_epic'); T.deselectionner(); drawProject(); return bords(TMExport.imageBlob()); })();
     await T.demarrer('green_normal', { vp: true }); T.clic('resources/plant'); TMErgo.applyTitle('Haute résolution'); T.deselectionner(); drawProject();
     const ecran = [cmcanvas.width, cmcanvas.height];
     const b = await TMExport.imageBlob().arrayBuffer(), o = new Uint8Array(b), dv = new DataView(b);
@@ -340,13 +353,13 @@ S.push({ nom: 'export-image-600-dpi', noeud: async page => {
     // L'image HD ramenée à la taille de l'écran (en retirant le placement du gabarit) ressemble à l'image de l'écran.
     const cd = TMExport.cadre(), im = await createImageBitmap(new Blob([b])), c = document.createElement('canvas'); c.width = ecran[0]; c.height = ecran[1];
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, ecran[0], ecran[1]); x.drawImage(im, -cd.ox / cd.k, -cd.oy / cd.k, larg / cd.k, haut / cd.k);
-    // Le cadre vert de la carte s'arrête à 1,6 mm (38 px) de la ligne de coupe ; la zone de coupe fait 1488 × 2076 px.
+    // Habillage 10 : cadre vert à ~3,9 mm (93 px) de la coupe, badge du coût sur la ligne rose ; zone de coupe 1488 × 2076 px.
     const coupe = { cadreGauche: Math.round(cd.ox + 68.9 * cd.k - 72), cadreHaut: Math.round(cd.oy + 75.3 * cd.k - 72), cadreDroite: Math.round(72 + 1488 - cd.ox - 761.5 * cd.k), cadreBas: Math.round(72 + 2076 - cd.oy - 1057.5 * cd.k) };
     const a = x.getImageData(0, 0, ecran[0], ecran[1]).data;
     window.TM_CLEAN = true; drawProject(); const e = cmcanvas.getContext('2d').getImageData(0, 0, ecran[0], ecran[1]).data; window.TM_CLEAN = false; drawProject();
     let tres = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - e[i]) + Math.abs(a[i + 1] - e[i + 1]) + Math.abs(a[i + 2] - e[i + 2]) > 90) tres++;
     const hz = await (async () => { await T.demarrer('prelude'); const b2 = await TMExport.imageBlob().arrayBuffer(), d2 = new DataView(b2); return [d2.getUint32(16), d2.getUint32(20)]; })();
-    return { ecran, image: [larg, haut], coupe, blocApresEntete: bloc, dpi, pixelsTresDifferents: tres < 0.01 * a.length / 4 ? 'moins de 1 %' : tres, preludeHorizontale: hz, canevasRemisATailleEcran: [cmcanvas.width, cmcanvas.height] };
+    return { ecran, image: [larg, haut], coupe, blocApresEntete: bloc, dpi, pixelsTresDifferents: tres < 0.01 * a.length / 4 ? 'moins de 1 %' : tres, preludeHorizontale: hz, plusExterieur: { verteIcones, badgeSeul, preludeEpique }, canevasRemisATailleEcran: [cmcanvas.width, cmcanvas.height] };
   });
 } });
 
