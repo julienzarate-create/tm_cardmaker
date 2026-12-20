@@ -6,19 +6,25 @@
    1126,
    826
   ],
+  "coupe": {
+   "cadreBas": 38,
+   "cadreDroite": 39,
+   "cadreGauche": 39,
+   "cadreHaut": 38
+  },
   "dpi": 600,
   "ecran": [
    826,
    1126
   ],
   "image": [
-   1525,
-   2079
+   1632,
+   2220
   ],
   "pixelsTresDifferents": "moins de 1 %",
   "preludeHorizontale": [
-   2079,
-   1525
+   2220,
+   1632
   ]
  }
 }

@@ -327,7 +327,8 @@ S.push({ nom: 'serie-import-de-cartes-raw-et-bande', noeud: async page => {
   return o;
 } });
 
-// Point 155 : « Export image » = la même carte en 600 DPI (2079 px de haut), résolution écrite dans le PNG.
+// Point 155 : « Export image » = la même carte en 600 DPI, résolution écrite dans le PNG.
+// Point 157 (habillage 10) : au gabarit Make Playing Cards (1632 × 2220 px, ligne de coupe à 72 px des bords).
 S.push({ nom: 'export-image-600-dpi', noeud: async page => {
   await preparer(page);
   return page.evaluate(async () => {
@@ -336,14 +337,16 @@ S.push({ nom: 'export-image-600-dpi', noeud: async page => {
     const b = await TMExport.imageBlob().arrayBuffer(), o = new Uint8Array(b), dv = new DataView(b);
     const larg = dv.getUint32(16), haut = dv.getUint32(20), bloc = String.fromCharCode(o[37], o[38], o[39], o[40]);
     const ppm = dv.getUint32(41), dpi = Math.round(ppm * 0.0254);
-    // L'image HD réduite à la taille de l'écran ressemble à l'image de l'écran (même dessin, mêmes cotes).
-    const im = await createImageBitmap(new Blob([b])), c = document.createElement('canvas'); c.width = ecran[0]; c.height = ecran[1];
-    const x = c.getContext('2d'); x.drawImage(im, 0, 0, ecran[0], ecran[1]);
+    // L'image HD ramenée à la taille de l'écran (en retirant le placement du gabarit) ressemble à l'image de l'écran.
+    const cd = TMExport.cadre(), im = await createImageBitmap(new Blob([b])), c = document.createElement('canvas'); c.width = ecran[0]; c.height = ecran[1];
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, ecran[0], ecran[1]); x.drawImage(im, -cd.ox / cd.k, -cd.oy / cd.k, larg / cd.k, haut / cd.k);
+    // Le cadre vert de la carte s'arrête à 1,6 mm (38 px) de la ligne de coupe ; la zone de coupe fait 1488 × 2076 px.
+    const coupe = { cadreGauche: Math.round(cd.ox + 68.9 * cd.k - 72), cadreHaut: Math.round(cd.oy + 75.3 * cd.k - 72), cadreDroite: Math.round(72 + 1488 - cd.ox - 761.5 * cd.k), cadreBas: Math.round(72 + 2076 - cd.oy - 1057.5 * cd.k) };
     const a = x.getImageData(0, 0, ecran[0], ecran[1]).data;
     window.TM_CLEAN = true; drawProject(); const e = cmcanvas.getContext('2d').getImageData(0, 0, ecran[0], ecran[1]).data; window.TM_CLEAN = false; drawProject();
     let tres = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - e[i]) + Math.abs(a[i + 1] - e[i + 1]) + Math.abs(a[i + 2] - e[i + 2]) > 90) tres++;
     const hz = await (async () => { await T.demarrer('prelude'); const b2 = await TMExport.imageBlob().arrayBuffer(), d2 = new DataView(b2); return [d2.getUint32(16), d2.getUint32(20)]; })();
-    return { ecran, image: [larg, haut], blocApresEntete: bloc, dpi, pixelsTresDifferents: tres < 0.01 * a.length / 4 ? 'moins de 1 %' : tres, preludeHorizontale: hz, canevasRemisATailleEcran: [cmcanvas.width, cmcanvas.height] };
+    return { ecran, image: [larg, haut], coupe, blocApresEntete: bloc, dpi, pixelsTresDifferents: tres < 0.01 * a.length / 4 ? 'moins de 1 %' : tres, preludeHorizontale: hz, canevasRemisATailleEcran: [cmcanvas.width, cmcanvas.height] };
   });
 } });
 

@@ -73,11 +73,23 @@
   function vignette(src, r) { var c = toile(G, G); c.getContext('2d').imageSmoothingQuality = 'high'; c.getContext('2d').drawImage(src, r.x, r.y, r.w, r.h, 0, 0, G, G); return px(c); }
 
   // ---------- Lecture ----------
+  // Point 157 : même proportion que l'export au gabarit Make Playing Cards (1632 × 2220, ou couché).
+  function enGabarit(img, g, hz) { var r = hz ? img.height / img.width : img.width / img.height; return Math.abs(r - g.court / g.long) < 0.0006; }
   function lire(img, nom) {
     var hz = img.width > img.height, B = hz ? HZ : V;
-    var carte = toile(B.w, B.h), cx = carte.getContext('2d');
-    cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, B.w, B.h); cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, B.w, B.h);
-    var D = px(carte);
+    // Point 157 : image au gabarit Make Playing Cards (export du site depuis le 20 décembre) : on retire le placement,
+    // qui dépend un peu de la famille du modèle (cadre vert, bleu, rouge, prélude, corporation).
+    var g = window.TMExport && TMExport.gabarit, gab = !!(g && enGabarit(img, g, hz)), cartes = {};
+    function carteDe(fam) {
+      var k = gab ? fam : '';
+      if (cartes[k]) return cartes[k];
+      var carte = toile(B.w, B.h), cx = carte.getContext('2d');
+      cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, B.w, B.h); cx.imageSmoothingQuality = 'high';
+      if (gab) { var cd = TMExport.cadre(fam, hz), e = (hz ? g.long : g.court) / img.width; cx.drawImage(img, -cd.ox / cd.k, -cd.oy / cd.k, img.width * e / cd.k, img.height * e / cd.k); }
+      else cx.drawImage(img, 0, 0, B.w, B.h);
+      return (cartes[k] = { carte: carte, D: px(carte) });
+    }
+    function famille(src) { return /^corporation/.test(src) ? 'corporation' : /^prelude/.test(src) ? 'prelude' : src.split('_')[0]; }
     var mods = [];
     blockList.forEach(function (b) { if (b.putUnder === 'templates' && (hz === /prelude|corporation/.test(b.src))) mods.push(b); });
     return Promise.all(mods.map(imageDe)).then(function (ims) {
@@ -85,6 +97,7 @@
       var best = null;
       mods.forEach(function (b, i) {
         var im = ims[i]; if (!im) return;
+        var cc = carteDe(famille(b.src)), D = cc.D;
         var f = toile(B.w, B.h), fx = f.getContext('2d'); fx.drawImage(im, 0, 0, B.w, B.h);
         var F = px(f), ok = 0, n = 0;
         for (var y = 0; y < B.h; y += 3) for (var x = 0; x < B.w; x += 3) {
@@ -92,13 +105,13 @@
           if (Math.abs(F[j] - D[j]) + Math.abs(F[j + 1] - D[j + 1]) + Math.abs(F[j + 2] - D[j + 2]) < 60) ok++;
         }
         var sc = n ? ok / n : 0;
-        if (!best || sc > best.sc + 0.002) best = { b: b, im: im, sc: sc };
+        if (!best || sc > best.sc + 0.002) best = { b: b, im: im, sc: sc, cc: cc };
       });
       if (!best) throw new Error('modèle de carte introuvable');
       var tpl = best.b.src;
       var fond = toile(B.w, B.h), fx = fond.getContext('2d');
       fx.fillStyle = '#ffffff'; fx.fillRect(0, 0, B.w, B.h); fx.drawImage(best.im, 0, 0, B.w, B.h);
-      var ctxR = { hz: hz, B: B, tpl: tpl, carte: carte, D: D, fond: fond, F: px(fond), modele: best.sc, nom: nom };
+      var ctxR = { hz: hz, B: B, tpl: tpl, carte: best.cc.carte, D: best.cc.D, fond: fond, F: px(fond), modele: best.sc, nom: nom };
       return candidats().then(function (cands) { ctxR.cands = cands; return analyser(ctxR); });
     });
   }
