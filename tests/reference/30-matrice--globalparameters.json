@@ -21,17 +21,17 @@
       "k": "umxj3ei5lks5mq",
       "s": "L"
      },
-     "height": 110,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 110,
-     "x": 264,
-     "y": 258
+     "width": 120,
+     "x": 251,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Action : Diminuez l’oxygène de 1 pour piocher 1 carte.)"
+     "(Action : Diminuez le niveau d’oxygène de 1 pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -82,17 +82,17 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 110,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 110,
-     "x": 456,
-     "y": 258
+     "width": 120,
+     "x": 458,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour augmenter l’oxygène de 1.)"
+     "(Action : Dépensez 1 M€ pour augmenter le niveau d’oxygène de 1.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -128,7 +128,7 @@
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
      "_auto": true,
-     "_ax": 333,
+     "_ax": 88,
      "_ay": 733,
      "_defH": 120,
      "_defW": 120,
@@ -149,10 +149,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 163,
-     "x": 333,
+     "x": 88,
      "y": 733
     },
-    "description": "(Diminuez l’oxygène de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez le niveau d’oxygène de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -204,7 +204,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Augmentez l’oxygène de 1.)",
+    "description": "(Gagnez 1 acier. Augmentez le niveau d’oxygène de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -241,7 +241,7 @@
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 368,
      "_ay": 680,
      "_defH": 120,
      "_defW": 120,
@@ -258,10 +258,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 120,
-     "x": 207,
+     "x": 368,
      "y": 680
     },
-    "description": "(Placez une tuile Cité. Augmentez l’oxygène de 1. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Augmentez le niveau d’oxygène de 1. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -323,7 +323,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Augmentez l’oxygène de 1.)",
+    "description": "(Augmentez le niveau d’oxygène de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -368,17 +368,17 @@
       "k": "umxj3ei6rdiusv",
       "s": "L"
      },
-     "height": 110,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 110,
-     "x": 302,
-     "y": 258
+     "width": 120,
+     "x": 293,
+     "y": 287
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous augmentez l’oxygène, gagnez 1 M€.)"
+     "(Effet : Lorsque vous augmentez le niveau d’oxygène, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -437,7 +437,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, augmentez l’oxygène de 1.)"
+     "(Effet : Lorsque vous jouez un badge Science, augmentez le niveau d’oxygène de 1.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -493,7 +493,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Augmentez l’oxygène de 3.)",
+    "description": "(Augmentez le niveau d’oxygène de 3.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -544,7 +544,7 @@
      "x": 503,
      "y": 527
     },
-    "description": "(Augmentez l’oxygène de 1.)",
+    "description": "(Augmentez le niveau d’oxygène de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -576,7 +576,7 @@
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
      "_auto": true,
-     "_ax": 333,
+     "_ax": 82,
      "_ay": 679,
      "_defH": 120,
      "_defW": 120,
@@ -595,10 +595,10 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 163,
-     "x": 333,
+     "x": 82,
      "y": 679
     },
-    "description": "(Diminuez l’oxygène de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez le niveau d’oxygène de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -694,14 +694,14 @@
       "row": "pos",
       "v": 4
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 66,
+     "width": 60,
      "x": 350,
-     "y": 89
+     "y": 92
     },
     "description": "(Le niveau d’oxygène doit être de 4% ou moins.)",
     "effets": [],
@@ -739,16 +739,16 @@
       "row": "pos",
       "v": 6
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 66,
+     "width": 60,
      "x": 266,
-     "y": 89
+     "y": 92
     },
-    "description": "(Nécessite au moins 6% d’oxygène.)",
+    "description": "(Nécessite un niveau d’oxygène d’au moins 6%.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -759,7 +759,7 @@
      "prerequis": {
       "amount": 6,
       "kind": "oxygen_min",
-      "label": "Nécessite au moins 6% d’oxygène",
+      "label": "Nécessite un niveau d’oxygène d’au moins 6%",
       "tag": null
      },
      "valeur": 0,
@@ -793,7 +793,7 @@
      "x": 341,
      "y": 819
     },
-    "description": "(Augmentez l’oxygène de 1.)",
+    "description": "(Augmentez le niveau d’oxygène de 1.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -846,7 +846,7 @@
      "x": 393,
      "y": 616
     },
-    "description": "(Diminuez l’oxygène de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez le niveau d’oxygène de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -916,13 +916,13 @@
       "k": "umxj3eibtvggnh",
       "s": "L"
      },
-     "height": 110,
+     "height": 120,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 33,
-     "x": 303,
-     "y": 258
+     "width": 36,
+     "x": 293,
+     "y": 255
     },
     "description": "",
     "effets": [
@@ -1047,7 +1047,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Diminuez la température de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez la température de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1493,7 +1493,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Diminuez la température de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez la température de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1589,14 +1589,14 @@
       "row": "pos",
       "v": -10
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 20,
+     "width": 18,
      "x": 372,
-     "y": 89
+     "y": 92
     },
     "description": "(La température doit être de -10°C ou moins.)",
     "effets": [],
@@ -1634,14 +1634,14 @@
       "row": "pos",
       "v": -8
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 20,
+     "width": 18,
      "x": 281,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite une température d’au moins -8°C.)",
     "effets": [],
@@ -1741,7 +1741,7 @@
      "x": 448,
      "y": 668
     },
-    "description": "(Diminuez la température de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez la température de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1811,13 +1811,13 @@
       "k": "umxj3eii1lh0w6",
       "s": "L"
      },
-     "height": 82,
+     "height": 86,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
-     "x": 238,
-     "y": 287
+     "width": 154,
+     "x": 234,
+     "y": 285
     },
     "description": "",
     "effets": [
@@ -1872,13 +1872,13 @@
       "k": "umxj3eiim39m1e",
       "s": "R"
      },
-     "height": 82,
+     "height": 86,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
-     "x": 445,
-     "y": 286
+     "width": 154,
+     "x": 441,
+     "y": 284
     },
     "description": "",
     "effets": [
@@ -1918,10 +1918,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 319,
+     "_ax": 88,
      "_ay": 733,
-     "_defH": 82,
-     "_defW": 148,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -1931,18 +1931,18 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 191,
-     "height": 82,
+     "_sw": 200,
+     "height": 87,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages allpreset",
      "type": "block",
-     "width": 191,
-     "x": 319,
+     "width": 200,
+     "x": 88,
      "y": 733
     },
-    "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez Vénus de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1976,8 +1976,8 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 148,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -1985,12 +1985,12 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 147,
-     "height": 82,
+     "_sw": 156,
+     "height": 87,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
+     "width": 156,
      "x": 180,
      "y": 679
     },
@@ -2032,9 +2032,9 @@
      "_ar": 1.7939814814814814,
      "_auto": true,
      "_ax": 207,
-     "_ay": 699,
-     "_defH": 82,
-     "_defW": 148,
+     "_ay": 696,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2042,14 +2042,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 147,
-     "height": 82,
+     "_sw": 156,
+     "height": 87,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
+     "width": 156,
      "x": 207,
-     "y": 699
+     "y": 696
     },
     "description": "(Placez une tuile Cité. Augmentez Vénus de 1. Gagnez 1 plante.)",
     "effets": [],
@@ -2095,8 +2095,8 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 148,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2104,12 +2104,12 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 147,
-     "height": 82,
+     "_sw": 156,
+     "height": 87,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
+     "width": 156,
      "x": 82,
      "y": 679
     },
@@ -2158,13 +2158,13 @@
       "k": "umxj3eij751pmm",
       "s": "L"
      },
-     "height": 82,
+     "height": 86,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
-     "x": 280,
-     "y": 286
+     "width": 154,
+     "x": 276,
+     "y": 284
     },
     "description": "",
     "effets": [
@@ -2217,13 +2217,13 @@
       "k": "umxj3eijsy7bbg",
       "s": "R"
      },
-     "height": 82,
+     "height": 86,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
-     "x": 401,
-     "y": 271
+     "width": 154,
+     "x": 397,
+     "y": 269
     },
     "description": "",
     "effets": [
@@ -2263,10 +2263,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 184,
+     "_ax": 170,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 148,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2274,13 +2274,13 @@
       "n": 3,
       "row": "pos"
      },
-     "_sw": 461,
-     "height": 82,
+     "_sw": 489,
+     "height": 87,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 461,
-     "x": 184,
+     "width": 489,
+     "x": 170,
      "y": 679
     },
     "description": "(Augmentez Vénus de 3.)",
@@ -2315,8 +2315,8 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": false,
-     "_defH": 82,
-     "_defW": 148,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_hz": "body",
@@ -2326,13 +2326,13 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 82,
+     "height": 87,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 147,
-     "x": 490,
-     "y": 546
+     "width": 156,
+     "x": 485,
+     "y": 543
     },
     "description": "(Augmentez Vénus de 1.)",
     "effets": [],
@@ -2366,10 +2366,10 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 319,
+     "_ax": 82,
      "_ay": 679,
-     "_defH": 82,
-     "_defW": 148,
+     "_defH": 87,
+     "_defW": 156,
      "_gpSrc": "venus",
      "_hidePresetMenu": true,
      "_sm": {
@@ -2379,16 +2379,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 191,
-     "height": 82,
+     "_sw": 200,
+     "height": 87,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 191,
-     "x": 319,
+     "width": 200,
+     "x": 82,
      "y": 679
     },
-    "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez Vénus de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2627,16 +2627,16 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 128,
+     "_sw": 126,
      "height": 55,
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 128,
-     "x": 363,
+     "width": 126,
+     "x": 364,
      "y": 615
     },
-    "description": "(Diminuez Vénus de 1. Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné.)",
+    "description": "(Diminuez Vénus de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,

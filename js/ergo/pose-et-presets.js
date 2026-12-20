@@ -279,6 +279,7 @@ E.afterDrop = function (id, layer, x, y) {
       E.refreshTexts(); E.layoutTopRows(); fixDescription(); return;
     }
   }
+  if (L(id) && E.triSnap && E.triSnap(id)) { E.refreshTexts(); fixDescription(); return; }   // audit des textes 16 : triangle
   if (L(id) && !boxOf(L(id)) && !L(id)._inReq) settleIcon(id);   // point 28
   E.refreshTexts();
   fixDescription();
@@ -341,6 +342,8 @@ E.afterMove = function (id) {
   if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && !(canReq(l) && inReqDrop(rb, cx, cy)) && !(cat(l) === "tags" && inTagZone(cx, cy)) && zoneItem(l) && !boxOf(l)) {
     if (zoneDrop(id, cx, cy)) { E.refreshTexts(); fixDescription(); followAsterisks(); return; }
   }
+  // Audit des textes 16 : tuile lâchée sous deux tuiles collées : trio en triangle.
+  if (!pb && !(typeof resizeHandle !== "undefined" && resizeHandle) && E.triSnap && E.triSnap(id)) { E.refreshTexts(); fixDescription(); return; }
   // Audit G2 : icône glissée sur une rangée du corps ou d'action / d'effet : insérée à la place visée, ou inversée.
   if (!pb && window._dragMoved === id && E.insTarget) {
     var ic = E.insTarget(l, cx, cy);

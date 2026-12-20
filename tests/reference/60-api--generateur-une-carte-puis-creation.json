@@ -46,7 +46,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 169,
+      "width": 163,
       "x": 180,
       "y": 92
      },
@@ -69,14 +69,14 @@
        "v": 5
       },
       "element": "globalparameters/oxygen",
-      "height": 66,
+      "height": 60,
       "name": "",
       "obg": false,
       "params": "allimages allpreset",
       "type": "block",
-      "width": 66,
+      "width": 60,
       "x": 267,
-      "y": 89
+      "y": 92
      },
      "id": "dragdropdiv11",
      "nom": "Oxygène"
@@ -150,10 +150,10 @@
     },
     {
      "calque": {
-      "_autoFull": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
-      "_autoText": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "_autoFull": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "_autoText": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
       "color": "#000000",
-      "data": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "data": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
       "font": "Pagella",
       "height": 27,
       "justify": "center",
@@ -564,7 +564,7 @@
       "requirement": {
        "amount": 5,
        "kind": "oxygen_min",
-       "label": "Nécessite au moins 5% d’oxygène",
+       "label": "Nécessite un niveau d’oxygène d’au moins 5%",
        "tag": null
       },
       "scaling": {
@@ -589,7 +589,7 @@
    "modele": "green_normal",
    "textes": {
     "cost": "21",
-    "description": "(Nécessite au moins 5% d’oxygène. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+    "description": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
     "effects": [],
     "flavor": "On recrute",
     "flavorId": "dragdropdiv8",

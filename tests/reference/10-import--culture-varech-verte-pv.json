@@ -47,7 +47,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 123,
+      "width": 118,
       "x": 180,
       "y": 92
      },
@@ -71,15 +71,15 @@
       },
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 66,
+      "height": 60,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 85,
+      "width": 80,
       "x": 202,
-      "y": 89
+      "y": 92
      },
      "id": "dragdropdiv11",
      "nom": "Océan"
@@ -249,8 +249,8 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 89,
-      "x": 245,
+      "width": 84,
+      "x": 242,
       "y": 136
      },
      "id": "dragdropdiv12",

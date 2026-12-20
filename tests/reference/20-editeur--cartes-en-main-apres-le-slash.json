@@ -116,10 +116,10 @@
    },
    {
     "calque": {
-     "_autoFull": "(Augmentez votre production de M€ de 1 par groupe de 3 cartes dans votre main.)",
-     "_autoText": "(Augmentez votre production de M€ de 1 par groupe de 3 cartes dans votre main.)",
+     "_autoFull": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
+     "_autoText": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
      "color": "#000000",
-     "data": "(Augmentez votre production de M€ de 1 par groupe de 3 cartes dans votre main.)",
+     "data": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
      "font": "Pagella",
      "height": 27,
      "justify": "center",
@@ -304,7 +304,7 @@
     "lines": [
      {
       "detail": "5 M€ × 1 groupes de 3 cartes",
-      "label": "production par groupe de 3 cartes dans votre main",
+      "label": "production pour chaque groupe de 3 cartes dans votre main",
       "scaling": true,
       "v": 5,
       "vp": false
@@ -327,7 +327,7 @@
      "ids": [
       "dragdropdiv12"
      ],
-     "label": "production par groupe de 3 cartes dans votre main",
+     "label": "production pour chaque groupe de 3 cartes dans votre main",
      "perUnit": 5,
      "unit": "groupes de 3 cartes",
      "vp": false,
@@ -364,7 +364,7 @@
       "ids": [
        "dragdropdiv12"
       ],
-      "label": "production par groupe de 3 cartes dans votre main",
+      "label": "production pour chaque groupe de 3 cartes dans votre main",
       "perUnit": 5,
       "unit": "groupes de 3 cartes",
       "vp": false,
@@ -379,7 +379,7 @@
   "modele": "green_normal",
   "textes": {
    "cost": "10",
-   "description": "(Augmentez votre production de M€ de 1 par groupe de 3 cartes dans votre main.)",
+   "description": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
    "effects": [],
    "flavor": "",
    "flavorId": "dragdropdiv8",

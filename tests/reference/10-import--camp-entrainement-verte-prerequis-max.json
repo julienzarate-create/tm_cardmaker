@@ -47,7 +47,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 252,
+      "width": 246,
       "x": 180,
       "y": 92
      },
@@ -70,14 +70,14 @@
        "v": 5
       },
       "element": "globalparameters/oxygen",
-      "height": 66,
+      "height": 60,
       "name": "",
       "obg": false,
       "params": "allimages allpreset",
       "type": "block",
-      "width": 66,
+      "width": 60,
       "x": 350,
-      "y": 89
+      "y": 92
      },
      "id": "dragdropdiv12",
      "nom": "Oxygène"

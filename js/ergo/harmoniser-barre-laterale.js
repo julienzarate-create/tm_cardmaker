@@ -12,7 +12,7 @@ function officialSize0(l) {
   if (c === "tags") return { w: TAG_SMALL, h: TAG_SMALL };
   if (b.defW && b.defH) return { w: b.defW, h: b.defH };
   if (c === "tiles") return { w: s === "greenery" ? 169 : 142, h: (s === "colony" || s === "trade") ? 120 : 142 };
-  if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 166, h: 123 }; return { w: 92, h: 92 }; }
+  if (c === "resources") { if (s === "card") return { w: 88, h: 122 }; if (s === "TR") return { w: 144, h: 106 }; return { w: 92, h: 92 }; }   // audit des icônes P1 : NT 122 x 90 avec l’acier à 78
   if (c === "globalparameters") { if (s === "temperature") return { w: 42, h: 141 }; if (s === "venus") return l._venusLarge ? { w: 220, h: 123 } : { w: VENUS_W, h: VENUS_H }; return { w: 141, h: 141 }; }
   // Point 296 (18 décembre) : emblème de parti dans le corps = l’ancienne taille réglée à 70 % (à hauteur des autres icônes).
   // L’encadré du prérequis a ses propres tailles (reqHF), inchangées.

@@ -123,23 +123,23 @@
        "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|24|0|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 944,
+         "by": 929,
          "cx": 414,
          "t": "Diminuez votre production d’énergie de 4 et augmentez votre"
         },
         {
-         "by": 968,
+         "by": 953,
          "cx": 414,
          "t": "production de plantes de 2. Augmentez votre NT de 3."
         }
        ],
        "x0": 414,
-       "y0": 944
+       "y0": 929
       },
       "_frame": {
-       "dy": -39,
+       "dy": -24,
        "h": 90,
-       "ty": -57
+       "ty": -42
       },
       "_overflow": false,
       "color": "#000000",
@@ -157,7 +157,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 944
+      "y": 929
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -338,10 +338,10 @@
       "_appliedPreset": "TR",
       "_ar": 1.351010101010101,
       "_auto": true,
-      "_ax": 189,
+      "_ax": 221,
       "_ay": 813,
-      "_defH": 105,
-      "_defW": 141,
+      "_defH": 90,
+      "_defW": 122,
       "_hidePresetMenu": true,
       "_resSrc": "TR",
       "_sm": {
@@ -350,16 +350,16 @@
        "o": 1797000000056006,
        "row": "pos"
       },
-      "_sw": 451,
+      "_sw": 386,
       "element": "resources/TR",
-      "height": 105,
+      "height": 90,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 451,
-      "x": 189,
+      "width": 386,
+      "x": 221,
       "y": 813
      },
      "id": "dragdropdiv14",

@@ -85,7 +85,7 @@ var CATALOGUE = [
   {putUnder:"tags", src:"multitag", fr:"Badge différent", mot:"différent", ia:"badge différent (multicolore)", otherbg:"tag_otherbg", folder:"tags_special"},
 
   // ---------- RESSOURCES (dans l’ordre de la barre de gauche) ----------
-  {putUnder:"misc", src:"megacredit", fr:"M€", mot:["M€", "M€"], prod:"de M€", bareme:"megacredits", qte:1, otherbg:"mc_otherbg", menuSection:"resources"},
+  {putUnder:"misc", src:"megacredit", fr:"M€", mot:["M€", "M€"], prod:"de M€", bareme:"megacredits", qte:1, req:1, otherbg:"mc_otherbg", menuSection:"resources"},
   {putUnder:"resources", src:"steel", fr:"Acier", ia:"acier (marteau, fond marron)", mot:["acier", "aciers"], prod:"d’acier", bareme:"steel", otherbg:"res_otherbg"},
   {putUnder:"resources", src:"titanium", fr:"Titane", ia:"titane (étoile, fond noir)", mot:["titane", "titanes"], prod:"de titane", bareme:"titanium", otherbg:"res_otherbg"},
   {putUnder:"resources", src:"plant", fr:"Plante", ia:"plante (feuille verte)", mot:["plante", "plantes"], prod:"de plantes", fem:1, bareme:"plants", otherbg:"res_otherbg"},
@@ -98,18 +98,18 @@ var CATALOGUE = [
   {putUnder:"resources", src:"floater", fr:"Flotteur", ia:"ressource flotteur", mot:["flotteur", "flotteurs"], surCarte:1, bareme:"floater", otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"science", fr:"Science", bareme:"res_science", ia:"ressource science", mot:["ressource Science", "ressources Science"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"asteroid", fr:"Astéroïde", bareme:"asteroid", ia:"ressource astéroïde", mot:["astéroïde", "astéroïdes"], surCarte:1, otherbg:"res_otherbg", coin:1},
-  {putUnder:"resources", src:"fighter", fr:"Chasseur", bareme:"fighter", ia:"ressource chasseur", mot:["chasseur", "chasseurs"], surCarte:1, otherbg:"res_otherbg", coin:1, vis:[19, 0, 312, 312]},
+  {putUnder:"resources", src:"fighter", fr:"Chasseur", bareme:"fighter", ia:"ressource chasseur", fem:1, mot:["ressource chasseur", "ressources chasseurs"], surCarte:1, otherbg:"res_otherbg", coin:1, vis:[19, 0, 312, 312]},
   // Point 280 (16 décembre) : le Joker entre aussi dans une boîte de production (« Augmentez une production de votre choix. »).
   // Session 8, point 250 : Joker (« ? » seul) = n'importe quelle ressource, standard ou spéciale ; « Ressource standard »
   // (« ? » + rond à 6 couleurs centré sur le coin haut droit) = une des 6 ressources du plateau (M€, acier, titane, plante, énergie, chaleur).
   {putUnder:"resources", src:"wild", fr:"Joker", bareme:"wild_res", ia:"ressource joker (carré blanc avec un « ? » seul : n’importe quelle ressource)", mot:["ressource de votre choix", "ressources de votre choix"], prod:"de votre choix", fem:1, otherbg:"res_otherbg", coin:1},
   {putUnder:"resources", src:"wild_standard", fr:"Ressource standard", bareme:"wild_res", ia:"ressource standard au choix (carré blanc « ? » avec un petit rond à 6 couleurs en haut à droite)", mot:["ressource standard", "ressources standard"], prod:"d’une ressource standard", fem:1, otherbg:"res_otherbg"},
   {putUnder:"resources", src:"power_heat", fr:"Énergie ou chaleur", ia:"ressource énergie OU chaleur (carré coupé en deux : éclair violet à gauche, flammes à droite)", mot:["énergie ou chaleur", "énergies ou chaleurs"], prod:"d’énergie ou de chaleur", fem:1, bareme:"energy", otherbg:"res_otherbg", folder:"res_special"},
-  {putUnder:"resources", src:"data", fr:"Data", bareme:"data", ia:"ressource données", mot:["donnée", "données"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"radiation", fr:"Radiation", bareme:"radiation", ia:"radiation", mot:["radiation", "radiations"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"ore", fr:"Minerai", bareme:"ore", ia:"minerai", mot:["minerai", "minerais"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"disease", fr:"Maladie", bareme:"disease", ia:"ressource maladie (virus rouge)", mot:["maladie", "maladies"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"graphene", fr:"Graphène", bareme:"graphene", ia:"ressource graphène (hexagones)", mot:["graphène", "graphènes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"data", fr:"Data", bareme:"data", ia:"ressource données", mot:["ressource donnée", "ressources données"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"radiation", fr:"Radiation", bareme:"radiation", ia:"radiation", mot:["ressource radiation", "ressources radiations"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"ore", fr:"Minerai", bareme:"ore", ia:"minerai", fem:1, mot:["ressource minerai", "ressources minerais"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"disease", fr:"Maladie", bareme:"disease", ia:"ressource maladie (virus rouge)", mot:["ressource maladie", "ressources maladies"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"graphene", fr:"Graphène", bareme:"graphene", ia:"ressource graphène (hexagones)", fem:1, mot:["ressource graphène", "ressources graphènes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"hydroelectric", fr:"Hydroélectrique", bareme:"hydroelectric", ia:"ressource hydroélectrique (vagues blanches et barrage sur fond bleu)", mot:["ressource hydroélectrique", "ressources hydroélectriques"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"cathedral", fr:"Cathédrale", bareme:"cathedral", ia:"ressource Cathédrale (silhouette noire de cathédrale sur fond blanc)", mot:["Cathédrale", "Cathédrales"], fem:1, otherbg:"res_otherbg", folder:"res_special"},
   {putUnder:"resources", src:"diverse", fr:"Types différents", ia:"types de ressources différentes (point d’interrogation sur fond multicolore)", mot:["type de ressource différente", "types de ressources différentes"], fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
@@ -118,21 +118,21 @@ var CATALOGUE = [
   {putUnder:"resources", src:"batiment", fr:"Bâtiment", ia:"ressource Bâtiment (carré brun façon acier, maison en forme de pentagone au centre)", mot:["ressource bâtiment", "ressources bâtiment"], fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},   // point 59 (après PR 43)
   // Session 8, point 247 : ressources du jeu en ligne officiel (github.com/terraforming-mars/terraforming-mars, GPL v3, comme ce site),
   // noms français de ce projet (src/locales/fr). « Préservation » = notre « Sauvegarde » (même ressource, Pristar) : pas de doublon.
-  {putUnder:"resources", src:"activist", fr:"Activiste", ia:"ressource Activiste (carré orange, silhouettes avec pancartes)", mot:["activiste", "activistes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"agenda", fr:"Agenda", ia:"ressource Agenda (carré beige, buste blanc)", mot:["agenda", "agendas"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"activist", fr:"Activiste", ia:"ressource Activiste (carré orange, silhouettes avec pancartes)", fem:1, mot:["ressource activiste", "ressources activistes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"agenda", fr:"Agenda", ia:"ressource Agenda (carré beige, buste blanc)", fem:1, mot:["ressource agenda", "ressources agendas"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"camp", fr:"Camp", ia:"ressource Camp (carré orange, tente marron)", mot:["ressource de camp", "ressources de camp"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"clone", fr:"Clone", ia:"ressource Clone (carré noir, casque blanc de soldat)", mot:["clone", "clones"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"clone", fr:"Clone", ia:"ressource Clone (carré noir, casque blanc de soldat)", fem:1, mot:["ressource clone", "ressources clones"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"director", fr:"Directeur", ia:"ressource Directeur (carré gris foncé, profil de tête gris clair)", mot:["ressource directeur", "ressources directeurs"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"journalism", fr:"Journalisme", ia:"ressource Journalisme (carré kaki, lettre gothique « J »)", mot:["journalisme", "journalismes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"seed", fr:"Graine", ia:"ressource Graine (carré blanc, épi noir)", mot:["graine", "graines"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"specialized_robot", fr:"Robot spécialisé", ia:"ressource Robot spécialisé (carré blanc, bras robotisé gris)", mot:["robot spécialisé", "robots spécialisés"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"journalism", fr:"Journalisme", ia:"ressource Journalisme (carré kaki, lettre gothique « J »)", fem:1, mot:["ressource journalisme", "ressources journalismes"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"seed", fr:"Graine", ia:"ressource Graine (carré blanc, épi noir)", mot:["ressource graine", "ressources graines"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"specialized_robot", fr:"Robot spécialisé", ia:"ressource Robot spécialisé (carré blanc, bras robotisé gris)", fem:1, mot:["ressource robot spécialisé", "ressources robots spécialisés"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"supply_chain", fr:"Chaîne d’approvisionnement", ia:"ressource Chaîne d’approvisionnement (carré ocre, caisse sur une chaîne)", mot:["ressource chaîne d’approvisionnement", "ressources chaîne d’approvisionnement"], surCarte:1, fem:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"tool", fr:"Outil", ia:"ressource Outil (carré bleu, clé et marteau)", mot:["outil", "outils"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"venusian_habitat", fr:"Habitat vénusien", ia:"ressource Habitat vénusien (carré bleu ciel, coupole dorée flottante)", mot:["habitat vénusien", "habitats vénusiens"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
-  {putUnder:"resources", src:"ware", fr:"Article", ia:"ressource Article (carré violet, caisse noire)", mot:["article", "articles"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"tool", fr:"Outil", ia:"ressource Outil (carré bleu, clé et marteau)", fem:1, mot:["ressource outil", "ressources outils"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"venusian_habitat", fr:"Habitat vénusien", ia:"ressource Habitat vénusien (carré bleu ciel, coupole dorée flottante)", fem:1, mot:["ressource habitat vénusien", "ressources habitats vénusiens"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
+  {putUnder:"resources", src:"ware", fr:"Article", ia:"ressource Article (carré violet, caisse noire)", fem:1, mot:["ressource article", "ressources articles"], surCarte:1, otherbg:"res_otherbg", coin:1, folder:"res_special"},
   {putUnder:"resources", src:"one", fr:"Un", ia:"carré blanc avec un « 1 » noir", mot:["ressource « 1 »", "ressources « 1 »"], fem:1, otherbg:"res_otherbg", folder:"res_special"},
-  {putUnder:"resources", src:"policy", fr:"Politique", ia:"plaque Politique (Turmoil : plaque grise biseautée)", mot:["politique", "politiques"], fem:1, otherbg:"res_otherbg", folder:"res_special", defW:135, defH:92},
-  {putUnder:"resources", src:"handicap", fr:"Handicap", ia:"handicap (icône NT avec une pièce orange « 1 » devant)", mot:["handicap", "handicaps"], otherbg:"res_otherbg", folder:"res_special", defW:108, defH:92},
+  {putUnder:"resources", src:"policy", fr:"Politique", ia:"plaque Politique (Turmoil : plaque grise biseautée)", mot:["ressource politique", "ressources politiques"], fem:1, otherbg:"res_otherbg", folder:"res_special", defW:135, defH:92},
+  {putUnder:"resources", src:"handicap", fr:"Handicap", ia:"handicap (icône NT avec une pièce orange « 1 » devant)", fem:1, mot:["ressource handicap", "ressources handicaps"], otherbg:"res_otherbg", folder:"res_special", defW:108, defH:92},
   {putUnder:"resources", src:"other_player_background", text:"res_otherbg", hidden:true},
 
   // ---------- TUILES ----------
@@ -211,7 +211,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"chairman", fr:"Président", req:1, qte:1, folder:"turmoil"},
   {putUnder:"misc", src:"colon", fr:"Deux-points"},
   {putUnder:"misc", src:"delegate", fr:"Délégué", mot:["délégué","délégués"], bareme:"delegate", req:1, qte:1, folder:"turmoil"},
-  {putUnder:"misc", src:"influence", fr:"Influence", folder:"turmoil"},
+  {putUnder:"misc", src:"influence", fr:"Influence", req:1, qte:1, folder:"turmoil"},
   {putUnder:"misc", src:"party_leader", fr:"Chef de parti", req:1, qte:1, folder:"turmoil"},
   {putUnder:"misc", src:"corp_tag_holder", fr:"Support badge"},
   // Point 77 (14 décembre) : cartes Corporation et Prélude rangées dans Divers (le sous-dossier « Carte » de Ressources disparaît).
@@ -227,7 +227,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"standard_projects", fr:"Projets standards", ia:"pastille orange arrondie « PROJETS STANDARDS » (déclencheur : après avoir payé un projet standard)", seul:1, defW:176, defH:82},
   {putUnder:"misc", src:"generation", fr:"Génération", ia:"pastille orange arrondie « Génération » ou « Gen N » (à chaque génération / à la génération N)", qte:1, req:1, defW:210, defH:70},
   // Session 8, point 248 : symboles du jeu en ligne officiel (bouclier, premier joueur en français, coches).
-  {putUnder:"misc", src:"checkmark", fr:"Coche", ia:"coche noire « ✓ »", defW:70, defH:56},
+  {putUnder:"misc", src:"checkmark", fr:"Coche", req:1, ia:"coche noire « ✓ »", defW:70, defH:56},
   {putUnder:"misc", src:"effet_papillon", fr:"Effet papillon", ia:"bande orange de prérequis avec des tuiles Danger (flèches circulaires, plaques argentées) suivie de « : ±1 » (Effet papillon : déplacer chaque marqueur Danger d’un palier)", defW:680, defH:118},   // point 200
   {putUnder:"misc", src:"req_diagonal", text:"req_diagonal", hidden:true},
 
@@ -276,11 +276,11 @@ var CATALOGUE = [
   // Points 210 et 211 (16 décembre) : éléments rangés dans « Assets perso » (clés inchangées : même dossier d’image).
   {putUnder:"tiles", src:"mars_space", fr:"Case de Mars", ia:"case de Mars vide (hexagone au contour noir épais, intérieur transparent)", otherbg:"tiles_otherbg", menuSection:"custom_assets"},
   {putUnder:"tiles", src:"mars_space_group3", fr:"Groupe de 3 cases", ia:"groupe de 3 cases de Mars en nid d’abeille (contours noirs)", menuSection:"custom_assets", defW:230, defH:206},
-  {putUnder:"misc", src:"red_cross", fr:"Croix rouge", ia:"grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée", defW:80, defH:80, menuSection:"custom_assets"},
-  {putUnder:"misc", src:"swap_arrows", fr:"Échange", bareme:"card_swap", ia:"deux flèches rouges courbes d’échange", defW:96, defH:80, menuSection:"custom_assets"},
-  {putUnder:"misc", src:"shield", fr:"Bouclier", ia:"bouclier noir (protection)", defW:64, defH:70, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"red_cross", fr:"Croix rouge", req:1, ia:"grande croix rouge posée sur une icône (retirer / annuler) : mettre juste après l’icône barrée", defW:80, defH:80, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"swap_arrows", fr:"Échange", req:1, bareme:"card_swap", ia:"deux flèches rouges courbes d’échange", defW:96, defH:80, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"shield", fr:"Bouclier", req:1, ia:"bouclier noir (protection)", defW:64, defH:70, menuSection:"custom_assets"},
   {putUnder:"misc", src:"first_player", fr:"Premier joueur", ia:"onglet gris « 1er » (premier joueur)", defW:90, defH:60, menuSection:"custom_assets"},
-  {putUnder:"misc", src:"circle_checkmark", fr:"Coche cerclée", ia:"coche bleue dans un cercle bleu", defW:64, defH:64, menuSection:"custom_assets"},
+  {putUnder:"misc", src:"circle_checkmark", fr:"Coche cerclée", req:1, ia:"coche bleue dans un cercle bleu", defW:64, defH:64, menuSection:"custom_assets"},
 
   // ---------- ICÔNES D’EXTENSION ----------
   // Point 97 (14 décembre) : toujours visibles = les principales ; tout le reste derrière le bouton « Autres extensions ».

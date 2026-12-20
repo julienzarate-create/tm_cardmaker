@@ -409,7 +409,8 @@
         (fiche ? '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.">Ajouter une carte</button>' : '') +
         (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils) dans un panneau à droite de la carte (20 cartes au moins)">Analyser la série</button>' : '') +
         // Point 111 : une carte qui comble ce qui manque à la série (payant : bouton orange, prix en bas à droite).
-        (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen tm-paye" data-a="generer" title="Une carte complète (illustration comprise), créée en arrière-plan à la fin de la bande, qui comble ce qui manque à la série (badges, nombre de badges, prérequis, PV, coût, couleur) : jamais l’inverse">Générer une carte aléatoire' + TMSerieGen.prixHtml(1) + '</button>' : '') +
+        // Point 125 (habillage 8) : bouton gris qui ouvre la fenêtre de réglages ; le bouton orange de génération est dans la fenêtre.
+        (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen" data-a="generer" title="Ouvre une fenêtre pour régler la carte à créer (type, badges, coût, thème) avant de lancer la génération (payante)">Générer une carte aléatoire…</button>' : '') +
         (aConf ? '<button type="button" class="sb-b att" data-a="inconnues" title="Clique pour voir la première : Valider ou « Elle existe déjà »">' + aConf + ' icône' + (aConf > 1 ? 's' : '') + ' à confirmer</button>' : '') +
         // Point 92 : supprimer la carte en cours de la série (rouge, avec confirmation ; aucune renumérotation).
         (dansSerie ? '<button type="button" class="sb-b tm-danger" data-a="supprimer" title="Retire cette carte de la série et de « Mes cartes » (confirmation). Les autres cartes gardent leur numéro : le trou reste (« Renuméroter la série » dans Fichier).">Supprimer la carte</button>' : '') +
@@ -432,9 +433,17 @@
       });
       // Cartes en cours de génération (points 106 à 111) : emplacements qui tournent, en fin de bande.
       if (gen && fiche && gen.code && majus(gen.code) === majus(fiche.code)) for (var g = 0; g < gen.enCours; g++) html.push('<div class="lb-v place lecture" title="Carte en cours de génération"><span class="lb-img"><span class="as-spin"></span></span><span class="lb-nom">Génération…</span></div>');
+      // Point 124 (habillage 8) : la bande ne défile plus quand on change de carte (clic, ajout, suppression, flèches) : elle garde
+      // sa position ; elle ne bouge que si la carte en cours sort de l'écran, et juste assez pour la montrer.
+      var ancien = bande.querySelector('.lb-defile'), gauche = ancien ? ancien.scrollLeft : 0;
       bande.innerHTML = '<div class="lb-defile">' + html.join('') + '</div>';
+      var defile = bande.querySelector('.lb-defile'); defile.scrollLeft = gauche;
       surligner(null, true);
-      var cur = bande.querySelector('.lb-v.en-cours'); if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { console.warn('[TM]', e); } }
+      var cur = bande.querySelector('.lb-v.en-cours');
+      if (cur) {
+        var rc = cur.getBoundingClientRect(), rd = defile.getBoundingClientRect(), g0 = rc.left - rd.left + defile.scrollLeft, d0 = g0 + rc.width, vu0 = defile.scrollLeft, vu1 = vu0 + defile.clientWidth;
+        if (g0 < vu0) defile.scrollLeft = Math.max(0, g0 - 6); else if (d0 > vu1) defile.scrollLeft = d0 - defile.clientWidth + 6;
+      }
     }).catch(function (e) { console.warn('[TM]', e); });
   }
   // Point 113 : trou dans les numéros de la série (ex. « Attention : la carte n° 97 n'existe pas »), de 1 au plus grand numéro.
@@ -490,7 +499,7 @@
     else if (a === 'analyser') analyserSerie();
     else if (a === 'ajouter') ajouterUneCarte();
     else if (a === 'supprimer') supprimerCarte();
-    else if (a === 'generer') { if (window.TMSerieGen && vue.serie) TMSerieGen.genererUne(vue.serie); }
+    else if (a === 'generer') { if (window.TMSerieGen && vue.serie) TMSerieGen.fenetreUne(vue.serie); }
     else if (a === 'gen-stop') { if (window.TMSerieGen) TMSerieGen.arreter(); }
     else if (a === 'inconnues') { var p = TMImport.pendingUnknowns(); if (p.length && window.TMErgo) { TMErgo.deselectAll(); TMErgo.selectId(p[0]); } }
   }

@@ -93,12 +93,15 @@
    "SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN",
    "SUR MARS",
    "SANS TENIR COMPTE DES RÈGLES DE PLACEMENT",
+   "Collée à la tuile de gauche (adjacente)",
+   "Placez 3 tuiles, chacune adjacente aux 2 autres (triangle)",
    "Autre (texte libre)…"
   ],
   "nt": [
    "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
    "span.sm-n « 1 »",
    "button « ▶ » (Une de plus)",
+   "button « Chiffre » (Une seule icône NT avec le chiffre dessus (comme sur les Préludes))",
    "button « − » (Perte : la ressource est retirée (signe moins))",
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",

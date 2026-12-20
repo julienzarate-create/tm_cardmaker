@@ -18,6 +18,23 @@ function partiGouverne(s) {
   if (s === "mars_first" || s === "spome") return nm + " gouverne";
   return "les " + nm + " gouvernent";
 }
+// Audit des textes 6 (20 décembre) : prérequis maximum d'un parti (« les Rouges ne gouvernent pas »).
+function partiNeGouvernePas(s) { return partiGouverne(s).replace(/ gouvernent$/, " ne gouvernent pas").replace(/ gouverne$/, " ne gouverne pas"); }
+// Audit des textes 5.10 : « le parti des Rouges », « le parti de l’Unité », « le parti Priorité Mars ».
+function partiNom(s) {
+  var nm = PARTY_FR[s] || cap(s);
+  if (s === "unity") return "le parti de l’Unité";
+  if (s === "mars_first" || s === "spome") return "le parti " + nm;
+  return "le parti des " + nm;
+}
+// Audit des textes 8 : tournure officielle « le niveau d’oxygène ».
+function gpNom(s) { return s === "oxygen" ? "le niveau d’oxygène" : s === "temperature" ? "la température" : "Vénus"; }
+// Audit des textes 3 (20 décembre) : « par tranche de 3 générations jouées » (la valeur écrite sur la pastille Génération).
+function genTranche(list) {
+  var k = 0; (list || []).forEach(function (l) { if (l && src(l) === "generation") k = Math.max(k, Number(genValue(l)) || 0); });
+  return k;
+}
+function genPer(list) { var k = genTranche(list); return k > 1 ? " par tranche de " + k + " générations jouées, y compris celle-ci" : GEN_PER; }
 // Audit F12-F22 (15 décembre) : jamais de nom interne anglais (oxygen, ocean, chairman…) dans une description.
 // motRes(s) = [singulier, pluriel] ; prodDe(s) = « d’acier », « d’oxygène »… (production de …).
 var FR_NOM = Catalogue.table("fr", ["resources", "misc", "globalparameters", "tiles"]);
@@ -73,7 +90,11 @@ function payNote(l, may) {
   return p === "steel" ? " (l’acier peut être utilisé)" : p === "titanium" ? " (le titane peut être utilisé)" : " (l’acier et le titane peuvent être utilisés)";
 }
 // Symboles Divers lus par la description sans être des icônes à quantité : récompense, objectif, échange (session 4, point 125).
-var MISC_ACT = { award: 1, milestone: 1, swap_arrows: 1, steal: 1 };
+// Audit des textes 5.9 et 5.11 (20 décembre) : influence et premier joueur s’écrivent aussi (gain d’action ou corps).
+var MISC_ACT = { award: 1, milestone: 1, swap_arrows: 1, steal: 1, influence: 1, first_player: 1 };
+// Audit des icônes P6b (20 décembre) : croix rouge, bouclier, coches rangés dans les rangées d'action / d'effet (taille 68 avec l'acier à 78).
+var DIVERS_ROW = { red_cross: 1, shield: 1, checkmark: 1, circle_checkmark: 1 };
+function isDiversRow(l) { return !!(l && l.type === "block" && cat(l) === "misc" && DIVERS_ROW[src(l)]); }
 function isMiscAct(l) { return !!(l && l.type === "block" && cat(l) === "misc" && MISC_ACT[src(l)]); }
 // Session 7, point 241 : mot « VOLEZ » posé avant un montant : « Volez 3 M€ à n’importe quel joueur ».
 function isSteal(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "steal"); }
@@ -81,7 +102,9 @@ function stealClause(l, n) { var q = qtyL(l, n); return { imp: "Volez " + q + " 
 function isSwap(l) { return !!(l && l.type === "block" && cat(l) === "misc" && src(l) === "swap_arrows"); }
 function isCardL(l) { return !!(l && l.type === "block" && src(l) === "card" && cat(l) === "resources"); }
 // Règle fan (session 4, point 114) : reculer une piste globale ne donne pas son bonus, et un bonus déjà obtenu ne se regagne pas.
-var GP_BACK_RULE = "Ne gagnez aucun bonus de la piste en reculant. Un bonus déjà obtenu ne peut plus être regagné";
+// Audit des textes 14 (20 décembre) : une seule phrase, une seule fois par carte, jamais pour un PV ni un prérequis.
+var PS_FIN = "\u0002";
+var GP_BACK_RULE = "Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte";
 // Session 7, point 225 : symboles sans mot dans une phrase (jamais de nom interne écrit dans le texte).
 var NO_WORD = { plus_minus: 1, standard_projects: 1, generation: 1, steal: 1, corp_tag_holder: 1, effect: 1, chairman: 1, party_leader: 1, influence: 1 };
 function noWord(l) { return !!(l && l.type === "block" && (cat(l) === "parties" || (cat(l) !== "resources" && cat(l) !== "tiles" && NO_WORD[src(l)]))); }
@@ -123,7 +146,9 @@ function tilePlural(l) {
 // (« une carte avec un badge Énergie ou Vénus ») ; symboles de ressource (« avec un symbole chaleur ») et de tuile.
 function subBit(v, n) {
   if (v === "event") return { adj: " Événement" + (n > 1 ? "s" : "") };
-  if (v === "blue") return { adj: n > 1 ? " bleues" : " bleue" };
+  // Audit des textes 13 : dans un déclencheur d'effet, « carte active (bleue) » / « carte automatisée (verte) » (règle de base).
+  if (v === "blue") return { adj: DECLENCHEUR ? (n > 1 ? " actives (bleues)" : " active (bleue)") : n > 1 ? " bleues" : " bleue" };
+  if (v === "green") return { adj: DECLENCHEUR ? (n > 1 ? " automatisées (vertes)" : " automatisée (verte)") : n > 1 ? " vertes" : " verte" };
   if (v === "notag") return { sans: " sans badge" };
   if (v === "req") return { avec: "un prérequis" };
   if (v === "floater") return { avec: "un symbole flotteur" };
@@ -146,6 +171,7 @@ function cardSub(l, n) {
   return out;
 }
 function tagName(s) { return s === "multitag" ? "différent" : TAG_FR[s] || cap(String(s).replace(/_/g, " ")); }
+var DECLENCHEUR = false;   // vrai pendant l'écriture d'un déclencheur d'effet (« Lorsque vous jouez une carte active (bleue) »)
 var SHORT = false;   // vrai pendant la fabrication de la version courte de la description (précisions facultatives retirées)
 // Icônes identiques regroupées : deux cités -> « Placez 2 tuiles Cité » (point 17).
 function sameKey(l) {
@@ -181,16 +207,18 @@ function selfTag(tg) {
 function tagPerPhrase(tg) {
   var t0 = tg[0], k = nOf(t0);
   if (tg.every(function (t3) { return src(t3) === "multitag"; }))
-    return k > 1 ? " par groupe de " + k + " badges différents que vous avez en jeu" : " pour chaque badge différent que vous avez en jeu";
+    return k > 1 ? " pour chaque groupe de " + k + " badges différents que vous avez en jeu" : " pour chaque badge différent que vous avez en jeu";
   // Session 2, point 83 : plusieurs badges identiques après le « / » = un groupe (« par groupe de 3 badges Radioactif »).
   var tgAll = tg;
   if (tg.length > 1 && tg.every(function (t3) { return src(t3) === src(t0); })) { k = tg.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0); tg = [t0]; }
   var nm = joinFr(tg.map(function (t3) { return tagName(src(t3)); }), "ou");
   var owner = tgAll.some(function (t3) { return t3.obg; }) ? "en jeu" : "en votre possession", extra = "";
-  tg.forEach(function (t3) { var r = astRule(t3); if (!r) return; if (r.m === "owner") owner = r.rule; else extra += " " + r.rule; });
+  // Audit des textes 10 : virgule devant « y compris celui-ci », « y compris les Événements », « sauf celui-ci » (officiel).
+  tg.forEach(function (t3) { var r = astRule(t3); if (!r) return; if (r.m === "owner") owner = r.rule; else extra += (virguleAst(r.rule) ? ", " : " ") + r.rule; });
   var self = owner === "en votre possession" && !extra ? selfTag(tg) : "";
-  return (k > 1 ? " par groupe de " + k + " badges " + nm + " " : " pour chaque badge " + nm + " ") + owner + extra + self;
+  return (k > 1 ? " pour chaque groupe de " + k + " badges " + nm + " " : " pour chaque badge " + nm + " ") + owner + extra + self;
 }
+function virguleAst(rule) { return /^(Y COMPRIS|SAUF)\b/i.test(String(rule || "")); }
 // Une icône du corps -> { imp: « Gagnez 2 plantes », inf: « gagner 2 plantes » }
 function clauseFor(l, nOverride) { return applyAst(l, clauseBase(l, nOverride)); }
 function clauseBase(l, nOverride) {
@@ -208,10 +236,20 @@ function clauseBase0(l, nOverride) {
   var c = cat(l), s = src(l), n = nOverride || nOf(l), neg = !!(l._sm && l._sm.neg) || !!(smKind(l) === "mc" && (overlayNumber(l, false) || {}).neg), other = !!l.obg;
   if (s === "delegate") { var dl = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dl + " dans n’importe quel parti", inf: "placer " + dl + " dans n’importe quel parti" }; }
   // Plaque « RÉCOMPENSE » et « Objectif » seuls (session 4, point 125) : en plus de la limite de 3.
-  if (c === "misc" && s === "award") return { imp: "Financez une récompense encore libre, même si 3 récompenses ont déjà été financées", inf: "financer une récompense encore libre, même si 3 récompenses ont déjà été financées" };
-  if (c === "misc" && s === "milestone") return { imp: "Validez un objectif encore libre, même si 3 objectifs ont déjà été validés", inf: "valider un objectif encore libre, même si 3 objectifs ont déjà été validés" };
-  // Échange seul : passer son tour (point 125).
-  if (c === "misc" && s === "swap_arrows") return { imp: "Passez votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour)", inf: "passer votre tour (cela ne compte pas comme passer si c’était la seule action de votre tour)" };
+  // Audit des textes 19 et 5.1-5.2 (20 décembre) : phrase courte ; en gain d'action : « pour financer une récompense ».
+  if (c === "misc" && s === "award") return { imp: "Financez une récompense, même si les 3 sont déjà financées", inf: "financer une récompense" };
+  if (c === "misc" && s === "milestone") return { imp: "Validez un objectif, même si les 3 sont déjà validés", inf: "valider un objectif" };
+  // Audit des textes 5.3 et 12 : l'Échange = ne rien faire (jamais « Passez votre tour »).
+  if (c === "misc" && s === "swap_arrows") return { imp: "Ne faites rien (cela ne compte pas comme passer)", inf: "ne rien faire (cela ne compte pas comme passer)" };
+  // Audit des textes 5.5 : projet standard (la marque PS_FIN devient « , et gagnez … » ou la parenthèse acier / titane, voir finMax).
+  if (c === "misc" && s === "standard_projects") return { imp: "Réalisez un projet standard, sauf Vente de brevets" + PS_FIN, inf: "réaliser un projet standard, sauf Vente de brevets" + PS_FIN };
+  // Audit des textes 5.7, 5.8, 5.9, 5.11 : symboles en gain (action ou corps).
+  if (c === "misc" && s === "chairman") return { imp: "Devenez Président", inf: "devenir Président" };
+  if (c === "misc" && s === "party_leader") return { imp: "Devenez chef d’un parti", inf: "devenir chef d’un parti" };
+  if (c === "misc" && s === "influence") { var inf0 = n + (n > 1 ? " influences" : " influence"); return { imp: "Gagnez " + inf0, inf: "gagner " + inf0 }; }
+  if (c === "misc" && s === "first_player") return { imp: "Devenez le premier joueur à la génération suivante", inf: "devenir le premier joueur à la génération suivante" };
+  // Audit des textes 5.10 : un parti en gain = « placer 1 délégué dans le parti des Rouges ».
+  if (c === "parties") { var dp = n > 1 ? n + " délégués" : "1 délégué"; return { imp: "Placez " + dp + " dans " + partiNom(s), inf: "placer " + dp + " dans " + partiNom(s) }; }
   // Colonies (points 119 et 121).
   if (s === "colony_plus1") return { imp: "Progressez TOUTES les tuiles Colonie de " + n, inf: "progresser TOUTES les tuiles Colonie de " + n };
   if (s === "merchant_fleet") { var fm = n > 1 ? n + " flottes de commerce" : "1 flotte de commerce"; return { imp: "Gagnez " + fm, inf: "gagner " + fm }; }
@@ -265,7 +303,7 @@ function clauseBase0(l, nOverride) {
     return { imp: "Placez " + t2, inf: "placer " + t2 };
   }
   if (c === "globalparameters") {
-    var g = s === "oxygen" ? "l’oxygène" : s === "temperature" ? "la température" : "Vénus";
+    var g = gpNom(s);
     // Signe moins (point 114) : la piste recule ; la règle fan est ajoutée à la fin de la description.
     if (neg) return { imp: "Diminuez " + g + " de " + n, inf: "diminuer " + g + " de " + n };
     return { imp: "Augmentez " + g + " de " + n, inf: "augmenter " + g + " de " + n };
@@ -295,7 +333,7 @@ function prodSentenceOf(box, mem) {
   function perOf(tg) {
     var tags = tg.filter(function (l) { return cat(l) === "tags"; });
     if (tags.length) return perPhrase(tags);
-    if (tg.some(function (l) { return src(l) === "generation"; })) return GEN_PER;
+    if (tg.some(function (l) { return src(l) === "generation"; })) return genPer(tg);
     return perPhrase(tg);
   }
   // Une rangée -> { fixed : « votre production de M€ de 1 », per : « votre production d'acier de 1 pour chaque badge… » }
@@ -379,6 +417,11 @@ function maxTuile(s, n, enJeu) {
   if (enJeu) return zero ? "Nécessite qu’il n’y ait " + qte + " en jeu" : "Nécessite au maximum " + qte + " en jeu";
   return zero ? "Nécessite que vous n’ayez " + qte : "Nécessite que vous ayez au maximum " + qte;
 }
+// Nom d'une tuile spéciale à un seul exemplaire (Capitale, Ferme océanique…) : les tuiles « sp_… » du catalogue.
+function tuileUnique(s) {
+  if (!(String(s).indexOf("sp_") === 0 || s === "special_antenna")) return "";
+  var f = FR_NOM[s]; return f && typeof f === "string" ? f : "";
+}
 function reqSentence() {
   var box = reqBoxLayer(); if (!box) return "";
   var isMax = src(box) === "max_big", icons = reqIcons(box), need = [], inPlay = [], own = [], extra = [];
@@ -414,7 +457,7 @@ function reqSentence() {
     }
     if (c === "globalparameters") {
       var v = gpValue(l);
-      if (s === "oxygen") extra.push(isMax ? "Le niveau d’oxygène doit être de " + v + "% ou moins" : "Nécessite au moins " + v + "% d’oxygène");
+      if (s === "oxygen") extra.push(isMax ? "Le niveau d’oxygène doit être de " + v + "% ou moins" : "Nécessite un niveau d’oxygène d’au moins " + v + "%");   // audit des textes 8
       else if (s === "temperature") extra.push(isMax ? "La température doit être de " + (v > 0 ? "+" : "") + v + "°C ou moins" : "Nécessite une température d’au moins " + (v > 0 ? "+" : "") + v + "°C");
       else extra.push(isMax ? "Vénus doit être à " + v + "% ou moins" : "Nécessite que Vénus ait atteint " + v + "%");   // tournures des cartes françaises (audit F21)
       return;
@@ -423,16 +466,21 @@ function reqSentence() {
     if (s === "generation") { extra.push("Nécessite que la partie soit à la génération " + genValue(l) + " ou " + (isMax ? "moins" : "plus")); return; }
     // Point 295 : tournure des cartes françaises (« Nécessite que les Kelvinistes gouvernent ou que vous ayez 2 délégués
     // dans ce parti. »), avec l'accord du parti (l'Unité / Priorité Mars gouverne).
-    if (c === "parties") { extra.push("Nécessite que " + partiGouverne(s) + " ou que vous ayez 2 délégués dans ce parti"); return; }
-    if (s === "chairman") { extra.push("Vous devez être Président"); return; }
+    // Audit des textes 6 (20 décembre) : maximum = « Nécessite que les Rouges ne gouvernent pas et que vous n’ayez aucun délégué dans ce parti ».
+    if (c === "parties") { extra.push(isMax ? "Nécessite que " + partiNeGouvernePas(s) + " et que vous n’ayez aucun délégué dans ce parti" : "Nécessite que " + partiGouverne(s) + " ou que vous ayez 2 délégués dans ce parti"); return; }
+    // Audit des textes 6 et 9 : tournures officielles du Président.
+    if (s === "chairman") { extra.push(isMax ? "Nécessite que vous ne soyez pas Président" : "Nécessite que vous soyez Président"); return; }
     // Session 7, point 228 : maximum d'une chose qui se compte = « Nécessite N X ou moins » (comme les Océans).
     if (isMax && (s === "party_leader" || s === "delegate")) { extra.push("Nécessite " + n + " " + (s === "delegate" ? (n > 1 ? "délégués" : "délégué") : (n > 1 ? "chefs de parti" : "chef de parti")) + " ou moins"); return; }
-    if (s === "party_leader") { need.push(n !== 1 ? n + " chefs de parti" : "un chef de parti"); return; }
+    // Audit des textes 9 : « Nécessite que vous soyez Chef de 2 partis » (officiel).
+    if (s === "party_leader") { extra.push("Nécessite que vous soyez Chef " + (n !== 1 ? "de " + n + " partis" : "d’un parti")); return; }
     if (s === "delegate") { need.push(n !== 1 ? n + " délégués" : "un délégué"); return; }
     // Point 123 (habillage 7) : prérequis MAXIMUM d'une tuile (Cité, Forêt, Océan, spéciales…). Sans fond rouge sur l'icône :
     // vos tuiles (« Nécessite que vous ayez au maximum 1 tuile Cité ») ; avec fond rouge : tous les joueurs (« … en jeu »).
     // Les Océans n'appartiennent à personne : toujours « en jeu ».
     if (c === "tiles" && isMax && s !== "empty") { extra.push(maxTuile(s, n, red || s === "ocean")); return; }
+    // Audit des textes 7 (20 décembre) : tuile spéciale nommée (un seul exemplaire) : « Nécessite que la tuile Capitale soit en jeu ».
+    if (c === "tiles" && tuileUnique(s)) { extra.push("Nécessite que la tuile " + tuileUnique(s) + " soit en jeu"); return; }
     if (c === "tiles") {
       // Océans : on les compte tous, sans propriétaire (« Nécessite 3 tuiles Océan », « … ou moins »).
       if (s === "ocean") { extra.push(isMax ? "Nécessite " + n + (n > 1 ? " tuiles Océan" : " tuile Océan") + " ou moins" : "Nécessite " + (n !== 1 ? n + " tuiles Océan" : "une tuile Océan")); return; }
@@ -448,6 +496,11 @@ function reqSentence() {
       else own.push(tl);
       return;
     }
+    // Point 131 (habillage 8) : M€ dans l'encadré : « Nécessite d’avoir 10 M€ » (« … ou moins » en maximum).
+    if (s === "megacredit") { extra.push("Nécessite d’avoir " + n + " M€" + (isMax ? " ou moins" : "")); return; }
+    if (s === "influence") { extra.push(isMax ? "Nécessite une influence de " + n + " ou moins" : "Nécessite une influence d’au moins " + n); return; }
+    // Symboles Divers (croix rouge, bouclier, coches, échange) : dessin seulement, pas de phrase.
+    if (typeof DIVERS_REQ !== "undefined" && DIVERS_REQ[s]) return;
     // Session 8, point 255 : cartes en main (« Nécessite 10 cartes en main », « … ou moins »).
     if (s === "card" && !red) { extra.push("Nécessite " + n + (n > 1 ? " cartes" : " carte") + " en main" + (isMax ? " ou moins" : "")); return; }
     // Session 8, point 253 : NT comparé aux autres joueurs.
@@ -476,7 +529,7 @@ function topRows() {
   }).sort(function (a, b) { return a.y - b.y; });
   var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
   ids().forEach(function (id) {
-    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l) && !isSteal(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l) && !isSteal(l) && !isMiscAct(l) && !isDiversRow(l)) || (l._sm && l._sm.g) || l._inReq) return;
     if (l._inVP || (isBarG(l) && boxOf(l))) return;
     var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
     // Déposée dans une case d'action / d'effet (session 3, point 88) : elle y est, quelle que soit sa position.
@@ -713,6 +766,8 @@ function orToMiddle(o) {
   o._zone = { k: uidOf(rw.a), s: side === rw.left ? "L" : "R" };
 }
 E.orDrop = orDrop;
+// Audit des textes 5.5 : le projet standard ouvre la phrase (« Réalisez un projet standard…, et gagnez 1 acier »).
+function psFirst(r) { var a = r.filter(function (t) { return String(t).indexOf(PS_FIN) >= 0; }); return a.length ? a.concat(r.filter(function (t) { return a.indexOf(t) < 0; })) : r; }
 function verbMerge(list) {
   // « Gagnez 2 plantes » + « Gagnez 1 acier » -> « Gagnez 2 plantes et 1 acier »
   var out = [];
@@ -743,6 +798,7 @@ function clauseRuns(items, form, glue) {
   var out = "";
   runs.forEach(function (r, i) {
     if (!r.length) return;
+    r = psFirst(r);
     var vm = verbMerge(r), t = vm.map(function (x, j) { return j ? low(x) : x; }).join(glue || " et ");
     out = out ? orJoin(out, lv, t) : t; lv = lastVerbOf(vm);
   });
@@ -757,9 +813,14 @@ function actionCost(left) {
       return;
     }
     var s0 = src(l), q = qtyL(l, nOf(l));
+    // Audit des textes 5.7 et 5.8 (20 décembre) : Président / chef de parti à gauche de la flèche.
+    if (cat(l) === "misc" && s0 === "chairman") { remove.push(l.obg ? "@Défaussez le Président actuel" : "votre Président"); return; }
+    if (cat(l) === "misc" && s0 === "party_leader") { remove.push("le chef d’un parti (le joueur qui a alors la majorité dans ce parti en devient aussitôt le chef)"); return; }
     if (noWord(l)) return;
-    // Session 7, point 225 : piste globale du côté coût (« Diminuez l’oxygène de 1 »), jamais son nom interne.
-    if (cat(l) === "globalparameters") { prods.push((s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus") + " de " + nOf(l)); return; }
+    // Session 7, point 225 : piste globale du côté coût (« Diminuez le niveau d’oxygène de 1 »), jamais son nom interne.
+    if (cat(l) === "globalparameters") { prods.push(gpNom(s0) + " de " + nOf(l)); return; }
+    // Audit des textes 11 : « Diminuez votre NT de 1 » (jamais « Dépensez 1 NT ») ; fond rouge : le NT de n'importe quel joueur.
+    if (s0 === "TR" && cat(l) === "resources") { prods.push((l.obg ? "le NT de n’importe quel joueur de " : "votre NT de ") + nOf(l)); return; }
     if (s0 === "card" && !l.obg) { discard.push(nOf(l) > 1 ? nOf(l) + " cartes" : "une carte"); return; }   // point 124
     // Session 6, point 214 : une tuile du côté coût d'une flèche = « Retirez 1 tuile Océan ».
     if (cat(l) === "tiles") { var k0 = nOf(l); remove.push(k0 + " " + tileWord(s0, k0)); return; }
@@ -771,6 +832,8 @@ function actionCost(left) {
   var parts = [];
   if (prods.length) parts.push("Diminuez " + joinFr(prods));
   if (spend.length) parts.push("Dépensez " + joinFr(spend));
+  var dfz = remove.filter(function (r) { return r.charAt(0) === "@"; }); remove = remove.filter(function (r) { return r.charAt(0) !== "@"; });
+  dfz.forEach(function (r) { parts.push(r.slice(1)); });
   if (remove.length) parts.push("Retirez " + joinFr(remove));
   if (discard.length) parts.push("Défaussez " + joinFr(discard));
   return parts.map(function (p, i) { return i ? low(p) : p; }).join(" et ");
@@ -854,7 +917,7 @@ function rowText0(rw) {
     }
   }
   // Effet : déclencheur à gauche des deux-points, résultat à droite (point 40 a à k).
-  var trig = "", perAdj = "";
+  var trig = "", perAdj = "", carteSupp = false;
   // Session 7, point 240 : NT barré dans le déclencheur = condition « si vous n’avez pas augmenté votre NT ».
   var ntBar = left.filter(function (l) { return src(l) === "TR" && l.barre; }).length > 0;
   if (ntBar) left = left.filter(function (l) { return !(src(l) === "TR" && l.barre); });
@@ -892,8 +955,15 @@ function rowText0(rw) {
         : TILE_FR[s0] ? "Lorsqu’une tuile " + TILE_FR[s0] + " est placée" : s0 === "city_or_special" ? "Lorsqu’une tuile spéciale ou Cité est placée" : "Lorsqu’une tuile spéciale est placée";
       else trig = "Lorsque vous placez " + tileNoun(l0, 1);
     }
-    else if (c0 === "globalparameters") trig = "Lorsque vous " + (l0._sm && l0._sm.neg ? "diminuez " : "augmentez ") + (s0 === "oxygen" ? "l’oxygène" : s0 === "temperature" ? "la température" : "Vénus");
-    else if (s0 === "card") trig = l0._sm && (l0._sm.sub || l0._sm.cost) ? "Lorsque vous jouez une carte" + cardSub(l0, 1) : "Lorsque vous achetez une carte";
+    else if (c0 === "globalparameters") trig = "Lorsque vous " + (l0._sm && l0._sm.neg ? "diminuez " : "augmentez ") + gpNom(s0);
+    // Audit des textes 13 (20 décembre) : carte seule = achat (phase de recherche) ; ×2 / ×3 = « si vous achetez 2 cartes » ;
+    // signe moins = défausse (« … supplémentaire ») ; fond rouge ignoré ; carte bleue / verte = « active (bleue) » / « automatisée (verte) ».
+    else if (s0 === "card") {
+      var nc = nOf(l0);
+      if (l0._sm && (l0._sm.sub || l0._sm.cost)) { DECLENCHEUR = true; trig = "Lorsque vous jouez une carte" + cardSub(l0, 1); DECLENCHEUR = false; }
+      else if (l0._sm && l0._sm.neg) { trig = "Lorsque vous défaussez une carte"; carteSupp = true; }
+      else trig = nc > 1 ? "Pendant votre phase de recherche, si vous achetez " + nc + " cartes" : "À chaque fois que vous achetez une carte";
+    }
     else if (!noWord(l0)) trig = "Lorsque vous gagnez " + qtyL(l0, nOf(l0));
     // Règle de placement de l'astérisque sur la tuile du déclencheur (« SUR UNE ZONE SANS BONUS DE PLACEMENT »).
     var tr0 = c0 === "tiles" ? astRule(l0) : null;
@@ -921,8 +991,45 @@ function rowText0(rw) {
   else res = low(withPer(clauseRuns(right, "imp")));
   if (!res) return "";
   if (perAdj) res += perAdj;
+  if (carteSupp) res += realR.length === 1 && nOf(realR[0]) > 1 ? " supplémentaires" : " supplémentaire";
   if (ntBar) trig = trig ? trig + ", si vous n’avez pas augmenté votre NT" : "Si vous n’avez pas augmenté votre NT";
   return "Effet : " + (trig ? trig + ", " + res : cap(res));
+}
+// Audit des textes 16 (20 décembre) : tuiles collées (bouton ⬡⬡ ou règle d'astérisque) = une seule phrase :
+// « Placez 2 tuiles Cité ADJACENTES L’UNE À L’AUTRE », « …, CHACUNE ADJACENTE À LA PRÉCÉDENTE » (chaîne),
+// « …, CHACUNE ADJACENTE AUX 2 AUTRES » (triangle) ; une tuile spéciale se nomme (« et la tuile Capitale »).
+// Le verbe est suivi d'une espace insécable : la phrase n'est jamais fusionnée avec un autre « Placez ».
+function tuilesCollees(list) {
+  var tiles = list.filter(function (l) { return l && l.type === "block" && cat(l) === "tiles" && !(l._sm && l._sm.neg) && tuileDuCorps(l); });
+  if (tiles.length < 2) return list;
+  var grp = new Map(); tiles.forEach(function (t) { grp.set(t, [t]); });
+  function lier(a, b) { var ga = grp.get(a), gb = grp.get(b); if (ga === gb) return; gb.forEach(function (t) { ga.push(t); grp.set(t, ga); }); }
+  tiles.forEach(function (t) {
+    if (!(t._sm && t._sm.adj === true)) return;
+    if (isTriTile(t)) {
+      tiles.forEach(function (b) { if (b !== t && Math.abs(b.x - (t.x + t.width / 2)) < 14 && b.y < t.y) { lier(b, t); tiles.forEach(function (a) { if (a !== b && a !== t && Math.abs(a.x + a.width - b.x) < 14 && Math.abs(a.y - b.y) < 14) lier(a, t); }); } });
+      return;
+    }
+    var g = null; tiles.forEach(function (a) { if (a !== t && Math.abs(a.x + a.width - t.x) < 14 && Math.abs(a.y + a.height / 2 - (t.y + t.height / 2)) < 30) g = a; });
+    if (g) lier(g, t);
+  });
+  var vus = [], out = [];
+  list.forEach(function (l) {
+    var g = grp.get(l);
+    if (!g || g.length < 2) { out.push(l); return; }
+    if (vus.indexOf(g) >= 0) return; vus.push(g);
+    var m = g.slice().sort(function (a, b) { return (isTriTile(a) ? 1 : 0) - (isTriTile(b) ? 1 : 0) || a.x - b.x; });
+    var parts = [], n = m.reduce(function (s0, t) { return s0 + nOf(t); }, 0);
+    m.forEach(function (t) {
+      var last = parts[parts.length - 1];
+      if (last && src(last.l) === src(t) && !tuileUnique(src(t)) && !!last.l.obg === !!t.obg) { last.n += nOf(t); return; }
+      parts.push({ l: t, n: nOf(t) });
+    });
+    var noms = joinFr(parts.map(function (p0) { var u = tuileUnique(src(p0.l)); return u ? "la tuile " + u : tileNoun(p0.l, p0.n); }));
+    var fin = n === 2 ? " ADJACENTES L’UNE À L’AUTRE" : m.some(isTriTile) ? ", CHACUNE ADJACENTE AUX 2 AUTRES" : ", CHACUNE ADJACENTE À LA PRÉCÉDENTE";
+    out.push({ type: "tilegroup", txt: "Placez\u00a0" + noms + fin });
+  });
+  return out;
 }
 function bodyClauses(rows, skip0) {
   var bt = bodyTop(), list = ids().map(L).filter(function (l) {
@@ -948,6 +1055,7 @@ function bodyClauses(rows, skip0) {
     skip = skip.concat(per);
   });
   list = list.filter(function (l) { return skip.indexOf(l) < 0; });
+  list = tuilesCollees(list);   // audit des textes 16
   // Session 4, point 125 : « carte ⇄ carte » = échange d'une carte avec un autre joueur, qui choisit la carte qu'il donne.
   for (var si = 1; si < list.length - 1; si++) {
     if (isSwap(list[si]) && isCardL(list[si - 1]) && isCardL(list[si + 1])) list.splice(si - 1, 3, { type: "swapcards", n: nOf(list[si - 1]) });
@@ -962,6 +1070,7 @@ function bodyClauses(rows, skip0) {
   for (var k = 0; k < ents.length; k++) {
     var e = ents[k], l = e.l;
     if (isOrL(l)) { if (runs[runs.length - 1].length) runs.push([]); continue; }
+    if (l.type === "tilegroup") { runs[runs.length - 1].push(l.txt); continue; }
     if (l.type === "swapcards") {
       var sc = l.n > 1 ? l.n + " cartes" : "une carte";
       runs[runs.length - 1].push("Échangez " + sc + " de votre main contre " + sc + " de la main d’un autre joueur, qui choisit " + (l.n > 1 ? "les cartes qu’il vous donne" : "la carte qu’il vous donne"));
@@ -983,6 +1092,8 @@ function bodyClauses(rows, skip0) {
       }
       // « − carte + carte » (point 124) : « Défaussez une carte pour piocher une carte ».
       if (cn && isCardL(l)) { runs[runs.length - 1].push("Défaussez " + (e.n > 1 ? e.n + " cartes" : "une carte") + " pour " + withPer(nx, cn).inf); k++; continue; }
+      // Audit des textes 11 : « Diminuez votre NT de 1 pour gagner 1 acier ».
+      if (cn && src(l) === "TR" && cat(l) === "resources") { runs[runs.length - 1].push("Diminuez votre NT de " + e.n + " pour " + withPer(nx, cn).inf); k++; continue; }
       if (cn) {
         var s0 = src(l), cost = qtyL(l, e.n) + payNote(l);
         if (CARD_RES[s0]) { var r0 = astRule(l); cost += r0 && /N’IMPORTE QUELLE CARTE$/.test(r0.rule) ? " de N’IMPORTE QUELLE carte en votre possession" : r0 && r0.m === "where" ? " de " + r0.rule : " de cette carte"; }
@@ -1002,7 +1113,7 @@ function bodyClauses(rows, skip0) {
   var out = [], lvB = "";
   runs.forEach(function (r, i) {
     if (!r.length) return;
-    var m = verbMerge(r);
+    var m = verbMerge(psFirst(r));
     if (i && out.length) { out[out.length - 1] = orJoin(out[out.length - 1], lvB, m[0]); out = out.concat(m.slice(1)); }
     else out = out.concat(m);
     lvB = lastVerbOf(m);
@@ -1034,6 +1145,9 @@ function perPhrase(per) {
 // Place « Maximum N … comptés » après la phrase qui contient la marque (avant son point, ou à la fin du texte).
 function finMax(t) {
   t = String(t == null ? "" : t);
+  // Audit des textes 5.5 : projet standard suivi d'une ressource = « …, sauf Vente de brevets, et gagnez 1 acier » ;
+  // seul : « … (vous pouvez dépenser de l’acier ou du titane pour le faire) ».
+  t = t.replace(/\u0002(?:\.| et) ([Gg])agne(z|r) /g, ", et gagne$2 ").replace(/\u0002/g, " (vous pouvez dépenser de l’acier ou du titane pour le faire)");
   var re = /\u0001(\d+)\|([^\u0001]*)\u0001/, m, n = 0;
   while ((m = re.exec(t)) && n++ < 20) {
     var avant = t.slice(0, m.index), apres = t.slice(m.index + m[0].length), ph = "Maximum " + m[1] + " " + m[2];
@@ -1045,13 +1159,13 @@ function finMax(t) {
   return t;
 }
 // Libellé court (équilibrage) : la marque devient « (maximum N) ».
-function sansMax(t) { return String(t == null ? "" : t).replace(/\u0001(\d+)\|[^\u0001]*\u0001/g, " (maximum $1)"); }
+function sansMax(t) { return String(t == null ? "" : t).replace(/\u0002/g, "").replace(/\u0001(\d+)\|[^\u0001]*\u0001/g, " (maximum $1)"); }
 E.finMax = finMax;
 function perPhrase0(per) {
   var tg = per.filter(function (l) { return cat(l) === "tags"; });
   if (tg.length) return tagPerPhrase(tg);
   if (src(per[0]) === "diverse") return " pour chaque type de ressource différente que vous possédez";
-  if (src(per[0]) === "generation") return GEN_PER;
+  if (src(per[0]) === "generation") return genPer(per);
   // Audit F18 : plusieurs éléments différents après le « / » (carte ET animal) : une tournure pour chacun, sans en oublier.
   var srcs = []; per.forEach(function (l) { if (srcs.indexOf(src(l)) < 0) srcs.push(src(l)); });
   if (srcs.length > 1) return " " + joinFr(srcs.map(function (s1) { return perPhrase0(per.filter(function (l) { return src(l) === s1; })).trim(); }));
@@ -1059,10 +1173,15 @@ function perPhrase0(per) {
   // Session 6, point 211 : après le « / », une carte, une NT ou une autre ressource.
   if (cat(t0) !== "tiles") {
     if (per.length > 1 && per.every(function (t3) { return src(t3) === s0; })) k = per.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
-    if (s0 === "card") return k > 1 ? " par groupe de " + k + " cartes dans votre main" : " pour chaque carte dans votre main";
-    if (s0 === "TR") return k > 1 ? " par groupe de " + k + " niveaux de NT que vous avez" : " pour chaque niveau de NT que vous avez";
+    // Audit des textes 17 (20 décembre) : gains et production = « pour chaque groupe de N … » (officiel).
+    if (s0 === "card") return k > 1 ? " pour chaque groupe de " + k + " cartes dans votre main" : " pour chaque carte dans votre main";
+    if (s0 === "TR") return k > 1 ? " pour chaque groupe de " + k + " niveaux de NT que vous avez" : " pour chaque niveau de NT que vous avez";
     var nm = motRes(s0, cat(t0));
-    return k > 1 ? " par groupe de " + k + " " + nm[1] + " que vous avez" : " pour chaque " + nm[0] + " que vous avez";
+    // Audit des textes 2 : piste globale = « pour chaque cran d’oxygène atteint ».
+    if (cat(t0) === "globalparameters") return k > 1 ? " pour chaque groupe de " + k + " " + nm[1] + " atteints" : " pour chaque " + nm[0] + " atteint";
+    // Audit des textes 1 : ressources = « que vous possédez » (tournure officielle : « pour chaque flotteur que vous possédez »).
+    var poss = (cat(t0) === "resources" || s0 === "megacredit") && !MOTS_EN_PLUS[s0] ? "que vous possédez" : "que vous avez";
+    return k > 1 ? " pour chaque groupe de " + k + " " + nm[1] + " " + poss : " pour chaque " + nm[0] + " " + poss;
   }
   // Tuiles identiques posées à la suite après le « / » (session 4, point 115) : un groupe (« par groupe de 3 tuiles Océan »).
   if (per.length > 1 && per.every(function (t3) { return src(t3) === s0; })) k = per.reduce(function (a3, t3) { return a3 + nOf(t3); }, 0);
@@ -1070,14 +1189,14 @@ function perPhrase0(per) {
   if (s0 === "ocean") return k > 1 ? " pour chaque groupe de " + k + " tuiles Océan en jeu" : " pour chaque tuile Océan en jeu";
   // « / tuile vide » : Hermetic Order of Mars ; « / tuile ? » : chacune de vos tuiles (points 61 et 64).
   // Point 293 : une tuile sans cadre rouge = « que vous possédez » ; « en jeu » seulement avec le cadre rouge (autre joueur).
-  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " par groupe de " + k + " tuiles que vous possédez" : " pour chaque tuile que vous possédez";
+  if (s0 === "empty" && t0._sm && t0._sm.own) return k > 1 ? " pour chaque groupe de " + k + " tuiles que vous possédez" : " pour chaque tuile que vous possédez";
   if (s0 === "empty") return red ? " pour chaque ZONE VIDE ADJACENTE À UNE TUILE" : " pour chaque ZONE VIDE ADJACENTE À VOS TUILES";
-  if (s0 === "any_tile") return k > 1 ? " par groupe de " + k + " tuiles " + (red ? "en jeu" : "que vous possédez") : " pour chaque tuile " + (red ? "en jeu" : "que vous possédez");
+  if (s0 === "any_tile") return k > 1 ? " pour chaque groupe de " + k + " tuiles " + (red ? "en jeu" : "que vous possédez") : " pour chaque tuile " + (red ? "en jeu" : "que vous possédez");
   var one = tileWord(s0, 1);
   var many = tilePlural(t0);
   // Point 293 (remplace le point 211) : « que vous possédez » sans cadre rouge, « en jeu » avec le cadre rouge (autre joueur).
   var owner = red ? "en jeu" : "que vous possédez";
-  return k > 1 ? " par groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
+  return k > 1 ? " pour chaque groupe de " + k + " " + many + " " + owner : (one === "colonie" ? " pour chaque colonie " : " pour chaque " + one + " ") + owner;
 }
 // Session 6, point 213 : deux productions « par … » de la même ressource et du même propriétaire se disent en une phrase :
 // « Augmentez votre production de M€ de 1 pour chaque badge Espace et de 1 pour chaque badge Microbe en votre possession. »
@@ -1132,6 +1251,6 @@ E.generateDescription = function () {
   if (pvr === "evenement") parts.push(PV_ROUGE_EVENEMENT);
   else if (pvr === "donner") parts.unshift(PV_ROUGE_DONNER);
   // Point 114 : une piste globale qui recule (signe moins sur l'oxygène, la température ou Vénus) : règle fan rappelée.
-  if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq; })) parts.push(GP_BACK_RULE);
+  if (ids().some(function (id) { var l = L(id); return l && cat(l) === "globalparameters" && l._sm && l._sm.neg && !l._inReq && !l._inVP; })) parts.push(GP_BACK_RULE);
   return parts.length ? mergePerSentences(finMax(parts.join(". ") + ".")) : "";
 };

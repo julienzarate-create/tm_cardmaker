@@ -21,19 +21,19 @@
       "k": "umxj3ej0btvmmj",
       "s": "L"
      },
-     "height": 104,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 141,
-     "x": 241,
-     "y": 275
+     "width": 122,
+     "x": 250,
+     "y": 283
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 NT pour piocher 1 carte.)"
+     "(Action : Diminuez votre NT de 1 pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -84,15 +84,15 @@
       "k": "umxj3ej0wufjtc",
       "s": "R"
      },
-     "height": 104,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 141,
-     "x": 448,
-     "y": 261
+     "width": 122,
+     "x": 457,
+     "y": 268
     },
     "description": "",
     "effets": [
@@ -134,8 +134,8 @@
      "_auto": true,
      "_ax": 88,
      "_ay": 733,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -145,14 +145,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 186,
-     "height": 105,
+     "_sw": 165,
+     "height": 90,
      "name": "",
      "obg": true,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 186,
+     "width": 165,
      "x": 88,
      "y": 733
     },
@@ -192,8 +192,8 @@
      "_auto": true,
      "_ax": 180,
      "_ay": 679,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -201,14 +201,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 142,
-     "height": 105,
+     "_sw": 122,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 142,
+     "width": 122,
      "x": 180,
      "y": 679
     },
@@ -250,9 +250,9 @@
      "_ar": 1.351010101010101,
      "_auto": true,
      "_ax": 207,
-     "_ay": 687,
-     "_defH": 105,
-     "_defW": 141,
+     "_ay": 695,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -260,16 +260,16 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 142,
-     "height": 105,
+     "_sw": 122,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 142,
+     "width": 122,
      "x": 207,
-     "y": 687
+     "y": 695
     },
     "description": "(Placez une tuile Cité. Augmentez votre NT de 1. Gagnez 1 plante.)",
     "effets": [],
@@ -315,8 +315,8 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -324,14 +324,14 @@
       "n": 1,
       "row": "pos"
      },
-     "_sw": 142,
-     "height": 105,
+     "_sw": 122,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 142,
+     "width": 122,
      "x": 82,
      "y": 679
     },
@@ -380,15 +380,15 @@
       "k": "umxj3ej1hoigwv",
       "s": "L"
      },
-     "height": 104,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 141,
-     "x": 283,
-     "y": 275
+     "width": 122,
+     "x": 292,
+     "y": 282
     },
     "description": "",
     "effets": [
@@ -441,15 +441,15 @@
       "k": "umxj3ej22dpgnd",
       "s": "R"
      },
-     "height": 104,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 141,
-     "x": 404,
-     "y": 260
+     "width": 122,
+     "x": 413,
+     "y": 267
     },
     "description": "",
     "effets": [
@@ -489,10 +489,10 @@
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
      "_auto": true,
-     "_ax": 189,
+     "_ax": 82,
      "_ay": 679,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -500,15 +500,15 @@
       "n": 3,
       "row": "pos"
      },
-     "_sw": 451,
-     "height": 105,
+     "_sw": 386,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 451,
-     "x": 189,
+     "width": 386,
+     "x": 82,
      "y": 679
     },
     "description": "(Augmentez votre NT de 3.)",
@@ -543,8 +543,8 @@
      "_appliedPreset": "TR",
      "_ar": 1.351010101010101,
      "_auto": false,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_hz": "body",
      "_hzo": 10,
@@ -554,15 +554,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 105,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 142,
-     "x": 492,
-     "y": 534
+     "width": 122,
+     "x": 502,
+     "y": 542
     },
     "description": "(Augmentez votre NT de 1.)",
     "effets": [],
@@ -598,8 +598,8 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -609,14 +609,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 186,
-     "height": 105,
+     "_sw": 165,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 186,
+     "width": 165,
      "x": 82,
      "y": 679
     },
@@ -717,15 +717,15 @@
       "n": 1,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 89,
+     "width": 81,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite un NT de 1 ou moins.)",
     "effets": [],
@@ -761,15 +761,15 @@
       "n": 2,
       "row": "pos"
      },
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 186,
+     "width": 169,
      "x": 202,
-     "y": 89
+     "y": 92
     },
     "description": "(Nécessite un NT d’au moins 2.)",
     "effets": [],
@@ -862,14 +862,14 @@
       "pos": false,
       "row": "pos"
      },
-     "_sw": 97,
+     "_sw": 101,
      "height": 55,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 97,
+     "width": 101,
      "x": 375,
      "y": 615
     },
@@ -907,8 +907,8 @@
      "_auto": true,
      "_ax": 82,
      "_ay": 679,
-     "_defH": 105,
-     "_defW": 141,
+     "_defH": 90,
+     "_defW": 122,
      "_hidePresetMenu": true,
      "_resSrc": "TR",
      "_sm": {
@@ -917,14 +917,14 @@
       "row": "pos",
       "x": "X"
      },
-     "_sw": 194,
-     "height": 105,
+     "_sw": 166,
+     "height": 90,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 194,
+     "width": 166,
      "x": 82,
      "y": 679
     },
@@ -983,11 +983,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 activiste de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource activiste de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1000,7 +1000,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 activiste → 1 carte",
+      "label": "action : 1 ressource activiste → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -1048,7 +1048,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 activiste sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource activiste sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1056,7 +1056,7 @@
       [
        "other",
        0,
-       "action : 1 activiste"
+       "action : 1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1065,7 +1065,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 activiste",
+      "label": "action : 1 M€ → 1 ressource activiste",
       "reasoning": "",
       "uses": 4
      },
@@ -1114,7 +1114,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 activiste à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource activiste à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1122,7 +1122,7 @@
       [
        "zero",
        0,
-       "− 1 activiste (adversaire : 0, barème)"
+       "− 1 ressource activiste (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -1136,7 +1136,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 activiste (adversaire : 0, barème)"
+      "− 1 ressource activiste (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -1170,7 +1170,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 activiste sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource activiste sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1183,7 +1183,7 @@
       [
        "other",
        0,
-       "1 activiste"
+       "1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1207,7 +1207,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -1226,10 +1226,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 activiste sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource activiste sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1242,7 +1242,7 @@
       [
        "other",
        0,
-       "1 activiste"
+       "1 ressource activiste"
       ],
       [
        "plants",
@@ -1293,7 +1293,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 activiste sur cette carte.)",
+    "description": "(Ajoutez 1 ressource activiste sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1301,7 +1301,7 @@
       [
        "other",
        0,
-       "1 activiste"
+       "1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1346,11 +1346,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 activiste, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource activiste, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1411,7 +1411,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 activiste sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource activiste sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1419,7 +1419,7 @@
       [
        "other",
        0,
-       "effet : 1 activiste"
+       "effet : 1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1428,7 +1428,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 activiste",
+      "label": "effet : 1 ressource activiste",
       "reasoning": "",
       "uses": 4
      },
@@ -1475,7 +1475,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 activistes sur cette carte.)",
+    "description": "(Ajoutez 3 ressources activistes sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1483,7 +1483,7 @@
       [
        "other",
        0,
-       "3 activistes"
+       "3 ressources activistes"
       ]
      ],
      "erreur": null,
@@ -1528,7 +1528,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 activiste sur cette carte.",
+    "description": "Ajoutez 1 ressource activiste sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1536,7 +1536,7 @@
       [
        "other",
        0,
-       "1 activiste"
+       "1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1584,7 +1584,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 activiste de cette carte.)",
+    "description": "(Retirez 1 ressource activiste de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1592,7 +1592,7 @@
       [
        "other",
        0,
-       "− 1 activiste"
+       "− 1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1637,7 +1637,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par activiste sur cette carte.)",
+    "description": "(1 PV par ressource activiste sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1681,7 +1681,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 activiste ou moins.)",
+    "description": "(Nécessite 1 ressource activiste ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1692,7 +1692,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 activiste ou moins",
+      "label": "Nécessite 1 ressource activiste ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -1725,7 +1725,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 activistes.)",
+    "description": "(Nécessite que vous possédiez 2 ressources activistes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1736,7 +1736,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 activistes",
+      "label": "Nécessite que vous possédiez 2 ressources activistes",
       "tag": null
      },
      "valeur": 0,
@@ -1772,7 +1772,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 activiste sur cette carte.)",
+    "description": "(Ajoutez 1 ressource activiste sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1780,7 +1780,7 @@
       [
        "other",
        0,
-       "1 activiste"
+       "1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1827,7 +1827,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 activiste de cette carte.)",
+    "description": "(Retirez 1 ressource activiste de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1835,7 +1835,7 @@
       [
        "other",
        0,
-       "− 1 activiste"
+       "− 1 ressource activiste"
       ]
      ],
      "erreur": null,
@@ -1882,7 +1882,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X activistes sur cette carte.)",
+    "description": "(Ajoutez X ressources activistes sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -1890,7 +1890,7 @@
       [
        "other",
        0,
-       "X activistes (X = 3)"
+       "X ressources activistes (X = 3)"
       ]
      ],
      "erreur": null,
@@ -1937,11 +1937,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 agenda de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource agenda de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -1954,7 +1954,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 agenda → 1 carte",
+      "label": "action : 1 ressource agenda → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -1998,11 +1998,11 @@
      "type": "block",
      "width": 78,
      "x": 479,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 agenda sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource agenda sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2010,7 +2010,7 @@
       [
        "other",
        0,
-       "action : 1 agenda"
+       "action : 1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2019,7 +2019,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 agenda",
+      "label": "action : 1 M€ → 1 ressource agenda",
       "reasoning": "",
       "uses": 4
      },
@@ -2068,7 +2068,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 agenda à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource agenda à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2076,7 +2076,7 @@
       [
        "zero",
        0,
-       "− 1 agenda (adversaire : 0, barème)"
+       "− 1 ressource agenda (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -2090,7 +2090,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 agenda (adversaire : 0, barème)"
+      "− 1 ressource agenda (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -2124,7 +2124,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 agenda sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource agenda sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2137,7 +2137,7 @@
       [
        "other",
        0,
-       "1 agenda"
+       "1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2161,7 +2161,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -2180,10 +2180,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 agenda sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource agenda sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2196,7 +2196,7 @@
       [
        "other",
        0,
-       "1 agenda"
+       "1 ressource agenda"
       ],
       [
        "plants",
@@ -2247,7 +2247,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 agenda sur cette carte.)",
+    "description": "(Ajoutez 1 ressource agenda sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2255,7 +2255,7 @@
       [
        "other",
        0,
-       "1 agenda"
+       "1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2300,11 +2300,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 agenda, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource agenda, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2365,7 +2365,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 agenda sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource agenda sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -2373,7 +2373,7 @@
       [
        "other",
        0,
-       "effet : 1 agenda"
+       "effet : 1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2382,7 +2382,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 agenda",
+      "label": "effet : 1 ressource agenda",
       "reasoning": "",
       "uses": 4
      },
@@ -2429,7 +2429,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 agendas sur cette carte.)",
+    "description": "(Ajoutez 3 ressources agendas sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2437,7 +2437,7 @@
       [
        "other",
        0,
-       "3 agendas"
+       "3 ressources agendas"
       ]
      ],
      "erreur": null,
@@ -2482,7 +2482,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 agenda sur cette carte.",
+    "description": "Ajoutez 1 ressource agenda sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2490,7 +2490,7 @@
       [
        "other",
        0,
-       "1 agenda"
+       "1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2538,7 +2538,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 agenda de cette carte.)",
+    "description": "(Retirez 1 ressource agenda de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2546,7 +2546,7 @@
       [
        "other",
        0,
-       "− 1 agenda"
+       "− 1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2591,7 +2591,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par agenda sur cette carte.)",
+    "description": "(1 PV par ressource agenda sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2635,7 +2635,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 agenda ou moins.)",
+    "description": "(Nécessite 1 ressource agenda ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2646,7 +2646,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 agenda ou moins",
+      "label": "Nécessite 1 ressource agenda ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -2679,7 +2679,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 agendas.)",
+    "description": "(Nécessite que vous possédiez 2 ressources agendas.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2690,7 +2690,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 agendas",
+      "label": "Nécessite que vous possédiez 2 ressources agendas",
       "tag": null
      },
      "valeur": 0,
@@ -2726,7 +2726,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 agenda sur cette carte.)",
+    "description": "(Ajoutez 1 ressource agenda sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2734,7 +2734,7 @@
       [
        "other",
        0,
-       "1 agenda"
+       "1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2781,7 +2781,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 agenda de cette carte.)",
+    "description": "(Retirez 1 ressource agenda de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2789,7 +2789,7 @@
       [
        "other",
        0,
-       "− 1 agenda"
+       "− 1 ressource agenda"
       ]
      ],
      "erreur": null,
@@ -2836,7 +2836,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X agendas sur cette carte.)",
+    "description": "(Ajoutez X ressources agendas sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -2844,7 +2844,7 @@
       [
        "other",
        0,
-       "X agendas (X = 3)"
+       "X ressources agendas (X = 3)"
       ]
      ],
      "erreur": null,
@@ -7058,11 +7058,11 @@
      "type": "block",
      "width": 72,
      "x": 317,
-     "y": 276
+     "y": 258
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous achetez une carte, gagnez 1 M€.)"
+     "(Effet : À chaque fois que vous achetez une carte, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10515,11 +10515,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 clone de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource clone de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10532,7 +10532,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 clone → 1 carte",
+      "label": "action : 1 ressource clone → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -10580,7 +10580,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 clone sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource clone sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10588,7 +10588,7 @@
       [
        "other",
        0,
-       "action : 1 clone"
+       "action : 1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -10597,7 +10597,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 clone",
+      "label": "action : 1 M€ → 1 ressource clone",
       "reasoning": "",
       "uses": 4
      },
@@ -10646,7 +10646,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 clone à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource clone à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10654,7 +10654,7 @@
       [
        "zero",
        0,
-       "− 1 clone (adversaire : 0, barème)"
+       "− 1 ressource clone (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -10668,7 +10668,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 clone (adversaire : 0, barème)"
+      "− 1 ressource clone (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -10702,7 +10702,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 clone sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource clone sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10715,7 +10715,7 @@
       [
        "other",
        0,
-       "1 clone"
+       "1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -10739,7 +10739,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -10758,10 +10758,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 clone sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource clone sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10774,7 +10774,7 @@
       [
        "other",
        0,
-       "1 clone"
+       "1 ressource clone"
       ],
       [
        "plants",
@@ -10825,7 +10825,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 clone sur cette carte.)",
+    "description": "(Ajoutez 1 ressource clone sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -10833,7 +10833,7 @@
       [
        "other",
        0,
-       "1 clone"
+       "1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -10878,11 +10878,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 clone, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource clone, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10943,7 +10943,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 clone sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource clone sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -10951,7 +10951,7 @@
       [
        "other",
        0,
-       "effet : 1 clone"
+       "effet : 1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -10960,7 +10960,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 clone",
+      "label": "effet : 1 ressource clone",
       "reasoning": "",
       "uses": 4
      },
@@ -11007,7 +11007,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 clones sur cette carte.)",
+    "description": "(Ajoutez 3 ressources clones sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11015,7 +11015,7 @@
       [
        "other",
        0,
-       "3 clones"
+       "3 ressources clones"
       ]
      ],
      "erreur": null,
@@ -11060,7 +11060,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 clone sur cette carte.",
+    "description": "Ajoutez 1 ressource clone sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11068,7 +11068,7 @@
       [
        "other",
        0,
-       "1 clone"
+       "1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -11116,7 +11116,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 clone de cette carte.)",
+    "description": "(Retirez 1 ressource clone de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11124,7 +11124,7 @@
       [
        "other",
        0,
-       "− 1 clone"
+       "− 1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -11169,7 +11169,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par clone sur cette carte.)",
+    "description": "(1 PV par ressource clone sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11213,7 +11213,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 clone ou moins.)",
+    "description": "(Nécessite 1 ressource clone ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11224,7 +11224,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 clone ou moins",
+      "label": "Nécessite 1 ressource clone ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -11257,7 +11257,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 clones.)",
+    "description": "(Nécessite que vous possédiez 2 ressources clones.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11268,7 +11268,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 clones",
+      "label": "Nécessite que vous possédiez 2 ressources clones",
       "tag": null
      },
      "valeur": 0,
@@ -11304,7 +11304,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 clone sur cette carte.)",
+    "description": "(Ajoutez 1 ressource clone sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11312,7 +11312,7 @@
       [
        "other",
        0,
-       "1 clone"
+       "1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -11359,7 +11359,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 clone de cette carte.)",
+    "description": "(Retirez 1 ressource clone de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11367,7 +11367,7 @@
       [
        "other",
        0,
-       "− 1 clone"
+       "− 1 ressource clone"
       ]
      ],
      "erreur": null,
@@ -11414,7 +11414,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X clones sur cette carte.)",
+    "description": "(Ajoutez X ressources clones sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11422,7 +11422,7 @@
       [
        "other",
        0,
-       "X clones (X = 3)"
+       "X ressources clones (X = 3)"
       ]
      ],
      "erreur": null,
@@ -11469,11 +11469,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 donnée de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource donnée de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11486,7 +11486,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 donnée → 1 carte",
+      "label": "action : 1 ressource donnée → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -11536,7 +11536,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 donnée sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource donnée sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11549,7 +11549,7 @@
        "data"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 donnée",
+      "label": "action : 1 M€ → 1 ressource donnée",
       "reasoning": "",
       "uses": 4
      },
@@ -11596,7 +11596,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 donnée à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource donnée à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11604,7 +11604,7 @@
       [
        "zero",
        0,
-       "− 1 donnée (adversaire : 0, barème)"
+       "− 1 ressource donnée (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -11618,7 +11618,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 donnée (adversaire : 0, barème)"
+      "− 1 ressource donnée (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -11652,7 +11652,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 donnée sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource donnée sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11665,7 +11665,7 @@
       [
        "data",
        1,
-       "1 donnée"
+       "1 ressource donnée"
       ]
      ],
      "erreur": null,
@@ -11689,7 +11689,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -11708,10 +11708,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 donnée sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource donnée sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11724,7 +11724,7 @@
       [
        "data",
        1,
-       "1 donnée"
+       "1 ressource donnée"
       ],
       [
        "plants",
@@ -11775,7 +11775,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 donnée sur cette carte.)",
+    "description": "(Ajoutez 1 ressource donnée sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11783,7 +11783,7 @@
       [
        "data",
        1,
-       "1 donnée"
+       "1 ressource donnée"
       ]
      ],
      "erreur": null,
@@ -11828,11 +11828,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 donnée, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource donnée, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11893,7 +11893,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 donnée sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource donnée sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -11906,7 +11906,7 @@
        "data"
       ],
       "kind": "effect",
-      "label": "effet : 1 donnée",
+      "label": "effet : 1 ressource donnée",
       "reasoning": "",
       "uses": 4
      },
@@ -11951,7 +11951,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 données sur cette carte.)",
+    "description": "(Ajoutez 3 ressources données sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -11959,7 +11959,7 @@
       [
        "data",
        3,
-       "3 données"
+       "3 ressources données"
       ]
      ],
      "erreur": null,
@@ -12004,7 +12004,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 donnée sur cette carte.",
+    "description": "Ajoutez 1 ressource donnée sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12012,7 +12012,7 @@
       [
        "data",
        1,
-       "1 donnée"
+       "1 ressource donnée"
       ]
      ],
      "erreur": null,
@@ -12060,7 +12060,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 donnée de cette carte.)",
+    "description": "(Retirez 1 ressource donnée de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12068,7 +12068,7 @@
       [
        "data",
        -1,
-       "− 1 donnée"
+       "− 1 ressource donnée"
       ]
      ],
      "erreur": null,
@@ -12113,7 +12113,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par donnée sur cette carte.)",
+    "description": "(1 PV par ressource donnée sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12157,7 +12157,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 donnée ou moins.)",
+    "description": "(Nécessite 1 ressource donnée ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12168,7 +12168,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 donnée ou moins",
+      "label": "Nécessite 1 ressource donnée ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -12201,7 +12201,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 données.)",
+    "description": "(Nécessite que vous possédiez 2 ressources données.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12212,7 +12212,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 données",
+      "label": "Nécessite que vous possédiez 2 ressources données",
       "tag": null
      },
      "valeur": 0,
@@ -12248,7 +12248,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 donnée sur cette carte.)",
+    "description": "(Ajoutez 1 ressource donnée sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12256,7 +12256,7 @@
       [
        "data",
        1,
-       "1 donnée"
+       "1 ressource donnée"
       ]
      ],
      "erreur": null,
@@ -12303,7 +12303,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 donnée de cette carte.)",
+    "description": "(Retirez 1 ressource donnée de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12311,7 +12311,7 @@
       [
        "data",
        -1,
-       "− 1 donnée"
+       "− 1 ressource donnée"
       ]
      ],
      "erreur": null,
@@ -12358,7 +12358,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X données sur cette carte.)",
+    "description": "(Ajoutez X ressources données sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -12366,7 +12366,7 @@
       [
        "data",
        3,
-       "X données (X = 3)"
+       "X ressources données (X = 3)"
       ]
      ],
      "erreur": null,
@@ -14321,11 +14321,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 maladie de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource maladie de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14338,7 +14338,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 maladie → 1 carte",
+      "label": "action : 1 ressource maladie → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -14388,7 +14388,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 maladie sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource maladie sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14401,7 +14401,7 @@
        "disease"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 maladie",
+      "label": "action : 1 M€ → 1 ressource maladie",
       "reasoning": "",
       "uses": 4
      },
@@ -14448,7 +14448,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 maladie à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource maladie à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14456,7 +14456,7 @@
       [
        "zero",
        0,
-       "− 1 maladie (adversaire : 0, barème)"
+       "− 1 ressource maladie (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -14470,7 +14470,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 maladie (adversaire : 0, barème)"
+      "− 1 ressource maladie (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -14504,7 +14504,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 maladie sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource maladie sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14517,7 +14517,7 @@
       [
        "disease",
        1,
-       "1 maladie"
+       "1 ressource maladie"
       ]
      ],
      "erreur": null,
@@ -14541,7 +14541,7 @@
      "_appliedPreset": null,
      "_ar": 0.9969788519637462,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -14560,10 +14560,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 maladie sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource maladie sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14576,7 +14576,7 @@
       [
        "disease",
        1,
-       "1 maladie"
+       "1 ressource maladie"
       ],
       [
        "plants",
@@ -14627,7 +14627,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 maladie sur cette carte.)",
+    "description": "(Ajoutez 1 ressource maladie sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14635,7 +14635,7 @@
       [
        "disease",
        1,
-       "1 maladie"
+       "1 ressource maladie"
       ]
      ],
      "erreur": null,
@@ -14680,11 +14680,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 maladie, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource maladie, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14745,7 +14745,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 maladie sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource maladie sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -14758,7 +14758,7 @@
        "disease"
       ],
       "kind": "effect",
-      "label": "effet : 1 maladie",
+      "label": "effet : 1 ressource maladie",
       "reasoning": "",
       "uses": 4
      },
@@ -14803,7 +14803,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 maladies sur cette carte.)",
+    "description": "(Ajoutez 3 ressources maladies sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14811,7 +14811,7 @@
       [
        "disease",
        3,
-       "3 maladies"
+       "3 ressources maladies"
       ]
      ],
      "erreur": null,
@@ -14856,7 +14856,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 maladie sur cette carte.",
+    "description": "Ajoutez 1 ressource maladie sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14864,7 +14864,7 @@
       [
        "disease",
        1,
-       "1 maladie"
+       "1 ressource maladie"
       ]
      ],
      "erreur": null,
@@ -14912,7 +14912,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 maladie de cette carte.)",
+    "description": "(Retirez 1 ressource maladie de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -14920,7 +14920,7 @@
       [
        "disease",
        -1,
-       "− 1 maladie"
+       "− 1 ressource maladie"
       ]
      ],
      "erreur": null,
@@ -14965,7 +14965,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par maladie sur cette carte.)",
+    "description": "(1 PV par ressource maladie sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15009,7 +15009,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 maladie ou moins.)",
+    "description": "(Nécessite 1 ressource maladie ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15020,7 +15020,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 maladie ou moins",
+      "label": "Nécessite 1 ressource maladie ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -15053,7 +15053,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 maladies.)",
+    "description": "(Nécessite que vous possédiez 2 ressources maladies.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15064,7 +15064,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 maladies",
+      "label": "Nécessite que vous possédiez 2 ressources maladies",
       "tag": null
      },
      "valeur": 0,
@@ -15100,7 +15100,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 maladie sur cette carte.)",
+    "description": "(Ajoutez 1 ressource maladie sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15108,7 +15108,7 @@
       [
        "disease",
        1,
-       "1 maladie"
+       "1 ressource maladie"
       ]
      ],
      "erreur": null,
@@ -15155,7 +15155,7 @@
      "x": 357,
      "y": 618
     },
-    "description": "(Retirez 1 maladie de cette carte.)",
+    "description": "(Retirez 1 ressource maladie de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15163,7 +15163,7 @@
       [
        "disease",
        -1,
-       "− 1 maladie"
+       "− 1 ressource maladie"
       ]
      ],
      "erreur": null,
@@ -15210,7 +15210,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X maladies sur cette carte.)",
+    "description": "(Ajoutez X ressources maladies sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -15218,7 +15218,7 @@
       [
        "disease",
        3,
-       "X maladies (X = 3)"
+       "X ressources maladies (X = 3)"
       ]
      ],
      "erreur": null,
@@ -16229,11 +16229,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 chasseur de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource chasseur de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16246,7 +16246,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 chasseur → 1 carte",
+      "label": "action : 1 ressource chasseur → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -16296,7 +16296,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 chasseur sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource chasseur sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16309,7 +16309,7 @@
        "fighter"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 chasseur",
+      "label": "action : 1 M€ → 1 ressource chasseur",
       "reasoning": "",
       "uses": 4
      },
@@ -16356,7 +16356,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 chasseur à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource chasseur à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16364,7 +16364,7 @@
       [
        "zero",
        0,
-       "− 1 chasseur (adversaire : 0, barème)"
+       "− 1 ressource chasseur (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -16378,7 +16378,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 chasseur (adversaire : 0, barème)"
+      "− 1 ressource chasseur (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -16412,7 +16412,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 chasseur sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource chasseur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16425,7 +16425,7 @@
       [
        "fighter",
        1,
-       "1 chasseur"
+       "1 ressource chasseur"
       ]
      ],
      "erreur": null,
@@ -16449,7 +16449,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -16468,10 +16468,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 chasseur sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource chasseur sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16484,7 +16484,7 @@
       [
        "fighter",
        1,
-       "1 chasseur"
+       "1 ressource chasseur"
       ],
       [
        "plants",
@@ -16535,7 +16535,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 chasseur sur cette carte.)",
+    "description": "(Ajoutez 1 ressource chasseur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16543,7 +16543,7 @@
       [
        "fighter",
        1,
-       "1 chasseur"
+       "1 ressource chasseur"
       ]
      ],
      "erreur": null,
@@ -16588,11 +16588,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 chasseur, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource chasseur, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16653,7 +16653,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 chasseur sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource chasseur sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -16666,7 +16666,7 @@
        "fighter"
       ],
       "kind": "effect",
-      "label": "effet : 1 chasseur",
+      "label": "effet : 1 ressource chasseur",
       "reasoning": "",
       "uses": 4
      },
@@ -16711,7 +16711,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 chasseurs sur cette carte.)",
+    "description": "(Ajoutez 3 ressources chasseurs sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16719,7 +16719,7 @@
       [
        "fighter",
        3,
-       "3 chasseurs"
+       "3 ressources chasseurs"
       ]
      ],
      "erreur": null,
@@ -16764,7 +16764,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 chasseur sur cette carte.",
+    "description": "Ajoutez 1 ressource chasseur sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16772,7 +16772,7 @@
       [
        "fighter",
        1,
-       "1 chasseur"
+       "1 ressource chasseur"
       ]
      ],
      "erreur": null,
@@ -16820,7 +16820,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 chasseur de cette carte.)",
+    "description": "(Retirez 1 ressource chasseur de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16828,7 +16828,7 @@
       [
        "fighter",
        -1,
-       "− 1 chasseur"
+       "− 1 ressource chasseur"
       ]
      ],
      "erreur": null,
@@ -16873,7 +16873,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par chasseur sur cette carte.)",
+    "description": "(1 PV par ressource chasseur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16917,7 +16917,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 chasseur ou moins.)",
+    "description": "(Nécessite 1 ressource chasseur ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16928,7 +16928,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 chasseur ou moins",
+      "label": "Nécessite 1 ressource chasseur ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -16961,7 +16961,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 chasseurs.)",
+    "description": "(Nécessite que vous possédiez 2 ressources chasseurs.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -16972,7 +16972,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 chasseurs",
+      "label": "Nécessite que vous possédiez 2 ressources chasseurs",
       "tag": null
      },
      "valeur": 0,
@@ -17008,7 +17008,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 chasseur sur cette carte.)",
+    "description": "(Ajoutez 1 ressource chasseur sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17016,7 +17016,7 @@
       [
        "fighter",
        1,
-       "1 chasseur"
+       "1 ressource chasseur"
       ]
      ],
      "erreur": null,
@@ -17063,7 +17063,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 chasseur de cette carte.)",
+    "description": "(Retirez 1 ressource chasseur de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17071,7 +17071,7 @@
       [
        "fighter",
        -1,
-       "− 1 chasseur"
+       "− 1 ressource chasseur"
       ]
      ],
      "erreur": null,
@@ -17118,7 +17118,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X chasseurs sur cette carte.)",
+    "description": "(Ajoutez X ressources chasseurs sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -17126,7 +17126,7 @@
       [
        "fighter",
        3,
-       "X chasseurs (X = 3)"
+       "X ressources chasseurs (X = 3)"
       ]
      ],
      "erreur": null,
@@ -18117,11 +18117,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 graphène de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource graphène de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18134,7 +18134,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 graphène → 1 carte",
+      "label": "action : 1 ressource graphène → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -18180,11 +18180,11 @@
      "type": "block",
      "width": 78,
      "x": 479,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 graphène sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource graphène sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18197,7 +18197,7 @@
        "graphene"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 graphène",
+      "label": "action : 1 M€ → 1 ressource graphène",
       "reasoning": "",
       "uses": 4
      },
@@ -18244,7 +18244,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 graphène à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource graphène à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18252,7 +18252,7 @@
       [
        "zero",
        0,
-       "− 1 graphène (adversaire : 0, barème)"
+       "− 1 ressource graphène (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -18266,7 +18266,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 graphène (adversaire : 0, barème)"
+      "− 1 ressource graphène (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -18300,7 +18300,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 graphène sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource graphène sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18313,7 +18313,7 @@
       [
        "graphene",
        1,
-       "1 graphène"
+       "1 ressource graphène"
       ]
      ],
      "erreur": null,
@@ -18337,7 +18337,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -18356,10 +18356,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 graphène sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource graphène sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18372,7 +18372,7 @@
       [
        "graphene",
        1,
-       "1 graphène"
+       "1 ressource graphène"
       ],
       [
        "plants",
@@ -18423,7 +18423,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 graphène sur cette carte.)",
+    "description": "(Ajoutez 1 ressource graphène sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18431,7 +18431,7 @@
       [
        "graphene",
        1,
-       "1 graphène"
+       "1 ressource graphène"
       ]
      ],
      "erreur": null,
@@ -18476,11 +18476,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 graphène, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource graphène, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18541,7 +18541,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 graphène sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource graphène sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -18554,7 +18554,7 @@
        "graphene"
       ],
       "kind": "effect",
-      "label": "effet : 1 graphène",
+      "label": "effet : 1 ressource graphène",
       "reasoning": "",
       "uses": 4
      },
@@ -18599,7 +18599,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 graphènes sur cette carte.)",
+    "description": "(Ajoutez 3 ressources graphènes sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18607,7 +18607,7 @@
       [
        "graphene",
        3,
-       "3 graphènes"
+       "3 ressources graphènes"
       ]
      ],
      "erreur": null,
@@ -18652,7 +18652,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 graphène sur cette carte.",
+    "description": "Ajoutez 1 ressource graphène sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18660,7 +18660,7 @@
       [
        "graphene",
        1,
-       "1 graphène"
+       "1 ressource graphène"
       ]
      ],
      "erreur": null,
@@ -18708,7 +18708,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 graphène de cette carte.)",
+    "description": "(Retirez 1 ressource graphène de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18716,7 +18716,7 @@
       [
        "graphene",
        -1,
-       "− 1 graphène"
+       "− 1 ressource graphène"
       ]
      ],
      "erreur": null,
@@ -18761,7 +18761,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par graphène sur cette carte.)",
+    "description": "(1 PV par ressource graphène sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18805,7 +18805,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 graphène ou moins.)",
+    "description": "(Nécessite 1 ressource graphène ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18816,7 +18816,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 graphène ou moins",
+      "label": "Nécessite 1 ressource graphène ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -18849,7 +18849,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 graphènes.)",
+    "description": "(Nécessite que vous possédiez 2 ressources graphènes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18860,7 +18860,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 graphènes",
+      "label": "Nécessite que vous possédiez 2 ressources graphènes",
       "tag": null
      },
      "valeur": 0,
@@ -18896,7 +18896,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 graphène sur cette carte.)",
+    "description": "(Ajoutez 1 ressource graphène sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18904,7 +18904,7 @@
       [
        "graphene",
        1,
-       "1 graphène"
+       "1 ressource graphène"
       ]
      ],
      "erreur": null,
@@ -18951,7 +18951,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 graphène de cette carte.)",
+    "description": "(Retirez 1 ressource graphène de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -18959,7 +18959,7 @@
       [
        "graphene",
        -1,
-       "− 1 graphène"
+       "− 1 ressource graphène"
       ]
      ],
      "erreur": null,
@@ -19006,7 +19006,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X graphènes sur cette carte.)",
+    "description": "(Ajoutez X ressources graphènes sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19014,7 +19014,7 @@
       [
        "graphene",
        3,
-       "X graphènes (X = 3)"
+       "X ressources graphènes (X = 3)"
       ]
      ],
      "erreur": null,
@@ -19061,11 +19061,11 @@
      "type": "block",
      "width": 91,
      "x": 266,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 handicap pour piocher 1 carte.)"
+     "(Action : Dépensez 1 ressource handicap pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -19078,7 +19078,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 handicap → 1 carte",
+      "label": "action : 1 ressource handicap → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -19122,11 +19122,11 @@
      "type": "block",
      "width": 91,
      "x": 473,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour gagner 1 handicap.)"
+     "(Action : Dépensez 1 M€ pour gagner 1 ressource handicap.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -19134,7 +19134,7 @@
       [
        "other",
        0,
-       "action : 1 handicap"
+       "action : 1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19143,7 +19143,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 handicap",
+      "label": "action : 1 M€ → 1 ressource handicap",
       "reasoning": "",
       "uses": 4
      },
@@ -19192,7 +19192,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 handicap à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource handicap à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19200,7 +19200,7 @@
       [
        "zero",
        0,
-       "− 1 handicap (adversaire : 0, barème)"
+       "− 1 ressource handicap (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -19214,7 +19214,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 handicap (adversaire : 0, barème)"
+      "− 1 ressource handicap (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -19248,7 +19248,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et 1 handicap.)",
+    "description": "(Gagnez 1 acier et 1 ressource handicap.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19261,7 +19261,7 @@
       [
        "other",
        0,
-       "1 handicap"
+       "1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19307,7 +19307,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 handicap et 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 ressource handicap et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19320,7 +19320,7 @@
       [
        "other",
        0,
-       "1 handicap"
+       "1 ressource handicap"
       ],
       [
        "plants",
@@ -19371,7 +19371,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 1 handicap.)",
+    "description": "(Gagnez 1 ressource handicap.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19379,7 +19379,7 @@
       [
        "other",
        0,
-       "1 handicap"
+       "1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19424,11 +19424,11 @@
      "type": "block",
      "width": 91,
      "x": 308,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 handicap, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource handicap, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -19489,7 +19489,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 handicap.)"
+     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 ressource handicap.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -19497,7 +19497,7 @@
       [
        "other",
        0,
-       "effet : 1 handicap"
+       "effet : 1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19506,7 +19506,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 handicap",
+      "label": "effet : 1 ressource handicap",
       "reasoning": "",
       "uses": 4
      },
@@ -19553,7 +19553,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 3 handicaps.)",
+    "description": "(Gagnez 3 ressources handicaps.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19561,7 +19561,7 @@
       [
        "other",
        0,
-       "3 handicaps"
+       "3 ressources handicaps"
       ]
      ],
      "erreur": null,
@@ -19606,7 +19606,7 @@
      "x": 518,
      "y": 549
     },
-    "description": "Gagnez 1 handicap.",
+    "description": "Gagnez 1 ressource handicap.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19614,7 +19614,7 @@
       [
        "other",
        0,
-       "1 handicap"
+       "1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19662,7 +19662,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Perdez 1 handicap.)",
+    "description": "(Perdez 1 ressource handicap.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19670,7 +19670,7 @@
       [
        "other",
        0,
-       "− 1 handicap"
+       "− 1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19715,7 +19715,7 @@
      "x": 649,
      "y": 911
     },
-    "description": "(1 PV par handicap en votre possession.)",
+    "description": "(1 PV par ressource handicap en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -19723,9 +19723,9 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par handicap en votre possession",
+      "label": "1 PV par ressource handicap en votre possession",
       "perUnit": 5,
-      "unit": "handicaps",
+      "unit": "ressources handicaps",
       "vp": true,
       "why": "estimation par défaut"
      },
@@ -19769,7 +19769,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 handicap ou moins.)",
+    "description": "(Nécessite 1 ressource handicap ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19780,7 +19780,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 handicap ou moins",
+      "label": "Nécessite 1 ressource handicap ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -19813,7 +19813,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 handicaps.)",
+    "description": "(Nécessite que vous possédiez 2 ressources handicaps.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19824,7 +19824,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 handicaps",
+      "label": "Nécessite que vous possédiez 2 ressources handicaps",
       "tag": null
      },
      "valeur": 0,
@@ -19860,7 +19860,7 @@
      "x": 358,
      "y": 820
     },
-    "description": "(Gagnez 1 handicap.)",
+    "description": "(Gagnez 1 ressource handicap.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19868,7 +19868,7 @@
       [
        "other",
        0,
-       "1 handicap"
+       "1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19915,7 +19915,7 @@
      "x": 352,
      "y": 618
     },
-    "description": "(Perdez 1 handicap.)",
+    "description": "(Perdez 1 ressource handicap.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19923,7 +19923,7 @@
       [
        "other",
        0,
-       "− 1 handicap"
+       "− 1 ressource handicap"
       ]
      ],
      "erreur": null,
@@ -19970,7 +19970,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez X handicaps.)",
+    "description": "(Gagnez X ressources handicaps.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -19978,7 +19978,7 @@
       [
        "other",
        0,
-       "X handicaps (X = 3)"
+       "X ressources handicaps (X = 3)"
       ]
      ],
      "erreur": null,
@@ -21927,7 +21927,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 journalisme de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource journalisme de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -21940,7 +21940,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 journalisme → 1 carte",
+      "label": "action : 1 ressource journalisme → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -21984,11 +21984,11 @@
      "type": "block",
      "width": 78,
      "x": 479,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 journalisme sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource journalisme sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -21996,7 +21996,7 @@
       [
        "other",
        0,
-       "action : 1 journalisme"
+       "action : 1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22005,7 +22005,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 journalisme",
+      "label": "action : 1 M€ → 1 ressource journalisme",
       "reasoning": "",
       "uses": 4
      },
@@ -22054,7 +22054,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 journalisme à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource journalisme à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22062,7 +22062,7 @@
       [
        "zero",
        0,
-       "− 1 journalisme (adversaire : 0, barème)"
+       "− 1 ressource journalisme (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -22076,7 +22076,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 journalisme (adversaire : 0, barème)"
+      "− 1 ressource journalisme (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -22110,7 +22110,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 journalisme sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource journalisme sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22123,7 +22123,7 @@
       [
        "other",
        0,
-       "1 journalisme"
+       "1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22169,7 +22169,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 journalisme sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource journalisme sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22182,7 +22182,7 @@
       [
        "other",
        0,
-       "1 journalisme"
+       "1 ressource journalisme"
       ],
       [
        "plants",
@@ -22233,7 +22233,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 journalisme sur cette carte.)",
+    "description": "(Ajoutez 1 ressource journalisme sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22241,7 +22241,7 @@
       [
        "other",
        0,
-       "1 journalisme"
+       "1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22286,11 +22286,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 journalisme, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource journalisme, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -22351,7 +22351,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 journalisme sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource journalisme sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -22359,7 +22359,7 @@
       [
        "other",
        0,
-       "effet : 1 journalisme"
+       "effet : 1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22368,7 +22368,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 journalisme",
+      "label": "effet : 1 ressource journalisme",
       "reasoning": "",
       "uses": 4
      },
@@ -22415,7 +22415,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 journalismes sur cette carte.)",
+    "description": "(Ajoutez 3 ressources journalismes sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22423,7 +22423,7 @@
       [
        "other",
        0,
-       "3 journalismes"
+       "3 ressources journalismes"
       ]
      ],
      "erreur": null,
@@ -22468,7 +22468,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 journalisme sur cette carte.",
+    "description": "Ajoutez 1 ressource journalisme sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22476,7 +22476,7 @@
       [
        "other",
        0,
-       "1 journalisme"
+       "1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22524,7 +22524,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 journalisme de cette carte.)",
+    "description": "(Retirez 1 ressource journalisme de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22532,7 +22532,7 @@
       [
        "other",
        0,
-       "− 1 journalisme"
+       "− 1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22577,7 +22577,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par journalisme sur cette carte.)",
+    "description": "(1 PV par ressource journalisme sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22621,7 +22621,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 journalisme ou moins.)",
+    "description": "(Nécessite 1 ressource journalisme ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22632,7 +22632,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 journalisme ou moins",
+      "label": "Nécessite 1 ressource journalisme ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -22665,7 +22665,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 journalismes.)",
+    "description": "(Nécessite que vous possédiez 2 ressources journalismes.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22676,7 +22676,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 journalismes",
+      "label": "Nécessite que vous possédiez 2 ressources journalismes",
       "tag": null
      },
      "valeur": 0,
@@ -22712,7 +22712,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 journalisme sur cette carte.)",
+    "description": "(Ajoutez 1 ressource journalisme sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22720,7 +22720,7 @@
       [
        "other",
        0,
-       "1 journalisme"
+       "1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22767,7 +22767,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 journalisme de cette carte.)",
+    "description": "(Retirez 1 ressource journalisme de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22775,7 +22775,7 @@
       [
        "other",
        0,
-       "− 1 journalisme"
+       "− 1 ressource journalisme"
       ]
      ],
      "erreur": null,
@@ -22822,7 +22822,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X journalismes sur cette carte.)",
+    "description": "(Ajoutez X ressources journalismes sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -22830,7 +22830,7 @@
       [
        "other",
        0,
-       "X journalismes (X = 3)"
+       "X ressources journalismes (X = 3)"
       ]
      ],
      "erreur": null,
@@ -24785,11 +24785,11 @@
      "type": "block",
      "width": 77,
      "x": 273,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 minerai de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource minerai de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -24802,7 +24802,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 minerai → 1 carte",
+      "label": "action : 1 ressource minerai → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -24852,7 +24852,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 minerai sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource minerai sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -24865,7 +24865,7 @@
        "ore"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 minerai",
+      "label": "action : 1 M€ → 1 ressource minerai",
       "reasoning": "",
       "uses": 4
      },
@@ -24912,7 +24912,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 minerai à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource minerai à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24920,7 +24920,7 @@
       [
        "zero",
        0,
-       "− 1 minerai (adversaire : 0, barème)"
+       "− 1 ressource minerai (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -24934,7 +24934,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 minerai (adversaire : 0, barème)"
+      "− 1 ressource minerai (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -24968,7 +24968,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 minerai sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource minerai sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -24981,7 +24981,7 @@
       [
        "ore",
        1,
-       "1 minerai"
+       "1 ressource minerai"
       ]
      ],
      "erreur": null,
@@ -25005,7 +25005,7 @@
      "_appliedPreset": null,
      "_ar": 0.9878048780487805,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -25024,10 +25024,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 77,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 minerai sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource minerai sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25040,7 +25040,7 @@
       [
        "ore",
        1,
-       "1 minerai"
+       "1 ressource minerai"
       ],
       [
        "plants",
@@ -25091,7 +25091,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 minerai sur cette carte.)",
+    "description": "(Ajoutez 1 ressource minerai sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25099,7 +25099,7 @@
       [
        "ore",
        1,
-       "1 minerai"
+       "1 ressource minerai"
       ]
      ],
      "erreur": null,
@@ -25144,11 +25144,11 @@
      "type": "block",
      "width": 77,
      "x": 315,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 minerai, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource minerai, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -25209,7 +25209,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 minerai sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource minerai sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -25222,7 +25222,7 @@
        "ore"
       ],
       "kind": "effect",
-      "label": "effet : 1 minerai",
+      "label": "effet : 1 ressource minerai",
       "reasoning": "",
       "uses": 4
      },
@@ -25267,7 +25267,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 minerais sur cette carte.)",
+    "description": "(Ajoutez 3 ressources minerais sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25275,7 +25275,7 @@
       [
        "ore",
        3,
-       "3 minerais"
+       "3 ressources minerais"
       ]
      ],
      "erreur": null,
@@ -25320,7 +25320,7 @@
      "x": 525,
      "y": 549
     },
-    "description": "Ajoutez 1 minerai sur cette carte.",
+    "description": "Ajoutez 1 ressource minerai sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25328,7 +25328,7 @@
       [
        "ore",
        1,
-       "1 minerai"
+       "1 ressource minerai"
       ]
      ],
      "erreur": null,
@@ -25376,7 +25376,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 minerai de cette carte.)",
+    "description": "(Retirez 1 ressource minerai de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25384,7 +25384,7 @@
       [
        "ore",
        -1,
-       "− 1 minerai"
+       "− 1 ressource minerai"
       ]
      ],
      "erreur": null,
@@ -25429,7 +25429,7 @@
      "x": 656,
      "y": 911
     },
-    "description": "(1 PV par minerai sur cette carte.)",
+    "description": "(1 PV par ressource minerai sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25473,7 +25473,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 minerai ou moins.)",
+    "description": "(Nécessite 1 ressource minerai ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25484,7 +25484,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 minerai ou moins",
+      "label": "Nécessite 1 ressource minerai ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -25517,7 +25517,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 minerais.)",
+    "description": "(Nécessite que vous possédiez 2 ressources minerais.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25528,7 +25528,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 minerais",
+      "label": "Nécessite que vous possédiez 2 ressources minerais",
       "tag": null
      },
      "valeur": 0,
@@ -25564,7 +25564,7 @@
      "x": 367,
      "y": 820
     },
-    "description": "(Ajoutez 1 minerai sur cette carte.)",
+    "description": "(Ajoutez 1 ressource minerai sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25572,7 +25572,7 @@
       [
        "ore",
        1,
-       "1 minerai"
+       "1 ressource minerai"
       ]
      ],
      "erreur": null,
@@ -25619,7 +25619,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 minerai de cette carte.)",
+    "description": "(Retirez 1 ressource minerai de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25627,7 +25627,7 @@
       [
        "ore",
        -1,
-       "− 1 minerai"
+       "− 1 ressource minerai"
       ]
      ],
      "erreur": null,
@@ -25674,7 +25674,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X minerais sur cette carte.)",
+    "description": "(Ajoutez X ressources minerais sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -25682,7 +25682,7 @@
       [
        "ore",
        3,
-       "X minerais (X = 3)"
+       "X ressources minerais (X = 3)"
       ]
      ],
      "erreur": null,
@@ -26683,11 +26683,11 @@
      "type": "block",
      "width": 115,
      "x": 254,
-     "y": 289
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 politique pour piocher 1 carte.)"
+     "(Action : Dépensez 1 ressource politique pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -26700,7 +26700,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 politique → 1 carte",
+      "label": "action : 1 ressource politique → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -26744,11 +26744,11 @@
      "type": "block",
      "width": 115,
      "x": 461,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour gagner 1 politique.)"
+     "(Action : Dépensez 1 M€ pour gagner 1 ressource politique.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -26756,7 +26756,7 @@
       [
        "other",
        0,
-       "action : 1 politique"
+       "action : 1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -26765,7 +26765,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 politique",
+      "label": "action : 1 M€ → 1 ressource politique",
       "reasoning": "",
       "uses": 4
      },
@@ -26814,7 +26814,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 politique à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource politique à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26822,7 +26822,7 @@
       [
        "zero",
        0,
-       "− 1 politique (adversaire : 0, barème)"
+       "− 1 ressource politique (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -26836,7 +26836,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 politique (adversaire : 0, barème)"
+      "− 1 ressource politique (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -26870,7 +26870,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier et 1 politique.)",
+    "description": "(Gagnez 1 acier et 1 ressource politique.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26883,7 +26883,7 @@
       [
        "other",
        0,
-       "1 politique"
+       "1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -26929,7 +26929,7 @@
      "x": 207,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Gagnez 1 politique et 1 plante.)",
+    "description": "(Placez une tuile Cité. Gagnez 1 ressource politique et 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -26942,7 +26942,7 @@
       [
        "other",
        0,
-       "1 politique"
+       "1 ressource politique"
       ],
       [
        "plants",
@@ -26993,7 +26993,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 1 politique.)",
+    "description": "(Gagnez 1 ressource politique.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27001,7 +27001,7 @@
       [
        "other",
        0,
-       "1 politique"
+       "1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -27046,11 +27046,11 @@
      "type": "block",
      "width": 115,
      "x": 296,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 politique, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource politique, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -27111,7 +27111,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 politique.)"
+     "(Effet : Lorsque vous jouez un badge Science, gagnez 1 ressource politique.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -27119,7 +27119,7 @@
       [
        "other",
        0,
-       "effet : 1 politique"
+       "effet : 1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -27128,7 +27128,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 politique",
+      "label": "effet : 1 ressource politique",
       "reasoning": "",
       "uses": 4
      },
@@ -27175,7 +27175,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez 3 politiques.)",
+    "description": "(Gagnez 3 ressources politiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27183,7 +27183,7 @@
       [
        "other",
        0,
-       "3 politiques"
+       "3 ressources politiques"
       ]
      ],
      "erreur": null,
@@ -27228,7 +27228,7 @@
      "x": 506,
      "y": 549
     },
-    "description": "Gagnez 1 politique.",
+    "description": "Gagnez 1 ressource politique.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27236,7 +27236,7 @@
       [
        "other",
        0,
-       "1 politique"
+       "1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -27284,7 +27284,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Perdez 1 politique.)",
+    "description": "(Perdez 1 ressource politique.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27292,7 +27292,7 @@
       [
        "other",
        0,
-       "− 1 politique"
+       "− 1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -27337,7 +27337,7 @@
      "x": 639,
      "y": 911
     },
-    "description": "(1 PV par politique en votre possession.)",
+    "description": "(1 PV par ressource politique en votre possession.)",
     "effets": [],
     "equilibrage": {
      "echelle": {
@@ -27345,9 +27345,9 @@
       "ids": [
        "dragdropdiv11"
       ],
-      "label": "1 PV par politique en votre possession",
+      "label": "1 PV par ressource politique en votre possession",
       "perUnit": 5,
-      "unit": "politiques",
+      "unit": "ressources politiques",
       "vp": true,
       "why": "estimation par défaut"
      },
@@ -27391,7 +27391,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 politique ou moins.)",
+    "description": "(Nécessite 1 ressource politique ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27402,7 +27402,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 politique ou moins",
+      "label": "Nécessite 1 ressource politique ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -27435,7 +27435,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 politiques.)",
+    "description": "(Nécessite que vous possédiez 2 ressources politiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27446,7 +27446,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 politiques",
+      "label": "Nécessite que vous possédiez 2 ressources politiques",
       "tag": null
      },
      "valeur": 0,
@@ -27482,7 +27482,7 @@
      "x": 344,
      "y": 820
     },
-    "description": "(Gagnez 1 politique.)",
+    "description": "(Gagnez 1 ressource politique.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27490,7 +27490,7 @@
       [
        "other",
        0,
-       "1 politique"
+       "1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -27537,7 +27537,7 @@
      "x": 341,
      "y": 618
     },
-    "description": "(Perdez 1 politique.)",
+    "description": "(Perdez 1 ressource politique.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27545,7 +27545,7 @@
       [
        "other",
        0,
-       "− 1 politique"
+       "− 1 ressource politique"
       ]
      ],
      "erreur": null,
@@ -27592,7 +27592,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Gagnez X politiques.)",
+    "description": "(Gagnez X ressources politiques.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -27600,7 +27600,7 @@
       [
        "other",
        0,
-       "X politiques (X = 3)"
+       "X ressources politiques (X = 3)"
       ]
      ],
      "erreur": null,
@@ -29551,11 +29551,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 radiation de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource radiation de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -29568,7 +29568,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 radiation → 1 carte",
+      "label": "action : 1 ressource radiation → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -29618,7 +29618,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 radiation sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource radiation sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -29631,7 +29631,7 @@
        "radiation"
       ],
       "kind": "action",
-      "label": "action : 1 M€ → 1 radiation",
+      "label": "action : 1 M€ → 1 ressource radiation",
       "reasoning": "",
       "uses": 4
      },
@@ -29678,7 +29678,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 radiation à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource radiation à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29686,7 +29686,7 @@
       [
        "zero",
        0,
-       "− 1 radiation (adversaire : 0, barème)"
+       "− 1 ressource radiation (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -29700,7 +29700,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 radiation (adversaire : 0, barème)"
+      "− 1 ressource radiation (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -29734,7 +29734,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 radiation sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource radiation sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29747,7 +29747,7 @@
       [
        "radiation",
        1,
-       "1 radiation"
+       "1 ressource radiation"
       ]
      ],
      "erreur": null,
@@ -29771,7 +29771,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -29790,10 +29790,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 radiation sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource radiation sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29806,7 +29806,7 @@
       [
        "radiation",
        1,
-       "1 radiation"
+       "1 ressource radiation"
       ],
       [
        "plants",
@@ -29857,7 +29857,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 radiation sur cette carte.)",
+    "description": "(Ajoutez 1 ressource radiation sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -29865,7 +29865,7 @@
       [
        "radiation",
        1,
-       "1 radiation"
+       "1 ressource radiation"
       ]
      ],
      "erreur": null,
@@ -29910,11 +29910,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 radiation, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource radiation, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -29975,7 +29975,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 radiation sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource radiation sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -29988,7 +29988,7 @@
        "radiation"
       ],
       "kind": "effect",
-      "label": "effet : 1 radiation",
+      "label": "effet : 1 ressource radiation",
       "reasoning": "",
       "uses": 4
      },
@@ -30033,7 +30033,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 radiations sur cette carte.)",
+    "description": "(Ajoutez 3 ressources radiations sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30041,7 +30041,7 @@
       [
        "radiation",
        3,
-       "3 radiations"
+       "3 ressources radiations"
       ]
      ],
      "erreur": null,
@@ -30086,7 +30086,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 radiation sur cette carte.",
+    "description": "Ajoutez 1 ressource radiation sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30094,7 +30094,7 @@
       [
        "radiation",
        1,
-       "1 radiation"
+       "1 ressource radiation"
       ]
      ],
      "erreur": null,
@@ -30142,7 +30142,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 radiation de cette carte.)",
+    "description": "(Retirez 1 ressource radiation de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30150,7 +30150,7 @@
       [
        "radiation",
        -1,
-       "− 1 radiation"
+       "− 1 ressource radiation"
       ]
      ],
      "erreur": null,
@@ -30195,7 +30195,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par radiation sur cette carte.)",
+    "description": "(1 PV par ressource radiation sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30239,7 +30239,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 radiation ou moins.)",
+    "description": "(Nécessite 1 ressource radiation ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30250,7 +30250,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 radiation ou moins",
+      "label": "Nécessite 1 ressource radiation ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -30283,7 +30283,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 radiations.)",
+    "description": "(Nécessite que vous possédiez 2 ressources radiations.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30294,7 +30294,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 radiations",
+      "label": "Nécessite que vous possédiez 2 ressources radiations",
       "tag": null
      },
      "valeur": 0,
@@ -30330,7 +30330,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 radiation sur cette carte.)",
+    "description": "(Ajoutez 1 ressource radiation sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30338,7 +30338,7 @@
       [
        "radiation",
        1,
-       "1 radiation"
+       "1 ressource radiation"
       ]
      ],
      "erreur": null,
@@ -30385,7 +30385,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 radiation de cette carte.)",
+    "description": "(Retirez 1 ressource radiation de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30393,7 +30393,7 @@
       [
        "radiation",
        -1,
-       "− 1 radiation"
+       "− 1 ressource radiation"
       ]
      ],
      "erreur": null,
@@ -30440,7 +30440,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X radiations sur cette carte.)",
+    "description": "(Ajoutez X ressources radiations sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -30448,7 +30448,7 @@
       [
        "radiation",
        3,
-       "X radiations (X = 3)"
+       "X ressources radiations (X = 3)"
       ]
      ],
      "erreur": null,
@@ -32393,11 +32393,11 @@
      "type": "block",
      "width": 79,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 graine de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource graine de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -32410,7 +32410,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 graine → 1 carte",
+      "label": "action : 1 ressource graine → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -32454,11 +32454,11 @@
      "type": "block",
      "width": 79,
      "x": 479,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 graine sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource graine sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -32466,7 +32466,7 @@
       [
        "other",
        0,
-       "action : 1 graine"
+       "action : 1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -32475,7 +32475,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 graine",
+      "label": "action : 1 M€ → 1 ressource graine",
       "reasoning": "",
       "uses": 4
      },
@@ -32524,7 +32524,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 graine à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource graine à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32532,7 +32532,7 @@
       [
        "zero",
        0,
-       "− 1 graine (adversaire : 0, barème)"
+       "− 1 ressource graine (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -32546,7 +32546,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 graine (adversaire : 0, barème)"
+      "− 1 ressource graine (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -32580,7 +32580,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 graine sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource graine sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32593,7 +32593,7 @@
       [
        "other",
        0,
-       "1 graine"
+       "1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -32617,7 +32617,7 @@
      "_appliedPreset": null,
      "_ar": 1.0153374233128833,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 388,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -32636,10 +32636,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 79,
-     "x": 207,
+     "x": 388,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 graine sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource graine sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32652,7 +32652,7 @@
       [
        "other",
        0,
-       "1 graine"
+       "1 ressource graine"
       ],
       [
        "plants",
@@ -32703,7 +32703,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 graine sur cette carte.)",
+    "description": "(Ajoutez 1 ressource graine sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32711,7 +32711,7 @@
       [
        "other",
        0,
-       "1 graine"
+       "1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -32756,11 +32756,11 @@
      "type": "block",
      "width": 79,
      "x": 314,
-     "y": 254
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 graine, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource graine, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -32821,7 +32821,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 graine sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource graine sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -32829,7 +32829,7 @@
       [
        "other",
        0,
-       "effet : 1 graine"
+       "effet : 1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -32838,7 +32838,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 graine",
+      "label": "effet : 1 ressource graine",
       "reasoning": "",
       "uses": 4
      },
@@ -32885,7 +32885,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 graines sur cette carte.)",
+    "description": "(Ajoutez 3 ressources graines sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32893,7 +32893,7 @@
       [
        "other",
        0,
-       "3 graines"
+       "3 ressources graines"
       ]
      ],
      "erreur": null,
@@ -32938,7 +32938,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 graine sur cette carte.",
+    "description": "Ajoutez 1 ressource graine sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -32946,7 +32946,7 @@
       [
        "other",
        0,
-       "1 graine"
+       "1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -32994,7 +32994,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 graine de cette carte.)",
+    "description": "(Retirez 1 ressource graine de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33002,7 +33002,7 @@
       [
        "other",
        0,
-       "− 1 graine"
+       "− 1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -33047,7 +33047,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par graine sur cette carte.)",
+    "description": "(1 PV par ressource graine sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33091,7 +33091,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 graine ou moins.)",
+    "description": "(Nécessite 1 ressource graine ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33102,7 +33102,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 graine ou moins",
+      "label": "Nécessite 1 ressource graine ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -33135,7 +33135,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 graines.)",
+    "description": "(Nécessite que vous possédiez 2 ressources graines.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33146,7 +33146,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 graines",
+      "label": "Nécessite que vous possédiez 2 ressources graines",
       "tag": null
      },
      "valeur": 0,
@@ -33182,7 +33182,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 graine sur cette carte.)",
+    "description": "(Ajoutez 1 ressource graine sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33190,7 +33190,7 @@
       [
        "other",
        0,
-       "1 graine"
+       "1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -33237,7 +33237,7 @@
      "x": 356,
      "y": 618
     },
-    "description": "(Retirez 1 graine de cette carte.)",
+    "description": "(Retirez 1 ressource graine de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33245,7 +33245,7 @@
       [
        "other",
        0,
-       "− 1 graine"
+       "− 1 ressource graine"
       ]
      ],
      "erreur": null,
@@ -33292,7 +33292,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X graines sur cette carte.)",
+    "description": "(Ajoutez X ressources graines sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33300,7 +33300,7 @@
       [
        "other",
        0,
-       "X graines (X = 3)"
+       "X ressources graines (X = 3)"
       ]
      ],
      "erreur": null,
@@ -33351,7 +33351,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 robot spécialisé de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource robot spécialisé de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -33364,7 +33364,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 robot spécialisé → 1 carte",
+      "label": "action : 1 ressource robot spécialisé → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -33408,11 +33408,11 @@
      "type": "block",
      "width": 78,
      "x": 479,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 robot spécialisé sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource robot spécialisé sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -33420,7 +33420,7 @@
       [
        "other",
        0,
-       "action : 1 robot spécialisé"
+       "action : 1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -33429,7 +33429,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 robot spécialisé",
+      "label": "action : 1 M€ → 1 ressource robot spécialisé",
       "reasoning": "",
       "uses": 4
      },
@@ -33478,7 +33478,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 robot spécialisé à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource robot spécialisé à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33486,7 +33486,7 @@
       [
        "zero",
        0,
-       "− 1 robot spécialisé (adversaire : 0, barème)"
+       "− 1 ressource robot spécialisé (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -33500,7 +33500,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 robot spécialisé (adversaire : 0, barème)"
+      "− 1 ressource robot spécialisé (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -33534,7 +33534,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 robot spécialisé sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource robot spécialisé sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33547,7 +33547,7 @@
       [
        "other",
        0,
-       "1 robot spécialisé"
+       "1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -33593,7 +33593,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 robot spécialisé sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource robot spécialisé sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33606,7 +33606,7 @@
       [
        "other",
        0,
-       "1 robot spécialisé"
+       "1 ressource robot spécialisé"
       ],
       [
        "plants",
@@ -33657,7 +33657,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 robot spécialisé sur cette carte.)",
+    "description": "(Ajoutez 1 ressource robot spécialisé sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33665,7 +33665,7 @@
       [
        "other",
        0,
-       "1 robot spécialisé"
+       "1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -33710,11 +33710,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 robot spécialisé, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource robot spécialisé, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -33775,7 +33775,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 robot spécialisé sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource robot spécialisé sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -33783,7 +33783,7 @@
       [
        "other",
        0,
-       "effet : 1 robot spécialisé"
+       "effet : 1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -33792,7 +33792,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 robot spécialisé",
+      "label": "effet : 1 ressource robot spécialisé",
       "reasoning": "",
       "uses": 4
      },
@@ -33839,7 +33839,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 robots spécialisés sur cette carte.)",
+    "description": "(Ajoutez 3 ressources robots spécialisés sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33847,7 +33847,7 @@
       [
        "other",
        0,
-       "3 robots spécialisés"
+       "3 ressources robots spécialisés"
       ]
      ],
      "erreur": null,
@@ -33892,7 +33892,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 robot spécialisé sur cette carte.",
+    "description": "Ajoutez 1 ressource robot spécialisé sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33900,7 +33900,7 @@
       [
        "other",
        0,
-       "1 robot spécialisé"
+       "1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -33948,7 +33948,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 robot spécialisé de cette carte.)",
+    "description": "(Retirez 1 ressource robot spécialisé de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -33956,7 +33956,7 @@
       [
        "other",
        0,
-       "− 1 robot spécialisé"
+       "− 1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -34001,7 +34001,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par robot spécialisé sur cette carte.)",
+    "description": "(1 PV par ressource robot spécialisé sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34045,7 +34045,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 robot spécialisé ou moins.)",
+    "description": "(Nécessite 1 ressource robot spécialisé ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34056,7 +34056,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 robot spécialisé ou moins",
+      "label": "Nécessite 1 ressource robot spécialisé ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -34089,7 +34089,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 robots spécialisés.)",
+    "description": "(Nécessite que vous possédiez 2 ressources robots spécialisés.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34100,7 +34100,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 robots spécialisés",
+      "label": "Nécessite que vous possédiez 2 ressources robots spécialisés",
       "tag": null
      },
      "valeur": 0,
@@ -34136,7 +34136,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 robot spécialisé sur cette carte.)",
+    "description": "(Ajoutez 1 ressource robot spécialisé sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34144,7 +34144,7 @@
       [
        "other",
        0,
-       "1 robot spécialisé"
+       "1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -34191,7 +34191,7 @@
      "x": 356,
      "y": 618
     },
-    "description": "(Retirez 1 robot spécialisé de cette carte.)",
+    "description": "(Retirez 1 ressource robot spécialisé de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34199,7 +34199,7 @@
       [
        "other",
        0,
-       "− 1 robot spécialisé"
+       "− 1 ressource robot spécialisé"
       ]
      ],
      "erreur": null,
@@ -34246,7 +34246,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X robots spécialisés sur cette carte.)",
+    "description": "(Ajoutez X ressources robots spécialisés sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -34254,7 +34254,7 @@
       [
        "other",
        0,
-       "X robots spécialisés (X = 3)"
+       "X ressources robots spécialisés (X = 3)"
       ]
      ],
      "erreur": null,
@@ -37163,11 +37163,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 outil de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource outil de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -37180,7 +37180,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 outil → 1 carte",
+      "label": "action : 1 ressource outil → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -37228,7 +37228,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 outil sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource outil sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -37236,7 +37236,7 @@
       [
        "other",
        0,
-       "action : 1 outil"
+       "action : 1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -37245,7 +37245,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 outil",
+      "label": "action : 1 M€ → 1 ressource outil",
       "reasoning": "",
       "uses": 4
      },
@@ -37294,7 +37294,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 outil à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource outil à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37302,7 +37302,7 @@
       [
        "zero",
        0,
-       "− 1 outil (adversaire : 0, barème)"
+       "− 1 ressource outil (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -37316,7 +37316,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 outil (adversaire : 0, barème)"
+      "− 1 ressource outil (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -37350,7 +37350,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 outil sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource outil sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37363,7 +37363,7 @@
       [
        "other",
        0,
-       "1 outil"
+       "1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -37387,7 +37387,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -37406,10 +37406,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 outil sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource outil sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37422,7 +37422,7 @@
       [
        "other",
        0,
-       "1 outil"
+       "1 ressource outil"
       ],
       [
        "plants",
@@ -37473,7 +37473,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 outil sur cette carte.)",
+    "description": "(Ajoutez 1 ressource outil sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37481,7 +37481,7 @@
       [
        "other",
        0,
-       "1 outil"
+       "1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -37526,11 +37526,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 outil, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource outil, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -37591,7 +37591,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 outil sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource outil sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -37599,7 +37599,7 @@
       [
        "other",
        0,
-       "effet : 1 outil"
+       "effet : 1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -37608,7 +37608,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 outil",
+      "label": "effet : 1 ressource outil",
       "reasoning": "",
       "uses": 4
      },
@@ -37655,7 +37655,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 outils sur cette carte.)",
+    "description": "(Ajoutez 3 ressources outils sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37663,7 +37663,7 @@
       [
        "other",
        0,
-       "3 outils"
+       "3 ressources outils"
       ]
      ],
      "erreur": null,
@@ -37708,7 +37708,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 outil sur cette carte.",
+    "description": "Ajoutez 1 ressource outil sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37716,7 +37716,7 @@
       [
        "other",
        0,
-       "1 outil"
+       "1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -37764,7 +37764,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 outil de cette carte.)",
+    "description": "(Retirez 1 ressource outil de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37772,7 +37772,7 @@
       [
        "other",
        0,
-       "− 1 outil"
+       "− 1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -37817,7 +37817,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par outil sur cette carte.)",
+    "description": "(1 PV par ressource outil sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37861,7 +37861,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 outil ou moins.)",
+    "description": "(Nécessite 1 ressource outil ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37872,7 +37872,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 outil ou moins",
+      "label": "Nécessite 1 ressource outil ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -37905,7 +37905,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 outils.)",
+    "description": "(Nécessite que vous possédiez 2 ressources outils.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37916,7 +37916,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 outils",
+      "label": "Nécessite que vous possédiez 2 ressources outils",
       "tag": null
      },
      "valeur": 0,
@@ -37952,7 +37952,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 outil sur cette carte.)",
+    "description": "(Ajoutez 1 ressource outil sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -37960,7 +37960,7 @@
       [
        "other",
        0,
-       "1 outil"
+       "1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -38007,7 +38007,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 outil de cette carte.)",
+    "description": "(Retirez 1 ressource outil de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38015,7 +38015,7 @@
       [
        "other",
        0,
-       "− 1 outil"
+       "− 1 ressource outil"
       ]
      ],
      "erreur": null,
@@ -38062,7 +38062,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X outils sur cette carte.)",
+    "description": "(Ajoutez X ressources outils sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38070,7 +38070,7 @@
       [
        "other",
        0,
-       "X outils (X = 3)"
+       "X ressources outils (X = 3)"
       ]
      ],
      "erreur": null,
@@ -38121,7 +38121,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 habitat vénusien de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource habitat vénusien de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -38134,7 +38134,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 habitat vénusien → 1 carte",
+      "label": "action : 1 ressource habitat vénusien → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -38182,7 +38182,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 habitat vénusien sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource habitat vénusien sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -38190,7 +38190,7 @@
       [
        "other",
        0,
-       "action : 1 habitat vénusien"
+       "action : 1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38199,7 +38199,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 habitat vénusien",
+      "label": "action : 1 M€ → 1 ressource habitat vénusien",
       "reasoning": "",
       "uses": 4
      },
@@ -38248,7 +38248,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 habitat vénusien à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource habitat vénusien à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38256,7 +38256,7 @@
       [
        "zero",
        0,
-       "− 1 habitat vénusien (adversaire : 0, barème)"
+       "− 1 ressource habitat vénusien (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -38270,7 +38270,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 habitat vénusien (adversaire : 0, barème)"
+      "− 1 ressource habitat vénusien (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -38304,7 +38304,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 habitat vénusien sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource habitat vénusien sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38317,7 +38317,7 @@
       [
        "other",
        0,
-       "1 habitat vénusien"
+       "1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38363,7 +38363,7 @@
      "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 habitat vénusien sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource habitat vénusien sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38376,7 +38376,7 @@
       [
        "other",
        0,
-       "1 habitat vénusien"
+       "1 ressource habitat vénusien"
       ],
       [
        "plants",
@@ -38427,7 +38427,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 habitat vénusien sur cette carte.)",
+    "description": "(Ajoutez 1 ressource habitat vénusien sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38435,7 +38435,7 @@
       [
        "other",
        0,
-       "1 habitat vénusien"
+       "1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38480,11 +38480,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 habitat vénusien, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource habitat vénusien, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -38545,7 +38545,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 habitat vénusien sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource habitat vénusien sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -38553,7 +38553,7 @@
       [
        "other",
        0,
-       "effet : 1 habitat vénusien"
+       "effet : 1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38562,7 +38562,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 habitat vénusien",
+      "label": "effet : 1 ressource habitat vénusien",
       "reasoning": "",
       "uses": 4
      },
@@ -38609,7 +38609,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 habitats vénusiens sur cette carte.)",
+    "description": "(Ajoutez 3 ressources habitats vénusiens sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38617,7 +38617,7 @@
       [
        "other",
        0,
-       "3 habitats vénusiens"
+       "3 ressources habitats vénusiens"
       ]
      ],
      "erreur": null,
@@ -38662,7 +38662,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 habitat vénusien sur cette carte.",
+    "description": "Ajoutez 1 ressource habitat vénusien sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38670,7 +38670,7 @@
       [
        "other",
        0,
-       "1 habitat vénusien"
+       "1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38718,7 +38718,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 habitat vénusien de cette carte.)",
+    "description": "(Retirez 1 ressource habitat vénusien de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38726,7 +38726,7 @@
       [
        "other",
        0,
-       "− 1 habitat vénusien"
+       "− 1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38771,7 +38771,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par habitat vénusien sur cette carte.)",
+    "description": "(1 PV par ressource habitat vénusien sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38815,7 +38815,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 habitat vénusien ou moins.)",
+    "description": "(Nécessite 1 ressource habitat vénusien ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38826,7 +38826,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 habitat vénusien ou moins",
+      "label": "Nécessite 1 ressource habitat vénusien ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -38859,7 +38859,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 habitats vénusiens.)",
+    "description": "(Nécessite que vous possédiez 2 ressources habitats vénusiens.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38870,7 +38870,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 habitats vénusiens",
+      "label": "Nécessite que vous possédiez 2 ressources habitats vénusiens",
       "tag": null
      },
      "valeur": 0,
@@ -38906,7 +38906,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 habitat vénusien sur cette carte.)",
+    "description": "(Ajoutez 1 ressource habitat vénusien sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38914,7 +38914,7 @@
       [
        "other",
        0,
-       "1 habitat vénusien"
+       "1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -38961,7 +38961,7 @@
      "x": 356,
      "y": 618
     },
-    "description": "(Retirez 1 habitat vénusien de cette carte.)",
+    "description": "(Retirez 1 ressource habitat vénusien de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -38969,7 +38969,7 @@
       [
        "other",
        0,
-       "− 1 habitat vénusien"
+       "− 1 ressource habitat vénusien"
       ]
      ],
      "erreur": null,
@@ -39016,7 +39016,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X habitats vénusiens sur cette carte.)",
+    "description": "(Ajoutez X ressources habitats vénusiens sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39024,7 +39024,7 @@
       [
        "other",
        0,
-       "X habitats vénusiens (X = 3)"
+       "X ressources habitats vénusiens (X = 3)"
       ]
      ],
      "erreur": null,
@@ -39071,11 +39071,11 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
-     "(Action : Retirez 1 article de cette carte pour piocher 1 carte.)"
+     "(Action : Retirez 1 ressource article de cette carte pour piocher 1 carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -39088,7 +39088,7 @@
        "card"
       ],
       "kind": "action",
-      "label": "action : 1 article → 1 carte",
+      "label": "action : 1 ressource article → 1 carte",
       "reasoning": "",
       "uses": 4
      },
@@ -39136,7 +39136,7 @@
     },
     "description": "",
     "effets": [
-     "(Action : Dépensez 1 M€ pour ajouter 1 article sur cette carte.)"
+     "(Action : Dépensez 1 M€ pour ajouter 1 ressource article sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -39144,7 +39144,7 @@
       [
        "other",
        0,
-       "action : 1 article"
+       "action : 1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39153,7 +39153,7 @@
       "gain": -1,
       "keys": [],
       "kind": "action",
-      "label": "action : 1 M€ → 1 article",
+      "label": "action : 1 M€ → 1 ressource article",
       "reasoning": "",
       "uses": 4
      },
@@ -39202,7 +39202,7 @@
      "x": 88,
      "y": 733
     },
-    "description": "(Retirez jusqu’à 1 article à n’importe quel joueur.)",
+    "description": "(Retirez jusqu’à 1 ressource article à n’importe quel joueur.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39210,7 +39210,7 @@
       [
        "zero",
        0,
-       "− 1 article (adversaire : 0, barème)"
+       "− 1 ressource article (adversaire : 0, barème)"
       ]
      ],
      "erreur": null,
@@ -39224,7 +39224,7 @@
      },
      "valeur": 0,
      "zeros": [
-      "− 1 article (adversaire : 0, barème)"
+      "− 1 ressource article (adversaire : 0, barème)"
      ]
     },
     "nbCalques": 10,
@@ -39258,7 +39258,7 @@
      "x": 180,
      "y": 679
     },
-    "description": "(Gagnez 1 acier. Ajoutez 1 article sur cette carte.)",
+    "description": "(Gagnez 1 acier. Ajoutez 1 ressource article sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39271,7 +39271,7 @@
       [
        "other",
        0,
-       "1 article"
+       "1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39295,7 +39295,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 389,
      "_ay": 701,
      "_defH": 78,
      "_defW": 78,
@@ -39314,10 +39314,10 @@
      "params": "allimages res_otherbg allpreset",
      "type": "block",
      "width": 78,
-     "x": 207,
+     "x": 389,
      "y": 701
     },
-    "description": "(Placez une tuile Cité. Ajoutez 1 article sur cette carte. Gagnez 1 plante.)",
+    "description": "(Placez une tuile Cité. Ajoutez 1 ressource article sur cette carte. Gagnez 1 plante.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39330,7 +39330,7 @@
       [
        "other",
        0,
-       "1 article"
+       "1 ressource article"
       ],
       [
        "plants",
@@ -39381,7 +39381,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 1 article sur cette carte.)",
+    "description": "(Ajoutez 1 ressource article sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39389,7 +39389,7 @@
       [
        "other",
        0,
-       "1 article"
+       "1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39434,11 +39434,11 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 254
+     "y": 274
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous gagnez 1 article, gagnez 1 M€.)"
+     "(Effet : Lorsque vous gagnez 1 ressource article, gagnez 1 M€.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -39499,7 +39499,7 @@
     },
     "description": "",
     "effets": [
-     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 article sur cette carte.)"
+     "(Effet : Lorsque vous jouez un badge Science, ajoutez 1 ressource article sur cette carte.)"
     ],
     "equilibrage": {
      "echelle": null,
@@ -39507,7 +39507,7 @@
       [
        "other",
        0,
-       "effet : 1 article"
+       "effet : 1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39516,7 +39516,7 @@
       "gain": 0,
       "keys": [],
       "kind": "effect",
-      "label": "effet : 1 article",
+      "label": "effet : 1 ressource article",
       "reasoning": "",
       "uses": 4
      },
@@ -39563,7 +39563,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez 3 articles sur cette carte.)",
+    "description": "(Ajoutez 3 ressources articles sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39571,7 +39571,7 @@
       [
        "other",
        0,
-       "3 articles"
+       "3 ressources articles"
       ]
      ],
      "erreur": null,
@@ -39616,7 +39616,7 @@
      "x": 524,
      "y": 549
     },
-    "description": "Ajoutez 1 article sur cette carte.",
+    "description": "Ajoutez 1 ressource article sur cette carte.",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39624,7 +39624,7 @@
       [
        "other",
        0,
-       "1 article"
+       "1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39672,7 +39672,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Retirez 1 article de cette carte.)",
+    "description": "(Retirez 1 ressource article de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39680,7 +39680,7 @@
       [
        "other",
        0,
-       "− 1 article"
+       "− 1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39725,7 +39725,7 @@
      "x": 655,
      "y": 911
     },
-    "description": "(1 PV par article sur cette carte.)",
+    "description": "(1 PV par ressource article sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39769,7 +39769,7 @@
      "x": 280,
      "y": 93
     },
-    "description": "(Nécessite 1 article ou moins.)",
+    "description": "(Nécessite 1 ressource article ou moins.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39780,7 +39780,7 @@
      "prerequis": {
       "amount": null,
       "kind": "max",
-      "label": "Nécessite 1 article ou moins",
+      "label": "Nécessite 1 ressource article ou moins",
       "tag": null
      },
      "valeur": 0,
@@ -39813,7 +39813,7 @@
      "x": 202,
      "y": 93
     },
-    "description": "(Nécessite que vous possédiez 2 articles.)",
+    "description": "(Nécessite que vous possédiez 2 ressources articles.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39824,7 +39824,7 @@
      "prerequis": {
       "amount": null,
       "kind": "other_min",
-      "label": "Nécessite que vous possédiez 2 articles",
+      "label": "Nécessite que vous possédiez 2 ressources articles",
       "tag": null
      },
      "valeur": 0,
@@ -39860,7 +39860,7 @@
      "x": 366,
      "y": 820
     },
-    "description": "(Ajoutez 1 article sur cette carte.)",
+    "description": "(Ajoutez 1 ressource article sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39868,7 +39868,7 @@
       [
        "other",
        0,
-       "1 article"
+       "1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39915,7 +39915,7 @@
      "x": 359,
      "y": 618
     },
-    "description": "(Retirez 1 article de cette carte.)",
+    "description": "(Retirez 1 ressource article de cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39923,7 +39923,7 @@
       [
        "other",
        0,
-       "− 1 article"
+       "− 1 ressource article"
       ]
      ],
      "erreur": null,
@@ -39970,7 +39970,7 @@
      "x": 82,
      "y": 679
     },
-    "description": "(Ajoutez X articles sur cette carte.)",
+    "description": "(Ajoutez X ressources articles sur cette carte.)",
     "effets": [],
     "equilibrage": {
      "echelle": null,
@@ -39978,7 +39978,7 @@
       [
        "other",
        0,
-       "X articles (X = 3)"
+       "X ressources articles (X = 3)"
       ]
      ],
      "erreur": null,

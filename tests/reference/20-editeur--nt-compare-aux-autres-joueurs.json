@@ -45,7 +45,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 307,
+     "width": 294,
      "x": 180,
      "y": 92
     },
@@ -68,15 +68,15 @@
       "trRef": "gapTop"
      },
      "element": "resources/TR",
-     "height": 66,
+     "height": 60,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 191,
+     "width": 178,
      "x": 280,
-     "y": 89
+     "y": 92
     },
     "id": "dragdropdiv10",
     "nom": "NT"

@@ -457,7 +457,7 @@
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 229,
+      "width": 227,
       "x": 180,
       "y": 92
      },
@@ -480,14 +480,14 @@
        "v": -14
       },
       "element": "globalparameters/temperature",
-      "height": 66,
+      "height": 60,
       "name": "",
       "obg": false,
       "params": "allimages allpreset",
       "type": "block",
-      "width": 20,
+      "width": 18,
       "x": 373,
-      "y": 89
+      "y": 92
      },
      "id": "dragdropdiv10",
      "nom": "Température"

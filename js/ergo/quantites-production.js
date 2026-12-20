@@ -296,6 +296,9 @@ function smParts0(l, h) {
     var xs0 = (src(l) === "card" ? h * 0.8 : h) * 0.7, xw = protoW(sm.x.replace("-", "−"), xs0);
     parts.push({ k: "txt", s: sm.x.replace("-", "−"), x: x, w: xw, size: xs0 }); x += xw + gap * 0.7;
     parts.push({ k: "img", x: x, w: iw }); parts = parts.concat(subParts(l, x, iw, h)); x += iw;
+  } else if (sm.chiffre && src(l) === "TR" && !l._inReq && !l._inVP) {
+    // Point 130 (habillage 8) : une seule icône NT, le chiffre au milieu (Préludes officielles).
+    parts.push({ k: "img", x: x, w: iw }); parts.push({ k: "in", s: String(n), x: x, w: iw, nt: 1 }); x += iw;
   } else if (n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l))) {
     // Point 159 (14 décembre) : des CARTES EN MAIN après le « / » s'écrivent toujours « 3 [carte] » (chiffre + UNE carte),
     // jamais 3 mini-cartes illisibles. Badges et ressources gardent leurs icônes répétées de 1 à 3.
@@ -336,7 +339,7 @@ function needsSmartDraw(l) {
   if (!l || !l._sm) return false;
   if (maxOf(l)) return true;   // point 298
   var sm = l._sm;
-  return smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
+  return !!sm.chiffre || smKind(l) === "mc" || smKind(l) === "vp" || smKind(l) === "gen" || src(l) === "plus_minus" || src(l) === "wild_standard" || !!(sm.trRef && l._inReq) || !!((sm.neg || sm.pos) && !sm.g && !l._inReq) || smCount(l) > 1 || !!sm.sub || !!sm.sub2 || !!sm.cost || !!(sm.x && !l._inReq) || !!(sm.own && src(l) === "empty") || (l._inVP && (sm.n || 1) > 1);
 }
 E.ownsObg = function (l) { return needsSmartDraw(l); };
 // Symbole dessiné sur une icône (point 29) : badge, carte bleue, carte avec prérequis, sans badge, flotteur, badge différent.
@@ -344,16 +347,16 @@ function drawSub(ctx, sub, x, y, w) {
   var r = w / 2, cx = x + r, cy = y + r, img = null;
   if (sub === "floater") img = smImg("resources", "floater");
   else if (sub === "req") { var rq = smImg("misc", "req_diagonal"); if (rq) { ctx.drawImage(rq, x, y, w, w * rq.naturalHeight / rq.naturalWidth); return; } }
-  else if (sub === "blue" || sub === "notag") img = null;
+  else if (sub === "blue" || sub === "green" || sub === "notag") img = null;
   else if (sub.indexOf("r:") === 0) img = smImg("resources", sub.slice(2));
   else if (sub.indexOf("t:") === 0) img = smImg("tiles", sub.slice(2));
   else img = smImg("tags", sub);
   ctx.save();
   if (img && sub.indexOf("t:") === 0) { var tw0 = w * img.naturalWidth / img.naturalHeight; ctx.drawImage(img, x + (w - tw0) / 2, y, tw0, w); ctx.restore(); return; }
   if (img) { ctx.drawImage(img, x, y, w, w); ctx.restore(); return; }
-  if (sub === "blue") {   // petite carte bleue
+  if (sub === "blue" || sub === "green") {   // petite carte bleue (ou verte, audit des textes 13)
     var cw = w * 0.62, ch = w * 0.86, gx = cx - cw / 2, gy = cy - ch / 2;
-    ctx.fillStyle = "#1f6fc5"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.5, w * 0.07);
+    ctx.fillStyle = sub === "green" ? "#2e9e3e" : "#1f6fc5"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1.5, w * 0.07);
     ctx.beginPath(); ctx.rect(gx, gy, cw, ch); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillRect(gx + cw * 0.15, gy + ch * 0.12, cw * 0.7, ch * 0.16);
   } else if (sub === "req") {   // petit encadré de prérequis (orangé)
@@ -439,11 +442,13 @@ E.drawSmart = function (ctx, l, img) {
       ctx.font = "normal normal " + Math.round(cf) + "px Prototype"; ctx.fillStyle = "#000"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(p.s, x + w / 2, cy0 + ch / 2 + cf * 0.06);
     } else {
-      var fs = p.k === "in" ? hh * (p.vp ? 0.56 : 0.5) : p.size * s;
+      var fs = p.k === "in" ? hh * (p.nt ? 0.78 : p.vp ? 0.56 : 0.5) : p.size * s;
       if (p.k === "in") { while (fs > 8 && protoW(p.s, fs) > w * (p.vp ? 0.62 : 0.78)) fs--; }
       ctx.font = "normal normal " + Math.round(fs) + "px Prototype";
       ctx.fillStyle = "#000000"; ctx.textBaseline = "middle";
       ctx.textAlign = p.k === "in" ? "center" : "left";
+      // Point 130 : chiffre sur le NT, liseré blanc pour rester lisible sur le logo.
+      if (p.nt) { ctx.lineJoin = "round"; ctx.lineWidth = Math.max(2, fs * 0.16); ctx.strokeStyle = "#ffffff"; ctx.strokeText(p.s, x + w / 2, y0 + hh / 2 + fs * 0.06); }
       ctx.fillText(p.s, p.k === "in" ? x + w / 2 : x, (p.ty !== undefined ? y0 + p.ty * s : y0 + hh / 2) + fs * 0.06);
     }
     ctx.restore();
@@ -1133,6 +1138,7 @@ E.setSm = function (id, key, val) {
   if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
   // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
   if (key === "own" && val) astsOf(l).forEach(function (a) { if (a._ast && a._ast.h78 && !a._ast.rule) removeLayer(idOf(a)); });
+  if (key === "adj" && typeof syncAdjAst === "function") syncAdjAst(l);   // audit des textes 16 : astérisque de la tuile collée
   // Point 298 : la limite « (N MAX) » s'ajoute sur le côté : l'icône ne bouge pas.
   var mx0 = key === "max" && !boxOf(l) && !l._inReq && !stillAuto(l) ? { x: l.x, w: Number(l.width) || 0, left: maxOnLeft(l) } : null;
   reflow(l);
@@ -1217,7 +1223,7 @@ function stepperEl() {
 var SVG_FJ = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0.5l6.2 3.6v7.2L7 14.9 0.8 11.3V4.1z" fill="#ffe500" stroke="#b08c00" stroke-width="1"/></svg>';   // point 197
 var SVG_PLAYER = '<svg viewBox="0 0 14 16" aria-hidden="true"><circle cx="7" cy="4" r="3.3"/><path d="M1 16c0-4.2 2.7-7 6-7s6 2.8 6 7z"/></svg>';
 var SUB_TAGS = ["building", "space", "science", "power", "earth", "jovian", "venus", "plant", "microbe", "animal", "city", "event", "mars", "moon", "wild"];
-var SUB_OTHER = [["event", "Carte Événement"], ["blue", "Carte bleue"], ["req", "Carte avec un prérequis"], ["notag", "Carte sans badge"], ["floater", "Carte avec une ressource flotteur"], ["multitag", "Badge différent"]];
+var SUB_OTHER = [["event", "Carte Événement"], ["blue", "Carte bleue"], ["green", "Carte verte (automatisée)"], ["req", "Carte avec un prérequis"], ["notag", "Carte sans badge"], ["floater", "Carte avec une ressource flotteur"], ["multitag", "Badge différent"]];
 var SUB_RES = ["floater", "animal", "microbe", "science", "asteroid", "fighter", "data", "radiation", "disease", "plant", "heat", "power", "steel", "titanium", "megacredit"];
 var SUB_TILES = ["city", "greenery", "ocean", "special"];
 // Icônes qui reçoivent le bouton ✱ : tout le corps de carte et les boîtes de production, jamais la case de prérequis.
@@ -1284,6 +1290,9 @@ E.updateStepper = function () {
         btn("▶", "Limite plus haute", function () { E.setSm(id, "max", Math.min(MAX_MAX, maxOf(l) + 1)); });
       }
     }
+    // Point 130 (habillage 8) : NT avec son chiffre DESSUS (comme sur les Préludes) au lieu de N icônes répétées ; la quantité
+    // ne change pas (◀ n ▶ la règle toujours) et la description dit toujours « 2 NT ».
+    if (src(l) === "TR" && cat(l) === "resources" && !l._inReq && !l._inVP && !boxOf(l)) { var chOn = !!(l._sm && l._sm.chiffre); btn("Chiffre", chOn ? "Revenir aux icônes NT répétées" : "Une seule icône NT avec le chiffre dessus (comme sur les Préludes)", function () { E.setSm(id, "chiffre", !chOn); }, chOn); }
     // Session 8, point 253 : NT de l'encadré de prérequis comparé aux autres joueurs.
     if (l._inReq && src(l) === "TR") sel(TR_REFS.map(function (o) { return [o[0], "Comparer à : " + o[1]]; }), (l._sm && l._sm.trRef) || "", "NT comparé à un nombre ou aux autres joueurs", function (v) { E.setSm(id, "trRef", v); });
     var inBoxOrReq = !!(boxOf(l) || l._inReq);
@@ -1358,7 +1367,7 @@ E.updateStepper = function () {
           SUB_TILES.forEach(function (t) { var v = "t:" + t; btn('<img src="tiles/' + t + '.png" alt="">', "Carte avec un symbole de tuile " + (TILE_FR[t] || "spéciale"), function () { pick(v); }, on(v), true); });
         } else {
           SUB_OTHER.filter(function (o) { return o[0] !== "floater" && o[0] !== "multitag"; }).forEach(function (o) {
-            var ic = o[0] === "blue" ? "🟦" : o[0] === "req" ? "▱" : o[0] === "event" ? '<img src="tags/event.png" alt="">' : "⊘";
+            var ic = o[0] === "blue" ? "🟦" : o[0] === "green" ? "🟩" : o[0] === "req" ? "▱" : o[0] === "event" ? '<img src="tags/event.png" alt="">' : "⊘";
             btn(ic, o[1], function () { pick(o[0]); }, on(o[0]), true);
           });
           var cost = l._sm && l._sm.cost, le = !!(l._sm && l._sm.costLe);

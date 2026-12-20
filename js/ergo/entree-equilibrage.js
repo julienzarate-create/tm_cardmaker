@@ -18,7 +18,9 @@ function balName(l) {
   if (c === "tags") return "badge " + tagName(s);
   if (c === "tiles") return TILE_FR[s] ? "tuile " + TILE_FR[s] : s === "trade" ? "commerce" : (s === "colony" || s === "colony_tile") ? "colonie" : "tuile " + s.replace(/^sp_/, "").replace(/_/g, " ");
   if (c === "globalparameters") return s === "oxygen" ? "oxygène" : s === "temperature" ? "température" : "Vénus";
-  return (RES_FR[s] || [s])[0];
+  if (RES_FR[s]) return RES_FR[s][0];
+  // Symboles Divers sans mot (bouclier, coche, premier joueur…) : nom du bouton, jamais la clé anglaise.
+  var b = blockList[l.iNum]; return b && b.fr ? String(b.fr).toLowerCase() : s;
 }
 // Éléments du barème pour une icône (ou une boîte de production). ctx : { vpRes, vpPer } pour les ressources qui donnent des PV.
 // Point 85 : un élément illisible ne bloque plus tout le calcul, il devient une ligne « ⚠️ élément non lu ».
