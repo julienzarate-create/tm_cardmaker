@@ -18,7 +18,14 @@ function drawProject() {
   var ctx = c.getContext("2d");
   var layerDivs = document.getElementsByClassName("divRec");
   var imagesForSaving = [];
-  var _S = window.TM_SCALE || 1;
+  var _S = window.TM_SCALE || 1, _X = window.TM_EXPORT_CADRE || null;
+  // Point 157 (habillage 10) : export au gabarit Make Playing Cards : image de taille fixe, fond blanc, carte placée
+  // et agrandie par _X (k, ox, oy). Sinon : canevas à la taille du modèle, à l'échelle _S (1 à l'écran).
+  function _cadrer(layer) {
+    if (_X) { c.width = _X.W; c.height = _X.H; ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, _X.W, _X.H); ctx.setTransform(_X.k, 0, 0, _X.k, _X.ox, _X.oy); return; }
+    c.height = Math.round(layer.height * _S); c.width = Math.round(layer.width * _S);
+    if (_S !== 1) ctx.setTransform(_S, 0, 0, _S, 0, 0);
+  }
 
   for (var i = 0; i < layerDivs.length; i++) {
     var layer = aLayers[layerDivs[i].id];
@@ -30,16 +37,14 @@ function drawProject() {
     switch (layer.type) {
 
       case "base":
-        // Point 155 : export en 600 DPI = même dessin, à l'échelle TM_SCALE (1 à l'écran).
-        c.height = Math.round(layer.height * _S);
-        c.width  = Math.round(layer.width * _S);
-        if (_S !== 1) ctx.setTransform(_S, 0, 0, _S, 0, 0);
+        // Point 155 / 157 : export en 600 DPI = même dessin, placé par _cadrer (voir plus haut).
+        _cadrer(layer);
         ctx.fillStyle = layer.color;
         ctx.fillRect(0, 0, layer.width, layer.height);
         break;
 
       case "block":
-        if (i === 0) { c.height = Math.round(layer.height * _S); c.width = Math.round(layer.width * _S); if (_S !== 1) ctx.setTransform(_S, 0, 0, _S, 0, 0); }
+        if (i === 0) _cadrer(layer);
         if (layer.obg && !(window.TMErgo && TMErgo.ownsObg(layer))) drawOtherBg(ctx, layer, layer.x, layer.y, layer.width, layer.height);
         if (layer.yob) drawYellowOutline(ctx, layer);
         if (fondJauneActif(layer)) drawFondJaune(ctx, layer);   // point 197
@@ -129,7 +134,7 @@ function drawProject() {
 
       case "line":
         ctx.save();
-        ctx.setTransform(_S, 0, 0, _S, 0, 0);
+        if (_X) ctx.setTransform(_X.k, 0, 0, _X.k, _X.ox, _X.oy); else ctx.setTransform(_S, 0, 0, _S, 0, 0);
         ctx.lineWidth   = layer.width;
         ctx.strokeStyle = layer.color;
         ctx.translate(layer.x, layer.y);

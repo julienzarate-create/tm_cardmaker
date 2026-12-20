@@ -537,8 +537,26 @@ function autoSaveImmediately() {
 // l'analyse de la série) ; le titre d'une carte projet suit le Y de son calque (Y 218 = centre du bandeau).
 // Pas de nouvelle version : un RAW plus ancien s'ouvre comme avant (un titre long n'est plus descendu tout seul sous le coût).
 var FORMAT_RAW = 5;
-// Point 155 : image exportée en 600 DPI. La carte (826 × 1126) mesure 88 mm de haut : 600 DPI → 2079 px de haut.
-var EXPORT_DPI = 600, EXPORT_K = 2079 / 1126;
+// Point 155 : image exportée en 600 DPI.
+// Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :
+// image de 1632 × 2220 px (816 × 1110 à 300 DPI, doublé), ligne de coupe à 72 px des bords (zone 1488 × 2076).
+// La carte est agrandie pour remplir la ligne de coupe : son cadre de couleur s'arrête à 1,6 mm de la coupe (côté le plus
+// juste), comme le bord blanc d'une vraie carte ; le reste est blanc. Rien n'est déplacé sur la carte. Le RAW ne change pas.
+var EXPORT_DPI = 600, MPC = { court: 1632, long: 2220, fond: 72, coupeCourt: 1488, coupeLong: 2076, bord: 1.6 / 25.4 * 600 };
+// Cadre de couleur de chaque famille de modèle, en unités du canevas (mesuré sur templates/*.png) : [x0, y0, x1, y1].
+var CADRES_MODELES = { green: [68.9, 75.3, 761.5, 1057.5], blue: [66.4, 73.3, 760.5, 1058], red: [69.4, 74.3, 761.5, 1057.1],
+  prelude: [74, 74, 1055, 752], corporation: [72, 84, 1055, 754] };
+// famForce / horizForce : pour relire une image exportée (js/reconnaissance-image.js) sans carte ouverte.
+function cadreExport(famForce, horizForce) {
+  var b = aLayers.dragdropdiv0 || { width: 826, height: 1126 }, horiz = horizForce != null ? horizForce : Number(b.width) > Number(b.height);
+  var tpl = String((window.TMErgo && TMErgo.templateName && TMErgo.templateName()) || "");
+  var fam = CADRES_MODELES[famForce] ? famForce : /^corporation/.test(tpl) ? "corporation" : /^prelude/.test(tpl) ? "prelude" : /^(green|blue|red)/.test(tpl) ? tpl.split("_")[0] : (horiz ? "prelude" : "green");
+  var f = CADRES_MODELES[fam], fw = f[2] - f[0], fh = f[3] - f[1];
+  var cw = horiz ? MPC.coupeLong : MPC.coupeCourt, ch = horiz ? MPC.coupeCourt : MPC.coupeLong;
+  var k = Math.min((cw - 2 * MPC.bord) / fw, (ch - 2 * MPC.bord) / fh);
+  return { W: horiz ? MPC.long : MPC.court, H: horiz ? MPC.court : MPC.long, k: k,
+    ox: MPC.fond + (cw - fw * k) / 2 - f[0] * k, oy: MPC.fond + (ch - fh * k) / 2 - f[1] * k };
+}
 
 function telecharger(blob, nom) {
   var a = document.getElementById("projectlink"), url = URL.createObjectURL(blob);
@@ -588,13 +606,13 @@ function calquesPourImage() {
   for (var k in num) tete[k] = num[k];
   return projectDataToJson([tete].concat(layersForSaving(L)));
 }
-// Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes, même cadre blanc), redessiné à
-// l'échelle : textes nets, images des modèles et icônes prises dans leur résolution d'origine.
+// Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes), redessiné à l'échelle : textes nets,
+// images des modèles et icônes prises dans leur résolution d'origine. Point 157 : au gabarit Make Playing Cards.
 function imageBlob() {
   var c = document.getElementById("cmcanvas"), url;
-  window.TM_CLEAN = true; window.TM_SCALE = EXPORT_K;
+  window.TM_CLEAN = true; window.TM_EXPORT_CADRE = cadreExport();
   try { drawProject(); url = c.toDataURL("image/png"); }
-  finally { window.TM_SCALE = 1; window.TM_CLEAN = false; drawProject(); }
+  finally { window.TM_EXPORT_CADRE = null; window.TM_CLEAN = false; drawProject(); }
   var o = pngAvecDpi(dataUrlVersOctets(url), EXPORT_DPI);
   try { o = pngAvecTexte(o, "tm_cardmaker", calquesPourImage()); } catch (e) { console.warn("Calques non joints à l'image :", e); }
   return new Blob([o], { type: "image/png" });
@@ -668,7 +686,7 @@ function rawBlob() {
   } finally { extraRows = 0; drawProject(); }
   return new Blob([dataUrlVersOctets(url)], { type: "image/png" });
 }
-window.TMExport = { rawBlob: rawBlob, imageBlob: imageBlob, recadrePourRaw: recadrePourRaw, pngAvecDpi: pngAvecDpi, dpi: EXPORT_DPI, echelle: EXPORT_K, format: FORMAT_RAW };
+window.TMExport = { rawBlob: rawBlob, imageBlob: imageBlob, recadrePourRaw: recadrePourRaw, pngAvecDpi: pngAvecDpi, dpi: EXPORT_DPI, cadre: cadreExport, gabarit: MPC, format: FORMAT_RAW };
 
 // « 📦 Export RAW » : le projet modifiable.
 function clickSaveProject() {
