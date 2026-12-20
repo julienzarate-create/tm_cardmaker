@@ -542,7 +542,7 @@ var FORMAT_RAW = 5;
 // image de 1632 × 2220 px (816 × 1110 à 300 DPI, doublé), ligne de coupe à 72 px des bords (zone 1488 × 2076).
 // La carte est agrandie pour remplir la ligne de coupe : son cadre de couleur s'arrête à 1,6 mm de la coupe (côté le plus
 // juste), comme le bord blanc d'une vraie carte ; le reste est blanc. Rien n'est déplacé sur la carte. Le RAW ne change pas.
-var EXPORT_DPI = 600, MPC = { court: 1632, long: 2220, fond: 72, coupeCourt: 1488, coupeLong: 2076, bord: 1.6 / 25.4 * 600 };
+var EXPORT_DPI = 600, MPC = { court: 1632, long: 2220, fond: 72, coupeCourt: 1488, coupeLong: 2076, bord: 4.2 / 25.4 * 600 };
 // Cadre de couleur de chaque famille de modèle, en unités du canevas (mesuré sur templates/*.png) : [x0, y0, x1, y1].
 var CADRES_MODELES = { green: [68.9, 75.3, 761.5, 1057.5], blue: [66.4, 73.3, 760.5, 1058], red: [69.4, 74.3, 761.5, 1057.1],
   prelude: [74, 74, 1055, 752], corporation: [72, 84, 1055, 754] };
