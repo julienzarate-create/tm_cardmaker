@@ -156,6 +156,7 @@
    "button « + » (Gain : signe plus devant l’icône)",
    "button «  » (Autre joueur (fond rouge))",
    "button «  » (Fond jaune : forme jaune et bonus d’adjacence sous la tuile)",
+   "select « ▶Mini icône : aucune | Mini icône : ville | Mini icône : forêt | Mini icône : océan (posée sur un océan) » (Petite icône en haut à gauche de la tuile)",
    "button « ⬡⬡ » (Collée à la tuile de gauche (adjacente))",
    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
   ]

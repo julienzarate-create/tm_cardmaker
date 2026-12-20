@@ -1,0 +1,148 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fiches": [
+   [
+    "tiles/sp_energy_nexus",
+    "Nexus énergétique",
+    "power",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_ghg_factory",
+    "Quartier des usines à GES",
+    "heat*2",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_great_harbor",
+    "Grand port",
+    "megacredit:3",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_massive_solar_farm",
+    "Immense ferme solaire",
+    "power*2",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_primal_park",
+    "Parc national primitif",
+    "megacredit:1",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_wetlands",
+    "Zones humides",
+    "plant",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_esoteric",
+    "Communauté ésotérique",
+    "megacredit:2",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_military_base",
+    "Base militaire",
+    "megacredit:-3",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_radiative_deflux",
+    "Défluxeur radiatif",
+    "-wild",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_radioactive",
+    "Radioactif",
+    "megacredit:-1",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_dome",
+    "Dôme",
+    "",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_evacuation",
+    "Zone d’évacuation",
+    "-microbe+-plant",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_neutronia",
+    "Neutronia",
+    "power",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_imperative",
+    "Colonie impérative",
+    "",
+    "special_tiles",
+    false
+   ],
+   [
+    "tiles/sp_wilderness",
+    "Nature sauvage",
+    "",
+    "special_tiles",
+    false
+   ],
+   [
+    "custom_assets/wilderness1",
+    null,
+    "",
+    "",
+    true
+   ],
+   [
+    "custom_assets/dome1",
+    null,
+    "",
+    "",
+    true
+   ]
+  ],
+  "menu": [
+   "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+   "span.sm-n « 1 »",
+   "button « ▶ » (Une de plus)",
+   "button « − » (Perte : la ressource est retirée (signe moins))",
+   "button « + » (Gain : signe plus devant l’icône)",
+   "button «  » (Autre joueur (fond rouge))",
+   "button.on «  » (Fond jaune (retirer la forme jaune et le bonus d’adjacence))",
+   "button « 1 » (Tuile Radioactif « 1 » (malus −1 M€))",
+   "button.on « 2 » (Tuile Radioactif « 2 » (malus −2 M€))",
+   "select « Mini icône : aucune | Mini icône : ville | Mini icône : forêt | ▶Mini icône : océan (posée sur un océan) » (Petite icône en haut à gauche de la tuile)",
+   "select « Bonus : aucun | Bonus : 1 acier | Bonus : 1 titane | Bonus : 1 acier ou 1 titane | Bonus : 1 plante | Bonus : 1 microbe | Bonus : 1 animal | Bonus : 1 plante et 1 microbe | Bonus : 2 chaleurs | Bonus : 1 énergie | Bonus : 2 énergies | Bonus : 1 chaleur | Bonus : 1 M€ | Bonus : 2 M€ | Bonus : 1 carte | Bonus : 1 flotteur | Bonus : 1 donnée | Bonus : 1 astéroïde | Bonus : 1 astéroïde et 1 acier | Bonus : 3 M€ | Bonus : malus −1 M€ (fond rouge) | ▶Bonus : malus −2 M€ (fond rouge) (officiel) | Bonus : malus −3 M€ (fond rouge) | Bonus : malus : perdre 1 ressource au choix (fond rouge) | Bonus : malus : perdre 1 microbe et 1 plante (fond rouge) » (Bonus d’adjacence posé sous la tuile)",
+   "button « ⬡⬡ » (Collée à la tuile de gauche (adjacente))",
+   "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+  ],
+  "phrases": [
+   "Les joueurs doivent payer 2 M€ lorsqu’ils placent une tuile adjacente à celle-ci",
+   "Le joueur qui place une tuile adjacente à celle-ci perd, si possible, une ressource de son choix",
+   "Le joueur qui place une tuile adjacente à celle-ci perd, si possible, 1 microbe et 1 plante"
+  ],
+  "radio1": "megacredit:-1",
+  "radio2": "megacredit:-2"
+ }
+}

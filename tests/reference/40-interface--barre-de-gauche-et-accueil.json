@@ -796,21 +796,21 @@
    [
     "tiles",
     "a#image:tiles/special.sb-icon",
-    "Spéciale +26",
+    "Spéciale +41",
     "",
     ""
    ],
    [
     "tiles",
     "span#sbsub-special_tiles.sb-sub-btn",
-    "+26",
+    "+41",
     "Tuiles spéciales",
     ""
    ],
    [
     "tiles",
     "div#sbfolder-special_tiles.sb-folder",
-    "Tuiles spécialesCapitaleCité océaniqueCité d’InvakFerme océaniqueSanctuaire océa",
+    "Tuiles spécialesCapitaleCité océaniqueCité d’InvakColonie impérativeDômeNeutroni",
     "",
     "caché"
    ],
@@ -844,6 +844,41 @@
    ],
    [
     "sbfolder-special_tiles",
+    "a#image:tiles/sp_imperative.sb-icon",
+    "Colonie impérative",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_dome.sb-icon",
+    "Dôme",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_neutronia.sb-icon",
+    "Neutronia",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_evacuation.sb-icon",
+    "Zone d’évacuation",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_wilderness.sb-icon",
+    "Nature sauvage",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
     "a#image:tiles/sp_ocean_farm.sb-icon",
     "Ferme océanique",
     "",
@@ -860,6 +895,27 @@
     "sbfolder-special_tiles",
     "a#image:tiles/sp_nuclear_zone.sb-icon",
     "Zone nucléaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_radioactive.sb-icon",
+    "Radioactif",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_radiative_deflux.sb-icon",
+    "Défluxeur radiatif",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_military_base.sb-icon",
+    "Base militaire",
     "",
     ""
    ],
@@ -942,6 +998,41 @@
    ],
    [
     "sbfolder-special_tiles",
+    "a#image:tiles/sp_energy_nexus.sb-icon",
+    "Nexus énergétique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_massive_solar_farm.sb-icon",
+    "Immense ferme solaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_ghg_factory.sb-icon",
+    "Quartier des usines à GES",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_great_harbor.sb-icon",
+    "Grand port",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_esoteric.sb-icon",
+    "Communauté ésotérique",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
     "a#image:tiles/sp_lava_flows.sb-icon",
     "Fleuves de lave",
     "",
@@ -951,6 +1042,20 @@
     "sbfolder-special_tiles",
     "a#image:tiles/sp_natural_preserve.sb-icon",
     "Préservation de la nature",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_primal_park.sb-icon",
+    "Parc national primitif",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_wetlands.sb-icon",
+    "Zones humides",
     "",
     ""
    ],
@@ -1432,13 +1537,6 @@
    ],
    [
     "custom_assets",
-    "a#image:custom_assets/dome1.sb-icon",
-    "Dôme",
-    "",
-    ""
-   ],
-   [
-    "custom_assets",
     "a#image:custom_assets/prelude_back.sb-icon",
     "Dos Prélude",
     "",
@@ -1448,13 +1546,6 @@
     "custom_assets",
     "a#image:custom_assets/projet_standars.sb-icon",
     "Proj. Standard",
-    "",
-    ""
-   ],
-   [
-    "custom_assets",
-    "a#image:custom_assets/wilderness1.sb-icon",
-    "Wilderness",
     "",
     ""
    ],
@@ -2143,7 +2234,7 @@
    "Forêt",
    "Océan",
    "Spéciale",
-   "+26",
+   "+41",
    "Cité ou spéciale",
    "Tuile ?",
    "Paramètres globaux",

@@ -147,7 +147,9 @@
     "tags/power = Énergie",
     "resources/power = Énergie",
     "resources/power_heat = Énergie ou chaleur",
-    "tiles/sp_solar_farm = Ferme solaire"
+    "tiles/sp_neutronia = Neutronia",
+    "tiles/sp_solar_farm = Ferme solaire",
+    "tiles/sp_energy_nexus = Nexus énergétique"
    ]
   }
  }

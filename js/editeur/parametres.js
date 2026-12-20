@@ -342,7 +342,10 @@ var FJ_IMG = { megacredit: "misc/megacredit" };
 var FJ_CHOIX = [["-", "aucun"], ["steel", "1 acier"], ["titanium", "1 titane"], ["steel/titanium", "1 acier ou 1 titane"], ["plant", "1 plante"],
   ["microbe", "1 microbe"], ["animal", "1 animal"], ["plant+microbe", "1 plante et 1 microbe"], ["heat*2", "2 chaleurs"], ["power", "1 énergie"],
   ["power*2", "2 énergies"], ["heat", "1 chaleur"], ["megacredit:1", "1 M€"], ["megacredit:2", "2 M€"], ["card", "1 carte"], ["floater", "1 flotteur"],
-  ["data", "1 donnée"], ["asteroid", "1 astéroïde"], ["asteroid+steel", "1 astéroïde et 1 acier"], ["megacredit:-2", "malus −2 M€ (fond rouge)"]];
+  ["data", "1 donnée"], ["asteroid", "1 astéroïde"], ["asteroid+steel", "1 astéroïde et 1 acier"], ["megacredit:3", "3 M€"],
+  // Habillage 14 : malus (fond rouge). « -ressource » = le joueur qui place une tuile adjacente perd cette ressource, si possible.
+  ["megacredit:-1", "malus −1 M€ (fond rouge)"], ["megacredit:-2", "malus −2 M€ (fond rouge)"], ["megacredit:-3", "malus −3 M€ (fond rouge)"],
+  ["-wild", "malus : perdre 1 ressource au choix (fond rouge)"], ["-microbe+-plant", "malus : perdre 1 microbe et 1 plante (fond rouge)"]];
 function isTuileSpeciale(layer) {
   if (!layer || layer.type !== "block" || !blockList[layer.iNum]) return false;
   var b = blockList[layer.iNum];
@@ -363,14 +366,41 @@ function chargerLogoBlanc(k) {
   return im;
 }
 function imageTuile(layer, img) {
+  // Habillage 14 : tuile Radioactif réglée sur « 2 » = image sœur sp_radioactive_2.png (même élément, même clé).
+  if (tuileRadioactiveOk(layer) && radioChiffre(layer) === 2) { var r2 = chargerTuileSoeur("sp_radioactive_2"); return r2.complete && r2.naturalWidth ? r2 : img; }
   if (!(layer && layer._sm && layer._sm.lb) || !tuileLogoBlancOk(layer)) return img;
   var im = chargerLogoBlanc(blockList[layer.iNum].src);
   return im.complete && im.naturalWidth ? im : img;
+}
+function chargerTuileSoeur(nom) {
+  var im = _logoBlancImgs["@" + nom];
+  if (!im) {
+    im = _logoBlancImgs["@" + nom] = new Image();
+    im.onload = function () { if (typeof drawProject === "function") drawProject(); };
+    im.src = "tiles/" + nom + ".png";
+  }
+  return im;
+}
+// ---------- Habillage 14 (point 193) : tuile Radioactif (chiffre 1 ou 2) et mini icône des tuiles spéciales ----------
+// _sm.rn : chiffre de la tuile Radioactif (absent = 1). Le malus d'adjacence suit : −1 M€ pour 1, −2 M€ pour 2.
+function tuileRadioactiveOk(layer) { return isTuileSpeciale(layer) && blockList[layer.iNum].src === "sp_radioactive"; }
+function radioChiffre(layer) { return layer && layer._sm && Number(layer._sm.rn) === 2 ? 2 : 1; }
+// _sm.mi : petite icône en haut à gauche de la tuile (comme sur les tuiles Arès) : « ville », « foret » ou « ocean » (absent = aucune).
+// Images hors catalogue tiles/sp_mini_<nom>.png : rien de nouveau dans la barre de gauche.
+var MINI_TUILE = [["", "aucune"], ["ville", "ville"], ["foret", "forêt"], ["ocean", "océan (posée sur un océan)"]];
+function miniTuile(layer) { var v = layer && layer._sm && layer._sm.mi; return (v === "ville" || v === "foret" || v === "ocean") ? v : ""; }
+function drawMiniTuile(ctx, layer) {
+  var v = miniTuile(layer); if (!v || !isTuileSpeciale(layer)) return;
+  var im = chargerTuileSoeur("sp_mini_" + v); if (!(im.complete && im.naturalWidth)) return;
+  var w = Number(layer.width) || 0, h = Number(layer.height) || 0; if (!(w > 0 && h > 0)) return;
+  var mw = w * 0.17, mh = mw * im.naturalHeight / im.naturalWidth;
+  ctx.drawImage(im, layer.x + w * 0.20 - mw / 2, layer.y + h * 0.27 - mh / 2, mw, mh);
 }
 function fondJauneActif(layer) { return !!(isTuileSpeciale(layer) && layer._sm && layer._sm.fj); }
 function fondJauneSpec(layer) {
   var sm = layer._sm || {};
   if (typeof sm.fjb === "string" && sm.fjb) return sm.fjb === "-" ? "" : sm.fjb;
+  if (tuileRadioactiveOk(layer)) return "megacredit:-" + radioChiffre(layer);   // habillage 14
   return blockList[layer.iNum].adj || "";
 }
 // "plant+microbe" -> [{res:"plant"}, {res:"microbe", sep:"+"}] ; "heat*2" -> 2 icônes ; "megacredit:2" -> M€ chiffré.
@@ -379,8 +409,9 @@ function parseAdj(spec) {
   String(spec || "").split(/(?=[+\/])/).forEach(function (part) {
     var sep = part.charAt(0) === "+" || part.charAt(0) === "/" ? part.charAt(0) : "";
     var t = sep ? part.slice(1) : part; if (!t) return;
-    var m = /^([a-z_]+)(?:\*(\d+))?(?::(-?\d+))?$/.exec(t); if (!m) return;
-    out.push({ res: m[1], rep: m[2] ? Number(m[2]) : 1, mc: m[3] !== undefined ? Number(m[3]) : null, sep: sep });
+    // Habillage 14 : « -ressource » = malus (le joueur perd cette ressource), dessiné sur fond rouge.
+    var m = /^(-)?([a-z_]+)(?:\*(\d+))?(?::(-?\d+))?$/.exec(t); if (!m) return;
+    out.push({ res: m[2], rep: m[3] ? Number(m[3]) : 1, mc: m[4] !== undefined ? Number(m[4]) : null, sep: sep, perte: !!m[1] });
   });
   return out;
 }
@@ -396,7 +427,7 @@ function fondJauneGeom(layer) {
   var b = w * 0.085, cx = x + w / 2, cy = y + h / 2;
   var hex = { cx: cx, cy: cy, a: w / 2 + b, r: h / 2 + b * 1.1547 };
   var items = parseAdj(fondJauneSpec(layer)), icons = [], slashes = [], n = 0, rouge = false;
-  items.forEach(function (it) { n += it.rep; if (it.mc !== null && it.mc < 0) rouge = true; });
+  items.forEach(function (it) { n += it.rep; if ((it.mc !== null && it.mc < 0) || it.perte) rouge = true; });
   var s = n > 2 ? w * 0.34 : w * 0.40, gap = s * 0.04, sl = s * 0.42, tw = 0;
   items.forEach(function (it, k) { if (k && it.sep === "/") tw += sl; else if (k) tw += gap; tw += it.rep * s + (it.rep - 1) * gap; });
   var x0 = cx - tw / 2, yi = y + h * 0.86, cur = x0;
@@ -450,16 +481,20 @@ function fondJaunePhrase(layer, motRes) {
   var items = parseAdj(fondJauneSpec(layer)); if (!items.length) return "";
   if (items.length === 1 && items[0].res === "megacredit" && items[0].mc !== null && items[0].mc < 0)
     return "Les joueurs doivent payer " + Math.abs(items[0].mc) + " M€ lorsqu’ils placent une tuile adjacente à celle-ci";
+  var perte = items.some(function (it) { return it.perte; });
   var parts = [];
   items.forEach(function (it) {
     var q;
     if (it.res === "megacredit") q = (it.mc !== null ? Math.abs(it.mc) : it.rep) + " M€";
     else if (it.res === "card") q = it.rep + (it.rep > 1 ? " cartes" : " carte") + " à piocher";
+    else if (it.res === "wild" && it.perte) q = it.rep > 1 ? it.rep + " ressources de son choix" : "une ressource de son choix";
     else { var f = motRes(it.res); q = it.rep + " " + (it.rep > 1 ? f[1] : f[0]); }
     parts.push({ q: q, sep: it.sep });
   });
   var txt = parts[0].q;
   for (var k = 1; k < parts.length; k++) txt += (parts[k].sep === "/" ? " ou " : " et ") + parts[k].q;
+  // Habillage 14 (point 192) : malus de ressources (Défluxeur radiatif, Zone d’évacuation).
+  if (perte) return "Le joueur qui place une tuile adjacente à celle-ci perd, si possible, " + txt;
   return "Elle offre un bonus d’adjacence de " + txt;
 }
 

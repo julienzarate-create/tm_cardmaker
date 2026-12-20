@@ -64,6 +64,29 @@ const S = [
     out.ronce = { nom: blockList[aLayers[r].iNum].fr, malus: fondJauneSpec(aLayers[r]), rangee: blockList[aLayers[r].iNum].folder };
     return out;
   } },
+  // Habillage 14 (points 191 à 193) : nouvelles tuiles spéciales, Radioactif 1 / 2, mini icône, malus de ressources,
+  // Wilderness et Dôme (assets perso) cachés mais toujours chargeables.
+  { nom: 'habillage14-tuiles-speciales', image: true, page: async () => {
+    const out = {};
+    await T.demarrer('green_normal');
+    const fiche = k => { const b = blockList[Catalogue.numero(k)]; return [b.fr, b.adj || '', b.folder || '', !!b.hidden]; };
+    out.fiches = ['tiles/sp_energy_nexus', 'tiles/sp_ghg_factory', 'tiles/sp_great_harbor', 'tiles/sp_massive_solar_farm', 'tiles/sp_primal_park',
+      'tiles/sp_wetlands', 'tiles/sp_esoteric', 'tiles/sp_military_base', 'tiles/sp_radiative_deflux', 'tiles/sp_radioactive', 'tiles/sp_dome',
+      'tiles/sp_evacuation', 'tiles/sp_neutronia', 'tiles/sp_imperative', 'tiles/sp_wilderness', 'custom_assets/wilderness1', 'custom_assets/dome1'].map(k => [k].concat(fiche(k)));
+    const r = T.clic('tiles/sp_radioactive'); TMErgo.setFondJaune(r, true);
+    out.radio1 = fondJauneSpec(aLayers[r]);
+    TMErgo.setSm(r, 'rn', 2); TMErgo.setSm(r, 'mi', 'ocean');
+    out.radio2 = fondJauneSpec(aLayers[r]);
+    out.menu = T.barreIcone();
+    aLayers[r].x = 60; aLayers[r].y = 300;
+    T.deselectionner(); const d = T.clic('tiles/sp_radiative_deflux'); TMErgo.setFondJaune(d, true); aLayers[d].x = 300; aLayers[d].y = 300;
+    T.deselectionner(); const e = T.clic('tiles/sp_evacuation'); TMErgo.setFondJaune(e, true); TMErgo.setSm(e, 'mi', 'ville'); aLayers[e].x = 540; aLayers[e].y = 300;
+    T.deselectionner(); const w = T.clic('tiles/sp_wilderness'); TMErgo.setSm(w, 'mi', 'foret'); aLayers[w].x = 300; aLayers[w].y = 620;
+    T.deselectionner(); drawProject(); saveToHistory();
+    out.phrases = [r, d, e].map(i => fondJaunePhrase(aLayers[i], motRes));
+    await T.attendreImages();
+    return out;
+  } },
   { nom: 'barre-de-gauche-et-accueil', page: async () => {
     const out = {};
     out.barre = T.barre(); out.accueil = T.lignes('#start-screen');
@@ -210,7 +233,7 @@ const S = [
 
 const editeur = require('./20-editeur.js');
 module.exports = S.map(function (s) {
-  return { nom: s.nom, args: [editeur.AIDES, aides.toString(), s.page.toString()], page: async (a) => {
+  return { nom: s.nom, image: s.image, args: [editeur.AIDES, aides.toString(), s.page.toString()], page: async (a) => {
     (0, eval)('(' + a[0] + ')')(); (0, eval)('(' + a[1] + ')')();
     return await (0, eval)('(' + a[2] + ')')();
   } };

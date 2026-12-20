@@ -171,6 +171,14 @@ bouge plus selon sa longueur : un ancien titre long, qui descendait tout seul so
 bandeau en police plus petite (descendre son Y pour l'agrandir). `_tplVerrou` reste lu et écrit : il est posé par « Régler la hauteur de l'image » (point 73, plus de bouton
 « Modèle libre / verrouillé »). Témoin : `tests/fichiers/projet-habillage-5-prix-cible-titre-y.png`.
 
+**Habillage 14 (20 décembre 2026, points 191 à 193), sans changement de version** : champs facultatifs `_sm.rn` (tuile
+Radioactif : 2 = chiffre « 2 » et malus −2 M€, absent = 1) et `_sm.mi` (mini icône en haut à gauche d’une tuile spéciale :
+`ville`, `foret` ou `ocean`, absent = aucune), dessinés avec des images sœurs hors catalogue (`tiles/sp_radioactive_2.png`,
+`tiles/sp_mini_*.png`). Bonus d’adjacence : `-ressource` dans le champ `adj` = malus (le joueur perd la ressource), sur fond
+rouge. Les assets perso « Wilderness » et « Dôme » sont cachés (`hidden`), remplacés par les tuiles spéciales `sp_wilderness`
+et `sp_dome` ; leurs fiches restent : une ancienne carte qui les utilise s’ouvre normalement. Témoin :
+`tests/fichiers/projet-habillage-14-tuiles-speciales.png`.
+
 Le RAW est allégé (point 155b) : une image importée n'y garde que la partie visible dans la carte + 10 % de marge.
 
 ## Après chaque modification d'un fichier `css/` ou `js/`

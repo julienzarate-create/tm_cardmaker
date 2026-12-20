@@ -75,6 +75,7 @@ function drawProject() {
             else dessineVis(ctx, _bimg, blockList[layer.iNum], layer.x, layer.y, layer.width, layer.height);   // point 311
             if (layer._pvLibre && window.TMErgo && TMErgo.drawPvLibre) TMErgo.drawPvLibre(ctx, layer);   // point 120 : icône PV libre
           }
+          if (miniTuile(layer)) drawMiniTuile(ctx, layer);   // habillage 14 : mini icône ville / forêt / océan
           if (layer.barre) drawBarre(ctx, layer);
           if (fondJauneActif(layer)) drawFondJauneBonus(ctx, layer);
         }

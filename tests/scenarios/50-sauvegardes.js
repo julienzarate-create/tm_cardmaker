@@ -167,6 +167,18 @@ const CONSTRUIRE = {
       TMNum.changeSerie('H'); TMNum.changeNumero(5);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Habillage 14 (20 décembre, points 191 à 193) : tuile Radioactif réglée sur « 2 » (_sm.rn) avec la mini goutte
+  // (_sm.mi = "ocean") et son Fond jaune, Défluxeur radiatif avec son malus « perdre une ressource au choix ».
+  'habillage-14-tuiles-speciales': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('green_normal');
+      const r = T.clic('tiles/sp_radioactive'); TMErgo.setSm(r, 'rn', 2); TMErgo.setSm(r, 'mi', 'ocean'); TMErgo.setFondJaune(r, true);
+      T.deselectionner(); const d = T.clic('tiles/sp_radiative_deflux'); TMErgo.setFondJaune(d, true);
+      T.habiller(8, 'Fuite contrôlée', 'Personne ne s’approche');
+      TMNum.changeSerie('H'); TMNum.changeNumero(14);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);
