@@ -99,6 +99,10 @@ E.afterAddBlock = function (id, layer, b) {
   if (canSmart(layer) && prevSel && vertical() && !E.dropping && !prevSel._inReq && (prevSel._inVP || (cat(prevSel) === "VPs" && (prevSel === vpLayer() || /_for$/.test(src(prevSel)))))) {
     if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
   }
+  // Point 137 (habillage 9) : sélecteur « Points de victoire » : l'élément cliqué va dans le rond « 1 PV par… ».
+  if (canSmart(layer) && vertical() && !E.dropping && clickMode(b.putUnder) === "vp" && !(prevSel && (prevSel._inReq || boxOf(prevSel) || prevSel.type === "production"))) {
+    if (setInVP(id)) { E.refreshTexts(); fixDescription(); return; }
+  }
   // Prérequis : clic sur une icône juste après avoir choisi un prérequis (ou une de ses icônes), ou mode « Prérequis » du panneau.
   if (canReq(layer) && vertical() && !E.dropping && (clickMode(b.putUnder) === "req" || (zn && zn.k === "req") || (prevSel && (prevSel._inReq || (cat(prevSel) === "requisites" && src(prevSel) !== "normal" && !prevSel._reqLibre) || prevSel.role === "req")))) {
     if (!reqBoxLayer()) { E.quiet = true; addBlock(idxOf("requisites", "min_medium")); E.quiet = false; E.afterAddBlockCore(lastLayerIdCore(), L(lastLayerIdCore()), blockList[idxOf("requisites", "min_medium")]); }
@@ -165,6 +169,7 @@ E.afterAddBlockCore = function (id, layer, b) {
   if (b.caGradient) { fitGradient(layer); layer.locked = true; var gdv = $(id), glk = gdv ? gdv.querySelector(".layer-lock") : null; if (glk) { glk.innerText = "🔒"; glk.title = "Déverrouiller"; } orderGradients(); return; }
   if (c === "requisites" && layer._reqLibre) return;   // point 282 : encadré libre, posé là où on le lâche
   if (c === "requisites" && vertical() && (b.src === "max_big" || b.src === "min_medium")) {
+    if (!E.quiet && reqBoxLayer() === layer) ensureReqText(reqIcons(layer).length ? undefined : "");   // point 145 : texte d'office
     arrangeReq(); return;
   }
   // « Sans prérequis » : la case disparaît, ses icônes et son texte aussi (point 21).

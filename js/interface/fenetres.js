@@ -10,9 +10,19 @@
       return !o.classList.contains('hidden') && o.getClientRects().length > 0;
     });
   }
+  // Point 141 (habillage 9, audit E10) : une seule façon de fermer, partout : la croix ✕ (en haut à droite) et la touche
+  // Échap font la même chose. Les boutons « Fermer » en double (en bas des fenêtres) sont cachés : ils restent dans la page,
+  // la croix et Échap les déclenchent (chaque fenêtre garde sa propre façon de se fermer).
+  function cacherFermer(o) {
+    if (!o) return;
+    o.querySelectorAll('.mact button, .mact a.btn').forEach(function (b) {
+      if (b.classList.contains('fen-x') || b.classList.contains('fen-cache')) return;
+      if (/^\s*Fermer\s*$/.test(b.textContent || '')) b.classList.add('fen-cache');
+    });
+  }
   function fermer(o) {
     if (!o) return;
-    var btn = o.querySelector('[id$="-close"]:not(.fen-x)');
+    var btn = o.querySelector('[id$="-close"]:not(.fen-x), [id$="-fermer"]:not(.fen-x)');
     if (btn) { btn.click(); return; }
     if (o.id === 'settings-overlay' && typeof closeSettings === 'function') { closeSettings(); return; }
     if (typeof closeOverlay === 'function' && o.id === 'overlay') { closeOverlay(o.id); return; }
@@ -24,6 +34,9 @@
     b.type = 'button'; b.className = 'fen-x'; b.title = 'Fermer (Échap)'; b.setAttribute('aria-label', 'Fermer'); b.textContent = '✕';
     b.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); fermer(o); };
     m.insertBefore(b, m.firstChild);
+    cacherFermer(o);
+    // Le contenu des fenêtres est souvent réécrit par le code : les « Fermer » ajoutés plus tard sont cachés aussi.
+    if (window.MutationObserver && !o._fenFermer) { o._fenFermer = true; new MutationObserver(function () { cacherFermer(o); }).observe(o, { childList: true, subtree: true }); }
   }
   function brancher() {
     document.querySelectorAll('.overlay').forEach(ajouterCroix);
@@ -70,5 +83,5 @@
       .observe(document.body, { childList: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancher); else brancher();
-  window.TMFenetres = { fermer: fermer };
+  window.TMFenetres = { fermer: fermer, cacherFermer: cacherFermer };
 })();

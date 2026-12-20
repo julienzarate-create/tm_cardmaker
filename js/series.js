@@ -395,7 +395,7 @@
       else if (lot) liste = cartes.filter(function (c) { return lot.ids.indexOf(c.id) >= 0; });
       liste.sort(function (a, b) { return (a.num == null ? 1e9 : a.num) - (b.num == null ? 1e9 : b.num) || (a.cree || 0) - (b.cree || 0); });
       vue.cartes = liste;
-      majFichier();
+      majFichier(rec);
       // Bandeau.
       var nCarte = window.TMNum && typeof num.num === 'number' ? TMNum.caseTexte() : '';
       var aConf = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0;
@@ -403,20 +403,21 @@
       var dansSerie = !!(fiche && rec && liste.some(function (c) { return c.id === rec.id; }));
       var gen = window.TMSerieGen ? TMSerieGen.etat() : null;
       var h = '<span class="sb-serie' + (code ? '' : ' hors') + '">' + (code ? 'Série : <b>' + esc(fiche ? (fiche.nom || fiche.code) : code) + '</b>' + (nCarte ? ' · ' + esc(nCarte) : '') : 'Hors série') + '</span>' +
-        // Point 62 : bouton jaune bien visible (vert une fois la carte validée).
-        '<button type="button" class="sb-b sb-valider' + (valide ? ' on' : '') + '" data-a="valider" title="' + (valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette') + '">' + (valide ? 'Carte validée ✓' : 'Valider la carte') + '</button>' +
-        // Point 115 (habillage 7) : ajouter une carte existante (image de carte ou fichier RAW) en bout de série.
-        (fiche ? '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.">Ajouter une carte</button>' : '') +
+        // Point 134 (habillage 9) : « Valider la carte » passe dans le menu Fichier (le V de la vignette reste cliquable).
+        // Point 139 : « Ajouter une carte » (image de carte ou RAW) aussi hors série : il remplace les deux liens de Fichier.
+        '<button type="button" class="sb-b sb-ajout" data-a="ajouter" title="' + (fiche ? 'Ajouter à la série une carte existante : une image de carte ou un fichier RAW. Elle prend le dernier numéro + 1. Tu peux aussi glisser-déposer des cartes sur la bande.' : 'Ouvrir une carte existante : une image de carte ou un fichier RAW (elle reste hors série)') + '">Ajouter une carte</button>' +
+        // Point 143 : « Dupliquer pour la carte suivante » sort du menu Fichier.
+        '<button type="button" class="sb-b" data-a="dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire">Dupliquer pour la carte suivante</button>' +
         (fiche ? '<button type="button" class="sb-b" data-a="analyser" title="Analyse toutes les cartes de la bande (statistiques officielles, conseils) dans un panneau à droite de la carte (20 cartes au moins)">Analyser la série</button>' : '') +
         // Point 111 : une carte qui comble ce qui manque à la série (payant : bouton orange, prix en bas à droite).
         // Point 125 (habillage 8) : bouton gris qui ouvre la fenêtre de réglages ; le bouton orange de génération est dans la fenêtre.
-        (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen" data-a="generer" title="Ouvre une fenêtre pour régler la carte à créer (type, badges, coût, thème) avant de lancer la génération (payante)">Générer une carte aléatoire…</button>' : '') +
+        (fiche && window.TMSerieGen ? '<button type="button" class="sb-b sb-gen" data-a="generer" title="Ouvre une fenêtre : nombre de cartes à créer (1 = une seule, réglable), thème, puis génération (payante)">Générer une ou des cartes…</button>' : '') +
         (aConf ? '<button type="button" class="sb-b att" data-a="inconnues" title="Clique pour voir la première : Valider ou « Elle existe déjà »">' + aConf + ' icône' + (aConf > 1 ? 's' : '') + ' à confirmer</button>' : '') +
         // Point 92 : supprimer la carte en cours de la série (rouge, avec confirmation ; aucune renumérotation).
         (dansSerie ? '<button type="button" class="sb-b tm-danger" data-a="supprimer" title="Retire cette carte de la série et de « Mes cartes » (confirmation). Les autres cartes gardent leur numéro : le trou reste (« Renuméroter la série » dans Fichier).">Supprimer la carte</button>' : '') +
         (fiche ? '<button type="button" class="sb-b" data-a="plier" title="Replier ou déplier la bande des cartes de la série">' + (lsGet(LS_PLIE) === '1' ? 'Afficher la bande ▾' : 'Replier la bande ▴') + '</button>' : '') +
-        (gen && gen.total ? '<span class="sb-gen-etat">' + esc(gen.texte) + ' <button type="button" class="sb-b" data-a="gen-stop">Arrêter</button></span>' : '') +
-        (fiche ? trousHtml(liste) : '');
+        (gen && gen.total ? '<span class="sb-gen-etat">' + esc(gen.texte) + ' <button type="button" class="sb-b" data-a="gen-stop">Arrêter</button></span>' : '');
+      // Point 143 : l'alerte « la carte n° N n'existe pas » est dans Fichier, près de « Renuméroter la série ».
       $('serie-bandeau').innerHTML = h;
       // Bande.
       var bande = $('lot-bande'), montrer = !!fiche && lsGet(LS_PLIE) !== '1' && lsGet(LS_FERMEE) !== majus(fiche.code);
@@ -458,18 +459,18 @@
     while (i < l.length) { var j = i; while (j + 1 < l.length && l[j + 1] === l[j] + 1) j++; out.push(j > i + 1 ? l[i] + ' à ' + l[j] : j === i + 1 ? l[i] + ', ' + l[j] : String(l[i])); i = j + 1; }
     return out.length > 1 ? out.slice(0, -1).join(', ') + ' et ' + out[out.length - 1] : out[0];
   }
-  function trousHtml(liste) {
+  function trousTexte(liste) {
     var t = trous(liste); if (!t.length) return '';
-    var txt = t.length === 1 ? 'Attention : la carte n° ' + t[0] + ' n’existe pas' : 'Attention : les cartes n° ' + plages(t) + ' n’existent pas';
-    return '<span class="sb-trou" title="Numéros manquants dans la série (une carte supprimée laisse son numéro vide). « Renuméroter la série » (rubrique Fichier) refait 1, 2, 3…">' + esc(txt) + '</span>';
+    return t.length === 1 ? 'Attention : la carte n° ' + t[0] + ' n’existe pas' : 'Attention : les cartes n° ' + plages(t) + ' n’existent pas';
   }
   function code(rec) { return window.TMNum && typeof rec.num === 'number' ? TMNum.codePour(rec.serie, rec.num) : ''; }
   function vignetteHtml(rec) {
     var en = rec.id === vue.courant;
     // Point 96 : une carte pas encore ouverte s'ouvre toute seule : petit logo qui tourne (plus de « à ouvrir »).
     return '<button type="button" class="lb-v' + (en ? ' en-cours' : '') + (rec.attente ? ' attente' : '') + (rec.valide ? ' valide' : '') + '" data-id="' + esc(rec.id) + '" title="' + esc((code(rec) ? code(rec) + ' · ' : '') + (rec.titre || 'Sans titre')) + (rec.attente ? ' (ouverture automatique en cours)' : '') + '">' +
-      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + (rec.valide ? '<b class="lb-ok" title="Carte validée">✓</b>' : '') + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
-      '<span class="lb-nom">' + (code(rec) ? '<b>' + esc(code(rec)) + '</b> ' : '') + esc(rec.titre || 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
+      '<span class="lb-img">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '<b class="lb-ok' + (rec.valide ? '' : ' non') + '" data-v="1" title="' + (rec.valide ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Clic : valider la carte (finie)') + '">' + (rec.valide ? '✓' : '') + '</b>' + (rec.aConfirmer ? '<b class="lb-att" title="Icônes à confirmer">' + rec.aConfirmer + '</b>' : '') + (rec.attente ? '<span class="as-spin"></span>' : '') + '</span>' +
+      // Point 153 (habillage 9) : légende = nom de la carte seul (le numéro est dans l'info-bulle et le champ Numéro de Fichier).
+      '<span class="lb-nom">' + esc(rec.titre || 'Sans titre') + '</span></button>';   // point 62 : plus de pastilles
   }
   function placeHtml(it) {
     var c = window.TMNum && typeof it.num === 'number' ? TMNum.codePour(lot.code, it.num) : '';
@@ -486,7 +487,19 @@
     if (!garder && _surl) { var p = b.querySelector('.lb-v.sr-choisie'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { console.warn('[TM]', e); } } }
     return n;
   }
+  // Point 134 (habillage 9) : valider / dévalider une carte (bouton de Fichier ou V de sa vignette).
+  function basculerValide(id) {
+    id = id || C().courante(); if (!id) return Promise.resolve();
+    return C().lire(id).then(function (r) {
+      if (!r) return;
+      if (id === C().courante()) return C().marquer({ valide: r.valide ? null : true });
+      if (r.valide) delete r.valide; else r.valide = true;
+      return C().ecrireCarte(r);
+    }).then(majBande);
+  }
   function clicZone(ev) {
+    var ok = ev.target.closest('.lb-ok[data-v]');
+    if (ok) { var vv = ok.closest('.lb-v[data-id]'); if (vv) { ev.stopPropagation(); basculerValide(vv.getAttribute('data-id')); return; } }
     var v = ev.target.closest('.lb-v[data-id]');
     if (v) {
       if (window.TMErgo && TMErgo.deselectAll) TMErgo.deselectAll();   // point 78 : les flèches passent ensuite d'une carte à l'autre
@@ -494,7 +507,8 @@
     }
     var b = ev.target.closest('[data-a]'); if (!b) return;
     var a = b.getAttribute('data-a');
-    if (a === 'valider') { C().lire(C().courante()).then(function (r) { return C().marquer({ valide: r && r.valide ? null : true }); }).then(majBande); }
+    if (a === 'valider') basculerValide();
+    else if (a === 'dupliquer') { if (C()) C().dupliquer(); }
     else if (a === 'plier') { lsSet(LS_PLIE, lsGet(LS_PLIE) === '1' ? null : '1'); reserver(); majBande(); }
     else if (a === 'analyser') analyserSerie();
     else if (a === 'ajouter') ajouterUneCarte();
@@ -505,14 +519,13 @@
   }
   // Point 115 (habillage 7) : « Ajouter une carte » : choix image de carte OU fichier RAW, puis le sélecteur de fichiers.
   function ajouterUneCarte() {
-    if (!vue.serie) { toast('Ouvre d’abord une série.'); return; }
     var s = vue.serie;
-    TMDialogue.choisir('Que veux-tu ajouter à la série « ' + (s.nom || s.code) + ' » ? La carte prend le dernier numéro + 1.',
+    TMDialogue.choisir(s ? 'Que veux-tu ajouter à la série « ' + (s.nom || s.code) + ' » ? La carte prend le dernier numéro + 1.' : 'Quelle carte veux-tu ouvrir ? Elle reste hors série.',
       [{ texte: 'Une image de carte', valeur: 'image' }, { texte: 'Un fichier RAW', valeur: 'raw' }], 'Ajouter une carte').then(function (v) {
       if (!v) return;
       var fi = document.createElement('input'); fi.type = 'file'; fi.multiple = true; fi.style.display = 'none';
       fi.accept = v === 'raw' ? 'image/png,.png' : 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
-      fi.onchange = function () { var l = Array.prototype.slice.call(fi.files || []); fi.remove(); if (l.length && vue.serie) importerFichiers(l, { serie: vue.serie, aLaSuite: true }); };
+      fi.onchange = function () { var l = Array.prototype.slice.call(fi.files || []); fi.remove(); if (!l.length) return; if (s && vue.serie) importerFichiers(l, { serie: vue.serie, aLaSuite: true }); else importerFichiers(l, {}); };
       document.body.appendChild(fi); fi.click();
     });
   }
@@ -648,17 +661,17 @@
     }).then(majBande);
   }
   // Point 98 : « Renommer la série » (Fichier) : nom unique (point 90).
-  function renommer() {
+  // Point 143 (habillage 9) : le nom de la série se change dans son champ du menu Fichier (plus de « Renommer la série »).
+  function renommerEn(v) {
     var codeS = window.TMNum ? TMNum.etat().serie : '';
     return fichesSeries().then(function (series) {
       var f = C().ficheDeCode(series, codeS);
       if (!f) { toast('Aucune série en cours.'); return; }
-      return TMDialogue.demander('Nouveau nom de la série « ' + (f.nom || f.code) + ' » (la lettre ' + f.code + ' ne change pas) :', f.nom || '', 'Renommer la série').then(function (v) {
-        v = String(v || '').trim(); if (!v || v === f.nom) return;
-        if (nomPris(series, v, f.id)) { TMDialogue.alerte('Une série s’appelle déjà « ' + v + ' ». Choisis un autre nom.'); return; }
-        f.nom = v;
-        return C().ecrireSerie(f).then(function () { majBande(); toast('Série renommée : « ' + v + ' ».'); });
-      });
+      v = String(v || '').trim();
+      if (!v || v === f.nom) { majBande(); return; }
+      if (nomPris(series, v, f.id)) { TMDialogue.alerte('Une série s’appelle déjà « ' + v + ' ». Choisis un autre nom.'); majBande(); return; }
+      f.nom = v;
+      return C().ecrireSerie(f).then(function () { majBande(); toast('Série renommée : « ' + v + ' ».'); });
     });
   }
   function nomPris(series, nom, sauf) {
@@ -740,32 +753,45 @@
     });
   }
   // Points 92 et 98 (habillage 6) : actions de la série dans la rubrique Fichier (visibles seulement dans une série).
+  // Point 143 (habillage 9) : le menu Fichier garde, pour une série, le nom de la série (modifiable, à gauche du champ
+  // « Série »), « Enregistrer toutes les cartes de la série », « Renuméroter la série » et l'alerte des numéros manquants.
   function brancherFichier() {
     var ref = $('btn-export-raw'); if (!ref || $('btn-export-serie')) return !!ref;
-    var d = document.createElement('div'); d.className = 'num-export'; d.id = 'ligne-export-serie'; d.style.display = 'none';
-    d.innerHTML = '<a href="#" class="sb-item" id="btn-export-serie" title="Toutes les cartes de la série en cours, d’un coup : un fichier ZIP avec les RAW, un autre avec les images (600 DPI)">Enregistrer toutes les cartes de la série</a>' +
-      '<a href="#" class="sb-item" id="btn-serie-renommer" title="Changer le nom entier de la série (la lettre ne change pas)">Renommer la série</a>' +
-      '<a href="#" class="sb-item" id="btn-serie-ajouter" title="Ajouter à la série des cartes existantes : images PNG ou fichiers RAW, numérotées d’après le nom des fichiers">Ajouter des cartes (PNG ou RAW)</a>' +
-      '<a href="#" class="sb-item" id="btn-serie-generer" title="Générateur de la série : N cartes aléatoires aux proportions des cartes officielles, thème facultatif (payant)">Générer des cartes pour la série</a>' +
-      '<a href="#" class="sb-item" id="btn-serie-renum" title="Renumérote 1, 2, 3… dans l’ordre de la bande (après confirmation)">Renuméroter la série</a>' +
-      '<a href="#" class="sb-item tm-danger-txt" id="btn-serie-suppr" title="Retire la carte en cours de la série et de « Mes cartes » (après confirmation). Aucune renumérotation.">Supprimer la carte</a>' +
-      '<input type="file" id="serie-ajout-fichiers" accept="image/png,image/jpeg,image/webp,.png" multiple style="display:none">';
-    var ligne = ref.closest('.num-export'); ligne.parentNode.insertBefore(d, ligne.nextSibling);
-    $('btn-export-serie').onclick = function (e) { e.preventDefault(); enregistrerToute(); };
-    $('btn-serie-renommer').onclick = function (e) { e.preventDefault(); renommer(); };
-    $('btn-serie-renum').onclick = function (e) { e.preventDefault(); renumeroter(); };
-    $('btn-serie-suppr').onclick = function (e) { e.preventDefault(); if (vue.serie) supprimerCarte(); else toast('Aucune série en cours.'); };
-    $('btn-serie-generer').onclick = function (e) { e.preventDefault(); if (window.TMSerieGen && vue.serie) TMSerieGen.ouvrir(vue.serie); else toast('Ouvre d’abord une série.'); };
-    var fi = $('serie-ajout-fichiers');
-    $('btn-serie-ajouter').onclick = function (e) { e.preventDefault(); if (vue.serie) fi.click(); else toast('Ouvre d’abord une série.'); };
-    fi.onchange = function () { var l = Array.prototype.slice.call(fi.files || []); fi.value = ''; if (l.length && vue.serie) importerFichiers(l, { serie: vue.serie }); };
+    var lg = document.querySelector('#num-bloc .num-ligne'), sl = lg && lg.querySelector('label[for="num-serie"]');
+    if (sl) {
+      var nm = document.createElement('span'); nm.id = 'num-serie-nom-l'; nm.style.display = 'none';
+      nm.innerHTML = '<label for="num-serie-nom">Nom</label><input id="num-serie-nom" type="text" maxlength="60" autocomplete="off" spellcheck="false" title="Nom entier de la série (la lettre ne change pas). Entrée pour valider.">';
+      lg.insertBefore(nm, sl);
+      var ni = $('num-serie-nom');
+      ni.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') ni.blur(); if (e.key === 'Escape') { ni.value = vue.serie ? (vue.serie.nom || '') : ''; ni.blur(); } });
+      ni.addEventListener('change', function () { renommerEn(ni.value); });
+    }
+    var d = document.createElement('div'); d.id = 'ligne-export-serie'; d.style.display = 'none';
+    d.innerHTML = '<button type="button" class="btn btn-g" id="btn-export-serie" title="Toutes les cartes de la série en cours, d’un coup : un fichier ZIP avec les RAW, un autre avec les images (600 DPI)">Enregistrer toutes les cartes de la série</button>' +
+      '<button type="button" class="btn btn-g" id="btn-serie-renum" title="Renumérote 1, 2, 3… dans l’ordre de la bande (après confirmation)">Renuméroter la série</button>' +
+      '<div class="sb-trou" id="serie-trous" style="display:none"></div>';
+    var bl = $('num-bloc'); bl.appendChild(d);
+    $('btn-export-serie').onclick = function () { enregistrerToute(); };
+    $('btn-serie-renum').onclick = function () { renumeroter(); };
     return true;
   }
-  function majFichier() {
+  function majFichier(rec) {
     brancherExtension();
     var e = $('ext-serie-ligne'); if (e) e.style.display = vue.serie ? '' : 'none';
+    var bv = $('btn-valider-carte');
+    if (bv && rec !== undefined) {
+      var ok = !!(rec && rec.valide);
+      bv.classList.toggle('on', ok); bv.textContent = ok ? 'Carte validée ✓' : 'Valider la carte';
+      bv.title = ok ? 'Carte validée (finie). Clic : la remettre en cours.' : 'Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette';
+    }
     if (!brancherFichier()) return;
-    var d = $('ligne-export-serie'); if (d) d.style.display = window.TMNum && TMNum.etat().serie ? '' : 'none';
+    var enSerie = !!(window.TMNum && TMNum.etat().serie);
+    var d = $('ligne-export-serie'); if (d) d.style.display = enSerie ? '' : 'none';
+    var nl = $('num-serie-nom-l'), ni = $('num-serie-nom');
+    if (nl) nl.style.display = vue.serie ? '' : 'none';
+    if (ni && document.activeElement !== ni) ni.value = vue.serie ? (vue.serie.nom || '') : '';
+    var tr = $('serie-trous');
+    if (tr) { var t = vue.serie ? trousTexte(vue.cartes) : ''; tr.textContent = t; tr.style.display = t ? '' : 'none'; }
   }
 
   // ---------- Point 87 : « Appliquer à toutes les cartes de la série » (icônes d'extension) ----------
@@ -980,6 +1006,6 @@
   window.TMSeries = { importerFichiers: importerFichiers, ouvrir: ouvrirFenetre, enLot: enLot, construire: construire, convertirInconnues: convertirInconnues,
     numeroDe: numeroDe, trier: trier, majBande: majBande, arreter: arreter, reprendre: reprendre, lot: function () { return lot; }, ouvrirBande: ouvrirBande, ouvertureEnCours: function () { return !!_ouvr || _enLot > 0; },
     enregistrerToute: enregistrerToute, changerDeCarte: changerDeCarte, analyserSerie: analyserSerie, ajusterZoom: ajusterZoom, cartesDeLaSerie: cartesDeLaSerie,
-    ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommer, surligner: surligner, trous: trous,
+    ouvrirEnAttente: ouvrirEnAttente, voile: voile, supprimerCarte: supprimerCarte, renumeroter: renumeroter, renommer: renommerEn, basculerValide: basculerValide, surligner: surligner, trous: trous,
     ajouterUneCarte: ajouterUneCarte, serieVue: function () { return vue.serie; }, cartesVue: function () { return (vue.cartes || []).slice(); }, MIN_ANALYSE: MIN_ANALYSE };
 })();

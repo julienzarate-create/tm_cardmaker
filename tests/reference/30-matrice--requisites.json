@@ -114,7 +114,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 200,
+     "width": 110,
      "x": 180,
      "y": 92
     },
@@ -135,8 +135,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": "max"
    },
    "apresRessource": {
     "badges": [],
@@ -152,7 +152,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 200,
+     "width": 110,
      "x": 180,
      "y": 92
     },
@@ -179,8 +179,8 @@
      "valeur": 1.6,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "apresTuile": {
     "badges": [],
@@ -240,7 +240,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 200,
+     "width": 110,
      "x": 180,
      "y": 92
     },
@@ -261,8 +261,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": "max"
    },
    "effetDeclencheur": {
     "badges": [],
@@ -374,7 +374,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 200,
+     "width": 110,
      "x": 180,
      "y": 92
     },
@@ -395,8 +395,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": "max"
    },
    "horizontale": {
     "badges": [],
@@ -448,7 +448,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 200,
+     "width": 110,
      "x": 180,
      "y": 92
     },
@@ -469,8 +469,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": "max"
    },
    "pastillePV": {
     "badges": [],
@@ -529,7 +529,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 200,
-     "x": 179,
+     "x": 133,
      "y": 92
     },
     "description": "",
@@ -549,8 +549,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
@@ -586,8 +586,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -677,7 +677,7 @@
      "name": "",
      "params": "allimages allpreset",
      "type": "block",
-     "width": 200,
+     "width": 110,
      "x": 180,
      "y": 92
     },
@@ -698,8 +698,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": "max"
    }
   },
   "requisites/min_medium": {
@@ -836,8 +836,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": ""
    },
    "apresRessource": {
     "badges": [],
@@ -880,8 +880,8 @@
      "valeur": 2,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "apresTuile": {
     "badges": [],
@@ -962,8 +962,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": ""
    },
    "effetDeclencheur": {
     "badges": [],
@@ -1096,8 +1096,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": ""
    },
    "horizontale": {
     "badges": [],
@@ -1170,8 +1170,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": ""
    },
    "pastillePV": {
     "badges": [],
@@ -1230,7 +1230,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 147,
-     "x": 205,
+     "x": 159,
      "y": 92
     },
     "description": "",
@@ -1250,8 +1250,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": "max"
    },
    "prerequisMin": {
     "badges": [],
@@ -1287,8 +1287,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 10,
-    "prerequisTexte": null
+    "nbCalques": 11,
+    "prerequisTexte": ""
    },
    "production": {
     "badges": [],
@@ -1399,8 +1399,8 @@
      "valeur": 0,
      "zeros": []
     },
-    "nbCalques": 9,
-    "prerequisTexte": null
+    "nbCalques": 10,
+    "prerequisTexte": ""
    }
   },
   "requisites/normal": {
@@ -1892,7 +1892,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 21,
-     "x": 268,
+     "x": 222,
      "y": 92
     },
     "description": "",

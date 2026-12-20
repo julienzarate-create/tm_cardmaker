@@ -170,7 +170,8 @@ var TMDialogue = (function () {
       // qui supprime = rouge (tm-danger).
       boutons.forEach(function (b, i) {
         var prix = b.prix != null && window.TMCost ? TMCost.indice('autre', 1, b.prix) : '';
-        h += '<button type="button" class="btn ' + (b.principal ? 'btn-p' : 'btn-g') + (b.danger ? ' tm-danger' : '') + (prix ? ' tm-paye' : '') + '" data-i="' + i + '">' + esc(b.texte) + prix + '</button>';
+        // Point 156 (habillage 9) : « Supprimer » = rouge plat, même forme et même taille que « Annuler » (comme « Supprimer (0) » de Mes cartes).
+        h += '<button type="button" class="btn ' + (b.principal && !b.danger ? 'btn-p' : 'btn-g') + (b.danger ? ' tm-danger' : '') + (prix ? ' tm-paye' : '') + '" data-i="' + i + '">' + esc(b.texte) + prix + '</button>';
       });
       o.innerHTML = h + '</div></div>';
       var fini = false;

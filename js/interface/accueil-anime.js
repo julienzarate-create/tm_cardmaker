@@ -141,30 +141,56 @@
   (function () { var s = 99; function a() { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }
     for (var i = 0; i < 420; i++) etoiles.push({ x: a(), y: a(), r: a() < 0.08 ? 1.4 + a() : 0.4 + a() * 0.9, b: 0.35 + a() * 0.65, sc: a() < 0.22, ph: a() * 6.28, v: 0.6 + a() * 2.2, teinte: a() < 0.15 ? '#ffd9b0' : a() < 0.3 ? '#cfe0ff' : '#ffffff' }); })();
   var vitesse = 0;   // 0 = ciel calme ; > 0 = voyage (traînées)
-  // Point 126 (habillage 8) : pendant l'arrivée, les étoiles AVANCENT vers nous : chacune part du centre (point de fuite) et
-  // file vers sa place dans le ciel ; sa traînée est derrière elle, côté centre (tête vers le bord). Au freinage, les traînées
-  // raccourcissent dans le même sens et chaque étoile s'arrête pile à sa place du ciel calme (aucun saut).
-  // warpR = distance qui reste à parcourir (0 à l'arrêt) ; warpV = vitesse du moment ; voile = fondu d'entrée (0 = noir).
-  var warpR = null, warpV = 0, voile = 1;
+  // Point 126 (habillage 8) : pendant la vitesse lumière, les étoiles AVANCENT vers nous : chacune part du centre (point de
+  // fuite) et file vers le bord ; sa traînée est derrière elle, côté centre.
+  // warpR = distance qui reste à parcourir ; warpV = vitesse du moment ; voile = fondu d'entrée (0 = noir).
+  // Point 132 (habillage 9) : au freinage, les traits disparaissent en fondu court (traitsA, ~0,2 s), sans traînée. À la place,
+  // un champ d'étoiles en points NETS et FIXES arrive en zoom rapide depuis le centre (champS : échelle, de CHAMP_S0 à 1, qui
+  // décélère à la fin ; champA : fondu d'apparition). Le champ est dessiné bien plus large que l'écran (étoiles du ciel +
+  // étoiles « autour ») : même petit au début du zoom, il couvre TOUT l'écran (jamais un rectangle de points sur fond noir).
+  // À l'échelle 1, seules les étoiles du ciel calme sont à l'écran, à leur place exacte : aucun saut à la fin.
+  var warpR = null, warpV = 0, voile = 1, traitsA = 1, champS = null, champA = 0, CHAMP_S0 = 0.3;
   etoiles.forEach(function (e, i) { e.zmax = 0.55 + ((i * 7919) % 1000) / 1000 * 1.6; });
+  // Étoiles « autour » de l'écran (même densité que le ciel), sur [-m, 1 + m] avec m tel que l'échelle CHAMP_S0 couvre l'écran.
+  var autour = [];
+  (function () { var s = 4321, m = 0.5 / CHAMP_S0 - 0.5 + 0.05, L = 1 + 2 * m, n = Math.round(etoiles.length * (L * L - 1));
+    function a() { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; }
+    for (var i = 0; i < n; i++) {
+      var x = -m + a() * L, y = -m + a() * L;
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { i--; continue; }
+      autour.push({ x: x, y: y, r: a() < 0.08 ? 1.4 + a() : 0.4 + a() * 0.9, b: 0.35 + a() * 0.65, teinte: a() < 0.15 ? '#ffd9b0' : a() < 0.3 ? '#cfe0ff' : '#ffffff' });
+    } })();
   function dessinerEtoiles(t) {
     var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cvE.width !== Math.round(W * dpr) || cvE.height !== Math.round(H * dpr)) { cvE.width = Math.round(W * dpr); cvE.height = Math.round(H * dpr); }
     var g = cvE.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     var cx = W / 2, cy = H / 2;
+    // Point 132 : champ d'étoiles fixe qui arrive en zoom (points nets, aucune traînée).
+    if (champS !== null && champA > 0) {
+      var pointChamp = function (e, a) {
+        var x = cx + (e.x * W - cx) * champS, y = cy + (e.y * H - cy) * champS;
+        if (x < -3 || y < -3 || x > W + 3 || y > H + 3) return;
+        g.globalAlpha = Math.min(1, a) * champA * voile; g.fillStyle = e.teinte;
+        g.beginPath(); g.arc(x, y, e.r, 0, 6.2832); g.fill();
+      };
+      etoiles.forEach(function (e) { pointChamp(e, e.b); });
+      autour.forEach(function (e) { pointChamp(e, e.b); });
+    }
     etoiles.forEach(function (e) {
       var a = e.b * (e.sc && !calme ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t / 1000 * e.v + e.ph)) : 1);
       var x = e.x * W, y = e.y * H;
       g.globalAlpha = Math.min(1, a) * voile;
       if (warpR !== null) {
+        if (traitsA <= 0) return;
+        g.globalAlpha = Math.min(1, a) * voile * traitsA;
         // z = 1 : l'étoile est à sa place ; z grand : près du centre. Quand elle a fini son trajet, elle repart du centre.
-        // Pendant la pleine vitesse, le champ d'étoiles déborde de l'écran (pas de « cadre » visible) ; à l'arrêt, facteur 1.
         var ev = 1 + 1.2 * Math.min(1, warpR / WARP_K), z = 1 + (warpR % e.zmax), dz = Math.max(0.004, warpV * 0.5), x0 = (x - cx) * ev, y0 = (y - cy) * ev;
         var hx = cx + x0 / z, hy = cy + y0 / z, qx = cx + x0 / (z + dz), qy = cy + y0 / (z + dz);
         g.strokeStyle = e.teinte; g.lineWidth = e.r * (0.7 + 0.6 / z); g.lineCap = 'round';
         g.beginPath(); g.moveTo(qx, qy); g.lineTo(hx, hy); g.stroke();
         return;
       }
+      if (champS !== null) return;   // le champ en zoom remplace le ciel calme jusqu'à l'échelle 1
       if (vitesse > 0.02) {
         var dx = x - cx, dy = y - cy, k = vitesse * 0.9;
         g.strokeStyle = e.teinte; g.lineWidth = e.r; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * k, y + dy * k); g.stroke();
@@ -253,7 +279,10 @@
   // place. Calcul en perspective (caméra qui avance puis s'arrête) : un astre à la distance D est vu à l'échelle
   // D / (D + reste) ; le plus proche (Mars) grossit le plus vite à la fin, le plus lointain (Soleil) est en place le premier
   // (parallaxe). La Lune suit la même loi (plus d'entrée par le côté), sur sa position d'orbite du moment.
-  var T_WARP = 900, T_FREIN = 1150, T_ASTRES = 1500, RESTE0 = 260;
+  var T_WARP = 900, T_FREIN = 1150, RESTE0 = 260;
+  // Point 132 : fondu des traits (T_FONDU) et zoom du champ d'étoiles (T_ZOOM) ; les astres arrivent PENDANT ce zoom
+  // (même départ, même fin), depuis une distance RESTE_Z assez courte pour qu'on les voie grossir pendant tout le zoom.
+  var T_FONDU = 200, T_ZOOM = 1000, RESTE_Z = 24;
   var ASTRES = [
     { el: function () { return ciel.querySelector('.ac-soleil'); }, D: 9, lune: false },
     { el: function () { return cvL; }, D: 1.6, lune: true },
@@ -283,7 +312,7 @@
   function finir() {
     if (fini) return; fini = true;
     clearTimeout(minuteur);
-    vitesse = 0; warpR = null; voile = 1;
+    vitesse = 0; warpR = null; voile = 1; traitsA = 1; champS = null; champA = 0;
     libererAstres();
     ecran.classList.remove('ac-intro');
     document.removeEventListener('click', clic, true);
@@ -300,30 +329,34 @@
     if (ecran.style.display === 'none' || !premiereVisite()) return;
     try { localStorage.setItem(LS_VU, '1'); } catch (e) { console.warn('[TM]', e); }
     fini = false;
-    var tMenu = (T_WARP + T_FREIN + T_ASTRES * 0.8) / 1000, k = 0;
+    var tMenu = (T_WARP + T_ZOOM * 0.8) / 1000, k = 0;
     ecran.style.setProperty('--ac-menu-t', tMenu.toFixed(2) + 's');
     ecran.querySelectorAll('.ac-menu .start-actions .sbtn').forEach(function (b) { b.style.setProperty('--ac-delai', (tMenu + 0.12 + 0.035 * k++).toFixed(3) + 's'); });
     poserAstres(RESTE0, 0);
     ecran.classList.add('ac-intro');
     // Point 126 : première image NOIRE, puis les traînées apparaissent en fondu très court, déjà en mouvement.
-    voile = 0; warpR = resteWarp(0); warpV = 1;
-    var t0 = performance.now(), tA = T_WARP + T_FREIN - 120;
+    voile = 0; warpR = resteWarp(0); warpV = 1; traitsA = 1; champS = null; champA = 0;
+    var t0 = performance.now();
     (function pas(t) {
       if (fini) return;
       var dt = t - t0;
       voile = Math.min(1, dt / 180);
-      // Étoiles : pleine vitesse, puis freinage jusqu'à l'arrêt complet (elles avancent vers nous du début à la fin).
-      if (dt < T_WARP) vitesse = 1.6;
-      else { var pf = Math.min(1, (dt - T_WARP) / T_FREIN); vitesse = 1.6 * Math.pow(1 - pf, 1.7); }
-      warpV = vitesse / 1.6; warpR = dt < T_WARP + T_FREIN ? resteWarp(dt) : null;
-      // Astres : seulement à la fin du freinage, depuis le point de fuite.
-      if (dt < tA) poserAstres(RESTE0, 0);
+      // 1) Vitesse lumière (traits sur les côtés).
+      if (dt < T_WARP) { vitesse = 1.6; warpV = 1; warpR = resteWarp(dt); traitsA = 1; }
       else {
-        var pa = Math.min(1, (dt - tA) / T_ASTRES), reste = RESTE0 * Math.pow(1 - pa, 3);
-        poserAstres(reste, Math.min(1, pa * 5));
+        // 2) Point 132 : les traits s'effacent en fondu court (ils continuent d'avancer, sans s'allonger).
+        var pf = (dt - T_WARP) / T_FONDU;
+        traitsA = Math.max(0, 1 - pf);
+        warpR = traitsA > 0 ? resteWarp(dt) : null; warpV = 1 - Math.min(1, (dt - T_WARP) / T_FREIN);
+        vitesse = 0;
+        // 3) Zoom rapide du champ d'étoiles fixe (décélère à la fin), et arrivée des astres PENDANT ce zoom.
+        var pz = Math.min(1, (dt - T_WARP) / T_ZOOM), ez = 1 - Math.pow(1 - pz, 3);
+        champA = Math.min(1, pf); champS = CHAMP_S0 + (1 - CHAMP_S0) * ez;
+        poserAstres(RESTE_Z * Math.pow(1 - pz, 2.5), Math.min(1, pz * 4));
+        if (pz >= 1) { champS = null; champA = 0; warpR = null; libererAstres(); return; }
       }
-      if (dt < tA + T_ASTRES) requestAnimationFrame(pas);
-      else { vitesse = 0; warpR = null; libererAstres(); }
+      if (dt < T_WARP) poserAstres(RESTE0, 0);
+      requestAnimationFrame(pas);
     })(t0);
     document.addEventListener('pointerdown', clic, true);
     document.addEventListener('click', clic, true);

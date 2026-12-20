@@ -80,7 +80,7 @@
        "x": 202,
        "y": 92
       },
-      "id": "dragdropdiv16",
+      "id": "dragdropdiv17",
       "nom": "Océan"
      },
      {
@@ -397,7 +397,7 @@
        "x": 228,
        "y": 136
       },
-      "id": "dragdropdiv17",
+      "id": "dragdropdiv16",
       "nom": "Texte du prérequis"
      }
     ],
@@ -494,7 +494,7 @@
        "x": 202,
        "y": 92
       },
-      "id": "dragdropdiv16",
+      "id": "dragdropdiv17",
       "nom": "Océan"
      },
      {
@@ -811,7 +811,7 @@
        "x": 228,
        "y": 136
       },
-      "id": "dragdropdiv17",
+      "id": "dragdropdiv16",
       "nom": "Texte du prérequis"
      }
     ],
@@ -908,7 +908,7 @@
        "x": 202,
        "y": 92
       },
-      "id": "dragdropdiv16",
+      "id": "dragdropdiv17",
       "nom": "Océan"
      },
      {
@@ -1225,7 +1225,7 @@
        "x": 228,
        "y": 136
       },
-      "id": "dragdropdiv17",
+      "id": "dragdropdiv16",
       "nom": "Texte du prérequis"
      }
     ],
@@ -1322,7 +1322,7 @@
        "x": 202,
        "y": 92
       },
-      "id": "dragdropdiv16",
+      "id": "dragdropdiv17",
       "nom": "Océan"
      },
      {
@@ -1639,7 +1639,7 @@
        "x": 228,
        "y": 136
       },
-      "id": "dragdropdiv17",
+      "id": "dragdropdiv16",
       "nom": "Texte du prérequis"
      }
     ],
@@ -1736,7 +1736,7 @@
        "x": 202,
        "y": 92
       },
-      "id": "dragdropdiv16",
+      "id": "dragdropdiv17",
       "nom": "Océan"
      },
      {
@@ -2053,7 +2053,7 @@
        "x": 228,
        "y": 136
       },
-      "id": "dragdropdiv17",
+      "id": "dragdropdiv16",
       "nom": "Texte du prérequis"
      }
     ],
@@ -2151,7 +2151,7 @@
       "x": 202,
       "y": 92
      },
-     "id": "dragdropdiv16",
+     "id": "dragdropdiv17",
      "nom": "Océan"
     },
     {
@@ -2468,7 +2468,7 @@
       "x": 228,
       "y": 136
      },
-     "id": "dragdropdiv17",
+     "id": "dragdropdiv16",
      "nom": "Texte du prérequis"
     }
    ],

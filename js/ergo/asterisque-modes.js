@@ -2,14 +2,17 @@
 // ---------- Mode de clic par colonne : « Dans le texte » ou « Prérequis » (point 14) ----------
 var CLICK_MODES = { tiles: "body", globalparameters: "body" };
 try { ["tiles", "globalparameters"].forEach(function (k) { var v = localStorage.getItem("tm_clickmode_" + k); if (v === "req" || v === "body") CLICK_MODES[k] = v; }); } catch (e) { console.warn("[TM]", e); }
-function clickMode(putUnder) { return putUnder === "tags" ? (tagMode === "req" ? "req" : "") : (CLICK_MODES[putUnder] === "req" ? "req" : ""); }
+// Point 137 (habillage 9) : un seul sélecteur pour toute la colonne (tagMode) ; CLICK_MODES n'est plus lu (gardé pour
+// E.setClickMode, appelé par d'anciens réglages).
+function clickMode(putUnder) { return tagMode === "req" ? "req" : tagMode === "vp" ? "vp" : ""; }
 E.setClickMode = function (putUnder, m) {
   CLICK_MODES[putUnder] = m === "req" ? "req" : "body";
   try { localStorage.setItem("tm_clickmode_" + putUnder, CLICK_MODES[putUnder]); } catch (e) { console.warn("[TM]", e); }
   document.querySelectorAll('.click-mode-btn[data-col="' + putUnder + '"]').forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === CLICK_MODES[putUnder]); });
 };
+// Point 137 (habillage 9) : plus de barres par rubrique (Tuiles, Paramètres globaux) : un seul sélecteur en haut de la colonne.
 function buildClickModeBars() {
-  [["sti", "tiles", "la tuile"], ["sg", "globalparameters", "le paramètre"]].forEach(function (d) {
+  [].forEach(function (d) {
     var host = $(d[0]); if (!host || host.querySelector(".tag-mode-bar")) return;
     var bar = document.createElement("div"); bar.className = "tag-mode-bar"; bar.title = "Où va " + d[2] + " quand on clique dessus";
     bar.innerHTML = '<span>Un clic place ' + d[2] + ' :</span>';

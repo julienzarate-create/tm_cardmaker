@@ -17,66 +17,38 @@
   ],
   "barre": [
    [
+    "zone-clic",
+    "button.tag-mode-btn.on",
+    "Zone badge",
+    "Badges : dans la zone des badges, en haut à droite (les autres éléments vont dans le texte)",
+    ""
+   ],
+   [
+    "zone-clic",
+    "button.tag-mode-btn",
+    "Dans le texte",
+    "Dans le corps de la carte (le texte)",
+    ""
+   ],
+   [
+    "zone-clic",
+    "button.tag-mode-btn",
+    "Prérequis",
+    "Dans l’encadré de prérequis (il se crée s’il n’existe pas)",
+    ""
+   ],
+   [
+    "zone-clic",
+    "button.tag-mode-btn",
+    "Points de victoire",
+    "Dans le rond des points de victoire : « 1 PV par… »",
+    ""
+   ],
+   [
     "",
     "button.sb-sec-btn",
     "Fichier ▼",
     "",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-export-image.sb-item",
-    "Export image",
-    "L’image de la carte en 600 DPI, prête à imprimer",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-export-raw.sb-item",
-    "Export RAW",
-    "Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-export-serie.sb-item",
-    "Enregistrer toutes les cartes de la série",
-    "Toutes les cartes de la série en cours, d’un coup : un fichier ZIP avec les RAW, un autre avec les images (600 DPI)",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-serie-renommer.sb-item",
-    "Renommer la série",
-    "Changer le nom entier de la série (la lettre ne change pas)",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-serie-ajouter.sb-item",
-    "Ajouter des cartes (PNG ou RAW)",
-    "Ajouter à la série des cartes existantes : images PNG ou fichiers RAW, numérotées d’après le nom des fichiers",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-serie-generer.sb-item",
-    "Générer des cartes pour la série",
-    "Générateur de la série : N cartes aléatoires aux proportions des cartes officielles, thème facultatif (payant)",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-serie-renum.sb-item",
-    "Renuméroter la série",
-    "Renumérote 1, 2, 3… dans l’ordre de la bande (après confirmation)",
-    ""
-   ],
-   [
-    "sf",
-    "a#btn-serie-suppr.sb-item.tm-danger-txt",
-    "Supprimer la carte",
-    "Retire la carte en cours de la série et de « Mes cartes » (après confirmation). Aucune renumérotation.",
     ""
    ],
    [
@@ -92,27 +64,6 @@
     "Choisir le dossier d’arrivée",
     "Choisir le dossier où arrivent l’image et le RAW",
     "caché"
-   ],
-   [
-    "sf",
-    "a#btn-dupliquer.sb-item",
-    "Dupliquer pour la carte suivante",
-    "Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire",
-    ""
-   ],
-   [
-    "sf",
-    "a.sb-item",
-    "Charger un fichier RAW",
-    "Rouvrir une carte enregistrée avec « 📦 Export RAW »",
-    ""
-   ],
-   [
-    "sf",
-    "a.sb-item.imp-open",
-    "Importer une carte (image)",
-    "",
-    ""
    ],
    [
     "",
@@ -143,37 +94,9 @@
     ""
    ],
    [
-    "sq",
-    "a.sb-ready",
-    "🎯 Texte du prérequis",
-    "",
-    ""
-   ],
-   [
     "",
     "button.sb-sec-btn.open",
     "Badges ▼",
-    "",
-    ""
-   ],
-   [
-    "st",
-    "button.tag-mode-btn.on",
-    "Zone badge",
-    "",
-    ""
-   ],
-   [
-    "st",
-    "button.tag-mode-btn",
-    "Dans le texte",
-    "",
-    ""
-   ],
-   [
-    "st",
-    "button.tag-mode-btn",
-    "Prérequis",
     "",
     ""
    ],
@@ -829,20 +752,6 @@
     ""
    ],
    [
-    "sti",
-    "button.tag-mode-btn.click-mode-btn",
-    "Dans le texte",
-    "",
-    ""
-   ],
-   [
-    "sti",
-    "button.tag-mode-btn.click-mode-btn",
-    "Prérequis",
-    "",
-    ""
-   ],
-   [
     "tiles",
     "a#image:tiles/city.sb-icon",
     "Cité",
@@ -1109,20 +1018,6 @@
     ""
    ],
    [
-    "sg",
-    "button.tag-mode-btn.click-mode-btn",
-    "Dans le texte",
-    "",
-    ""
-   ],
-   [
-    "sg",
-    "button.tag-mode-btn.click-mode-btn",
-    "Prérequis",
-    "",
-    ""
-   ],
-   [
     "globalparameters",
     "a#image:globalparameters/oxygen.sb-icon",
     "Oxygène",
@@ -1348,22 +1243,8 @@
    ],
    [
     "VPs",
-    "a#image:VPs/1_for.sb-icon",
-    "1 PV/",
-    "",
-    ""
-   ],
-   [
-    "VPs",
     "a#image:VPs/1.sb-icon",
     "1 PV",
-    "",
-    ""
-   ],
-   [
-    "VPs",
-    "a#image:VPs/2_for.sb-icon",
-    "2 PV/",
     "",
     ""
    ],
@@ -1397,6 +1278,20 @@
    ],
    [
     "VPs",
+    "a#image:VPs/1_for.sb-icon",
+    "1 PV par…",
+    "",
+    ""
+   ],
+   [
+    "VPs",
+    "a#image:VPs/2_for.sb-icon",
+    "2 PV par…",
+    "",
+    ""
+   ],
+   [
+    "VPs",
     "a#image:VPs/blank.sb-icon",
     "Fond PV",
     "",
@@ -1405,7 +1300,7 @@
    [
     "VPs",
     "a#image:VPs/VPnegative.sb-icon",
-    "-PV",
+    "−PV",
     "",
     ""
    ],
@@ -1414,7 +1309,7 @@
     "a#vp-remove.sb-ready",
     "🗑️ Supprimer le point de victoire",
     "Retire le fond, le chiffre, le « / », le signe et l’icône du rond de PV ; le texte d’ambiance et sa ligne reprennent leur place.",
-    ""
+    "caché"
    ],
    [
     "",
@@ -2167,10 +2062,14 @@
   "page": [
    "⚙️",
    "Créateur de cartes TM",
-   "Outil fan made",
-   "↩ Annuler",
-   "Refaire ↪",
    "Accueil",
+   "↩",
+   "↪",
+   "Un clic place dans :",
+   "Zone badge",
+   "Dans le texte",
+   "Prérequis",
+   "Points de victoire",
    "Fichier",
    "▼",
    "Prérequis",
@@ -2178,13 +2077,8 @@
    "Prérequis maximum",
    "Prérequis minimum",
    "Sans prérequis",
-   "🎯 Texte du prérequis",
    "Badges",
    "▼",
-   "Un clic place le badge :",
-   "Zone badge",
-   "Dans le texte",
-   "Prérequis",
    "Construction",
    "Espace",
    "Science",
@@ -2243,9 +2137,6 @@
    "Boîte effet",
    "Tuiles",
    "▼",
-   "Un clic place la tuile :",
-   "Dans le texte",
-   "Prérequis",
    "Cité",
    "Vide",
    "Forêt sans O₂",
@@ -2257,9 +2148,6 @@
    "Tuile ?",
    "Paramètres globaux",
    "▼",
-   "Un clic place le paramètre :",
-   "Dans le texte",
-   "Prérequis",
    "Oxygène",
    "Température",
    "Vénus",
@@ -2271,16 +2159,18 @@
    "16 éléments ▼",
    "Points de victoire",
    "▼",
-   "1 PV/",
+   "PV fixes",
    "1 PV",
-   "2 PV/",
    "2 PV",
    "3 PV",
    "4 PV",
    "5 PV",
+   "PV par élément",
+   "1 PV par…",
+   "2 PV par…",
+   "Fond et PV négatifs",
    "Fond PV",
-   "-PV",
-   "🗑️ Supprimer le point de victoire",
+   "−PV",
    "Textes",
    "▼",
    "Textes prêts à l’emploi (un clic = au bon endroit)",
@@ -2301,7 +2191,8 @@
    "Changer de modèle de carte",
    "▼",
    "Hors série",
-   "Valider la carte",
+   "Ajouter une carte",
+   "Dupliquer pour la carte suivante",
    "Zoom",
    "102%",
    "Auto",
@@ -2318,6 +2209,7 @@
    "✱",
    "Calques",
    "Allégé",
+   "Complet",
    "🔒",
    "X",
    "🔤",

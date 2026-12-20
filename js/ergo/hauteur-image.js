@@ -212,7 +212,7 @@
     var b = document.createElement("button"); b.type = "button"; b.id = "harmo-imgh"; b.textContent = "⇕"; b.className = "harmo-ico"; b.setAttribute("aria-label", "Régler la hauteur de l’image");   // point 72
     b.title = "Régler la hauteur de l’image : montre (ou cache) la poignée ⇕ qui règle la hauteur de l’illustration ; le bandeau FAN MADE et le texte suivent. Le modèle de carte est alors verrouillé (il ne change plus tout seul). Les poignées ne sont jamais dans l’image exportée.";
     b.onclick = function (e) { e.stopPropagation(); E.basculerHauteurImage(); };
-    var ref = $("magnet-btn"); bar.insertBefore(b, ref && ref.parentNode === bar ? ref : null);   // point 72 : entre « Écrire les textes » et l'aimant
+    var ref = $("magnet-btn"); (ref ? ref.parentNode : bar).insertBefore(b, ref || null);   // point 72 : entre « Écrire les textes » et l'aimant (point 147 : à gauche de la carte)
     placer();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();

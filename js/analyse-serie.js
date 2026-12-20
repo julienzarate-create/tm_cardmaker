@@ -777,7 +777,8 @@
         (o.illisibles.length ? ' · ' + o.illisibles.length + ' fichier' + (o.illisibles.length > 1 ? 's' : '') + ' illisible' + (o.illisibles.length > 1 ? 's' : '') : '') + '</div>');
       h.push(htmlImages());
       var ex = expert();
-      h.push('<div class="sr-vue"><button type="button" class="btn btn-g sr-mini" id="sr-expert" title="' + (ex ? 'Revenir à la version simple (jauges et solutions)' : 'Tout le détail : tableaux, tolérances, profil des effets, accélération, valeur au barème') + '">' + (ex ? 'Version simple' : 'Version expert') + '</button></div>');
+      // Point 136 (habillage 9, audit E4) : même bouton « Mode expert » que l'onglet Équilibrage (violet quand actif).
+      h.push('<div class="sr-vue"><button type="button" class="as-btn alt tm-expert' + (ex ? ' on' : '') + '" id="sr-expert" aria-pressed="' + (ex ? 'true' : 'false') + '" title="' + (ex ? 'Activé : tout le détail (tableaux, tolérances, profil des effets, accélération, valeur au barème). Clic : version simple.' : 'Tout le détail : tableaux, tolérances, profil des effets, accélération, valeur au barème') + '">' + (ex ? 'Mode expert : activé' : 'Mode expert') + '</button></div>');
       if (o.N < minCartes()) {
         // Point 99 : sur moins de 20 cartes, les statistiques ne veulent rien dire.
         h.push('<div class="sr-band bad">Il faut au moins ' + MIN_CARTES + ' cartes projet pour analyser une série (ici ' + o.N + '). Sur si peu de cartes, les statistiques ne servent à rien.</div>');

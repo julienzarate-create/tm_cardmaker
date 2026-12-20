@@ -2,8 +2,8 @@
  "erreursJs": [],
  "resultat": {
   "avancement": "Série « Série de test »\n✕\n2 cartes lues. Elles sont dans « Mes cartes », série B.",
-  "bande": "B02 Sans titre\nB12 FOURMILIÈRE GÉANTE",
-  "bandeau": "Série : Série de test · B02\nValider la carte\nAjouter une carte\nAnalyser la série\nGénérer une carte aléatoire…\nSupprimer la carte\nReplier la bande ▴\nAttention : les cartes n° 1 et 3 à 11 n’existent pas",
+  "bande": "Sans titre\nFOURMILIÈRE GÉANTE",
+  "bandeau": "Série : Série de test · B02\nAjouter une carte\nDupliquer pour la carte suivante\nAnalyser la série\nGénérer une ou des cartes…\nSupprimer la carte\nReplier la bande ▴",
   "lot": [
    {
     "etat": "lue",

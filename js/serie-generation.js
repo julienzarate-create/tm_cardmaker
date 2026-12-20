@@ -161,24 +161,47 @@
     }).catch(function (e) { TMDialogue.alerte('Génération impossible : ' + ((e && e.message) || e)); });
   }
   // Point 125 : le bouton de la bande ouvre cette fenêtre ; le bouton orange (avec son prix) est DANS la fenêtre.
+  // Point 142 (habillage 9, audit E11, E20, E21, E30) : « Générer une ou des cartes… » : on choisit le NOMBRE de cartes
+  // (1 = une seule carte, réglable : type, badges, coût ; plus = les cartes suivent ensemble les proportions des cartes
+  // officielles, comme l'ancien « Générateur de cartes de la série », que cette fenêtre remplace). Même présentation que
+  // « Générer une carte » de l'accueil : champs en colonne, pleine largeur.
   var TYPES_GEN = [['', 'Automatique'], ['vert', 'Verte'], ['bleu', 'Bleue'], ['rouge', 'Événement'], ['prelude', 'Prélude'], ['corporation', 'Corporation']];
-  function fenetreUne(fiche) {
+  function fenetreUne(fiche, opts) {
     if (!fiche) { TMDialogue.alerte('Ouvre d’abord une carte de la série.'); return; }
+    opts = opts || {};
     var o = document.createElement('div'); o.className = 'overlay tm-dialogue';
     var badges = Object.keys(BADGE_FR).filter(function (t) { return t !== 'event' && t !== 'wild'; });
-    o.innerHTML = '<div class="modal sg-une" style="width:min(600px,94vw)"><h3>Générer une carte aléatoire</h3>' +
-      '<p class="lot-aide">Une carte complète (illustration comprise), créée en arrière-plan à la fin de la bande de la série « ' + esc(fiche.nom || fiche.code) + ' ». Tout est facultatif : ce que tu laisses sur « Automatique » comble ce qui manque à la série.</p>' +
-      '<div class="sg-l">Type de carte<div class="sg-choix" id="sgu-type">' + TYPES_GEN.map(function (t, i) { return '<button type="button" class="btn btn-g' + (i ? '' : ' on') + '" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
-      '<div class="sg-l">Badges imposés (2 au plus) <span class="sg-propose" id="sgu-propose"></span><div class="sg-choix" id="sgu-badges">' + badges.map(function (t) { return '<button type="button" class="btn btn-g sg-badge" data-v="' + t + '" title="' + esc(BADGE_FR[t]) + '"><img src="tags/' + t + '.png" alt=""> ' + esc(BADGE_FR[t]) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="sg-l">Coût<div class="sg-choix"><button type="button" class="btn btn-g on" id="sgu-cout-auto">Automatique</button><button type="button" class="btn btn-g" id="sgu-cout-four">Fourchette</button>' +
-      '<span id="sgu-four" style="display:none"> de <input type="number" id="sgu-min" min="0" max="60" value="10" style="width:64px"> à <input type="number" id="sgu-max" min="0" max="60" value="20" style="width:64px"> M€</span></div></div>' +
-      '<label class="sg-l">Thème (facultatif) <textarea id="sgu-theme" rows="2" placeholder="Ex. : une carte d’animaux marins ; un effet lié aux Océans"></textarea></label>' +
-      '<div class="mact"><button type="button" class="btn btn-g" id="sgu-fermer">Fermer</button><button type="button" class="btn tm-paye" id="sgu-go">Générer la carte' + prixHtml(1) + '</button></div></div>';
+    var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic" type="button" id="sgu-mic" title="Dicter le thème : clic pour parler, reclic pour arrêter">🎤</button>' : '';
+    o.innerHTML = '<div class="modal sg-une" style="width:min(640px,94vw)"><h3>Générer une ou des cartes</h3>' +
+      '<p class="lot-aide">Cartes complètes (illustrations comprises), créées en arrière-plan à la fin de la bande de la série « ' + esc(fiche.nom || fiche.code) + ' ». Tout est facultatif : ce que tu laisses sur « Automatique » comble ce qui manque à la série.</p>' +
+      '<label class="gen-lab sg-l" for="sgu-n">Nombre de cartes</label><input type="number" id="sgu-n" class="sg-n" min="1" max="' + MAX_N + '" value="' + Math.max(1, Math.min(MAX_N, opts.n || 1)) + '">' +
+      '<div class="sg-une-seule">' +
+      '<div class="gen-lab sg-l">Type de carte</div><div class="sg-choix" id="sgu-type">' + TYPES_GEN.map(function (t, i) { return '<button type="button" class="btn btn-g' + (i ? '' : ' on') + '" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="gen-lab sg-l">Badges imposés (2 au plus) <span class="sg-propose" id="sgu-propose"></span></div><div class="sg-choix" id="sgu-badges">' + badges.map(function (t) { return '<button type="button" class="btn btn-g sg-badge" data-v="' + t + '" title="' + esc(BADGE_FR[t]) + '"><img src="tags/' + t + '.png" alt=""> ' + esc(BADGE_FR[t]) + '</button>'; }).join('') + '</div>' +
+      '<div class="gen-lab sg-l">Coût</div><div class="sg-choix"><button type="button" class="btn btn-g on" id="sgu-cout-auto">Automatique</button><button type="button" class="btn btn-g" id="sgu-cout-four">Fourchette</button>' +
+      '<span id="sgu-four" style="display:none"> de <input type="number" id="sgu-min" min="0" max="60" value="10" style="width:64px"> à <input type="number" id="sgu-max" min="0" max="60" value="20" style="width:64px"> M€</span></div>' +
+      '</div>' +
+      '<p class="lot-aide sg-plusieurs" style="display:none">Plusieurs cartes : ensemble, elles suivent les proportions des cartes officielles (couleurs, badges, nombre de badges, prérequis, PV, coût). Tu les retouches ensuite une par une.</p>' +
+      '<label class="gen-lab sg-l" for="sgu-theme">Thème (facultatif)</label><div class="gen-theme-row"><textarea id="sgu-theme" rows="3" placeholder="Ex. : une carte d’animaux marins ; un effet lié aux Océans"></textarea>' + mic + '</div>' +
+      '<p class="lot-aide sg-reels" style="display:none">Personnes réelles : leur nom et des effets inspirés de leur rôle sont possibles ; l’illustration ne reproduit jamais un visage. Jamais de personnage de film, de BD ou de jeu protégé.</p>' +
+      '<div class="mact"><button type="button" class="btn btn-g" id="sgu-fermer">Fermer</button><button type="button" class="btn tm-paye" id="sgu-go"></button></div></div>';
     document.body.appendChild(o);
     function fermer() { o.remove(); }
     o.querySelector('#sgu-fermer').onclick = fermer;
     o.addEventListener('click', function (e) { if (e.target === o) fermer(); });
-    var type = '', choisis = [], four = false;
+    var type = '', choisis = [], four = false, champN = o.querySelector('#sgu-n');
+    function nombre() { return Math.max(1, Math.min(MAX_N, parseInt(champN.value, 10) || 1)); }
+    function majN() {
+      var n = nombre(), un = n === 1;
+      o.querySelector('.sg-une-seule').style.display = un ? '' : 'none';
+      o.querySelector('.sg-plusieurs').style.display = un ? 'none' : '';
+      o.querySelector('.sg-reels').style.display = un ? 'none' : '';
+      o.querySelector('#sgu-go').innerHTML = (un ? 'Générer la carte' : 'Générer ' + n + ' cartes') + prixHtml(n);
+    }
+    champN.oninput = majN; majN();
+    var micB = o.querySelector('#sgu-mic');
+    if (micB && window.TMAssist && TMAssist.dicter) micB.onclick = function () { TMAssist.dicter(micB, function (t) { var ta = o.querySelector('#sgu-theme'); ta.value = (ta.value ? ta.value + ' ' : '') + t; }); };
+    else if (micB) micB.remove();
     o.querySelectorAll('#sgu-type button').forEach(function (b) { b.onclick = function () { type = b.getAttribute('data-v'); o.querySelectorAll('#sgu-type button').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
     o.querySelectorAll('#sgu-badges button').forEach(function (b) {
       b.onclick = function () {
@@ -198,7 +221,19 @@
       o.querySelectorAll('#sgu-badges button').forEach(function (x) { x.classList.toggle('propose', pr.indexOf(x.getAttribute('data-v')) >= 0); });
     }).catch(function (e) { console.warn('[TM]', e); });
     o.querySelector('#sgu-go').onclick = function () {
-      var R0 = { theme: o.querySelector('#sgu-theme').value.trim(), badges: choisis.slice() };
+      var n = nombre(), theme = o.querySelector('#sgu-theme').value.trim();
+      if (n > 1) {
+        if (!clesOk()) return;
+        fermer();
+        // Série qui a déjà des cartes : sa bande s'ouvre tout de suite ; série vide : elle s'ouvre à la première carte créée.
+        idsSerie(fiche.code).then(function (l) {
+          if (l.length && window.TMSeries && TMSeries.ouvrirBande && fiche.id) TMSeries.ouvrirBande(fiche);
+          else F.ouvrirApres = fiche.id || fiche.code;
+        });
+        genererSerie(fiche, n, theme);
+        return;
+      }
+      var R0 = { theme: theme, badges: choisis.slice() };
       if (type === 'prelude' || type === 'corporation') R0.type = type; else if (type) R0.couleur = type;
       if (four) {
         var a = parseInt(o.querySelector('#sgu-min').value, 10), b = parseInt(o.querySelector('#sgu-max').value, 10);
@@ -226,11 +261,13 @@
   }
 
   // ---------- Formulaire « Générer des cartes pour la série » (fenêtre de série et menu Fichier) ----------
+  // Point 142 (habillage 9, audit E20) : fenêtre « Créer / éditer une série » : même présentation que « Générer une ou des
+  // cartes » (titre avec marge, champs en colonne et pleine largeur, « Thème » assez grand).
   function formulaireHtml() {
-    return '<div class="sg-form"><h4>Générateur de cartes de la série</h4>' +
+    return '<div class="sg-form"><h4>Générer des cartes pour cette série</h4>' +
       '<p class="lot-aide">Le site crée toutes les cartes d’un coup, en arrière-plan, sans rien te demander : ensemble, elles suivent les proportions des cartes officielles (couleurs, badges, nombre de badges, prérequis, PV, coût). Illustrations comprises. Tu les retouches ensuite une par une.</p>' +
-      '<label class="sg-l">Nombre de cartes <input type="number" id="sg-n" min="1" max="' + MAX_N + '" value="30" style="width:80px"></label>' +
-      '<label class="sg-l">Thème (facultatif) <textarea id="sg-theme" rows="2" placeholder="Ex. : personnages politiques français ; chaque carte = un personnage avec un effet qui lui ressemble"></textarea></label>' +
+      '<label class="gen-lab sg-l" for="sg-n">Nombre de cartes</label><input type="number" id="sg-n" class="sg-n" min="1" max="' + MAX_N + '" value="30">' +
+      '<label class="gen-lab sg-l" for="sg-theme">Thème (facultatif)</label><textarea id="sg-theme" rows="3" placeholder="Ex. : personnages politiques français ; chaque carte = un personnage avec un effet qui lui ressemble"></textarea>' +
       '<p class="lot-aide">Personnes réelles : leur nom et des effets inspirés de leur rôle sont possibles ; l’illustration ne reproduit jamais un visage. Jamais de personnage de film, de BD ou de jeu protégé.</p>' +
       '<div class="lot-boutons"><button type="button" class="btn tm-paye" id="sg-go">Générer <span id="sg-n2">30</span> cartes<span id="sg-prix">' + prixHtml(30) + '</span></button></div></div>';
   }
@@ -252,17 +289,9 @@
       genererSerie(fiche, v, th ? th.value : '');
     };
   }
-  function ouvrir(fiche) {
-    if (!fiche) { TMDialogue.alerte('Ouvre d’abord une carte de la série.'); return; }
-    var o = document.createElement('div'); o.className = 'overlay tm-dialogue';
-    o.innerHTML = '<div class="modal" style="width:min(560px,94vw)"><h3>Générer des cartes pour la série « ' + esc(fiche.nom || fiche.code) + ' »</h3><div class="sg-corps">' + formulaireHtml() + '</div>' +
-      '<div class="mact"><button type="button" class="btn btn-g" id="sg-fermer">Fermer</button></div></div>';
-    document.body.appendChild(o);
-    function fermer() { o.remove(); }
-    o.querySelector('#sg-fermer').onclick = fermer;
-    o.addEventListener('click', function (e) { if (e.target === o) fermer(); });
-    brancherFormulaire(o, fiche, fermer);
-  }
+  // Point 142 (habillage 9) : l'ancienne fenêtre « Générer des cartes pour la série » est remplacée par « Générer une ou des
+  // cartes » (même fenêtre que le bouton de la bande), ouverte sur 30 cartes.
+  function ouvrir(fiche) { fenetreUne(fiche, { n: 30 }); }
 
   // ---------- Construction d'une carte générée (appelée par TMSeries.construire) ----------
   function construireCarte(rec) {

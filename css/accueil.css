@@ -239,7 +239,7 @@ body #harmo-bar button.zoom-auto { padding: 1px 7px; font: 700 11px Barlow, sans
 body #harmo-bar button.zoom-auto.on { background: #3c9a4a; color: #fff; border-color: #1d5a27; box-shadow: 0 0 0 1px #7fdc84 inset; }
 /* Point 95 : le bouton « Auto » prend sa place sans faire passer l'Aimant à la ligne. */
 body #harmo-bar .zoom-sidebar-bar.in-harmo { min-width: 0; gap: 4px; }
-body #harmo-bar .zoom-sidebar-bar.in-harmo input[type=range] { width: 130px; flex: 0 1 130px; }   /* point 119 */
+body #harmo-bar .zoom-sidebar-bar.in-harmo input[type=range] { width: 170px; flex: 0 1 170px; margin: 0; }   /* points 119 et 133 */
 
 /* Point 115 (habillage 7) : des cartes glissées sur la bande de série = ajout en bout de série. */
 body #serie-zone.sb-depot #lot-bande, body #serie-zone.sb-depot #serie-bandeau { box-shadow: inset 0 0 0 2px var(--gold, #e8b43c); background: #2a220c; }

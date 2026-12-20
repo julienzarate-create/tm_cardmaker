@@ -275,7 +275,7 @@ function expertOn() { return !!(TB() && TB().expertActif && TB().expertActif());
 function expertHtml() {
   if (!TB() || !TB().expertActif) return '';
   var on = expertOn(), n = Object.keys(TB().expertStore()).length;
-  return '<div class="as-expert-row"><button type="button" class="as-btn alt' + (on ? ' on' : '') + '" id="as-expert" title="Activé : la valeur de chaque élément et de chaque badge se règle à la main sous sa ligne (gardée dans ce navigateur). Désactivé : barème officiel.">Mode expert' + (on ? ' : activé' : '') + '</button>' +
+  return '<div class="as-expert-row"><button type="button" class="as-btn alt tm-expert' + (on ? ' on' : '') + '" id="as-expert" title="Activé : la valeur de chaque élément et de chaque badge se règle à la main sous sa ligne (gardée dans ce navigateur). Désactivé : barème officiel.">Mode expert' + (on ? ' : activé' : '') + '</button>' +
     (on ? '<span class="as-muted">Règle la valeur sous chaque ligne' + (n ? ' · ' + n + ' valeur' + (n > 1 ? 's' : '') + ' à toi' : '') + '. Désactive pour revenir au barème.</span>' : '<span class="as-muted">Pour régler à la main la valeur de chaque élément.</span>') + '</div>';
 }
 function ajoutsHtml() {
@@ -350,6 +350,9 @@ var _nouveauAvant = {}, _nouveauMaintenant = {};
 function apparait(k) { _nouveauMaintenant[k] = 1; return _nouveauAvant[k] ? '' : ' tm-apparait'; }
 function deepHtml() {
   var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '', h = '';
+  // Point 135 (habillage 9, audit E3) : « Avis Claude » et « Avis ChatGPT » côte à côte (une colonne chacun) ; « Clarté du
+  // texte » en dessous, pleine largeur.
+  h += '<div class="as-avis-duo"><div class="as-avis-col">';
   // Point 141 : deux avis, deux angles : « Avis Claude » (analyste chiffré) et « Avis ChatGPT » (joueur pro à la table).
   if (b.busy) h += '<div class="as-deep-row"><button class="as-btn" id="as-deep-see" title="Voir où en est l’avis"><span class="as-spin"></span>Avis de Claude en cours…</button>' +
     '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
@@ -360,6 +363,7 @@ function deepHtml() {
     (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
   else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
+  h += '</div><div class="as-avis-col">';
   var g = window.TMAvisGPT ? TMAvisGPT.etat() : null, pg = window.TMCost ? TMCost.indice('avis_chatgpt') : '';
   if (g) {
     var avecC = b.has && !b.stale;
@@ -368,16 +372,41 @@ function deepHtml() {
     else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('icones_interface/avis-chatgpt.svg', 1) + 'Revoir l’avis ChatGPT' : ic('icones_interface/avis-chatgpt.svg', 1) + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
       (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">' + 'Nouveau' + pg + '</button>' : '') + '</div>' +
       (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
-    else h += '<button class="as-btn alt" id="as-gpt" style="width:100%;margin-top:4px" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
+    else h += '<button class="as-btn alt" id="as-gpt" style="width:100%" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
   }
+  h += '</div></div>';
   // Point 41 (habillage 4) : la relecture de la clarté du texte (questions, puis texte complet), dans la fenêtre de l'avis.
   if (window.TMClarte) h += '<button class="as-btn alt" id="as-clarte" style="width:100%;margin-top:4px" title="Claude (ou ChatGPT) liste les ambiguïtés du texte sous forme de questions, puis écrit le texte complet le plus court et le plus clair">Clarté du texte</button>';
   if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
   _nouveauAvant = _nouveauMaintenant; _nouveauMaintenant = {};
   return h;
 }
+// Point 146 (habillage 9, audit E15) : sans clé API, les boutons orange (payants) sont GRISÉS ; un clic dessus ouvre
+// le message habituel du bouton (clé manquante, ⚙ Paramètres → Clés API). La clé est relue au moment du clic.
+var CLE_BOUTONS = { claude: ['as-deep', 'as-gen-t', 'as-gen-t1', 'as-gen-f', 'as-gen-f1', 'as-check'], openai: ['as-gpt', 'as-img-new', 'as-img-one'], une: ['as-clarte'] };
+function cleDe(k) {
+  var sh = S(), c = sh ? String(lsGet(sh.lsKey) || '').trim() : '', o = String(lsGet(LS_OAI) || '').trim();
+  return k === 'claude' ? !!c : k === 'openai' ? !!o : !!(c || o);
+}
+function marquerSansCle(root) {
+  Object.keys(CLE_BOUTONS).forEach(function (k) {
+    var ok = cleDe(k), nom = k === 'claude' ? 'Claude (Anthropic)' : k === 'openai' ? 'OpenAI' : 'Claude ou OpenAI';
+    CLE_BOUTONS[k].forEach(function (id) {
+      var b = $(id); if (!b || (root && !root.contains(b))) return;
+      b.setAttribute('data-cle', k); b.classList.toggle('tm-sans-cle', !ok);
+      if (!ok) { if (!b.hasAttribute('data-titre0')) b.setAttribute('data-titre0', b.title || ''); b.title = 'Clé API ' + nom + ' manquante (à ajouter dans ⚙ Paramètres → Clés API).'; }
+      else if (b.hasAttribute('data-titre0')) { b.title = b.getAttribute('data-titre0'); b.removeAttribute('data-titre0'); }
+    });
+  });
+  (root || document).querySelectorAll('[data-var]').forEach(function (b) { b.setAttribute('data-cle', 'claude'); b.classList.toggle('tm-sans-cle', !cleDe('claude')); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-cle]') : null; if (!b) return;
+  if (cleDe(b.getAttribute('data-cle'))) b.classList.remove('tm-sans-cle');   // sinon : le bouton explique lui-même (message, Paramètres)
+}, true);
 function wireDeep() {
+  marquerSansCle($('as-bal'));
   var go = $('as-deep'), see = $('as-deep-see'), stop = $('as-deep-cancel');
   if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) { console.warn("[TM]", e); } lastSig = ''; tick(); };
   if (see) see.onclick = function () { try { TB().show(); } catch (e) { console.warn("[TM]", e); } };
@@ -531,9 +560,13 @@ function grandir(el) {
 }
 function grandirTout(box) { (box || document).querySelectorAll('textarea.as-grand').forEach(grandir); }
 document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('as-grand')) grandir(e.target); }, true);
+// Point 138 (habillage 9, audit E6) : UN seul champ « Ton idée » (avec micro) en haut de l'onglet Écriture, qui sert aux
+// titres, aux textes d'ambiance et aux illustrations. Il est rangé sous la clé « t » (W.hint.t) ; les anciennes idées
+// « ambiance » et « illustrations » d'avant sont relues si « t » est vide.
+function ideeAuteur() { var h = W.hint || {}; return String(h.t || '').trim() || String(h.f || '').trim() || String(h.i || '').trim(); }
 function hintHtml(k) {
   var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button class="as-mic' + (recog && dic.k === k ? ' on' : '') + '" data-mic="' + k + '" title="Dicter ton idée : clic pour parler, reclic pour arrêter (ou 5 secondes de silence)">🎤</button>' : '';
-  return '<div class="as-hint"><textarea class="as-in as-grand" rows="2" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence…">' + esc(W.hint[k] || '') + '</textarea>' + mic + '</div>';
+  return '<div class="as-hint"><textarea class="as-in as-grand" rows="2" data-hint="' + k + '" placeholder="Ton idée (facultatif) : ambiance, thème, référence… Elle sert aux titres, aux textes d’ambiance et aux illustrations.">' + esc(k === 't' ? ideeAuteur() : (W.hint[k] || '')) + '</textarea>' + mic + '</div>';
 }
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
 function renderWriting() {
@@ -542,9 +575,9 @@ function renderWriting() {
   var h = '<div class="as-status">' + esc(si.txt) + '</div>';
   var key = sh ? lsGet(sh.lsKey) : '';
   if (!key) h += '<div class="as-warn">Clé API Claude manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
+  h += '<div class="as-sec">Ton idée</div>' + hintHtml('t');
   // Titres
   h += '<div class="as-sec">' + (isCorp() ? 'Noms de corporation' : 'Titres') + '</div>';
-  h += hintHtml('t');
   // Point 188 : après une série, le bouton garde « 10 » dans son nom (« 🔄 10 autres titres ») : on voit qu'il existe toujours.
   // Session 7, points 220 et 221 : « Proposer 1 titre » (plus rapide, posé tout de suite sur la carte) et roue qui tourne pendant l'attente.
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-t"' + (busy.t || busy.t1 ? ' disabled' : '') + '>' + (busy.t ? SPIN + 'Recherche…' : W.titles.length ? (isCorp() ? '10 autres noms' : '10 autres titres') : (isCorp() ? '10 noms' : '10 titres')) + (busy.t ? '' : cout('titres')) + '</button>' +
@@ -553,7 +586,6 @@ function renderWriting() {
   h += propList('t', W.titles, null, function (x) { return '<span class="as-title">' + esc(x.t.toLocaleUpperCase('fr-FR')) + '</span>' + (/native/.test(fitLabel(x.t)) ? '' : '<span class="as-chip ko">⚠ police réduite</span>') ; });
   // Textes d'ambiance
   h += '<div class="as-sec">Textes d’ambiance</div>';
-  h += hintHtml('f');
   h += '<div class="as-flen">Longueur max : ' + [['1', '1 ligne'], ['2', '2 lignes'], ['3', '3 lignes'], ['mix', 'Mélange']].map(function (o) { return '<button class="as-btn alt' + (W.flen === o[0] ? ' on' : '') + '" data-flen="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="as-row2"><button class="as-btn" id="as-gen-f"' + (busy.f || busy.f1 ? ' disabled' : '') + '>' + (busy.f ? SPIN + 'Écriture…' : W.flavors.length ? '10 autres textes d’ambiance' : '10 textes d’ambiance') + (busy.f ? '' : cout('ambiance')) + '</button>' +
     '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
@@ -592,7 +624,7 @@ function wire(box, hs) {
   var gt1 = $('as-gen-t1'); if (gt1) gt1.onclick = function () { generate('t', null, true); };
   var gf1 = $('as-gen-f1'); if (gf1) gf1.onclick = function () { generate('f', null, true); };
   var ck = $('as-check'); if (ck) ck.onclick = function () { generate('c'); };
-  box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { W.hint[inp.getAttribute('data-hint')] = inp.value; saveW(); }; });
+  box.querySelectorAll('[data-hint]').forEach(function (inp) { inp.oninput = function () { var k0 = inp.getAttribute('data-hint'); W.hint[k0] = inp.value; if (k0 === 't') { W.hint.f = ''; W.hint.i = ''; } saveW(); }; });   // point 138 : une seule idée
   grandirTout(box);
   box.querySelectorAll('[data-mic]').forEach(function (b) { b.onclick = function () { dictate(b.getAttribute('data-mic'), b); }; });
   box.querySelectorAll('[data-flen]').forEach(function (b) { b.onclick = function () { W.flen = b.getAttribute('data-flen'); saveW(); renderWritingKeep(); }; });
@@ -624,6 +656,7 @@ function wire(box, hs) {
     b.onclick = function () { var x = hs[Number(b.getAttribute('data-h'))]; if (!x) return; var ok = x.k === 't' ? E.applyTitle(x.t) : E.applyFlavor(x.t); wst(ok ? 'Mis sur la carte.' : 'Calque introuvable.', !ok); };
   });
   wireImages(box);
+  marquerSansCle(box);
 }
 // Dictée (reconnaissance vocale du navigateur, gratuite ; Chrome et Edge) : session 3, point 90.
 // Session 5, point 181 : le micro reste ouvert jusqu'au second clic, ou jusqu'à 5 secondes de vrai silence ;
@@ -802,13 +835,13 @@ function variantRule(kind, base) {
 }
 function ask(kind, ct, extra, around, one) {
   var b = cardBrief(ct, kind) + '\n\n';
-  if (W.hint && W.hint[kind] && W.hint[kind].trim()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + W.hint[kind].trim() + ' »\n\n';
+  if (ideeAuteur()) b += 'IDÉE DE L’AUTEUR, à suivre en priorité : « ' + ideeAuteur() + ' »\n\n';
   if (kind === 't' && around) {
     b += variantRule('t', around) + '\n' + IDEA_RULE;
     var seenV = W.titles.map(function (x) { return x.t; }); if (seenV.length) b += '\nDéjà proposés, à ne pas reprendre : ' + seenV.join(' ; ');
   } else if (kind === 't') {
     var ang = extra || titleAngles(), corp = isCorp(), quoi = corp ? 'noms de corporation' : 'titres';
-    if (!(W.hint && W.hint.t && W.hint.t.trim())) b += 'Pas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\n';
+    if (!ideeAuteur()) b += 'Pas d’idée de l’auteur : l’angle « proches » part du thème principal de la carte.\n';
     if (one) { var a1 = ang[Math.floor(Math.random() * ang.length)]; b += 'Propose exactement 1 ' + (corp ? 'nom de corporation' : 'titre') + ', selon cet angle : ' + a1[2] + '.\n' + IDEA_RULE; }
     else b += 'Propose exactement 10 ' + quoi + ', répartis par angle, dans cet ordre :\n' + ang.map(function (a) { return '- ' + a[0] + ' × ' + a[2] + ' (angle « ' + a[1] + ' »)'; }).join('\n') + '\n' + IDEA_RULE;
     var seenT = W.titles.map(function (x) { return x.t; }); if (seenT.length) b += '\nDéjà proposés : n’en reprends AUCUN et trouve d’autres mots : ' + seenT.join(' ; ');
@@ -1278,7 +1311,6 @@ function imagesHtml() {
   var h = '<div class="as-sec">Illustrations</div>';
   if (!key) h += '<div class="as-warn">Clé API OpenAI manquante : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
   else h += '<div class="as-muted">Modèle et qualité des images : <a href="#" class="as-keys">⚙️ Paramètres → Clés API</a></div>';
-  h += hintHtml('i');
   // Session 6, point 204 : on choisit 1 ou 4 illustrations à chaque fois.
   if (IMG.busy) h += '<button class="as-btn" disabled>' + SPIN + 'Dessin en cours…</button>';
   // Point 34 (habillage 2) : même ordre que les titres et les textes d'ambiance : le gros lot à gauche, le choix unique à droite.
@@ -1964,5 +1996,5 @@ function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
   catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
 }
-window.TMAssist = { img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+window.TMAssist = { dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

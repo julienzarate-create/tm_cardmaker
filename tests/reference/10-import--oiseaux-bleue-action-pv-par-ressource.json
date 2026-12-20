@@ -79,7 +79,7 @@
       "x": 275,
       "y": 92
      },
-     "id": "dragdropdiv13",
+     "id": "dragdropdiv14",
      "nom": "Oxygène"
     },
     {
@@ -290,7 +290,7 @@
       "x": 236,
       "y": 136
      },
-     "id": "dragdropdiv14",
+     "id": "dragdropdiv13",
      "nom": "Texte du prérequis"
     },
     {
@@ -504,7 +504,7 @@
       "y": 836
      },
      "id": "dragdropdiv20",
-     "nom": "1 PV/"
+     "nom": "1 PV par…"
     }
    ],
    "equilibrage": {

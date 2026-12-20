@@ -1,0 +1,113 @@
+/* ============================================================
+   HABILLAGE 9 (20 décembre 2026) : audit ergonomique (points 133 à 156).
+   Chargé en tout dernier. Affichage seulement : ne change ni les cartes, ni leur export, ni les RAW.
+   ============================================================ */
+
+/* Point 144 (audit E13) : le logo est le lien Accueil ; Annuler / Refaire = deux petites icônes à droite du logo. */
+body #mySidebar .sb-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; }
+body #mySidebar .sb-accueil { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; padding: 2px 6px 2px 0; margin: 0;
+  background: transparent; border: 0; box-shadow: none; cursor: pointer; text-align: left; border-radius: 8px; color: inherit; }
+body #mySidebar .sb-accueil:hover { background: #ffffff10; }
+body #mySidebar .sb-accueil:hover .sb-planet { filter: drop-shadow(0 0 14px #ff8a4acc); }
+body #mySidebar .sb-accueil .sb-planet { width: 42px; height: 42px; }
+body #mySidebar .sb-accueil .sb-title { font-size: 22px; }
+body #mySidebar .sb-accueil .sb-title span { font-size: 12px; }
+body #mySidebar .sb-head .undo-bar { display: flex; gap: 6px; padding: 0; margin: 0 0 0 auto; flex: 0 0 auto; }
+body #mySidebar .sb-head .undo-btn { flex: 0 0 auto; width: 36px; height: 32px; padding: 0; font-size: 18px; line-height: 1; border-radius: 6px; }
+/* Point 152 (audit E25) : la bulle « Journal : N » est cachée (le journal reste dans ⚙ Paramètres). */
+body #journal-chip { display: none !important; }
+
+/* Point 137 (audit E5) : un seul sélecteur « Un clic place dans : », collé en haut de la colonne de gauche. */
+body #mySidebar .zone-clic { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px;
+  margin: 0 0 8px; padding: 7px 10px 7px 12px; background: var(--tm-metal, #2a2f38); box-shadow: 0 2px 6px #000a, inset 0 -1px 0 #ffffff14;
+  font: 600 12px Barlow, sans-serif; color: var(--muted); }
+body #mySidebar .zone-clic > span { margin-right: 2px; }
+body #mySidebar .zone-clic .tag-mode-btn { padding: 3px 8px; }
+body #mySidebar .sb-search { margin-top: 0; }
+
+/* Point 150 (audit E22) : Points de victoire en rangées nommées. */
+body #VPs { grid-auto-flow: row; }
+body #VPs .sb-rangee-titre { grid-column: 1 / -1; font: 600 11.5px Barlow, sans-serif; color: var(--muted); padding: 4px 2px 0; letter-spacing: .02em; }
+body #VPs .sb-rangee-titre:first-child { padding-top: 0; }
+
+/* Point 147 (audit E17) : au-dessus de la carte, le zoom et « ◀ Harmoniser ▶ » ; « Écrire les textes », « Régler la hauteur
+   de l'image » et « Aimant » en colonne sur le CÔTÉ GAUCHE de la carte (#carte-outils, rangé dans #harmo-bar). */
+body #canvas-stage { padding-left: 46px; }
+body #harmo-bar { left: 46px; flex-wrap: nowrap; }
+body #harmo-bar #carte-outils { position: absolute; left: -40px; top: calc(100% + 10px); display: flex; flex-direction: column; gap: 8px; align-items: center; }
+body #harmo-bar #carte-outils .harmo-ico { width: 32px; height: 30px; }
+body #harmo-bar #carte-outils #harmo-imgh { width: 30px; height: 30px; font-size: 17px; }
+
+/* Point 148 (audit E19) : interrupteur « Allégé | Complet » du panneau Calques. */
+body .calques-mode.cm-inter { display: inline-flex; padding: 2px; gap: 0; border-radius: 6px; background: var(--tm-well, #15181d); box-shadow: inset 0 1px 3px #000; }
+body .calques-mode.cm-inter:hover { background: var(--tm-well, #15181d); }
+body .calques-mode.cm-inter .cm-pos { padding: 3px 9px; border-radius: 4px; color: var(--muted, #9aa); font: 600 12px Barlow, sans-serif; text-transform: none; letter-spacing: 0; }
+body .calques-mode.cm-inter .cm-pos.on { background: var(--tm-on-bg, #8A2E92); color: #fff; box-shadow: 0 1px 2px #000a; }
+
+/* Point 135 (audit E3) : « Avis Claude » et « Avis ChatGPT » côte à côte ; « Clarté du texte » dessous, pleine largeur. */
+body .as-avis-duo { display: flex; gap: 6px; align-items: flex-start; }
+body .as-avis-duo > .as-avis-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+body .as-avis-duo .as-btn#as-deep, body .as-avis-duo .as-btn#as-gpt { width: 100% !important; max-width: none; margin: 0; }
+body .as-avis-duo .as-deep-row { width: 100%; }
+
+/* Point 146 (audit E15) : bouton payant sans clé API = grisé (un clic ouvre ⚙ Paramètres → Clés API). */
+body .tm-sans-cle, body .tm-sans-cle:hover { background: #3a3d44 !important; color: #9aa0aa !important; box-shadow: inset 0 1px 2px #0008 !important; filter: grayscale(1); opacity: .75; cursor: help; }
+body .tm-sans-cle .tm-cout { color: #9aa0aa !important; }
+
+/* Point 136 (audit E4) : les trois « Mode expert » (⚙ Paramètres, Équilibrage, Analyser une série) : même bouton, violet actif. */
+body .as-btn.tm-expert { width: auto; margin: 0; padding: 5px 12px; font: 600 13px Barlow, sans-serif; }
+body .as-btn.tm-expert.on, body .as-btn.tm-expert.on:hover { background: var(--tm-on-bg); color: #fff; box-shadow: 0 0 0 1.5px #000, inset 0 0 0 2px #ffffff30, 0 3px 4px #0008; text-shadow: 0 1px 1px #000; }
+
+/* Point 141 (audit E10) : plus de « Fermer » en double en bas des fenêtres (la croix ✕ et Échap ferment). */
+body .overlay .fen-cache { display: none !important; }
+
+/* Point 142 (audit E21) : fenêtre « Générateur de cartes » : filtre et « Vider l'historique » collés à la liste. */
+body #gen-overlay .gen-liste-outils { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
+body #gen-overlay .gen-liste-outils .gen-filter { margin: 0; }
+
+/* Point 142 (audit E20, E21) : fenêtres de génération en colonne, champs pleine largeur, titre avec sa marge. */
+body .sg-une .sg-l, body .sg-form .sg-l { display: block; margin: 12px 0 5px; }
+body .sg-une input.sg-n, body .sg-form input.sg-n { width: 100%; box-sizing: border-box; padding: 7px 9px; }
+body .sg-une textarea, body .sg-form textarea { width: 100%; box-sizing: border-box; min-height: 64px; }
+body .sg-une .gen-theme-row textarea { width: auto; }
+body .sg-form { display: block; margin-top: 18px; padding-top: 12px; border-top: 1px solid #ffffff1a; }
+body .sg-form h4 { margin: 0 0 8px; }
+body .sg-form .lot-boutons { margin-top: 10px; }
+
+/* Points 134 et 143 : menu Fichier (Valider la carte, exports côte à côte, boutons de la série) */
+body #num-bloc .num-boutons { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+body #num-bloc #btn-valider-carte { width: 100%; padding: 8px 10px; font-size: 14px; }
+body #num-bloc #btn-valider-carte.on { background: #2f7d3a; color: #fff; box-shadow: inset 0 0 0 1px #8fe39a88; }
+body #num-bloc .num-exports { display: flex; flex-wrap: wrap; gap: 6px; }
+body #num-bloc .num-exports .num-export { flex: 1 1 130px; min-width: 0; margin: 0; display: flex; flex-direction: column; }
+body #num-bloc .num-exports #btn-export-image, body #num-bloc .num-exports #btn-export-raw { display: block; width: 100%; max-width: none; margin: 0 0 3px; padding: 10px 8px; font-size: 16px; min-height: 44px; }
+body #num-bloc .num-exports .num-nom { padding: 0 2px 2px; text-align: center; }
+body #num-bloc #num-serie-nom-l { display: inline-flex; align-items: center; gap: 5px; }
+body #num-bloc #num-serie-nom { width: 120px; }
+body #ligne-export-serie { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+body #ligne-export-serie .btn { width: 100%; }
+body #ligne-export-serie .sb-trou { display: block; text-align: center; }
+
+/* Point 134 : V de la vignette cliquable (grisé tant que la carte n'est pas validée) */
+body .lb-ok { cursor: pointer; }
+body .lb-ok.non { background: #ffffff22; color: #ffffff88; opacity: 0; transition: opacity .15s; }
+body .lb-v:hover .lb-ok.non, body .lb-v.en-cours .lb-ok.non { opacity: 1; }
+body .lb-ok:hover { filter: brightness(1.2); }
+
+/* Point 153 : légende = nom seul, lisible en entier sur 2 lignes */
+body .lb-nom { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; min-height: 2.4em; overflow-wrap: anywhere; }
+body #lot-bande.reserve { height: 128px; }
+
+/* Points 140 et 154 : Mes cartes (cases plus grandes, 4-5 par rangée, bouton œil, grand aperçu) */
+body .mc-modal { width: min(1860px, 97vw); }
+body .mc-outils { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+body .mc-grille { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+body .mc-vignette { height: 380px; }
+body .mc-oeil { position: absolute; right: 16px; top: 330px; width: 40px; height: 34px; border: 0; border-radius: 6px; background: #000c; color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 0 0 1px #ffffff40; z-index: 2; }
+body .mc-oeil:hover { background: var(--tm-on-bg, #6a3fb3); }
+body .mc-apercu { z-index: 3000; }
+body .mc-apercu .modal { position: relative; width: auto; max-width: 96vw; max-height: 96vh; padding: 14px; text-align: center; overflow: hidden; }
+body .mc-apercu img { display: block; max-height: calc(92vh - 50px); max-width: 92vw; margin: 0 auto; border-radius: 6px; }
+body .mc-apercu .mc-nom { margin-top: 8px; font-size: 16px; }
+body .mc-apercu-x { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #000c; color: #fff; font-size: 18px; cursor: pointer; z-index: 2; }
+body .lb-ok.non::before { content: '✓'; }

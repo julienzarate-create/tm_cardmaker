@@ -67,6 +67,7 @@
   var ouverture = null;      // carte rouverte depuis « Mes cartes » : garde son identifiant
   var suspendu = 0;          // > 0 pendant un export de série (cartes chargées une à une)
   var minuterie = null;
+  var _seuilVierge = 0;      // point 155 : carte vide qui remplace une carte supprimée, gardée seulement après une action
   var cleImage = typeof WeakMap === 'function' ? new WeakMap() : null;   // image de la session → clé dans la base
 
   if (!courant) { courant = nouvelId(); lsSet(LS_COURANTE, courant); existe = false; depart = 'reprise'; }
@@ -77,7 +78,7 @@
     if (minuterie) { clearTimeout(minuterie); minuterie = null; enregistrer(); }
     if (ouverture) { courant = ouverture; ouverture = null; existe = true; depart = null; }
     else { courant = nouvelId(); existe = false; depart = null; }
-    dernier = null;
+    dernier = null; _seuilVierge = 0;
     lsSet(LS_COURANTE, courant);
   }
   // Appelée par la sauvegarde automatique (autoSave) : enregistrement une seconde après la dernière modification.
@@ -119,7 +120,7 @@
     try {
       var c = $('cmcanvas'), out = document.createElement('canvas'), w;
       window.TM_CLEAN = true;
-      try { drawProject(); w = c.width > c.height ? 240 : 170; out.width = w; out.height = Math.round(w * c.height / c.width); out.getContext('2d').drawImage(c, 0, 0, out.width, out.height); }
+      try { drawProject(); w = 600; /* point 154 (habillage 9) : 600 px de large, grand aperçu lisible */ out.width = w; out.height = Math.round(w * c.height / c.width); out.getContext('2d').drawImage(c, 0, 0, out.width, out.height); }
       finally { window.TM_CLEAN = false; drawProject(); }
       return out.toDataURL('image/jpeg', 0.82);
     } catch (e) { console.warn('Mes cartes : vignette impossible', e); return ''; }
@@ -151,6 +152,7 @@
     // Modèle tout juste posé, rien d'autre : pas encore une carte commencée (une action de l'utilisateur ajoute une étape
     // à Annuler / Refaire).
     if (!existe && !force && depart === null && !(typeof undoHistory !== 'undefined' && undoHistory.length > 1)) return Promise.resolve();
+    if (!existe && !force && _seuilVierge && typeof undoHistory !== 'undefined' && undoHistory.length <= _seuilVierge) return Promise.resolve();
     var id = courant;
     return lire('cartes', id).then(function (ancienne) {
       if (id !== courant) return;   // la carte a changé pendant la lecture
@@ -359,14 +361,16 @@
     if ($('mc-overlay')) return;
     var o = document.createElement('div'); o.className = 'overlay hidden'; o.id = 'mc-overlay';
     o.innerHTML = '<div class="modal mc-modal"><h3>Mes cartes</h3>' +
-      '<div class="mc-onglets"><button type="button" class="mc-onglet" data-o="historique">Historique</button><button type="button" class="mc-onglet" data-o="series">Séries</button></div>' +
+      // Point 140 (habillage 9) : plus d'onglet « Séries » : Mes cartes = les cartes hors série (les séries s'ouvrent
+      // avec « Éditer une série » de l'accueil).
+      '<div class="mc-outils"><button type="button" class="btn btn-g" id="mc-rafraichir" title="Redessine la vignette de chaque carte (les anciennes cartes ont une petite vignette floue)">Rafraîchir toutes les vignettes</button></div>' +
       '<div id="mc-corps"></div><button type="button" id="mc-close" style="display:none"></button></div>';
     document.body.appendChild(o);
-    o.querySelectorAll('.mc-onglet').forEach(function (b) { b.onclick = function () { V.onglet = b.getAttribute('data-o'); V.serie = null; V.choix = {}; rendre(); }; });
+    $('mc-rafraichir').onclick = rafraichirVignettes;
     $('mc-close').onclick = function () { o.classList.add('hidden'); };
   }
   function ouvrir(onglet) {
-    bati(); if (onglet) V.onglet = onglet;
+    bati(); V.onglet = 'historique'; V.serie = null;
     enregistrer().then(function () { $('mc-overlay').classList.remove('hidden'); rendre(); });
   }
   var NOMS_P = [['image', 'Image exportée'], ['raw', 'RAW exporté'], ['titre', 'Titre'], ['illustration', 'Illustration'], ['description', 'Description'], ['ambiance', 'Texte d’ambiance'], ['equilibrage', 'Équilibrage']];
@@ -385,6 +389,8 @@
       '<label class="mc-case" title="Choisir cette carte"><input type="checkbox" data-choix="' + esc(rec.id) + '"' + (V.choix[rec.id] ? ' checked' : '') + '></label>' +
       '<button type="button" class="mc-suppr" data-suppr="' + esc(rec.id) + '" title="Supprimer cette carte">✕</button>' +
       '<div class="mc-vignette" data-ouvrir="' + esc(rec.id) + '" title="Ouvrir cette carte">' + (rec.vignette ? '<img alt="" src="' + rec.vignette + '">' : '') + '</div>' +
+      // Point 154 (habillage 9) : bouton « œil » = grand aperçu lisible de la carte.
+      (rec.vignette ? '<button type="button" class="mc-oeil" data-oeil="' + esc(rec.id) + '" title="Voir la carte en grand">👁</button>' : '') +
       '<div class="mc-nom">' + (code(rec) ? '<b>' + esc(code(rec)) + '</b> ' : '') + esc(rec.titre || 'Sans titre') + '</div>' +
       '<div class="mc-date">' + (en ? 'Carte en cours · ' : '') + esc(date(rec.modifie)) + '</div>' +
       // Points 44 ter, 47 et 53 (habillage 4) : carte validée, carte générée, icônes encore à confirmer.
@@ -428,7 +434,7 @@
       (s ? '<button type="button" class="btn btn-p" id="mc-serie-carte">Nouvelle carte de la série</button><button type="button" class="btn btn-g" id="mc-serie-export"' + (liste.length ? '' : ' disabled') + '>Exporter la série</button><button type="button" class="btn btn-g" id="mc-serie-analyse"' + (liste.length ? '' : ' disabled') + '>Analyser la série</button>' : '') +
       '<span class="mc-sep"></span><label class="mc-tout"><input type="checkbox" id="mc-tout"' + (liste.length && n === liste.length ? ' checked' : '') + '> Tout choisir</label>' +
       '<button type="button" class="btn btn-g" id="mc-suppr-choix"' + (n ? '' : ' disabled') + '>Supprimer (' + n + ')</button>' +
-      (s ? '' : '<button type="button" class="btn btn-g" id="mc-analyse-choix"' + (n ? '' : ' disabled') + '>Analyser (' + n + ')</button><button type="button" class="btn btn-p" id="mc-export-choix"' + (n ? '' : ' disabled') + '>Exporter (' + n + ')</button>') +
+      (s ? '' : '<button type="button" class="btn btn-p" id="mc-export-choix"' + (n ? '' : ' disabled') + '>Exporter (' + n + ')</button>') +   // point 140 : plus de « Analyser (n) »
       '</div>';
   }
   // Point 45 (habillage 4) : icônes d'extension en VISUELS cliquables (plusieurs possibles), plus de menu déroulant.
@@ -453,6 +459,7 @@
     corps.querySelectorAll('[data-ouvrir]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-ouvrir'); $('mc-overlay').classList.add('hidden'); if (id === courant) { if (typeof hideStart === 'function') hideStart(); return; } ouvrirCarte(id); }; });
     corps.querySelectorAll('[data-dup]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-dup'); $('mc-overlay').classList.add('hidden'); (id === courant ? dupliquerCourante() : ouvrirCarte(id).then(dupliquerCourante)); }; });
     corps.querySelectorAll('[data-choix]').forEach(function (c) { c.onchange = function () { V.choix[c.getAttribute('data-choix')] = c.checked; rendre(); }; });
+    corps.querySelectorAll('[data-oeil]').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); var r = cartes.filter(function (c) { return c.id === b.getAttribute('data-oeil'); })[0]; if (r) apercu(r); }; });
     corps.querySelectorAll('[data-suppr]').forEach(function (b) { b.onclick = function () { supprimer([b.getAttribute('data-suppr')]); }; });
     var t = $('mc-tout'); if (t) t.onchange = function () { var vis = Array.prototype.map.call(corps.querySelectorAll('[data-choix]'), function (c) { return c.getAttribute('data-choix'); }); V.choix = {}; if (t.checked) vis.forEach(function (k) { V.choix[k] = true; }); rendre(); };
     var sc = $('mc-suppr-choix'); if (sc) sc.onclick = function () { supprimer(choisis()); };
@@ -487,14 +494,71 @@
       return ecrire('series', s).then(chargerSeries).then(function () { V.serie = s.id; rendre(); });
     });
   }
+  // Point 155 (habillage 9) : la carte en cours supprimée ne revient plus (l'enregistrement automatique la réécrivait) :
+  // l'éditeur lâche son identifiant puis repart d'une carte vide (même modèle, nouvel identifiant).
+  function oublierCourante() {
+    if (minuterie) { clearTimeout(minuterie); minuterie = null; }
+    courant = nouvelId(); existe = false; depart = null; ouverture = null;
+    dernier = typeof lastAutoSave === 'string' && lastAutoSave ? empreinte(lastAutoSave) : null;
+    lsSet(LS_COURANTE, courant);
+  }
+  function carteVide() {
+    var tpl = typeof currentTemplateName !== 'undefined' ? currentTemplateName : '';
+    if (typeof startTemplate === 'function' && typeof megaTemplates !== 'undefined' && megaTemplates && megaTemplates[tpl]) { startTemplate(tpl); _seuilVierge = typeof undoHistory !== 'undefined' ? undoHistory.length : 0; }
+  }
   function supprimer(ids) {
     if (!ids.length) return;
-    TMDialogue.confirmer(ids.length === 1 ? 'Supprimer cette carte de « Mes cartes » ? (les fichiers déjà exportés ne sont pas touchés)' : 'Supprimer ces ' + ids.length + ' cartes de « Mes cartes » ? (les fichiers déjà exportés ne sont pas touchés)', { oui: 'Supprimer' }).then(function (ok) {
+    var avecCourante = ids.indexOf(courant) >= 0;
+    var txt = (ids.length === 1 ? 'Supprimer cette carte de « Mes cartes » ? (les fichiers déjà exportés ne sont pas touchés)' : 'Supprimer ces ' + ids.length + ' cartes de « Mes cartes » ? (les fichiers déjà exportés ne sont pas touchés)') +
+      (avecCourante ? '\n\nCette carte est ouverte dans l’éditeur : elle sera retirée et l’éditeur repartira d’une carte vide.' : '');
+    TMDialogue.confirmer(txt, { oui: 'Supprimer' }).then(function (ok) {
       if (!ok) return;
-      return Promise.all(ids.map(function (id) { return effacer('cartes', id); })).then(function () {
-        ids.forEach(function (id) { delete V.choix[id]; if (id === courant) { existe = false; depart = null; dernier = null; } });
+      return _enCours.then(function () {
+        if (avecCourante) oublierCourante();
+        return Promise.all(ids.map(function (id) { return effacer('cartes', id); }));
+      }).then(function () {
+        ids.forEach(function (id) { delete V.choix[id]; });
+        if (avecCourante) carteVide();
         return nettoyerImages();
-      }).then(rendre);
+      }).then(function () { notifier(); rendre(); });
+    });
+  }
+  // Point 154 (habillage 9) : grand aperçu d'une carte (bouton « œil »), fermé par la croix, Échap ou un clic à côté.
+  function apercu(rec) {
+    var o = document.createElement('div'); o.className = 'overlay mc-apercu';
+    o.innerHTML = '<div class="modal"><button type="button" class="mc-apercu-x" title="Fermer (Échap)">✕</button><img alt="" src="' + rec.vignette + '"><div class="mc-nom">' + esc(rec.titre || 'Sans titre') + '</div></div>';
+    document.body.appendChild(o);
+    var fin = function () { o.remove(); document.removeEventListener('keydown', k, true); };
+    var k = function (e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); fin(); } };
+    document.addEventListener('keydown', k, true);
+    o.onclick = function (e) { if (e.target === o || e.target.closest('.mc-apercu-x')) fin(); };
+  }
+  // Point 154 : « Rafraîchir toutes les vignettes » : chaque carte de « Mes cartes » est rouverte sous un voile puis
+  // réenregistrée (vignette 600 px) ; la carte en cours revient à la fin.
+  function rafraichirVignettes() {
+    var retour = courant, voile = window.TMSeries && TMSeries.voile ? TMSeries.voile : function () {};
+    return enregistrer(true).then(function () { return tout('cartes'); }).then(function (l) {
+      l = l.filter(function (c) { return !c.attente && c.json; });
+      if (!l.length) return;
+      return TMDialogue.confirmer('Redessiner la vignette de ' + l.length + ' carte' + (l.length > 1 ? 's' : '') + ' ? Chaque carte est rouverte un instant (rien n’est modifié).', { oui: 'Rafraîchir' }).then(function (ok) {
+        if (!ok) return;
+        $('mc-overlay').classList.add('hidden');
+        var histo = typeof undoHistory !== 'undefined' ? { h: undoHistory.slice(), i: undoIndex } : null;
+        return l.reduce(function (p, c, k) {
+          return p.then(function () {
+            voile('Vignettes : carte ' + (k + 1) + ' sur ' + l.length + '…');
+            return ouvrirCarte(c.id).then(function () { return new Promise(function (ok2) { setTimeout(ok2, 250); }); }).then(function () {
+              return lire('cartes', c.id).then(function (r) { if (!r) return; r.vignette = vignette(); return ecrire('cartes', r); });
+            }).catch(function (e) { console.warn('[TM] vignette', e); });
+          });
+        }, Promise.resolve()).then(function () {
+          return retour && l.some(function (c) { return c.id === retour; }) ? ouvrirCarte(retour) : null;
+        }).then(function () {
+          if (histo) { undoHistory = histo.h; undoIndex = histo.i; }
+          voile(false); notifier(); bati(); $('mc-overlay').classList.remove('hidden'); rendre();
+          toast('Vignettes rafraîchies.');
+        }, function (e) { voile(false); console.warn(e); });
+      });
     });
   }
   // Point 92 (habillage 6) : supprimer UNE carte (bande de la série, rubrique Fichier) : fiche retirée de « Mes cartes »,
