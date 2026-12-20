@@ -10,7 +10,7 @@
     "Cadre : Carte Rouge | 0,0 826×1126 verrouillé",
     "Sans prérequis | 180,92 21×60 verrouillé",
     "Coût | 118,147 100×66 verrouillé",
-    "Titre | 413,218 665×46 verrouillé",
+    "Titre | 413,221 665×46 verrouillé",
     "Fan made | 413,685 150×24 verrouillé",
     "Description | 188,753 212×27",
     "Ligne d’ambiance | 254,1012 2×NaN verrouillé",
@@ -130,7 +130,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 218
+      "y": 221
      },
      "id": "dragdropdiv4",
      "nom": "Titre"

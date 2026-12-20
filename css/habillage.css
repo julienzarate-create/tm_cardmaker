@@ -795,3 +795,8 @@ body .sb-icon img { width: 32px; height: 32px; }
 body .sb-icon span { font-size: 9px; line-height: 1.1; }
 body .tag-mode-bar { padding: 3px 4px 0; }
 body .sb-item { padding-top: 4px; padding-bottom: 4px; }
+
+/* Point 187 (habillage 13) : le curseur de zoom garde TOUJOURS la même longueur (jamais rétréci par la place disponible,
+   les panneaux ouverts ou la largeur de la fenêtre), pour ne jamais le perdre. */
+body .zoom-sidebar-bar.in-harmo { flex: none; }
+body .zoom-sidebar-bar #zoom-slider, body #harmo-bar .zoom-sidebar-bar.in-harmo #zoom-slider { flex: 0 0 170px; width: 170px; min-width: 170px; max-width: 170px; }

@@ -21,7 +21,10 @@
 
   function sig() { try { return TB() && TB().hasCardInProgress() ? TB().currentCardText() : ''; } catch (e) { return ''; } }
   function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) { console.warn("[TM]", e); } }
-  function etat() { return { busy: st.busy, has: !!st.res, stale: !!(st.res && st.sig !== sig()), error: st.error, when: st.when, vu: !!st.vu }; }
+  // Point 182 (habillage 13) : l'avis est rattaché à SA carte (fiche de « Mes cartes ») : jamais affiché sur une autre carte.
+  function carteId() { try { return window.TMCartes && TMCartes.courante ? (TMCartes.courante() || '') : ''; } catch (e) { return ''; } }
+  function autre() { return !!(st.res && (st.carte || '') !== carteId()); }
+  function etat() { var a = autre(); return { busy: st.busy, has: !!st.res && !a, stale: !a && !!(st.res && st.sig !== sig()), error: a ? null : st.error, when: st.when, vu: !!st.vu }; }
 
   function chaine() { return { type: 'string' }; }
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
@@ -68,7 +71,7 @@
     var corps = { model: MODELE, messages: [{ role: 'system', content: consigne() }, { role: 'user', content: contenu }],
       response_format: { type: 'json_schema', json_schema: { name: 'avis_joueur', strict: true, schema: SCHEMA } } };
     st.busy = true; st.error = null; st.abort = new AbortController();
-    var s0 = sig();
+    var s0 = sig(), c0 = carteId();
     notify();
     fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: st.abort.signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(corps) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { res: r, d: d }; }); })
@@ -82,7 +85,7 @@
         var msg = ((r.d.choices || [])[0] || {}).message || {};
         if (msg.refusal) throw new Error('ChatGPT a refusé de donner son avis.');
         var o; try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
-        st.res = o; st.sig = s0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
+        st.res = o; st.sig = s0; st.carte = c0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
         st.vu = false;
         // Point 243 (16 décembre) : l'avis se charge en arrière-plan, comme l'« Avis Claude » ; on clique pour le voir.
         notify();
@@ -120,7 +123,7 @@
   function para(t, lab) { return t ? '<p>' + (lab ? '<b>' + lab + ' :</b> ' : '') + esc(t) + '</p>' : ''; }
   function sec(lab, html) { return html ? '<div class="eq-sec"><div class="eq-lab">' + lab + '</div>' + html + '</div>' : ''; }
   function montrer() {
-    if (!st.res) return;
+    if (!st.res || autre()) return;
     bati();
     var r = st.res, h = [];
     if (st.sig !== sig()) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cet avis' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') + ' : il porte sur l’ancienne version.</div>');
@@ -178,7 +181,7 @@
   // Point 41 : la fenêtre s'ouvre aussi sans avis (pour l'onglet « Clarté du texte »).
   function fenetre() {
     bati();
-    if (st.res) { montrer(); return; }
+    if (st.res && !autre()) { montrer(); return; }
     $('gpt-body').innerHTML = '<p class="eq-muted">Pas encore d’avis de ChatGPT sur cette carte : clique sur « Avis ChatGPT » dans la colonne de droite.</p>';
     $('gpt-layout').classList.add('no-prev'); $('gpt-redo').style.display = 'none';
     $('gpt-overlay').classList.remove('hidden');

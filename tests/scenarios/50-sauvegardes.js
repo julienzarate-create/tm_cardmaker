@@ -199,7 +199,71 @@ S.push({ nom: 'reprise-automatique-apres-fermeture', image: true, noeud: async p
   await page.addScriptTag({ path: path.join(__dirname, '..', 'outils', 'aide-page.js') });
   await page.waitForTimeout(600);
   const apres = await page.evaluate(async () => { await T.attendreImages(); return { accueilVisible: document.getElementById('start-screen').style.display !== 'none', boutonRevenirALaCarte: getComputedStyle(document.getElementById('start-back')).display !== 'none', calques: T.calques() }; });
-  return { avant, apres };
+  // Point 186 (habillage 13) : F5 dans l'éditeur garde l'éditeur (ci-dessus) ; F5 sur l'accueil garde l'accueil.
+  await page.evaluate(() => showStart());
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  await page.addScriptTag({ path: path.join(__dirname, '..', 'outils', 'aide-page.js') });
+  await page.waitForTimeout(600);
+  const f5SurAccueil = await page.evaluate(() => document.getElementById('start-screen').style.display !== 'none');
+  return { avant, apres, f5SurAccueil };
+} });
+
+// Habillage 13, points 179, 180 et 184.
+async function poserImage(page, geo) {
+  return page.evaluate(async g => {
+    const c = document.createElement('canvas'); c.width = 400; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#ff0000'; x.fillRect(0, 0, 400, 300);
+    const im = new Image(); im.src = c.toDataURL('image/png'); await im.decode();
+    userImageList.push(im);
+    addLayer('Illustration', { type: 'embedded', iNum: userImageList.length - 1, x: g.x, y: g.y, width: g.w, height: g.h, sx: 0, sy: 0, swidth: 400, sheight: 300, params: 'allimages' });
+    T.deselectionner(); drawProject(); saveToHistory();
+    return T.ids().slice(-1)[0];
+  }, geo);
+}
+S.push({ nom: 'habillage13-export-image-qui-depasse-cadre-blanc', noeud: async page => {
+  await preparer(page);
+  await page.evaluate(async () => { await T.demarrer('green_normal'); });
+  // Illustration agrandie qui dépasse de 200 px à gauche et à droite de la carte.
+  await poserImage(page, { x: -200, y: 300, w: 1226, h: 300 });
+  return page.evaluate(async () => {
+    const bl = TMExport.imageBlob(), cd = TMExport.cadre(), im = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, im.width, im.height).data;
+    const rouge = (i, y) => { const k = (y * im.width + i) * 4; return d[k] > 200 && d[k + 1] < 60 && d[k + 2] < 60; };
+    const g = Math.floor(cd.ox) - 1, dr = Math.ceil(cd.ox + 826 * cd.k) + 1, y0 = Math.round(cd.oy + 450 * cd.k);
+    let horsCarte = 0, dansCarte = 0;
+    for (let y = y0 - 100; y < y0 + 100; y++) { for (let i = 0; i < g; i++) if (rouge(i, y)) horsCarte++; for (let i = dr; i < im.width; i++) if (rouge(i, y)) horsCarte++; for (let i = g + 40; i < dr - 40; i++) if (rouge(i, y)) dansCarte++; }
+    return { taille: [im.width, im.height], rougeHorsCarte: horsCarte, rougeDansLaCarte: dansCarte > 1000 };
+  });
+} });
+S.push({ nom: 'habillage13-avant-apres-image-au-gabarit', noeud: async page => {
+  await preparer(page);
+  return page.evaluate(async () => {
+    await T.demarrer('green_normal', { vp: true }); T.clic('resources/plant'); TMErgo.applyTitle('Gabarit'); T.deselectionner(); drawProject();
+    const im = await createImageBitmap(TMExport.imageBlob()), src = document.createElement('canvas'); src.width = im.width; src.height = im.height; src.getContext('2d').drawImage(im, 0, 0);
+    const r = TMImport.refGabarit(src, { w: 826, h: 1126 }, 'green_normal');
+    const c = document.createElement('canvas'); c.width = 826; c.height = 1126; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 826, 1126);
+    x.drawImage(src, 0, 0, src.width, src.height, r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+    const a = x.getImageData(0, 0, 826, 1126).data;
+    window.TM_CLEAN = true; drawProject(); const e = cmcanvas.getContext('2d').getImageData(0, 0, 826, 1126).data; window.TM_CLEAN = false; drawProject();
+    let tres = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - e[i]) + Math.abs(a[i + 1] - e[i + 1]) + Math.abs(a[i + 2] - e[i + 2]) > 90) tres++;
+    const photo = document.createElement('canvas'); photo.width = 800; photo.height = 1000;
+    return { cadreSurCadre: tres < 0.01 * a.length / 4 ? 'moins de 1 % de pixels différents' : tres, horsGabarit: TMImport.refGabarit(photo, { w: 826, h: 1126 }, 'green_normal') };
+  });
+} });
+S.push({ nom: 'habillage13-cadenas-image-garde-au-changement-de-carte', noeud: async page => {
+  await preparer(page);
+  await page.evaluate(async () => { await T.demarrer('green_normal'); TMErgo.applyTitle('Carte A'); T.deselectionner(); drawProject(); saveToHistory(); });
+  const id = await poserImage(page, { x: 100, y: 300, w: 600, h: 300 });
+  await page.click('#' + id + ' .layer-lock');
+  const a = await page.evaluate(async () => { await TMCartes.enregistrer(true); return TMCartes.courante(); });
+  await page.evaluate(async () => { await T.demarrer('red_normal'); TMErgo.applyTitle('Carte B'); T.deselectionner(); drawProject(); saveToHistory(); });
+  await page.waitForTimeout(1500);
+  await page.evaluate(async idA => { await TMCartes.ouvrirCarte(idA); }, a);
+  await page.waitForTimeout(800);
+  return page.evaluate(() => {
+    const ids = T.ids(), img = ids.map(i => aLayers[i]).filter(l => l.type === 'embedded' || l.type === 'userFile');
+    return { titre: TMErgo.cardTexts().title, images: img.length, verrouillee: img.map(l => !!l.locked), cadenas: ids.filter(i => aLayers[i].type === 'embedded').map(i => document.querySelector('#' + i + ' .layer-lock').innerText) };
+  });
 } });
 
 // Audit A1 + D4 (15 décembre) : « 🗂️ Mes cartes » : après F5, la carte revient AVEC son illustration ; la carte

@@ -221,7 +221,8 @@ E.titreVue = function (l) {
   if (Math.abs(cx - 413) < 30) {
     var B = TITRE_BANDE;
     // Points 64 et 64 bis (habillage 5) : plus de placement automatique en hauteur. Le centre du titre suit le Y du calque
-    // (Y 218 par défaut = centre du bandeau) et ne bouge JAMAIS selon la longueur du titre (avant, un titre long descendait
+    // (Y 218 = centre du bandeau ; repère gardé tel quel pour que les cartes enregistrées ne bougent pas ; point 189 : les
+    // nouvelles cartes partent à Y 221, position de référence choisie par Julien) et ne bouge JAMAIS selon la longueur du titre (avant, un titre long descendait
     // sous la case du coût) : Julien règle Y à la main (champ Y du calque), en direct. Seule la taille de la police s'adapte
     // (plus grande si on descend le titre sous la case du coût).
     yc = TITRE_YC_DEFAUT + (Number(l.y) - TITRE_Y_DEFAUT);

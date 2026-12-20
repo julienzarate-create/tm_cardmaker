@@ -11,7 +11,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eoxfw693u",
+     "_rowA": "umxj3ep3n9bhz9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20,7 +20,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eoxfw693u",
+      "k": "umxj3ep3n9bhz9",
       "s": "L"
      },
      "height": 120,
@@ -76,7 +76,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eoy01h04n",
+     "_rowA": "umxj3ep48uye2r",
      "_sm": {
       "g": "",
       "n": 1,
@@ -85,7 +85,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eoy01h04n",
+      "k": "umxj3ep48uye2r",
       "s": "R"
      },
      "height": 120,
@@ -382,7 +382,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eoyloyjlr",
+     "_rowA": "umxj3ep4tp2jyf",
      "_sm": {
       "g": "",
       "n": 1,
@@ -391,7 +391,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eoyloyjlr",
+      "k": "umxj3ep4tp2jyf",
       "s": "L"
      },
      "height": 120,
@@ -445,7 +445,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eoz63ak92",
+     "_rowA": "umxj3ep5e2718v",
      "_sm": {
       "g": "",
       "n": 1,
@@ -454,7 +454,7 @@
      "_tileSrc": "any_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eoz63ak92",
+      "k": "umxj3ep5e2718v",
       "s": "R"
      },
      "height": 120,
@@ -834,7 +834,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eovos8jn",
+      "g": "pbmxj3ep1wqhlo",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -895,7 +895,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eow9fq1m",
+      "g": "pbmxj3ep2h9z2m",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -2011,7 +2011,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eor7x5wiq",
+     "_rowA": "umxj3eoxfw693u",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2020,7 +2020,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3eor7x5wiq",
+      "k": "umxj3eoxfw693u",
       "s": "L"
      },
      "height": 120,
@@ -2076,7 +2076,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eorssyo1c",
+     "_rowA": "umxj3eoy01h04n",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2085,7 +2085,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3eorssyo1c",
+      "k": "umxj3eoy01h04n",
       "s": "R"
      },
      "height": 120,
@@ -2382,7 +2382,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eosdgnblh",
+     "_rowA": "umxj3eoyloyjlr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2391,7 +2391,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3eosdgnblh",
+      "k": "umxj3eoyloyjlr",
       "s": "L"
      },
      "height": 120,
@@ -2445,7 +2445,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eosy1s1vd",
+     "_rowA": "umxj3eoz63ak92",
      "_sm": {
       "g": "",
       "n": 1,
@@ -2454,7 +2454,7 @@
      "_tileSrc": "city_or_special",
      "_top": true,
      "_zone": {
-      "k": "umxj3eosy1s1vd",
+      "k": "umxj3eoz63ak92",
       "s": "R"
      },
      "height": 120,
@@ -2834,7 +2834,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eopgb25l",
+      "g": "pbmxj3eovos8jn",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -2895,7 +2895,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eoq1btxy",
+      "g": "pbmxj3eow9fq1m",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4012,7 +4012,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eoerlc4rh",
+     "_rowA": "umxj3eokzrh0zc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4021,7 +4021,7 @@
      "_tileSrc": "colony_plus1",
      "_top": true,
      "_zone": {
-      "k": "umxj3eoerlc4rh",
+      "k": "umxj3eokzrh0zc",
       "s": "L"
      },
      "height": 71,
@@ -4075,7 +4075,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eofcd4ffk",
+     "_rowA": "umxj3eolk1skji",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4084,7 +4084,7 @@
      "_tileSrc": "colony_plus1",
      "_top": true,
      "_zone": {
-      "k": "umxj3eofcd4ffk",
+      "k": "umxj3eolk1skji",
       "s": "R"
      },
      "height": 71,
@@ -4373,7 +4373,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eofxpxsyj",
+     "_rowA": "umxj3eom5v2f24",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4382,7 +4382,7 @@
      "_tileSrc": "colony_plus1",
      "_top": true,
      "_zone": {
-      "k": "umxj3eofxpxsyj",
+      "k": "umxj3eom5v2f24",
       "s": "L"
      },
      "height": 71,
@@ -4434,7 +4434,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eogian453",
+     "_rowA": "umxj3eomq6matw",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4443,7 +4443,7 @@
      "_tileSrc": "colony_plus1",
      "_top": true,
      "_zone": {
-      "k": "umxj3eogian453",
+      "k": "umxj3eomq6matw",
       "s": "R"
      },
      "height": 71,
@@ -4809,7 +4809,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eod09amg",
+      "g": "pbmxj3eoj88ccp",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4868,7 +4868,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eodlg5d9",
+      "g": "pbmxj3eojtyl5q",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -4980,7 +4980,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo8jfmc5w",
+     "_rowA": "umxj3eoerlc4rh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -4989,7 +4989,7 @@
      "_tileSrc": "colony_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo8jfmc5w",
+      "k": "umxj3eoerlc4rh",
       "s": "L"
      },
      "height": 71,
@@ -5043,7 +5043,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo944g0f3",
+     "_rowA": "umxj3eofcd4ffk",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5052,7 +5052,7 @@
      "_tileSrc": "colony_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo944g0f3",
+      "k": "umxj3eofcd4ffk",
       "s": "R"
      },
      "height": 71,
@@ -5341,7 +5341,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo9p3sftc",
+     "_rowA": "umxj3eofxpxsyj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5350,7 +5350,7 @@
      "_tileSrc": "colony_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo9p3sftc",
+      "k": "umxj3eofxpxsyj",
       "s": "L"
      },
      "height": 71,
@@ -5402,7 +5402,7 @@
      "_bodyHeight": 84,
      "_bodyWidth": 168,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eoaau9yyy",
+     "_rowA": "umxj3eogian453",
      "_sm": {
       "g": "",
       "n": 1,
@@ -5411,7 +5411,7 @@
      "_tileSrc": "colony_tile",
      "_top": true,
      "_zone": {
-      "k": "umxj3eoaau9yyy",
+      "k": "umxj3eogian453",
       "s": "R"
      },
      "height": 71,
@@ -5778,7 +5778,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eo6szag1",
+      "g": "pbmxj3eod09amg",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -5837,7 +5837,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eo7dedv0",
+      "g": "pbmxj3eodlg5d9",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9005,7 +9005,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ep3n9bhz9",
+     "_rowA": "umxj3ep9v8ky0y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9014,7 +9014,7 @@
      "_tileSrc": "mars_space",
      "_top": true,
      "_zone": {
-      "k": "umxj3ep3n9bhz9",
+      "k": "umxj3ep9v8ky0y",
       "s": "L"
      },
      "height": 120,
@@ -9068,7 +9068,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ep48uye2r",
+     "_rowA": "umxj3epagqj79l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9077,7 +9077,7 @@
      "_tileSrc": "mars_space",
      "_top": true,
      "_zone": {
-      "k": "umxj3ep48uye2r",
+      "k": "umxj3epagqj79l",
       "s": "R"
      },
      "height": 120,
@@ -9349,7 +9349,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ep4tp2jyf",
+     "_rowA": "umxj3epb16dsev",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9358,7 +9358,7 @@
      "_tileSrc": "mars_space",
      "_top": true,
      "_zone": {
-      "k": "umxj3ep4tp2jyf",
+      "k": "umxj3epb16dsev",
       "s": "L"
      },
      "height": 120,
@@ -9412,7 +9412,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ep5e2718v",
+     "_rowA": "umxj3epbmdzdta",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9421,7 +9421,7 @@
      "_tileSrc": "mars_space",
      "_top": true,
      "_zone": {
-      "k": "umxj3ep5e2718v",
+      "k": "umxj3epbmdzdta",
       "s": "R"
      },
      "height": 120,
@@ -9777,7 +9777,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ep1wqhlo",
+      "g": "pbmxj3ep84tk8l",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9838,7 +9838,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ep2h9z2m",
+      "g": "pbmxj3ep8p6h0v",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -9947,7 +9947,7 @@
      "_bodyHeight": 206,
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ep9v8ky0y",
+     "_rowA": "umxj3epg3fxqk1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -9956,7 +9956,7 @@
      "_tileSrc": "mars_space_group3",
      "_top": true,
      "_zone": {
-      "k": "umxj3ep9v8ky0y",
+      "k": "umxj3epg3fxqk1",
       "s": "L"
      },
      "height": 175,
@@ -10008,7 +10008,7 @@
      "_bodyHeight": 206,
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3epagqj79l",
+     "_rowA": "umxj3epgoii04m",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10017,7 +10017,7 @@
      "_tileSrc": "mars_space_group3",
      "_top": true,
      "_zone": {
-      "k": "umxj3epagqj79l",
+      "k": "umxj3epgoii04m",
       "s": "R"
      },
      "height": 175,
@@ -10282,7 +10282,7 @@
      "_bodyHeight": 206,
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3epb16dsev",
+     "_rowA": "umxj3eph9pqy3l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10291,7 +10291,7 @@
      "_tileSrc": "mars_space_group3",
      "_top": true,
      "_zone": {
-      "k": "umxj3epb16dsev",
+      "k": "umxj3eph9pqy3l",
       "s": "L"
      },
      "height": 175,
@@ -10343,7 +10343,7 @@
      "_bodyHeight": 206,
      "_bodyWidth": 230,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3epbmdzdta",
+     "_rowA": "umxj3ephu72833",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10352,7 +10352,7 @@
      "_tileSrc": "mars_space_group3",
      "_top": true,
      "_zone": {
-      "k": "umxj3epbmdzdta",
+      "k": "umxj3ephu72833",
       "s": "R"
      },
      "height": 175,
@@ -10696,7 +10696,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ep84tk8l",
+      "g": "pbmxj3epeczc54",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10755,7 +10755,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ep8p6h0v",
+      "g": "pbmxj3epexrceu",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -10861,7 +10861,7 @@
      "_bodyHeight": 92,
      "_bodyWidth": 93,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eokzrh0zc",
+     "_rowA": "umxj3eor7x5wiq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10870,7 +10870,7 @@
      "_tileSrc": "merchant_fleet",
      "_top": true,
      "_zone": {
-      "k": "umxj3eokzrh0zc",
+      "k": "umxj3eor7x5wiq",
       "s": "L"
      },
      "height": 78,
@@ -10924,7 +10924,7 @@
      "_bodyHeight": 92,
      "_bodyWidth": 93,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eolk1skji",
+     "_rowA": "umxj3eorssyo1c",
      "_sm": {
       "g": "",
       "n": 1,
@@ -10933,7 +10933,7 @@
      "_tileSrc": "merchant_fleet",
      "_top": true,
      "_zone": {
-      "k": "umxj3eolk1skji",
+      "k": "umxj3eorssyo1c",
       "s": "R"
      },
      "height": 78,
@@ -11222,7 +11222,7 @@
      "_bodyHeight": 92,
      "_bodyWidth": 93,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eom5v2f24",
+     "_rowA": "umxj3eosdgnblh",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11231,7 +11231,7 @@
      "_tileSrc": "merchant_fleet",
      "_top": true,
      "_zone": {
-      "k": "umxj3eom5v2f24",
+      "k": "umxj3eosdgnblh",
       "s": "L"
      },
      "height": 78,
@@ -11283,7 +11283,7 @@
      "_bodyHeight": 92,
      "_bodyWidth": 93,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eomq6matw",
+     "_rowA": "umxj3eosy1s1vd",
      "_sm": {
       "g": "",
       "n": 1,
@@ -11292,7 +11292,7 @@
      "_tileSrc": "merchant_fleet",
      "_top": true,
      "_zone": {
-      "k": "umxj3eomq6matw",
+      "k": "umxj3eosy1s1vd",
       "s": "R"
      },
      "height": 78,
@@ -11658,7 +11658,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eoj88ccp",
+      "g": "pbmxj3eopgb25l",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -11717,7 +11717,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eojtyl5q",
+      "g": "pbmxj3eoq1btxy",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -12830,7 +12830,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elf11sei1",
+     "_rowA": "umxj3ell9kq2tm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12839,7 +12839,7 @@
      "_tileSrc": "sp_bio_fertilizer",
      "_top": true,
      "_zone": {
-      "k": "umxj3elf11sei1",
+      "k": "umxj3ell9kq2tm",
       "s": "L"
      },
      "height": 120,
@@ -12895,7 +12895,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elfmc7ogz",
+     "_rowA": "umxj3elluawzpi",
      "_sm": {
       "g": "",
       "n": 1,
@@ -12904,7 +12904,7 @@
      "_tileSrc": "sp_bio_fertilizer",
      "_top": true,
      "_zone": {
-      "k": "umxj3elfmc7ogz",
+      "k": "umxj3elluawzpi",
       "s": "R"
      },
      "height": 120,
@@ -13201,7 +13201,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elg7gjix0",
+     "_rowA": "umxj3elmfn80ub",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13210,7 +13210,7 @@
      "_tileSrc": "sp_bio_fertilizer",
      "_top": true,
      "_zone": {
-      "k": "umxj3elg7gjix0",
+      "k": "umxj3elmfn80ub",
       "s": "L"
      },
      "height": 120,
@@ -13264,7 +13264,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elgsrl6no",
+     "_rowA": "umxj3eln0o1nza",
      "_sm": {
       "g": "",
       "n": 1,
@@ -13273,7 +13273,7 @@
      "_tileSrc": "sp_bio_fertilizer",
      "_top": true,
      "_zone": {
-      "k": "umxj3elgsrl6no",
+      "k": "umxj3eln0o1nza",
       "s": "R"
      },
      "height": 120,
@@ -13653,7 +13653,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eldakazk",
+      "g": "pbmxj3eljiz054",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13714,7 +13714,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eldvoobr",
+      "g": "pbmxj3elk31dm5",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -13802,6 +13802,1006 @@
        "special_tile",
        3,
        "X tuile bio fertilizer (X = 3)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 12,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   }
+  },
+  "tiles/sp_bramble": {
+   "actionCout": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ekq5ld5qs",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekq5ld5qs",
+      "s": "L"
+     },
+     "height": 120,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 104,
+     "x": 259,
+     "y": 267
+    },
+    "description": "",
+    "effets": [
+     "(Action : Retirez 1 tuile spéciale pour piocher 1 carte.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": -2,
+      "keys": [
+       "card"
+      ],
+      "kind": "action",
+      "label": "action : 1 tuile bramble → 1 carte",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [
+      "Action / effet : gain par utilisation nul ou négatif d’après le barème."
+     ],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "actionGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ekqqp8591",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekqqp8591",
+      "s": "R"
+     },
+     "height": 120,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 104,
+     "x": 466,
+     "y": 267
+    },
+    "description": "",
+    "effets": [
+     "(Action : Dépensez 1 M€ pour placer cette tuile.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 3,
+      "keys": [
+       "special_tile"
+      ],
+      "kind": "action",
+      "label": "action : 1 M€ → 1 tuile bramble",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 11.399999999999999,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "adversaire": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 88,
+     "_ay": 733,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 149,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": true,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 149,
+     "x": 88,
+     "y": 733
+    },
+    "description": "(Retirez 1 de vos tuiles spéciales.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 tuile bramble retirée (0)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 tuile bramble retirée (0)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "apresRessource": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 180,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 105,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 180,
+     "y": 679
+    },
+    "description": "(Gagnez 1 acier. Placez cette tuile.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "steel",
+       1,
+       "1 acier"
+      ],
+      [
+       "special_tile",
+       1,
+       "1 tuile bramble"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 6,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "apresTuile": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 214,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 105,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 214,
+     "y": 679
+    },
+    "description": "(Placez une tuile Cité et cette tuile. Gagnez 1 plante.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "city",
+       1,
+       "1 tuile Cité"
+      ],
+      [
+       "special_tile",
+       1,
+       "1 tuile bramble"
+      ],
+      [
+       "plants",
+       1,
+       "1 plante"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 21.256249999999998,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "corps": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_sw": 105,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 82,
+     "y": 679
+    },
+    "description": "(Placez cette tuile.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile bramble"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 4,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "effetDeclencheur": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ekrbjwezi",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekrbjwezi",
+      "s": "L"
+     },
+     "height": 120,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 104,
+     "x": 301,
+     "y": 267
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous placez cette tuile, gagnez 1 M€.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 1,
+      "keys": [
+       "megacredits"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 M€",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 3.8,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "effetGain": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_rowA": "umxj3ekrwlq7la",
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "_top": true,
+     "_zone": {
+      "k": "umxj3ekrwlq7la",
+      "s": "R"
+     },
+     "height": 120,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 104,
+     "x": 422,
+     "y": 255
+    },
+    "description": "",
+    "effets": [
+     "(Effet : Lorsque vous jouez un badge Science, placez cette tuile.)"
+    ],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": {
+      "confident": true,
+      "gain": 4,
+      "keys": [
+       "special_tile"
+      ],
+      "kind": "effect",
+      "label": "effet : 1 tuile bramble",
+      "reasoning": "",
+      "uses": 4
+     },
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 15.2,
+     "zeros": []
+    },
+    "nbCalques": 13,
+    "prerequisTexte": null
+   },
+   "fois3": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 3,
+      "row": "pos"
+     },
+     "_sw": 344,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 344,
+     "x": 82,
+     "y": 679
+    },
+    "description": "(Placez 3 de ces tuiles.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "special_tile",
+       3,
+       "3 tuiles spéciales"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 12,
+     "zeros": []
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "horizontale": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_hz": "body",
+     "_hzo": 10,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 105,
+     "x": 511,
+     "y": 527
+    },
+    "description": "Placez cette tuile.",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "special_tile",
+       1,
+       "1 tuile bramble"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 4,
+     "zeros": []
+    },
+    "nbCalques": 8,
+    "prerequisTexte": null
+   },
+   "negatif": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "neg": true,
+      "pos": false,
+      "row": "pos"
+     },
+     "_sw": 149,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 149,
+     "x": 82,
+     "y": 679
+    },
+    "description": "(Retirez 1 de vos tuiles spéciales.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "zero",
+       0,
+       "− 1 tuile bramble retirée (0)"
+      ]
+     ],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": [
+      "− 1 tuile bramble retirée (0)"
+     ]
+    },
+    "nbCalques": 10,
+    "prerequisTexte": null
+   },
+   "pastillePV": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_inVP": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "_vpSig": "1_for",
+     "_vpx": 542,
+     "_vpy": 836,
+     "height": 89,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 77,
+     "x": 651,
+     "y": 901
+    },
+    "description": "(1 PV par tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv11"
+      ],
+      "label": "1 PV par tuile spéciale que vous possédez",
+      "perUnit": 5,
+      "unit": "tuiles",
+      "vp": true,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 14.25,
+     "zeros": []
+    },
+    "nbCalques": 12,
+    "prerequisTexte": null
+   },
+   "prerequisMax": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "height": 60,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 52,
+     "x": 280,
+     "y": 92
+    },
+    "description": "(Nécessite que vous ayez au maximum 1 tuile spéciale.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "max",
+      "label": "Nécessite que vous ayez au maximum 1 tuile spéciale",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": "max"
+   },
+   "prerequisMin": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Prérequis",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_inReq": true,
+     "_sm": {
+      "g": "",
+      "n": 2,
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "height": 60,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 111,
+     "x": 202,
+     "y": 92
+    },
+    "description": "(Nécessite que la tuile Ronce soit en jeu.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "other_min",
+      "label": "Nécessite que la tuile Ronce soit en jeu",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": ""
+   },
+   "production": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 57,
+     "_ry": 15,
+     "_sm": {
+      "g": "pbmxj3ekoeh2tt",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "",
+      "row": "pos"
+     },
+     "_tileSrc": "sp_bramble",
+     "height": 90,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 394,
+     "y": 718
+    },
+    "description": "(Augmentez votre production pour chaque tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv10"
+      ],
+      "label": "production pour chaque tuile spéciale que vous possédez",
+      "perUnit": 0,
+      "unit": "tuiles",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "productionBaisse": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": false,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_hidePresetMenu": true,
+     "_inReq": false,
+     "_rx": 101,
+     "_ry": 15,
+     "_sm": {
+      "g": "pbmxj3ekoz9697",
+      "n": 1,
+      "neg": false,
+      "ov": true,
+      "psg": "-",
+      "row": "neg"
+     },
+     "_tileSrc": "sp_bramble",
+     "height": 90,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 78,
+     "x": 417,
+     "y": 718
+    },
+    "description": "(Diminuez votre production pour chaque tuile spéciale que vous possédez.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": {
+      "count": 3,
+      "ids": [
+       "dragdropdiv10"
+      ],
+      "label": "production pour chaque tuile spéciale que vous possédez",
+      "perUnit": 0,
+      "unit": "tuiles",
+      "vp": false,
+      "why": "estimation par défaut"
+     },
+     "elements": [],
+     "erreur": null,
+     "moteur": null,
+     "notes": [],
+     "prerequis": {
+      "amount": null,
+      "kind": "none",
+      "label": "",
+      "tag": null
+     },
+     "valeur": 0,
+     "zeros": []
+    },
+    "nbCalques": 11,
+    "prerequisTexte": null
+   },
+   "x": {
+    "badges": [],
+    "calque": {
+     "_appliedPreset": "Corps de carte",
+     "_ar": 0.8665254237288136,
+     "_auto": true,
+     "_ax": 82,
+     "_ay": 679,
+     "_bodyHeight": 142,
+     "_bodyWidth": 142,
+     "_defH": 121,
+     "_defW": 121,
+     "_hidePresetMenu": true,
+     "_sm": {
+      "g": "",
+      "n": 1,
+      "row": "pos",
+      "x": "X"
+     },
+     "_sw": 164,
+     "_tileSrc": "sp_bramble",
+     "height": 121,
+     "name": "",
+     "obg": false,
+     "obgSize": 6,
+     "params": "allimages tiles_otherbg allpreset",
+     "type": "block",
+     "width": 164,
+     "x": 82,
+     "y": 679
+    },
+    "description": "(Placez X de ces tuiles.)",
+    "effets": [],
+    "equilibrage": {
+     "echelle": null,
+     "elements": [
+      [
+       "special_tile",
+       3,
+       "X tuile bramble (X = 3)"
       ]
      ],
      "erreur": null,
@@ -14830,7 +15830,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ell9kq2tm",
+     "_rowA": "umxj3elrhpykbl",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14839,7 +15839,7 @@
      "_tileSrc": "sp_commercial_district",
      "_top": true,
      "_zone": {
-      "k": "umxj3ell9kq2tm",
+      "k": "umxj3elrhpykbl",
       "s": "L"
      },
      "height": 120,
@@ -14895,7 +15895,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elluawzpi",
+     "_rowA": "umxj3els2i7vbx",
      "_sm": {
       "g": "",
       "n": 1,
@@ -14904,7 +15904,7 @@
      "_tileSrc": "sp_commercial_district",
      "_top": true,
      "_zone": {
-      "k": "umxj3elluawzpi",
+      "k": "umxj3els2i7vbx",
       "s": "R"
      },
      "height": 120,
@@ -15201,7 +16201,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elmfn80ub",
+     "_rowA": "umxj3elsn18etr",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15210,7 +16210,7 @@
      "_tileSrc": "sp_commercial_district",
      "_top": true,
      "_zone": {
-      "k": "umxj3elmfn80ub",
+      "k": "umxj3elsn18etr",
       "s": "L"
      },
      "height": 120,
@@ -15264,7 +16264,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eln0o1nza",
+     "_rowA": "umxj3elt8uefgc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15273,7 +16273,7 @@
      "_tileSrc": "sp_commercial_district",
      "_top": true,
      "_zone": {
-      "k": "umxj3eln0o1nza",
+      "k": "umxj3elt8uefgc",
       "s": "R"
      },
      "height": 120,
@@ -15653,7 +16653,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eljiz054",
+      "g": "pbmxj3elpqgu8f",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -15714,7 +16714,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3elk31dm5",
+      "g": "pbmxj3elqb9677",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -15830,7 +16830,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emzm0b06c",
+     "_rowA": "umxj3en5uz249w",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15839,7 +16839,7 @@
      "_tileSrc": "sp_crater",
      "_top": true,
      "_zone": {
-      "k": "umxj3emzm0b06c",
+      "k": "umxj3en5uz249w",
       "s": "L"
      },
      "height": 120,
@@ -15895,7 +16895,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en07fqvoq",
+     "_rowA": "umxj3en6fo548m",
      "_sm": {
       "g": "",
       "n": 1,
@@ -15904,7 +16904,7 @@
      "_tileSrc": "sp_crater",
      "_top": true,
      "_zone": {
-      "k": "umxj3en07fqvoq",
+      "k": "umxj3en6fo548m",
       "s": "R"
      },
      "height": 120,
@@ -16201,7 +17201,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en0s1vztc",
+     "_rowA": "umxj3en70lsbps",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16210,7 +17210,7 @@
      "_tileSrc": "sp_crater",
      "_top": true,
      "_zone": {
-      "k": "umxj3en0s1vztc",
+      "k": "umxj3en70lsbps",
       "s": "L"
      },
      "height": 120,
@@ -16264,7 +17264,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en1dtt6kf",
+     "_rowA": "umxj3en7l49s5y",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16273,7 +17273,7 @@
      "_tileSrc": "sp_crater",
      "_top": true,
      "_zone": {
-      "k": "umxj3en1dtt6kf",
+      "k": "umxj3en7l49s5y",
       "s": "R"
      },
      "height": 120,
@@ -16653,7 +17653,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emxvilal",
+      "g": "pbmxj3en4386w6",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16714,7 +17714,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emygp44i",
+      "g": "pbmxj3en4odwzd",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -16830,7 +17830,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el2lxaltp",
+     "_rowA": "umxj3el8tz9z4f",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16839,7 +17839,7 @@
      "_tileSrc": "sp_deimos_down",
      "_top": true,
      "_zone": {
-      "k": "umxj3el2lxaltp",
+      "k": "umxj3el8tz9z4f",
       "s": "L"
      },
      "height": 120,
@@ -16895,7 +17895,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el360wv4p",
+     "_rowA": "umxj3el9eph2n8",
      "_sm": {
       "g": "",
       "n": 1,
@@ -16904,7 +17904,7 @@
      "_tileSrc": "sp_deimos_down",
      "_top": true,
      "_zone": {
-      "k": "umxj3el360wv4p",
+      "k": "umxj3el9eph2n8",
       "s": "R"
      },
      "height": 120,
@@ -17201,7 +18201,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el3r96r1o",
+     "_rowA": "umxj3el9ztdnmq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17210,7 +18210,7 @@
      "_tileSrc": "sp_deimos_down",
      "_top": true,
      "_zone": {
-      "k": "umxj3el3r96r1o",
+      "k": "umxj3el9ztdnmq",
       "s": "L"
      },
      "height": 120,
@@ -17264,7 +18264,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el4cjh7fb",
+     "_rowA": "umxj3elakb47sk",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17273,7 +18273,7 @@
      "_tileSrc": "sp_deimos_down",
      "_top": true,
      "_zone": {
-      "k": "umxj3el4cjh7fb",
+      "k": "umxj3elakb47sk",
       "s": "R"
      },
      "height": 120,
@@ -17653,7 +18653,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3el0uy74i",
+      "g": "pbmxj3el72i2v4",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -17714,7 +18714,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3el1fkkha",
+      "g": "pbmxj3el7nya3z",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -17830,7 +18830,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekwdf257l",
+     "_rowA": "umxj3el2lxaltp",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17839,7 +18839,7 @@
      "_tileSrc": "sp_dust_storm",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekwdf257l",
+      "k": "umxj3el2lxaltp",
       "s": "L"
      },
      "height": 120,
@@ -17895,7 +18895,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekwyxp1p2",
+     "_rowA": "umxj3el360wv4p",
      "_sm": {
       "g": "",
       "n": 1,
@@ -17904,7 +18904,7 @@
      "_tileSrc": "sp_dust_storm",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekwyxp1p2",
+      "k": "umxj3el360wv4p",
       "s": "R"
      },
      "height": 120,
@@ -18201,7 +19201,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekxj8h3lc",
+     "_rowA": "umxj3el3r96r1o",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18210,7 +19210,7 @@
      "_tileSrc": "sp_dust_storm",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekxj8h3lc",
+      "k": "umxj3el3r96r1o",
       "s": "L"
      },
      "height": 120,
@@ -18264,7 +19264,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eky4x5e4x",
+     "_rowA": "umxj3el4cjh7fb",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18273,7 +19273,7 @@
      "_tileSrc": "sp_dust_storm",
      "_top": true,
      "_zone": {
-      "k": "umxj3eky4x5e4x",
+      "k": "umxj3el4cjh7fb",
       "s": "R"
      },
      "height": 120,
@@ -18653,7 +19653,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ekum8chp",
+      "g": "pbmxj3el0uy74i",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -18714,7 +19714,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ekv7do9g",
+      "g": "pbmxj3el1fkkha",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -18830,7 +19830,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elsgwjq4e",
+     "_rowA": "umxj3elyos9631",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18839,7 +19839,7 @@
      "_tileSrc": "sp_ecological_zone",
      "_top": true,
      "_zone": {
-      "k": "umxj3elsgwjq4e",
+      "k": "umxj3elyos9631",
       "s": "L"
      },
      "height": 120,
@@ -18895,7 +19895,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elt1ql8no",
+     "_rowA": "umxj3elz91yqjz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -18904,7 +19904,7 @@
      "_tileSrc": "sp_ecological_zone",
      "_top": true,
      "_zone": {
-      "k": "umxj3elt1ql8no",
+      "k": "umxj3elz91yqjz",
       "s": "R"
      },
      "height": 120,
@@ -18972,7 +19972,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3elqi18etr",
+     "_uid": "umxj3elwqzvgfu",
      "height": 121,
      "name": "",
      "obg": true,
@@ -19032,7 +20032,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3elv6zdplu",
+     "_uid": "umxj3em1e8zdv3",
      "height": 121,
      "name": "",
      "obg": false,
@@ -19095,7 +20095,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3elvrmctn5",
+     "_uid": "umxj3em1zqweya",
      "height": 121,
      "name": "",
      "obg": false,
@@ -19163,7 +20163,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3eloygu8f6",
+     "_uid": "umxj3elv6qbxdl",
      "height": 121,
      "name": "",
      "obg": false,
@@ -19209,7 +20209,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eltmjbuqh",
+     "_rowA": "umxj3elzujkiew",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19218,7 +20218,7 @@
      "_tileSrc": "sp_ecological_zone",
      "_top": true,
      "_zone": {
-      "k": "umxj3eltmjbuqh",
+      "k": "umxj3elzujkiew",
       "s": "L"
      },
      "height": 120,
@@ -19272,7 +20272,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elu7zvgfu",
+     "_rowA": "umxj3em0fm659v",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19281,7 +20281,7 @@
      "_tileSrc": "sp_ecological_zone",
      "_top": true,
      "_zone": {
-      "k": "umxj3elu7zvgfu",
+      "k": "umxj3em0fm659v",
       "s": "R"
      },
      "height": 120,
@@ -19347,7 +20347,7 @@
      },
      "_sw": 344,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3elpc9677f",
+     "_uid": "umxj3elvkwjq4e",
      "height": 121,
      "name": "",
      "obg": false,
@@ -19462,7 +20462,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3elq4i7vbx",
+     "_uid": "umxj3elwcjbuqh",
      "height": 121,
      "name": "",
      "obg": false,
@@ -19665,7 +20665,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3elqpuefg",
+      "g": "pbmxj3elwxzdpl",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -19726,7 +20726,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3elraqbxd",
+      "g": "pbmxj3elximctn",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -19796,7 +20796,7 @@
      },
      "_sw": 164,
      "_tileSrc": "sp_ecological_zone",
-     "_uid": "umxj3elpqpykbl",
+     "_uid": "umxj3elvyql8no",
      "height": 121,
      "name": "",
      "obg": false,
@@ -19844,7 +20844,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekq5ld5qs",
+     "_rowA": "umxj3ekwdf257l",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19853,7 +20853,7 @@
      "_tileSrc": "sp_erosion",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekq5ld5qs",
+      "k": "umxj3ekwdf257l",
       "s": "L"
      },
      "height": 120,
@@ -19909,7 +20909,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekqqp8591",
+     "_rowA": "umxj3ekwyxp1p2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -19918,7 +20918,7 @@
      "_tileSrc": "sp_erosion",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekqqp8591",
+      "k": "umxj3ekwyxp1p2",
       "s": "R"
      },
      "height": 120,
@@ -20215,7 +21215,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekrbjwezi",
+     "_rowA": "umxj3ekxj8h3lc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20224,7 +21224,7 @@
      "_tileSrc": "sp_erosion",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekrbjwezi",
+      "k": "umxj3ekxj8h3lc",
       "s": "L"
      },
      "height": 120,
@@ -20278,7 +21278,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ekrwlq7la",
+     "_rowA": "umxj3eky4x5e4x",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20287,7 +21287,7 @@
      "_tileSrc": "sp_erosion",
      "_top": true,
      "_zone": {
-      "k": "umxj3ekrwlq7la",
+      "k": "umxj3eky4x5e4x",
       "s": "R"
      },
      "height": 120,
@@ -20667,7 +21667,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ekoeh2tt",
+      "g": "pbmxj3ekum8chp",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -20728,7 +21728,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3ekoz9697",
+      "g": "pbmxj3ekv7do9g",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -20844,7 +21844,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enw38nuwa",
+     "_rowA": "umxj3eo2b85xqo",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20853,7 +21853,7 @@
      "_tileSrc": "sp_floater_office",
      "_top": true,
      "_zone": {
-      "k": "umxj3enw38nuwa",
+      "k": "umxj3eo2b85xqo",
       "s": "L"
      },
      "height": 120,
@@ -20909,7 +21909,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enwo5lviv",
+     "_rowA": "umxj3eo2w8ahum",
      "_sm": {
       "g": "",
       "n": 1,
@@ -20918,7 +21918,7 @@
      "_tileSrc": "sp_floater_office",
      "_top": true,
      "_zone": {
-      "k": "umxj3enwo5lviv",
+      "k": "umxj3eo2w8ahum",
       "s": "R"
      },
      "height": 120,
@@ -21215,7 +22215,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enx9f92tj",
+     "_rowA": "umxj3eo3h3ah14",
      "_sm": {
       "g": "",
       "n": 1,
@@ -21224,7 +22224,7 @@
      "_tileSrc": "sp_floater_office",
      "_top": true,
      "_zone": {
-      "k": "umxj3enx9f92tj",
+      "k": "umxj3eo3h3ah14",
       "s": "L"
      },
      "height": 120,
@@ -21278,7 +22278,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enxu501ay",
+     "_rowA": "umxj3eo42tcl8z",
      "_sm": {
       "g": "",
       "n": 1,
@@ -21287,7 +22287,7 @@
      "_tileSrc": "sp_floater_office",
      "_top": true,
      "_zone": {
-      "k": "umxj3enxu501ay",
+      "k": "umxj3eo42tcl8z",
       "s": "R"
      },
      "height": 120,
@@ -21667,7 +22667,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enuchzke",
+      "g": "pbmxj3eo0kskgg",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -21728,7 +22728,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enuxlfxc",
+      "g": "pbmxj3eo15ony8",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -21844,7 +22844,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enjnogvvz",
+     "_rowA": "umxj3enpvr8xig",
      "_sm": {
       "g": "",
       "n": 1,
@@ -21853,7 +22853,7 @@
      "_tileSrc": "sp_giant_dome",
      "_top": true,
      "_zone": {
-      "k": "umxj3enjnogvvz",
+      "k": "umxj3enpvr8xig",
       "s": "L"
      },
      "height": 120,
@@ -21909,7 +22909,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enk8xhx2g",
+     "_rowA": "umxj3enqgg18m3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -21918,7 +22918,7 @@
      "_tileSrc": "sp_giant_dome",
      "_top": true,
      "_zone": {
-      "k": "umxj3enk8xhx2g",
+      "k": "umxj3enqgg18m3",
       "s": "R"
      },
      "height": 120,
@@ -22215,7 +23215,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enktmdppb",
+     "_rowA": "umxj3enr1s7e7j",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22224,7 +23224,7 @@
      "_tileSrc": "sp_giant_dome",
      "_top": true,
      "_zone": {
-      "k": "umxj3enktmdppb",
+      "k": "umxj3enr1s7e7j",
       "s": "L"
      },
      "height": 120,
@@ -22278,7 +23278,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enlekqlob",
+     "_rowA": "umxj3enrm8ko4i",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22287,7 +23287,7 @@
      "_tileSrc": "sp_giant_dome",
      "_top": true,
      "_zone": {
-      "k": "umxj3enlekqlob",
+      "k": "umxj3enrm8ko4i",
       "s": "R"
      },
      "height": 120,
@@ -22667,7 +23667,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enhwuvax",
+      "g": "pbmxj3eno4w2gd",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -22728,7 +23728,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enih3ag5",
+      "g": "pbmxj3enoprfgf",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -22844,7 +23844,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo2b85xqo",
+     "_rowA": "umxj3eo8jfmc5w",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22853,7 +23853,7 @@
      "_tileSrc": "sp_great_dam",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo2b85xqo",
+      "k": "umxj3eo8jfmc5w",
       "s": "L"
      },
      "height": 120,
@@ -22909,7 +23909,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo2w8ahum",
+     "_rowA": "umxj3eo944g0f3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -22918,7 +23918,7 @@
      "_tileSrc": "sp_great_dam",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo2w8ahum",
+      "k": "umxj3eo944g0f3",
       "s": "R"
      },
      "height": 120,
@@ -23215,7 +24215,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo3h3ah14",
+     "_rowA": "umxj3eo9p3sftc",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23224,7 +24224,7 @@
      "_tileSrc": "sp_great_dam",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo3h3ah14",
+      "k": "umxj3eo9p3sftc",
       "s": "L"
      },
      "height": 120,
@@ -23278,7 +24278,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3eo42tcl8z",
+     "_rowA": "umxj3eoaau9yyy",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23287,7 +24287,7 @@
      "_tileSrc": "sp_great_dam",
      "_top": true,
      "_zone": {
-      "k": "umxj3eo42tcl8z",
+      "k": "umxj3eoaau9yyy",
       "s": "R"
      },
      "height": 120,
@@ -23667,7 +24667,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eo0kskgg",
+      "g": "pbmxj3eo6szag1",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -23728,7 +24728,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eo15ony8",
+      "g": "pbmxj3eo7dedv0",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -23844,7 +24844,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em01xuvj5",
+     "_rowA": "umxj3em69eo4r2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23853,7 +24853,7 @@
      "_tileSrc": "sp_industrial_center",
      "_top": true,
      "_zone": {
-      "k": "umxj3em01xuvj5",
+      "k": "umxj3em69eo4r2",
       "s": "L"
      },
      "height": 120,
@@ -23909,7 +24909,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em0mg4p5y",
+     "_rowA": "umxj3em6ul83j7",
      "_sm": {
       "g": "",
       "n": 1,
@@ -23918,7 +24918,7 @@
      "_tileSrc": "sp_industrial_center",
      "_top": true,
      "_zone": {
-      "k": "umxj3em0mg4p5y",
+      "k": "umxj3em6ul83j7",
       "s": "R"
      },
      "height": 120,
@@ -23986,7 +24986,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3ely38zdv3",
+     "_uid": "umxj3em4bkpkw3",
      "height": 121,
      "name": "",
      "obg": true,
@@ -24046,7 +25046,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3em2rkjso7",
+     "_uid": "umxj3em8z3vvhr",
      "height": 121,
      "name": "",
      "obg": false,
@@ -24109,7 +25109,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3em3c13p0d",
+     "_uid": "umxj3em9k98aqf",
      "height": 121,
      "name": "",
      "obg": false,
@@ -24177,7 +25177,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3elwjs9631",
+     "_uid": "umxj3em2r0v6ww",
      "height": 121,
      "name": "",
      "obg": false,
@@ -24223,7 +25223,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em17cp165",
+     "_rowA": "umxj3em7f2i52j",
      "_sm": {
       "g": "",
       "n": 1,
@@ -24232,7 +25232,7 @@
      "_tileSrc": "sp_industrial_center",
      "_top": true,
      "_zone": {
-      "k": "umxj3em17cp165",
+      "k": "umxj3em7f2i52j",
       "s": "L"
      },
      "height": 120,
@@ -24286,7 +25286,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em1skpkw3",
+     "_rowA": "umxj3em80524dj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -24295,7 +25295,7 @@
      "_tileSrc": "sp_industrial_center",
      "_top": true,
      "_zone": {
-      "k": "umxj3em1skpkw3",
+      "k": "umxj3em80524dj",
       "s": "R"
      },
      "height": 120,
@@ -24361,7 +25361,7 @@
      },
      "_sw": 344,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3elwx1yqjz",
+     "_uid": "umxj3em35xuvj5",
      "height": 121,
      "name": "",
      "obg": false,
@@ -24476,7 +25476,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3elxpm659v",
+     "_uid": "umxj3em3xcp165",
      "height": 121,
      "name": "",
      "obg": false,
@@ -24679,7 +25679,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3elyaqwey",
+      "g": "pbmxj3em4ikjso",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -24740,7 +25740,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3elyv0v6w",
+      "g": "pbmxj3em5313p0",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -24810,7 +25810,7 @@
      },
      "_sw": 164,
      "_tileSrc": "sp_industrial_center",
-     "_uid": "umxj3elxbjkiew",
+     "_uid": "umxj3em3jg4p5y",
      "height": 121,
      "name": "",
      "obg": false,
@@ -25858,7 +26858,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emlffvypn",
+     "_rowA": "umxj3emrnfch09",
      "_sm": {
       "g": "",
       "n": 1,
@@ -25867,7 +26867,7 @@
      "_tileSrc": "sp_lava_flows",
      "_top": true,
      "_zone": {
-      "k": "umxj3emlffvypn",
+      "k": "umxj3emrnfch09",
       "s": "L"
      },
      "height": 120,
@@ -25923,7 +26923,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emm0s0rep",
+     "_rowA": "umxj3ems8cr1cn",
      "_sm": {
       "g": "",
       "n": 1,
@@ -25932,7 +26932,7 @@
      "_tileSrc": "sp_lava_flows",
      "_top": true,
      "_zone": {
-      "k": "umxj3emm0s0rep",
+      "k": "umxj3ems8cr1cn",
       "s": "R"
      },
      "height": 120,
@@ -26000,7 +27000,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emjh8ehw8",
+     "_uid": "umxj3emppts6ju",
      "height": 121,
      "name": "",
      "obg": true,
@@ -26060,7 +27060,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emo5ahziu",
+     "_uid": "umxj3emudr4prl",
      "height": 121,
      "name": "",
      "obg": false,
@@ -26123,7 +27123,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emoqoxm7a",
+     "_uid": "umxj3emuyon2fb",
      "height": 121,
      "name": "",
      "obg": false,
@@ -26191,7 +27191,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emhxqy281",
+     "_uid": "umxj3emo5cbq63",
      "height": 121,
      "name": "",
      "obg": false,
@@ -26237,7 +27237,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emmln6r3p",
+     "_rowA": "umxj3emstqatb9",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26246,7 +27246,7 @@
      "_tileSrc": "sp_lava_flows",
      "_top": true,
      "_zone": {
-      "k": "umxj3emmln6r3p",
+      "k": "umxj3emstqatb9",
       "s": "L"
      },
      "height": 120,
@@ -26300,7 +27300,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emn6ts6ju",
+     "_rowA": "umxj3emteiu12o",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26309,7 +27309,7 @@
      "_tileSrc": "sp_lava_flows",
      "_top": true,
      "_zone": {
-      "k": "umxj3emn6ts6ju",
+      "k": "umxj3emteiu12o",
       "s": "R"
      },
      "height": 120,
@@ -26375,7 +27375,7 @@
      },
      "_sw": 344,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emibl82g2",
+     "_uid": "umxj3emojfvypn",
      "height": 121,
      "name": "",
      "obg": false,
@@ -26490,7 +27490,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emj35apin",
+     "_uid": "umxj3empbn6r3p",
      "height": 121,
      "name": "",
      "obg": false,
@@ -26693,7 +27693,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emjo3ptk",
+      "g": "pbmxj3empwahzi",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -26754,7 +27754,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emk9cbq6",
+      "g": "pbmxj3emqhoxm7",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -26824,7 +27824,7 @@
      },
      "_sw": 164,
      "_tileSrc": "sp_lava_flows",
-     "_uid": "umxj3emip9zmpk",
+     "_uid": "umxj3emoxs0rep",
      "height": 121,
      "name": "",
      "obg": false,
@@ -26872,7 +27872,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enpvr8xig",
+     "_rowA": "umxj3enw38nuwa",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26881,7 +27881,7 @@
      "_tileSrc": "sp_mars_wonders",
      "_top": true,
      "_zone": {
-      "k": "umxj3enpvr8xig",
+      "k": "umxj3enw38nuwa",
       "s": "L"
      },
      "height": 120,
@@ -26937,7 +27937,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enqgg18m3",
+     "_rowA": "umxj3enwo5lviv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -26946,7 +27946,7 @@
      "_tileSrc": "sp_mars_wonders",
      "_top": true,
      "_zone": {
-      "k": "umxj3enqgg18m3",
+      "k": "umxj3enwo5lviv",
       "s": "R"
      },
      "height": 120,
@@ -27243,7 +28243,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enr1s7e7j",
+     "_rowA": "umxj3enx9f92tj",
      "_sm": {
       "g": "",
       "n": 1,
@@ -27252,7 +28252,7 @@
      "_tileSrc": "sp_mars_wonders",
      "_top": true,
      "_zone": {
-      "k": "umxj3enr1s7e7j",
+      "k": "umxj3enx9f92tj",
       "s": "L"
      },
      "height": 120,
@@ -27306,7 +28306,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enrm8ko4i",
+     "_rowA": "umxj3enxu501ay",
      "_sm": {
       "g": "",
       "n": 1,
@@ -27315,7 +28315,7 @@
      "_tileSrc": "sp_mars_wonders",
      "_top": true,
      "_zone": {
-      "k": "umxj3enrm8ko4i",
+      "k": "umxj3enxu501ay",
       "s": "R"
      },
      "height": 120,
@@ -27695,7 +28695,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3eno4w2gd",
+      "g": "pbmxj3enuchzke",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -27756,7 +28756,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enoprfgf",
+      "g": "pbmxj3enuxlfxc",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -27872,7 +28872,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emdup7qw4",
+     "_rowA": "umxj3emk2qy281",
      "_sm": {
       "g": "",
       "n": 1,
@@ -27881,7 +28881,7 @@
      "_tileSrc": "sp_mining_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3emdup7qw4",
+      "k": "umxj3emk2qy281",
       "s": "L"
      },
      "height": 120,
@@ -27937,7 +28937,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emefa2ly0",
+     "_rowA": "umxj3emknl82g2",
      "_sm": {
       "g": "",
       "n": 1,
@@ -27946,7 +28946,7 @@
      "_tileSrc": "sp_mining_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3emefa2ly0",
+      "k": "umxj3emknl82g2",
       "s": "R"
      },
      "height": 120,
@@ -28014,7 +29014,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3embwo2h9w",
+     "_uid": "umxj3emi4vr9ku",
      "height": 121,
      "name": "",
      "obg": true,
@@ -28074,7 +29074,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3emgkjzf8l",
+     "_uid": "umxj3emms8ehw8",
      "height": 121,
      "name": "",
      "obg": false,
@@ -28137,7 +29137,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3emh5nlbqb",
+     "_uid": "umxj3emnd3ptkc",
      "height": 121,
      "name": "",
      "obg": false,
@@ -28205,7 +29205,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3emaca624t",
+     "_uid": "umxj3emgkd0cdz",
      "height": 121,
      "name": "",
      "obg": false,
@@ -28251,7 +29251,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emf0wyhsj",
+     "_rowA": "umxj3eml89zmpk",
      "_sm": {
       "g": "",
       "n": 1,
@@ -28260,7 +29260,7 @@
      "_tileSrc": "sp_mining_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3emf0wyhsj",
+      "k": "umxj3eml89zmpk",
       "s": "L"
      },
      "height": 120,
@@ -28314,7 +29314,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emflvr9ku",
+     "_rowA": "umxj3emlt5apin",
      "_sm": {
       "g": "",
       "n": 1,
@@ -28323,7 +29323,7 @@
      "_tileSrc": "sp_mining_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3emflvr9ku",
+      "k": "umxj3emlt5apin",
       "s": "R"
      },
      "height": 120,
@@ -28389,7 +29389,7 @@
      },
      "_sw": 344,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3emaqk6i0s",
+     "_uid": "umxj3emgyp7qw4",
      "height": 121,
      "name": "",
      "obg": false,
@@ -28504,7 +29504,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3embiz3cpa",
+     "_uid": "umxj3emhqwyhsj",
      "height": 121,
      "name": "",
      "obg": false,
@@ -28707,7 +29707,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emc3ljt4",
+      "g": "pbmxj3emibjzf8",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -28768,7 +29768,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emcod0cd",
+      "g": "pbmxj3emiwnlbq",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -28838,7 +29838,7 @@
      },
      "_sw": 164,
      "_tileSrc": "sp_mining_area",
-     "_uid": "umxj3emb4fhf9j",
+     "_uid": "umxj3emhca2ly0",
      "height": 121,
      "name": "",
      "obg": false,
@@ -28886,7 +29886,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en6tkkqm2",
+     "_rowA": "umxj3end1rm4tv",
      "_sm": {
       "g": "",
       "n": 1,
@@ -28895,7 +29895,7 @@
      "_tileSrc": "sp_mohole_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3en6tkkqm2",
+      "k": "umxj3end1rm4tv",
       "s": "L"
      },
      "height": 120,
@@ -28951,7 +29951,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en7exfu3q",
+     "_rowA": "umxj3endm4a1vt",
      "_sm": {
       "g": "",
       "n": 1,
@@ -28960,7 +29960,7 @@
      "_tileSrc": "sp_mohole_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3en7exfu3q",
+      "k": "umxj3endm4a1vt",
       "s": "R"
      },
      "height": 120,
@@ -29028,7 +30028,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3en4vlsbps",
+     "_uid": "umxj3enb35iy46",
      "height": 121,
      "name": "",
      "obg": true,
@@ -29088,7 +30088,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3en9jte43p",
+     "_uid": "umxj3enfrvasqe",
      "height": 121,
      "name": "",
      "obg": false,
@@ -29151,7 +30151,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3ena4yu6gk",
+     "_uid": "umxj3engcvg8yu",
      "height": 121,
      "name": "",
      "obg": false,
@@ -29219,7 +30219,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3en3b86w6z",
+     "_uid": "umxj3en9jhzmli",
      "height": 121,
      "name": "",
      "obg": false,
@@ -29265,7 +30265,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en7z57r46",
+     "_rowA": "umxj3ene7825b3",
      "_sm": {
       "g": "",
       "n": 1,
@@ -29274,7 +30274,7 @@
      "_tileSrc": "sp_mohole_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3en7z57r46",
+      "k": "umxj3ene7825b3",
       "s": "L"
      },
      "height": 120,
@@ -29328,7 +30328,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3en8k5iy46",
+     "_rowA": "umxj3enessacnm",
      "_sm": {
       "g": "",
       "n": 1,
@@ -29337,7 +30337,7 @@
      "_tileSrc": "sp_mohole_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3en8k5iy46",
+      "k": "umxj3enessacnm",
       "s": "R"
      },
      "height": 120,
@@ -29403,7 +30403,7 @@
      },
      "_sw": 344,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3en3pdwzdb",
+     "_uid": "umxj3en9xkkqm2",
      "height": 121,
      "name": "",
      "obg": false,
@@ -29518,7 +30518,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3en4ho548m",
+     "_uid": "umxj3enap57r46",
      "height": 121,
      "name": "",
      "obg": false,
@@ -29721,7 +30721,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3en5249s5",
+      "g": "pbmxj3enbate43",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -29782,7 +30782,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3en5nhzml",
+      "g": "pbmxj3enbvyu6g",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -29852,7 +30852,7 @@
      },
      "_sw": 164,
      "_tileSrc": "sp_mohole_area",
-     "_uid": "umxj3en43z249w",
+     "_uid": "umxj3enabxfu3q",
      "height": 121,
      "name": "",
      "obg": false,
@@ -29900,7 +30900,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emt0sweih",
+     "_rowA": "umxj3emz8ilalx",
      "_sm": {
       "g": "",
       "n": 1,
@@ -29909,7 +30909,7 @@
      "_tileSrc": "sp_natural_preserve",
      "_top": true,
      "_zone": {
-      "k": "umxj3emt0sweih",
+      "k": "umxj3emz8ilalx",
       "s": "L"
      },
      "height": 120,
@@ -29965,7 +30965,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emtlykupz",
+     "_rowA": "umxj3emztp44io",
      "_sm": {
       "g": "",
       "n": 1,
@@ -29974,7 +30974,7 @@
      "_tileSrc": "sp_natural_preserve",
      "_top": true,
      "_zone": {
-      "k": "umxj3emtlykupz",
+      "k": "umxj3emztp44io",
       "s": "R"
      },
      "height": 120,
@@ -30042,7 +31042,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3emr2r4prl",
+     "_uid": "umxj3emxavppkb",
      "height": 121,
      "name": "",
      "obg": true,
@@ -30102,7 +31102,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3emvq5tvub",
+     "_uid": "umxj3en1y1vztc",
      "height": 121,
      "name": "",
      "obg": false,
@@ -30165,7 +31165,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3emwbl6ey2",
+     "_uid": "umxj3en2jtt6kf",
      "height": 121,
      "name": "",
      "obg": false,
@@ -30233,7 +31233,7 @@
      },
      "_sw": 105,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3empifch09",
+     "_uid": "umxj3emvq9u808",
      "height": 121,
      "name": "",
      "obg": false,
@@ -30279,7 +31279,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emu6smw3n",
+     "_rowA": "umxj3en0e0b06c",
      "_sm": {
       "g": "",
       "n": 1,
@@ -30288,7 +31288,7 @@
      "_tileSrc": "sp_natural_preserve",
      "_top": true,
      "_zone": {
-      "k": "umxj3emu6smw3n",
+      "k": "umxj3en0e0b06c",
       "s": "L"
      },
      "height": 120,
@@ -30342,7 +31342,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3emurvppkb",
+     "_rowA": "umxj3en0zfqvoq",
      "_sm": {
       "g": "",
       "n": 1,
@@ -30351,7 +31351,7 @@
      "_tileSrc": "sp_natural_preserve",
      "_top": true,
      "_zone": {
-      "k": "umxj3emurvppkb",
+      "k": "umxj3en0zfqvoq",
       "s": "R"
      },
      "height": 120,
@@ -30417,7 +31417,7 @@
      },
      "_sw": 344,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3empwcr1cn",
+     "_uid": "umxj3emw4sweih",
      "height": 121,
      "name": "",
      "obg": false,
@@ -30532,7 +31532,7 @@
      },
      "_sw": 149,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3emqoiu12o",
+     "_uid": "umxj3emwwsmw3n",
      "height": 121,
      "name": "",
      "obg": false,
@@ -30735,7 +31735,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emr9on2f",
+      "g": "pbmxj3emxh5tvu",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -30796,7 +31796,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3emru9u80",
+      "g": "pbmxj3emy2l6ey",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -30866,7 +31866,7 @@
      },
      "_sw": 164,
      "_tileSrc": "sp_natural_preserve",
-     "_uid": "umxj3emqaqatb9",
+     "_uid": "umxj3emwiykupz",
      "height": 121,
      "name": "",
      "obg": false,
@@ -34956,7 +35956,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3endf825b3",
+     "_rowA": "umxj3enjnogvvz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -34965,7 +35965,7 @@
      "_tileSrc": "sp_restricted_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3endf825b3",
+      "k": "umxj3enjnogvvz",
       "s": "L"
      },
      "height": 120,
@@ -35021,7 +36021,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3ene0sacnm",
+     "_rowA": "umxj3enk8xhx2g",
      "_sm": {
       "g": "",
       "n": 1,
@@ -35030,7 +36030,7 @@
      "_tileSrc": "sp_restricted_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3ene0sacnm",
+      "k": "umxj3enk8xhx2g",
       "s": "R"
      },
      "height": 120,
@@ -35327,7 +36327,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enelvasqe",
+     "_rowA": "umxj3enktmdppb",
      "_sm": {
       "g": "",
       "n": 1,
@@ -35336,7 +36336,7 @@
      "_tileSrc": "sp_restricted_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3enelvasqe",
+      "k": "umxj3enktmdppb",
       "s": "L"
      },
      "height": 120,
@@ -35390,7 +36390,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3enf6vg8yu",
+     "_rowA": "umxj3enlekqlob",
      "_sm": {
       "g": "",
       "n": 1,
@@ -35399,7 +36399,7 @@
      "_tileSrc": "sp_restricted_area",
      "_top": true,
      "_zone": {
-      "k": "umxj3enf6vg8yu",
+      "k": "umxj3enlekqlob",
       "s": "R"
      },
      "height": 120,
@@ -35779,7 +36779,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enborm4t",
+      "g": "pbmxj3enhwuvax",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -35840,7 +36840,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3enc94a1v",
+      "g": "pbmxj3enih3ag5",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -35956,7 +36956,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em6n2i52j",
+     "_rowA": "umxj3emcvfhf9j",
      "_sm": {
       "g": "",
       "n": 1,
@@ -35965,7 +36965,7 @@
      "_tileSrc": "sp_solar_farm",
      "_top": true,
      "_zone": {
-      "k": "umxj3em6n2i52j",
+      "k": "umxj3emcvfhf9j",
       "s": "L"
      },
      "height": 120,
@@ -36021,7 +37021,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em78524dj",
+     "_rowA": "umxj3emdgz3cpa",
      "_sm": {
       "g": "",
       "n": 1,
@@ -36030,7 +37030,7 @@
      "_tileSrc": "sp_solar_farm",
      "_top": true,
      "_zone": {
-      "k": "umxj3em78524dj",
+      "k": "umxj3emdgz3cpa",
       "s": "R"
      },
      "height": 120,
@@ -36327,7 +37327,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em7t3vvhr",
+     "_rowA": "umxj3eme1o2h9w",
      "_sm": {
       "g": "",
       "n": 1,
@@ -36336,7 +37336,7 @@
      "_tileSrc": "sp_solar_farm",
      "_top": true,
      "_zone": {
-      "k": "umxj3em7t3vvhr",
+      "k": "umxj3eme1o2h9w",
       "s": "L"
      },
      "height": 120,
@@ -36390,7 +37390,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3em8e98aqf",
+     "_rowA": "umxj3ememljt4v",
      "_sm": {
       "g": "",
       "n": 1,
@@ -36399,7 +37399,7 @@
      "_tileSrc": "sp_solar_farm",
      "_top": true,
      "_zone": {
-      "k": "umxj3em8e98aqf",
+      "k": "umxj3ememljt4v",
       "s": "R"
      },
      "height": 120,
@@ -36779,7 +37779,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3em4weo4r",
+      "g": "pbmxj3emb4a624",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -36840,7 +37840,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3em5hl83j",
+      "g": "pbmxj3embpk6i0",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -37956,7 +38956,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el8tz9z4f",
+     "_rowA": "umxj3elf11sei1",
      "_sm": {
       "g": "",
       "n": 1,
@@ -37965,7 +38965,7 @@
      "_tileSrc": "special_antenna",
      "_top": true,
      "_zone": {
-      "k": "umxj3el8tz9z4f",
+      "k": "umxj3elf11sei1",
       "s": "L"
      },
      "height": 120,
@@ -38021,7 +39021,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el9eph2n8",
+     "_rowA": "umxj3elfmc7ogz",
      "_sm": {
       "g": "",
       "n": 1,
@@ -38030,7 +39030,7 @@
      "_tileSrc": "special_antenna",
      "_top": true,
      "_zone": {
-      "k": "umxj3el9eph2n8",
+      "k": "umxj3elfmc7ogz",
       "s": "R"
      },
      "height": 120,
@@ -38327,7 +39327,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3el9ztdnmq",
+     "_rowA": "umxj3elg7gjix0",
      "_sm": {
       "g": "",
       "n": 1,
@@ -38336,7 +39336,7 @@
      "_tileSrc": "special_antenna",
      "_top": true,
      "_zone": {
-      "k": "umxj3el9ztdnmq",
+      "k": "umxj3elg7gjix0",
       "s": "L"
      },
      "height": 120,
@@ -38390,7 +39390,7 @@
      "_bodyHeight": 142,
      "_bodyWidth": 142,
      "_hidePresetMenu": true,
-     "_rowA": "umxj3elakb47sk",
+     "_rowA": "umxj3elgsrl6no",
      "_sm": {
       "g": "",
       "n": 1,
@@ -38399,7 +39399,7 @@
      "_tileSrc": "special_antenna",
      "_top": true,
      "_zone": {
-      "k": "umxj3elakb47sk",
+      "k": "umxj3elgsrl6no",
       "s": "R"
      },
      "height": 120,
@@ -38779,7 +39779,7 @@
      "_rx": 57,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3el72i2v4",
+      "g": "pbmxj3eldakazk",
       "n": 1,
       "neg": false,
       "ov": true,
@@ -38840,7 +39840,7 @@
      "_rx": 101,
      "_ry": 15,
      "_sm": {
-      "g": "pbmxj3el7nya3z",
+      "g": "pbmxj3eldvoobr",
       "n": 1,
       "neg": false,
       "ov": true,

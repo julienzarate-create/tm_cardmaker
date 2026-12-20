@@ -157,6 +157,11 @@ function bigTierLabel(rate) {
   var k = ['b30', 'b20', 'b10'].filter(function (t) { return BIG[t] && BIG[t][0] === rate; })[0];
   return k ? String(BIG[k][1]).replace(/^coût /, 'coût imprimé ') : '';
 }
+// Point 188 (habillage 13) : la ligne « Grosse carte » des Réductions porte le nom de sa tranche (« Carte à 10-19 M€ »).
+function bigTierName(rate) {
+  var k = ['b30', 'b20', 'b10'].filter(function (t) { return BIG[t] && BIG[t][0] === rate; })[0];
+  return { b10: 'Carte à 10-19 M€', b20: 'Carte à 20-29 M€', b30: 'Carte à 30 M€ et plus' }[k] || 'Carte chère';
+}
 function bigDiscount(cost) { return cost < 10 ? 0 : cost < 20 ? BIG.b10[0] : cost < 30 ? BIG.b20[0] : BIG.b30[0]; }
 // Point 92 : fourchette des corporations officielles (étude du 14 décembre 2026 : 10 % à 90 % = 57 à 74, médiane 68).
 var CORP_MIN = 57, CORP_MAX = 74;
@@ -291,6 +296,10 @@ var st = { abort: null, result: null, calc: null, preview: null, uses: null, cou
 // la dernière analyse reste gardée (rouvrir la fenêtre ne repaie pas), et on signale quand la carte a changé depuis.
 function cardSig() { try { return hasCardInProgress() ? currentCardText() : ''; } catch (e) { return ''; } }
 // La carte a-t-elle changé depuis l'analyse ? (texte de Claude périmé, y compris après « Appliquer »)
+// Point 182 (habillage 13) : un avis est rattaché à SA carte (fiche de « Mes cartes ») : sur une autre carte, on ne le revoit
+// pas (un seul bouton « Avis Claude », qui lance un avis sur la carte affichée). En revenant sur la carte, il se rouvre.
+function carteId() { try { return window.TMCartes && TMCartes.courante ? (TMCartes.courante() || '') : ''; } catch (e) { return ''; } }
+function autreCarte() { return !!(st.result && st.fromCurrent && (st.carte || '') !== carteId()); }
 function isStale() { return !!(st.result && st.fromCurrent && st.sig !== null && cardSig() !== st.sig); }
 // … et changé par l'utilisateur (pas par nos boutons « Appliquer ») : on grise alors « Appliquer ».
 function changedByUser() { return !!(st.result && st.fromCurrent && st.sigOk !== null && cardSig() !== st.sigOk); }
@@ -333,7 +342,7 @@ function openFromButton(b) {
     if (!st.busy) { try { $('eq-file').click(); } catch (e) { console.warn('[TM]', e); } }
     return;
   }
-  if (st.busy || (st.result && st.fromCurrent && !isStale())) { openBalance(); return; }
+  if (st.busy || (st.result && st.fromCurrent && !isStale() && !autreCarte())) { openBalance(); return; }
   openBalance({ choix: true }); analyzeCurrentCard();
 }
 function openBalance(opt) {
@@ -1049,7 +1058,7 @@ function panelHtml(r, c, opt) {
   var reds = [];
   if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.fixed ? null : c.req.rate, c.redReq, c.req.detail]);
   // Session 6, point 197 : petite ligne grise avec la fourchette de coût du palier appliqué.
-  if (c.redBig >= 0.5) reds.push(['Grosse carte', c.big, c.redBig, bigTierLabel(c.big)]);
+  if (c.redBig >= 0.5) reds.push([bigTierName(c.big), c.big, c.redBig, bigTierLabel(c.big)]);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
     reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + (x[1] === null ? 'fixe → ' : Math.round(x[1] * 100) + ' % → ') + '−' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });
@@ -1299,7 +1308,7 @@ function analyzeCurrentCard() {
   // Si le navigateur interdit de lire le dessin (site ouvert en fichier local), on envoie seulement la liste des calques.
   try { src.b64 = currentCardB64(); } catch (e) { src.b64 = null; }
   try { st.preview = snapshotCurrent(); } catch (e) { st.preview = null; }
-  st.fromCurrent = true;
+  st.fromCurrent = true; st.carte = carteId();
   analyze(src);
 }
 // Point 166 : bouton de l'onglet ⚖️. Sans clé API, on ouvre la fenêtre pour la saisir.
@@ -1313,7 +1322,7 @@ function startBackground() {
   analyzeCurrentCard();
 }
 function cancelAnalysis() { if (st.abort) st.abort.abort(); }
-function bgState() { return { busy: st.busy, has: !!st.result && st.fromCurrent, stale: isStale(), error: st.error || null, when: st.when, vu: !!st.vu }; }
+function bgState() { var autre = autreCarte(); return { busy: st.busy, has: !!st.result && st.fromCurrent && !autre, stale: !autre && isStale(), error: autre ? null : st.error || null, when: st.when, vu: !!st.vu }; }
 
 // ---------- Câblage ----------
 function init() {

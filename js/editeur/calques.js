@@ -191,10 +191,15 @@ function showStart(vue) {
   var back = document.getElementById("start-back");
   if (back) back.disabled = !(typeof aLayers !== "undefined" && Object.keys(aLayers).length > 1);
   document.getElementById("start-screen").style.display = "flex";
+  ecranMemo("accueil");
   if (window.TMAccueilAnime) TMAccueilAnime.vue(vue === "types" ? "types" : "menu");
   var ie = document.getElementById("imp-ecarts"); if (ie) ie.remove();   // écarts de texte de la carte importée précédente
 }
-function hideStart() { document.getElementById("start-screen").style.display = "none"; if (window.TMZoomAuto) TMZoomAuto.plusTard(); }   // point 95 : zoom « Auto »
+// Point 186 (habillage 13) : F5 dans l'éditeur garde l'éditeur (la même carte), sans repasser par l'accueil. L'écran
+// affiché est retenu pour cet onglet seulement (sessionStorage : une nouvelle ouverture du site part toujours de l'accueil).
+function ecranMemo(v) { try { sessionStorage.setItem("tm_ecran", v); } catch (e) { console.warn("[TM]", e); } }
+function ecranAvantF5() { try { return sessionStorage.getItem("tm_ecran") || ""; } catch (e) { return ""; } }
+function hideStart() { ecranMemo("editeur"); document.getElementById("start-screen").style.display = "none"; if (window.TMZoomAuto) TMZoomAuto.plusTard(); }   // point 95 : zoom « Auto »
 
 function startTemplate(name) {
   hideStart();
@@ -369,6 +374,9 @@ function createLockIcon(layer) {
     this.innerText = aLayers[divId].locked ? "🔒" : "🔓";
     this.title = aLayers[divId].locked ? t("lock_unlock") : t("lock_lock");
     saveToHistory();
+    // Point 184 (habillage 13) : le cadenas ne redessine pas la carte, donc la sauvegarde automatique (celle que « Mes cartes »
+    // garde au changement de carte) n'était pas refaite : le verrou se perdait. On la refait tout de suite.
+    if (typeof autoSaveImmediately === "function") autoSaveImmediately();
   };
   return lk;
 }

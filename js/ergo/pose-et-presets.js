@@ -493,7 +493,6 @@ E.onSelect = function (id, layer) {
   var old = $("ergo-auto-btns"); if (old) old.remove();
   if (layer && layer.type === "production") { prodPanel(id, layer); return; }
   if (layer && E.hzPanelButtons && E.hzPanelButtons(id, layer)) return;   // lot B : cadre EFFET / ACTION
-  if (layer && E.hzAlphaSlider && E.hzAlphaSlider(id, layer)) return;     // lot B : opacité d'une image (fond à 10 %)
   if (!layer || layer.type !== "text") return;
   // Point 118 : Préludes et corporations : la « Tolérance d'évitement » existe aussi pour leurs textes.
   var hzCard = !vertical() && !!hzFam();
@@ -735,12 +734,19 @@ E.writeAllTexts = function () {
     });
     if (made) E.layoutTopRows();
   }
-  E.refreshTexts();
-  r = roles();
+  // Point 181 (habillage 13) : un texte déjà là mais qui n'est plus celui de la carte (texte repris d'une carte importée,
+  // écrit à la main…) est REMPLACÉ d'office par le texte de la carte en cours (Ctrl+Z pour revenir) ; « déjà sur la carte »
+  // seulement si le texte est identique.
+  function textesAuto() { var rr = roles(), out = []; if (rr.description && L(rr.description)) out.push(L(rr.description).data); effectTexts().forEach(function (x) { out.push(x.data); }); return JSON.stringify(out); }
   // Audit E11 : une description restée au texte d'exemple compte comme vide : elle est écrite.
   var exemples = [].concat(knownTexts("description"), typeof DESC_PLACEHOLDERS !== "undefined" ? DESC_PLACEHOLDERS : []);
-  if (!made && r.description && exemples.indexOf(String(r.description.data || "").trim()) >= 0) made++;
-  if (made && r.description) E.autoDescription(r.description, true);
+  r = roles();
+  if (!made && r.description && exemples.indexOf(String(L(r.description).data || "").trim()) >= 0) made++;
+  var avant = textesAuto();
+  E.refreshTexts(true);
+  var remplace = !made && textesAuto() !== avant;
+  r = roles();
+  if ((made || remplace) && r.description) E.autoDescription(r.description, true);
   deselectAll(); drawProject(); saveToHistory();
   // Les textes que le site ne peut pas écrire seul (titre, ambiance) encore à leur texte d'exemple sont signalés.
   var reste = [], ct = E.cardTexts ? E.cardTexts() : {};
@@ -748,7 +754,7 @@ E.writeAllTexts = function () {
   var amb = knownTexts("flavor");
   if (Object.keys(aLayers).some(function (k) { var l = aLayers[k]; return l && l.type === "text" && amb.indexOf(String(l.data || "").trim()) >= 0; })) reste.push("le texte d’ambiance");
   var fin = reste.length ? " Encore à écrire toi-même : " + reste.join(" et ") + " (onglet ✍️ Écriture pour des idées)." : "";
-  toast((made ? (made > 1 ? made + " textes ajoutés et écrits." : "Texte ajouté et écrit.") : reste.length ? "Les textes automatiques sont écrits." : "Tous les textes sont déjà sur la carte.") + fin);
+  toast((made ? (made > 1 ? made + " textes ajoutés et écrits." : "Texte ajouté et écrit.") : remplace ? "Textes réécrits d’après la carte en cours (Ctrl+Z pour revenir)." : reste.length ? "Les textes automatiques sont écrits." : "Tous les textes sont déjà sur la carte.") + fin);
 };
 
 // ---------- Presets de cartes sur l'accueil (point 1) ----------

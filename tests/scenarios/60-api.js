@@ -253,8 +253,9 @@ module.exports = [
     const cadenasTitres = await page.evaluate(() => document.querySelectorAll('[data-lk^="t"]').length);
     await page.click('#as-gen-f'); await page.waitForFunction(() => /^Fait/.test((document.getElementById('as-wst') || {}).textContent || ''), null, { timeout: 8000 });
     await page.click('[data-ap="f1"]'); await page.waitForTimeout(120);
-    await page.click('#as-check'); await page.waitForFunction(() => /Le titre ne parle pas/.test(document.getElementById('as-wri').innerText), null, { timeout: 8000 });
-    return { requetes, apresTitres, cadenasTitres, fin: await texte(page, '#as-wri'), textes: await page.evaluate(() => T.textes()), memoire: await memoire(page, ['tm_assist_writing', 'tm_assist_hist', 'tm_import_stats']) };
+    // Point 183 (habillage 13) : plus de bouton « Cohérence ».
+    const boutonCoherence = await page.evaluate(() => !!document.getElementById('as-check'));
+    return { requetes, apresTitres, cadenasTitres, boutonCoherence, fin: await texte(page, '#as-wri'), textes: await page.evaluate(() => T.textes()), memoire: await memoire(page, ['tm_assist_writing', 'tm_assist_hist', 'tm_import_stats']) };
   } },
   { nom: 'ecriture-illustrations-openai', image: true, noeud: async (page) => {
     // Petite image PNG rouge 4×3 renvoyée par la fausse API OpenAI.
@@ -431,6 +432,25 @@ module.exports = [
   // Point 141 (14 décembre) : « Avis ChatGPT » (joueur pro à la table). Point 162 : avis indépendant (il ne reçoit plus
   // l'avis de Claude). Point 163 : section « Iconographie », « Poser sur la carte ». Point 309 : plus de dessin, ChatGPT
   // renvoie une recette (éléments du site) ; le site assemble l'aperçu et pose les vrais éléments sur la carte.
+  // Point 182 (habillage 13) : l'avis est rattaché à sa carte : sur la carte B on ne revoit pas l'avis de la carte A
+  // (deux boutons seulement : « Avis Claude » et « Avis ChatGPT ») ; revenu sur A, l'avis s'y rouvre.
+  { nom: 'habillage13-avis-lie-a-la-carte', noeud: async (page) => {
+    await fausseApi(page, [claude(BILAN)]);
+    await page.evaluate(async () => { localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai'); await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Carte A'); T.deselectionner(); drawProject(); saveToHistory(); TMAssist.setTab('bal'); });
+    await page.waitForTimeout(900);
+    await page.click('#as-deep'); await page.waitForSelector('#as-deep-see', { timeout: 8000 });
+    await page.evaluate(() => document.getElementById('eq-overlay').classList.add('hidden'));
+    const boutonsDe = () => page.evaluate(() => { TMAssist.tick(); return Array.from(document.querySelectorAll('#as-bal .as-avis-duo button')).map(b => b.id); });
+    const surA = await boutonsDe();
+    const a = await page.evaluate(async () => { await TMCartes.enregistrer(true); return TMCartes.courante(); });
+    await page.evaluate(async () => { await T.demarrer('red_normal'); TMErgo.applyTitle('Carte B'); T.deselectionner(); drawProject(); saveToHistory(); TMAssist.setTab('bal'); });
+    await page.waitForTimeout(900);
+    const surB = await boutonsDe();
+    await page.evaluate(async idA => { await TMCartes.ouvrirCarte(idA); TMAssist.setTab('bal'); }, a);
+    await page.waitForTimeout(900);
+    const retourSurA = await boutonsDe();
+    return { surA, surB, retourSurA };
+  } },
   { nom: 'avis-chatgpt', noeud: async (page) => {
     // Point 157 : mêmes sections que l'« Avis Claude ».
     // Points 166 à 168 : avis synthétique en 4 sections (✔ / ✘, 3 puces, solution, Détails repliés).
@@ -463,7 +483,7 @@ module.exports = [
     const posee = await page.evaluate((n) => T.ids().slice(n).map(id => [aLayers[id].type, Catalogue.cle(blockList[aLayers[id].iNum]), groupSelection.indexOf(id) >= 0]), avant);
     const apresPose = await texte(page, '#gpt-body .ic-sec');
     await page.click('#gpt-overlay .fen-x'); await page.waitForTimeout(900);
-    const boutons = await texte(page, '#as-bal .as-deep-row');
+    const boutons = await texte(page, '#as-bal .as-avis-duo');
     return { requetes: requetes.slice(1).map(r => [r.adresse, r.corps && r.corps.response_format ? r.corps.response_format.json_schema.name : '', r.corps && r.corps.messages ? r.corps.messages[1].content : '']), pret, fenetre, apresDessin, posee, apresPose, boutons };
   } },
   // Points 84, 86, 87, 89 et 93 (14 décembre) : Créateur de logo (fond transparent demandé à OpenAI, détourage de secours,
