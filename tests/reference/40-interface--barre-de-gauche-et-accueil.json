@@ -796,14 +796,14 @@
    [
     "tiles",
     "a#image:tiles/special.sb-icon",
-    "Spéciale +25",
+    "Spéciale +26",
     "",
     ""
    ],
    [
     "tiles",
     "span#sbsub-special_tiles.sb-sub-btn",
-    "+25",
+    "+26",
     "Tuiles spéciales",
     ""
    ],
@@ -860,6 +860,13 @@
     "sbfolder-special_tiles",
     "a#image:tiles/sp_nuclear_zone.sb-icon",
     "Zone nucléaire",
+    "",
+    ""
+   ],
+   [
+    "sbfolder-special_tiles",
+    "a#image:tiles/sp_bramble.sb-icon",
+    "Ronce",
     "",
     ""
    ],
@@ -2136,7 +2143,7 @@
    "Forêt",
    "Océan",
    "Spéciale",
-   "+25",
+   "+26",
    "Cité ou spéciale",
    "Tuile ?",
    "Paramètres globaux",

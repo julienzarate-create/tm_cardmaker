@@ -157,6 +157,9 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_ocean_sanctuary", adj:"animal", fr:"Sanctuaire océanique", ia:"tuile spéciale bleue : queue de baleine sur des vagues (Sanctuaire océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Rouges
   {putUnder:"tiles", src:"sp_nuclear_zone", adj:"megacredit:-2", fr:"Zone nucléaire", ia:"tuile spéciale rouge : symbole radioactif (Zone nucléaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Point 190 (habillage 13) : Ronce (Overgrowth, Arès), tuile rouge, malus d’adjacence -2 M€ comme la Zone nucléaire.
+  // Clé tiles/sp_bramble, jamais renommée.
+  {putUnder:"tiles", src:"sp_bramble", adj:"megacredit:-2", fr:"Ronce", ia:"tuile spéciale rouge : couronne d’épines / ronces noires en cercle (Ronce, Overgrowth)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_erosion", fr:"Érosion", ia:"tuile danger rouge : falaise qui s’effrite (Érosion)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_dust_storm", fr:"Tempête", ia:"tuile danger rouge : nuage et tourbillons de vent (Tempête de poussière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_deimos_down", adj:"asteroid+steel", fr:"Destruction de Deimos", ia:"tuile spéciale brune : disque sombre avec 8 rayons clairs (Destruction de Deimos)", otherbg:"tiles_otherbg", folder:"special_tiles"},

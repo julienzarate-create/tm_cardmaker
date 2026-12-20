@@ -182,7 +182,7 @@ function majModes(id) {
 // inchangés.
 function majPanneauImage(l) {
   var img = !!l && (l.type === "userFile" || l.type === "webFile" || l.type === "embedded");
-  ["lar", "inputheight", "inputwidth", "inputlockedHeight"].forEach(function (k) { var e = document.getElementById(k), r = e && e.closest(".pr"); if (r) r.classList.toggle("cache-img", img); });
+  ["lar", "inputheight", "inputwidth", "inputlockedHeight", "inputalpha"].forEach(function (k) { var e = document.getElementById(k), r = e && e.closest(".pr"); if (r) r.classList.toggle("cache-img", img); });
   var clip = document.getElementById("clipimages"); if (clip) clip.classList.toggle("cache-img", img);
   var y = document.getElementById("inputy"), ry = y && y.closest(".pr"), row = document.getElementById("img-ajuster-row");
   if (!row && ry) {

@@ -727,35 +727,8 @@ E.hzPanelButtons = function (id, layer) {
   domParams.insertBefore(div, domParams.firstChild);
   return true;
 };
-// Image sélectionnée : curseur d'opacité (le fond d’une corporation arrive à 30 %).
-E.hzAlphaSlider = function (id, layer) {
-  if (!isImage(layer)) return false;
-  var div = document.createElement("div");
-  div.id = "ergo-auto-btns";
-  div.style.cssText = "display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border);font:12px Roboto,sans-serif;color:var(--text,#ddd);";
-  // Point 85 : libellé, curseur et valeur sur une seule ligne (le libellé ne se replie plus lettre par lettre).
-  var lab = document.createElement("span"); lab.textContent = "Opacité"; lab.style.cssText = "flex:0 0 auto;white-space:nowrap;";
-  var rg = document.createElement("input"); rg.type = "range"; rg.min = "0"; rg.max = "100"; rg.step = "1"; rg.id = "hz-alpha"; rg.style.cssText = "flex:1 1 60px;min-width:60px;";
-  rg.draggable = false;
-  var a0 = layer.alpha === undefined ? 100 : Number(layer.alpha); rg.value = String(a0);
-  var val = document.createElement("b"); val.textContent = a0 + " %"; val.style.cssText = "flex:0 0 auto;white-space:nowrap;min-width:42px;text-align:right;";
-  rg.oninput = function (ev) {
-    ev.stopPropagation(); layer.alpha = Number(rg.value); val.textContent = rg.value + " %";
-    var inp = $("inputalpha"); if (inp) inp.value = rg.value;
-    drawProject();
-  };
-  rg.onchange = function () { saveToHistory(); };
-  rg.addEventListener("mousedown", function (e) { e.stopPropagation(); });
-  rg.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
-  div.appendChild(lab); div.appendChild(rg); div.appendChild(val);
-  if (layer._hzBg) {
-    var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn btn-g"; bt.textContent = HZ_BG_ALPHA + " %"; bt.style.cssText = "flex:0 0 auto;white-space:nowrap;"; bt.title = "Opacité d’un fond de corporation par défaut";
-    bt.onclick = function (ev) { ev.stopPropagation(); layer.alpha = HZ_BG_ALPHA; rg.value = String(HZ_BG_ALPHA); val.textContent = HZ_BG_ALPHA + " %"; drawProject(); saveToHistory(); };
-    div.appendChild(bt);
-  }
-  domParams.insertBefore(div, domParams.firstChild);
-  return true;
-};
+// Point 185 (habillage 13) : le curseur d'opacité du calque image (E.hzAlphaSlider) est retiré du panneau Calques.
+// L'opacité reste enregistrée dans le calque (RAW) et appliquée au dessin : une ancienne carte s'affiche pareil.
 
 // ---------- Zone active : clic dans un cadre ou dans la zone du bas ----------
 E.hzZone = null;

@@ -978,10 +978,24 @@ function addReference(f) {
   var c = document.createElement('canvas'); c.width = size.w; c.height = size.h;
   // Toute l'image, placée pour que le bord de la carte d'origine tombe sur le bord de la carte du site.
   var full = toCard({ left: 0, top: 0, right: 1000, bottom: 1000 }, f, size);
+  // Point 180 (habillage 13) : image exportée par le site au gabarit Make Playing Cards (1632 × 2220 avec marge blanche) :
+  // la carte y est placée exactement par TMExport.cadre (même calcul que js/reconnaissance-image.js) : on retire cette marge
+  // au lieu de se fier au bord de carte estimé, pour que « Avant / après » tombe cadre sur cadre.
+  var gab = refGabarit(src, size, templateKey(f));
+  if (gab) full = gab;
   try { var g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, size.w, size.h); g.drawImage(src, 0, 0, src.width, src.height, full.x0, full.y0, full.x1 - full.x0, full.y1 - full.y0); } catch (e) { return null; }
   var id = addImageLayer(c, 'Référence : carte d’origine', { x: 0, y: 0, w: size.w, h: size.h }, true);
   var l = aLayers[id]; l.alpha = 0; l.locked = true; l._isReference = true; l.name = 'Référence';
   return id;
+}
+function refGabarit(src, size, tpl) {
+  var G = window.TMExport && TMExport.gabarit; if (!G || !TMExport.cadre || !src || !src.width || !src.height) return null;
+  var hz = size.w > size.h, r = hz ? src.height / src.width : src.width / src.height;
+  if ((src.width > src.height) !== hz || Math.abs(r - G.court / G.long) > 0.0015) return null;
+  var fam = tpl === 'prelude' || tpl === 'corporation' ? tpl : String(tpl).split('_')[0];
+  var cd = TMExport.cadre(fam, hz), e = cd.W / src.width;   // pixels de l'image -> pixels du gabarit
+  var x0 = -cd.ox / cd.k, y0 = -cd.oy / cd.k;
+  return { x0: x0, y0: y0, x1: x0 + src.width * e / cd.k, y1: y0 + src.height * e / cd.k };
 }
 function referenceId() { for (var k in aLayers) if (aLayers[k] && aLayers[k]._isReference) return k; return null; }
 // Points 172 et 173 (habillage 12) : plus de bouton dans un bandeau en bas : bouton « Avant / après » dans la colonne à
@@ -1336,7 +1350,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 
 // Exposé pour l'éditeur et les tests
-window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, templateKey: templateKey,
+window.TMImport = { refGabarit: refGabarit, sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, templateKey: templateKey,
   placeArt: placeArt, addImageLayer: addImageLayer, artWindow: ART_WINDOW, titleFitLabel: titleFitLabel, titleWidth: titleWidth, buildSystemPrompt: buildSystemPrompt, buildSchema: buildSchema,
   // Crée la carte à partir d'une fiche (comme après l'analyse). image : canevas de la carte d'origine (facultatif).
   creer: function (f, image) { if (image) st.sendCanvas = image; st.cost = 0; st.fiche = sanitize(f, { import: true }); return createCard(st.fiche); },

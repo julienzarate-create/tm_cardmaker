@@ -377,6 +377,8 @@ function allLoadingDone(loadautosave) {
       // Une carte en cours a été rechargée (F5, réouverture du site) : l'écran d'accueil propose d'y revenir.
       var back = document.getElementById("start-back");
       if (back) back.disabled = !(Object.keys(aLayers).length > 1);
+      // Point 186 (habillage 13) : F5 pendant qu'on était dans l'éditeur : on y reste, sur la même carte.
+      if (back && !back.disabled && typeof ecranAvantF5 === "function" && ecranAvantF5() === "editeur") hideStart();
     } else {
       drawProject();
     }

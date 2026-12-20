@@ -1,0 +1,25 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresEcrire": [
+   "(Gagnez 1 plante.)",
+   "Textes réécrits d’après la carte en cours (Ctrl+Z pour revenir). Encore à écrire toi-même : le titre et le texte d’ambiance (onglet ✍️ Écriture pour des idées)."
+  ],
+  "deuxiemeClic": "Les textes automatiques sont écrits. Encore à écrire toi-même : le titre et le texte d’ambiance (onglet ✍️ Écriture pour des idées).",
+  "opaciteImage": {
+   "champ": false,
+   "curseur": false,
+   "donneeGardee": 40
+  },
+  "opaciteTitre": false,
+  "ronce": {
+   "malus": "megacredit:-2",
+   "nom": "Ronce",
+   "rangee": "special_tiles"
+  },
+  "zoomLongueurs": [
+   170,
+   170
+  ]
+ }
+}

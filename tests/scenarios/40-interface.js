@@ -32,6 +32,38 @@ function aides() {
 }
 
 const S = [
+  // Habillage 13 : point 185 (plus de réglage d'opacité pour le calque image, donnée gardée), point 187 (curseur de zoom
+  // de longueur fixe), point 181 (« Écrire les textes » remplace un texte qui n'est plus celui de la carte).
+  { nom: 'habillage13-opacite-image-zoom-ecrire-les-textes', page: async () => {
+    const out = {};
+    await T.demarrer('green_normal');
+    const c = document.createElement('canvas'); c.width = 40; c.height = 30; c.getContext('2d').fillRect(0, 0, 40, 30);
+    const im = new Image(); im.src = c.toDataURL('image/png'); await im.decode(); userImageList.push(im);
+    addLayer('Illustration', { type: 'embedded', iNum: userImageList.length - 1, x: 100, y: 300, width: 600, height: 300, sx: 0, sy: 0, swidth: 40, sheight: 30, alpha: 40, params: 'allimages' });
+    const id = T.ids().slice(-1)[0];
+    T.deselectionner(); T.selectionner(id);
+    const ra = document.getElementById('inputalpha').closest('.pr');
+    out.opaciteImage = { curseur: !!document.getElementById('hz-alpha'), champ: ra.offsetParent !== null, donneeGardee: aLayers[id].alpha };
+    T.deselectionner(); T.selectionner(T.role('title'));
+    out.opaciteTitre = ra.offsetParent !== null;   // inchangé pour les autres calques
+    T.deselectionner();
+    const z = document.getElementById('zoom-slider'), larg = [];
+    larg.push(Math.round(z.getBoundingClientRect().width));
+    const zb = z.closest('.zoom-sidebar-bar'), p = zb.parentNode; p.style.width = '260px'; await T.pause(30); larg.push(Math.round(z.getBoundingClientRect().width)); p.style.width = '';
+    out.zoomLongueurs = larg;
+    T.clic('resources/plant'); T.deselectionner();
+    const d = aLayers[T.role('description')];
+    d.data = 'Texte de l’ancienne carte importée.'; drawProject(); saveToHistory();
+    const msg = () => (document.getElementById('ergo-toast') || {}).textContent || null;
+    TMErgo.writeAllTexts();
+    out.apresEcrire = [aLayers[T.role('description')].data, msg()];
+    TMErgo.writeAllTexts();
+    out.deuxiemeClic = msg();
+    // Point 190 : la Ronce, tuile rouge, avec son malus d'adjacence -2 M€ (comme la Zone nucléaire) sous « Fond jaune ».
+    T.deselectionner(); const r = T.clic('tiles/sp_bramble'); TMErgo.setFondJaune(r, true);
+    out.ronce = { nom: blockList[aLayers[r].iNum].fr, malus: fondJauneSpec(aLayers[r]), rangee: blockList[aLayers[r].iNum].folder };
+    return out;
+  } },
   { nom: 'barre-de-gauche-et-accueil', page: async () => {
     const out = {};
     out.barre = T.barre(); out.accueil = T.lignes('#start-screen');

@@ -157,6 +157,15 @@ function drawProject() {
   }
   // Point 156 : numéro de la carte dans la petite case en haut à droite de la zone de texte grise.
   if (window.TMNum) { try { TMNum.dessiner(ctx); } catch (e) { console.warn("[TM]", e); } }
+  // Point 179 (habillage 13) : export au gabarit Make Playing Cards : une illustration agrandie ou déplacée qui dépasse de la
+  // carte n'apparaît plus dans la marge : le cadre blanc est repeint PAR-DESSUS tout ce qui sort de la carte. Rien n'est
+  // coupé ni redimensionné : taille de l'image, place et échelle de la carte inchangées.
+  if (_X) {
+    var _b0 = aLayers.dragdropdiv0 || {}, _cw = (Number(_b0.width) || 826) * _X.k, _ch = (Number(_b0.height) || 1126) * _X.k;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.rect(0, 0, _X.W, _X.H); ctx.rect(_X.ox, _X.oy, _cw, _ch); ctx.fill("evenodd");
+    ctx.restore();
+  }
   // FIX : autoSave seulement quand le drag est terminé (pas pendant)
   if (!layerToDrag) autoSave(imagesForSaving);
 

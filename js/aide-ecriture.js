@@ -345,9 +345,6 @@ function autoCost() {
 }
 // Session 5, point 166 : l'analyse de Claude tourne en arrière-plan, sans fenêtre ; on continue à modifier la carte.
 // Quand elle est prête, le bouton devient « Voir l'analyse » (point 165 : rouvrir ne repaie pas).
-// Point 248 : un bouton qui apparaît (« Nouveau ») arrive en fondu, une seule fois (pas à chaque mise à jour du panneau).
-var _nouveauAvant = {}, _nouveauMaintenant = {};
-function apparait(k) { _nouveauMaintenant[k] = 1; return _nouveauAvant[k] ? '' : ' tm-apparait'; }
 function deepHtml() {
   var b = TB().bgState ? TB().bgState() : {}, prix = window.TMCost ? TMCost.indice('equilibrage') : '', h = '';
   // Point 135 (habillage 9, audit E3) : « Avis Claude » et « Avis ChatGPT » côte à côte (une colonne chacun) ; « Clarté du
@@ -358,10 +355,11 @@ function deepHtml() {
     '<button class="as-btn alt" id="as-deep-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
   // Points 243 à 246 (16 décembre) : « Voir l'avis » tant qu'il n'a jamais été ouvert (avec un signal « prêt »),
   // « Revoir » ensuite ; « Nouveau » seulement si la carte a changé depuis l'avis (un pixel suffit).
-  else if (b.has) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? ic('icones_interface/avis-claude.svg', 1) + 'Revoir l’avis Claude' : ic('icones_interface/avis-claude.svg', 1) + 'Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
-    (b.stale ? '<button class="as-btn alt' + apparait('claude') + '" id="as-deep" style="flex:0 0 auto" title="Nouvel avis de Claude sur la carte actuelle">' + 'Nouveau' + prix + '</button>' : '') + '</div>' +
-    (b.stale ? '<div class="as-warn">La carte a changé depuis l’avis de Claude : son texte est périmé.</div>' : '');
+  // Point 182 (habillage 13) : UN seul bouton par IA, lié à la carte affichée : « Voir / Revoir l'avis » si cette carte a un
+  // avis à jour ; sinon « Avis Claude », qui en lance un (carte sans avis, autre carte, ou carte changée depuis l'avis).
+  else if (b.has && !b.stale) h += '<div class="as-deep-row"><button class="as-btn' + (b.vu ? '' : ' as-pret') + '" id="as-deep-see">' + (b.vu ? ic('icones_interface/avis-claude.svg', 1) + 'Revoir l’avis Claude' : ic('icones_interface/avis-claude.svg', 1) + 'Voir l’avis Claude <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button></div>';
   else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
+    (b.stale ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
   h += '</div><div class="as-avis-col">';
   var g = window.TMAvisGPT ? TMAvisGPT.etat() : null, pg = window.TMCost ? TMCost.indice('avis_chatgpt') : '';
@@ -369,10 +367,9 @@ function deepHtml() {
     var avecC = b.has && !b.stale;
     if (g.busy) h += '<div class="as-deep-row"><button class="as-btn alt" id="as-gpt-wait"><span class="as-spin"></span>Avis de ChatGPT en cours…</button>' +
       '<button class="as-btn alt" id="as-gpt-cancel" style="flex:0 0 auto" title="Arrêter">✕</button></div>';
-    else if (g.has) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('icones_interface/avis-chatgpt.svg', 1) + 'Revoir l’avis ChatGPT' : ic('icones_interface/avis-chatgpt.svg', 1) + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button>' +
-      (g.stale ? '<button class="as-btn alt' + apparait('gpt') + '" id="as-gpt" style="flex:0 0 auto" title="Nouvel avis de ChatGPT sur la carte actuelle' + (avecC ? ' (il dira s’il est d’accord avec Claude)' : '') + '">' + 'Nouveau' + pg + '</button>' : '') + '</div>' +
-      (g.stale ? '<div class="as-warn">La carte a changé depuis l’avis de ChatGPT.</div>' : '');
+    else if (g.has && !g.stale) h += '<div class="as-deep-row"><button class="as-btn alt' + (g.vu ? '' : ' as-pret') + '" id="as-gpt-see">' + (g.vu ? ic('icones_interface/avis-chatgpt.svg', 1) + 'Revoir l’avis ChatGPT' : ic('icones_interface/avis-chatgpt.svg', 1) + 'Voir l’avis ChatGPT <span class="as-pret-pt" title="Avis prêt">●</span>') + '</button></div>';
     else h += '<button class="as-btn alt" id="as-gpt" style="width:100%" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
+      (g.stale ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
   }
   h += '</div></div>';
@@ -380,7 +377,6 @@ function deepHtml() {
   // Point 165 (habillage 10) : plus de bouton « Clarté du texte » ici (doublon) : la clarté est un onglet des fenêtres
   // « Avis Claude » et « Avis ChatGPT » (TMClarte).
   if (b.busy || (g && g.busy)) h += '<div class="as-muted">Tu peux continuer à modifier la carte : l’avis porte sur la carte au moment du clic.</div>';
-  _nouveauAvant = _nouveauMaintenant; _nouveauMaintenant = {};
   return h;
 }
 // Point 146 (habillage 9, audit E15) : sans clé API, les boutons orange (payants) sont GRISÉS ; un clic dessus ouvre
@@ -633,11 +629,7 @@ function renderWriting() {
     '<button class="as-btn alt" id="as-gen-f1"' + (busy.f || busy.f1 ? ' disabled' : '') + ' title="Un seul texte d’ambiance, plus rapide, posé directement sur la carte">' + (busy.f1 ? SPIN + 'Écriture…' : '1 texte d’ambiance') + (busy.f1 ? '' : cout('ambiance', 1, TMCostOne('ambiance'))) + '</button></div>';
   h += revoirHtml('f') + propList('f', W.flavors, W.lockF, function (x) { var n = flavorLines(x.t), over = W.flen !== 'mix' && n > Number(W.flen); return '<span class="as-flav">' + esc(x.t) + '</span><span class="as-chip' + (over ? ' ko' : '') + '">' + (over ? '⚠ trop long : ' : '') + n + ' ligne' + (n > 1 ? 's' : '') + '</span>' + (x.tone ? '<span class="as-chip">' + esc(x.tone) + '</span>' : '') + (x.angle ? '<br><span class="as-muted"><b class="as-angle">' + esc(x.angle) + '</b></span>' : ''); });
   if (W.ideas && W.ideas.length) h += '<div class="as-sec">Pistes d’effets</div>' + W.ideas.map(function (i) { return '<div class="as-muted">• ' + esc(i) + '</div>'; }).join('');
-  // Cohérence
-  if (si.k === 'all' || si.k === 'title' || si.k === 'flavor') {
-    h += '<div class="as-sec">Cohérence</div><button class="as-btn alt" id="as-check"' + (busy.c ? ' disabled' : '') + '>' + (busy.c ? SPIN + 'Vérification…' : 'Vérifier titre, texte et effets' + cout('verification')) + '</button>';
-    if (W.check) h += '<div class="as-status">' + (W.check.ok ? '✅ ' : '⚠️ ') + esc(W.check.comment) + '</div>';
-  }
+  // Point 183 (habillage 13) : le bouton « Cohérence » est retiré (les avis Claude et ChatGPT vérifient déjà la cohérence).
   // Lot B, point 62 : Créateur de logo (corporations). Point 88 : le bloc « Textes par zone » est supprimé (doublon de la carte).
   h += logoHtml();
   // Illustrations
