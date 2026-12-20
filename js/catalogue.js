@@ -237,15 +237,15 @@ var CATALOGUE = [
   {putUnder:"requisites", src:"normal", fr:"Sans prérequis"},
 
   // ---------- POINTS DE VICTOIRE ----------
-  {putUnder:"VPs", src:"1_for", fr:"1 PV/"},
+  {putUnder:"VPs", src:"1_for", fr:"1 PV par…"},
   {putUnder:"VPs", src:"1", fr:"1 PV"},
-  {putUnder:"VPs", src:"2_for", fr:"2 PV/"},
+  {putUnder:"VPs", src:"2_for", fr:"2 PV par…"},
   {putUnder:"VPs", src:"2", fr:"2 PV"},
   {putUnder:"VPs", src:"3", fr:"3 PV"},
   {putUnder:"VPs", src:"4", fr:"4 PV"},
   {putUnder:"VPs", src:"5", fr:"5 PV"},
   {putUnder:"VPs", src:"blank", fr:"Fond PV", otherbg:"vp_otherbg"},
-  {putUnder:"VPs", src:"VPnegative", fr:"-PV"},
+  {putUnder:"VPs", src:"VPnegative", fr:"−PV"},
   {putUnder:"VPs", src:"n_for", fr:"/ PV", hidden:true},   // point 46 (après PR 43) : retiré de la barre, lu dans les anciens projets
   {putUnder:"VPs", src:"vp_bg", text:"vp_otherbg", hidden:true},
 

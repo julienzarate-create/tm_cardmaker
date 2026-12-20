@@ -6,6 +6,7 @@
 function openSettings() {
   document.getElementById('settings-overlay').classList.remove('hidden');
   var cb = document.getElementById('cb-expert'); if (cb) cb.checked = modeExpert();
+  majBoutonExpertReglages();
   rangerReglages();
 }
 // Point 221 : sections toujours dans le même ordre, de la plus utile à la plus rare
@@ -43,13 +44,29 @@ function resetLayout() {
 // Une case dans ⚙️ Paramètres. Cochée : les réglages précis d'un calque réapparaissent (épaisseur des contours rouge et
 // jaune, menu « Préréglage », interligne, police). Retenu dans ce navigateur.
 function modeExpert() { return lsGet('tm_mode_expert') === '1'; }
+// Point 136 (habillage 9, audit E4) : les trois « Mode expert » du site (ici, onglet Équilibrage, « Analyser une série »)
+// ont le même aspect : un bouton « Mode expert », violet quand il est actif (« Mode expert : activé »). La case cachée
+// #cb-expert reste (même réglage qu'avant).
+function majBoutonExpertReglages() {
+  var b = document.getElementById('btn-expert-reglages'); if (!b) return;
+  var on = modeExpert();
+  b.classList.toggle('on', on); b.textContent = on ? 'Mode expert : activé' : 'Mode expert';
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
 function appliquerModeExpert(on) {
   lsSet('tm_mode_expert', on ? '1' : null);
   document.body.classList.toggle('mode-expert', !!on);
   var cb = document.getElementById('cb-expert'); if (cb) cb.checked = !!on;
+  majBoutonExpertReglages();
 }
 (function () {
-  appliquerModeExpert(modeExpert());
   var cb = document.getElementById('cb-expert');
+  if (cb && !document.getElementById('btn-expert-reglages')) {
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'btn-expert-reglages'; b.className = 'as-btn alt tm-expert';
+    b.title = 'Activé : les réglages précis d’un calque réapparaissent (épaisseur des contours, préréglages, interligne, police).';
+    b.onclick = function () { appliquerModeExpert(!modeExpert()); };
+    cb.style.display = 'none'; cb.parentNode.insertBefore(b, cb);
+  }
+  appliquerModeExpert(modeExpert());
   if (cb) cb.addEventListener('change', function () { appliquerModeExpert(cb.checked); });
 })();

@@ -3,8 +3,8 @@
  "resultat": {
   "alerte": "✕\nInformation\n\nAttention : cette carte a été créée parce qu’il manquait le badge Construction, une carte verte, un coût de 10 M€, un prérequis à la série.\n\nTu viens de changer : Badges. La carte ne répond plus à ce besoin : la série ne sera pas parfaite.\n\nTu peux quand même le faire (Ctrl+Z pour revenir en arrière).\n\nOK",
   "bande": [
-   "G01 PREMIÈRE",
-   "G02 FONDERIE"
+   "PREMIÈRE",
+   "FONDERIE"
   ],
   "bandeau": [
    "À ne pas toucher",

@@ -10,6 +10,13 @@ en pièce M€, mode actif violet, action qui efface en rouge, sélection dorée
 Barlow (`fonts/Barlow-*.woff2`, licence SIL OFL). Il ne change ni les cartes, ni leur export, ni les RAW ; la carte garde
 exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon les glisser-déposer des tests se décalent).
 
+**Ergonomie** (habillage 9, points 132 à 156, 20 décembre 2026) : `css/ergonomie.css`, chargé après `css/accueil.css` :
+en-tête de la colonne de gauche (logo = Accueil, ↩ ↪), sélecteur unique collé en haut « Un clic place dans : » (Zone badge /
+Dans le texte / Prérequis / Points de victoire, `tagMode` "vp" en plus), boutons Écrire / Hauteur / Aimant à gauche de la carte
+(`#carte-outils`), menu Fichier (Valider la carte, exports côte à côte, nom de la série), Mes cartes en grand (vignettes 600 px).
+Le texte du prérequis existe dès que l'encadré est posé (vide, ou « max ») et se tape en cliquant le prérequis sur la carte.
+Rien ne change dans les RAW.
+
 **Pictogrammes de l'interface** (point 26 de « habillage 2 ») : `icones_interface/*.svg`, au trait, acier clair, un par action
 (Mes cartes, Charger un fichier RAW, Importer une carte, Avis Claude / ChatGPT, Générer, Analyser une série, Comparer…). Ils
 servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont PAS des éléments de carte (rien dans

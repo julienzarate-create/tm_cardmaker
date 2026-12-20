@@ -3,11 +3,6 @@
  "resultat": {
   "champs": [
    [
-    "cb-expert",
-    "checkbox",
-    "on"
-   ],
-   [
     "key-claude",
     "password",
     ""
@@ -52,6 +47,7 @@
    "Conditions",
    "Affichage",
    "Mode expert : affiche les réglages précis d’un calque (épaisseur des contours rouge et jaune, préréglages, interligne, police).",
+   "Mode expert",
    "Largeur des colonnes de gauche et de droite : revenir aux largeurs de départ (la page se recharge, la carte en cours est gardée).",
    "Réinitialiser",
    "Clés APIClé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambianceClé OpenAI : illustrationsModèle d’imageRapide et pas cher (brouillons)Meilleure qualité (plus cher)Qualité d’imageBasseMoyenneHauteAutre modèle (nom exact)EnregistrerEffacer les clésLes clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.Dépenses d’APIAucune dépense notée pour l’instant.",
@@ -76,7 +72,7 @@
    "Double-clic sur un texteModifier ce texte",
    "Molette sur l’illustration sélectionnéeZoomer dans l’illustration",
    "Guide de démarrage rapide",
-   "1Choisir un type de carte sur l’écran d’accueil (bouton 🏠 Accueil).",
+   "1Choisir un type de carte sur l’écran d’accueil (clic sur le logo « Créateur de cartes TM » en haut à gauche).",
    "2Ajouter des éléments en cliquant dans la colonne de gauche (badges, ressources, tuiles, textes…) ou en les glissant sur la carte : ils se rangent tout seuls.",
    "3Régler un élément : clic dessus sur la carte, puis la barre sous l’icône (◀ n ▶, Contour rouge…) ou ses réglages dans la colonne Calques.",
    "4Déplacer ou redimensionner : glisser l’élément, ou ses carrés orange aux coins.",

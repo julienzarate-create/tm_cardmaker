@@ -365,11 +365,15 @@ function buildHarmoBar() {
   disp.appendChild(hg);
   var lab = document.createElement("span"); lab.id = "harmo-ver"; lab.textContent = "1/" + HM_N; disp.appendChild(lab);
   disp.appendChild(b("▶", "Disposition suivante (équilibrée, icônes prioritaires, icônes à gauche, une seule ligne)", function () { E.harmoVersion(1); })); disp.lastChild.id = "harmo-next";
+  // Point 147 (habillage 9, audit E17) : « Écrire les textes », « Régler la hauteur de l'image » et « Aimant » passent sur le
+  // CÔTÉ GAUCHE de la carte (colonne #carte-outils, toujours dans la barre pour garder leur style) ; au-dessus de la carte
+  // restent le zoom et « ◀ Harmoniser ▶ ».
+  var outils = document.createElement("span"); outils.id = "carte-outils"; bar.appendChild(outils);
   // Point 51 (après PR 43) : « Écrire les textes » juste à côté d'« Harmoniser » (avant : dans la barre de gauche).
   var ec = b("", "Écrire les textes : crée tous les textes automatiques qui manquent (description, textes d’action et d’effet) sans toucher à ceux qui existent", function () { E.writeAllTexts(); });
-  ec.id = "harmo-write"; ec.className = "harmo-ico"; ec.innerHTML = ICO_ECRIRE; ec.setAttribute("aria-label", "Écrire les textes");
+  ec.id = "harmo-write"; ec.className = "harmo-ico"; ec.innerHTML = ICO_ECRIRE; ec.setAttribute("aria-label", "Écrire les textes"); outils.appendChild(ec);
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
-  var mg = b("", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn"; mg.classList.add("harmo-ico");
+  var mg = b("", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn"; mg.classList.add("harmo-ico"); outils.appendChild(mg);
   updateMagnetBtn();
   var zb = document.querySelector(".zoom-sidebar-bar");
   // Point 109 : le curseur est le PREMIER élément de la barre (à gauche) : il ne bouge jamais quand la carte change de taille.
@@ -486,8 +490,35 @@ function updateMagnetBtn() {
   x.title = off ? "Aimant (coupé) : rien n’est automatique. Clique pour remettre le placement et les textes automatiques." : "Aimant : clic pour couper tout ce qui est automatique (placement, aimantation, tailles, textes écrits tout seuls…) pour reprendre la main";
 }
 E.updateMagnetBtn = updateMagnetBtn;
+// Point 145 (habillage 9, audit E14) : « Supprimer le point de victoire » n'apparaît que s'il y a un PV sur la carte.
+function majBoutonPV() {
+  var b = $("vp-remove"); if (!b) return;
+  var on = false;
+  try { on = !!(Object.keys(aLayers).length && (vpCircleLayers().length || vpIcons().length)); } catch (e) { on = false; }
+  var v = on ? "" : "none"; if (b.style.display !== v) b.style.display = v;
+}
+var _syncPV = E.sync;
+E.sync = function () { var r = _syncPV ? _syncPV.apply(this, arguments) : undefined; majBoutonPV(); return r; };
+// Point 150 (habillage 9, audit E22) : Points de victoire en rangées nommées : « PV fixes » (1 à 5 PV), « PV par élément »
+// (1 PV par…, 2 PV par…), puis « Fond PV » et « −PV ». Affichage seulement (ordre des boutons, titres de rangée).
+var VP_RANGEES = [["PV fixes", ["1", "2", "3", "4", "5"]], ["PV par élément", ["1_for", "2_for"]], ["Fond et PV négatifs", ["blank", "VPnegative"]]];
+function sortVPs() {
+  var host = $("VPs"); if (!host) return;
+  VP_RANGEES.forEach(function (r, k) {
+    var t = $("vp-rangee-" + k);
+    if (!t) { t = document.createElement("div"); t.id = "vp-rangee-" + k; t.className = "sb-rangee-titre"; t.textContent = r[0]; }
+    host.appendChild(t);
+    r[1].forEach(function (sv) { var i = idxOf("VPs", sv), el = i >= 0 ? $("image" + i) : null; if (el) host.appendChild(el); });
+  });
+}
+function setupVPs() {
+  var orig = window._registerBlockInMenu, tmr = null;
+  if (typeof orig === "function") window._registerBlockInMenu = function () { var out = orig.apply(this, arguments); clearTimeout(tmr); tmr = setTimeout(sortVPs, 40); return out; };
+  sortVPs();
+}
 function init() {
   wrapReqButtons();
+  setupVPs();
   setupResources();
   buildClickModeBars();
   buildHarmoBar();

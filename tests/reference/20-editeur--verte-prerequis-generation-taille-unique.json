@@ -74,7 +74,7 @@
      "x": 198,
      "y": 92
     },
-    "id": "dragdropdiv10",
+    "id": "dragdropdiv11",
     "nom": "Génération"
    },
    {
@@ -229,7 +229,7 @@
      "x": 270,
      "y": 136
     },
-    "id": "dragdropdiv11",
+    "id": "dragdropdiv10",
     "nom": "Texte du prérequis"
    }
   ],

@@ -16,7 +16,7 @@ var I18N = {
     tpl_corp_name: "Corporation", tpl_corp_sub: "Horizontale",
     // Sidebar
     sb_subtitle: "Outil Fan Made",
-    btn_undo: "↩ Annuler", btn_redo: "Refaire ↪",
+    btn_undo: "↩", btn_redo: "↪",   // point 144 (habillage 9) : petites icônes à droite du logo
     btn_new: "＋ Nouvelle carte",
     search_placeholder: "🔎 Rechercher un élément (océan, acier…)", search_none: "Aucun élément trouvé.", search_clear: "Effacer la recherche",
     sec_file: "Fichier", sec_tags: "Badges", sec_vps: "Points de victoire",

@@ -205,11 +205,13 @@
     d.innerHTML = '<div class="num-ligne"><label for="num-serie">Série</label><input id="num-serie" type="text" maxlength="20" placeholder="B" autocomplete="off" spellcheck="false" title="Une lettre (B → case « B07 ») ou un mot (case « 001 »)">' +
       '<label for="num-numero">Numéro de la carte</label><input id="num-numero" type="text" inputmode="numeric" maxlength="4" readonly autocomplete="off"><button type="button" id="num-verrou">🔒</button></div>' +
       '<div class="num-apercu" id="num-apercu"></div>' +
-      '<div class="num-boutons"><div class="num-export"><a href="#" class="sb-item" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">Export image</a><span class="num-nom" id="nom-export-image"></span></div>' +
-      '<div class="num-export"><a href="#" class="sb-item" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « 📦 Charger un fichier RAW »)">Export RAW</a><span class="num-nom" id="nom-export-raw"></span></div>' +
+      // Point 134 (habillage 9) : « Valider la carte » est ici, au-dessus des exports (plus dans la bande du haut).
+      '<div class="num-boutons"><button type="button" class="btn btn-g num-valider" id="btn-valider-carte" title="Marquer la carte comme finie (aussi fait tout seul à l’export) : un V vert apparaît sur sa vignette">Valider la carte</button>' +
+      // Point 143 : « Export image » et « Export RAW » côte à côte, même taille (ils s'empilent si la colonne est étroite).
+      '<div class="num-exports"><div class="num-export"><button type="button" class="btn" id="btn-export-image" title="L’image de la carte en 600 DPI, prête à imprimer">Export image</button><span class="num-nom" id="nom-export-image"></span></div>' +
+      '<div class="num-export"><button type="button" class="btn" id="btn-export-raw" title="Le projet modifiable (à rouvrir avec « Importer une carte » de l’accueil ou « Ajouter une carte »)">Export RAW</button><span class="num-nom" id="nom-export-raw"></span></div></div>' +
       '<div class="num-export" id="ligne-export-deux" style="display:none"><a href="#" class="sb-item" id="btn-export-deux" title="Écrit l’image et le RAW dans le dossier choisi">Enregistrer les deux</a><span class="num-nom" id="nom-export-deux"></span></div>' +
-      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW"><img class="tm-ico tm-picto" src="icones_interface/dossier.svg" alt="">Choisir le dossier d’arrivée</a>' +
-      '<a href="#" class="sb-item" id="btn-dupliquer" title="Même mise en page et même série, numéro suivant ; titre, ambiance et illustration à refaire"><img class="tm-ico tm-picto" src="icones_interface/dupliquer.svg" alt="">Dupliquer pour la carte suivante</a></div>';
+      '<a href="#" class="sb-item" id="btn-dossiers" style="display:none" title="Choisir le dossier où arrivent l’image et le RAW"><img class="tm-ico tm-picto" src="icones_interface/dossier.svg" alt="">Choisir le dossier d’arrivée</a></div>';
     sf.insertBefore(d, sf.firstChild);
     var s = $('num-serie'), n = $('num-numero');
     s.addEventListener('change', function () { changeSerie(s.value); });
@@ -219,7 +221,8 @@
     $('num-verrou').onclick = function () { verrou = !verrou; majChamps(); if (!verrou) n.focus(); };
     $('btn-export-raw').onclick = function (e) { e.preventDefault(); verifierAvant('raw').then(function (ok) { if (ok) clickSaveProject(); }); };
     $('btn-export-image').onclick = function (e) { e.preventDefault(); verifierAvant('image').then(function (ok) { if (ok) saveProjectCont(false); }); };
-    $('btn-dupliquer').onclick = function (e) { e.preventDefault(); if (window.TMCartes) TMCartes.dupliquer(); };
+    // Point 143 : « Dupliquer pour la carte suivante » est un bouton de la bande du haut (js/series.js).
+    $('btn-valider-carte').onclick = function () { if (window.TMSeries && TMSeries.basculerValide) TMSeries.basculerValide(); };
     $('btn-export-deux').onclick = function (e) { e.preventDefault(); verifierAvant('deux').then(function (ok) { if (ok) enregistrerLesDeux(); }); };
     $('btn-dossiers').onclick = function (e) { e.preventDefault(); choisirDossiers(); };
     majChamps();

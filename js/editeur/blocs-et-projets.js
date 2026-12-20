@@ -158,6 +158,16 @@ var SUB_FOLDER_TITLES = {
 // Session 7, points 237, 242 et 243 : sous-dossiers ouverts par un BOUTON TEXTE (et non par l'icône d'un de leurs éléments).
 // clé du sous-dossier -> rubrique de la barre de gauche où le bouton apparaît.
 var TEXT_FOLDER_OWNERS = DOSSIERS_TEXTE;
+// Point 151 (habillage 9, audit E24) : les sous-dossiers ouverts / fermés (Badges spéciaux, Tuiles spéciales…) sont
+// mémorisés comme les rubriques (LS tm_sb_dossiers), aussi pour une nouvelle carte. Affichage seulement.
+function _dossierMemo(key, open) {
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem("tm_sb_dossiers") || "{}") || {}; } catch (e) { st = {}; }
+  if (open === undefined) return !!st[key];
+  st[key] = !!open;
+  try { localStorage.setItem("tm_sb_dossiers", JSON.stringify(st)); } catch (e) { console.warn("[TM]", e); }
+  return !!open;
+}
 function _ensureTextFolderOwner(key) {
   var id = "sbowner-" + key, own = document.getElementById(id);
   if (own) return own;
@@ -177,8 +187,10 @@ function _ensureTextFolderOwner(key) {
     // Point 216 : le dossier (Ressources spéciales…) se déroule au lieu d'apparaître d'un coup.
     if (typeof derouler === "function") derouler(box, open); else box.classList.toggle("open", open);
     own.classList.toggle("folder-open", open);
+    _dossierMemo(key, open);
     _updateSubFolderCount(key);
   });
+  if (_dossierMemo(key)) { box.classList.add("open"); own.classList.add("folder-open"); _updateSubFolderCount(key); }
   return own;
 }
 function _subFolderTitle(key) {
@@ -221,10 +233,12 @@ function _attachSubFolder(ownerIcon, key, putUnder) {
     var open = !box.classList.contains("open");
     if (typeof derouler === "function") derouler(box, open); else box.classList.toggle("open", open);
     ownerIcon.classList.toggle("folder-open", open);
+    _dossierMemo(key, open);
     btn.innerText = open ? "\u2212" : "+" + (grid.children.length || "");
   });
   btn.draggable = false;
   ownerIcon.appendChild(btn);
+  if (_dossierMemo(key)) { box.classList.add("open"); ownerIcon.classList.add("folder-open"); btn.innerText = "\u2212"; }
   _updateSubFolderCount(key);
 }
 function _updateSubFolderCount(key) {

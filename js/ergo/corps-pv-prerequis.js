@@ -361,10 +361,13 @@ E.removeVP = function () {
 };
 
 // ---------- Badges (points 9 et 22) ----------
+// Point 137 (habillage 9, audit E5) : tagMode est devenu LE mode de clic de toute la colonne de gauche (sélecteur unique
+// « Un clic place dans : » collé en haut) : "top" = Zone badge (les autres éléments vont dans le texte), "body" = Dans le
+// texte, "req" = Prérequis, "vp" = Points de victoire (rond « 1 PV par… »).
 var tagMode = "top";
-try { var tm0 = localStorage.getItem("tm_tagmode"); tagMode = tm0 === "body" || tm0 === "req" ? tm0 : "top"; } catch (e) { console.warn("[TM]", e); }
+try { var tm0 = localStorage.getItem("tm_tagmode"); tagMode = tm0 === "body" || tm0 === "req" || tm0 === "vp" ? tm0 : "top"; } catch (e) { console.warn("[TM]", e); }
 E.setTagMode = function (m) {
-  tagMode = m === "body" || m === "req" ? m : "top";
+  tagMode = m === "body" || m === "req" || m === "vp" ? m : "top";
   try { localStorage.setItem("tm_tagmode", tagMode); } catch (e) { console.warn("[TM]", e); }
   document.querySelectorAll(".tag-mode-btn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-mode") === tagMode); });
 };
@@ -556,7 +559,7 @@ function arrangeReq() {
 function ensureReqText(defaultData) {
   var txt = reqTextLayer(); if (txt) return txt;
   var box = reqBoxLayer();
-  var data = defaultData || reqDefaultText(box, box ? reqIcons(box) : []);
+  var data = defaultData !== undefined ? defaultData : reqDefaultText(box, box ? reqIcons(box) : []);
   var t2 = addTextBox(data);
   var p = (blockDefaults.text || []).filter(function (x) { return x.label === "Prérequis"; })[0] || { x: 253, y: 133, height: 30 };
   t2.x = p.x; t2.y = p.y; t2.height = reqFs(); t2._autoH = t2.height; t2.width = 120; t2.font = "Prototype"; t2.style = "normal"; t2.weight = "normal";
@@ -684,3 +687,24 @@ E.afterAddImage = function (id) {
   if (img && (img.width >= 400 || img.height >= 400)) fitImageToArt(l, artWin());
   orderGradients();
 };
+
+// ---------- Point 145 (habillage 9, audit E14) : texte du prérequis « d'office » ----------
+// Plus de bouton « Texte du prérequis » : un encadré de prérequis a toujours son calque de texte (vide tant qu'il n'a ni icône
+// ni texte tapé : rien ne se dessine). Un clic sur l'encadré (pas sur une de ses icônes) ouvre l'écriture sur la carte.
+// Interactions : icône ajoutée après = le texte tapé reste, à gauche des icônes ; texte automatique (« max », « 5 % »…) tant
+// qu'on n'a rien tapé ; icône retirée = le texte tapé reste ; « Sans prérequis » retire l'encadré ET son texte.
+E.ensureReqTextVide = function () { var box = reqBoxLayer(); if (!box || !vertical()) return null; var had = !!reqTextLayer(), t = ensureReqText(reqIcons(box).length ? undefined : ""); if (!had) arrangeReq(); return t; };
+(function () {
+  var cv = document.getElementById("cmcanvas"); if (!cv) return;
+  var bas = null;
+  cv.addEventListener("mousedown", function (e) { bas = { x: e.clientX, y: e.clientY }; }, true);
+  cv.addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !bas || Math.abs(e.clientX - bas.x) + Math.abs(e.clientY - bas.y) > 4) return;
+    if (!vertical() || (E.texteEnEdition && E.texteEnEdition())) return;
+    var box = reqBoxLayer(); if (!box || selectedLayerId !== idOf(box)) return;
+    var txt = E.ensureReqTextVide(); if (!txt) return;
+    var tid = idOf(txt), cx = e.clientX, cy = e.clientY;
+    deselectAll(); selectId(tid); drawProject(); saveToHistory();
+    setTimeout(function () { if (E.ouvrirTexteSurCarte) E.ouvrirTexteSurCarte(tid, cx, cy); }, 30);
+  }, false);
+})();

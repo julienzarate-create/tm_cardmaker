@@ -32,10 +32,11 @@ function calquesAuto() {
 function majBoutonModeCalques() {
   var b = document.getElementById("calques-mode"); if (!b) return;
   var allege = modeCalques() === "allege";
-  b.textContent = allege ? "Allégé" : "Complet";
-  b.classList.toggle("on", !allege);
-  b.title = allege ? "Liste allégée : les calques réglés automatiquement (Base, Description, Ligne d’ambiance, Fan made, Coût, Prérequis) sont cachés. Clic : voir tous les calques."
-    : "Liste complète : tous les calques, comme avant. Clic : revenir à la liste allégée.";
+  // Point 148 (habillage 9, audit E19) : interrupteur à deux positions « Allégé | Complet » : la position allumée = l'état actuel.
+  b.innerHTML = '<span class="cm-pos' + (allege ? ' on' : '') + '" data-m="allege">Allégé</span><span class="cm-pos' + (allege ? '' : ' on') + '" data-m="complet">Complet</span>';
+  b.classList.add("cm-inter"); b.classList.remove("on");
+  b.setAttribute("aria-label", allege ? "Liste des calques : Allégé" : "Liste des calques : Complet");
+  b.title = "Allégé : les calques réglés automatiquement (Base, Description, Ligne d’ambiance, Fan made, Coût, Prérequis) sont cachés. Complet : tous les calques. Clic : changer.";
 }
 function majVueCalques() {
   var ll = document.getElementById("layerlist"); if (!ll) return;
@@ -62,7 +63,8 @@ function majVueCalques() {
   majBoutonModeCalques();
   b.addEventListener("click", function (e) {
     e.preventDefault(); e.stopPropagation();
-    lsSet("tm_calques_mode", modeCalques() === "allege" ? "complet" : null);
+    var pos = e.target && e.target.closest ? e.target.closest(".cm-pos") : null, voulu = pos ? pos.getAttribute("data-m") : (modeCalques() === "allege" ? "complet" : "allege");
+    lsSet("tm_calques_mode", voulu === "complet" ? "complet" : null);
     majBoutonModeCalques(); majVueCalques();
   });
 })();

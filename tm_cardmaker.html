@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
-<link rel="stylesheet" href="css/site.css?v=99b9abb08d">
-<link rel="stylesheet" href="css/import.css?v=99b9abb08d">
-<link rel="stylesheet" href="css/equilibrage.css?v=99b9abb08d">
-<link rel="stylesheet" href="css/generateur.css?v=99b9abb08d">
+<link rel="stylesheet" href="css/site.css?v=17de0417a3">
+<link rel="stylesheet" href="css/import.css?v=17de0417a3">
+<link rel="stylesheet" href="css/equilibrage.css?v=17de0417a3">
+<link rel="stylesheet" href="css/generateur.css?v=17de0417a3">
 <!-- Point 48 (habillage 4) : rien de l'accueil ne s'affiche avant que les styles, les polices et les pictogrammes soient prêts
      (plus d'icônes « brutes » une fraction de seconde). La classe tm-pret est posée par js/interface/accueil-anime.js. -->
 <style>html:not(.tm-pret) #start-screen > *{visibility:hidden!important}html:not(.tm-pret) #start-screen{background:#000}</style>
@@ -86,7 +86,7 @@
         <div class="smod-section">
           <div class="smod-section-title">Guide de démarrage rapide</div>
           <ol class="guide-steps">
-            <li class="guide-step"><div class="guide-step-num">1</div><div class="guide-step-text"><strong>Choisir un type de carte</strong> sur l’écran d’accueil (bouton 🏠 Accueil).</div></li>
+            <li class="guide-step"><div class="guide-step-num">1</div><div class="guide-step-text"><strong>Choisir un type de carte</strong> sur l’écran d’accueil (clic sur le logo « Créateur de cartes TM » en haut à gauche).</div></li>
             <li class="guide-step"><div class="guide-step-num">2</div><div class="guide-step-text"><strong>Ajouter des éléments</strong> en cliquant dans la colonne de gauche (badges, ressources, tuiles, textes…) ou en les glissant sur la carte : ils se rangent tout seuls.</div></li>
             <li class="guide-step"><div class="guide-step-num">3</div><div class="guide-step-text"><strong>Régler un élément</strong> : clic dessus sur la carte, puis la barre sous l’icône (◀ n ▶, Contour rouge…) ou ses réglages dans la colonne <strong>Calques</strong>.</div></li>
             <li class="guide-step"><div class="guide-step-num">4</div><div class="guide-step-text"><strong>Déplacer ou redimensionner</strong> : glisser l’élément, ou ses carrés orange aux coins.</div></li>
@@ -176,7 +176,7 @@
   </div>
 </div>
 <!-- Point 39 (habillage 3) : accueil animé, chargé tout de suite après l'écran d'accueil (pas de clignotement). -->
-<script src="js/interface/accueil-anime.js?v=99b9abb08d"></script>
+<script src="js/interface/accueil-anime.js?v=17de0417a3"></script>
 
 <!-- ============================================================
      OVERLAYS
@@ -217,13 +217,17 @@
      SIDEBAR
      ============================================================ -->
 <nav id="mySidebar">
+  <!-- Point 144 (habillage 9, audit E13) : le logo « Créateur de cartes TM » est le lien vers l'Accueil ; Annuler / Refaire sont
+       deux petites icônes à droite du logo (plus de gros boutons Annuler / Refaire / Accueil). -->
   <div class="sb-head">
-    <div class="sb-planet"></div>
-    <div class="sb-title">Créateur de cartes TM<span>Outil fan made</span></div>
-  </div>
-  <div class="undo-bar">
-    <button id="btn-undo" class="undo-btn" onclick="undo()" disabled title="Ctrl+Z">↩ Annuler</button>
-    <button id="btn-redo" class="undo-btn" onclick="redo()" disabled title="Ctrl+Y">Refaire ↪</button>
+    <button type="button" class="sb-accueil" onclick="showStart()" title="Revenir à l’écran d’accueil (charger, importer, générer, analyser)">
+      <span class="sb-planet"></span>
+      <span class="sb-title">Créateur de cartes TM<span>Accueil</span></span>
+    </button>
+    <div class="undo-bar">
+      <button id="btn-undo" class="undo-btn" onclick="undo()" disabled title="Annuler (Ctrl+Z)" aria-label="Annuler">↩</button>
+      <button id="btn-redo" class="undo-btn" onclick="redo()" disabled title="Refaire (Ctrl+Y)" aria-label="Refaire">↪</button>
+    </div>
   </div>
   <div class="zoom-sidebar-bar">
     <label>Zoom</label>
@@ -231,8 +235,15 @@
     <span id="zoom-label">102%</span>
     <button type="button" id="zoom-auto" class="zoom-auto" title="Zoom automatique : toute la carte visible, sans défilement et sans être trop petite ; il suit la taille de la fenêtre et des colonnes. Toucher au curseur le coupe ; un clic ici le remet.">Auto</button>
   </div>
-  <div class="home-row">
-    <button class="home-btn" onclick="showStart()" title="Revenir à l’écran d’accueil (charger un projet, importer, équilibrer, générer)">Accueil</button>
+  <!-- Point 137 (habillage 9, audit E5) : UN seul sélecteur « Un clic place… », toujours visible (collé en haut de la colonne
+       même quand on la fait défiler). On choisit la zone, puis on clique un badge, une tuile, un paramètre global ou une
+       ressource : l'élément va dans la zone choisie. -->
+  <div class="zone-clic" id="zone-clic" title="Où va l’élément sur lequel tu cliques dans la colonne de gauche">
+    <span>Un clic place dans :</span>
+    <button type="button" class="tag-mode-btn" data-mode="top" onclick="TMErgo.setTagMode('top')" title="Badges : dans la zone des badges, en haut à droite (les autres éléments vont dans le texte)">Zone badge</button>
+    <button type="button" class="tag-mode-btn" data-mode="body" onclick="TMErgo.setTagMode('body')" title="Dans le corps de la carte (le texte)">Dans le texte</button>
+    <button type="button" class="tag-mode-btn" data-mode="req" onclick="TMErgo.setTagMode('req')" title="Dans l’encadré de prérequis (il se crée s’il n’existe pas)">Prérequis</button>
+    <button type="button" class="tag-mode-btn" data-mode="vp" onclick="TMErgo.setTagMode('vp')" title="Dans le rond des points de victoire : « 1 PV par… »">Points de victoire</button>
   </div>
 
   <div class="sb-search">
@@ -247,8 +258,8 @@
   <div class="sb-sec">
     <button class="sb-sec-btn" onclick="toggleSec(this,'sf')">Fichier <span class="arr">▼</span></button>
     <div class="sb-content" id="sf">
-      <a onclick="clickLoadNewProject()" href="#" class="sb-item" title="Rouvrir une carte enregistrée avec « 📦 Export RAW »"><img class="tm-ico tm-picto" src="icones_interface/charger-raw.svg" alt="">Charger un fichier RAW</a>
-      <a href="#" class="sb-item imp-open"><img class="tm-ico tm-picto" src="icones_interface/importer-image.svg" alt="">Importer une carte (image)</a>
+      <!-- Point 139 (habillage 9, audit E7 et E31) : « Charger un fichier RAW » et « Importer une carte (image) » ne sont plus
+           ici : « Ajouter une carte » de la bande du haut (aussi hors série) les remplace. -->
     </div>
   </div>
   <!-- Une seule colonne, par ordre d'utilisation (Julien) : badges, ressources, symboles… extensions en dernier.
@@ -256,19 +267,13 @@
   <div class="sb-two-cols sb-one-col">
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'sq')" title="Astuce : glisse un badge, une tuile, une ressource ou une boîte de production sur la case, il se range tout seul. Le même badge glissé encore = un de plus (ou ◀ ▶ sous l’icône).">Prérequis <span class="arr">▼</span></button>
-        <div class="sb-content open" id="sq"><div class="sb-icon-grid" id="requisites"></div>
-          <div class="sb-ready-grid"><a href="#" class="sb-ready" onclick="TMErgo.addReadyText('req');return false;">🎯 Texte du prérequis</a></div>
-        </div>
+        <!-- Point 145 (habillage 9, audit E14) : plus de bouton « Texte du prérequis » : le texte se tape en cliquant sur
+             l'encadré de prérequis de la carte. -->
+        <div class="sb-content open" id="sq"><div class="sb-icon-grid" id="requisites"></div></div>
       </div>
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'st')">Badges <span class="arr">▼</span></button>
         <div class="sb-content open" id="st">
-          <div class="tag-mode-bar" title="Où va un badge quand on clique dessus">
-            <span>Un clic place le badge :</span>
-            <button type="button" class="tag-mode-btn on" data-mode="top" onclick="TMErgo.setTagMode('top')">Zone badge</button>
-            <button type="button" class="tag-mode-btn" data-mode="body" onclick="TMErgo.setTagMode('body')">Dans le texte</button>
-            <button type="button" class="tag-mode-btn" data-mode="req" onclick="TMErgo.setTagMode('req')">Prérequis</button>
-          </div>
           <div class="sb-icon-grid" id="tags"></div>
         </div>
       </div>
@@ -295,7 +300,7 @@
       <div class="sb-sec">
         <button class="sb-sec-btn open" onclick="toggleSec(this,'sv')">Points de victoire <span class="arr">▼</span></button>
         <div class="sb-content open" id="sv"><div class="sb-icon-grid" id="VPs"></div>
-          <div class="sb-ready-grid"><a href="#" class="sb-ready" id="vp-remove" onclick="TMErgo.removeVP();return false;" title="Retire le fond, le chiffre, le « / », le signe et l’icône du rond de PV ; le texte d’ambiance et sa ligne reprennent leur place.">🗑️ Supprimer le point de victoire</a></div>
+          <div class="sb-ready-grid"><a href="#" class="sb-ready" id="vp-remove" style="display:none" onclick="TMErgo.removeVP();return false;" title="Retire le fond, le chiffre, le « / », le signe et l’icône du rond de PV ; le texte d’ambiance et sa ligne reprennent leur place.">🗑️ Supprimer le point de victoire</a></div>
         </div>
       </div>
       <div class="sb-sec">
@@ -340,6 +345,8 @@
   <div style="display:none">
     <div id="templates"></div>
     <div id="fromTemplate"></div>
+    <!-- Ancienne entrée « Importer une carte (image) » (fenêtre d'import par Claude) : gardée cachée, les tests l'ouvrent. -->
+    <a href="#" class="imp-open"></a>
   </div>
 </nav>
 <!-- Poignée redimensionnement sidebar gauche (toute la hauteur) -->
@@ -476,38 +483,38 @@
 <!-- ============================================================
      JAVASCRIPT — imageFit (intégré depuis imageFit.js)
      ============================================================ -->
-<script src="js/ajustement-images.js?v=99b9abb08d"></script>
+<script src="js/ajustement-images.js?v=17de0417a3"></script>
 
 <!-- ============================================================
      JAVASCRIPT — APPLICATION PRINCIPALE
      ============================================================ -->
-<script src="js/traductions.js?v=99b9abb08d"></script>
+<script src="js/traductions.js?v=17de0417a3"></script>
 
-<script src="js/outils.js?v=99b9abb08d"></script>
-<script src="js/journal.js?v=99b9abb08d"></script>
-<script src="js/catalogue.js?v=99b9abb08d"></script>
-<script src="js/editeur/etat.js?v=99b9abb08d"></script>
-<script src="js/editeur/donnees.js?v=99b9abb08d"></script>
-<script src="js/editeur/calques.js?v=99b9abb08d"></script>
-<script src="js/editeur/rendu.js?v=99b9abb08d"></script>
-<script src="js/editeur/blocs-et-projets.js?v=99b9abb08d"></script>
-<script src="js/editeur/parametres.js?v=99b9abb08d"></script>
-<script src="js/editeur/images-polices.js?v=99b9abb08d"></script>
-<script src="js/editeur/souris-clavier.js?v=99b9abb08d"></script>
-<script src="js/editeur/modeles.js?v=99b9abb08d"></script>
-<script src="js/editeur/divers.js?v=99b9abb08d"></script>
-<script src="js/numerotation.js?v=99b9abb08d"></script>
-<script src="js/mes-cartes.js?v=99b9abb08d"></script>
-<script src="js/series.js?v=99b9abb08d"></script>
-<script src="js/editeur/demarrage.js?v=99b9abb08d"></script>
+<script src="js/outils.js?v=17de0417a3"></script>
+<script src="js/journal.js?v=17de0417a3"></script>
+<script src="js/catalogue.js?v=17de0417a3"></script>
+<script src="js/editeur/etat.js?v=17de0417a3"></script>
+<script src="js/editeur/donnees.js?v=17de0417a3"></script>
+<script src="js/editeur/calques.js?v=17de0417a3"></script>
+<script src="js/editeur/rendu.js?v=17de0417a3"></script>
+<script src="js/editeur/blocs-et-projets.js?v=17de0417a3"></script>
+<script src="js/editeur/parametres.js?v=17de0417a3"></script>
+<script src="js/editeur/images-polices.js?v=17de0417a3"></script>
+<script src="js/editeur/souris-clavier.js?v=17de0417a3"></script>
+<script src="js/editeur/modeles.js?v=17de0417a3"></script>
+<script src="js/editeur/divers.js?v=17de0417a3"></script>
+<script src="js/numerotation.js?v=17de0417a3"></script>
+<script src="js/mes-cartes.js?v=17de0417a3"></script>
+<script src="js/series.js?v=17de0417a3"></script>
+<script src="js/editeur/demarrage.js?v=17de0417a3"></script>
 
-<script src="js/interface/langue.js?v=99b9abb08d"></script>
-<script src="js/interface/reglages.js?v=99b9abb08d"></script>
-<script src="js/interface/ressenti.js?v=99b9abb08d"></script>
-<script src="js/interface/calques-vue.js?v=99b9abb08d"></script>
-<script src="js/interface/recherche.js?v=99b9abb08d"></script>
-<script src="js/interface/copier-zoom-comparer.js?v=99b9abb08d"></script>
-<script src="js/interface/accueil.js?v=99b9abb08d"></script>
+<script src="js/interface/langue.js?v=17de0417a3"></script>
+<script src="js/interface/reglages.js?v=17de0417a3"></script>
+<script src="js/interface/ressenti.js?v=17de0417a3"></script>
+<script src="js/interface/calques-vue.js?v=17de0417a3"></script>
+<script src="js/interface/recherche.js?v=17de0417a3"></script>
+<script src="js/interface/copier-zoom-comparer.js?v=17de0417a3"></script>
+<script src="js/interface/accueil.js?v=17de0417a3"></script>
 
 <!-- ============================================================
      IMPORT DE CARTE (reconnaissance + traduction FR)
@@ -550,7 +557,7 @@
   </div>
 </div>
 <div id="imp-banner"><span></span><button class="btn btn-g" type="button">OK</button></div>
-<script src="js/import.js?v=99b9abb08d"></script>
+<script src="js/import.js?v=17de0417a3"></script>
 
 <!-- ============================================================
      ÉQUILIBRAGE DE LA CARTE
@@ -592,9 +599,9 @@
     </div>
   </div>
 </div>
-<script src="equilibrage/cartes_officielles.js?v=99b9abb08d"></script>
-<script src="equilibrage/reference-serie.js?v=99b9abb08d"></script>
-<script src="js/equilibrage.js?v=99b9abb08d"></script>
+<script src="equilibrage/cartes_officielles.js?v=17de0417a3"></script>
+<script src="equilibrage/reference-serie.js?v=17de0417a3"></script>
+<script src="js/equilibrage.js?v=17de0417a3"></script>
 
 <!-- ============================================================
      GÉNÉRATEUR DE CARTES ALÉATOIRES
@@ -634,49 +641,52 @@
       <button class="btn btn-p" type="button" id="gen-go">Générer une carte <span class="tm-cout-slot" data-cout="generateur"></span></button>
       <label class="gen-imgopt" title="Une illustration est générée (clé OpenAI) et posée sur la carte dès sa création"><input type="checkbox" id="gen-img" checked> Générer aussi l’illustration <span class="tm-cout-slot" data-cout="images"></span></label>
       <button class="btn btn-g" type="button" id="gen-cancel" style="display:none">Annuler</button>
-      <span class="gen-filter"><label><input type="checkbox" id="gen-only-kept">Seulement les cartes gardées ⭐</label></span>
     </div>
     <div id="gen-status"></div>
+    <!-- Point 142 (habillage 9, audit E21) : « Seulement les cartes gardées » et « Vider l'historique » juste au-dessus de la liste. -->
+    <div class="gen-liste-outils"><span class="gen-filter"><label><input type="checkbox" id="gen-only-kept">Seulement les cartes gardées ⭐</label></span><button class="btn btn-g tm-danger" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button></div>
     <div id="gen-list"></div>
-    <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-clear">Vider l’historique (sauf ⭐)</button><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
+    <div class="mact" style="margin-top:12px"><button class="btn btn-g" type="button" id="gen-close">Fermer</button></div>
   </div>
 </div>
-<script src="js/generateur.js?v=99b9abb08d"></script>
-<script src="js/generateur-construction.js?v=99b9abb08d"></script>
-<script src="js/interface/fenetres.js?v=99b9abb08d"></script>
-<script src="js/interface/tutoriel.js?v=99b9abb08d"></script>
+<script src="js/generateur.js?v=17de0417a3"></script>
+<script src="js/generateur-construction.js?v=17de0417a3"></script>
+<script src="js/interface/fenetres.js?v=17de0417a3"></script>
+<script src="js/interface/tutoriel.js?v=17de0417a3"></script>
 
-<script src="js/ergo/base.js?v=99b9abb08d"></script>
-<script src="js/ergo/texte-mise-en-page.js?v=99b9abb08d"></script>
-<script src="js/ergo/corps-pv-prerequis.js?v=99b9abb08d"></script>
-<script src="js/ergo/pose-et-presets.js?v=99b9abb08d"></script>
-<script src="js/ergo/quantites-production.js?v=99b9abb08d"></script>
-<script src="js/ergo/description-auto.js?v=99b9abb08d"></script>
-<script src="js/ergo/entree-equilibrage.js?v=99b9abb08d"></script>
-<script src="js/ergo/asterisque-modes.js?v=99b9abb08d"></script>
-<script src="js/ergo/harmoniser-barre-laterale.js?v=99b9abb08d"></script>
-<script src="js/ergo/horizontales.js?v=99b9abb08d"></script>
-<script src="js/ergo/extensions.js?v=99b9abb08d"></script>
-<script src="js/ergo/illustration.js?v=99b9abb08d"></script>
-<script src="js/ergo/hauteur-image.js?v=99b9abb08d"></script>
-<script src="js/ergo/texte-sur-carte.js?v=99b9abb08d"></script>
-<script src="js/ergo/insertion.js?v=99b9abb08d"></script>
-<script src="js/ergo/pv-libre.js?v=99b9abb08d"></script>
+<script src="js/ergo/base.js?v=17de0417a3"></script>
+<script src="js/ergo/texte-mise-en-page.js?v=17de0417a3"></script>
+<script src="js/ergo/corps-pv-prerequis.js?v=17de0417a3"></script>
+<script src="js/ergo/pose-et-presets.js?v=17de0417a3"></script>
+<script src="js/ergo/quantites-production.js?v=17de0417a3"></script>
+<script src="js/ergo/description-auto.js?v=17de0417a3"></script>
+<script src="js/ergo/entree-equilibrage.js?v=17de0417a3"></script>
+<script src="js/ergo/asterisque-modes.js?v=17de0417a3"></script>
+<script src="js/ergo/harmoniser-barre-laterale.js?v=17de0417a3"></script>
+<script src="js/ergo/horizontales.js?v=17de0417a3"></script>
+<script src="js/ergo/extensions.js?v=17de0417a3"></script>
+<script src="js/ergo/illustration.js?v=17de0417a3"></script>
+<script src="js/ergo/hauteur-image.js?v=17de0417a3"></script>
+<script src="js/ergo/texte-sur-carte.js?v=17de0417a3"></script>
+<script src="js/ergo/insertion.js?v=17de0417a3"></script>
+<script src="js/ergo/pv-libre.js?v=17de0417a3"></script>
 
-<script src="js/vignettes-scenes.js?v=99b9abb08d"></script>
-<script src="js/aide-ecriture.js?v=99b9abb08d"></script>
-<script src="js/atelier-images.js?v=99b9abb08d"></script>
-<script src="js/avis-synthese.js?v=99b9abb08d"></script>
-<script src="js/icone-proposee.js?v=99b9abb08d"></script>
-<script src="js/avis-chatgpt.js?v=99b9abb08d"></script>
-<script src="js/clarte-texte.js?v=99b9abb08d"></script>
-<script src="js/reconnaissance-image.js?v=99b9abb08d"></script>
-<script src="js/analyse-serie.js?v=99b9abb08d"></script>
-<script src="js/serie-generation.js?v=99b9abb08d"></script>
-<script src="js/icones-inconnues.js?v=99b9abb08d"></script>
+<script src="js/vignettes-scenes.js?v=17de0417a3"></script>
+<script src="js/aide-ecriture.js?v=17de0417a3"></script>
+<script src="js/atelier-images.js?v=17de0417a3"></script>
+<script src="js/avis-synthese.js?v=17de0417a3"></script>
+<script src="js/icone-proposee.js?v=17de0417a3"></script>
+<script src="js/avis-chatgpt.js?v=17de0417a3"></script>
+<script src="js/clarte-texte.js?v=17de0417a3"></script>
+<script src="js/reconnaissance-image.js?v=17de0417a3"></script>
+<script src="js/analyse-serie.js?v=17de0417a3"></script>
+<script src="js/serie-generation.js?v=17de0417a3"></script>
+<script src="js/icones-inconnues.js?v=17de0417a3"></script>
 <!-- Habillage de l’interface (redesign du 19 décembre) : chargé en dernier pour passer devant les styles ajoutés par le code. -->
-<link rel="stylesheet" href="css/habillage.css?v=99b9abb08d">
+<link rel="stylesheet" href="css/habillage.css?v=17de0417a3">
 <!-- Points 48 à 51 (habillage 4) : accueil animé, boutons de l’accueil, choix du type de carte, bandeau de série, bande des cartes. -->
-<link rel="stylesheet" href="css/accueil.css?v=99b9abb08d">
+<link rel="stylesheet" href="css/accueil.css?v=17de0417a3">
+<!-- Habillage 9 (audit ergonomique, points 133 à 156) : chargé en tout dernier. -->
+<link rel="stylesheet" href="css/ergonomie.css?v=17de0417a3">
 </body>
 </html>
