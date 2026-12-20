@@ -1432,13 +1432,6 @@
    ],
    [
     "custom_assets",
-    "a#image:custom_assets/picture_gradient.sb-icon",
-    "Gradient",
-    "",
-    ""
-   ],
-   [
-    "custom_assets",
     "a#image:custom_assets/prelude_back.sb-icon",
     "Dos Prélude",
     "",
@@ -2235,7 +2228,6 @@
    "Écriture",
    "Avis Claude≈ 0,11 €",
    "Avis ChatGPT≈ 0,036 €",
-   "Clarté du texte",
    "Trop chère",
    "Prix de la carte :",
    "−",

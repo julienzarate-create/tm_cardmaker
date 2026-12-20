@@ -538,7 +538,10 @@ function autoSaveImmediately() {
 // Habillage 5 (19 décembre 2026, points 64 et 79) : champ facultatif base._prixCible (prix cible d'une carte préparée par
 // l'analyse de la série) ; le titre d'une carte projet suit le Y de son calque (Y 218 = centre du bandeau).
 // Pas de nouvelle version : un RAW plus ancien s'ouvre comme avant (un titre long n'est plus descendu tout seul sous le coût).
-var FORMAT_RAW = 5;
+// Version 6 (20 décembre 2026, habillage 10, point 160) : vignettage d'une illustration (_lum.v, 0 à 100), facultatif ;
+// un RAW plus ancien s'ouvre comme avant (pas de vignettage). Point 158 : le titre garde la taille de son calque (la
+// réduction automatique est une case de ⚙️ Paramètres, éteinte par défaut) ; rien ne change dans le fichier.
+var FORMAT_RAW = 6;
 // Point 155 : image exportée en 600 DPI.
 // Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :
 // image de 1632 × 2220 px (816 × 1110 à 300 DPI, doublé), ligne de coupe à 72 px des bords (zone 1488 × 2076).

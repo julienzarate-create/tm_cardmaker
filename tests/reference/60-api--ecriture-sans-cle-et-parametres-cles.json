@@ -3,6 +3,11 @@
  "resultat": {
   "champs": [
    [
+    "cb-titre-auto",
+    "checkbox",
+    "on"
+   ],
+   [
     "key-claude",
     "password",
     ""
@@ -48,6 +53,7 @@
    "Affichage",
    "Mode expert : affiche les réglages précis d’un calque (épaisseur des contours rouge et jaune, préréglages, interligne, police).",
    "Mode expert",
+   "Taille automatique du titre : un titre trop long est réduit pour tenir dans le bandeau. Éteint : le titre garde toujours la taille choisie (il peut déborder).",
    "Largeur des colonnes de gauche et de droite : revenir aux largeurs de départ (la page se recharge, la carte en cours est gardée).",
    "Réinitialiser",
    "Clés APIClé Claude (Anthropic) : import, équilibrage détaillé, générateur, titres et textes d’ambianceClé OpenAI : illustrationsModèle d’imageRapide et pas cher (brouillons)Meilleure qualité (plus cher)Qualité d’imageBasseMoyenneHauteAutre modèle (nom exact)EnregistrerEffacer les clésLes clés restent dans ce navigateur, elles ne sont envoyées qu’à Anthropic et OpenAI.Dépenses d’APIAucune dépense notée pour l’instant.",

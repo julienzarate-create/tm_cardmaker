@@ -1,0 +1,29 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "boutons": [
+    "✓ Appliqué : coût 15 M€",
+    "✓ Appliqué : titre « Forge solaire »"
+   ],
+   "cout": 1,
+   "titre": "FORGE SOLAIRE"
+  },
+  "boutons": [
+   "Appliquer : coût 15 M€",
+   "Appliquer : titre « Forge solaire »"
+  ],
+  "copieTexteLibre": true,
+  "titre": {
+   "auto": 25.2,
+   "calque": 46,
+   "dessin": 46,
+   "tailleMain": 40
+  },
+  "vignette": {
+   "centre": 255,
+   "coin": 80,
+   "sansV": 0
+  }
+ }
+}

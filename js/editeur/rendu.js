@@ -128,6 +128,8 @@ function drawProject() {
           if (_lf) ctx.filter = _lf;
           ctx.drawImage(userImageList[layer.iNum], layer.sx, layer.sy, layer.swidth, layer.sheight, layer.x, layer.y, layer.width, layer.height);
           if (_lf) ctx.filter = "none";
+          // Point 160 (habillage 10) : vignettage réglé dans Peaufiner (_lum.v), il suit l'image.
+          if (typeof vignetteDessin === "function") vignetteDessin(ctx, layer.x, layer.y, layer.width, layer.height, layer._lum);
           ctx.globalAlpha = 1;
         }
         break;
