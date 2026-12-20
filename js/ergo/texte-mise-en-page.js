@@ -170,7 +170,9 @@ var EVIT_DEF = 8, EVIT_MIN = -12, EVIT_MAX = 40, EVIT_STEP = 4;
 function evitOf(d) { return d && d._evit !== undefined && isFinite(Number(d._evit)) ? Number(d._evit) : null; }
 // Point 193 : « Évitement des bords de carte » (calque._evitBord, 0 par défaut = comme avant) : retrait de la zone de texte
 // à gauche et à droite, indépendant de l'évitement des icônes.
-var EVIT_BORD_DEF = 0, EVIT_BORD_MIN = 0, EVIT_BORD_MAX = 60;
+// Point 170 (habillage 12) : valeurs négatives permises (jusqu'à -60 px de chaque côté) : la zone de texte s'élargit et le
+// texte peut dépasser le bord de la zone grise, jusque sur le bord de la carte.
+var EVIT_BORD_DEF = 0, EVIT_BORD_MIN = -60, EVIT_BORD_MAX = 60;
 function evitBordOf(d) { var v = d && d._evitBord !== undefined ? Number(d._evitBord) : 0; return isFinite(v) ? Math.max(EVIT_BORD_MIN, Math.min(EVIT_BORD_MAX, v)) : 0; }
 function retraitBords(R, d) {
   var b = evitBordOf(d); if (!b) return R;

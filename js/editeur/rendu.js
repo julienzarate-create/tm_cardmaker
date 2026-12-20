@@ -119,7 +119,8 @@ function drawProject() {
       case "userFile":
       case "embedded":
       case "webFile":
-        if (layer.iNum !== -1) {
+        // Point 172 (habillage 12) : la carte d'origine (« Avant / après ») n'est jamais dans l'export ni les vignettes.
+        if (layer.iNum !== -1 && !(layer._isReference && window.TM_CLEAN)) {
           if (layer.alpha === undefined) layer.alpha = 100;
           ctx.globalAlpha = Number(layer.alpha) / 100;
           // Point 312 : luminosité et contraste réglés dans l'Atelier (champ facultatif _lum = { l, c }, -100 à +100) :

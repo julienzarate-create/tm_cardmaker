@@ -5,22 +5,22 @@
   "mesures": {
    "bleueHautAgrandi": {
     "chasseur": [
-     294,
+     274,
      78
     ],
     "texte": [
-     400,
+     380,
      27
     ]
    },
    "bleueHautReduit": {
     "chasseur": [
-     257,
-     62
+     274,
+     78
     ],
     "texte": [
-     343,
-     21.6
+     380,
+     27
     ]
    },
    "bleueNatif": {
@@ -53,21 +53,21 @@
    },
    "zoneReduite": {
     "icones": [
-     74,
-     74,
-     74,
-     74
+     78,
+     78,
+     78,
+     78
     ],
-    "texte": 25.7
+    "texte": 27
    },
    "zoneTresReduite": {
     "icones": [
-     43,
-     43,
-     43,
-     43
+     78,
+     78,
+     78,
+     78
     ],
-    "texte": 14.9
+    "texte": 27
    }
   }
  }

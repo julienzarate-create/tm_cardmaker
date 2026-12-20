@@ -235,6 +235,9 @@
     lot.fini = true; voile(false);
     var lues = lot.items.filter(function (it) { return it.etat === 'lue'; }).length, err = lot.items.filter(function (it) { return it.etat === 'erreur'; }).length;
     majPanneau(lues + ' carte' + (lues > 1 ? 's' : '') + ' lue' + (lues > 1 ? 's' : '') + (lot.cout && window.TMCost ? ' (≈ ' + TMCost.format(lot.cout) + ')' : '') + (err ? ', ' + err + ' en erreur' : '') + '. Elles sont dans « Mes cartes »' + (lot.code ? ', série ' + lot.code : '') + '.', 1);
+    // Point 171 (habillage 12) : plus de bulle « n cartes lues… » en bas à droite à la fin : elle se ferme toute seule,
+    // sauf s'il y a des erreurs à lire.
+    if (!err) fermerPanneau();
     majBande();
     // Point 96 : les cartes restées « en attente » (lues pendant que tu travaillais) s'ouvrent toutes seules.
     if (lot.code) setTimeout(function () { ouvrirEnAttente(lot && lot.code); }, 300);

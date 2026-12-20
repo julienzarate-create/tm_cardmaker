@@ -984,12 +984,48 @@ function addReference(f) {
   return id;
 }
 function referenceId() { for (var k in aLayers) if (aLayers[k] && aLayers[k]._isReference) return k; return null; }
+// Points 172 et 173 (habillage 12) : plus de bouton dans un bandeau en bas : bouton « Avant / après » dans la colonne à
+// gauche de la carte (#carte-outils, sous l'aimant), visible seulement si la carte vient d'une image importée (calque
+// Référence). Activé : la carte d'origine est posée par-dessus, avec un curseur d'opacité (50 % par défaut, mémorisé).
+var LS_AVAP = 'tm_avant_apres_opacite';
+function opaciteAvAp() { var v = Number(lsGet(LS_AVAP)); return isFinite(v) && v >= 5 && v <= 100 ? Math.round(v) : 50; }
 function toggleReference() {
   var id = referenceId(); if (!id) return false;
-  var l = aLayers[id]; l.alpha = Number(l.alpha) > 0 ? 0 : 50;
-  drawProject(); refreshPanel();
+  var l = aLayers[id]; l.alpha = Number(l.alpha) > 0 ? 0 : opaciteAvAp();
+  drawProject(); refreshPanel(); majAvantApres();
   if (window.TMJournal) TMJournal.action('carte d’origine', l.alpha > 0 ? 'affichée' : 'masquée');
   return l.alpha > 0;
+}
+var ICO_AVAP = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v16" stroke="currentColor" stroke-width="2"/><path d="M4 19L11 5v14z" fill="currentColor" opacity=".55"/></svg>';
+function majAvantApres() {
+  var outils = $('carte-outils'); if (!outils) return;
+  var bt = $('carte-avant-apres'), reg = $('carte-avant-apres-reglage');
+  if (!bt) {
+    bt = document.createElement('button'); bt.type = 'button'; bt.id = 'carte-avant-apres'; bt.className = 'harmo-ico'; bt.innerHTML = ICO_AVAP;
+    bt.setAttribute('aria-label', 'Avant / après');
+    bt.title = 'Avant / après : pose la carte d’origine (image importée) par-dessus la carte, pour comparer. Clique à nouveau pour l’enlever.';
+    bt.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+    bt.onclick = function (e) { e.stopPropagation(); toggleReference(); };
+    outils.appendChild(bt);
+    reg = document.createElement('div'); reg.id = 'carte-avant-apres-reglage';
+    reg.title = 'Opacité de la carte d’origine posée par-dessus';
+    reg.innerHTML = '<input type="range" id="carte-avant-apres-opacite" min="5" max="100" step="5" aria-label="Opacité de la carte d’origine"><b id="carte-avant-apres-val"></b>';
+    reg.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+    outils.appendChild(reg);
+    var rg = $('carte-avant-apres-opacite');
+    rg.addEventListener('input', function () {
+      var v = Math.round(Number(rg.value)) || 50; lsSet(LS_AVAP, String(v));
+      var r = referenceId(); if (r && Number(aLayers[r].alpha) > 0) { aLayers[r].alpha = v; drawProject(); }
+      $('carte-avant-apres-val').textContent = v + ' %';
+    });
+  }
+  var ref = referenceId(), on = !!(ref && Number(aLayers[ref].alpha) > 0);
+  var vu = !!ref;
+  bt.style.display = vu ? '' : 'none';
+  bt.classList.toggle('on', on);
+  reg.style.display = vu && on ? '' : 'none';
+  if (on) { var v = Math.round(Number(aLayers[ref].alpha)) || opaciteAvAp(), rg2 = $('carte-avant-apres-opacite'); if (document.activeElement !== rg2) rg2.value = v; $('carte-avant-apres-val').textContent = v + ' %'; }
+  if (window.TMErgo && TMErgo.placerOutilsCarte) TMErgo.placerOutilsCarte();
 }
 // Point 44 bis : empreinte d'une image (« dHash » 64 bits, 16 caractères) : la même icône découpée donne la même
 // empreinte ; sert à reconnaître une icône inconnue devenue un élément du site (fiche du catalogue, champ « inconnues »).
@@ -1181,17 +1217,16 @@ function onSelect(id, layer) {
 function refreshPanel(show) {
   var b = $('imp-banner'); if (!b) return;
   if (!show && b.style.display === 'none') return;
-  var p = pendingUnknowns(), ref = referenceId(), refOn = ref && Number(aLayers[ref].alpha) > 0;
+  var p = pendingUnknowns();
   var h = ['<b>Carte importée' + (st.cost ? ' (' + esc(fmtUsd(st.cost)) + ')' : '') + '.</b>'];
   if (p.length) h.push('<span class="ib-warn">❓ ' + p.length + ' icône' + (p.length > 1 ? 's inconnues entourées' : ' inconnue entourée') +
     ' en rouge : clique dessus, puis « Valider : nouvelle icône » ou « Elle existe déjà ».</span>');
   if (st.report && st.report.length) h.push('<span class="ib-rep">' + esc(st.report.join(' · ')) + '</span>');
   b.querySelector('span').innerHTML = h.join(' ');
-  var tg = $('imp-ref-toggle');
-  if (!tg) { tg = document.createElement('button'); tg.id = 'imp-ref-toggle'; tg.type = 'button'; tg.className = 'btn btn-g'; tg.onclick = function () { toggleReference(); }; b.insertBefore(tg, b.querySelector('button')); }
-  tg.style.display = ref ? '' : 'none';
-  tg.textContent = refOn ? '🙈 Masquer l’original' : '👁 Afficher l’original';
-  b.style.display = 'flex';
+  // Point 172 (habillage 12) : le bandeau du bas ne s'affiche plus pour dire « Carte importée » ni pour comparer avec
+  // l'original (bouton « Avant / après » à gauche de la carte) ; il reste seulement s'il y a des icônes inconnues à traiter.
+  b.style.display = p.length ? 'flex' : 'none';
+  majAvantApres();
 }
 
 // ---------- Écarts de texte (session 4, point 106) ----------
@@ -1294,6 +1329,11 @@ function init() {
   $('imp-banner').querySelector('button:last-child').onclick = function () { $('imp-banner').style.display = 'none'; };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+// Point 172 : le bouton « Avant / après » suit la carte ouverte (carte importée ou non, carte rouverte de « Mes cartes »).
+(function () {
+  var d0 = window.drawProject;
+  if (typeof d0 === 'function') window.drawProject = function () { var r = d0.apply(this, arguments); try { majAvantApres(); } catch (e) { console.warn('[TM]', e); } return r; };
+})();
 
 // Exposé pour l'éditeur et les tests
 window.TMImport = { sanitize: sanitize, frFix: frFix, ecarts: function () { findEcarts(); renderEcarts(); return ecarts.slice(); }, templateKey: templateKey,

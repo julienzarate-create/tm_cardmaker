@@ -139,7 +139,7 @@ boîte de production), et les garde quand elle est réenregistrée.
 
 Champs ajoutés sans changer de version (facultatifs, règle 3) : `_ajouts` sur la base (point 185, ajouts manuels de
 l’équilibrage : `[{ l: libellé, v: M€ }]`), `_evitBord` sur un texte (point 193, évitement des bords de carte, 0 par
-défaut). Point 194 : Vénus reprend les proportions de son image (775 × 432) à 79 % de l’ancienne taille ; seules les
+défaut, de -60 à +60 depuis le point 170 de l’habillage 12). Point 194 : Vénus reprend les proportions de son image (775 × 432) à 79 % de l’ancienne taille ; seules les
 cartes de version 1 ou 2 gardent 220 × 123 (`_venusLarge`).
 
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre

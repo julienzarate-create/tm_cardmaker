@@ -1871,14 +1871,18 @@ function drawOne0(key, prompt, size, opts) {
 }
 // Point 133 (14 décembre) : « Variantes de cette idée » (4 variantes au hasard) est retiré : on peaufine une image dans
 // l'Atelier d'images (retouches précises cochées une à une, phrase libre, un seul bouton « Générer »).
-function useImage(it) {
+function useImage(it, opts) {
   if (!it || !it.url) return;
+  var remplace = opts && opts.remplace;   // point 176 : calque image à remplacer (celui d'où l'Atelier a été ouvert)
   var im = new Image(); im.crossOrigin = 'anonymous';
   im.onload = function () {
     var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     c.getContext('2d').drawImage(im, 0, 0);
     // L'illustration générée précédente est remplacée (pas empilée).
-    Object.keys(window.aLayers || {}).forEach(function (id) { var l = aLayers[id]; if (l && l.type === 'userFile' && l.filename === 'illustration générée') E.removeLayer(id); });
+    Object.keys(window.aLayers || {}).forEach(function (id) {
+      var l = aLayers[id]; if (!l) return;
+      if ((l.type === 'userFile' && l.filename === 'illustration générée') || (remplace && l === remplace && !l._isReference && !l._hzLogo)) E.removeLayer(id);
+    });
     var tpl = E.templateName();
     // Point 111 : l'image remplit toute la zone blanche. Point 129 : l'image reste ENTIÈRE (le cadre cache ce qui dépasse).
     var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'entiere');
