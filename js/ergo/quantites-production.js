@@ -1315,8 +1315,16 @@ E.updateStepper = function () {
         var lbOn = !!(l._sm && l._sm.lb);
         btn("Logo blanc", lbOn ? "Logo blanc (cliquer pour revenir au logo foncé)" : "Logo blanc sur la tuile bleue (par défaut : logo foncé)", function () { E.setSm(id, "lb", !lbOn); }, lbOn);
       }
+      // Habillage 14 (point 193) : tuile Radioactif, chiffre 1 ou 2 (le malus suit : −1 ou −2 M€).
+      if (typeof tuileRadioactiveOk === "function" && tuileRadioactiveOk(l)) {
+        var rn = radioChiffre(l);
+        btn("1", "Tuile Radioactif « 1 » (malus −1 M€)", function () { E.setSm(id, "rn", 0); }, rn === 1);
+        btn("2", "Tuile Radioactif « 2 » (malus −2 M€)", function () { E.setSm(id, "rn", 2); }, rn === 2);
+      }
+      // Habillage 14 : mini icône en haut à gauche de la tuile (ville, forêt, océan), comme sur les tuiles Arès.
+      if (typeof miniTuile === "function") sel(MINI_TUILE.map(function (o) { return [o[0], "Mini icône : " + o[1]]; }), miniTuile(l), "Petite icône en haut à gauche de la tuile", function (v) { E.setSm(id, "mi", v); });
       if (fjOn) {
-        var fjDef = blockList[l.iNum].adj || "-", fjCur = fondJauneSpec(l) || "-", fjOpts = FJ_CHOIX.slice();
+        var fjDef = (typeof tuileRadioactiveOk === "function" && tuileRadioactiveOk(l)) ? "megacredit:-" + radioChiffre(l) : blockList[l.iNum].adj || "-", fjCur = fondJauneSpec(l) || "-", fjOpts = FJ_CHOIX.slice();
         [fjDef, fjCur].forEach(function (v) { if (!fjOpts.some(function (o) { return o[0] === v; })) fjOpts.unshift([v, v]); });
         sel(fjOpts.map(function (o) { return [o[0], "Bonus : " + o[1] + (o[0] === fjDef ? " (officiel)" : "")]; }), fjCur, "Bonus d’adjacence posé sous la tuile", function (v) { E.setSm(id, "fjb", v === fjDef ? "" : v); });
       }

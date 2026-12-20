@@ -152,11 +152,24 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_capital", adj:"megacredit:2", fr:"Capitale", ia:"tuile spéciale blanche : ville sous un dôme (Capitale)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_oceanic_city", fr:"Cité océanique", ia:"tuile spéciale bleue : ville blanche sous dôme (Cité océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_invak", adj:"plant", fr:"Cité d’Invak", ia:"tuile spéciale VERTE : ville sous un dôme (Cité d’Invak)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Habillage 14 (points 191 et 193) : tuiles des fans (Arès et autres) ; clés jamais renommées. Mini icône (ville, forêt,
+  // océan) = option du calque (_sm.mi), pas d’élément séparé.
+  {putUnder:"tiles", src:"sp_imperative", fr:"Colonie impérative", ia:"tuile spéciale GRIS FONCÉ : ville sous un dôme en noir (Colonie impérative, Imperative Settlement), sans bonus", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Grises (une seule teinte de gris)
+  {putUnder:"tiles", src:"sp_dome", fr:"Dôme", ia:"tuile spéciale grise : dôme géodésique en traits fins (Dôme)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_neutronia", adj:"power", fr:"Neutronia", ia:"tuile spéciale grise : gratte-ciel autour d’un éclair dans un cercle (Neutronia)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_evacuation", adj:"-microbe+-plant", fr:"Zone d’évacuation", ia:"tuile spéciale grise : bonhomme qui court (Zone d’évacuation), malus d’adjacence", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Verte
+  {putUnder:"tiles", src:"sp_wilderness", fr:"Nature sauvage", ia:"tuile spéciale VERTE : forêt de sapins devant des montagnes (Nature sauvage, Wilderness)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Bleues
   {putUnder:"tiles", src:"sp_ocean_farm", adj:"plant", fr:"Ferme océanique", ia:"tuile spéciale bleue : algue blanche (Ferme océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_ocean_sanctuary", adj:"animal", fr:"Sanctuaire océanique", ia:"tuile spéciale bleue : queue de baleine sur des vagues (Sanctuaire océanique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Rouges
   {putUnder:"tiles", src:"sp_nuclear_zone", adj:"megacredit:-2", fr:"Zone nucléaire", ia:"tuile spéciale rouge : symbole radioactif (Zone nucléaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  // Habillage 14 : Radioactif = UNE tuile, chiffre 1 ou 2 réglé sur le calque (_sm.rn), malus −1 ou −2 M€.
+  {putUnder:"tiles", src:"sp_radioactive", adj:"megacredit:-1", fr:"Radioactif", ia:"tuile spéciale rouge : disque noir avec un trèfle radioactif rouge et un chiffre blanc 1 ou 2 (Radioactif)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_radiative_deflux", adj:"-wild", fr:"Défluxeur radiatif", ia:"tuile spéciale rouge : tour de refroidissement avec un trèfle radioactif (Défluxeur radiatif, Radiative Deflux)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_military_base", adj:"megacredit:-3", fr:"Base militaire", ia:"tuile spéciale rouge : bouclier avec une étoile à 4 branches (Base militaire, Military Base)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Point 190 (habillage 13) : Ronce (Overgrowth, Arès), tuile rouge, malus d’adjacence -2 M€ comme la Zone nucléaire.
   // Clé tiles/sp_bramble, jamais renommée.
   {putUnder:"tiles", src:"sp_bramble", adj:"megacredit:-2", fr:"Ronce", ia:"tuile spéciale rouge : couronne d’épines / ronces noires en cercle (Ronce, Overgrowth)", otherbg:"tiles_otherbg", folder:"special_tiles"},
@@ -171,9 +184,16 @@ var CATALOGUE = [
   {putUnder:"tiles", src:"sp_industrial_center", adj:"steel", fr:"Centre industriel", ia:"tuile spéciale brune : usine avec cheminée (Centre industriel)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_solar_farm", adj:"power*2", fr:"Ferme solaire", ia:"tuile spéciale brune : soleil avec un éclair (Ferme solaire)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_mining_area", adj:"steel/titanium", fr:"Carrière", ia:"tuile spéciale brune : pelle et pioche croisées (Carrière)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_energy_nexus", adj:"power", fr:"Nexus énergétique", ia:"tuile spéciale brune : éclair entre deux flèches en cercle (Nexus énergétique, Energy Nexus)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_massive_solar_farm", adj:"power*2", fr:"Immense ferme solaire", ia:"tuile spéciale brune : champ de panneaux solaires sous un soleil levant (Immense ferme solaire, Massive Solar Farm)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_ghg_factory", adj:"heat*2", fr:"Quartier des usines à GES", ia:"tuile spéciale brune : deux tours d’usine qui fument (Quartier des usines à GES, GHG Factory District)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_great_harbor", adj:"megacredit:3", fr:"Grand port", ia:"tuile spéciale brune : ancre de bateau (Grand port, Great Harbor)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_esoteric", adj:"megacredit:2", fr:"Communauté ésotérique", ia:"tuile spéciale brune : yin-yang (Communauté ésotérique)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   // Marron, zones et sites
   {putUnder:"tiles", src:"sp_lava_flows", adj:"heat*2", fr:"Fleuves de lave", ia:"tuile spéciale brune : volcan (Fleuves de lave)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_natural_preserve", adj:"megacredit:1", fr:"Préservation de la nature", ia:"tuile spéciale brune : symbole de Mars ♂ (Préservation de la nature)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_primal_park", adj:"megacredit:1", fr:"Parc national primitif", ia:"tuile spéciale brune : symbole de Mars ♂ avec un demi-disque noir dans le rond (Parc national primitif, Primal National Park)", otherbg:"tiles_otherbg", folder:"special_tiles"},
+  {putUnder:"tiles", src:"sp_wetlands", adj:"plant", fr:"Zones humides", ia:"tuile spéciale brune : roseaux / quenouilles (Zones humides, Wetlands)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_crater", adj:"titanium", fr:"Astéroïde métallique", ia:"tuile spéciale brune : astéroïde qui tombe, traînées et couronne de rayons (Astéroïde métallique, ancien nom sur le site : Cratère)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_mohole_area", adj:"heat*2", fr:"Zone de Mohole", ia:"tuile spéciale brune : flèche qui sort d’un trou vers un nuage (Zone de Mohole)", otherbg:"tiles_otherbg", folder:"special_tiles"},
   {putUnder:"tiles", src:"sp_restricted_area", adj:"card", fr:"Zone interdite", ia:"tuile spéciale brune : panneau sens interdit (Zone interdite)", otherbg:"tiles_otherbg", folder:"special_tiles"},
@@ -264,14 +284,17 @@ var CATALOGUE = [
   {putUnder:"custom_assets", src:"cube_or", text:"Cube Or", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent_metal", text:"Cube Argent", caW:100, caH:95},
   {putUnder:"custom_assets", src:"cube_argent", text:"Cube transparent", caW:100, caH:100},
-  {putUnder:"custom_assets", src:"dome1", text:"Dôme", caW:130, caH:130},
+  // Habillage 14 (point 193) : remplacé par la tuile « Dôme » (tiles/sp_dome) des Tuiles spéciales, pas de doublon. Clé gardée, cachée.
+  {putUnder:"custom_assets", src:"dome1", text:"Dôme", caW:130, caH:130, hidden:true},
   // Point 160 (habillage 10) : « Gradient » caché de la barre de gauche, remplacé par le curseur « Vignettage » de Peaufiner
   // (Atelier d'images). Clé gardée : une ancienne carte qui l'utilise s'ouvre toujours.
   {putUnder:"custom_assets", src:"picture_gradient", text:"Gradient", caGradient:true, hidden:true},
   {putUnder:"custom_assets", src:"prelude_back", text:"Dos Prélude", caW:83, caH:58},
   {putUnder:"custom_assets", src:"projet_standars", text:"Proj. Standard", caW:300, caH:81},
   {putUnder:"custom_assets", src:"sanctuaire", text:"Sanctuaire", caW:130, caH:142, hidden:true},
-  {putUnder:"custom_assets", src:"wilderness1", text:"Wilderness", caW:130, caH:130},
+  // Habillage 14 (point 193) : remplacé par la tuile « Nature sauvage » (tiles/sp_wilderness) des Tuiles spéciales. Clé gardée,
+  // cachée : une ancienne carte qui l’utilise s’ouvre toujours.
+  {putUnder:"custom_assets", src:"wilderness1", text:"Wilderness", caW:130, caH:130, hidden:true},
   {putUnder:"custom_assets", src:"2_ressource_blanc", text:"Ressource Blanc", caW:150, caH:101},
   {putUnder:"custom_assets", src:"25ab", text:"25ab", caW:150, caH:150},
   {putUnder:"custom_assets", src:"cadre", text:"Cadre", caFullCanvas:true},
