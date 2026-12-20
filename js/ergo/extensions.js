@@ -13,11 +13,11 @@ var EXT_GROUP = { "2prelude": "prelude", "off_prelude2": "prelude", "5_Venus": "
   "17_ares ": "ares", "off_ares": "ares" };
 var EXT_DEFAULT = { venus: "5_Venus", colonies: "16_colony", turmoil: "20_turmoil" };   // point 114 : le T vert n'est pas Turmoil
 var EXT_MAX = 3, EXT_SIZE = 38, EXT_STEP = 44, EXT_STEP_HZ = 41;
-// Correctif habillage 10 (20 décembre) : sur les cartes VERTICALES, icônes réduites de 29 % (38 -> 27), toujours centrées
-// au même endroit sur le bord de la carte (centre X ~73,7, la pointe du triangle de Colonies dans le prolongement du bord).
-// Règle de Julien : le bord gauche d'une icône d'extension ne dépasse jamais le bord gauche du badge du coût (M€, x 58,7 à
-// 60,1 selon le modèle). Les Préludes et corporations gardent 38.
-var EXT_SIZE_V = 27, EXT_X_V = 60.2, EXT_STEP_V = 33;
+// Correctif habillage 10 (20 décembre, PR 81 puis retour de Julien) : sur les cartes VERTICALES, icônes à leur taille
+// d'origine (38) mais décalées vers l'intérieur : leur bord gauche s'aligne sur le bord gauche du badge du coût (M€, x 58,7
+// à 60,1 selon le modèle), règle de Julien. Elles restent à cheval sur le liseré, sans être centrées dessus.
+// (La PR 81 les avait réduites à 27 : trop petit.) Les Préludes et corporations ne changent pas.
+var EXT_SIZE_V = 38, EXT_X_V = 60.2, EXT_STEP_V = 44;
 function extSize() { return vertical() ? EXT_SIZE_V : EXT_SIZE; }
 var EXT_EPIC = "21_epic";
 
@@ -31,7 +31,7 @@ function extIcons() {
 // Point 131 (14 décembre) : Préludes et corporations : pile verticale collée au bord gauche, dans le coin bas-gauche,
 // juste au-dessus de la courbe du cadre, un peu sur le liseré gris (la courbe commence plus haut sur un Prélude).
 function extSlot(k) {
-  if (vertical()) return { x: EXT_X_V, y: 936 - k * EXT_STEP_V };   // même centre vertical que l'ancienne pile (38 px à y 930)
+  if (vertical()) return { x: EXT_X_V, y: 930 - k * EXT_STEP_V };
   // Point 139 : X = 64 pour toutes les icônes de la pile (juste à l'intérieur du cadre, plus de débordement à gauche).
   if (hzFam() === "prelude") return { x: 64, y: 642 - k * EXT_STEP_HZ };
   return { x: 64, y: 652 - k * EXT_STEP_HZ };
@@ -111,20 +111,24 @@ function extPut(key) {
 E.extPoser = function (key) { var nl = extPut(key); if (nl) { delete nl._extAuto; extLayout(); } return nl; };
 // Emplacement de la k-ième icône d'extension en plus de celles déjà posées (icône inconnue découpée, rangée comme les autres).
 E.extSlotSuivant = function (k) { var n = extIcons().filter(function (l) { return !l._extFree; }).length; var s = extSlot(n + (k || 0)), t = extSize(); return { x: s.x, y: s.y, w: t, h: t }; };
-// Carte rouverte (RAW, sauvegarde, modèle) : sur une carte verticale, chaque icône d'extension de l'ancienne taille (38)
-// est redessinée à la nouvelle : à l'une des 3 places de l'ancienne pile (x 54, y 930 / 886 / 842) elle prend la place
-// correspondante de la nouvelle pile ; ailleurs, elle rétrécit autour de son centre. Rien d'autre ne bouge ; le format du
-// RAW ne change pas (seules les cotes du calque changent, comme après un déplacement).
+// Carte rouverte (RAW, sauvegarde, modèle) : sur une carte verticale, chaque icône d'extension rangée à une place de la
+// pile d'avant (x 54, y 930 / 886 / 842, taille 38) ou de la PR 81 (x 60,2, y 936 / 903 / 870, taille 27) prend la place
+// correspondante de la pile actuelle, à la taille 38. Une icône de taille 27 posée ailleurs (rétrécie par la PR 81)
+// reprend la taille 38 autour de son centre. Le reste ne bouge pas ; le format du RAW ne change pas.
 E.extTailleActuelle = function () {
   if (!vertical()) return false;
   var ch = false;
   extIcons().forEach(function (l) {
-    var x = Number(l.x), y = Number(l.y), w = Number(l.width), h = Number(l.height);
-    if (Math.round(w) !== EXT_SIZE || Math.round(h) !== EXT_SIZE) return;
-    var k = (930 - Math.round(y)) / EXT_STEP;
-    if (Math.round(x) === 54 && k >= 0 && k < EXT_MAX && k === Math.floor(k)) { var s = extSlot(k); l.x = s.x; l.y = s.y; l.width = l.height = EXT_SIZE_V; }
-    else { var r = EXT_SIZE_V / EXT_SIZE; l.x = x + w * (1 - r) / 2; l.y = y + h * (1 - r) / 2; l.width = w * r; l.height = h * r; }
-    ch = true;
+    var x = Number(l.x), y = Number(l.y), w = Math.round(Number(l.width)), h = Math.round(Number(l.height)), k = -1;
+    if (w === 38 && h === 38 && Math.round(x) === 54) k = (930 - Math.round(y)) / 44;
+    else if (w === 27 && h === 27 && Math.abs(x - 60.2) < 0.6) k = (936 - Math.round(y)) / 33;
+    if (k >= 0 && k < EXT_MAX && k === Math.floor(k)) {
+      var s = extSlot(k);
+      if (x !== s.x || y !== s.y || w !== EXT_SIZE_V) { l.x = s.x; l.y = s.y; l.width = l.height = EXT_SIZE_V; l.lockedRatio = true; ch = true; }
+    } else if (w === 27 && h === 27) {
+      var r = EXT_SIZE_V / 27, lw = Number(l.width), lh = Number(l.height);
+      l.x = x - lw * (r - 1) / 2; l.y = y - lh * (r - 1) / 2; l.width = lw * r; l.height = lh * r; ch = true;
+    }
   });
   return ch;
 };
