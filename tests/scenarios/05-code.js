@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const analyse = require('../outils/analyse-js.js'), version = require('../outils/version.js');
 
 // Noms fournis par le navigateur (ou par JavaScript) que le site utilise.
-const NAVIGATEUR = ('window document MutationObserver localStorage navigator location console alert confirm prompt fetch setTimeout clearTimeout setInterval clearInterval ' +
+const NAVIGATEUR = ('window document MutationObserver ResizeObserver ReferenceError localStorage navigator location console alert confirm prompt fetch setTimeout clearTimeout setInterval clearInterval ' +
   'requestAnimationFrame getComputedStyle Image FileReader Blob FormData URL AbortController FontFace Event MouseEvent CustomEvent DragEvent indexedDB ClipboardItem performance ' +
   'Object Array String Number Boolean Math JSON Date RegExp Error Promise Set Map parseInt parseFloat isNaN isFinite undefined NaN Infinity ' +
   'encodeURIComponent decodeURIComponent atob btoa DataView Uint8Array Uint8ClampedArray Uint32Array Int32Array Float32Array WeakMap crypto KeyboardEvent TextEncoder TextDecoder Storage unescape arguments ' +

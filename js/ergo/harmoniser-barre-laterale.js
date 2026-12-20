@@ -347,6 +347,33 @@ E.ajusterImage = function (id) {
   if (fitImage(img)) { drawProject(); saveToHistory(); toast("Illustration ajustée à la fenêtre."); return true; }
   toast("Ce modèle de carte n’a pas de fenêtre d’illustration connue."); return false;
 };
+
+// Point 169 (habillage 11) : la colonne #carte-outils (Écrire les textes, Hauteur de l'image, Aimant) reste à gauche de la
+// carte, centrée sur la partie VISIBLE de la carte : en zoom, elle suit le défilement de la zone de la carte.
+function placerOutilsCarte(outils) {
+  var attente = false;
+  function placer() {
+    attente = false;
+    var stage = document.getElementById("canvas-stage"), cv = document.getElementById("cmcanvas"), bar = outils.parentNode;
+    if (!stage || !cv || !bar || !outils.offsetHeight) return;
+    var st = stage.getBoundingClientRect(), c = cv.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    var haut = Math.max(c.top, st.top), bas = Math.min(c.bottom, st.bottom);
+    if (bas - haut < outils.offsetHeight) { haut = c.top; bas = c.bottom; }
+    var y = (haut + bas) / 2 - outils.offsetHeight / 2;
+    y = Math.max(c.top, Math.min(y, c.bottom - outils.offsetHeight));
+    outils.style.top = Math.round(y - br.top) + "px";
+  }
+  function plusTard() { if (attente) return; attente = true; requestAnimationFrame(placer); }
+  E.placerOutilsCarte = plusTard;
+  setTimeout(function () {
+    var stage = document.getElementById("canvas-stage"), cv = document.getElementById("cmcanvas");
+    if (stage) stage.addEventListener("scroll", plusTard, { passive: true });
+    window.addEventListener("resize", plusTard);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(plusTard); if (cv) ro.observe(cv); if (stage) ro.observe(stage); }
+    plusTard();
+  }, 0);
+}
+
 function buildHarmoBar() {
   if ($("harmo-bar")) return;
   var bar = document.createElement("div"); bar.id = "harmo-bar";
@@ -375,6 +402,7 @@ function buildHarmoBar() {
   // Point 76 (14 décembre) : les boutons − / + (doublon du zoom) sont retirés ; le curseur « Zoom » est dans cette barre.
   var mg = b("", "", function () { E.toggleMagnet(); }); mg.id = "magnet-btn"; mg.classList.add("harmo-ico"); outils.appendChild(mg);
   updateMagnetBtn();
+  placerOutilsCarte(outils);
   var zb = document.querySelector(".zoom-sidebar-bar");
   // Point 109 : le curseur est le PREMIER élément de la barre (à gauche) : il ne bouge jamais quand la carte change de taille.
   if (zb) { zb.classList.add("in-harmo"); zb.addEventListener("mousedown", function (e) { e.stopPropagation(); }); bar.insertBefore(zb, bar.firstChild); }
