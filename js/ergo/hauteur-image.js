@@ -88,18 +88,6 @@
     if (which === "b") return { min: Math.max(-(B.A[1] - B.A[0]) + MIN_A + d.t, -400), max: (B.G[1] - B.G[0]) - Math.min(MIN_G, B.G[1] - B.G[0] - 10) };
     return { min: -(B.T[1] - B.T[0]) + MIN_T, max: (B.A[1] - B.A[0]) - MIN_A + d.b };
   }
-  // Calques entre deux hauteurs (centre), sauf le fond, le modèle, l'illustration, le texte d'ambiance et sa ligne.
-  function suiveurs(y0, y1) {
-    var r = roles(), out = [];
-    ids().forEach(function (id) {
-      var l = L(id); if (!l || l.type === "base" || isFrame(l) || l.type === "line" || id === r.flavor) return;
-      if (isImage(l) && l._art) return;
-      if (l === (E.artLayer && E.artLayer())) return;
-      var cy = Number(l.y) + (l.type === "text" ? 0 : (Number(l.height) || 0) / 2);
-      if (cy >= y0 && cy < y1) out.push(l);
-    });
-    return out;
-  }
   function couvrir(art) {
     // L'illustration garde la fenêtre remplie : elle grandit (à partir de son centre en x) si la fenêtre devient plus haute.
     var win = geo.ART[tplName()]; if (!art || !win) return;
@@ -117,43 +105,24 @@
     var d = decal(tpl), lim = bornes(tpl, which, d);
     v = Math.max(lim.min, Math.min(lim.max, Math.round(v)));
     var old = which === "b" ? d.b : d.t, dv = v - old; if (!dv) return;
-    var B = BANDES[tpl];
+    // Point 178 (habillage 12) : régler la hauteur de l'image ne bouge PLUS les icônes ni les textes (plus de remise en
+    // place automatique : tant pis s'ils chevauchent l'image). Seul le texte « FAN MADE », imprimé sur le bandeau du
+    // modèle, suit la limite basse de l'image avec son bandeau.
     if (which === "b") {
-      // Le bandeau FAN MADE et tout ce qui est dans la zone grise suivent la limite basse de l'image.
-      // Zone grise : les calques gardent leur place relative (la zone se tasse ou s'étire entre le bandeau et la ligne du bas).
-      var top0 = geo.BODY_TOP[tpl], top1 = top0 + dv, bas = LINE_Y - 4;
-      suiveurs(geo.ART[tpl][3] - 40, bas).forEach(function (l) {
-        var hh = l.type === "text" ? 0 : (Number(l.height) || 0) / 2, cy = Number(l.y) + hh, ny;
-        if (cy < top0 + 12 || (l.type === "text" && /^F ?A ?N/.test(String(l.data || "")))) ny = cy + dv;   // bandeau FAN MADE
-        else ny = top1 + (cy - top0) * (bas - top1) / Math.max(1, bas - top0);
-        l.y = Math.round(ny - hh);
+      var top0 = geo.BODY_TOP[tpl];
+      ids().forEach(function (id) {
+        var l = L(id); if (!l || l.type !== "text" || !/^F ?A ?N/.test(String(l.data || ""))) return;
+        if (Number(l.y) < geo.ART[tpl][3] - 40 || Number(l.y) >= top0 + 12) return;
+        l.y = Math.round(Number(l.y) + dv);
         if (l._ay !== undefined) { l._ax = l.x; l._ay = l.y; }
-        if (l.type === "production" && typeof followBox === "function") followBox(l);
       });
-    } else {
-      // Carte bleue, limite haute : les rangées d'action / d'effet restent dans la zone grise du haut (rangées recentrées).
-      // Point 306 : tout ce qui est dans la zone du haut (même placé à la main) suit la nouvelle limite, positions relatives
-      // gardées ; les rangées automatiques sont ensuite reposées (taille native d'abord, puis réduction proportionnelle).
-      var bt = geo.BLUE_TOP[tpl];
-      if (bt) {
-        var z0 = bt[0], z1 = bt[1], z2 = z1 + dv;
-        suiveurs(z0, z1 + 8).forEach(function (l) {
-          var hh2 = l.type === "text" ? 0 : (Number(l.height) || 0) / 2, cy2 = Number(l.y) + hh2;
-          l.y = Math.round(z0 + (cy2 - z0) * (z2 - z0) / Math.max(1, z1 - z0) - hh2);
-          if (l._ay !== undefined) { l._ax = l.x; l._ay = l.y; }
-          if (l.type === "production" && typeof followBox === "function") followBox(l);
-        });
-      }
     }
     var art = E.artLayer && E.artLayer();
     f._imgH = { tpl: tpl, b: which === "b" ? v : d.b, t: which === "t" ? v : d.t };
     if (!f._imgH.b && !f._imgH.t) delete f._imgH;
     geoSync();
     couvrir(art);
-    if (which === "t" && E.layoutTopRows) E.layoutTopRows();
-    if (typeof extLayout === "function") { try { extLayout(); } catch (e) { console.warn("[TM]", e); } }
-    if (typeof relayoutAuto === "function") { try { relayoutAuto(); } catch (e) { console.warn("[TM]", e); } }
-    if (!quiet) { try { fixDescription(); } catch (e) { console.warn("[TM]", e); } drawProject(); placer(); }
+    if (!quiet) { drawProject(); placer(); }
   };
 
   // ---------- Bouton et poignées (éléments de la page, jamais dans l'image exportée) ----------
@@ -210,7 +179,7 @@
     if (!bar) { setTimeout(brancher, 300); return; }
     if ($("harmo-imgh")) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "harmo-imgh"; b.textContent = "⇕"; b.className = "harmo-ico"; b.setAttribute("aria-label", "Régler la hauteur de l’image");   // point 72
-    b.title = "Régler la hauteur de l’image : montre (ou cache) la poignée ⇕ qui règle la hauteur de l’illustration ; le bandeau FAN MADE et le texte suivent. Le modèle de carte est alors verrouillé (il ne change plus tout seul). Les poignées ne sont jamais dans l’image exportée.";
+    b.title = "Régler la hauteur de l’image : montre (ou cache) la poignée ⇕ qui règle la hauteur de l’illustration ; le bandeau FAN MADE suit ; les icônes et les textes ne bougent pas. Le modèle de carte est alors verrouillé (il ne change plus tout seul). Les poignées ne sont jamais dans l’image exportée.";
     b.onclick = function (e) { e.stopPropagation(); E.basculerHauteurImage(); };
     var ref = $("magnet-btn"); (ref ? ref.parentNode : bar).insertBefore(b, ref || null);   // point 72 : entre « Écrire les textes » et l'aimant (point 147 : à gauche de la carte)
     placer();

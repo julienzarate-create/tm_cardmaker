@@ -540,6 +540,7 @@ const S = [
   ,
   // Points 305 et 306 (18 décembre) : hauteur de l'image réglée : taille native tant que ça tient (autre disposition au
   // besoin), puis icônes ET texte réduits ensemble (même coefficient), et retour à la taille native quand la place revient.
+  // Point 178 (habillage 12) : régler la hauteur de l'image ne bouge plus ni ne réduit les icônes et les textes.
   { nom: 'hauteur-image-reduction-proportionnelle', page: async () => {
     const mesure = function () {
       const d = Object.keys(aLayers).map(k => aLayers[k]).filter(l => l.type === 'text' && /^\(/.test(l.data || ''))[0];

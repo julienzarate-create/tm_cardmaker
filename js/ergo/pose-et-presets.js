@@ -529,7 +529,7 @@ E.onSelect = function (id, layer) {
     // Point 233 (16 décembre) : le libellé sur sa propre ligne, au-dessus des boutons − / + (il n'est plus coupé).
     row.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:12px Roboto,sans-serif;color:var(--text,#ddd);" + (bord ? "margin-top:7px;" : "");
     var lab = document.createElement("span"); lab.textContent = bord ? "Évitement des bords de carte" : "Évitement des icônes"; lab.style.cssText = "flex:0 0 100%;white-space:normal;color:var(--muted,#aaa);font-size:11px;";
-    lab.title = bord ? "Marge gardée le long des bords gauche et droit de la zone de texte. + : le texte s’éloigne des bords de la carte."
+    lab.title = bord ? "Marge gardée le long des bords gauche et droit de la zone de texte. + : le texte s’éloigne des bords de la carte. − (valeur négative) : le texte s’élargit et peut dépasser le bord."
       : "Marge gardée autour des icônes et de la pastille PV. − : le texte s’approche des icônes. + : il passe à la ligne plus tôt.";
     var val = document.createElement("b"); val.style.cssText = "min-width:44px;text-align:center;white-space:nowrap;";
     function cur() { return layer[cle] !== undefined && isFinite(Number(layer[cle])) ? Number(layer[cle]) : DEF; }

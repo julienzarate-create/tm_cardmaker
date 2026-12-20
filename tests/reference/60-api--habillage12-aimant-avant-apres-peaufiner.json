@@ -1,0 +1,35 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "active": {
+   "alpha": 50,
+   "curseur": "",
+   "valeur": "50 %"
+  },
+  "aimantCoupe": [
+   true,
+   false
+  ],
+  "bords": "-60 px",
+  "desactivee": {
+   "alpha": 0,
+   "curseur": "none",
+   "valeur": "80 %"
+  },
+  "exportSansReference": [
+   255,
+   255,
+   255,
+   255
+  ],
+  "peaufiner": [
+   "illustration générée"
+  ],
+  "reglee": {
+   "alpha": 80,
+   "curseur": "",
+   "valeur": "80 %"
+  },
+  "sansImport": "none"
+ }
+}

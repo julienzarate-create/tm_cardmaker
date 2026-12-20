@@ -319,7 +319,7 @@ S.push({ nom: 'serie-import-de-cartes-raw-et-bande', noeud: async page => {
   await page.evaluate(async () => { for (let i = 0; i < 150; i++) { if (!TMSeries.ouvertureEnCours() && !(await TMCartes.liste()).some(r => r.attente)) return; await new Promise(ok => setTimeout(ok, 100)); } });
   await page.waitForTimeout(300);
   o.lot = await page.evaluate(() => TMSeries.lot().items.map(it => ({ nom: it.nom, num: it.num, genre: it.genre, etat: it.etat })));
-  o.avancement = await page.evaluate(() => { const e = document.getElementById('lot-avance'); return e ? e.innerText : null; });
+  o.avancement = await page.evaluate(() => { const e = document.getElementById('lot-avance'); return e ? (e.classList.contains('cache') ? 'fermé tout seul (point 171)' : e.innerText) : null; });
   o.mesCartes = await page.evaluate(() => TMCartes.liste().then(l => l.map(r => ({ serie: r.serie, num: r.num, attente: !!r.attente })).sort((a, b) => a.num - b.num)));
   o.bande = await page.evaluate(() => { const e = document.getElementById('lot-bande'); return e ? e.innerText : null; });
   o.vignettes = await page.evaluate(() => document.querySelectorAll('#lot-bande .lb-v').length);

@@ -125,3 +125,7 @@ body .overlay.tm-cote > .modal { pointer-events: auto; width: min(620px, 40vw); 
 body .overlay.tm-cote .eq-layout { grid-template-columns: 1fr; }
 body .overlay.tm-cote #eq-preview, body .overlay.tm-cote #gpt-preview { display: none; }
 @media (max-width: 900px) { body .overlay.tm-cote > .modal { width: 96vw; } }
+/* Points 172 et 173 (habillage 12) : bouton « Avant / après » (carte importée) et curseur d'opacité vertical, sous l'aimant. */
+body #harmo-bar #carte-outils #carte-avant-apres-reglage { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 4px; width: 34px; border-radius: 6px; background: var(--tm-metal, #2a2f38); box-shadow: 0 0 0 1px #000; }
+body #harmo-bar #carte-outils #carte-avant-apres-opacite { writing-mode: vertical-lr; direction: rtl; width: 18px; height: 110px; margin: 0; accent-color: #e07b2a; cursor: pointer; }
+body #harmo-bar #carte-outils #carte-avant-apres-val { font: 600 10px Barlow, sans-serif; color: #E9E4DA; white-space: nowrap; }

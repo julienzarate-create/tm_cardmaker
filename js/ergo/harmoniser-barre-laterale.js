@@ -512,7 +512,11 @@ E.toggleMagnet = function () {
 function updateMagnetBtn() {
   var x = $("magnet-btn"); if (!x) return;
   var off = !!(aLayers.dragdropdiv0 && aLayers.dragdropdiv0._magOff);
-  x.innerHTML = ICO_AIMANT; x.setAttribute("aria-label", off ? "Aimant coupé" : "Aimant");   // point 72 : icône d'aimant
+  // Point 174 (habillage 12) : l'icône n'est posée qu'UNE fois. La remplacer à chaque dessin de la carte (appelé dès
+  // l'appui du bouton de la souris) détruisait l'icône sous le pointeur entre l'appui et le relâchement : le navigateur
+  // n'envoyait plus le clic et l'aimant ne se décochait plus.
+  if (!x.firstChild) x.innerHTML = ICO_AIMANT;
+  x.setAttribute("aria-label", off ? "Aimant coupé" : "Aimant");   // point 72 : icône d'aimant
   // Redesign (19 décembre) : aimant actif = violet énergie, aimant coupé = rouge (couleurs dans css/habillage.css).
   x.classList.toggle("on", !off); x.classList.toggle("tm-danger", off);
   x.title = off ? "Aimant (coupé) : rien n’est automatique. Clique pour remettre le placement et les textes automatiques." : "Aimant : clic pour couper tout ce qui est automatique (placement, aimantation, tailles, textes écrits tout seuls…) pour reprendre la main";

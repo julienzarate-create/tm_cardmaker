@@ -72,7 +72,7 @@ module.exports = [
     await ouvrirImport(page);
     await page.setInputFiles('#imp-file', CARTE_TEST);
     // Refonte du 13/12/2026 : plus d'écran de relecture, la carte est créée dès la fin de l'analyse.
-    await page.waitForFunction(() => document.getElementById('imp-banner').style.display === 'flex', null, { timeout: 8000 });
+    await page.waitForFunction(() => { const b = document.getElementById('carte-avant-apres'); return document.getElementById('imp-overlay').classList.contains('hidden') && b && b.style.display === ''; }, null, { timeout: 8000 });   // point 172 : plus de bandeau, bouton « Avant / après »
     await page.waitForTimeout(450);
     const statut = await texte(page, '#imp-status'), stats = await texte(page, '#imp-stats');
     return { requetes, statut, stats, bandeau: await page.evaluate(() => document.querySelector('#imp-banner span').textContent), fenetreFermee: await page.evaluate(() => document.getElementById('imp-overlay').classList.contains('hidden')),
@@ -85,7 +85,7 @@ module.exports = [
     await visible(page, '#imp-crop-go');
     const statutRecadrage = await texte(page, '#imp-status');
     await page.click('#imp-crop-go');
-    await page.waitForFunction(() => document.getElementById('imp-banner').style.display === 'flex', null, { timeout: 8000 });
+    await page.waitForFunction(() => { const b = document.getElementById('carte-avant-apres'); return document.getElementById('imp-overlay').classList.contains('hidden') && b && b.style.display === ''; }, null, { timeout: 8000 });   // point 172 : plus de bandeau, bouton « Avant / après »
     await page.waitForTimeout(300);
     return { requetes, statutRecadrage, statut: await texte(page, '#imp-status'), textes: await page.evaluate(() => T.textes()), modele: await page.evaluate(() => currentTemplateName) };
   } },
@@ -497,6 +497,42 @@ module.exports = [
     await page.click('#atl-use'); await page.waitForTimeout(600);
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     return { requetes, panneau, transparence, gauche, droite, retour, etat: await page.evaluate(() => T.etat()) };
+  } },
+  // Habillage 12 : aimant décoché par un vrai clic de souris (174), « Avant / après » + opacité (172, 173), Peaufiner qui
+  // remplace l'image d'une carte importée (176), évitement des bords négatif (170).
+  { nom: 'habillage12-aimant-avant-apres-peaufiner', noeud: async (page) => {
+    await page.evaluate(async () => { localStorage.removeItem('tm_avant_apres_opacite'); await T.demarrer('green_normal'); T.clic('resources/plant'); T.deselectionner(); await T.pause(200); });
+    const aimant = async () => { const b = await page.locator('#magnet-btn').boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(150); return page.evaluate(() => !!aLayers.dragdropdiv0._magOff); };
+    const aimantCoupe = [await aimant(), await aimant()];
+    const sansImport = await page.evaluate(() => document.getElementById('carte-avant-apres').style.display);
+    await page.evaluate(() => {
+      const c = document.createElement('canvas'); c.width = 826; c.height = 1126; c.getContext('2d').fillStyle = '#2244aa'; c.getContext('2d').fillRect(0, 0, 826, 1126);
+      const id = TMImport.addImageLayer(c, 'Référence', { x: 0, y: 0, w: 826, h: 1126 }, true); aLayers[id].alpha = 0; aLayers[id]._isReference = true; drawProject();
+    });
+    await page.click('#carte-avant-apres'); await page.waitForTimeout(150);
+    const ref = () => page.evaluate(() => { const r = Object.keys(aLayers).find(k => aLayers[k]._isReference); return { alpha: aLayers[r].alpha, curseur: document.getElementById('carte-avant-apres-reglage').style.display, valeur: document.getElementById('carte-avant-apres-val').textContent }; });
+    const active = await ref();
+    await page.evaluate(() => { const r = document.getElementById('carte-avant-apres-opacite'); r.value = 80; r.dispatchEvent(new Event('input')); });
+    const reglee = await ref();
+    const exportSansReference = await page.evaluate(() => { window.TM_CLEAN = true; drawProject(); const d = document.getElementById('cmcanvas').getContext('2d').getImageData(20, 20, 1, 1).data; window.TM_CLEAN = false; drawProject(); return Array.from(d); });
+    await page.click('#carte-avant-apres'); await page.waitForTimeout(150);
+    const desactivee = await ref();
+    const peaufiner = await page.evaluate(async () => {
+      const c = document.createElement('canvas'); c.width = 400; c.height = 300; c.getContext('2d').fillStyle = '#c03'; c.getContext('2d').fillRect(0, 0, 400, 300);
+      const id = TMImport.placeArt(c, 'green_normal', 'illustration de la carte d’origine'); await T.pause(150);
+      TMAtelier.ouvrirCouche(id); await T.pause(150);
+      const c2 = document.createElement('canvas'); c2.width = 400; c2.height = 300; c2.getContext('2d').fillStyle = '#0a3'; c2.getContext('2d').fillRect(0, 0, 400, 300);
+      const it = { id: 'nouvelle-image', url: c2.toDataURL(), fr: 'n', prompt: 'p', style: 'charte' };
+      TMAtelier.state.hist.push(it); TMAtelier.state.cur = it;
+      document.getElementById('atl-use').click(); await T.pause(500);
+      return Object.keys(aLayers).map(k => aLayers[k]).filter(l => l.type === 'userFile' && !l._isReference).map(l => l.filename);
+    });
+    const bords = await page.evaluate(async () => {
+      T.selectionner(TMErgo.roles().description); await T.pause(100);
+      for (let i = 0; i < 20; i++) document.querySelector('.evit-bord-moins').click();
+      return document.querySelector('.evit-bord b').textContent;
+    });
+    return { aimantCoupe, sansImport, active, reglee, exportSansReference, desactivee, peaufiner, bords };
   } },
   { nom: 'ecriture-sans-cle-et-parametres-cles', noeud: async (page) => {
     const requetes = await fausseApi(page, [erreur(500, 'x')]);

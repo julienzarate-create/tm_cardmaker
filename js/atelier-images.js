@@ -189,7 +189,7 @@
       if (!ST.cur) { status('Choisis ou génère d’abord ' + (logo() ? 'un logo' : 'une image') + '.', true); return; }
       if (logo()) { A().useLogo(ST.cur); status('Logo mis sur la carte (Ctrl+Z pour annuler).'); }
       else if (remettreSurCouche(ST.cur)) status('Image remise sur la carte (Ctrl+Z pour annuler).');
-      else { A().useImage(ST.cur); status('Image mise sur la carte (Ctrl+Z pour annuler).'); }
+      else { A().useImage(ST.cur, { remplace: estImage(ST.source) ? ST.source : null }); status('Image mise sur la carte (Ctrl+Z pour annuler).'); }
       // Point 12 (habillage) : c'est l'action finale : l'Atelier se ferme tout seul.
       o.classList.add('hidden');
     };
@@ -256,6 +256,10 @@
     }
     // Point 19 (habillage) : ouvert sans image choisie : l'illustration actuelle de la carte s'affiche d'office au centre.
     // Point 159 (habillage 10) : bouton « Peaufiner » du calque d'une image : { couche: id }.
+    // Point 176 (habillage 12) : l'image de la carte d'où l'Atelier est ouvert (« Peaufiner » d'un calque, ou l'illustration
+    // de la carte) est REMPLACÉE par la nouvelle image au clic sur « Mettre sur la carte » (avant : l'image d'une carte
+    // importée restait par-dessus la nouvelle).
+    ST.source = it && it.couche && window.aLayers ? aLayers[it.couche] || null : (!it || !it.url) && window.TMErgo && TMErgo.artLayer ? TMErgo.artLayer() : null;
     if (!it || !it.url) it = imageDeLaCarte(it && it.couche && window.aLayers ? aLayers[it.couche] : null) || (it && it.url ? it : null);
     if (it && it.url) {
       var dej = ST.hist.filter(function (h) { return h.url === it.url; })[0];
