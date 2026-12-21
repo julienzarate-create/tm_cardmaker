@@ -197,10 +197,10 @@ E.afterAddBlockCore = function (id, layer, b) {
   }
   if (!BODY_CATS[c]) return;
   if (c === "misc" && (b.src === "effect" || b.src === "corp_tag_holder")) return;
-  // « OU » : taille officielle, ~45 % de la hauteur d'une icône (point 54).
-  if (c === "misc" && b.src === "or") { var of0 = bodyF(); layer._defH = 41; layer._defW = Math.round(41 * 61 / 38); layer.height = Math.round(41 * of0); layer.width = Math.round(layer._defW * of0); }
+  // « OU » : point 54, puis point 196 (habillage 15) : posé à sa taille officielle comme les autres icônes, et cette taille
+  // vaut maintenant 120 % de l'ancienne (catalogue : 73 × 46 au lieu de 61 × 38). Les cartes déjà faites gardent leur « OU ».
   // Session 6, point 200 : taille imprimée officielle dès la première pose (ressource 78, carte 1/3 plus haute…).
-  if (layer.type === "block" && !(c === "misc" && b.src === "or")) {
+  if (layer.type === "block") {
     var o0 = officialSize(layer), f0 = bodyF();
     if (o0) { layer._defW = o0.w; layer._defH = o0.h; layer.height = Math.round(o0.h * f0); layer.width = canSmart(layer) ? (ensureSm(layer), smartWidth(layer)) : Math.round(o0.w * f0); }
   }

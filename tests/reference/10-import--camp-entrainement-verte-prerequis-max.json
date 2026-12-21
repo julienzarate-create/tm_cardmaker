@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": true,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_small_bottom",
+      "element": "templates/green_xl_art",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Verte Petit bas",
-      "params": "allimages allpreset",
+      "name": "Cadre : Verte Très grande image",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Verte Petit bas"
+     "id": "dragdropdiv16",
+     "nom": "Cadre : Verte Très grande image"
     },
     {
      "calque": {
@@ -144,7 +144,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 664
+      "y": 724
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -166,7 +166,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 856
+      "y": 886
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -419,7 +419,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_small_bottom",
+   "modele": "green_xl_art",
    "textes": {
     "cost": "8",
     "description": "L’oxygène doit être de 5 % ou moins.",
@@ -431,7 +431,7 @@
      "Construction",
      "Jovien"
     ],
-    "template": "green_small_bottom",
+    "template": "green_xl_art",
     "title": "CAMP D'ENTRAÎNEMENT",
     "titleId": "dragdropdiv4"
    }

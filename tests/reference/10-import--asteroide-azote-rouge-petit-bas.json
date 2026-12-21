@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 0.9,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/red_small_bottom",
+      "element": "templates/red_normal",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Rouge Petit bas",
-      "params": "allimages allpreset",
+      "name": "Cadre : Carte Rouge",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Rouge Petit bas"
+     "id": "dragdropdiv19",
+     "nom": "Cadre : Carte Rouge"
     },
     {
      "calque": {
@@ -112,7 +112,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 718
+      "y": 685
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -134,7 +134,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 907
+      "y": 875
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -222,11 +222,12 @@
       "_appliedPreset": "TR",
       "_ar": 1.351010101010101,
       "_auto": true,
-      "_ax": 98,
-      "_ay": 779,
+      "_ax": 100,
+      "_ay": 747,
       "_defH": 90,
       "_defW": 122,
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_resSrc": "TR",
       "_sm": {
        "g": "",
@@ -243,8 +244,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 229,
-      "x": 98,
-      "y": 779
+      "x": 100,
+      "y": 747
      },
      "id": "dragdropdiv11",
      "nom": "NT"
@@ -254,12 +255,13 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 347,
-      "_ay": 765,
+      "_ax": 349,
+      "_ay": 733,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
@@ -273,8 +275,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 32,
-      "x": 347,
-      "y": 765
+      "x": 349,
+      "y": 733
      },
      "id": "dragdropdiv12",
      "nom": "Température"
@@ -283,20 +285,21 @@
      "calque": {
       "_appliedPreset": null,
       "_auto": true,
-      "_ax": 399,
-      "_ay": 801,
-      "_defH": 41,
-      "_defW": 66,
-      "_sw": 59,
+      "_ax": 401,
+      "_ay": 770,
+      "_defH": 39,
+      "_defW": 62,
+      "_ord": 2,
+      "_sw": 56,
       "_uid": "umxj3ei41367k8",
       "element": "misc/or",
-      "height": 37,
+      "height": 35,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 59,
-      "x": 399,
-      "y": 801
+      "width": 56,
+      "x": 401,
+      "y": 770
      },
      "id": "dragdropdiv15",
      "nom": "OU"
@@ -307,8 +310,8 @@
       "_ah": 108,
       "_auto": true,
       "_aw": 98,
-      "_ax": 478,
-      "_ay": 765,
+      "_ax": 477,
+      "_ay": 733,
       "_deco": [],
       "_geo": [
        {
@@ -323,18 +326,21 @@
         "row": "pos"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 478,
-      "_py": 765,
+      "_ord": 3,
+      "_px": 477,
+      "_py": 733,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
+      "_uf": 1,
       "height": 108,
       "params": "allimages allpreset",
       "type": "production",
       "width": 98,
-      "x": 478,
-      "y": 765
+      "x": 477,
+      "y": 733
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -365,8 +371,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 70,
-      "x": 492,
-      "y": 784
+      "x": 491,
+      "y": 752
      },
      "id": "dragdropdiv14",
      "nom": "Plante"
@@ -403,8 +409,8 @@
       "_ah": 108,
       "_auto": true,
       "_aw": 134,
-      "_ax": 596,
-      "_ay": 765,
+      "_ax": 595,
+      "_ay": 733,
       "_deco": [],
       "_geo": [
        {
@@ -419,18 +425,21 @@
         "row": "pos"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 596,
-      "_py": 765,
+      "_ord": 4,
+      "_px": 595,
+      "_py": 733,
       "_sid": "pbmxj3ei4fks5m",
       "_splitRel": null,
+      "_uf": 1,
       "height": 108,
       "params": "allimages allpreset",
       "type": "production",
       "width": 134,
-      "x": 596,
-      "y": 765
+      "x": 595,
+      "y": 733
      },
      "id": "dragdropdiv17",
      "nom": "Production"
@@ -461,8 +470,8 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 106,
-      "x": 610,
-      "y": 784
+      "x": 609,
+      "y": 752
      },
      "id": "dragdropdiv18",
      "nom": "Plante"
@@ -597,7 +606,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "red_small_bottom",
+   "modele": "red_normal",
    "textes": {
     "cost": "31",
     "description": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
@@ -610,7 +619,7 @@
      "Espace",
      "Plante"
     ],
-    "template": "red_small_bottom",
+    "template": "red_normal",
     "title": "ASTÉROÏDE RICHE EN AZOTE",
     "titleId": "dragdropdiv4"
    }

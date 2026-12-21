@@ -1,7 +1,7 @@
 {
  "erreursJs": [],
  "resultat": {
-  "modele": "red_normal",
+  "modele": "red_small_bottom",
   "requetes": [
    {
     "adresse": "https://api.anthropic.com/v1/messages",
@@ -1008,7 +1008,7 @@
     "Événement",
     "Espace"
    ],
-   "template": "red_normal",
+   "template": "red_small_bottom",
    "title": "COMÈTE",
    "titleId": "dragdropdiv4"
   }

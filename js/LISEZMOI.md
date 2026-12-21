@@ -141,6 +141,8 @@ Champs ajoutés sans changer de version (facultatifs, règle 3) : `_ajouts` sur 
 l’équilibrage : `[{ l: libellé, v: M€ }]`), `_evitBord` sur un texte (point 193, évitement des bords de carte, 0 par
 défaut, de -60 à +60 depuis le point 170 de l’habillage 12). Point 194 : Vénus reprend les proportions de son image (775 × 432) à 79 % de l’ancienne taille ; seules les
 cartes de version 1 ou 2 gardent 220 × 123 (`_venusLarge`).
+Habillage 15 (21 décembre 2026, point 195) : `_sm.aff` sur une icône (`"chiffre"` = « 3 » + une icône, `"icones"` =
+icônes répétées) ; absent = Automatique (règle officielle), donc un RAW plus ancien s’ouvre comme avant.
 
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
 comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement

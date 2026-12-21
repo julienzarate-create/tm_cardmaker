@@ -6,19 +6,19 @@
    "bandeau": "Carte importée.",
    "calques": [
     "Base | NaN,NaN 826×1126",
-    "Local:illustration de la carte d’origine | 76,234 677×419 alpha 100",
-    "Cadre : Carte Rouge | 0,0 826×1126 verrouillé",
+    "Local:illustration de la carte d’origine | 76,191 677×415 alpha 100",
+    "Cadre : Rouge Très grand texte | 0,0 826×1126 verrouillé",
     "Sans prérequis | 180,92 21×60 verrouillé",
     "Coût | 118,147 100×66 verrouillé",
     "Titre | 413,221 665×46 verrouillé",
-    "Fan made | 413,685 150×24 verrouillé",
-    "Description | 188,753 212×27",
+    "Fan made | 413,594 150×24 verrouillé",
+    "Description | 414,797 664×27",
     "Ligne d’ambiance | 254,1012 2×NaN verrouillé",
     "Texte d’ambiance | 413,1037 664×27 verrouillé",
     "Événement | 642,67 110×110",
-    "Température | 336,720 29×96",
-    "Océan | 399,719 84×97",
-    "Plante | 322,840 260×62",
+    "Température | 158,643 36×120",
+    "Océan | 214,642 105×121",
+    "Plante | 345,664 320×78",
     "Référence : carte d’origine | 0,0 826×1126 alpha 0 verrouillé"
    ]
   },
@@ -27,8 +27,9 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.8,
+      "_bodyF": 1,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -40,38 +41,38 @@
     },
     {
      "calque": {
+      "_art": true,
       "alpha": 100,
       "filename": "illustration de la carte d’origine",
-      "height": 419,
+      "height": 415,
       "iNum": 0,
       "params": "allimages clipimages",
       "sheight": 403,
-      "swidth": 651,
-      "sx": 3,
+      "swidth": 658,
+      "sx": 0,
       "sy": 0,
       "type": "userFile",
       "width": 677,
       "x": 76,
-      "y": 234
+      "y": 191
      },
      "id": "dragdropdiv13",
      "nom": "Local:illustration de la carte d’origine"
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/red_normal",
+      "element": "templates/red_xl_text",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Rouge",
-      "params": "allimages allpreset",
+      "name": "Cadre : Rouge Très grand texte",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Rouge"
+     "id": "dragdropdiv15",
+     "nom": "Cadre : Rouge Très grand texte"
     },
     {
      "calque": {
@@ -152,7 +153,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 685
+      "y": 594
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -173,9 +174,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 212,
-      "x": 188,
-      "y": 753
+      "width": 664,
+      "x": 414,
+      "y": 797
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -243,28 +244,29 @@
      "calque": {
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
-      "_auto": false,
+      "_auto": true,
       "_ax": 158,
-      "_ay": 734,
+      "_ay": 643,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_sm": {
        "g": "",
        "n": 1,
        "o": 1797000000014001,
        "row": "pos"
       },
-      "_sw": 29,
+      "_sw": 36,
       "element": "globalparameters/temperature",
-      "height": 96,
+      "height": 120,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 29,
-      "x": 336,
-      "y": 720
+      "width": 36,
+      "x": 158,
+      "y": 643
      },
      "id": "dragdropdiv10",
      "nom": "Température"
@@ -273,32 +275,33 @@
      "calque": {
       "_appliedPreset": "Corps de carte",
       "_ar": 0.865424430641822,
-      "_auto": false,
+      "_auto": true,
       "_ax": 214,
-      "_ay": 733,
+      "_ay": 642,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
       "_defW": 121,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
        "o": 1797000000021002,
        "row": "pos"
       },
-      "_sw": 84,
+      "_sw": 105,
       "_tileSrc": "ocean",
       "element": "tiles/ocean",
-      "height": 97,
+      "height": 121,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 84,
-      "x": 399,
-      "y": 719
+      "width": 105,
+      "x": 214,
+      "y": 642
      },
      "id": "dragdropdiv11",
      "nom": "Océan"
@@ -307,12 +310,13 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
-      "_auto": false,
+      "_auto": true,
       "_ax": 345,
-      "_ay": 755,
+      "_ay": 664,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
+      "_ord": 2,
       "_resSrc": "plant",
       "_sm": {
        "g": "",
@@ -322,17 +326,17 @@
        "pos": false,
        "row": "pos"
       },
-      "_sw": 260,
+      "_sw": 320,
       "element": "resources/plant",
-      "height": 62,
+      "height": 78,
       "name": "",
       "obg": true,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 260,
-      "x": 322,
-      "y": 840
+      "width": 320,
+      "x": 345,
+      "y": 664
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
@@ -382,7 +386,7 @@
       "x": 531,
       "y": 67
      },
-     "id": "dragdropdiv15",
+     "id": "dragdropdiv16",
      "nom": "Espace"
     }
    ],
@@ -514,7 +518,7 @@
      "− 3 plantes (adversaire : 0, barème)"
     ]
    },
-   "modele": "red_normal",
+   "modele": "red_xl_text",
    "textes": {
     "cost": "21",
     "description": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
@@ -526,7 +530,7 @@
      "Événement",
      "Espace"
     ],
-    "template": "red_normal",
+    "template": "red_xl_text",
     "title": "COMÈTE",
     "titleId": "dragdropdiv4"
    }

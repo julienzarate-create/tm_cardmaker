@@ -1,0 +1,66 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apresUnAnnuler": {
+   "change": true,
+   "historique": 1
+  },
+  "chaleur": {
+   "auto": "txt:5 img",
+   "icones": "img img img img img"
+  },
+  "energie": {
+   "auto": "img img img",
+   "chiffre": [
+    "txt:3 img",
+    "chiffre"
+   ],
+   "icones": [
+    "img img img",
+    "icones",
+    [
+     "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+     "span.sm-n « 3 »",
+     "button « ▶ » (Une de plus)",
+     "button.on.sm-aff « En icônes » (Affichage de la quantité : forcé en icônes répétées. Clic : revenir à l’automatique.)",
+     "button « − » (Perte : la ressource est retirée (signe moins))",
+     "button « + » (Gain : signe plus devant l’icône)",
+     "button «  » (Autre joueur (fond rouge))",
+     "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+    ]
+   ],
+   "menuAuto": [
+    "button « ◀ » (Une de moins (à 0, l’icône disparaît))",
+    "span.sm-n « 3 »",
+    "button « ▶ » (Une de plus)",
+    "button.sm-aff « Affichage auto » (Affichage de la quantité : automatique (de 1 à 3 icônes répétées, à partir de 4 le chiffre). Clic : forcer le chiffre.)",
+    "button « − » (Perte : la ressource est retirée (signe moins))",
+    "button « + » (Gain : signe plus devant l’icône)",
+    "button «  » (Autre joueur (fond rouge))",
+    "button « ✱ » (Ajouter une astérisque (puis choisir sa règle))"
+   ],
+   "retourAuto": [
+    "img img img",
+    false
+   ]
+  },
+  "importHarmonise": {
+   "calques": "NaN,NaN 826×1126 ; 0,0 826×1126 ; 180,92 21×60 ; 642,67 110×110 ; 115,765 459×120 ; 174,786 253×78 ; 440,786 119×78 ; 594,786 119×78",
+   "historique": 2,
+   "version": 1
+  },
+  "ou": {
+   "calque": [
+    62,
+    39,
+    62,
+    39
+   ],
+   "fiche": [
+    73,
+    46
+   ],
+   "pct": 100
+  }
+ }
+}

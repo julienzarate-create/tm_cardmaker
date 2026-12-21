@@ -4,7 +4,8 @@
 // positions) ; le site part d'une carte vierge du même modèle et ajoute chaque élément exactement comme un clic dans
 // le panneau de gauche (js/generateur-construction.js), puis le recale à sa place d'origine. Carte la plus FIDÈLE
 // possible : titre et textes traduits fidèlement (repris tels quels si la carte est en français), pas d'écran de
-// relecture, pas d'« Harmoniser » automatique. Les icônes inconnues sont découpées, posées à leur place et ciblées
+// relecture. « Harmoniser » se lance tout seul à la fin (point 194, habillage 15 : remplace l'ancienne règle « pas
+// d'Harmoniser automatique »). Les icônes inconnues sont découpées, posées à leur place et ciblées
 // sur la carte ; le journal (js/journal.js) note tout pour la mise à jour du site.
 // Corpus de noms et d'exemples FR : projet open source terraforming-mars
 // (github.com/terraforming-mars/terraforming-mars, licence GPL-3.0).
@@ -759,7 +760,7 @@ function placeArt(canvas, tplKey, name, fit) {
 // ---------- Construction : comme des clics, puis chaque rangée à sa place d'origine ----------
 // Chaque rangée d'icônes est déplacée d'un bloc (tailles officielles du site gardées) pour que son centre tombe sur
 // le centre de la rangée de la carte d'origine. Les icônes recalées deviennent « posées à la main » (comme après un
-// glisser) : « Harmoniser » les reprendra si Julien le lance.
+// glisser) ; « Harmoniser », lancé tout seul à la fin de l'import (point 194), les reprend.
 function placeRows(rows, f) {
   var size = cardSize(templateKey(f)), moved = 0;
   rows.forEach(function (r) {
@@ -1106,6 +1107,7 @@ function finishCreate(f) {
   // (confirmUnknown) ; « Elle existe déjà » (clic sur le bon élément) la remplace sans rien ajouter.
   unknown.forEach(function (x) { if (aLayers[x.id] && aLayers[x.id]._inconnu) aLayers[x.id]._inconnu.carte = f.title.fr || f.title.source || ''; });
   try { appliquerDecisions(); } catch (err) { console.warn('[TM]', err); }   // point 60
+  harmoniserApresImport();   // point 194 (habillage 15)
   st.report = report;
   closeImport();
   refreshPanel(true);
@@ -1113,6 +1115,27 @@ function finishCreate(f) {
   // Point 57 (habillage 5) : plus de fenêtre « écart de texte avec les tournures officielles » après l'import (elle surgissait
   // pendant l'import d'une série, sur une autre carte). Le texte lu est gardé tel quel ; pour le réécrire : « Écrire les textes ».
   return report;
+}
+
+// Point 194 (habillage 15, 21 décembre 2026) : Julien a changé d'avis : à la fin de CHAQUE import de carte (image, copie,
+// série), « Harmoniser » se lance tout seul (variante 1/4), pour une carte déjà présentable. Pas à la création à la main.
+// L'état importé brut reste dans l'historique juste avant : un seul « Annuler » (Ctrl + Z) y revient, et les flèches
+// ◀ ▶ du bouton Harmoniser proposent les autres variantes.
+function harmoniserApresImport() {
+  var E = window.TMErgo; if (!E || typeof E.harmonize !== 'function') return;
+  var b = aLayers.dragdropdiv0; if (!b) return;
+  if (b.width < b.height) b._hmode = 1; else b._hzMode = 1;   // variante 1/4 (cartes verticales) ou 1/N (horizontales)
+  if (typeof groupSelection !== 'undefined') groupSelection = [];
+  if (typeof selectedLayerId !== 'undefined') selectedLayerId = null;
+  var brut = typeof stateJson === 'function' ? stateJson() : null;
+  E._silentHarmo = true;
+  function go() { E.harmonize(0); }
+  try { if (window.TMJournal) TMJournal.silence(go); else go(); }
+  catch (err) { console.warn('[TM]', err); }
+  finally { E._silentHarmo = false; }
+  // Historique : [carte importée brute, carte harmonisée] : un seul « Annuler » revient à la carte brute.
+  if (brut && typeof stateJson === 'function') { undoHistory = [brut, stateJson()]; undoIndex = 1; if (typeof updateUndoButtons === 'function') updateUndoButtons(); }
+  if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
 }
 
 // ---------- Icônes inconnues : cible sur la carte, validation, remplacement par un clic ----------

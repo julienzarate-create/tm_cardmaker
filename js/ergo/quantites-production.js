@@ -299,7 +299,7 @@ function smParts0(l, h) {
   } else if (sm.chiffre && src(l) === "TR" && !l._inReq && !l._inVP) {
     // Point 130 (habillage 8) : une seule icône NT, le chiffre au milieu (Préludes officielles).
     parts.push({ k: "img", x: x, w: iw }); parts.push({ k: "in", s: String(n), x: x, w: iw, nt: 1 }); x += iw;
-  } else if (n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l))) {
+  } else if (affChiffre(l, n)) {
     // Point 159 (14 décembre) : des CARTES EN MAIN après le « / » s'écrivent toujours « 3 [carte] » (chiffre + UNE carte),
     // jamais 3 mini-cartes illisibles. Badges et ressources gardent leurs icônes répétées de 1 à 3.
     // Cartes officielles : hauteur du chiffre = 50 % de la hauteur d'une icône carrée (police 0,7 × icône) ;
@@ -331,6 +331,16 @@ function smParts0(l, h) {
   // Le symbole officiel dépasse à droite de l'icône : la rangée lui garde sa place.
   var mr = x; parts.forEach(function (p) { if (p.k === "sub" || p.k === "pad") mr = Math.max(mr, p.x + p.w); });
   return { w: mr, parts: parts };
+}
+// Point 195 (habillage 15) : affichage d'une quantité forcé par icône (_sm.aff, champ FACULTATIF du RAW) :
+// absent = Automatique (règle officielle ci-dessous), "chiffre" = « 3 » + une seule icône, "icones" = N icônes répétées.
+// Jamais dans l'encadré de prérequis ni dans la pastille PV (leurs règles restent fixes).
+function affOk(l) { var s = src(l); return !!(l && l.type === "block" && l._sm && smKind(l) === "icon" && !l._inReq && !l._inVP && !l._vpOne && !l._sm.x && s !== "TR" && s !== "plus_minus" && s !== "wild_standard"); }
+function affMode(l) { var a = l && l._sm && l._sm.aff; return affOk(l) && (a === "chiffre" || a === "icones") ? a : ""; }
+function affChiffre(l, n) {
+  var sm = l._sm || {}, a = affMode(l);
+  if (a && n > 1) return a === "chiffre";
+  return n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l));
 }
 // Point 159 : icône « carte en main » (ressource Carte du catalogue).
 function cardInHand(l) { return !!l && cat(l) === "resources" && src(l) === "card"; }
@@ -1289,6 +1299,13 @@ E.updateStepper = function () {
         var mlab = document.createElement("span"); mlab.className = "sm-n sm-max"; mlab.textContent = maxOf(l) + " MAX"; el.appendChild(mlab);
         btn("▶", "Limite plus haute", function () { E.setSm(id, "max", Math.min(MAX_MAX, maxOf(l) + 1)); });
       }
+    }
+    // Point 195 (habillage 15) : bouton à 3 états, propre à cette icône : Automatique (règle officielle : de 1 à 3 icônes
+    // répétées, à partir de 4 le chiffre) / Chiffre (« 3 » + une icône) / Icônes répétées. Visible dès qu'il y en a 2 ou plus.
+    if (affOk(l) && smCount(l) > 1) {
+      var afM = affMode(l), afNx = afM === "" ? "chiffre" : afM === "chiffre" ? "icones" : "";
+      var afLab = { "": "Affichage auto", chiffre: "En chiffre", icones: "En icônes" };
+      btn(afLab[afM], "Affichage de la quantité : " + (afM === "" ? "automatique (de 1 à 3 icônes répétées, à partir de 4 le chiffre)" : afM === "chiffre" ? "forcé en chiffre + une icône" : "forcé en icônes répétées") + ". Clic : " + (afNx === "" ? "revenir à l’automatique" : afNx === "chiffre" ? "forcer le chiffre" : "forcer les icônes répétées") + ".", function () { E.setSm(id, "aff", afNx); }, !!afM).classList.add("sm-aff");
     }
     // Point 130 (habillage 8) : NT avec son chiffre DESSUS (comme sur les Préludes) au lieu de N icônes répétées ; la quantité
     // ne change pas (◀ n ▶ la règle toujours) et la description dit toujours « 2 NT ».

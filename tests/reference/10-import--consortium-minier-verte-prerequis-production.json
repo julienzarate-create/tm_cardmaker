@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": true,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -285,12 +286,15 @@
         "row": "neg"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 1,
+      "_ord": 0,
       "_px": 281,
       "_py": 679,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
+      "_uf": 1,
       "height": 132,
       "params": "allimages allpreset",
       "type": "production",
@@ -345,7 +349,6 @@
       "_ry": 27,
       "_sm": {
        "g": "pbmxj3ei3g931e",
-       "ln": 0,
        "n": 1,
        "neg": false,
        "o": 1797000000056006,

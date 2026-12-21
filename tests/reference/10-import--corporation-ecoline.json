@@ -7,6 +7,7 @@
     {
      "calque": {
       "_ergoVP": false,
+      "_hzMode": 1,
       "color": "#ffffff",
       "height": 826,
       "params": "color",
@@ -327,7 +328,7 @@
       "_defH": 47,
       "_defW": 99,
       "_hz": "umxj3ei32931ez",
-      "_hzo": 10,
+      "_hzo": 20,
       "_uid": "umxj3ei48ks5mq",
       "element": "misc/arrow",
       "height": 47,
@@ -354,7 +355,7 @@
        "a": "umxj3ei48ks5mq",
        "s": "L"
       },
-      "_hzo": 20,
+      "_hzo": 10,
       "_resSrc": "plant",
       "_sm": {
        "g": "",

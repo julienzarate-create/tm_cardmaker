@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": true,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_normal",
+      "element": "templates/green_small_bottom",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Verte",
-      "params": "allimages allpreset",
+      "name": "Cadre : Verte Petit bas",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Verte"
+     "id": "dragdropdiv15",
+     "nom": "Cadre : Verte Petit bas"
     },
     {
      "calque": {
@@ -112,7 +112,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 612
+      "y": 664
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -123,7 +123,7 @@
       "data": "Placez cette tuile et augmentez la température de 2.",
       "font": "Pagella",
       "height": 27,
-      "justify": "center",
+      "justify": "left",
       "lineSpace": 4,
       "locked": false,
       "name": "Description",
@@ -132,9 +132,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
-      "x": 414,
-      "y": 834
+      "width": 215,
+      "x": 315,
+      "y": 768
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -203,13 +203,14 @@
       "_appliedPreset": "Corps de carte",
       "_ar": 0.8665254237288136,
       "_auto": true,
-      "_ax": 309,
-      "_ay": 679,
+      "_ax": 82,
+      "_ay": 732,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
       "_defW": 121,
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_sm": {
        "g": "",
        "n": 1,
@@ -226,8 +227,8 @@
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
       "width": 105,
-      "x": 309,
-      "y": 679
+      "x": 82,
+      "y": 732
      },
      "id": "dragdropdiv10",
      "nom": "Zone nucléaire"
@@ -237,12 +238,13 @@
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
       "_auto": true,
-      "_ax": 434,
-      "_ay": 680,
+      "_ax": 207,
+      "_ay": 733,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 2,
@@ -256,8 +258,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 86,
-      "x": 434,
-      "y": 680
+      "x": 207,
+      "y": 733
      },
      "id": "dragdropdiv11",
      "nom": "Température"
@@ -452,7 +454,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_normal",
+   "modele": "green_small_bottom",
    "textes": {
     "cost": "10",
     "description": "Placez cette tuile et augmentez la température de 2.",
@@ -463,7 +465,7 @@
     "tags": [
      "Terre"
     ],
-    "template": "green_normal",
+    "template": "green_small_bottom",
     "title": "ZONE NUCLÉAIRE",
     "titleId": "dragdropdiv4"
    }
