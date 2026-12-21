@@ -542,7 +542,7 @@
      "type": "block",
      "width": 120,
      "x": 503,
-     "y": 527
+     "y": 533
     },
     "description": "(Augmentez le niveau d’oxygène de 1.)",
     "effets": [],
@@ -1437,7 +1437,7 @@
      "type": "block",
      "width": 36,
      "x": 545,
-     "y": 527
+     "y": 533
     },
     "description": "(Augmentez la température de 1.)",
     "effets": [],
@@ -2332,7 +2332,7 @@
      "type": "block",
      "width": 156,
      "x": 485,
-     "y": 543
+     "y": 549
     },
     "description": "(Augmentez Vénus de 1.)",
     "effets": [],

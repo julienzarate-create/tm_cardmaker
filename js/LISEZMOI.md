@@ -86,6 +86,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `icone-proposee.js` | 🔣 section « Iconographie » des deux avis (point 251) : seulement pour une phrase de la carte qui n’a AUCUNE icône, jamais en remplacement d’une icône posée ; icône unique d’un seul tenant, charte visuelle du jeu, dessinée par OpenAI sur fond transparent, « Poser sur la carte » (calque image déplaçable), « Autre icône » ; sinon, bouton « Forcer une iconographie » (point 273 : ChatGPT propose quand même une icône fidèle à la charte du jeu) |
 | `icones-inconnues.js` | 🆕 icônes inconnues vues à l’import (points 275 et 276) : « Télécharger l’icône » dans l’encadré rouge, liste gardée dans le navigateur (IndexedDB `tm_icones_inconnues`), écran « Icônes à ajouter au site » (cases à cocher, ZIP, suppression) |
 | `avis-synthese.js` | 🧾 plan commun des deux avis (points 166 à 168) : 1 Équilibrage, 2 Jouer cette carte, 3 Composition, 4 Cohérence (titre, effets, prérequis, icônes, illustration, texte d’ambiance) ; verdict ✔ / ✘, 3 puces au plus, une solution « Je mettrais… » par section, « Détails » repliés |
+| `avis-dernier.js` | Point 198 : dernier « Avis Claude » et dernier « Avis ChatGPT » gardés carte par carte (localStorage `tm_avis_dernier`, champ facultatif `avis` en tête du RAW), bouton « Revoir le dernier avis » |
 | `avis-chatgpt.js` | 🎲 « Avis ChatGPT » sur l'équilibrage (joueur pro à la table, OpenAI `chat-latest`), avis indépendant : il ne reçoit pas l'« Avis Claude » |
 | `reconnaissance-image.js` | 🔎 lecture d’une **image** de carte pour « Analyser une série » (points 178 et 179), 100 % locale, sans IA : image exportée par le site = calques lus dans le bloc caché « tm_cardmaker » du PNG (exact) ; autre image = modèle, coût, badges, PV, prérequis et icônes du corps reconnus en redessinant les éléments du catalogue et en comparant les pixels ; renvoie des calques au format RAW |
 | `analyse-serie.js` | 📊 « Analyser une série » (écran d’accueil, points 169 à 177) : lit plusieurs RAW sans toucher à la carte en cours, statistiques comparées aux cartes officielles (`equilibrage/reference-serie.js`, fabriqué par `tests/outils/reference-serie.js`), tri et filtres, une dizaine de solutions chiffrées, bouton facultatif « 🤖 Proposer des pistes » (Claude) |
@@ -97,7 +98,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -143,6 +144,11 @@ défaut, de -60 à +60 depuis le point 170 de l’habillage 12). Point 194 : Vé
 cartes de version 1 ou 2 gardent 220 × 123 (`_venusLarge`).
 Habillage 15 (21 décembre 2026, point 195) : `_sm.aff` sur une icône (`"chiffre"` = « 3 » + une icône, `"icones"` =
 icônes répétées) ; absent = Automatique (règle officielle), donc un RAW plus ancien s’ouvre comme avant.
+Habillage 16 (21 décembre 2026) : point 197, un texte créé à neuf reçoit `_evit: -12` et `_evitBord: -4` (un texte
+chargé d’un RAW garde ce qu’il a : absent = anciennes valeurs 8 et 0) ; point 198, champ facultatif `avis` en tête du RAW
+(`{ claude: { res, sig, when }, gpt: { … } }`, derniers avis de la carte, texte seulement) ; point 201, `_frame`
+(`{ h, ty }`, déjà connu pour la description) sur le texte d’ambiance = cadre réglé à la main, texte calé en bas ; absent =
+mise en page automatique comme avant.
 
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
 comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement

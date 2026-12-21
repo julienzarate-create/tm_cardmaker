@@ -152,6 +152,8 @@
     "calque": {
      "_autoFull": "(Nécessite au plus 5 NT de moins que le joueur au plus fort NT. Gagnez 1 plante.)",
      "_autoText": "(Nécessite au plus 5 NT de moins que le joueur au plus fort NT. Gagnez 1 plante.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Nécessite au plus 5 NT de moins que le joueur au plus fort NT. Gagnez 1 plante.)",
      "font": "Pagella",
@@ -217,6 +219,8 @@
      "_appliedPreset": "Prérequis",
      "_autoH": 38,
      "_autoText": "max",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "max",
      "font": "Prototype",

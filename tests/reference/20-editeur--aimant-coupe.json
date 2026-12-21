@@ -119,6 +119,8 @@
     "calque": {
      "_autoFull": "(Gagnez 1 acier.)",
      "_autoText": "(Gagnez 1 acier.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Gagnez 1 acier.)",
      "font": "Pagella",
@@ -355,7 +357,7 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.75,
+      "_bodyF": 0.72,
       "_ergoVP": false,
       "color": "#ffffff",
       "height": 1126,
@@ -469,39 +471,14 @@
      "calque": {
       "_autoFull": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
       "_autoText": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
-      "_flow": {
-       "key": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)|27|4|Pagella|normal|normal|664|0",
-       "lines": [
-        {
-         "by": 699,
-         "cx": 206,
-         "t": "(Gagnez 1 acier, 1"
-        },
-        {
-         "by": 730,
-         "cx": 206,
-         "t": "chaleur et 1 titane."
-        },
-        {
-         "by": 761,
-         "cx": 206,
-         "t": "Placez une tuile"
-        },
-        {
-         "by": 792,
-         "cx": 232,
-         "t": "Cité. Gagnez 1 plante.)"
-        }
-       ],
-       "x0": 414,
-       "y0": 699
-      },
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Gagnez 1 acier, 1 chaleur et 1 titane. Placez une tuile Cité. Gagnez 1 plante.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 26,
       "justify": "center",
-      "lineSpace": 4,
+      "lineSpace": 0,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -511,7 +488,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 699
+      "y": 966
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -561,7 +538,7 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 345,
+      "_ax": 348,
       "_ay": 679,
       "_defH": 78,
       "_defW": 78,
@@ -573,16 +550,16 @@
        "o": 1797000000007001,
        "row": "pos"
       },
-      "_sw": 59,
+      "_sw": 56,
       "element": "resources/steel",
-      "height": 59,
+      "height": 56,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 59,
-      "x": 345,
+      "width": 56,
+      "x": 348,
       "y": 679
      },
      "id": "dragdropdiv9",
@@ -603,17 +580,17 @@
        "o": 1797000000014002,
        "row": "pos"
       },
-      "_sw": 69,
+      "_sw": 66,
       "element": "resources/titanium",
-      "height": 69,
+      "height": 66,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 69,
-      "x": 398,
-      "y": 730
+      "width": 66,
+      "x": 400,
+      "y": 732
      },
      "id": "dragdropdiv10",
      "nom": "Titane"
@@ -634,18 +611,18 @@
        "o": 1797000000021003,
        "row": "pos"
       },
-      "_sw": 93,
+      "_sw": 88,
       "_tileSrc": "city",
       "element": "tiles/city",
-      "height": 107,
+      "height": 102,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_otherbg allpreset",
       "type": "block",
-      "width": 93,
-      "x": 403,
-      "y": 753
+      "width": 88,
+      "x": 406,
+      "y": 756
      },
      "id": "dragdropdiv11",
      "nom": "Cité"
@@ -663,18 +640,18 @@
        "o": 1797000000028004,
        "row": "pos"
       },
-      "_sw": 59,
+      "_sw": 56,
       "_tagSrc": true,
       "element": "tags/building",
-      "height": 59,
+      "height": 56,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tag_otherbg allpreset",
       "type": "block",
-      "width": 59,
-      "x": 438,
-      "y": 763
+      "width": 56,
+      "x": 440,
+      "y": 765
      },
      "id": "dragdropdiv12",
      "nom": "Construction"
@@ -694,24 +671,24 @@
        "o": 1797000000035005,
        "row": "pos"
       },
-      "_sw": 69,
+      "_sw": 66,
       "element": "resources/plant",
-      "height": 69,
+      "height": 66,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 69,
-      "x": 165,
-      "y": 865
+      "width": 66,
+      "x": 167,
+      "y": 867
      },
      "id": "dragdropdiv13",
      "nom": "Plante"
     },
     {
      "calque": {
-      "_H": 59,
+      "_H": 56,
       "_ah": 110,
       "_aw": 110,
       "_deco": [],
@@ -749,15 +726,15 @@
        "o": 1797000000049006,
        "row": "pos"
       },
-      "_sw": 59,
+      "_sw": 56,
       "element": "resources/heat",
-      "height": 59,
+      "height": 56,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 59,
+      "width": 56,
       "x": 424,
       "y": 679
      },

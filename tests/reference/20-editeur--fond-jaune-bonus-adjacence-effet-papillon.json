@@ -118,6 +118,8 @@
     "calque": {
      "_autoFull": "(Placez cette tuile, cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE, cette tuile, cette tuile et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Elle offre un bonus d’adjacence de 2 M€. Elle offre un bonus d’adjacence de 1 acier ou 1 titane. Elle offre un bonus d’adjacence de 1 plante et 1 microbe. Les joueurs doivent payer 2 M€ lorsqu’ils placent une tuile adjacente à celle-ci. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
      "_autoText": "(Placez cette tuile, cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE, cette tuile, cette tuile et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Elle offre un bonus d’adjacence de 2 M€. Elle offre un bonus d’adjacence de 1 acier ou 1 titane. Elle offre un bonus d’adjacence de 1 plante et 1 microbe. Les joueurs doivent payer 2 M€ lorsqu’ils placent une tuile adjacente à celle-ci. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Placez cette tuile, cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE, cette tuile, cette tuile et cette tuile SUR UNE ZONE RÉSERVÉE POUR UN OCÉAN. Elle offre un bonus d’adjacence de 2 M€. Elle offre un bonus d’adjacence de 1 acier ou 1 titane. Elle offre un bonus d’adjacence de 1 plante et 1 microbe. Les joueurs doivent payer 2 M€ lorsqu’ils placent une tuile adjacente à celle-ci. Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
      "font": "Pagella",

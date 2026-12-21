@@ -118,6 +118,8 @@
     "calque": {
      "_autoFull": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
      "_autoText": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
      "font": "Pagella",

@@ -151,6 +151,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Requiert 13 % d’oxygène. Diminuez la production de plantes de n’importe quel joueur de 2. 1 PV par animal sur cette carte.",
       "font": "Pagella",
@@ -191,6 +193,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Action : Ajoutez 1 animal sur cette carte.)",
       "font": "Pagella",
@@ -275,6 +279,8 @@
       "_appliedPreset": "Prérequis",
       "_autoH": 38,
       "_autoText": "13%",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "13%",
       "font": "Prototype",

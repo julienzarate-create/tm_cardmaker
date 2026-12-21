@@ -175,6 +175,10 @@ var TM_VIGNETTES = {
     figurines: 'A posed original action figure on a tiny diorama workbench',
     peluches: 'A plush bear and a rabbit having a picnic on a bed',
     bois: 'A painted wooden train and blocks on a rug',
-    jeusociete: 'A top-down board with tokens, cards and dice, whimsical illustration'
+    jeusociete: 'A top-down board with tokens, cards and dice, whimsical illustration',
+    // Points 199 et 200 (habillage 16) : vignettes fournies par Julien (fichiers du site) ; scènes gardées pour une recréation.
+    scifistylise: 'A long cargo spaceship with transparent water tanks pouring streams of water over a red canyon, a lake and a deer on mossy rocks',
+    scificinema: 'A deer on a mossy hill watching a large spaceship spray blue mist over a greening red valley, small glass domes far away',
+    scificel: 'A huge drilling machine boring into an asteroid cliff in a shower of sparks, a ship lifting a crate of blue crystals, an astronaut and glowing tanks'
   }
 };

@@ -118,6 +118,8 @@
     "calque": {
      "_autoFull": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "_autoText": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "font": "Pagella",
@@ -158,6 +160,8 @@
    {
     "calque": {
      "_autoText": "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)",
      "font": "Pagella",

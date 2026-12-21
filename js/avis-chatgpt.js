@@ -24,7 +24,15 @@
   // Point 182 (habillage 13) : l'avis est rattaché à SA carte (fiche de « Mes cartes ») : jamais affiché sur une autre carte.
   function carteId() { try { return window.TMCartes && TMCartes.courante ? (TMCartes.courante() || '') : ''; } catch (e) { return ''; } }
   function autre() { return !!(st.res && (st.carte || '') !== carteId()); }
-  function etat() { var a = autre(); return { busy: st.busy, has: !!st.res && !a, stale: !a && !!(st.res && st.sig !== sig()), error: a ? null : st.error, when: st.when, vu: !!st.vu }; }
+  // Point 198 (habillage 16) : sur une carte sans avis en mémoire, on reprend son dernier avis gardé (Mes cartes, RAW).
+  function reprendre() {
+    if (st.busy || !window.TMAvisDernier) return;
+    if (st.res && !autre()) return;
+    var d = TMAvisDernier.lire('gpt'); if (!d) return;
+    st.res = d.res; st.sig = d.sig; st.carte = TMAvisDernier.carteId(); st.when = d.when; st.apercu = null; st.error = null; st.vu = true;
+  }
+  function revoir() { reprendre(); if (st.res && !autre()) montrer(); }
+  function etat() { try { reprendre(); } catch (e) { console.warn('[TM]', e); } var a = autre(); return { busy: st.busy, has: !!st.res && !a, stale: !a && !!(st.res && st.sig !== sig()), error: a ? null : st.error, when: st.when, vu: !!st.vu }; }
 
   function chaine() { return { type: 'string' }; }
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
@@ -87,6 +95,7 @@
         var o; try { o = JSON.parse(msg.content || ''); } catch (e) { throw new Error('Réponse de ChatGPT illisible. Réessaie.'); }
         st.res = o; st.sig = s0; st.carte = c0; st.when = Date.now(); st.apercu = apercu; st.busy = false; st.abort = null;
         st.vu = false;
+        if (window.TMAvisDernier) TMAvisDernier.garder('gpt', c0, { res: o, sig: s0, when: st.when });   // point 198
         // Point 243 (16 décembre) : l'avis se charge en arrière-plan, comme l'« Avis Claude » ; on clique pour le voir.
         notify();
       })
@@ -193,5 +202,5 @@
     st.sig = sig();
     var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
   });
-  window.TMAvisGPT = { lancer: lancer, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
+  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
 })();

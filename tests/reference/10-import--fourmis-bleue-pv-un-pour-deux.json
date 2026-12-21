@@ -151,6 +151,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
       "font": "Pagella",
@@ -191,6 +193,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.)",
       "font": "Pagella",
@@ -275,6 +279,8 @@
       "_appliedPreset": "Prérequis",
       "_autoH": 38,
       "_autoText": "4%",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "4%",
       "font": "Prototype",

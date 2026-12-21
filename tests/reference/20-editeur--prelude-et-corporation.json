@@ -131,6 +131,8 @@
      "calque": {
       "_autoFull": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "_autoText": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
       "font": "Pagella",
@@ -146,7 +148,7 @@
       "weight": "normal",
       "width": 466,
       "x": 337,
-      "y": 484
+      "y": 472
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -207,6 +209,8 @@
     {
      "calque": {
       "_autoText": "(Texte de l’effet.)",
+      "_evit": -12,
+      "_evitBord": -4,
       "_hzP": "umxj3ei4f367k8",
       "color": "#000000",
       "data": "(Texte de l’effet.)",
@@ -563,7 +567,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 1175882,
+   "png": 1176054,
    "textes": {
     "cost": "",
     "description": "(Vous commencez avec 2 M€ et une production d’acier de 1. Piochez 1 carte.)",
@@ -694,6 +698,8 @@
      "calque": {
       "_autoFull": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
       "_autoText": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",
       "font": "Pagella",
@@ -709,7 +715,7 @@
       "weight": "normal",
       "width": 902,
       "x": 563,
-      "y": 678
+      "y": 672
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -805,7 +811,7 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 408,
-      "_py": 529,
+      "_py": 535,
       "_sid": "pbmxj3ei2v931e",
       "_splitRel": null,
       "height": 120,
@@ -813,7 +819,7 @@
       "type": "production",
       "width": 311,
       "x": 408,
-      "y": 529
+      "y": 535
      },
      "id": "dragdropdiv9",
      "nom": "Production"
@@ -845,7 +851,7 @@
       "type": "block",
       "width": 78,
       "x": 514,
-      "y": 550
+      "y": 556
      },
      "id": "dragdropdiv10",
      "nom": "Acier"
@@ -878,7 +884,7 @@
       "type": "block",
       "width": 78,
       "x": 424,
-      "y": 550
+      "y": 556
      },
      "id": "dragdropdiv11",
      "nom": "M€"
@@ -914,7 +920,7 @@
       "type": "block",
       "width": 57,
       "x": 646,
-      "y": 549
+      "y": 555
      },
      "id": "dragdropdiv12",
      "nom": "Carte"
@@ -1037,7 +1043,7 @@
     "erreur": null,
     "zeros": []
    },
-   "png": 504330,
+   "png": 504146,
    "textes": {
     "cost": "",
     "description": "(Augmentez vos productions de M€ et d’acier de 1 pour chaque carte dans votre main.)",

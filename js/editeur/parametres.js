@@ -742,6 +742,14 @@ function toggleCaps(btn) {
   drawProject(); saveToHistory();
 }
 type2FuncList.text = addTextBox;
+// Point 197 (habillage 16) : valeurs d'évitement de départ d'un nouveau calque de texte (champs facultatifs du RAW).
+var EVIT_NOUVEAU = -12, EVIT_BORD_NOUVEAU = -4;
+function evitNeuf(layer) {
+  if (!layer || layer.type !== "text") return layer;
+  if (layer._evit === undefined) layer._evit = EVIT_NOUVEAU;
+  if (layer._evitBord === undefined) layer._evitBord = EVIT_BORD_NOUVEAU;
+  return layer;
+}
 function addTextBox(th) {
   var layer = {
     type:"text", data:"", x:0, y:0, width:110, height:21,
@@ -759,6 +767,9 @@ function addTextBox(th) {
   layer.x = Math.round(c.width / 2);
   layer.y = Math.round(c.height / 2);
   layer.width = 600;
+  // Point 197 (habillage 16) : un texte créé à neuf part avec les évitements -12 px (icônes) et -4 px (bords de carte).
+  // Au chargement d'un RAW (reloading), rien n'est ajouté : les anciens textes gardent leurs réglages.
+  if (!reloading) evitNeuf(layer);
   var newLayer = addLayer(t("layer_text") + layer.data.substr(0, 24), layer);
   drawProject();
   // Point 2 : sélection auto (sauf si appelé depuis loadFrom)

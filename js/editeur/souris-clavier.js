@@ -243,7 +243,9 @@ var hoverHandle = null;
 function updateHoverHandle(event) {
   if (layerToDrag !== null || event.buttons) return;
   var sel = selectedLayerId ? aLayers[selectedLayerId] : null, h = null;
-  if (sel && !sel.locked) { var p = getMousePos(event); h = getResizeHandle(sel, p.x, p.y); }
+  // Point 201 (habillage 16) : le texte d'ambiance (verrouillé dans les modèles) a quand même ses poignées de cadre.
+  var ambiance = sel && sel.locked && window.TMErgo && TMErgo.roles && TMErgo.roles().flavor === selectedLayerId;
+  if (sel && (!sel.locked || ambiance)) { var p = getMousePos(event); h = getResizeHandle(sel, p.x, p.y); }
   if (h !== hoverHandle) { hoverHandle = h; drawProject(); }
 }
 

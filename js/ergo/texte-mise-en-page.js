@@ -287,6 +287,9 @@ E.frameLimits = function (layer) {
   var g = layer.role || guessRole(layer);
   // Point 80 (14 décembre) : zones agrandies. Cartes bleues, zone du haut : quelques pixels de plus de chaque côté.
   if (g === "effect" || g === "effect2") { var bt = BLUE_TOP[E.templateName()]; if (!bt) return null; return { x0: SIDE_L - 10, x1: SIDE_R + 10, y0: 222, y1: bt[1] + 30, tab: null }; }
+  // Point 201 (habillage 16) : cadre du texte d'ambiance réglé à la main : de la carte (bords gauche et droit), sous le bas
+  // de la zone de description possible (120 px au-dessus de sa ligne), jusqu'au liseré du bas.
+  if (g === "flavor") { var lnF = roles().line ? L(roles().line) : null; return { x0: FRAME_L, x1: FRAME_R, y0: (lnF ? lnF.y : LINE_Y) - 120, y1: FLAVOR_FRAME_Y1, tab: null, notch: null }; }
   if (g !== "description") return null;
   // Description : jusque sur le liseré vert (marge d'impression minimale), du bas du cadre central à la ligne d'ambiance,
   // en évitant le petit rectangle en haut à droite de la zone grise.
@@ -588,8 +591,30 @@ E.flavorInfo = function () {
   var fh = !vertical() && fl._hzH0 ? fl._hzH0 : (Number(fl.height) || FLAVOR_H);
   return { width: Math.max(150, w), font: (fl.style || "italic") + " " + (fl.weight || "bold") + " " + fh + "px " + (fl.font || "Pagella") };
 };
+// Point 201 (habillage 16) : texte d'ambiance dans un cadre réglé à la main (poignées orange) : le cadre garde sa taille,
+// le texte passe à la ligne à sa largeur et reste calé en BAS du cadre ; sa ligne suit, au même écart qu'en automatique.
+// Champs : _frame = { h, ty } (comme la description) ; absent = mise en page automatique, comme avant.
+var FLAVOR_FRAME_Y1 = 1088, FLAVOR_FRAME_PAD = 3;
+E.flavorFrameFit = function (fl, f) {
+  if (!fl || !vertical()) return false;
+  f = f || E.frameRect(fl, true);
+  var al = fl.justify || "center";
+  fl.width = Math.round(f.w);
+  fl.x = al === "left" ? f.x : al === "right" ? f.x + f.w : f.x + f.w / 2;
+  var h = Number(fl.height) || FLAVOR_H, ls = Number(fl.lineSpace || 0), n = Math.max(1, countLines(fl));
+  var tb = E.textBounds(fl), desc = (tb.y + tb.h) - (Number(fl.y) + (n - 1) * (h + ls));
+  if (!isFinite(desc) || desc < 0) desc = Math.round(h * 0.25);
+  fl.y = Math.round(f.y + f.h - FLAVOR_FRAME_PAD - desc - (n - 1) * (h + ls));
+  fl._frame = { h: Math.round(f.h), ty: Math.round(f.y) - fl.y };
+  fl._overflow = E.textBounds(fl).y < f.y - 1;   // le texte dépasse en haut du cadre : contour rouge
+  var ln = roles().line ? L(roles().line) : null;
+  if (ln && !magnetOff()) ln.y = fl.y + (LINE_Y - FLAVOR_Y);
+  return true;
+};
 E.layoutFlavor = function () {
-  var r = roles(); if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
+  var r = roles();
+  if (!magnetOff() && vertical() && r.flavor && L(r.flavor) && L(r.flavor)._frame) { E.flavorFrameFit(L(r.flavor)); return; }   // point 201
+  if (magnetOff() || !vertical() || !r.flavor || (L(r.flavor) && L(r.flavor)._frame)) return;
   var fl = L(r.flavor), ln = r.line ? L(r.line) : null, v = vpLayer();
   if (v) {
     // À la hauteur du texte d'ambiance, le bord visible de la pastille est à ~12 % de sa largeur.

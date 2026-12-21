@@ -361,6 +361,8 @@ function deepHtml() {
   else h += '<button class="as-btn" id="as-deep" style="width:100%" title="Analyste chiffré : valeur selon le barème, verdict, corrections chiffrées">Avis Claude' + prix + '</button>' +
     (b.stale ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
     (b.error ? '<div class="as-status err">' + esc(b.error) + '</div>' : '');
+  // Point 198 (habillage 16) : la carte a changé (ou un nouvel avis tourne) : le dernier avis reste visible derrière ce bouton.
+  if (b.has && (b.stale || b.busy)) h += '<button class="as-btn alt as-revoir" id="as-deep-last" title="Rouvre le dernier avis de Claude sur cette carte, tel qu’il était (il peut porter sur une version précédente de la carte)">Revoir le dernier avis</button>';
   h += '</div><div class="as-avis-col">';
   var g = window.TMAvisGPT ? TMAvisGPT.etat() : null, pg = window.TMCost ? TMCost.indice('avis_chatgpt') : '';
   if (g) {
@@ -371,6 +373,7 @@ function deepHtml() {
     else h += '<button class="as-btn alt" id="as-gpt" style="width:100%" title="Joueur pro à la table : quand il la jouerait, combos, abus, cartes officielles proches, plaisir de jeu' + (avecC ? ' ; il dira s’il est d’accord avec Claude' : '') + '">Avis ChatGPT' + pg + '</button>' +
       (g.stale ? '<div class="as-muted">La carte a changé depuis le dernier avis : un clic en demande un nouveau.</div>' : '') +
       (g.error ? '<div class="as-status err">' + esc(g.error) + '</div>' : '');
+    if (g.has && (g.stale || g.busy)) h += '<button class="as-btn alt as-revoir" id="as-gpt-last" title="Rouvre le dernier avis de ChatGPT sur cette carte, tel qu’il était (il peut porter sur une version précédente de la carte)">Revoir le dernier avis</button>';
   }
   h += '</div></div>';
   // Point 41 (habillage 4) : la relecture de la clarté du texte (questions, puis texte complet), dans la fenêtre de l'avis.
@@ -408,6 +411,9 @@ function wireDeep() {
   if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) { console.warn("[TM]", e); } lastSig = ''; tick(); };
   if (see) see.onclick = function () { try { TB().show(); } catch (e) { console.warn("[TM]", e); } };
   if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) { console.warn("[TM]", e); } };
+  var dl = $('as-deep-last'), gl = $('as-gpt-last');   // point 198
+  if (dl) dl.onclick = function () { try { TB().revoir(); } catch (e) { console.warn("[TM]", e); } };
+  if (gl) gl.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.revoir(); };
   var gg = $('as-gpt'), gs = $('as-gpt-see'), gc = $('as-gpt-cancel');
   if (gg) gg.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.lancer(); lastSig = ''; tick(); };
   if (gs) gs.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.montrer(); };
@@ -1121,7 +1127,13 @@ var STYLES = [
   ['Figurines articulées', 'articulated action figures photographed in a diorama, visible plastic joints, toy photography', 'figurines', '🦾', '#566573,#e59866', 'jouet'],
   ['Peluches', 'soft plush toys, fuzzy fabric, stitched seams, cute stuffed characters and objects', 'peluches', '🐻', '#f5cba7,#d7bde2', 'jouet'],
   ['Jouets en bois', 'wooden toys, smooth painted wood, simple rounded shapes, visible wood grain', 'bois', '🪀', '#ba8b5f,#f9e79f', 'jouet'],
-  ['Jeu de société illustré', 'board game box cover illustration, warm painted style, inviting composition, rich details, no text', 'jeusociete', '🎲', '#6c3483,#f4d03f', 'jouet']
+  ['Jeu de société illustré', 'board game box cover illustration, warm painted style, inviting composition, rich details, no text', 'jeusociete', '🎲', '#6c3483,#f4d03f', 'jouet'],
+  // Points 199 et 200 (habillage 16) : deux styles de concept art science-fiction demandés par Julien (noms donnés par lui),
+  // famille « Science-fiction / tech » ; vignettes = ses deux images d'exemple (custom_assets/styles/).
+  ['Stylized Sci-Fi Concept Art', 'stylized science-fiction concept art, digital painting with bold defined outlines, visible painterly brush textures, saturated vivid colors, clean graphic shapes', 'scifistylise', '🛸', '#2b59c3,#ff8c42', 'scifi'],
+  ['Cinematic Sci-Fi Concept Art', 'cinematic science-fiction concept art, semi-realistic rendering, dramatic cinematic lighting with light beams, finely detailed textures, deep atmospheric perspective and haze', 'scificinema', '🎬', '#1d3557,#f4a261', 'scifi'],
+  // Habillage 16 (message de Julien du 21 décembre, ajouté au même lot) : cel-shading SF, lisible en petit format.
+  ['Stylized Sci-Fi Cel-Shading', 'stylized science-fiction cel-shaded illustration, semi-realistic video game concept art, sharp angular geometric shapes, large flat areas of saturated color, hard-edged shadows, simplified textures, few secondary details, strong contrasted cinematic lighting, keeps a 3D sense of depth, clean graphic composition close to modern sci-fi comics, very readable at small size', 'scificel', '🔷', '#3a2e7a,#f2a33a', 'scifi']
 ];
 // Avant le point 143, les images gardaient le NUMÉRO de leur style dans cette ancienne liste (figée : ne pas modifier).
 var STYLES_V1 = [
@@ -1213,10 +1225,12 @@ var VIGNETTES_SITE = [
   'affiche80', 'pulp', 'voyage', 'timbre', 'cartejeu', 'caisse', 'collage', 'carton', 'origami', 'ombres', 'tapisserie', 'pointcroix', 'patchwork',
   'feutre', 'vitrail', 'verremosaique', 'mosaique', 'ceramique', 'basrelief', 'sable', 'rupestre', 'egypte', 'grec', 'enluminure', 'steampunk',
   'atompunk', 'postapo', 'noir', 'sepia', 'polaroid', 'reportage', 'doubleexpo', 'macro', 'infrarouge', 'satellite', 'telescope', 'miniature',
-  'briques', 'figurines', 'peluches', 'bois', 'jeusociete'
+  'briques', 'figurines', 'peluches', 'bois', 'jeusociete',
+  'scifistylise', 'scificinema', 'scificel'   // points 199 et 200 (habillage 16)
 ];
 // Familles de styles (points 261 à 263) : ordre de la grille continue, petit titre de séparation discret.
-var FAMILLES = [['photo', 'Photo'], ['peinture', 'Peinture'], ['dessin', 'Dessin et gravure'], ['bd', 'BD et manga'], ['anim', 'Dessin animé et animation'],
+// Points 199 et 200 (habillage 16) : famille « Science-fiction / tech » (concept art SF), juste après Peinture.
+var FAMILLES = [['photo', 'Photo'], ['peinture', 'Peinture'], ['scifi', 'Science-fiction / tech'], ['dessin', 'Dessin et gravure'], ['bd', 'BD et manga'], ['anim', 'Dessin animé et animation'],
   ['jv2d', 'Jeux vidéo 2D'], ['jv3d', 'Jeux vidéo 3D'], ['3d', '3D et numérique'], ['affiche', 'Affiche et graphisme'], ['matiere', 'Matières et artisanat'],
   ['epoque', 'Époques et ambiances'], ['jouet', 'Jouets et miniatures']];
 function stylesParFamille() {
