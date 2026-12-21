@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 0.9,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -124,7 +125,7 @@
      "color": "#000000",
      "data": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -136,7 +137,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 895
+     "y": 896
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -164,7 +165,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,

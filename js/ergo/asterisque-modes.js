@@ -383,12 +383,13 @@ function updateAstMenu() {
 
 // ---------- Rangées d'action / d'effet des cartes bleues : centrées automatiquement (points 10 et 11) ----------
 // Toute la rangée [coût] [flèche ou deux-points] [gain] est centrée sur la carte, comme sur les vraies cartes ;
-// le texte d'action / d'effet reste en 27 et passe dessous ; s'il manque de la place, icônes ET texte rapetissent un peu.
+// le texte d'action / d'effet reste en 28 (point 205) et passe dessous ; s'il manque de la place, icônes ET texte rapetissent un peu.
 // Session 2, point 55 : d'abord les icônes jusqu'à 75 %, puis l'interligne 4 -> 0, puis le texte jusqu'à 22 avec les icônes jusqu'à 60 %.
-var TOP_STEPS = [[1, 27, 4], [0.92, 27, 4], [0.85, 27, 4], [0.8, 27, 4], [0.75, 27, 4], [0.75, 27, 2], [0.75, 27, 0], [0.7, 26, 0],
+// Point 205 (habillage 17) : texte à 28 au départ (avant 27).
+var TOP_STEPS = [[1, 28, 4], [0.92, 28, 4], [0.85, 28, 4], [0.8, 28, 4], [0.75, 28, 4], [0.75, 28, 2], [0.75, 28, 0], [0.7, 27, 0], [0.7, 26, 0],
   [0.67, 25, 0], [0.65, 24, 0], [0.62, 23, 0], [0.6, 22, 0], [0.55, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
 // Version « Grandes icônes » des rangées du haut : le texte rapetisse avant les icônes (point 70).
-var TOP_STEPS_BIG = [[1, 27, 4], [1, 27, 2], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
+var TOP_STEPS_BIG = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0], [0.92, 22, 0], [0.85, 22, 0],
   [0.8, 22, 0], [0.75, 22, 0], [0.7, 22, 0], [0.6, 22, 0], [0.5, 22, 0], [0.45, 20, 0], [0.4, 18, 0], [0.35, 16, 0], [0.3, 14, 0]];
 function topRowOf(l) { var rows = topRows(); for (var i = 0; i < rows.length; i++) if (rows[i].left.indexOf(l) >= 0 || rows[i].right.indexOf(l) >= 0) return rows[i]; return null; }
 function topTextFor(rows) {
@@ -431,11 +432,11 @@ E.layoutTopRows = function () {
   // Point 306 (18 décembre) : hauteur de l'image réglée à la main : taille native d'abord (sur une ligne, puis la partie
   // droite sur deux lignes), puis icônes ET texte réduits ensemble, même coefficient (comme la zone du bas, point 305).
   var prop = typeof imgReglee === "function" && imgReglee();
-  if (prop) STEPS = [[1, 27, 4]].concat(PROP_F.map(function (f) { return [f, Math.round(27 * f * 10) / 10, Math.round(4 * f * 10) / 10]; }));
+  if (prop) STEPS = [[1, DESC_H, 4]].concat(PROP_F.map(function (f) { return [f, Math.round(DESC_H * f * 10) / 10, Math.round(4 * f * 10) / 10]; }));
   // Audit des tailles P10 et P11 (20 décembre) : une grande icône (tuile, oxygène, température) garde sa taille (120) et ne fait
   // pas rétrécir ses voisines : le texte d'action / d'effet se resserre d'abord (interligne, puis taille jusqu'à 22).
   else if (rows.some(function (rw) { return rw.left.concat(rw.right).some(grandeIconeHaut); }) && !MV.big)
-    STEPS = [[1, 27, 4], [1, 27, 2], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0]].concat(TOP_STEPS.slice(1));
+    STEPS = [[1, 28, 4], [1, 28, 2], [1, 28, 0], [1, 27, 0], [1, 26, 0], [1, 25, 0], [1, 24, 0], [1, 23, 0], [1, 22, 0]].concat(TOP_STEPS.slice(1));
   // Points 40 et 55 (après PR 43) : toutes les versions gardent les icônes à leur taille NATIVE (100 %, flèche comprise) ;
   // seul le manque de place les fait rapetisser.
   var modeF = 1;

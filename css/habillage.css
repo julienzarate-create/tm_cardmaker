@@ -99,6 +99,11 @@ body .smod-btn { font-size: 13px; padding: 7px 14px; }
 body .as-btn { font-size: 13px; padding: 6px 10px; margin: 3px 2px 3px 0; }
 body .calques-mode, body .tag-mode-btn { font-size: 12px; padding: 3px 10px; border-radius: 4px; }
 body .btn-bascule { font-size: 12px; padding: 5px 11px; }
+/* Point 213 (habillage 17) : ordre des calques (Avancer, Reculer, Premier plan, Arrière-plan). */
+body .ordre-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+body .ordre-row .btn-bascule { padding: 4px 8px; }
+body .ordre-lab { font-size: 12px; opacity: .8; margin-right: 2px; }
+body #ordre-groupe { margin: 4px 0 6px; }
 body .btn-mot { font-family: "Times New Roman", serif; font-weight: 400; }
 body .sb-ready { font-size: 12.5px; padding: 7px 9px; }
 body .sb-ready:hover { color: #fff; }

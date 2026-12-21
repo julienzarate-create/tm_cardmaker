@@ -167,7 +167,7 @@
   function majAlerte(l, v) {
     if (!alerte) return;
     if (!genre) { alerte.style.display = "none"; return; }
-    var nat = genre === "titre" ? E.titreZone(l).nat : genre === "ambiance" && !vertical() && l._hzH0 ? Number(l._hzH0) : 27;
+    var nat = genre === "titre" ? E.titreZone(l).nat : genre === "ambiance" && !vertical() && l._hzH0 ? Number(l._hzH0) : (genre === "ambiance" ? FLAVOR_H : DESC_H);
     var t = Math.round(Number(v.height) * 10) / 10, reduit = t < nat - 0.05;
     alerte.style.display = "";
     alerte.className = reduit ? "reduit" : "ok";

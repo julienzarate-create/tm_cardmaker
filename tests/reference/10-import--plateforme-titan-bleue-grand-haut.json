@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -122,7 +123,7 @@
       "_evit": -12,
       "_evitBord": -4,
       "_flow": {
-       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|26|0|Pagella|normal|normal|360|0",
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|27|0|Pagella|normal|normal|360|0",
        "lines": [
         {
          "by": 894,
@@ -130,29 +131,29 @@
          "t": "Ajoutez 2 flotteurs sur"
         },
         {
-         "by": 920,
+         "by": 921,
          "cx": 408,
          "t": "N’IMPORTE QUELLE"
         },
         {
-         "by": 946,
+         "by": 948,
          "cx": 408,
          "t": "CARTE JOVIENNE."
         }
        ],
-       "x0": 407,
+       "x0": 411,
        "y0": 894
       },
       "_frame": {
-       "dy": -0.5,
-       "h": 80,
+       "dy": 0.25,
+       "h": 83,
        "ty": -20
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
       "font": "Pagella",
-      "height": 26,
+      "height": 27,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -163,7 +164,7 @@
       "type": "text",
       "weight": "normal",
       "width": 360,
-      "x": 407,
+      "x": 411,
       "y": 894
      },
      "id": "dragdropdiv6",
@@ -194,7 +195,7 @@
       "color": "#000000",
       "data": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -206,7 +207,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 430
+      "y": 431
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -234,7 +235,7 @@
       "color": "#000000",
       "data": "La porte du système jovien",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

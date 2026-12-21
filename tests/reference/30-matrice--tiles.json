@@ -465,7 +465,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -582,7 +582,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile.",
     "effets": [],
@@ -1402,7 +1402,7 @@
      "type": "block",
      "width": 104,
      "x": 301,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1465,7 +1465,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1582,7 +1582,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile Cité.",
     "effets": [],
@@ -2031,7 +2031,7 @@
      "type": "block",
      "width": 104,
      "x": 259,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -2096,7 +2096,7 @@
      "type": "block",
      "width": 104,
      "x": 466,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -2402,7 +2402,7 @@
      "type": "block",
      "width": 104,
      "x": 301,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -2465,7 +2465,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -2582,7 +2582,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile spéciale ou Cité.",
     "effets": [],
@@ -3031,7 +3031,7 @@
      "type": "block",
      "width": 117,
      "x": 253,
-     "y": 277
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -3402,7 +3402,7 @@
      "type": "block",
      "width": 117,
      "x": 295,
-     "y": 276
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -3465,7 +3465,7 @@
      "type": "block",
      "width": 117,
      "x": 416,
-     "y": 262
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -3582,7 +3582,7 @@
      "type": "block",
      "width": 117,
      "x": 505,
-     "y": 543
+     "y": 541
     },
     "description": "Placez une colonie.",
     "effets": [],
@@ -4030,7 +4030,7 @@
      "type": "block",
      "width": 142,
      "x": 240,
-     "y": 292
+     "y": 291
     },
     "description": "",
     "effets": [
@@ -4093,7 +4093,7 @@
      "type": "block",
      "width": 142,
      "x": 447,
-     "y": 277
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -4452,7 +4452,7 @@
      "type": "block",
      "width": 142,
      "x": 403,
-     "y": 276
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -4565,7 +4565,7 @@
      "type": "block",
      "width": 142,
      "x": 492,
-     "y": 558
+     "y": 557
     },
     "description": "Progressez TOUTES les tuiles Colonie de 1.",
     "effets": [],
@@ -4998,7 +4998,7 @@
      "type": "block",
      "width": 142,
      "x": 240,
-     "y": 292
+     "y": 291
     },
     "description": "",
     "effets": [
@@ -5359,7 +5359,7 @@
      "type": "block",
      "width": 142,
      "x": 282,
-     "y": 257
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -5420,7 +5420,7 @@
      "type": "block",
      "width": 142,
      "x": 403,
-     "y": 277
+     "y": 275
     },
     "description": "",
     "effets": [
@@ -5533,7 +5533,7 @@
      "type": "block",
      "width": 142,
      "x": 492,
-     "y": 558
+     "y": 557
     },
     "description": "Placez une colonie.",
     "effets": [],
@@ -6407,7 +6407,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -6530,7 +6530,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile.",
     "effets": [],
@@ -7350,7 +7350,7 @@
      "type": "block",
      "width": 124,
      "x": 291,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -7413,7 +7413,7 @@
      "type": "block",
      "width": 124,
      "x": 412,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -7530,7 +7530,7 @@
      "type": "block",
      "width": 125,
      "x": 501,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile Forêt.",
     "effets": [],
@@ -8374,7 +8374,7 @@
      "type": "block",
      "width": 104,
      "x": 301,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -8437,7 +8437,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -8562,7 +8562,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile Forêt.",
     "effets": [],
@@ -9540,7 +9540,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "",
     "effets": [],
@@ -9965,7 +9965,7 @@
      "type": "block",
      "width": 174,
      "x": 224,
-     "y": 275
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10026,7 +10026,7 @@
      "type": "block",
      "width": 174,
      "x": 431,
-     "y": 275
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10300,7 +10300,7 @@
      "type": "block",
      "width": 174,
      "x": 266,
-     "y": 275
+     "y": 274
     },
     "description": "",
     "effets": [
@@ -10361,7 +10361,7 @@
      "type": "block",
      "width": 174,
      "x": 387,
-     "y": 275
+     "y": 274
     },
     "description": "",
     "effets": [],
@@ -10466,7 +10466,7 @@
      "type": "block",
      "width": 139,
      "x": 494,
-     "y": 524
+     "y": 522
     },
     "description": "",
     "effets": [],
@@ -10879,7 +10879,7 @@
      "type": "block",
      "width": 79,
      "x": 272,
-     "y": 289
+     "y": 288
     },
     "description": "",
     "effets": [
@@ -10942,7 +10942,7 @@
      "type": "block",
      "width": 79,
      "x": 479,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -11301,7 +11301,7 @@
      "type": "block",
      "width": 79,
      "x": 435,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -11414,7 +11414,7 @@
      "type": "block",
      "width": 79,
      "x": 524,
-     "y": 555
+     "y": 553
     },
     "description": "Gagnez 1 flotte de commerce.",
     "effets": [],
@@ -11914,7 +11914,7 @@
      "type": "block",
      "width": 104,
      "x": 466,
-     "y": 267
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -12220,7 +12220,7 @@
      "type": "block",
      "width": 104,
      "x": 301,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -12283,7 +12283,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -12400,7 +12400,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez une tuile Océan.",
     "effets": [],
@@ -13284,7 +13284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -13401,7 +13401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -14284,7 +14284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -14401,7 +14401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -15284,7 +15284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -15401,7 +15401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -16284,7 +16284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -16401,7 +16401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -17284,7 +17284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -17401,7 +17401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -18284,7 +18284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -18401,7 +18401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -19284,7 +19284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -19401,7 +19401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -20284,7 +20284,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -20401,7 +20401,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -21292,7 +21292,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -21333,7 +21333,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE FORÊT",
      "_auto": true,
-     "_ax": 82,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -21355,7 +21355,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 82,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles ADJACENTE À UNE TUILE FORÊT.)",
@@ -21411,7 +21411,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -22298,7 +22298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -22415,7 +22415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -23298,7 +23298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -23415,7 +23415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -24298,7 +24298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -24415,7 +24415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -25298,7 +25298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -25415,7 +25415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -26298,7 +26298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -26415,7 +26415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -27298,7 +27298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -27415,7 +27415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -28298,7 +28298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -28415,7 +28415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -29298,7 +29298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -29415,7 +29415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -30298,7 +30298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -30415,7 +30415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -31298,7 +31298,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -31415,7 +31415,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -32306,7 +32306,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -32347,7 +32347,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "ADJACENTE À UNE TUILE CITÉ",
      "_auto": true,
-     "_ax": 82,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -32369,7 +32369,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 82,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles ADJACENTE À UNE TUILE CITÉ.)",
@@ -32425,7 +32425,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -33312,7 +33312,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -33429,7 +33429,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -34320,7 +34320,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -34361,7 +34361,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE VOLCANIQUE",
      "_auto": true,
-     "_ax": 82,
+     "_ax": 227,
      "_ay": 679,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -34383,7 +34383,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 344,
-     "x": 82,
+     "x": 227,
      "y": 679
     },
     "description": "(Placez 3 de ces tuiles SUR UNE ZONE VOLCANIQUE.)",
@@ -34439,7 +34439,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -35326,7 +35326,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -35443,7 +35443,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -36326,7 +36326,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -36443,7 +36443,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -37326,7 +37326,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -37443,7 +37443,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -37998,7 +37998,7 @@
      "_ar": 0.8665254237288136,
      "_astRule": "SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE",
      "_auto": true,
-     "_ax": 88,
+     "_ax": 324,
      "_ay": 733,
      "_bodyHeight": 142,
      "_bodyWidth": 142,
@@ -38022,7 +38022,7 @@
      "params": "allimages tiles_otherbg allpreset",
      "type": "block",
      "width": 149,
-     "x": 88,
+     "x": 324,
      "y": 733
     },
     "description": "(Retirez 1 de vos tuiles spéciales SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE.)",
@@ -38334,7 +38334,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -38453,7 +38453,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -39348,7 +39348,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -39467,7 +39467,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -40362,7 +40362,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -40481,7 +40481,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -41368,7 +41368,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -41485,7 +41485,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -42368,7 +42368,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -42485,7 +42485,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -43376,7 +43376,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -43495,7 +43495,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -44390,7 +44390,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -44509,7 +44509,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -45404,7 +45404,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -45523,7 +45523,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -46410,7 +46410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -46527,7 +46527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -47410,7 +47410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -47527,7 +47527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -48410,7 +48410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -48527,7 +48527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -49410,7 +49410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -49527,7 +49527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -50410,7 +50410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -50527,7 +50527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -51410,7 +51410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -51527,7 +51527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -52410,7 +52410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -52527,7 +52527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -53410,7 +53410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -53527,7 +53527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -54410,7 +54410,7 @@
      "type": "block",
      "width": 104,
      "x": 422,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -54527,7 +54527,7 @@
      "type": "block",
      "width": 105,
      "x": 511,
-     "y": 533
+     "y": 532
     },
     "description": "Placez cette tuile.",
     "effets": [],
@@ -54976,7 +54976,7 @@
      "type": "block",
      "width": 118,
      "x": 252,
-     "y": 277
+     "y": 276
     },
     "description": "",
     "effets": [
@@ -55041,7 +55041,7 @@
      "type": "block",
      "width": 118,
      "x": 459,
-     "y": 262
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -55410,7 +55410,7 @@
      "type": "block",
      "width": 118,
      "x": 415,
-     "y": 262
+     "y": 260
     },
     "description": "",
     "effets": [
@@ -55527,7 +55527,7 @@
      "type": "block",
      "width": 118,
      "x": 504,
-     "y": 543
+     "y": 541
     },
     "description": "Commercez avec une colonie.",
     "effets": [],

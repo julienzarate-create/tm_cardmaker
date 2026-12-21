@@ -12,9 +12,9 @@
     "Coût | 118,147 100×66 verrouillé",
     "Titre | 413,221 665×46 verrouillé",
     "Fan made | 413,594 150×24 verrouillé",
-    "Description | 414,797 664×27",
+    "Description | 414,798 664×28",
     "Ligne d’ambiance | 254,1012 2×NaN verrouillé",
-    "Texte d’ambiance | 413,1037 664×27 verrouillé",
+    "Texte d’ambiance | 413,1037 664×28 verrouillé",
     "Événement | 642,67 110×110",
     "Température | 158,643 36×120",
     "Océan | 214,642 105×121",
@@ -30,6 +30,7 @@
       "_bodyF": 1,
       "_ergoVP": false,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -166,7 +167,7 @@
       "color": "#000000",
       "data": "Augmentez la température de 1 et placez une tuile Océan. Retirez jusqu’à 3 plantes à n’importe quel joueur.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -178,7 +179,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 797
+      "y": 798
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -206,7 +207,7 @@
       "color": "#000000",
       "data": "Préparez-vous à être servis !",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -394,16 +395,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 23.75,
+     "adjusted": 22.799999999999997,
      "big": 0.05,
-     "cost": 21,
+     "cost": 20,
      "count": 0,
-     "delta": 0,
-     "ecart": 0,
-     "exact": 20.75,
-     "gain": 25,
-     "gained": 23.75,
-     "headline": "Valeur 24 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart 0 M€.",
+     "delta": 1,
+     "ecart": -1,
+     "exact": 19.799999999999997,
+     "gain": 24,
+     "gained": 22.8,
+     "headline": "Valeur 23 M€ · prix réel 24 M€ (21 imprimés + 3 d’achat) · écart -1 M€.",
      "lines": [
       {
        "adj": null,
@@ -440,22 +441,24 @@
       {
        "detail": "",
        "label": "Badge Événement",
+       "rouge": true,
        "tag": "event",
        "v": 0
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "rouge": true,
        "tag": "space",
-       "v": 1
+       "v": 0
       }
      ],
      "loss": 0,
      "mode": "project",
-     "net": -0.25,
+     "net": -1.1999999999999993,
      "paid": 24,
      "price": 24,
-     "redBig": 1.25,
+     "redBig": 1.2000000000000002,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -466,10 +469,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 23.75,
+     "value": 22.799999999999997,
      "verdict": [
       "ok",
-      "Équilibre parfait"
+      "Équilibrée"
      ],
      "vp": 0,
      "vpDef": 5,

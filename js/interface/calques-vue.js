@@ -56,7 +56,63 @@ function majVueCalques() {
     if (tuile) { if (inp && ch.title !== inp.value) ch.title = inp.value; }
     else if (ch.title) ch.removeAttribute("title");
   }
+  majBarreOrdreGroupe();
   syncBascules();
+}
+// ---------- Point 213 (habillage 17) : ordre des calques (devant / derrière), modes « Allégé » et « Complet » ----------
+// Le calque dessiné en dernier (en bas de la liste) est devant. Quatre boutons : « Avancer » (un cran devant), « Reculer »
+// (un cran derrière), « Premier plan » (tout devant), « Arrière-plan » (tout derrière, juste devant la Base : il peut
+// passer sous le cadre de la carte). Calque seul : dans ses réglages. Plusieurs calques sélectionnés : petite barre
+// au-dessus de la liste ; le bloc garde son ordre interne. L'ordre est celui que le RAW enregistre déjà (aucune clé
+// nouvelle). Un appui = un pas d'Annuler / Refaire. Le glisser-déposer de la liste reste possible (il enregistre aussi).
+var ORDRE_BOUTONS = [["avancer", "Avancer", "Un cran devant (passe devant le calque suivant)"], ["reculer", "Reculer", "Un cran derrière"],
+  ["premier", "Premier plan", "Tout devant"], ["arriere", "Arrière-plan", "Tout derrière (juste devant la Base) : peut passer sous le cadre de la carte"]];
+function ordreCibles() {
+  var gm = document.getElementById("groupmode");
+  if (gm && gm.checked && groupSelection.length > 1) return groupSelection.slice();
+  return selectedLayerId && aLayers[selectedLayerId] ? [selectedLayerId] : [];
+}
+function changerOrdre(sens, cibles) {
+  cibles = (cibles || ordreCibles()).filter(function (id) { return id !== "dragdropdiv0" && document.getElementById(id); });
+  var ll = document.getElementById("layerlist"); if (!ll || !cibles.length) return false;
+  var sel = {}; cibles.forEach(function (id) { sel[id] = 1; });
+  var tous = Array.prototype.map.call(ll.children, function (c) { return c.id; }).filter(function (id) { return aLayers[id]; });
+  var base = tous[0] === "dragdropdiv0" ? ["dragdropdiv0"] : [], reste = tous.slice(base.length), avant = reste.join("|"), i, t;
+  if (sens === "premier") reste = reste.filter(function (id) { return !sel[id]; }).concat(reste.filter(function (id) { return sel[id]; }));
+  else if (sens === "arriere") reste = reste.filter(function (id) { return sel[id]; }).concat(reste.filter(function (id) { return !sel[id]; }));
+  else if (sens === "avancer") { for (i = reste.length - 2; i >= 0; i--) if (sel[reste[i]] && !sel[reste[i + 1]]) { t = reste[i]; reste[i] = reste[i + 1]; reste[i + 1] = t; } }
+  else if (sens === "reculer") { for (i = 1; i < reste.length; i++) if (sel[reste[i]] && !sel[reste[i - 1]]) { t = reste[i]; reste[i] = reste[i - 1]; reste[i - 1] = t; } }
+  if (reste.join("|") === avant) { if (window.TMErgo && TMErgo.toast) TMErgo.toast(sens === "avancer" || sens === "premier" ? "Déjà tout devant." : "Déjà tout derrière."); return false; }
+  base.concat(reste).forEach(function (id) { var d = document.getElementById(id); if (d) ll.appendChild(d); });
+  drawProject();
+  if (typeof autoSaveImmediately === "function") autoSaveImmediately();
+  if (typeof saveToHistory === "function") saveToHistory();
+  return true;
+}
+function rangeeOrdre(id) {
+  var row = document.createElement("div"); row.className = "pr ordre-row"; if (id) row.id = id;
+  var lab = document.createElement("span"); lab.className = "ordre-lab"; lab.textContent = "Ordre :"; row.appendChild(lab);
+  ORDRE_BOUTONS.forEach(function (b) {
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn-bascule"; bt.setAttribute("data-ordre", b[0]);
+    bt.textContent = b[1]; bt.title = b[2];
+    bt.addEventListener("click", function (e) { e.stopPropagation(); changerOrdre(b[0]); });
+    row.appendChild(bt);
+  });
+  return row;
+}
+function majRangeeOrdre(l) {
+  var row = document.getElementById("ordre-row");
+  if (!row) { row = rangeeOrdre("ordre-row"); domParams.appendChild(row); }
+  else if (row.parentNode !== domParams) domParams.appendChild(row);
+  row.style.display = l && l.type !== "base" ? "" : "none";
+}
+function majBarreOrdreGroupe() {
+  var ll = document.getElementById("layerlist"); if (!ll) return;
+  var bar = document.getElementById("ordre-groupe"), gm = document.getElementById("groupmode");
+  var on = !!(gm && gm.checked && groupSelection.length > 1);
+  if (!bar) { if (!on) return; bar = rangeeOrdre("ordre-groupe"); ll.parentNode.insertBefore(bar, ll); }
+  bar.style.display = on ? "" : "none";
+  if (on) { var lab = bar.querySelector(".ordre-lab"); if (lab) lab.textContent = groupSelection.length + " calques sélectionnés, ordre :"; }
 }
 (function () {
   var b = document.getElementById("calques-mode"); if (!b) return;
@@ -209,6 +265,7 @@ function panneauCalque(id, layer) {
   creerBascules(); creerRangeeMots();
   majTaille();
   majPanneauImage(aLayers[id]);
+  majRangeeOrdre(aLayers[id]);   // point 213
   // Point 232 : « Corps de carte » / « Prérequis » (et Positif / Négatif) : même style que les autres boutons,
   // celui qui est actif est allumé.
   majModes(id);

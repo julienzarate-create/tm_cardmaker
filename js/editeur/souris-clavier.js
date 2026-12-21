@@ -603,6 +603,7 @@ function removeKeyInputFocus() {
 function moveLayerWithKey(event) {
   if (!keyFocusLayer) return;
   if (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA") return;
+  if (groupActive()) return;   // point 210 : sélection multiple = déplacement du bloc entier (moveGroupWithKey)
   var aspectRatio = keyFocusLayer.height / keyFocusLayer.width;
   var delta = getMoveDeltas(event, aspectRatio);
   if (!delta.x && !delta.y && !delta.w && !delta.h) return;
@@ -626,6 +627,33 @@ function moveLayerWithKey(event) {
   }
   event.preventDefault();
 }
+
+// Point 210 (habillage 17) : plusieurs calques sélectionnés (lasso, Maj + clic, cases du groupe) : les flèches déplacent
+// TOUT le bloc ensemble (1 px, Maj = 25 px), comme un déplacement à la souris (chacun garde sa place relative). Alt + flèches
+// (changer la taille) reste réservé à un calque seul : ignoré sur un groupe. Annuler / Refaire : les appuis rapprochés
+// (moins de 0,4 s d'écart) font un seul pas.
+var _groupKeyTimer = null;
+function moveGroupWithKey(event) {
+  if (!groupActive()) return;
+  if (!/^Arrow(Up|Down|Left|Right)$/.test(event.key) || event.ctrlKey || event.metaKey) return;
+  var t = event.target;
+  if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+  if (window.TMErgo && TMErgo.texteEnEdition && TMErgo.texteEnEdition()) return;
+  if (document.querySelector(".overlay:not(.hidden)")) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+  if (event.altKey) return;
+  var m = event.shiftKey ? 25 : 1, dx = 0, dy = 0;
+  if (event.key === "ArrowRight") dx = m; else if (event.key === "ArrowLeft") dx = -m; else if (event.key === "ArrowDown") dy = m; else dy = -m;
+  var list = groupMembers();
+  if (!list.length) return;
+  list.forEach(function (l) { l.x = Math.round(Number(l.x) + dx); l.y = Math.round(Number(l.y) + dy); });
+  if (window.TMErgo && TMErgo.afterGroupMove) TMErgo.afterGroupMove(groupSelection.slice());
+  drawProject();
+  if (selectedLayerId && aLayers[selectedLayerId]) majChampsPosition(aLayers[selectedLayerId]);
+  clearTimeout(_groupKeyTimer);
+  _groupKeyTimer = setTimeout(function () { autoSaveImmediately(); saveToHistory(); }, 400);
+}
+document.addEventListener("keydown", moveGroupWithKey, true);
 
 // Point 240 : champs X, Y, Largeur et Taille du panneau du calque mis à jour pendant un déplacement au clavier.
 function majChampsPosition(layer) {
@@ -724,8 +752,11 @@ function sortable(section, onUpdate) {
     if (oldIndicator) oldIndicator.remove();
     section.removeEventListener("dragover", onDragOver, false);
     section.removeEventListener("dragend",  onDragEnd,  false);
-    if (nextEl !== (dragEl && dragEl.nextSibling)) onUpdate(dragEl);
+    var bouge = nextEl !== (dragEl && dragEl.nextSibling);
+    if (bouge) onUpdate(dragEl);
     drawProject();
+    // Point 213 (habillage 17) : un ordre changé à la souris s'enregistre aussi (sauvegarde, Annuler / Refaire).
+    if (bouge && section.id === "layerlist") { if (typeof autoSaveImmediately === "function") autoSaveImmediately(); if (typeof saveToHistory === "function") saveToHistory(); }
     dragEl = null;
   }
 

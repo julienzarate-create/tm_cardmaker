@@ -9,6 +9,7 @@
       "_bodyF": 0.9,
       "_ergoVP": false,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -124,7 +125,7 @@
       "color": "#000000",
       "data": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -136,7 +137,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 875
+      "y": 876
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -164,7 +165,7 @@
       "color": "#000000",
       "data": "L’azote épaissit l’atmosphère et sert d’engrais",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -481,16 +482,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 45.76,
+     "adjusted": 44,
      "big": 0.12,
-     "cost": 43,
+     "cost": 41,
      "count": 0,
-     "delta": -12,
-     "ecart": 12,
-     "exact": 42.76,
-     "gain": 52,
-     "gained": 45.76,
-     "headline": "Valeur 46 M€ · prix réel 34 M€ (31 imprimés + 3 d’achat) · écart +12 M€.",
+     "delta": -10,
+     "ecart": 10,
+     "exact": 41,
+     "gain": 50,
+     "gained": 44,
+     "headline": "Valeur 44 M€ · prix réel 34 M€ (31 imprimés + 3 d’achat) · écart +10 M€.",
      "lines": [
       {
        "adj": null,
@@ -527,28 +528,31 @@
       {
        "detail": "",
        "label": "Badge Événement",
+       "rouge": true,
        "tag": "event",
        "v": 0
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "rouge": true,
        "tag": "space",
-       "v": 1
+       "v": 0
       },
       {
        "detail": "",
        "label": "Badge Plante",
+       "rouge": true,
        "tag": "plant",
-       "v": 1
+       "v": 0
       }
      ],
      "loss": 0,
      "mode": "project",
-     "net": 11.759999999999998,
+     "net": 10,
      "paid": 34,
      "price": 34,
-     "redBig": 6.24,
+     "redBig": 6,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -559,7 +563,7 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 45.76,
+     "value": 44,
      "verdict": [
       "bad",
       "Trop forte"

@@ -205,13 +205,33 @@ module.exports = [
     const serieChoisie = await page.evaluate(() => document.getElementById('gen-serie').value);
     await page.click('#gen-go');
     await page.waitForFunction(() => document.getElementById('gen-overlay').classList.contains('hidden') && Object.keys(aLayers).length > 5, null, { timeout: 8000 });
-    await page.waitForFunction(() => !document.getElementById('eq-overlay').classList.contains('hidden'), null, { timeout: 8000 });
+    await page.waitForFunction(() => { const o = document.getElementById('cl-overlay'); return o && !o.classList.contains('hidden'); }, null, { timeout: 8000 });
     await page.waitForTimeout(300);
     const message = await page.evaluate(() => { const d = document.querySelector('.tm-dialogue'); return d ? d.innerText : (window.TM_DERNIER_MESSAGE || ''); });
     const textes = await page.evaluate(() => { const r = TMErgo.roles(); return { description: r.description && aLayers[r.description].data, prerequis: r.req && aLayers[r.req].data }; });
-    const clarteOnglet = await texte(page, '#cl-claude');
+    const clarteOnglet = await texte(page, '#cl-overlay .cl-panneau');
     const fiches = await page.evaluate(() => new Promise(res => setTimeout(() => TMCartes.liste().then(l => res(l.map(r => ({ genere: !!r.genere, serie: r.serie || null, num: r.num || null })))).catch(e => res(String(e))), 600)));
     return { nbRequetes: requetes.length, serieChoisie, message, textes, clarteOnglet, numero: await page.evaluate(() => TMNum.etat().carte), mesCartes: fiches };
+  } },
+  { nom: 'clarte-du-texte-section-de-l-avis', noeud: async (page) => {
+    // Point 214 (habillage 17) : plus d'onglet : la section « Clarté du texte » fait partie de l'avis (champ clarity),
+    // texte proposé, choix tranché par l'IA, « Mettre sur la carte ».
+    const CL = { verdict: 'à revoir', remarques: 'Le texte ne dit pas si la carte se joue au maximum d’oxygène.',
+      description: 'Diminuez l’oxygène de 1, même au maximum.', effets: [], choix: [{ question: 'Jouable au maximum ?', reponse: 'Oui.' }] };
+    const requetes = await fausseApi(page, [claude(Object.assign({}, BILAN, { clarity: CL }))]);
+    await page.evaluate(async () => {
+      await T.demarrer('red_normal'); T.clic('globalparameters/oxygen'); TMErgo.applyTitle('Générateur atmosphérique');
+      localStorage.setItem('tm_import_key', 'cle-de-test-claude');
+      TMBalance.open(); document.getElementById('eq-model').value = 'claude-sonnet-5-5';
+    });
+    await page.click('#eq-current');
+    await attendreFin(page, '#eq-result');
+    const onglets = await page.evaluate(() => document.querySelectorAll('.cl-onglets').length);
+    const section = await texte(page, '#eq-result [data-cl-sec="claude"]');
+    await page.click('#eq-result [data-cl-sec="claude"] [data-cla="poser"]');
+    const description = await page.evaluate(() => { const r = TMErgo.roles(); return r.description && aLayers[r.description].data; });
+    const schema = await page.evaluate(() => Object.keys(TMBalance.buildSchema().properties));
+    return { nbRequetes: requetes.length, onglets, section, description, schema };
   } },
   { nom: 'clarte-du-texte-questions-puis-texte', noeud: async (page) => {
     // Point 41 (habillage 4) : questions, réponse de Julien (une vide), texte complet, « Mettre sur la carte ».
@@ -225,15 +245,15 @@ module.exports = [
       await T.demarrer('red_normal'); T.clic('globalparameters/oxygen'); TMErgo.applyTitle('Générateur atmosphérique');
       localStorage.setItem('tm_import_key', 'cle-de-test-claude'); TMClarte.ouvrir('claude');
     });
-    const debut = await texte(page, '#cl-claude');
-    await page.click('#cl-claude [data-cl="q"]');
-    await page.waitForSelector('#cl-claude textarea[data-q="0"]', { timeout: 8000 });
-    const questions = await texte(page, '#cl-claude');
-    await page.fill('#cl-claude textarea[data-q="0"]', 'Oui, mais la fin de partie reste amorcée.');
-    await page.click('#cl-claude [data-cl="t"]');
-    await page.waitForSelector('#cl-claude [data-cl="poser"]', { timeout: 8000 });
-    const propose = await texte(page, '#cl-claude');
-    await page.click('#cl-claude [data-cl="poser"]');
+    const debut = await texte(page, '#cl-overlay .cl-panneau');
+    await page.click('#cl-overlay .cl-panneau [data-cl="q"]');
+    await page.waitForSelector('#cl-overlay .cl-panneau textarea[data-q="0"]', { timeout: 8000 });
+    const questions = await texte(page, '#cl-overlay .cl-panneau');
+    await page.fill('#cl-overlay .cl-panneau textarea[data-q="0"]', 'Oui, mais la fin de partie reste amorcée.');
+    await page.click('#cl-overlay .cl-panneau [data-cl="t"]');
+    await page.waitForSelector('#cl-overlay .cl-panneau [data-cl="poser"]', { timeout: 8000 });
+    const propose = await texte(page, '#cl-overlay .cl-panneau');
+    await page.click('#cl-overlay .cl-panneau [data-cl="poser"]');
     const description = await page.evaluate(() => { const r = TMErgo.roles(); return r.description && aLayers[r.description].data; });
     return { requetes, debut, questions, propose, description };
   } },

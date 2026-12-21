@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -156,7 +157,7 @@
       "color": "#000000",
       "data": "L’oxygène doit être de 5 % ou moins.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -186,7 +187,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 981
+      "y": 980
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -196,7 +197,7 @@
       "color": "#000000",
       "data": "Se préparer à coloniser les lunes de Jupiter",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -208,7 +209,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1006
+      "y": 1005
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

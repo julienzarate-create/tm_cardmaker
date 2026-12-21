@@ -8,6 +8,7 @@
      "calque": {
       "_ergoVP": false,
       "_hzMode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 826,
       "params": "color",
@@ -124,11 +125,11 @@
     },
     {
      "calque": {
-      "_hzH0": 27,
+      "_hzH0": 28,
       "color": "#000000",
       "data": "Une production organique de carburants",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

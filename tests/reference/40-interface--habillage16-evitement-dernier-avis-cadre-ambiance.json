@@ -4,25 +4,25 @@
   "apres": {
    "basDuTexte": 3,
    "cadre": {
-    "h": 33,
+    "h": 35,
     "w": 746,
     "x": 40,
-    "y": 1006
+    "y": 1004
    },
    "depasse": false,
    "frame": {
-    "h": 33,
-    "ty": -22
+    "h": 35,
+    "ty": -24
    },
    "ligneAuDessus": true,
    "lignes": 1
   },
   "avant": {
    "cadre": {
-    "h": 53,
+    "h": 55,
     "w": 664,
     "x": 81,
-    "y": 986
+    "y": 984
    },
    "lignes": 2
   },
@@ -52,10 +52,10 @@
   ],
   "texteChange": {
    "cadre": {
-    "h": 33,
+    "h": 35,
     "w": 746,
     "x": 40,
-    "y": 1006
+    "y": 1004
    },
    "lignes": 1
   }

@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 1,
      "_ergoVP": true,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -123,7 +124,7 @@
      "color": "#000000",
      "data": "(Piochez 1 carte. 1 PV par groupe de 2 microbes sur cette carte.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "left",
      "lineSpace": 4,
      "locked": false,
@@ -135,7 +136,7 @@
      "weight": "normal",
      "width": 353,
      "x": 177,
-     "y": 868
+     "y": 867
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -152,7 +153,7 @@
      "type": "block",
      "width": 98,
      "x": 364,
-     "y": 289
+     "y": 287
     },
     "id": "dragdropdiv7",
     "nom": "Action"
@@ -165,7 +166,7 @@
      "color": "#000000",
      "data": "(Action : Dépensez 2 M€ pour ajouter 1 microbe sur cette carte.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -177,7 +178,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 380
+     "y": 379
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -205,7 +206,7 @@
      "color": "#000000",
      "data": "Petites mais costaudes",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -317,7 +318,7 @@
      "type": "block",
      "width": 78,
      "x": 269,
-     "y": 274
+     "y": 272
     },
     "id": "dragdropdiv13",
     "nom": "M€"
@@ -350,7 +351,7 @@
      "type": "block",
      "width": 78,
      "x": 479,
-     "y": 274
+     "y": 272
     },
     "id": "dragdropdiv14",
     "nom": "Microbe"

@@ -10,6 +10,7 @@
        "t": -30,
        "tpl": "blue_mid_top"
       },
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -127,7 +128,7 @@
       "color": "#000000",
       "data": "Description de carte (effet immédiat éventuel).",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -139,7 +140,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 942
+      "y": 926
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -155,8 +156,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 98,
-      "x": 443,
-      "y": 274
+      "x": 420,
+      "y": 287
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -182,7 +183,7 @@
       "color": "#000000",
       "data": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -194,7 +195,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 365
+      "y": 379
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -222,7 +223,7 @@
       "color": "#000000",
       "data": "La chaleur se vend bien",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -267,9 +268,9 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 235,
-      "x": 191,
-      "y": 259
+      "width": 189,
+      "x": 214,
+      "y": 272
      },
      "id": "dragdropdiv11",
      "nom": "Chaleur"
@@ -301,8 +302,8 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 558,
-      "y": 259
+      "x": 535,
+      "y": 272
      },
      "id": "dragdropdiv12",
      "nom": "M€"
@@ -422,6 +423,7 @@
        "t": -30,
        "tpl": "blue_mid_top"
       },
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -539,7 +541,7 @@
       "color": "#000000",
       "data": "Description de carte (effet immédiat éventuel).",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -551,7 +553,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 942
+      "y": 926
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -567,8 +569,8 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 98,
-      "x": 443,
-      "y": 274
+      "x": 420,
+      "y": 287
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -594,7 +596,7 @@
       "color": "#000000",
       "data": "(Action : Dépensez jusqu’à 5 chaleurs pour gagner le double en M€.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -606,7 +608,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 365
+      "y": 379
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -634,7 +636,7 @@
       "color": "#000000",
       "data": "La chaleur se vend bien",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -679,9 +681,9 @@
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 235,
-      "x": 191,
-      "y": 259
+      "width": 189,
+      "x": 214,
+      "y": 272
      },
      "id": "dragdropdiv11",
      "nom": "Chaleur"
@@ -713,8 +715,8 @@
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
       "width": 78,
-      "x": 558,
-      "y": 259
+      "x": 535,
+      "y": 272
      },
      "id": "dragdropdiv12",
      "nom": "M€"

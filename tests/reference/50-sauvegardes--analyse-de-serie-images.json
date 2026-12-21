@@ -72,7 +72,7 @@
    {
     "cout": 31,
     "crans": 3,
-    "ecart": -2,
+    "ecart": -3,
     "elements": [
      "globalparameters/temperature",
      "globalparameters/temperature",
@@ -98,7 +98,7 @@
      "event"
     ],
     "titre": "comete",
-    "valeur": 31.5
+    "valeur": 30.6
    },
    {
     "cout": 6,
@@ -132,7 +132,7 @@
    {
     "cout": 12,
     "crans": 0,
-    "ecart": -14,
+    "ecart": -15,
     "f": {
      "moteur": false,
      "parametres": false,
@@ -152,7 +152,7 @@
      "event"
     ],
     "titre": "",
-    "valeur": 1
+    "valeur": 0
    }
   ],
   "corrigee": {
@@ -184,7 +184,7 @@
     "event"
    ],
    "titre": "comete",
-   "valeur": 23.400000000000002
+   "valeur": 22.799999999999997
   },
   "memeValeurExacteEtVue": true,
   "panneau": "🔎 Images de cartes lues : 1 exacte (exportée par le site), 3 reconnues à l’œil (sans IA)",

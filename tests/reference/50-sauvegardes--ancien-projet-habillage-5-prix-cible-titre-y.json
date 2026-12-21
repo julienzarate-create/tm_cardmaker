@@ -14,6 +14,7 @@
      "calque": {
       "_autoCost": false,
       "_prixCible": 14,
+      "_t28": 1,
       "_tplVerrou": true,
       "color": "#ffffff",
       "height": 1126,
@@ -131,7 +132,7 @@
       "color": "#000000",
       "data": "(Gagnez 1 énergie.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "left",
       "lineSpace": 4,
       "locked": false,
@@ -143,7 +144,7 @@
       "weight": "normal",
       "width": 564,
       "x": 182,
-      "y": 869
+      "y": 870
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -169,7 +170,7 @@
       "color": "#000000",
       "data": "Texte d'effet ou d'action !",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -181,7 +182,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 363
+      "y": 364
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -209,7 +210,7 @@
       "color": "#000000",
       "data": "Le vent de Mars ne dort jamais",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

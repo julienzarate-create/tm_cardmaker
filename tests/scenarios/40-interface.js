@@ -156,6 +156,65 @@ const S = [
     T.deselectionner(); drawProject(); saveToHistory();
     return out;
   } },
+  // Habillage 17 : 203 (badges d'une carte rouge), 205-207 (textes à 28, conversion 27 -> 28 d'une ancienne carte, repère
+  // _t28, bilan), 210 (flèches sur une sélection multiple), 212 (proposition d'icônes gardée avec l'avis), 213 (ordre des calques).
+  { nom: 'habillage17-badges-rouges-28px-fleches-ordre', image: true, page: async () => {
+    const out = {};
+    // 203 : même carte, verte puis rouge : badges Science / Espace / Événement.
+    const r0 = { kind: 'automated', cost: 10, tags: ['science', 'space'], items: [], requirement: { kind: 'none', label: '', amount: null, tag: null }, scaling: null, engine: null };
+    const val = c => TMBalance.compute(c).lines.filter(l => /^Badge/.test(l.label)).map(l => l.label + ' = ' + l.v);
+    out.badgesVerte = val(r0);
+    out.badgesRouge = val(Object.assign({}, r0, { kind: 'event', tags: ['science', 'space', 'event'] }));
+    // 205 : modèle neuf en 28.
+    await T.demarrer('green_normal');
+    const ro = TMErgo.roles();
+    out.neuf = { description: aLayers[ro.description].height, ambiance: aLayers[ro.flavor].height, repere: aLayers.dragdropdiv0._t28 };
+    // 206 / 207 : ancienne carte (description et ambiance à 27, une autre taille à 25 réglée à la main), sans repère.
+    aLayers[ro.description].height = 27; aLayers[ro.flavor].height = 27;
+    const libre = addTextBox('Texte libre'); libre.height = 25; libre.role = 'description2';
+    delete aLayers.dragdropdiv0._t28;
+    const res = TMErgo.texte28();
+    out.conversion = { res: res, description: aLayers[ro.description].height, ambiance: aLayers[ro.flavor].height, libre: libre.height, repere: aLayers.dragdropdiv0._t28 };
+    out.deuxiemeFois = TMErgo.texte28();
+    TMConv28.noter(res); TMConv28.bilan(true);
+    out.bilan = TMConv28.dernier;
+    // 210 : deux icônes sélectionnées au lasso, flèche droite ×3, Maj + flèche bas (25 px) ; Alt ignoré.
+    T.deselectionner(); const a = T.clic('resources/plant'); T.deselectionner(); const b = T.clic('resources/heat'); T.deselectionner();
+    const pos = () => [aLayers[a].x, aLayers[a].y, aLayers[b].x, aLayers[b].y];
+    const p0 = pos();
+    groupSelection = [a, b]; document.getElementById('groupmode').checked = true;
+    const touche = (key, o) => document.dispatchEvent(new KeyboardEvent('keydown', Object.assign({ key: key, bubbles: true, cancelable: true }, o || {})));
+    touche('ArrowRight'); touche('ArrowRight'); touche('ArrowRight'); touche('ArrowDown', { shiftKey: true }); touche('ArrowLeft', { altKey: true });
+    const p1 = pos();
+    out.fleches = { dx: [p1[0] - p0[0], p1[2] - p0[2]], dy: [p1[1] - p0[1], p1[3] - p0[3]], tailleGardee: aLayers[a].width };
+    // 213 : ordre du groupe (garde son ordre interne), puis d'un calque seul.
+    const ordre = () => Array.from(document.getElementById('layerlist').children).map(d => d.id);
+    const i0 = ordre();
+    changerOrdre('arriere');
+    const i1 = ordre();
+    out.ordreGroupe = { avantA: i0.indexOf(a) < i0.indexOf(b), apresA: i1.indexOf(a) < i1.indexOf(b), justeApresBase: [i1.indexOf(a), i1.indexOf(b)], barre: !!document.getElementById('ordre-groupe') && document.getElementById('ordre-groupe').style.display !== 'none' };
+    changerOrdre('premier');
+    const i2 = ordre(); out.premierPlan = [i2.length - 1 - i2.indexOf(b), i2.length - 1 - i2.indexOf(a)];
+    T.deselectionner(); T.selectionner(a);
+    out.boutonsCalque = Array.from(document.querySelectorAll('#ordre-row button')).map(x => x.textContent);
+    const ia = ordre().indexOf(a); changerOrdre('reculer'); out.reculer = ordre().indexOf(a) - ia;
+    // 212 : recette d'icône gardée avec le dernier avis de la carte, relue tant que la carte n'a pas changé.
+    const cid = TMAvisDernier.carteId() || '';
+    const sig = TMBalance.currentCardText();
+    TMAvisDernier.garder('gpt', cid, { res: { name: 'Avis' }, sig: sig, when: 1 });
+    TMAvisDernier.garderIcone('gpt', { force: { verdict: 'à améliorer', texte: 'phrase', icone: 'plante barrée', dessin: 'plant', proposition: '' }, items: [{ ic: { verdict: 'à améliorer', texte: 'phrase', icone: 'plante barrée', dessin: 'plant', proposition: '' }, recette: { elements: [{ cle: 'resources/plant', nombre: 1, dessus: false, taille: 1 }], manque: '' } }] });
+    const lu = TMAvisDernier.lire('gpt') || {};
+    out.iconeGardee = cid ? { force: !!(lu.icone && lu.icone.force), items: lu.icone ? lu.icone.items.length : 0, teteRaw: !!((TMAvisDernier.tete() || {}).gpt || {}).icone } : 'pas de carte';
+    // 208 / 209 : « Une carte vierge » ouvre « Choisir un type de carte » sans animation ; « ◀ Accueil » ramène à l'éditeur.
+    TMAccueil.ouvrirTypes(''); await T.pause(60);
+    const ecran = document.getElementById('start-screen');
+    out.carteVierge = { ecranTypes: ecran.style.display !== 'none' && ecran.classList.contains('ac-vue-types'), animation: ecran.classList.contains('ac-voyage') };
+    document.getElementById('ac-types-retour').click(); await T.pause(30);
+    out.carteVierge.retourEditeur = ecran.style.display === 'none';
+    const box = document.createElement('div'); box.innerHTML = TMIcone.section({}, 'gpt'); out.sectionIcone = box.innerText.split('\n').map(x => x.trim()).filter(Boolean);
+    T.deselectionner(); drawProject(); saveToHistory();
+    return out;
+  } },
   { nom: 'barre-de-gauche-et-accueil', page: async () => {
     const out = {};
     out.barre = T.barre(); out.accueil = T.lignes('#start-screen');

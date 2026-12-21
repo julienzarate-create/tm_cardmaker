@@ -8,6 +8,7 @@
       "calque": {
        "_bodyF": 0.4,
        "_ergoVP": true,
+       "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
        "params": "color",
@@ -199,7 +200,7 @@
        "color": "#000000",
        "data": "Il y fait bon",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -426,6 +427,7 @@
       "calque": {
        "_bodyF": 0.62,
        "_ergoVP": true,
+       "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
        "params": "color",
@@ -617,7 +619,7 @@
        "color": "#000000",
        "data": "Il y fait bon",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -844,6 +846,7 @@
       "calque": {
        "_bodyF": 1,
        "_ergoVP": true,
+       "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
        "params": "color",
@@ -995,7 +998,7 @@
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": false,
@@ -1007,7 +1010,7 @@
        "weight": "normal",
        "width": 664,
        "x": 414,
-       "y": 806
+       "y": 807
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1035,7 +1038,7 @@
        "color": "#000000",
        "data": "Il y fait bon",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1262,6 +1265,7 @@
       "calque": {
        "_bodyF": 1,
        "_ergoVP": true,
+       "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
        "params": "color",
@@ -1413,7 +1417,7 @@
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": false,
@@ -1425,7 +1429,7 @@
        "weight": "normal",
        "width": 448,
        "x": 306,
-       "y": 901
+       "y": 902
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1453,7 +1457,7 @@
        "color": "#000000",
        "data": "Il y fait bon",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1678,8 +1682,9 @@
     "calques": [
      {
       "calque": {
-       "_bodyF": 0.9,
+       "_bodyF": 0.8,
        "_ergoVP": true,
+       "_t28": 1,
        "color": "#ffffff",
        "height": 1126,
        "params": "color",
@@ -1831,7 +1836,7 @@
        "color": "#000000",
        "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": false,
@@ -1843,7 +1848,7 @@
        "weight": "normal",
        "width": 448,
        "x": 306,
-       "y": 930
+       "y": 918
       },
       "id": "dragdropdiv6",
       "nom": "Description"
@@ -1871,7 +1876,7 @@
        "color": "#000000",
        "data": "Il y fait bon",
        "font": "Pagella",
-       "height": 27,
+       "height": 28,
        "justify": "center",
        "lineSpace": 4,
        "locked": true,
@@ -1927,14 +1932,14 @@
      },
      {
       "calque": {
-       "_H": 70,
-       "_ah": 108,
-       "_aw": 98,
+       "_H": 62,
+       "_ah": 95,
+       "_aw": 87,
        "_deco": [],
        "_geo": [
         {
-         "cy": 54,
-         "h": 70,
+         "cy": 47.5,
+         "h": 62,
          "items": [
           "dragdropdiv12"
          ],
@@ -1946,15 +1951,15 @@
        ],
        "_nLines": 1,
        "_nNeg": 0,
-       "_px": 260,
+       "_px": 266,
        "_py": 788,
        "_sid": "pbmxj3ei2v931e",
        "_splitRel": null,
-       "height": 108,
+       "height": 95,
        "params": "allimages allpreset",
        "type": "production",
-       "width": 98,
-       "x": 260,
+       "width": 87,
+       "x": 266,
        "y": 788
       },
       "id": "dragdropdiv11",
@@ -1968,8 +1973,8 @@
        "_hidePresetMenu": true,
        "_inReq": false,
        "_resSrc": "heat",
-       "_rx": 14,
-       "_ry": 19,
+       "_rx": 12,
+       "_ry": 17,
        "_sm": {
         "g": "pbmxj3ei2v931e",
         "n": 1,
@@ -1979,15 +1984,15 @@
         "row": "pos"
        },
        "element": "resources/heat",
-       "height": 70,
+       "height": 62,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 70,
-       "x": 274,
-       "y": 807
+       "width": 62,
+       "x": 278,
+       "y": 805
       },
       "id": "dragdropdiv12",
       "nom": "Chaleur"
@@ -1997,7 +2002,7 @@
        "_appliedPreset": null,
        "_ar": 1,
        "_auto": true,
-       "_ax": 379,
+       "_ax": 383,
        "_ay": 765,
        "_defH": 78,
        "_defW": 78,
@@ -2009,16 +2014,16 @@
         "o": 1797000000028003,
         "row": "pos"
        },
-       "_sw": 70,
+       "_sw": 62,
        "element": "resources/plant",
-       "height": 70,
+       "height": 62,
        "name": "",
        "obg": false,
        "obgSize": 6,
        "params": "allimages res_otherbg allpreset",
        "type": "block",
-       "width": 70,
-       "x": 379,
+       "width": 62,
+       "x": 383,
        "y": 765
       },
       "id": "dragdropdiv13",
@@ -2099,6 +2104,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": true,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -2250,7 +2256,7 @@
       "color": "#000000",
       "data": "(Nécessite une tuile Océan. Gagnez 1 plante. Augmentez votre production de chaleur de 1.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -2262,7 +2268,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 847
+      "y": 848
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -2290,7 +2296,7 @@
       "color": "#000000",
       "data": "Il y fait bon",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

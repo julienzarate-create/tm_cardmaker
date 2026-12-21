@@ -179,6 +179,17 @@ const CONSTRUIRE = {
       TMNum.changeSerie('H'); TMNum.changeNumero(14);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Habillage 17 (21 décembre, points 205 à 207) : textes à 28 px et repère _t28 sur la base (pas de nouvelle conversion
+  // à la réouverture).
+  'habillage-17-textes-28': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('red_normal');
+      T.clic('globalparameters/temperature'); T.deselectionner(); T.clic('tiles/ocean');
+      T.habiller(14, 'Pluie tiède', 'Il pleut enfin sur Tharsis');
+      TMNum.changeSerie('H'); TMNum.changeNumero(17);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

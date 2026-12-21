@@ -202,7 +202,7 @@ function drawProject() {
       if (selLayer.type === "text" && selLayer._frame && Number(selLayer.height) < 28) {
         var _lab = selLayer.height + " px" + (Number(selLayer.lineSpace) ? "" : " · interligne 0");
         ctx.font = "bold 18px Roboto, sans-serif"; var _lw = ctx.measureText(_lab).width + 12;
-        ctx.fillStyle = selLayer._overflow ? "#e00000" : gaugeColor(Math.abs(Number(selLayer.height) - 27) / 7); ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
+        ctx.fillStyle = selLayer._overflow ? "#e00000" : gaugeColor(Math.abs(Number(selLayer.height) - 28) / 7); ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
         ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_lab, sx + sw + 4 - _lw + 6, sy - 18);
       }
       // Point 26 (13 décembre) : taille d'une icône par rapport à sa taille native (vert = 100 %).

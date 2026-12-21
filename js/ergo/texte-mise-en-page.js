@@ -75,8 +75,8 @@ function hmIndex() { var b = aLayers.dragdropdiv0; return b && b._hmode >= 1 && 
 function hm() { return HMODES[hmIndex()]; }
 E.hmCount = HM_N;
 E.hmIndex = hmIndex;
-var DESC_H = 27;   // RÈGLE CAPITALE (Julien) : description, action et effet toujours en 27 (taille officielle mesurée sur la carte imprimée, session 6, point 199), réduits seulement si rien d'autre ne marche (point 9).
-var FLAVOR_H = 27; // Texte d’ambiance : 27 (point 68, 14 décembre ; avant 26, session 6, point 199).
+var DESC_H = 28;   // RÈGLE CAPITALE (Julien) : description, action et effet toujours en 28 (point 205, habillage 17 : mesuré sur le scan de Carbon Nanosystems, 27,6-27,7 ; avant 27), réduits seulement si rien d'autre ne marche (point 9).
+var FLAVOR_H = 28; // Texte d’ambiance : 28 (point 207, habillage 17 ; avant 27, point 68 ; avant 26, session 6, point 199).
 // ---------- Texte qui contourne les icônes (session 2, points 57 et 58) ----------
 // Chaque ligne a sa propre largeur : la plus grande plage libre de sa hauteur (entre les icônes, la boîte de
 // production, la pastille PV…), et le texte est centré dans cette plage.
@@ -207,7 +207,7 @@ function flowDesc(d, z, exceptId) {
 }
 // Encadré réglé à la main = limite stricte (point 58) : le texte coule dedans autour des icônes qui le touchent ;
 // s'il ne tient pas, l'interligne baisse (4 -> 0) puis la police (28 -> 22). Toujours rien : contour rouge.
-var FRAME_STEPS = [[27, 4], [27, 3], [27, 2], [27, 1], [27, 0], [26, 0], [25, 0], [24, 0], [23, 0], [22, 0]];
+var FRAME_STEPS = [[28, 4], [28, 3], [28, 2], [28, 1], [28, 0], [27, 0], [26, 0], [25, 0], [24, 0], [23, 0], [22, 0]];
 function fitFrame(d, id, R) {
   if (!d || !d._frame) return false;
   id = id || idOf(d);

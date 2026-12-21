@@ -27,7 +27,7 @@
      "type": "block",
      "width": 120,
      "x": 251,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -88,7 +88,7 @@
      "type": "block",
      "width": 120,
      "x": 458,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -128,7 +128,7 @@
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
      "_auto": true,
-     "_ax": 88,
+     "_ax": 333,
      "_ay": 733,
      "_defH": 120,
      "_defW": 120,
@@ -149,7 +149,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 163,
-     "x": 88,
+     "x": 333,
      "y": 733
     },
     "description": "(Diminuez le niveau d’oxygène de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
@@ -374,7 +374,7 @@
      "type": "block",
      "width": 120,
      "x": 293,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -433,7 +433,7 @@
      "type": "block",
      "width": 120,
      "x": 414,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -542,7 +542,7 @@
      "type": "block",
      "width": 120,
      "x": 503,
-     "y": 533
+     "y": 532
     },
     "description": "(Augmentez le niveau d’oxygène de 1.)",
     "effets": [],
@@ -576,7 +576,7 @@
      "_appliedPreset": "Corps de carte (Oxygen)",
      "_ar": 0.9978991596638656,
      "_auto": true,
-     "_ax": 82,
+     "_ax": 333,
      "_ay": 679,
      "_defH": 120,
      "_defW": 120,
@@ -595,7 +595,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 163,
-     "x": 82,
+     "x": 333,
      "y": 679
     },
     "description": "(Diminuez le niveau d’oxygène de 1. Les bonus de la piste déjà obtenus ne sont pas regagnés quand elle remonte.)",
@@ -922,7 +922,7 @@
      "type": "block",
      "width": 36,
      "x": 293,
-     "y": 255
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -983,7 +983,7 @@
      "type": "block",
      "width": 36,
      "x": 500,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1269,7 +1269,7 @@
      "type": "block",
      "width": 36,
      "x": 335,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1328,7 +1328,7 @@
      "type": "block",
      "width": 36,
      "x": 456,
-     "y": 287
+     "y": 286
     },
     "description": "",
     "effets": [
@@ -1437,7 +1437,7 @@
      "type": "block",
      "width": 36,
      "x": 545,
-     "y": 533
+     "y": 532
     },
     "description": "(Augmentez la température de 1.)",
     "effets": [],
@@ -1817,7 +1817,7 @@
      "type": "block",
      "width": 154,
      "x": 234,
-     "y": 285
+     "y": 284
     },
     "description": "",
     "effets": [
@@ -1878,7 +1878,7 @@
      "type": "block",
      "width": 154,
      "x": 441,
-     "y": 284
+     "y": 268
     },
     "description": "",
     "effets": [
@@ -2031,7 +2031,7 @@
      "_appliedPreset": "Corps de carte (Venus)",
      "_ar": 1.7939814814814814,
      "_auto": true,
-     "_ax": 207,
+     "_ax": 350,
      "_ay": 696,
      "_defH": 87,
      "_defW": 156,
@@ -2048,7 +2048,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 156,
-     "x": 207,
+     "x": 350,
      "y": 696
     },
     "description": "(Placez une tuile Cité. Augmentez Vénus de 1. Gagnez 1 plante.)",
@@ -2164,7 +2164,7 @@
      "type": "block",
      "width": 154,
      "x": 276,
-     "y": 284
+     "y": 268
     },
     "description": "",
     "effets": [
@@ -2223,7 +2223,7 @@
      "type": "block",
      "width": 154,
      "x": 397,
-     "y": 269
+     "y": 268
     },
     "description": "",
     "effets": [
@@ -2332,7 +2332,7 @@
      "type": "block",
      "width": 156,
      "x": 485,
-     "y": 549
+     "y": 548
     },
     "description": "(Augmentez Vénus de 1.)",
     "effets": [],

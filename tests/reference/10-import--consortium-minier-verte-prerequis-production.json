@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -157,7 +158,7 @@
       "color": "#000000",
       "data": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -169,7 +170,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 845
+      "y": 846
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -187,7 +188,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 981
+      "y": 980
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -197,7 +198,7 @@
       "color": "#000000",
       "data": "Votre emprise sur le marché du titane se resserre",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -209,7 +210,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 1006
+      "y": 1005
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

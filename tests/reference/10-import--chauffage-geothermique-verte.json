@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": false,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -124,7 +125,7 @@
       "color": "#000000",
       "data": "Augmentez votre production d’énergie de 1. Augmentez la température de 1.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "left",
       "lineSpace": 4,
       "locked": false,
@@ -136,7 +137,7 @@
       "weight": "normal",
       "width": 477,
       "x": 269,
-      "y": 783
+      "y": 767
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -164,7 +165,7 @@
       "color": "#000000",
       "data": "Creuser profond pour trouver la chaleur du noyau",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

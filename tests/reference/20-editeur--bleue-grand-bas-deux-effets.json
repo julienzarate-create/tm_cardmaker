@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 1,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -123,7 +124,7 @@
      "color": "#000000",
      "data": "(Augmentez votre production de plantes de 1.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "left",
      "lineSpace": 4,
      "locked": false,
@@ -135,7 +136,7 @@
      "weight": "normal",
      "width": 533,
      "x": 213,
-     "y": 926
+     "y": 925
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -188,7 +189,7 @@
      "color": "#000000",
      "data": "La ville reverdit",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,

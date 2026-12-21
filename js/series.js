@@ -544,8 +544,17 @@
   function ajouterUneCarte() {
     var s = vue.serie;
     TMDialogue.choisir(s ? 'Que veux-tu ajouter à la série « ' + (s.nom || s.code) + ' » ? La carte prend le dernier numéro + 1.' : 'Quelle carte veux-tu ouvrir ? Elle reste hors série.',
-      [{ texte: 'Une image de carte', valeur: 'image' }, { texte: 'Un fichier RAW', valeur: 'raw' }], 'Ajouter une carte').then(function (v) {
+      [{ texte: 'Une image de carte', valeur: 'image' }, { texte: 'Un fichier RAW', valeur: 'raw' }, { texte: 'Une carte vierge', valeur: 'vierge' }], 'Ajouter une carte').then(function (v) {
       if (!v) return;
+      // Point 208 (habillage 17) : « Une carte vierge » = écran « Choisir un type de carte » (comme « Créer une carte »), série
+      // courante présélectionnée (Hors série sinon) ; la carte prend le dernier numéro de la série + 1.
+      if (v === 'vierge') {
+        var code = s && vue.serie ? vue.serie.code : '';
+        C().enregistrer(true);
+        var pret = code ? C().dernierNumero(code, vue.serie.id).then(function (m) { if (window.TMNum && TMNum.fixerProchain) TMNum.fixerProchain(code, m + 1, true); }) : Promise.resolve();
+        pret.catch(function (e) { console.warn('[TM]', e); }).then(function () { if (window.TMAccueil && TMAccueil.ouvrirTypes) TMAccueil.ouvrirTypes(code); });
+        return;
+      }
       var fi = document.createElement('input'); fi.type = 'file'; fi.multiple = true; fi.style.display = 'none';
       fi.accept = v === 'raw' ? 'image/png,.png' : 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
       fi.onchange = function () { var l = Array.prototype.slice.call(fi.files || []); fi.remove(); if (!l.length) return; if (s && vue.serie) importerFichiers(l, { serie: vue.serie, aLaSuite: true }); else importerFichiers(l, {}); };

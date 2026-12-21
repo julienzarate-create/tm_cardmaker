@@ -8,6 +8,7 @@
      "calque": {
       "_ergoVP": false,
       "_hzMode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 826,
       "params": "color",
@@ -136,7 +137,7 @@
       "color": "#000000",
       "data": "Vous commencez avec une production de plantes de 2, 3 plantes et 36 M€.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -161,7 +162,7 @@
       "color": "#000000",
       "data": "(Effet : Vous pouvez toujours payer 7 plantes, au lieu de 8, pour placer 1 Forêt.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "name": "Texte d’effet",
@@ -341,7 +342,7 @@
       "type": "block",
       "width": 99,
       "x": 756,
-      "y": 339
+      "y": 338
      },
      "id": "dragdropdiv14",
      "nom": "Action"
@@ -376,7 +377,7 @@
       "type": "block",
       "width": 114,
       "x": 632,
-      "y": 324
+      "y": 322
      },
      "id": "dragdropdiv15",
      "nom": "Plante"
@@ -413,7 +414,7 @@
       "type": "block",
       "width": 125,
       "x": 865,
-      "y": 302
+      "y": 301
      },
      "id": "dragdropdiv16",
      "nom": "Forêt"

@@ -86,7 +86,14 @@ function loadBareme() {
   });
 }
 loadBareme();
-function tagValue(t) { var o = expertValeur('tag:' + t); return o !== null ? o : (TAG_V[t] || TAG_V.other)[0]; }
+// Point 203 (habillage 17, validé par Julien le 21 décembre) : sur une carte ROUGE (événement), le badge ne sert que pendant
+// le tour de pose : badge Science = 1 M€, tous les autres badges = 0 M€ (valeurs fixes, pas de ligne explicative).
+// Cartes vertes et bleues : inchangées (barème TAG_V, mode expert compris).
+var TAG_ROUGE = { science: 1 };
+function tagValue(t, rouge) {
+  if (rouge) return TAG_ROUGE[t] || 0;
+  var o = expertValeur('tag:' + t); return o !== null ? o : (TAG_V[t] || TAG_V.other)[0];
+}
 // Point 7 (habillage, 19 décembre) : « Mode expert » de l'onglet Équilibrage, désactivé par défaut. Activé, la valeur de
 // chaque élément (une unité) et de chaque badge se règle à la main ; ces valeurs sont gardées dans ce navigateur (jamais
 // dans le RAW) et ne comptent que tant que le mode expert est activé : désactivé, le barème officiel revient.
@@ -153,10 +160,6 @@ function reqAlert(q) {
   L = REQ_LIMITS.min[q.kind];
   return L && a > L[0] ? 'Prérequis hors des cartes officielles : ' + (q.kind === 'temperature_min' && a > 0 ? '+' : '') + a + ' ' + L[2] + ' demandés, le maximum officiel est ' + (q.kind === 'temperature_min' ? '+' : '') + L[0] + ' ' + L[2] + ' (' + L[1] + ').' + HARD : null;
 }
-function bigTierLabel(rate) {
-  var k = ['b30', 'b20', 'b10'].filter(function (t) { return BIG[t] && BIG[t][0] === rate; })[0];
-  return k ? String(BIG[k][1]).replace(/^coût /, 'coût imprimé ') : '';
-}
 // Point 188 (habillage 13) : la ligne « Grosse carte » des Réductions porte le nom de sa tranche (« Carte à 10-19 M€ »).
 function bigTierName(rate) {
   var k = ['b30', 'b20', 'b10'].filter(function (t) { return BIG[t] && BIG[t][0] === rate; })[0];
@@ -178,7 +181,7 @@ function nullableNum() { return { anyOf: [{ type: 'number' }, { type: 'null' }] 
 function buildSchema() {
   return {
     type: 'object', additionalProperties: false,
-    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'iconography', 'proposals'],
+    required: ['cardFound', 'name', 'kind', 'cost', 'tags', 'items', 'requirement', 'scaling', 'engine', 'synthese', 'iconography', 'clarity', 'proposals'],
     properties: {
       cardFound: { type: 'boolean' },
       name: { type: 'string' },
@@ -203,6 +206,8 @@ function buildSchema() {
       synthese: window.TMSynthese ? TMSynthese.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       // Point 163 (14 décembre) : avis sur l'iconographie (cohérence icônes ↔ texte de description), js/icone-proposee.js.
       iconography: window.TMIcone ? TMIcone.schema() : { type: 'object', additionalProperties: false, required: [], properties: {} },
+      // Point 214 (habillage 17) : section « Clarté du texte » de l'avis (js/clarte-texte.js).
+      clarity: window.TMClarte ? TMClarte.schemaAvis() : { type: 'object', additionalProperties: false, required: [], properties: {} },
       // Point 159 : chaque proposition porte une action que le site sait faire.
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why', 'newCost', 'action'],
         properties: { label: { type: 'string' }, why: { type: 'string' }, newCost: nullableNum(),
@@ -233,7 +238,7 @@ function buildSystemPrompt() {
     '',
     'BARÈME (valeur fixe en M€ pour 1 unité, clé à utiliser dans "items") :',
     table,
-    'Badges : Science ' + fr(TAG_V.science[0]) + ', Jovien ' + fr(TAG_V.jovian[0]) + ', Joker ' + fr(TAG_V.wild[0]) + ', Événement ' + fr(TAG_V.event[0]) + ', autres badges ' + fr(TAG_V.other[0]) + '.',
+    'Badges : Science ' + fr(TAG_V.science[0]) + ', Jovien ' + fr(TAG_V.jovian[0]) + ', Joker ' + fr(TAG_V.wild[0]) + ', Événement ' + fr(TAG_V.event[0]) + ', autres badges ' + fr(TAG_V.other[0]) + '. Sur une carte rouge (événement), les badges ne servent que pendant le tour de pose : badge Science ' + fr(TAG_ROUGE.science) + ', tous les autres badges 0.',
     '',
     'RÈGLES',
     '1. "items" = uniquement les effets immédiats de la carte (quand on la joue) : productions, ressources, crans de paramètres, NT, tuiles, PV fixes, ressources ajoutées sur une AUTRE carte, colonies, délégués… qty négative pour une perte (ex. -2 energy). Un effet qui retire des ressources à un adversaire ne compte pas.',
@@ -273,7 +278,7 @@ function buildSystemPrompt() {
     '- Une partie dure 8 à 12 générations (plus longue à 2 joueurs, plus courte à 4-5 ; plus courte avec beaucoup de terraformation directe). Une production rapporte une fois par génération restante : jouée en génération 1-2 elle rend 8 à 10 fois, en génération 7 elle ne rend presque plus rien. Les productions et les moteurs (actions, réductions, ressources sur carte) sont des cartes de début de partie ; les PV, les tuiles et la terraformation directe (NT, paramètres) gardent leur valeur jusqu’à la fin.',
     '- Le tempo compte : un gros coût en début de partie retarde tout le reste (moins de cartes achetées, moins de projets). Une carte chère et lente à rentabiliser est souvent « surévaluée ». La comparaison de base est toujours l’alternative simple : un projet standard (cité, forêt, océan, température) ou une carte de production simple (ex. 3 productions de M€ pour 10 M€).',
     '- Les prérequis réduisent la fenêtre de jeu : un prérequis minimum élevé repousse la carte en fin de partie (quand la production ne vaut plus grand-chose), un prérequis maximum oblige à la jouer tôt ou jamais. Une carte qui doit être jouée tôt mais coûte cher en tempo est piégeuse.',
-    '- Les badges ont une valeur de synergie (Science pour les prérequis et les pioches, Jovien pour les PV par badge Jovien, Terre/Espace pour les réductions, Construction/Espace payables en acier/titane). Une carte sans badge perd ces synergies ; un badge Événement disparaît (pas de synergie durable).',
+    '- Les badges ont une valeur de synergie (Science pour les prérequis et les pioches, Jovien pour les PV par badge Jovien, Terre/Espace pour les réductions, Construction/Espace payables en acier/titane). Une carte sans badge perd ces synergies ; un badge Événement disparaît (pas de synergie durable) : sur une carte rouge, tous ses badges ne valent presque rien (Science ' + fr(TAG_ROUGE.science) + ' M€, autres 0).',
     '- Les ressources sur carte (animaux, microbes, flotteurs) ne valent que si on peut en ajouter souvent : une carte « 1 PV par animal » sans moyen d’ajouter des animaux est faible. Les cibles comptent (avoir une carte qui accueille les ressources).',
     '- Les pistes partagées s’épuisent : 9 océans pour toute la table, plafonds de température, d’oxygène et de Vénus. Un effet qui dépend d’un paramètre presque fini perd sa valeur ; être le premier à les prendre vaut cher.',
     '- Variance : une carte a une forte variance quand sa valeur dépend beaucoup de la situation (badges déjà posés, combos, nombre de joueurs, moment). Les experts la jugent souvent « nulle en général mais excellente dans tel cas » : donne ce cas précis avec un exemple chiffré.',
@@ -282,6 +287,8 @@ function buildSystemPrompt() {
     window.TMSynthese ? TMSynthese.consigne() : '',
     '',
     window.TMIcone ? TMIcone.consigne() : '',
+    '',
+    window.TMClarte ? TMClarte.consigneAvis() : '',
     '',
     '"proposals" : 2 ou 3 ajustements concrets pour qu’elle soit équilibrée ou plus intéressante. Change une seule chose par proposition. Très court : label = 4 à 10 mots, why = une ligne de 12 mots au plus. newCost = nouveau coût si la proposition change le coût, sinon null. Si la carte est déjà équilibrée, propose de petites variantes et dis-le.',
     '   "action" : ce que le site doit faire sur la carte quand l’utilisateur coche la proposition (il peut en appliquer plusieurs et les annuler). Préfère toujours une proposition que le site sait faire. type = "cost" (changer le coût : newCost rempli), "remove" (retirer une icône), "replace" (remplacer une icône par une autre), "quantity" (changer le nombre d’une icône : delta = +1, -1, +2…), "add" (AJOUTER une icône ou un badge absent de la carte : newKey = sa clé, delta = combien, ex. un badge Construction = tags/building, delta 1), ou "none" (idée qui ne se fait pas d’un clic, ex. changer le prérequis ou un texte).',
@@ -360,7 +367,6 @@ function openBalance(opt) {
   else showStep('pick');
   var cur = $('eq-current'); if (cur) cur.style.display = hasCardInProgress() ? '' : 'none';
   $('eq-overlay').classList.remove('hidden');
-  if (window.TMClarte) TMClarte.onglet('eq-overlay', opt.clarte ? 'clarte' : 'avis');   // point 41 : onglet « Clarté du texte »
 }
 // Point 166 : fermer la fenêtre n'arrête plus l'analyse (seul « Annuler » l'arrête).
 function closeBalance() { $('eq-overlay').classList.add('hidden'); notify(); }
@@ -591,6 +597,7 @@ function sanitize(r) {
         add: String(x.add || ''), remove: String(x.remove || ''), unique: String(x.unique || '') };
     })(r.composition),
     iconography: window.TMIcone ? TMIcone.nettoyer(r.iconography) : {},
+    clarity: window.TMClarte ? TMClarte.nettoyerAvis(r.clarity) : null,   // point 214 (null = ancien avis)
     synthese: window.TMSynthese && r.synthese ? TMSynthese.nettoyer(r.synthese) : null,
     proposals: (Array.isArray(r.proposals) ? r.proposals : []).slice(0, 3).map(function (p) {
       p = p || {};
@@ -650,7 +657,8 @@ function compute(r, usesOverride, countOverride, adjOverride) {
       ajout: it.ajout !== undefined ? it.ajout : undefined });
     if (astL) lines[lines.length - 1].ast = astL;
   });
-  r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t), detail: '', tag: t }); });
+  var rouge = r.kind === 'event';
+  r.tags.forEach(function (t) { add({ label: 'Badge ' + (TAG_FR[t] || t), v: tagValue(t, rouge), detail: '', tag: t, rouge: rouge || undefined }); });
   var sc = r.scaling, count = 0;
   if (sc) {
     count = finite(countOverride) !== null ? countOverride : sc.count;
@@ -913,7 +921,7 @@ function displayLines(lines) {
   return res.map(function (e) {
     if (e.g.length === 1) return e.g[0];
     var v = e.g.reduce(function (s, x) { return s + x.v; }, 0), f = e.g[0];
-    if (/^Badge /.test(f.label)) return { label: e.g.length + ' × ' + f.label, v: v, detail: '', tag: f.tag };
+    if (/^Badge /.test(f.label)) return { label: e.g.length + ' × ' + f.label, v: v, detail: '', tag: f.tag, rouge: f.rouge };
     var q = e.g.reduce(function (s, x) { return s + (x.qty || 0); }, 0);
     return { label: mergedLabel(e.g, q), v: v, detail: fr(Math.abs(q)) + ' × ' + fr(f.unit) + ' M€', key: f.key, unit: f.unit, qty: q };
   });
@@ -992,7 +1000,7 @@ function panelHtml(r, c, opt) {
     if (opt.x != null && /\(X = /.test(l.label)) s += stepHtml('X =', 'x', opt.x, 1, ' <span class="eqp-why">Valeur supposée de X : règle-la selon la carte.</span>');
     // Point 7 (habillage) : mode expert : la valeur d'une unité de l'élément (ou du badge) se règle sous sa ligne.
     if (opt.live && opt.expert && !l.adj && !l.scaling && !l.ast && l.ajout === undefined) {
-      var ek = l.tag ? 'tag:' + l.tag : l.key && l.key !== 'vp' && l.key !== 'other' && B[l.key] ? l.key : null;
+      var ek = l.tag ? (l.rouge ? null : 'tag:' + l.tag) : l.key && l.key !== 'vp' && l.key !== 'other' && B[l.key] ? l.key : null;
       if (ek) {
         var def = l.tag ? (TAG_V[l.tag] || TAG_V.other)[0] : B[l.key][0], cur = l.tag ? tagValue(l.tag) : baremeUnite(l.key), mod = Math.abs(cur - def) > 1e-9;
         s += stepHtml(l.tag ? 'Valeur du badge :' : 'Valeur d’une unité :', 'unite', cur, 0.5, ' M€' + (mod ? ' <button type="button" data-eqs="unite-reset" title="Revenir à la valeur du barème">↺ ' + esc(fr(def)) + '</button> <span class="eqp-why">✎ ta valeur</span>'
@@ -1059,8 +1067,9 @@ function panelHtml(r, c, opt) {
   // Réductions (point 148 : % et M€).
   var reds = [];
   if (c.redReq) reds.push(['Prérequis' + (r.requirement && r.requirement.label ? ' (' + r.requirement.label + ')' : ''), c.req.fixed ? null : c.req.rate, c.redReq, c.req.detail]);
-  // Session 6, point 197 : petite ligne grise avec la fourchette de coût du palier appliqué.
-  if (c.redBig >= 0.5) reds.push([bigTierName(c.big), c.big, c.redBig, bigTierLabel(c.big)]);
+  // Point 204 (habillage 17) : plus de petite ligne grise « coût imprimé de 10 à 19 M€ » : le libellé de la ligne
+  // (« Carte à 10-19 M€ ») dit déjà la tranche (avant : écrit deux fois). Le détail du prérequis reste (il dit autre chose).
+  if (c.redBig >= 0.5) reds.push([bigTierName(c.big), c.big, c.redBig, null]);
   if (reds.length) {
     h.push('<div class="eqp-sec">Réductions</div>');
     reds.forEach(function (x) { h.push('<div class="eqp-row"><span class="l">' + esc(x[0]) + '</span><span class="n m">' + (x[1] === null ? 'fixe → ' : Math.round(x[1] * 100) + ' % → ') + '−' + n0(x[2]) + '</span></div>' + (x[3] ? '<div class="eqp-d">' + esc(x[3]) + '</div>' : '')); });
@@ -1186,7 +1195,7 @@ function renderResult(r, c, keepScroll) {
   if (r.synthese && window.TMSynthese) {
     h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.preview, appliquer: !!st.fromCurrent && hasCardInProgress(), source: 'claude',
       extra: { equilibrage: r.engine && r.engine.reasoning ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine.reasoning) + '</p>' : '' },
-      apres: window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '' }));
+      apres: (window.TMIcone ? TMIcone.section(r.iconography, 'claude') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'claude') : '') }));
   } else {
   h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (cp.style && STYLE_FR[cp.style] ? ' <span class="eq-style ' + STYLE_FR[cp.style][1] + '">' + STYLE_FR[cp.style][0] + '</span>' : '') + '</div>');
   if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
@@ -1200,6 +1209,7 @@ function renderResult(r, c, keepScroll) {
   if (cp.unique) h.push('<div class="eq-sec"><div class="eq-lab">✨ Effets uniques : place dans le jeu</div>' + para(cp.unique) + '</div>');
   if (r.engine && r.engine.reasoning) h.push('<div class="eq-sec"><div class="eq-lab">⚙️ Action ou effet</div>' + para(r.engine.reasoning) + '</div>');
   if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'claude'));
+  if (window.TMClarte) h.push(TMClarte.section(r.clarity, 'claude'));   // point 214
   }
   h.push('</div>');
   // Propositions : on en coche une ou plusieurs, la carte change tout de suite (image à gauche) ; décocher annule.
@@ -1223,6 +1233,7 @@ function renderResult(r, c, keepScroll) {
 
   box.innerHTML = h.join('');
   if (window.TMIcone) TMIcone.brancher(box);
+  if (window.TMClarte) TMClarte.brancherSection(box, 'claude', r.clarity);
   if (!keepScroll) showPreview(); else box.scrollTop = sc;
   // Réglages du calcul (image analysée seulement) : utilisations, badges comptés.
   box.querySelectorAll('[data-eqs]').forEach(function (b) {

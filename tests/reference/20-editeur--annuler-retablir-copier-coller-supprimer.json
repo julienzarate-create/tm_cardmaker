@@ -37,6 +37,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": false,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "name": "Base",
@@ -155,7 +156,7 @@
       "color": "#000000",
       "data": "(Gagnez 2 aciers.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "left",
       "lineSpace": 4,
       "locked": false,
@@ -167,7 +168,7 @@
       "weight": "normal",
       "width": 271,
       "x": 475,
-      "y": 734
+      "y": 735
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -195,7 +196,7 @@
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

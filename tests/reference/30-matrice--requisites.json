@@ -327,7 +327,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 200,
-     "x": 426,
+     "x": 422,
      "y": 261
     },
     "description": "",
@@ -1028,7 +1028,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 147,
-     "x": 452,
+     "x": 448,
      "y": 261
     },
     "description": "",
@@ -1706,7 +1706,7 @@
      "params": "allimages allpreset",
      "type": "block",
      "width": 21,
-     "x": 515,
+     "x": 511,
      "y": 263
     },
     "description": "",

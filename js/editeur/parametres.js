@@ -761,7 +761,7 @@ function addTextBox(th) {
     layer.data = t("default_replace");
     // Session 7, point 235 : la « Zone de texte libre » s'écrit comme les textes des cartes (taille 27).
     // Point 69 : en MAJUSCULES par défaut (texte gras central, « AUCUN ANIMAL NE PEUT ÊTRE RETIRÉ DE CETTE CARTE. »).
-    layer.font = "Pagella"; layer.height = 27; setCaps(layer, true);
+    layer.font = "Pagella"; layer.height = 28; setCaps(layer, true);   // point 205 : 28 (avant 27)
   }
   var c = document.getElementById("cmcanvas");
   layer.x = Math.round(c.width / 2);

@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -156,7 +157,7 @@
       "color": "#000000",
       "data": "Requiert 4 % d’oxygène. 1 PV pour 2 microbes sur cette carte.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -168,7 +169,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 882
+      "y": 881
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -186,7 +187,7 @@
       "type": "block",
       "width": 98,
       "x": 370,
-      "y": 288
+      "y": 287
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -198,7 +199,7 @@
       "color": "#000000",
       "data": "(Action : Retirez 1 microbe de n’importe quelle carte pour ajouter 1 microbe sur cette carte.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -228,7 +229,7 @@
       "type": "line",
       "width": 2,
       "x": 160,
-      "y": 950
+      "y": 948
      },
      "id": "dragdropdiv9",
      "nom": "Ligne d’ambiance"
@@ -238,7 +239,7 @@
       "color": "#000000",
       "data": "Essentielles aux écosystèmes, les fourmis peuvent aussi nuire aux autres organismes",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -250,7 +251,7 @@
       "weight": "bold",
       "width": 487,
       "x": 326,
-      "y": 975
+      "y": 973
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’ambiance"
@@ -328,7 +329,7 @@
       "type": "block",
       "width": 78,
       "x": 269,
-      "y": 273
+      "y": 272
      },
      "id": "dragdropdiv15",
      "nom": "Microbe"
@@ -361,7 +362,7 @@
       "type": "block",
       "width": 78,
       "x": 485,
-      "y": 273
+      "y": 272
      },
      "id": "dragdropdiv16",
      "nom": "Microbe"

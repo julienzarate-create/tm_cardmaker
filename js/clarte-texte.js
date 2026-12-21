@@ -7,6 +7,13 @@
 // Les deux demandes sont payantes (bouton orange, prix en bas à droite : TMCost 'clarte').
 // Le générateur (points 52 à 54) peut ouvrir l'onglet avec ses propres questions : TMClarte.ouvrirAvec(moteur, questions).
 // Rien n'est enregistré dans la carte (RAW inchangé) : seul le texte posé par « Mettre sur la carte » l'est, comme un texte tapé.
+// Point 214 (habillage 17, 21 décembre) : PLUS D'ONGLET dans les deux avis. La clarté du texte est une SECTION de l'avis,
+// comme « Iconographie » : l'avis (Claude ou ChatGPT) relit la description et les textes EFFET / ACTION dans la même
+// réponse (champ « clarity ») : cohérence avec les icônes (surtout atypiques), clarté, brièveté, français officiel
+// (REGLES). Texte bon : une ligne. Sinon : remarques, texte proposé, « Copier » et « Mettre sur la carte ». Les points
+// ambigus sont tranchés par l'IA, qui dit son choix (plus d'étape de questions). Un ancien avis sans cette section propose
+// « Vérifier la clarté du texte » (appel à part, payant : TMCost 'clarte'). La section fait partie du dernier avis gardé
+// (js/avis-dernier.js). Le dialogue à questions ne sert plus qu'au générateur (ouvrirAvec), dans sa propre petite fenêtre.
 var TMClarte = (function () {
   'use strict';
   var MOTEURS = { claude: { overlay: 'eq-overlay', nom: 'Claude' }, gpt: { overlay: 'gpt-overlay', nom: 'ChatGPT' } };
@@ -171,7 +178,21 @@ var TMClarte = (function () {
   }
 
   // ---------- Affichage ----------
-  function panneau(m) { var o = document.getElementById(MOTEURS[m].overlay); return o && o.querySelector('.cl-panneau'); }
+  // Point 214 : le dialogue à questions (générateur) s'ouvre dans sa propre fenêtre « Clarté du texte » (plus d'onglet).
+  function fenetreClarte(m) {
+    var o = document.getElementById('cl-overlay');
+    if (!o) {
+      o = document.createElement('div'); o.id = 'cl-overlay'; o.className = 'overlay hidden';
+      o.innerHTML = '<div class="modal cl-on" style="width:min(720px,94vw);max-height:92vh;overflow-y:auto"><h3 id="cl-titre"></h3><div class="cl-panneau"></div>' +
+        '<div class="mact"><button class="btn btn-g" type="button" id="cl-close">Fermer</button></div></div>';
+      document.body.appendChild(o);
+      document.getElementById('cl-close').onclick = function () { o.classList.add('hidden'); };
+    }
+    o.dataset.m = m;
+    document.getElementById('cl-titre').textContent = 'Clarté du texte (' + MOTEURS[m].nom + ')';
+    return o;
+  }
+  function panneau(m) { var o = document.getElementById('cl-overlay'); return o && o.dataset.m === m ? o.querySelector('.cl-panneau') : null; }
   function prix() { return window.TMCost ? ' ' + TMCost.indice('clarte') : ''; }
   function rendre(m) {
     var p = panneau(m); if (!p) return;
@@ -226,7 +247,6 @@ var TMClarte = (function () {
           lireReponses(m);
           var o = ST[m], d = ST[autre];
           if (d.etape === 'debut' && o.questions.length) { d.questions = o.questions.map(function (q) { return { question: q.question, proposition: q.proposition, reponse: q.reponse }; }); d.etape = 'questions'; d.verdict = o.verdict; d.resume = o.resume; d.sig = o.sig; d.source = o.source; }
-          document.getElementById(MOTEURS[m].overlay).classList.add('hidden');
           ouvrir(autre);
         }
       };
@@ -234,33 +254,14 @@ var TMClarte = (function () {
     p.querySelectorAll('textarea[data-q]').forEach(function (ta) { ta.oninput = function () { var q = st.questions[+ta.dataset.q]; if (q) q.reponse = ta.value; }; });
   }
 
-  // ---------- Onglets dans les deux fenêtres ----------
-  function brancher(o, m) {
-    if (typeof o === 'string') o = document.getElementById(o);
-    if (!o || o.querySelector('.cl-onglets')) return;
-    var modal = o.querySelector('.modal'), h3 = modal && modal.querySelector('h3'); if (!h3) return;
-    var bar = document.createElement('div'); bar.className = 'cl-onglets';
-    bar.innerHTML = '<button type="button" data-o="avis" class="on">Avis</button><button type="button" data-o="clarte">Clarté du texte</button>';
-    h3.insertAdjacentElement('afterend', bar);
-    var pan = document.createElement('div'); pan.className = 'cl-panneau'; pan.id = 'cl-' + m;
-    var act = modal.querySelector(':scope > .mact');
-    modal.insertBefore(pan, act || null);
-    bar.querySelectorAll('button').forEach(function (b) { b.onclick = function () { onglet(o, b.dataset.o); }; });
-  }
-  function onglet(o, nom) {
-    if (typeof o === 'string') o = document.getElementById(o);
-    if (!o) return;
-    var modal = o.querySelector('.modal'), bar = o.querySelector('.cl-onglets'); if (!bar) return;
-    modal.classList.toggle('cl-on', nom === 'clarte');
-    bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.o === nom); });
-    if (nom === 'clarte') rendre(o.id === 'gpt-overlay' ? 'gpt' : 'claude');
-  }
+  // Point 214 : plus d'onglet « Clarté du texte » dans les fenêtres d'avis (fonctions gardées, sans effet, pour les appels existants).
+  function brancher() {}
+  function onglet() {}
   function ouvrir(m) {
     m = MOTEURS[m] ? m : 'claude';
-    if (m === 'gpt') { if (!window.TMAvisGPT) return; TMAvisGPT.fenetre(); }
-    else { if (!TB()) return; TB().open({ clarte: true }); }
-    brancher(MOTEURS[m].overlay, m);
-    onglet(MOTEURS[m].overlay, 'clarte');
+    var o = fenetreClarte(m);
+    o.classList.remove('hidden');
+    rendre(m);
   }
   // Le générateur ouvre l'onglet avec ses propres questions (réponses vides : l'IA proposera).
   function ouvrirAvec(m, questions) {
@@ -270,11 +271,135 @@ var TMClarte = (function () {
     st.etape = 'questions'; st.texte = null; st.verdict = 'ambigu'; st.resume = ''; st.erreur = ''; st.sig = sig(); st.source = 'generateur';
     ouvrir(m);
   }
-  function init() {
-    brancher('eq-overlay', 'claude');
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  return { brancher: brancher, onglet: onglet, ouvrir: ouvrir, ouvrirAvec: ouvrirAvec, REGLES: REGLES, etat: function (m) { return ST[m || 'claude']; },
+  // ---------- Point 214 : section « Clarté du texte » de l'avis ----------
+  var VERDICTS_A = ['clair', 'à revoir'];
+  function schemaAvis() {
+    var t = { type: 'string' };
+    return { type: 'object', additionalProperties: false, required: ['verdict', 'remarques', 'description', 'effets', 'choix'], properties: {
+      verdict: { type: 'string', enum: VERDICTS_A }, remarques: t, description: t, effets: { type: 'array', items: t },
+      choix: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['question', 'reponse'], properties: { question: t, reponse: t } } } } };
+  }
+  function consigneAvis() {
+    return [
+      'CLARTÉ DU TEXTE ("clarity") : relis le texte de la carte (la description entre parenthèses et les textes des cadres EFFET / ACTION), surtout quand ses icônes sont atypiques.',
+      'Vérifie : le texte est-il cohérent avec les icônes posées ? assez clair (aucune ambiguïté de règle) ? assez court ? écrit dans le français officiel et l’esprit rédactionnel de Terraforming Mars (règles ci-dessous) ?',
+      'Si le texte est bon : "verdict" = « clair », "remarques" = UNE ligne courte qui le dit, "description" = "", "effets" = [], "choix" = [].',
+      'Sinon : "verdict" = « à revoir » ; "remarques" = 1 à 3 puces très courtes (ce qui ne va pas) ; "description" = le texte COMPLET de description que tu proposes (sans parenthèses autour), le plus court et le plus clair, sans changer l’effet de la carte ;',
+      '"effets" = les textes des cadres EFFET / ACTION que tu proposes, dans l’ordre, chacun commençant par « Effet : » ou « Action : » ([] si la carte n’en a pas ou s’ils sont déjà bons) ;',
+      '"choix" = chaque point ambigu que tu as tranché toi-même (question courte, ta réponse) : tu tranches toujours, tu ne poses jamais de question.',
+      REGLES
+    ].join('\n');
+  }
+  function nettoyerAvis(x) {
+    if (!x || typeof x !== 'object') return null;
+    var v = VERDICTS_A.indexOf(x.verdict) >= 0 ? x.verdict : '';
+    if (!v) return null;
+    return { verdict: v, remarques: String(x.remarques || ''), description: String(x.description || '').trim().replace(/^\(([\s\S]*)\)$/, '$1'),
+      effets: (Array.isArray(x.effets) ? x.effets : []).map(String).filter(function (t) { return t.trim(); }),
+      choix: (Array.isArray(x.choix) ? x.choix : []).filter(function (c) { return c && c.question; }).map(function (c) { return { question: String(c.question), reponse: String(c.reponse || '') }; }) };
+  }
+  // Relecture demandée à part (ancien avis sans cette section) : gardée par carte (texte de la carte) et par IA.
+  var AV = { claude: null, gpt: null }, AVBUSY = { claude: false, gpt: false }, AVERR = { claude: '', gpt: '' };
+  function avisCourant(cl, qui) {
+    var c = nettoyerAvis(cl);
+    if (c) return c;
+    var a = AV[qui]; return a && a.sig === sig() ? a.cl : null;
+  }
+  function sectionAvis(cl, qui) {
+    qui = MOTEURS[qui] ? qui : 'claude';
+    var c = avisCourant(cl, qui), nom = MOTEURS[qui].nom, h = '<div class="eq-sec cl-sec" data-cl-sec="' + qui + '"><div class="eq-lab">✍️ Clarté du texte';
+    if (!c) {
+      h += '</div><p class="eq-muted">Cet avis ne relisait pas encore le texte de la carte.</p>';
+      if (AVBUSY[qui]) h += '<p class="cl-attente"><span class="as-spin"></span> ' + nom + ' relit le texte de la carte…</p>';
+      else h += '<div class="mact" style="justify-content:flex-start"><button class="btn btn-g" type="button" data-cla="verifier"' + (carteEnCours() ? '' : ' disabled') + '>Vérifier la clarté du texte' + prix() + '</button></div>';
+      if (AVERR[qui]) h += '<div class="eq-status err">' + esc(AVERR[qui]) + '</div>';
+      return h + '</div>';
+    }
+    var bon = c.verdict === 'clair' || (!c.description && !c.effets.length);
+    h += ' <span class="eq-style ' + (bon ? 'good' : 'low') + '">' + (bon ? 'Texte clair' : 'À revoir') + '</span></div>';
+    if (bon) return h + '<p>' + esc(c.remarques || 'Le texte est clair, court et écrit comme sur les cartes officielles.') + '</p></div>';
+    if (c.remarques) h += '<p>' + esc(c.remarques) + '</p>';
+    if (c.choix.length) h += '<div class="cl-choix"><div class="eq-lab">Ce que ' + nom + ' a tranché</div>' + c.choix.map(function (x) { return '<p><b>' + esc(x.question) + '</b> ' + esc(x.reponse) + '</p>'; }).join('') + '</div>';
+    h += '<div class="cl-texte"><div class="eq-lab">Texte proposé</div>' + c.effets.map(function (x) { return '<p class="cl-eff">' + esc(x) + '</p>'; }).join('') +
+      (c.description ? '<p class="cl-desc">(' + esc(c.description) + ')</p>' : '') + '</div>';
+    h += '<div class="mact" style="justify-content:flex-start"><button class="btn btn-g" type="button" data-cla="copier">Copier</button>' +
+      '<button class="btn btn-p" type="button" data-cla="poser"' + (carteEnCours() ? '' : ' disabled') + '>Mettre sur la carte</button><span class="cl-ok" aria-live="polite"></span></div>';
+    return h + '</div>';
+  }
+  function majSection(qui, cl) {
+    document.querySelectorAll('[data-cl-sec="' + qui + '"]').forEach(function (z) {
+      var t = document.createElement('div'); t.innerHTML = sectionAvis(z._cl, qui); var n = t.firstChild;
+      if (n) { n._cl = z._cl; z.replaceWith(n); brancherSection(n.parentNode, qui, n._cl); }
+    });
+    void cl;
+  }
+  function verifierAvis(qui) {
+    if (AVBUSY[qui] || !carteEnCours()) return;
+    var st = ST[qui];
+    AVBUSY[qui] = true; AVERR[qui] = ''; st.abort = new AbortController(); majSection(qui);
+    var s0 = sig();
+    demandeAvis(qui).then(function (r) {
+      var c = nettoyerAvis(r); if (!c) throw new Error('Réponse illisible, réessaie.');
+      AV[qui] = { sig: s0, cl: c };
+      try { if (window.TMAvisDernier && TMAvisDernier.completer) TMAvisDernier.completer(qui, 'clarity', c, s0); } catch (e) { console.warn('[TM]', e); }
+    }).catch(function (e) { if (!(e && e.name === 'AbortError')) AVERR[qui] = (e && e.message) || 'Erreur inconnue.'; })
+      .then(function () { AVBUSY[qui] = false; st.abort = null; majSection(qui); });
+  }
+  function demandeAvis(m) {
+    var c = contenuCarte(ST[m]), schema = { type: 'object', additionalProperties: false, required: ['clarity'], properties: { clarity: schemaAvis() } };
+    var cons = 'Tu es rédacteur officiel des cartes Terraforming Mars en français. On te donne une carte (image et liste de ses calques).\n' + consigneAvis();
+    var question = 'Relis le texte de cette carte (champ "clarity").';
+    var lire = function (o) { return o && o.clarity; };
+    if (m === 'gpt') {
+      if (!window.TMAvisGPT || !TMAvisGPT.appelerJson) return Promise.reject(new Error('Le module ChatGPT n’est pas chargé.'));
+      var contenu = [];
+      if (c.b64) contenu.push({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + c.b64 } });
+      contenu.push({ type: 'text', text: c.texte + '\n\n' + question });
+      return TMAvisGPT.appelerJson(cons, contenu, schema, 'clarte_avis', 'clarte', ST[m].abort.signal).then(lire);
+    }
+    var sh = window.TMImport && TMImport.shared, key = window.TMImport ? TMImport.cle() : '';
+    if (!sh || !key) return Promise.reject(new Error('Ajoute ta clé API Anthropic (⚙️ Paramètres → Clés API).'));
+    var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
+    var parts = [];
+    if (c.b64) parts.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: c.b64 } });
+    parts.push({ type: 'text', text: c.texte });
+    return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: 'medium', signal: ST[m].abort.signal,
+      system: function () { return cons; }, schema: function () { return schema; },
+      content: function (avec) { return parts.concat([{ type: 'text', text: question + (avec ? '' : '\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(schema)) }]); } })
+      .then(function (r) {
+        if (!r.res.ok) throw TMErreurApi.erreur('claude', r.res.status, r.data);
+        var c1 = sh.usageCost(model, r.data.usage); sh.addStats(c1); if (window.TMCost) TMCost.noter('clarte', c1);
+        if (r.data.stop_reason === 'refusal') throw new Error('Claude a refusé de répondre.');
+        var text = (r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join('');
+        try { return lire(sh.extractJson(text)); } catch (e) { throw new Error('Réponse de Claude illisible. Réessaie.'); }
+      });
+  }
+  // Branche les boutons des sections « Clarté du texte » d'une fenêtre d'avis. cl = champ « clarity » de l'avis affiché.
+  function brancherSection(box, qui, cl) {
+    if (!box) return;
+    box.querySelectorAll('[data-cl-sec]').forEach(function (z) {
+      var q = z.getAttribute('data-cl-sec'); if (qui && q !== qui) return;
+      if (cl !== undefined) z._cl = cl;
+      z.querySelectorAll('[data-cla]').forEach(function (b) {
+        b.onclick = function (ev) {
+          ev.preventDefault();
+          var k = b.getAttribute('data-cla'), c = avisCourant(z._cl, q), ok = z.querySelector('.cl-ok');
+          if (k === 'verifier') { verifierAvis(q); return; }
+          if (!c) return;
+          var t = { effets: c.effets, description: c.description };
+          if (k === 'copier') {
+            var tx = texteComplet(t);
+            (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(tx) : Promise.reject()).then(function () { if (ok) ok.textContent = 'Copié.'; }, function () { if (ok) ok.textContent = 'Copie impossible : sélectionne le texte à la main.'; });
+          } else if (k === 'poser') {
+            if (carteEnCours() && poserTextes(t) && ok) ok.textContent = 'Texte mis sur la carte.';
+          }
+        };
+      });
+    });
+  }
+
+  return { brancher: brancher, onglet: onglet, ouvrir: ouvrir, ouvrirAvec: ouvrirAvec, REGLES: REGLES,
+    schemaAvis: schemaAvis, consigneAvis: consigneAvis, nettoyerAvis: nettoyerAvis, section: sectionAvis, brancherSection: brancherSection, etat: function (m) { return ST[m || 'claude']; },
     mettreSurCarte: mettreSurCarte, poserTextes: poserTextes, zonesTexte: zonesTexte, SCHEMA_Q: SCHEMA_Q, SCHEMA_T: SCHEMA_T };
 })();

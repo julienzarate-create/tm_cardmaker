@@ -30,7 +30,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -84,15 +84,15 @@
       "k": "umxj3ejof6xqjn",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -166,7 +166,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -349,7 +349,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -403,15 +403,15 @@
       "k": "umxj3ejplkyoux",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -893,7 +893,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -947,15 +947,15 @@
       "k": "umxj3ei6680fhp",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -1029,7 +1029,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -1212,7 +1212,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 273
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -1266,15 +1266,15 @@
       "k": "umxj3ei7c0x9di",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -1766,7 +1766,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -1820,15 +1820,15 @@
       "k": "umxj3ejugza1hl",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -1902,7 +1902,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -2085,7 +2085,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -2139,15 +2139,15 @@
       "k": "umxj3ejvmx6a54",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -2639,7 +2639,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -2693,15 +2693,15 @@
       "k": "umxj3eiuatuw8m",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -2775,7 +2775,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -2958,7 +2958,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -3012,15 +3012,15 @@
       "k": "umxj3eivg26o8v",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -3512,7 +3512,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 272
+     "y": 271
     },
     "description": "",
     "effets": [
@@ -3566,15 +3566,15 @@
       "k": "umxj3ej0bufjtc",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -3831,7 +3831,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 272
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -3885,15 +3885,15 @@
       "k": "umxj3ej1hdpgnd",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -4385,7 +4385,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -4439,15 +4439,15 @@
       "k": "umxj3ekcjtes27",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -4521,7 +4521,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -4704,7 +4704,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 273
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -4758,15 +4758,15 @@
       "k": "umxj3ekdpu7ymp",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -5258,7 +5258,7 @@
      "type": "block",
      "width": 79,
      "x": 272,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -5312,15 +5312,15 @@
       "k": "umxj3ekikjfliq",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 79,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -5394,7 +5394,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -5577,7 +5577,7 @@
      "type": "block",
      "width": 79,
      "x": 314,
-     "y": 273
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -5631,15 +5631,15 @@
       "k": "umxj3ekjqzk7re",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 79,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -6131,7 +6131,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -6185,15 +6185,15 @@
       "k": "umxj3ej6cpvbuf",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -6267,7 +6267,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 2,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -6450,7 +6450,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -6504,15 +6504,15 @@
       "k": "umxj3ej7ig6vo2",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -7004,7 +7004,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -7058,15 +7058,15 @@
       "k": "umxj3ekol1n0p2",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -7140,7 +7140,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -7323,7 +7323,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -7377,15 +7377,15 @@
       "k": "umxj3ekprtq50r",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -7877,7 +7877,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -7931,15 +7931,15 @@
       "k": "umxj3el0nbdkmh",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -8013,7 +8013,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -8196,7 +8196,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -8250,15 +8250,15 @@
       "k": "umxj3el1t9i9mm",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -8750,7 +8750,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -8804,15 +8804,15 @@
       "k": "umxj3ejie9sl7f",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -8886,7 +8886,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -9069,7 +9069,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -9123,15 +9123,15 @@
       "k": "umxj3ejjka091y",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -9613,7 +9613,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -9667,15 +9667,15 @@
       "k": "umxj3ekumdx0z5",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -9749,7 +9749,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -9932,7 +9932,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -9986,15 +9986,15 @@
       "k": "umxj3ekvshmw9i",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -10486,7 +10486,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -10540,15 +10540,15 @@
       "k": "umxj3eliqx5e4x",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -10622,7 +10622,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -10805,7 +10805,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -10859,15 +10859,15 @@
       "k": "umxj3eljwkkha1",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -11359,7 +11359,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -11413,15 +11413,15 @@
       "k": "umxj3elcplq7la",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -11495,7 +11495,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -11678,7 +11678,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -11732,15 +11732,15 @@
       "k": "umxj3eldvdo9g8",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -12232,7 +12232,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -12286,15 +12286,15 @@
       "k": "umxj3ejcd4kld3",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -12368,7 +12368,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -12551,7 +12551,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -12605,15 +12605,15 @@
       "k": "umxj3ejdjldgme",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -13105,7 +13105,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 272
+     "y": 271
     },
     "description": "",
     "effets": [
@@ -13159,15 +13159,15 @@
       "k": "umxj3eio96hy6h",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -13241,7 +13241,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -13424,7 +13424,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 272
+     "y": 270
     },
     "description": "",
     "effets": [
@@ -13478,15 +13478,15 @@
       "k": "umxj3eipf9bmcr",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -13978,7 +13978,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -14032,15 +14032,15 @@
       "k": "umxj3el6od77vt",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -14114,7 +14114,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -14297,7 +14297,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -14351,15 +14351,15 @@
       "k": "umxj3el7u9697y",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -14851,7 +14851,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 273
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -14905,15 +14905,15 @@
       "k": "umxj3eii839m1e",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -14987,7 +14987,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 5,
+     "valeur": 1,
      "zeros": []
     },
     "nbCalques": 10,
@@ -15170,7 +15170,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -15224,15 +15224,15 @@
       "k": "umxj3eijey7bbg",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -15714,7 +15714,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -15768,15 +15768,15 @@
       "k": "umxj3eic7zt1nn",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -15850,7 +15850,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -16033,7 +16033,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -16087,15 +16087,15 @@
       "k": "umxj3eiddhzkx0",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -16587,7 +16587,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 274
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -16641,15 +16641,15 @@
       "k": "umxj3ek0hb1fqr",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -16723,7 +16723,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 1,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 11,
@@ -16906,7 +16906,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -16960,15 +16960,15 @@
       "k": "umxj3ek1nibysq",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],
@@ -17460,7 +17460,7 @@
      "type": "block",
      "width": 78,
      "x": 272,
-     "y": 289
+     "y": 273
     },
     "description": "",
     "effets": [
@@ -17514,15 +17514,15 @@
       "k": "umxj3ek6ip4dp4",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 479,
-     "y": 254
+     "width": 72,
+     "x": 475,
+     "y": 257
     },
     "description": "",
     "effets": [
@@ -17596,7 +17596,7 @@
       "label": "",
       "tag": null
      },
-     "valeur": 7,
+     "valeur": 0,
      "zeros": []
     },
     "nbCalques": 10,
@@ -17779,7 +17779,7 @@
      "type": "block",
      "width": 78,
      "x": 314,
-     "y": 274
+     "y": 272
     },
     "description": "",
     "effets": [
@@ -17833,15 +17833,15 @@
       "k": "umxj3ek7o7jqk6",
       "s": "R"
      },
-     "height": 78,
+     "height": 72,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages tag_otherbg allpreset",
      "type": "block",
-     "width": 78,
-     "x": 435,
-     "y": 254
+     "width": 72,
+     "x": 434,
+     "y": 257
     },
     "description": "",
     "effets": [],

@@ -21,6 +21,7 @@
         "v": -1.5
        }
       ],
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -138,7 +139,7 @@
       "color": "#000000",
       "data": "(Augmentez Vénus de 2. Gagnez 1 plante.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -150,7 +151,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 795
+      "y": 796
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -178,7 +179,7 @@
       "color": "#000000",
       "data": "Le ciel de Vénus brille enfin",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
