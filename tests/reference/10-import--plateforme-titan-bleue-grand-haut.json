@@ -75,6 +75,7 @@
     },
     {
      "calque": {
+      "_ajustCadre": true,
       "_titleH": 46,
       "color": "#000000",
       "data": "QUAI FLOTTANT DE TITAN",
@@ -82,7 +83,7 @@
       "height": 46,
       "justify": "center",
       "lineSpace": 4,
-      "locked": true,
+      "locked": false,
       "name": "Titre",
       "params": "allimages color alltext allpreset",
       "role": "title",
@@ -182,7 +183,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 74,
-      "x": 388,
+      "x": 391,
       "y": 266
      },
      "id": "dragdropdiv7",
@@ -238,7 +239,7 @@
       "height": 28,
       "justify": "center",
       "lineSpace": 4,
-      "locked": true,
+      "locked": false,
       "name": "Texte d’ambiance",
       "params": "allimages color alltext allpreset",
       "role": "flavor",
@@ -264,7 +265,7 @@
       "params": "allimages allpreset",
       "type": "block",
       "width": 74,
-      "x": 388,
+      "x": 391,
       "y": 346
      },
      "id": "dragdropdiv11",
@@ -279,14 +280,14 @@
       "_rowA": "umxj3ei3g367k8",
       "_top": true,
       "element": "misc/or",
-      "height": 27,
+      "height": 30,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 43,
-      "x": 262,
-      "y": 350
+      "width": 48,
+      "x": 260,
+      "y": 349
      },
      "id": "dragdropdiv12",
      "nom": "OU"
@@ -338,7 +339,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 71,
-      "x": 475,
+      "x": 478,
       "y": 254
      },
      "id": "dragdropdiv14",
@@ -371,7 +372,7 @@
       "params": "allimages res_otherbg allpreset",
       "type": "block",
       "width": 59,
-      "x": 316,
+      "x": 319,
       "y": 334
      },
      "id": "dragdropdiv15",
@@ -406,7 +407,7 @@
       "params": "allimages tiles_colony_otherbg allpreset",
       "type": "block",
       "width": 89,
-      "x": 475,
+      "x": 478,
       "y": 325
      },
      "id": "dragdropdiv16",
@@ -593,7 +594,7 @@
     },
     "entree": {
      "notes": [
-      "Plusieurs actions : la meilleure est comptée."
+      "Deux actions liées (la 1re ajoute la ressource que la 2de dépense) : comptées ensemble, (gain − dépense) ÷ 2 par utilisation."
      ],
      "r": {
       "cardRes": [
@@ -605,10 +606,10 @@
        "confident": true,
        "gain": 3.5,
        "keys": [
-        "floater"
+        "free_trade"
        ],
        "kind": "action",
-       "label": "action : 1 flotteur",
+       "label": "action : 1 flotteur, puis 1 flotteur → 1 commerce (2 actions par cycle)",
        "reasoning": "",
        "uses": 4
       },

@@ -274,13 +274,32 @@ E.balanceInput = function () {
         var v = itemsValue(its.map(function (it) { return { key: it.key, qty: Math.abs(it.qty) }; }));
         if (!i || v < spent) { spent = v; leftIts = its; }
       });
-      acts.push({ g: g - spent, keys: rightIts.map(function (it) { return it.key; }), label: (leftIts.length ? leftIts.map(function (it) { return it.label.replace(/^− /, ""); }).join(", ") + " → " : "") + lab });
+      acts.push({ g: g - spent, keys: rightIts.map(function (it) { return it.key; }), label: (leftIts.length ? leftIts.map(function (it) { return it.label.replace(/^− /, ""); }).join(", ") + " → " : "") + lab,
+        // Point 223 : ressources de carte ajoutées (à droite) et dépensées (à gauche), pour repérer deux actions liées.
+        gR: g, spent: spent, ajoute: rw.right.filter(function (l) { return l && CARD_RES[src(l)]; }).map(src), retire: rw.left.filter(function (l) { return l && CARD_RES[src(l)]; }).map(src) });
     } else {
       // Point 92 : badge déclencheur de l'effet (à gauche des deux-points) : sert au nombre de déclenchements conseillé.
       var trig = null; rw.left.forEach(function (l) { if (!trig && l && cat(l) === "tags") trig = src(l) === "multitag" ? "wild" : src(l); });
       effs.push({ g: g, keys: rightIts.map(function (it) { return it.key; }), label: lab, trig: trig });
     }
   });
+  // Point 223 (habillage 18) : deux actions LIÉES (Impacteurs directs, 8 M€) : « payer → ajouter 1 ressource (astéroïde…) » puis
+  // « retirer cette ressource → gain ». Un cycle complet prend 2 actions : chaque utilisation vaut (gain − dépense) / 2.
+  // La ressource elle-même ne compte pas (elle sert seulement de relais). Le cycle remplace les deux actions s'il vaut plus.
+  if (acts.length >= 2) {
+    var lies = [], pris = [];
+    acts.forEach(function (a) {
+      acts.forEach(function (b) {
+        if (a === b || pris.indexOf(a) >= 0 || pris.indexOf(b) >= 0) return;
+        var r0 = a.ajoute.filter(function (x) { return b.retire.indexOf(x) >= 0; })[0]; if (!r0) return;
+        var cy = Math.round((b.gR - a.spent) / 2 * 100) / 100;
+        pris.push(a, b);
+        lies.push({ g: cy, keys: b.keys, lie: true, label: a.label + ", puis " + b.label + " (2 actions par cycle)" });
+      });
+    });
+    acts = acts.filter(function (a) { return pris.indexOf(a) < 0; }).concat(lies);
+    if (lies.length) notes.push("Deux actions liées (la 1re ajoute la ressource que la 2de dépense) : comptées ensemble, (gain − dépense) ÷ 2 par utilisation.");
+  }
   if (acts.length || effs.length) {
     var gain = 0, lbl = [], keys = [];
     if (acts.length) { var ba = acts.slice().sort(function (a, b) { return b.g - a.g; })[0]; gain += ba.g; keys = keys.concat(ba.keys); lbl.push("action : " + ba.label); if (acts.length > 1) notes.push("Plusieurs actions : la meilleure est comptée."); }

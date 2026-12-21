@@ -86,6 +86,7 @@
         '<div class="atl-col" id="atl-right"></div></div>' +
       '<div class="atl-go" id="atl-go-bar"></div><div id="atl-status" class="atl-status"></div><div class="atl-hist" id="atl-hist"></div></div>';
     document.body.appendChild(o);
+    window.addEventListener('keydown', flechesBande, true);
     var css = document.createElement('style');
     css.textContent = [
       // Points 257 et 258 : la fenêtre tient dans l'écran ; seules les colonnes défilent ; haut et bande du bas toujours visibles.
@@ -929,9 +930,29 @@
         (ST.neuves[it.id] ? '<span class="atl-neuf">Nouveau</span>' : '') + (sl ? '<span class="atl-sty">' + esc(sl) + '</span>' : '') + '</div>';
     }).join('');
     H.scrollLeft = 0;
-    H.querySelectorAll('[data-h]').forEach(function (x) { x.onclick = function () { if (ST.busy && ST.remplit) return; var id = x.getAttribute('data-h'); ST.cur = byId(id); delete ST.neuves[id]; ST.zone = null; rendreCentre(); if (logo()) rendreDroite(); rendreHist(); }; });
+    H.querySelectorAll('[data-h]').forEach(function (x) { x.onclick = function () { if (ST.busy && ST.remplit) return; ST.navBande = true; montrerHist(x.getAttribute('data-h')); }; });
     brancherImport(H);
     gardes(H);
+  }
+  function montrerHist(id) {
+    var it = byId(id); if (!it) return;
+    ST.cur = it; delete ST.neuves[id]; ST.zone = null; rendreCentre(); if (logo()) rendreDroite(); rendreHist();
+    var th = document.querySelector('#atl-hist .atl-th.cur'); if (th && th.scrollIntoView) th.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  // Point 221 (habillage 18) : après un clic sur une image de la bande du bas, les flèches gauche / droite du clavier font
+  // défiler les images (même ordre qu'à l'écran : la plus récente à gauche). Rien pendant la saisie dans un champ de texte.
+  function flechesBande(e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var ov = $('atl-overlay'); if (!ov || ov.classList.contains('hidden') || !ST || !ST.navBande) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+    if (ST.busy && ST.remplit) return;
+    var l = ST.hist.slice().reverse(); if (l.length < 2) return;
+    var i = l.indexOf(ST.cur), j = i < 0 ? 0 : i + (e.key === 'ArrowRight' ? 1 : -1);
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (j < 0 || j >= l.length) return;
+    montrerHist(l[j].id);
   }
   function brancherImport(H) {
     var f = H.querySelector('#atl-imp'); if (!f) return;

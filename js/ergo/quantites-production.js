@@ -232,7 +232,7 @@ function drawGenPill(ctx, x, y, w, h, label, fsF) {
   ctx.restore();
 }
 function smParts(l, h) {
-  var P = smParts0(l, h), mx = maxOf(l);
+  var P = vertOn(l) ? smPartsVert(l, h) : smParts0(l, h), mx = maxOf(l);
   if (!mx) return P;
   // Point 304 (18 décembre) : « MAX 5 » en petit EXPOSANT, en haut à droite de l'icône comptée (badge, ressource, tuile…),
   // et plus au milieu de la ligne : on comprend que le plafond porte sur l'élément compté, pas sur le gain total.
@@ -241,6 +241,25 @@ function smParts(l, h) {
   P.parts.push({ k: "txt", s: lab, x: P.w + g, w: lw, size: fs, ty: fs * 0.55, max: true });
   P.w += lw + g;
   return P;
+}
+// Point 217 : une seule icône (dessinée comme d'habitude, à la taille d'une icône), recopiée de haut en bas.
+function smPartsVert(l, h) {
+  var n = smCount(l), k = vertK(l), hi = h / k, sm = l._sm, n0 = sm.n, P1;
+  sm.n = 1; try { P1 = smParts0(l, hi); } finally { sm.n = n0; }
+  var parts = [], dy0 = (h - hi) / 2;   // smParts0 place ses éléments autour du milieu de sa hauteur (hi) : on le recentre
+  for (var i = 0; i < n; i++) {
+    var dy = i * hi * (1 + VERT_GAP);
+    P1.parts.forEach(function (p) {
+      if (p.k === "sgn") { if (i === 0) parts.push(p); return; }   // le signe, une fois, au milieu de la pile
+      var q = {}; Object.keys(p).forEach(function (kk) { q[kk] = p[kk]; });
+      if (p.k === "img") { q.y = dy; q.h = hi; }
+      else if (p.y !== undefined) q.y = p.y + dy;
+      else if (p.ty !== undefined) q.ty = p.ty + dy;
+      else q.ty = dy + hi / 2;
+      parts.push(q);
+    });
+  }
+  return { w: P1.w, parts: parts, vert: true };
 }
 function smParts0(l, h) {
   var sm = l._sm || { n: 1 }, k = smKind(l), iw = h * natRatio(l), gap = h * 0.12, parts = [], x = 0;
@@ -342,6 +361,30 @@ function affChiffre(l, n) {
   if (a && n > 1) return a === "chiffre";
   return n >= 4 || (l._inVP && n > 1) || (n > 1 && sm.ov && cardInHand(l));
 }
+// Point 217 (habillage 18) : icônes répétées l'une AU-DESSUS de l'autre (« Vertical ») au lieu de côte à côte.
+// Champ FACULTATIF du RAW `_sm.vert` (absent = horizontal, comme avant). Le calque devient plus haut : chaque icône garde
+// sa taille ; `_sm.vk` retient le coefficient de hauteur appliqué (n icônes + écarts), pour revenir en arrière sans dériver.
+var VERT_GAP = 0.15;
+function vertOk(l) { return affOk(l) && !boxOf(l) && smCount(l) > 1 && !affChiffre(l, smCount(l)) && !(l._sm && l._sm.ov); }
+function vertOn(l) { return !!(l && l._sm && l._sm.vert && vertOk(l)); }
+function vertK(l) { if (!vertOn(l)) return 1; var n = smCount(l); return n + (n - 1) * VERT_GAP; }
+// Remet la hauteur du calque d'accord avec le nombre d'icônes empilées (centre gardé).
+function vertSync(l) {
+  if (!l || l.type !== "block" || !l._sm) return;
+  var k = vertK(l), k0 = Number(l._sm.vk) || 1; if (Math.abs(k - k0) < 1e-6) return;
+  var cy = l.y + (Number(l.height) || 0) / 2;
+  l.height = Math.max(4, Math.round((Number(l.height) || 0) / k0 * k)); l.y = Math.round(cy - l.height / 2);
+  if (k > 1) l._sm.vk = Math.round(k * 1000) / 1000; else delete l._sm.vk;
+}
+// Taille d'une icône (hauteur d'UNE icône) donnée par la mise en page : le calque empilé prend n fois cette hauteur.
+function vertUnit(l, h) {
+  if (!l || !l._sm) return h;
+  var k = vertK(l);
+  if (k > 1) l._sm.vk = Math.round(k * 1000) / 1000; else delete l._sm.vk;
+  return Math.max(4, Math.round(h * k));
+}
+E.vertUnit = vertUnit;
+E.vertK = vertK;
 // Point 159 : icône « carte en main » (ressource Carte du catalogue).
 function cardInHand(l) { return !!l && cat(l) === "resources" && src(l) === "card"; }
 function smartWidth(l) { return Math.max(4, Math.round(smParts(l, Number(l.height) || 60).w)); }
@@ -427,9 +470,10 @@ E.drawSmart = function (ctx, l, img) {
     if (p.k === "pad") { ctx.restore(); return; }
     if (p.k === "trref") { drawTrRef(ctx, p.s, x, y0, w, hh); ctx.restore(); return; }
     if (p.k === "img") {
-      if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, y0, w, hh);
-      if (src(l) === "wild_standard") drawWildStandard(ctx, img, x, y0, w, hh);
-      else dessineVis(ctx, img, bl(l), x, y0, w, hh);   // point 311
+      var iy = p.y !== undefined ? y0 + p.y * s : y0, ih = p.h !== undefined ? p.h * s : hh;   // point 217 : icônes empilées
+      if (l.obg && typeof drawOtherBg === "function") drawOtherBg(ctx, l, x, iy, w, ih);
+      if (src(l) === "wild_standard") drawWildStandard(ctx, img, x, iy, w, ih);
+      else dessineVis(ctx, img, bl(l), x, iy, w, ih);   // point 311
     } else if (p.k === "res") {
       var ri = smImg("resources", p.src); if (ri) ctx.drawImage(ri, x, y0 + p.y * s, w, p.h * s);
     } else if (p.k === "sgn") {
@@ -1042,6 +1086,7 @@ function gpLabel(l) {
 }
 function reflow(l) {
   if (l._inVP) { fitVP(l); return; }
+  vertSync(l);   // point 217
   var box = boxOf(l);
   if (box) { arrangeProd(box); if (box._inReq) arrangeReq(); }
   else if (l._inReq) arrangeReq();
@@ -1306,6 +1351,11 @@ E.updateStepper = function () {
       var afM = affMode(l), afNx = afM === "" ? "chiffre" : afM === "chiffre" ? "icones" : "";
       var afLab = { "": "Affichage auto", chiffre: "En chiffre", icones: "En icônes" };
       btn(afLab[afM], "Affichage de la quantité : " + (afM === "" ? "automatique (de 1 à 3 icônes répétées, à partir de 4 le chiffre)" : afM === "chiffre" ? "forcé en chiffre + une icône" : "forcé en icônes répétées") + ". Clic : " + (afNx === "" ? "revenir à l’automatique" : afNx === "chiffre" ? "forcer le chiffre" : "forcer les icônes répétées") + ".", function () { E.setSm(id, "aff", afNx); }, !!afM).classList.add("sm-aff");
+    }
+    // Point 217 (habillage 18) : icônes répétées côte à côte (Horizontal) ou l'une au-dessus de l'autre (Vertical).
+    if (vertOk(l)) {
+      var vtOn = !!(l._sm && l._sm.vert);
+      btn(vtOn ? "Vertical" : "Horizontal", "Disposition des icônes répétées : " + (vtOn ? "l’une au-dessus de l’autre" : "côte à côte") + ". Clic : " + (vtOn ? "les remettre côte à côte (horizontal)." : "les mettre l’une au-dessus de l’autre (vertical)."), function () { E.setSm(id, "vert", !vtOn); }, vtOn).classList.add("sm-vert");
     }
     // Point 130 (habillage 8) : NT avec son chiffre DESSUS (comme sur les Préludes) au lieu de N icônes répétées ; la quantité
     // ne change pas (◀ n ▶ la règle toujours) et la description dit toujours « 2 NT ».

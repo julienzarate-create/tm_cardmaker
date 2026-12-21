@@ -305,6 +305,7 @@ E.afterMove = function (id) {
   var l = L(id); if (!l || E.quiet) return;
   if (E.extAfterMove(id)) return;
   if (l._pvLibre) { E.hover = null; return; }   // point 121 : icône PV libre, aucune consigne de ligne ni d'alignement
+  if (l._autoOff) { E.hover = null; return; }   // point 224 : « Désactiver les automatismes » : le calque reste où on l'a lâché
   if (E.vpValueMoved(l)) return;   // point 70
   if (!vertical() && hzFam() && E.hzAfterMove(id)) return;
   if (magnetOff()) {
@@ -315,7 +316,7 @@ E.afterMove = function (id) {
   }
   // Icône du corps agrandie / réduite à la main avec les poignées : c'est sa nouvelle taille de base (session 2, point 2).
   if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block" && bodyIconIds().indexOf(id) >= 0) {
-    var fR = bodyF(); l._defW = Math.round(l.width / fR); l._defH = Math.round(l.height / fR); delete l._natW; delete l._natH;
+    var fR = bodyF(); l._defW = Math.round(l.width / fR); l._defH = Math.round(l.height / fR / (typeof vertK === "function" ? vertK(l) : 1)); delete l._natW; delete l._natH;
   }
   // Session 6, point 217 : une taille réglée à la main n'est JAMAIS remise à zéro par la mise en page auto ni l'Aimant
   // (l'Aimant ne gère que les positions) ; seul « Harmoniser » la reprend.

@@ -224,6 +224,8 @@ function startTemplate(name) {
   updateTemplateList();
   // Appliquer les verrous selon les règles par template
   applyTemplateLocks(name);
+  // Point 224 (habillage 18) : sur une nouvelle carte, le titre s'ajuste au cadre (réduit seulement s'il dépasse du bandeau).
+  if (window.TMErgo && TMErgo.roles) { var _rT = TMErgo.roles().title; if (_rT && aLayers[_rT]) aLayers[_rT]._ajustCadre = true; }
   if (window.TMErgo) TMErgo.afterStart(name);
   if (window.TMAssist && TMAssist.resetCard) TMAssist.resetCard();
   saveToHistory();

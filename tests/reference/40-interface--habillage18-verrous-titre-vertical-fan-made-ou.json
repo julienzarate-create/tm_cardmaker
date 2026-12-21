@@ -1,0 +1,85 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "fanMade": {
+   "decalage": 260,
+   "ligne": 1012,
+   "texte": [
+    413,
+    1058
+   ]
+  },
+  "ou": 100,
+  "tailleParDefaut": {
+   "autoOff": false,
+   "calque": 46,
+   "dessin": 22.8
+  },
+  "titre": {
+   "boutons": [
+    "Taille par défaut (allumé)",
+    "Désactiver les automatismes"
+   ],
+   "calque": 46,
+   "dessin": 22.8,
+   "info": "Taille par défaut : 46 px · affichée : 22,8 px (ajustée au cadre)"
+  },
+  "titreSansAuto": {
+   "autoOff": true,
+   "dessin": 46,
+   "info": "Taille par défaut : 46 px"
+  },
+  "verrous": {
+   "ajust": true,
+   "ambiance": false,
+   "titre": false
+  },
+  "vertical": {
+   "barre": [
+    "button.sm-vert « Horizontal » (Disposition des icônes répétées : côte à côte. Clic : les mettre l’une au-dessus de l’autre (vertical).)"
+   ],
+   "harmonise": [
+    [
+     80,
+     168,
+     2.15
+    ],
+    100
+   ],
+   "horizontal": [
+    169,
+    78,
+    1
+   ],
+   "retour": [
+    258,
+    78,
+    1
+   ],
+   "trois": [
+    [
+     64,
+     205,
+     3.3
+    ],
+    [
+     "0/62",
+     "71/62",
+     "143/62"
+    ]
+   ],
+   "vertical": [
+    [
+     80,
+     168,
+     2.15
+    ],
+    [
+     "0/78",
+     "90/78"
+    ],
+    100
+   ]
+  }
+ }
+}

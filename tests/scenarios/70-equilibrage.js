@@ -67,3 +67,34 @@ module.exports = [
       fenetres: TMImport.artWindow, styles: TMAssist.styles.map(function (s) { return s[0]; }) };
   } }
 ];
+
+// Point 223 (habillage 18) : deux actions liées (« payer 6 M€ → 1 astéroïde sur n'importe quelle carte » OU « retirer 1 astéroïde
+// d'ici → gain ») : la chaîne est comptée (gain − dépense, en 2 actions). Référence : Impacteurs directs (8 M€, température).
+function I2(icon, o) { return Object.assign({ type: 'icon', icon: icon, value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, o || {}); }
+function S2(v) { return { type: 'symbol', icon: '', value: v, otherPlayer: false, marker: '', production: false, yellowOutline: false }; }
+function fiche2(titre, cout, gain) {
+  return { cardFound: true, language: 'fr', cardType: 'blue', layout: 'big_top', cost: cout,
+    title: { source: titre, fr: titre, coherent: true, short: '', reason: '', shortFlavor: '' }, tags: ['space'], requirement: null, vp: null, effectAction: null,
+    description: { source: '', fr: '' }, flavor: { source: '', fr: '' }, artPrompt: '', artBox: null,
+    body: [{ zone: 'effect', items: [I2('misc/megacredit', { value: '6' }), S2('arrow'), I2('resources/asteroid')] },
+      { zone: 'effect', items: [S2('OR'), I2('resources/asteroid'), S2('arrow'), I2(gain)] }], ignored: [], uncertain: [] };
+}
+module.exports.push({ nom: 'deux-actions-liees-asteroides', args: fiche2('Impacteurs directs', 8, 'globalparameters/temperature'), page: async (f) => {
+  const out = {};
+  function cle(id) { const l = aLayers[id]; return l && l.type === 'block' && blockList[l.iNum] ? blockList[l.iNum].putUnder + '/' + blockList[l.iNum].src : ''; }
+  for (const nom of ['Impacteurs directs', 'Captage d’astéroïdes azotés']) {
+    await TMImport.creer(f);
+    await T.pause(300);
+    // Comme sur la carte de Julien : M€ payable avec du titane, astérisque sur l'astéroïde ajouté (n'importe quelle carte).
+    let ids = T.ids();
+    const mc = ids.filter(function (id) { return cle(id) === 'misc/megacredit'; })[0], ast = ids.filter(function (id) { return cle(id) === 'resources/asteroid'; });
+    if (mc) TMErgo.setSm(mc, 'pay', 'titanium');
+    if (ast[0]) TMErgo.toggleAst(ast[0]);
+    // Captage : même carte, 1 NT au lieu du cran de température (même mise en page).
+    if (nom !== 'Impacteurs directs') { const t = T.ids().filter(function (id) { return cle(id) === 'globalparameters/temperature'; })[0]; if (t) TMErgo.replaceForBalance(t, 'resources/TR'); TMErgo.applyTitle(nom); }
+    await T.pause(100);
+    const e = T.equilibrage();
+    out[nom] = { textes: T.textes().effects, moteur: e.entree.r.engine, notes: e.entree.notes, calcul: e.calcul };
+  }
+  return out;
+} });

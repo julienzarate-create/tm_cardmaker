@@ -36,7 +36,7 @@ function bodyF() { var b = aLayers.dragdropdiv0; return b && b._bodyF ? b._bodyF
 function ensureDef(l) {
   if (l._defW && l._defH) return;
   if (l._natW && l._natH) { l._defW = l._natW; l._defH = l._natH; }
-  else { var f = bodyF(); l._defW = Math.round(l.width / f); l._defH = Math.round(l.height / f); }
+  else { var f = bodyF(); l._defW = Math.round(l.width / f); l._defH = Math.round(l.height / f / (typeof vertK === "function" ? vertK(l) : 1)); }   // point 217 : hauteur d'UNE icône
   delete l._natW; delete l._natH;
 }
 function sizeIcon(l, f) {
@@ -45,6 +45,7 @@ function sizeIcon(l, f) {
   if (l._gW && l._gH) { l.height = l._gH; l.width = l._sm ? smartWidth(l) : l._gW; return; }   // redimensionnée en groupe : reste ainsi jusqu'à « Harmoniser » (point 100)
   var ow = l.width, oh = l.height, cx = l.x + ow / 2, cy = l.y + oh / 2;
   l.height = Math.max(8, Math.round(l._defH * f));
+  if (l._sm && typeof vertUnit === "function") l.height = vertUnit(l, l.height);   // point 217 : icônes empilées
   l.width = l._sm ? smartWidth(l) : Math.max(4, Math.round(l._defW * f));
   l._sw = l.width;
   if (stillAuto(l)) return;                       // rangées automatiques : relayoutAuto les replace
@@ -545,7 +546,7 @@ function bodySizesOff() {
   return bodyIconIds().some(function (id) {
     var l = L(id); if (l.type === "production") return !l._manual && l._H !== Math.round(BODY_H * (l._uf || 1) * f);
     if (!l._defH) return f < 1;
-    return Math.abs(l.height - Math.round(l._defH * f)) > 1;
+    return Math.abs(l.height - Math.round(Math.round(l._defH * f) * (typeof vertK === "function" ? vertK(l) : 1))) > 1;
   });
 }
 // Point 291 : dernier contrôle après toute mise en page : un élément du corps (boîte de production, icône) qui touche un

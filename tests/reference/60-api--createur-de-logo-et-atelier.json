@@ -185,7 +185,7 @@
       "height": 28,
       "justify": "center",
       "lineSpace": 4,
-      "locked": true,
+      "locked": false,
       "name": "Texte d’ambiance",
       "params": "allimages color alltext allpreset",
       "role": "flavor",

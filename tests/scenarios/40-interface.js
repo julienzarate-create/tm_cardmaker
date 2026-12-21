@@ -357,6 +357,51 @@ const S = [
     out.description = T.textes();
     return out;
   } },
+  // Habillage 18 : 216 (Titre et Ambiance déverrouillés sur une carte neuve), 224 (titre ajusté au cadre, taille par défaut,
+  // « Désactiver les automatismes »), 217 (icônes répétées à la verticale), 219 / 222 (bandeau FAN MADE descendu jusqu'à la
+  // ligne d'ambiance et au-delà, texte FAN MADE à la place du modèle), 218 (« 28 px (normale) » du cadre), 225 (« OU » à 100 %).
+  { nom: 'habillage18-verrous-titre-vertical-fan-made-ou', image: true, page: async () => {
+    const out = {};
+    await T.demarrer('blue_normal');
+    let ro = TMErgo.roles();
+    out.verrous = { titre: aLayers[ro.title].locked, ambiance: aLayers[ro.flavor].locked, ajust: aLayers[ro.title]._ajustCadre };
+    // 224 : titre long : réduit au dessin seulement (calque inchangé), panneau du calque Titre.
+    TMErgo.applyTitle('Captage d’astéroïdes azotés de la grande ceinture');
+    const vue = () => Math.round(TMErgo.titreVue(aLayers[ro.title]).height * 10) / 10;
+    T.selectionner(ro.title);
+    const info = () => document.getElementById('titre-defaut-info').textContent;
+    out.titre = { calque: aLayers[ro.title].height, dessin: vue(), info: info(), boutons: Array.from(document.querySelectorAll('#titre-defaut-row button')).map(b => b.textContent + (b.classList.contains('on') ? ' (allumé)' : '')) };
+    document.getElementById('titre-auto-off').click();
+    out.titreSansAuto = { autoOff: aLayers[ro.title]._autoOff, dessin: vue(), info: info() };
+    document.getElementById('titre-auto-off').click();
+    aLayers[ro.title].height = 40; document.getElementById('titre-defaut').click();
+    out.tailleParDefaut = { calque: aLayers[ro.title].height, autoOff: !!aLayers[ro.title]._autoOff, dessin: vue() };
+    TMErgo.applyTitle('Captage d’astéroïdes azotés');
+    // 217 : deux astéroïdes dans le corps, à la verticale, puis 3, puis retour à l'horizontale.
+    T.deselectionner(); const a = T.clic('resources/asteroid'); TMErgo.changeN(a, 1);
+    const taille = () => [aLayers[a].width, aLayers[a].height, aLayers[a]._sm.vk || 1];
+    const parts = () => smParts(aLayers[a], aLayers[a].height).parts.filter(p => p.k === 'img').map(p => Math.round(p.y || 0) + '/' + Math.round(p.h || aLayers[a].height));
+    out.vertical = { horizontal: taille(), barre: T.barreIcone().filter(x => /sm-vert/.test(x)) };
+    TMErgo.setSm(a, 'vert', true); out.vertical.vertical = [taille(), parts(), TMErgo.nativePct(aLayers[a])];
+    TMErgo.changeN(a, 1); out.vertical.trois = [taille(), parts()];
+    TMErgo.setSm(a, 'vert', false); out.vertical.retour = taille();
+    TMErgo.changeN(a, -1); TMErgo.setSm(a, 'vert', true);
+    TMErgo.harmonize(0); out.vertical.harmonise = [taille(), TMErgo.nativePct(aLayers[a])];
+    // 225 : « OU » d'une rangée d'action (deux actions) à 100 % après Harmoniser.
+    T.deselectionner(); const o = T.deposer('misc/or', 200, 330);
+    TMErgo.harmonize(0);
+    out.ou = TMErgo.nativePct(aLayers[o]);
+    // 219 / 222 : bas de l'image tout en bas (butée), texte FAN MADE à la place du modèle (+ décalage).
+    ro = TMErgo.roles();
+    const fm = () => [aLayers[ro.fanmade].x, aLayers[ro.fanmade].y];
+    aLayers[ro.fanmade].y += 7; aLayers[ro.fanmade].x += 5;
+    TMErgo.setImgH('b', 1000);
+    out.fanMade = { decalage: TMErgo.imgDecal().b, texte: fm(), ligne: 1012 };
+    // 218 : cadre du texte : l'étiquette de taille dit « 28 px (normale) ».
+    await T.attendreImages();
+    T.deselectionner(); drawProject();
+    return out;
+  } },
 ];
 
 const editeur = require('./20-editeur.js');

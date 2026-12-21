@@ -259,12 +259,49 @@ function majPanneauImage(l) {
   if (row && ry && row.previousSibling !== ry) ry.parentNode.insertBefore(row, ry.nextSibling);
   if (row) row.style.display = img ? "" : "none";
 }
+// Point 224 (habillage 18) : calque « Titre » : taille par défaut (info + bouton) et bouton « Désactiver les automatismes ».
+function majPanneauTitre(l) {
+  var Eg = window.TMErgo, titre = !!(l && Eg && Eg.isTitle && Eg.isTitle(l));
+  var ih = document.getElementById("inputheight"), rh = ih && ih.closest(".pr"), row = document.getElementById("titre-defaut-row");
+  if (!row && rh) {
+    row = document.createElement("div"); row.className = "pr"; row.id = "titre-defaut-row";
+    row.innerHTML = '<span class="pl titre-info" id="titre-defaut-info"></span>' +
+      '<button type="button" class="btn-bascule" id="titre-defaut">Taille par défaut</button>' +
+      '<button type="button" class="btn-bascule" id="titre-auto-off">Désactiver les automatismes</button>';
+    row.querySelector("#titre-defaut").onclick = function (e) {
+      e.stopPropagation(); var t = aLayers[_calqueVu]; if (!t || !Eg.titreDefaut) return;
+      t.height = Eg.titreDefaut(t); var i2 = document.getElementById("inputheight"); if (i2) i2.value = t.height;
+      drawProject(); saveToHistory(); majPanneauTitre(t);
+    };
+    row.querySelector("#titre-auto-off").onclick = function (e) {
+      e.stopPropagation(); var t = aLayers[_calqueVu]; if (!t) return;
+      if (t._autoOff) { delete t._autoOff; t._ajustCadre = true; } else t._autoOff = true;
+      drawProject(); saveToHistory(); majPanneauTitre(t);
+      if (Eg.toast) Eg.toast(t._autoOff ? "Automatismes coupés pour le titre : taille et place réglées à la main, sans ajustement au cadre ni aimant." : "Automatismes du titre rétablis : la police se réduit seulement si le titre dépasse du bandeau.");
+    };
+    ih.addEventListener("input", function () { setTimeout(function () { var t = aLayers[_calqueVu]; if (t) majPanneauTitre(t); }, 0); });
+  }
+  if (!row) return;
+  if (rh && row.previousSibling !== rh) rh.parentNode.insertBefore(row, rh.nextSibling);
+  row.style.display = titre ? "" : "none";
+  if (!titre) return;
+  var def = Eg.titreDefaut ? Eg.titreDefaut(l) : 46, v = Eg.titreVue ? Eg.titreVue(l) : l, vh = Math.round(Number(v.height) * 10) / 10;
+  var info = "Taille par défaut : " + def + " px";
+  if (Math.abs(vh - Number(l.height)) > 0.05) info += " · affichée : " + String(vh).replace(".", ",") + " px (ajustée au cadre)";
+  document.getElementById("titre-defaut-info").textContent = info;
+  var bd = document.getElementById("titre-defaut"); bd.classList.toggle("on", Number(l.height) === def);
+  bd.title = "Remet le titre à sa taille par défaut (" + def + " px)";
+  var bo = document.getElementById("titre-auto-off"); bo.classList.toggle("on", !!l._autoOff);
+  bo.title = l._autoOff ? "Allumé : le titre garde exactement la taille et la place réglées à la main (ni ajustement au cadre, ni aimant). Clic : rétablir les automatismes."
+    : "Coupe les automatismes de ce calque : plus d’ajustement de la taille au cadre bleu, plus d’aimant. Tu règles taille et place à la main.";
+}
 // Appelé à chaque sélection d'un calque (editeur/calques.js, selectLayer).
 function panneauCalque(id, layer) {
   _calqueVu = id;
   creerBascules(); creerRangeeMots();
   majTaille();
   majPanneauImage(aLayers[id]);
+  majPanneauTitre(aLayers[id]);   // point 224
   majRangeeOrdre(aLayers[id]);   // point 213
   // Point 232 : « Corps de carte » / « Prérequis » (et Positif / Négatif) : même style que les autres boutons,
   // celui qui est actif est allumé.
