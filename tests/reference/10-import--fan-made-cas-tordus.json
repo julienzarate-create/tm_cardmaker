@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -156,7 +157,7 @@
       "color": "#000000",
       "data": "Placez une tuile spéciale. Retirez jusqu’à 6 M€ à n’importe quel joueur.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -168,7 +169,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 926
+      "y": 927
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -196,7 +197,7 @@
       "color": "#000000",
       "data": "Personne ne pourra jamais le prouver",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

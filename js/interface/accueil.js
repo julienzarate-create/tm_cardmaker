@@ -10,6 +10,7 @@
 // ============================================================
 var TMAccueil = (function () {
   var choix = null;   // code de la série choisie ('' = hors série), null = pas encore choisi pendant cette visite
+  var retourEditeur = false;   // point 208 : écran ouvert depuis « Ajouter une carte » > « Une carte vierge »
   function el(id) { return document.getElementById(id); }
   function echappe(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function serieActive() { try { return window.TMNum ? (TMNum.etat().compteurs.serie || '') : ''; } catch (e) { return ''; } }
@@ -39,12 +40,19 @@ var TMAccueil = (function () {
   // Clic sur un type de carte : la série choisie s'applique, puis passage vers l'éditeur.
   function choisirType(go) {
     if (window.TMNum && choix !== null) TMNum.choisirSerie(choix);
-    choix = null;
+    choix = null; retourEditeur = false;
     if (window.TMAccueilAnime) TMAccueilAnime.partir(go); else go();
   }
   function init() {
-    var c = el('start-creer'); if (c) c.onclick = function () { choix = null; if (window.TMAccueilAnime) TMAccueilAnime.vue('types', true); };
-    var r = el('ac-types-retour'); if (r) r.onclick = function () { if (window.TMAccueilAnime) TMAccueilAnime.vue('menu', true); };
+    var c = el('start-creer'); if (c) c.onclick = function () { choix = null; retourEditeur = false; if (window.TMAccueilAnime) TMAccueilAnime.vue('types', true); };
+    // Point 208 : ouvert depuis « Une carte vierge » : « ◀ Accueil » ramène à la carte en cours (l'éditeur), sans rien changer.
+    var r = el('ac-types-retour'); if (r) r.onclick = function () {
+      if (retourEditeur && typeof aLayers !== 'undefined' && Object.keys(aLayers).length > 1 && typeof hideStart === 'function') {
+        retourEditeur = false; choix = null; if (window.TMAccueilAnime) TMAccueilAnime.vue('menu'); hideStart(); return;
+      }
+      retourEditeur = false;
+      if (window.TMAccueilAnime) TMAccueilAnime.vue('menu', true);
+    };
     var imp = document.querySelector('.ac-importer'), f = el('ac-importer-fichiers');
     if (imp && f) {
       imp.onclick = function () { f.click(); };
@@ -60,5 +68,11 @@ var TMAccueil = (function () {
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return { majSeries: majSeries, choisirType: choisirType, choix: function () { return choix; } };
+  // Point 208 (habillage 17) : « Ajouter une carte » > « Une carte vierge » : même écran « Choisir un type de carte » que
+  // « Créer une carte », avec la série courante présélectionnée ('' = Hors série) ; « ◀ Accueil » revient à l'éditeur.
+  function ouvrirTypes(code) {
+    choix = code || ''; retourEditeur = true;
+    if (typeof showStart === 'function') showStart('types'); else if (window.TMAccueilAnime) TMAccueilAnime.vue('types');
+  }
+  return { majSeries: majSeries, choisirType: choisirType, ouvrirTypes: ouvrirTypes, choix: function () { return choix; } };
 })();

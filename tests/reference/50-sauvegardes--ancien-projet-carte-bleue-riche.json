@@ -5,6 +5,7 @@
    "calques": [
     {
      "calque": {
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -194,13 +195,13 @@
       "_appliedPreset": "Arrow",
       "_uid": "umxj3ei39367k8",
       "element": "misc/arrow",
-      "height": 35,
+      "height": 33,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 73,
-      "x": 377,
+      "width": 69,
+      "x": 379,
       "y": 266
      },
      "id": "dragdropdiv9",
@@ -222,9 +223,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 640,
+      "width": 664,
       "x": 413,
-      "y": 339
+      "y": 338
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’effet"
@@ -355,14 +356,14 @@
        "s": "L"
       },
       "element": "misc/megacredit",
-      "height": 58,
+      "height": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 58,
-      "x": 306,
+      "width": 55,
+      "x": 312,
       "y": 255
      },
      "id": "dragdropdiv16",
@@ -388,14 +389,14 @@
        "s": "R"
       },
       "element": "resources/microbe",
-      "height": 58,
+      "height": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 58,
-      "x": 463,
+      "width": 55,
+      "x": 460,
       "y": 255
      },
      "id": "dragdropdiv17",
@@ -891,6 +892,7 @@
    "calques": [
     {
      "calque": {
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -1080,13 +1082,13 @@
       "_appliedPreset": "Arrow",
       "_uid": "umxj3ei39367k8",
       "element": "misc/arrow",
-      "height": 35,
+      "height": 33,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 73,
-      "x": 377,
+      "width": 69,
+      "x": 379,
       "y": 266
      },
      "id": "dragdropdiv9",
@@ -1108,9 +1110,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 640,
+      "width": 664,
       "x": 413,
-      "y": 339
+      "y": 338
      },
      "id": "dragdropdiv10",
      "nom": "Texte d’effet"
@@ -1241,14 +1243,14 @@
        "s": "L"
       },
       "element": "misc/megacredit",
-      "height": 58,
+      "height": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 58,
-      "x": 306,
+      "width": 55,
+      "x": 312,
       "y": 255
      },
      "id": "dragdropdiv16",
@@ -1274,14 +1276,14 @@
        "s": "R"
       },
       "element": "resources/microbe",
-      "height": 58,
+      "height": 55,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 58,
-      "x": 463,
+      "width": 55,
+      "x": 460,
       "y": 255
      },
      "id": "dragdropdiv17",

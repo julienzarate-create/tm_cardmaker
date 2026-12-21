@@ -11,6 +11,7 @@
    "calques": [
     {
      "calque": {
+      "_t28": 1,
       "_tplVerrou": true,
       "color": "#ffffff",
       "height": 1126,
@@ -128,7 +129,7 @@
       "color": "#000000",
       "data": "(Augmentez votre production de plantes de 1. Augmentez Vénus de 1. Augmentez la température de 1. Piochez 1 carte.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "left",
       "lineSpace": 4,
       "locked": false,
@@ -138,9 +139,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 231,
-      "x": 515,
-      "y": 724
+      "width": 216,
+      "x": 530,
+      "y": 700
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -168,7 +169,7 @@
       "color": "#000000",
       "data": "Les nuages piquent les yeux",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -190,7 +191,7 @@
       "_appliedPreset": "Corps de carte (Venus)",
       "_ar": 1.7939814814814814,
       "_auto": true,
-      "_ax": 335,
+      "_ax": 320,
       "_ay": 679,
       "_defH": 105,
       "_defW": 157,
@@ -202,14 +203,14 @@
        "o": 1797000000007001,
        "row": "pos"
       },
-      "_sw": 158,
+      "_sw": 188,
       "element": "globalparameters/venus",
       "height": 105,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 158,
-      "x": 335,
+      "width": 188,
+      "x": 320,
       "y": 679
      },
      "id": "dragdropdiv9",

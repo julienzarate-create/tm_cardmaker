@@ -5,8 +5,9 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 1,
+      "_bodyF": 0.9,
       "_ergoVP": false,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -157,7 +158,7 @@
       "color": "#000000",
       "data": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -169,7 +170,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 833
+      "y": 822
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -197,7 +198,7 @@
       "color": "#000000",
       "data": "On recrute",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -264,8 +265,8 @@
       "_appliedPreset": "Card",
       "_ar": 0.698744769874477,
       "_auto": true,
-      "_ax": 104,
-      "_ay": 687,
+      "_ax": 134,
+      "_ay": 686,
       "_defH": 104,
       "_defW": 75,
       "_hidePresetMenu": true,
@@ -277,17 +278,17 @@
        "row": "pos",
        "sub": "building"
       },
-      "_sw": 195,
+      "_sw": 176,
       "element": "resources/card",
-      "height": 104,
+      "height": 94,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 195,
-      "x": 104,
-      "y": 687
+      "width": 176,
+      "x": 134,
+      "y": 686
      },
      "id": "dragdropdiv13",
      "nom": "Carte"
@@ -297,8 +298,8 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 319,
-      "_ay": 700,
+      "_ax": 330,
+      "_ay": 698,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -309,42 +310,42 @@
        "o": 1797000000056004,
        "row": "pos"
       },
-      "_sw": 165,
+      "_sw": 148,
       "element": "resources/steel",
-      "height": 78,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 165,
-      "x": 319,
-      "y": 700
+      "width": 148,
+      "x": 330,
+      "y": 698
      },
      "id": "dragdropdiv14",
      "nom": "Acier"
     },
     {
      "calque": {
-      "_H": 78,
-      "_ah": 120,
+      "_H": 70,
+      "_ah": 108,
       "_auto": true,
-      "_aw": 220,
-      "_ax": 504,
+      "_aw": 197,
+      "_ax": 498,
       "_ay": 679,
       "_deco": [
        {
-        "cy": 60,
-        "h": 78,
+        "cy": 54,
+        "h": 70,
         "k": "slash",
-        "w": 28.862385321100916,
-        "x": 106.08000000000004
+        "w": 25.902140672782874,
+        "x": 95.20000000000005
        }
       ],
       "_geo": [
        {
-        "cy": 60,
-        "h": 78,
+        "cy": 54,
+        "h": 70,
         "items": [
          "dragdropdiv16",
          "dragdropdiv18"
@@ -357,15 +358,15 @@
       ],
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 504,
+      "_px": 498,
       "_py": 679,
       "_sid": "pbmxj3ei4fdius",
       "_splitRel": null,
-      "height": 120,
+      "height": 108,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 220,
-      "x": 504,
+      "width": 197,
+      "x": 498,
       "y": 679
      },
      "id": "dragdropdiv15",
@@ -378,8 +379,8 @@
       "_auto": false,
       "_inReq": false,
       "_miscReqSrc": "megacredit",
-      "_rx": 16,
-      "_ry": 21,
+      "_rx": 14,
+      "_ry": 19,
       "_sm": {
        "g": "pbmxj3ei4fdius",
        "ln": 0,
@@ -391,15 +392,15 @@
        "row": "pos"
       },
       "element": "misc/megacredit",
-      "height": 78,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 520,
-      "y": 700
+      "width": 70,
+      "x": 512,
+      "y": 698
      },
      "id": "dragdropdiv16",
      "nom": "M€"
@@ -412,8 +413,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "card",
-      "_rx": 147,
-      "_ry": 20,
+      "_rx": 132,
+      "_ry": 18,
       "_sm": {
        "g": "pbmxj3ei4fdius",
        "ln": 0,
@@ -426,15 +427,15 @@
        "row": "pos"
       },
       "element": "resources/card",
-      "height": 81,
+      "height": 73,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 57,
-      "x": 651,
-      "y": 699
+      "width": 51,
+      "x": 630,
+      "y": 697
      },
      "id": "dragdropdiv18",
      "nom": "Carte"

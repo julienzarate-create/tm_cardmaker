@@ -6,9 +6,10 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.9,
+      "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -20,18 +21,19 @@
     },
     {
      "calque": {
-      "element": "templates/green_small_bottom",
+      "_appliedPreset": "Vertical Card",
+      "element": "templates/green_normal",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Verte Petit bas",
-      "params": "allimages",
+      "name": "Cadre : Carte Verte",
+      "params": "allimages allpreset",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv19",
-     "nom": "Cadre : Verte Petit bas"
+     "id": "dragdropdiv1",
+     "nom": "Cadre : Carte Verte"
     },
     {
      "calque": {
@@ -146,7 +148,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 664
+      "y": 612
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -158,7 +160,7 @@
       "color": "#000000",
       "data": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -170,7 +172,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 874
+      "y": 834
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -198,7 +200,7 @@
       "color": "#000000",
       "data": "Le varech est une ressource précieuse",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -262,17 +264,17 @@
     },
     {
      "calque": {
-      "_H": 70,
-      "_ah": 108,
+      "_H": 78,
+      "_ah": 120,
       "_auto": true,
-      "_aw": 336,
-      "_ax": 162,
-      "_ay": 732,
+      "_aw": 375,
+      "_ax": 134,
+      "_ay": 679,
       "_deco": [],
       "_geo": [
        {
-        "cy": 54,
-        "h": 70,
+        "cy": 60,
+        "h": 78,
         "items": [
          "dragdropdiv14",
          "dragdropdiv15"
@@ -287,17 +289,17 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 0,
-      "_px": 162,
-      "_py": 732,
+      "_px": 134,
+      "_py": 679,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 108,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 336,
-      "x": 162,
-      "y": 732
+      "width": 375,
+      "x": 134,
+      "y": 679
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -309,8 +311,8 @@
       "_auto": false,
       "_inReq": false,
       "_miscReqSrc": "megacredit",
-      "_rx": 14,
-      "_ry": 19,
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 2,
@@ -320,15 +322,15 @@
        "row": "pos"
       },
       "element": "misc/megacredit",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 70,
-      "x": 176,
-      "y": 751
+      "width": 78,
+      "x": 150,
+      "y": 700
      },
      "id": "dragdropdiv14",
      "nom": "M€"
@@ -341,8 +343,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 95,
-      "_ry": 19,
+      "_rx": 106,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 3,
@@ -352,15 +354,15 @@
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 227,
-      "x": 257,
-      "y": 751
+      "width": 253,
+      "x": 240,
+      "y": 700
      },
      "id": "dragdropdiv15",
      "nom": "Plante"
@@ -370,8 +372,8 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 518,
-      "_ay": 751,
+      "_ax": 529,
+      "_ay": 700,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -383,17 +385,17 @@
        "o": 1797000000063007,
        "row": "pos"
       },
-      "_sw": 148,
+      "_sw": 165,
       "element": "resources/plant",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 148,
-      "x": 518,
-      "y": 751
+      "width": 165,
+      "x": 529,
+      "y": 700
      },
      "id": "dragdropdiv16",
      "nom": "Plante"
@@ -602,7 +604,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_small_bottom",
+   "modele": "green_normal",
    "textes": {
     "cost": "17",
     "description": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
@@ -613,7 +615,7 @@
     "tags": [
      "Plante"
     ],
-    "template": "green_small_bottom",
+    "template": "green_normal",
     "title": "CULTURE DU VARECH",
     "titleId": "dragdropdiv4"
    }

@@ -134,7 +134,7 @@
     it.busy = true; it.err = null; it.posee = false; majZones(i);
     var user = 'Carte :\n' + (carteSig() || '(carte en cours)') + '\n\nPhrase à illustrer : ' + (it.ic.texte || '') + '\nIdée d’icône : ' + (it.ic.icone || '') + (it.ic.dessin ? ' (' + it.ic.dessin + ')' : '');
     appelGPT(key, consigneRecette(), user, 'recette_icone', schemaRecette())
-      .then(function (o) { it.recette = nettoyerRecette(o); }, function (e) { it.err = 'Composition impossible : ' + ((e && e.message) || String(e)) + '.'; })
+      .then(function (o) { it.recette = nettoyerRecette(o); sauver(it.k.split('|')[0]); }, function (e) { it.err = 'Composition impossible : ' + ((e && e.message) || String(e)) + '.'; })
       .then(function () { it.busy = false; majZones(i); });
   }
   // ---------- Aperçu : les vrais éléments du site assemblés selon la recette ----------
@@ -195,6 +195,26 @@
   // Point 273 : icône « forcée » par carte (signature = texte de la carte) et par avis.
   var FORCE = {}, FBUSY = {}, FERR = {};
   function carteSig() { try { return window.TMBalance && TMBalance.hasCardInProgress() ? TMBalance.currentCardText() : ''; } catch (e) { return ''; } }
+  // Point 212 (habillage 17) : la proposition (icône forcée et compositions) est gardée avec le dernier avis de la carte
+  // (js/avis-dernier.js : navigateur + tête du RAW) et revient à la réouverture de la fenêtre d'avis ou après F5, tant que
+  // la carte n'a pas changé (même texte qu'au moment de l'avis). Carte modifiée : proposition périmée, plus affichée.
+  function dernier(qui) { try { return window.TMAvisDernier && (qui === 'claude' || qui === 'gpt') ? TMAvisDernier.lire(qui) : null; } catch (e) { return null; } }
+  function sauver(qui) {
+    if (!window.TMAvisDernier || !(qui === 'claude' || qui === 'gpt')) return;
+    var d = dernier(qui), sig = carteSig(); if (!d || !d.sig || d.sig !== sig) return;
+    var f = FORCE[qui] && FORCE[qui].sig === sig ? FORCE[qui].ic : null;
+    var items = ITEMS.filter(function (it) { return it.k.indexOf(qui + '|') === 0 && it.recette; }).map(function (it) { return { ic: it.ic, recette: it.recette }; });
+    try { TMAvisDernier.garderIcone(qui, { force: f, items: items }); } catch (e) { console.warn('[TM]', e); }
+  }
+  function restaurer(qui) {
+    var d = dernier(qui), sig = carteSig();
+    if (!d || !d.icone || !d.sig || d.sig !== sig) return;
+    if (d.icone.force && !(FORCE[qui] && FORCE[qui].sig === sig)) FORCE[qui] = { sig: sig, ic: nettoyer(d.icone.force) };
+    (d.icone.items || []).forEach(function (q) {
+      var it = ITEMS[itemFor(nettoyer(q.ic), qui)];
+      if (!it.recette && !it.busy) it.recette = nettoyerRecette(q.recette);
+    });
+  }
   function forceeDe(qui) { var f = FORCE[qui]; return f && f.sig === carteSig() ? f.ic : null; }
   function zoneForce(qui) {
     var h = '<div class="ic-act"><button class="btn btn-g" type="button" data-ic-force="' + esc(qui) + '"' + (FBUSY[qui] ? ' disabled' : '') + ' title="Demande quand même une icône d’après l’action de la carte, fidèle à la charte graphique du jeu original (comme si elle existait dans la boîte de base)">' +
@@ -206,6 +226,7 @@
   // section reste visible (courte) avec le bouton « Forcer une iconographie ».
   function section(ic, qui) {
     ic = nettoyer(ic); qui = qui || '';
+    restaurer(qui);   // point 212
     if (!ic.icone.trim() || ic.verdict === 'rien à dire') {
       var f = forceeDe(qui);
       if (!f) return '<div class="eq-sec ic-sec" data-ic-sec="' + esc(qui) + '"><div class="eq-lab">🔣 Iconographie <span class="eq-style ' + VCL['rien à dire'] + '">Rien à proposer</span></div>' +
@@ -246,6 +267,7 @@
         if (!ic.icone.trim()) throw new Error('ChatGPT n’a pas proposé d’icône, réessaie.');
         FORCE[qui] = { sig: carteSig(), ic: ic }; FBUSY[qui] = false;
         ITEMS[itemFor(ic, qui)].recette = nettoyerRecette(o);
+        sauver(qui);
         majForce(qui);
       })
       .catch(function (e) { FBUSY[qui] = false; FERR[qui] = (e && e.message) || String(e); majForce(qui); });

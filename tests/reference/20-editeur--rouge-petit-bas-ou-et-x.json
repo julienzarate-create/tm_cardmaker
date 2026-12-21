@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 0.9,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -124,7 +125,7 @@
      "color": "#000000",
      "data": "(Gagnez 2 aciers ou 1 titane et 2X M€. Révélez des cartes de la pioche jusqu’à avoir 1 carte avec un badge Espace : ajoutez cette carte à votre main et défaussez les autres.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -136,7 +137,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 893
+     "y": 894
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -164,7 +165,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,

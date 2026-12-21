@@ -47,6 +47,13 @@
       proposals: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'why'], properties: { label: chaine(), why: chaine() } } }
     } };
 
+  // Point 214 (habillage 17) : section « Clarté du texte » (js/clarte-texte.js, chargé après ce fichier) ajoutée au schéma
+  // au moment de l'appel.
+  function schemaAvis() {
+    if (!window.TMClarte || !TMClarte.schemaAvis) return SCHEMA;
+    var s = JSON.parse(JSON.stringify(SCHEMA)); s.properties.clarity = TMClarte.schemaAvis(); s.required = s.required.slice(0, -1).concat(['clarity', 'proposals']);
+    return s;
+  }
   function consigne() {
     return [
       'Tu es un joueur professionnel de Terraforming Mars (des milliers de parties, tournois, toutes les extensions en boîte : base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo).',
@@ -57,6 +64,7 @@
       '"engine" : si la carte a une action ou un effet, combien de fois je l’utilise vraiment en partie et ce que ça rapporte, en une ligne ; sinon vide.',
       '"proposals" : 1 à 3 changements concrets que je ferais (label = le changement en 4 à 10 mots, why = pourquoi, une ligne de 12 mots au plus).',
       window.TMIcone ? TMIcone.consigne() : '',
+      window.TMClarte ? TMClarte.consigneAvis() : '',
       'Règles : ne parle jamais de toi comme d’une IA ; pas de nom de marque autre que celles du jeu ; sois honnête même si la carte est mauvaise.'
     ].join('\n');
   }
@@ -77,7 +85,7 @@
     var apercu = null;
     try { var b64 = tb.currentCardB64(); if (b64) { apercu = 'data:image/jpeg;base64,' + b64; contenu.push({ type: 'image_url', image_url: { url: apercu } }); } } catch (e) { console.warn("[TM]", e); }
     var corps = { model: MODELE, messages: [{ role: 'system', content: consigne() }, { role: 'user', content: contenu }],
-      response_format: { type: 'json_schema', json_schema: { name: 'avis_joueur', strict: true, schema: SCHEMA } } };
+      response_format: { type: 'json_schema', json_schema: { name: 'avis_joueur', strict: true, schema: schemaAvis() } } };
     st.busy = true; st.error = null; st.abort = new AbortController();
     var s0 = sig(), c0 = carteId();
     notify();
@@ -126,7 +134,6 @@
     document.head.appendChild(css);
     $('gpt-close').onclick = function () { o.classList.add('hidden'); };
     $('gpt-redo').onclick = function () { o.classList.add('hidden'); lancer(); };
-    if (window.TMClarte) TMClarte.brancher(o, 'gpt');   // point 41 : onglet « Clarté du texte »
   }
   var STYLE_FR = { atypique: ['Atypique', 'good'], originale: ['Originale', 'good'], classique: ['Classique', 'mid'], banale: ['Banale', 'low'] };
   function para(t, lab) { return t ? '<p>' + (lab ? '<b>' + lab + ' :</b> ' : '') + esc(t) + '</p>' : ''; }
@@ -140,7 +147,7 @@
     if (r.synthese && window.TMSynthese) {
       h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu, appliquer: true, source: 'gpt',
         extra: { jouer: r.engine ? '<p class="eq-muted"><b>Action ou effet :</b> ' + esc(r.engine) + '</p>' : '' },
-        apres: window.TMIcone ? TMIcone.section(r.iconography, 'gpt') : '' }));
+        apres: (window.TMIcone ? TMIcone.section(r.iconography, 'gpt') : '') + (window.TMClarte ? TMClarte.section(r.clarity, 'gpt') : '') }));
     } else {
     h.push('<div class="eq-claude-head">' + esc(r.name || 'Carte sans nom') + (r.style && STYLE_FR[r.style] ? ' <span class="eq-style ' + STYLE_FR[r.style][1] + '">' + STYLE_FR[r.style][0] + '</span>' : '') + '</div>');
     if (r.explanation) h.push('<p class="eq-claude-sum">' + esc(r.explanation) + '</p>');
@@ -151,12 +158,14 @@
     h.push(sec('✨ Effets uniques : place dans le jeu', para(r.unique)));
     h.push(sec('⚙️ Action ou effet', para(r.engine)));
     if (window.TMIcone) h.push(TMIcone.section(r.iconography, 'gpt'));
+    if (window.TMClarte) h.push(TMClarte.section(r.clarity, 'gpt'));   // point 214
     }
     h.push('</div>');
     var props = (r.proposals || []).filter(function (p) { return p && (p.label || p.why); });
     if (props.length) h.push(sec('Propositions', props.map(function (p) { return '<div class="eq-prop"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br><span class="eq-muted">Idée à faire à la main.</span></div>'; }).join('')));
     $('gpt-body').innerHTML = h.join('');
     if (window.TMIcone) TMIcone.brancher($('gpt-body'));
+    if (window.TMClarte) TMClarte.brancherSection($('gpt-body'), 'gpt', r.clarity);
     var pv = $('gpt-preview'), lay = $('gpt-layout');
     pv.innerHTML = '';
     if (st.apercu) { var im = new Image(); im.src = st.apercu; im.alt = 'Carte analysée'; pv.appendChild(im); lay.classList.remove('no-prev'); } else lay.classList.add('no-prev');
@@ -165,7 +174,6 @@
     // Point 166 (habillage 10) : fenêtre rangée sur le côté, la carte reste visible et suit en direct.
     $('gpt-overlay').classList.add('tm-cote');
     $('gpt-overlay').classList.remove('hidden');
-    if (window.TMClarte) TMClarte.onglet('gpt-overlay', 'avis');
     if (!st.vu) { st.vu = true; notify(); }   // point 246 : « Revoir » seulement après une première consultation
   }
 
@@ -202,5 +210,5 @@
     st.sig = sig();
     var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
   });
-  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
+  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, schemaAvis: schemaAvis, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
 })();

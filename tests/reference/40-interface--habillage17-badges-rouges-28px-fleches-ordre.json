@@ -1,0 +1,79 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "badgesRouge": [
+   "Badge Science = 1",
+   "Badge Espace = 0",
+   "Badge Événement = 0"
+  ],
+  "badgesVerte": [
+   "Badge Science = 5",
+   "Badge Espace = 1"
+  ],
+  "bilan": {
+   "n": 1,
+   "texte": "1 carte passée en 28 px (description, action, effet et texte d’ambiance qui étaient en 27).\n\nAucun texte ne déborde ni ne touche une icône. Jette quand même un œil à cette carte.",
+   "verifier": []
+  },
+  "boutonsCalque": [
+   "Avancer",
+   "Reculer",
+   "Premier plan",
+   "Arrière-plan"
+  ],
+  "carteVierge": {
+   "animation": false,
+   "ecranTypes": true,
+   "retourEditeur": true
+  },
+  "conversion": {
+   "ambiance": 28,
+   "description": 28,
+   "libre": 25,
+   "repere": 1,
+   "res": {
+    "n": 2,
+    "verifier": false
+   }
+  },
+  "deuxiemeFois": null,
+  "fleches": {
+   "dx": [
+    3,
+    3
+   ],
+   "dy": [
+    25,
+    25
+   ],
+   "tailleGardee": 78
+  },
+  "iconeGardee": {
+   "force": true,
+   "items": 1,
+   "teteRaw": true
+  },
+  "neuf": {
+   "ambiance": 28,
+   "description": 28,
+   "repere": 1
+  },
+  "ordreGroupe": {
+   "apresA": true,
+   "avantA": true,
+   "barre": true,
+   "justeApresBase": [
+    1,
+    2
+   ]
+  },
+  "premierPlan": [
+   0,
+   1
+  ],
+  "reculer": -1,
+  "sectionIcone": [
+   "🔣 Iconographie Icône demandéePhrase sans icône : « phrase »Icône proposée : plante barréePlante📌 Poser sur la carte🔄 Autre composition"
+  ]
+ }
+}

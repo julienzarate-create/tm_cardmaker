@@ -1133,7 +1133,9 @@ var STYLES = [
   ['Stylized Sci-Fi Concept Art', 'stylized science-fiction concept art, digital painting with bold defined outlines, visible painterly brush textures, saturated vivid colors, clean graphic shapes', 'scifistylise', '🛸', '#2b59c3,#ff8c42', 'scifi'],
   ['Cinematic Sci-Fi Concept Art', 'cinematic science-fiction concept art, semi-realistic rendering, dramatic cinematic lighting with light beams, finely detailed textures, deep atmospheric perspective and haze', 'scificinema', '🎬', '#1d3557,#f4a261', 'scifi'],
   // Habillage 16 (message de Julien du 21 décembre, ajouté au même lot) : cel-shading SF, lisible en petit format.
-  ['Stylized Sci-Fi Cel-Shading', 'stylized science-fiction cel-shaded illustration, semi-realistic video game concept art, sharp angular geometric shapes, large flat areas of saturated color, hard-edged shadows, simplified textures, few secondary details, strong contrasted cinematic lighting, keeps a 3D sense of depth, clean graphic composition close to modern sci-fi comics, very readable at small size', 'scificel', '🔷', '#3a2e7a,#f2a33a', 'scifi']
+  ['Stylized Sci-Fi Cel-Shading', 'stylized science-fiction cel-shaded illustration, semi-realistic video game concept art, sharp angular geometric shapes, large flat areas of saturated color, hard-edged shadows, simplified textures, few secondary details, strong contrasted cinematic lighting, keeps a 3D sense of depth, clean graphic composition close to modern sci-fi comics, very readable at small size', 'scificel', '🔷', '#3a2e7a,#f2a33a', 'scifi'],
+  // Point 202 (habillage 17) : affiche publicitaire rétrofuturiste (description et mots-clés donnés par Julien), sans texte, marges généreuses.
+  ['Rétrofuturisme publicitaire – Atompunk', 'retro-futuristic advertising art, atompunk aesthetic, 1940s to 1960s vintage american advertising and propaganda poster transposed to science fiction, mid-century illustration, bold flat colors, warm vintage palette, characters with exaggeratedly optimistic expressions, composition idealizing scientific progress, slightly grainy aged lithographic texture, aged inks and print imperfections, deliberately naive optimism with a hint of satire, generous margins, no text, no title, no slogan', 'atompunkpub', '🚀', '#e07a3f,#2f6f73', 'scifi']
 ];
 // Avant le point 143, les images gardaient le NUMÉRO de leur style dans cette ancienne liste (figée : ne pas modifier).
 var STYLES_V1 = [
@@ -1226,7 +1228,8 @@ var VIGNETTES_SITE = [
   'feutre', 'vitrail', 'verremosaique', 'mosaique', 'ceramique', 'basrelief', 'sable', 'rupestre', 'egypte', 'grec', 'enluminure', 'steampunk',
   'atompunk', 'postapo', 'noir', 'sepia', 'polaroid', 'reportage', 'doubleexpo', 'macro', 'infrarouge', 'satellite', 'telescope', 'miniature',
   'briques', 'figurines', 'peluches', 'bois', 'jeusociete',
-  'scifistylise', 'scificinema', 'scificel'   // points 199 et 200 (habillage 16)
+  'scifistylise', 'scificinema', 'scificel',   // points 199 et 200 (habillage 16)
+  'atompunkpub'   // point 202 (habillage 17)
 ];
 // Familles de styles (points 261 à 263) : ordre de la grille continue, petit titre de séparation discret.
 // Points 199 et 200 (habillage 16) : famille « Science-fiction / tech » (concept art SF), juste après Peinture.

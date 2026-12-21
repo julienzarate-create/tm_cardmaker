@@ -10,6 +10,7 @@
        "t": 0,
        "tpl": "green_normal"
       },
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -148,41 +149,36 @@
       "_autoFull": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)",
       "_autoText": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)",
       "_flow": {
-       "key": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)|27|4|Pagella|normal|normal|664|0",
+       "key": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 639,
+         "by": 703,
          "cx": 203,
          "t": "(Gagnez 1 M€."
         },
         {
-         "by": 670,
+         "by": 735,
          "cx": 203,
          "t": "Augmentez vos"
         },
         {
-         "by": 701,
+         "by": 767,
          "cx": 203,
          "t": "productions de"
         },
         {
-         "by": 732,
-         "cx": 203,
-         "t": "chaleur et de"
-        },
-        {
-         "by": 763,
+         "by": 799,
          "cx": 414,
-         "t": "plantes de 1 chacune.)"
+         "t": "chaleur et de plantes de 1 chacune.)"
         }
        ],
        "x0": 414,
-       "y0": 639
+       "y0": 703
       },
       "color": "#000000",
       "data": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -194,7 +190,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 639
+      "y": 703
      },
      "id": "dragdropdiv7",
      "nom": "Description"
@@ -222,7 +218,7 @@
       "color": "#000000",
       "data": "La lumière de Mars change tout",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -384,7 +380,7 @@
       "_ar": 1,
       "_auto": true,
       "_ax": 339,
-      "_ay": 619,
+      "_ay": 679,
       "_defH": 78,
       "_defW": 78,
       "_miscReqSrc": "megacredit",
@@ -405,7 +401,7 @@
       "type": "block",
       "width": 150,
       "x": 339,
-      "y": 619
+      "y": 679
      },
      "id": "dragdropdiv15",
      "nom": "M€"
@@ -627,6 +623,7 @@
        "t": 0,
        "tpl": "green_normal"
       },
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -765,41 +762,36 @@
       "_autoFull": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)",
       "_autoText": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)",
       "_flow": {
-       "key": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)|27|4|Pagella|normal|normal|664|0",
+       "key": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)|28|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 639,
+         "by": 703,
          "cx": 203,
          "t": "(Gagnez 1 M€."
         },
         {
-         "by": 670,
+         "by": 735,
          "cx": 203,
          "t": "Augmentez vos"
         },
         {
-         "by": 701,
+         "by": 767,
          "cx": 203,
          "t": "productions de"
         },
         {
-         "by": 732,
-         "cx": 203,
-         "t": "chaleur et de"
-        },
-        {
-         "by": 763,
+         "by": 799,
          "cx": 414,
-         "t": "plantes de 1 chacune.)"
+         "t": "chaleur et de plantes de 1 chacune.)"
         }
        ],
        "x0": 414,
-       "y0": 639
+       "y0": 703
       },
       "color": "#000000",
       "data": "(Gagnez 1 M€. Augmentez vos productions de chaleur et de plantes de 1 chacune.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -811,7 +803,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 639
+      "y": 703
      },
      "id": "dragdropdiv7",
      "nom": "Description"
@@ -839,7 +831,7 @@
       "color": "#000000",
       "data": "La lumière de Mars change tout",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -1001,7 +993,7 @@
       "_ar": 1,
       "_auto": true,
       "_ax": 339,
-      "_ay": 619,
+      "_ay": 679,
       "_defH": 78,
       "_defW": 78,
       "_miscReqSrc": "megacredit",
@@ -1022,7 +1014,7 @@
       "type": "block",
       "width": 150,
       "x": 339,
-      "y": 619
+      "y": 679
      },
      "id": "dragdropdiv15",
      "nom": "M€"

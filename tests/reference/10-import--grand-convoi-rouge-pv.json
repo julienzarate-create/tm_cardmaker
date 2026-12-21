@@ -9,6 +9,7 @@
       "_bodyF": 0.9,
       "_ergoVP": true,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -125,7 +126,7 @@
       "color": "#000000",
       "data": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -137,7 +138,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 876
+      "y": 877
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -165,7 +166,7 @@
       "color": "#000000",
       "data": "Une énorme livraison venue de la Terre",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -459,16 +460,16 @@
    ],
    "equilibrage": {
     "calcul": {
-     "adjusted": 36.85,
+     "adjusted": 35.09,
      "big": 0.12,
-     "cost": 34,
+     "cost": 32,
      "count": 0,
-     "delta": 2,
-     "ecart": -2,
-     "exact": 33.85,
-     "gain": 41.875,
-     "gained": 36.85,
-     "headline": "Valeur 37 M€ · prix réel 39 M€ (36 imprimés + 3 d’achat) · écart -2 M€.",
+     "delta": 4,
+     "ecart": -4,
+     "exact": 32.09,
+     "gain": 39.875,
+     "gained": 35.09,
+     "headline": "Valeur 35 M€ · prix réel 39 M€ (36 imprimés + 3 d’achat) · écart -4 M€.",
      "lines": [
       {
        "adj": null,
@@ -537,28 +538,31 @@
       {
        "detail": "",
        "label": "Badge Événement",
+       "rouge": true,
        "tag": "event",
        "v": 0
       },
       {
        "detail": "",
        "label": "Badge Espace",
+       "rouge": true,
        "tag": "space",
-       "v": 1
+       "v": 0
       },
       {
        "detail": "",
        "label": "Badge Terre",
+       "rouge": true,
        "tag": "earth",
-       "v": 1
+       "v": 0
       }
      ],
      "loss": 0,
      "mode": "project",
-     "net": -2.1499999999999986,
+     "net": -3.9099999999999966,
      "paid": 39,
      "price": 39,
-     "redBig": 5.0249999999999995,
+     "redBig": 4.785,
      "redReq": 0,
      "req": {
       "detail": "",
@@ -569,10 +573,10 @@
      "uncounted": [],
      "unknown": [],
      "uses": 0,
-     "value": 36.85,
+     "value": 35.09,
      "verdict": [
-      "warn",
-      "Un peu chère"
+      "bad",
+      "Trop chère"
      ],
      "vp": 10,
      "vpDef": 5,

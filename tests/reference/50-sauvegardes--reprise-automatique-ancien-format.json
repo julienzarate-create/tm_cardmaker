@@ -19,6 +19,7 @@
      "calque": {
       "_bodyF": 0.8,
       "_ergoVP": true,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -136,7 +137,7 @@
       "color": "#000000",
       "data": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -148,7 +149,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 955
+      "y": 956
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -176,7 +177,7 @@
       "color": "#000000",
       "data": "Texte d'effet ou d'action !",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -188,7 +189,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 363
+      "y": 364
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -216,7 +217,7 @@
       "color": "#000000",
       "data": "Texte d'ambiance !",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,

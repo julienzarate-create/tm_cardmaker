@@ -161,7 +161,7 @@ function textOfZone(zid) {
 }
 function textShown(t) { return !!(t && String(t.data || "").trim()); }
 // Range une zone : icônes en rangées centrées, texte dessous ; rapetisse d'abord les icônes, puis le texte, si besoin.
-var HZ_STEPS = [[1, 27], [0.9, 27], [0.8, 27], [0.8, 25], [0.8, 23], [0.7, 23], [0.7, 21], [0.6, 20]];
+var HZ_STEPS = [[1, 28], [0.9, 28], [0.8, 28], [0.8, 27], [0.8, 25], [0.8, 23], [0.7, 23], [0.7, 21], [0.6, 20]];
 // Point 120 : variantes de disposition proposées par « Harmoniser » (mêmes règles : icônes à leur taille native,
 // texte en 27, réduits seulement si la place manque). Chaque clic sur « Harmoniser » passe à la suivante.
 var HZ_MODES = [null,

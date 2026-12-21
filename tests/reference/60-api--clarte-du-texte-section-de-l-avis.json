@@ -1,0 +1,33 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "description": "(Diminuez l’oxygène de 1, même au maximum.)",
+  "nbRequetes": 1,
+  "onglets": 0,
+  "schema": [
+   "cardFound",
+   "name",
+   "kind",
+   "cost",
+   "tags",
+   "items",
+   "requirement",
+   "scaling",
+   "engine",
+   "synthese",
+   "iconography",
+   "clarity",
+   "proposals"
+  ],
+  "section": [
+   "✍️ Clarté du texte À revoir",
+   "Le texte ne dit pas si la carte se joue au maximum d’oxygène.",
+   "Ce que Claude a tranché",
+   "Jouable au maximum ? Oui.",
+   "Texte proposé",
+   "(Diminuez l’oxygène de 1, même au maximum.)",
+   "Copier",
+   "Mettre sur la carte"
+  ]
+ }
+}

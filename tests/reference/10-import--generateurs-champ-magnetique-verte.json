@@ -9,6 +9,7 @@
       "_bodyF": 1,
       "_ergoVP": false,
       "_hmode": 1,
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -121,38 +122,10 @@
      "calque": {
       "_evit": -12,
       "_evitBord": -4,
-      "_flow": {
-       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|27|4|Pagella|normal|normal|664|0",
-       "lines": [
-        {
-         "by": 887,
-         "cx": 414,
-         "t": "Diminuez votre production d’énergie de 4 et"
-        },
-        {
-         "by": 918,
-         "cx": 414,
-         "t": "augmentez votre production de plantes de 2."
-        },
-        {
-         "by": 949,
-         "cx": 414,
-         "t": "Augmentez votre NT de 3."
-        }
-       ],
-       "x0": 414,
-       "y0": 887
-      },
-      "_frame": {
-       "dy": 0.25,
-       "h": 90,
-       "ty": -20
-      },
-      "_overflow": false,
       "color": "#000000",
       "data": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -164,7 +137,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 887
+      "y": 888
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -182,7 +155,7 @@
       "type": "line",
       "width": 2,
       "x": 254,
-      "y": 981
+      "y": 980
      },
      "id": "dragdropdiv7",
      "nom": "Ligne d’ambiance"
@@ -192,7 +165,7 @@
       "color": "#000000",
       "data": "Un champ magnétique protège les organismes des radiations cosmiques",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
@@ -204,7 +177,7 @@
       "weight": "bold",
       "width": 664,
       "x": 413,
-      "y": 1006
+      "y": 1005
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’ambiance"

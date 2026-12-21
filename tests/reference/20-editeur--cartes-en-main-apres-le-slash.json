@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 1,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -123,7 +124,7 @@
      "color": "#000000",
      "data": "(Augmentez votre production de M€ de 1 pour chaque groupe de 3 cartes dans votre main.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -135,7 +136,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 857
+     "y": 858
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -163,7 +164,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,

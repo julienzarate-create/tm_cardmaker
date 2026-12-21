@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 1,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -121,7 +122,7 @@
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -133,7 +134,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 984
+     "y": 985
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -150,7 +151,7 @@
      "type": "block",
      "width": 98,
      "x": 321,
-     "y": 284
+     "y": 282
     },
     "id": "dragdropdiv7",
     "nom": "Action"
@@ -163,7 +164,7 @@
      "color": "#000000",
      "data": "(Action : Dépensez 1 titane pour ajouter 2 flotteurs sur cette carte.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -175,7 +176,7 @@
      "weight": "normal",
      "width": 664,
      "x": 413,
-     "y": 374
+     "y": 373
     },
     "id": "dragdropdiv8",
     "nom": "Texte d’effet"
@@ -203,7 +204,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -232,7 +233,7 @@
      "type": "block",
      "width": 9,
      "x": 366,
-     "y": 453
+     "y": 452
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -245,7 +246,7 @@
      "color": "#000000",
      "data": "(Effet : Lorsque vous jouez un badge Jovien, y compris celui-ci, ajoutez 1 flotteur sur cette carte.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "name": "Texte d’effet (2ᵉ)",
@@ -289,7 +290,7 @@
      "type": "block",
      "width": 78,
      "x": 226,
-     "y": 268
+     "y": 266
     },
     "id": "dragdropdiv13",
     "nom": "Titane"
@@ -322,7 +323,7 @@
      "type": "block",
      "width": 165,
      "x": 436,
-     "y": 268
+     "y": 266
     },
     "id": "dragdropdiv14",
     "nom": "Flotteur"
@@ -356,7 +357,7 @@
      "type": "block",
      "width": 78,
      "x": 271,
-     "y": 437
+     "y": 436
     },
     "id": "dragdropdiv16",
     "nom": "Jovien"
@@ -389,7 +390,7 @@
      "type": "block",
      "width": 78,
      "x": 392,
-     "y": 437
+     "y": 436
     },
     "id": "dragdropdiv17",
     "nom": "Flotteur"

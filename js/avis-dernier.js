@@ -23,7 +23,21 @@
     }
   }
   function valide(a) { return !!(a && a.res && typeof a.res === 'object'); }
-  function propre(a) { return valide(a) ? { res: a.res, sig: typeof a.sig === 'string' ? a.sig : null, when: Number(a.when) || 0 } : null; }
+  // Point 212 (habillage 17) : « icone » (facultatif) = proposition d'icônes de la section Iconographie, gardée avec l'avis :
+  // { force: icône demandée par « Forcer une iconographie » ou null, items: [{ ic, recette }] (compositions « Composer
+  // l'icône » / « Autre composition ») }. Absent = rien de gardé (anciens avis, anciens RAW).
+  function propreIcone(x) {
+    if (!x || typeof x !== 'object') return null;
+    var it = (Array.isArray(x.items) ? x.items : []).filter(function (q) { return q && q.ic && typeof q.ic === 'object' && q.recette && typeof q.recette === 'object'; }).slice(-6);
+    var f = x.force && typeof x.force === 'object' ? x.force : null;
+    return f || it.length ? { force: f, items: it } : null;
+  }
+  function propre(a) {
+    if (!valide(a)) return null;
+    var o = { res: a.res, sig: typeof a.sig === 'string' ? a.sig : null, when: Number(a.when) || 0 }, ic = propreIcone(a.icone);
+    if (ic) o.icone = ic;
+    return o;
+  }
   // Avis rangés pour la carte affichée (les avis d'un RAW qu'on vient d'ouvrir passent d'abord sur cette carte).
   function pourCarte(id) {
     if (enAttente) {
@@ -43,6 +57,21 @@
     var o = tout(), e = o[id] || {};
     e[ia] = a; e.t = Date.now(); o[id] = e; ecrire(o);
   }
+  // Point 212 : la proposition d'icônes change (icône forcée, composition) : rangée avec le dernier avis de la carte affichée.
+  function garderIcone(ia, icone) {
+    var id = carteId(); if (!id) return;
+    var o = tout(), e = o[id]; if (!e || !valide(e[ia])) return;
+    var ic = propreIcone(icone);
+    if (ic) e[ia].icone = ic; else delete e[ia].icone;
+    e.t = Date.now(); o[id] = e; ecrire(o);
+  }
+  // Point 214 : une section demandée à part (« Clarté du texte » d'un ancien avis) complète le dernier avis, si c'est
+  // bien le même état de la carte (sig).
+  function completer(ia, champ, valeur, sig) {
+    var id = carteId(); if (!id) return;
+    var o = tout(), e = o[id]; if (!e || !valide(e[ia]) || (sig && e[ia].sig !== sig)) return;
+    e[ia].res[champ] = valeur; e.t = Date.now(); o[id] = e; ecrire(o);
+  }
   function lire(ia) { var e = pourCarte(carteId()); return e && valide(e[ia]) ? propre(e[ia]) : null; }
   // Tête de RAW : avis de la carte affichée, ou rien.
   function tete() {
@@ -57,5 +86,5 @@
     IAS.forEach(function (ia) { var a = propre(av[ia]); if (a) { p[ia] = a; n++; } });
     enAttente = n ? p : null;
   }
-  window.TMAvisDernier = { garder: garder, lire: lire, tete: tete, depuisRaw: depuisRaw, carteId: carteId };
+  window.TMAvisDernier = { garder: garder, garderIcone: garderIcone, completer: completer, lire: lire, tete: tete, depuisRaw: depuisRaw, carteId: carteId };
 })();

@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 1,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -123,7 +124,7 @@
      "color": "#000000",
      "data": "(Gagnez 2 titanes.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "left",
      "lineSpace": 4,
      "locked": false,
@@ -135,7 +136,7 @@
      "weight": "normal",
      "width": 477,
      "x": 269,
-     "y": 885
+     "y": 886
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -148,7 +149,7 @@
      "color": "#000000",
      "data": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -188,7 +189,7 @@
      "color": "#000000",
      "data": "Texte d'ambiance !",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,
@@ -217,7 +218,7 @@
      "type": "block",
      "width": 9,
      "x": 387,
-     "y": 288
+     "y": 287
     },
     "id": "dragdropdiv11",
     "nom": "Deux-points"
@@ -251,7 +252,7 @@
      "type": "block",
      "width": 78,
      "x": 292,
-     "y": 273
+     "y": 272
     },
     "id": "dragdropdiv12",
     "nom": "Espace"
@@ -285,7 +286,7 @@
      "type": "block",
      "width": 122,
      "x": 413,
-     "y": 273
+     "y": 272
     },
     "id": "dragdropdiv13",
     "nom": "M€"

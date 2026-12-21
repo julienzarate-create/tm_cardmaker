@@ -6,6 +6,7 @@
     "calque": {
      "_bodyF": 1,
      "_ergoVP": false,
+     "_t28": 1,
      "color": "#ffffff",
      "height": 1126,
      "params": "color",
@@ -153,7 +154,7 @@
      "color": "#000000",
      "data": "(Nécessite que la partie soit à la génération 13 ou plus.)",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": false,
@@ -165,7 +166,7 @@
      "weight": "normal",
      "width": 664,
      "x": 414,
-     "y": 845
+     "y": 830
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -193,7 +194,7 @@
      "color": "#000000",
      "data": "Ils ont tout vu",
      "font": "Pagella",
-     "height": 27,
+     "height": 28,
      "justify": "center",
      "lineSpace": 4,
      "locked": true,

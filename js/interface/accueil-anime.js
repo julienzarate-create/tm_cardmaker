@@ -365,13 +365,11 @@
   }
 
   // ---------- Points 49 et 50 : menu ↔ choix du type de carte ↔ éditeur ----------
-  function vue(nom, anime) {
+  // Point 209 (habillage 17) : plus d'animation de passage (« Créer une carte » et « ◀ Accueil ») : l'écran suivant
+  // s'affiche tout de suite. Seule l'animation d'ouverture du site reste (intro ci-dessus). Le 2e argument est ignoré.
+  function vue(nom) {
     var types = nom === 'types';
-    if (anime && !calme) {
-      ecran.classList.remove('ac-voyage'); void ecran.offsetWidth; ecran.classList.add('ac-voyage');
-      var t0 = performance.now();
-      (function pas(t) { var p = Math.min(1, (t - t0) / 520); vitesse = Math.sin(p * Math.PI) * 0.12; if (p < 1) requestAnimationFrame(pas); else { vitesse = 0; ecran.classList.remove('ac-voyage'); } })(t0);
-    }
+    ecran.classList.remove('ac-voyage'); vitesse = 0;
     ecran.classList.toggle('ac-vue-types', types);
     if (types && window.TMAccueil && TMAccueil.majSeries) TMAccueil.majSeries();
   }

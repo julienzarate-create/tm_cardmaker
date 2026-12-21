@@ -503,6 +503,14 @@ function loadFrom(saved, autoload, origine) {
   _versionLue = FORMAT_RAW;
   // Habillage 10 : icônes d'extension d'une carte verticale redessinées à la nouvelle taille (le RAW ne change pas).
   try { if (window.TMErgo && TMErgo.extTailleActuelle) TMErgo.extTailleActuelle(); } catch (e) { console.warn("[TM]", e); }
+  // Points 206 et 207 (habillage 17) : textes de description / action / effet / ambiance à 27 exactement -> 28, une seule
+  // fois par carte (repère facultatif _t28 sur la tête ; le RAW garde son format). Bilan : js/conversion-28.js.
+  try {
+    if (window.TMErgo && TMErgo.texte28) {
+      var _c28 = TMErgo.texte28();
+      if (_c28 && origine !== "modele" && window.TMConv28) TMConv28.noter(_c28);
+    }
+  } catch (e) { console.warn("[TM]", e); }
   drawProject();
   if (origine !== "modele") messageOuverture(); else { _ignores = 0; _formatRecent = false; }
 }

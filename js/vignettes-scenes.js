@@ -179,6 +179,8 @@ var TM_VIGNETTES = {
     // Points 199 et 200 (habillage 16) : vignettes fournies par Julien (fichiers du site) ; scènes gardées pour une recréation.
     scifistylise: 'A long cargo spaceship with transparent water tanks pouring streams of water over a red canyon, a lake and a deer on mossy rocks',
     scificinema: 'A deer on a mossy hill watching a large spaceship spray blue mist over a greening red valley, small glass domes far away',
-    scificel: 'A huge drilling machine boring into an asteroid cliff in a shower of sparks, a ship lifting a crate of blue crystals, an astronaut and glowing tanks'
+    scificel: 'A huge drilling machine boring into an asteroid cliff in a shower of sparks, a ship lifting a crate of blue crystals, an astronaut and glowing tanks',
+    // Point 202 (habillage 17) : vignette fournie par Julien ; scène gardée pour une recréation.
+    atompunkpub: 'A smiling family in retro space suits admiring a Martian colony with glass domes, tomato plants and rockets in the sky'
   }
 };

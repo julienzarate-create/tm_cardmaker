@@ -11,6 +11,7 @@
    "calques": [
     {
      "calque": {
+      "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -127,7 +128,7 @@
       "color": "#000000",
       "data": "(Placez cette tuile et cette tuile. Les joueurs doivent payer 2 M€ lorsqu’ils placent une tuile adjacente à celle-ci. Le joueur qui place une tuile adjacente à celle-ci perd, si possible, une ressource de son choix.)",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": false,
@@ -139,7 +140,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 866
+      "y": 867
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -167,7 +168,7 @@
       "color": "#000000",
       "data": "Personne ne s’approche",
       "font": "Pagella",
-      "height": 27,
+      "height": 28,
       "justify": "center",
       "lineSpace": 4,
       "locked": true,
