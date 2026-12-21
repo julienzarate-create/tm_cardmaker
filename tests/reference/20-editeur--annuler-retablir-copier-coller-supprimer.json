@@ -150,6 +150,8 @@
      "calque": {
       "_autoFull": "(Gagnez 2 aciers.)",
       "_autoText": "(Gagnez 2 aciers.)",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Gagnez 2 aciers.)",
       "font": "Pagella",

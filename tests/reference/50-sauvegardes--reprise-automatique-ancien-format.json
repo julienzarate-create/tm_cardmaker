@@ -131,6 +131,8 @@
      "calque": {
       "_autoFull": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "_autoText": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Placez une tuile Océan. Piochez 1 carte. Gagnez 1 M€.)",
       "font": "Pagella",
@@ -169,6 +171,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Texte d'effet ou d'action !",
       "font": "Pagella",

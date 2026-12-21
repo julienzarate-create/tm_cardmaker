@@ -116,6 +116,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -138,6 +140,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Effet : … (texte de l’effet)",
      "font": "Pagella",
@@ -232,6 +236,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Effet : … (texte de l’effet)",
      "font": "Pagella",
@@ -367,6 +373,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -405,6 +413,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Action : … (texte de l’action)",
      "font": "Pagella",
@@ -483,6 +493,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Effet : … (texte de l’effet)",
      "font": "Pagella",
@@ -618,6 +630,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -656,6 +670,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Texte d'effet ou d'action !",
      "font": "Pagella",
@@ -832,6 +848,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -854,6 +872,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Effet : lorsque… (texte de l’effet)",
      "font": "Pagella",
@@ -1083,6 +1103,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -1105,6 +1127,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Effet : lorsque… (texte de l’effet)",
      "font": "Pagella",
@@ -1297,6 +1321,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -1335,6 +1361,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Action : … OU … (texte de l’action)",
      "font": "Pagella",
@@ -1545,6 +1573,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -1583,6 +1613,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Texte d'effet ou d'action !",
      "font": "Pagella",
@@ -1796,6 +1828,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -1818,6 +1852,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Effet : lorsque… (texte de l’effet)",
      "font": "Pagella",
@@ -2010,6 +2046,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Description de carte (effet immédiat éventuel).",
      "font": "Pagella",
@@ -2048,6 +2086,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Texte d'effet ou d'action !",
      "font": "Pagella",
@@ -2238,6 +2278,8 @@
     "calque": {
      "_autoFull": "(Vous commencez avec 1 M€.)",
      "_autoText": "(Vous commencez avec 1 M€.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Vous commencez avec 1 M€.)",
      "font": "Pagella",
@@ -2253,7 +2295,7 @@
      "weight": "normal",
      "width": 466,
      "x": 337,
-     "y": 442
+     "y": 430
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -2314,6 +2356,8 @@
    {
     "calque": {
      "_autoText": "(Texte de l’effet.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "_hzP": "umxj3ei2v931ez",
      "color": "#000000",
      "data": "(Texte de l’effet.)",
@@ -2470,6 +2514,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -2646,6 +2692,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -2822,6 +2870,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -3035,6 +3085,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -3211,6 +3263,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -3387,6 +3441,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -3544,6 +3600,8 @@
    {
     "calque": {
      "_autoText": "(Effet immédiat du Prélude.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Effet immédiat du Prélude.)",
      "font": "Pagella",
@@ -3703,6 +3761,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -3879,6 +3939,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -4092,6 +4154,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -4268,6 +4332,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",
@@ -4444,6 +4510,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Description de la carte : ajoute des icônes ici, le texte s'adapte tout seul)",
      "font": "Pagella",

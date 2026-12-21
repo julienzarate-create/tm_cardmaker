@@ -120,6 +120,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Placez une tuile Océan et piochez 2 cartes. Gagnez 5 plantes ou ajoutez 4 animaux sur UNE AUTRE carte.",
       "font": "Pagella",

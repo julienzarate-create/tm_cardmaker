@@ -93,11 +93,18 @@ function layersFromSaved(saved, natif) {
 var _ignores = 0, _formatRecent = false;
 // Version du fichier en cours d'ouverture (1 = avant le 14 décembre 2026, ou fichier SliceOfBread).
 var _versionLue = 3;
-function lireTete(t, nomFichierOuvert) {
+function lireTete(t, nomFichierOuvert, depuisFichier) {
   if (!t || !t._jz) return;
   _versionLue = typeof t.v === "number" ? t.v : 1;
   if (typeof t.v === "number" && t.v > FORMAT_RAW) _formatRecent = true;
   if (window.TMNum) TMNum.depuisSauvegarde(t, nomFichierOuvert);
+  // Point 198 (habillage 16) : derniers avis Claude / ChatGPT gardés dans le RAW (champ facultatif « avis »).
+  if (window.TMAvisDernier && depuisFichier) TMAvisDernier.depuisRaw(t.avis);
+}
+// Point 198 : tête d'un RAW exporté = marque, version, série et numéro, et (facultatif) les derniers avis de la carte.
+function avisDansTete(tete) {
+  try { var av = window.TMAvisDernier ? TMAvisDernier.tete() : null; if (av) tete.avis = av; } catch (e) { console.warn("[TM]", e); }
+  return tete;
 }
 function messageOuverture() {
   var m = [];
@@ -433,6 +440,8 @@ function loadFrom(saved, autoload, origine) {
             if (ignore.indexOf(key2) !== -1) continue;
             newLayer[key2] = scale[key2] ? scale[key2] * layer[key2] : layer[key2];
           }
+          // Point 197 : description et texte d'action / d'effet d'un modèle neuf = nouveaux textes (évitements -12 / -4).
+          if (origine === "modele" && (layer.data === t("default_description") || layer.data === t("default_effect_action"))) evitNeuf(newLayer);
           break;
         case "production":
         case "effect":
@@ -643,6 +652,7 @@ function calquesPourImage() {
   for (var i = 0; i < divs.length; i++) { var l = aLayers[divs[i].id]; if (l && !(l.type === "userFile" || l.type === "embedded" || l.type === "webFile")) L.push(l); }
   var tete = { _jz: 1, v: FORMAT_RAW }, num = window.TMNum ? TMNum.tete() : {};
   for (var k in num) tete[k] = num[k];
+  avisDansTete(tete);
   return projectDataToJson([tete].concat(layersForSaving(L)));
 }
 // Point 155 : image de la carte en 600 DPI. Même dessin qu'à l'écran (mêmes cotes), redessiné à l'échelle : textes nets,
@@ -692,6 +702,7 @@ function rawBlob() {
   }
   var tete = { _jz: 1, v: FORMAT_RAW }, num = window.TMNum ? TMNum.tete() : {};
   for (var nk in num) tete[nk] = num[nk];
+  avisDansTete(tete);
   var donnees = projectDataToJson([tete].concat(layersForSaving(calques)));
   var imgData = {container:{width:200, height:200}, pos:[]};
   if (imagesForSaving.length) {

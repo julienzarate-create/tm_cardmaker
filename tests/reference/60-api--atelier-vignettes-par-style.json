@@ -2,10 +2,10 @@
  "erreursJs": [],
  "resultat": {
   "prompts": {
-   "avecRegles": 133,
-   "differents": 133,
+   "avecRegles": 136,
+   "differents": 136,
    "macro": "A dewdrop on a leaf with a tiny insect, extreme close-up, no person",
-   "nombre": 133,
+   "nombre": 136,
    "nomsInterdits": [],
    "sansScene": [],
    "satellite": "A top-down view of a river delta with green fields and a city grid, no person"
@@ -13,8 +13,8 @@
   "requetes": 0,
   "vignettes": {
    "boutonsProvisoires": 0,
-   "cases": 133,
-   "fichiersDuSite": 133,
+   "cases": 136,
+   "fichiersDuSite": 136,
    "illisibles": []
   }
  }

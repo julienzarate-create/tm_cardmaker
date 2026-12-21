@@ -152,6 +152,8 @@ E.setFrame = function (layer, f) {
   var asc = f.asc !== undefined ? f.asc : (layer.y - E.textBounds(layer).y);
   layer.y = Math.round(f.y + asc);
   layer._frame = { h: f.h };
+  // Point 201 (habillage 16) : texte d'ambiance : calé en bas du cadre réglé à la main.
+  if (g === "flavor" && E.flavorFrameFit) E.flavorFrameFit(layer, f);
 };
 // Rectangle occupé par n'importe quel calque.
 function rectOf(layer) {

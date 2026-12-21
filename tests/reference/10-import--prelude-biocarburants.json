@@ -100,6 +100,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Augmentez votre production d’énergie et de plantes de 1. Gagnez 2 plantes.",
       "font": "Pagella",
@@ -115,7 +117,7 @@
       "weight": "normal",
       "width": 902,
       "x": 563,
-      "y": 678
+      "y": 672
      },
      "id": "dragdropdiv5",
      "nom": "Description"
@@ -186,7 +188,7 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_px": 392,
-      "_py": 527,
+      "_py": 533,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
       "height": 120,
@@ -194,7 +196,7 @@
       "type": "production",
       "width": 200,
       "x": 392,
-      "y": 527
+      "y": 533
      },
      "id": "dragdropdiv8",
      "nom": "Production"
@@ -226,7 +228,7 @@
       "type": "block",
       "width": 78,
       "x": 408,
-      "y": 548
+      "y": 554
      },
      "id": "dragdropdiv9",
      "nom": "Énergie"
@@ -258,7 +260,7 @@
       "type": "block",
       "width": 78,
       "x": 498,
-      "y": 548
+      "y": 554
      },
      "id": "dragdropdiv10",
      "nom": "Plante"
@@ -289,7 +291,7 @@
       "type": "block",
       "width": 131,
       "x": 604,
-      "y": 556
+      "y": 562
      },
      "id": "dragdropdiv11",
      "nom": "Plante"

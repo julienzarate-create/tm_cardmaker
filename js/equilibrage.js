@@ -355,7 +355,7 @@ function openBalance(opt) {
   sel.value = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
   renderStats(); status('');
   // Point 165 : on rouvre sur la dernière analyse (ou sur l'analyse en cours), sans repayer Claude.
-  if (st.busy) showStep('busy');
+  if (st.busy && !(opt.dernier && st.result)) showStep('busy');
   else if (st.result && !opt.choix) { st.calc = compute(st.result, st.uses, st.count, st.adj); renderResult(st.result, st.calc); showStep('result'); if (!st.vu) { st.vu = true; setTimeout(notify, 0); } }
   else showStep('pick');
   var cur = $('eq-current'); if (cur) cur.style.display = hasCardInProgress() ? '' : 'none';
@@ -463,6 +463,8 @@ function analyze(src) {
     st.fromCurrent = fromCurrent; st.sig = sig; st.sigOk = sig; st.preview = preview; st.when = Date.now(); st.error = null;
     st.vu = overlayOpen();   // point 246 : vu tout de suite seulement si la fenêtre est ouverte à l'arrivée de l'avis
     saveHistory(res, preview);
+    // Point 198 (habillage 16) : le dernier avis de la carte est gardé (bouton « Revoir le dernier avis »).
+    if (fromCurrent && window.TMAvisDernier) TMAvisDernier.garder('claude', st.carte, { res: res, sig: sig, when: st.when });
     renderResult(res, st.calc);
     showStep('result');
     status('Analyse terminée (' + sh.fmtUsd(cost) + ').');
@@ -1322,7 +1324,18 @@ function startBackground() {
   analyzeCurrentCard();
 }
 function cancelAnalysis() { if (st.abort) st.abort.abort(); }
-function bgState() { var autre = autreCarte(); return { busy: st.busy, has: !!st.result && st.fromCurrent && !autre, stale: !autre && isStale(), error: autre ? null : st.error || null, when: st.when, vu: !!st.vu }; }
+// Point 198 (habillage 16) : sur une carte qui n'a pas d'avis en mémoire, on reprend son dernier avis gardé (Mes cartes, RAW).
+function reprendreDernier() {
+  if (st.busy || !window.TMAvisDernier) return;
+  if (st.result && (!st.fromCurrent || !autreCarte())) return;   // avis de cette carte, ou analyse d'une image : on n'y touche pas
+  var d = TMAvisDernier.lire('claude'); if (!d) return;
+  var res; try { res = sanitize(d.res); } catch (e) { return; }
+  st.result = res; st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = res.cost; st.uses = null; st.count = null; st.adj = {};
+  try { st.calc = compute(res); } catch (e) { st.result = null; return; }
+  st.fromCurrent = true; st.carte = TMAvisDernier.carteId(); st.sig = d.sig; st.sigOk = d.sig; st.preview = null; st.when = d.when; st.error = null; st.vu = true;
+}
+function revoirDernier() { reprendreDernier(); if (st.result && st.fromCurrent && !autreCarte()) openBalance({ dernier: true }); }
+function bgState() { try { reprendreDernier(); } catch (e) { console.warn("[TM]", e); } var autre = autreCarte(); return { busy: st.busy, has: !!st.result && st.fromCurrent && !autre, stale: !autre && isStale(), error: autre ? null : st.error || null, when: st.when, vu: !!st.vu }; }
 
 // ---------- Câblage ----------
 function init() {
@@ -1346,6 +1359,6 @@ function init() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
 window.TMBalance = { open: openBalance, analyzeCurrent: function () { openBalance(); if (hasCardInProgress()) analyzeCurrentCard(); },
-  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
+  startBackground: startBackground, cancel: cancelAnalysis, bgState: bgState, revoir: revoirDernier, show: openBalance, compute: compute, panelHtml: panelHtml, applyManual: applyManual, manualStore: manualStore, manualSet: manualSet, expertActif: expertActif, expertSet: expertSet, expertStore: expertStore, LS_EXPERT: LS_EXPERT, sanitize: sanitize, bareme: function () { return { B: B, TAG: TAG_V, TARGET: TARGET, REQ: REQ }; }, kindFr: KIND_FR, currentCardText: currentCardText, currentCardB64: currentCardB64, hasCardInProgress: hasCardInProgress, similar: similar, siteSummary: siteSummary, buildSchema: buildSchema, buildSystemPrompt: buildSystemPrompt,
   render: function (r, preview) { st.fromCurrent = preview === 'current'; st.sig = st.sigOk = st.fromCurrent ? cardSig() : null; st.when = Date.now(); st.preview = preview === 'current' ? snapshotCurrent() : (preview || null); st.result = sanitize(r); st.applied = {}; st.on = {}; st.base = null; st.ecart0 = null; st.cost0 = null; st.uses = null; st.count = null; st.adj = {}; st.calc = compute(st.result); renderResult(st.result, st.calc); showStep('result'); $('eq-overlay').classList.remove('hidden'); } };
 })();

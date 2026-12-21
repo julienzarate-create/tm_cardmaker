@@ -119,6 +119,8 @@
     "calque": {
      "_autoFull": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
      "_autoText": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Placez une tuile Cité et cette tuile SUR UNE ZONE AVEC UN BONUS DE PLACEMENT ACIER OU TITANE. Gagnez 1 acier. Placez 2 tuiles Océan et une tuile Forêt SANS AUGMENTER L’OXYGÈNE.)",
      "font": "Pagella",

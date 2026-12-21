@@ -396,7 +396,7 @@
      "type": "block",
      "width": 99,
      "x": 514,
-     "y": 564
+     "y": 570
     },
     "description": "",
     "effets": [],
@@ -1766,7 +1766,7 @@
      "type": "block",
      "width": 162,
      "x": 482,
-     "y": 568
+     "y": 574
     },
     "description": "Financez une récompense, même si les 3 sont déjà financées.",
     "effets": [],
@@ -2480,7 +2480,7 @@
      "type": "block",
      "width": 29,
      "x": 549,
-     "y": 549
+     "y": 555
     },
     "description": "",
     "effets": [],
@@ -3269,7 +3269,7 @@
      "type": "block",
      "width": 68,
      "x": 529,
-     "y": 546
+     "y": 552
     },
     "description": "Devenez Président.",
     "effets": [],
@@ -4060,7 +4060,7 @@
      "type": "block",
      "width": 60,
      "x": 533,
-     "y": 564
+     "y": 570
     },
     "description": "",
     "effets": [],
@@ -4816,7 +4816,7 @@
      "type": "block",
      "width": 54,
      "x": 536,
-     "y": 561
+     "y": 567
     },
     "description": "",
     "effets": [],
@@ -5512,7 +5512,7 @@
      "type": "block",
      "width": 9,
      "x": 559,
-     "y": 564
+     "y": 570
     },
     "description": "",
     "effets": [],
@@ -6928,7 +6928,7 @@
      "type": "block",
      "width": 65,
      "x": 531,
-     "y": 546
+     "y": 552
     },
     "description": "Placez 1 délégué dans n’importe quel parti.",
     "effets": [],
@@ -8341,7 +8341,7 @@
      "type": "block",
      "width": 578,
      "x": 274,
-     "y": 521
+     "y": 527
     },
     "description": "(Vous pouvez déplacer individuellement chaque marqueur Danger au palier supérieur ou inférieur.)",
     "effets": [],
@@ -9043,7 +9043,7 @@
      "type": "block",
      "width": 39,
      "x": 544,
-     "y": 575
+     "y": 581
     },
     "description": "",
     "effets": [],
@@ -9756,7 +9756,7 @@
      "type": "block",
      "width": 77,
      "x": 525,
-     "y": 562
+     "y": 568
     },
     "description": "Devenez le premier joueur à la génération suivante.",
     "effets": [],
@@ -10554,7 +10554,7 @@
      "type": "block",
      "width": 188,
      "x": 469,
-     "y": 558
+     "y": 564
     },
     "description": "",
     "effets": [],
@@ -11456,7 +11456,7 @@
      "type": "block",
      "width": 100,
      "x": 513,
-     "y": 535
+     "y": 541
     },
     "description": "Gagnez 1 influence.",
     "effets": [],
@@ -12379,7 +12379,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 M€.",
     "effets": [],
@@ -13205,7 +13205,7 @@
      "type": "block",
      "width": 196,
      "x": 465,
-     "y": 548
+     "y": 554
     },
     "description": "Validez un objectif, même si les 3 sont déjà validés.",
     "effets": [],
@@ -13919,7 +13919,7 @@
      "type": "block",
      "width": 66,
      "x": 530,
-     "y": 567
+     "y": 573
     },
     "description": "",
     "effets": [],
@@ -14750,7 +14750,7 @@
      "type": "block",
      "width": 65,
      "x": 531,
-     "y": 546
+     "y": 552
     },
     "description": "Devenez chef d’un parti.",
     "effets": [],
@@ -15610,7 +15610,7 @@
      "type": "block",
      "width": 49,
      "x": 539,
-     "y": 564
+     "y": 570
     },
     "description": "",
     "effets": [],
@@ -16344,7 +16344,7 @@
      "type": "block",
      "width": 68,
      "x": 529,
-     "y": 554
+     "y": 560
     },
     "description": "",
     "effets": [],
@@ -17065,7 +17065,7 @@
      "type": "block",
      "width": 54,
      "x": 536,
-     "y": 558
+     "y": 564
     },
     "description": "",
     "effets": [],
@@ -17864,7 +17864,7 @@
      "type": "block",
      "width": 150,
      "x": 488,
-     "y": 553
+     "y": 559
     },
     "description": "Réalisez un projet standard, sauf Vente de brevets (vous pouvez dépenser de l’acier ou du titane pour le faire).",
     "effets": [],
@@ -18621,7 +18621,7 @@
      "type": "block",
      "width": 231,
      "x": 448,
-     "y": 557
+     "y": 563
     },
     "description": "",
     "effets": [],
@@ -19363,7 +19363,7 @@
      "type": "block",
      "width": 82,
      "x": 522,
-     "y": 554
+     "y": 560
     },
     "description": "Ne faites rien (cela ne compte pas comme passer).",
     "effets": [],

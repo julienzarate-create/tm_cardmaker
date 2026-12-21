@@ -119,6 +119,8 @@
     "calque": {
      "_autoFull": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ.)",
      "_autoText": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Placez cette tuile. +1 PV POUR CHAQUE TUILE OCÉAN ADJACENTE À CETTE TUILE CITÉ.)",
      "font": "Pagella",

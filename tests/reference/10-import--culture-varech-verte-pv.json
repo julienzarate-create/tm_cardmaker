@@ -153,6 +153,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
       "font": "Pagella",
@@ -237,6 +239,8 @@
       "_appliedPreset": "Prérequis",
       "_autoH": 38,
       "_autoText": "",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "",
       "font": "Prototype",

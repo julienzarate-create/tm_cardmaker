@@ -119,6 +119,8 @@
     "calque": {
      "_autoFull": "(Gagnez 2 aciers ou 1 titane et 2X M€. Révélez des cartes de la pioche jusqu’à avoir 1 carte avec un badge Espace : ajoutez cette carte à votre main et défaussez les autres.)",
      "_autoText": "(Gagnez 2 aciers ou 1 titane et 2X M€. Révélez des cartes de la pioche jusqu’à avoir 1 carte avec un badge Espace : ajoutez cette carte à votre main et défaussez les autres.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Gagnez 2 aciers ou 1 titane et 2X M€. Révélez des cartes de la pioche jusqu’à avoir 1 carte avec un badge Espace : ajoutez cette carte à votre main et défaussez les autres.)",
      "font": "Pagella",

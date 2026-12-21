@@ -152,6 +152,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Vous devez avoir une production de titane. Diminuez la production de titane de n’importe quel joueur de 1 et augmentez la vôtre de 1.",
       "font": "Pagella",
@@ -236,6 +238,8 @@
       "_appliedPreset": "Prérequis",
       "_autoH": 38,
       "_autoText": "",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "",
       "font": "Prototype",

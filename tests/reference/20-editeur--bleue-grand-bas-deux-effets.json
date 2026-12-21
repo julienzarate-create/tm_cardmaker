@@ -118,6 +118,8 @@
     "calque": {
      "_autoFull": "(Augmentez votre production de plantes de 1.)",
      "_autoText": "(Augmentez votre production de plantes de 1.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Augmentez votre production de plantes de 1.)",
      "font": "Pagella",
@@ -141,6 +143,8 @@
    {
     "calque": {
      "_autoText": "(Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Effet : Lorsque vous placez une tuile Cité, gagnez 2 M€.)",
      "font": "Pagella",
@@ -240,6 +244,8 @@
    {
     "calque": {
      "_autoText": "(Effet : Lorsque vous jouez un badge Plante, gagnez 1 plante.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Effet : Lorsque vous jouez un badge Plante, gagnez 1 plante.)",
      "font": "Pagella",

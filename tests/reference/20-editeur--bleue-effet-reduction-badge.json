@@ -118,6 +118,8 @@
     "calque": {
      "_autoFull": "(Gagnez 2 titanes.)",
      "_autoText": "(Gagnez 2 titanes.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Gagnez 2 titanes.)",
      "font": "Pagella",
@@ -141,6 +143,8 @@
    {
     "calque": {
      "_autoText": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Effet : Lorsque vous jouez un badge Espace, vous payez 2 M€ de moins.)",
      "font": "Pagella",

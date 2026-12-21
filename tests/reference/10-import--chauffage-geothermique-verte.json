@@ -119,6 +119,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "Augmentez votre production d’énergie de 1. Augmentez la température de 1.",
       "font": "Pagella",

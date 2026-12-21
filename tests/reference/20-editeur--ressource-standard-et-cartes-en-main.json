@@ -4,7 +4,7 @@
   "calques": [
    {
     "calque": {
-     "_bodyF": 0.75,
+     "_bodyF": 0.72,
      "_ergoVP": false,
      "color": "#ffffff",
      "height": 1126,
@@ -151,44 +151,14 @@
     "calque": {
      "_autoFull": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)",
      "_autoText": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)",
-     "_flow": {
-      "key": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)|27|4|Pagella|normal|normal|664|0",
-      "lines": [
-       {
-        "by": 779,
-        "cx": 414,
-        "t": "(Nécessite 10 cartes en main. Gagnez 2 ressources"
-       },
-       {
-        "by": 810,
-        "cx": 414,
-        "t": "standard et 1 ressource de votre choix. Augmentez"
-       },
-       {
-        "by": 841,
-        "cx": 218,
-        "t": "votre production"
-       },
-       {
-        "by": 872,
-        "cx": 218,
-        "t": "d’une ressource"
-       },
-       {
-        "by": 903,
-        "cx": 218,
-        "t": "standard de 1.)"
-       }
-      ],
-      "x0": 414,
-      "y0": 779
-     },
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Nécessite 10 cartes en main. Gagnez 2 ressources standard et 1 ressource de votre choix. Augmentez votre production d’une ressource standard de 1.)",
      "font": "Pagella",
-     "height": 27,
-     "justify": "center",
-     "lineSpace": 4,
+     "height": 26,
+     "justify": "left",
+     "lineSpace": 0,
      "locked": false,
      "name": "Description",
      "params": "allimages color alltext allpreset",
@@ -196,9 +166,9 @@
      "style": "normal",
      "type": "text",
      "weight": "normal",
-     "width": 664,
-     "x": 414,
-     "y": 779
+     "width": 201,
+     "x": 545,
+     "y": 681
     },
     "id": "dragdropdiv6",
     "nom": "Description"
@@ -248,6 +218,8 @@
      "_appliedPreset": "Prérequis",
      "_autoH": 38,
      "_autoText": "",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "",
      "font": "Prototype",
@@ -272,7 +244,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 301,
+     "_ax": 306,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -284,16 +256,16 @@
       "o": 1797000000014002,
       "row": "pos"
      },
-     "_sw": 148,
+     "_sw": 141,
      "element": "resources/wild_standard",
-     "height": 59,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 148,
-     "x": 301,
+     "width": 141,
+     "x": 306,
      "y": 679
     },
     "id": "dragdropdiv12",
@@ -304,7 +276,7 @@
      "_appliedPreset": null,
      "_ar": 1,
      "_auto": true,
-     "_ax": 469,
+     "_ax": 467,
      "_ay": 679,
      "_defH": 78,
      "_defW": 78,
@@ -316,16 +288,16 @@
       "o": 1797000000021003,
       "row": "pos"
      },
-     "_sw": 59,
+     "_sw": 56,
      "element": "resources/wild",
-     "height": 59,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 59,
-     "x": 469,
+     "width": 56,
+     "x": 467,
      "y": 679
     },
     "id": "dragdropdiv13",
@@ -333,14 +305,14 @@
    },
    {
     "calque": {
-     "_H": 59,
-     "_ah": 91,
-     "_aw": 96,
+     "_H": 56,
+     "_ah": 86,
+     "_aw": 91,
      "_deco": [],
      "_geo": [
       {
-       "cy": 45.5,
-       "h": 59,
+       "cy": 43,
+       "h": 56,
        "items": [
         "dragdropdiv15"
        ],
@@ -352,15 +324,15 @@
      ],
      "_nLines": 1,
      "_nNeg": 0,
-     "_px": 370,
+     "_px": 373,
      "_py": 843,
      "_sid": "pbmxj3ei3g931e",
      "_splitRel": null,
-     "height": 91,
+     "height": 86,
      "params": "allimages allpreset",
      "type": "production",
-     "width": 96,
-     "x": 370,
+     "width": 91,
+     "x": 373,
      "y": 843
     },
     "id": "dragdropdiv14",
@@ -374,8 +346,8 @@
      "_hidePresetMenu": true,
      "_inReq": false,
      "_resSrc": "wild_standard",
-     "_rx": 12,
-     "_ry": 16,
+     "_rx": 11,
+     "_ry": 15,
      "_sm": {
       "g": "pbmxj3ei3g931e",
       "n": 1,
@@ -385,15 +357,15 @@
       "row": "pos"
      },
      "element": "resources/wild_standard",
-     "height": 59,
+     "height": 56,
      "name": "",
      "obg": false,
      "obgSize": 6,
      "params": "allimages res_otherbg allpreset",
      "type": "block",
-     "width": 72,
-     "x": 382,
-     "y": 859
+     "width": 69,
+     "x": 384,
+     "y": 858
     },
     "id": "dragdropdiv15",
     "nom": "Ressource standard"

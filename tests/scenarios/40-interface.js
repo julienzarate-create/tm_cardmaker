@@ -125,6 +125,37 @@ const S = [
     await T.attendreImages();
     return out;
   } },
+  // Habillage 16 : 197 (évitements de départ d'un texte neuf, anciens textes inchangés), 198 (dernier avis gardé par carte,
+  // tête de RAW facultative), 201 (cadre du texte d'ambiance réglé à la main : 1 ligne, texte calé en bas, ligne qui suit).
+  { nom: 'habillage16-evitement-dernier-avis-cadre-ambiance', image: true, page: async () => {
+    const out = {};
+    await T.demarrer('green_normal');
+    const r = TMErgo.roles(), d = aLayers[r.description];
+    out.evitDescription = [d._evit, d._evitBord];
+    const libre = addTextBox('Texte libre'); out.evitTexteLibre = [libre._evit, libre._evitBord];
+    // Ancien texte chargé (RAW sans ces champs) : rien n'est ajouté.
+    reloading = true; const vieux = addTextBox('Ancien texte'); reloading = false; out.evitAncienTexte = ['_evit' in vieux, '_evitBord' in vieux];
+    TMErgo.deselectAll();
+    // 198 : garder / relire / tête de RAW.
+    const cid = TMAvisDernier.carteId();
+    TMAvisDernier.garder('gpt', cid || 'carte-test', { res: { name: 'Avis test' }, sig: 'ancienne', when: 5 });
+    out.avisRelu = cid ? (TMAvisDernier.lire('gpt') || {}).res : 'pas de carte';
+    out.teteRaw = cid ? Object.keys(TMAvisDernier.tete() || {}) : [];
+    TMAvisDernier.depuisRaw(undefined); TMAvisDernier.depuisRaw({ claude: { res: { verdict: 'ok' }, sig: 'x', when: 1 }, bidon: 1 });
+    // 201 : texte d'ambiance sur 2 lignes, cadre élargi à la main : 1 ligne, calé en bas du cadre.
+    const fl = aLayers[r.flavor], ln = aLayers[r.line];
+    fl.data = 'Le ciel de Mars n’était plus jamais tout à fait rouge, hélas.'; TMErgo.layoutFlavor(); drawProject();
+    const f0 = TMErgo.frameRect(fl, true); out.avant = { lignes: TMErgo.textBounds(fl).lines, cadre: TMErgo.frameRect(fl) };
+    TMErgo.setFrame(fl, { x: 40, y: f0.y + 20, w: 746, h: f0.h - 20, asc: fl.y - TMErgo.textBounds(fl).y });
+    TMErgo.layoutFlavor(); drawProject();
+    const tb = TMErgo.textBounds(fl), fr = TMErgo.frameRect(fl);
+    out.apres = { lignes: tb.lines, cadre: fr, frame: fl._frame, basDuTexte: Math.round(fr.y + fr.h - (tb.y + tb.h)), ligneAuDessus: ln.y < tb.y, depasse: !!fl._overflow };
+    fl.data = 'Courte.'; TMErgo.layoutFlavor(); out.texteChange = { cadre: TMErgo.frameRect(fl), lignes: TMErgo.textBounds(fl).lines };
+    // Cadre limité à la carte.
+    TMErgo.setFrame(fl, { x: -50, y: 1000, w: 1000, h: 300 }); out.borne = TMErgo.frameRect(fl);
+    T.deselectionner(); drawProject(); saveToHistory();
+    return out;
+  } },
   { nom: 'barre-de-gauche-et-accueil', page: async () => {
     const out = {};
     out.barre = T.barre(); out.accueil = T.lignes('#start-screen');

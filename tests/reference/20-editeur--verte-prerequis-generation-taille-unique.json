@@ -148,6 +148,8 @@
     "calque": {
      "_autoFull": "(Nécessite que la partie soit à la génération 13 ou plus.)",
      "_autoText": "(Nécessite que la partie soit à la génération 13 ou plus.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Nécessite que la partie soit à la génération 13 ou plus.)",
      "font": "Pagella",
@@ -213,6 +215,8 @@
      "_appliedPreset": "Prérequis",
      "_autoH": 38,
      "_autoText": "",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "",
      "font": "Prototype",

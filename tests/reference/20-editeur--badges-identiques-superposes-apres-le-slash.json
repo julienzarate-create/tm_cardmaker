@@ -118,6 +118,8 @@
     "calque": {
      "_autoFull": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
      "_autoText": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Gagnez 1 M€ pour chaque groupe de 3 badges Science en votre possession et 1 plante.)",
      "font": "Pagella",

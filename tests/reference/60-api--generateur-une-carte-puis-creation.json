@@ -152,6 +152,8 @@
      "calque": {
       "_autoFull": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
       "_autoText": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Nécessite un niveau d’oxygène d’au moins 5%. Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Construction : ajoutez ces cartes à votre main et défaussez les autres. Gagnez 2 aciers. Augmentez votre production de M€ de 1 pour chaque carte dans votre main.)",
       "font": "Pagella",
@@ -236,6 +238,8 @@
       "_appliedPreset": "Prérequis",
       "_autoH": 38,
       "_autoText": "5%",
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "5%",
       "font": "Prototype",

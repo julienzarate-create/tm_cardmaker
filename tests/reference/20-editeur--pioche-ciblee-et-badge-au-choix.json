@@ -119,6 +119,8 @@
     "calque": {
      "_autoFull": "(Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.)",
      "_autoText": "(Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "(Révélez des cartes de la pioche jusqu’à avoir 2 cartes avec un badge Espace : ajoutez ces cartes à votre main et défaussez les autres. Choisissez un badge (hormis Joker), puis révélez des cartes de la pioche jusqu’à avoir 1 carte avec ce badge : ajoutez cette carte à votre main et défaussez les autres.)",
      "font": "Pagella",

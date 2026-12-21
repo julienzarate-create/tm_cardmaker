@@ -1,0 +1,63 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "apres": {
+   "basDuTexte": 3,
+   "cadre": {
+    "h": 33,
+    "w": 746,
+    "x": 40,
+    "y": 1006
+   },
+   "depasse": false,
+   "frame": {
+    "h": 33,
+    "ty": -22
+   },
+   "ligneAuDessus": true,
+   "lignes": 1
+  },
+  "avant": {
+   "cadre": {
+    "h": 53,
+    "w": 664,
+    "x": 81,
+    "y": 986
+   },
+   "lignes": 2
+  },
+  "avisRelu": {
+   "name": "Avis test"
+  },
+  "borne": {
+   "h": 88,
+   "w": 746,
+   "x": 40,
+   "y": 1000
+  },
+  "evitAncienTexte": [
+   false,
+   false
+  ],
+  "evitDescription": [
+   -12,
+   -4
+  ],
+  "evitTexteLibre": [
+   -12,
+   -4
+  ],
+  "teteRaw": [
+   "gpt"
+  ],
+  "texteChange": {
+   "cadre": {
+    "h": 33,
+    "w": 746,
+    "x": 40,
+    "y": 1006
+   },
+   "lignes": 1
+  }
+ }
+}

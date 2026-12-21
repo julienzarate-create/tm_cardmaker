@@ -562,7 +562,7 @@
      "type": "block",
      "width": 122,
      "x": 502,
-     "y": 542
+     "y": 548
     },
     "description": "(Augmentez votre NT de 1.)",
     "effets": [],
@@ -1526,7 +1526,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource activiste sur cette carte.",
     "effets": [],
@@ -2480,7 +2480,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource agenda sur cette carte.",
     "effets": [],
@@ -3424,7 +3424,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 animal sur cette carte.",
     "effets": [],
@@ -4368,7 +4368,7 @@
      "type": "block",
      "width": 80,
      "x": 523,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 astéroïde sur cette carte.",
     "effets": [],
@@ -5322,7 +5322,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 ressource bâtiment.",
     "effets": [],
@@ -6286,7 +6286,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource de camp sur cette carte.",
     "effets": [],
@@ -7232,7 +7232,7 @@
      "type": "block",
      "width": 73,
      "x": 527,
-     "y": 536
+     "y": 542
     },
     "description": "(Piochez 1 carte.)",
     "effets": [],
@@ -8186,7 +8186,7 @@
      "type": "block",
      "width": 106,
      "x": 510,
-     "y": 549
+     "y": 555
     },
     "description": "Piochez 1 carte Corporation.",
     "effets": [],
@@ -9140,7 +9140,7 @@
      "type": "block",
      "width": 107,
      "x": 510,
-     "y": 549
+     "y": 555
     },
     "description": "Piochez 1 carte Prélude.",
     "effets": [],
@@ -10094,7 +10094,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Construisez une Cathédrale dans une Cité.",
     "effets": [],
@@ -11058,7 +11058,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource clone sur cette carte.",
     "effets": [],
@@ -12002,7 +12002,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource donnée sur cette carte.",
     "effets": [],
@@ -12956,7 +12956,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource Diplomatie sur cette carte.",
     "effets": [],
@@ -13910,7 +13910,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource directeur sur cette carte.",
     "effets": [],
@@ -14854,7 +14854,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource maladie sur cette carte.",
     "effets": [],
@@ -15808,7 +15808,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 type de ressource différente.",
     "effets": [],
@@ -16762,7 +16762,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource chasseur sur cette carte.",
     "effets": [],
@@ -17706,7 +17706,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 flotteur sur cette carte.",
     "effets": [],
@@ -18650,7 +18650,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource graphène sur cette carte.",
     "effets": [],
@@ -19604,7 +19604,7 @@
      "type": "block",
      "width": 91,
      "x": 518,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 ressource handicap.",
     "effets": [],
@@ -20558,7 +20558,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 chaleur.",
     "effets": [],
@@ -21512,7 +21512,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource hydroélectrique sur cette carte.",
     "effets": [],
@@ -22466,7 +22466,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource journalisme sur cette carte.",
     "effets": [],
@@ -23410,7 +23410,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 microbe sur cette carte.",
     "effets": [],
@@ -24364,7 +24364,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 ressource « 1 ».",
     "effets": [],
@@ -25318,7 +25318,7 @@
      "type": "block",
      "width": 77,
      "x": 525,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource minerai sur cette carte.",
     "effets": [],
@@ -26262,7 +26262,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 plante.",
     "effets": [],
@@ -27226,7 +27226,7 @@
      "type": "block",
      "width": 115,
      "x": 506,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 ressource politique.",
     "effets": [],
@@ -28178,7 +28178,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 énergie.",
     "effets": [],
@@ -29130,7 +29130,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 énergie ou chaleur.",
     "effets": [],
@@ -30084,7 +30084,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource radiation sur cette carte.",
     "effets": [],
@@ -31038,7 +31038,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource de Sauvegarde sur cette carte.",
     "effets": [],
@@ -31982,7 +31982,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource Science sur cette carte.",
     "effets": [],
@@ -32936,7 +32936,7 @@
      "type": "block",
      "width": 79,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource graine sur cette carte.",
     "effets": [],
@@ -33890,7 +33890,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource robot spécialisé sur cette carte.",
     "effets": [],
@@ -34834,7 +34834,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 acier.",
     "effets": [],
@@ -35798,7 +35798,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource chaîne d’approvisionnement sur cette carte.",
     "effets": [],
@@ -36742,7 +36742,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 titane.",
     "effets": [],
@@ -37706,7 +37706,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource outil sur cette carte.",
     "effets": [],
@@ -38660,7 +38660,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource habitat vénusien sur cette carte.",
     "effets": [],
@@ -39614,7 +39614,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Ajoutez 1 ressource article sur cette carte.",
     "effets": [],
@@ -40558,7 +40558,7 @@
      "type": "block",
      "width": 78,
      "x": 524,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 ressource de votre choix.",
     "effets": [],
@@ -41512,7 +41512,7 @@
      "type": "block",
      "width": 96,
      "x": 515,
-     "y": 549
+     "y": 555
     },
     "description": "Gagnez 1 ressource standard.",
     "effets": [],

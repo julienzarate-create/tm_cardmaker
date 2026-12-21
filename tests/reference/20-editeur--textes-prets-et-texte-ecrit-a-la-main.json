@@ -122,6 +122,8 @@
     "calque": {
      "_autoFull": "(Gagnez 1 plante.)",
      "_autoText": "(Gagnez 1 plante.)",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Texte écrit à la main, qui ne doit plus être remplacé.",
      "font": "Pagella",
@@ -160,6 +162,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Texte d'effet ou d'action !",
      "font": "Pagella",
@@ -289,6 +293,8 @@
      "_appliedPreset": "Prérequis",
      "_autoH": 38,
      "_autoText": "",
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "",
      "font": "Prototype",
@@ -310,6 +316,8 @@
    },
    {
     "calque": {
+     "_evit": -12,
+     "_evitBord": -4,
      "color": "#000000",
      "data": "Texte d'effet ou d'action !",
      "font": "Pagella",
@@ -335,6 +343,8 @@
       "font": "Pagella",
       "weight": "normal"
      },
+     "_evit": -12,
+     "_evitBord": -4,
      "caps": true,
      "color": "#000000",
      "data": "Remplacez ce texte !",

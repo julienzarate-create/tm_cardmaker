@@ -119,38 +119,40 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "_flow": {
-       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|25|0|Pagella|normal|normal|360|0",
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|26|0|Pagella|normal|normal|360|0",
        "lines": [
         {
-         "by": 893,
+         "by": 894,
          "cx": 408,
          "t": "Ajoutez 2 flotteurs sur"
         },
         {
-         "by": 918,
+         "by": 920,
          "cx": 408,
          "t": "N’IMPORTE QUELLE"
         },
         {
-         "by": 943,
+         "by": 946,
          "cx": 408,
          "t": "CARTE JOVIENNE."
         }
        ],
        "x0": 407,
-       "y0": 893
+       "y0": 894
       },
       "_frame": {
-       "dy": -0.25,
+       "dy": -0.5,
        "h": 80,
-       "ty": -19
+       "ty": -20
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
       "font": "Pagella",
-      "height": 25,
+      "height": 26,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -162,7 +164,7 @@
       "weight": "normal",
       "width": 360,
       "x": 407,
-      "y": 893
+      "y": 894
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -187,6 +189,8 @@
     },
     {
      "calque": {
+      "_evit": -12,
+      "_evitBord": -4,
       "color": "#000000",
       "data": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)",
       "font": "Pagella",
