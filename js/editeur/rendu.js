@@ -198,9 +198,11 @@ function drawProject() {
       ctx.setLineDash([8, 5]);
       ctx.strokeRect(sx - 4, sy - 4, sw + 8, sh + 8);
       ctx.setLineDash([]);
-      // Taille de police affichée dans le coin du cadre quand elle a été réduite.
-      if (selLayer.type === "text" && selLayer._frame && Number(selLayer.height) < 28) {
-        var _lab = selLayer.height + " px" + (Number(selLayer.lineSpace) ? "" : " · interligne 0");
+      // Taille de police affichée dans le coin du cadre. Point 218 (habillage 18) : toujours affichée, aussi à la taille
+      // normale (« 28 px (normale) », en vert), pour voir pendant qu'on manipule le cadre que le texte reste en 28.
+      if (selLayer.type === "text" && selLayer._frame) {
+        var _hN = Number(selLayer.height);
+        var _lab = String(selLayer.height).replace(".", ",") + " px" + (_hN >= 28 ? " (normale)" : "") + (Number(selLayer.lineSpace) || _hN >= 28 ? "" : " · interligne 0");
         ctx.font = "bold 18px Roboto, sans-serif"; var _lw = ctx.measureText(_lab).width + 12;
         ctx.fillStyle = selLayer._overflow ? "#e00000" : gaugeColor(Math.abs(Number(selLayer.height) - 28) / 7); ctx.fillRect(sx + sw + 4 - _lw, sy - 30, _lw, 24);
         ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(_lab, sx + sw + 4 - _lw + 6, sy - 18);

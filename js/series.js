@@ -543,8 +543,28 @@
   // Point 115 (habillage 7) : « Ajouter une carte » : choix image de carte OU fichier RAW, puis le sélecteur de fichiers.
   function ajouterUneCarte() {
     var s = vue.serie;
-    TMDialogue.choisir(s ? 'Que veux-tu ajouter à la série « ' + (s.nom || s.code) + ' » ? La carte prend le dernier numéro + 1.' : 'Quelle carte veux-tu ouvrir ? Elle reste hors série.',
-      [{ texte: 'Une image de carte', valeur: 'image' }, { texte: 'Un fichier RAW', valeur: 'raw' }, { texte: 'Une carte vierge', valeur: 'vierge' }], 'Ajouter une carte').then(function (v) {
+    var dlg = TMDialogue.choisir((s ? 'Que veux-tu ajouter à la série « ' + (s.nom || s.code) + ' » ? La carte prend le dernier numéro + 1.' : 'Quelle carte veux-tu ouvrir ? Elle reste hors série.') +
+      '\nTu peux aussi glisser-déposer ici une image de carte ou un fichier RAW (un ou plusieurs).',
+      [{ texte: 'Une image de carte', valeur: 'image' }, { texte: 'Un fichier RAW', valeur: 'raw' }, { texte: 'Une carte vierge', valeur: 'vierge' }], 'Ajouter une carte');
+    // Point 215 (habillage 18) : glisser-déposer sur TOUT l'écran « Ajouter une carte » : chaque fichier déposé devient une
+    // nouvelle carte (image = même chemin que « Importer une carte », RAW = ouverture), sans cliquer sur les boutons.
+    var ovs = document.querySelectorAll('.overlay.tm-dialogue'), ov = ovs[ovs.length - 1], depose = null;
+    var msg = document.createElement('div'); msg.className = 'tm-depot-msg'; msg.textContent = 'Déposez pour ajouter';
+    if (ov) ov.appendChild(msg);
+    function dSur(ev) { if (!avecFichiers(ev)) return; ev.preventDefault(); ev.stopPropagation(); if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy'; if (ov) ov.classList.add('tm-depot-ecran'); }
+    function dHors(ev) { if (!ev.relatedTarget && ov) ov.classList.remove('tm-depot-ecran'); }
+    function dDepot(ev) {
+      if (!avecFichiers(ev)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var l = Array.prototype.slice.call(ev.dataTransfer.files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(png|jpe?g|webp)$/i.test(f.name); });
+      if (ov) ov.classList.remove('tm-depot-ecran');
+      if (!l.length) { toast('Dépose une image de carte ou un fichier RAW (PNG, JPEG ou WebP).'); return; }
+      depose = l; var x = ov && ov.querySelector('[id^="tm-dlg-"][id$="-close"]'); if (x) x.click();
+    }
+    window.addEventListener('dragover', dSur, true); window.addEventListener('dragleave', dHors, true); window.addEventListener('drop', dDepot, true);
+    dlg.then(function (v) {
+      window.removeEventListener('dragover', dSur, true); window.removeEventListener('dragleave', dHors, true); window.removeEventListener('drop', dDepot, true);
+      if (depose) { if (s && vue.serie) importerFichiers(depose, { serie: vue.serie, aLaSuite: true }); else importerFichiers(depose, {}); return; }
       if (!v) return;
       // Point 208 (habillage 17) : « Une carte vierge » = écran « Choisir un type de carte » (comme « Créer une carte »), série
       // courante présélectionnée (Hors série sinon) ; la carte prend le dernier numéro de la série + 1.
@@ -563,14 +583,15 @@
   }
   function avecFichiers(ev) { var tp = ev.dataTransfer && ev.dataTransfer.types; return !!(tp && Array.prototype.indexOf.call(tp, 'Files') >= 0); }
   function brancherDepot(z) {
-    z.addEventListener('dragover', function (ev) { if (!vue.serie || !avecFichiers(ev)) return; ev.preventDefault(); ev.stopPropagation(); z.classList.add('sb-depot'); });
+    // Point 215 (habillage 18) : la bande accepte aussi les cartes déposées HORS série (elles s'ouvrent comme de nouvelles cartes).
+    z.addEventListener('dragover', function (ev) { if (!avecFichiers(ev)) return; ev.preventDefault(); ev.stopPropagation(); z.classList.add('sb-depot'); });
     z.addEventListener('dragleave', function (ev) { if (!z.contains(ev.relatedTarget)) z.classList.remove('sb-depot'); });
     z.addEventListener('drop', function (ev) {
       z.classList.remove('sb-depot');
-      if (!vue.serie || !avecFichiers(ev)) return;
+      if (!avecFichiers(ev)) return;
       ev.preventDefault(); ev.stopPropagation();
       var l = Array.prototype.slice.call(ev.dataTransfer.files || []);
-      if (l.length) importerFichiers(l, { serie: vue.serie, aLaSuite: true });
+      if (l.length) { if (vue.serie) importerFichiers(l, { serie: vue.serie, aLaSuite: true }); else importerFichiers(l, {}); }
     });
   }
   // Point 98 : ouvrir la bande d'une série (clic dans « Éditer une série ») : sa première carte s'ouvre, puis toutes les

@@ -1,0 +1,155 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "Captage d’astéroïdes azotés": {
+   "calcul": {
+    "big": 0,
+    "cost": 6,
+    "count": 0,
+    "ecart": -2,
+    "gain": 1,
+    "gain1": 2,
+    "gainNeeded": 2.5,
+    "gainUses": 8,
+    "gained": 9,
+    "headline": "Avec 4 utilisations : valeur 9 M€ · prix réel 11 M€ · écart -2 M€. Rentable au bout de 5 utilisations.",
+    "lines": [
+     {
+      "detail": "",
+      "label": "Badge Espace",
+      "tag": "space",
+      "v": 1
+     }
+    ],
+    "loss": 0,
+    "mode": "engine",
+    "net": -2,
+    "netMinus": -6,
+    "netPlus": 2,
+    "paid": 11,
+    "price": 11,
+    "redBig": 0,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "target": [
+     2,
+     4,
+     6
+    ],
+    "uncounted": [],
+    "unknown": [],
+    "uses": 4,
+    "usesDef": 4,
+    "usesRange": false,
+    "usesTest": false,
+    "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
+    "value": 9,
+    "valueRaw": 9,
+    "variance": false,
+    "verdict": [
+     "warn",
+     "Un peu chère"
+    ],
+    "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
+    "x": 5
+   },
+   "moteur": {
+    "confident": true,
+    "gain": 2,
+    "keys": [
+     "tr"
+    ],
+    "kind": "action",
+    "label": "action : 6 M€ → 1 astéroïde, puis 1 astéroïde → 1 NT (2 actions par cycle)",
+    "reasoning": "",
+    "uses": 4
+   },
+   "notes": [
+    "Deux actions liées (la 1re ajoute la ressource que la 2de dépense) : comptées ensemble, (gain − dépense) ÷ 2 par utilisation."
+   ],
+   "textes": []
+  },
+  "Impacteurs directs": {
+   "calcul": {
+    "big": 0,
+    "cost": 6,
+    "count": 0,
+    "ecart": -2,
+    "gain": 1,
+    "gain1": 2,
+    "gainNeeded": 2.5,
+    "gainUses": 8,
+    "gained": 9,
+    "headline": "Avec 4 utilisations : valeur 9 M€ · prix réel 11 M€ · écart -2 M€. Rentable au bout de 5 utilisations.",
+    "lines": [
+     {
+      "detail": "",
+      "label": "Badge Espace",
+      "tag": "space",
+      "v": 1
+     }
+    ],
+    "loss": 0,
+    "mode": "engine",
+    "net": -2,
+    "netMinus": -6,
+    "netPlus": 2,
+    "paid": 11,
+    "price": 11,
+    "redBig": 0,
+    "redReq": 0,
+    "req": {
+     "detail": "",
+     "rate": 0
+    },
+    "reqLabel": "aucun",
+    "scaling": null,
+    "target": [
+     2,
+     4,
+     6
+    ],
+    "uncounted": [],
+    "unknown": [],
+    "uses": 4,
+    "usesDef": 4,
+    "usesRange": false,
+    "usesTest": false,
+    "usesWarn": "Avec 4 utilisations, la carte n’est jamais rentable.",
+    "value": 9,
+    "valueRaw": 9,
+    "variance": false,
+    "verdict": [
+     "warn",
+     "Un peu chère"
+    ],
+    "vp": 0,
+    "vpDef": 5,
+    "vpUnit": 5,
+    "x": 5
+   },
+   "moteur": {
+    "confident": true,
+    "gain": 2,
+    "keys": [
+     "temperature"
+    ],
+    "kind": "action",
+    "label": "action : 6 M€ → 1 astéroïde, puis 1 astéroïde → 1 cran de température (2 actions par cycle)",
+    "reasoning": "",
+    "uses": 4
+   },
+   "notes": [
+    "Deux actions liées (la 1re ajoute la ressource que la 2de dépense) : comptées ensemble, (gain − dépense) ÷ 2 par utilisation."
+   ],
+   "textes": []
+  }
+ }
+}

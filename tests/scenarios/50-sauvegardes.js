@@ -190,6 +190,18 @@ const CONSTRUIRE = {
       TMNum.changeSerie('H'); TMNum.changeNumero(17);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Habillage 18 (21 décembre, points 216 à 224) : titre long ajusté au cadre (_ajustCadre), Titre et Ambiance déverrouillés,
+  // astéroïdes empilés à la verticale (_sm.vert, _sm.vk), bandeau FAN MADE descendu sous la ligne d'ambiance (_imgH.b).
+  'habillage-18-titre-vertical-fan-made': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal');
+      const a = T.clic('resources/asteroid'); TMErgo.changeN(a, 1); TMErgo.setSm(a, 'vert', true);
+      T.habiller(9, 'Captage d’astéroïdes azotés de la grande ceinture', 'Chaque caillou compte');
+      TMErgo.setImgH('b', 230);
+      TMNum.changeSerie('H'); TMNum.changeNumero(18);
+      T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

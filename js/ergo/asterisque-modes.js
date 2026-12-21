@@ -449,12 +449,13 @@ E.layoutTopRows = function () {
       rw.left.concat(rw.right).forEach(function (l) {
         if (l.type === "production") { if (l._H !== H) { l._H = H; arrangeProd(l); } }
         else if (l._gW && l._gH) { l.height = l._gH; l.width = l._sm ? smartWidth(l) : l._gW; }   // taille réglée à la main (point 217)
-        else if (isOrL(l)) { l.height = Math.round(H * 0.45); l.width = Math.round(l.height * natRatio(l)); }
+        // Point 225 (habillage 18) : « OU » à 100 % de sa taille officielle (46 pour une ressource de 92 ; avant 0,45 × H = 90 %).
+        else if (isOrL(l)) { l.height = Math.round(H * 46 / 92); l.width = Math.round(l.height * natRatio(l)); }
         else if (isBarG(l)) { l.height = Math.round(H); l.width = Math.max(4, Math.round(l.height * SLASH_AR)); }
-        else if (cat(l) === "tiles") { ensureSm(l); l.height = topTileH(l, H); l.width = smartWidth(l); }
+        else if (cat(l) === "tiles") { ensureSm(l); l.height = vertUnit(l, topTileH(l, H)); l.width = smartWidth(l); }
         // Session 7, point 222 : chaque icône garde ses proportions officielles par rapport à une ressource
         // (carte et NT 1,33 ×, oxygène et température 1,53 ×, Vénus 1,33 ×, parti 1,47 ×…), comme dans le corps de la carte.
-        else { ensureSm(l); var o0 = cat(l) === "tags" ? null : officialSize0(l); l.height = Math.round(H * (cat(l) === "tags" ? TAG_SMALL / BODY_H : o0 ? o0.h / 92 : 1)); l.width = smartWidth(l); }   // badge = 78 comme dans le corps (point 55 après PR 43)
+        else { ensureSm(l); var o0 = cat(l) === "tags" ? null : officialSize0(l); l.height = vertUnit(l, Math.round(H * (cat(l) === "tags" ? TAG_SMALL / BODY_H : o0 ? o0.h / 92 : 1))); l.width = smartWidth(l); }   // badge = 78 comme dans le corps (point 55 après PR 43)
       });
       // Session 2, points 69 et 71 : flèche, deux-points et « = » suivent la taille des icônes de la rangée
       // (tailles officielles 116×55, 11×55 et 46×30 pour une icône de 92).

@@ -234,6 +234,15 @@ function applyTemplateLocks(templateName, keepUser) {
     corporation:       function(lyr) { return _isCardDescription(lyr) || _isBlock(lyr, "misc/corp_tag_holder") || lyr.type === "effect" || _isBlock(lyr, "misc/effect") || _isEffectText(lyr); },
   };
   var rule = unlockRules[templateName] || (isHorizTpl(templateName) && unlockRules[/^prelude/.test(templateName) ? "prelude" : "corporation"]) || function() { return false; };
+  // Point 216 (habillage 18) : sur une NOUVELLE carte (vierge, importée, générée : toutes passent par startTemplate), les
+  // calques « Titre » et « Texte d'ambiance » arrivent déverrouillés. Les cartes enregistrées et les RAW gardent leur verrou
+  // (ils ne repassent jamais par ici sans keepUser).
+  if (!keepUser && window.TMErgo && TMErgo.roles) {
+    try {
+      var _r216 = TMErgo.roles(), _libres = [_r216.title, _r216.flavor].filter(Boolean), _rule0 = rule;
+      rule = function (lyr) { return _rule0(lyr) || _libres.some(function (id) { return aLayers[id] === lyr; }); };
+    } catch (e) { console.warn("[TM]", e); }
+  }
   var layerDivs = document.getElementsByClassName("divRec");
   for (var i = 0; i < layerDivs.length; i++) {
     var lid = layerDivs[i].id;

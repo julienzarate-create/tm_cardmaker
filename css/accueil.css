@@ -252,3 +252,10 @@ body .sg-une .sg-choix .btn.on { background: var(--gold, #e8b43c); color: #1b140
 body .sg-une .sg-choix .btn.propose:not(.on) { box-shadow: 0 0 0 2px var(--gold, #e8b43c); }
 body .sg-une .sg-propose { font-weight: 400; opacity: .8; }
 body .sg-une textarea { width: 100%; box-sizing: border-box; margin-top: 4px; }
+/* Point 215 (habillage 18) : écran « Ajouter une carte » : glisser-déposer sur tout l'écran (image de carte ou RAW). */
+.overlay.tm-dialogue .tm-depot-msg { display: none; }
+.overlay.tm-dialogue.tm-depot-ecran { box-shadow: inset 0 0 0 6px var(--gold, #e8b43c); background: rgba(42, 34, 12, 0.82); }
+.overlay.tm-dialogue.tm-depot-ecran .tm-depot-msg { display: flex; position: fixed; inset: 0; align-items: center; justify-content: center; pointer-events: none;
+  font: 700 34px/1.2 Barlow, Roboto, sans-serif; color: var(--gold, #e8b43c); text-shadow: 0 2px 8px #000; z-index: 5; }
+.overlay.tm-dialogue.tm-depot-ecran .modal { opacity: 0.35; }
+body #serie-zone.sb-depot #serie-bandeau::after { content: "Déposez pour ajouter"; margin-left: 12px; color: var(--gold, #e8b43c); font-weight: 700; }

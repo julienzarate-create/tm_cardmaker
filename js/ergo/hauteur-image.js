@@ -35,6 +35,24 @@
     return { b: Math.round(Number(h.b) || 0), t: BANDES[tpl].T ? Math.round(Number(h.t) || 0) : 0 };
   }
   E.imgDecal = decal;
+  // Point 222 (habillage 18) : place du texte FAN MADE d'après le modèle du site (donnees.js), plus le décalage du bas de
+  // l'image. Cartes verticales seulement. Appelé après un réglage de hauteur, après Harmoniser et après un import.
+  function fanMadeModele(tpl) {
+    var tp = typeof megaTemplates !== "undefined" && megaTemplates[tpl];
+    var t0 = tp && tp.layers ? tp.layers.filter(function (x) { return x && x.type === "text" && x.data === "FAN MADE"; })[0] : null;
+    return t0 ? { x: Number(t0.x), y: Number(t0.y) } : null;
+  }
+  E.recalerFanMade = function () {
+    var tpl = tplName(); if (!BANDES[tpl]) return false;
+    var ref = fanMadeModele(tpl); if (!ref) return false;
+    var y = Math.round(ref.y + decal(tpl).b), fait = false;
+    ids().forEach(function (id) {
+      var l = L(id); if (!l || l.type !== "text" || guessRole(l) !== "fanmade") return;
+      if (l.x !== ref.x || l.y !== y) { l.x = ref.x; l.y = y; fait = true; }
+      if (l._ay !== undefined) { l._ax = l.x; l._ay = l.y; }
+    });
+    return fait;
+  };
   var _dernier = null;
   function geoSync() {
     var tpl = tplName(), d = decal(tpl);
@@ -73,19 +91,28 @@
     var tpl = src(layer), d = decal(tpl);
     if (!d.b && !d.t) return false;
     var P = points(tpl, d), kx = img.naturalWidth, ky = img.naturalHeight / 1126, sy = layer.height / 1126;
-    for (var i = 0; i + 1 < P.s.length; i++) {
+    // Point 219 : le bas de la carte (texte d'ambiance, bord) est dessiné d'abord ; le bandeau FAN MADE, descendu plus bas que
+    // la zone grise, passe ainsi PAR-DESSUS (la zone grise du texte, réduite à rien, n'est alors plus dessinée).
+    // (Ordre d'origine tant que le bandeau reste dans la zone grise : les anciennes cartes se dessinent au pixel près.)
+    var n = P.s.length - 1, B0 = BANDES[tpl], ordre = [];
+    for (var k = 0; k < n; k++) ordre.push(k);
+    if (d.b > B0.G[1] - B0.G[0]) ordre = [n - 1].concat(ordre.slice(0, n - 1));
+    ordre.forEach(function (i) {
       var s0 = Math.round(P.s[i] * ky), s1 = Math.round(P.s[i + 1] * ky), t0 = P.t[i] * sy, t1 = P.t[i + 1] * sy;
-      if (s1 <= s0 || t1 <= t0) continue;
+      if (s1 <= s0 || t1 <= t0) return;
       // 1 px de recouvrement : pas de fine ligne claire entre deux tranches.
       ctx.drawImage(img, 0, s0, kx, s1 - s0, layer.x, layer.y + t0, layer.width, t1 - t0 + (i + 2 < P.s.length ? 1 : 0));
-    }
+    });
     return true;
   };
 
   // ---------- Réglage : bornes, calques qui suivent ----------
+  // Point 219 (habillage 18) : la limite basse descend beaucoup plus bas : le bandeau FAN MADE peut aller jusqu'à la ligne
+  // du texte d'ambiance et la dépasser (bas du bandeau jusqu'à BAS_MAX ; avant, il restait 60 px de zone grise).
+  var BAS_MAX = 1090;
   function bornes(tpl, which, d) {
     var B = BANDES[tpl];
-    if (which === "b") return { min: Math.max(-(B.A[1] - B.A[0]) + MIN_A + d.t, -400), max: (B.G[1] - B.G[0]) - Math.min(MIN_G, B.G[1] - B.G[0] - 10) };
+    if (which === "b") return { min: Math.max(-(B.A[1] - B.A[0]) + MIN_A + d.t, -400), max: BAS_MAX - B.G[0] };
     return { min: -(B.T[1] - B.T[0]) + MIN_T, max: (B.A[1] - B.A[0]) - MIN_A + d.b };
   }
   function couvrir(art) {
@@ -108,19 +135,13 @@
     // Point 178 (habillage 12) : régler la hauteur de l'image ne bouge PLUS les icônes ni les textes (plus de remise en
     // place automatique : tant pis s'ils chevauchent l'image). Seul le texte « FAN MADE », imprimé sur le bandeau du
     // modèle, suit la limite basse de l'image avec son bandeau.
-    if (which === "b") {
-      var top0 = geo.BODY_TOP[tpl];
-      ids().forEach(function (id) {
-        var l = L(id); if (!l || l.type !== "text" || !/^F ?A ?N/.test(String(l.data || ""))) return;
-        if (Number(l.y) < geo.ART[tpl][3] - 40 || Number(l.y) >= top0 + 12) return;
-        l.y = Math.round(Number(l.y) + dv);
-        if (l._ay !== undefined) { l._ax = l.x; l._ay = l.y; }
-      });
-    }
+    // Point 222 (habillage 18) : le texte FAN MADE est remis à la place de NOTRE modèle (+ décalage du bandeau), jamais
+    // déplacé de proche en proche (avant, sur les cartes bleues, il n'était pas reconnu et ne suivait pas le bandeau).
     var art = E.artLayer && E.artLayer();
     f._imgH = { tpl: tpl, b: which === "b" ? v : d.b, t: which === "t" ? v : d.t };
     if (!f._imgH.b && !f._imgH.t) delete f._imgH;
     geoSync();
+    if (which === "b") E.recalerFanMade();
     couvrir(art);
     if (!quiet) { drawProject(); placer(); }
   };

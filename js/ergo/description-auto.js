@@ -87,7 +87,8 @@ function qtyL(l, n) {
 function payNote(l, may) {
   var p = l && l._sm && smKind(l) === "mc" && !l._inReq ? l._sm.pay : ""; if (!p) return "";
   if (may) return p === "steel" ? " (vous pouvez utiliser l’acier)" : p === "titanium" ? " (vous pouvez utiliser le titane)" : " (vous pouvez utiliser l’acier et le titane)";
-  return p === "steel" ? " (l’acier peut être utilisé)" : p === "titanium" ? " (le titane peut être utilisé)" : " (l’acier et le titane peuvent être utilisés)";
+  // Point 220 (habillage 18) : tournure des cartes « Impacteurs directs » (« vous pouvez utiliser du titane »).
+  return p === "steel" ? " (vous pouvez utiliser de l’acier)" : p === "titanium" ? " (vous pouvez utiliser du titane)" : " (vous pouvez utiliser de l’acier et du titane)";
 }
 // Symboles Divers lus par la description sans être des icônes à quantité : récompense, objectif, échange (session 4, point 125).
 // Audit des textes 5.9 et 5.11 (20 décembre) : influence et premier joueur s’écrivent aussi (gain d’action ou corps).

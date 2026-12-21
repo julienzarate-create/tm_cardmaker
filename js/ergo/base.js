@@ -207,8 +207,23 @@ var TITRE_PRELUDE = { x0: 92, x1: 1035 }, TITRE_MIN = 20, TITRE_Y_DEFAUT = 218, 
 // Point 158 (habillage 10) : la réduction automatique est ÉTEINTE par défaut (taille unique, un titre trop long déborde du
 // bandeau, Julien l'ajuste lui-même). Case « Taille automatique du titre » dans ⚙️ Paramètres (retenue dans ce navigateur).
 E.titreAuto = function () { try { return localStorage.getItem("tm_titre_auto") === "1"; } catch (e) { return false; } };
+// Point 224 (habillage 18) : ajustement au cadre PAR TITRE. Champ facultatif du calque `_ajustCadre` (posé sur les nouvelles
+// cartes : la police se réduit seulement quand le titre dépasse du bandeau, jamais au-dessus de la taille du calque) et
+// bouton « Désactiver les automatismes » du calque (`_autoOff` : taille et place réglées à la main, sans ajustement, sans
+// aimant). Une carte enregistrée sans ces champs garde l'ancien réglage (case « Taille automatique du titre »).
+E.titreAutoDe = function (l) { return !!l && !l._autoOff && (!!l._ajustCadre || E.titreAuto()); };
+// Taille par défaut du titre : celle du modèle de carte (46 sur les cartes projet, 48 sur les Préludes et corporations).
+E.titreDefaut = function (l) {
+  try {
+    var tp = typeof megaTemplates !== "undefined" && megaTemplates[E.templateName()];
+    var t0 = tp && tp.layers ? tp.layers.filter(function (x) { return x && x.type === "text" && knownTexts("card_name").indexOf(String(x.data || "")) >= 0; })[0] : null;
+    if (t0 && Number(t0.height)) return Number(t0.height);
+  } catch (e) { console.warn("[TM]", e); }
+  return l && Math.abs(Number(l.x) - 563) < 30 ? 48 : 46;
+};
 E.titreVue = function (l) {
   if (!l || l.type !== "text" || !E.isTitle(l)) return l;
+  var auto = E.titreAutoDe(l);
   var data = String(l.data == null ? "" : l.data).replace(/\n/g, " ");
   var txt = capsText(l, data).trim();
   if (!txt) return l;
@@ -232,13 +247,15 @@ E.titreVue = function (l) {
     var sHaut = 2 * Math.max(1, Math.min(yc - B.y0 - 2, B.y1 - 2 - yc)) / (kA + kD);   // le texte reste dans le bandeau
     var sGauche = 2 * (cx - (B.coutX + 2)) / kW;            // début du texte à droite de la case du coût (1 px de vide)
     var sDessous = 2 * (yc - (B.coutY + 2)) / (kA + kD);     // texte entier sous la case du coût (1 px de vide), sans le déplacer
-    s = E.titreAuto() ? Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous)) : nat;
+    // Point 224 : l'ajustement propre au titre (_ajustCadre) ne regarde que le cadre bleu du bandeau (largeur, hauteur) ;
+    // la case « Taille automatique du titre » (réglage général) évite en plus la case du coût, comme avant.
+    s = !auto ? nat : E.titreAuto() ? Math.min(nat, sLarg, sHaut, Math.max(sGauche, sDessous)) : Math.min(nat, sLarg, sHaut);
   } else {
     var half = Math.abs(cx - 563) < 30 && /^prelude/.test(E.templateName() || "") ? Math.min(cx - TITRE_PRELUDE.x0, TITRE_PRELUDE.x1 - cx) - 8 : (Number(l.width) || 800) / 2;
     yc = Number(l.y) - (kA - kD) * nat / 2;
-    s = E.titreAuto() ? Math.min(nat, 2 * half / kW) : nat;
+    s = auto ? Math.min(nat, 2 * half / kW) : nat;
   }
-  if (s < TITRE_MIN && E.titreAuto()) {
+  if (s < TITRE_MIN && auto) {
     s = TITRE_MIN;
     if (!l._sansMessage && !_titreSignale[txt] && E.toast) { _titreSignale[txt] = 1; setTimeout(function () { E.toast("Titre trop long : même à " + TITRE_MIN + " px, il dépasse du bandeau. Raccourcis-le."); }, 0); }
   }

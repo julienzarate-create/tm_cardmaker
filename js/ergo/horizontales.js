@@ -130,6 +130,7 @@ function hzNative(l, f) {
     if (o) { l._defW = o.w; l._defH = o.h; } else { l._defW = l.width; l._defH = l.height; }
   }
   l.height = Math.max(8, Math.round(l._defH * f));
+  if (l._sm && typeof vertUnit === "function") l.height = vertUnit(l, l.height);   // point 217
   if (canSmart(l)) { ensureSm(l); l.width = smartWidth(l); } else l.width = Math.max(4, Math.round(l._defW * f));
 }
 function gapBetweenHz(a, b) { return isBarG(a) || isBarG(b) ? 4 : (isAnchorL(a) || isAnchorL(b)) ? 10 : HZ_GAP; }
@@ -598,7 +599,7 @@ E.hzAfterMove = function (id) {
   // Point 101 : boîte de production agrandie ou rétrécie à la main : sa taille reste (mode manuel), sa place aussi.
   if (moved && l.type === "production" && typeof resizeHandle !== "undefined" && resizeHandle) { l._manual = true; arrangeProd(l); if (hzZoneOf(l) === "body") l._hzPin = true; hzRefresh(); return true; }
   if (cat(l) === "misc" && src(l) === "corp_tag_holder") { hzFitTags(); return true; }
-  if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block") { l._defW = l.width; l._defH = l.height; hzRefresh(); return true; }
+  if (typeof resizeHandle !== "undefined" && resizeHandle && l.type === "block") { l._defW = l.width; l._defH = Math.round(l.height / (typeof vertK === "function" ? vertK(l) : 1)); hzRefresh(); return true; }
   if (!hzSettle(l, cx, cy, moved)) return false;
   hzRefresh(); return true;
 };

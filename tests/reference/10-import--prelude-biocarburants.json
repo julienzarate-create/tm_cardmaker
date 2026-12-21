@@ -36,6 +36,7 @@
     },
     {
      "calque": {
+      "_ajustCadre": true,
       "_titleH": 48,
       "color": "#000000",
       "data": "BIOCARBURANTS",
@@ -43,7 +44,7 @@
       "height": 48,
       "justify": "center",
       "lineSpace": 4,
-      "locked": true,
+      "locked": false,
       "name": "Titre",
       "params": "allimages color alltext allpreset",
       "role": "title",
@@ -132,7 +133,7 @@
       "height": 28,
       "justify": "center",
       "lineSpace": 4,
-      "locked": true,
+      "locked": false,
       "name": "Texte d’ambiance",
       "params": "allimages color alltext allpreset",
       "role": "flavor",

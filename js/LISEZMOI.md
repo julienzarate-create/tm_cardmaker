@@ -201,3 +201,12 @@ Le RAW est allégé (point 155b) : une image importée n'y garde que la partie v
 
 `node tests/outils/version.js` met à jour le tampon `?v=…` dans `tm_cardmaker.html`. Il évite qu'un navigateur
 mélange d'anciens fichiers gardés en mémoire avec les nouveaux. Le test `05-code` échoue si on l'oublie.
+Habillage 18 (21 décembre 2026, points 215 à 225), champs facultatifs, `FORMAT_RAW` inchangé : `_ajustCadre` sur le titre
+(point 224 : posé sur les NOUVELLES cartes, la police se réduit au dessin seulement si le titre dépasse du bandeau ; absent
+= ancien réglage « Taille automatique du titre »), `_autoOff` sur un calque (bouton « Désactiver les automatismes » du
+calque Titre : ni ajustement au cadre ni aimant ; absent = automatismes), `_sm.vert` sur une icône répétée (point 217 :
+icônes l’une au-dessus de l’autre ; absent = côte à côte) et `_sm.vk` (coefficient de hauteur appliqué au calque empilé).
+Point 216 : seuls les calques Titre et Texte d’ambiance d’une NOUVELLE carte arrivent déverrouillés (`locked` des RAW
+inchangé). Point 219 : `_imgH.b` peut descendre jusqu’à mettre le bas du bandeau FAN MADE à Y 1090 (un ancien RAW garde
+sa valeur). Point 222 : le texte FAN MADE est replacé à la position du modèle (+ décalage) après un réglage de hauteur,
+« Harmoniser » et un import (`TMErgo.recalerFanMade`).

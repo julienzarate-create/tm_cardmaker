@@ -105,6 +105,7 @@
    },
    {
     "calque": {
+     "_ajustCadre": true,
      "_titleH": 46,
      "color": "#000000",
      "data": "COMPTOIR",
@@ -112,7 +113,7 @@
      "height": 46,
      "justify": "center",
      "lineSpace": 4,
-     "locked": true,
+     "locked": false,
      "name": "Titre",
      "params": "allimages color alltext allpreset",
      "role": "title",
@@ -200,7 +201,7 @@
      "height": 28,
      "justify": "center",
      "lineSpace": 4,
-     "locked": true,
+     "locked": false,
      "name": "Texte d’ambiance",
      "params": "allimages color alltext allpreset",
      "role": "flavor",

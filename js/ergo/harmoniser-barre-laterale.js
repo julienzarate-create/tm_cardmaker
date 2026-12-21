@@ -33,7 +33,7 @@ E.nativePct = function (l) {
   if (l.type !== "block" || (l._sm && l._sm.g) || isAst(l) || cat(l) === "VPs" || cat(l) === "requisites") return null;
   if (cat(l) === "tags" && !bodyIconIds().some(function (id) { return L(id) === l; }) && !topRowOf(l)) return null;   // badges du coin
   var o = officialSize(l); if (!o || !o.h) return null;
-  return Math.round(l.height / o.h * 100);
+  return Math.round(l.height / (typeof vertK === "function" ? vertK(l) : 1) / o.h * 100);   // point 217 : pile d'icônes = hauteur d'une icône
 };
 function natSize(l) {
   if (l._defW && l._defH) return { w: l._defW, h: l._defH };
@@ -211,7 +211,7 @@ E.harmonize = function (delta) {
     else {
       var n = delta ? natSize(l) : (officialSize(l) || natSize(l)); if (delta) { n = { w: Math.round(n.w * f), h: Math.round(n.h * f) }; }
       l._defW = n.w; l._defH = n.h; delete l._natW; delete l._natH;
-      l.height = n.h; l.width = l._sm ? smartWidth(l) : n.w;
+      l.height = l._sm && typeof vertUnit === "function" ? vertUnit(l, n.h) : n.h; l.width = l._sm ? smartWidth(l) : n.w;   // point 217
     }
     l._auto = true; l._ax = l.x; l._ay = l.y;
   });
@@ -244,6 +244,8 @@ E.harmonize = function (delta) {
     for (var hv = 1; hv <= HM_N && !layoutViable(r.description) && bV; hv++) { bV._hmode = hv; relayoutAuto(); E.autoDescription(r.description, true); }
     if (bV && !layoutViable(r.description)) { bV._hmode = m0; relayoutAuto(); E.autoDescription(r.description, true); }
   }
+  // Point 222 (habillage 18) : le texte FAN MADE reprend la place de notre modèle (jamais celle de la carte scannée).
+  if (whole && E.recalerFanMade) { try { E.recalerFanMade(); } catch (e) { console.warn("[TM]", e); } }
   drawProject(); saveToHistory(); updateHarmoLabel();
   // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
   var shrunk = whole && !delta && ((E._topStep || 0) > 0 || bodyF() < 0.99 || (r.description && L(r.description) && L(r.description).height < DESC_H));
