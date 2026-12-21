@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_big_bottom",
+      "element": "templates/green_normal",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Verte Grand bas",
-      "params": "allimages allpreset",
+      "name": "Cadre : Carte Verte",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Verte Grand bas"
+     "id": "dragdropdiv19",
+     "nom": "Cadre : Carte Verte"
     },
     {
      "calque": {
@@ -146,7 +146,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 562
+      "y": 612
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -168,7 +168,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 784
+      "y": 834
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -282,14 +282,14 @@
       "_auto": true,
       "_aw": 330,
       "_ax": 187,
-      "_ay": 630,
+      "_ay": 680,
       "_deco": [
        {
         "cy": 60,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
-        "x": 15.600000000000023
+        "x": 15.599999999999994
        }
       ],
       "_geo": [
@@ -306,18 +306,21 @@
         "row": "neg"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 1,
+      "_ord": 0,
       "_px": 187,
-      "_py": 630,
+      "_py": 680,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
+      "_uf": 1,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
       "width": 330,
       "x": 187,
-      "y": 630
+      "y": 680
      },
      "id": "dragdropdiv14",
      "nom": "Production"
@@ -349,7 +352,7 @@
       "type": "block",
       "width": 165,
       "x": 246,
-      "y": 651
+      "y": 701
      },
      "id": "dragdropdiv15",
      "nom": "Énergie"
@@ -365,7 +368,6 @@
       "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3g931e",
-       "ln": 0,
        "n": 5,
        "neg": false,
        "o": 1797000000063007,
@@ -381,7 +383,7 @@
       "type": "block",
       "width": 78,
       "x": 424,
-      "y": 651
+      "y": 701
      },
      "id": "dragdropdiv17",
      "nom": "M€"
@@ -392,19 +394,20 @@
       "_ar": 0.8665254237288136,
       "_auto": true,
       "_ax": 537,
-      "_ay": 629,
+      "_ay": 679,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
       "_defW": 121,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
        "o": 1797000000070008,
        "row": "pos"
       },
-      "_sw": 121,
+      "_sw": 105,
       "_tileSrc": "sp_capital",
       "element": "tiles/sp_capital",
       "height": 121,
@@ -415,7 +418,7 @@
       "type": "block",
       "width": 105,
       "x": 537,
-      "y": 629
+      "y": 679
      },
      "id": "dragdropdiv18",
      "nom": "Capitale"
@@ -572,7 +575,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_big_bottom",
+   "modele": "green_normal",
    "textes": {
     "cost": "26",
     "description": "Requiert 4 tuiles Océan. Placez cette tuile. Diminuez votre production d’énergie de 2 et augmentez votre production de M€ de 5. 1 PV supplémentaire pour chaque tuile Océan adjacente à cette tuile Cité.",
@@ -584,7 +587,7 @@
      "Construction",
      "Cité"
     ],
-    "template": "green_big_bottom",
+    "template": "green_normal",
     "title": "CAPITALE",
     "titleId": "dragdropdiv4"
    }

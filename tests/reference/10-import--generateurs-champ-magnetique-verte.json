@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_normal",
+      "element": "templates/green_big_bottom",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Verte",
-      "params": "allimages allpreset",
+      "name": "Cadre : Verte Grand bas",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Verte"
+     "id": "dragdropdiv15",
+     "nom": "Cadre : Verte Grand bas"
     },
     {
      "calque": {
@@ -112,7 +112,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 612
+      "y": 562
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -120,34 +120,39 @@
     {
      "calque": {
       "_flow": {
-       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|24|0|Pagella|normal|normal|664|0",
+       "key": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.|27|4|Pagella|normal|normal|664|0",
        "lines": [
         {
-         "by": 929,
+         "by": 887,
          "cx": 414,
-         "t": "Diminuez votre production d’énergie de 4 et augmentez votre"
+         "t": "Diminuez votre production d’énergie de 4 et"
         },
         {
-         "by": 953,
+         "by": 918,
          "cx": 414,
-         "t": "production de plantes de 2. Augmentez votre NT de 3."
+         "t": "augmentez votre production de plantes de 2."
+        },
+        {
+         "by": 949,
+         "cx": 414,
+         "t": "Augmentez votre NT de 3."
         }
        ],
        "x0": 414,
-       "y0": 929
+       "y0": 887
       },
       "_frame": {
-       "dy": -24,
+       "dy": 0.25,
        "h": 90,
-       "ty": -42
+       "ty": -20
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.",
       "font": "Pagella",
-      "height": 24,
+      "height": 27,
       "justify": "center",
-      "lineSpace": 0,
+      "lineSpace": 4,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -157,7 +162,7 @@
       "weight": "normal",
       "width": 664,
       "x": 414,
-      "y": 929
+      "y": 887
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -228,14 +233,14 @@
       "_auto": true,
       "_aw": 371,
       "_ax": 229,
-      "_ay": 679,
+      "_ay": 629,
       "_deco": [
        {
         "cy": 60,
         "k": "sgn",
         "s": "-",
         "w": 31.200000000000003,
-        "x": 15.600000000000001
+        "x": 15.599999999999994
        }
       ],
       "_geo": [
@@ -252,18 +257,21 @@
         "row": "neg"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 1,
+      "_ord": 0,
       "_px": 229,
-      "_py": 679,
+      "_py": 629,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
+      "_uf": 1,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
       "width": 371,
       "x": 229,
-      "y": 679
+      "y": 629
      },
      "id": "dragdropdiv10",
      "nom": "Production"
@@ -295,7 +303,7 @@
       "type": "block",
       "width": 119,
       "x": 288,
-      "y": 700
+      "y": 650
      },
      "id": "dragdropdiv11",
      "nom": "Énergie"
@@ -312,7 +320,6 @@
       "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei32931e",
-       "ln": 0,
        "n": 2,
        "neg": false,
        "o": 1797000000042004,
@@ -328,7 +335,7 @@
       "type": "block",
       "width": 165,
       "x": 420,
-      "y": 700
+      "y": 650
      },
      "id": "dragdropdiv12",
      "nom": "Plante"
@@ -339,10 +346,11 @@
       "_ar": 1.351010101010101,
       "_auto": true,
       "_ax": 221,
-      "_ay": 813,
+      "_ay": 763,
       "_defH": 90,
       "_defW": 122,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_resSrc": "TR",
       "_sm": {
        "g": "",
@@ -360,7 +368,7 @@
       "type": "block",
       "width": 386,
       "x": 221,
-      "y": 813
+      "y": 763
      },
      "id": "dragdropdiv14",
      "nom": "NT"
@@ -501,7 +509,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_normal",
+   "modele": "green_big_bottom",
    "textes": {
     "cost": "20",
     "description": "Diminuez votre production d’énergie de 4 et augmentez votre production de plantes de 2. Augmentez votre NT de 3.",
@@ -512,7 +520,7 @@
     "tags": [
      "Construction"
     ],
-    "template": "green_normal",
+    "template": "green_big_bottom",
     "title": "GÉNÉRATEURS DE CHAMP MAGNÉTIQUE",
     "titleId": "dragdropdiv4"
    }

@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,18 +20,19 @@
     },
     {
      "calque": {
+      "_art": true,
       "alpha": 100,
       "filename": "illustration de la carte d’origine",
-      "height": 419,
+      "height": 450,
       "iNum": 0,
       "params": "allimages clipimages",
       "sheight": 352,
-      "swidth": 569,
-      "sx": 38,
+      "swidth": 645,
+      "sx": 0,
       "sy": 0,
       "type": "userFile",
-      "width": 677,
-      "x": 76,
+      "width": 825,
+      "x": 2,
       "y": 234
      },
      "id": "dragdropdiv13",
@@ -38,19 +40,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/red_normal",
+      "element": "templates/red_small_bottom",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Rouge",
-      "params": "allimages allpreset",
+      "name": "Cadre : Rouge Petit bas",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Rouge"
+     "id": "dragdropdiv15",
+     "nom": "Cadre : Rouge Petit bas"
     },
     {
      "calque": {
@@ -131,7 +132,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 685
+      "y": 718
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -153,7 +154,7 @@
       "weight": "normal",
       "width": 481,
       "x": 265,
-      "y": 784
+      "y": 816
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -242,11 +243,12 @@
       "_ar": 0.2979890310786106,
       "_auto": true,
       "_ax": 82,
-      "_ay": 734,
+      "_ay": 766,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_sm": {
        "g": "",
        "n": 1,
@@ -261,7 +263,7 @@
       "type": "block",
       "width": 36,
       "x": 82,
-      "y": 734
+      "y": 766
      },
      "id": "dragdropdiv11",
      "nom": "Température"
@@ -272,12 +274,13 @@
       "_ar": 0.865424430641822,
       "_auto": true,
       "_ax": 138,
-      "_ay": 733,
+      "_ay": 765,
       "_bodyHeight": 142,
       "_bodyWidth": 142,
       "_defH": 121,
       "_defW": 121,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
@@ -295,7 +298,7 @@
       "type": "block",
       "width": 105,
       "x": 138,
-      "y": 733
+      "y": 765
      },
      "id": "dragdropdiv12",
      "nom": "Océan"
@@ -443,7 +446,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "red_normal",
+   "modele": "red_small_bottom",
    "textes": {
     "cost": "21",
     "description": "Augmentez la température de 1 et placez une tuile Océan.",
@@ -455,7 +458,7 @@
      "Événement",
      "Espace"
     ],
-    "template": "red_normal",
+    "template": "red_small_bottom",
     "title": "COMÈTE",
     "titleId": "dragdropdiv4"
    }

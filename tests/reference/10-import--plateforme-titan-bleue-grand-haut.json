@@ -6,8 +6,9 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.35,
+      "_bodyF": 1,
       "_ergoVP": true,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,18 +20,18 @@
     },
     {
      "calque": {
-      "element": "templates/blue_xl_top",
+      "element": "templates/blue_big_top",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Bleue Grande zone d’actions",
+      "name": "Cadre : Bleue Grand haut",
       "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv17",
-     "nom": "Cadre : Bleue Grande zone d’actions"
+     "id": "dragdropdiv22",
+     "nom": "Cadre : Bleue Grand haut"
     },
     {
      "calque": {
@@ -111,7 +112,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 939
+      "y": 849
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -119,32 +120,37 @@
     {
      "calque": {
       "_flow": {
-       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|22|0|Pagella|normal|normal|360|0",
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|25|0|Pagella|normal|normal|360|0",
        "lines": [
         {
-         "by": 981,
-         "cx": 350,
-         "t": "Ajoutez 2 flotteurs sur N’IMPORTE"
+         "by": 893,
+         "cx": 408,
+         "t": "Ajoutez 2 flotteurs sur"
         },
         {
-         "by": 1003,
-         "cx": 350,
-         "t": "QUELLE CARTE JOVIENNE."
+         "by": 918,
+         "cx": 408,
+         "t": "N’IMPORTE QUELLE"
+        },
+        {
+         "by": 943,
+         "cx": 408,
+         "t": "CARTE JOVIENNE."
         }
        ],
-       "x0": 350,
-       "y0": 981
+       "x0": 407,
+       "y0": 893
       },
       "_frame": {
-       "dy": -36.5,
+       "dy": -0.25,
        "h": 80,
-       "ty": -53
+       "ty": -19
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
       "font": "Pagella",
-      "height": 22,
+      "height": 25,
       "justify": "center",
       "lineSpace": 0,
       "locked": false,
@@ -155,8 +161,8 @@
       "type": "text",
       "weight": "normal",
       "width": 360,
-      "x": 350,
-      "y": 981
+      "x": 407,
+      "y": 893
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -164,16 +170,17 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "_rowF": 1,
       "_uid": "umxj3ei32931ez",
       "element": "misc/arrow",
-      "height": 47,
+      "height": 35,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 98,
-      "x": 379,
-      "y": 288
+      "width": 74,
+      "x": 388,
+      "y": 266
      },
      "id": "dragdropdiv7",
      "nom": "Action"
@@ -195,7 +202,7 @@
       "weight": "normal",
       "width": 664,
       "x": 413,
-      "y": 510
+      "y": 430
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -243,16 +250,17 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "_rowF": 1,
       "_uid": "umxj3ei3g367k8",
       "element": "misc/arrow",
-      "height": 47,
+      "height": 35,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 98,
-      "x": 379,
-      "y": 408
+      "width": 74,
+      "x": 388,
+      "y": 346
      },
      "id": "dragdropdiv11",
      "nom": "Action"
@@ -266,14 +274,14 @@
       "_rowA": "umxj3ei3g367k8",
       "_top": true,
       "element": "misc/or",
-      "height": 35,
+      "height": 27,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 56,
-      "x": 214,
-      "y": 414
+      "width": 43,
+      "x": 262,
+      "y": 350
      },
      "id": "dragdropdiv12",
      "nom": "OU"
@@ -318,15 +326,15 @@
        "s": "R"
       },
       "element": "resources/floater",
-      "height": 78,
+      "height": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 94,
-      "x": 494,
-      "y": 272
+      "width": 71,
+      "x": 475,
+      "y": 254
      },
      "id": "dragdropdiv14",
      "nom": "Flotteur"
@@ -351,15 +359,15 @@
        "s": "L"
       },
       "element": "resources/floater",
-      "height": 78,
+      "height": 59,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 284,
-      "y": 392
+      "width": 59,
+      "x": 316,
+      "y": 334
      },
      "id": "dragdropdiv15",
      "nom": "Flotteur"
@@ -386,15 +394,15 @@
        "s": "R"
       },
       "element": "tiles/trade",
-      "height": 102,
+      "height": 77,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_colony_otherbg allpreset",
       "type": "block",
-      "width": 118,
-      "x": 494,
-      "y": 380
+      "width": 89,
+      "x": 475,
+      "y": 325
      },
      "id": "dragdropdiv16",
      "nom": "Commerce"
@@ -422,10 +430,11 @@
       "_ar": 1,
       "_auto": true,
       "_ax": 82,
-      "_ay": 964,
+      "_ay": 874,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_resSrc": "floater",
       "_sm": {
        "g": "",
@@ -434,17 +443,17 @@
        "row": "pos",
        "sub": "jovian"
       },
-      "_sw": 66,
+      "_sw": 192,
       "element": "resources/floater",
-      "height": 27,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 66,
+      "width": 192,
       "x": 82,
-      "y": 964
+      "y": 874
      },
      "id": "dragdropdiv19",
      "nom": "Flotteur"
@@ -628,7 +637,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "blue_xl_top",
+   "modele": "blue_big_top",
    "textes": {
     "cost": "18",
     "description": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
@@ -641,7 +650,7 @@
     "tags": [
      "Jovien"
     ],
-    "template": "blue_xl_top",
+    "template": "blue_big_top",
     "title": "QUAI FLOTTANT DE TITAN",
     "titleId": "dragdropdiv4"
    }

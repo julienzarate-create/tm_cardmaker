@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_normal",
+      "element": "templates/green_small_bottom",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Verte",
-      "params": "allimages allpreset",
+      "name": "Cadre : Verte Petit bas",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Verte"
+     "id": "dragdropdiv14",
+     "nom": "Cadre : Verte Petit bas"
     },
     {
      "calque": {
@@ -112,7 +112,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 612
+      "y": 664
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -134,7 +134,7 @@
       "weight": "normal",
       "width": 477,
       "x": 269,
-      "y": 730
+      "y": 783
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -224,7 +224,7 @@
       "_auto": true,
       "_aw": 109,
       "_ax": 82,
-      "_ay": 679,
+      "_ay": 732,
       "_deco": [],
       "_geo": [
        {
@@ -239,18 +239,21 @@
         "row": "pos"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 0,
+      "_ord": 0,
       "_px": 82,
-      "_py": 679,
+      "_py": 732,
       "_sid": "pbmxj3ei32931e",
       "_splitRel": null,
+      "_uf": 1,
       "height": 120,
       "params": "allimages allpreset",
       "type": "production",
       "width": 109,
       "x": 82,
-      "y": 679
+      "y": 732
      },
      "id": "dragdropdiv11",
      "nom": "Production"
@@ -282,7 +285,7 @@
       "type": "block",
       "width": 78,
       "x": 98,
-      "y": 700
+      "y": 753
      },
      "id": "dragdropdiv12",
      "nom": "Énergie"
@@ -293,11 +296,12 @@
       "_ar": 0.2979890310786106,
       "_auto": true,
       "_ax": 211,
-      "_ay": 679,
+      "_ay": 732,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
@@ -312,7 +316,7 @@
       "type": "block",
       "width": 36,
       "x": 211,
-      "y": 679
+      "y": 732
      },
      "id": "dragdropdiv13",
      "nom": "Température"
@@ -438,7 +442,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_normal",
+   "modele": "green_small_bottom",
    "textes": {
     "cost": "13",
     "description": "Augmentez votre production d’énergie de 1. Augmentez la température de 1.",
@@ -450,7 +454,7 @@
      "Construction",
      "Énergie"
     ],
-    "template": "green_normal",
+    "template": "green_small_bottom",
     "title": "CHAUFFAGE GÉOTHERMIQUE",
     "titleId": "dragdropdiv4"
    }

@@ -543,6 +543,8 @@ function autoSaveImmediately() {
 // Version 6 (20 décembre 2026, habillage 10, point 160) : vignettage d'une illustration (_lum.v, 0 à 100), facultatif ;
 // un RAW plus ancien s'ouvre comme avant (pas de vignettage). Point 158 : le titre garde la taille de son calque (la
 // réduction automatique est une case de ⚙️ Paramètres, éteinte par défaut) ; rien ne change dans le fichier.
+// Habillage 15 (21 décembre 2026, point 195) : _sm.aff facultatif (affichage d'une quantité forcé en chiffre ou en
+// icônes) ; absent = automatique : pas de nouvelle version, un RAW plus ancien s'ouvre comme avant.
 var FORMAT_RAW = 6;
 // Point 155 : image exportée en 600 DPI.
 // Point 157 (habillage 10) : gabarit Make Playing Cards, format poker (63 × 88 mm, fond perdu de 1/8" tout autour) :

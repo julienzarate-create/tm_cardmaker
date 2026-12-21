@@ -1,6 +1,6 @@
 // Import d'une carte : on donne au site la « fiche » que Claude renverrait après lecture d'une image (aucun appel réseau),
 // et la carte est créée tout de suite, comme des clics dans le panneau de gauche (refonte du 13/12/2026 : plus d'écran de
-// relecture, titre fidèle, pas d'Harmoniser). Les cartes sont des cartes officielles (ou des cas tordus) choisies pour
+// relecture, titre fidèle ; « Harmoniser » lancé tout seul à la fin depuis le point 194 de l'habillage 15). Les cartes sont des cartes officielles (ou des cas tordus) choisies pour
 // couvrir tous les modèles. « positions-inconnue-reference » vérifie le recalage aux positions d'origine, l'icône
 // inconnue découpée et ciblée, son remplacement par un clic, le calque Référence et le journal.
 'use strict';

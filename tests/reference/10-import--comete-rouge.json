@@ -8,6 +8,7 @@
      "calque": {
       "_bodyF": 1,
       "_ergoVP": false,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -228,6 +229,7 @@
       "_defW": 36,
       "_gpSrc": "temperature",
       "_hidePresetMenu": true,
+      "_ord": 0,
       "_sm": {
        "g": "",
        "n": 1,
@@ -259,6 +261,7 @@
       "_defH": 121,
       "_defW": 121,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_sm": {
        "g": "",
        "n": 1,
@@ -291,6 +294,7 @@
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
+      "_ord": 2,
       "_resSrc": "plant",
       "_sm": {
        "g": "",

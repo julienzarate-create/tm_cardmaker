@@ -87,6 +87,44 @@ const S = [
     await T.attendreImages();
     return out;
   } },
+  // Habillage 15 : point 194 (Harmoniser lancé tout seul à la fin d'un import, annulable en un Ctrl + Z), point 195
+  // (affichage d'une quantité forcé : Automatique / Chiffre / Icônes, par icône, champ facultatif _sm.aff), point 196
+  // (« OU » posé à 120 % de son ancienne taille).
+  { nom: 'habillage15-harmoniser-import-chiffre-icones-ou', image: true, page: async () => {
+    const out = {};
+    const I = (icon, o) => Object.assign({ type: 'icon', icon: icon, value: '', otherPlayer: false, marker: '', production: false, yellowOutline: false }, o || {});
+    const PN = v => ({ type: 'number', icon: '', value: String(v), otherPlayer: false, marker: '', production: true, yellowOutline: false });
+    const PS = v => ({ type: 'symbol', icon: '', value: v, otherPlayer: false, marker: '', production: true, yellowOutline: false });
+    const f = { cardFound: true, language: 'fr', cardType: 'red', layout: 'normal', cost: 1, tags: ['event'], requirement: null, vp: null, effectAction: null,
+      title: { source: 'Démantèlement industriel', fr: 'Démantèlement industriel', coherent: true, short: '', reason: '', shortFlavor: '' },
+      description: { source: '', fr: 'Diminuez votre production d’énergie de 3 ou votre production de chaleur de 5. Gagnez 4 aciers.' }, flavor: { source: '', fr: '' },
+      artPrompt: '', artBox: null, ignored: [], uncertain: [],
+      body: [{ zone: 'body', items: [PS('-'), PN(3), I('resources/power', { production: true }), I('misc/or'), PS('-'), PN(5), I('resources/heat', { production: true })] },
+        { zone: 'body', items: [{ type: 'number', icon: '', value: '4', otherPlayer: false, marker: '', production: false, yellowOutline: false }, I('resources/steel')] }] };
+    await TMImport.creer(f);
+    await T.pause(300);
+    const pos = () => T.ids().map(id => aLayers[id]).filter(l => l && l.type !== 'text').map(l => Math.round(l.x) + ',' + Math.round(l.y) + ' ' + Math.round(l.width) + '×' + Math.round(l.height)).join(' ; ');
+    out.importHarmonise = { version: aLayers.dragdropdiv0._hmode, historique: undoIndex + 1, calques: pos() };
+    undo(); await T.pause(50);
+    out.apresUnAnnuler = { historique: undoIndex + 1, change: pos() !== out.importHarmonise.calques };
+    redo(); await T.pause(50);
+    // 195 : énergie × 3 dans le corps : automatique (3 icônes), forcé chiffre, forcé icônes ; chaleur × 5 en icônes.
+    await T.demarrer('green_normal');
+    const e = T.clic('resources/power'); TMErgo.changeN(e, 1); TMErgo.changeN(e, 1);
+    const parts = id => smParts(aLayers[id], 60).parts.map(p => p.k + (p.s ? ':' + p.s : '')).join(' ');
+    out.energie = { auto: parts(e), menuAuto: T.barreIcone() };
+    TMErgo.setSm(e, 'aff', 'chiffre'); out.energie.chiffre = [parts(e), aLayers[e]._sm.aff];
+    TMErgo.setSm(e, 'aff', 'icones'); out.energie.icones = [parts(e), aLayers[e]._sm.aff, T.barreIcone()];
+    TMErgo.setSm(e, 'aff', ''); out.energie.retourAuto = [parts(e), 'aff' in aLayers[e]._sm];
+    T.deselectionner(); const h = T.clic('resources/heat'); for (let k = 0; k < 4; k++) TMErgo.changeN(h, 1);
+    out.chaleur = { auto: parts(h) }; TMErgo.setSm(h, 'aff', 'icones'); out.chaleur.icones = parts(h);
+    // 196 : « OU » posé dans le corps, à sa nouvelle taille officielle ; ancienne taille × 1,2.
+    T.deselectionner(); const o = T.clic('misc/or');
+    out.ou = { calque: [aLayers[o].width, aLayers[o].height, aLayers[o]._defW, aLayers[o]._defH], fiche: [blockList[aLayers[o].iNum].defW, blockList[aLayers[o].iNum].defH], pct: TMErgo.nativePct(aLayers[o]) };
+    T.deselectionner(); drawProject(); saveToHistory();
+    await T.attendreImages();
+    return out;
+  } },
   { nom: 'barre-de-gauche-et-accueil', page: async () => {
     const out = {};
     out.barre = T.barre(); out.accueil = T.lignes('#start-screen');

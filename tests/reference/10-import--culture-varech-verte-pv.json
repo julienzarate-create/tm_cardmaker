@@ -6,8 +6,9 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 1,
+      "_bodyF": 0.9,
       "_ergoVP": true,
+      "_hmode": 1,
       "color": "#ffffff",
       "height": 1126,
       "params": "color",
@@ -19,19 +20,18 @@
     },
     {
      "calque": {
-      "_appliedPreset": "Vertical Card",
-      "element": "templates/green_normal",
+      "element": "templates/green_small_bottom",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Carte Verte",
-      "params": "allimages allpreset",
+      "name": "Cadre : Verte Petit bas",
+      "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv1",
-     "nom": "Cadre : Carte Verte"
+     "id": "dragdropdiv19",
+     "nom": "Cadre : Verte Petit bas"
     },
     {
      "calque": {
@@ -146,7 +146,7 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 612
+      "y": 664
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
@@ -168,7 +168,7 @@
       "weight": "normal",
       "width": 448,
       "x": 306,
-      "y": 833
+      "y": 874
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -258,17 +258,17 @@
     },
     {
      "calque": {
-      "_H": 78,
-      "_ah": 120,
+      "_H": 70,
+      "_ah": 108,
       "_auto": true,
-      "_aw": 375,
-      "_ax": 134,
-      "_ay": 679,
+      "_aw": 336,
+      "_ax": 162,
+      "_ay": 732,
       "_deco": [],
       "_geo": [
        {
-        "cy": 60,
-        "h": 78,
+        "cy": 54,
+        "h": 70,
         "items": [
          "dragdropdiv14",
          "dragdropdiv15"
@@ -279,18 +279,21 @@
         "row": "pos"
        }
       ],
+      "_manual": false,
       "_nLines": 1,
       "_nNeg": 0,
-      "_px": 134,
-      "_py": 679,
+      "_ord": 0,
+      "_px": 162,
+      "_py": 732,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
-      "height": 120,
+      "_uf": 1,
+      "height": 108,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 375,
-      "x": 134,
-      "y": 679
+      "width": 336,
+      "x": 162,
+      "y": 732
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -302,8 +305,8 @@
       "_auto": false,
       "_inReq": false,
       "_miscReqSrc": "megacredit",
-      "_rx": 16,
-      "_ry": 21,
+      "_rx": 14,
+      "_ry": 19,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 2,
@@ -313,15 +316,15 @@
        "row": "pos"
       },
       "element": "misc/megacredit",
-      "height": 78,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages mc_otherbg allpreset",
       "type": "block",
-      "width": 78,
-      "x": 150,
-      "y": 700
+      "width": 70,
+      "x": 176,
+      "y": 751
      },
      "id": "dragdropdiv14",
      "nom": "M€"
@@ -334,11 +337,10 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 106,
-      "_ry": 21,
+      "_rx": 95,
+      "_ry": 19,
       "_sm": {
        "g": "pbmxj3ei3g931e",
-       "ln": 0,
        "n": 3,
        "neg": false,
        "o": 1797000000056006,
@@ -346,15 +348,15 @@
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 78,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 253,
-      "x": 240,
-      "y": 700
+      "width": 227,
+      "x": 257,
+      "y": 751
      },
      "id": "dragdropdiv15",
      "nom": "Plante"
@@ -364,11 +366,12 @@
       "_appliedPreset": null,
       "_ar": 1,
       "_auto": true,
-      "_ax": 529,
-      "_ay": 700,
+      "_ax": 518,
+      "_ay": 751,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
+      "_ord": 1,
       "_resSrc": "plant",
       "_sm": {
        "g": "",
@@ -376,17 +379,17 @@
        "o": 1797000000063007,
        "row": "pos"
       },
-      "_sw": 165,
+      "_sw": 148,
       "element": "resources/plant",
-      "height": 78,
+      "height": 70,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 165,
-      "x": 529,
-      "y": 700
+      "width": 148,
+      "x": 518,
+      "y": 751
      },
      "id": "dragdropdiv16",
      "nom": "Plante"
@@ -595,7 +598,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "green_normal",
+   "modele": "green_small_bottom",
    "textes": {
     "cost": "17",
     "description": "Requiert 6 tuiles Océan. Augmentez votre production de M€ de 2 et votre production de plantes de 3. Gagnez 2 plantes.",
@@ -606,7 +609,7 @@
     "tags": [
      "Plante"
     ],
-    "template": "green_normal",
+    "template": "green_small_bottom",
     "title": "CULTURE DU VARECH",
     "titleId": "dragdropdiv4"
    }

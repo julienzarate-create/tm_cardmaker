@@ -244,7 +244,7 @@ var CATALOGUE = [
   {putUnder:"misc", src:"plus_minus", fr:"Plus ou moins", ia:"symbole ± (plus ou moins), suivi de son chiffre", qte:1, defW:44, defH:55},
   {putUnder:"misc", src:"milestone", fr:"Objectif", bareme:"milestone", ia:"Objectif (médaille dorée sur une barre, avec « TM »)", defW:230, defH:93},
   {putUnder:"misc", src:"equals", fr:"Égal", ia:"signe égal « = »", defW:46, defH:30},
-  {putUnder:"misc", src:"or", fr:"OU", ia:"mot « OU » entre deux lignes ou deux icônes", defW:61, defH:38},
+  {putUnder:"misc", src:"or", fr:"OU", ia:"mot « OU » entre deux lignes ou deux icônes", defW:73, defH:46},   // point 196 (habillage 15) : 120 % de l’ancienne taille (61 × 38)
   {putUnder:"misc", src:"steal", fr:"Volez", mot:["vol","vols"], ia:"mot « VOLEZ » en lettres noires avant un montant (voler des ressources à un autre joueur)", defW:272, defH:72},   // point 78 : l’ancien rendu à 179 % devient la taille native (100 %)
   {putUnder:"misc", src:"award", fr:"Récompense", bareme:"award", ia:"plaque orange « RÉCOMPENSE » (financer une récompense)", defW:190, defH:46},
   {putUnder:"misc", src:"standard_projects", fr:"Projets standards", ia:"pastille orange arrondie « PROJETS STANDARDS » (déclencheur : après avoir payé un projet standard)", seul:1, defW:176, defH:82},
