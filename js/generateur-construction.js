@@ -107,16 +107,29 @@ function buildBodyRow(items, report) {
     lastIcon = exists(id2) ? id2 : lastIcon;
   });
 }
+// Flux de création de séries, C1 : dans une rangée d'action / d'effet, l'ordre des icônes est celui de leurs positions. Les
+// « / » (et les « OU ») posés par un clic tombaient après les icônes (« plante animal microbe // ») : chaque élément reprend
+// ici la place lue sur la carte (« plante / animal / microbe ») avant que la rangée ne se mette en page.
+function rangerDansLOrdre(suite, anchor, cote) {
+  var liste = suite.filter(function (id) { return exists(id); });
+  if (!liste.some(function (id) { return cat(aLayers[id]) === 'misc' && (src(aLayers[id]) === 'bar' || src(aLayers[id]) === 'or'); })) return;
+  var cy = anchor.y + anchor.height / 2;
+  liste.forEach(function (id, i) {
+    var l = aLayers[id];
+    l.x = cote === 'L' ? anchor.x - 1200 + i : anchor.x + anchor.width + 1 + i;   // la rangée est triée par le bord gauche
+    l.y = cy - l.height / 2; l._rowA = uidOf(anchor);
+  });
+}
 // Rangée d'action / d'effet d'une carte bleue : chaque élément va du bon côté de la flèche (ou des deux-points).
 function buildTopRow(items, anchor, report) {
   var k = -1;
   items.forEach(function (it, i) { if (k < 0 && it.type === 'symbol' && (it.value === 'arrow' || it.value === ':' || it.value === '=')) k = i; });
   var sides = k < 0 ? [['R', items]] : [['L', items.slice(0, k)], ['R', items.slice(k + 1)]];
   sides.forEach(function (sd) {
-    var zone = { k: 'row', a: uidOf(anchor), s: sd[0] }, box = null, lastProd = null, last = null;
+    var zone = { k: 'row', a: uidOf(anchor), s: sd[0] }, box = null, lastProd = null, last = null, suite = [];
     tokens(sd[1]).forEach(function (t) {
       if (t.prod) {
-        if (!exists(box)) { deselectAll(); E().zone = zone; addProduction(); E().zone = null; box = prodId(); lastProd = box; }
+        if (!exists(box)) { deselectAll(); E().zone = zone; addProduction(); E().zone = null; box = prodId(); lastProd = box; suite.push(box); }
         if (t.k === 'sym') { if (t.v === '/') add('misc/bar', lastProd || box); return; }
         var id = add(t.key, lastProd || box);
         if (!id) { report.push('Icône ' + t.key + ' non créée'); return; }
@@ -127,17 +140,18 @@ function buildTopRow(items, anchor, report) {
       box = null; lastProd = null;
       if (t.k === 'sym') {
         // « OU » en tête de rangée : le modèle « Deux actions » le dessine déjà (sinon il tomberait dans le corps de carte).
-        if (t.v === 'OR') { if (last) add('misc/or', last); }
+        if (t.v === 'OR') { if (last) suite.push(add('misc/or', last)); }
         else if (t.v === '*') add('misc/asterisc', last);
-        else if (t.v === '/') add('misc/bar', last);
+        else if (t.v === '/') suite.push(add('misc/bar', last));
         return;
       }
       var id2 = add(t.key, last && sd[0] === 'L' ? last : null, last && sd[0] === 'L' ? null : zone);
       if (!id2) { report.push('Icône ' + t.key + ' non créée'); return; }
       if (t.sign === '-') E().toggleSm(id2, 'neg');
       decorate(id2, t);
-      last = exists(id2) ? id2 : last;
+      if (exists(id2)) { last = id2; suite.push(id2); }
     });
+    rangerDansLOrdre(suite, anchor, sd[0]);
   });
   E().layoutTopRows();
 }

@@ -179,6 +179,8 @@ E.harmonize = function (delta) {
   try { fitAllGradients(); } catch (e) { console.warn("[TM]", e); }   // point 95 : le dégradé perso suit le format de la carte
   if (!vertical()) { if (hzFam()) { if (delta) E.hzHarmonize(); else E.hzHarmonizeClick(); } else toast("L’harmonisation automatique marche sur les cartes verticales et horizontales du site."); return; }
   var sel = harmoTargets(), whole = !sel.length, r = roles();
+  // « Optimiser la place » (js/ergo/optimiser-place.js) : Harmoniser toute la carte défait d'abord ses réglages (cadres, hauteurs).
+  var defaite = whole && !delta && E.placeEffacer ? E.placeEffacer() : false;
   // Point 25 (13 décembre) : « Harmoniser » choisit TOUJOURS le modèle, même choisi à la main dans la liste : texte en 27 et
   // icônes à leur taille officielle dans les zones du haut et du bas les plus petites possibles (illustration la plus grande).
   if (whole && !delta) {
@@ -246,6 +248,7 @@ E.harmonize = function (delta) {
   }
   // Point 222 (habillage 18) : le texte FAN MADE reprend la place de notre modèle (jamais celle de la carte scannée).
   if (whole && E.recalerFanMade) { try { E.recalerFanMade(); } catch (e) { console.warn("[TM]", e); } }
+  if (defaite && E.artLayer && E.imgCouvrir) E.imgCouvrir(E.artLayer());
   drawProject(); saveToHistory(); updateHarmoLabel();
   // Point 25 : quand même le plus grand modèle ne suffit pas, le texte et les icônes rapetissent (dernier recours) : on le dit.
   var shrunk = whole && !delta && ((E._topStep || 0) > 0 || bodyF() < 0.99 || (r.description && L(r.description) && L(r.description).height < DESC_H));

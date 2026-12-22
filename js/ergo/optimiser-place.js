@@ -1,0 +1,435 @@
+"use strict";
+// ============================================================
+// Flux de création de séries (22 décembre 2026), partie C : « OPTIMISER LA PLACE »
+// Le travail d'un infographiste, en un clic (cartes projet verticales) :
+//  - C0, règle absolue : les textes et les icônes restent à leur taille NATIVE (100 %, texte 28, interligne 4). S'il manque de la
+//    place, c'est l'IMAGE qui rétrécit, jamais eux ; Julien les réduit lui-même s'il le veut ;
+//  - zone du haut (cartes bleues) : la rangée d'icônes juste sous le titre, le texte juste sous les icônes ;
+//  - zone du bas : ambiance le plus bas possible (2 lignes au plus si elle tient), description et icônes juste au-dessus,
+//    dans la disposition qui prend le moins de hauteur (icônes au-dessus, à gauche, ou empilées à la verticale) ;
+//  - puis le haut et le bas de l'illustration sont poussés jusqu'aux textes : l'image est la plus grande possible ;
+//  - les cadres orange des textes sont serrés sur le texte (C5) : ils tiennent la mise en page, Julien affine à la main.
+// Rien ne dépasse du cadre de la carte, rien ne se superpose : les courbes ci-dessous sont mesurées sur les images des modèles.
+// Champ FACULTATIF `_place` sur le calque de fond : la carte a été optimisée (« Harmoniser » défait alors cette mise en page) ;
+// `_sm.vert` posé ici porte aussi `_vertPlace` sur l'icône. Ancien fichier = pas de champ = rien ne change.
+// ============================================================
+(function () {
+  // Courbes des modèles, tous les 10 px de x = 80 à x = 740. BAS : début de la zone grise du bas, par rapport à BODY_TOP.
+  // HAUT : fin de la zone grise du haut (cartes bleues), par rapport à BLUE_TOP[1]. TITRE : bas du bandeau du titre.
+  var X0 = 80, PAS = 10;
+  function courbe(txt) { return txt.split(" ").map(Number); }
+  var BAS = {
+    blue: courbe("-29 -26 -23 -20 -17 -14 -11 -9 -7 -5 -3 -1 1 2 4 5 7 8 9 10 11 12 13 28 34 36 36 36 36 36 37 37 37 37 37 37 37 37 37 37 37 36 34 26 15 14 13 12 12 11 10 8 7 6 4 3 1 -1 -3 -5 -8 -10 9 9 9 9 -28"),
+    green: courbe("-4 -5 -5 -5 -6 -6 -6 -6 -7 -7 -7 -7 -8 -8 -8 -8 -8 -8 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -8 -8 -8 -8 -8 -7 -7 -7 -7 -7 -6 -6 -6 -6 16 16 16 16 -5"),
+    red: courbe("-7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -6 -6 -6 -6 -6 -6 -6 -6 -6 -6 -6 -6 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 -7 8 8 8 8 -7")
+  };
+  var HAUT = courbe("0 3 7 10 13 16 18 20 22 24 26 28 29 31 32 34 35 36 37 38 39 40 38 30 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 27 31 42 43 43 42 41 40 39 38 36 35 34 32 30 28 26 24 22 19 16 13 9 6 2");
+  var TITRE = courbe("219 219 220 220 221 221 222 222 223 223 224 224 224 225 225 225 226 226 226 227 227 227 227 227 228 228 228 228 228 228 229 229 229 229 229 229 229 229 229 229 229 228 228 228 228 228 228 227 227 227 227 226 226 226 225 225 225 224 224 223 223 222 222 221 221 220 220");
+  var MARGE = 9;          // vide gardé entre un élément et le bord d'une zone
+  var FL_X0 = 80, FL_MARGE = 8;
+  function extreme(c, x0, x1, fn) {
+    var a = Math.max(0, Math.min(c.length - 1, Math.floor((x0 - X0) / PAS))), b = Math.max(a, Math.min(c.length - 1, Math.ceil((x1 - X0) / PAS))), v = c[a];
+    for (var i = a + 1; i <= b; i++) v = fn(v, c[i]);
+    return v;
+  }
+  function famille(tpl) { return String(tpl || E.templateName()).split("_")[0]; }
+  // Début de la zone grise du bas / fin de la zone grise du haut entre x0 et x1, pour l'image telle qu'elle est réglée.
+  E.grisBas = function (x0, x1) { var c = BAS[famille()]; return c ? bodyTop() + extreme(c, x0, x1, Math.max) : bodyTop(); };
+  E.grisHaut = function (x0, x1) { var bt = BLUE_TOP[E.templateName()]; return bt ? bt[1] + extreme(HAUT, x0, x1, Math.min) : null; };
+  function base() { return aLayers.dragdropdiv0 || null; }
+  E.placeOptimisee = function () { var b = base(); return !!(b && b._place); };
+
+  // ---------- Remise à zéro : ce que « Optimiser la place » avait posé ----------
+  E.placeEffacer = function () {
+    var b = base(), r = roles(); if (!b || !b._place) return false;
+    delete b._place; delete b._imgH; delete b._tplVerrou;
+    [r.description, r.flavor].concat(effectTexts().map(idOf)).forEach(function (id) {
+      var l = id && L(id); if (!l) return;
+      delete l._frame; delete l._flow; delete l._overflow;
+      if (l._alignPlace) { delete l._align; delete l._alignPlace; }
+      if (l._evitPlace !== undefined) { if (l._evitPlace === "") delete l._evit; else l._evit = l._evitPlace; delete l._evitPlace; }
+    });
+    ids().map(L).forEach(function (l) {
+      if (!l || !l._vertPlace) return;
+      delete l._vertPlace; if (l._sm) delete l._sm.vert;
+      if (typeof vertSync === "function") vertSync(l);
+      l.width = smartWidth(l);
+    });
+    if (E.imgGeoSync) E.imgGeoSync();
+    return true;
+  };
+
+  // ---------- Titre (C2) ----------
+  // Titre court : centré dans le bandeau, un peu plus haut. Titre long qui passe sous la case du coût : quelques pixels plus bas,
+  // le haut des lettres juste sous la case. Mesuré sur les cartes de Julien. La police ne change pas.
+  E.placerTitre = function () {
+    var r = roles(), t = r.title ? L(r.title) : null; if (!t || t._autoOff || Math.abs(Number(t.x) - 413) >= 30) return false;
+    var v = E.titreVue(t); setFont(v);
+    var w = _mctx.measureText(capsText(v, String(v.data)).trim()).width, h = Number(v.height) || 46;
+    var capH = _mctx.measureText("H").actualBoundingBoxAscent || h * 0.72, yc = TITRE_YC_DEFAUT;
+    if (Number(v.x) - w / 2 < TITRE_BANDE.coutX + 3) yc = Math.min(TITRE_BANDE.y1 - 8 - capH / 2, TITRE_BANDE.coutY + 3 + capH / 2);
+    // Le centre calculé par titreVue tient compte des accents : on vise le centre des CAPITALES.
+    var m = _mctx.measureText(capsText(v, String(v.data)).trim()), asc = m.actualBoundingBoxAscent || capH, desc = Math.max(0, m.actualBoundingBoxDescent || 0);
+    var yV = yc + capH / 2;   // ligne de base voulue
+    t.y = Math.round(yV - (asc - desc) / 2 - TITRE_YC_DEFAUT + TITRE_Y_DEFAUT);
+    return true;
+  };
+
+  // ---------- Texte d'ambiance (C4) ----------
+  function cordeVP(y0, y1, m) {   // bord gauche du rond des PV entre deux hauteurs (null : le rond n'est pas à cette hauteur)
+    var v = typeof vpCircleObs === "function" ? vpCircleObs(m) : null; if (!v) return null;
+    var R = v.r + v.m; if (y0 >= v.cy + R || y1 <= v.cy - R) return null;
+    var yc = Math.max(y0, Math.min(y1, v.cy));
+    return v.cx - Math.sqrt(Math.max(0, R * R - (yc - v.cy) * (yc - v.cy)));
+  }
+  // Rectangles des éléments posés dans la pastille PV (chiffre, icône), qui débordent parfois à gauche du rond.
+  function rectsVP() {
+    var out = vpIcons().map(rectOf).filter(Boolean);
+    return out;
+  }
+  function limiteDroite(y0, y1) {
+    var x = SIDE_R, c = cordeVP(y0, y1, FL_MARGE); if (c !== null) x = Math.min(x, c);
+    rectsVP().forEach(function (r) { if (r.y < y1 && r.y + r.h > y0) x = Math.min(x, r.x - FL_MARGE); });
+    return x;
+  }
+  function placerAmbiance() {
+    var r = roles(), fl = r.flavor ? L(r.flavor) : null, ln = r.line ? L(r.line) : null;
+    if (!fl || !String(fl.data || "").trim()) return ln ? ln.y : null;
+    delete fl._frame; delete fl._overflow; fl.height = FLAVOR_H; fl.justify = "center";
+    if (String(fl.data).indexOf("\n") >= 0) fl.data = String(fl.data).replace(/\s*\n\s*/g, " ");
+    var h = FLAVOR_H, pas = h + (Number(fl.lineSpace) || 0), best = null;
+    for (var x1 = Math.round(limiteDroite(FLAVOR_Y - h * 0.75, FLAVOR_Y + h * 0.22)); x1 >= 300; x1 -= 4) {
+      fl.width = x1 - FL_X0; fl.x = (FL_X0 + x1) / 2;
+      var lines = wrapLines(fl), n = lines.length, ok = true;
+      setFont(fl);
+      for (var i = 0; i < n && ok; i++) {
+        var by = FLAVOR_Y - (n - 1 - i) * pas, w = _mctx.measureText(lines[i]).width;
+        if (w > fl.width + 1 || fl.x + w / 2 > limiteDroite(by - h * 0.75, by + h * 0.22)) ok = false;
+      }
+      if (!ok) continue;
+      if (!best || n < best.n) best = { n: n, x1: x1, xm: x1 };
+      else if (n === best.n && n === 2) best.x1 = x1;   // 2 lignes : la largeur la plus étroite qui les garde (lignes équilibrées)
+      if (best && n > best.n) break;
+    }
+    if (!best) best = { n: 0, x1: Math.round(limiteDroite(FLAVOR_Y - 120, FLAVOR_Y)) };
+    fl.width = best.x1 - FL_X0; fl.x = (FL_X0 + best.x1) / 2;
+    // Lignes équilibrées, puis centrées dans la largeur libre (jusqu'au rond des PV).
+    if (best.xm > best.x1) {
+      var lg = wrapLines(fl); setFont(fl);
+      for (var c = (FL_X0 + best.xm) / 2; c > fl.x; c -= 3) {
+        if (lg.every(function (t, k) { var b1 = FLAVOR_Y - (lg.length - 1 - k) * pas; return c + _mctx.measureText(t).width / 2 <= limiteDroite(b1 - h * 0.75, b1 + h * 0.22); })) { fl.x = Math.round(c); break; }
+      }
+    }
+    // Une seule ligne : centrée sur la largeur libre, comme les cartes officielles sans PV.
+    if (best.n === 1 && best.x1 > 735) { fl.width = TEXT_W; fl.x = 413; }
+    var nb = countLines(fl), haut = (nb - 1) * pas + h;
+    fl.y = FLAVOR_Y - (nb - 1) * pas;
+    var tb = E.textBounds(fl), y1 = Math.round(tb.y + tb.h + 3), y0 = Math.round(tb.y - 3);
+    E.flavorFrameFit(fl, { x: fl.x - fl.width / 2, y: y0, w: fl.width, h: Math.max(haut, y1 - y0) });
+    if (fl.y !== FLAVOR_Y - (nb - 1) * pas) { var dy = FLAVOR_Y - (nb - 1) * pas - fl.y; fl.y += dy; if (fl._frame) fl._frame.ty = Math.round((y0 - fl.y) * 100) / 100; }
+    if (ln) { ln.y = fl.y + (LINE_Y - FLAVOR_Y); ln.x = Math.max(SIDE_L, Math.round(fl.x - ln.len / 2)); }
+    return ln ? ln.y : fl.y - h;
+  }
+
+  // ---------- Déplacement d'un bloc d'icônes ----------
+  function rectDe(liste) { var b = unionRect(liste); return b ? { x: b.x, y: b.y, w: b.w, h: b.h } : null; }
+  function bouger(liste, dx, dy) {
+    liste.forEach(function (id) {
+      var l = L(id); if (!l) return;
+      l.x = Math.round(l.x + dx); l.y = Math.round(l.y + dy);
+      if (l.type === "production") followBox(l);
+    });
+  }
+  function avecAst(liste) {   // les astérisques comptent dans la place prise
+    var out = liste.slice();
+    liste.forEach(function (id) { astsOf(L(id)).forEach(function (a) { out.push(idOf(a)); }); });
+    return out;
+  }
+  // Vide entre un rectangle et la zone grise du bas : de combien l'image pourrait descendre (négatif : elle doit remonter).
+  function jeuBas(rc) { return rc.y - MARGE - E.grisBas(rc.x, rc.x + rc.w); }
+  function lignes(d) {
+    var fl = E.flowLines(d), h = Number(d.height) || DESC_H; setFont(d);
+    if (!fl) return [E.textBounds(d)];
+    return fl.map(function (ln) { var w = _mctx.measureText(ln.t).width; return { x: ln.cx - w / 2, y: ln.by - h * 0.75, w: w, h: h * 0.97 }; });
+  }
+  // Écart entre la ligne la plus longue et la plus courte : à hauteur égale, le texte le mieux équilibré gagne (pas de mot seul).
+  function ecart(d) { var ws = lignes(d).map(function (q) { return q.w; }); return Math.max.apply(null, ws) - Math.min.apply(null, ws); }
+  // Texte posé dans le cadre R à sa taille native. Renvoie faux s'il a fallu le réduire ou s'il déborde.
+  // Évitement des icônes et du rond des PV : au moins EVIT px (une nouvelle carte part à -12, le texte mordrait sur le rond) ;
+  // l'ancienne valeur est gardée dans `_evitPlace` et revient avec « Harmoniser ».
+  var EVIT = 4;
+  function ecrire(d, R) {
+    if (d._evitPlace === undefined && !(Number(d._evit) >= EVIT)) { d._evitPlace = d._evit === undefined ? "" : d._evit; d._evit = EVIT; }
+    delete d._flow; d.width = Math.round(R.w); d._frame = { h: R.h };
+    fitFrame(d, idOf(d), { x: R.x, y: R.y, w: R.w, h: R.h });
+    return !d._overflow && Number(d.height) === DESC_H && Number(d.lineSpace) === 4;
+  }
+  // Plus petite hauteur de cadre, calé en bas sur y1, où le texte tient à sa taille native.
+  function hauteurTexte(d, x, w, y1, max) {
+    for (var h = 30; h <= max; h += 4) if (ecrire(d, { x: x, y: y1 - h, w: w, h: h })) return h;
+    return 0;
+  }
+
+  // ---------- Zone du haut des cartes bleues ----------
+  function placerHaut() {
+    if (!BLUE_TOP[E.templateName()]) return null;
+    var rows = topRows(); if (!rows.length) return null;
+    var txts = topTextFor(rows), or = orText(), rects = [], y = null;
+    rows.forEach(function (rw, i) {
+      var els = [rw.a].concat(rw.left, rw.right).map(idOf), tous = avecAst(els), rc = rectDe(els);
+      var haut = (y === null ? extreme(TITRE, rc.x, rc.x + rc.w, Math.max) + MARGE + 2 : y);
+      if (i && or && or.y > 0 && rows.length > 1 && i === 1) { or.y = Math.round(haut + (Number(or.height) || 28) * 0.8); haut = or.y + 8; }
+      bouger(tous.filter(function (id) { return !isAst(L(id)); }), 0, Math.round(haut - rc.y));
+      followAsterisks();
+      rw.a._man = true; rw.left.concat(rw.right).forEach(function (l) { l._man = true; });
+      rc = rectDe(els); y = rc.y + rc.h;
+      els.forEach(function (id) { rects.push(rectOf(L(id))); });
+      var t = txts[i]; if (!t) { y += 12; return; }
+      // Texte juste sous les icônes : la largeur retenue est celle qui laisse l'image monter le plus.
+      var y0 = Math.round(y + 7), dernier = !txts.slice(i + 1).some(Boolean) && i === rows.length - 1, best = null;
+      if (String(t.data).indexOf("\n") >= 0) t.data = String(t.data).replace(/\s*\n\s*/g, " ");
+      [664, 640, 610, 580, 540].forEach(function (w) {
+        for (var h = 30; h <= 330; h += 4) if (ecrire(t, { x: 413 - w / 2, y: y0, w: w, h: h })) break;
+        if (h > 330) return;
+        var s = -1e9; lignes(t).forEach(function (q) { s = Math.max(s, q.y + q.h + MARGE - 2 - extreme(HAUT, q.x, q.x + q.w, Math.min)); });
+        if (!dernier) s = h;
+        if (!best || s < best.s - 3) best = { s: s, w: w, h: h };
+      });
+      if (!best) best = { w: 664, h: 330 };
+      ecrire(t, { x: 413 - best.w / 2, y: y0, w: best.w, h: best.h });
+      serrer(t);
+      var tb = E.textBounds(t); y = tb.y + tb.h + 12;
+      lignes(t).forEach(function (q) { rects.push(q); });
+    });
+    followAsterisks();
+    // Décalage du haut de l'image : le bas de chaque élément reste au-dessus de la courbe.
+    var bt1 = BLUE_TOP[E.templateName()][1] - (E.imgDecal().t || 0), t0 = -1e9;
+    rects.forEach(function (q) { t0 = Math.max(t0, q.y + q.h + MARGE - 2 - extreme(HAUT, q.x, q.x + q.w, Math.min) - bt1); });
+    return Math.ceil(t0);
+  }
+  // C5 : le cadre orange serré sur le texte (3 px de marge en hauteur), sans changer les retours à la ligne.
+  function serrer(d) {
+    if (!d || !d._frame) return;
+    var tb = E.textBounds(d), y0 = tb.y - 3, h = tb.h + 6;
+    d._frame = { h: h, dy: y0 - tb.y, ty: y0 - Number(d.y) };
+  }
+
+  // ---------- Zone du bas : icônes et description ----------
+  function rangees() {   // rangées d'icônes telles que la mise en page native les a posées
+    var out = [];
+    bodyIconIds().filter(function (id) { var l = L(id); return !(l._sm && l._sm.g) && !isAst(l); }).map(function (id) { return { id: id, r: rectOf(L(id)) }; })
+      .sort(function (a, b) { return (a.r.y + a.r.h / 2) - (b.r.y + b.r.h / 2); }).forEach(function (o) {
+        var c = o.r.y + o.r.h / 2, p = out[out.length - 1];
+        if (p && Math.abs(p.c - c) < 40) p.ids.push(o.id); else out.push({ c: c, ids: [o.id] });
+      });
+    out.forEach(function (rw) { rw.ids.sort(function (a, b) { return L(a).x - L(b).x; }); });
+    return out.map(function (rw) { return rw.ids; });
+  }
+  function lien(l) { return (cat(l) === "misc" && src(l) === "bar") || isOrL(l) || hasPlus(l); }
+  function photo() { return bodyIconIds().map(function (id) { var l = L(id); return { id: id, x: l.x, y: l.y, w: l.width, h: l.height, vert: l._sm && l._sm.vert, vk: l._sm && l._sm.vk, vp: l._vertPlace }; }); }
+  function remettrePhoto(ph) {
+    ph.forEach(function (p) {
+      var l = L(p.id); if (!l) return;
+      l.x = p.x; l.y = p.y; l.width = p.w; l.height = p.h;
+      if (l._sm) { if (p.vert) l._sm.vert = p.vert; else delete l._sm.vert; if (p.vk) l._sm.vk = p.vk; else delete l._sm.vk; }
+      if (p.vp) l._vertPlace = p.vp; else delete l._vertPlace;
+      if (l.type === "production") followBox(l);
+    });
+    followAsterisks();
+  }
+  function empiler(id) {   // icônes répétées l'une au-dessus de l'autre
+    var l = L(id); if (!l._sm || l._sm.vert || !vertOk(l) || smCount(l) > 3) return false;
+    var h = Number(l.height); l._sm.vert = true; l._vertPlace = true; l.height = vertUnit(l, h); l.width = smartWidth(l);
+    return true;
+  }
+  // Pose des groupes d'icônes en rangées (centrées ou à gauche) dont le bas est y1. Renvoie le rectangle pris.
+  function poserRangees(rgs, x0, x1, y1, gauche) {
+    var rs = rgs.map(function (g) { return { g: g, r: rectDe(avecAst(g)) }; }), y = y1;
+    for (var i = rs.length - 1; i >= 0; i--) {
+      var o = rs[i], x = gauche ? x0 : Math.max(x0, (x0 + x1) / 2 - o.r.w / 2);
+      bouger(o.g, x - o.r.x, y - o.r.h - o.r.y); y -= o.r.h + 12;
+    }
+    followAsterisks();
+    var tous = []; rgs.forEach(function (g) { tous = tous.concat(avecAst(g)); });
+    return rectDe(tous);
+  }
+  function uneLigne(rgs) {   // toutes les rangées bout à bout
+    var tous = [], x = 0;
+    rgs.forEach(function (g) { var r = rectDe(avecAst(g)); bouger(g, x - r.x, -(r.y + r.h / 2) + 500); x += r.w + 20; tous = tous.concat(g); });
+    return [tous];
+  }
+  function colonne(rgs) {   // une icône (ou un groupe relié par « / », « OU ») par ligne
+    var out = [], g = null;
+    rgs.forEach(function (rw) {
+      rw.forEach(function (id, i) {
+        var l = L(id);
+        if (g && i && (lien(l) || lien(L(rw[i - 1])) || (cat(l) === "tiles" && l._sm && l._sm.adj))) g.push(id);
+        else { g = [id]; out.push(g); }
+      });
+    });
+    return out;
+  }
+  function placerBas(plancher) {
+    var r = roles(), d = r.description ? L(r.description) : null, rgs = rangees(), ph = photo();
+    if (d && !String(d.data || "").trim()) d = null;
+    if (d) d.role = "description";
+    var gx = SIDE_L; edgeRects(8).forEach(function (e) { gx = Math.max(gx, e.x + e.w); });
+    var data0 = d ? String(d.data) : "", data1 = data0.replace(/\s*\n\s*/g, " "), cands = [], alignJ = d && d._align && !d._alignPlace ? d._align : null;
+    if (!rgs.length && !d) return null;
+    // Où finit une rangée d'icônes : avant la pastille PV si elle est à cette hauteur.
+    function droite(y0, y1) { var c = cordeVP(y0, y1, 6), x = SIDE_R; if (c !== null) x = Math.min(x, c); rectsVP().forEach(function (q) { if (q.y < y1 && q.y + q.h > y0) x = Math.min(x, q.x - 8); }); return x; }
+    function rectsIcones() { var o = []; rgs.forEach(function (g) { avecAst(g).forEach(function (id) { o.push(rectOf(L(id))); }); }); return o; }
+    function noter(nom, malus) {
+      var rs = rectsIcones().concat(d ? lignes(d) : []), b = 1e9;
+      rs.forEach(function (q) { b = Math.min(b, jeuBas(q)); });
+      var hors = rs.some(function (q) { return q.x < SIDE_L - 6 || q.x + q.w > SIDE_R + 6 || q.x + q.w > droite(q.y, q.y + q.h) + 7; });
+      if (hors) return;
+      var n = d ? lignes(d).length : 0;
+      cands.push({ nom: nom, b: b, note: b - (malus || 0) - Math.max(0, n - 3) * 15, ph: photo(), d: d ? { data: d.data, x: d.x, y: d.y, width: d.width, height: d.height, lineSpace: d.lineSpace, justify: d.justify, _frame: d._frame, _flow: d._flow, _align: d._align } : null });
+    }
+    // Texte au-dessous des icônes (ou seul), sur toute la largeur libre.
+    function dessous(nom, prep, malus) {
+      remettrePhoto(ph); var gs = prep ? prep(rgs) : rgs, y1 = plancher;
+      if (d) {
+        d.data = data1; if (alignJ) d._align = alignJ; else delete d._align;
+        // Largeurs essayées : pleine, puis plus étroites (texte équilibré, il remonte moins sous la courbe).
+        var best = null;
+        [SIDE_R - gx, 600, 540, 480].forEach(function (w) {
+          if (w > SIDE_R - gx) return;
+          var x = vpLayer() ? gx : (gx + SIDE_R) / 2 - w / 2;
+          var h = hauteurTexte(d, x, w, plancher, 420); if (!h) return;
+          var top = 1e9, b = 1e9; lignes(d).forEach(function (q) { top = Math.min(top, q.y); b = Math.min(b, jeuBas(q)); });
+          var note = gs.length ? top : b, ec = ecart(d);
+          if (!best || note > best.note + 3 || (note > best.note - 3 && ec < best.ec - 20)) best = { note: note, x: x, w: w, h: h, top: top, ec: ec };
+        });
+        if (!best) return;
+        ecrire(d, { x: best.x, y: plancher - best.h, w: best.w, h: best.h });
+        y1 = best.top - 12;
+      }
+      if (gs.length) {
+        // Une rangée plus large que la place à côté du rond des PV se pose au-dessus de lui.
+        var lMax = 0, hBas = 0; gs.forEach(function (g) { var q = rectDe(avecAst(g)); lMax = Math.max(lMax, q.w); hBas = q.h; });
+        while (y1 > 300 && droite(y1 - hBas, y1) - gx < lMax) y1 -= 4;
+        poserRangees(gs, gx, droite(y1 - hBas, y1), y1, false);
+      }
+      noter(nom, malus);
+    }
+    // Icônes à gauche, texte à droite.
+    function acote(nom, prep, malus) {
+      if (!d || !rgs.length) return;
+      remettrePhoto(ph); var gs = prep ? prep(rgs) : rgs; if (!gs) return;
+      var rc = poserRangees(gs, gx + 2, SIDE_R, plancher, true); if (rc.w > 400) return;
+      d.data = data1; if (alignJ) d._align = alignJ; else { d._align = "left"; d._alignPlace = true; }
+      var x = Math.round(rc.x + rc.w + 20), w = SIDE_R - x, h = hauteurTexte(d, x, w, plancher, 420); if (!h) return;
+      var tb = E.textBounds(d); if (tb.w < 150) return;
+      // Le bloc le moins haut se centre sur l'autre, sans jamais faire remonter l'image.
+      var jI = 1e9, jT = 1e9; rectsIcones().forEach(function (q) { jI = Math.min(jI, jeuBas(q)); }); lignes(d).forEach(function (q) { jT = Math.min(jT, jeuBas(q)); });
+      if (tb.h < rc.h) {
+        var dy = Math.round(Math.min((rc.h - tb.h) / 2, Math.max(0, jT - jI)));
+        if (dy > 2) { h = hauteurTexte(d, x, w, plancher - dy, 420) || h; }
+      } else {
+        var dy2 = Math.round(Math.min((tb.h - rc.h) / 2, Math.max(0, jI - jT)));
+        if (dy2 > 2) gs.forEach(function (g) { bouger(g, 0, -dy2); }); followAsterisks();
+      }
+      noter(nom, malus);
+    }
+    function vertical1(gs) {   // chaque icône répétée à la verticale
+      var fait = false; gs.forEach(function (g) { g.forEach(function (id) { if (empiler(id)) fait = true; }); });
+      return fait ? colonne(gs) : null;
+    }
+    dessous("icônes au-dessus du texte", null, 0);
+    if (rgs.length > 1) dessous("une rangée au-dessus du texte", uneLigne, 0);
+    acote("icônes à gauche", null, 0);
+    if (rgs.length > 1) acote("une rangée à gauche", uneLigne, 0);
+    if (rgs.length) { acote("icônes en colonne", colonne, 4); acote("icônes à la verticale", vertical1, 4); }
+    if (!cands.length) { remettrePhoto(ph); if (d) { d.data = data0; delete d._frame; delete d._flow; } return null; }
+    cands.sort(function (a, b) { return b.note - a.note; });
+    var c = cands[0];
+    remettrePhoto(c.ph);
+    if (d) { delete d._flow; Object.keys(c.d).forEach(function (k) { if (c.d[k] === undefined) delete d[k]; else d[k] = c.d[k]; }); if (!d._align) delete d._alignPlace; }
+    return { b: c.b, nom: c.nom, d: d, rgs: rgs, cands: cands.map(function (q) { return q.nom + " : " + Math.round(q.note); }) };
+  }
+
+  // ---------- Tout ensemble ----------
+  // muet : pas de message ni d'entrée dans l'historique (appelé par « Ajouter une carte et l'optimiser » et les associations).
+  E.optimiserPlace = function (muet) {
+    var f = base(); if (!f || Object.keys(aLayers).length < 2) return null;
+    if (!vertical() || !BAS[famille()]) {
+      // Préludes et corporations : zones fixes, la mise en page native fait déjà ce travail.
+      E._silentHarmo = true; try { E.harmonize(0); } finally { E._silentHarmo = false; }
+      if (!muet) toast("Prélude ou corporation : la carte a été harmonisée (la hauteur de l’image ne se règle pas sur ce format).");
+      return { horizontal: true };
+    }
+    var res = { t: 0, b: 0 }, aimant = f._magOff, silence = E._silentHarmo, hist = undoHistory.slice(), iHist = undoIndex;
+    deselectAll(); E._silentHarmo = true; E._explicit++;
+    try {
+      E.placeEffacer();
+      var r = roles();
+      delete f._imgH; f._hmode = 1;
+      [r.description, r.flavor].concat(effectTexts().map(idOf)).forEach(function (id) { var l = id && L(id); if (l) { delete l._frame; delete l._flow; delete l._overflow; } });
+      E.imgGeoSync();
+      // Toujours le modèle « normal » : c'est la hauteur de l'image qui s'adapte (même résultat à chaque clic).
+      var normal = famille() + "_normal"; if (E.templateName() !== normal && megaTemplates[normal]) { swapTemplate(normal); r = roles(); }
+      f._tplVerrou = true; try { E.harmonize(0); } finally { delete f._tplVerrou; }   // ordre des icônes, prérequis, PV, tailles officielles
+      var tpl = E.templateName(), bleu = !!BLUE_TOP[tpl];
+      // Zones provisoires très grandes : tout se range à la taille native, sans rien réduire (C0).
+      f._imgH = { tpl: tpl, b: -330, t: bleu ? 170 : 0 }; E.imgGeoSync();
+      ids().map(L).forEach(function (l) { if (l) { delete l._gW; delete l._gH; } });
+      topRows().forEach(function (rw) { rw.a._rowF = 1; delete rw.a._man; rw.left.concat(rw.right).forEach(function (l) { delete l._man; }); });
+      if (bleu) E.layoutTopRows();
+      applyBodyF(1);
+      bodyIconIds().forEach(function (id) { var l = L(id); if (!l._inReq && !(l._sm && l._sm.g)) { l._auto = true; l._ax = l.x; l._ay = l.y; } });
+      relayoutAuto(); followAsterisks();
+      f._place = 1;
+      E.placerTitre();
+      var ligne = placerAmbiance(), plancher = ligne ? Math.round(ligne - 10) : 1040;
+      var bas = placerBas(plancher), t = bleu ? placerHaut() : null;   // le bas d'abord : ses icônes quittent la zone provisoire du haut
+      // Pastille PV : la zone grise reste au-dessus du rond.
+      var bMax = 260, v = vpCircleObs(4), d0 = E.imgDecal();
+      if (v) bMax = Math.min(bMax, v.cy - v.r - v.m - (E.grisBas(v.cx - v.r * 0.7, v.cx + v.r * 0.7) - d0.b));
+      var b = bas ? Math.floor(bas.b + d0.b) : Math.round(plancher - 40 - bodyTop() + d0.b);
+      var plafond = b > bMax; b = Math.min(b, bMax, plancher - 30 - (E.grisBas(290, 540) - d0.b));
+      if (t === null) t = 0;
+      // Fenêtre de l'illustration trop petite : on le dit, sans jamais réduire les textes ni les icônes (C0).
+      f._imgH = { tpl: tpl, b: 0, t: 0 }; E.imgGeoSync();
+      var lim = E.imgBornes(tpl);
+      res.court = false;
+      if (b < lim.b.min) { b = lim.b.min; res.court = true; }
+      f._imgH = { tpl: tpl, b: b, t: t }; E.imgGeoSync();
+      var a = ART[tpl]; if (a[3] - a[1] < 80) { f._imgH.t = t - (80 - (a[3] - a[1])); res.court = true; }
+      if (!f._imgH.b && !f._imgH.t) delete f._imgH;
+      E.imgGeoSync();
+      // Bloc du bas recentré dans la zone grise quand la pastille PV (ou la limite du modèle) empêche l'image de descendre plus.
+      if (bas && plafond) {
+        var jeu = 1e9, tout = []; bas.rgs.forEach(function (g) { tout = tout.concat(avecAst(g)); });
+        tout.forEach(function (id) { jeu = Math.min(jeu, jeuBas(rectOf(L(id)))); }); if (bas.d) lignes(bas.d).forEach(function (q) { jeu = Math.min(jeu, jeuBas(q)); });
+        var up = Math.floor(jeu / 2);
+        if (up > 3) { bas.rgs.forEach(function (g) { bouger(g, 0, -up); }); if (bas.d) { bas.d.y -= up; if (bas.d._flow) bas.d._flow.y0 -= 0; } followAsterisks(); }
+      }
+      // Les icônes tiennent leur place : les automatismes ne les déplacent plus.
+      bodyIconIds().forEach(function (id) { var l = L(id); l._auto = false; l._ax = l.x; l._ay = l.y; });
+      if (bas && bas.d) serrer(bas.d);
+      E.recalerFanMade();
+      if (E.artLayer) E.imgCouvrir(E.artLayer());
+      var dd = E.imgDecal(); res.t = dd.t; res.b = dd.b; res.disposition = bas ? bas.nom : ""; res.essais = bas ? bas.cands : [];
+      res.lignesAmbiance = r.flavor && L(r.flavor) ? countLines(L(r.flavor)) : 0;
+    } finally { E._explicit--; E._silentHarmo = silence; if (aimant) f._magOff = aimant; undoHistory = hist; undoIndex = iHist; if (typeof updateUndoButtons === "function") updateUndoButtons(); }
+    if (!muet) {
+      drawProject(); if (E.placerPoigneesImage) E.placerPoigneesImage(); saveToHistory();
+      toast(res.court ? "Place optimisée, mais il manque de la place : textes et icônes gardés à leur taille native, réduis-les à la main si besoin."
+        : "Place optimisée : textes et icônes à leur taille native, illustration la plus grande possible.");
+    }
+    return res;
+  };
+
+  // Bouton « Optimiser la place », à côté d'« Harmoniser ».
+  function brancher() {
+    var h = $("harmo-disp"); if (!h) { setTimeout(brancher, 300); return; }
+    if ($("harmo-place")) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "harmo-place"; b.textContent = "Optimiser la place";
+    b.title = "Range la carte comme un infographiste : textes et icônes à leur taille native, serrés contre le titre et le bas de la carte, puis l’illustration la plus grande possible en haut et en bas. Un seul « Annuler » revient en arrière.";
+    b.onclick = function (e) { e.stopPropagation(); E.optimiserPlace(); };
+    h.parentNode.insertBefore(b, h.nextSibling);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
+})();
