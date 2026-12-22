@@ -274,10 +274,17 @@
       var ids0 = stylesDe(dej);
       if (ids0.length) ST.s.styles = ids0;
     }
+    avecOrigine();
     $('atl-overlay').classList.remove('hidden');
     rendre();
     // Points 252 et 260 : les vignettes de la nouvelle scène sont lues dans le navigateur (IndexedDB), puis la grille est redessinée.
     if (A().vignettesCharger) A().vignettesCharger().then(function () { if (!logo() && !$('atl-overlay').classList.contains('hidden')) rendreDroite(); });
+  }
+  // Point 257 : l'image d'origine de la carte, remplacée depuis, reste en tête de la bande du bas.
+  function avecOrigine() {
+    var o = window.TMOrigine && !TMOrigine.posee() ? TMOrigine.lire() : null;
+    if (!o || ST.hist.some(function (h) { return h.url === o.url; })) return;
+    ST.hist.unshift({ id: uid(), url: o.url, fr: 'Image d’origine de la carte', prompt: '', style: null, styles: [], importe: true, styleLib: 'Image d’origine', lum: o.lum ? { l: o.lum.l || 0, c: o.lum.c || 0, v: o.lum.v || 0 } : null });
   }
   // Point 159 (habillage 10) : calque image de la carte lié à une image de l'Atelier (_atlId), ou null.
   function estImage(l) { return !!l && (l.type === 'userFile' || l.type === 'webFile' || l.type === 'embedded') && l.iNum !== -1; }
@@ -424,7 +431,7 @@
     }
     var b = ST.busy;
     // Point 28 (habillage 2) : tous les réglages du haut dans UNE barre compacte (elle ne passe à la ligne que si la place manque).
-    var h = '<div class="atl-barre"><span class="atl-vues"><button type="button" class="atl-chip' + (ST.vue === 'carte' ? ' on' : '') + '" data-vue="carte" title="Aperçu dans le cadre de la carte">Dans la carte</button>' +
+    var h = '<div class="atl-barre"><span class="atl-vues"><button type="button" class="atl-chip' + (ST.vue === 'carte' ? ' on' : '') + '" data-vue="carte" title="Image entière ; le rectangle blanc montre la partie visible sur la carte">Dans la carte</button>' +
       '<button type="button" class="atl-chip' + (ST.vue === 'image' ? ' on' : '') + '" data-vue="image" title="Image seule (marges de 15-20 % en pointillés)">Image seule</button></span>';
     if (ST.vue === 'carte') {
       // Point 142.1 et 142.2 : cadrage en direct et « Remplir les zones vides ».
@@ -624,32 +631,36 @@
   }
   function dessiner() {
     var cv = $('atl-canvas'), it = ST.cur; if (!cv || !it) return;
-    var tpl = window.TMErgo ? TMErgo.templateName() : '', W = !logo() && A().artFrameRect ? A().artFrameRect() : null, fr = window.aLayers && aLayers.dragdropdiv0;
-    var avecCadre = !logo() && ST.vue === 'carte' && W && fr, corp = /^corporation/.test(tpl);
-    // Point 38 (habillage 3) : le cadre affiché est EXACTEMENT celui de la carte du plan de travail (même image de modèle,
-    // même hauteur d'image réglée à la main, mêmes proportions) ; le fichier du modèle ne sert qu'en secours.
-    var bl = avecCadre && typeof blockList !== 'undefined' && blockList[fr.iNum], cadreCarte = bl && bl.obj && bl.obj.complete && bl.obj.naturalWidth ? bl.obj : null;
-    Promise.all([charger(it.url), avecCadre ? (cadreCarte ? Promise.resolve(cadreCarte) : charger('templates/' + tpl + '.png')).catch(function () { return /^(corporation|prelude)./.test(tpl) ? charger('templates/' + (corp ? 'corporation' : 'prelude') + '.png') : null; }).catch(function () { return null; }) : Promise.resolve(null)]).then(function (r) {
+    var W = !logo() && A().artFrameRect ? A().artFrameRect() : null, surCarteV = !logo() && ST.vue === 'carte' && W;
+    charger(it.url).then(function (im) {
       if (ST.cur !== it || !$('atl-canvas')) return;
-      var im = r[0], cadre = r[1], x = cv.getContext('2d');
-      if (avecCadre && cadre) {
-        // Comme sur la carte : l'image cadrée (point 142.1), le cadre par-dessus ; les zones vides montrent le damier (point 255).
-        // Point 37 (habillage 3) : aperçu recadré SERRÉ sur la fenêtre d'illustration (cadre vert), avec une petite marge :
-        // la zone grise du texte n'est plus montrée, l'image est plus grande. (ox, oy) = coin du recadrage, en pixels de carte.
-        var H = fr.height, mg = Math.round(Math.max(W.w, W.h) * 0.06), fx0 = fr.x || 0, fy0 = fr.y || 0;
-        var ox = Math.max(fx0, W.x - mg), oy = Math.max(fy0, W.y - mg), cw = Math.round(Math.min(fx0 + fr.width, W.x + W.w + mg) - ox), ch = Math.round(Math.min(fy0 + H, W.y + W.h + mg) - oy);
+      var x = cv.getContext('2d');
+      if (surCarteV) {
+        // Point 235 (22 décembre) : plus de cadre de carte par-dessus l'aperçu : l'image se voit ENTIÈRE. Un trait et un voile
+        // léger montrent la partie visible sur la carte (W) ; les zones vides montrent le damier (point 255).
+        // (ox, oy) = coin de l'aperçu, en pixels de carte ; il ne bouge pas pendant un glisser. Très zoomée, l'image n'est
+        // montrée que jusqu'à une fois et demie la fenêtre de chaque côté.
+        var R = A().cadRect(im.naturalWidth, im.naturalHeight, cad(it), W);
+        if (!cv._glisse || !cv._region) {
+          var mg = Math.round(Math.max(W.w, W.h) * 0.03);
+          var gx0 = Math.max(Math.min(R.x, W.x), W.x - W.w * 1.5) - mg, gy0 = Math.max(Math.min(R.y, W.y), W.y - W.h * 1.5) - mg;
+          var gx1 = Math.min(Math.max(R.x + R.w, W.x + W.w), W.x + W.w * 2.5) + mg, gy1 = Math.min(Math.max(R.y + R.h, W.y + W.h), W.y + W.h * 2.5) + mg;
+          cv._region = [Math.floor(gx0), Math.floor(gy0), Math.ceil(gx1 - gx0), Math.ceil(gy1 - gy0)];
+        }
+        var ox = cv._region[0], oy = cv._region[1], cw = cv._region[2], ch = cv._region[3];
         if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
         tailleApercu(cv);
         x.clearRect(0, 0, cv.width, cv.height);
-        var R = A().cadRect(im.naturalWidth, im.naturalHeight, cad(it), W);
-        // Point 255 : partie de l'image visible dans la fenêtre d'illustration = seule zone où la souris zoome et déplace.
+        // Partie de l'image visible sur la carte (alertes, dpi) ; la souris zoome et déplace partout sur l'image.
         var ax = Math.max(R.x, W.x), ay = Math.max(R.y, W.y), aw = Math.min(R.x + R.w, W.x + W.w) - ax, ah = Math.min(R.y + R.h, W.y + W.h) - ay;
-        cv._actif = aw > 0 && ah > 0 ? { x: ax - ox, y: ay - oy, w: aw, h: ah } : null;
+        cv._actif = { x: R.x - ox, y: R.y - oy, w: R.w, h: R.h };
         var fl = filtreDe(it); if (fl) x.filter = fl;
         x.drawImage(im, R.x - ox, R.y - oy, R.w, R.h);
         x.filter = 'none';
         if (typeof vignetteDessin === 'function') vignetteDessin(x, R.x - ox, R.y - oy, R.w, R.h, it.lum);   // point 160
         dessinerAlertes(x, im, R, aw > 0 && ah > 0 ? { x: ax, y: ay, w: aw, h: ah } : null, it, ox, oy);   // point 161
+        x.save(); x.fillStyle = 'rgba(8,12,20,.45)'; x.beginPath(); x.rect(0, 0, cw, ch); x.rect(W.x - ox, W.y - oy, W.w, W.h); x.fill('evenodd');
+        x.strokeStyle = '#fff'; x.lineWidth = Math.max(2, cw / 420); x.strokeRect(W.x - ox, W.y - oy, W.w, W.h); x.restore();
         majDpi(it, im, R, cv, W.x - ox + 10, W.y - oy + 10);
         // Point 148 : avant / après : à gauche du curseur, l'image d'origine à la même place.
         var o0 = (it.agr || it.av) && ST.cmp ? byId((it.agr || it.av).src) : null, im0 = o0 && _cache[o0.url];
@@ -665,9 +676,6 @@
           x.textAlign = 'right'; x.fillText('AVANT', sx - 10, W.y - oy + 30); x.textAlign = 'left'; x.fillText('APRÈS (IA)', sx + 10, W.y - oy + 30); x.restore();
         } else if (o0) charger(o0.url).then(function () { dessiner(); });
         // Le cadre comme sur la carte : modèle redessiné en tranches si la hauteur de l'image a été réglée (point 284).
-        x.save(); if (corp) x.globalAlpha = 0.7; x.translate(-ox, -oy);
-        if (!(cadre === cadreCarte && window.TMErgo && TMErgo.drawTemplate && TMErgo.drawTemplate(x, fr, cadre))) x.drawImage(cadre, fx0, fy0, fr.width, H);
-        x.restore();
       } else if (logo()) {
         cv.width = im.naturalWidth; cv.height = im.naturalHeight; x.drawImage(im, 0, 0);
       } else {
@@ -741,6 +749,43 @@
       .then(function () { return script('https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/models/esrgan-medium/src/x' + scale + '/index.min.js'); })
       .then(function () { if (!window.Upscaler || !window[g]) throw new Error('IA d’agrandissement introuvable'); return new window.Upscaler({ model: window[g] }); });
   }
+  // Toile agrandie ×fr par l'IA (elle travaille en ×2, ×3 ou ×4, puis l'image est ramenée pile à la taille voulue).
+  function agrandirToile(c, fr, scale, dire) {
+    return libsUp(scale).then(function (up) {
+      var txt = 'L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… ';
+      dire(txt + '0 %');
+      return up.upscale(c, { output: 'base64', patchSize: 64, padding: 6, awaitNextFrame: true, progress: function (p) { dire(txt + Math.round(p * 100) + ' %'); } })
+        .then(function (b64) { try { up.dispose(); } catch (e) { console.warn("[TM]", e); } return charger(/^data:/.test(b64) ? b64 : 'data:image/png;base64,' + b64); });
+    }).then(function (big) {
+      var o = document.createElement('canvas'); o.width = Math.round(c.width * fr); o.height = Math.round(c.height * fr);
+      var ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(big, 0, 0, o.width, o.height);
+      return o;
+    });
+  }
+  // Point 256 : une image ENTIÈRE portée à 400 dpi sur la carte (gratuit, dans le navigateur). Rend { url, f } ; f = 1 si elle
+  // y est déjà.
+  function agrandirEntiere(url, dire) {
+    var W = A().artFrameRect(); if (!W) return Promise.resolve({ url: url, f: 1 });
+    return charger(url).then(function (im) {
+      var f = DPI_CIBLE / dpiDe(im, A().cadRect(im.naturalWidth, im.naturalHeight, { z: 1, dx: 0, dy: 0 }, W)); if (f <= 1.02) return { url: url, f: 1 };
+      var scale = f <= 2 ? 2 : f <= 3 ? 3 : 4, c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+      f = Math.min(f, scale);
+      return agrandirToile(c, f, scale, dire || function () { }).then(function (o) { return { url: o.toDataURL('image/jpeg', 0.93), f: Math.round(f * 100) / 100 }; });
+    });
+  }
+  // Point 240 : « Remplir les zones vides » depuis la zone à droite de la carte : sans ouvrir la fenêtre, le résultat va tout seul
+  // sur la carte (Ctrl+Z pour annuler). Rend '' ou le message d'erreur.
+  function remplirCarte() {
+    var l = window.TMErgo && TMErgo.artLayer(); if (!l) return Promise.resolve('Il n’y a pas d’illustration sur la carte.');
+    ouvrirCouche(Object.keys(aLayers).filter(function (k) { return aLayers[k] === l; })[0]);
+    var o = $('atl-overlay'), sig = ST.sig; o.classList.add('hidden');
+    if (ST.busy) return Promise.resolve('L’Atelier d’images travaille déjà : attends la fin.');
+    return remplir().then(function (ok) {
+      if (!ok) return $('atl-status').textContent || 'Aucune image reçue.';
+      if (ST.sig !== sig || cardSig() !== sig) return 'La carte a changé : l’image prolongée est dans l’Atelier de l’autre carte.';
+      $('atl-use').onclick(); return '';
+    });
+  }
   // Agrandit la partie de l'image visible dans le cadre, jusqu'à 400 dpi. Le cadrage est gardé ; l'originale reste.
   function ameliorer() {
     var a = A(), base = ST.cur; if (!base || ST.busy || logo()) return Promise.resolve(false);
@@ -757,14 +802,7 @@
       var c = document.createElement('canvas'); c.width = cw; c.height = ch; c.getContext('2d').drawImage(im, cx, cy, cw, ch, 0, 0, cw, ch);
       occupe(true, 'Téléchargement de l’IA d’agrandissement (la 1re fois seulement)…');
       var t0 = Date.now();
-      return libsUp(scale).then(function (up) {
-        status('L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… 0 %');
-        return up.upscale(c, { output: 'base64', patchSize: 64, padding: 6, awaitNextFrame: true, progress: function (p) { status('L’IA agrandit l’image ×' + scale + ' dans ton navigateur (de quelques secondes à 1 ou 2 minutes)… ' + Math.round(p * 100) + ' %'); } })
-          .then(function (b64) { try { up.dispose(); } catch (e) { console.warn("[TM]", e); } return charger(/^data:/.test(b64) ? b64 : 'data:image/png;base64,' + b64); });
-      }).then(function (big) {
-        // Ramenée pile à 400 dpi (×f) : l'IA travaille en ×2, ×3 ou ×4.
-        var o = document.createElement('canvas'); o.width = Math.round(cw * fr); o.height = Math.round(ch * fr);
-        var ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(big, 0, 0, o.width, o.height);
+      return agrandirToile(c, fr, scale, status).then(function (o) {
         var url = o.toDataURL('image/png');
         // Nouveau cadrage : la partie agrandie retombe exactement à la même place sur la carte.
         var k = Math.max(W.w / o.width, W.h / o.height), z = (cw / ks) / (o.width * k);
@@ -1485,6 +1523,6 @@
   // Point 159 (habillage 10) : « Peaufiner » du calque d'une image de la carte.
   function ouvrirCouche(id) { open({ couche: id }); }
   window.TMAtelier = { open: open, ouvrirCouche: ouvrirCouche, retouchesLogo: RET_LOGO, generer: generer, modifier: modifier, surprendre: surprendre, lancer: lancer,
-    remplir: remplir, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
+    remplir: remplir, remplirCarte: remplirCarte, agrandirEntiere: agrandirEntiere, ameliorer: ameliorer, parZone: parZone, varier: varier, basculerStyle: basculerStyle, varianteIdee: varianteIdee, alertes: analyseAlertes, alerteSeuil: ALERTE_SEUIL };
   Object.defineProperty(window.TMAtelier, 'state', { get: function () { return ST; } });
 })();

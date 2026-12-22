@@ -34,13 +34,13 @@
       ],
       "_sujetPos": [
        76,
-       149,
-       676,
-       508
+       136,
+       712,
+       534
       ],
       "alpha": 100,
       "filename": "illustration générée",
-      "height": 508,
+      "height": 534,
       "iNum": 0,
       "params": "allimages clipimages",
       "sheight": 300,
@@ -48,9 +48,9 @@
       "sx": 0,
       "sy": 0,
       "type": "userFile",
-      "width": 676,
+      "width": 712,
       "x": 76,
-      "y": 149
+      "y": 136
      },
      "id": "dragdropdiv10",
      "nom": "Local:illustration générée"
@@ -564,6 +564,12 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
+         "fx": {
+          "type": "number"
+         },
+         "fy": {
+          "type": "number"
+         },
          "sujet": {
           "type": "string"
          },
@@ -585,7 +591,9 @@
          "x0",
          "y0",
          "x1",
-         "y1"
+         "y1",
+         "fx",
+         "fy"
         ],
         "type": "object"
        },
@@ -597,7 +605,7 @@
        "cache_control": {
         "type": "ephemeral"
        },
-       "text": "Tu regardes une illustration de carte de jeu de société. Donne le rectangle qui contient le SUJET PRINCIPAL ENTIER (ce que l’œil regarde en premier : personnage, animal, objet, bâtiment, vaisseau, planète…), avec ce qu’il tient ou touche s’il fait partie de l’action. Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.",
+       "text": "Tu regardes une illustration de carte de jeu de société. Donne le rectangle qui contient le SUJET PRINCIPAL ENTIER (ce que l’œil regarde en premier : personnage, animal, objet, bâtiment, vaisseau, planète…), avec ce qu’il tient ou touche s’il fait partie de l’action. Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Donne aussi le POINT D’INTÉRÊT (fx, fy) : ce que l’œil regarde en premier DANS ce sujet (le visage ou les yeux d’un être vivant, la partie qui agit d’une machine), sinon le centre du sujet. Un rectangle juste au plus serré : ni vide au-dessus, ni ombre, ni reflet, ni traînée. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.",
        "type": "text"
       }
      ]

@@ -310,6 +310,7 @@
       im.onload = function () {
         try {
           var cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0);
+          TMErgo.retirerIllustrations();
           var id = TMImport.placeArt(cv, TMErgo.templateName(), 'illustration générée', 'entiere');
           if (id && aLayers[id]) aLayers[id]._artPrompt = (item.fiche && item.fiche.artPrompt) || '';
           drawProject(); saveToHistory();

@@ -8,8 +8,9 @@ const fs = require('fs'), path = require('path');
 const DOSSIER = path.join(__dirname, '..', 'fichiers');
 const PHOTO = path.join(DOSSIER, 'photo-de-carte.jpg');
 const editeur = require('./20-editeur.js');
+const { OXY } = require('./85-zone-rapide.js').outils;
 
-async function preparer(page) { await page.evaluate(a => { (0, eval)('(' + a + ')')(); }, editeur.AIDES); }
+async function preparer(page) { await page.evaluate(([a, f]) => { (0, eval)('(' + a + ')')(); window._temoin = f; }, [editeur.AIDES, { OXY }]); }
 // Clique « Sauvegarder » et récupère le fichier téléchargé.
 async function sauvegarder(page, fichier) {
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.evaluate(() => clickSaveProject())]);
@@ -218,6 +219,22 @@ const CONSTRUIRE = {
       TMAssist.img.useImage({ id: 'temoin', url: c.toDataURL('image/png'), fr: 'Mime', prompt: 'p', style: 'charte' }); await T.pause(700);
       const l = TMErgo.artLayer(); l._sujet = [0.1, 0.2, 0.5, 0.8]; l._lum = { l: 16, c: 0 };
       TMErgo.optimiserPlace(true); TMErgo.cadrerSujet(l); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
+  },
+  // Points 226 à 259 (22 décembre) : image d'origine mise de côté (champ de tête « imageOrigine »), sujet à point de regard
+  // (_sujet à 6 valeurs), carte optimisée à deux actions, nombre de lignes d'ambiance (_placeAmb), logo d'extension.
+  'image-origine-sujet-deux-actions': async page => {
+    await page.evaluate(async () => {
+      const img = (f, r) => { const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'); x.fillStyle = f; x.fillRect(0, 0, 384, 256); x.fillStyle = r; x.fillRect(60, 50, 120, 150); return c.toDataURL('image/png'); };
+      const { OXY } = window._temoin, image = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = u; });
+      TMImport.creer(OXY); await T.pause(200);
+      TMNum.changeSerie('S'); TMNum.changeNumero(2); await TMCartes.enregistrer(true);
+      TMImport.placeArt(await image(img('#35507f', '#ffd257')), TMErgo.templateName(), 'illustration de la carte d’origine', 'entiere'); await TMCartes.enregistrer(true); await T.pause(200);
+      TMErgo.retirerIllustrations(); await T.pause(400);
+      const l = aLayers[TMImport.placeArt(await image(img('#7f3535', '#57ffd2')), TMErgo.templateName(), 'illustration générée', 'entiere')];
+      l._artIdea = 'Rouille'; l._artPrompt = 'p'; l._sujet = [0.15, 0.2, 0.5, 0.8, 0.3, 0.45];
+      TMErgo.extPoser('16_colony'); TMErgo.optimiserPlace(true); TMErgo.cadrerSujet(l); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+      if (!TMOrigine.tete()) throw new Error('image d’origine absente du témoin');
     });
   }
 };
@@ -519,6 +536,14 @@ if (process.env.TESTS_CREER_PROJETS) {
     return faits;
   } });
 }
+// Point 257 : l'image d'origine voyage dans le RAW et se remet d'un clic ; un RAW sans ce champ n'en a pas.
+S.push({ nom: 'image-origine-dans-le-raw', noeud: async page => {
+  await preparer(page); const out = {};
+  const lire = () => page.evaluate(async () => { await TMCartes.enregistrer(true); await TMOrigine.charger(); const o = TMOrigine.tete(), l = TMErgo.artLayer(); return { gardee: !!o, posee: TMOrigine.posee(), sujet: l && l._sujet }; });
+  await ouvrirProjet(page, fichierDe('image-origine-sujet-deux-actions')); out.ouvert = await lire();
+  out.remise = await page.evaluate(() => TMOrigine.remettre()); out.apres = await lire();
+  await ouvrirProjet(page, fichierDe('flux-series-place-sujet')); out.ancienRaw = await lire(); return out;
+} });
 // Points 169 à 177 (15 décembre) : « 📊 Analyser une série » lit plusieurs RAW (anciens témoins compris) sans toucher à la
 // carte en cours ; statistiques comparées aux cartes officielles, tri, filtre, solutions, carte rechargée = remplacée.
 S.push({ nom: 'analyse-de-serie', noeud: async page => {

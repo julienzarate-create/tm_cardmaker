@@ -1,0 +1,32 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "ancienRaw": {
+   "gardee": false,
+   "posee": false,
+   "sujet": [
+    0.1,
+    0.2,
+    0.5,
+    0.8
+   ]
+  },
+  "apres": {
+   "gardee": true,
+   "posee": true
+  },
+  "ouvert": {
+   "gardee": true,
+   "posee": false,
+   "sujet": [
+    0.15,
+    0.2,
+    0.5,
+    0.8,
+    0.3,
+    0.45
+   ]
+  },
+  "remise": true
+ }
+}

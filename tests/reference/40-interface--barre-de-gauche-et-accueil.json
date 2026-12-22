@@ -66,6 +66,13 @@
     "caché"
    ],
    [
+    "sf",
+    "a#logos-ajouter.sb-item",
+    "Ajouter un logo",
+    "",
+    ""
+   ],
+   [
     "",
     "button.sb-sec-btn.open",
     "Prérequis ▼",
@@ -2363,6 +2370,9 @@
    "Algues 10 M€ Base",
    "Buissons 10 M€ Base",
    "Herbe 11 M€ Base",
+   "Parcs citadins 7 M€ Promo",
+   "Bruyère 6 M€ Base",
+   "Nutriments Importés 14 M€ Promo",
    "Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).",
    "Mode expert",
    "Pour régler à la main la valeur de chaque élément.",

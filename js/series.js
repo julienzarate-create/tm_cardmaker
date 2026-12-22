@@ -294,6 +294,8 @@
         // Point 168 : « Hors série » : la carte ne garde pas la série qui était ouverte (un RAW de cette série compris).
         if (window.TMNum && rec.horsSerie && String(TMNum.etat().serie || '').toUpperCase() === String(rec.horsSerie).toUpperCase()) TMNum.quitterSerie();
         convertirInconnues();
+        // Point 236 : une carte importée depuis une image reçoit les logos d'extension des nouvelles cartes.
+        if (c.genre === 'image' && window.TMLogos && TMLogos.poser()) { TMErgo.deselectAll(); drawProject(); saveToHistory(); }
         try { if (window.TMImport && TMImport.appliquerDecisions) TMImport.appliquerDecisions(); } catch (e) { console.warn('[TM]', e); }   // point 60
         if (typeof autoSaveImmediately === 'function') autoSaveImmediately();
         return C().marquer({ attente: null, contenu: null, src: null, fichier: rec.fichier || null });

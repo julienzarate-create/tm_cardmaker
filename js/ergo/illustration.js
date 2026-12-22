@@ -27,6 +27,14 @@ function artLayer() {
   return out;
 }
 E.artLayer = artLayer;
+// Point 248 : avant de poser une nouvelle illustration, TOUTES les anciennes partent (carte d'origine, générée, déposée…), où
+// qu'elles soient dans la pile. Jamais la carte de référence, un logo, une icône inconnue ni le fond d'une corporation.
+E.retirerIllustrations = function () {
+  if (window.TMOrigine) TMOrigine.noter();   // point 257 : l'image d'origine est mise de côté
+  orderGradients();
+  ids().forEach(function (id) { if (isArtImage(L(id))) removeLayer(id); });
+  for (var g = 0, l; g < 12 && (l = artLayer()); g++) removeLayer(idOf(l));
+};
 // dpi à l'impression : pixels de la source par pixel de la carte × 300 (le plus faible des deux sens).
 function artDpi(l) {
   if (!l || !(l.width > 0) || !(l.height > 0)) return null;
@@ -108,10 +116,10 @@ function artFromFile(file) {
   reader.readAsDataURL(file);
   return true;
 }
-// L'illustration précédente (générée ou déposée) est remplacée, pas empilée ; Ctrl+Z la fait revenir.
+// L'illustration précédente est remplacée, pas empilée ; Ctrl+Z la fait revenir.
 E.useArtCanvas = function (c, name) {
   if (!window.TMImport || !TMImport.placeArt) return null;
-  ids().forEach(function (id) { var l = L(id); if (l && isImage(l) && (l.filename === ART_DROP_NAME || l.filename === "illustration générée")) removeLayer(id); });
+  E.retirerIllustrations();
   var id = TMImport.placeArt(c, E.templateName(), name || ART_DROP_NAME, "entiere");
   if (!id) { toast("Ce modèle de carte n’a pas de zone de dessin connue."); return null; }
   if (L(id)) L(id)._art = true;

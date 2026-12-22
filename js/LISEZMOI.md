@@ -83,6 +83,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
 | `ergo/hauteur-image.js` | ↕ hauteur de l’illustration réglable (point 284) : bouton « Régler la hauteur de l’image », poignées (éléments de la page, jamais exportées), modèle redessiné en tranches (bandes sans motif étirées), géométrie `ART` / `BODY_TOP` / `BLUE_TOP` recalculée à chaque dessin |
 | `ergo/optimiser-place.js` | bouton « Optimiser la place » à côté d'Harmoniser (22 décembre 2026) : textes et icônes toujours en taille native, badges et effet remontés, bas de carte tassé sur les bords et les lignes, image la plus haute possible ; plusieurs dispositions essayées, la meilleure gardée, une seule annulation (`E.optimiserPlace(muet)`, `E.placeOptimisee`) |
+| `ergo/aimant-coupe.js` | aimant désactivé (points 258 et 259) : aucun automatisme ne déplace ni ne redimensionne un élément ; seule une demande explicite (bouton, glissement) agit |
 | `ergo/texte-sur-carte.js` | ✏️ texte modifié directement sur la carte au double-clic (point 290) : zone d’écriture à la place du texte, barre Gras / Italique / Casse, sortie par Échap ou clic dehors ; dessin des textes mis en forme en partie (`_fmt`) |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) ; liste des styles d’illustration (`STYLES`, ~140, 6e champ = famille ; identifiants jamais renommés) et vignettes d’exemple (fichiers `custom_assets/styles/<id>.jpg` listés dans `VIGNETTES_SITE`, sinon créées dans le navigateur, IndexedDB `tm_vignettes`) |
 | `vignettes-scenes.js` | points 265 à 267 : `TM_VIGNETTES`, une scène par style (clé = identifiant du style), règles de palette communes, scènes de secours en cas de refus d’OpenAI, numéro de version des scènes (une vignette plus ancienne compte comme « manquante »). Jamais de nom de jeu, d’artiste ni de personnage dans ces textes (vérifié par le test `atelier-vignettes-par-style`) |
@@ -101,6 +102,10 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `conversion-28.js` | bilan du passage des textes de 27 à 28 px (habillage 17, points 206 et 207) : revue unique des cartes de « Mes cartes » encore en 27 (ouvertes en arrière-plan sous un voile, converties, enregistrées), puis UN message « N cartes passées en 28 px » avec les cartes à vérifier (`TMConv28`) |
 | `finitions-image.js` | finitions automatiques d'une illustration : sujet trouvé par Claude (`_sujet`) puis mis au centre de la fenêtre visible, luminosité montée jusqu'à la limite des blancs cramés (+40 au plus) (`TMFinitions`, `E.cadrerSujet`) |
 | `optimiser-carte.js` | « Ajouter une carte et l'optimiser » et « Optimiser cette carte » : associations titre + ambiance + illustration écrites par ChatGPT à partir de l'image de la carte d'origine, classées par Claude, préparées d'avance (0, 1, 2 ou 4), flèches ◀ ▶, écran avant / après, avis Claude et ChatGPT lancés tout seuls ; session de chaque carte dans IndexedDB `tm_optim`, jamais dans le RAW (`TMOptim`) |
+| `image-origine.js` | image d'origine de la carte mise de côté à son premier remplacement, « Remettre l'image d'origine » (`TMOrigine`, IndexedDB `tm_origines`, champ RAW facultatif `imageOrigine`) |
+| `zone-rapide.js` | zone à droite de la carte sur l'écran avant / après : titres, illustrations, luminosité, textes d'ambiance, résumé des avis (`TMZone`) |
+| `cartes-proches.js` | cartes officielles proches et cartes citées par les avis : noms approchés, liste, liens (`TMProches`) |
+| `logos-extension.js` | menu Fichier : logos d'extension des nouvelles cartes, posés aussi à l'import et à l'optimisation (`TMLogos` ; champ `icones` de la série, `tm_logos_hors_serie` hors série) |
 | `memoire-navigateur.js` | jauge de mémoire dans Paramètres, alerte visible seulement si un enregistrement échoue ou si la limite approche (`TMMemoire`) |
 | `colonnes-repliables.js` | boutons ◀ ▶ qui replient la colonne de gauche et la colonne des calques (`TMColonnes`) |
 | `mes-cartes.js` | 🗂️ « Mes cartes » (audit D4) : historique automatique dans le navigateur (IndexedDB `tm_mes_cartes` : cartes, images, séries), illustration gardée après F5, pastilles vert / rouge, suppression, séries (icône d’extension, style d’illustration), « Dupliquer pour la carte suivante », export de toute une série (ZIP + planches A4), analyse de série. N’utilise jamais `Date.now` ni `Math.random` (essais reproductibles) |
@@ -169,6 +174,10 @@ Flux de création de séries (22 décembre 2026) : `_place` sur la base = « Opt
 sur la description, `_vertPlace` sur une icône ; `_sujet = [x0, y0, x1, y1]` (0 à 1) sur l'illustration = place du sujet
 principal, `_sujetPos` = position posée par le centrage automatique (l'image déplacée à la main n'est plus recentrée).
 Absents = carte comme avant, `FORMAT_RAW` inchangé.
+Points 226 à 259 (22 décembre 2026), champs facultatifs, `FORMAT_RAW` inchangé : `imageOrigine` en tête du RAW (`{ url, nom,
+lum, idee, prompt, sujet }`, image mise de côté) ; `_origine` sur l'illustration = c'est l'image d'origine ; `_sujet` peut avoir
+6 valeurs (`fx, fy` = point que l'œil regarde) ; `_placeAmb` sur la base = lignes d'ambiance prévues ; `_affPlace` = rangement
+« un chiffre + une icône » choisi par « Optimiser la place ». Témoin : `projet-image-origine-sujet-deux-actions.png`.
 
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
 comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement

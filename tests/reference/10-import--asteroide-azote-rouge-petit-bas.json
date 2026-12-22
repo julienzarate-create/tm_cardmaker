@@ -6,9 +6,17 @@
    "calques": [
     {
      "calque": {
-      "_bodyF": 0.9,
+      "_bodyF": 1,
       "_ergoVP": false,
       "_hmode": 1,
+      "_imgH": {
+       "b": -70,
+       "t": 0,
+       "tpl": "red_normal"
+      },
+      "_place": 1,
+      "_placeAmb": 1,
+      "_placeN": 2,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -92,7 +100,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 220
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -114,15 +122,44 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 685
+      "y": 615
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.|28|4|Pagella|normal|normal|600|0",
+       "lines": [
+        {
+         "by": 929,
+         "cx": 414,
+         "t": "Augmentez votre NT de 2 et la température de"
+        },
+        {
+         "by": 961,
+         "cx": 414,
+         "t": "1. Augmentez votre production de plantes de 1,"
+        },
+        {
+         "by": 993,
+         "cx": 414,
+         "t": "ou de 4 si vous avez 3 badges Plante."
+        }
+       ],
+       "x0": 414,
+       "y0": 929
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 97.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "Augmentez votre NT de 2 et la température de 1. Augmentez votre production de plantes de 1, ou de 4 si vous avez 3 badges Plante.",
       "font": "Pagella",
@@ -136,9 +173,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
+      "width": 600,
       "x": 414,
-      "y": 876
+      "y": 929
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -155,7 +192,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 254,
+      "x": 247,
       "y": 1012
      },
      "id": "dragdropdiv7",
@@ -163,6 +200,11 @@
     },
     {
      "calque": {
+      "_frame": {
+       "h": 35,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "L’azote épaissit l’atmosphère et sert d’engrais",
       "font": "Pagella",
@@ -225,9 +267,9 @@
      "calque": {
       "_appliedPreset": "TR",
       "_ar": 1.351010101010101,
-      "_auto": true,
-      "_ax": 100,
-      "_ay": 747,
+      "_auto": false,
+      "_ax": 140,
+      "_ay": 659,
       "_defH": 90,
       "_defW": 122,
       "_hidePresetMenu": true,
@@ -239,17 +281,17 @@
        "o": 1797000000014001,
        "row": "pos"
       },
-      "_sw": 229,
+      "_sw": 254,
       "element": "resources/TR",
-      "height": 81,
+      "height": 90,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 229,
-      "x": 100,
-      "y": 747
+      "width": 254,
+      "x": 140,
+      "y": 659
      },
      "id": "dragdropdiv11",
      "nom": "NT"
@@ -258,9 +300,9 @@
      "calque": {
       "_appliedPreset": "Corps de carte (Temp)",
       "_ar": 0.2979890310786106,
-      "_auto": true,
-      "_ax": 349,
-      "_ay": 733,
+      "_auto": false,
+      "_ax": 414,
+      "_ay": 644,
       "_defH": 120,
       "_defW": 36,
       "_gpSrc": "temperature",
@@ -272,15 +314,15 @@
        "o": 1797000000021002,
        "row": "pos"
       },
-      "_sw": 32,
+      "_sw": 36,
       "element": "globalparameters/temperature",
-      "height": 108,
+      "height": 120,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 32,
-      "x": 349,
-      "y": 733
+      "width": 36,
+      "x": 414,
+      "y": 644
      },
      "id": "dragdropdiv12",
      "nom": "Température"
@@ -288,39 +330,39 @@
     {
      "calque": {
       "_appliedPreset": null,
-      "_auto": true,
-      "_ax": 401,
-      "_ay": 770,
+      "_auto": false,
+      "_ax": 484,
+      "_ay": 685,
       "_defH": 39,
       "_defW": 62,
       "_ord": 2,
-      "_sw": 56,
+      "_sw": 62,
       "_uid": "umxj3ei41367k8",
       "element": "misc/or",
-      "height": 35,
+      "height": 39,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 56,
-      "x": 401,
-      "y": 770
+      "width": 62,
+      "x": 484,
+      "y": 685
      },
      "id": "dragdropdiv15",
      "nom": "OU"
     },
     {
      "calque": {
-      "_H": 70,
-      "_ah": 108,
-      "_auto": true,
-      "_aw": 98,
-      "_ax": 477,
-      "_ay": 733,
+      "_H": 78,
+      "_ah": 120,
+      "_auto": false,
+      "_aw": 109,
+      "_ax": 580,
+      "_ay": 644,
       "_deco": [],
       "_geo": [
        {
-        "cy": 54,
-        "h": 70,
+        "cy": 60,
+        "h": 78,
         "items": [
          "dragdropdiv14"
         ],
@@ -334,17 +376,17 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 3,
-      "_px": 477,
-      "_py": 733,
+      "_px": 580,
+      "_py": 644,
       "_sid": "pbmxj3ei3g931e",
       "_splitRel": null,
       "_uf": 1,
-      "height": 108,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 98,
-      "x": 477,
-      "y": 733
+      "width": 109,
+      "x": 580,
+      "y": 644
      },
      "id": "dragdropdiv13",
      "nom": "Production"
@@ -357,8 +399,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 14,
-      "_ry": 19,
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei3g931e",
        "n": 1,
@@ -368,15 +410,15 @@
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 70,
-      "x": 491,
-      "y": 752
+      "width": 78,
+      "x": 596,
+      "y": 665
      },
      "id": "dragdropdiv14",
      "nom": "Plante"
@@ -409,17 +451,17 @@
     },
     {
      "calque": {
-      "_H": 70,
-      "_ah": 108,
-      "_auto": true,
-      "_aw": 134,
-      "_ax": 595,
-      "_ay": 733,
+      "_H": 78,
+      "_ah": 120,
+      "_auto": false,
+      "_aw": 150,
+      "_ax": 339,
+      "_ay": 776,
       "_deco": [],
       "_geo": [
        {
-        "cy": 54,
-        "h": 70,
+        "cy": 60,
+        "h": 78,
         "items": [
          "dragdropdiv18"
         ],
@@ -433,17 +475,17 @@
       "_nLines": 1,
       "_nNeg": 0,
       "_ord": 4,
-      "_px": 595,
-      "_py": 733,
+      "_px": 339,
+      "_py": 776,
       "_sid": "pbmxj3ei4fks5m",
       "_splitRel": null,
       "_uf": 1,
-      "height": 108,
+      "height": 120,
       "params": "allimages allpreset",
       "type": "production",
-      "width": 134,
-      "x": 595,
-      "y": 733
+      "width": 150,
+      "x": 339,
+      "y": 776
      },
      "id": "dragdropdiv17",
      "nom": "Production"
@@ -456,8 +498,8 @@
       "_hidePresetMenu": true,
       "_inReq": false,
       "_resSrc": "plant",
-      "_rx": 14,
-      "_ry": 19,
+      "_rx": 16,
+      "_ry": 21,
       "_sm": {
        "g": "pbmxj3ei4fks5m",
        "n": 4,
@@ -467,15 +509,15 @@
        "row": "pos"
       },
       "element": "resources/plant",
-      "height": 70,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 106,
-      "x": 609,
-      "y": 752
+      "width": 119,
+      "x": 355,
+      "y": 797
      },
      "id": "dragdropdiv18",
      "nom": "Plante"

@@ -103,6 +103,7 @@ var TMZoomAuto = (function () {
     if (deux) larg = (larg - 14) / 2;
     var bas = Math.min(window.innerHeight, ar.bottom > ar.top + 100 ? ar.bottom : window.innerHeight);
     var haut = bas - Math.max(ar.top, st.getBoundingClientRect().top) - (parseFloat(sc.paddingTop) || 0) - (parseFloat(sc.paddingBottom) || 0) - 8;
+    var vb = document.getElementById('opt-valider'); if (vb && !vb.classList.contains('cache')) haut -= vb.offsetHeight + 10;   // point 247 : bouton sous la carte
     return { l: larg, h: haut };
   }
   function calculer() {

@@ -338,11 +338,11 @@ var TMClarte = (function () {
     if (AVBUSY[qui] || !carteEnCours()) return;
     var st = ST[qui];
     AVBUSY[qui] = true; AVERR[qui] = ''; st.abort = new AbortController(); majSection(qui);
-    var s0 = sig();
+    var s0 = sig(), j0 = window.TMErgo && TMErgo.jeuSig ? TMErgo.jeuSig() : s0;
     demandeAvis(qui).then(function (r) {
       var c = nettoyerAvis(r); if (!c) throw new Error('Réponse illisible, réessaie.');
       AV[qui] = { sig: s0, cl: c };
-      try { if (window.TMAvisDernier && TMAvisDernier.completer) TMAvisDernier.completer(qui, 'clarity', c, s0); } catch (e) { console.warn('[TM]', e); }
+      try { if (window.TMAvisDernier && TMAvisDernier.completer) TMAvisDernier.completer(qui, 'clarity', c, [j0, s0]); } catch (e) { console.warn('[TM]', e); }
     }).catch(function (e) { if (!(e && e.name === 'AbortError')) AVERR[qui] = (e && e.message) || 'Erreur inconnue.'; })
       .then(function () { AVBUSY[qui] = false; st.abort = null; majSection(qui); });
   }

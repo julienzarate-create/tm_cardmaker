@@ -19,7 +19,8 @@
   var MODELE = 'chat-latest', PRIX = { entree: 5, sortie: 30 };   // $ par million de jetons
   var st = { busy: false, res: null, sig: null, when: 0, error: null, abort: null };
 
-  function sig() { try { return TB() && TB().hasCardInProgress() ? TB().currentCardText() : ''; } catch (e) { return ''; } }
+  function sig() { try { return TB() && TB().hasCardInProgress() ? TMErgo.jeuSig() : ''; } catch (e) { return ''; } }
+  function perime() { try { return !!st.res && (TB().hasCardInProgress() ? !TMErgo.memeJeu(st.sig, TB().currentCardText) : !!st.sig); } catch (e) { return true; } }
   function notify() { try { document.dispatchEvent(new CustomEvent('tm-balance-state')); } catch (e) { console.warn("[TM]", e); } }
   // Point 182 (habillage 13) : l'avis est rattaché à SA carte (fiche de « Mes cartes ») : jamais affiché sur une autre carte.
   function carteId() { try { return window.TMCartes && TMCartes.courante ? (TMCartes.courante() || '') : ''; } catch (e) { return ''; } }
@@ -32,7 +33,7 @@
     st.res = d.res; st.sig = d.sig; st.carte = TMAvisDernier.carteId(); st.when = d.when; st.apercu = null; st.error = null; st.vu = true;
   }
   function revoir() { reprendre(); if (st.res && !autre()) montrer(); }
-  function etat() { try { reprendre(); } catch (e) { console.warn('[TM]', e); } var a = autre(); return { busy: st.busy, has: !!st.res && !a, stale: !a && !!(st.res && st.sig !== sig()), error: a ? null : st.error, when: st.when, vu: !!st.vu }; }
+  function etat() { try { reprendre(); } catch (e) { console.warn('[TM]', e); } var a = autre(); return { busy: st.busy, has: !!st.res && !a, stale: !a && perime(), error: a ? null : st.error, when: st.when, vu: !!st.vu }; }
 
   function chaine() { return { type: 'string' }; }
   // Points 166 à 168 (15 décembre) : avis synthétique en 4 sections (js/avis-synthese.js), même plan que l'« Avis Claude ».
@@ -78,7 +79,7 @@
     try { sum = tb.siteSummary(); } catch (e) { console.warn("[TM]", e); }
     try {
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
-      if (inp && inp.r) proches = (tb.similar(inp.r, 5, tb.texteEffet()) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
+      if (inp && inp.r) proches = (tb.similar(inp.r, 8, tb.texteEffet()) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
     var texte = txt + (sum ? '\n\n' + sum : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '');
     var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte }];
@@ -142,7 +143,7 @@
     if (!st.res || autre()) return;
     bati();
     var r = st.res, h = [];
-    if (st.sig !== sig()) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cet avis' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') + ' : il porte sur l’ancienne version.</div>');
+    if (perime()) h.push('<div class="eq-stale">⚠️ La carte a changé depuis cet avis' + (st.when ? ' (' + new Date(st.when).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ')' : '') + ' : il porte sur l’ancienne version.</div>');
     h.push('<div class="eq-claude">');
     if (r.synthese && window.TMSynthese) {
       h.push(TMSynthese.html(r.synthese, { nom: r.name, image: !!st.apercu, appliquer: true, source: 'gpt',
@@ -164,13 +165,14 @@
     var props = (r.proposals || []).filter(function (p) { return p && (p.label || p.why); });
     if (props.length) h.push(sec('Propositions', props.map(function (p) { return '<div class="eq-prop"><b>' + esc(p.label) + '</b><br><span class="eq-muted">' + esc(p.why) + '</span><br><span class="eq-muted">Idée à faire à la main.</span></div>'; }).join('')));
     $('gpt-body').innerHTML = h.join('');
+    TMProches.lier($('gpt-body').querySelector('.eq-claude'), r.synthese);
     if (window.TMIcone) TMIcone.brancher($('gpt-body'));
     if (window.TMClarte) TMClarte.brancherSection($('gpt-body'), 'gpt', r.clarity);
     var pv = $('gpt-preview'), lay = $('gpt-layout');
     pv.innerHTML = '';
     if (st.apercu) { var im = new Image(); im.src = st.apercu; im.alt = 'Carte analysée'; pv.appendChild(im); lay.classList.remove('no-prev'); } else lay.classList.add('no-prev');
     $('gpt-redo').innerHTML = '🔄 Nouvel avis' + (window.TMCost ? ' ' + TMCost.indice('avis_chatgpt') : '');
-    $('gpt-redo').style.display = st.sig !== sig() ? '' : 'none';   // point 244 : seulement si la carte a changé
+    $('gpt-redo').style.display = perime() ? '' : 'none';   // point 244 : seulement si la carte a changé
     // Point 166 (habillage 10) : fenêtre rangée sur le côté, la carte reste visible et suit en direct.
     $('gpt-overlay').classList.add('tm-cote');
     $('gpt-overlay').classList.remove('hidden');
@@ -211,5 +213,5 @@
     if (ev.detail.memeJeu && window.TMAvisDernier) TMAvisDernier.garder('gpt', st.carte, { res: st.res, sig: st.sig, when: st.when });
     var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
   });
-  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, schemaAvis: schemaAvis, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
+  window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, avis: function () { return st.res && !autre() ? st.res : null; }, consigne: consigne, schema: SCHEMA, schemaAvis: schemaAvis, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };
 })();

@@ -996,6 +996,7 @@ function followBox(b) {
 }
 E.sync = function () {
   if (E.quiet) return;
+  if (E.suivreSansAimant) { if (magnetOff()) { E.suivreSansAimant(); return; } E.oublierPositions(); }   // points 258 et 259
   ids().forEach(function (id) {
     var b = L(id); if (!b || b.type !== "production" || !b._sid) return;
     if (b._aw !== undefined && !b._inReq && (b.width !== b._aw || b.height !== b._ah)) { b._manual = true; arrangeProd(b); return; }
@@ -1020,6 +1021,7 @@ E.dragHover = function (x, y, idx) {
   E.hover = nh; drawProject();
 };
 function drawHover(ctx) {
+  if (magnetOff()) return;   // point 259 : aimant coupé, rien ne s'accroche : aucune zone de dépôt annoncée
   if (typeof drawInsertion === "function") drawInsertion(ctx);   // audit G2 (js/ergo/insertion.js)
   var pt = E.hover;
   if (!pt && typeof layerToDrag !== "undefined" && layerToDrag && !resizeHandle && canSmart(layerToDrag) && $("cmcanvas").classList.contains("dragging")) {
@@ -1191,6 +1193,7 @@ E.setSm = function (id, key, val) {
   var l = L(id); if (!l) return;
   ensureSm(l);
   if (val === "" || val === null || val === undefined || val === 0) delete l._sm[key]; else l._sm[key] = val;
+  if (key === "aff") delete l._affPlace;   // choisi à la main : « Harmoniser » ne le défait plus (point 243)
   // Tuile marquée X (une de vos tuiles) : l'astérisque « Ordre Hermétique » posée d'office n'a plus lieu d'être (points 78 et 79).
   if (key === "own" && val) astsOf(l).forEach(function (a) { if (a._ast && a._ast.h78 && !a._ast.rule) removeLayer(idOf(a)); });
   if (key === "adj" && typeof syncAdjAst === "function") syncAdjAst(l);   // audit des textes 16 : astérisque de la tuile collée

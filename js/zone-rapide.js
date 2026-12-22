@@ -1,0 +1,227 @@
+// ============================================================
+// Points 240 à 242, 249, 252 et 255 (22 décembre 2026) : ZONE RAPIDE, dans l'espace libre à droite de la carte.
+// Le but : la souris bouge le moins possible et rien ne demande de faire défiler la page.
+//  - Chaque bouton est à la hauteur de l'élément qu'il change : « 10 titres » au titre, les outils de l'illustration à la
+//    hauteur de l'image (« 4 illustrations », Atelier, « Remplir les zones vides », Luminosité, Contraste, Vignettage, Alertes,
+//    Zéro, image d'origine), « 10 textes d'ambiance » en bas.
+//  - Les propositions (les mêmes que dans la colonne Écriture) s'affichent ici, toutes visibles ; un clic = sur la carte.
+//  - Avis de Claude et de ChatGPT : une ligne chacun (« Validé par Claude » ou le changement demandé, avec « Appliquer » et
+//    « Pourquoi ? ») ; un clic sur la ligne ouvre l'avis complet.
+// Rien n'est écrit dans la carte ni dans le RAW par ce fichier : il se sert des outils existants. La zone disparaît quand la
+// place manque (moins de 200 px) : tout reste dans la colonne de droite.
+// ============================================================
+(function () {
+  'use strict';
+  var E = window.TMErgo, LARGEUR_MIN = 200, DEUX_COL = 430, MARGE = 14;
+  var z = null, ouvert = null, pourquoi = {}, choisi = {}, remplit = false, errRempl = '', alerteOn = false, sigs = {};
+  var NOMS = { t: ['titres', 'autres titres'], f: ['textes d’ambiance', 'autres textes d’ambiance'], i: ['illustrations', 'autres illustrations'] };
+  function el(id) { return document.getElementById(id); }
+  function R() { return window.TMAssist && TMAssist.rapide; }
+  function q(s) { return z.querySelector(s); }
+  function titreBouton(k, encore) { return (k === 'i' ? '4 ' : '10 ') + NOMS[k][encore ? 1 : 0]; }
+  function art() { try { return E.artLayer(); } catch (e) { return null; } }
+
+  // ---------- Construction (une fois) ----------
+  function bati() {
+    z = document.createElement('div'); z.id = 'zone-rapide'; z.className = 'cache';
+    function reg(k, nom, min, aide) { return '<label class="zr-reg" title="' + aide + '"><span>' + nom + '</span><input type="range" min="' + min + '" max="100" step="1" value="0" data-reg="' + k + '"><b data-val="' + k + '">0</b></label>'; }
+    z.innerHTML =
+      '<div class="zr-bloc" data-z="titre"><button type="button" class="as-btn" data-zr="t"></button>' +
+        '<div class="zr-idee"><input class="as-in" id="zr-idee" placeholder="Ton idée (facultatif)" title="Elle sert aux titres, aux textes d’ambiance et aux illustrations">' +
+        ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="as-mic" id="zr-mic" title="Dicter ton idée : clic pour parler, reclic pour arrêter">🎤</button>' : '') + '</div></div>' +
+      '<div class="zr-bloc" data-z="avis"><div class="zr-avis" id="zr-avis"></div></div>' +
+      '<div class="zr-bloc" data-z="image"><button type="button" class="as-btn" data-zr="i"></button>' +
+        '<div class="zr-duo"><button type="button" class="as-btn alt" data-zr="atelier" title="Grande fenêtre : retouches précises, styles, historique">Atelier d’images</button></div>' +
+        '<button type="button" class="as-btn alt" data-zr="remplir"></button>' +
+        '<button type="button" class="as-btn alt" data-zr="origine" title="Remet sur la carte l’illustration qu’elle avait avant d’être remplacée">Remettre l’image d’origine</button>' +
+        '<div class="zr-regs">' + reg('l', 'Luminosité', -100, 'Luminosité de l’illustration (0 = image d’origine)') + reg('c', 'Contraste', -100, 'Contraste de l’illustration (0 = image d’origine)') + reg('v', 'Vignettage', 0, 'Bords assombris, centre clair (0 = rien)') +
+        '<div class="zr-duo"><button type="button" class="as-btn alt as-compact" data-zr="alertes" title="Zébrures rouges = blancs cramés, bleues = noirs bouchés. Seulement à l’écran, jamais sur l’image exportée">Alertes</button>' +
+        '<button type="button" class="as-btn alt as-compact" data-zr="zero" title="Luminosité, contraste et vignettage remis à 0">Zéro</button></div><div class="zr-alv" id="zr-alv"></div></div></div>' +
+      '<div class="zr-bloc" data-z="ambiance"><button type="button" class="as-btn" data-zr="f"></button></div>' +
+      '<div class="zr-props cache" id="zr-props"></div>';
+    document.body.appendChild(z);
+    // La zone n'est pas la carte : ni sélection perdue, ni glisser, ni touche de l'éditeur.
+    ['mousedown', 'pointerdown', 'click', 'keydown', 'wheel'].forEach(function (n) { z.addEventListener(n, function (ev) { if (!(n === 'click' && ev.target.closest('.sy-app'))) ev.stopPropagation(); }, n === 'wheel' ? { passive: true } : false); });
+    z.addEventListener('click', clic);
+    z.querySelectorAll('[data-reg]').forEach(function (e) { e.oninput = function () { regler(e.getAttribute('data-reg'), Number(e.value) || 0); }; e.onchange = function () { saveToHistory(); }; });
+    var i = el('zr-idee'); i.oninput = function () { R().idee(i.value); };
+    var m = el('zr-mic'); if (m) m.onclick = function () { TMAssist.dicter(m, function (t) { i.value = (i.value ? i.value + ' ' : '') + t; R().idee(i.value); }); };
+  }
+
+  // ---------- Clics ----------
+  function clic(ev) {
+    // (« Appliquer » d'un avis, classe sy-app : c'est js/avis-synthese.js qui écoute la page entière.)
+    var b = ev.target.closest('[data-zr]'); if (!b || b.disabled) return;
+    var a = b.getAttribute('data-zr'), k = b.getAttribute('data-k');
+    if (a === 't' || a === 'f' || a === 'i') {
+      // Des propositions existent déjà : le premier clic les montre, « 10 autres… » (dans la liste) en demande de nouvelles.
+      ouvert = a; if (!R().liste(a).length && !R().occupe(a)) R().demander(a);
+    } else if (a === 'encore') R().demander(ouvert);
+    else if (a === 'fermer') ouvert = null;
+    else if (a === 'poser') {
+      var i = Number(b.getAttribute('data-i')), x = R().liste(ouvert)[i]; if (!x) return;
+      if (R().poser(ouvert, i)) choisi[ouvert] = x;
+    } else if (a === 'atelier') TMAtelier.open(null);
+    else if (a === 'remplir') remplir();
+    else if (a === 'origine') TMOrigine.remettre();
+    else if (a === 'alertes') { alerteOn = !alerteOn; sigs.al = ''; }
+    else if (a === 'zero') { var l = art(); if (l) { delete l._lum; drawProject(); saveToHistory(); } }
+    else if (a === 'avis') { if (k === 'gpt') TMAvisGPT.lancer(); else TMBalance.startBackground(); }
+    else if (a === 'voir') { if (k === 'gpt') TMAvisGPT.revoir(); else TMBalance.revoir(); }
+    else if (a === 'pourquoi') pourquoi[k] = !pourquoi[k];
+    sigs = {}; maj();
+  }
+  function remplir() {
+    if (remplit) return;
+    remplit = true; errRempl = ''; maj();
+    TMAtelier.remplirCarte().catch(function (e) { return (e && e.message) || String(e); }).then(function (m) { remplit = false; errRempl = m || ''; if (m) E.toast(m); sigs = {}; maj(); });
+  }
+  function regler(k, v) {
+    var l = art(); if (!l) return;
+    var r = l._lum && typeof l._lum === 'object' ? { l: l._lum.l || 0, c: l._lum.c || 0, v: l._lum.v || 0 } : { l: 0, c: 0, v: 0 };
+    r[k] = v; if (r.l || r.c || r.v) { l._lum = { l: r.l, c: r.c }; if (r.v) l._lum.v = r.v; } else delete l._lum;
+    drawProject(); reglages();
+  }
+
+  // ---------- Contenu ----------
+  function ecrire(e, h) { if (e._h !== h) { e.innerHTML = h; e._h = h; } }
+  function boutons() {
+    ['t', 'i', 'f'].forEach(function (k) {
+      var b = q('.zr-bloc > [data-zr="' + k + '"]'), n = R().liste(k).length, occ = R().occupe(k);
+      ecrire(b, occ ? '<span class="as-spin"></span>En cours…' : n ? 'Voir les ' + n + ' ' + NOMS[k][0] : titreBouton(k) + R().cout(k));
+      b.classList.toggle('tm-paye', !n && !occ); b.classList.toggle('on', ouvert === k); b.classList.toggle('tm-sans-cle', !R().cle(k));
+    });
+    var l = art(), im = q('[data-zr="remplir"]'), A = window.TMAssist.img;
+    ecrire(im, remplit ? '<span class="as-spin"></span>Remplissage en cours…' : 'Remplir les zones vides' + A.coutImg(1, false));
+    im.classList.toggle('tm-paye', !remplit); im.disabled = remplit || !l;
+    im.title = errRempl || 'OpenAI prolonge l’illustration là où elle ne couvre pas la fenêtre de la carte (dézoome ou déplace-la d’abord)';
+    q('[data-zr="origine"]').classList.toggle('cache', !(window.TMOrigine && TMOrigine.lire() && !TMOrigine.posee()));
+    var i = el('zr-idee'), v = R().idee(); if (document.activeElement !== i && i.value !== v) i.value = v;
+  }
+  function reglages() {
+    var l = art(), r = (l && l._lum) || {}, s = l && typeof selectedLayerId !== 'undefined' && aLayers[selectedLayerId] === l;
+    z.querySelectorAll('[data-reg]').forEach(function (e) {
+      var k = e.getAttribute('data-reg'), v = r[k] || 0; e.disabled = !l;
+      if (Number(e.value) !== v) e.value = v;
+      z.querySelector('[data-val="' + k + '"]').textContent = (v > 0 && k !== 'v' ? '+' : '') + v;
+    });
+    q('.zr-regs').classList.toggle('vise', !!s);   // point 242 : un clic sur l'illustration montre ses réglages
+    alertes(l);
+  }
+  function pct(v) { return v < 0.5 ? 'moins de 1 %' : Math.round(v) + ' %'; }
+  function alertes(l) {
+    var w = el('canvas-main-wrap'), cv = el('cmcanvas'), c = el('zr-alertes'), f = l && window.TMFinitions ? TMFinitions.fenetre() : null;
+    var s = l && f ? [l.iNum, l.x, l.y, l.width, l.height, JSON.stringify(l._lum || 0), JSON.stringify(f.V), alerteOn, cv.offsetWidth].join() : 'rien'; if (sigs.al === s) return; sigs.al = s;
+    var r = l && f ? TMFinitions.alertes(l) : null, t = el('zr-alv'), m = [], haut = !!r && (r.hi > r.seuil || r.lo > r.seuil);
+    if (r && r.hi >= 0.05) m.push(pct(r.hi) + ' cramé'); if (r && r.lo >= 0.05) m.push(pct(r.lo) + ' bouché');
+    t.textContent = r ? m.join(' · ') || 'Rien de cramé ni de bouché' : l ? '' : 'Pas d’illustration sur la carte'; t.classList.toggle('haut', haut);
+    q('[data-zr="alertes"]').classList.toggle('on', alerteOn);
+    if (!alerteOn || !r) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement('canvas'); c.id = 'zr-alertes'; w.appendChild(c); }
+    var k = cv.offsetWidth / cv.width; c.width = r.mask.width; c.height = r.mask.height; c.getContext('2d').drawImage(r.mask, 0, 0);
+    c.style.left = cv.offsetLeft + r.clip.x * k + 'px'; c.style.top = cv.offsetTop + r.clip.y * k + 'px'; c.style.width = r.clip.w * k + 'px'; c.style.height = r.clip.h * k + 'px';
+  }
+
+  // ---------- Avis (252 et 255) ----------
+  var IA = { claude: 'Claude', gpt: 'ChatGPT' };
+  function etat(k) { return k === 'gpt' ? (window.TMAvisGPT ? TMAvisGPT.etat() : {}) : TMBalance.bgState(); }
+  function resume(k) { var r = k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis(); return r && window.TMSynthese ? TMSynthese.resume(r.synthese) : null; }
+  function prixAvis(k) { return TMCost.indice(k === 'gpt' ? 'avis_chatgpt' : 'equilibrage'); }
+  function verdict(k, txt, cl, titre) { return '<button type="button" class="zr-verdict ' + cl + '" data-zr="voir" data-k="' + k + '" title="' + (titre || 'Ouvrir l’avis complet') + '">' + txt + '</button>'; }
+  function ligneAvis(k) {
+    var e = etat(k), l = e.has ? resume(k) : null, h = '';
+    if (e.busy) h = '<span class="as-spin"></span>Avis de ' + IA[k] + ' en cours…';
+    else {
+      if (e.error) h += '<div class="zr-err">' + esc(e.error) + '</div>';
+      if (e.has && e.stale) h += verdict(k, 'Revoir le dernier avis de ' + IA[k], 'zr-vieux', 'La carte a changé depuis cet avis (coût, icônes, effet, points, badges ou prérequis)');
+      if (!e.has || e.stale) h += '<button type="button" class="as-btn tm-paye" data-zr="avis" data-k="' + k + '">Avis ' + IA[k] + prixAvis(k) + '</button>';
+      else if (!l) h += verdict(k, 'Avis de ' + IA[k], '');
+      else if (!l.length) h += verdict(k, 'Validé par ' + IA[k], 'zr-ok');
+      else {
+        h += verdict(k, IA[k] + ' propose', '');
+        l.forEach(function (c, i) {
+          h += '<div class="zr-chg"><span>' + esc(c.changement.charAt(0).toLocaleUpperCase('fr-FR') + c.changement.slice(1)) + '</span>' +
+            (c.quoi !== 'autre' ? '<button type="button" class="as-btn as-compact sy-app" data-sy-app="' + esc(c.quoi) + '" data-sy-val="' + esc(c.valeur) + '" data-sy-src="' + k + '" title="Modifier la carte tout de suite (Ctrl+Z pour annuler)">Appliquer</button>' : '') +
+            (c.pourquoi ? '<button type="button" class="as-btn alt as-compact" data-zr="pourquoi" data-k="' + k + i + '">Pourquoi ?</button>' : '') + '</div>' +
+            (c.pourquoi && pourquoi[k + i] ? '<div class="zr-pq">' + esc(c.pourquoi) + '</div>' : '');
+        });
+        h += '<div class="zr-reste">Tout le reste est validé.</div>';
+      }
+    }
+    return '<div class="zr-ligne" data-ia="' + k + '">' + h + '</div>';
+  }
+  function avis() {
+    var c = etat('claude'), g = etat('gpt'), bons = [['claude', c], ['gpt', g]].every(function (x) { var l = x[1].has && !x[1].stale && !x[1].busy ? resume(x[0]) : null; return l && !l.length; });
+    ecrire(el('zr-avis'), bons ? '<div class="zr-ligne">' + verdict('claude', 'Validé par Claude et ChatGPT', 'zr-ok', 'Ouvrir l’avis complet de Claude') + verdict('gpt', 'Voir l’avis de ChatGPT', 'zr-vieux') + '</div>' : ligneAvis('claude') + ligneAvis('gpt'));
+    ['claude', 'gpt'].forEach(function (k) { TMProches.lier(q('.zr-ligne[data-ia="' + k + '"]'), ((k === 'gpt' ? TMAvisGPT.avis() : TMBalance.avis()) || {}).synthese); });   // point 254
+  }
+
+  // ---------- Propositions (241) ----------
+  function propositions() {
+    var p = el('zr-props'); p.classList.toggle('cache', !ouvert);
+    ['titre', 'avis', 'image', 'ambiance'].forEach(function (n) { q('[data-z="' + n + '"]').style.visibility = ouvert ? 'hidden' : ''; });
+    if (!ouvert) return;
+    var k = ouvert, l = R().liste(k), occ = R().occupe(k), m = R().message(), h = '';
+    h += '<div class="zr-tete"><b>' + (k === 't' ? 'Titres' : k === 'f' ? 'Textes d’ambiance' : 'Illustrations') + '</b>' +
+      (occ ? '<span class="as-spin"></span>' : '<button type="button" class="as-btn tm-paye" data-zr="encore">' + titreBouton(k, l.length) + R().cout(k) + '</button>') +
+      '<button type="button" class="as-btn alt" data-zr="fermer" title="Fermer la liste (les propositions restent)">✕</button></div>';
+    if (k === 'i') h += '<div class="zr-imgs">' + l.slice(0, 4).map(function (x, i) {
+      return '<button type="button" class="zr-img' + (choisi.i === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '"' + (x.url ? '' : ' disabled') + ' title="' + esc(x.fr || '') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' : '<div class="zr-att">' + (x.err ? esc(x.err) : '<span class="as-spin big"></span>') + '</div>') + '<span class="lg">' + esc(x.fr || R().styleName(x.style)) + '</span></button>';
+    }).join('') + '</div>';
+    else h += '<div class="zr-liste">' + l.map(function (x, i) {
+      return '<button type="button" class="zr-prop' + (k === 'f' ? ' amb' : '') + (choisi[k] === x ? ' on' : '') + '" data-zr="poser" data-i="' + i + '">' + esc(k === 't' ? x.t.toLocaleUpperCase('fr-FR') : x.t) + (k === 't' && !R().titreTient(x.t) ? ' <small>police réduite</small>' : '') + '</button>';
+    }).join('') + '</div>';
+    if (m.m && (occ || m.err || !l.length)) h += '<div class="' + (m.err ? 'zr-err' : 'zr-alv') + '">' + esc(m.m) + '</div>';
+    ecrire(p, h);
+    // Toute la liste visible sans défiler : les lignes se resserrent si la zone est basse.
+    var li = p.querySelector('.zr-liste'); if (li) { li.style.setProperty('--zr-pad', '7px'); for (var d = 6; d >= 1 && li.scrollHeight > li.clientHeight + 1; d--) li.style.setProperty('--zr-pad', d + 'px'); }
+  }
+
+  // ---------- Place ----------
+  function visible() {
+    var ec = el('start-screen');
+    return window.innerWidth > 900 && !!R() && !!aLayers.dragdropdiv0 && Object.keys(aLayers).length > 1 && !(ec && ec.style.display !== 'none') && !document.body.classList.contains('tuto-actif');
+  }
+  function placer() {
+    var cv = el('cmcanvas').getBoundingClientRect(), a = el('canvas-area').getBoundingClientRect(), d = el('layer-panel').getBoundingClientRect();
+    var x0 = cv.right + MARGE, x1 = d.left - 14, y0 = Math.max(4, a.top), y1 = Math.min(window.innerHeight, a.bottom > y0 + 100 ? a.bottom : window.innerHeight) - 6, w = x1 - x0;
+    if (!(cv.width > 20) || w < LARGEUR_MIN || y1 - y0 < 260) return false;
+    w = Math.min(w, 640); z.style.left = Math.round(x0) + 'px'; z.style.top = Math.round(y0) + 'px'; z.style.width = Math.round(w) + 'px'; z.style.height = Math.round(y1 - y0) + 'px';
+    var k = cv.height / el('cmcanvas').height, H = y1 - y0, deux = w >= DEUX_COL, wg = deux ? Math.min(236, Math.round(w * 0.47)) : Math.min(w, 260);
+    function haut(l) { var r = l && rectOf(l); return r ? cv.top - y0 + r.y * k : null; }
+    var ro = roles(), f = null; try { f = TMFinitions.fenetre(); } catch (e) { f = null; }
+    var yt = haut(ro.title && L(ro.title)), yf = haut(ro.flavor && L(ro.flavor)), yi = f ? cv.top - y0 + f.V.y * k : null;
+    if (yt === null) yt = 0; if (yi === null) yi = yt + 80; if (yf === null) yf = H;
+    var col = (deux ? [['titre', yt], ['image', yi], ['ambiance', yf]] : [['titre', yt], ['avis', yt], ['image', yi], ['ambiance', yf]]).map(function (c) { var e = q('[data-z="' + c[0] + '"]'); e.style.left = '0px'; e.style.width = wg + 'px'; return { e: e, y: Math.max(0, c[1]), h: 0 }; });
+    // À la hauteur de l'élément, sans que deux blocs se touchent : poussés vers le bas, puis vers le haut si le bas dépasse.
+    col.forEach(function (c, i) { c.h = c.e.offsetHeight; if (i) c.y = Math.max(c.y, col[i - 1].y + col[i - 1].h + 8); });
+    for (var i = col.length - 1, lim = H; i >= 0; i--) { col[i].y = Math.min(col[i].y, lim - col[i].h); lim = col[i].y - 8; }
+    col.forEach(function (c) { c.e.style.top = Math.max(0, Math.round(c.y)) + 'px'; });
+    if (deux) { var av = q('[data-z="avis"]'); av.style.left = wg + 12 + 'px'; av.style.width = Math.round(w - wg - 12) + 'px'; av.style.top = Math.round(Math.max(0, Math.min(yt, H - av.offsetHeight))) + 'px'; }
+    return true;
+  }
+  function maj() {
+    if (!z) return;
+    var v = visible(); if (v) z.classList.remove('cache');
+    if (v) try { boutons(); avis(); v = placer(); if (v) { reglages(); propositions(); } } catch (e) { console.warn('[TM] zone rapide :', e); v = false; }
+    z.classList.toggle('cache', !v);
+    if (!v && el('zr-alertes')) { el('zr-alertes').remove(); sigs.al = ''; }
+  }
+  var prevu = 0;
+  function bientot() { if (!prevu) prevu = setTimeout(function () { prevu = 0; maj(); }, 60); }
+  var vue = null;
+  function suivre() {
+    if (document.hidden) return;
+    var id = window.TMCartes ? TMCartes.courante() : null; if (id !== vue) { vue = id; ouvert = null; pourquoi = {}; choisi = {}; errRempl = ''; }
+    maj();
+  }
+  function init() {
+    if (!el('canvas-area') || !E) return;
+    bati();
+    ['tm-ecriture', 'tm-balance-state', 'tm-image-origine'].forEach(function (n) { document.addEventListener(n, bientot); });
+    window.addEventListener('resize', bientot);
+    setInterval(suivre, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.TMZone = { maj: maj, ouvrir: function (k) { ouvert = k; maj(); } };
+})();

@@ -25,7 +25,8 @@ const BILAN = { cardFound: true, name: 'x', kind: 'active', cost: 13, tags: [], 
 // Titre 3 = titre officiel (« Comète ») : le site doit l'écarter. Titre 4 = jugé passe-partout par Claude : dernier.
 const TITRES = [['Le Chant des mimes', 'Elles ont appris à chanter comme les autres'], ['Caméléons moléculaires', 'Chaque génome voisin est un costume neuf, et elles adorent se déguiser pour la grande soirée de Mars'], ['Comète', 'y'], ['Technologie avancée', 'x']];
 
-async function poserIA(page) {
+// plus (facultatif) : { dessin, reel, synthese }, ce que l'IA simulée répond de particulier (points 232, 254, 256).
+async function poserIA(page, plus = {}) {
   const journal = [], attente = { image: 0 }; let lot = 0;
   const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#35507f'; x.fillRect(0, 0, 384, 256); x.fillStyle = '#ffd257'; x.fillRect(60, 60, 90, 120); return c.toDataURL('image/png').split(',')[1]; });
   await page.route(/^https:\/\/(api\.anthropic\.com|api\.openai\.com)\//, async route => {
@@ -47,11 +48,12 @@ async function poserIA(page) {
       journal.push('Claude : ' + nom);
       return rend({ content: [{ type: 'text', text: JSON.stringify(o) }], usage: { input_tokens: 100, output_tokens: 50 }, model: c.model, stop_reason: 'end_turn' });
     }
-    const nom = c.response_format.json_schema.name; let o = { name: 'x', synthese: SYNTHESE, engine: '', iconography: {}, clarity: {}, proposals: [] };
+    const nom = c.response_format.json_schema.name; let o = { name: 'x', synthese: plus.synthese || SYNTHESE, engine: '', iconography: {}, clarity: {}, proposals: [] };
     if (nom === 'associations') {
       lot++; const n = lot > 1 ? ' ' + lot : '';
-      o = { origine: { titre: 'Bactéries mimétiques', ambiance: 'z', effet: 'e', noteTitre: 6, noteAmbiance: 4, avis: 'Le titre dit le mimétisme, pas la récolte.' },
-        associations: TITRES.map(t => ({ titre: t[0] === 'Comète' ? t[0] : t[0] + n, titreGarde: false, ambiance: t[1], ambianceGardee: false, synthese: 'Chaque badge joué devient un costume.', image: { idee: 'colonie qui change de peau', description: 'a colony ' + t[0], style: 'Gravure ancienne', styleConsigne: 'old engraving' } })) };
+      o = { origine: { titre: 'Bactéries mimétiques', ambiance: 'z', effet: 'e', noteTitre: 6, noteAmbiance: 4, avis: 'Le titre dit le mimétisme, pas la récolte.', ...(plus.dessin ? { dessin: plus.dessin } : {}) },
+        ...(plus.reel ? { ancrage: { possible: true, explication: '' } } : {}),
+        associations: TITRES.map((t, i) => ({ ...(plus.reel ? { ancree: i === 1, reel: i === 1 ? plus.reel : '' } : {}), titre: t[0] === 'Comète' ? t[0] : t[0] + n, titreGarde: false, ambiance: t[1], ambianceGardee: false, synthese: 'Chaque badge joué devient un costume.', image: { idee: 'colonie qui change de peau', description: 'a colony ' + t[0], style: 'Gravure ancienne', styleConsigne: 'old engraving' } })) };
       const m = c.messages[c.messages.length - 1].content;
       nom && journal.push('ChatGPT : ' + nom + (Array.isArray(m) && m.some(x => x.type === 'image_url') ? ' (avec l’image de la carte entière)' : ''));
     } else journal.push('ChatGPT : ' + nom);
@@ -110,7 +112,7 @@ module.exports = [
     await page.click('[data-o="original"]'); await page.waitForTimeout(700); out.original = await lire(page);
     await page.click('[data-o="suiv"]'); await page.waitForTimeout(900);
     await page.click('[data-o="montrer"]'); await page.waitForTimeout(150); out.originalMasque = await page.evaluate(() => getComputedStyle(document.getElementById('opt-original')).display === 'none');
-    await page.click('[data-o="valider"]'); await page.waitForTimeout(1200);
+    await page.click('#opt-valider'); await page.waitForTimeout(1200);
     const fin = await lire(page); out.validee = { titre: fin.titre, validee: fin.validee, ecran: fin.ecran };
     out.fini = await page.evaluate(() => ({ aVerifier: !!document.querySelector('.lb-verif'), carteOriginaleMasquee: getComputedStyle(document.getElementById('opt-original')).display === 'none' }));
     out.appels = [...new Set(journal)].sort(); return out;
@@ -129,7 +131,7 @@ module.exports = [
     out.avisCoteACote = await page.evaluate(async () => { TMAssist.voirAvis('claude'); await T.pause(200); const v = i => { const e = document.querySelector(i + ' .modal') || document.querySelector(i); return e.getBoundingClientRect(); }, a = v('#eq-overlay'), g = v('#gpt-overlay'); document.getElementById('gpt-close').click(); document.getElementById('eq-close').click(); return a.width > 100 && g.width > 100 && a.right <= g.left + 1; });
     await page.waitForTimeout(1300); await page.reload(); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(1800);
     const f5 = await lire(page); out.apresF5 = { propositions: f5.propositions, titre: f5.titre, avisPerimes: f5.avisPerimes };
-    await page.evaluate(() => TMOptim.vue(true)); await page.click('[data-o="valider"]'); await page.waitForTimeout(1800);
+    await page.evaluate(() => TMOptim.vue(true)); await page.click('#opt-valider'); await page.waitForTimeout(1800);
     out.cocheOuvreLaSuivante = (await lire(page)).titre; return out;
   } },
   // Sans clé OpenAI : la place est optimisée, le message dit quoi faire ; Prélude (carte horizontale) accepté.
@@ -155,3 +157,4 @@ module.exports = [
     return out;
   } }
 ];
+module.exports.outils = { FICHES, SYNTHESE, CARTE_TEST, ic, sy, fiche, titre, texte, poserIA, serie, lire, pretes };

@@ -304,13 +304,13 @@ function wireAjouts() {
 // Point 11 (13 décembre) : en bas de l'onglet, les cartes officielles (boîtes officielles seulement) qui ressemblent le
 // plus à la carte en cours : nom, prix, extension, et un lien qui ouvre la carte. Calcul local, sans frais.
 function simsHtml(r) {
-  var list = []; try { list = TB().similar(r, 5, TB().texteEffet()) || []; } catch (e) { list = []; }
+  // Points 253 et 254 : 8 cartes, plus toutes celles que les avis de Claude et de ChatGPT nomment.
+  var list = []; try { list = TMProches.liste(r); } catch (e) { console.warn('[TM]', e); }
   var h = '<div class="as-sec">Cartes officielles proches</div>';
   if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
   h += '<div class="as-sims">' + list.map(function (o) {
-    var cc = o.c, url = 'https://ssimeonoff.github.io/cards-list' + (cc.u ? '#' + encodeURIComponent(cc.u) : '');
-    var price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
-    return '<div class="as-sim"><a href="' + url + '" target="_blank" rel="noopener" title="Ouvrir la carte (nouvel onglet)">' + esc(cc.f || cc.n) + '</a> <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + '</span></div>';
+    var cc = o.c, price = cc.k === 'R' ? 'Prélude' : cc.c == null ? '?' : cc.k === 'C' ? cc.c + ' M€ de départ' : cc.c + ' M€';
+    return '<div class="as-sim">' + TMProches.lien(cc) + ' <b>' + esc(price) + '</b> <span class="as-muted">' + esc(cc.m) + (o.par.length ? ' · citée par ' + o.par.join(' et ') : '') + '</span></div>';
   }).join('') + '</div>';
   return h + '<div class="as-muted">Cartes des boîtes officielles (base, Vénus, Colonies, Prélude 1 et 2, Turmoil, Promo). Données du projet libre terraforming-mars (GPL-3.0).</div>';
 }
@@ -622,6 +622,7 @@ function hintHtml(k) {
 }
 function fitLabel(t) { try { return window.TMImport.titleFitLabel(t); } catch (e) { return ''; } }
 function renderWriting() {
+  try { document.dispatchEvent(new CustomEvent('tm-ecriture')); } catch (e) { console.warn('[TM]', e); }   // zone rapide (js/zone-rapide.js)
   var box = $('as-wri'); if (!box) return;
   propsSuivre();   // point 164
   var ct = E.cardTexts(), si = situation(ct), sh = S();
@@ -766,7 +767,8 @@ function dictate(k, btn, opts) {
   start();
 }
 function renderWritingKeep() { var m = $('as-wst') ? $('as-wst').innerHTML : ''; var cls = $('as-wst') ? $('as-wst').className : ''; renderWriting(); if ($('as-wst')) { $('as-wst').innerHTML = m; $('as-wst').className = cls; } }
-function wst(m, err) { if (dic.say) { dic.say(m, err); return; } var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
+var _wst = { m: '', err: false };   // dernier message (repris par la zone rapide)
+function wst(m, err) { _wst = { m: m || '', err: !!err }; if (!dic.say) try { document.dispatchEvent(new CustomEvent('tm-ecriture')); } catch (e0) { console.warn('[TM]', e0); } if (dic.say) { dic.say(m, err); return; } var e = $('as-wst'); if (e) { e.textContent = m; e.className = 'as-status' + (err ? ' err' : ''); } }
 
 // ---------- Appels à Claude ----------
 // Session 5, point 174 : lexique des ressources (« Fighter » = chasseur SPATIAL, pas un chasseur qui chasse).
@@ -1880,17 +1882,9 @@ function useImage(it, opts) {
   im.onload = function () {
     var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     c.getContext('2d').drawImage(im, 0, 0);
-    // L'illustration générée précédente est remplacée (pas empilée). Une proposition remplace N'IMPORTE quelle illustration
-    // (E4 : aussi celle de la carte d'origine, une image déposée…) : plus besoin de retirer l'ancienne avec la croix du calque.
-    if (opts && opts.proposition) for (var g = 0; g < 12; g++) {
-      var vieux = E.artLayer(), vid = vieux && Object.keys(aLayers).filter(function (k) { return aLayers[k] === vieux; })[0];
-      if (!vid) break;
-      E.removeLayer(vid);
-    }
-    Object.keys(window.aLayers || {}).forEach(function (id) {
-      var l = aLayers[id]; if (!l) return;
-      if ((l.type === 'userFile' && l.filename === 'illustration générée') || (remplace && l === remplace && !l._isReference && !l._hzLogo)) E.removeLayer(id);
-    });
+    // L'illustration précédente, quelle qu'elle soit (générée, déposée, celle de la carte d'origine), est remplacée, jamais empilée (E4, 248).
+    E.retirerIllustrations();
+    if (remplace && !remplace._isReference && !remplace._hzLogo) Object.keys(aLayers).forEach(function (id) { if (aLayers[id] === remplace) E.removeLayer(id); });
     var tpl = E.templateName();
     // Point 111 : l'image remplit toute la zone blanche. Point 129 : l'image reste ENTIÈRE (le cadre cache ce qui dépasse).
     var ok = window.TMImport && window.TMImport.placeArt(c, tpl, 'illustration générée', 'entiere');
@@ -2112,7 +2106,25 @@ function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
   catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
 }
-window.TMAssist = { voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
+// Points 240 et 241 (22 décembre) : la zone à droite de la carte (js/zone-rapide.js) se sert des mêmes propositions que la colonne Écriture.
+// k = 't' (titres), 'f' (textes d'ambiance) ou 'i' (illustrations).
+var RAPIDE = {
+  liste: function (k) { propsSuivre(); return k === 't' ? W.titles : k === 'f' ? W.flavors : IMG.items; },
+  occupe: function (k) { return !!(k === 'i' ? IMG.busy : busy[k] || busy[k + '1']); },
+  demander: function (k) { return k === 'i' ? images(true, 4) : generate(k); },
+  poser: function (k, i) {
+    if (k === 'i') { useImage(IMG.items[i], { proposition: true }); return true; }
+    var t = (k === 't' ? W.titles : W.flavors)[i]; if (!t) return false;
+    if (k === 't' && corpName(t.t)) return true;
+    return k === 't' ? E.applyTitle(t.t) : E.applyFlavor(t.t);
+  },
+  cout: function (k) { return k === 'i' ? coutImg(4, true) : cout(k === 't' ? 'titres' : 'ambiance'); },
+  cle: function (k) { return !!lsGet(k === 'i' ? LS_OAI : S().lsKey); },
+  message: function () { return _wst; },
+  styleName: styleName, lignes: flavorLines, titreTient: function (t) { return /native/.test(fitLabel(t)); },
+  idee: function (v) { if (v === undefined) return ideeAuteur(); W.hint = { t: v, f: '', i: '' }; saveW(); return v; }
+};
+window.TMAssist = { rapide: RAPIDE, voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
   // Point 164 : idées de l'Atelier d'images (💡) gardées avec la carte.
   ideesAtelier: function (l) { if (l === undefined) { propsSuivre(); return W.idAtl || null; } propsSuivre(); W.idAtl = l && l.length ? l : null; propsGarder(); return W.idAtl; }, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();

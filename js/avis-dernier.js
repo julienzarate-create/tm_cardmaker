@@ -69,7 +69,7 @@
   // bien le même état de la carte (sig).
   function completer(ia, champ, valeur, sig) {
     var id = carteId(); if (!id) return;
-    var o = tout(), e = o[id]; if (!e || !valide(e[ia]) || (sig && e[ia].sig !== sig)) return;
+    var o = tout(), e = o[id]; if (!e || !valide(e[ia]) || (sig && [].concat(sig).indexOf(e[ia].sig) < 0)) return;
     e[ia].res[champ] = valeur; e.t = Date.now(); o[id] = e; ecrire(o);
   }
   function lire(ia) { var e = pourCarte(carteId()); return e && valide(e[ia]) ? propre(e[ia]) : null; }

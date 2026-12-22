@@ -1,0 +1,40 @@
+{
+ "erreursJs": [],
+ "resultat": {
+  "bleue": {
+   "anomalies": [],
+   "immobiles": [
+    "souris : texte cost",
+    "souris : line",
+    "fleches : line"
+   ],
+   "suiveurs": {}
+  },
+  "verte": {
+   "anomalies": [],
+   "immobiles": [
+    "souris : texte cost",
+    "souris : line",
+    "fleches : line"
+   ],
+   "plusUnePlante": {
+    "autresCalquesDeplaces": [],
+    "boiteCentree": true,
+    "quantite": 2
+   },
+   "suiveurs": {
+    "production": [
+     "resources/heat",
+     "resources/plant"
+    ],
+    "requisites/min_medium": [
+     "globalparameters/oxygen",
+     "texte req"
+    ],
+    "tiles/city": [
+     "misc/asterisc"
+    ]
+   }
+  }
+ }
+}

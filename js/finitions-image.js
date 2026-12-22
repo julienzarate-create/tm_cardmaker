@@ -4,7 +4,8 @@
 //    ce sujet soit au milieu de la partie visible de la fenêtre d'illustration. Quand la hauteur de l'image change (poignées,
 //    « Optimiser la place », Harmoniser), le sujet est recentré tout seul, sans nouvel appel à Claude.
 //  - Luminosité : montée jusqu'à la valeur juste avant les alertes « blancs cramés » (même calcul que l'Atelier d'images).
-// Champs facultatifs du calque d'illustration : _sujet = [x0, y0, x1, y1] (place du sujet, de 0 à 1, dans l'image entière) et
+// Champs facultatifs du calque d'illustration : _sujet = [x0, y0, x1, y1] (place du sujet, de 0 à 1, dans l'image entière), suivi
+// ou non du point que l'œil regarde en premier [.., fx, fy] (visage, détail qui dit l'effet ; point 226), et
 // _sujetPos = [x, y, largeur, hauteur] posés par le dernier centrage : si tu déplaces l'image à la main, elle n'est plus
 // touchée. Ancien fichier = pas de champ = rien ne change.
 // ============================================================
@@ -20,20 +21,27 @@
     return { W: { x: a[0] - 3, y: a[1] - 3, w: a[2] - a[0] + 6, h: a[3] - a[1] + 6 }, V: { x: a[0], y: a[1] + h, w: a[2] - a[0], h: Math.max(40, a[3] - a[1] - h - b) } };
   }
   // Rectangle de l'image (coordonnées de la carte) qui met le sujet au centre ; l'image couvre toujours toute la fenêtre.
-  var ZOOM_MAX = 1.6, PART = 0.8;
+  // Point 226 : le sujet passe vraiment au milieu, en hauteur surtout. L'image grandit autant qu'il le faut (1,8 fois au plus) tant
+  // que le sujet entier reste visible ; un sujet plus haut que la fenêtre est calé sur le point que l'œil regarde en premier.
+  var ZOOM_MAX = 1.6, ZOOM_CENTRE = 1.8, PART = 0.8, PART_MAX = 0.94;
   function rectCentre(iw, ih, s, F) {
     var W = F.W, V = F.V, sx = s[0] * iw, sy = s[1] * ih, sw = Math.max(1, (s[2] - s[0]) * iw), sh = Math.max(1, (s[3] - s[1]) * ih);
     var cx = sx + sw / 2, cy = sy + sh / 2, vx = V.x + V.w / 2, vy = V.y + V.h / 2;
     var k0 = Math.max(W.w / iw, W.h / ih), kSujet = Math.min(PART * V.w / sw, PART * V.h / sh);
     var k = Math.max(k0, Math.min(k0 * ZOOM_MAX, kSujet));
+    if (s.length === 6) {
+      var fx = s[4] * iw, fy = s[5] * ih, mx = sw / 2 - PART_MAX * V.w / k / 2, my = sh / 2 - PART_MAX * V.h / k / 2;
+      if (mx > 0) cx = Math.max(cx - mx, Math.min(cx + mx, fx));
+      if (my > 0) cy = Math.max(cy - my, Math.min(cy + my, fy));
+    }
     // Sujet décalé dans l'image : un peu de zoom en plus si c'est ce qui permet de le mettre vraiment au milieu.
     var kC = Math.max((vx - W.x) / Math.max(1, cx), (W.x + W.w - vx) / Math.max(1, iw - cx), (vy - W.y) / Math.max(1, cy), (W.y + W.h - vy) / Math.max(1, ih - cy));
-    if (kC > k) k = Math.max(k, Math.min(kC, k0 * 1.3, Math.max(k, kSujet * 1.1)));
+    if (kC > k) k = Math.max(k, Math.min(kC, k0 * ZOOM_CENTRE, Math.max(k, kSujet * PART_MAX / PART)));
     var w = iw * k, h = ih * k, x = vx - cx * k, y = vy - cy * k;
     x = Math.min(W.x, Math.max(W.x + W.w - w, x)); y = Math.min(W.y, Math.max(W.y + W.h - h, y));
     return { x: Math.floor(x), y: Math.floor(y), w: Math.ceil(w) + 1, h: Math.ceil(h) + 1 };
   }
-  function valide(s) { return Array.isArray(s) && s.length === 4 && s.every(num) && s[2] - s[0] > 0.02 && s[3] - s[1] > 0.02; }
+  function valide(s) { return Array.isArray(s) && (s.length === 4 || s.length === 6) && s.every(num) && s[2] - s[0] > 0.02 && s[3] - s[1] > 0.02; }
   function bouge(l) { var p = l._sujetPos; return !(Array.isArray(p) && Math.abs(p[0] - l.x) < 1.5 && Math.abs(p[1] - l.y) < 1.5 && Math.abs(p[2] - l.width) < 1.5 && Math.abs(p[3] - l.height) < 1.5); }
   // force : même si l'image a été déplacée à la main (nouvelle image posée). Rend true si l'image est centrée.
   function cadrer(l, force) {
@@ -48,8 +56,8 @@
 
   // ---------- Claude repère le sujet ----------
   var CONSIGNE = 'Tu regardes une illustration de carte de jeu de société. Donne le rectangle qui contient le SUJET PRINCIPAL ENTIER (ce que l’œil regarde en premier : personnage, animal, objet, bâtiment, vaisseau, planète…), avec ce qu’il tient ou touche s’il fait partie de l’action. ' +
-    'Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.';
-  var SCHEMA = { type: 'object', additionalProperties: false, required: ['sujet', 'x0', 'y0', 'x1', 'y1'], properties: { sujet: { type: 'string' }, x0: { type: 'number' }, y0: { type: 'number' }, x1: { type: 'number' }, y1: { type: 'number' } } };
+    'Le décor (ciel, sol, paysage, foule au loin, lueurs) n’en fait pas partie. S’il y a un petit groupe qui forme le sujet, prends le groupe entier. Donne aussi le POINT D’INTÉRÊT (fx, fy) : ce que l’œil regarde en premier DANS ce sujet (le visage ou les yeux d’un être vivant, la partie qui agit d’une machine), sinon le centre du sujet. Un rectangle juste au plus serré : ni vide au-dessus, ni ombre, ni reflet, ni traînée. Coordonnées de 0 à 1000 : x de gauche à droite, y de haut en bas.';
+  var SCHEMA = { type: 'object', additionalProperties: false, required: ['sujet', 'x0', 'y0', 'x1', 'y1', 'fx', 'fy'], properties: { sujet: { type: 'string' }, x0: { type: 'number' }, y0: { type: 'number' }, x1: { type: 'number' }, y1: { type: 'number' }, fx: { type: 'number' }, fy: { type: 'number' } } };
   function sh() { return window.TMImport && TMImport.shared; }
   function cleClaude() { var s = sh(); return s ? lsGet(s.lsKey) : null; }
   function chargerImage(src) {
@@ -74,20 +82,33 @@
       var c = s.usageCost(model, r.data.usage); s.addStats(c); if (window.TMCost) TMCost.noter('cadrage', c);
       var j = s.extractJson((r.data.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join(''));
       var b = [j.x0, j.y0, j.x1, j.y1].map(function (v) { return Math.max(0, Math.min(1, Number(v) / 1000)); });
-      return valide(b) ? b : null;
+      if (!valide(b)) return null;
+      var f = [Number(j.fx) / 1000, Number(j.fy) / 1000];
+      return f.every(num) && f[0] >= b[0] && f[0] <= b[2] && f[1] >= b[1] && f[1] <= b[3] ? b.concat(f) : b;
     }).catch(function (e) { if (e && e.name === 'AbortError') throw e; console.warn('[TM] centrage du sujet :', e); return null; });
   }
 
   // ---------- Luminosité ----------
   // Monte la luminosité pas à pas tant que la part de blancs cramés reste au seuil des alertes de l'Atelier ou en dessous.
   var LUM_MAX = 40;
+  // Partie de l'image posée sur la carte (une image recadrée à l'import n'en montre qu'un morceau).
+  var _coupe = { l: null, k: '', c: null };
+  function source(l) {
+    var src = l && userImageList[l.iNum]; if (!src || !(l.sx || l.sy)) return src || null;
+    var k = [l.iNum, l.sx, l.sy, l.swidth, l.sheight].join(); if (_coupe.l === src && _coupe.k === k) return _coupe.c;
+    var c = document.createElement('canvas'); c.width = l.swidth; c.height = l.sheight;
+    c.getContext('2d').drawImage(src, l.sx, l.sy, l.swidth, l.sheight, 0, 0, l.swidth, l.sheight);
+    _coupe = { l: src, k: k, c: c }; return c;
+  }
+  // Point 249 : blancs cramés et noirs bouchés de l'illustration telle qu'elle est réglée : { hi, lo, mask, clip } ou null.
+  function alertes(l) {
+    var F = fenetre(), A = window.TMAtelier, src = source(l); if (!F || !src || !A || !A.alertes) return null;
+    var r = A.alertes(src, { x: l.x, y: l.y, w: l.width, h: l.height }, F.V, { direct: true, lum: l._lum || {} });
+    if (r) { r.clip = F.V; r.seuil = A.alerteSeuil; } return r;
+  }
   function luminosite(l) {
-    var F = fenetre(), A = window.TMAtelier, src = l && userImageList[l.iNum];
+    var F = fenetre(), A = window.TMAtelier, src = source(l);
     if (!F || !src || !A || !A.alertes) return null;
-    if (l.sx || l.sy) {   // image recadrée à l'import : seule la partie posée sur la carte compte
-      var c = document.createElement('canvas'); c.width = l.swidth; c.height = l.sheight;
-      c.getContext('2d').drawImage(src, l.sx, l.sy, l.swidth, l.sheight, 0, 0, l.swidth, l.sheight); src = c;
-    }
     var ici = l._lum && typeof l._lum === 'object' ? l._lum : {}, clip = F.V, R = { x: l.x, y: l.y, w: l.width, h: l.height };
     function haut(v) { var r = A.alertes(src, R, clip, { direct: true, lum: { l: v, c: ici.c || 0, v: ici.v || 0 } }); return r ? r.hi : null; }
     var seuil = A.alerteSeuil, h0 = haut(0), bon = 0;
@@ -97,5 +118,5 @@
     if (n.l || n.c || n.v) l._lum = n; else delete l._lum;
     return bon;
   }
-  window.TMFinitions = { localiser: localiser, cadrer: cadrer, luminosite: luminosite, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };
+  window.TMFinitions = { localiser: localiser, cadrer: cadrer, luminosite: luminosite, alertes: alertes, fenetre: fenetre, rectCentre: rectCentre, reduite: reduite, chargerImage: chargerImage };
 })();

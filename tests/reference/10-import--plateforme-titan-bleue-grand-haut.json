@@ -9,6 +9,14 @@
       "_bodyF": 1,
       "_ergoVP": true,
       "_hmode": 1,
+      "_imgH": {
+       "b": 41,
+       "t": 140,
+       "tpl": "blue_normal"
+      },
+      "_place": 1,
+      "_placeAmb": 1,
+      "_placeN": 4,
       "_t28": 1,
       "color": "#ffffff",
       "height": 1126,
@@ -21,18 +29,18 @@
     },
     {
      "calque": {
-      "element": "templates/blue_big_top",
+      "element": "templates/blue_normal",
       "height": 1126,
       "locked": true,
-      "name": "Cadre : Bleue Grand haut",
+      "name": "Cadre : Carte Bleue",
       "params": "allimages",
       "type": "block",
       "width": 826,
       "x": 0,
       "y": 0
      },
-     "id": "dragdropdiv22",
-     "nom": "Cadre : Bleue Grand haut"
+     "id": "dragdropdiv23",
+     "nom": "Cadre : Carte Bleue"
     },
     {
      "calque": {
@@ -92,7 +100,7 @@
       "weight": "normal",
       "width": 665,
       "x": 413,
-      "y": 221
+      "y": 224
      },
      "id": "dragdropdiv4",
      "nom": "Titre"
@@ -114,49 +122,52 @@
       "weight": "normal",
       "width": 150,
       "x": 413,
-      "y": 849
+      "y": 839
      },
      "id": "dragdropdiv5",
      "nom": "Fan made"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_align": "left",
+      "_alignPlace": true,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
       "_flow": {
-       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|27|0|Pagella|normal|normal|360|0",
+       "key": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.|28|4|Pagella|normal|normal|524|0",
        "lines": [
         {
-         "by": 894,
-         "cx": 408,
+         "by": 891,
+         "cx": 359,
          "t": "Ajoutez 2 flotteurs sur"
         },
         {
-         "by": 921,
-         "cx": 408,
+         "by": 923,
+         "cx": 359,
          "t": "N’IMPORTE QUELLE"
         },
         {
-         "by": 948,
-         "cx": 408,
+         "by": 955,
+         "cx": 344,
          "t": "CARTE JOVIENNE."
         }
        ],
-       "x0": 411,
-       "y0": 894
+       "x0": 222,
+       "y0": 891
       },
       "_frame": {
-       "dy": 0.25,
-       "h": 83,
-       "ty": -20
+       "dy": -3,
+       "h": 97.15999999999997,
+       "ty": -24
       },
       "_overflow": false,
       "color": "#000000",
       "data": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
       "font": "Pagella",
-      "height": 27,
-      "justify": "center",
-      "lineSpace": 0,
+      "height": 28,
+      "justify": "left",
+      "lineSpace": 4,
       "locked": false,
       "name": "Description",
       "params": "allimages color alltext allpreset",
@@ -164,9 +175,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 360,
-      "x": 411,
-      "y": 894
+      "width": 524,
+      "x": 222,
+      "y": 891
      },
      "id": "dragdropdiv6",
      "nom": "Description"
@@ -174,25 +185,55 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "_man": true,
       "_rowF": 1,
       "_uid": "umxj3ei32931ez",
       "element": "misc/arrow",
-      "height": 35,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 74,
-      "x": 391,
-      "y": 266
+      "width": 98,
+      "x": 398,
+      "y": 256
      },
      "id": "dragdropdiv7",
      "nom": "Action"
     },
     {
      "calque": {
-      "_evit": -12,
+      "_evit": 4,
       "_evitBord": -4,
+      "_evitPlace": -12,
+      "_flow": {
+       "key": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)|28|4|Pagella|normal|normal|640|0",
+       "lines": [
+        {
+         "by": 460,
+         "cx": 413,
+         "t": "(Action : Ajoutez 1 flotteur sur N’IMPORTE"
+        },
+        {
+         "by": 492,
+         "cx": 413,
+         "t": "QUELLE CARTE JOVIENNE ou dépensez 1 flotteur"
+        },
+        {
+         "by": 524,
+         "cx": 413,
+         "t": "d’ici pour commercer gratuitement.)"
+        }
+       ],
+       "x0": 413,
+       "y0": 460
+      },
+      "_frame": {
+       "dy": -3,
+       "h": 97.15999999999997,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "(Action : Ajoutez 1 flotteur sur N’IMPORTE QUELLE CARTE JOVIENNE ou dépensez 1 flotteur d’ici pour commercer gratuitement.)",
       "font": "Pagella",
@@ -206,9 +247,9 @@
       "style": "normal",
       "type": "text",
       "weight": "normal",
-      "width": 664,
+      "width": 640,
       "x": 413,
-      "y": 431
+      "y": 460
      },
      "id": "dragdropdiv8",
      "nom": "Texte d’effet"
@@ -225,7 +266,7 @@
       "params": "allangle alllen allpreset color",
       "type": "line",
       "width": 2,
-      "x": 160,
+      "x": 156,
       "y": 1012
      },
      "id": "dragdropdiv9",
@@ -233,6 +274,11 @@
     },
     {
      "calque": {
+      "_frame": {
+       "h": 35,
+       "ty": -24
+      },
+      "_overflow": false,
       "color": "#000000",
       "data": "La porte du système jovien",
       "font": "Pagella",
@@ -246,8 +292,8 @@
       "style": "italic",
       "type": "text",
       "weight": "bold",
-      "width": 487,
-      "x": 326,
+      "width": 484,
+      "x": 322,
       "y": 1037
      },
      "id": "dragdropdiv10",
@@ -256,17 +302,18 @@
     {
      "calque": {
       "_appliedPreset": "Arrow",
+      "_man": true,
       "_rowF": 1,
       "_uid": "umxj3ei3g367k8",
       "element": "misc/arrow",
-      "height": 35,
+      "height": 47,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 74,
-      "x": 391,
-      "y": 346
+      "width": 98,
+      "x": 398,
+      "y": 358
      },
      "id": "dragdropdiv11",
      "nom": "Action"
@@ -277,17 +324,18 @@
       "_ar": 1.608433734939759,
       "_auto": false,
       "_lead": true,
+      "_man": true,
       "_rowA": "umxj3ei3g367k8",
       "_top": true,
       "element": "misc/or",
-      "height": 30,
+      "height": 39,
       "locked": false,
       "name": "",
       "params": "allimages allpreset",
       "type": "block",
-      "width": 48,
-      "x": 260,
-      "y": 349
+      "width": 63,
+      "x": 195,
+      "y": 362
      },
      "id": "dragdropdiv12",
      "nom": "OU"
@@ -317,6 +365,7 @@
       "_ar": 1,
       "_auto": false,
       "_hidePresetMenu": true,
+      "_man": true,
       "_resSrc": "floater",
       "_rowA": "umxj3ei32931ez",
       "_sm": {
@@ -332,15 +381,15 @@
        "s": "R"
       },
       "element": "resources/floater",
-      "height": 59,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 71,
-      "x": 478,
-      "y": 254
+      "width": 94,
+      "x": 513,
+      "y": 240
      },
      "id": "dragdropdiv14",
      "nom": "Flotteur"
@@ -351,6 +400,7 @@
       "_ar": 1,
       "_auto": false,
       "_hidePresetMenu": true,
+      "_man": true,
       "_resSrc": "floater",
       "_rowA": "umxj3ei3g367k8",
       "_sm": {
@@ -365,15 +415,15 @@
        "s": "L"
       },
       "element": "resources/floater",
-      "height": 59,
+      "height": 78,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 59,
-      "x": 319,
-      "y": 334
+      "width": 78,
+      "x": 303,
+      "y": 342
      },
      "id": "dragdropdiv15",
      "nom": "Flotteur"
@@ -386,6 +436,7 @@
       "_bodyHeight": 120,
       "_bodyWidth": 142,
       "_hidePresetMenu": true,
+      "_man": true,
       "_rowA": "umxj3ei3g367k8",
       "_sm": {
        "g": "",
@@ -400,15 +451,15 @@
        "s": "R"
       },
       "element": "tiles/trade",
-      "height": 77,
+      "height": 102,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages tiles_colony_otherbg allpreset",
       "type": "block",
-      "width": 89,
-      "x": 478,
-      "y": 325
+      "width": 118,
+      "x": 513,
+      "y": 330
      },
      "id": "dragdropdiv16",
      "nom": "Commerce"
@@ -434,9 +485,9 @@
      "calque": {
       "_appliedPreset": null,
       "_ar": 1,
-      "_auto": true,
-      "_ax": 82,
-      "_ay": 874,
+      "_auto": false,
+      "_ax": 108,
+      "_ay": 834,
       "_defH": 78,
       "_defW": 78,
       "_hidePresetMenu": true,
@@ -447,19 +498,22 @@
        "n": 2,
        "o": 1797000000049004,
        "row": "pos",
-       "sub": "jovian"
+       "sub": "jovian",
+       "vert": true,
+       "vk": 2.15
       },
       "_sw": 192,
+      "_vertPlace": true,
       "element": "resources/floater",
-      "height": 78,
+      "height": 168,
       "name": "",
       "obg": false,
       "obgSize": 6,
       "params": "allimages res_otherbg allpreset",
       "type": "block",
-      "width": 192,
-      "x": 82,
-      "y": 874
+      "width": 94,
+      "x": 108,
+      "y": 834
      },
      "id": "dragdropdiv19",
      "nom": "Flotteur"
@@ -605,6 +659,10 @@
       "engine": {
        "confident": true,
        "gain": 3.5,
+       "gains": [
+        "floater",
+        "free_trade"
+       ],
        "keys": [
         "free_trade"
        ],
@@ -643,7 +701,7 @@
     "erreur": null,
     "zeros": []
    },
-   "modele": "blue_big_top",
+   "modele": "blue_normal",
    "textes": {
     "cost": "18",
     "description": "Ajoutez 2 flotteurs sur N’IMPORTE QUELLE CARTE JOVIENNE.",
@@ -656,7 +714,7 @@
     "tags": [
      "Jovien"
     ],
-    "template": "blue_big_top",
+    "template": "blue_normal",
     "title": "QUAI FLOTTANT DE TITAN",
     "titleId": "dragdropdiv4"
    }

@@ -16,7 +16,7 @@ E.dropping = false;   // vrai pendant un glisser-déposer depuis la barre latér
 E._explicit = 0;
 function magnetOff() { var b = aLayers.dragdropdiv0; return !!(b && b._magOff) && !E._explicit; }
 E.magnetOff = function () { return magnetOff(); };
-function explicitly(fn) { return function () { E._explicit++; try { return fn.apply(this, arguments); } finally { E._explicit--; } }; }
+function explicitly(fn) { return function () { E._explicit++; try { return fn.apply(this, arguments); } finally { E._explicit--; if (E.oublierPositions) E.oublierPositions(); } }; }
 
 // ---------- Géométrie des modèles (coordonnées de la carte) ----------
 // Haut de la zone grise sous le bandeau FAN MADE (mesuré sur les images des modèles).

@@ -531,6 +531,7 @@ function topRows() {
   var rows = anchors.map(function (a) { return { a: a, kind: src(a) === "arrow" ? "action" : src(a) === "equals" ? "equals" : "effect", left: [], right: [] }; });
   ids().forEach(function (id) {
     var l = L(id); if (!l || (l.type !== "production" && !canSmart(l) && !isOrL(l) && !isBarG(l) && !isSteal(l) && !isMiscAct(l) && !isDiversRow(l)) || (l._sm && l._sm.g) || l._inReq) return;
+    if (E._corps && E._corps[id]) return;   // « Optimiser la place » en cours : icône du bas, même si la zone provisoire du haut la touche
     if (l._inVP || (isBarG(l) && boxOf(l))) return;
     var r = rectOf(l), cy = r.y + r.h / 2, cx = r.x + r.w / 2, best = null;
     // Déposée dans une case d'action / d'effet (session 3, point 88) : elle y est, quelle que soit sa position.
