@@ -10,6 +10,8 @@ en pièce M€, mode actif violet, action qui efface en rouge, sélection dorée
 Barlow (`fonts/Barlow-*.woff2`, licence SIL OFL). Il ne change ni les cartes, ni leur export, ni les RAW ; la carte garde
 exactement sa place à l'écran (bord de 2 px conservé autour du canevas, sinon les glisser-déposer des tests se décalent).
 
+**Flux de création de séries** (22 décembre 2026) : `css/flux-series.css` (bandeau, écran avant / après, colonnes repliées, mémoire).
+
 **Ergonomie** (habillage 9, points 132 à 156, 20 décembre 2026) : `css/ergonomie.css`, chargé après `css/accueil.css` :
 en-tête de la colonne de gauche (logo = Accueil, ↩ ↪), sélecteur unique collé en haut « Un clic place dans : » (Zone badge /
 Dans le texte / Prérequis / Points de victoire, `tagMode` "vp" en plus), boutons Écrire / Hauteur / Aimant à gauche de la carte
@@ -80,6 +82,7 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `ergo/pv-libre.js` | icône PV libre (habillage 7, points 120-121) : un élément PV GLISSÉ sur la carte = nouveau PV libre (clé `VPs/blank` + champ facultatif `_pvLibre = { v, per, icone }`), non verrouillé, sans consigne de ligne ; le PV natif n'est pas touché. Petite barre : valeur, −, « / », icône dedans, fond rouge |
 | `ergo/illustration.js` | illustration de la carte : pastille de qualité d’impression (dpi) dans la zone du dessin, image glissée depuis l’ordinateur ou collée (Ctrl+V) qui devient l’illustration |
 | `ergo/hauteur-image.js` | ↕ hauteur de l’illustration réglable (point 284) : bouton « Régler la hauteur de l’image », poignées (éléments de la page, jamais exportées), modèle redessiné en tranches (bandes sans motif étirées), géométrie `ART` / `BODY_TOP` / `BLUE_TOP` recalculée à chaque dessin |
+| `ergo/optimiser-place.js` | bouton « Optimiser la place » à côté d'Harmoniser (22 décembre 2026) : textes et icônes toujours en taille native, badges et effet remontés, bas de carte tassé sur les bords et les lignes, image la plus haute possible ; plusieurs dispositions essayées, la meilleure gardée, une seule annulation (`E.optimiserPlace(muet)`, `E.placeOptimisee`) |
 | `ergo/texte-sur-carte.js` | ✏️ texte modifié directement sur la carte au double-clic (point 290) : zone d’écriture à la place du texte, barre Gras / Italique / Casse, sortie par Échap ou clic dehors ; dessin des textes mis en forme en partie (`_fmt`) |
 | `aide-ecriture.js` | colonne de droite : ⚖️ équilibrage en direct et ✍️ écriture (titres, ambiance, illustrations) ; liste des styles d’illustration (`STYLES`, ~140, 6e champ = famille ; identifiants jamais renommés) et vignettes d’exemple (fichiers `custom_assets/styles/<id>.jpg` listés dans `VIGNETTES_SITE`, sinon créées dans le navigateur, IndexedDB `tm_vignettes`) |
 | `vignettes-scenes.js` | points 265 à 267 : `TM_VIGNETTES`, une scène par style (clé = identifiant du style), règles de palette communes, scènes de secours en cas de refus d’OpenAI, numéro de version des scènes (une vignette plus ancienne compte comme « manquante »). Jamais de nom de jeu, d’artiste ni de personnage dans ces textes (vérifié par le test `atelier-vignettes-par-style`) |
@@ -96,11 +99,15 @@ servent seulement aux boutons et menus du site (classe `tm-picto`) : ce ne sont 
 | `series.js` | « Créer / éditer une série » et import de plusieurs cartes (habillage 4, points 42 à 47) : fichiers choisis, numéro repris du nom (B1, B2…), ordre des fichiers, coût estimé puis confirmation, lecture une à une (« Carte 2 sur 3 », barre, Arrêter / Reprendre), chaque carte rangée tout de suite dans Mes cartes (fiche `attente` construite au clic), bandeau « Série : … / Hors série » + « Valider la carte » + « Générer une carte aléatoire » + « Supprimer la carte » (habillage 6 : plus de « Quitter la série », cartes liées à la fiche par `serieId`, cartes lues ouvertes toutes seules en arrière-plan sous un voile d'attente, trous de numéros signalés, « Renuméroter la série », « Renommer la série », icônes d'extension appliquées à toute la série), bande de vignettes repliable en haut avec pastilles ; conversion automatique des icônes inconnues devenues natives (`convertirInconnues`, l'ancien fichier n'est jamais modifié) (`TMSeries`) |
 | `clarte-texte.js` | section « ✍️ Clarté du texte » des deux avis (point 214, habillage 17 : plus d'onglet) : champ `clarity` de la réponse de l'avis (verdict, remarques, texte proposé, choix tranchés par l'IA), « Copier » / « Mettre sur la carte », « Vérifier la clarté du texte » pour un ancien avis (appel à part, TMCost `clarte`) ; `REGLES` = lexique français partagé avec le générateur ; `ouvrirAvec` : dialogue à questions du générateur, dans sa propre fenêtre `#cl-overlay` (`TMClarte`) |
 | `conversion-28.js` | bilan du passage des textes de 27 à 28 px (habillage 17, points 206 et 207) : revue unique des cartes de « Mes cartes » encore en 27 (ouvertes en arrière-plan sous un voile, converties, enregistrées), puis UN message « N cartes passées en 28 px » avec les cartes à vérifier (`TMConv28`) |
+| `finitions-image.js` | finitions automatiques d'une illustration : sujet trouvé par Claude (`_sujet`) puis mis au centre de la fenêtre visible, luminosité montée jusqu'à la limite des blancs cramés (+40 au plus) (`TMFinitions`, `E.cadrerSujet`) |
+| `optimiser-carte.js` | « Ajouter une carte et l'optimiser » et « Optimiser cette carte » : associations titre + ambiance + illustration écrites par ChatGPT à partir de l'image de la carte d'origine, classées par Claude, préparées d'avance (0, 1, 2 ou 4), flèches ◀ ▶, écran avant / après, avis Claude et ChatGPT lancés tout seuls ; session de chaque carte dans IndexedDB `tm_optim`, jamais dans le RAW (`TMOptim`) |
+| `memoire-navigateur.js` | jauge de mémoire dans Paramètres, alerte visible seulement si un enregistrement échoue ou si la limite approche (`TMMemoire`) |
+| `colonnes-repliables.js` | boutons ◀ ▶ qui replient la colonne de gauche et la colonne des calques (`TMColonnes`) |
 | `mes-cartes.js` | 🗂️ « Mes cartes » (audit D4) : historique automatique dans le navigateur (IndexedDB `tm_mes_cartes` : cartes, images, séries), illustration gardée après F5, pastilles vert / rouge, suppression, séries (icône d’extension, style d’illustration), « Dupliquer pour la carte suivante », export de toute une série (ZIP + planches A4), analyse de série. N’utilise jamais `Date.now` ni `Math.random` (essais reproductibles) |
 
 Les fichiers `editeur/`, `interface/` et `ergo/` partagent leurs noms (fonctions et variables globales). Le test
 `05-code` refuse qu'un même nom soit déclaré dans deux fichiers. `import.js`, `equilibrage.js`, `generateur.js`,
-`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js`, `conversion-28.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`, `TMConv28`.
+`aide-ecriture.js`, `atelier-images.js`, `avis-chatgpt.js`, `avis-dernier.js`, `avis-synthese.js`, `icone-proposee.js`, `analyse-serie.js`, `serie-generation.js`, `reconnaissance-image.js`, `numerotation.js`, `icones-inconnues.js`, `series.js`, `clarte-texte.js`, `conversion-28.js`, `finitions-image.js`, `optimiser-carte.js`, `memoire-navigateur.js`, `colonnes-repliables.js` et `mes-cartes.js` sont fermés : ils n'exposent que `TMImport`, `TMBalance`, `TMGenerator`, `TMAssist`, `TMAtelier`, `TMAvisGPT`, `TMSynthese`, `TMIcone`, `TMSerie`, `TMSerieGen`, `TMReco`, `TMNum`, `TMCartes`, `TMIconesInconnues`, `TMSeries`, `TMClarte`, `TMAvisDernier`, `TMConv28`, `TMFinitions`, `TMOptim`, `TMMemoire`, `TMColonnes`.
 
 ## Ajouter un élément (icône, tuile, badge…)
 
@@ -157,6 +164,11 @@ EXACTEMENT passer à 28 (`ergo/texte-28.js`, appelé par `loadFrom`), puis la ba
 touchée, `FORMAT_RAW` inchangé ; absent = carte d’avant, convertie à l’ouverture). Point 212 : champ facultatif
 `icone` dans chaque avis de la tête (`avis.claude.icone` / `avis.gpt.icone` = recette « Proposer une solution » de
 l’Iconographie ; absent = pas de proposition gardée).
+Flux de création de séries (22 décembre 2026) : `_place` sur la base = « Optimiser la place » a rangé cette carte
+(« Harmoniser » défait alors ce rangement) ; repères de ce rangement, pour pouvoir le défaire : `_alignPlace` et `_evitPlace`
+sur la description, `_vertPlace` sur une icône ; `_sujet = [x0, y0, x1, y1]` (0 à 1) sur l'illustration = place du sujet
+principal, `_sujetPos` = position posée par le centrage automatique (l'image déplacée à la main n'est plus recentrée).
+Absents = carte comme avant, `FORMAT_RAW` inchangé.
 
 **Version 4 (18 décembre 2026, points 281 à 299)** : champs facultatifs nouveaux (un RAW de version 1 à 3 s'ouvre
 comme avant) : `_imgH = { tpl, b, t }` sur la base (point 284, hauteur de l'image réglée à la main, valable seulement

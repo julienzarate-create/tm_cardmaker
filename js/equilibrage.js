@@ -400,7 +400,7 @@ function currentCardText() {
       if (l._inReq) extra += ', dans la case de prérequis';
       out.push('- ' + (bl.putUnder === 'templates' ? 'Modèle de carte ' : 'Icône ') + bl.putUnder + '/' + bl.src + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + extra);
     } else if (l.type === 'production') out.push('- Boîte de production' + pos + ', ' + Math.round(l.width || 0) + '×' + Math.round(l.height || 0) + (l._inReq ? ', dans la case de prérequis' : ''));
-    else if (l.type === 'userFile') out.push('- Image importée (illustration)' + pos);
+    else if (l.type === 'userFile' || l.type === 'embedded') out.push('- Image importée (illustration)' + pos);   // embedded : la même image, carte rouverte depuis « Mes cartes »
   }
   // Point 185 : ajouts manuels du créateur, déjà comptés dans le résultat du site.
   var aj = TE() && TE().ajouts ? TE().ajouts() : [];
@@ -1199,7 +1199,10 @@ function applyChecked() {
 // l'avis reste valable (pas d'alerte « la carte a changé »), l'aperçu suit.
 document.addEventListener('tm-avis-applique', function (ev) {
   if (!ev.detail || ev.detail.source !== 'claude' || !st.result || !st.fromCurrent) return;
-  st.sigOk = cardSig();
+  st.sigOk = cardSig(); 
+  if (ev.detail.memeJeu) {   // seuls le titre, l'ambiance, le dessin ou la place ont changé : l'avis reste à jour, aussi en rouvrant la carte
+    st.sig = st.sigOk; if (window.TMAvisDernier) TMAvisDernier.garder('claude', st.carte, { res: st.result, sig: st.sig, when: st.when });
+  }
   try { st.preview = snapshotCurrent(); } catch (e) { console.warn("[TM]", e); }
   if (overlayOpen()) try { renderResult(st.result, st.calc, true); } catch (e) { console.warn("[TM]", e); }
 });

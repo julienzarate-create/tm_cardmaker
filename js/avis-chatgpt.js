@@ -208,6 +208,7 @@
   document.addEventListener('tm-avis-applique', function (ev) {
     if (!ev.detail || ev.detail.source !== 'gpt' || !st.res) return;
     st.sig = sig();
+    if (ev.detail.memeJeu && window.TMAvisDernier) TMAvisDernier.garder('gpt', st.carte, { res: st.res, sig: st.sig, when: st.when });
     var o = $('gpt-overlay'); if (o && !o.classList.contains('hidden')) try { montrer(); } catch (e) { console.warn('[TM]', e); }
   });
   window.TMAvisGPT = { lancer: lancer, revoir: revoir, annuler: annuler, montrer: montrer, etat: etat, consigne: consigne, schema: SCHEMA, schemaAvis: schemaAvis, modele: MODELE, appelerJson: appelerJson, fenetre: fenetre };

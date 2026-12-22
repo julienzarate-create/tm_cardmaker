@@ -7,7 +7,7 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 // Mémoire du navigateur (localStorage) sans jamais planter : lsSet(k, null) efface ; renvoie false si l'écriture échoue (mémoire pleine).
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { if (v !== null && window.TMMemoire && /quota/i.test(e && e.name)) TMMemoire.echec(e); return false; } }
 // Textes par défaut connus pour un rôle (« description », « flavor », « card_name », « effect_action »), en français et en anglais.
 function knownTexts(key) {
   var out = [];

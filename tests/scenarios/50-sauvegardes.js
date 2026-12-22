@@ -202,6 +202,23 @@ const CONSTRUIRE = {
       TMNum.changeSerie('H'); TMNum.changeNumero(18);
       T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
     });
+  },
+  // Flux de création de séries (22 décembre) : « Optimiser la place » (_place, _alignPlace, _evitPlace, _vertPlace) et
+  // illustration centrée sur son sujet (_sujet, _sujetPos), luminosité posée.
+  'flux-series-place-sujet': async page => {
+    await page.evaluate(async () => {
+      await T.demarrer('blue_normal', { vp: true });
+      const a = T.ancre('arrow'); T.gaucheDe(a, 'resources/power'); T.droiteDe(a, 'resources/microbe'); T.deselectionner();
+      T.clic('resources/plant'); T.deselectionner(); T.clic('resources/plant'); T.deselectionner(); T.clic('tags/microbe');
+      T.habiller(13, 'Chant des mimes', 'Elles ont appris à chanter comme les autres');
+      TMNum.changeSerie('S'); TMNum.changeNumero(1);
+    });
+    await page.evaluate(async () => {
+      const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#35507f'; x.fillRect(0, 0, 384, 256); x.fillStyle = '#ffd257'; x.fillRect(38, 51, 154, 154);
+      TMAssist.img.useImage({ id: 'temoin', url: c.toDataURL('image/png'), fr: 'Mime', prompt: 'p', style: 'charte' }); await T.pause(700);
+      const l = TMErgo.artLayer(); l._sujet = [0.1, 0.2, 0.5, 0.8]; l._lum = { l: 16, c: 0 };
+      TMErgo.optimiserPlace(true); TMErgo.cadrerSujet(l); T.deselectionner(); drawProject(); saveToHistory(); autoSaveImmediately();
+    });
   }
 };
 const NOMS = Object.keys(CONSTRUIRE);

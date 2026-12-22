@@ -104,8 +104,9 @@
       } catch (e) { ko(e); }
     });
   }
+  var _imageRatee = false;   // une image de la dernière sauvegarde n'a pas pu être écrite (alerte : js/memoire-navigateur.js)
   function garderImages(calques) {
-    var table = {}, attente = [];
+    var table = {}, attente = []; _imageRatee = false;
     (calques || []).forEach(function (l) {
       if (!estImage(l) || !(l.iNum >= 0)) return;
       var img = userImageList[l.iNum]; if (!img) return;
@@ -113,7 +114,7 @@
       if (cle) { table[l.iNum] = cle; return; }
       cle = 'i' + maintenant().toString(36) + hasard(6);
       attente.push(versBlob(img).then(function (b) { return ecrire('images', b, cle); }).then(function () { if (cleImage) cleImage.set(img, cle); table[l.iNum] = cle; })
-        .catch(function (e) { console.warn('Mes cartes : image non gardée', e); }));
+        .catch(function (e) { console.warn('Mes cartes : image non gardée', e); _imageRatee = true; if (window.TMMemoire) TMMemoire.echec(e, 'image'); }));
     });
     return Promise.all(attente).then(function () { return table; });
   }
@@ -142,7 +143,7 @@
   // Enregistre la carte en cours dans « Mes cartes » (force : même si elle n'a pas encore été modifiée).
   var _enCours = Promise.resolve();
   function enregistrer(force) {
-    _enCours = _enCours.then(function () { return enregistrerMaintenant(force); }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); });
+    _enCours = _enCours.then(function () { return enregistrerMaintenant(force); }).catch(function (e) { console.warn('Mes cartes : enregistrement impossible', e); if (window.TMMemoire) TMMemoire.echec(e); });
     return _enCours;
   }
   function enregistrerMaintenant(force) {
@@ -173,7 +174,7 @@
         rec.p = pastilles(h, ancienne);
         // Point 44 ter (habillage 4) : icônes encore à confirmer (signal sur la vignette de la bande et de « Mes cartes »).
         try { rec.aConfirmer = window.TMImport && TMImport.pendingUnknowns ? TMImport.pendingUnknowns().length : 0; } catch (e) { rec.aConfirmer = 0; }
-        return ecrire('cartes', rec).then(function () { existe = true; dernier = h; if (ouverte()) rendre(); notifier(); });
+        return ecrire('cartes', rec).then(function () { existe = true; dernier = h; if (window.TMMemoire && !_imageRatee) TMMemoire.reussi(); if (ouverte()) rendre(); notifier(); });
       });
     });
   }
@@ -722,7 +723,7 @@
     // La prochaine carte construite (nouvelle()) reprend cette fiche au lieu d'en créer une.
     preparer: function (id) { ouverture = id; }, lire: function (id) { return lire('cartes', id); }, iconesDe: iconesDe, grilleIcones: grilleIcones,
     ecrireSerie: function (s) { return ecrire('series', s).then(chargerSeries); }, effacerSerie: function (id) { return effacer('series', id).then(chargerSeries); },
-    serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, renumeroter: renumeroter, dernierNumero: dernierNumero,
+    serieDeCarte: serieDeCarte, ficheDeCode: ficheDeCode, activerSerie: activerSerie, effacerCarte: effacerCarte, nettoyerImages: nettoyerImages, renumeroter: renumeroter, dernierNumero: dernierNumero,
     ecrireCarte: function (r) { return ecrire('cartes', r).then(notifier); },
     pastillesHtml: pastillesHtml, NOMS_P: NOMS_P };
 })();

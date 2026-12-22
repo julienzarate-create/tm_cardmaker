@@ -1,0 +1,66 @@
+/* ============================================================
+   Flux de création de séries (22 décembre 2026) : bandeau « Ajouter une carte et l'optimiser », écran avant / après, colonnes
+   repliables, jauge et alerte de mémoire (js/optimiser-carte.js, js/colonnes-repliables.js, js/memoire-navigateur.js).
+   ============================================================ */
+/* Bandeau. */
+body #serie-bandeau .opt-cases { display: inline-flex; align-items: center; gap: 9px; font: 600 12px Barlow, sans-serif; color: #D9D4CA; }
+body #serie-bandeau .opt-cases label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+body #serie-bandeau .opt-cases input { margin: 0; accent-color: #e07b2a; }
+body .lb-verif { position: absolute; left: 0; right: 0; bottom: 0; font: 700 10px/14px Barlow, sans-serif; background: #e07020; color: #1a0d00; border-radius: 0 0 3px 3px; text-align: center; }
+
+/* Carte d'origine à gauche de la carte. */
+body #opt-original { flex: 0 0 auto; margin: 0 6px 0 4px; }
+body #opt-original.cache { display: none; }
+body #opt-original img { display: block; border-radius: 4px; box-shadow: 0 0 0 2px var(--border), 0 4px 20px rgba(0,0,0,.6); object-fit: contain; background: #111; }
+body #opt-original .opt-leg { height: 20px; font: 700 12px/18px Barlow, sans-serif; color: #C9CED4; text-align: center; }
+
+/* Panneau, en haut de la colonne de droite. */
+body #opt-panneau { margin: -2px 0 10px; padding: 9px 10px; border-radius: 7px; background: #0b0d12d9; box-shadow: inset 0 0 0 1px #e07b2a99; color: #EEE8DC; font: 500 13px/1.4 Barlow, sans-serif; }
+body #opt-panneau.cache { display: none; }
+body #opt-panneau .opt-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+body #opt-panneau .opt-tete .as-btn { flex: 0 0 auto; width: auto; margin: 0; }
+body #opt-panneau .opt-nav { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; }
+body #opt-panneau .opt-nav .as-btn { flex: 0 0 46px; width: 46px; margin: 0; font-size: 16px; padding: 5px 0; }
+body #opt-panneau .opt-nav .as-btn:disabled { opacity: .35; cursor: default; filter: grayscale(1); }
+body #opt-panneau .opt-pos { flex: 1; text-align: center; font-size: 14px; }
+body #opt-panneau .opt-prep { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; color: #ffd27a; font-weight: 600; }
+body #opt-panneau .opt-prep small { flex: 1 1 100%; color: #C9C2B5; font-weight: 500; }
+body #opt-panneau .opt-asso { margin: 6px 0; padding: 7px 9px; border-radius: 5px; background: #ffffff0d; }
+body #opt-panneau .opt-titre { font-weight: 700; font-size: 14.5px; }
+body #opt-panneau .opt-amb { font-style: italic; }
+body #opt-panneau .opt-img { color: #C9C2B5; }
+body #opt-panneau .opt-asso small { font: 600 11px Barlow, sans-serif; color: #ffb36b; }
+body #opt-panneau .opt-asso p { margin: 6px 0 0; }
+body #opt-panneau .opt-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+body #opt-panneau .opt-actions .as-btn { flex: 1 1 130px; width: auto; margin: 0; }
+body #opt-panneau .opt-actions .opt-valider { background: #2f7d3a; color: #fff; flex-basis: 100%; }
+body .opt-regl { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; cursor: pointer; }
+body #optim-avance { flex: 1; min-width: 0; }
+
+/* Colonnes repliables. */
+body .pli-colonne { border: 0; border-radius: 0 6px 6px 0; background: var(--tm-metal, #2a2f38); color: #E9E4DA; box-shadow: 0 0 0 1px #000; cursor: pointer; font-size: 11px; line-height: 1; padding: 0; }
+body .pli-colonne:hover { background: #e07b2a; color: #1a0d00; }
+body #pli-gauche { position: fixed; z-index: 60; left: var(--sidebar); top: 50%; width: 15px; height: 46px; transform: translateY(-50%); margin-left: 4px; }
+body #layer-panel #pli-calques { float: left; width: 18px; height: 22px; border-radius: 5px; margin: 1px 6px 0 0; }
+@media (min-width: 901px) {
+  body.tm-gauche-pliee { --sidebar: 0px; }
+  body.tm-gauche-pliee #mySidebar, body.tm-gauche-pliee #sidebar-resize-handle { display: none; }
+  body.tm-gauche-pliee #main-content { padding-left: 24px; }
+  body.tm-calques-plies #canvas-area > #layer-panel { width: 26px !important; min-width: 26px !important; max-width: 26px !important; flex: 0 0 26px; padding: 4px 3px; overflow: hidden; }
+  body.tm-calques-plies #canvas-area > #layer-panel > :not(#pli-calques) { display: none !important; }
+  body.tm-calques-plies #canvas-area > #resize-far-right { visibility: hidden; pointer-events: none; }
+}
+@media (max-width: 900px) { body .pli-colonne { display: none; } body #opt-original { width: 100%; } }
+
+/* Mémoire du navigateur. */
+body .mem-jauge { height: 8px; border-radius: 4px; background: #0006; box-shadow: inset 0 0 0 1px #ffffff1a; overflow: hidden; margin: 2px 0 6px; }
+body .mem-jauge i { display: block; height: 100%; background: #6f8aa5; }
+body .mem-jauge.pleine i { background: #d0402a; }
+body #memoire-alerte { position: fixed; z-index: 3000; top: 10px; left: 50%; transform: translateX(-50%); width: min(760px, 94vw); display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #a3210f; color: #fff; font: 600 14px/1.4 Barlow, sans-serif; box-shadow: 0 0 0 2px #000, 0 14px 44px #000c; }
+body #memoire-alerte.limite { background: #a85a10; }
+body #memoire-alerte span { flex: 1; }
+body #memoire-alerte button { flex: 0 0 auto; border: 0; border-radius: 5px; padding: 6px 10px; background: #00000055; color: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+body #memoire-alerte button:hover { background: #000000aa; }
+
+/* Écran avant / après : la barre au-dessus de la carte n'a que la moitié de la place, le curseur de zoom s'efface (« Auto » reste). */
+body.opt-vue .zoom-sidebar-bar label, body.opt-vue #zoom-slider, body.opt-vue #zoom-label { display: none !important; }

@@ -280,8 +280,10 @@ module.exports = [
   { nom: 'ecriture-illustrations-openai', image: true, noeud: async (page) => {
     // Petite image PNG rouge 4×3 renvoyée par la fausse API OpenAI.
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 400; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#b5371f'; x.fillRect(0, 0, 400, 300); x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(200, 150, 90, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
-    const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Idée ' + i, prompt: 'A scene number ' + i })) };
-    const requetes = await fausseApi(page, [claude(idees), { body: { data: [{ b64_json: png }] } }]);
+    const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Idée ' + i, prompt: 'A scene number ' + i, style: 'Style inventé ' + i, styleConsigne: 'invented style number ' + i })) };
+    const img = { body: { data: [{ b64_json: png }] } };
+    // La dernière réponse : Claude trouve le sujet de l'image choisie, le site le met au centre.
+    const requetes = await fausseApi(page, [claude(idees), img, img, img, img, claude({ sujet: 'soleil', x0: 100, y0: 200, x1: 500, y1: 800 })]);
     await page.evaluate(async () => {
       localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
       await T.demarrer('green_normal'); T.clic('resources/plant'); TMErgo.applyTitle('Serre');
@@ -292,14 +294,14 @@ module.exports = [
     // Les 4 images vont dans la galerie (IndexedDB) un peu après : on attend son compteur (4) avant de lire le panneau.
     await page.waitForFunction(() => /Toutes mes images \(4\)/.test((document.getElementById('as-wri') || {}).textContent || ''), null, { timeout: 5000 });
     const panneau = await texte(page, '#as-wri');
-    await page.click('[data-use="1"]'); await page.waitForTimeout(600);
+    await page.click('[data-use="1"]'); await page.waitForFunction(() => { const l = TMErgo.artLayer(); return l && l._sujetPos; }, null, { timeout: 5000 }); await page.waitForTimeout(200);
     return { requetes, panneau, etat: await page.evaluate(() => T.etat()) };
   } },
   // Point 15 (13 décembre) : Atelier d'images. Refonte points 251 à 264 (16 décembre) : un seul champ de message, idées de
   // Claude, plusieurs styles cochés = une image par style (253), message qui modifie l'image affichée (259), bande du bas.
   { nom: 'atelier-images', image: true, noeud: async (page) => {
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 450; c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#b5371f'; x.fillRect(0, 0, 450, 300); x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(225, 150, 70, 0, 7); x.fill(); return c.toDataURL('image/png').split(',')[1]; });
-    const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Message ' + i, prompt: 'A scene suggesting the effect, number ' + i })) };
+    const idees = { ideas: [1, 2, 3, 4].map(i => ({ fr: 'Message ' + i, prompt: 'A scene suggesting the effect, number ' + i, style: 'Style inventé ' + i, styleConsigne: 'invented style number ' + i })) };
     const requetes = await fausseApi(page, [claude(idees), { body: { data: [{ b64_json: png }] } }]);
     await page.evaluate(async () => {
       localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
@@ -362,7 +364,7 @@ module.exports = [
   { nom: 'atelier-points-268-274', noeud: async (page) => {
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#7a3fb0'; x.fillRect(0, 0, 300, 200); return c.toDataURL('image/png').split(',')[1]; });
     const img = { body: { data: [{ b64_json: png }] } };
-    const idees = n => claude({ ideas: Array.from({ length: n }, (v, i) => ({ fr: 'Idée ' + (i + 1), prompt: 'Completely different scene number ' + (i + 1) })) });
+    const idees = n => claude({ ideas: Array.from({ length: n }, (v, i) => ({ fr: 'Idée ' + (i + 1), prompt: 'Completely different scene number ' + (i + 1), style: 'Style inventé ' + (i + 1), styleConsigne: 'invented style number ' + (i + 1) })) });
     const requetes = await fausseApi(page, [idees(2), img, img, idees(4), img, img, img, img, idees(1), img]);
     await page.evaluate(async () => {
       localStorage.setItem('tm_import_key', 'cle-de-test-claude'); localStorage.setItem('tm_openai_key', 'cle-de-test-openai');
