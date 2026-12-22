@@ -78,7 +78,7 @@
     try { sum = tb.siteSummary(); } catch (e) { console.warn("[TM]", e); }
     try {
       var inp = window.TMErgo && TMErgo.balanceInput ? TMErgo.balanceInput() : null;
-      if (inp && inp.r) proches = (tb.similar(inp.r, 5) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
+      if (inp && inp.r) proches = (tb.similar(inp.r, 5, tb.texteEffet()) || []).map(function (o) { return o.c.f || o.c.n; }).join(', ');
     } catch (e) { console.warn("[TM]", e); }
     var texte = txt + (sum ? '\n\n' + sum : '') + (proches ? '\n\nCartes officielles proches selon le site : ' + proches + '.' : '');
     var contenu = [{ type: 'text', text: 'Voici ma carte. Qu’en penses-tu, en joueur ?\n\n' + texte }];

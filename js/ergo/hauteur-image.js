@@ -119,6 +119,7 @@
   function couvrir(art) {
     // L'illustration garde la fenêtre remplie : elle grandit (à partir de son centre en x) si la fenêtre devient plus haute.
     var win = geo.ART[tplName()]; if (!art || !win) return;
+    if (E.cadrerSujet && E.cadrerSujet(art)) return;   // sujet repéré par Claude : il reste au milieu de la fenêtre
     var top = win[1] - 3, bot = win[3] + 3;
     if (art.y > top) art.y = top;   // la fenêtre monte (carte bleue) : l'image remonte avec elle
     if (art.y + art.height < bot) {

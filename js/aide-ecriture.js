@@ -304,7 +304,7 @@ function wireAjouts() {
 // Point 11 (13 décembre) : en bas de l'onglet, les cartes officielles (boîtes officielles seulement) qui ressemblent le
 // plus à la carte en cours : nom, prix, extension, et un lien qui ouvre la carte. Calcul local, sans frais.
 function simsHtml(r) {
-  var list = []; try { list = TB().similar(r, 5) || []; } catch (e) { list = []; }
+  var list = []; try { list = TB().similar(r, 5, TB().texteEffet()) || []; } catch (e) { list = []; }
   var h = '<div class="as-sec">Cartes officielles proches</div>';
   if (!list.length) return h + '<div class="as-muted">Aucune carte officielle proche pour l’instant.</div>';
   h += '<div class="as-sims">' + list.map(function (o) {
@@ -405,18 +405,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-cle]') : null; if (!b) return;
   if (cleDe(b.getAttribute('data-cle'))) b.classList.remove('tm-sans-cle');   // sinon : le bouton explique lui-même (message, Paramètres)
 }, true);
+// Flux de création de séries (G2) : ouvrir un avis ouvre aussi l'autre s'il est prêt et à jour : les deux restent affichés
+// côte à côte (css/ergonomie.css), jusqu'à ce que tu fermes l'un ou l'autre.
+function voirAvis(lequel) {
+  try {
+    var b = TB().bgState ? TB().bgState() : {}, g = window.TMAvisGPT ? TMAvisGPT.etat() : {};
+    if (lequel === 'claude' || (b.has && !b.stale && !b.busy)) TB().show();
+    if (window.TMAvisGPT && (lequel === 'gpt' || (g.has && !g.stale && !g.busy && !b.busy))) TMAvisGPT.montrer();
+  } catch (e) { console.warn("[TM]", e); }
+}
 function wireDeep() {
   marquerSansCle($('as-bal'));
   var go = $('as-deep'), see = $('as-deep-see'), stop = $('as-deep-cancel');
   if (go) go.onclick = function () { try { (TB().startBackground || TB().analyzeCurrent)(); } catch (e) { console.warn("[TM]", e); } lastSig = ''; tick(); };
-  if (see) see.onclick = function () { try { TB().show(); } catch (e) { console.warn("[TM]", e); } };
+  if (see) see.onclick = function () { voirAvis('claude'); };
   if (stop) stop.onclick = function () { try { TB().cancel(); } catch (e) { console.warn("[TM]", e); } };
   var dl = $('as-deep-last'), gl = $('as-gpt-last');   // point 198
   if (dl) dl.onclick = function () { try { TB().revoir(); } catch (e) { console.warn("[TM]", e); } };
   if (gl) gl.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.revoir(); };
   var gg = $('as-gpt'), gs = $('as-gpt-see'), gc = $('as-gpt-cancel');
   if (gg) gg.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.lancer(); lastSig = ''; tick(); };
-  if (gs) gs.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.montrer(); };
+  if (gs) gs.onclick = function () { voirAvis('gpt'); };
   if (gc) gc.onclick = function () { if (window.TMAvisGPT) TMAvisGPT.annuler(); };
   var cl = $('as-clarte'); if (cl) cl.onclick = function () { TMClarte.ouvrir('claude'); };
 }
@@ -871,7 +880,9 @@ var SCHEMAS = {
   f: { type: 'object', additionalProperties: false, required: ['flavors', 'effectIdeas'], properties: { flavors: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'tone', 'angle'], properties: { text: { type: 'string' }, tone: { type: 'string', enum: ['sérieux', 'ironique', 'humoristique'] }, angle: { type: 'string' } } } }, effectIdeas: { type: 'array', items: { type: 'string' } } } },
   c: { type: 'object', additionalProperties: false, required: ['ok', 'comment'], properties: { ok: { type: 'boolean' }, comment: { type: 'string' } } },
   lc: { type: 'object', additionalProperties: false, required: ['concepts'], properties: { concepts: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['motif', 'lien'], properties: { motif: { type: 'string' }, lien: { type: 'string' } } } } } },
-  i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } }
+  i: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt'], properties: { fr: { type: 'string' }, prompt: { type: 'string' } } } } } },
+  // Idées d'illustrations avec un style choisi librement par l'IA pour chacune (« 4 illustrations »).
+  is: { type: 'object', additionalProperties: false, required: ['ideas'], properties: { ideas: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['fr', 'prompt', 'style', 'styleConsigne'], properties: { fr: { type: 'string' }, prompt: { type: 'string' }, style: { type: 'string' }, styleConsigne: { type: 'string' } } } } } }
 };
 // Point 145 : plus de phrase d'explication sous les titres.
 var IDEA_RULE = '"idea" = chaîne vide. "angle" = le code de l’angle suivi.';
@@ -915,7 +926,7 @@ function ask(kind, ct, extra, around, one) {
   } else if (kind === 'c') {
     b += 'Vérifie la cohérence : le titre explique-t-il l’effet principal (on comprend la carte en lisant le nom) ? Le texte d’ambiance va-t-il avec le titre et les effets ?' +
       ' "ok" = vrai si tout est cohérent. "comment" = 1 à 3 phrases courtes en français : ce qui va, ce qui cloche, et une piste concrète si besoin.';
-  } else if (kind === 'i') {
+  } else if (kind === 'i' || kind === 'is') {
     b += extra;
   }
   return b;
@@ -924,12 +935,12 @@ function callClaude(kind, text) {
   var sh = S(); if (!sh) return Promise.reject(new Error('Module d’import non chargé.'));
   var key = lsGet(sh.lsKey); if (!key) return Promise.reject(new Error('Ajoute ta clé API Claude dans ⚙️ Paramètres → Clés API.'));
   var model = sh.models[lsGet(sh.lsModel)] ? lsGet(sh.lsModel) : 'claude-opus-5-5';
-  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'lc' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
+  return TMClaude.appeler({ key: key, model: model, maxTokens: 4000, effort: kind === 't' ? 'medium' : 'low', system: function () { return kind === 'i' || kind === 'is' || kind === 'lc' ? SYS_IMG : SYS; }, schema: function () { return SCHEMAS[kind]; },
     content: function (schema) { return [{ type: 'text', text: schema ? text : text + '\n\nRéponds uniquement en JSON conforme à ce schéma : ' + JSON.stringify(SCHEMAS[kind]) }]; }
   }).then(function (r) {
     if (!r.res.ok) throw new Error(sh.apiErrorMessage(r.res, r.data));
     var cost = sh.usageCost(model, r.data.usage); sh.addStats(cost);
-    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', lc: 'idees' }[kind] || 'autre', cost);
+    if (window.TMCost) TMCost.noter({ t: 'titres', f: 'ambiance', c: 'verification', i: 'idees', is: 'idees', lc: 'idees' }[kind] || 'autre', cost);
     var txt = (r.data.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
     var j; try { j = sh.extractJson(txt); } catch (e) { throw new Error('Réponse illisible, réessaie.'); }
     return { j: j, cost: cost };
@@ -1181,7 +1192,9 @@ var STYLES_V1 = [
   ['Voxel / blocs cubiques', 'voxel art made of small cubic blocks, blocky cube-built characters and landscape, bright colors, isometric-friendly 3D look']
 ];
 // Style d'une image : identifiant (nouveau) ou numéro (ancienne liste). Rend [nom, consigne, id].
+// Flux de création de séries (E2) : un style inventé par l'IA est un objet { nom, consigne }, sans identifiant.
 function styleOf(v) {
+  if (v && typeof v === 'object') return [String(v.nom || 'Style libre'), String(v.consigne || ''), 'libre'];
   if (typeof v === 'number') { var o = STYLES_V1[v]; return o ? [o[0], o[1], 'v1-' + v] : STYLES[0]; }
   for (var i = 0; i < STYLES.length; i++) if (STYLES[i][2] === v) return STYLES[i];
   return STYLES[0];
@@ -1353,7 +1366,7 @@ function vignettesZip() {
     return l.length;
   });
 }
-var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality', LS_RECENT = 'tm_assist_styles';
+var LS_OAI = 'tm_openai_key', LS_OAI_M = 'tm_openai_model', LS_OAI_Q = 'tm_openai_quality';
 var OAI_MODELS = { 'gpt-image-2.6-flare': 'Rapide et pas cher (brouillons)', 'gpt-image-2.6-sunburst': 'Meilleure qualité (plus cher)' };
 // Prix approximatifs par image (en $), d'après la grille publique d'OpenAI (décembre 2026).
 var OAI_PRICE = { 'gpt-image-2.6-flare': { low: 0.006, medium: 0.02, high: 0.06 }, 'gpt-image-2.6-sunburst': { low: 0.013, medium: 0.053, high: 0.21 } };
@@ -1361,29 +1374,6 @@ var IMG = { ideas: null, styles: null, items: [], busy: false, vus: { carte: nul
 function oaiModel() { var m = lsGet(LS_OAI_M); return m || 'gpt-image-2.6-flare'; }
 function oaiQuality() { var q = lsGet(LS_OAI_Q); return q === 'low' || q === 'high' ? q : 'medium'; }
 function priceOne(q) { var p = OAI_PRICE[oaiModel()]; return p ? p[q || oaiQuality()] : null; }
-// Point 143 : les styles sont repérés par leur identifiant (« charte », « magic »…).
-// Point 162 (habillage 10) : varie = true (nouvel appui sur « 4 illustrations » pour la même carte) : AUCUN style déjà
-// utilisé pour cette carte depuis l'ouverture de la page, première image comprise (plus de « Charte officielle » d'office).
-// Quand il n'y a plus de style neuf, on repart de tous les styles sauf ceux du lot précédent (les idées, elles, changent).
-function pickStyles(varie) {
-  var recent = jget(LS_RECENT, []).filter(function (x) { return typeof x === 'string'; }), pool = [];
-  if (varie) {
-    var vus = IMG.vus.styles, der = IMG.styles || [];
-    for (var a = 0; a < STYLES.length; a++) if (vus.indexOf(STYLES[a][2]) < 0 && recent.indexOf(STYLES[a][2]) < 0) pool.push(STYLES[a][2]);
-    if (pool.length < 4) { pool = []; for (var b = 0; b < STYLES.length; b++) if (vus.indexOf(STYLES[b][2]) < 0) pool.push(STYLES[b][2]); }
-    if (pool.length < 4) { pool = []; for (var c = 0; c < STYLES.length; c++) if (der.indexOf(STYLES[c][2]) < 0) pool.push(STYLES[c][2]); IMG.vus.styles = der.slice(); }
-    var o2 = [];
-    while (o2.length < 4 && pool.length) o2.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    lsSet(LS_RECENT, JSON.stringify(recent.concat(o2).slice(-9)));
-    return o2;
-  }
-  for (var i = 1; i < STYLES.length; i++) if (recent.indexOf(STYLES[i][2]) < 0) pool.push(STYLES[i][2]);
-  if (pool.length < 3) { pool = []; for (var j = 1; j < STYLES.length; j++) pool.push(STYLES[j][2]); recent = []; }
-  var out = [STYLES[0][2]];
-  while (out.length < 4) { var k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; out.push(k); }
-  lsSet(LS_RECENT, JSON.stringify(recent.concat(out.slice(1)).slice(-9)));
-  return out;
-}
 var IMG_LAST_N = 4;
 function imagesHtml() {
   var key = lsGet(LS_OAI), p = priceOne();
@@ -1403,7 +1393,7 @@ function imagesHtml() {
       return '<div class="as-img">' + (it.url ? '<img src="' + it.url + '" data-use="' + i + '" title="Cliquer pour la mettre sur la carte">' : '<div class="ph">' + (it.err ? esc(it.err) : '<span class="as-spin big"></span>') + '</div>') +
         '<b>' + esc(styleName(it.style)) + '</b><br>' + esc(it.fr || '') +
         (it.url ? '<br><button class="as-btn alt as-refine as-compact" data-refine="' + i + '" title="' + REFINE_TIP + '">' + ic('resources/tool.png') + 'Peaufiner</button>' : '') + '</div>';
-    }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace l’illustration générée de la carte (Ctrl+Z pour annuler).</div>';
+    }).join('') + '</div><div class="as-muted">Clic sur une image = elle remplace tout de suite l’illustration de la carte, quelle qu’elle soit, avec son sujet centré et sa luminosité réglée (Ctrl+Z pour annuler).</div>';
   }
   // Session 5, point 176 : toutes les images générées, gardées dans ce navigateur (même après fermeture de la page).
   if (GAL.list.length) h += '<details' + (GAL.open ? ' open' : '') + ' id="as-gal-box"><summary>' + ic('icones_interface/images.svg', 1) + 'Toutes mes images (' + GAL.list.length + ')</summary><div class="as-imgs">' + GAL.list.map(function (it) {
@@ -1692,8 +1682,8 @@ function wireImages(box) {
   var n = $('as-img-new'); if (n) n.onclick = function () { images(true, 4); };
   var n1 = $('as-img-one'); if (n1) n1.onclick = function () { images(true, 1); };
   var s = $('as-img-styles'); if (s) s.onclick = function () { images(false, IMG_LAST_N); };
-  box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))]); }; });
-  box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec); else wst('Image introuvable.', true); }); }; });
+  box.querySelectorAll('[data-use]').forEach(function (im) { im.onclick = function () { useImage(IMG.items[Number(im.getAttribute('data-use'))], { proposition: true }); }; });
+  box.querySelectorAll('[data-gal]').forEach(function (im) { im.onclick = function () { galGet(im.getAttribute('data-gal')).then(function (rec) { if (rec) useImage(rec, { proposition: true }); else wst('Image introuvable.', true); }); }; });
   box.querySelectorAll('[data-gal-del]').forEach(function (b) { b.onclick = function () { galDel(b.getAttribute('data-gal-del')); }; });
   var gb = $('as-gal-box'); if (gb) gb.ontoggle = function () { GAL.open = gb.open; };
   box.querySelectorAll('[data-refine]').forEach(function (b) { b.onclick = function () { if (window.TMAtelier) TMAtelier.open(IMG.items[Number(b.getAttribute('data-refine'))]); }; });
@@ -1723,8 +1713,8 @@ function artCompo(tpl) {
   var keep = r > r0 ? Math.round(100 * r0 / r) + '% of the height' : r < r0 ? Math.round(100 * r / r0) + '% of the width' : '';
   return 'Framing: the final card illustration has an aspect ratio of exactly ' + r.toFixed(2) + ':1 ' + (r > 2.5 ? '(a very wide panoramic band) ' : '') +
     (cut ? 'and is cut from the CENTER of this image: only the central ' + keep + ' is kept, ' + cut + ' are cropped away. ' : '. ') +
-    'Group the whole main subject in the middle of that ' + r.toFixed(2) + ':1 area, small enough to fill only its central half, with plain background scenery all around it: ' +
-    'the image will often be zoomed in about 2x, so nothing important may be placed outside the central half. ';
+    'Put the whole main subject, complete and uncut, exactly in the middle of that ' + r.toFixed(2) + ':1 area: it fills about 60 to 70% of the height of that area, ' +
+    'with plain background scenery all around it. Nothing important may be placed outside that area. ';
 }
 function artRules(tpl) { return (ART_RULES + ' ' + artCompo(tpl)).trim(); }
 function images(newIdeas, n, autoUse) {
@@ -1735,22 +1725,22 @@ function images(newIdeas, n, autoUse) {
   n = n === 1 ? 1 : 4; IMG_LAST_N = n;
   IMG.busy = true;
   if (IMG.items.length) IMG.prev = IMG.items.filter(function (x) { return x.url; }).concat(IMG.prev || []).slice(0, 12);
-  // La première est dans le style « Charte officielle » ; avec 4 images, 3 autres styles tirés au hasard.
-  // Point 162 (habillage 10) : à chaque nouvel appui pour la même carte, styles ET idées différents de tout ce qui a déjà
-  // servi (mémoire de la session, par carte), première image comprise.
+  // Flux de création de séries (E1 à E3) : plus de « Charte officielle » d'office ni de style tiré au hasard : l'IA lit la carte
+  // et choisit librement, pour chaque dessin, une idée différente ET le style qui la sert le mieux. À chaque nouvel appui pour
+  // la même carte, idées et styles différents de tout ce qui a déjà servi (mémoire de la session, par carte ; point 162).
+  // « Autres styles » : mêmes scènes, nouveaux styles.
   var cid = carteId() || '';
   if (IMG.vus.carte !== cid) IMG.vus = { carte: cid, styles: [], idees: [] };
-  var varie = newIdeas && IMG.vus.styles.length > 0;
-  var styles = pickStyles(varie).slice(0, n);
-  IMG.vus.styles = IMG.vus.styles.concat(styles.filter(function (x) { return IMG.vus.styles.indexOf(x) < 0; }));
-  var step = newIdeas || !IMG.ideas ? ideas(ct, styles, IMG.vus.idees) : Promise.resolve(IMG.ideas);
-  IMG.items = styles.map(function (s) { return { style: s, fr: '', url: null, err: '' }; });
-  var mot = n === 1 ? 'une idée d’image' : n + ' idées d’images';
-  renderWritingKeep(); wst(newIdeas || !IMG.ideas ? 'Claude imagine ' + mot + '…' : 'Dessin de ' + n + ' nouveaux styles…');
+  var garder = !newIdeas && IMG.ideas && IMG.ideas.length ? IMG.ideas.slice(0, n) : null;
+  var step = ideesStyles(ct, n, IMG.vus.idees, IMG.vus.styles, garder);
+  IMG.items = []; for (var q = 0; q < n; q++) IMG.items.push({ style: { nom: 'Style en cours de choix' }, fr: '', url: null, err: '' });
+  var mot = n === 1 ? 'une idée d’image et son style' : n + ' idées d’images et leurs styles';
+  renderWritingKeep(); wst(garder ? 'Claude cherche de nouveaux styles…' : 'Claude imagine ' + mot + '…');
   return step.then(function (ids) {
-    IMG.ideas = ids; IMG.styles = styles; propsGarder();
+    IMG.ideas = ids; IMG.styles = ids.map(function (x) { return x.style; }); propsGarder();
+    IMG.vus.styles = IMG.vus.styles.concat(IMG.styles.map(styleName).filter(function (x) { return IMG.vus.styles.indexOf(x) < 0; }));
     ids.forEach(function (x) { if (x && x.fr && IMG.vus.idees.indexOf(x.fr) < 0) IMG.vus.idees.push(x.fr); });   // point 164 : idées d'images gardées avec la carte
-    IMG.items.forEach(function (it, i) { it.fr = (ids[i] || ids[0]).fr; it.prompt = (ids[i] || ids[0]).prompt; });
+    IMG.items.forEach(function (it, i) { var x = ids[i] || ids[0]; it.fr = x.fr; it.prompt = x.prompt; it.style = x.style; });
     renderWritingKeep(); wst(n === 1 ? 'OpenAI dessine l’image (20 à 60 secondes)…' : 'OpenAI dessine les ' + n + ' images (20 à 60 secondes)…');
     return Promise.all(IMG.items.map(function (it, i) {
       var idea = ids[i] || ids[0];
@@ -1761,7 +1751,7 @@ function images(newIdeas, n, autoUse) {
     IMG.busy = false; renderWritingKeep();
     var bad = IMG.items.filter(function (x) { return !x.url; }), ok = IMG.items.filter(function (x) { return x.url; });
     // Générateur (point 194) : la première image réussie est posée tout de suite sur la carte.
-    if (autoUse && ok.length) { useImage(ok[0]); wst('Illustration posée sur la carte (Ctrl+Z pour l’enlever).'); return true; }
+    if (autoUse && ok.length) { useImage(ok[0], { proposition: true }); wst('Illustration posée sur la carte (Ctrl+Z pour l’enlever).'); return true; }
     wst(bad.length ? bad.length + ' image(s) en échec : ' + bad[0].err : (n === 1 ? 'Image prête : clique dessus pour la mettre sur la carte.' : n + ' images prêtes : clique sur celle que tu veux.'), !!bad.length);
     return !bad.length;
   }).catch(function (e) {
@@ -1794,22 +1784,25 @@ function iconicRule(nb) {
     'Le DÉCOR et la PALETTE suivent le sujet de la carte (Terre, campagne, mer, ville, intérieur, espace, lune…) : la planète Mars et ses tons rouille seulement si le sujet l’appelle. ' +
     REF_RULE_FR + ' ';
 }
-function ideas(ct, styles, eviter) {
-  var nb = styles.length;
-  // Point 162 : idées déjà proposées pour cette carte : à ne pas reprendre (ni la même scène, ni le même sujet).
-  var dej = (eviter || []).filter(Boolean).slice(-16);
-  var pasCa = dej.length ? 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dej.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ' : '';
-  var txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte, à partir du titre, du texte d’ambiance et des effets. Elle doit être ICONIQUE (règles ci-dessous). ' +
-      'Elle sera dessinée dans ce style : ' + styleName(styles[0]) + '. '
-    : 'Imagine ' + nb + ' illustrations TRÈS différentes pour cette carte, à partir du titre, du texte d’ambiance et des effets. ' +
-      'Chacune doit être ICONIQUE (règles ci-dessous). ' +
-      'Les ' + nb + ' idées montrent ' + nb + ' scènes ou sujets différents. Elles seront dessinées dans ces styles, dans l’ordre : ' + styles.map(styleName).join(', ') + '. ') +
-    pasCa + iconicRule(nb) +
-    '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, cadrage, éléments clés, ambiance), ' +
-    '40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste (une personne réelle nommée par l’auteur garde son nom), sans texte écrit dans l’image.';
-  return callClaude('i', ask('i', ct, txt)).then(function (o) {
-    // (l'idée de l'auteur pour les illustrations est ajoutée par ask() quand la case est remplie)
-    var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) { return { fr: String(x.fr || ''), prompt: String(x.prompt) }; });
+// Idées ET styles libres (E2, E3). garder = scènes déjà trouvées, à redessiner dans d'autres styles.
+var STYLE_LIBRE = '"style" = le nom du style en français (2 à 5 mots). "styleConsigne" = la consigne de style EN ANGLAIS pour le générateur d’images (15 à 35 mots : technique, matière, trait, lumière, palette). ' +
+  'Tu choisis le style LIBREMENT, sans liste : celui qui sert le mieux cette carte et cette scène (ex. photo de télescope pour une nébuleuse, plan d’ingénieur annoté sans texte pour une machine, peinture à l’huile, affiche, gravure, maquette, photo de reportage, image de synthèse…). ' +
+  'Jamais le nom d’un artiste, d’un studio, d’une marque ou d’une œuvre dans la consigne. ';
+function ideesStyles(ct, nb, idees, styles, garder) {
+  var dejI = (idees || []).filter(Boolean).slice(-16), dejS = (styles || []).filter(Boolean).slice(-24);
+  var txt;
+  if (garder) txt = 'Voici ' + (garder.length > 1 ? garder.length + ' scènes déjà choisies' : 'une scène déjà choisie') + ' pour cette carte : ' + garder.map(function (x, i) { return (i + 1) + ') « ' + x.fr + ' » : ' + x.prompt; }).join(' ') +
+    ' Garde ces scènes telles quelles, dans le même ordre ("fr" et "prompt" recopiés), et donne à chacune un NOUVEAU style, très différent des autres. ';
+  else txt = (nb === 1 ? 'Imagine 1 illustration pour cette carte' : 'Imagine ' + nb + ' illustrations pour cette carte') + ', à partir du titre, du type de carte, des effets et du texte d’ambiance. ' +
+    (nb > 1 ? 'Les ' + nb + ' dessins doivent être VRAIMENT différents : ' + nb + ' idées différentes (autre sujet, autre moment, autre point de vue), pas quatre fois le même sujet habillé autrement, et ' + nb + ' styles pertinents pour la carte. ' : '') +
+    'On doit comprendre le sujet au premier coup d’œil, sur une carte tenue en main. ' + iconicRule(nb);
+  if (dejI.length && !garder) txt += 'Ces idées ont DÉJÀ été proposées pour cette carte : n’en reprends AUCUNE, ni la même scène ni le même sujet principal, trouve des angles neufs : ' + dejI.map(function (x) { return '« ' + x + ' »'; }).join(' ; ') + '. ';
+  if (dejS.length) txt += 'Styles déjà utilisés pour cette carte, à ne pas reprendre : ' + dejS.join(', ') + '. ';
+  txt += '"fr" = l’idée en 6 à 12 mots en français. "prompt" = description de la scène EN ANGLAIS pour un générateur d’images (sujet, action, cadrage, éléments clés, ambiance), 40 à 70 mots, sans nom de jeu, de marque, d’auteur ni d’artiste, sans texte écrit dans l’image, sans parler du style. ' + STYLE_LIBRE;
+  return callClaude('is', ask('is', ct, txt)).then(function (o) {
+    var l = (o.j.ideas || []).filter(function (x) { return x && x.prompt; }).map(function (x) {
+      return { fr: String(x.fr || ''), prompt: String(x.prompt), style: x.styleConsigne ? { nom: String(x.style || 'Style libre'), consigne: String(x.styleConsigne) } : 'charte' };
+    });
     if (!l.length) throw new Error('Claude n’a pas proposé d’idée, réessaie.');
     return l.slice(0, nb);
   });
@@ -1887,7 +1880,13 @@ function useImage(it, opts) {
   im.onload = function () {
     var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     c.getContext('2d').drawImage(im, 0, 0);
-    // L'illustration générée précédente est remplacée (pas empilée).
+    // L'illustration générée précédente est remplacée (pas empilée). Une proposition remplace N'IMPORTE quelle illustration
+    // (E4 : aussi celle de la carte d'origine, une image déposée…) : plus besoin de retirer l'ancienne avec la croix du calque.
+    if (opts && opts.proposition) for (var g = 0; g < 12; g++) {
+      var vieux = E.artLayer(), vid = vieux && Object.keys(aLayers).filter(function (k) { return aLayers[k] === vieux; })[0];
+      if (!vid) break;
+      E.removeLayer(vid);
+    }
     Object.keys(window.aLayers || {}).forEach(function (id) {
       var l = aLayers[id]; if (!l) return;
       if ((l.type === 'userFile' && l.filename === 'illustration générée') || (remplace && l === remplace && !l._isReference && !l._hzLogo)) E.removeLayer(id);
@@ -1908,12 +1907,33 @@ function useImage(it, opts) {
     // Point 159 : chaque image posée garde un identifiant, pour que « Peaufiner » la retrouve sur la carte.
     if (!it.id) it.id = idSuite('i');
     if (aLayers[ok]) aLayers[ok]._atlId = it.id;
+    var pose = aLayers[ok];
+    if (opts && opts.proposition && pose && window.TMFinitions) {
+      if (it.sujet) { pose._sujet = it.sujet; TMFinitions.cadrer(pose, true); }
+      if (!pose._lum) TMFinitions.luminosite(pose);
+    }
     if (typeof drawProject === 'function') drawProject();
     if (typeof saveToHistory === 'function') saveToHistory();
+    if (opts && opts.proposition && pose && !it.sujet && !it.cad) centrerApres(it, pose);
     wst('Illustration mise sur la carte (style ' + (it.styles && it.styles.length > 1 ? it.styles.map(styleName).join(' + ') : styleName(it.style)) + ').');
   };
   im.onerror = function () { wst('Image illisible.', true); };
   im.src = it.url;
+}
+
+// E6 : une fois l'image posée, Claude repère son sujet et le site le met au milieu de la fenêtre (sauf si, pendant ce temps,
+// l'image a été déplacée à la main, remplacée, ou si on a changé de carte).
+function centrerApres(it, l) {
+  if (!window.TMFinitions || /^(corporation|prelude)/.test(E.templateName() || '')) return;
+  var av = [l.x, l.y, l.width, l.height].join();
+  TMFinitions.localiser(it.url).then(function (s) {
+    if (!s) return;
+    it.sujet = s;
+    var id = Object.keys(aLayers).filter(function (k) { return aLayers[k] === l || (l._atlId && aLayers[k] && aLayers[k]._atlId === l._atlId); })[0], q = id && aLayers[id];
+    if (!q || [q.x, q.y, q.width, q.height].join() !== av) return;
+    q._sujet = s;
+    if (TMFinitions.cadrer(q, true)) { TMFinitions.luminosite(q); drawProject(); saveToHistory(); }
+  }).catch(function (e) { console.warn('[TM]', e); });
 }
 
 // Point 142 : zone que l'illustration doit couvrir (coordonnées de la carte) : fenêtre du dessin (+3 px cachés par le
@@ -2092,7 +2112,7 @@ function verdictCourant() {
   try { if (!E || !E.balanceInput || !TB()) return null; var p = prep(E.balanceInput()), c = calc(p.r); return c && c.verdict ? c.verdict[0] : null; }
   catch (e) { console.warn('Verdict d’équilibrage indisponible', e); return null; }
 }
-window.TMAssist = { dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
+window.TMAssist = { voirAvis: voirAvis, dicter: function (btn, onText) { dictate('sg', btn, { onText: onText }); }, img: IMG_API, verdictCourant: verdictCourant, autoCost: autoCost, autoImage: function () { try { setTab('wri'); } catch (e) { console.warn("[TM]", e); } return images(true, 1, true); }, hasImageKey: function () { return !!lsGet(LS_OAI); }, resetCard: resetCard, carteChangee: carteChangee,
   // Point 164 : idées de l'Atelier d'images (💡) gardées avec la carte.
-  ideesAtelier: function (l) { if (l === undefined) { propsSuivre(); return W.idAtl || null; } propsSuivre(); W.idAtl = l && l.length ? l : null; propsGarder(); return W.idAtl; }, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, pickStyles: pickStyles, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
+  ideesAtelier: function (l) { if (l === undefined) { propsSuivre(); return W.idAtl || null; } propsSuivre(); W.idAtl = l && l.length ? l : null; propsGarder(); return W.idAtl; }, tick: function () { lastSig = ''; tick(); }, setTab: setTab, styles: STYLES, renderWriting: renderWriting, state: { W: W, IMG: IMG, bal: bal } };
 })();
