@@ -436,11 +436,11 @@ module.exports = [
     const b = await page.evaluate(() => { const r = document.getElementById('atl-canvas').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
     await page.mouse.move(b.x + b.w * 0.3, b.y + b.h * 0.3); await page.mouse.down(); await page.mouse.move(b.x + b.w * 0.6, b.y + b.h * 0.6, { steps: 4 }); await page.mouse.up();
     await page.click('[data-zact="enlever"]');
-    await page.click('#atl-modif-go'); await page.waitForFunction(() => /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
+    await page.click('#atl-modif-go'); await page.waitForFunction(() => TMAtelier.state.hist.length === 3 && /Image prête/.test(document.getElementById('atl-status').textContent) && !TMAtelier.state.busy, null, { timeout: 8000 });
     // Variation forte (en haut), 2 images.
     await page.click('[data-vari="forte"]'); await page.click('[data-nb="2"]');
     const haut = await texte(page, '#atl-top');
-    await page.click('#atl-var'); await page.waitForFunction(() => /2 images prêtes/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
+    await page.click('#atl-var'); await page.waitForFunction(() => TMAtelier.state.hist.length === 5 && !TMAtelier.state.busy && /2 images prêtes/.test(document.getElementById('atl-status').textContent), null, { timeout: 8000 });
     // Point 264 : « Autre style, même image ».
     await page.click('[data-nb="1"]');
     await page.evaluate(() => { Math.random = () => 0.5; });
@@ -584,7 +584,7 @@ module.exports = [
     await page.click('#as-img-new');
     await page.waitForFunction(() => { const o = document.getElementById('settings-overlay'), k = document.getElementById('key-claude'); return o && !o.classList.contains('hidden') && k && k.offsetParent !== null; }, null, { timeout: 8000 });
     await page.waitForTimeout(300);
-    const reglages = await texte(page, '#settings-overlay');
+    const reglages = (await texte(page, '#settings-overlay')).map(x => x.replace(/[\d,]+ .o utilisés sur [^)]*\)/, '(mémoire)'));
     const champs = await page.evaluate(() => Array.from(document.querySelectorAll('#settings-overlay input, #settings-overlay select')).filter(e => e.offsetParent !== null).map(e => [e.id, e.type, e.value]));
     return { nbRequetes: requetes.length, sansCle, reglages, champs };
   } },
